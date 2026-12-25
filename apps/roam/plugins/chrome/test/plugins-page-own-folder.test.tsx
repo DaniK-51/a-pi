@@ -12,7 +12,7 @@ describe("the owner's Plugins page", () => {
 		const page = await pluginsApp();
 		assert.match(
 			(await present("[data-chrome-plugins-own-folder]")).textContent ?? "",
-			/^Your plugin folders \(pi-roam paths: plugins\) aren't loaded: set by device policy \(.*\/pi\.json\)$/,
+			/^Your plugin folders \(a-pi-roam paths: plugins\) aren't loaded: set by device policy \(.*\/pi\.json\)$/,
 		);
 		await page.loaded();
 	});

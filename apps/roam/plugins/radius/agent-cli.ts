@@ -1,7 +1,7 @@
-// This device's pi-env agent driven through the local daemon's command line (`AgentCli`): the same binary as `pi-env
-// serve`, which keeps one agent per user of the computer (its enrollment in pi-env's data folder, its user service).
+// This device's a-pi-env agent driven through the local daemon's command line (`AgentCli`): the same binary as `a-pi-env
+// serve`, which keeps one agent per user of the computer (its enrollment in a-pi-env's data folder, its user service).
 // Each command runs as one process with a time limit; its last line of output is JSON, wire input checked here. A
-// failed command's error carries the end of what it wrote to stderr (pi-env's own words, no secret: the code goes on
+// failed command's error carries the end of what it wrote to stderr (a-pi-env's own words, no secret: the code goes on
 // stdin). The caller runs one command at a time.
 
 import { spawn } from "node:child_process";
@@ -16,13 +16,13 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { MANAGED_BY_PI } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { radiusError } from "./problems.ts";
 import { open } from "./radius-api.ts";
 
-/** `pi-env status`'s answer (the fields read here). */
+/** `a-pi-env status`'s answer (the fields read here). */
 const StatusAnswer = open(
 	obj({
 		enrolled: bool(),
@@ -38,10 +38,10 @@ const StatusAnswer = open(
 	}),
 );
 
-/** This device's agent as `pi-env status` reports it (see `StatusAnswer`). */
+/** This device's agent as `a-pi-env status` reports it (see `StatusAnswer`). */
 export type AgentStatus = Static<typeof StatusAnswer>;
 
-/** `pi-env install`'s answer (the fields read here): what the person should know, Linux's lingering among it. */
+/** `a-pi-env install`'s answer (the fields read here): what the person should know, Linux's lingering among it. */
 const InstallAnswer = open(obj({ notes: arr(str()) }));
 
 /** What an install answered (see `InstallAnswer`). */
@@ -63,11 +63,11 @@ export type AgentCli = {
 	status(context: Context): Promise<AgentStatus>;
 	/** Enrolls the agent with `enrollment` as a Pi's (`managedBy` Pi Roam), installs and starts its service. */
 	enroll(enrollment: AgentEnrollment, context: Context): Promise<Installed>;
-	/** Installs this daemon's binary for the enrolled agent, unless the installed one is as new or newer (pi-env's rule). */
+	/** Installs this daemon's binary for the enrolled agent, unless the installed one is as new or newer (a-pi-env's rule). */
 	upgrade(context: Context): Promise<Installed>;
 	/** Stops and removes the agent's service and files; its registration as `registration` says. */
 	uninstall(registration: Registration, context: Context): Promise<void>;
-	/** This daemon's version (`pi-env X.Y.Z`'s `X.Y.Z`). */
+	/** This daemon's version (`a-pi-env X.Y.Z`'s `X.Y.Z`). */
 	version(context: Context): Promise<string>;
 };
 
@@ -92,8 +92,8 @@ export function agentCli(daemon: string): AgentCli {
 		},
 		version: async (context) => {
 			const out = (await run(daemon, ["--version"], undefined, READ_MS, context)).trim();
-			const version = /^pi-env (\S+)$/.exec(out)?.[1];
-			if (version === undefined) throw failed(`pi-env --version answered "${out.slice(0, 100)}"`);
+			const version = /^a-pi-env (\S+)$/.exec(out)?.[1];
+			if (version === undefined) throw failed(`a-pi-env --version answered "${out.slice(0, 100)}"`);
 			return version;
 		},
 	};
@@ -122,7 +122,7 @@ function run(
 ): Promise<string> {
 	const timeout = AbortSignal.timeout(ms);
 	const signal = context.abortSignal === undefined ? timeout : AbortSignal.any([timeout, context.abortSignal]);
-	const command = `pi-env ${args[0] ?? ""}`;
+	const command = `a-pi-env ${args[0] ?? ""}`;
 	return new Promise((resolve, reject) => {
 		const child = spawn(daemon, args, { stdio: ["pipe", "pipe", "pipe"], signal, windowsHide: true });
 		let out = "";

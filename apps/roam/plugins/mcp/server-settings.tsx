@@ -2,10 +2,9 @@
 // A config file fixes the transport but leaves the alias, sign-in and Reconnect available. A managed server instead
 // uses its source's address and sign-in, with a link to Radius Settings when the reader can open it.
 
-import { Button, Chip, CodeSnippet, CopyButton, Form, Notice, Stack, Text } from "@earendil-works/elanor-react";
-import { type Context, type KeptFrom, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { AttemptId } from "@earendil-works/pi-roam/v1/auth";
-import { RadiusAccount, messages as radiusMessages } from "@earendil-works/pi-roam/v1/radius";
+import { type Context, type KeptFrom, PI_WORKSPACE, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { AttemptId } from "@danik-51/a-pi-roam/v1/auth";
+import { RadiusAccount, messages as radiusMessages } from "@danik-51/a-pi-roam/v1/radius";
 import {
 	type Access,
 	type Action,
@@ -29,7 +28,8 @@ import {
 	useWatch,
 	useWorkspace,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
+import { Button, Chip, CodeSnippet, CopyButton, Form, Notice, Stack, Text } from "@earendil-works/elanor-react";
 import { memo, useCallback, useMemo, useState } from "react";
 import type { McpServerId, McpServerKind, McpStatus, McpTool, McpTransport } from "./contract.ts";
 import { messages } from "./messages.ts";

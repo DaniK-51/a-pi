@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type KeyStep, parseKey } from "@earendil-works/pi-roam/v1";
+import { type KeyStep, parseKey } from "@danik-51/a-pi-roam/v1";
 import {
 	isModifierKey,
 	keyLabel,

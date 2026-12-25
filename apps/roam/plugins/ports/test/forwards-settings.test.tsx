@@ -13,13 +13,13 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { idOf, type MessageData, PluginError, type ThingId, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { RadiusAccount, messages as radius } from "@earendil-works/pi-roam/v1/radius";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { DESKTOP, ids, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { useThing } from "@earendil-works/pi-roam/v1/web";
+import { idOf, type MessageData, PluginError, type ThingId, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { RadiusAccount, messages as radius } from "@danik-51/a-pi-roam/v1/radius";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { DESKTOP, ids, PHONE } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useThing } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { Bare, Box } from "../../../test/plugins/ports-carrier/contract.ts";
 import { radiusSignedIn } from "../../../test/radius-case.node.ts";

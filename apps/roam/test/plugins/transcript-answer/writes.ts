@@ -4,7 +4,7 @@
 // its live slots in `pi.live`). The writer's worker facet writes through the session's open harness. Test code: no
 // plugin's files.
 
-import type { Harness, RunFailureReason } from "@earendil-works/pi-durable";
+import type { Harness, RunFailureReason } from "@danik-51/a-pi-durable";
 import {
 	AssistantEntry,
 	type Context,
@@ -12,15 +12,15 @@ import {
 	type JsonObject,
 	type JsonValue,
 	ToolResultEntry,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	conversationId,
 	conversationKey,
 	type ExpandedMention,
 	type InputAuthor,
 	inputDraft,
-} from "@earendil-works/pi-roam/v1/harness";
-import { LiveDoc, ROOT_CONVERSATION_ID } from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/harness";
+import { LiveDoc, ROOT_CONVERSATION_ID } from "@danik-51/a-pi-roam/v1/worker";
 import type { TranscriptAnswer } from "./contract.ts";
 
 /** Durable's root conversation: where an answer (unless told another), a step, a call and a script are written. */

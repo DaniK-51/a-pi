@@ -1,6 +1,6 @@
 // `openFileSearch` through the daemon (`searchOpen`, `searchQuery`, docs/protocol.md): the walk and the ranking run in
 // the daemon, next to the files; only the best matches of each query cross the connection.
-import type { Context } from "@earendil-works/chord/context";
+
 import {
 	err,
 	FileError,
@@ -10,7 +10,8 @@ import {
 	type FileSearchResult,
 	ok,
 	type Result,
-} from "@earendil-works/pi-durable/env";
+} from "@danik-51/a-pi-durable/env";
+import type { Context } from "@danik-51/chord/context";
 import type { Connection } from "./connection.ts";
 import { abortResult, toFileError } from "./errors.ts";
 
@@ -32,7 +33,7 @@ export async function openFileSearchOver(
 	if (aborted) return aborted;
 	try {
 		if (!(await connection.info(context.abortSignal)).features?.includes("search")) {
-			return err(new FileError("not_supported", "The pi-env daemon cannot search files; update it", path));
+			return err(new FileError("not_supported", "The a-pi-env daemon cannot search files; update it", path));
 		}
 		// Fields left undefined are not sent; the daemon applies the defaults.
 		const { json, session } = await connection.request(

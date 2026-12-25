@@ -4,9 +4,9 @@
 // A present place's row holds its own `Workspace` while it shows (the app it opens in). The model's derived values go
 // to a memoized line, so a model computed again for another row's change renders this row's line only for its own. A
 // row's link dragged carries the row's mention (`RailModel.mentionOf`), where it has one.
-import { IconButton, SideNavigation, Tooltip } from "@earendil-works/elanor-react";
-import type { MessageData, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { MentionPart } from "@earendil-works/pi-roam/v1/mentions";
+
+import type { MessageData, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { MentionPart } from "@danik-51/a-pi-roam/v1/mentions";
 import {
 	FolderIcon,
 	FolderOpenIcon,
@@ -14,8 +14,9 @@ import {
 	useMessages,
 	useMessageText,
 	usePreHold,
-} from "@earendil-works/pi-roam/v1/web";
-import { dragMentions } from "@earendil-works/pi-roam/v1/web/mentions";
+} from "@danik-51/a-pi-roam/v1/web";
+import { dragMentions } from "@danik-51/a-pi-roam/v1/web/mentions";
+import { IconButton, SideNavigation, Tooltip } from "@earendil-works/elanor-react";
 import {
 	type ComponentType,
 	type DragEvent,

@@ -22,9 +22,9 @@ import {
 	type ThingOrWorkspaceId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { serveMarks } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { serveMarks } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { ThingMarks, ThingsStore } from "../../src/things/contract.server.ts";
 import { MarkWrites } from "../../src/things/my-marks.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

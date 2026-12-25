@@ -27,7 +27,7 @@ goes.
   (`ボードを作成` / `ボードを作成中`).
 - **Katakana:** long vowel mark kept: ユーザー, フォルダー, サーバー, プロバイダー, ブラウザー, メンバー, パラメーター,
   コンピューター, エディター.
-- **Kept as is:** product and protocol names and code: Pi, Pi Roam, Radius, MCP, SSH, Git, GitHub, npm, Node,
+- **Kept as is:** product and protocol names and code: A-Pi, A-Pi Roam, Radius, MCP, SSH, Git, GitHub, npm, Node,
   AGENTS.md, JSON, URL, HTTP, API, OAuth; file names, commands, keys, anything in backticks; keyboard keys (Esc,
   Enter, ⌘K).
 - **Placeholders:** every `${…}` of the English stays, its expression unchanged; move it where Japanese grammar needs
@@ -47,7 +47,7 @@ goes.
 
 | English | Japanese | Notes |
 | --- | --- | --- |
-| Pi (one installation) | Pi | never translated |
+| A-Pi (one installation) | A-Pi | never translated |
 | Global (the top place) | グローバル | |
 | workspace | ワークスペース | |
 | place (a workspace or Global) | 場所 | |

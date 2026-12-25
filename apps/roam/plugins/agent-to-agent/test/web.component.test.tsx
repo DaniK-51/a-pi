@@ -10,17 +10,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import {
-	agentTool,
-	BACKGROUND_CONTEXT as context,
-	type SessionId,
-	sessionOf,
-	Workspace,
-} from "@earendil-works/pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { ThingPart, type ThingSettingsProps } from "@earendil-works/pi-roam/v1/web";
-import { SharePartsAt } from "@earendil-works/pi-roam/v1/web/things";
-import { type CardCall, ToolCards } from "@earendil-works/pi-roam/v1/web/transcript";
+import { agentTool, BACKGROUND_CONTEXT as context, type SessionId, sessionOf, Workspace } from "@danik-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { ThingPart, type ThingSettingsProps } from "@danik-51/a-pi-roam/v1/web";
+import { SharePartsAt } from "@danik-51/a-pi-roam/v1/web/things";
+import { type CardCall, ToolCards } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { ownerCalls } from "../../../test/owner-calls.node.ts";
 import { gone, present, type Tree, worldPage } from "../../../test/world-page.tsx";

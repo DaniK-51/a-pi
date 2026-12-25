@@ -5,7 +5,7 @@
 // (`usePluginInfo`), so no answer grows with the number of plugins; the Plugins page translates its own rows' manifests
 // (`usePluginWords`).
 
-import type { ComposeContext, PluginName, RegistryTable } from "@earendil-works/pi-roam/v1";
+import type { ComposeContext, PluginName, RegistryTable } from "@danik-51/a-pi-roam/v1";
 import {
 	AddIcon,
 	AppsIcon,
@@ -106,7 +106,7 @@ import {
 	VisibilityIcon,
 	VisibilityOffIcon,
 	WarningIcon,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { type ComponentType, useMemo, useRef, useState } from "react";
 import { messages } from "./messages.ts";
 import { thingsPlugin } from "./plugin.ts";

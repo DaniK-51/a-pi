@@ -1,5 +1,5 @@
 // The stored definitions of Pi Roam's reset release (ERNDL-1192), every one of Pi Roam's own at version 1: what
-// `pi-roam migrate` writes. Never edited: a later build migrates these stores from here as from any older store.
+// `a-pi-roam migrate` writes. Never edited: a later build migrates these stores from here as from any older store.
 // Generated from the manifest of reset (the tool: ERNDL-1192's roam-reset folder, manifest.mjs and freeze.mjs).
 
 import type { Manifest } from "./manifest.ts";
@@ -205,7 +205,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.agent-to-agent.grants": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "a9d5c8fe36e87a65",
 			columns: {
@@ -230,7 +230,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.agent-to-agent.inboxes": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "6aac2c06ce9c0847",
 			columns: {
@@ -249,7 +249,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.agent-to-agent.sends": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "5bfb54414ade922a",
 			columns: {
@@ -274,7 +274,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.backup.caught-up": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "f5c0e81e64166aa1",
 			columns: {
@@ -305,7 +305,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.backup.sessions": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "92e5f1dc4993787d",
 			columns: {
@@ -336,7 +336,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.backup.target": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "40316d893aeb3fc8",
 			columns: {
@@ -360,7 +360,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.canvas.boards": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "069159b5d806e3f2",
 			columns: {
@@ -390,7 +390,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.canvas.erased": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "4baf445bcf9717ee",
 			columns: {
@@ -447,7 +447,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.canvas.items": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "091149ad2558ceae",
 			columns: {
@@ -501,7 +501,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.coding.starter": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "ed63a6bd5edc5ed0",
 			columns: {
@@ -514,7 +514,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.control.source-updates": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "4ea8204e0d818299",
 			columns: {
@@ -546,7 +546,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.html-widgets.errors": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "38cf0ec4d90741b7",
 			columns: {
@@ -567,7 +567,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.html-widgets.versions": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "ceae20356b3ed8c0",
 			columns: {
@@ -589,7 +589,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.model-tools.switches": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "47898633600fcc3e",
 			columns: {
@@ -607,7 +607,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.onboarding.progress": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "19cfd5db5dca6448",
 			columns: {
@@ -633,7 +633,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.plugin-state.source-records": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "5db5ed414487e6bc",
 			columns: {
@@ -756,7 +756,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.plugin-state.source-revisions": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "18f17cba26eb2c6b",
 			columns: {
@@ -772,7 +772,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.plugin-state.sources": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "8b105b1ffc948a50",
 			columns: {
@@ -822,7 +822,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.plugin-state.switches": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "b31b80a133b6024a",
 			columns: {
@@ -841,7 +841,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.preferences.values": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "d674053254357161",
 			columns: {
@@ -865,7 +865,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.providers.account-catalogs": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "cd02375a93388653",
 			columns: {
@@ -886,7 +886,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.providers.configs": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "36a9784bad423a5a",
 			columns: {
@@ -927,7 +927,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.providers.device": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "1f8dcf4e5669cbaf",
 			columns: {
@@ -943,7 +943,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.providers.model-providers": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "83980fe7e88cc502",
 			columns: {
@@ -1002,7 +1002,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.radius.credential": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "e11ed91b57907976",
 			columns: {
@@ -1030,7 +1030,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.radius.forwards": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "c20a5cffbe5ac1f0",
 			columns: {
@@ -1059,7 +1059,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.radius.models-lists": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "7467adf333be269c",
 			columns: {
@@ -1077,7 +1077,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.secrets.encrypted-values": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "87b509cf8944d26a",
 			columns: {
@@ -1105,7 +1105,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.sessions.agents": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "761a8c18dce8985f",
 			columns: {
@@ -1183,7 +1183,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.sessions.conversations": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "094e2ed4f66148e9",
 			columns: {
@@ -1235,7 +1235,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.sessions.defaults": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "c67138e50f638708",
 			columns: {
@@ -1262,7 +1262,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.sessions.recent": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "4ce8b86daef16d7c",
 			columns: {
@@ -1286,7 +1286,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.sessions.settings": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "adb6bce1d54b1ada",
 			columns: {
@@ -1350,7 +1350,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.sign-in.carried-imports": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "5db8dab1838c223c",
 			columns: {
@@ -1363,7 +1363,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.sign-in.device-links": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "c5f67ebc90b659d7",
 			columns: {
@@ -1382,7 +1382,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.sign-in.identities": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "eaa08001f1dc7538",
 			columns: {
@@ -1403,7 +1403,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.sign-in.sign-ins": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "b367d18655db82dd",
 			columns: {
@@ -1451,7 +1451,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.terminals.calls": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "dfcbed3d10fdfd22",
 			columns: {
@@ -1478,7 +1478,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.terminals.terminals": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "d108087eb395340f",
 			columns: {
@@ -1526,7 +1526,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.test-model-provider.scripts": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "bd2626c1e7b28b7c",
 			columns: {
@@ -1544,7 +1544,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.archive-clock": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "f4a94ab7d6dcfb76",
 			columns: {
@@ -1560,7 +1560,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.elevation-approvals": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "c59122a785f1087a",
 			columns: {
@@ -1582,7 +1582,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.elevation-ends": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "faaec8b0027652eb",
 			columns: {
@@ -1613,7 +1613,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.elevations": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "ce91299362d1eb0e",
 			columns: {
@@ -1656,7 +1656,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.group-members": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "befc7c4b2b6c3e00",
 			columns: {
@@ -1687,7 +1687,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.groups": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "9f4cba75ec58c334",
 			columns: {
@@ -1713,7 +1713,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.home": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "4e9a3141e0958252",
 			columns: {
@@ -1729,7 +1729,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.invites": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "7b141069ce93c866",
 			columns: {
@@ -1793,7 +1793,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.kind-forms": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "8ee069cd83715f4a",
 			columns: {
@@ -1817,7 +1817,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.marks": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "86498859b93a0a24",
 			columns: {
@@ -1850,7 +1850,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.owner": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "858105370bea5dce",
 			columns: {
@@ -1866,7 +1866,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.persons": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "c9406cbca0ddafeb",
 			columns: {
@@ -1896,7 +1896,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.places": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "bf4f7ebf4bdb6fe6",
 			columns: {
@@ -1924,7 +1924,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.plugin-people": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "d64e92fcd41ec36d",
 			columns: {
@@ -1952,7 +1952,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.policy-pushed": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "4e4a1fbb7e9433ce",
 			columns: {
@@ -1973,7 +1973,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.records": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "4d2d6c7c9d52b5f9",
 			columns: {
@@ -2000,7 +2000,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.request-addressees": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "5a27f531ef4252aa",
 			columns: {
@@ -2037,7 +2037,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.request-conversations": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "c506ad153eef3a06",
 			columns: {
@@ -2073,7 +2073,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.request-forms": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "dfbbcb8b662a405a",
 			columns: {
@@ -2092,7 +2092,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.request-waiters": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "8fcb49837ecd15b8",
 			columns: {
@@ -2131,7 +2131,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.requests": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "e2226a94b36630b7",
 			columns: {
@@ -2243,7 +2243,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.role-request-invocations": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "9dd56a125095e723",
 			columns: {
@@ -2270,7 +2270,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.roles": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "119addb42fcc3765",
 			columns: {
@@ -2326,7 +2326,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.switches": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "f168aacfe52ad474",
 			columns: {
@@ -2358,7 +2358,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.things": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "5a0117d080443469",
 			columns: {
@@ -2444,7 +2444,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.things.workspaces": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "202989c28acce0e9",
 			columns: {
@@ -2529,7 +2529,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.tools.coding": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "86a16c75726fde36",
 			columns: {
@@ -2555,7 +2555,7 @@ export const RESET: Manifest = {
 			older: {},
 		},
 		"pi.vcs.comments": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "5bd3349a8c42056f",
 			columns: {
@@ -2690,259 +2690,259 @@ export const RESET: Manifest = {
 	},
 	documents: {
 		"pi.agent-to-agent.switches": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "aada2d43e6f5f5b2",
 			keyed: true,
 		},
 		"pi.backup.counts": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "40d3bafeffbb6caf",
 			keyed: false,
 		},
 		"pi.backup.settings": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "cb100252bc1eeb95",
 			keyed: false,
 		},
 		"pi.backup.target-picks": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "54f9ee386a42aba3",
 			keyed: false,
 		},
 		"pi.canvas.text-keys": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "45c69af2e5b5b049",
 			keyed: true,
 		},
 		"pi.canvas.text-log": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "90e45fd2af0bc1bf",
 			keyed: true,
 		},
 		"pi.canvas.text-snapshot": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "70e987e1125147d4",
 			keyed: true,
 		},
 		"pi.context.settings": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "29602d7aed05896d",
 			keyed: true,
 		},
 		"pi.control.switches": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "57feb1e22ecaa8bb",
 			keyed: true,
 		},
 		"pi.control.update-schedule": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "db64a33c64f590ed",
 			keyed: false,
 		},
 		"pi.docs.switches": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "411ab43f3f7f73b6",
 			keyed: true,
 		},
 		"pi.harness.settings": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "7d2bdc9c1bd5dfbd",
 			keyed: true,
 		},
 		"pi.harness.switches": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "5868427ab8264a43",
 			keyed: true,
 		},
 		"pi.html-widgets.state": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "fa75bdb4f970cac3",
 			keyed: true,
 		},
 		"pi.markdown-documents.text-keys": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "45c69af2e5b5b049",
 			keyed: true,
 		},
 		"pi.markdown-documents.text-log": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "90e45fd2af0bc1bf",
 			keyed: true,
 		},
 		"pi.markdown-documents.text-snapshot": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "70e987e1125147d4",
 			keyed: true,
 		},
 		"pi.mcp.file-sign-ins": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "33c3f628045abfbd",
 			keyed: true,
 		},
 		"pi.mcp.files": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "69a2e10e26df27c7",
 			keyed: true,
 		},
 		"pi.mcp.servers": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "56260700ea72338d",
 			keyed: true,
 		},
 		"pi.ports.switches": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "20f0067b055452a6",
 			keyed: true,
 		},
 		"pi.prompt.agents-files": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "43f16e8ea016f035",
 			keyed: true,
 		},
 		"pi.prompt.skills": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "83b97320797f8591",
 			keyed: true,
 		},
 		"pi.prompt.templates": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "83b97320797f8591",
 			keyed: true,
 		},
 		"pi.prompt.texts": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "1b4b4b07b71bd6ca",
 			keyed: true,
 		},
 		"pi.public-address.hosts": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "ecf34b0b470fbc2e",
 			keyed: false,
 		},
 		"pi.radius.global-sign-in": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "8e7413ea77a25f65",
 			keyed: false,
 		},
 		"pi.radius.linked-provider": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "2973f7c54b66bda4",
 			keyed: false,
 		},
 		"pi.radius.machines": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "396d64ec6fd77d4b",
 			keyed: true,
 		},
 		"pi.radius.mcp-server": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "2973f7c54b66bda4",
 			keyed: false,
 		},
 		"pi.radius.problems": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "9f348c9c7530783d",
 			keyed: true,
 		},
 		"pi.radius.prompt-cache": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "381e0265ae81a6fa",
 			keyed: true,
 		},
 		"pi.radius.remote": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "9e07856ea18e186b",
 			keyed: false,
 		},
 		"pi.radius.sync": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "12c3334d1d8c348e",
 			keyed: false,
 		},
 		"pi.secrets.vault-custody": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "380d685855ba25ad",
 			keyed: false,
 		},
 		"pi.ssh.hosts": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "46c4a4bd4a1e2bc0",
 			keyed: true,
 		},
 		"pi.ssh.problems": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "9f348c9c7530783d",
 			keyed: true,
 		},
 		"pi.ssh.runs": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "6805d33097a2473d",
 			keyed: true,
 		},
 		"pi.subagents.switches": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "ba8e829364bca2c4",
 			keyed: true,
 		},
 		"pi.terminals.switches": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "7ff01a2b4284cde6",
 			keyed: true,
 		},
 		"pi.test-model-provider.prompt-cache": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "381e0265ae81a6fa",
 			keyed: true,
 		},
 		"pi.things.job-retry": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "ef0b6c9db88c988a",
 			keyed: false,
 		},
 		"pi.vcs.switches": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			fingerprint: "8225f25ee9786bb1",
 			keyed: true,
@@ -3033,27 +3033,27 @@ export const RESET: Manifest = {
 			history: "latest",
 		},
 		"pi.sessions.archive-mark": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			history: "latest",
 		},
 		"pi.sessions.chat": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			history: "latest",
 		},
 		"pi.sessions.returns": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			history: "latest",
 		},
 		"pi.sessions.stops": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			history: "latest",
 		},
 		"pi.subagents.delivered": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 			history: "latest",
 		},
@@ -3082,19 +3082,19 @@ export const RESET: Manifest = {
 			version: 3,
 		},
 		"pi.harness.reply-given": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 		},
 		"pi.sessions.archive-own": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 		},
 		"pi.subagents.anchor": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 		},
 		"pi.subagents.reporter": {
-			origin: "pi-roam",
+			origin: "a-pi-roam",
 			version: 1,
 		},
 		"pi.tool": {

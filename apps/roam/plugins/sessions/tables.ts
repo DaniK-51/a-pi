@@ -5,7 +5,7 @@
 // thing without reading every row. A stored location has no pattern or bounds (a Windows folder too): the wire's
 // `Location` checks it.
 
-import type { EntryId } from "@earendil-works/pi-durable";
+import type { EntryId } from "@danik-51/a-pi-durable";
 import {
 	type ColumnsOf,
 	EpochMs,
@@ -23,10 +23,10 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { type ConversationKey, ToolsAllowlist } from "@earendil-works/pi-roam/v1/harness";
-import type { ProviderId } from "@earendil-works/pi-roam/v1/providers";
+} from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { type ConversationKey, ToolsAllowlist } from "@danik-51/a-pi-roam/v1/harness";
+import type { ProviderId } from "@danik-51/a-pi-roam/v1/providers";
 import {
 	AgentThingId,
 	CompactionOrNull,

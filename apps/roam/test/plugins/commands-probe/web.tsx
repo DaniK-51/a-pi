@@ -2,9 +2,9 @@
 // `seen.setRules`), a command menu and a key log
 // recording into `seen`, and the probe as the page's root (`?probe=session|panes|notes`, `&kiosk` for the switch).
 
-import { contribute, defineFacet } from "@earendil-works/pi-roam/v1";
-import { command, useRegistry } from "@earendil-works/pi-roam/v1/web";
-import { CommandMenu, KeyLog, KeyRules, type KeyRulesValue, PageRoot } from "@earendil-works/pi-roam/v1/web/kit";
+import { contribute, defineFacet } from "@danik-51/a-pi-roam/v1";
+import { command, useRegistry } from "@danik-51/a-pi-roam/v1/web";
+import { CommandMenu, KeyLog, KeyRules, type KeyRulesValue, PageRoot } from "@danik-51/a-pi-roam/v1/web/kit";
 import { ANNA, COMMANDS } from "./commands.ts";
 import { CommandsProbe, type Shows, seen } from "./probe.tsx";
 

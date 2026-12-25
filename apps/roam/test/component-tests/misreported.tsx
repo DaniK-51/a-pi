@@ -1,7 +1,7 @@
 // A page that answers for another case than it was asked, or for one that never ended (`test/component-tests.test.ts`): what
 // nothing here does by itself, made here by standing in front of the page's own answer.
 import { it } from "node:test";
-import "@earendil-works/pi-roam/v1/testing/component";
+import "@danik-51/a-pi-roam/v1/testing/component";
 import type { CasePlace, RunReport } from "../../src/api/v1/testing/in-page/page-tests.ts";
 
 type Page = { runCase(place: CasePlace): Promise<RunReport> };

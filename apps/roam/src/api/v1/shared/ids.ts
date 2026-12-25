@@ -2,7 +2,7 @@
 // plain schema. Each brand's values are made in one place (named on each), with its one cast; everything read back
 // comes typed through these schemas. The base declares them, as its principals and the page's address hold them.
 
-import { type Brand, int, str } from "@earendil-works/chord";
+import { type Brand, int, str } from "@danik-51/chord";
 import { checkValue } from "./check-value.ts";
 import { FULL_PATH_PATTERN, normalPath, PLACED_PATH_PATTERN } from "./full-paths.ts";
 
@@ -87,7 +87,7 @@ export function epochNow(): EpochMs {
 }
 
 /**
- * Milliseconds since the epoch from outside Pi Roam (Durable's or pi-ai's times, the process clock's origin) as a time,
+ * Milliseconds since the epoch from outside Pi Roam (Durable's or a-pi-ai's times, the process clock's origin) as a time,
  * rounded to whole milliseconds: the one place such a number becomes an `EpochMs`.
  */
 export function epochOf(ms: number): EpochMs {

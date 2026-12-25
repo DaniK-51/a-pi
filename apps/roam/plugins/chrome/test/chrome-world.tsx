@@ -13,11 +13,11 @@ import {
 	type PluginFacet,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ids, type Viewport } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { useRegistry } from "@earendil-works/pi-roam/v1/web";
-import { PageRoot } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1";
+import { ids, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useRegistry } from "@danik-51/a-pi-roam/v1/web";
+import { PageRoot } from "@danik-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import chromeKinds from "../../../test/plugins/chrome-kinds/web.tsx";
 import framingHost from "../../../test/plugins/framing-host/web.tsx";

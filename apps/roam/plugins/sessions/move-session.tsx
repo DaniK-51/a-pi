@@ -6,8 +6,8 @@
 // sheet opens after the menu's closed and never closes with it, and a view that goes with the move (the session's own,
 // the address changing) takes no dialog with it.
 
-import type { KindName, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { MoveDialog, plugin, slotOf, useHost, usePageSlot } from "@earendil-works/pi-roam/v1/web";
+import type { KindName, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { MoveDialog, plugin, slotOf, useHost, usePageSlot } from "@danik-51/a-pi-roam/v1/web";
 import { useCallback } from "react";
 
 /** What is moved: the session, its place and kind. */

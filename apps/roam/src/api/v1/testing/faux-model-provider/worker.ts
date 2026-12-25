@@ -2,16 +2,16 @@
 // The script comes in the request's environment, as `authorize` gives it; the next answer is picked by the number of
 // answers the conversation has, the last one repeating. Its image and classifier models answer fixed results.
 
-import { defineFacet, type JsonObject, type Provider } from "@earendil-works/pi-roam/v1";
+import { defineFacet, type JsonObject, type Provider } from "@danik-51/a-pi-roam/v1";
 import {
 	type ClassifierAnswer,
 	type ClassifierQuestion,
 	fauxAssistantMessage,
 	fauxProvider,
 	fauxToolCall,
-} from "@earendil-works/pi-roam/v1/worker";
-import { thingHarness } from "@earendil-works/pi-roam/v1/worker/harness";
-import { ModelProviderCode } from "@earendil-works/pi-roam/v1/worker/providers";
+} from "@danik-51/a-pi-roam/v1/worker";
+import { thingHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
+import { ModelProviderCode } from "@danik-51/a-pi-roam/v1/worker/providers";
 import { CALL_PREFIX, CALLS_PREFIX, FAUX_IMAGE, FAUX_PROVIDER, FauxModelProvider, SCRIPT_ENV } from "./contract.ts";
 
 export default defineFacet((_host, self) => {

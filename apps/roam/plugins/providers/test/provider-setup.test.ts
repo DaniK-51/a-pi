@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { JsonValue } from "@earendil-works/pi-roam/v1";
-import { type ConfigState, type KeptDeclaration, keyedThingId } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import type { JsonValue } from "@danik-51/a-pi-roam/v1";
+import { type ConfigState, type KeptDeclaration, keyedThingId } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import type { ModelsFileValue } from "../models-file-schema.ts";
 import { type FileSetup, keptSetup } from "../provider-setup.ts";
 

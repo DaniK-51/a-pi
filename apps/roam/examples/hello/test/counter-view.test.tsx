@@ -1,10 +1,10 @@
 // The counter's view in a page of a real browser on a real Pi (`componentPage`): the page draws the counter at its
 // address with its count live; +1 counts; with Read alone there is no +1, and with no role left the counter is not
 // available; a refused +1 says why. Needs Chrome or Chromium (`CHROMIUM_BIN` names one it doesn't find by itself). Run with
-// `node --import @earendil-works/pi-roam/v1/testing/register --test --test-force-exit "test/*.test.tsx"`.
+// `node --import @danik-51/a-pi-roam/v1/testing/register --test --test-force-exit "test/*.test.tsx"`.
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { CounterKind, CounterView } from "../contract.ts";
 

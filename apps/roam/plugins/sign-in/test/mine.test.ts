@@ -13,8 +13,8 @@ import {
 	type PiRoamPrincipal,
 	type SignInId,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { ids, person } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ids, person } from "@danik-51/a-pi-roam/v1/testing";
 import { SignIns } from "../contract.server.ts";
 import { MySignIns } from "../contract.ts";
 import { signInWorld } from "./support.ts";

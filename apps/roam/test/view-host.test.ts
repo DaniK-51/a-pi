@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, ids, openPage } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, ids, openPage } from "@danik-51/a-pi-roam/v1/testing";
 
 describe("the view host's provider", { skip: BROWSER_SKIP }, () => {
 	it("gets the call of a part below it, a replace as its open, and the address stays", async () => {

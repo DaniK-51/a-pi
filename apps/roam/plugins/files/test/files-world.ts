@@ -11,11 +11,11 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { Machine, type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { Machine, type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
@@ -26,7 +26,7 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { recordHistory } from "../../../test/page-tools.ts";
 import { asAgents } from "../../../test/sessions-server.ts";
 import { starterOpensWith } from "../../../test/starter-coding.ts";
@@ -67,7 +67,7 @@ export async function filesWorld(
 	start: Start = "at",
 	colorScheme: "light" | "dark" = "light",
 ): Promise<FilesWorld> {
-	const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-files-pane-")));
+	const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-files-pane-")));
 	await writeFile(join(dir, "a.txt"), "first line");
 	await mkdir(join(dir, "src"));
 	await writeFile(join(dir, "src", "app.ts"), "export const app = 1;");

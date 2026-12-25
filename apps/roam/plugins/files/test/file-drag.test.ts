@@ -3,8 +3,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
 import { fileDragFile } from "../file-drag.ts";
 
 const MACHINE = "machine-1" as MachineId;

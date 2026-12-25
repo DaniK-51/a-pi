@@ -8,7 +8,7 @@ import {
 	type ModelsPublication,
 	type ModelsStoreEntry,
 	normalizeContext,
-} from "@earendil-works/pi-ai";
+} from "@danik-51/a-pi-ai";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createEventBus } from "../src/core/event-bus.ts";
 import { createExtensionRuntime, loadExtensionFromFactory } from "../src/core/extensions/loader.ts";

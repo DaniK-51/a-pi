@@ -9,9 +9,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { waitFor, within } from "@testing-library/dom";
 import { at, codingPage, written } from "../../../test/coding-page.tsx";
 import { Box } from "../../../test/plugins/ports-carrier/contract.ts";

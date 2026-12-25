@@ -28,8 +28,18 @@ import {
 	untilAborted,
 	uuidv7,
 	type Watchable,
-} from "@earendil-works/pi-roam/v1";
-import { ModelsError } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { ModelsError } from "@danik-51/a-pi-roam/v1/server";
+import {
+	known,
+	noteOf,
+	optionOf,
+	type Pasted,
+	pastedOf,
+	piAiFailure,
+	placeholderOf,
+	questionOf,
+} from "./a-pi-ai-texts.ts";
 import {
 	type CredentialFlow,
 	CredentialFlows,
@@ -50,16 +60,6 @@ import {
 	type SignInWay,
 } from "./contract.ts";
 import { messages } from "./messages.ts";
-import {
-	known,
-	noteOf,
-	optionOf,
-	type Pasted,
-	pastedOf,
-	piAiFailure,
-	placeholderOf,
-	questionOf,
-} from "./pi-ai-texts.ts";
 import { redirectCatcher } from "./redirect-catcher.ts";
 
 /** How long a sign-in may take before it ends. */
@@ -445,7 +445,7 @@ class Running {
 
 /**
  * What the person reads of a flow that failed with `error`, after it asked to paste what `pasted` says: a flow's own
- * words (`failures: "own"`) as they are (`failed` for none); pi-ai's (the default) in the person's words, only as far
+ * words (`failures: "own"`) as they are (`failed` for none); a-pi-ai's (the default) in the person's words, only as far
  * as `publicText` passes them, never a body a provider's server answered (it may hold tokens).
  */
 function failureOf(error: unknown, flow: CredentialFlow, pasted: Pasted): Failure {
@@ -490,7 +490,7 @@ function choices(flows: readonly CredentialFlow[]) {
 }
 
 /**
- * A flow's question as the contract carries it: an id, its texts said (`pi-ai-texts.ts`), the placeholder only where
+ * A flow's question as the contract carries it: an id, its texts said (`a-pi-ai-texts.ts`), the placeholder only where
  * it is an example the person reads, a pasted code's address to go back to (its placeholder, where that is an address),
  * without its signal, absent fields left out.
  */
@@ -537,7 +537,7 @@ function choseOf(choice: Extract<Prompt, { readonly type: "select" }>, option: s
 }
 
 /**
- * A flow's step as the contract carries it, its texts said (`pi-ai-texts.ts`), absent fields left out; none for a note
+ * A flow's step as the contract carries it, its texts said (`a-pi-ai-texts.ts`), absent fields left out; none for a note
  * that only repeats the step above it, or an address's instructions (the question asks what they say).
  */
 function noticeOf(event: AuthEvent): Notice | undefined {
@@ -569,7 +569,7 @@ function noticeOf(event: AuthEvent): Notice | undefined {
 	}
 }
 
-/** pi-ai's `ModelsError` codes: fixed texts, the only part of a thrown value that is logged. */
+/** a-pi-ai's `ModelsError` codes: fixed texts, the only part of a thrown value that is logged. */
 const CODES: ReadonlySet<unknown> = new Set([
 	"model_source",
 	"model_validation",
@@ -580,7 +580,7 @@ const CODES: ReadonlySet<unknown> = new Set([
 ]);
 
 /**
- * A thrown value as the log may name it: pi-ai's `ModelsError` by its code, anything else as an error. A provider's
+ * A thrown value as the log may name it: a-pi-ai's `ModelsError` by its code, anything else as an error. A provider's
  * error (its name, its text) may carry what its server answered, access or refresh tokens among it, and its fields may throw.
  */
 function nameOf(error: unknown): string {

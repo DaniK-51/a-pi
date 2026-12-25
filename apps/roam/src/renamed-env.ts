@@ -14,6 +14,6 @@ const RENAMED = [
 /** A warning line for each old name set in `env`, in `RENAMED`'s order. */
 export function renamedEnvWarnings(env: NodeJS.ProcessEnv): string[] {
 	return RENAMED.filter(([old]) => Object.hasOwn(env, old)).map(
-		([old, now]) => `pi-roam: ${old} is no longer read; set ${now}`,
+		([old, now]) => `a-pi-roam: ${old} is no longer read; set ${now}`,
 	);
 }

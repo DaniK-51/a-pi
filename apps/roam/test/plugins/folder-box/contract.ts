@@ -1,6 +1,6 @@
 // The folder picker's other machines: a box with a home of its own, and one that refuses to connect.
-import { obj } from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
+import { obj } from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
 import { folderBoxPlugin } from "./plugin.ts";
 
 const box = {

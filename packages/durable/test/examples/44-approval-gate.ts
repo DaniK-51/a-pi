@@ -3,11 +3,12 @@
 // since the whole `call` phase runs again. Denial and expiry end the call as blocks.
 // Run from packages/durable:
 //   node --conditions=source --experimental-strip-types test/examples/44-approval-gate.ts
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import type { ToolResultMessage } from "@earendil-works/pi-ai";
-import { createModels } from "@earendil-works/pi-ai/models";
-import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@earendil-works/pi-ai/providers/faux";
-import { bool, obj, str } from "@earendil-works/pi-schema";
+
+import type { ToolResultMessage } from "@danik-51/a-pi-ai";
+import { createModels } from "@danik-51/a-pi-ai/models";
+import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@danik-51/a-pi-ai/providers/faux";
+import { bool, obj, str } from "@danik-51/a-pi-schema";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import {
 	createRegistry,
 	defineExtension,

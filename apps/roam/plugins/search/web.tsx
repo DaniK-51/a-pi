@@ -1,15 +1,8 @@
 // Message search is a page-level command. Only the page opened by a pick holds SessionSearch.
 
-import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import {
-	ChatBubbleIcon,
-	type Command,
-	command,
-	pageHold,
-	useCommand,
-	useComponent,
-} from "@earendil-works/pi-roam/v1/web";
-import { TranscriptEntryLink } from "@earendil-works/pi-roam/v1/web/transcript";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { ChatBubbleIcon, type Command, command, pageHold, useCommand, useComponent } from "@danik-51/a-pi-roam/v1/web";
+import { TranscriptEntryLink } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { MessageResults } from "./message-results.tsx";
 import { messages } from "./messages.ts";
 import { searchPlugin } from "./plugin.ts";

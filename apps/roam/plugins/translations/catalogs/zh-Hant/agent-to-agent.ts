@@ -1,7 +1,7 @@
 // Traditional Chinese catalog for pi.agent-to-agent.
 
-import type { MessagesOf, Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/agent-to-agent";
+import type { MessagesOf, Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/agent-to-agent";
 import { spaced } from "./spacing.ts";
 
 export const catalog = {

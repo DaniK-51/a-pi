@@ -16,9 +16,9 @@ import {
 	type LoadedScript,
 	type ReloadReport,
 	type RunningHost,
-} from "@earendil-works/pi-roam/v1";
-import { type PluginScript, runsAll } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { type PluginScript, runsAll } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { failedPlugins } from "../src/failure-lines.ts";
 import { PluginFailures } from "../src/plugin-failures.ts";
 import { recording } from "./observer.ts";

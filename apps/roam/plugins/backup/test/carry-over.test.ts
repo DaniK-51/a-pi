@@ -40,8 +40,8 @@ import {
 	unknown,
 	until,
 	untilAborted,
-} from "@earendil-works/pi-roam/v1";
-import { FileVaultKind } from "@earendil-works/pi-roam/v1/secrets";
+} from "@danik-51/a-pi-roam/v1";
+import { FileVaultKind } from "@danik-51/a-pi-roam/v1/secrets";
 import {
 	FileSyncStateStore,
 	FileSystemSyncRemote,
@@ -50,9 +50,9 @@ import {
 	ServerRuntime,
 	stagedDir,
 	uploadSession,
-} from "@earendil-works/pi-roam/v1/server";
-import { MAX_SECRET_VALUE_BYTES, Secrets } from "@earendil-works/pi-roam/v1/server/secrets";
-import { builtInPlugin, pluginFacet, type TestServer, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/server";
+import { MAX_SECRET_VALUE_BYTES, Secrets } from "@danik-51/a-pi-roam/v1/server/secrets";
+import { builtInPlugin, pluginFacet, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { eventually } from "../../../test/until.ts";
 import { applyCarryOver, carryOversByName, exportCarryOver, refreshCarryOver, stageCarryOver } from "../carry-over.ts";
@@ -127,7 +127,7 @@ describe("a restore's carry-over", () => {
 
 	/** Runs `fn` as the server, in a fresh folder standing for both the staging folder and the data directory. */
 	async function inFolder(fn: (ctx: Ctx<PiRoamPrincipal>) => Promise<void>): Promise<void> {
-		dir = await mkdtemp(join(tmpdir(), "pi-roam-carry-over-"));
+		dir = await mkdtemp(join(tmpdir(), "a-pi-roam-carry-over-"));
 		try {
 			await server.host.root(fn, context);
 		} finally {
@@ -711,7 +711,7 @@ const BLOCKING = {
 /** Puts a backup of device "a" in `world`'s folder (a server store of one commit), on a server a supervisor runs. */
 async function backedUp(world: BackupWorld, t: TestContext): Promise<{ restart: Mock<() => void> }> {
 	const opened = await storeWithWriter();
-	const state = await mkdtemp(join(tmpdir(), "pi-roam-carry-over-state-"));
+	const state = await mkdtemp(join(tmpdir(), "a-pi-roam-carry-over-state-"));
 	try {
 		await opened.add(1);
 		const files = new NodeExecutionEnv({ cwd: world.folder });
@@ -728,7 +728,7 @@ async function backedUp(world: BackupWorld, t: TestContext): Promise<{ restart: 
 		await rm(state, { recursive: true, force: true });
 	}
 	const runtime = (await world.t.host.registry(ServerRuntime, context)).value;
-	// A server a supervisor runs (`pi-roam start`): the only one a restore goes on for.
+	// A server a supervisor runs (`a-pi-roam start`): the only one a restore goes on for.
 	const supervised = runtime as { supervised: boolean };
 	const was = supervised.supervised;
 	supervised.supervised = true;
@@ -810,7 +810,7 @@ describe("a restore whose carry-over's export blocks", () => {
 		await withBackup(
 			async (world) => {
 				const runtime = (await world.t.host.registry(ServerRuntime, context)).value;
-				// A server a supervisor runs (`pi-roam start`): the only one a restore goes on for.
+				// A server a supervisor runs (`a-pi-roam start`): the only one a restore goes on for.
 				const supervised = runtime as { supervised: boolean };
 				const was = supervised.supervised;
 				supervised.supervised = true;

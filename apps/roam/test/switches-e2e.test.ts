@@ -5,7 +5,7 @@
 // Pi's pi.json locking a plugin off: its row locked, the owner's switch refused `locked`, an edit of the file applied
 // live with its `pi.plugin-state` report, a file that became unreadable keeping its last switches; a page step that
 // fails while a plugin is switched off: off but not removed everywhere, Apply counting it; Backup always on: refused
-// `locked` by the base from the owner's switch and `pi-roam plugin off`; and, in a browser, Preferences off: neither
+// `locked` by the base from the owner's switch and `a-pi-roam plugin off`; and, in a browser, Preferences off: neither
 // the server nor the page reports what other plugins contribute to its registries. Each case a server of its own: each
 // switches or restarts.
 // roam-test: heavy (launches workers and applies with builds: a few at once, scripts/test-plan.ts)
@@ -15,10 +15,10 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, type JsonValue, until } from "@earendil-works/pi-roam/v1";
-import { ControlPlugins } from "@earendil-works/pi-roam/v1/control";
-import { ServerCommands, ServerRuntime, type SwitchAnswer } from "@earendil-works/pi-roam/v1/server";
-import { MachineHosts } from "@earendil-works/pi-roam/v1/server/environments";
+import { BACKGROUND_CONTEXT as context, type JsonValue, until } from "@danik-51/a-pi-roam/v1";
+import { ControlPlugins } from "@danik-51/a-pi-roam/v1/control";
+import { ServerCommands, ServerRuntime, type SwitchAnswer } from "@danik-51/a-pi-roam/v1/server";
+import { MachineHosts } from "@danik-51/a-pi-roam/v1/server/environments";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -28,7 +28,7 @@ import {
 	type TestServer,
 	testServer,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { INSTALLED_BASES } from "../src/base-code.ts";
 import { Probe } from "./plugins/probe/contract.ts";
 import { AGENTS_PROBE, letIn, onlyBuiltIns, PROBE, pageHtml } from "./support.ts";
@@ -38,11 +38,11 @@ import { warmWorkers } from "./worker-cache.ts";
 const FIXTURE = "acme.fixture";
 
 /** A facet that builds and does nothing. */
-const QUIET = 'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const QUIET = 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** The fixture's server facet: each evaluation counted on `globalThis` (one process holds the test and its server). */
-const FIXTURE_SERVER = `import { contribute, defineFacet, plugin } from "@earendil-works/pi-roam/v1";
-import { ServerCommands } from "@earendil-works/pi-roam/v1/server";
+const FIXTURE_SERVER = `import { contribute, defineFacet, plugin } from "@danik-51/a-pi-roam/v1";
+import { ServerCommands } from "@danik-51/a-pi-roam/v1/server";
 
 const counted = globalThis as { piRoamFixtureEvaluations?: number };
 counted.piRoamFixtureEvaluations = (counted.piRoamFixtureEvaluations ?? 0) + 1;
@@ -222,7 +222,7 @@ describe("a page step failing while a plugin is switched off", () => {
 });
 
 describe("Backup always on", () => {
-	it("refuses turning it off, locked by the base, from the owner's switch and pi-roam plugin off", async (t) => {
+	it("refuses turning it off, locked by the base, from the owner's switch and a-pi-roam plugin off", async (t) => {
 		const { server } = await started(t, ["backup"]);
 		const plugins = await (await server.client(await owner(server, context), context)).get(
 			ControlPlugins,
@@ -237,7 +237,7 @@ describe("Backup always on", () => {
 		);
 		const said = await command<SwitchAnswer>(server, "plugin-switch", { plugins: ["pi.backup"], on: false });
 		assert.equal(said.ok, false);
-		assert.match(said.lines[0] ?? "", /pi\.backup is locked/, "pi-roam plugin off refused");
+		assert.match(said.lines[0] ?? "", /pi\.backup is locked/, "a-pi-roam plugin off refused");
 	});
 });
 

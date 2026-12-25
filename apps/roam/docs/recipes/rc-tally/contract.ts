@@ -4,18 +4,7 @@
 // time; Edit (people) sets the goal and includes Read. A new link starts with Count for everyone and
 // the agents; a share's guests read. Also the last count a person saw (a rising mark) and a note entry kind for
 // transcripts. Data only: every facet imports it.
-import {
-	agentTool,
-	editor,
-	type IdOf,
-	int,
-	method,
-	obj,
-	opt,
-	participant,
-	str,
-	viewer,
-} from "@earendil-works/pi-roam/v1";
+import { agentTool, editor, type IdOf, int, method, obj, opt, participant, str, viewer } from "@danik-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { tallyPlugin } from "./plugin.ts";
 

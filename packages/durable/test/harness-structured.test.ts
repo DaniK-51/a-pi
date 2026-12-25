@@ -1,15 +1,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import {
-	fauxAssistantMessage,
-	fauxText,
-	fauxToolCall,
-	type Models,
-	type ToolResultMessage,
-} from "@earendil-works/pi-ai";
+import { fauxAssistantMessage, fauxText, fauxToolCall, type Models, type ToolResultMessage } from "@danik-51/a-pi-ai";
 import {
 	type Conversation,
 	type ConversationId,
@@ -34,8 +26,10 @@ import {
 	type ToolRegistration,
 	ToolResultEntry,
 	type Tx,
-} from "@earendil-works/pi-durable";
-import { obj } from "@earendil-works/pi-schema";
+} from "@danik-51/a-pi-durable";
+import { obj } from "@danik-51/a-pi-schema";
+import type { Context } from "@danik-51/chord/context";
+import type { JsonValue } from "@danik-51/chord/json";
 import { afterEach, describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { allEntries, chatSetup, openChat, waitFor } from "./chat-support.ts";
@@ -186,7 +180,7 @@ async function until(check: () => boolean | Promise<boolean>): Promise<void> {
 const directories = new Set<string>();
 
 async function sqlitePath(): Promise<string> {
-	const directory = await mkdtemp(join(tmpdir(), "pi-durable-structured-"));
+	const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-structured-"));
 	directories.add(directory);
 	return join(directory, "session.sqlite");
 }

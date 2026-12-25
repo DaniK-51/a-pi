@@ -9,8 +9,8 @@
 // Each drive has a number of its own, which the driver's resizes name: one a page asked while it drove, landing after
 // someone else typed, resizes nothing (the socket and the resize call race on separate connections).
 
-import { type EpochMs, epochNow, NO_TIME } from "@earendil-works/pi-roam/v1";
-import type { RemoteTerminal } from "@earendil-works/pi-roam/v1/server";
+import { type EpochMs, epochNow, NO_TIME } from "@danik-51/a-pi-roam/v1";
+import type { RemoteTerminal } from "@danik-51/a-pi-roam/v1/server";
 import type { Colors, Ghostty, VtTerminal } from "./ghostty.ts";
 import { OutputRing } from "./output-ring.ts";
 import type { TerminalScreen } from "./own.ts";

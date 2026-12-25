@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { waitFor } from "@testing-library/dom";
 import { syncedGroup } from "../../../test/things/people.node.ts";
 import { absent, BY, present, thingsPage } from "./things-page.tsx";

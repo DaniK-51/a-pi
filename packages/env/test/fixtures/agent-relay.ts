@@ -122,7 +122,7 @@ export class FakeRelay {
 		return new Promise((resolve) => this.#hostWaiters.push(resolve));
 	}
 
-	/** The URL a pi-env client channel of `as` (a principal name) opens. */
+	/** The URL a a-pi-env client channel of `as` (a principal name) opens. */
 	clientUrl(as: "owner" | "member"): string {
 		return `${this.url.replace("http:", "ws:")}/v1/servers/${this.serverId}/connect?as=${as}`;
 	}

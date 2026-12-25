@@ -16,9 +16,9 @@ import {
 	plugin,
 	str,
 	type Writable,
-} from "@earendil-works/pi-roam/v1";
-import { Machine, type MachineFetch, type MachineId, plainFetch } from "@earendil-works/pi-roam/v1/environments";
-import { thingServer } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { Machine, type MachineFetch, type MachineId, plainFetch } from "@danik-51/a-pi-roam/v1/environments";
+import { thingServer } from "@danik-51/a-pi-roam/v1/server";
 import {
 	type MachineConnection,
 	type MachineConnector,
@@ -26,10 +26,10 @@ import {
 	MachineHosts,
 	machineGone,
 	machineStatus,
-} from "@earendil-works/pi-roam/v1/server/environments";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import type { ExecutionEnv } from "@earendil-works/pi-roam/v1/worker";
-import { MachineEnvs } from "@earendil-works/pi-roam/v1/worker/environments";
+} from "@danik-51/a-pi-roam/v1/server/environments";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import type { ExecutionEnv } from "@danik-51/a-pi-roam/v1/worker";
+import { MachineEnvs } from "@danik-51/a-pi-roam/v1/worker/environments";
 
 const testNames = plugin("test");
 

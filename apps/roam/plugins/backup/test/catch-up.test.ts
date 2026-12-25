@@ -21,9 +21,9 @@ import {
 	type Problem,
 	type SessionId,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { ids, thingsStore } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { ids, thingsStore } from "@danik-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { CatchUp, holdWorker, type WorkerHold, walkLiveSessions } from "../catch-up.ts";
 import type { BackupStatus, BackupTargetId } from "../contract.ts";

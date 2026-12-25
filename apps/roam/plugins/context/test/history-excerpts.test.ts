@@ -2,9 +2,9 @@
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { inputDraft } from "@earendil-works/pi-roam/v1/harness";
-import { WorkspaceMention } from "@earendil-works/pi-roam/v1/mentions";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { inputDraft } from "@danik-51/a-pi-roam/v1/harness";
+import { WorkspaceMention } from "@danik-51/a-pi-roam/v1/mentions";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	type EntryDraft,
 	type EntryRecord,
@@ -13,7 +13,7 @@ import {
 	fauxThinking,
 	fauxToolCall,
 	ROOT_CONVERSATION_ID,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import { excerptPage, linePrefix, READ_BUDGET } from "../history-excerpts.ts";
 
 function entry(id: number, draft: Omit<EntryDraft, "head">): EntryRecord {

@@ -1,4 +1,4 @@
-import { type ClientIdentity, PI_ATTRIBUTION } from "@earendil-works/pi-ai";
+import { type ClientIdentity, PI_ATTRIBUTION } from "@danik-51/a-pi-ai";
 import {
 	type AssistantMessage,
 	createAssistantMessageEventStream,
@@ -6,8 +6,8 @@ import {
 	getModel,
 	toToolDeclaration,
 	type UserMessage,
-} from "@earendil-works/pi-ai/compat";
-import { obj } from "@earendil-works/pi-schema";
+} from "@danik-51/a-pi-ai/compat";
+import { obj } from "@danik-51/a-pi-schema";
 import { describe, expect, it } from "vitest";
 import {
 	Agent,
@@ -1221,9 +1221,9 @@ describe("Agent", () => {
 		await agent.prompt("and again");
 
 		expect(received).toEqual([
-			{ attribution: PI_ATTRIBUTION, client: "pi-agent-core" },
-			{ attribution: acme, client: "pi-agent-core", userAgent: "short" },
-			{ attribution: PI_ATTRIBUTION, client: "pi-agent-core", userAgent: "short" },
+			{ attribution: PI_ATTRIBUTION, client: "a-pi-agent-core" },
+			{ attribution: acme, client: "a-pi-agent-core", userAgent: "short" },
+			{ attribution: PI_ATTRIBUTION, client: "a-pi-agent-core", userAgent: "short" },
 		]);
 	});
 });

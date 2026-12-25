@@ -10,8 +10,8 @@ import { chmod, lstat, mkdir, mkdtemp, readFile, rename, rm, symlink, unlink, wr
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, PluginError } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, PluginError } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { gateKeyRead, fileVaultKeyPath as helperKeyPath } from "../../../test/vault-key.ts";
 import { FileVaults, fileVaultBackend, fileVaultKeyPath, provisionFileVaultKey } from "../file-vault.ts";
 import { messages } from "../messages.ts";
@@ -25,7 +25,7 @@ const ON_WINDOWS = process.platform === "win32";
 
 async function setup(t: TestContext) {
 	// Give each test an isolated filesystem root and remove every key artifact when it finishes.
-	const root = await mkdtemp(join(tmpdir(), "pi-roam-file-vault-"));
+	const root = await mkdtemp(join(tmpdir(), "a-pi-roam-file-vault-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
 	// The key store derives a private sibling path from this stand-in for Pi's data directory.
 	const dataDir = join(root, "data");

@@ -1,12 +1,12 @@
-// An SSH host's pi-env connection over what the server prepared (`SshTarget`), on the server and a worker alike.
+// An SSH host's a-pi-env connection over what the server prepared (`SshTarget`), on the server and a worker alike.
 // Both facets import it, so it imports neither API's values, only types (which load nothing): each passes its own
 // `sshConnection` and `piEnvDaemons`.
 
-import type { PiEnvDaemons, RemotePlatform, SshConnectOptions, sshConnection } from "@earendil-works/pi-roam/v1/worker";
+import type { PiEnvDaemons, RemotePlatform, SshConnectOptions, sshConnection } from "@danik-51/a-pi-roam/v1/worker";
 import type { SshHostId } from "./contract.ts";
 import type { SshTarget } from "./own.ts";
 
-/** What the connection is made with: the facet's own pi-env `sshConnection` and `piEnvDaemons`. */
+/** What the connection is made with: the facet's own a-pi-env `sshConnection` and `piEnvDaemons`. */
 export type SshConnecting = {
 	readonly sshConnection: typeof sshConnection;
 	readonly piEnvDaemons: () => PiEnvDaemons;
@@ -28,6 +28,6 @@ export function filesOf(machine: SshHostId): string {
 /** The daemon for `remote` among `daemons`; none fails the connection's start, saying which system lacks one. */
 function daemonOf(remote: RemotePlatform, daemons: PiEnvDaemons): string {
 	const daemon = daemons.for(remote);
-	if (daemon === undefined) throw new Error(`ssh: no pi-env daemon for ${remote.platform}-${remote.arch} here`);
+	if (daemon === undefined) throw new Error(`ssh: no a-pi-env daemon for ${remote.platform}-${remote.arch} here`);
 	return daemon;
 }

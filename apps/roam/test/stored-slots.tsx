@@ -5,13 +5,9 @@
 // border by the mouse. A page load is two cases: one says exactly what the storage holds, the other starts from that.
 
 import assert from "node:assert/strict";
-import type { PersonId } from "@earendil-works/pi-roam/v1";
-import {
-	type ComponentPage,
-	type ComponentPageOptions,
-	componentPage,
-} from "@earendil-works/pi-roam/v1/testing/component";
-import { useMe } from "@earendil-works/pi-roam/v1/web";
+import type { PersonId } from "@danik-51/a-pi-roam/v1";
+import { type ComponentPage, type ComponentPageOptions, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useMe } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import type { ReactNode } from "react";
 

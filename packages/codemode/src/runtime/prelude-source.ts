@@ -247,7 +247,7 @@ export const PRELUDE_SOURCE: string = `(function (bridge, toolsJson, globalsJson
 	// A member spelled like exactly one member but for case and punctuation is that member: models trained on other
 	// harnesses write tools.Bash for tools.bash. Only then the fallback (a namespace below) is asked. Reading any other
 	// member that does not exist throws an error that names the close matches, instead of a later "not a function".
-	// \`in\` checks still work. \`comparable\` is pi-codemode's \`comparableName\`.
+	// \`in\` checks still work. \`comparable\` is a-pi-codemode's \`comparableName\`.
 	const comparable = (name) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
 	function guard(target, label, names, hint, fallback, apply) {
 		return new Proxy(target, {
@@ -271,7 +271,7 @@ export const PRELUDE_SOURCE: string = `(function (bridge, toolsJson, globalsJson
 			},
 		});
 	}
-	// A host with \`api()\` (pi-codemode's discovery) is pointed at it; it answers a namespace or a search alike.
+	// A host with \`api()\` (a-pi-codemode's discovery) is pointed at it; it answers a namespace or a search alike.
 	const hasApi = parse(globalsJson).some((global) => global.name === "api");
 	const toolNames = allTools.map((tool) => tool.name);
 	const toolsHint = (prefix) => (property) =>

@@ -8,17 +8,17 @@
 
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { type FollowAttach, type RegistryValue, unknown } from "@earendil-works/chord";
+import { reportError } from "@danik-51/a-pi-roam/v1";
+import { type FollowAttach, type RegistryValue, unknown } from "@danik-51/chord";
 import {
 	awaitWithContext,
 	BACKGROUND_CONTEXT,
 	type Context,
 	withAbortSignal,
 	withCancel,
-} from "@earendil-works/chord/context";
-import { type ContentReads, FileWatcher } from "@earendil-works/chord/files";
-import type { JsonValue } from "@earendil-works/chord/json";
-import { reportError } from "@earendil-works/pi-roam/v1";
+} from "@danik-51/chord/context";
+import { type ContentReads, FileWatcher } from "@danik-51/chord/files";
+import type { JsonValue } from "@danik-51/chord/json";
 import { type ConfigLayer, type ConfigProblem, configSourceText } from "../api/v1/shared/config-layer.ts";
 import type { ConfigFileReport } from "../api/v1/shared/config-report.ts";
 import type { PluginPath } from "../api/v1/shared/ids.ts";
@@ -76,7 +76,7 @@ export class ConfigRefused extends Error {
 	readonly problems: readonly ConfigProblem[];
 
 	constructor(problems: readonly ConfigProblem[]) {
-		super(problems.map((problem) => `pi-roam: ${problemLine(problem)}`).join("\n"));
+		super(problems.map((problem) => `a-pi-roam: ${problemLine(problem)}`).join("\n"));
 		this.name = "ConfigRefused";
 		this.problems = problems;
 	}
@@ -115,7 +115,7 @@ const KNOWN_OWNERS: Readonly<Record<string, { readonly owner: string; readonly f
 };
 
 /**
- * What `pi-roam config` says with no server running: `pi.json` read and checked whole (its schemas, the device policy's
+ * What `a-pi-roam config` says with no server running: `pi.json` read and checked whole (its schemas, the device policy's
  * rules), and every other config file found (`*.json` in the Pi's config folder, in the device policy's folder, and
  * each `<stem>.d/`'s file) read for its sources, chains, ownership and whether it parses, never a key or a value: no
  * display is known for it, and what only its owner checks is said not checked. `skip` names files in the config
@@ -292,13 +292,13 @@ export class ConfigReader implements ServerConfig {
 		return new FileWatcher({
 			changed: ({ content, entries }) => this.#touched([...content, ...entries]),
 			failed: (error) => {
-				reportError("pi-roam: config files are no longer watched", error);
+				reportError("a-pi-roam: config files are no longer watched", error);
 				this.#watching = [
 					{
 						layer: "pi",
 						source: { kind: "file", path: places.configDir },
 						kind: "watching",
-						text: "watching stopped: changes show at the next apply, `pi-roam config check` or start",
+						text: "watching stopped: changes show at the next apply, `a-pi-roam config check` or start",
 						applied: "held",
 					},
 				];
@@ -348,14 +348,14 @@ export class ConfigReader implements ServerConfig {
 		if (winner === undefined) return false;
 		const file = winner.token[CONFIG_FILE];
 		if (!file.reporters.some(({ id }) => id === report.reporter)) {
-			reportError(`pi-roam: ${name} has no reporter ${report.reporter}`, "its report is dropped");
+			reportError(`a-pi-roam: ${name} has no reporter ${report.reporter}`, "its report is dropped");
 			return false;
 		}
 		const owned = report.entries.filter((entry) => {
 			const owns = name === PiConfigFile.name ? reporterOwns(report.reporter, entry) : true;
 			if (!owns)
 				reportError(
-					`pi-roam: ${report.reporter}'s report of ${name}`,
+					`a-pi-roam: ${report.reporter}'s report of ${name}`,
 					`an entry at ${entry.at} outside its part is dropped`,
 				);
 			return owns;
@@ -500,7 +500,7 @@ export class ConfigReader implements ServerConfig {
 		this.#detach?.();
 		for (const { publisher } of this.#winners.values()) publisher.close();
 		this.#winners.clear();
-		this.#own.cancel(new Error("pi-roam: the config reader closed"));
+		this.#own.cancel(new Error("a-pi-roam: the config reader closed"));
 		this.#watch?.files.close();
 	}
 

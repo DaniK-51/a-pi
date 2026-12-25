@@ -1,5 +1,5 @@
 // What the model providers' component tests' servers reach instead of the internet
-// (`// roam-test: server plugins/providers/test/catalog-service.ts`): one stand-in for pi.dev's live catalogs and for the
+// (`// roam-test: server plugins/providers/test/catalog-service.ts`): one stand-in for github.com/DaniK-51/a-pi's live catalogs and for the
 // Radius gateway (`catalog-stand-in.ts`), started with the first server of the process. As a case starts, no provider
 // has a live catalog there and the gateway lists one model; a case changes what it answers through `provider-case.node.ts`.
 
@@ -14,7 +14,7 @@ export function catalogs(): Promise<CatalogStandIn> {
 	return up.started;
 }
 
-/** What a case finds there: no live catalog of pi.dev's, one model at the gateway. */
+/** What a case finds there: no live catalog of github.com/DaniK-51/a-pi's, one model at the gateway. */
 function asAtFirst(stand: CatalogStandIn): void {
 	stand.requests.length = 0;
 	stand.answer = ({ url }) => (url.pathname === "/v1/config" ? gatewayOf(stand, ["org-chat"]) : { status: 404 });
@@ -25,7 +25,7 @@ export function gatewayOf({ origin }: CatalogStandIn, models: readonly string[])
 	return { status: 200, body: { baseUrl: `${origin}/v1`, models: models.map(chatModel) } };
 }
 
-/** A chat model named `id`, as pi.dev and the gateway list one. */
+/** A chat model named `id`, as github.com/DaniK-51/a-pi and the gateway list one. */
 export const chatModel = (id: string) => ({
 	id,
 	name: id,

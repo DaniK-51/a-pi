@@ -2,10 +2,10 @@
 // browser, its address told when the test says (`LateAddress`), then waiting until it is cancelled.
 // roam-test: keeps state (whether the address was told; `src/api/v1/testing/kept-servers.ts`)
 
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { builtInKindOf } from "@earendil-works/pi-roam/v1/providers";
-import { type CredentialFlow, CredentialFlows } from "@earendil-works/pi-roam/v1/server/auth";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import { builtInKindOf } from "@danik-51/a-pi-roam/v1/providers";
+import { type CredentialFlow, CredentialFlows } from "@danik-51/a-pi-roam/v1/server/auth";
 import { ADDRESS, LateAddress } from "./contract.ts";
 import { messages } from "./messages.ts";
 

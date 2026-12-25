@@ -10,7 +10,7 @@
 
 sha="$(printf 'a%.0s' {1..40})"
 build=202612100001
-pieces=("pi-roam-$build.tar.gz" node-v26.13.1-esbuild-0.28.2-linux-x64.tar.gz pi-env-1.9.0-linux-x64.tar.gz)
+pieces=("a-pi-roam-$build.tar.gz" node-v26.13.1-esbuild-0.28.2-linux-x64.tar.gz a-pi-env-1.9.0-linux-x64.tar.gz)
 
 # The line of piece $1 in the manifest, its file in $scratch/out/files.
 piece_line() {
@@ -23,7 +23,7 @@ piece_line() {
 # `format` the JSON $2 (2 by default; 1 names the Pi Roam piece `p4` and its file `p4-<build>.tar.gz`, ${pieces[0]}
 # from then on).
 pieces_folder() {
-	local name format="${2:-2}" key=pi-roam
+	local name format="${2:-2}" key=a-pi-roam
 	[ "$format" != 1 ] || { key=p4 && pieces[0]="p4-$build.tar.gz"; }
 	mkdir -p "$scratch/out/files"
 	for name in "${pieces[@]}"; do echo "$name" >"$scratch/out/files/$name"; done
@@ -47,15 +47,15 @@ pieces_folder() {
 	MANIFEST
 }
 
-# What publish-cli.sh says publishing $scratch/out to the stand-in's channel `pi-roam/nightly` (stand_in_dl first).
+# What publish-cli.sh says publishing $scratch/out to the stand-in's channel `a-pi-roam/nightly` (stand_in_dl first).
 publish() {
 	echo "$build" >"$scratch/dl/version"
 	ACTIONS_ID_TOKEN_REQUEST_URL="$dl/token?api-version=2.0" ACTIONS_ID_TOKEN_REQUEST_TOKEN=request \
-		scripts/publish-cli.sh "$scratch/out" "$dl/pi-roam/nightly/manifest.json" "$sha"
+		scripts/publish-cli.sh "$scratch/out" "$dl/a-pi-roam/nightly/manifest.json" "$sha"
 }
 
 test_the_pieces_go_first_then_the_manifest_as_published_with_tokens_for_dl() {
-	local channel=/pi-roam/nightly
+	local channel=/a-pi-roam/nightly
 	stand_in_dl
 	pieces_folder
 	expect_success_saying "has $sha, build $build" publish
@@ -64,14 +64,14 @@ test_the_pieces_go_first_then_the_manifest_as_published_with_tokens_for_dl() {
 		fail "PUTs: $(cat "$scratch/dl/log")"
 	# The audience this script takes from the manifest URL.
 	[ "$(sed -n 's/^token //p' "$scratch/dl/log" | sort -u)" = "$dl" ] || fail "tokens: $(cat "$scratch/dl/log")"
-	cmp -s "$scratch/dl/pi-roam/nightly/manifest.json" "$scratch/out/manifest.json" || fail "another manifest stored"
+	cmp -s "$scratch/dl/a-pi-roam/nightly/manifest.json" "$scratch/out/manifest.json" || fail "another manifest stored"
 }
 
 test_another_failure_fails_at_once_and_publishes_no_manifest() {
 	stand_in_dl
 	pieces_folder
 	echo "{\"${pieces[2]}\": [409]}" >"$scratch/dl/failures.json"
-	expect_failure "PUT $dl/pi-roam/nightly/files/${pieces[2]}: 409 unavailable" publish
+	expect_failure "PUT $dl/a-pi-roam/nightly/files/${pieces[2]}: 409 unavailable" publish
 	! grep -q manifest.json "$scratch/dl/log" || fail "a manifest was published"
 }
 
@@ -116,7 +116,7 @@ test_a_channel_another_run_moved_fails() {
 test_a_manifest_dl_serves_otherwise_than_published_fails() {
 	stand_in_dl
 	pieces_folder
-	mkdir -p "$scratch/dl/pi-roam/nightly"
-	echo "{}" >"$scratch/dl/pi-roam/nightly/manifest.json.serve"
+	mkdir -p "$scratch/dl/a-pi-roam/nightly"
+	echo "{}" >"$scratch/dl/a-pi-roam/nightly/manifest.json.serve"
 	expect_failure "is not the manifest published" publish
 }

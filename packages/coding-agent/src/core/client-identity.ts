@@ -1,5 +1,5 @@
-import { type ClientIdentity, PI_ATTRIBUTION } from "@earendil-works/pi-ai";
-import type { GoogleAiUltraClient } from "@earendil-works/pi-ai/providers/google-ai-ultra";
+import { type ClientIdentity, PI_ATTRIBUTION } from "@danik-51/a-pi-ai";
+import type { GoogleAiUltraClient } from "@danik-51/a-pi-ai/providers/google-ai-ultra";
 import { VERSION } from "../config.ts";
 
 /**
@@ -22,7 +22,7 @@ export function getClientIdentity(): ClientIdentity {
 	return {
 		userAgent: "detailed",
 		version: VERSION,
-		client: "pi-coding-agent",
+		client: "a-pi-coding-agent",
 		attribution: PI_ATTRIBUTION,
 	};
 }

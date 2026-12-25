@@ -1,6 +1,6 @@
 // The gauge plugin on the server: the meter interface's owner, the manual meter, and the alarm.
-import { defineFacet, forbidden, isChordError } from "@earendil-works/pi-roam/v1";
-import { thingAs, thingInterface, thingServer } from "@earendil-works/pi-roam/v1/server";
+import { defineFacet, forbidden, isChordError } from "@danik-51/a-pi-roam/v1";
+import { thingAs, thingInterface, thingServer } from "@danik-51/a-pi-roam/v1/server";
 import { serveAlarm } from "./alarm.ts";
 import { ManualMeter, Meter, type MeterId } from "./contract.ts";
 import { messages } from "./messages.ts";

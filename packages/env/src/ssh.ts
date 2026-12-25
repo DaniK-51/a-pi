@@ -16,7 +16,7 @@ export type RemotePlatform = {
 	home: string;
 	/**
 	 * Windows: the folder the user's local data is in (`LOCALAPPDATA`), when an absolute path. `remoteToolsDir` places
-	 * the daemon by it. Other systems report none: pi-env follows no `XDG_*` variable (docs/paths.md).
+	 * the daemon by it. Other systems report none: a-pi-env follows no `XDG_*` variable (docs/paths.md).
 	 */
 	dataHome?: string;
 	/** Windows: the shell `sshd` runs commands with (`DefaultShell`). */
@@ -42,7 +42,7 @@ export interface SshTarget {
 	identityAgent?: string;
 	/** Host keys this application trusts; `acceptHostKey` adds to it. */
 	knownHostsFile: string;
-	/** The name keys are stored under, independent of aliases, ports and jump hosts, e.g. `pi-env-<env name>`. */
+	/** The name keys are stored under, independent of aliases, ports and jump hosts, e.g. `a-pi-env-<env name>`. */
 	hostKeyAlias: string;
 	/** The `ssh` program; default `ssh`. */
 	ssh?: string;
@@ -250,7 +250,7 @@ function stopped(target: SshTarget, diagnostics: string): SshError {
  * Showing a fingerprint is not authentication: compare it with one obtained out of band before accepting it.
  */
 export async function scanHostKey(target: SshTarget): Promise<{ lines: string[]; fingerprints: string[] }> {
-	const directory = await mkdtemp(join(tmpdir(), "pi-env-hostkey-"));
+	const directory = await mkdtemp(join(tmpdir(), "a-pi-env-hostkey-"));
 	try {
 		const scanned = join(directory, "known_hosts");
 		// Authentication may fail without the key; the key is recorded before authentication.
@@ -417,7 +417,7 @@ function dataHomeOf(probe: Probe): { dataHome?: string } {
 	return dataHome !== "-" && win32.isAbsolute(dataHome) && !CMD_SPECIAL.test(dataHome) ? { dataHome } : {};
 }
 
-/** The probe's home: an absolute path of the remote system, which every path of pi-env there derives from. */
+/** The probe's home: an absolute path of the remote system, which every path of a-pi-env there derives from. */
 function homeOf(target: SshTarget, probe: Probe, paths: typeof posix): string {
 	const { home } = probe;
 	if (!paths.isAbsolute(home) || CONTROL.test(home)) {
@@ -476,8 +476,8 @@ export async function detectPlatform(target: SshTarget, signal?: AbortSignal): P
 
 /** The daemon binary this package ships for a remote system. */
 export function packagedDaemon(remote: Pick<RemotePlatform, "platform" | "arch">): string {
-	const name = `pi-env-${remote.platform}-${remote.arch}`;
-	return join(packageRoot, "bin", name, remote.platform === "windows" ? "pi-env.exe" : "pi-env");
+	const name = `a-pi-env-${remote.platform}-${remote.arch}`;
+	return join(packageRoot, "bin", name, remote.platform === "windows" ? "a-pi-env.exe" : "a-pi-env");
 }
 
 /**
@@ -487,11 +487,11 @@ export function packagedDaemon(remote: Pick<RemotePlatform, "platform" | "arch">
 export function localDaemon(): string {
 	const platform = process.platform === "win32" ? "windows" : process.platform;
 	if (platform !== "linux" && platform !== "android" && platform !== "darwin" && platform !== "windows") {
-		throw new Error(`No pi-env daemon for ${process.platform}`);
+		throw new Error(`No a-pi-env daemon for ${process.platform}`);
 	}
 	const packaged = packagedDaemon({ platform, arch: normalizeArch(process.arch) });
 	if (existsSync(packaged)) return packaged;
-	const binary = platform === "windows" ? "pi-env.exe" : "pi-env";
+	const binary = platform === "windows" ? "a-pi-env.exe" : "a-pi-env";
 	const built = ["release", "debug"]
 		.map((profile) => join(packageRoot, "daemon", "target", profile, binary))
 		.filter((path) => existsSync(path))
@@ -512,7 +512,7 @@ function quotePowerShell(text: string): string {
  * SHA-256, so versions never collide.
  */
 function daemonPath(remote: RemotePlatform, sha256: string): string {
-	const name = `pi-env-${sha256.slice(0, 32)}`;
+	const name = `a-pi-env-${sha256.slice(0, 32)}`;
 	return remote.platform === "windows"
 		? win32.join(remoteToolsDir(remote), `${name}.exe`)
 		: posix.join(remoteToolsDir(remote), name);
@@ -549,13 +549,13 @@ export async function deployDaemon(
 	binary = packagedDaemon(remote),
 	signal?: AbortSignal,
 ): Promise<string> {
-	if (!existsSync(binary)) throw new Error(`No pi-env daemon for ${remote.platform}-${remote.arch} at ${binary}`);
+	if (!existsSync(binary)) throw new Error(`No a-pi-env daemon for ${remote.platform}-${remote.arch} at ${binary}`);
 	const bytes = await readFile(binary);
 	const sha256 = createHash("sha256").update(bytes).digest("hex");
 	const file = daemonPath(remote, sha256);
 	const state = await checkDaemon(target, remote, file, sha256, signal);
 	if (state === "present") return file;
-	if (state === "nohash") throw new Error(`${target.host} has no sha256sum, shasum or openssl to verify pi-env`);
+	if (state === "nohash") throw new Error(`${target.host} has no sha256sum, shasum or openssl to verify a-pi-env`);
 	if (remote.platform === "windows") {
 		const upload = powershell(
 			[
@@ -563,18 +563,18 @@ export async function deployDaemon(
 				`$f = ${quotePowerShell(file)}`,
 				"$d = Split-Path -Parent $f",
 				"New-Item -ItemType Directory -Force -Path $d | Out-Null",
-				"$t = Join-Path $d ('.pi-env-' + [guid]::NewGuid().ToString() + '.tmp')",
+				"$t = Join-Path $d ('.a-pi-env-' + [guid]::NewGuid().ToString() + '.tmp')",
 				// PowerShell reads redirected stdin itself, as text lines for `$input`, so the binary comes as base64 lines
 				// up to an end marker: Windows' sshd may never pass on the end of stdin.
 				"$text = New-Object System.Text.StringBuilder",
 				"foreach ($line in $input) { if ($line -eq 'PI-ENV-END') { break }; [void]$text.Append($line) }",
 				"$bytes = [Convert]::FromBase64String($text.ToString())",
 				"$out = [IO.File]::Open($t, 'CreateNew', 'Write', 'None'); $out.Write($bytes, 0, $bytes.Length); $out.Close()",
-				`if ((Get-FileHash -Algorithm SHA256 -LiteralPath $t).Hash.ToLower() -ne '${sha256}') { Remove-Item -LiteralPath $t; throw 'pi-env upload is corrupt' }`,
+				`if ((Get-FileHash -Algorithm SHA256 -LiteralPath $t).Hash.ToLower() -ne '${sha256}') { Remove-Item -LiteralPath $t; throw 'a-pi-env upload is corrupt' }`,
 				// A running daemon or a virus scanner can hold the old file for a moment.
 				"for ($i = 0; ; $i++) { try { Move-Item -Force -LiteralPath $t -Destination $f; break } catch { if ($i -ge 20) { throw }; Start-Sleep -Milliseconds 250 } }",
 				// Older daemons; one that is running stays until it exits.
-				"Get-ChildItem -LiteralPath $d -Filter 'pi-env-*.exe' | Where-Object { $_.FullName -ne $f } | ForEach-Object { Remove-Item -LiteralPath $_.FullName -ErrorAction SilentlyContinue }",
+				"Get-ChildItem -LiteralPath $d -Filter 'a-pi-env-*.exe' | Where-Object { $_.FullName -ne $f } | ForEach-Object { Remove-Item -LiteralPath $_.FullName -ErrorAction SilentlyContinue }",
 				"'deployed'",
 			].join("; "),
 		);
@@ -593,13 +593,13 @@ export async function deployDaemon(
 		'd=$(dirname "$f")',
 		'mkdir -p "$d"',
 		'chmod 700 "$d"',
-		't=$(mktemp "$d/.pi-env.XXXXXX")',
+		't=$(mktemp "$d/.a-pi-env.XXXXXX")',
 		'cat > "$t"',
-		`if [ "$(hash "$t")" != ${sha256} ]; then rm -f "$t"; echo "pi-env upload is corrupt" >&2; exit 1; fi`,
+		`if [ "$(hash "$t")" != ${sha256} ]; then rm -f "$t"; echo "a-pi-env upload is corrupt" >&2; exit 1; fi`,
 		'chmod 700 "$t"',
 		'mv -f "$t" "$f"',
 		// Older daemons; running ones keep their file open until they exit.
-		'for old in "$d"/pi-env-*; do [ "$old" = "$f" ] || rm -f "$old"; done',
+		'for old in "$d"/a-pi-env-*; do [ "$old" = "$f" ] || rm -f "$old"; done',
 		"echo deployed",
 	].join("\n");
 	await runSsh(target, `sh -c ${quotePosix(upload)}`, { stdin: bytes, timeoutMs: UPLOAD_TIMEOUT_MS, signal });
@@ -631,7 +631,7 @@ function launchCommand(remote: RemotePlatform, file: string, loginShell: boolean
 		if (remote.shell === "powershell") return `& ${quotePowerShell(file)}`;
 		if (CMD_SPECIAL.test(file)) {
 			throw new Error(
-				`cmd.exe cannot start pi-env at ${JSON.stringify(file)}: the path has characters it interprets`,
+				`cmd.exe cannot start a-pi-env at ${JSON.stringify(file)}: the path has characters it interprets`,
 			);
 		}
 		return file.includes(" ") ? `"${file}"` : file;
@@ -647,7 +647,7 @@ const WINDOWS_ARGUMENT = /^[A-Za-z0-9._:/=@+-]+$/;
 /**
  * Run the daemon at `file` (as `deployDaemon` answered) once with `args` over `ssh`, `stdin` on its standard input, as
  * the daemon starts for a connection (through the login shell with `loginShell`). Resolves with its stdout; rejects
- * like the deployment, with its stderr in an `SshError`. For one-shot commands such as `pi-env install`; on Windows the
+ * like the deployment, with its stderr in an `SshError`. For one-shot commands such as `a-pi-env install`; on Windows the
  * arguments must be plain words (letters, digits and `._:/=@+-`).
  */
 export async function runDaemon(

@@ -20,7 +20,7 @@ type Fixture = {
 
 const fixture = JSON.parse(readFileSync(new URL("../docs/platform-paths.json", import.meta.url), "utf8")) as Fixture;
 
-// Each case of the fixture: pi-env's folders exactly, and a Pi's folders one name below the family folder of their kind
+// Each case of the fixture: a-pi-env's folders exactly, and a Pi's folders one name below the family folder of their kind
 // (Pi Roam checks the names below).
 for (const { name, platform, home, env, expect: expected } of fixture.cases)
 	describe(name, () => {

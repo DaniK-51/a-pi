@@ -1,14 +1,14 @@
-// The providers plugin's server facet (`server.ts`): a built-in kind's pi-ai provider loaded at its first use, the
+// The providers plugin's server facet (`server.ts`): a built-in kind's a-pi-ai provider loaded at its first use, the
 // callers meanwhile sharing that one load, and a failed load forgotten, so the next sign-in or request tries again.
-// pi-ai's Baseten provider module is replaced at its import (only its factory: the loader, the sign-in, the store and
+// a-pi-ai's Baseten provider module is replaced at its import (only its factory: the loader, the sign-in, the store and
 // the kind are the plugin's own); no network, no credential of a real provider.
 
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type Provider, until } from "@earendil-works/pi-roam/v1";
-import { within } from "@earendil-works/pi-roam/v1/testing";
-import { fauxProvider } from "@earendil-works/pi-roam/v1/worker";
+import { BACKGROUND_CONTEXT as context, type Provider, until } from "@danik-51/a-pi-roam/v1";
+import { within } from "@danik-51/a-pi-roam/v1/testing";
+import { fauxProvider } from "@danik-51/a-pi-roam/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { builtInModelProviders } from "../contract.ts";
 import { ModelProviderStore } from "../own.server.ts";
@@ -20,7 +20,7 @@ const factory = globalThis as { providersTestFactory?: () => Provider | Promise<
 
 registerHooks({
 	resolve(specifier, hookContext, next) {
-		if (specifier !== "@earendil-works/pi-ai/providers/baseten") return next(specifier, hookContext);
+		if (specifier !== "@danik-51/a-pi-ai/providers/baseten") return next(specifier, hookContext);
 		const source = "export function basetenProvider() { return globalThis.providersTestFactory(); }";
 		return { url: `data:text/javascript,${encodeURIComponent(source)}`, shortCircuit: true };
 	},

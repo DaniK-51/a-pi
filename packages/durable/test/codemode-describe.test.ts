@@ -1,6 +1,6 @@
-import { type AssistantMessage, fauxAssistantMessage, fauxText } from "@earendil-works/pi-ai";
-import { CodemodeSandbox } from "@earendil-works/pi-codemode";
-import { CODEMODE_SOURCE_GRAMMAR } from "@earendil-works/pi-codemode/source";
+import { type AssistantMessage, fauxAssistantMessage, fauxText } from "@danik-51/a-pi-ai";
+import { CodemodeSandbox } from "@danik-51/a-pi-codemode";
+import { CODEMODE_SOURCE_GRAMMAR } from "@danik-51/a-pi-codemode/source";
 import {
 	defineExtension,
 	defineTool,
@@ -8,8 +8,8 @@ import {
 	MemoryStorage,
 	type ToolNamespace,
 	type ToolRegistration,
-} from "@earendil-works/pi-durable";
-import { num, obj, str } from "@earendil-works/pi-schema";
+} from "@danik-51/a-pi-durable";
+import { num, obj, str } from "@danik-51/a-pi-schema";
 import { describe, expect, it } from "vitest";
 import { createCodemodeExtension } from "../src/codemode/codemode.ts";
 import { codemodeDescription, codemodeSection, namespacesOf } from "../src/codemode/describe.ts";
@@ -170,7 +170,7 @@ describe("code mode description and section", () => {
 		);
 		// The model is offered `read` and `bash` already, but not what `bash` resolves to in scripts; deferred tools are
 		// found with api(); `list_issues` is in its namespace; the code mode tool itself is not callable from scripts.
-		// The tool declaration carries the script grammar; pi-ai applies it only for models that support it.
+		// The tool declaration carries the script grammar; a-pi-ai applies it only for models that support it.
 		const tools = (system.model![0] as { toolsAdded?: { name: string; constrainedSampling?: unknown }[] })
 			.toolsAdded!;
 		expect(tools.find((candidate) => candidate.name === "codemode")?.constrainedSampling).toEqual({

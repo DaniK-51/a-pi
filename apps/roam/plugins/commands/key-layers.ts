@@ -3,8 +3,8 @@
 // plugin's merge), and the person's own entries as the editor holds them, so a change the editor writes shows at once,
 // also before the merge follows it.
 
-import { useRegistry } from "@earendil-works/pi-roam/v1/web";
-import { Commands, type DeclaredCommands, type KeyRulesValue } from "@earendil-works/pi-roam/v1/web/kit";
+import { useRegistry } from "@danik-51/a-pi-roam/v1/web";
+import { Commands, type DeclaredCommands, type KeyRulesValue } from "@danik-51/a-pi-roam/v1/web/kit";
 import { useMemo } from "react";
 import type { StoredChanges } from "./own.ts";
 

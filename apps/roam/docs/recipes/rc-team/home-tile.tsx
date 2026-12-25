@@ -1,6 +1,6 @@
 // The teams' tile on Home, after Coding: it opens the teams' home app.
-import { homePath, useMessages } from "@earendil-works/pi-roam/v1/web";
-import type { HomeTileProps, PixelGlyph } from "@earendil-works/pi-roam/v1/web/home";
+import { homePath, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import type { HomeTileProps, PixelGlyph } from "@danik-51/a-pi-roam/v1/web/home";
 import { useLayoutEffect } from "react";
 import { TeamsHomeApp } from "./contract.ts";
 import { messages } from "./messages.ts";

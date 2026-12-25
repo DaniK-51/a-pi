@@ -22,8 +22,8 @@ import {
 	sortedSplices,
 	type Watchable,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey, callerOfPrincipal, givesTo, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey, callerOfPrincipal, givesTo, Things } from "@danik-51/a-pi-roam/v1/server";
 import { SshAccess } from "./access.ts";
 import { SshHost } from "./contract.ts";
 import { messages } from "./messages.ts";

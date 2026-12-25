@@ -1,7 +1,7 @@
 // The sessions plugin's web facet (target §5, §8, §20).
 // The session kind has no make form here: a new session starts on the coding app's start screen.
 
-import { agentTool, defineFacet, Translations } from "@earendil-works/pi-roam/v1";
+import { agentTool, defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
 import {
 	ChatBubbleIcon,
 	Components,
@@ -12,8 +12,8 @@ import {
 	SmartToyIcon,
 	thingPage,
 	workspacePage,
-} from "@earendil-works/pi-roam/v1/web";
-import { type CardCall, type Label, toolCard } from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web";
+import { type CardCall, type Label, toolCard } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { LocationCommandView, LocationPageView, locationCommand } from "./change-location.tsx";
 import { AgentKind, SessionDefaultsKind, SessionWorkspace } from "./contract.ts";
 import {

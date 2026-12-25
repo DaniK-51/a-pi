@@ -1,5 +1,5 @@
-import type { Context } from "@earendil-works/chord/context";
-import { type FileChange, FileError, type FileWatcher, type WatchTarget } from "@earendil-works/pi-durable/env";
+import { type FileChange, FileError, type FileWatcher, type WatchTarget } from "@danik-51/a-pi-durable/env";
+import type { Context } from "@danik-51/chord/context";
 import { type Connection, isConnectionLost } from "./connection.ts";
 import { toFileError } from "./errors.ts";
 

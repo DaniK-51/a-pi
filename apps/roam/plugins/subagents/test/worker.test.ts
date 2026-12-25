@@ -11,8 +11,8 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import type { AssistantMessage, FauxResponseFactory } from "@earendil-works/pi-ai";
-import { InboxDoc } from "@earendil-works/pi-durable";
+import type { AssistantMessage, FauxResponseFactory } from "@danik-51/a-pi-ai";
+import { InboxDoc } from "@danik-51/a-pi-durable";
 import {
 	type Ctx,
 	BACKGROUND_CONTEXT as context,
@@ -22,7 +22,7 @@ import {
 	plugin,
 	type Reference,
 	until,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type ConversationKey,
 	conversationId,
@@ -30,8 +30,8 @@ import {
 	INPUT_ENTRY,
 	type InputAuthor,
 	inputAuthor,
-} from "@earendil-works/pi-roam/v1/harness";
-import { type AgentKind, ChatEntry, type ConversationInfo } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1/harness";
+import { type AgentKind, ChatEntry, type ConversationInfo } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner,
@@ -41,7 +41,7 @@ import {
 	testHarness,
 	testModelProvider,
 	testServer,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import {
 	type ConversationId,
 	type EntryRecord,
@@ -50,9 +50,9 @@ import {
 	fauxToolCall,
 	LiveDoc,
 	ROOT_CONVERSATION_ID,
-} from "@earendil-works/pi-roam/v1/worker";
-import { SessionHarness, SessionSettings } from "@earendil-works/pi-roam/v1/worker/harness";
-import { StopsDoc, stopConversation } from "@earendil-works/pi-roam/v1/worker/sessions";
+} from "@danik-51/a-pi-roam/v1/worker";
+import { SessionHarness, SessionSettings } from "@danik-51/a-pi-roam/v1/worker/harness";
+import { StopsDoc, stopConversation } from "@danik-51/a-pi-roam/v1/worker/sessions";
 import {
 	FAUX,
 	harnessWorld,

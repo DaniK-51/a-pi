@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { JsonValue } from "@earendil-works/pi-roam/v1";
-import type { MentionTypeName } from "@earendil-works/pi-roam/v1/mentions";
-import type { PathCheck, PathReading } from "@earendil-works/pi-roam/v1/web/mentions";
+import type { JsonValue } from "@danik-51/a-pi-roam/v1";
+import type { MentionTypeName } from "@danik-51/a-pi-roam/v1/mentions";
+import type { PathCheck, PathReading } from "@danik-51/a-pi-roam/v1/web/mentions";
 import { PathMentions, writtenPath } from "../path-mentions.ts";
 
 const FILE = "pi.files.file" as MentionTypeName;

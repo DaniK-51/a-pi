@@ -13,8 +13,8 @@ import {
 	sessionOf,
 	until,
 	Workspace,
-} from "@earendil-works/pi-roam/v1";
-import { ids, type TestThings, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ids, type TestThings, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { TestArea, TestSession } from "./kinds.ts";
 import { type World, world } from "./world.ts";
 

@@ -23,14 +23,14 @@ import {
 	RequestInbox,
 	type SessionId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { mentionPart, WorkspaceMention } from "@earendil-works/pi-roam/v1/mentions";
-import { AgentKind, SessionMention, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { DESKTOP, ids, PHONE, Place } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { CodingToolsKind } from "@earendil-works/pi-roam/v1/tools";
-import { droppedMentions } from "@earendil-works/pi-roam/v1/web/mentions";
+} from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { mentionPart, WorkspaceMention } from "@danik-51/a-pi-roam/v1/mentions";
+import { AgentKind, SessionMention, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { DESKTOP, ids, PHONE, Place } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { CodingToolsKind } from "@danik-51/a-pi-roam/v1/tools";
+import { droppedMentions } from "@danik-51/a-pi-roam/v1/web/mentions";
 import { waitFor } from "@testing-library/dom";
 import { at, type CodingTree, codingPage } from "../../../test/coding-page.tsx";
 import { menuClosed } from "../../../test/command-menu.ts";

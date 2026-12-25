@@ -10,8 +10,8 @@
  * errors (`isError`) are error results for the model, but scripts still resolve to the result.
  */
 
-import type { AgentToolResult } from "@earendil-works/pi-agent-core";
-import type { ImageContent, JsonValue, TextContent } from "@earendil-works/pi-ai";
+import type { AgentToolResult } from "@danik-51/a-pi-agent-core";
+import type { ImageContent, JsonValue, TextContent } from "@danik-51/a-pi-ai";
 import {
 	type CallToolResult,
 	createMcpResultSchema,
@@ -21,8 +21,8 @@ import {
 	type Tool as McpTool,
 	normalizeMcpInputSchema,
 	toMcpModelContent,
-} from "@earendil-works/pi-mcp";
-import { Container, Spacer, Text } from "@earendil-works/pi-tui";
+} from "@danik-51/a-pi-mcp";
+import { Container, Spacer, Text } from "@danik-51/a-pi-tui";
 import type { TSchema } from "typebox";
 import type {
 	ToolAnnotations,
@@ -61,7 +61,7 @@ export interface McpToolDetails {
 
 /** Saves the full text of a truncated result, or a binary resource, to a temp file and returns its path. */
 export function saveToTempFile(data: string | Uint8Array, extension: string): Promise<string> {
-	return writeOutputFile("pi-mcp", extension, data);
+	return writeOutputFile("a-pi-mcp", extension, data);
 }
 
 export interface McpToolCaller {

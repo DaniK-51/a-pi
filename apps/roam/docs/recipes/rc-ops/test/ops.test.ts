@@ -24,15 +24,15 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { BackupKind } from "@earendil-works/pi-roam/v1/backup";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { type DocumentId, DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { FileVaultKind } from "@earendil-works/pi-roam/v1/secrets";
-import { callerKey, makeWorkspace, OneThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { Secrets, withSecret } from "@earendil-works/pi-roam/v1/server/secrets";
-import { AgentConversation, AgentKind } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { BackupKind } from "@danik-51/a-pi-roam/v1/backup";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { type DocumentId, DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { FileVaultKind } from "@danik-51/a-pi-roam/v1/secrets";
+import { callerKey, makeWorkspace, OneThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import { Secrets, withSecret } from "@danik-51/a-pi-roam/v1/server/secrets";
+import { AgentConversation, AgentKind } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
@@ -43,8 +43,8 @@ import {
 	testModelProvider,
 	testServer,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import type { ConversationView, EntryRecord } from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/testing";
+import type { ConversationView, EntryRecord } from "@danik-51/a-pi-roam/v1/web";
 import { setUpHome, startSession } from "../setup.ts";
 
 let t: TestServer;
@@ -60,7 +60,7 @@ let agents: CallerKey;
 
 // Every case gets its own server, and its own place on it.
 beforeEach(async () => {
-	folder = ids.folder(await mkdtemp(join(tmpdir(), "pi-roam-recipe-ops-")));
+	folder = ids.folder(await mkdtemp(join(tmpdir(), "a-pi-roam-recipe-ops-")));
 	t = await testServer({ plugins: [TEST_MODEL_PROVIDER] }, context);
 	// People come from sign-ins; a test makes them with `person` and names the machine's owner with `owner`.
 	owner = await machineOwner(t, context);
@@ -272,7 +272,7 @@ describe("a secret", () => {
 
 describe("the backup", () => {
 	it("is given a folder on this device as its target by the owner", async () => {
-		const folder = await mkdtemp(join(tmpdir(), "pi-roam-recipe-backup-"));
+		const folder = await mkdtemp(join(tmpdir(), "a-pi-roam-recipe-backup-"));
 		try {
 			const [pi, machine, backup] = await asServer(async (ctx) => [
 				await (await ctx.get(Things, {})).pi({}, ctx),

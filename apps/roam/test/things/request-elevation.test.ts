@@ -35,9 +35,9 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { People, raiseAsServer, SessionDeliveries, Things } from "@earendil-works/pi-roam/v1/server";
-import { ids, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { People, raiseAsServer, SessionDeliveries, Things } from "@danik-51/a-pi-roam/v1/server";
+import { ids, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { ElevationWrites } from "../../src/things/elevations.ts";
 import { refusalKey } from "../../src/things/messages.ts";

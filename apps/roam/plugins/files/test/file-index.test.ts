@@ -1,4 +1,4 @@
-// The `@` search through the machine's daemon (`file-index.ts`) over this machine's pi-env daemon, on a folder of the
+// The `@` search through the machine's daemon (`file-index.ts`) over this machine's a-pi-env daemon, on a folder of the
 // case's own: the daemon's matches answered, dotted paths last unless the query is dotted; folders alone, those
 // matched and those above a match (one files crowd out of the daemon's answer), ranked on their own paths; one walk kept for every
 // search of the same folder over the same connection, another folder starting a new one and ending the old; a stale
@@ -10,16 +10,16 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type FolderPath } from "@earendil-works/pi-roam/v1";
-import { rankLabel } from "@earendil-works/pi-roam/v1/mentions";
+import { BACKGROUND_CONTEXT as context, type FolderPath } from "@danik-51/a-pi-roam/v1";
+import { rankLabel } from "@danik-51/a-pi-roam/v1/mentions";
 import {
 	Connection,
 	type ExecutionEnv,
 	LocalExecutionEnv,
 	NodeExecutionEnv,
 	piEnvDaemons,
-} from "@earendil-works/pi-roam/v1/server";
-import type { MachineHost } from "@earendil-works/pi-roam/v1/server/environments";
+} from "@danik-51/a-pi-roam/v1/server";
+import type { MachineHost } from "@danik-51/a-pi-roam/v1/server/environments";
 import { eventually } from "../../../test/until.ts";
 import { FileIndex } from "../file-index.ts";
 
@@ -28,11 +28,11 @@ let connection: Connection;
 let index: FileIndex;
 
 beforeEach(async () => {
-	dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-files-index-")));
+	dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-files-index-")));
 	const daemon = piEnvDaemons().local;
 	assert.ok(
 		daemon !== undefined,
-		"no pi-env daemon: set PI_ROAM_PI_ENV_DAEMONS, or run `npm run build:daemon` in packages/env",
+		"no a-pi-env daemon: set PI_ROAM_PI_ENV_DAEMONS, or run `npm run build:daemon` in packages/env",
 	);
 	connection = new Connection({ command: [daemon] });
 	index = new FileIndex();

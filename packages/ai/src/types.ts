@@ -1,4 +1,4 @@
-import type { TelemetrySpan } from "@earendil-works/pi-telemetry";
+import type { TelemetrySpan } from "@danik-51/a-pi-telemetry";
 import type { AnthropicOptions } from "./api/anthropic-messages.ts";
 import type { AzureOpenAIResponsesOptions } from "./api/azure-openai-responses.ts";
 import type { BedrockOptions } from "./api/bedrock-converse-stream.ts";
@@ -203,7 +203,7 @@ export interface ProviderRequestOptions<TModel = Model<Api>> {
 	headers?: ProviderHeaders;
 	/**
 	 * How the request identifies the calling app: `User-Agent` and provider attribution headers.
-	 * Absent fields use pi-ai's defaults: a detailed `User-Agent` and no attribution.
+	 * Absent fields use a-pi-ai's defaults: a detailed `User-Agent` and no attribution.
 	 */
 	identity?: ClientIdentity;
 	/**
@@ -802,8 +802,8 @@ export type ConstrainedSamplingConfig =
 	  };
 
 /**
- * A tool the model may call. `parameters` is the JSON Schema of its arguments: pi-schema's builders (which also type
- * the arguments, see `Static` in `@earendil-works/pi-schema`), TypeBox schemas, or any JSON Schema object.
+ * A tool the model may call. `parameters` is the JSON Schema of its arguments: a-pi-schema's builders (which also type
+ * the arguments, see `Static` in `@danik-51/a-pi-schema`), TypeBox schemas, or any JSON Schema object.
  */
 export interface Tool<TParameters extends object = object> {
 	name: string;

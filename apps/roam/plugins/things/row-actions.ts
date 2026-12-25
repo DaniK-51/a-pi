@@ -2,9 +2,9 @@
 // The one rule the sheet draws its rows by and a place's rows ask before giving a ⋯, so no ⋯ opens a sheet empty of
 // actions (a seeded thing only agents are let in on, at its place: no Open, no Rename, fixed).
 
-import { type KindView, type ManagedRow, mayMake, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { useRegistry, useWatch, useWorkspace } from "@earendil-works/pi-roam/v1/web";
-import { ThingPages } from "@earendil-works/pi-roam/v1/web/kit";
+import { type KindView, type ManagedRow, mayMake, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { useRegistry, useWatch, useWorkspace } from "@danik-51/a-pi-roam/v1/web";
+import { ThingPages } from "@danik-51/a-pi-roam/v1/web/kit";
 import { useCallback } from "react";
 import type { LockedSeeds } from "./file-policy-lines.tsx";
 import { useKindsData } from "./kinds-data.ts";

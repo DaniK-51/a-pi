@@ -28,7 +28,7 @@ mkdir -p "$4"
 out="$(cd "$4" && pwd -P)"
 cd "$(dirname "$0")/.."
 runtime=Contents/Resources/runtime
-modules="$runtime/pi-roam/node_modules"
+modules="$runtime/a-pi-roam/node_modules"
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -77,8 +77,8 @@ part_of() {
 		part = "app"
 		if (index($1, "Contents/Frameworks/Sparkle.framework/") == 1) part = "sparkle"
 		else if (index($1, runtime "node/") == 1) part = "node"
-		else if (index($1, modules "@earendil-works/pi-env/bin/") == 1) part = "daemons"
-		else if (index($1, modules "@earendil-works/") == 1) part = "earendil"
+		else if (index($1, modules "@danik-51/a-pi-env/bin/") == 1) part = "daemons"
+		else if (index($1, modules "@danik-51/") == 1) part = "earendil"
 		else if (index($1, modules) == 1) part = "third-party"
 		else if (index($1, runtime) == 1) part = "runtime"
 		files[part]++; bytes[part] += $2; total += $2; count++
@@ -116,7 +116,7 @@ changes() {
 	echo
 	if [ -z "$run" ]; then
 		echo "No diff: $channel has no build yet."
-	elif ! gh run download "$run" --repo "${GITHUB_REPOSITORY:-earendil-works/pi}" --name Pi-contents \
+	elif ! gh run download "$run" --repo "${GITHUB_REPOSITORY:-DaniK-51/a-pi}" --name Pi-contents \
 		--dir "$work/before" >/dev/null 2>&1; then
 		echo "No diff: run $run, which published $channel's build, keeps no report."
 	elif ! cmp -s <(head -1 "$work/before/files.tsv") <(head -1 "$out/files.tsv") ||

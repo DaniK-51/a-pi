@@ -1,11 +1,11 @@
-// This device's Radius agent (pi-env) as a switch: on adds this device to Radius, off removes it there, after a question
+// This device's Radius agent (a-pi-env) as a switch: on adds this device to Radius, off removes it there, after a question
 // when the agent was installed by hand. Below it how the agent stands and the notes of its last install (Linux's
 // lingering), or why it can't be used; an agent installed by hand that Radius revoked offers its uninstall; an agent
 // of another account or Radius offers Replace, after a question. Nothing while it is unread or where the platform has
 // none. Drawn in Global → Radius's machines and on This device's Settings, read only for anyone but an owner
 // (`changes` none); one column, desktop and phone alike.
 
-import type { MessagesOf, Translator } from "@earendil-works/pi-roam/v1";
+import type { MessagesOf, Translator } from "@danik-51/a-pi-roam/v1";
 import {
 	ActionRow,
 	ConfirmSheet,
@@ -18,7 +18,7 @@ import {
 	useAction,
 	useMessages,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { useState } from "react";
 import { type DeviceAgent, MANAGED_BY_PI } from "./contract.ts";
 import { messages } from "./messages.ts";

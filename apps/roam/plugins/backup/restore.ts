@@ -15,7 +15,7 @@ import { chmod, mkdir, mkdtemp, open, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { type Context, epochOf, sqliteBackend } from "@earendil-works/pi-roam/v1";
+import { type Context, epochOf, sqliteBackend } from "@danik-51/a-pi-roam/v1";
 import {
 	FileSyncStateStore,
 	LOG_START,
@@ -24,7 +24,7 @@ import {
 	type RemoteListing,
 	type SessionSyncStore,
 	type SyncFileSystem,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import type { BackupTargetId, PiBackup } from "./contract.ts";
 import { backupPlugin } from "./plugin.ts";
 import { bookmarksOf } from "./uploader.ts";
@@ -140,12 +140,12 @@ export async function restorePi(
 		throw error;
 	});
 	if (there.length > 0)
-		throw new RestoreRefused(`pi-roam: ${dataDir} is not empty: a restore writes a new Pi only`, []);
+		throw new RestoreRefused(`a-pi-roam: ${dataDir} is not empty: a restore writes a new Pi only`, []);
 	const stores = await storesAt(remote, context);
 	const from = chosen(stores, device);
 	// Sync state no upload reads afterwards (the server store's: the new Pi uploads under its own device; every store's
 	// without a target chosen) goes outside the new Pi, gone with the restore.
-	const scratch = await mkdtemp(join(tmpdir(), "pi-roam-restore-"));
+	const scratch = await mkdtemp(join(tmpdir(), "a-pi-roam-restore-"));
 	try {
 		// The server store first: the sessions' sync state goes under the target's id, which it holds.
 		await privateDirectory(join(dataDir, "server"));
@@ -159,7 +159,7 @@ export async function restorePi(
 		);
 		// Offered only with a published history, so an empty pull is a backup emptied meanwhile: no Pi to restore.
 		if (pulled === LOG_START) {
-			throw new RestoreRefused(`pi-roam: the backup of device ${from} holds nothing`, devicesIn(stores));
+			throw new RestoreRefused(`a-pi-roam: the backup of device ${from} holds nothing`, devicesIn(stores));
 		}
 		const target = targetIdIn(serverStore);
 		const sessions: string[] = [];
@@ -205,13 +205,13 @@ function chosen(stores: Stores, device: string | undefined): string {
 	const devices = devicesIn(stores);
 	if (device !== undefined) {
 		if (devices.includes(device)) return device;
-		throw new RestoreRefused(`pi-roam: no backup of device ${device} here`, devices);
+		throw new RestoreRefused(`a-pi-roam: no backup of device ${device} here`, devices);
 	}
 	if (devices.length === 1) return devices[0]!;
 	throw new RestoreRefused(
 		devices.length === 0
-			? "pi-roam: no Pi's backup here"
-			: "pi-roam: several Pis' backups here: choose one with --device",
+			? "a-pi-roam: no Pi's backup here"
+			: "a-pi-roam: several Pis' backups here: choose one with --device",
 		devices,
 	);
 }

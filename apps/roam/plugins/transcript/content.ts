@@ -1,15 +1,15 @@
 // A message's content as rows draw it.
 
-import { type EpochMs, epochOf } from "@earendil-works/pi-roam/v1";
+import { type EpochMs, epochOf } from "@danik-51/a-pi-roam/v1";
 import {
 	type InputAuthor,
 	inputAuthor,
 	inputMentions,
 	type SentMention,
 	saidParts,
-} from "@earendil-works/pi-roam/v1/harness";
-import { type ChatData, ChatEntry, type ImageReference } from "@earendil-works/pi-roam/v1/sessions";
-import type { AssistantMessage, EntryRecord } from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/harness";
+import { type ChatData, ChatEntry, type ImageReference } from "@danik-51/a-pi-roam/v1/sessions";
+import type { AssistantMessage, EntryRecord } from "@danik-51/a-pi-roam/v1/web";
 import { plainText } from "./quote-text.ts";
 
 /** A user message's or a result's content: a text, or parts. */
@@ -88,7 +88,7 @@ export function contentOf(entry: EntryRecord): Content | undefined {
 }
 
 /**
- * An entry's model message's time (pi-ai's `timestamp`: an answer's start, a result's end); 0 without one (a stored
+ * An entry's model message's time (a-pi-ai's `timestamp`: an answer's start, a result's end); 0 without one (a stored
  * entry may lack it: a trust boundary).
  */
 export function entryTime(entry: EntryRecord): number {

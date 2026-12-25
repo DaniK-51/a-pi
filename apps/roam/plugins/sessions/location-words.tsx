@@ -4,12 +4,12 @@
 // had leaves full paths, and says so where a choice depends on it. A scratch folder, made only when its session is,
 // has no path yet: it reads "Scratch folder".
 
-import { type FolderPath, fromHome, lastName, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { Files } from "@earendil-works/pi-roam/v1/files";
-import type { Location } from "@earendil-works/pi-roam/v1/harness";
-import { useHeld, useMessages, useMessageText, useThings } from "@earendil-works/pi-roam/v1/web";
-import { useMachines } from "@earendil-works/pi-roam/v1/web/environments";
+import { type FolderPath, fromHome, lastName, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { Files } from "@danik-51/a-pi-roam/v1/files";
+import type { Location } from "@danik-51/a-pi-roam/v1/harness";
+import { useHeld, useMessages, useMessageText, useThings } from "@danik-51/a-pi-roam/v1/web";
+import { useMachines } from "@danik-51/a-pi-roam/v1/web/environments";
 import { type ReactNode, useMemo } from "react";
 import type { LocationChoiceOrNull } from "./contract.ts";
 import type { LocationPickerProps, LocationPickerValue } from "./contract.web.ts";

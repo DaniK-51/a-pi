@@ -1,6 +1,3 @@
-import type { Context } from "@earendil-works/chord/context";
-import type { Draft } from "@earendil-works/chord/delta";
-import { copyJson, type JsonValue } from "@earendil-works/chord/json";
 import type {
 	Api,
 	AssistantMessage,
@@ -10,10 +7,13 @@ import type {
 	ModelThinkingLevel,
 	SimpleStreamOptions,
 	ToolCall,
-} from "@earendil-works/pi-ai";
-import { isContextOverflow } from "@earendil-works/pi-ai/utils/overflow";
-import { isRetryableAssistantError, retryDelayMs } from "@earendil-works/pi-ai/utils/retry";
-import { getCurrentTools } from "@earendil-works/pi-ai/utils/transcript";
+} from "@danik-51/a-pi-ai";
+import { isContextOverflow } from "@danik-51/a-pi-ai/utils/overflow";
+import { isRetryableAssistantError, retryDelayMs } from "@danik-51/a-pi-ai/utils/retry";
+import { getCurrentTools } from "@danik-51/a-pi-ai/utils/transcript";
+import type { Context } from "@danik-51/chord/context";
+import type { Draft } from "@danik-51/chord/delta";
+import { copyJson, type JsonValue } from "@danik-51/chord/json";
 import { AssistantEntry, ResetEntry, SystemEntry, UserEntry } from "../entries.ts";
 import type { ExecutionEnv } from "../env/index.ts";
 import type { TaskCreationOptions } from "../session/transaction.ts";
@@ -821,7 +821,7 @@ async function streamResponse(
 	try {
 		const events = runtime.models.streamSimple(model, { messages: [...messages] }, options);
 		for await (const event of events) {
-			// A partial without content, such as pi-ai's opening `start` event, shows nothing; a deferred response
+			// A partial without content, such as a-pi-ai's opening `start` event, shows nothing; a deferred response
 			// never gets past it, so it never leaves a partial.
 			if (event.type === "done" || event.type === "error" || event.partial.content.length === 0) continue;
 			changes.observe(event);
@@ -847,7 +847,7 @@ async function classify(
 	runtime.signal.throwIfAborted();
 	const conversationId = runtime.conversationId;
 	const { attempt, compacted, model: ref, thinkingLevel, cutoff } = request;
-	// Record the requested level, as pi-agent-core's agent loop does.
+	// Record the requested level, as a-pi-agent-core's agent loop does.
 	if (thinkingLevel !== undefined) message.thinkingLevel = thinkingLevel;
 	if (message.stopReason === "deferred" && message.deferred !== undefined) {
 		const handle = message.deferred;

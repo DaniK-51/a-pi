@@ -10,7 +10,7 @@
 // gives nobody an answer, and nobody may make one.
 
 import { DatabaseSync } from "node:sqlite";
-import { type Contract, type PersonId, type SessionId, ticksOf } from "@earendil-works/pi-roam/v1";
+import { type Contract, type PersonId, type SessionId, ticksOf } from "@danik-51/a-pi-roam/v1";
 
 /** A caller as the tests name them. */
 export type Caller =

@@ -9,10 +9,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { PersonId } from "@earendil-works/pi-roam/v1";
-import type { MentionTypeName } from "@earendil-works/pi-roam/v1/mentions";
-import { plugin, type SlotValue, slotOf } from "@earendil-works/pi-roam/v1/web";
-import type { MentionChip } from "@earendil-works/pi-roam/v1/web/mentions";
+import type { PersonId } from "@danik-51/a-pi-roam/v1";
+import type { MentionTypeName } from "@danik-51/a-pi-roam/v1/mentions";
+import { plugin, type SlotValue, slotOf } from "@danik-51/a-pi-roam/v1/web";
+import type { MentionChip } from "@danik-51/a-pi-roam/v1/web/mentions";
 import { waitFor } from "@testing-library/dom";
 import { useSyncExternalStore } from "react";
 import { Known, storedPage, withFullStorage } from "../../../test/stored-slots.tsx";

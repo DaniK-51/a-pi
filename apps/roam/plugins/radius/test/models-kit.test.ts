@@ -3,9 +3,9 @@
 // session's place below Pi by its owner (Manage), a Viewer of Pi and the session's agents; a person let in nowhere is
 // refused.
 
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { thingIdFor } from "@earendil-works/pi-roam/v1/server";
-import { ids, modelProviderCases, person, thingsStore } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { thingIdFor } from "@danik-51/a-pi-roam/v1/server";
+import { ids, modelProviderCases, person, thingsStore } from "@danik-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { RadiusModels } from "../contract.ts";
 import { MODELS_KEY } from "../provider-sync.ts";

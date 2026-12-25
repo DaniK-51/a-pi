@@ -1,4 +1,4 @@
-// Which pages may use the owner's access to one of this device's forwards, judged by the request's `Origin`, as pi-env
+// Which pages may use the owner's access to one of this device's forwards, judged by the request's `Origin`, as a-pi-env
 // judges a Radius machine's (its `origin.rs`). Radius serves every forward below one domain (`fwd--<label>--<id>.` and
 // `pub--<label>--<id>.<domain>`), which is no public suffix, so all of them are one site: the owner's `SameSite=Lax`
 // view cookie of a forward goes with a request any forward's page makes, also a stranger's public forward the owner

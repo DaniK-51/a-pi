@@ -9,10 +9,10 @@
 // one place ranks above loose ones in another. A folder the machine says isn't there or isn't one is nothing found; any
 // other failure (the machine unreachable, Use gone) fails the search, so the list says why.
 
-import type { Context, Reference } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { DescriptionIcon, FolderIcon, messageOf } from "@earendil-works/pi-roam/v1/web";
-import type { SourceItem } from "@earendil-works/pi-roam/v1/web/mentions";
+import type { Context, Reference } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { DescriptionIcon, FolderIcon, messageOf } from "@danik-51/a-pi-roam/v1/web";
+import type { SourceItem } from "@danik-51/a-pi-roam/v1/web/mentions";
 import type { Files, FilesCompleted, FilesFound } from "./contract.ts";
 import type { FileSubject } from "./file-mention.ts";
 import { fileKey, filePath, isPathQuery, pathLabel, pathStep, stepLabel } from "./file-open.ts";

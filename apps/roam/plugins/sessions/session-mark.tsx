@@ -3,8 +3,8 @@
 // or link with the mark inside: a phone, which has no hover, reads a failure's reason in the session itself.
 // A stand-in until the design's status mark: Elanor has no status dot, so the dots are drawn here with its tokens.
 
+import { useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { Tooltip } from "@earendil-works/elanor-react";
-import { useMessages } from "@earendil-works/pi-roam/v1/web";
 import type { SessionMarkProps } from "./contract.web.ts";
 import { useFailureWords } from "./failure-words.ts";
 import { messages } from "./messages.ts";

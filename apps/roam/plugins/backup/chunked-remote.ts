@@ -2,8 +2,8 @@
 // Chord carries bytes only as whole method arguments. A worker only uploads its own store, or its copy, which the
 // server names from the worker's principal.
 
-import { type Context, type Ctx, invalid, type PiRoamPrincipal, type Reference } from "@earendil-works/pi-roam/v1";
-import type { PutBatchResult, SessionSyncUploader, SyncBody } from "@earendil-works/pi-roam/v1/worker";
+import { type Context, type Ctx, invalid, type PiRoamPrincipal, type Reference } from "@danik-51/a-pi-roam/v1";
+import type { PutBatchResult, SessionSyncUploader, SyncBody } from "@danik-51/a-pi-roam/v1/worker";
 import { CHUNK_BYTES, type CopyId, type SessionBackup } from "./own.ts";
 
 /** Runs `fn` with the server's `SessionBackup`, as the worker (a root of the worker's own under `context`). */

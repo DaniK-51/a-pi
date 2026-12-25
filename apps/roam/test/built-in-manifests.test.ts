@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import type { PluginName, PluginOrigin } from "@earendil-works/pi-roam/v1";
+import type { PluginName, PluginOrigin } from "@danik-51/a-pi-roam/v1";
 import { pluginTsName, readManifest } from "../src/plugin-manifest.ts";
 
 const APP = join(import.meta.dirname, "..");

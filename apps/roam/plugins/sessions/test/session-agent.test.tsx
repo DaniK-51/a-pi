@@ -6,10 +6,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type SessionId, sessionOf } from "@earendil-works/pi-roam/v1";
-import { AgentKind, FIRST_DEFAULTS, SessionDefaultsKind, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { ids, ROOT_CONVERSATION } from "@earendil-works/pi-roam/v1/testing";
-import { type MakeState, useThings } from "@earendil-works/pi-roam/v1/web";
+import { type SessionId, sessionOf } from "@danik-51/a-pi-roam/v1";
+import { AgentKind, FIRST_DEFAULTS, SessionDefaultsKind, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { ids, ROOT_CONVERSATION } from "@danik-51/a-pi-roam/v1/testing";
+import { type MakeState, useThings } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { present, worldPage } from "../../../test/world-page.tsx";
 import type { SessionDefaults } from "../contract.ts";

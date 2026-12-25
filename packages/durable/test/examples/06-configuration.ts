@@ -2,9 +2,9 @@
 // Run from packages/durable:
 //   node --conditions=source --experimental-strip-types test/examples/06-configuration.ts
 
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import { createModels } from "@earendil-works/pi-ai/models";
-import { obj, str } from "@earendil-works/pi-schema";
+import { createModels } from "@danik-51/a-pi-ai/models";
+import { obj, str } from "@danik-51/a-pi-schema";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import {
 	AgentDoc,
 	createRegistry,

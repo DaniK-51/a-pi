@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { Locate, MyMarks, SelectionList, type SessionId } from "@earendil-works/pi-roam/v1";
-import { PHONE, Place } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { Locate, MyMarks, SelectionList, type SessionId } from "@danik-51/a-pi-roam/v1";
+import { PHONE, Place } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { at, type CodingTree, codingPage } from "../../../test/coding-page.tsx";
 import { absent, gone, present } from "../../../test/world-page.tsx";

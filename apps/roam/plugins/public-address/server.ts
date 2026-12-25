@@ -2,8 +2,8 @@
 // admission, which follows them from the next request on, and the Pi's public address at the first of them
 // (`PublicAddresses`), where invite links and copied addresses open unless a relay's ranks first.
 
-import { contribute, defineFacet } from "@earendil-works/pi-roam/v1";
-import { Http, PublicAddresses, thingServer } from "@earendil-works/pi-roam/v1/server";
+import { contribute, defineFacet } from "@danik-51/a-pi-roam/v1";
+import { Http, PublicAddresses, thingServer } from "@danik-51/a-pi-roam/v1/server";
 import { PublicAddressKind } from "./contract.ts";
 import { publicAddressPlugin } from "./plugin.ts";
 import { PublicAddressStore, serveStore } from "./store.ts";

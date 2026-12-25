@@ -1,6 +1,6 @@
 // The backup plugin's texts people see.
 
-import { formatNumber, formatTime, type MessageData } from "@earendil-works/pi-roam/v1";
+import { formatNumber, formatTime, type MessageData } from "@danik-51/a-pi-roam/v1";
 import { backupPlugin } from "./plugin.ts";
 
 /** How a time shows (a state's start, a backup's last one): one options object, so one formatter per language. */
@@ -122,7 +122,7 @@ export const messages = backupPlugin.messages({
 		restoreElsewhere: "Changes made elsewhere during the restore aren't kept.",
 		restoreCancel: "Cancel",
 		notSupervised:
-			"Nothing would start this Pi again after the restore: it runs in the foreground (pi-roam server). Start it with pi-roam start, then restore.",
+			"Nothing would start this Pi again after the restore: it runs in the foreground (a-pi-roam server). Start it with a-pi-roam start, then restore.",
 	},
 });
 

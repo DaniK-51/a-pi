@@ -1,8 +1,7 @@
 // The group's Add member picker and the rows and name filtering shared with Add access.
 
-import { ScrollArea, Stack } from "@earendil-works/elanor-react";
-import type { PickerRow, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { compareNames, matches, wordsOf } from "@earendil-works/pi-roam/v1";
+import type { PickerRow, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { compareNames, matches, wordsOf } from "@danik-51/a-pi-roam/v1";
 import {
 	ActionRow,
 	ChoiceRow,
@@ -12,8 +11,9 @@ import {
 	SearchField,
 	useAction,
 	useMessages,
-} from "@earendil-works/pi-roam/v1/web";
-import { usePicker } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { usePicker } from "@danik-51/a-pi-roam/v1/web/kit";
+import { ScrollArea, Stack } from "@earendil-works/elanor-react";
 import { memo, type ReactNode, useMemo, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import { HoldError } from "./hold-error.tsx";

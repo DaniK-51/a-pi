@@ -9,10 +9,10 @@ import {
 	type PiRoamPrincipal,
 	type ThingId,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { ThingRecords } from "@earendil-works/pi-roam/v1/server";
-import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@earendil-works/pi-roam/v1/server/secrets";
-import { builtInPlugin, ids, pluginFacet, refused, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ThingRecords } from "@danik-51/a-pi-roam/v1/server";
+import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@danik-51/a-pi-roam/v1/server/secrets";
+import { builtInPlugin, ids, pluginFacet, refused, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { Badge, Board } from "../../../test/things/kinds.ts";
 import { type VaultWorld, vaultRoot, vaultWorld } from "../../../test/vault-world.ts";
@@ -57,7 +57,7 @@ let otherPerson: SignInDestination["person"];
 
 beforeEach(async () => {
 	const secrets = await pluginFacet(builtInPlugin("secrets"), "server", context);
-	vault = await vaultWorld(await vaultRoot("pi-roam-auth-adopt"), [
+	vault = await vaultWorld(await vaultRoot("a-pi-roam-auth-adopt"), [
 		{ name: authPlugin.name, facet: authServer },
 		{ name: "test-flow", facet: flow },
 		secrets,

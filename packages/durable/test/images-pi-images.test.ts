@@ -7,8 +7,8 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
-import { createPiImages } from "@earendil-works/pi-durable/images/pi-images";
-import { createNodePiImages } from "@earendil-works/pi-durable/images/pi-images/node";
+import { createPiImages } from "@danik-51/a-pi-durable/images/pi-images";
+import { createNodePiImages } from "@danik-51/a-pi-durable/images/pi-images/node";
 import { compileImages } from "@earendil-works/pi-images";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { createNodePhotonImages } from "../src/images/node.ts";
@@ -110,7 +110,7 @@ describe("one instance per burst", () => {
 		const script = `
 			import { readFileSync } from "node:fs";
 			import { compileImages } from "@earendil-works/pi-images";
-			import { createPiImages } from "@earendil-works/pi-durable/images/pi-images";
+			import { createPiImages } from "@danik-51/a-pi-durable/images/pi-images";
 			const wasm = readFileSync(${JSON.stringify(createRequire(import.meta.url).resolve("@earendil-works/pi-images/pi-images.wasm"))});
 			const images = createPiImages(compileImages(wasm), { idleMs: 3_600_000 });
 			const gif = Uint8Array.from(Buffer.from("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", "base64"));

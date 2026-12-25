@@ -14,9 +14,9 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import type { ThingId } from "@earendil-works/pi-roam/v1";
-import { AgentConversation, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { BROWSER_SKIP, PHONE, SHOTS } from "@earendil-works/pi-roam/v1/testing";
+import type { ThingId } from "@danik-51/a-pi-roam/v1";
+import { AgentConversation, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { BROWSER_SKIP, PHONE, SHOTS } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	address,
 	areaWorld,

@@ -38,8 +38,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, PublicBase } from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
+import { BACKGROUND_CONTEXT as context, PublicBase } from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -52,7 +52,7 @@ import {
 	TEST_PLACES,
 	thingsStore,
 	type Viewport,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { codingWorld } from "./coding-world.ts";
 import { homeFolder } from "./home-folder.ts";
 import { floodHeld, gatedFrames, recordFrames, releaseFrames } from "./page-tools.ts";

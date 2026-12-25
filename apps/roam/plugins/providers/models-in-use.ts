@@ -15,7 +15,7 @@
 //
 // Every definition comes through one read, `WorkerDefinitions`: the providers plugin's own kinds' tagged `bound`, with
 // the revision a request of them is authorized for; another plugin's kind's `plain`. Their catalog headers are kept apart from the model `Models` sees, so no part
-// of pi-ai folds them in; the held provider merges them once at dispatch. A new composition of such a provider's
+// of a-pi-ai folds them in; the held provider merges them once at dispatch. A new composition of such a provider's
 // account (`ModelProviderModels.defined`: its configuration changed a definition no row shows) fetches its models in
 // use again, as a new refresh time does.
 //
@@ -36,9 +36,9 @@ import {
 	type Watchable,
 	withAbortSignal,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { type AnyModel, hold, isModelType } from "@earendil-works/pi-roam/v1/worker";
-import type { InterfaceHeld, SessionObjects, SessionSettings } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { type AnyModel, hold, isModelType } from "@danik-51/a-pi-roam/v1/worker";
+import type { InterfaceHeld, SessionObjects, SessionSettings } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { CompatibleStreams } from "./compatible-requests.ts";
 import {
 	type ModelId,
@@ -109,12 +109,12 @@ export class ModelsInUse {
 	readonly #states = new Map<ProviderId, ProviderState>();
 	/** The request code each contribution loads, once (a failed load is tried again; a new contribution loads anew). */
 	readonly #loaded = new WeakMap<ModelProviderRequests, Promise<Provider>>();
-	/** Each held model provider's pi-ai provider, while its reference is the same. */
+	/** Each held model provider's a-pi-ai provider, while its reference is the same. */
 	#providers = new Map<ProviderId, { readonly ref: Held["ref"]; readonly provider: Provider }>();
 	/** The image and classifier models fetched for calls, by provider. */
 	readonly #typed = new Map<ProviderId, Map<ModelId, Defined>>();
 	/** Each held model provider's kind, as its provider was asked for (a thing's kind never changes). */
-	/** pi-ai's request code of each API a model on an API its provider doesn't stream uses, made at its first use. */
+	/** a-pi-ai's request code of each API a model on an API its provider doesn't stream uses, made at its first use. */
 	readonly #streams = new CompatibleStreams();
 	/** The parts' refreshes (`again`) and the waits for the next change (`ready`). */
 	readonly #listeners = new Set<() => void>();
@@ -376,7 +376,7 @@ export class ModelsInUse {
 	async #definitionOf(held: Attached, provider: ProviderId, model: ModelId, context: Context): Promise<Defined> {
 		// Granted to the session's own worker (`worker`): the only holder this runs as.
 		const found = await held.definitions.definition!({ provider, model }, context);
-		// pi-ai's definition (`unknown` in the schema: its kind or its account made it from pi-ai's model).
+		// a-pi-ai's definition (`unknown` in the schema: its kind or its account made it from a-pi-ai's model).
 		const { headers, ...rest } = found.definition as AnyModel;
 		if (found.kind === "plain") return { kind: "plain", model: { ...(found.definition as AnyModel), provider } };
 		return { kind: "bound", model: { ...rest, provider }, revision: found.revision, headers };

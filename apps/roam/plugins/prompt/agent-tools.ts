@@ -7,17 +7,8 @@
 // value pieced together in the tool could show switches that never were). Instructions' `write` replaces the whole text (the kind's one method:
 // the last save wins). Nothing is held for these tools: each opens its thing for its call.
 
-import {
-	agentTool,
-	type FacetSelf,
-	obj,
-	opt,
-	str,
-	Workspace,
-	WorkspaceId,
-	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { chord } from "@earendil-works/pi-roam/v1/worker";
+import { agentTool, type FacetSelf, obj, opt, str, Workspace, WorkspaceId, withTicks } from "@danik-51/a-pi-roam/v1";
+import { chord } from "@danik-51/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -28,7 +19,7 @@ import {
 	type SessionObjects,
 	thingTools,
 	WORKSPACE_FROM,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
 import {
 	AgentsFilesId,
 	AgentsFilesKind,

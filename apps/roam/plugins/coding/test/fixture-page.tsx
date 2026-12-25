@@ -8,9 +8,9 @@
 // (the act's name and its first argument). The fixture's level source answers its levels, so nothing is held. Test
 // code: plain elements around the components.
 
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { useRegistry } from "@earendil-works/pi-roam/v1/web";
-import { PageRoot, useRoute } from "@earendil-works/pi-roam/v1/web/kit";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { useRegistry } from "@danik-51/a-pi-roam/v1/web";
+import { PageRoot, useRoute } from "@danik-51/a-pi-roam/v1/web/kit";
 import { useMemo, useState } from "react";
 import { CodingRailRows, CodingRailSections, RailView } from "../contract.web.ts";
 import { type RailFixture, railFixtures } from "../fixtures/rail.ts";

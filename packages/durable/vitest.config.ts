@@ -27,8 +27,8 @@ export const shared = defineConfig({
 	resolve: {
 		conditions: ["source"],
 		alias: [
-			{ find: /^@earendil-works\/pi-durable$/, replacement: durableSrcIndex },
-			{ find: /^@earendil-works\/pi-durable\/testing$/, replacement: durableSrcTesting },
+			{ find: /^@danik-51\/a-pi-durable$/, replacement: durableSrcIndex },
+			{ find: /^@danik-51\/a-pi-durable\/testing$/, replacement: durableSrcTesting },
 		],
 	},
 	ssr: { resolve: { conditions: ["source"] } },

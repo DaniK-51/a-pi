@@ -3,7 +3,7 @@
 // the session's machine). A model is named by its model provider (its thing's id) and its id, as `models` answers them,
 // and called through the harness's `Models` once the providers plugin fetched it for the call (`TypedModels`): never a
 // provider of the tool's own, never a script's own address or headers, so a credential goes only where its provider
-// sends it. Arguments and answers are pi-coding-agent's code mode `models.classify()` and `models.generateImages()`
+// sends it. Arguments and answers are a-pi-coding-agent's code mode `models.classify()` and `models.generateImages()`
 // (its `docs/codemode.md`, "Models"): the classifier context's fields, an images context's `input` blocks and options;
 // the result with its `stopReason` and `errorMessage`, never thrown for a provider's error (a script checks it), its
 // usage counted. A generated image comes back as its block in `output`, which a script shows with `image(block)`, as
@@ -31,17 +31,17 @@ import {
 	str,
 	union,
 	unknown,
-} from "@earendil-works/pi-roam/v1";
-import { ModelId, ProviderId, TypedModelType, TypedProviderRows } from "@earendil-works/pi-roam/v1/providers";
+} from "@danik-51/a-pi-roam/v1";
+import { ModelId, ProviderId, TypedModelType, TypedProviderRows } from "@danik-51/a-pi-roam/v1/providers";
 import type {
 	ExecutionEnv,
 	ImageContent,
 	ImagesOutputContent,
 	ToolOutcome,
 	Usage,
-} from "@earendil-works/pi-roam/v1/worker";
-import { answered, type CodeModeTool, defineTool } from "@earendil-works/pi-roam/v1/worker/harness";
-import type { TypedModelAccess } from "@earendil-works/pi-roam/v1/worker/providers";
+} from "@danik-51/a-pi-roam/v1/worker";
+import { answered, type CodeModeTool, defineTool } from "@danik-51/a-pi-roam/v1/worker/harness";
+import type { TypedModelAccess } from "@danik-51/a-pi-roam/v1/worker/providers";
 import { ModelToolsKind } from "./contract.ts";
 import { savedImages } from "./image-files.ts";
 import { modelToolsPlugin } from "./plugin.ts";
@@ -107,7 +107,7 @@ const Question = union([
 	obj({ type: lit("bool"), instructions: str(), criteria: obj({ true: str(), false: str() }) }),
 ]);
 
-/** One answer of a classifier, by its question's type (pi-ai's `ClassifierAnswer`). */
+/** One answer of a classifier, by its question's type (a-pi-ai's `ClassifierAnswer`). */
 const Answer = union([
 	obj({ type: lit("choice"), choice: str(), probabilities: map(num()), confidence: num() }),
 	obj({ type: lit("score"), score: num(), confidence: num() }),
@@ -117,7 +117,7 @@ const Answer = union([
 /** How a model call ended: done, failed (with why), or stopped. */
 const StopReason = oneOf("stop", "error", "aborted");
 
-/** `classify`'s answer (pi-ai's `ClassifierResult`, as code mode gives it): each question's answer, how it ended. */
+/** `classify`'s answer (a-pi-ai's `ClassifierResult`, as code mode gives it): each question's answer, how it ended. */
 const Classified = obj({
 	provider: str(),
 	model: str(),
@@ -159,7 +159,7 @@ function classifyTool(source: ModelCallSource) {
 			const value: Static<typeof Classified> = {
 				provider,
 				model,
-				// pi-ai's answers, each of a question's type: `Answer` names them field by field.
+				// a-pi-ai's answers, each of a question's type: `Answer` names them field by field.
 				answers: result.answers,
 				stopReason: result.stopReason,
 				...(result.errorMessage === undefined ? {} : { errorMessage: result.errorMessage }),
@@ -173,7 +173,7 @@ function classifyTool(source: ModelCallSource) {
 const SavedImage = obj({ path: str(), mimeType: str() });
 
 /**
- * `generate_images`' answer (pi-ai's `AssistantImages`, as code mode gives it): the model's output blocks, the images
+ * `generate_images`' answer (a-pi-ai's `AssistantImages`, as code mode gives it): the model's output blocks, the images
  * written (`images`, the output's image blocks in order), how it ended and why it failed.
  */
 const Generated = obj({
@@ -259,7 +259,7 @@ function imagesTool(source: ModelCallSource) {
 /** A name a file may start with: letters, digits, `.`, `_` and `-`, never a dot first. */
 const NAME_PATTERN = "^[A-Za-z0-9_][A-Za-z0-9._-]*$";
 
-/** `part` of an image model's output as a plain block (no field pi-ai adds beside the block's own). */
+/** `part` of an image model's output as a plain block (no field a-pi-ai adds beside the block's own). */
 function blockOf(part: ImagesOutputContent): Static<typeof TextBlock> | Static<typeof ImageBlock> {
 	return part.type === "image"
 		? { type: "image", data: part.data, mimeType: part.mimeType }

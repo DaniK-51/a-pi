@@ -6,10 +6,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { type Api, BACKGROUND_CONTEXT as context, type Model, until, withCancel } from "@earendil-works/pi-roam/v1";
-import { callAnswer, ids, testModelProvider, within } from "@earendil-works/pi-roam/v1/testing";
-import { createModels, withChordHost } from "@earendil-works/pi-roam/v1/worker";
-import type { InterfaceHeld, SessionObjects } from "@earendil-works/pi-roam/v1/worker/harness";
+import { type Api, BACKGROUND_CONTEXT as context, type Model, until, withCancel } from "@danik-51/a-pi-roam/v1";
+import { callAnswer, ids, testModelProvider, within } from "@danik-51/a-pi-roam/v1/testing";
+import { createModels, withChordHost } from "@danik-51/a-pi-roam/v1/worker";
+import type { InterfaceHeld, SessionObjects } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { FauxModelProvider, fauxServer, scripted } from "../../../test/faux-model-provider.ts";
 import type { ModelProvider } from "../contract.ts";
 import { SessionModels } from "../contract.ts";

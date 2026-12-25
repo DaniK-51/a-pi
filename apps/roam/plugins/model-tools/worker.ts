@@ -8,9 +8,9 @@
 // The tools call models through the harness's `Models` (`api.models`), fetched for the call by the providers plugin
 // (`TypedModels`), and write images through the conversation's environment (`api.env`), never through the thing.
 
-import { type Context, contribute, defineFacet, forbidden, until, withTicks } from "@earendil-works/pi-roam/v1";
-import { WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";
-import { MachineUploads } from "@earendil-works/pi-roam/v1/worker/environments";
+import { type Context, contribute, defineFacet, forbidden, until, withTicks } from "@danik-51/a-pi-roam/v1";
+import { WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";
+import { MachineUploads } from "@danik-51/a-pi-roam/v1/worker/environments";
 import {
 	againWhen,
 	type CodeModeTool,
@@ -18,8 +18,8 @@ import {
 	type HeldThing,
 	managedPart,
 	thingHarness,
-} from "@earendil-works/pi-roam/v1/worker/harness";
-import { TypedModels } from "@earendil-works/pi-roam/v1/worker/providers";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
+import { TypedModels } from "@danik-51/a-pi-roam/v1/worker/providers";
 import { agentTools } from "./agent-tools.ts";
 import { MODEL_SWITCHES, MODEL_TOOLS, type ModelTool, type ModelToolsId, ModelToolsKind } from "./contract.ts";
 import { modelCalls } from "./model-calls.ts";

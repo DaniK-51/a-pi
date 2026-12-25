@@ -41,7 +41,7 @@ import {
 	union,
 	type ViewId,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { BlockSchema } from "./block.ts";
 import { ATTENTION, KeptFrom, ManagedBy, Party, RowMarks, RowSummary } from "./contract.ts";
 import type { InviteId } from "./people.ts";

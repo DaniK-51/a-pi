@@ -14,9 +14,9 @@ import {
 	type SessionId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { SessionPresence } from "@earendil-works/pi-roam/v1/sessions";
-import { BROWSER_SKIP, DESKTOP, PHONE, SHOTS, type Viewport, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { SessionPresence } from "@danik-51/a-pi-roam/v1/sessions";
+import { BROWSER_SKIP, DESKTOP, PHONE, SHOTS, type Viewport, within } from "@danik-51/a-pi-roam/v1/testing";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { addView, pathTo } from "../../../test/page-tools.ts";
 import { TranscriptAnswer } from "../../../test/plugins/transcript-answer/contract.ts";

@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/pi-roam/v1";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { SessionDefaultsKind } from "@earendil-works/pi-roam/v1/sessions";
-import { BROWSER_SKIP, DESKTOP, ids, openPage, owner, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@danik-51/a-pi-roam/v1";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { SessionDefaultsKind } from "@danik-51/a-pi-roam/v1/sessions";
+import { BROWSER_SKIP, DESKTOP, ids, openPage, owner, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { homeFolder } from "../../../test/home-folder.ts";
 import { piSettings } from "../../../test/page-tools.ts";
 import { eventually } from "../../../test/until.ts";

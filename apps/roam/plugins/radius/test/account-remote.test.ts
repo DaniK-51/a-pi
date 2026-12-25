@@ -8,9 +8,9 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type ThingId, until } from "@earendil-works/pi-roam/v1";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { BROWSER_SKIP, SHOTS, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type ThingId, until } from "@danik-51/a-pi-roam/v1";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { BROWSER_SKIP, SHOTS, within } from "@danik-51/a-pi-roam/v1/testing";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { at, LOOKS, pathTo } from "../../../test/page-tools.ts";
 import { ORGANIZATION, signInRadius } from "../../../test/radius-stand-in.ts";

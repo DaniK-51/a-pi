@@ -6,14 +6,8 @@
 
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	sessionOf,
-	until,
-	type WorkspaceId,
-	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { Things } from "@earendil-works/pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, sessionOf, until, type WorkspaceId, withTicks } from "@danik-51/a-pi-roam/v1";
+import { Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	TEST_MODEL_PROVIDER,
@@ -25,8 +19,8 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall, ROOT_CONVERSATION_ID } from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall, ROOT_CONVERSATION_ID } from "@danik-51/a-pi-roam/v1/worker";
 
 let t: TestServer;
 let h: TestHarness;

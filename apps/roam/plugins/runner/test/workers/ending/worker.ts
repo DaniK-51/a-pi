@@ -6,8 +6,8 @@
 
 import { connect, type Socket } from "node:net";
 import { join } from "node:path";
-import { contribute, defineFacet, plugin } from "@earendil-works/pi-roam/v1";
-import { WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";
+import { contribute, defineFacet, plugin } from "@danik-51/a-pi-roam/v1";
+import { WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";
 
 /** The maker of the fixture's names. */
 const runnerTestEndingPlugin = plugin("roam-runner-test-ending");

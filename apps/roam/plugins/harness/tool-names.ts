@@ -1,12 +1,12 @@
 // The names the harness installs tools under (target §6, "Names").
-// Each must be what a code-mode script calls, as it is: a fixed point of pi-codemode's `toCodemodeIdentifier`
+// Each must be what a code-mode script calls, as it is: a fixed point of a-pi-codemode's `toCodemodeIdentifier`
 // (`pi__x__y__a-b` would alias `pi__x__y__a_b`). A part's tool may have a namespace of its own only as an MCP server's
 // (`mcp__<server>`) or as the one its part declares (`ownNamespace`: tools that kept their names when a kind came to
 // give them, `pi__things__workspace`): its tools are named under it. A tool that fails is left out of its extension,
 // reported once.
 
-import { agentTool, toolOfAgent } from "@earendil-works/pi-roam/v1";
-import { toCodemodeIdentifier } from "@earendil-works/pi-roam/v1/worker";
+import { agentTool, toolOfAgent } from "@danik-51/a-pi-roam/v1";
+import { toCodemodeIdentifier } from "@danik-51/a-pi-roam/v1/worker";
 
 /**
  * Whom a tool's name is checked for: a direct or always-installed tool, a part's tool behind code mode under `name`

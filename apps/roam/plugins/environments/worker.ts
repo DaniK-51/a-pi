@@ -20,8 +20,8 @@ import {
 	type ThingId,
 	until,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import { conversationKey } from "@earendil-works/pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { conversationKey } from "@danik-51/a-pi-roam/v1/harness";
 import {
 	Connection,
 	type ConversationId,
@@ -34,7 +34,7 @@ import {
 	type PromptSection,
 	piEnvDaemons,
 	RemoteExecutionEnv,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import {
 	type HarnessLocation,
 	type HarnessPart,
@@ -42,7 +42,7 @@ import {
 	SessionHarness,
 	shownText,
 	thingHarness,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
 import { Machine, type MachineFetch, plainFetch, ThisDevice } from "./contract.ts";
 import {
 	type MachineEnvironment,

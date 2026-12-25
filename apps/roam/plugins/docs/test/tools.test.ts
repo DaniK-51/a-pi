@@ -8,8 +8,8 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type ThingId, withTicks } from "@earendil-works/pi-roam/v1";
-import { makeThing, Things } from "@earendil-works/pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, type ThingId, withTicks } from "@danik-51/a-pi-roam/v1";
+import { makeThing, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	TEST_MODEL_PROVIDER,
@@ -18,8 +18,8 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@danik-51/a-pi-roam/v1/worker";
 import { harnessBuiltIns } from "../../../test/support.ts";
 import { eventually } from "../../../test/until.ts";
 import { type DocsToolsId, DocsToolsKind } from "../contract.ts";
@@ -134,7 +134,7 @@ describe("the docs tools", () => {
 		assert.deepEqual(await eventually(offered, (tools) => !tools.includes("pi__docs__tools__read")), [
 			"pi__docs__tools__list",
 		]);
-		const refused = await script('return await tools.pi__docs__tools__read({ doc: "pi:pi-roam" });');
+		const refused = await script('return await tools.pi__docs__tools__read({ doc: "pi:a-pi-roam" });');
 		assert.equal(refused.isError, true, refused.text);
 	});
 

@@ -1,7 +1,7 @@
 // French catalog for pi.subagents.
 
-import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/subagents";
+import { formatNumber, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/subagents";
 
 const COUNTS = new Intl.ListFormat("fr", { type: "unit" });
 

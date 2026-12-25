@@ -7,12 +7,12 @@
 // `localStorage`'s `providers-picker.hooks` set (`{ workspace, session }`) it shows instead what the hooks answer:
 // `useSessionModels` of a new session's agents in the workspace from two components, and of the session's own.
 
+import { defineFacet, type SessionId, Translations, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { type ModelChoice, THINKING_LEVELS } from "@danik-51/a-pi-roam/v1/harness";
+import type { ModelId, ModelInfo, ProviderId } from "@danik-51/a-pi-roam/v1/providers";
+import { appView, FolderIcon, RowList, SheetFrame, useSheet } from "@danik-51/a-pi-roam/v1/web";
+import { ModelPicker, useSessionModels } from "@danik-51/a-pi-roam/v1/web/providers";
 import { Button, Fieldset } from "@earendil-works/elanor-react";
-import { defineFacet, type SessionId, Translations, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { type ModelChoice, THINKING_LEVELS } from "@earendil-works/pi-roam/v1/harness";
-import type { ModelId, ModelInfo, ProviderId } from "@earendil-works/pi-roam/v1/providers";
-import { appView, FolderIcon, RowList, SheetFrame, useSheet } from "@earendil-works/pi-roam/v1/web";
-import { ModelPicker, useSessionModels } from "@earendil-works/pi-roam/v1/web/providers";
 import { useRef, useState } from "react";
 import { providersPickerPlugin } from "./plugin.ts";
 

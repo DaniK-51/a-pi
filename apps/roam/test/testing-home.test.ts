@@ -1,4 +1,4 @@
-// `testServer`'s home (`@earendil-works/pi-roam/v1/testing`): This device's home is a folder in the server's own temporary
+// `testServer`'s home (`@danik-51/a-pi-roam/v1/testing`): This device's home is a folder in the server's own temporary
 // root, beside its data directory, never the real home; a session's default scratch folder is under that home.
 
 import assert from "node:assert/strict";
@@ -6,10 +6,10 @@ import { readdir } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, sessionOf, until } from "@earendil-works/pi-roam/v1";
-import { envPathsOn, makeWorkspace, ServerRuntime, Things } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { ids, testServer } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, sessionOf, until } from "@danik-51/a-pi-roam/v1";
+import { envPathsOn, makeWorkspace, ServerRuntime, Things } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { ids, testServer } from "@danik-51/a-pi-roam/v1/testing";
 import { asAgents } from "./sessions-server.ts";
 
 it("keeps This device's home and a new session's scratch folder in the test server's temporary root", async () => {

@@ -1,8 +1,8 @@
 // The compact rail's top (the collapsed desktop sidebar, target §20, "The rail"): New and Search as icons alone, where
 // the expanded rail has their rows; Inbox is the foot's in both forms (`rail-foot-view.tsx`).
 
+import { CommandMenuButton } from "@danik-51/a-pi-roam/v1/web/commands";
 import { Stack } from "@earendil-works/elanor-react";
-import { CommandMenuButton } from "@earendil-works/pi-roam/v1/web/commands";
 import styles from "./coding.module.css";
 import rail from "./rail.module.css";
 import type { RailModel } from "./rail-model.ts";

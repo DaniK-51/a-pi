@@ -21,7 +21,7 @@ import {
 	type Self,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { admitThing, type ThingAdmitted, thingName } from "./admission.ts";
 import { type RunningCalls, ThingCalls } from "./calls.ts";
 import { KindHooks, type RegisteredKind, ThingKinds, WorkspaceKinds } from "./contract.server.ts";

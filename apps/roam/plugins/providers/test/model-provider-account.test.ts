@@ -15,10 +15,10 @@ import {
 	type PluginFacet,
 	type Provider,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import type { FlowName } from "@earendil-works/pi-roam/v1/auth";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
-import { fauxProvider } from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1";
+import type { FlowName } from "@danik-51/a-pi-roam/v1/auth";
+import { ids, within } from "@danik-51/a-pi-roam/v1/testing";
+import { fauxProvider } from "@danik-51/a-pi-roam/v1/worker";
 import { collected } from "../../../test/until.ts";
 import { ModelProviderTypes } from "../contract.server.ts";
 import { ModelProvider, type ProviderId, type ProviderTypeId } from "../contract.ts";
@@ -306,7 +306,7 @@ describe("the account", () => {
 			id: "test-typed",
 			getModels: () => chat,
 			// A classifier with a chat model's id is left out: definitions are looked up by id.
-			// The typed models' literals are pi-ai's image and classifier models, their unions widened by the helper.
+			// The typed models' literals are a-pi-ai's image and classifier models, their unions widened by the helper.
 			getAllModels: () => [...chat, draw, judge, typed("classifier", "small")] as never,
 		};
 		s = await providersServer([{ flow: own.flow("test.typed"), provider: withTyped }], [accountModels]);

@@ -6,10 +6,10 @@
 
 import assert from "node:assert/strict";
 import { after, before, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
-import { BROWSER_SKIP, type Browser, DESKTOP, owner, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import { Theme } from "@earendil-works/pi-roam/v1/web/chrome";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { MyPreferences } from "@danik-51/a-pi-roam/v1/preferences";
+import { BROWSER_SKIP, type Browser, DESKTOP, owner, PHONE } from "@danik-51/a-pi-roam/v1/testing";
+import { Theme } from "@danik-51/a-pi-roam/v1/web/chrome";
 import { meOver, recordFrames } from "../../../test/page-tools.ts";
 import { eventually } from "../../../test/until.ts";
 import type { Appearance } from "../spec/schemas.ts";

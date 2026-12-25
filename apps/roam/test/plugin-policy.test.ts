@@ -16,7 +16,7 @@ import {
 	BACKGROUND_CONTEXT as context,
 	type PluginName,
 	type PluginSourceKey,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { ADMIN_HINTS, AdminPluginsSection } from "../src/config/pi-config.ts";
 import type { AdminPlaces } from "../src/config/places.ts";
 import {
@@ -73,7 +73,7 @@ let places: AdminPlaces;
 const HOME = "/home/ana";
 
 before(async () => {
-	admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-admin-")));
+	admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-admin-")));
 	await mkdir(join(admin, "pi.d"));
 	await mkdir(join(admin, "plugins", "acme-tools"), { recursive: true });
 	await writeFile(join(admin, "plugins", "acme-tools", "package.json"), "{}");

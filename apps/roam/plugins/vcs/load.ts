@@ -4,8 +4,8 @@
 // while the next one loads, so a refresh never blinks. Loads that would flood the page (a pane's patches) take turns
 // through `LoadSlots`.
 
-import { type Context, withAbortSignal } from "@earendil-works/pi-roam/v1";
-import { useAction } from "@earendil-works/pi-roam/v1/web";
+import { type Context, withAbortSignal } from "@danik-51/a-pi-roam/v1";
+import { useAction } from "@danik-51/a-pi-roam/v1/web";
 import { useEffect, useEffectEvent, useMemo, useState } from "react";
 
 /** What a load answered: not yet, its value (`stale`: one for an earlier key while the next loads), or its failure. */

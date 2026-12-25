@@ -14,7 +14,7 @@ import { mkdir, rm, writeFile } from "node:fs/promises";
 import { Socket } from "node:net";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT, type MessageData, type Problem } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT, type MessageData, type Problem } from "@danik-51/a-pi-roam/v1";
 import {
 	acceptHostKey,
 	type PiEnvDaemons,
@@ -23,7 +23,7 @@ import {
 	scanHostKey,
 	sshArguments,
 	sshConnection,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import { Agent } from "./agent.ts";
 import type { AskpassBroker } from "./askpass.ts";
 import type { SshAddress, SshHostId } from "./contract.ts";
@@ -72,7 +72,7 @@ export type TestTools = {
 const REACH_MS = 10_000;
 
 /** The alias a test's trusted keys are written under, in its own known-hosts file. */
-const TEST_ALIAS = "pi-roam-ssh-test";
+const TEST_ALIAS = "a-pi-roam-ssh-test";
 
 /** The steps in order, waiting. */
 const STEPS = ["reach", "hostKey", "signIn", "pi"] as const;
@@ -220,7 +220,7 @@ async function steps(
 	step("pi", await piOnHost(signedIn.target, tools, signal));
 }
 
-/** An address as pi-env's target takes it. */
+/** An address as a-pi-env's target takes it. */
 function addressOf(address: SshAddress): Pick<PiEnvTarget, "host" | "user" | "port"> {
 	const { host, user, port } = address;
 	return { host, ...(user === undefined ? {} : { user }), ...(port === undefined ? {} : { port }) };

@@ -18,8 +18,8 @@
 // the row's bottom edge, kept in the row's free span over its group; the window drags from its empty parts, never from
 // a tab (tab-bar.module.css).
 
+import { CloseIcon, ContextMenu, useMessages, usePopup } from "@danik-51/a-pi-roam/v1/web";
 import { IconButton, Tabs } from "@earendil-works/elanor-react";
-import { CloseIcon, ContextMenu, useMessages, usePopup } from "@earendil-works/pi-roam/v1/web";
 import { type ComponentType, Fragment, useLayoutEffect, useRef } from "react";
 import { PaneTab, type PaneTabBarProps, PaneTabMenu, type PaneTabProps } from "./contract.web.ts";
 import { messages } from "./messages.ts";

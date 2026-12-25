@@ -11,9 +11,9 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/pi-roam/v1";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { BROWSER_SKIP, DESKTOP, openPage, owner, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@danik-51/a-pi-roam/v1";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { BROWSER_SKIP, DESKTOP, openPage, owner, within } from "@danik-51/a-pi-roam/v1/testing";
 import { applyMarked, piSettings, press } from "../../../test/page-tools.ts";
 import { signInRadius } from "../../../test/radius-stand-in.ts";
 import { lockedOn } from "../../../test/things/kind-server.ts";
@@ -36,7 +36,7 @@ after(async () => {
 describe("the Radius account's lock line, across a reload of the Radius page facet", { skip: BROWSER_SKIP }, () => {
 	it("is drawn by the new code once an edit of its component is applied (desktop)", async () => {
 		radius.oauth.approveAtOnce = true;
-		const dir = await mkdtemp(join(tmpdir(), "pi-roam-radius-copy-"));
+		const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-radius-copy-"));
 		const copy = join(dir, "radius");
 		await cp(fileURLToPath(new URL("../", import.meta.url)), copy, {
 			recursive: true,

@@ -3,9 +3,9 @@
 // tab its `mark` (a drop finds its place by them); a tab's press shows its pane and starts its drag, its × closes
 // through the host; the host's end after the tabs.
 
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { Components, componentOf } from "@earendil-works/pi-roam/v1/web";
-import { PaneTabBar, type PaneTabBarProps } from "@earendil-works/pi-roam/v1/web/layout";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { Components, componentOf } from "@danik-51/a-pi-roam/v1/web";
+import { PaneTabBar, type PaneTabBarProps } from "@danik-51/a-pi-roam/v1/web/layout";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [componentOf(PaneTabBar, MyBand, { replaces: true })]);

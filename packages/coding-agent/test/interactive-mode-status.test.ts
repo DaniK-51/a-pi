@@ -1,6 +1,6 @@
 import { homedir } from "node:os";
 import * as path from "node:path";
-import { type AutocompleteProvider, CombinedAutocompleteProvider } from "@earendil-works/pi-tui";
+import { type AutocompleteProvider, CombinedAutocompleteProvider } from "@danik-51/a-pi-tui";
 import { beforeAll, describe, expect, test, vi } from "vitest";
 import { type Component, Container, type Focusable, type OverlayHandle, type TUI } from "../../tui/src/tui.ts";
 import { TuiMainScreen } from "../../tui/src/tui-main-screen.ts";
@@ -169,7 +169,7 @@ describe("InteractiveMode.setToolsExpanded", () => {
 	});
 });
 
-// Regression tests for https://github.com/earendil-works/pi/issues/11875
+// Regression tests for https://github.com/DaniK-51/a-pi/issues/11875
 describe("InteractiveMode pending user bash output", () => {
 	function createPendingBashComponent() {
 		return { render: () => [], invalidate: () => {}, setExpanded: vi.fn() };
@@ -243,7 +243,7 @@ describe("InteractiveMode pending user bash output", () => {
 	});
 });
 
-// Regression test for https://github.com/earendil-works/pi/issues/12426
+// Regression test for https://github.com/DaniK-51/a-pi/issues/12426
 describe("InteractiveMode rebuilt user bash output", () => {
 	beforeAll(() => {
 		initTheme("dark");

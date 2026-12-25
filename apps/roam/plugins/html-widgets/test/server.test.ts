@@ -25,9 +25,9 @@ import {
 	type Reference,
 	until,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import { makeThing, ThingKinds, Things } from "@earendil-works/pi-roam/v1/server";
-import { ids, type KindServer, kindServer, refused, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { makeThing, ThingKinds, Things } from "@danik-51/a-pi-roam/v1/server";
+import { ids, type KindServer, kindServer, refused, within } from "@danik-51/a-pi-roam/v1/testing";
 import { kindHooks } from "../../../test/things/kind-hooks.ts";
 import { eventually } from "../../../test/until.ts";
 import { ERRORS_MAX, type FrameId, WIDGET_BYTES_MAX, WidgetFrame, type WidgetId, WidgetKind } from "../contract.ts";

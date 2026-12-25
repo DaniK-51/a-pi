@@ -1,4 +1,4 @@
-// The shared sign-in contract (`@earendil-works/pi-roam/v1/auth`): attempt ids and the steps a person sees. A finished
+// The shared sign-in contract (`@danik-51/a-pi-roam/v1/auth`): attempt ids and the steps a person sees. A finished
 // attempt's credential stays on the server until its consumer adopts it.
 
 import {
@@ -19,7 +19,7 @@ import {
 	str,
 	ThingId,
 	union,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { authPlugin } from "./plugin.ts";
 
@@ -58,8 +58,8 @@ type ByProvider = {
 }[keyof MessagesOf<typeof messages>];
 
 /**
- * The messages a sign-in's texts are said in: pi-ai's questions, choices, notes and failures in the person's words
- * (`pi-ai-texts.ts`), and why an attempt ended.
+ * The messages a sign-in's texts are said in: a-pi-ai's questions, choices, notes and failures in the person's words
+ * (`a-pi-ai-texts.ts`), and why an attempt ended.
  */
 const SAID_KEYS = [
 	"chooseMethod",
@@ -105,7 +105,7 @@ export type SaidKey = (typeof SAID_KEYS)[number];
 /**
  * A text of a sign-in as the server says it (it classifies the flow's texts as it tells them): one of Auth's messages
  * (`known`), which the page renders with the name of the provider it signs in to, or a flow's own words (`theirs`:
- * another flow's than pi-ai's, written for the person).
+ * another flow's than a-pi-ai's, written for the person).
  */
 export const Said = union([
 	obj({ kind: lit("known"), key: oneOf(...SAID_KEYS) }),
@@ -119,7 +119,7 @@ export type Said = Static<typeof Said>;
  * A question a sign-in waits for: text, a secret, one of some options (perhaps with the one to pick without asking), or
  * a code pasted from the provider's page. `placeholder` is the flow's own example, where the field shows one (a
  * technical one, `code#state` or a loopback address, is left out); a pasted code's `returnTo`, the address the browser
- * goes back to, where the flow waits on one (pi-ai's and the MCP server's put it in the question's placeholder).
+ * goes back to, where the flow waits on one (a-pi-ai's and the MCP server's put it in the question's placeholder).
  */
 export const Prompt = union([
 	obj({ prompt: PromptId, type: lit("text"), said: Said, placeholder: opt(str()) }),
@@ -128,9 +128,9 @@ export const Prompt = union([
 		prompt: PromptId,
 		type: lit("select"),
 		said: Said,
-		// An option's `option` is what an answer to it sends (pi-ai's option id).
+		// An option's `option` is what an answer to it sends (a-pi-ai's option id).
 		options: arr(obj({ option: str(), label: Said, description: opt(str()) })),
-		// The option the form picks without asking (pi-ai's `default`); the others stay offered under "Doesn't work?".
+		// The option the form picks without asking (a-pi-ai's `default`); the others stay offered under "Doesn't work?".
 		default: opt(str()),
 	}),
 	obj({ prompt: PromptId, type: lit("manual_code"), said: Said, placeholder: opt(str()), returnTo: opt(str()) }),
@@ -140,7 +140,7 @@ export const Prompt = union([
 export type Prompt = Static<typeof Prompt>;
 
 /**
- * How a start answers the flow's choice of way (pi-ai's "browser or a code"), should the flow ask one: by its default,
+ * How a start answers the flow's choice of way (a-pi-ai's "browser or a code"), should the flow ask one: by its default,
  * by `option` where the choice offers it (else its default), or by asking the person (`ask`). Answered on the server
  * as the flow asks it, so no page answers it, however many show the attempt.
  */
@@ -189,7 +189,7 @@ export const Notice = union([
 export type Notice = Static<typeof Notice>;
 
 /**
- * Why a sign-in ended, as the person reads it: what it says, pi-ai's text below it where kept (for whoever looks into
+ * Why a sign-in ended, as the person reads it: what it says, a-pi-ai's text below it where kept (for whoever looks into
  * it), and what Try again does: `same` answers the flow's choice of way as the attempt did (a wrong or old paste, time
  * running out), `choose` asks the way again (the way itself failed, or another way may work).
  */

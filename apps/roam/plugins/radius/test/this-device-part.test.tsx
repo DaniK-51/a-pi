@@ -1,5 +1,5 @@
 // This device's Radius agent on a machine's Settings (`this-device-part.tsx`, through `MachineSettingsExtras`) in a
-// page of its own on the real server, the agent's commands a stand-in's (`pi-env-stand-in.ts`): for an owner on This
+// page of its own on the real server, the agent's commands a stand-in's (`a-pi-env-stand-in.ts`): for an owner on This
 // device's Settings, the switch under a Radius heading, its On asked of the object; read only where the Settings are;
 // nothing on another machine's Settings, and nothing for anyone the object doesn't admit (it admits owners only);
 // signed out, it says why, with a link to the Radius thing once Pi lists it.
@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ThingsList } from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { ThingsList } from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { waitFor } from "@testing-library/dom";
 import { present } from "../../../test/world-page.tsx";
 import { RadiusThisDevice } from "../own.ts";

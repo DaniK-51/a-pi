@@ -13,7 +13,7 @@ version() {
 		echo "$STUB_COMMITTED"
 	STUB
 	chmod +x "$scratch/bin/gh"
-	PATH="$scratch/bin:$PATH" GH_TOKEN=token GITHUB_REPOSITORY=earendil-works/pi STUB_COMMITTED="$1" ci/version.sh "$sha"
+	PATH="$scratch/bin:$PATH" GH_TOKEN=token GITHUB_REPOSITORY=DaniK-51/a-pi STUB_COMMITTED="$1" ci/version.sh "$sha"
 }
 
 test_the_version_is_the_utc_minute_its_parts_as_numbers() {
@@ -25,5 +25,5 @@ test_the_version_is_the_utc_minute_its_parts_as_numbers() {
 test_a_time_not_in_utc_or_no_commit_fails() {
 	expect_failure "not in UTC" version 2026-12-10T03:14:59+01:00
 	expect_failure "not in UTC" version ""
-	expect_failure "is no full commit SHA" env GH_TOKEN=token GITHUB_REPOSITORY=earendil-works/pi ci/version.sh main
+	expect_failure "is no full commit SHA" env GH_TOKEN=token GITHUB_REPOSITORY=DaniK-51/a-pi ci/version.sh main
 }

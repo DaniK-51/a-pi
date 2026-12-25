@@ -1,9 +1,9 @@
 // A selection shares one history entry across the side pane and phone drawer. Direct links still have their own page.
 
+import type { RequestId } from "@danik-51/a-pi-roam/v1";
+import { InboxIcon, RowHeading, useMessages, useRequest, useSheet } from "@danik-51/a-pi-roam/v1/web";
+import { RequestBrowser, TitledPage } from "@danik-51/a-pi-roam/v1/web/things";
 import { announce, Tabs } from "@earendil-works/elanor-react";
-import type { RequestId } from "@earendil-works/pi-roam/v1";
-import { InboxIcon, RowHeading, useMessages, useRequest, useSheet } from "@earendil-works/pi-roam/v1/web";
-import { RequestBrowser, TitledPage } from "@earendil-works/pi-roam/v1/web/things";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import shell from "./coding.module.css";
 import styles from "./inbox.module.css";

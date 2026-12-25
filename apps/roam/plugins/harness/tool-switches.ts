@@ -6,17 +6,7 @@
 // overrides Pi's, a switch flips one tool in the value's transaction, and the nearest held with Use decides what the
 // agents get. Data only: every facet imports it.
 
-import {
-	admin,
-	arr,
-	bool,
-	editor,
-	method,
-	obj,
-	oneOf,
-	type ThingValueOptions,
-	viewer,
-} from "@earendil-works/pi-roam/v1";
+import { admin, arr, bool, editor, method, obj, oneOf, type ThingValueOptions, viewer } from "@danik-51/a-pi-roam/v1";
 import { AgentTools } from "./agent-tools-interface.ts";
 import { messages } from "./messages.ts";
 

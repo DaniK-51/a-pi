@@ -12,7 +12,7 @@ import {
 	InMemoryModelsStore,
 	isModelType,
 	type Model,
-} from "@earendil-works/pi-ai";
+} from "@danik-51/a-pi-ai";
 import { afterEach, describe, expect, it } from "vitest";
 import { AuthStorage } from "../src/core/auth-storage.ts";
 import { ModelRuntime } from "../src/core/model-runtime.ts";
@@ -344,7 +344,7 @@ describe("ModelRuntime image generation", () => {
 		const model = runtime.getModelOfType("image", "studio", "flux")!;
 		expect(model).toMatchObject({ type: "image", api: "openrouter-images", output: ["image"] });
 
-		// pi-ai's built-in openrouter-images implementation serves a provider that has none.
+		// a-pi-ai's built-in openrouter-images implementation serves a provider that has none.
 		const urls: string[] = [];
 		const result = await runtime.generateImages(model, context, {
 			fetch: async (input) => {
@@ -413,7 +413,7 @@ describe("ModelRuntime image generation", () => {
 
 	it("uses the base provider's classifier for an API it lists, even with no model on it yet", async () => {
 		// A provider that discovers its models later (llama.cpp) starts with none; its own implementation
-		// must still win over pi-ai's generic one for a models.json entry on that api.
+		// must still win over a-pi-ai's generic one for a models.json entry on that api.
 		const runtime = await createRuntime({
 			providers: {
 				native: {

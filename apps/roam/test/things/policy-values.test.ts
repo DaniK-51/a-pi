@@ -8,7 +8,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { arr, bool, type KindName, oneOf } from "@earendil-works/pi-roam/v1";
+import { arr, bool, type KindName, oneOf } from "@danik-51/a-pi-roam/v1";
 import type { KindFacts } from "../../src/things/kind-facts.ts";
 import { compilePolicy, type LayerInput } from "../../src/things/policy-compile.ts";
 import { kindValuesOf, valueEntriesOf } from "../../src/things/policy-values.ts";

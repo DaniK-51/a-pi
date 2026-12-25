@@ -3,8 +3,8 @@
 // row of the group's. Used in is left out for a reader not present where the group is seen from (a member at its
 // home): they can't see that place's people.
 
-import type { Context, GroupId, PathRow, PersonId, Rung, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { Group, type GroupMember, groupRosterPlugin, type ManagedBy, RUNGS } from "@earendil-works/pi-roam/v1";
+import type { Context, GroupId, PathRow, PersonId, Rung, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { Group, type GroupMember, groupRosterPlugin, type ManagedBy, RUNGS } from "@danik-51/a-pi-roam/v1";
 import {
 	ActionRow,
 	AddIcon,
@@ -29,8 +29,8 @@ import {
 	useMessages,
 	useNames,
 	useWorkspace,
-} from "@earendil-works/pi-roam/v1/web";
-import { useDialog } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { useDialog } from "@danik-51/a-pi-roam/v1/web/kit";
 import { useMemo, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import { Invite } from "./invite-dialog.tsx";

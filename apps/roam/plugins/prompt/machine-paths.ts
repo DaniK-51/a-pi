@@ -2,8 +2,8 @@
 // Only an absence (not found, no folder, no permission) means "nothing there"; any other failure (a lost connection)
 // fails the whole look, so a machine that can't answer never shows as one with less on it.
 
-import type { Context } from "@earendil-works/pi-roam/v1";
-import type { ExecutionEnv, FileError, Result } from "@earendil-works/pi-roam/v1/server";
+import type { Context } from "@danik-51/a-pi-roam/v1";
+import type { ExecutionEnv, FileError, Result } from "@danik-51/a-pi-roam/v1/server";
 
 /** Where to look: the location's machine, its home and the working folder, both full paths. */
 export type Where = { readonly env: ExecutionEnv; readonly home: string; readonly folder: string };

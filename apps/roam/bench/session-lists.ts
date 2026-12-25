@@ -22,10 +22,10 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ReadAt } from "@earendil-works/pi-roam/v1/sessions";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { markOf } from "@earendil-works/pi-roam/v1/web/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { ReadAt } from "@danik-51/a-pi-roam/v1/sessions";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { markOf } from "@danik-51/a-pi-roam/v1/web/sessions";
 import { OwnAgent, type Report } from "../plugins/sessions/own.ts";
 import { ActiveSessions, LISTS, ProjectSessions } from "../plugins/sessions/test/lists-plugin.ts";
 import { sessionsServer } from "../plugins/sessions/test/sessions.ts";

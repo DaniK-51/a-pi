@@ -1,4 +1,4 @@
-// The `@` search on a machine whose pi-env daemon searches: it walks the folder once and ranks each query in memory,
+// The `@` search on a machine whose a-pi-env daemon searches: it walks the folder once and ranks each query in memory,
 // so a query costs a round trip, not a listing of the whole folder (`search.ts` stays for machines without it).
 //
 // One `FileIndex` per `Files` object (its `linger` keeps it over typing pauses): one walk, of the folder and connection
@@ -15,10 +15,10 @@
 // and above them: the daemon ranks folders only by a name's start, so a loose match (`pdv` for `pi/dev`) shows as the
 // folder holding the files it matched.
 
-import { awaitWithContext, BACKGROUND_CONTEXT, type Context } from "@earendil-works/pi-roam/v1";
-import { rankLabel } from "@earendil-works/pi-roam/v1/mentions";
-import type { ExecutionEnv, FileError, Result } from "@earendil-works/pi-roam/v1/server";
-import type { MachineHost } from "@earendil-works/pi-roam/v1/server/environments";
+import { awaitWithContext, BACKGROUND_CONTEXT, type Context } from "@danik-51/a-pi-roam/v1";
+import { rankLabel } from "@danik-51/a-pi-roam/v1/mentions";
+import type { ExecutionEnv, FileError, Result } from "@danik-51/a-pi-roam/v1/server";
+import type { MachineHost } from "@danik-51/a-pi-roam/v1/server/environments";
 import type { FilesFound } from "./contract.ts";
 import { dotted } from "./dotted.ts";
 import { must } from "./places.ts";

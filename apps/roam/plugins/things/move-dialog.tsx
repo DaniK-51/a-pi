@@ -13,7 +13,6 @@
 // which checks the rest (let in on it where it lives, one of an `override` kind per place). The token `MoveDialog`'s
 // component (another plugin may replace it); the kinds' options are its extension point.
 
-import { Button, Stack } from "@earendil-works/elanor-react";
 import {
 	type ChildRow,
 	compareNames,
@@ -22,7 +21,7 @@ import {
 	PI_WORKSPACE,
 	PlaceNeeds,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	ArrowUpwardIcon,
 	CheckIcon,
@@ -41,7 +40,7 @@ import {
 	useNames,
 	useNarrowViewport,
 	useWorkspace,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import {
 	type Move,
 	type MoveDialogProps,
@@ -50,7 +49,8 @@ import {
 	useDialog,
 	useMove,
 	useMoveRead,
-} from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web/kit";
+import { Button, Stack } from "@earendil-works/elanor-react";
 import { memo, useCallback, useMemo, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import own from "./move-dialog.module.css";

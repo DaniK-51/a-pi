@@ -2,9 +2,9 @@
 // server, and what the switches on the page show.
 
 import assert from "node:assert/strict";
-import { BACKGROUND_CONTEXT as context, type ThingId, until } from "@earendil-works/pi-roam/v1";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { ids, type PageWorld, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type ThingId, until } from "@danik-51/a-pi-roam/v1";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { ids, type PageWorld, within } from "@danik-51/a-pi-roam/v1/testing";
 import { CODING_TOOLS, type CodingSwitch, type CodingTool, type CodingToolsId, CodingToolsKind } from "../contract.ts";
 import { CodingToolsStore } from "../server.ts";
 

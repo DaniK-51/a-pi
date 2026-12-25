@@ -9,9 +9,9 @@
 // stylesheets under the invite address (the base serves them there too), where a relay may let a request through that
 // it lets nowhere else before a sign-in.
 
-import { type Ctx, type PersonId, type PiRoamPrincipal, SIGN_IN_STORAGE } from "@earendil-works/pi-roam/v1";
-import type { HttpResponse, HttpRoute } from "@earendil-works/pi-roam/v1/server";
-import { People, type RefusalReason } from "@earendil-works/pi-roam/v1/server";
+import { type Ctx, type PersonId, type PiRoamPrincipal, SIGN_IN_STORAGE } from "@danik-51/a-pi-roam/v1";
+import type { HttpResponse, HttpRoute } from "@danik-51/a-pi-roam/v1/server";
+import { People, type RefusalReason } from "@danik-51/a-pi-roam/v1/server";
 import { messages } from "./messages.ts";
 
 /** The page's storage key, as script text. */

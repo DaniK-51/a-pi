@@ -8,7 +8,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT, withCancel } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT, withCancel } from "@danik-51/a-pi-roam/v1";
 import { CommandFailed, nodeNpm, runCommand, shown } from "../../src/plugin-sources/commands.ts";
 
 /** Runs a Node script within `timeoutMs` and `maxBytes`. */
@@ -91,7 +91,7 @@ describe("shown", () => {
 
 describe("nodeNpm", () => {
 	it("finds only the bundled npm in Unix, Windows and Homebrew layouts", async (t) => {
-		const root = await mkdtemp(join(tmpdir(), "pi-roam-node-"));
+		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-node-"));
 		t.after(() => rm(root, { recursive: true, force: true }));
 		for (const [executable, prefix] of [
 			["unix/bin/node", "unix/lib"],
@@ -108,7 +108,7 @@ describe("nodeNpm", () => {
 	});
 
 	it("ignores a sibling libexec for Windows and other layouts without bin/node", async (t) => {
-		const root = await mkdtemp(join(tmpdir(), "pi-roam-node-"));
+		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-node-"));
 		t.after(() => rm(root, { recursive: true, force: true }));
 		const cli = join(root, "libexec", "lib", "node_modules", "npm", "bin", "npm-cli.js");
 		await mkdir(dirname(cli), { recursive: true });

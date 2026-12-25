@@ -1,6 +1,6 @@
 # Third-party notices
 
-The Windows builds of the pi-env daemon (`bin/pi-env-windows-*/pi-env.exe`) embed `conpty.dll` and `OpenConsole.exe`
+The Windows builds of the a-pi-env daemon (`bin/a-pi-env-windows-*/a-pi-env.exe`) embed `conpty.dll` and `OpenConsole.exe`
 from the NuGet package `Microsoft.Windows.Console.ConPTY` (built from https://github.com/microsoft/terminal), under
 the following license.
 

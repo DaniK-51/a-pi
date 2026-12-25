@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, owner as machineOwner } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, owner as machineOwner } from "@danik-51/a-pi-roam/v1/testing";
 import { EVERY_ROLE, onPages } from "../../../test/page-tools.ts";
 import { makeLink, openInvite, reads } from "./share-page.ts";
 

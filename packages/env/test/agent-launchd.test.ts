@@ -1,4 +1,4 @@
-// A real LaunchAgent install and uninstall of `pi-env agent` on macOS, against the fake Radius. It loads a job with a
+// A real LaunchAgent install and uninstall of `a-pi-env agent` on macOS, against the fake Radius. It loads a job with a
 // label of its own into the user's launchd domain, so it runs only when PI_ENV_TEST_LAUNCHD=1; HOME points at a
 // temporary directory, so the plist lands there and nothing of the real LaunchAgents changes.
 
@@ -11,7 +11,7 @@ import { daemon } from "./daemon.ts";
 import { FakeRelay } from "./fixtures/agent-relay.ts";
 
 const label = `dev.pi.env.test-${process.pid}`;
-const home = mkdtempSync(join(tmpdir(), "pi-env-launchd-"));
+const home = mkdtempSync(join(tmpdir(), "a-pi-env-launchd-"));
 const state = join(home, "state");
 const uid = process.getuid?.() ?? 0;
 
@@ -63,7 +63,7 @@ function addApp(): string {
 }
 
 describe.runIf(process.platform === "darwin" && process.env.PI_ENV_TEST_LAUNCHD === "1")(
-	"pi-env install (launchd)",
+	"a-pi-env install (launchd)",
 	() => {
 		it("installs a LaunchAgent that connects, and uninstalls it", async () => {
 			const relay = await new FakeRelay().start();

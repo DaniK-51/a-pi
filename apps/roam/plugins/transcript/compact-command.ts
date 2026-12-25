@@ -2,7 +2,7 @@
 // asks for a compaction instead of a message. A mention in the instructions is its words (`@<label>`), as the said
 // text has it.
 
-import { COMPACT_COMMAND, type Compact, type SendPart } from "@earendil-works/pi-roam/v1/sessions";
+import { COMPACT_COMMAND, type Compact, type SendPart } from "@danik-51/a-pi-roam/v1/sessions";
 import { saidText } from "./chips.tsx";
 
 /** The said text of the command: `/compact`, then whitespace and the instructions to the end. */

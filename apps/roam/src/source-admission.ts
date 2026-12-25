@@ -5,7 +5,7 @@
 // refused, the names being the sources'. The candidate checks (the start's, a publication's) judge the required set
 // over the same verdicts, so what they accept is what the selection loads.
 
-import type { PluginVerdict } from "@earendil-works/pi-roam/v1";
+import type { PluginVerdict } from "@danik-51/a-pi-roam/v1";
 import { admitsSource, type PluginPolicy } from "./plugin-policy.ts";
 import type { FolderVerdict, SelectionSnapshot } from "./plugin-selection.ts";
 import { reservedSourceName } from "./plugin-sources/source.ts";

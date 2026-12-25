@@ -55,5 +55,5 @@ export async function caseFolder(t: TestContext, prefix: string): Promise<string
 export async function compiledCodeApart(dataDir: string): Promise<void> {
 	const cache = join(dataDir, "cache");
 	await mkdir(cache, { recursive: true, mode: 0o700 });
-	await symlink(await mkdtemp(join(tmpdir(), "pi-roam-code-")), join(cache, "v8"), "junction");
+	await symlink(await mkdtemp(join(tmpdir(), "a-pi-roam-code-")), join(cache, "v8"), "junction");
 }

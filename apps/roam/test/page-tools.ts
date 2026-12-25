@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT, until } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT, until } from "@danik-51/a-pi-roam/v1";
 import {
 	type Browser,
 	DESKTOP,
@@ -24,7 +24,7 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import type { Paged } from "../src/api/v1/testing/frames.ts";
 import { HELD_LINGER_CAP } from "../src/api/v1/web/held-store.ts";
 

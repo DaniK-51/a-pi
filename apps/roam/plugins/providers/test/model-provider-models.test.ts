@@ -7,15 +7,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it, type TestContext } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	type Reference,
-	ThingPlace,
-	until,
-	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { makeThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { ids, testModelProvider, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type Reference, ThingPlace, until, withCancel } from "@danik-51/a-pi-roam/v1";
+import { makeThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import { ids, testModelProvider, within } from "@danik-51/a-pi-roam/v1/testing";
 import { FauxModelProvider, fauxServer } from "../../../test/faux-model-provider.ts";
 import { eventually } from "../../../test/until.ts";
 import { builtInModelProviders, SessionModels } from "../contract.ts";

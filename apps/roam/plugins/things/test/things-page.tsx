@@ -1,10 +1,10 @@
 // The things components' tests in a real page: the things probe (`test/plugins/things-probe`) drawing one component as
 // written, over a tree each case makes on its server, below Pi and Team.
 
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { ComponentPage, ComponentPageOptions } from "@earendil-works/pi-roam/v1/testing/component";
-import { navigate, useRegistry, useWatch, useWorkspace } from "@earendil-works/pi-roam/v1/web";
-import { PageRoot } from "@earendil-works/pi-roam/v1/web/kit";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { ComponentPage, ComponentPageOptions } from "@danik-51/a-pi-roam/v1/testing/component";
+import { navigate, useRegistry, useWatch, useWorkspace } from "@danik-51/a-pi-roam/v1/web";
+import { PageRoot } from "@danik-51/a-pi-roam/v1/web/kit";
 import type { ReactNode } from "react";
 import probeWeb from "../../../test/plugins/things-probe/web.tsx";
 import { type Tree, worldPage } from "../../../test/world-page.tsx";

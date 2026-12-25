@@ -1,10 +1,10 @@
-// A pi-env connection's byte stream to a Radius machine: the owner's client channel to the machine's Radius server id.
-// It carries exactly the stream `pi-env serve` has on stdio; closing the channel ends what the agent started for it.
+// A a-pi-env connection's byte stream to a Radius machine: the owner's client channel to the machine's Radius server id.
+// It carries exactly the stream `a-pi-env serve` has on stdio; closing the channel ends what the agent started for it.
 // A refused upgrade says why from its status alone: Radius's body goes only to the server's log, any bearer in it
 // redacted. Server only: the bearer never leaves it.
 
-import type { Context } from "@earendil-works/pi-roam/v1";
-import { type Transport, type TransportEvents, WebSocket } from "@earendil-works/pi-roam/v1/server";
+import type { Context } from "@danik-51/a-pi-roam/v1";
+import { type Transport, type TransportEvents, WebSocket } from "@danik-51/a-pi-roam/v1/server";
 import type { RadiusAccessValue } from "./contract.server.ts";
 import { messages } from "./messages.ts";
 import { radiusError, redacted } from "./problems.ts";
@@ -16,7 +16,7 @@ const CLIENT_SUBPROTOCOL = "pi-server.client.v2";
 const HANDSHAKE_MS = 10_000;
 
 /**
- * Opens machine `server`'s channel for the pi-env session `token`, its bytes and end to `events`: resolves once Radius
+ * Opens machine `server`'s channel for the a-pi-env session `token`, its bytes and end to `events`: resolves once Radius
  * paired it with the machine and the head went out; rejects with the problem when it can't, or when `context` aborts.
  */
 export async function openChannel(
@@ -44,12 +44,12 @@ export async function openChannel(
 	} finally {
 		context.abortSignal?.removeEventListener("abort", abort);
 	}
-	socket.send(JSON.stringify({ type: "pi-env", token }));
+	socket.send(JSON.stringify({ type: "a-pi-env", token }));
 	socket.on("message", (data: Buffer, binary) => {
 		if (binary) return events.data(data);
 		// The agent sends bytes only: text means something else answers on this channel.
 		socket.terminate();
-		events.end("Something other than pi-env answered on the machine's channel through Radius");
+		events.end("Something other than a-pi-env answered on the machine's channel through Radius");
 	});
 	socket.on("close", (code) => events.end(`The channel through Radius closed (${code})`));
 	return {

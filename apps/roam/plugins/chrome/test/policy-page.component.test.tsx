@@ -10,10 +10,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, PolicyReportView, PolicyValuesView } from "@earendil-works/pi-roam/v1";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { appView, PageView, ShapesIcon, useHeld, usePageView } from "@earendil-works/pi-roam/v1/web";
+import { defineFacet, PolicyReportView, PolicyValuesView } from "@danik-51/a-pi-roam/v1";
+import { DESKTOP, PHONE, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { appView, PageView, ShapesIcon, useHeld, usePageView } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { devicePolicy } from "../../../test/component-world.node.ts";
 import { present, worldPage } from "../../../test/world-page.tsx";

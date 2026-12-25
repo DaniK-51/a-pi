@@ -8,7 +8,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { addressedMessage, codingRoute, MAIN, SETTINGS } from "../app-route.ts";
 import { CodingApp } from "../plugin.ts";
 

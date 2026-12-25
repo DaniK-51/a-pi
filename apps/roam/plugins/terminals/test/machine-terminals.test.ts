@@ -1,5 +1,5 @@
 // `MachineTerminals { workspace, machine }` (`machine-terminals.ts`), on Pi Roam's real server through this machine's
-// pi-env daemon. Pins: the machine rule admits (a person without Use on the machine, Read alone included, is denied,
+// a-pi-env daemon. Pins: the machine rule admits (a person without Use on the machine, Read alone included, is denied,
 // and loses the hold once Use is withdrawn); a live session's terminal is listed as the session's (live), with its
 // number; a kept terminal no row holds is listed as lost, with what its tag says, and a kill ends it on the machine; a
 // kill of a session's terminal ends it as its close does (its row removed).
@@ -14,11 +14,11 @@ import {
 	type Reference,
 	until,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { openTerminal } from "@earendil-works/pi-roam/v1/server";
-import { MachineConnections } from "@earendil-works/pi-roam/v1/server/environments";
-import { ids, person, refused, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { openTerminal } from "@danik-51/a-pi-roam/v1/server";
+import { MachineConnections } from "@danik-51/a-pi-roam/v1/server/environments";
+import { ids, person, refused, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { daemonConnection } from "../../../test/kept-terminals.ts";
 import { BY, type Person } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";

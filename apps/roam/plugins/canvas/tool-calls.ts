@@ -1,6 +1,6 @@
 // What the board tools' cards (`tool-cards.tsx`) read of a call: how many items it names, and the board a make made.
 
-import type { CardCall } from "@earendil-works/pi-roam/v1/web/transcript";
+import type { CardCall } from "@danik-51/a-pi-roam/v1/web/transcript";
 import type { BoardId } from "./contract.ts";
 
 /** How many items a call names (`items` or `changes`), when its arguments are whole and name some. */

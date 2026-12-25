@@ -1,6 +1,6 @@
 # The host bridge
 
-A host (the macOS app, the Windows app, the Radius shell) shows a Pi's page and covers parts of it with its own
+A host (the macOS app, the Windows app, the Radius shell) shows a A-Pi's page and covers parts of it with its own
 controls. The bridge is their conversation: the host says where its controls are, and the page lays itself out around
 them and says when it is on screen, so the host can uncover it. Every host implements this spec; `schemas.ts` holds
 its schemas, `conformance.ts` its cases, and `fixture/` the pages hosts test against.
@@ -43,12 +43,12 @@ its schemas, `conformance.ts` its cases, and `fixture/` the pages hosts test aga
   the area's width it stays put while a window resizes, so the page can follow a resize without new values: a host
   that gives it spares the page a restyle of every element on each frame.
 - `regions`: each host control's rectangle by id (where, never what), at most 16, the ids unique within a message.
-  In the Radius shell's shared phone bar, `pi-phone-switcher` leaves 40 CSS pixels immediately to its physical left:
+  In the Radius shell's shared phone bar, `a-pi-phone-switcher` leaves 40 CSS pixels immediately to its physical left:
   the page's 32 px rail button and an 8 px gap. `titlebarArea` is the span between the switcher and `radius-link`.
-  A page takes the extra space only with a valid `linkBase`. A host not reserving it omits `pi-phone-switcher`.
-  On desktop the shell's controls (`radius-home`, `pi-switcher`, `home`) precede the usable span instead.
+  A page takes the extra space only with a valid `linkBase`. A host not reserving it omits `a-pi-phone-switcher`.
+  On desktop the shell's controls (`radius-home`, `a-pi-switcher`, `home`) precede the usable span instead.
   Use the reported height on both layouts, normally 48 px on phones and 44 px on desktop.
-- `linkBase` (Radius only): where a link to the Pi's own page goes outside the page. The page takes it only as an
+- `linkBase` (Radius only): where a link to the A-Pi's own page goes outside the page. The page takes it only as an
   absolute http(s) URL on the origin of the host's message, without a query or fragment. Its links' `href`s are under
   it, so Copy Link and a Ctrl or middle click open the host's page; a plain click on one moves the page in place, to
   the route after the base, and the frame never loads the host's page.
@@ -75,7 +75,7 @@ stays the same while the window resizes, so only the elements using it follow.
 
 ## Signed out
 
-A page with no sign-in runs no plugin; Pi Roam's base runs the signed-out page's script instead. It speaks the
+A page with no sign-in runs no plugin; A-Pi Roam's base runs the signed-out page's script instead. It speaks the
 handshake, reads only a `hello`'s number and capabilities and a `values`' number, and applies no values. To a host
 naming `signIn` it says `signedOut`, numbered as the `hello` it answers, before its `ready`. The host takes it at or
 above its latest `hello`, as a `ready`, and keeps the page covered until it signs the person in.
@@ -95,7 +95,7 @@ above its latest `hello`, as a `ready`, and keeps the page covered until it sign
   place of the entry is none. Its key is the page's path and query as its address spells them (the URL parser's:
   percent-encoded, an empty query dropped): a plain absolute path, at most 2,048 code points in that spelling, no `//`
   at its start, no backslash, control character or fragment, no `.` or `..` segment (also encoded). Its title is the
-  document's, cut to 256 code points. The host never pushes an entry for a move within its Pi: it sends `navigate`, and
+  document's, cut to 256 code points. The host never pushes an entry for a move within its A-Pi: it sends `navigate`, and
   the page follows it without a reload, in that spelling (`/w/a?` is `/w/a`, `é` is `%C3%A9`): a key past the rule once
   spelled so is refused as a key that isn't the page's (`'/w/a?q=' + 'é'.repeat(341)` is 348 code points as sent,
   2,053 spelled); a `navigate` to where the page is, in that spelling, reports the route again. A key is the page's
@@ -125,9 +125,9 @@ above its latest `hello`, as a `ready`, and keeps the page covered until it sign
 ## Transports
 
 - **An app**: WebKit's message handler `piHost` (the macOS app) or WebView2's `chrome.webview` (the Windows app),
-  which wins also when the page is framed. The app's messages come as the event `pi-host` on `window`, in `detail`.
+  which wins also when the page is framed. The app's messages come as the event `a-pi-host` on `window`, in `detail`.
 - **Framed**: `postMessage` with a parent of another origin (the Radius shell), each message in the envelope
-  `{ channel: "pi-host", message }` and nothing else. The page's `hello` goes to any origin; the first host `hello`
+  `{ channel: "a-pi-host", message }` and nothing else. The page's `hello` goes to any origin; the first host `hello`
   it takes pins the shell's origin, and from then on messages go to it only and come from it only. Before that only
   `hello` goes. Each host `hello` taken that transfers one port gives the page its departure port, the latest only: a
   hidden document's window is gone, so its `bye` goes there.
@@ -135,7 +135,7 @@ above its latest `hello`, as a `ready`, and keeps the page covered until it sign
 
 ## The fixture
 
-`fixture/` is what hosts serve on the Pi's origin and load: `stand-in.html` (the signed-in page's real bridge, laying
+`fixture/` is what hosts serve on the A-Pi's origin and load: `stand-in.html` (the signed-in page's real bridge, laying
 itself out by the values and showing them in `[data-stand-in-values]`), `stand-in-signed-out.html`, and
 `conformance.json` (`conformance.ts`'s cases: how each side takes each message, the route keys, and traces of the
 host's and the apps' window's rules, which `reference-host.ts` and `reference-window.ts` follow). `fixture/build.ts`

@@ -1,8 +1,8 @@
-// The agent to agent plugin's contract for other plugins' server code (`@earendil-works/pi-roam/v1/server/agent-to-agent`):
+// The agent to agent plugin's contract for other plugins' server code (`@danik-51/a-pi-roam/v1/server/agent-to-agent`):
 // a session's inbox set by the server code that made it (a bot's channel, a game lab), right after its make, as the
 // session's Settings sets it, with whether the session is Private now.
 
-import { type Ctx, invalid, type PiRoamPrincipal, type SessionId } from "@earendil-works/pi-roam/v1";
+import { type Ctx, invalid, type PiRoamPrincipal, type SessionId } from "@danik-51/a-pi-roam/v1";
 import type { Inbox, InboxState } from "./contract.ts";
 import { sessionNow } from "./facts.ts";
 import { inboxSet } from "./inbox.ts";

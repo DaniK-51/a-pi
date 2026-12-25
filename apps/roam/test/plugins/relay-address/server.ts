@@ -1,8 +1,8 @@
 // The relay's address on the server: `PublicAddresses`' contribution while it is on. Whether it is on is stored, so a
 // test server a case left it on serves no other case.
 
-import { bool, defineFacet, method, nul, obj, opt, str } from "@earendil-works/pi-roam/v1";
-import { PublicAddresses } from "@earendil-works/pi-roam/v1/server";
+import { bool, defineFacet, method, nul, obj, opt, str } from "@danik-51/a-pi-roam/v1";
+import { PublicAddresses } from "@danik-51/a-pi-roam/v1/server";
 import { RELAY_BASE, RelayAddress } from "./contract.ts";
 import { relayAddressPlugin } from "./plugin.ts";
 

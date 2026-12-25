@@ -144,7 +144,7 @@ const MUTATIONS: readonly Mutation[] = [
 		rule: "This device with the daemon's commands is ready once the daemon answered",
 		file: `${E}/local-mode.ts`,
 		find: 'if (mode.kind !== "listing") await connection.info(signal);',
-		replace: 'if (mode.kind === "pi-env") await connection.info(signal);',
+		replace: 'if (mode.kind === "a-pi-env") await connection.info(signal);',
 		tests: LOCAL_MODE,
 		fails: "a daemon that can't start refuses them",
 	},
@@ -298,7 +298,7 @@ const MUTATIONS: readonly Mutation[] = [
 		file: `${E}/local-mode.ts`,
 		find: "at: (cwd) => new classes.NodeExecutionEnv({ cwd }),",
 		replace:
-			'at: (cwd) => new classes.LocalExecutionEnv({ cwd, connection: new classes.Connection({ command: ["pi-env"] }) }),',
+			'at: (cwd) => new classes.LocalExecutionEnv({ cwd, connection: new classes.Connection({ command: ["a-pi-env"] }) }),',
 		tests: THIS_DEVICE,
 		fails: "no listFiles without a daemon",
 	},
@@ -307,7 +307,7 @@ const MUTATIONS: readonly Mutation[] = [
 		file: `${E}/local-mode.ts`,
 		find: "at: (cwd) => new classes.NodeExecutionEnv({ cwd }),",
 		replace:
-			'at: (cwd) => new classes.LocalExecutionEnv({ cwd, connection: new classes.Connection({ command: ["pi-env"] }) }),',
+			'at: (cwd) => new classes.LocalExecutionEnv({ cwd, connection: new classes.Connection({ command: ["a-pi-env"] }) }),',
 		tests: WORKER,
 		fails: "no listFiles on the worker without a daemon",
 	},

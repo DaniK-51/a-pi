@@ -3,8 +3,8 @@
 // sheet when the viewport widens, so the person never loses their place; a popover closes when it narrows. A press on
 // an element the choices replaced at that press (a step's row) is inside, not outside: the popover stays.
 
-import { Popover, SheetFrame, useNarrowViewport, usePopup, useSheet } from "@earendil-works/pi-roam/v1/web";
-import type { PickerShellProps } from "@earendil-works/pi-roam/v1/web/kit";
+import { Popover, SheetFrame, useNarrowViewport, usePopup, useSheet } from "@danik-51/a-pi-roam/v1/web";
+import type { PickerShellProps } from "@danik-51/a-pi-roam/v1/web/kit";
 import { cloneElement, useState } from "react";
 import styles from "./picker-shell.module.css";
 

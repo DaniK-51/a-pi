@@ -12,7 +12,7 @@
 // changed (the plugins an Apply would take and why, read from the server as it opens; the base files, the plugins whose
 // install only a restart loads and the device policy's change a restart loads), the last apply's row after them (alone
 // while nothing is pending), Apply and Restart below them.
-// The Restart button shows only where a supervisor runs the server (`pi-roam start`): a foreground `pi-roam server`
+// The Restart button shows only where a supervisor runs the server (`a-pi-roam start`): a foreground `a-pi-roam server`
 // only stops on a restart. After a restart the page comes back on the new base: Chord reloads a page whose base
 // changed. Anyone but an owner is told it is not available: the object admits only an owner, so nobody else holds it.
 // The plugin sources (target §21, "Plugin sources"): a plugin's row says when its source has an update; a source with
@@ -22,7 +22,6 @@
 // above the groups, Update all (while updates exist) below them; what a source change
 // couldn't do stays above the list until dismissed (`SourceNotice`).
 
-import { Button, Heading, InlineCode, Stack, Text } from "@earendil-works/elanor-react";
 import {
 	type ApplyRecord,
 	type Context,
@@ -31,7 +30,7 @@ import {
 	type PluginMarks,
 	type PluginName,
 	type PluginOrigin,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type {
 	ApplyChange,
 	ApplyWhy,
@@ -40,7 +39,7 @@ import type {
 	PluginsStatus,
 	SourceRow,
 	UpdatesState,
-} from "@earendil-works/pi-roam/v1/control";
+} from "@danik-51/a-pi-roam/v1/control";
 import {
 	type AppProps,
 	ConfirmSheet,
@@ -65,8 +64,9 @@ import {
 	useSheet,
 	ValueRow,
 	WarningIcon,
-} from "@earendil-works/pi-roam/v1/web";
-import { pluginIcon, useDialog, usePluginWords } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { pluginIcon, useDialog, usePluginWords } from "@danik-51/a-pi-roam/v1/web/kit";
+import { Button, Heading, InlineCode, Stack, Text } from "@earendil-works/elanor-react";
 import { type ReactNode, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useState } from "react";
 import { AddPluginRow } from "./add-plugin.tsx";
 import { type ChromeWords, messages } from "./messages.ts";

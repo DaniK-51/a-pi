@@ -14,8 +14,8 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ids, type TestThings, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ids, type TestThings, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { Probe } from "../../../test/plugins/probe/contract.ts";
 import { type Topology, topology } from "../../../test/topology.ts";
 import { type AgentThingId, SessionWorkspace } from "../contract.ts";

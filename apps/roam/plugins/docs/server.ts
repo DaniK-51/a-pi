@@ -13,11 +13,11 @@ import {
 	deny,
 	type FollowAttach,
 	type PiRoamPrincipal,
-} from "@earendil-works/pi-roam/v1";
-import { switchesValue } from "@earendil-works/pi-roam/v1/harness";
-import { ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { agentsHoldWork, entryState } from "@earendil-works/pi-roam/v1/server/control";
-import { serveToolSwitches } from "@earendil-works/pi-roam/v1/server/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { switchesValue } from "@danik-51/a-pi-roam/v1/harness";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { agentsHoldWork, entryState } from "@danik-51/a-pi-roam/v1/server/control";
+import { serveToolSwitches } from "@danik-51/a-pi-roam/v1/server/harness";
 import { DOCS_SWITCHES, DocsToolsKind } from "./contract.ts";
 import { type FoundPlugins, listDocs, outlineDoc, readDoc } from "./docs-found.ts";
 import { Docs } from "./own.ts";

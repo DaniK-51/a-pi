@@ -1,15 +1,15 @@
 // A Pi with only the built-ins the base can't run without (`REQUIRED_BUILT_INS`: no app among them), in Chromium (only
 // when asked: `PI_ROAM_BROWSER_TESTS=1` with `CHROMIUM_BIN`), at the desktop's and the phone's widths: the owner link
-// `pi-roam` prints signs the browser in for real; the page then has no app to show and says so, offering its owner
+// `a-pi-roam` prints signs the browser in for real; the page then has no app to show and says so, offering its owner
 // "Open Plugins"; that opens the Plugins page with the plugins' rows, and Back returns to the screen with no app. The
 // page reports only the contributions of required plugins to registries of plugins left out. One Pi for the file: the
 // cases share nothing but the server, each signing a browser of its own in with a fresh owner link.
 
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, SIGN_IN_STORAGE } from "@earendil-works/pi-roam/v1";
-import { ServerCommands } from "@earendil-works/pi-roam/v1/server";
-import { BROWSER_SKIP, Browser, DESKTOP, PHONE, type TestServer, testServer } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, SIGN_IN_STORAGE } from "@danik-51/a-pi-roam/v1";
+import { ServerCommands } from "@danik-51/a-pi-roam/v1/server";
+import { BROWSER_SKIP, Browser, DESKTOP, PHONE, type TestServer, testServer } from "@danik-51/a-pi-roam/v1/testing";
 import { onlyBuiltIns, REQUIRED_BUILT_INS } from "../../../test/support.ts";
 
 /** A page expression: whether something matches `selector`. */

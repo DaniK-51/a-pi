@@ -1,9 +1,9 @@
 // The Radius plugin on a session's worker: the Radius machine kind with its `MachineEnvs` entry, and Radius's models.
 // The worker never holds the Radius bearer: each environment, program and request asks the server for the machine's
 // target (`RadiusTargets`) and runs through the server's relay; each model request's auth comes from the server
-// (`authorize`). pi-ai's Radius provider loads at the first request.
+// (`authorize`). a-pi-ai's Radius provider loads at the first request.
 
-import { contribute, defineFacet } from "@earendil-works/pi-roam/v1";
+import { contribute, defineFacet } from "@danik-51/a-pi-roam/v1";
 import {
 	Connection,
 	chord,
@@ -12,10 +12,10 @@ import {
 	openProcess,
 	RemoteExecutionEnv,
 	remoteUploadsDir,
-} from "@earendil-works/pi-roam/v1/worker";
-import { MachineEnvs } from "@earendil-works/pi-roam/v1/worker/environments";
-import { thingHarness } from "@earendil-works/pi-roam/v1/worker/harness";
-import { ModelProviderCode } from "@earendil-works/pi-roam/v1/worker/providers";
+} from "@danik-51/a-pi-roam/v1/worker";
+import { MachineEnvs } from "@danik-51/a-pi-roam/v1/worker/environments";
+import { thingHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
+import { ModelProviderCode } from "@danik-51/a-pi-roam/v1/worker/providers";
 import { RadiusMachine, type RadiusMachineId, RadiusModels } from "./contract.ts";
 import { MachineConnections } from "./machine-connections.ts";
 import { RADIUS_PROVIDER, RadiusTargets } from "./own.ts";
@@ -24,7 +24,7 @@ import { radiusPlugin } from "./plugin.ts";
 export default defineFacet((host, self) => {
 	thingHarness(self, RadiusMachine);
 	thingHarness(self, RadiusModels);
-	// pi-ai has a Radius provider: the plugin is built on it.
+	// a-pi-ai has a Radius provider: the plugin is built on it.
 	self.contribute(ModelProviderCode, [
 		{ kind: RadiusModels.name, load: async () => (await loadProvider(RADIUS_PROVIDER))! },
 	]);

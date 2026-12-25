@@ -12,8 +12,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, withTicks } from "@earendil-works/pi-roam/v1";
-import { makeThing, Things } from "@earendil-works/pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, withTicks } from "@danik-51/a-pi-roam/v1";
+import { makeThing, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	TEST_MODEL_PROVIDER,
@@ -21,8 +21,8 @@ import {
 	type TestServer,
 	testHarness,
 	testServer,
-} from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@danik-51/a-pi-roam/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { McpConnection } from "../connection.ts";
 import { type McpServerId, McpServerKind } from "../contract.ts";
@@ -240,7 +240,7 @@ describe("an MCP server's tools in code mode", () => {
 	});
 
 	it("lists a server whose tools are still coming as connecting, and a call to one waits for it", async () => {
-		const folder = await mkdtemp(join(tmpdir(), "pi-roam-mcp-hold-"));
+		const folder = await mkdtemp(join(tmpdir(), "a-pi-roam-mcp-hold-"));
 		try {
 			const hold = join(folder, "hold");
 			await t.host.root(async (ctx) => {

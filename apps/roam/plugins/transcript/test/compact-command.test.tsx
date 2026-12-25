@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { PartyMention } from "@earendil-works/pi-roam/v1/mentions";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import "@earendil-works/pi-roam/v1/testing/component";
+import { PartyMention } from "@danik-51/a-pi-roam/v1/mentions";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import "@danik-51/a-pi-roam/v1/testing/component";
 import { compactAsked } from "../compact-command.ts";
 
 describe("which sends are /compact", () => {

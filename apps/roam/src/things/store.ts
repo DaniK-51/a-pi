@@ -12,7 +12,6 @@
 // (`thing-records.ts`) and the make path's (`make.ts`, a keyed make's claim and wait `keyed-make.ts`); the tables are
 // `tables.ts`'s.
 
-import { withoutAbortSignal } from "@earendil-works/chord/context";
 import {
 	and,
 	type Context,
@@ -43,8 +42,9 @@ import {
 	type Tx,
 	uuidv7,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { type ConfigState, checkValue, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { type ConfigState, checkValue, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { withoutAbortSignal } from "@danik-51/chord/context";
 import {
 	type AdminPiConfig,
 	type PiConfig,

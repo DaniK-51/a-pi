@@ -1,4 +1,4 @@
-// A pi-env client channel through the fake relay as a daemon command for `Connection`: `node agent-bridge.ts <url>
+// A a-pi-env client channel through the fake relay as a daemon command for `Connection`: `node agent-bridge.ts <url>
 // serve --token <hex>` opens the channel, sends the pi-env head, and passes the channel's bytes to stdout and stdin's to
 // the channel, so a `Connection` with `command: [node, bridge, url]` talks to the agent as it talks to a daemon.
 

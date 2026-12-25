@@ -7,11 +7,11 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT, type Context } from "@earendil-works/chord/context";
-import type { ToolResultMessage } from "@earendil-works/pi-ai";
-import { createModels } from "@earendil-works/pi-ai/models";
-import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@earendil-works/pi-ai/providers/faux";
-import { obj, oneOf, str } from "@earendil-works/pi-schema";
+import type { ToolResultMessage } from "@danik-51/a-pi-ai";
+import { createModels } from "@danik-51/a-pi-ai/models";
+import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@danik-51/a-pi-ai/providers/faux";
+import { obj, oneOf, str } from "@danik-51/a-pi-schema";
+import { BACKGROUND_CONTEXT, type Context } from "@danik-51/chord/context";
 import {
 	type Conversation,
 	createRegistry,
@@ -133,7 +133,7 @@ faux.setResponses([callCi("main"), fauxAssistantMessage("CI is green."), callCi(
 
 const registry = createRegistry();
 registry.install(defineExtension({ name: "ci", tools: [runCi] }));
-const directory = await mkdtemp(join(tmpdir(), "pi-durable-ci-"));
+const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-ci-"));
 const open = async () =>
 	Harness.open(
 		await openNodeSqliteStorage(join(directory, "session.sqlite")),

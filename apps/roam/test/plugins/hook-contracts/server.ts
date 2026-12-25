@@ -11,8 +11,8 @@ import {
 	ordered,
 	type ThingId,
 	ThingId as ThingIdSchema,
-} from "@earendil-works/pi-roam/v1";
-import { thingServer } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { thingServer } from "@danik-51/a-pi-roam/v1/server";
 import { ADMIT, Counted, Entry, Journal, Kept, Many, MEMBERS, Moving, Numbered } from "./contract.ts";
 import { hookContractsPlugin } from "./plugin.ts";
 

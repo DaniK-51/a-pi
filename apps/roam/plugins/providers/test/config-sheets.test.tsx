@@ -18,11 +18,11 @@ import {
 	PluginError,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import type { AttemptId } from "@earendil-works/pi-roam/v1/auth";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { componentOf, ThingPart } from "@earendil-works/pi-roam/v1/web";
-import { SignInForm, type SignInFormProps } from "@earendil-works/pi-roam/v1/web/auth";
+} from "@danik-51/a-pi-roam/v1";
+import type { AttemptId } from "@danik-51/a-pi-roam/v1/auth";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { componentOf, ThingPart } from "@danik-51/a-pi-roam/v1/web";
+import { SignInForm, type SignInFormProps } from "@danik-51/a-pi-roam/v1/web/auth";
 import { waitFor } from "@testing-library/dom";
 import { present as shown, worldPage } from "../../../test/world-page.tsx";
 import { builtInKindOf, CompatibleKind, type ModelId, type ProviderId } from "../contract.ts";

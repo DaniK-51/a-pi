@@ -1,12 +1,12 @@
 // Radius's model lists as the gateway gave them, one per sign-in (`ModelsLists`, the table `models-lists`), keyed by
 // the sign-in's id (`signIn`, from `RadiusAccountSignIn.access`), each in the providers plugin's shape of a login's
 // catalog (`AccountCatalog`: the models, when they were checked, the gateway's origin they came from). Owned and
-// written only by `RadiusModelsOffered` (`radius-models.ts`), through pi-ai's `ModelsStore` over one sign-in's row
-// (`SignInList`), which copies pi-ai's entry field by field, stamps it with Pi Roam's own clock as it saves it
+// written only by `RadiusModelsOffered` (`radius-models.ts`), through a-pi-ai's `ModelsStore` over one sign-in's row
+// (`SignInList`), which copies a-pi-ai's entry field by field, stamps it with Pi Roam's own clock as it saves it
 // (`checkedAt`, 0: never checked), and saves only the models Pi Roam can use,
-// each id once (`usableModels`, the providers plugin's check of a catalog): the rest are left out, as pi.dev's catalogs
+// each id once (`usableModels`, the providers plugin's check of a catalog): the rest are left out, as github.com/DaniK-51/a-pi's catalogs
 // leave them out, and a list none of whose models is usable is refused, nothing saved (an empty list is saved: the
-// organization has no models). What is shown is the saved list, never pi-ai's copy of the gateway's answer. Only the
+// organization has no models). What is shown is the saved list, never a-pi-ai's copy of the gateway's answer. Only the
 // current sign-in's row is ever shown; rows of other sign-ins are deleted when the sign-in changes and as the object
 // opens (`keepOnly`, `dropAll`).
 //
@@ -15,9 +15,9 @@
 // providers plugin keeps a login's own list in a table of its own too, `account-catalogs`, for its own reason: a
 // request's auth reads the login's row, which must not carry hundreds of models.)
 
-import { type Context, json, ne, type PiRoamPrincipal, type StoreSelf, str } from "@earendil-works/pi-roam/v1";
-import type { AnyModel, ModelsStore, ModelsStoreEntry } from "@earendil-works/pi-roam/v1/server";
-import { AccountCatalog, usableModels } from "@earendil-works/pi-roam/v1/server/providers";
+import { type Context, json, ne, type PiRoamPrincipal, type StoreSelf, str } from "@danik-51/a-pi-roam/v1";
+import type { AnyModel, ModelsStore, ModelsStoreEntry } from "@danik-51/a-pi-roam/v1/server";
+import { AccountCatalog, usableModels } from "@danik-51/a-pi-roam/v1/server/providers";
 import { radiusPlugin } from "./plugin.ts";
 
 /** One sign-in's list: its id and its catalog (`AccountCatalog`). */
@@ -68,7 +68,7 @@ export function modelsLists(self: StoreSelf<PiRoamPrincipal>): ModelsLists {
 }
 
 /**
- * pi-ai's `ModelsStore` over sign-in `signIn`'s list, for one refresh in `context`: whatever the refresh's provider id,
+ * a-pi-ai's `ModelsStore` over sign-in `signIn`'s list, for one refresh in `context`: whatever the refresh's provider id,
  * the one row; `catalog` is the list as last read or saved.
  */
 export class SignInList implements ModelsStore {
@@ -92,18 +92,18 @@ export class SignInList implements ModelsStore {
 		this.#catalog = await this.#lists.read(this.#signIn, this.#context);
 		if (this.#catalog === undefined) return undefined;
 		const { models, checkedAt, source } = this.#catalog;
-		// Checked as pi-ai's models when they were saved (`write`). A check time of 0 is none.
+		// Checked as a-pi-ai's models when they were saved (`write`). A check time of 0 is none.
 		return { models: models as AnyModel[], checkedAt: checkedAt === 0 ? undefined : checkedAt, source };
 	}
 
 	/** Saves the usable models of `entry` (see the file's head); refuses a list none of whose models is usable. */
 	async write(_providerId: string, entry: ModelsStoreEntry): Promise<void> {
-		// Wire input: what the gateway answered, as pi-ai parsed it.
+		// Wire input: what the gateway answered, as a-pi-ai parsed it.
 		const models = usableModels(entry.models, "the gateway's list");
 		if (entry.models.length > 0 && models.length === 0) {
 			throw new Error("radius: the gateway's list holds no usable model");
 		}
-		// By name: the check time is Pi Roam's clock at the save, not pi-ai's; pi-ai's `lastModified` and `etag` are pi.dev's
+		// By name: the check time is Pi Roam's clock at the save, not a-pi-ai's; a-pi-ai's `lastModified` and `etag` are github.com/DaniK-51/a-pi's
 		// validators, which the gateway's list has none of.
 		const catalog: AccountCatalog = { models, checkedAt: Date.now(), source: entry.source };
 		await this.#lists.write(this.#signIn, catalog, this.#context);

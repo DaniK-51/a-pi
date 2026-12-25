@@ -14,8 +14,8 @@ import assert from "node:assert/strict";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, ids, openPage } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, ids, openPage } from "@danik-51/a-pi-roam/v1/testing";
 import { closeChecked, type HooksWorld, hooksWorld } from "./hooks-world.ts";
 import { pluginFile } from "./support.ts";
 
@@ -139,8 +139,8 @@ const KEEP_REPORTS = `window.reports = []; (() => {
 
 /** The owner's single-file plugin overriding the probe's `placed` token, its text suffixed by `name`. */
 function override(name: string): string {
-	return `import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { Components, componentOf, plugin } from "@earendil-works/pi-roam/v1/web";
+	return `import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { Components, componentOf, plugin } from "@danik-51/a-pi-roam/v1/web";
 const Placed = plugin("roam-test-base-probe").component<{ readonly label: string }>("placed");
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [componentOf(Placed, ({ label }) => <p data-placed="${name}">{label} ${name}</p>, { replaces: true })]);

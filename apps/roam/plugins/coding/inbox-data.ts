@@ -6,8 +6,8 @@ import {
 	RequestInbox,
 	type RequestInboxPage,
 	type Static,
-} from "@earendil-works/pi-roam/v1";
-import { PageConnection, useAction, useHeld, useRegistry } from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1";
+import { PageConnection, useAction, useHeld, useRegistry } from "@danik-51/a-pi-roam/v1/web";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 export type InboxData = ReturnType<typeof useInbox>;

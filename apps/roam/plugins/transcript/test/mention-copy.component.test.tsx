@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { MentionPart } from "@earendil-works/pi-roam/v1/mentions";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import type { MentionPart } from "@danik-51/a-pi-roam/v1/mentions";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { KnownPath } from "../../../test/plugins/answer-paths/contract.ts";
 import { pastedValue } from "../chips.tsx";
 import { keepChip } from "../mention-copy.ts";

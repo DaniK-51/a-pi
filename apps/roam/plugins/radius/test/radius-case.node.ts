@@ -2,15 +2,15 @@
 // (`radius-fixture.ts`), what Radius lists and how it answers, this computer's agent, and what the owner's other page
 // does.
 
-import { BACKGROUND_CONTEXT as context, type PersonId } from "@earendil-works/pi-roam/v1";
-import { Things } from "@earendil-works/pi-roam/v1/server";
-import { SignInFlow } from "@earendil-works/pi-roam/v1/server/sign-in";
-import { caseServer, thingsStore } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PersonId } from "@danik-51/a-pi-roam/v1";
+import { Things } from "@danik-51/a-pi-roam/v1/server";
+import { SignInFlow } from "@danik-51/a-pi-roam/v1/server/sign-in";
+import { caseServer, thingsStore } from "@danik-51/a-pi-roam/v1/testing";
 import { ORGANIZATION, PRINCIPAL, signInRadius } from "../../../test/radius-stand-in.ts";
 import type { RadiusMachineId } from "../contract.ts";
 import { RadiusDeviceAgent } from "../device-agent.ts";
 import { rosterProvider } from "../remote-identities.ts";
-import { NOT_ENROLLED, type StandInCall, type StandInState, type StandInStatus } from "./pi-env-stand-in.ts";
+import { NOT_ENROLLED, type StandInCall, type StandInState, type StandInStatus } from "./a-pi-env-stand-in.ts";
 import { type GatewayModel, gatewayModel } from "./radius.ts";
 import { NO_AGENT, radiusFixture } from "./radius-fixture.ts";
 import { machinesIn, syncNow } from "./radius-world.ts";
@@ -82,9 +82,9 @@ async function enrolled(server: string): Promise<StandInStatus> {
 		principalId: PRINCIPAL,
 		gateway: radius.gateway,
 		name: "studio",
-		service: { kind: "systemd", name: "pi-env", state: "running" },
+		service: { kind: "systemd", name: "a-pi-env", state: "running" },
 		relay: { relay: "connected", pid: 1, serverId: server, updatedAt: "2026-12-18T10:00:00Z" },
-		managedBy: "pi-roam",
+		managedBy: "a-pi-roam",
 		version: "1.9.0",
 	};
 }

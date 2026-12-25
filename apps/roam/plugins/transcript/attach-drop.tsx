@@ -4,9 +4,9 @@
 // another origin) are left to the field. The scrim takes no pointer: the drag's events reach what is under it, and
 // leaving the view is a leave whose next element is outside it.
 
-import type { MentionPart } from "@earendil-works/pi-roam/v1/mentions";
-import { LinkIcon, UploadFileIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { carriesMentions, droppedMentions } from "@earendil-works/pi-roam/v1/web/mentions";
+import type { MentionPart } from "@danik-51/a-pi-roam/v1/mentions";
+import { LinkIcon, UploadFileIcon, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { carriesMentions, droppedMentions } from "@danik-51/a-pi-roam/v1/web/mentions";
 import { type DragEvent, useState } from "react";
 import styles from "./attach-drop.module.css";
 import { mentionChip } from "./chips.tsx";

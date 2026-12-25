@@ -6,7 +6,7 @@
 // its length following the distance. Opening an app: the page grows out of the tile (a surface clipped to the tile, the
 // clip widening to the whole view) while Home fades.
 
-import type { KindName } from "@earendil-works/pi-roam/v1";
+import type { KindName } from "@danik-51/a-pi-roam/v1";
 import styles from "./flight.module.css";
 import { EASE_IN_OUT, EASE_OUT, fadeOut, M, reducedMotion, sink } from "./motion.ts";
 import { type MarkShape, markShapeOf } from "./provider-mark.tsx";

@@ -8,7 +8,7 @@ import { lstat, mkdir, mkdtemp, readdir, readFile, readlink, realpath, rm, symli
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT, type PluginSourceKey } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT, type PluginSourceKey } from "@danik-51/a-pi-roam/v1";
 import {
 	COPY_MARK,
 	type CopyRecord,
@@ -32,7 +32,7 @@ after(async () => {
 
 /** A new temporary folder with `root/` and `copies/` (real paths). */
 async function place(): Promise<{ readonly root: string; readonly copies: string; readonly base: string }> {
-	const base = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-disk-")));
+	const base = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-disk-")));
 	made.push(base);
 	await mkdir(join(base, "root"));
 	await mkdir(join(base, "copies"));

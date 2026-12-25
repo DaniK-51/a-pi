@@ -1,9 +1,9 @@
 // The scripted sign-in's server facet (test code): its flow, and the driver that tells it what to do (`contract.ts`).
 // roam-test: keeps state (its script and the attempt started last; `src/api/v1/testing/kept-servers.ts`)
 
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { messages } from "@earendil-works/pi-roam/v1/auth";
-import { CredentialFlows, type CredentialInteraction } from "@earendil-works/pi-roam/v1/server/auth";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { messages } from "@danik-51/a-pi-roam/v1/auth";
+import { CredentialFlows, type CredentialInteraction } from "@danik-51/a-pi-roam/v1/server/auth";
 import {
 	SCRIPTED_FLOW,
 	type ScriptedMethod,

@@ -16,17 +16,11 @@ import {
 	ThingByKey,
 	TypedPath,
 	union,
-} from "@earendil-works/pi-roam/v1";
-import { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { MODEL_CHOICE_FIELDS } from "@earendil-works/pi-roam/v1/harness";
-import {
-	type Converted,
-	type FieldInput,
-	type FieldValues,
-	Things,
-	thingNamed,
-} from "@earendil-works/pi-roam/v1/server";
-import { placedLocation } from "@earendil-works/pi-roam/v1/server/environments";
+} from "@danik-51/a-pi-roam/v1";
+import { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { MODEL_CHOICE_FIELDS } from "@danik-51/a-pi-roam/v1/harness";
+import { type Converted, type FieldInput, type FieldValues, Things, thingNamed } from "@danik-51/a-pi-roam/v1/server";
+import { placedLocation } from "@danik-51/a-pi-roam/v1/server/environments";
 import type { LocationChoiceOrNull, ModelChoiceOrNull, SESSION_DEFAULTS_FIELDS } from "./contract.ts";
 import { messages } from "./messages.ts";
 

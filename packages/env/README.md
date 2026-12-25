@@ -1,18 +1,18 @@
-# @earendil-works/pi-env
+# @danik-51/a-pi-env
 
-Remote execution environments for [Pi Durable](../durable): an agent's tools run on another machine, usually over SSH,
+Remote execution environments for [A-Pi Durable](../durable): an agent's tools run on another machine, usually over SSH,
 while the Durable worker, its storage and credentials stay local.
 
-- `pi-env` (`daemon/`): a small Rust program that runs on the remote machine. It speaks a framed protocol on stdin and
+- `a-pi-env` (`daemon/`): a small Rust program that runs on the remote machine. It speaks a framed protocol on stdin and
   stdout ([docs/protocol.md](docs/protocol.md)) and performs file operations and commands there.
 - `RemoteExecutionEnv`: a Durable `ExecutionEnv` that talks to the daemon through a `Connection`. Its results match
   `NodeExecutionEnv` running on the remote machine; only error messages may differ
   ([docs/semantics.md](docs/semantics.md)).
 
 ```ts
-import { acceptHostKey, connectSsh, RemoteExecutionEnv, scanHostKey, sshConnection } from "@earendil-works/pi-env";
+import { acceptHostKey, connectSsh, RemoteExecutionEnv, scanHostKey, sshConnection } from "@danik-51/a-pi-env";
 
-const target = { host: "gpu-box", knownHostsFile: "/data/ssh/known_hosts", hostKeyAlias: "pi-env-gpu" };
+const target = { host: "gpu-box", knownHostsFile: "/data/ssh/known_hosts", hostKeyAlias: "a-pi-env-gpu" };
 // Once: show the host's key fingerprint to the owner, who compares it out of band and accepts it.
 const { lines, fingerprints } = await scanHostKey(target);
 await acceptHostKey(target, lines);
@@ -20,12 +20,12 @@ await acceptHostKey(target, lines);
 // Detects the remote system, deploys the daemon if missing (named by its SHA-256 and verified before every start),
 // and returns a connection that starts it over ssh.
 const { connection } = await connectSsh(target);
-const env = new RemoteExecutionEnv({ connection, id: "pi-env:gpu", cwd: "/home/me/project" });
+const env = new RemoteExecutionEnv({ connection, id: "a-pi-env:gpu", cwd: "/home/me/project" });
 
 // Or lazily: nothing happens until the first operation, which detects, deploys and connects. A failure (no network,
 // untrusted host key) is that operation's error, and the next operation tries again.
 const lazy = sshConnection(target);
-const lazyEnv = new RemoteExecutionEnv({ connection: lazy.connection, id: "pi-env:gpu", cwd: "/home/me/project" });
+const lazyEnv = new RemoteExecutionEnv({ connection: lazy.connection, id: "a-pi-env:gpu", cwd: "/home/me/project" });
 ```
 
 The package ships the daemon for every supported remote system in `bin/`. `ssh` runs with `BatchMode`, strict host-key
@@ -51,10 +51,10 @@ const listing = await env.listFiles(".", { exclude: ["node_modules"] }, context)
 ```
 
 The deployed daemon goes to the remote's Tools folder, where its system keeps such files
-([docs/paths.md](docs/paths.md)): `~/Library/Application Support/Pi/tools` on macOS, `~/.local/share/pi/tools` on Linux and Android (pi-env
-follows no `XDG_*` variable), `%LOCALAPPDATA%\Pi\tools` on Windows. `remoteToolsDir(remote)` names
-it for a detected system; `envPathsOn(platform, env, home)` gives pi-env's folders (data, state, Tools) on any
-platform, and `pi-env paths` prints them on a machine.
+([docs/paths.md](docs/paths.md)): `~/Library/Application Support/A-Pi/tools` on macOS, `~/.local/share/a-pi/tools` on Linux and Android (a-pi-env
+follows no `XDG_*` variable), `%LOCALAPPDATA%\A-Pi\tools` on Windows. `remoteToolsDir(remote)` names
+it for a detected system; `envPathsOn(platform, env, home)` gives a-pi-env's folders (data, state, Tools) on any
+platform, and `a-pi-env paths` prints them on a machine.
 
 `nodePlatform(await connection.info())` gives the remote system in Node's names (`win32`, `darwin`, `x64`, `arm64`),
 as `process.platform` and `process.arch` spell them.
@@ -78,10 +78,10 @@ Windows the holder is reached through a named pipe; a daemon started in a job th
 say) keeps its holders in that job, which may end them with the connection.
 
 ```ts
-const terminal = await openTerminal(connection, { cwd, cols: 80, rows: 24, keep: { scope: "pi-roam" }, onData });
+const terminal = await openTerminal(connection, { cwd, cols: 80, rows: 24, keep: { scope: "a-pi-roam" }, onData });
 // Later, from another connection:
-const [kept] = await listTerminals(connection, "pi-roam");
-const again = await attachTerminal(connection, { scope: "pi-roam", id: kept.id, from: seen, onData });
+const [kept] = await listTerminals(connection, "a-pi-roam");
+const again = await attachTerminal(connection, { scope: "a-pi-roam", id: kept.id, from: seen, onData });
 ```
 
 `openProcess(connection, options)` runs a program with plain pipes, for programs that speak a protocol on stdin and
@@ -104,7 +104,7 @@ server.write(`${JSON.stringify(initialize)}\n`);
 `connectionFetch(connection, options)` returns a standard `fetch` whose requests leave from the connection's machine,
 so servers only it reaches (its `localhost`, a VPN it is in) answer ([docs/http.md](docs/http.md)): the operating
 system's trust store, its proxy variables (loopback always direct), streamed response bodies that wait on the machine
-while unread, `signal` and `redirect` as `fetch` has them. It starts `pi-env http` there at the first request and
+while unread, `signal` and `redirect` as `fetch` has them. It starts `a-pi-env http` there at the first request and
 again after the program ended or a request failed as lost; a failed request is never resent. `close()` ends it.
 `openHttp(connection, options)` is the level below: one program, whose requests fail as lost once it ended. A daemon
 released before them fails with `not_supported`.
@@ -121,14 +121,14 @@ stdout is: its sync line `PI-ENV <token>\n`, then frames, chunked anyhow; closin
 kept terminals, as stdin EOF does; a `close` returning a promise tells when the stream is gone. Both get a signal that aborts
 when the connection closes, so a start in flight (a detection, an upload) stops, and `await connection.close()`
 resolves once the start and the connection's transports have stopped. Framing, keepalive and lost-connection handling are the same for
-both. Pi Roam uses it for a
-machine running `pi-env agent`, reached through a relayed channel:
+both. A-Pi Roam uses it for a
+machine running `a-pi-env agent`, reached through a relayed channel:
 
 ```ts
 const connection = new Connection({
 	transport: async (token, events) => {
 		const socket = await openChannel(); // anything carrying bytes both ways
-		socket.send(JSON.stringify({ type: "pi-env", token }));
+		socket.send(JSON.stringify({ type: "a-pi-env", token }));
 		socket.on("message", (bytes) => events.data(bytes));
 		socket.on("close", () => events.end("channel closed"));
 		return { write: (bytes) => socket.send(bytes), close: () => socket.close() };
@@ -143,7 +143,7 @@ run through Git Bash as `NodeExecutionEnv` runs them there; argv commands run di
 
 `npm run build:daemon` builds the daemon with Cargo. Build it before running apps from a source checkout: `bin/` holds
 the released daemons only in the published package, so `localDaemon()` falls back to the newest build in
-`daemon/target` (`@` file completion in local sessions needs it). The tests talk to `daemon/target/debug/pi-env` over a pipe, or to
+`daemon/target` (`@` file completion in local sessions needs it). The tests talk to `daemon/target/debug/a-pi-env` over a pipe, or to
 the binary named by `PI_ENV_DAEMON` (CI tests the release builds this way). They run Durable's env conformance suite
 against `RemoteExecutionEnv` and compare random operation sequences and Durable's tools against `NodeExecutionEnv` on
 the same machine. `test/ssh-external.test.ts` runs the suite over a real SSH server when `PI_ENV_SSH_HOST` is set.

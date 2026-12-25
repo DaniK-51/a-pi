@@ -1,5 +1,5 @@
 // A sign-in's links on Pi Roam's real server: a page links with its token as the second subprotocol and the server
-// answers the first (`pi-roam`, the page's), never echoing the token, and whichever name a page offers there; a link
+// answers the first (`a-pi-roam`, the page's), never echoing the token, and whichever name a page offers there; a link
 // without a token is refused; a revoke closes the links of that
 // sign-in and no other's, also of another device of the same person, and also after the sign-in plugin reloaded since
 // the link opened (the base keeps the link table); the page and its scripts load signed out, and a request carrying
@@ -7,13 +7,8 @@
 // roam-test: heavy (launches a copy of Pi Roam or applies with builds: a few at once, scripts/test-plan.ts)
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	createHost,
-	type PiRoamPrincipal,
-	webSocketLink,
-} from "@earendil-works/pi-roam/v1";
-import { ids, person, testServer } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, createHost, type PiRoamPrincipal, webSocketLink } from "@danik-51/a-pi-roam/v1";
+import { ids, person, testServer } from "@danik-51/a-pi-roam/v1/testing";
 import { kindE2E } from "../../../test/things/kind-e2e.ts";
 import { SignIns } from "../contract.server.ts";
 
@@ -41,7 +36,7 @@ const closedOf = (socket: WebSocket) =>
 		: new Promise<void>((resolve) => socket.addEventListener("close", () => resolve(), { once: true }));
 
 describe("a sign-in's links", () => {
-	it("open with the token as a subprotocol, answered `pi-roam`; a revoke closes that sign-in's and no other's", async () => {
+	it("open with the token as a subprotocol, answered `a-pi-roam`; a revoke closes that sign-in's and no other's", async () => {
 		const server = await testServer({}, context);
 		try {
 			const ada = (await person(server, { name: "Ada" }, context)).person;
@@ -51,12 +46,12 @@ describe("a sign-in's links", () => {
 					signIns.issue({ person: ada, name: "Ada", provider: "test", subject: ada, label, kind: "browser" }, ctx);
 				return [await issue("laptop"), await issue("phone")] as const;
 			}, context);
-			const refused = await linkAt(server.port, ["pi-roam"]);
+			const refused = await linkAt(server.port, ["a-pi-roam"]);
 			assert.notEqual(refused.readyState, WebSocket.OPEN, "no token: refused");
-			const first = await linkAt(server.port, ["pi-roam", `pi.token.${laptop.token}`]);
-			const second = await linkAt(server.port, ["pi-roam", `pi.token.${phone.token}`]);
+			const first = await linkAt(server.port, ["a-pi-roam", `pi.token.${laptop.token}`]);
+			const second = await linkAt(server.port, ["a-pi-roam", `pi.token.${phone.token}`]);
 			assert.equal(first.readyState, WebSocket.OPEN);
-			assert.equal(first.protocol, "pi-roam", "the token is never echoed");
+			assert.equal(first.protocol, "a-pi-roam", "the token is never echoed");
 			await server.host.root(
 				async (ctx) => (await ctx.get(SignIns, {})).revoke({ person: ada, signIn: laptop.signIn }, ctx),
 				context,
@@ -81,7 +76,7 @@ describe("a sign-in's links", () => {
 					),
 				context,
 			);
-			for (const offered of ["pi-roam", "another"]) {
+			for (const offered of ["a-pi-roam", "another"]) {
 				const link = await linkAt(server.port, [offered, `pi.token.${token}`]);
 				assert.equal(link.readyState, WebSocket.OPEN, offered);
 				assert.equal(link.protocol, offered);
@@ -115,7 +110,7 @@ describe("a sign-in's links", () => {
 						),
 					context,
 				);
-				const link = await linkAt(e.t.port, ["pi-roam", `pi.token.${issued.token}`]);
+				const link = await linkAt(e.t.port, ["a-pi-roam", `pi.token.${issued.token}`]);
 				assert.equal(link.readyState, WebSocket.OPEN);
 				// A client on the link answers the heartbeat, as a page's does: a silent link closes after 30 s, and the
 				// reload below takes longer than that on a loaded machine.

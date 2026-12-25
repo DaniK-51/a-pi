@@ -1842,7 +1842,7 @@
 		{
 			"name": "servers_list",
 			"title": "List available Pi servers",
-			"description": "List available Pi servers.\nLists online and recently offline Pi servers owned by the authenticated principal in the organization selected by the bearer credential. Machines running pi-env are listed with kind=env or kind=all.\n\nUse when: discover Pi servers available to the current authenticated principal.\nNote: Offline servers remain listed during their retention window.\nNote: An unknown status means live state could not be resolved and must not be treated as offline.\nRisk: read. HTTP: GET /v1/servers.",
+			"description": "List available Pi servers.\nLists online and recently offline Pi servers owned by the authenticated principal in the organization selected by the bearer credential. Machines running a-pi-env are listed with kind=env or kind=all.\n\nUse when: discover Pi servers available to the current authenticated principal.\nNote: Offline servers remain listed during their retention window.\nNote: An unknown status means live state could not be resolved and must not be treated as offline.\nRisk: read. HTTP: GET /v1/servers.",
 			"inputSchema": {
 				"type": "object",
 				"properties": {
@@ -1874,7 +1874,7 @@
 										"pi",
 										"env"
 									],
-									"description": "pi for a Pi, env for a machine running pi-env."
+									"description": "pi for a Pi, env for a machine running a-pi-env."
 								},
 								"status": {
 									"enum": [

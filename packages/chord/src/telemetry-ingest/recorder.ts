@@ -18,7 +18,7 @@ import {
 	type TelemetryPropagation,
 	type TelemetrySpan,
 	telemetryNow,
-} from "@earendil-works/pi-telemetry";
+} from "@danik-51/a-pi-telemetry";
 
 /** What a recorder hands its owner at once: settled spans and metric aggregates. */
 export type TelemetryBatch = { readonly spans: StoredSpan[]; readonly metrics: StoredMetric[] };
@@ -188,7 +188,7 @@ export class TelemetryRecorder implements TelemetryContext, TelemetryPropagation
 		this.#prefix ??= this.#scope();
 		const id = `${this.#prefix}:${++this.#sequence}`;
 		const identity = { id, traceId: parent?.traceId ?? id };
-		// The start on the clock pi-telemetry's adapters share; the end and events by the monotonic clock from it.
+		// The start on the clock a-pi-telemetry's adapters share; the end and events by the monotonic clock from it.
 		const started = telemetryNow();
 		const clock = performance.now();
 		const events: { name: string; timeMs: number; attributes: SpanAttributes }[] = [];

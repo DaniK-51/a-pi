@@ -1,8 +1,8 @@
 // Both tabs keep the Inbox's newest-first order across pages.
 
+import type { RequestId, RequestView } from "@danik-51/a-pi-roam/v1";
+import { ActionRow, RowList, useMessages, useNarrowViewport, type useRequest } from "@danik-51/a-pi-roam/v1/web";
 import { Button, Chip, Stack, Text } from "@earendil-works/elanor-react";
-import type { RequestId, RequestView } from "@earendil-works/pi-roam/v1";
-import { ActionRow, RowList, useMessages, useNarrowViewport, type useRequest } from "@earendil-works/pi-roam/v1/web";
 import { useId, useLayoutEffect, useRef } from "react";
 import styles from "./inbox.module.css";
 import { InboxActions } from "./inbox-actions.tsx";

@@ -1,7 +1,7 @@
 // German catalog for pi.radius.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/radius";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/radius";
 
 const MOMENT: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };
 
@@ -90,7 +90,7 @@ export const catalog = {
 		addToPi: "Zu Pi hinzufügen",
 		addMachine: "Rechner hinzufügen",
 		addHint:
-			"Führe einen dieser Befehle auf dem Rechner aus, den du hinzufügen möchtest. Er installiert den Radius-Agenten (pi-env), der den Rechner mit Radius verbindet. Danach erscheint der Rechner hier unter deinen Rechnern und, solange der Schalter eingeschaltet ist, automatisch in Pi.",
+			"Führe einen dieser Befehle auf dem Rechner aus, den du hinzufügen möchtest. Er installiert den Radius-Agenten (a-pi-env), der den Rechner mit Radius verbindet. Danach erscheint der Rechner hier unter deinen Rechnern und, solange der Schalter eingeschaltet ist, automatisch in Pi.",
 		asking: "Code wird bei Radius angefragt…",
 		expires: (at: string) => `Der Code ist einmalig bis ${formatTime(at, MOMENT)} gültig.`,
 		shell: "macOS und Linux",
@@ -115,12 +115,12 @@ export const catalog = {
 		thisDevice: "Dieses Gerät",
 		deviceSwitch: "Dieses Gerät zu Radius hinzufügen",
 		deviceHint:
-			"Installiert den Radius-Agenten (pi-env) auf diesem Gerät, damit es einer deiner Rechner bei Radius ist und deine anderen Pis es erreichen. Ausschalten entfernt es aus Radius.",
+			"Installiert den Radius-Agenten (a-pi-env) auf diesem Gerät, damit es einer deiner Rechner bei Radius ist und deine anderen Pis es erreichen. Ausschalten entfernt es aus Radius.",
 		deviceSignedOut:
 			"Melde dieses Pi unter Global → Radius-Verbindung bei Radius an, um dieses Gerät zu Radius hinzuzufügen.",
 		deviceStopped: "Läuft nicht",
 		deviceByHand: "Von Hand installiert",
-		deviceVersion: (version: string) => `pi-env ${version}`,
+		deviceVersion: (version: string) => `a-pi-env ${version}`,
 		deviceOther: (gateway: string) =>
 			`Der Radius-Agent dieses Geräts ist mit einem anderen Radius-Konto oder Radius verbunden (${gateway}). Ersetze ihn, um das Konto dieses Pi zu nutzen.`,
 		deviceOtherNamed: (name: string, gateway: string) =>
@@ -138,7 +138,7 @@ export const catalog = {
 			"Dieses Gerät wurde bei Radius entfernt. Sein von Hand installierter Agent bleibt, wie er ist. Schalte dies ein, um das Gerät wieder hinzuzufügen, oder deinstalliere den Agenten.",
 		deviceUninstall: "Agenten von diesem Gerät deinstallieren",
 		deviceFailed:
-			"Der Radius-Agent (pi-env) dieses Geräts ließ sich nicht verwenden. Die Details zeigen, was schiefging.",
+			"Der Radius-Agent (a-pi-env) dieses Geräts ließ sich nicht verwenden. Die Details zeigen, was schiefging.",
 		deviceChanged:
 			"Der Radius-Agent dieses Geräts hat sich inzwischen geändert. Sieh ihn dir noch einmal an und versuche es dann erneut.",
 		ownerOnlyDevice: "Nur ein Eigentümer dieses Pi kann dieses Gerät zu Radius hinzufügen oder dort entfernen.",
@@ -146,7 +146,7 @@ export const catalog = {
 		notAgent: "Nur der Agent einer Sitzung, der auf diesem Rechner arbeitet, darf sich mit ihm verbinden.",
 		staleTarget: "Diese Verbindung zum Rechner ist nicht mehr gültig. Frage den Rechner erneut an.",
 		machineOffline:
-			"Der Rechner ist nicht mit Radius verbunden. Er ist ausgeschaltet oder im Ruhezustand, oder sein pi-env-Agent läuft nicht. Starte ihn und versuche es erneut.",
+			"Der Rechner ist nicht mit Radius verbunden. Er ist ausgeschaltet oder im Ruhezustand, oder sein a-pi-env-Agent läuft nicht. Starte ihn und versuche es erneut.",
 		machineRemoved: "Der Rechner wurde aus Radius entfernt. Registriere ihn erneut oder lösche ihn in Pi.",
 		connectFailed: "Die Verbindung zum Rechner über Radius ist fehlgeschlagen. Die Details zeigen, was schiefging.",
 		remote: "Fernzugriff",
@@ -184,6 +184,6 @@ export const catalog = {
 		forwardsFailed:
 			"Die Portweiterleitungen des Rechners waren nicht erreichbar. Die Details zeigen, was schiefging.",
 		machineNoForwards:
-			"Der Radius-Agent (pi-env) dieses Rechners ist zu alt, um Ports weiterzuleiten. Aktualisiere ihn auf dem Rechner.",
+			"Der Radius-Agent (a-pi-env) dieses Rechners ist zu alt, um Ports weiterzuleiten. Aktualisiere ihn auf dem Rechner.",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

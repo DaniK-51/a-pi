@@ -30,9 +30,9 @@ import {
 	plugin,
 	until,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { makeThing, OneThing, ThingBlocks, Things } from "@earendil-works/pi-roam/v1/server";
-import { ids, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { makeThing, OneThing, ThingBlocks, Things } from "@danik-51/a-pi-roam/v1/server";
+import { ids, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { deviceRuntime, type PolicedConfig, policedConfig } from "../../../test/device-runtime.ts";
 import { BOX_HOME, BoxConnects, connectedBoxes, TestBox } from "../../../test/test-machine.ts";
 import { BY } from "../../../test/things/kind-server.ts";
@@ -78,7 +78,7 @@ let dir: string;
 
 beforeEach(async () => {
 	boxes = new BoxConnects();
-	dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-keeper-")));
+	dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-keeper-")));
 	w = await world(context, [deviceRuntime(dir, () => w.host), ENVIRONMENTS, connectedBoxes(boxes), OTHER_HOSTS]);
 	open = w;
 	box = await makeBox("Build box");
@@ -480,7 +480,7 @@ describe("a machine device policy restricts", () => {
 	beforeEach(async () => {
 		// This describe's own world, its runtime reading a device policy folder of the test's own.
 		await w.close(context);
-		admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-keeper-admin-")));
+		admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-keeper-admin-")));
 		reader = await policedConfig(dir, admin, context);
 		w = await world(context, [deviceRuntime(dir, () => w.host, reader), ENVIRONMENTS, connectedBoxes(boxes)]);
 		open = w;

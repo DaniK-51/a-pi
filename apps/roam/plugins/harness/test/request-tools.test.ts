@@ -16,9 +16,9 @@ import {
 	sessionOf,
 	Workspace,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { raiseAsServer, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { raiseAsServer, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	owner,
 	person,
@@ -27,7 +27,7 @@ import {
 	type TestServer,
 	testHarness,
 	testServer,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import {
 	AskElevation,
 	fauxAssistantMessage,
@@ -36,7 +36,7 @@ import {
 	raiseAsAgents,
 	ThingRequest,
 	withChordHost,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 
 const PROBE = fileURLToPath(new URL("../../../test/plugins/request-raise-probe/", import.meta.url));
 

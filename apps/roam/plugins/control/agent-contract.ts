@@ -30,7 +30,7 @@ import {
 	SwitchRequest,
 	str,
 	union,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { InstallAnswer, SOURCE_TEXT, SourceRow, SourcesChanged, SwitchedAnswer } from "./contract.ts";
 import { controlPlugin } from "./plugin.ts";
 
@@ -75,7 +75,7 @@ export const AgentConfig = obj({ files: arr(ConfigFileReport), checked: bool() }
 export type AgentConfig = Static<typeof AgentConfig>;
 
 /**
- * A plugin as the agents' list shows it, as `pi-roam plugin list --json` prints it: its name, title and description,
+ * A plugin as the agents' list shows it, as `a-pi-roam plugin list --json` prints it: its name, title and description,
  * where it comes from, its switch (`null`: refused or shadowed), its state on the Plugins page (its kind), the plugins
  * it requires and those of them that are off.
  */
@@ -97,7 +97,7 @@ export const AgentPluginList = obj({ plugins: arr(AgentPluginRow) });
 export type AgentPluginList = Static<typeof AgentPluginList>;
 
 /**
- * A new plugin's answer (the agents' `new`, `pi-roam plugin new` through the control plugin's `plugin-new`): the folder
+ * A new plugin's answer (the agents' `new`, `a-pi-roam plugin new` through the control plugin's `plugin-new`): the folder
  * the scaffold made, always, with its files; the install of it as a folder source as the sources answered it, or
  * `not_known` (its answer was lost: the sources object released, a disconnect); the lines the command prints and the
  * tool shows after the made folder, and whether it failed (`sourceAnswer`'s verdict; `not_known` always).

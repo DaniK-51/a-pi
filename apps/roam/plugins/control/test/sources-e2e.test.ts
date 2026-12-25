@@ -9,9 +9,9 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { after, afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type JsonValue } from "@earendil-works/pi-roam/v1";
-import { ServerCommands } from "@earendil-works/pi-roam/v1/server";
-import { ids, owner, type TestServer, testServer } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type JsonValue } from "@danik-51/a-pi-roam/v1";
+import { ServerCommands } from "@danik-51/a-pi-roam/v1/server";
+import { ids, owner, type TestServer, testServer } from "@danik-51/a-pi-roam/v1/testing";
 import { folders, gitRepository, plugin } from "../../../test/plugin-sources/sources-server.ts";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { ControlPlugins } from "../contract.ts";
@@ -20,7 +20,7 @@ const { temp, clean } = folders();
 after(clean);
 
 /** A server facet that builds. */
-const SERVER_OK = 'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const SERVER_OK = 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 let server: TestServer | undefined;
 /** The folder source of `z.base`, installed before each case. */
@@ -53,7 +53,7 @@ async function repository(name: string, requires: readonly string[] = [], folder
 	return dir;
 }
 
-/** Runs the control's server command `name` with `args`, as `pi-roam` sends it. */
+/** Runs the control's server command `name` with `args`, as `a-pi-roam` sends it. */
 async function command<T>(name: string, args: JsonValue): Promise<T> {
 	const found = (await server!.host.registry(ServerCommands, context)).value.get(name);
 	assert.ok(found, `the command ${name}`);
@@ -101,8 +101,8 @@ describe("a preview and the plugins found", () => {
 	});
 });
 
-describe("pi-roam plugin remove", () => {
-	// Opus, ERNDL-1737 5a/5b review (S1): only the key was taken, which `pi-roam plugin sources` prints only in --json.
+describe("a-pi-roam plugin remove", () => {
+	// Opus, ERNDL-1737 5a/5b review (S1): only the key was taken, which `a-pi-roam plugin sources` prints only in --json.
 	it("takes a source by the folder that added it, relative to the command's working folder", async () => {
 		const removed = await command<{ sources: { outcome: { kind: string } }[] }>("plugin-remove", {
 			source: "./z.base",

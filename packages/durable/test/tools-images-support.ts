@@ -4,9 +4,9 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import type { Model } from "@earendil-works/pi-ai";
-import type { ToolDiagnostic, ToolExecutionApi, ToolExecutionResult } from "@earendil-works/pi-durable";
+import type { Model } from "@danik-51/a-pi-ai";
+import type { ToolDiagnostic, ToolExecutionApi, ToolExecutionResult } from "@danik-51/a-pi-durable";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
 import { expect } from "vitest";
 import { afterEachFile, beforeEachFile } from "../../../vitest.support-hooks.ts";
 import { NodeExecutionEnv } from "../src/env/node.ts";
@@ -14,7 +14,7 @@ import type { ImageProcessor } from "../src/tools/image-processor.ts";
 import { createReadTool } from "../src/tools/read.ts";
 
 /** The directory `read` writes its files into: made again for each test file sharing the worker. */
-export const directory = mkdtempSync(join(tmpdir(), "pi-durable-images-"));
+export const directory = mkdtempSync(join(tmpdir(), "a-pi-durable-images-"));
 
 beforeEachFile(() => mkdirSync(directory, { recursive: true }));
 

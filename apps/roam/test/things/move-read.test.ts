@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { mayGo } from "../../src/things/move-read.ts";
 
 const moved = { workspace: ids.workspace("moved"), parent: ids.workspace("pi") };

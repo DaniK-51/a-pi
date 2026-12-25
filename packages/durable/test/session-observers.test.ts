@@ -1,8 +1,6 @@
 // Tests for `Session.observeDoc()`, the synchronous observer of one document address that watches are built on.
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
-import { withAbortSignal } from "@earendil-works/chord/context";
-import type { WatchCall, WatchEnd } from "@earendil-works/chord/watch";
 import {
 	type CommitObserver,
 	type ConversationId,
@@ -11,7 +9,9 @@ import {
 	type Observation,
 	type Observer,
 	type ReportInfo,
-} from "@earendil-works/pi-durable";
+} from "@danik-51/a-pi-durable";
+import { withAbortSignal } from "@danik-51/chord/context";
+import type { WatchCall, WatchEnd } from "@danik-51/chord/watch";
 import { describe, expect, it } from "vitest";
 import { SessionImpl } from "../src/session/session.ts";
 import { ControlledStorage, context, createConversation, flush } from "./session-support.ts";

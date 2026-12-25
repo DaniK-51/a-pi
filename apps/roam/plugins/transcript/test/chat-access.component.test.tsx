@@ -11,8 +11,8 @@ import {
 	type GroupId,
 	type PersonId,
 	type SessionId,
-} from "@earendil-works/pi-roam/v1";
-import { Components, componentOf } from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1";
+import { Components, componentOf } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { heldProbe } from "../../../test/held-probe.ts";
 import { BY } from "../../../test/world-page.tsx";

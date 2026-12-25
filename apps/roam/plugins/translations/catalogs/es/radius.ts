@@ -1,7 +1,7 @@
 // Spanish catalog for pi.radius.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/radius";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/radius";
 
 const MOMENT: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };
 
@@ -92,7 +92,7 @@ export const catalog = {
 		addToPi: "Añadir a Pi",
 		addMachine: "Añadir un equipo",
 		addHint:
-			"Ejecuta uno de estos comandos en el equipo que quieres añadir. Instala el agente de Radius (pi-env), que conecta el equipo con Radius. Después aparece aquí entre tus equipos, y en Pi automáticamente mientras el interruptor esté activado.",
+			"Ejecuta uno de estos comandos en el equipo que quieres añadir. Instala el agente de Radius (a-pi-env), que conecta el equipo con Radius. Después aparece aquí entre tus equipos, y en Pi automáticamente mientras el interruptor esté activado.",
 		asking: "Pidiendo un código a Radius…",
 		expires: (at: string) => `El código sirve una sola vez, hasta el ${formatTime(at, MOMENT)}.`,
 		shell: "macOS y Linux",
@@ -117,12 +117,12 @@ export const catalog = {
 		thisDevice: "Este dispositivo",
 		deviceSwitch: "Añadir este dispositivo a Radius",
 		deviceHint:
-			"Instala el agente de Radius (pi-env) en este dispositivo para que sea uno de tus equipos en Radius y tus otros Pi accedan a él. Al desactivarlo, se quita de Radius.",
+			"Instala el agente de Radius (a-pi-env) en este dispositivo para que sea uno de tus equipos en Radius y tus otros Pi accedan a él. Al desactivarlo, se quita de Radius.",
 		deviceSignedOut:
 			"Inicia sesión en Radius con este Pi en Global → Conexión con Radius para añadir este dispositivo a Radius.",
 		deviceStopped: "No se está ejecutando",
 		deviceByHand: "Instalado a mano",
-		deviceVersion: (version: string) => `pi-env ${version}`,
+		deviceVersion: (version: string) => `a-pi-env ${version}`,
 		deviceOther: (gateway: string) =>
 			`El agente de Radius de este dispositivo está conectado a otra cuenta de Radius o a otro Radius (${gateway}). Reemplázalo para usar la cuenta de este Pi.`,
 		deviceOtherNamed: (name: string, gateway: string) =>
@@ -139,7 +139,8 @@ export const catalog = {
 		deviceRevoked:
 			"Este dispositivo se quitó de Radius. Su agente, instalado a mano, se queda como está. Activa esto para volver a añadir el dispositivo, o desinstala el agente.",
 		deviceUninstall: "Desinstalar el agente de este dispositivo",
-		deviceFailed: "No se pudo usar el agente de Radius (pi-env) de este dispositivo. Los detalles indican qué falló.",
+		deviceFailed:
+			"No se pudo usar el agente de Radius (a-pi-env) de este dispositivo. Los detalles indican qué falló.",
 		deviceChanged:
 			"El agente de Radius de este dispositivo ha cambiado mientras tanto. Revísalo de nuevo y después vuelve a intentarlo.",
 		ownerOnlyDevice: "Solo un propietario de este Pi puede añadir este dispositivo a Radius o quitarlo de allí.",
@@ -147,7 +148,7 @@ export const catalog = {
 		notAgent: "Solo el agente de una sesión que trabaja en este equipo puede conectarse a él.",
 		staleTarget: "Esta conexión con el equipo ya no es válida. Vuelve a pedir el equipo.",
 		machineOffline:
-			"El equipo no está conectado a Radius. Está apagado o en reposo, o su agente pi-env no se está ejecutando. Inícialo y vuelve a intentarlo.",
+			"El equipo no está conectado a Radius. Está apagado o en reposo, o su agente a-pi-env no se está ejecutando. Inícialo y vuelve a intentarlo.",
 		machineRemoved: "El equipo se quitó de Radius. Vuelve a registrarlo o elimínalo en Pi.",
 		connectFailed: "No se pudo conectar con el equipo a través de Radius. Los detalles indican qué falló.",
 		remote: "Acceso remoto",
@@ -183,6 +184,6 @@ export const catalog = {
 		ownPort: (port: number) => `El puerto ${port} pertenece a este Pi. Nunca se reenvía.`,
 		forwardsFailed: "No se pudo acceder a los reenvíos de puerto del equipo. Los detalles indican qué falló.",
 		machineNoForwards:
-			"El agente de Radius (pi-env) de este equipo es demasiado antiguo para reenviar puertos. Actualízalo en el equipo.",
+			"El agente de Radius (a-pi-env) de este equipo es demasiado antiguo para reenviar puertos. Actualízalo en el equipo.",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

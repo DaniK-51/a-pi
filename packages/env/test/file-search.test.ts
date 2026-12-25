@@ -1,8 +1,8 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import { type FileSearch, getOrThrow } from "@earendil-works/pi-durable/env";
+import { type FileSearch, getOrThrow } from "@danik-51/a-pi-durable/env";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import { afterAll, describe, expect, it } from "vitest";
 import { Connection } from "../src/connection.ts";
 import { LocalExecutionEnv } from "../src/list-files.ts";
@@ -18,7 +18,7 @@ afterAll(() => {
 });
 
 function tree(files: string[]): string {
-	const root = mkdtempSync(join(tmpdir(), "pi-env-search-"));
+	const root = mkdtempSync(join(tmpdir(), "a-pi-env-search-"));
 	dirs.push(root);
 	for (const file of files) {
 		mkdirSync(dirname(join(root, file)), { recursive: true });
@@ -45,7 +45,7 @@ async function settled(search: FileSearch, text: string): Promise<string[]> {
 describe("openFileSearch", () => {
 	it("searches through the daemon of a remote environment and of this machine", async () => {
 		const root = tree(["Development/pi/README.md", "Development/notes.txt", ".cache/x/development.log"]);
-		const remote = new RemoteExecutionEnv({ connection: connect([daemon]), id: "pi-env:test", cwd: root });
+		const remote = new RemoteExecutionEnv({ connection: connect([daemon]), id: "a-pi-env:test", cwd: root });
 		const local = new LocalExecutionEnv({ cwd: root, connection: connect([daemon]) });
 		for (const env of [remote, local]) {
 			const search = getOrThrow(await env.openFileSearch(".", undefined, context));
@@ -59,7 +59,7 @@ describe("openFileSearch", () => {
 
 	it("fails with not_found for a missing directory and invalid for a bad bound", async () => {
 		const root = tree(["file"]);
-		const env = new RemoteExecutionEnv({ connection: connect([daemon]), id: "pi-env:test", cwd: root });
+		const env = new RemoteExecutionEnv({ connection: connect([daemon]), id: "a-pi-env:test", cwd: root });
 		const missing = await env.openFileSearch("missing", undefined, context);
 		expect(missing.ok ? "ok" : missing.error.code).toBe("not_found");
 		const bad = await env.openFileSearch(".", { maxEntries: 0 }, context);
@@ -70,7 +70,7 @@ describe("openFileSearch", () => {
 		const root = tree(["file"]);
 		const old = new RemoteExecutionEnv({
 			connection: connect([process.execPath, join(import.meta.dirname, "old-daemon.ts")]),
-			id: "pi-env:old",
+			id: "a-pi-env:old",
 			cwd: root,
 		});
 		const opened = await old.openFileSearch(".", undefined, context);

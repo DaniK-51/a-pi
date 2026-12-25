@@ -10,8 +10,8 @@ of a message. Each is a configuration a place sets for the sessions below it.
   no length limit. They add up: every one from Global down reaches a session's agents, the farthest place's first,
   each place's by name, unless one is disabled at a place on the way. Any number per place; none ships.
 - **AGENTS.md files** (`pi.prompt.agents-files`, a configuration): three switches, all on unless set, for which files
-  reach the prompt: Home folder on this Pi's machine, Home folder on the session's machine (each `~/.config/pi`), and
-  Working folder and parents. Pi has one, seeded at Global (fixed there); a nearer one replaces it for its subtree
+  reach the prompt: Home folder on this A-Pi's machine, Home folder on the session's machine (each `~/.config/a-pi`), and
+  Working folder and parents. A-Pi has one, seeded at Global (fixed there); a nearer one replaces it for its subtree
   (Override here).
 - **Skills** (`pi.prompt.skills`, a configuration): two switches, Home folder skills and Project skills, for the skills offered
   to the agents. Seeded at Global; Override here.
@@ -43,13 +43,13 @@ Viewer:
   `templates`.
 
 The files you can write for this, on the machine you work on:
-- AGENTS.md: in `~/.config/pi` (the global file) and in each folder from `/` down to the working folder, the first of
+- AGENTS.md: in `~/.config/a-pi` (the global file) and in each folder from `/` down to the working folder, the first of
   `AGENTS.override.md`, `AGENTS.md`, `AGENTS.MD`, `CLAUDE.md`, `CLAUDE.MD`.
 - Skills: a folder holding a `SKILL.md` (frontmatter `name`, else the folder's name; `description`, required;
-  `disable-model-invocation: true` offers it only when mentioned). Home folder skills in `~/.config/pi/skills` and
-  `~/.agents/skills`; project skills in the working folder's `.pi/skills`, and `.agents/skills` in it and each folder
+  `disable-model-invocation: true` offers it only when mentioned). Home folder skills in `~/.config/a-pi/skills` and
+  `~/.agents/skills`; project skills in the working folder's `.a-pi/skills`, and `.agents/skills` in it and each folder
   above it up to the git root. Project ones come first; of one name the first is kept.
-- Prompt templates: the direct `.md` files of `~/.config/pi/prompts` (user) and the working folder's `.pi/prompts`
+- Prompt templates: the direct `.md` files of `~/.config/a-pi/prompts` (user) and the working folder's `.a-pi/prompts`
   (project); the name is the file's less `.md`; frontmatter `description` (else the first line) and `argument-hint`;
   the body takes `$1`, `$@`, `$ARGUMENTS`, `${@:N}` and `${N:-default}`.
 
@@ -87,16 +87,16 @@ description: Cut a release: bump the version, write the changelog, tag.
   require `pi.files`.
 - A template named `compact` is left out: `/compact` is the composer's own command. A name with a space is never
   offered. An unknown template, a file that can't be read or no machine: the text is sent as typed.
-- Not read: pi's `~/.pi/agent/skills` and `~/.pi/agent/prompts`, settings' paths, packages, ignore files.
+- Not read: a-pi's `~/.a-pi/agent/skills` and `~/.a-pi/agent/prompts`, settings' paths, packages, ignore files.
 
 ## Configuration
 
-`pi.json`'s `kinds` entries set the switches of Pi's seeded things: `"pi.prompt.agents-files"` (`serverGlobal`,
+`pi.json`'s `kinds` entries set the switches of A-Pi's seeded things: `"pi.prompt.agents-files"` (`serverGlobal`,
 `machineGlobal`, `workingFolder`), `"pi.prompt.skills"` and `"pi.prompt.templates"` (`user`, `project`), each a
 boolean; `lock: true` withholds Edit while it is in force.
 
 ## More
 
-`pi:target-api` ("Built-in kinds an app makes", "Mentions"), `pi:harness` ("Prompt sections"). Related plugins:
+`a-pi:target-api` ("Built-in kinds an app makes", "Mentions"), `a-pi:harness` ("Prompt sections"). Related plugins:
 `pi.harness` (the prompt's other sections), `pi.mentions` (`@`), `pi.transcript` (the composer), `pi.sessions` (where
 new sessions start), `pi.environments` (machines and the machine rule).

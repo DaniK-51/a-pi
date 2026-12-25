@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, PublicBase } from "@earendil-works/pi-roam/v1";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { usePublicHref } from "@earendil-works/pi-roam/v1/web";
+import { BACKGROUND_CONTEXT as context, PublicBase } from "@danik-51/a-pi-roam/v1";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { usePublicHref } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { RelayAddress } from "./plugins/relay-address/contract.ts";
 

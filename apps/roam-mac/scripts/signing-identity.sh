@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # The release's signing identity (ERNDL-1326), sourced by sign-app.sh and dmg.sh from apps/roam-mac: two settings with
-# Xcode's names, as pi-roam-mac-release.yml sets them from its RELEASE_TEAM and RELEASE_IDENTITY (ERNDL-1089), else
+# Xcode's names, as a-pi-roam-mac-release.yml sets them from its RELEASE_TEAM and RELEASE_IDENTITY (ERNDL-1089), else
 # from an optional .env there, which git ignores:
 #
 #   DEVELOPMENT_TEAM      the Team ID a release is signed by, e.g. 6R72WLY85S

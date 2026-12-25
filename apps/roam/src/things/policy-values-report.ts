@@ -23,7 +23,7 @@ import {
 	type TableItem,
 	union,
 	unknown,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { type ConfigLayer, ConfigLayer as ConfigLayerSchema } from "../api/v1/shared/config-layer.ts";
 import type { ConfigEntryReport } from "../config/config-file.ts";
 import { pointerOf, shownValue } from "../config/display.ts";

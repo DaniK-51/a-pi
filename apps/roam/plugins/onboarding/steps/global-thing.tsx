@@ -2,8 +2,8 @@
 // defaults, coding tools, AGENTS.md files and skills, each the one living in Global (none comes down to it); and what
 // the rows show while that hold isn't ready (`NotShown`).
 
-import { type AnyKind, idOf, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { ErrorLine, type Hold, NotAvailable, type Read, useThing, useThings } from "@earendil-works/pi-roam/v1/web";
+import { type AnyKind, idOf, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { ErrorLine, type Hold, NotAvailable, type Read, useThing, useThings } from "@danik-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 
 /**

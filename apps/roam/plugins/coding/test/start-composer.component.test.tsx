@@ -10,14 +10,14 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { MentionPart, MentionTypeName } from "@earendil-works/pi-roam/v1/mentions";
-import { SessionModels } from "@earendil-works/pi-roam/v1/providers";
-import { AgentConversation, SessionDefaultsKind, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { navigate } from "@earendil-works/pi-roam/v1/web";
-import { dragMentions } from "@earendil-works/pi-roam/v1/web/mentions";
+import { BACKGROUND_CONTEXT as context, type SessionId, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { MentionPart, MentionTypeName } from "@danik-51/a-pi-roam/v1/mentions";
+import { SessionModels } from "@danik-51/a-pi-roam/v1/providers";
+import { AgentConversation, SessionDefaultsKind, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { DESKTOP, PHONE, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { navigate } from "@danik-51/a-pi-roam/v1/web";
+import { dragMentions } from "@danik-51/a-pi-roam/v1/web/mentions";
 import { waitFor } from "@testing-library/dom";
 import { codingPage } from "../../../test/coding-page.tsx";
 import { modelProvider } from "../../../test/component-world.node.ts";

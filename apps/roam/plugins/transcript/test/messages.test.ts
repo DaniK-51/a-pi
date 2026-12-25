@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { createLanguage } from "@earendil-works/pi-roam/v1";
+import { createLanguage } from "@danik-51/a-pi-roam/v1";
 import { costFigure, messages } from "../messages.ts";
 
 /** A language of `locale` with no catalog of its own (texts from the first catalog, numbers in the locale's form). */

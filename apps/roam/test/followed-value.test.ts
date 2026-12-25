@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
 import { FollowedValue } from "../src/followed-value.ts";
 import { recording } from "./observer.ts";
 

@@ -6,7 +6,7 @@
 # kept, a report of another format).
 
 unset GITHUB_STEP_SUMMARY
-modules=Contents/Resources/runtime/pi-roam/node_modules
+modules=Contents/Resources/runtime/a-pi-roam/node_modules
 
 # A Pi Roam Dev.app at $1 with package `a` at version $2 and package `@s/b` 1.0.0.
 contents_app() {
@@ -28,8 +28,8 @@ package() {
 # The channel answers run $1 (none: no build yet); `gh run download` hands out $scratch/reports/<run>, if there.
 channel() {
 	stand_in_dl
-	mkdir -p "$scratch/dl/pi-roam-mac-dev"
-	if [ -n "$1" ]; then echo "{ \"run\": $1 }" >"$scratch/dl/pi-roam-mac-dev/nightly"; fi
+	mkdir -p "$scratch/dl/a-pi-roam-mac-dev"
+	if [ -n "$1" ]; then echo "{ \"run\": $1 }" >"$scratch/dl/a-pi-roam-mac-dev/nightly"; fi
 	mkdir -p "$scratch/bin"
 	cat >"$scratch/bin/gh" <<-GH
 		#!/bin/bash
@@ -42,7 +42,7 @@ channel() {
 
 # contents.sh on the app at $1 into $2.
 report() {
-	PATH="$scratch/bin:$PATH" scripts/contents.sh "$1" /usr/bin/true "$dl/pi-roam-mac-dev/nightly" "$2"
+	PATH="$scratch/bin:$PATH" scripts/contents.sh "$1" /usr/bin/true "$dl/a-pi-roam-mac-dev/nightly" "$2"
 }
 
 test_a_report_lists_files_packages_and_code() {
@@ -54,7 +54,7 @@ test_a_report_lists_files_packages_and_code() {
 	[ "$(tail -n +2 "$scratch/out/packages.tsv")" = $'@s/b\t@s/b\t1.0.0\na\ta\t1.0.0' ] ||
 		fail "packages.tsv: $(cat "$scratch/out/packages.tsv")"
 	grep -q $'^\\.\t' "$scratch/out/code.tsv" || fail "code.tsv: $(cat "$scratch/out/code.tsv")"
-	grep -qF "No diff: $dl/pi-roam-mac-dev/nightly has no build yet." "$scratch/out/summary.md" ||
+	grep -qF "No diff: $dl/a-pi-roam-mac-dev/nightly has no build yet." "$scratch/out/summary.md" ||
 		fail "summary.md: $(cat "$scratch/out/summary.md")"
 }
 

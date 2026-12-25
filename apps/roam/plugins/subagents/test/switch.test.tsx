@@ -7,10 +7,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { idOf, Workspace } from "@earendil-works/pi-roam/v1";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { AddThing, ThingPart } from "@earendil-works/pi-roam/v1/web";
+import { idOf, Workspace } from "@danik-51/a-pi-roam/v1";
+import { DESKTOP, PHONE, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { AddThing, ThingPart } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { devicePolicy } from "../../../test/component-world.node.ts";
 import { ownerCalls } from "../../../test/owner-calls.node.ts";

@@ -1,6 +1,6 @@
 // The providers plugin's texts people see, the refusals a person can cause among them.
 
-import { formatNumber, formatTime } from "@earendil-works/pi-roam/v1";
+import { formatNumber, formatTime } from "@danik-51/a-pi-roam/v1";
 import { providersPlugin } from "./plugin.ts";
 
 /** How `refreshedAt` shows the time: one options object, so Chord keeps one formatter for it per reader's language. */
@@ -56,7 +56,7 @@ export const messages = providersPlugin.messages({
 		// The prompt cache settings.
 		promptCache: "Prompt cache",
 		cacheRetention: "Cache retention",
-		/** pi-ai's prompt cache retention tiers; how long each lasts is the model's. */
+		/** a-pi-ai's prompt cache retention tiers; how long each lasts is the model's. */
 		retentionShort: "Short",
 		retentionLong: "Long",
 		/** A tier with the lifetimes its models give it: "Short (5 minutes)". */
@@ -153,7 +153,7 @@ export const messages = providersPlugin.messages({
 		keptField: (file: string) => `Set in this Pi's ${file}: edit the file to change it.`,
 		keyInFile: (file: string) => `Its key is set in ${file}: no sign-in here.`,
 		keeperWaiting: "Its provider can't be loaded now: kept as it was.",
-		keptPending: "Its entry in models.json isn't in force now: see `pi-roam config check`.",
+		keptPending: "Its entry in models.json isn't in force now: see `a-pi-roam config check`.",
 		configNoLongerFits: "Its configuration no longer fits: edit it as JSON.",
 		// A provider's configuration in its Settings (`config-sheets.tsx`), under its heading.
 		connection: "Connection",

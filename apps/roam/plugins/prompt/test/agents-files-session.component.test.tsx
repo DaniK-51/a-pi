@@ -9,9 +9,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/pi-roam/v1/testing";
-import { useThing } from "@earendil-works/pi-roam/v1/web";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { DESKTOP, PHONE, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
+import { useThing } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { BY, present } from "../../../test/world-page.tsx";
 import { AgentsFilesSettings, FILE_SWITCHES } from "../agents-files-form.tsx";

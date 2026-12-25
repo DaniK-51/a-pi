@@ -9,14 +9,14 @@ import { mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, PluginError } from "@earendil-works/pi-roam/v1";
-import { FileSystemSyncRemote, NodeExecutionEnv } from "@earendil-works/pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, PluginError } from "@danik-51/a-pi-roam/v1";
+import { FileSystemSyncRemote, NodeExecutionEnv } from "@danik-51/a-pi-roam/v1/server";
 import {
 	FileSyncStateStore,
 	FlushScheduler,
 	type SessionSyncUploader,
 	uploadSession,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { eventually } from "../../../test/until.ts";
 import type { BackupStatus } from "../contract.ts";
@@ -46,7 +46,7 @@ type World = {
 
 /** Runs `test` on a store of its own and a folder of its own, both removed after. */
 async function withStore(test: (world: World) => Promise<void>): Promise<void> {
-	const dir = await mkdtemp(join(tmpdir(), "pi-roam-backup-uploader-"));
+	const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-backup-uploader-"));
 	const target = join(dir, "target");
 	await mkdir(target);
 	const opened = await storeWithWriter();

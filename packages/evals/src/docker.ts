@@ -36,7 +36,7 @@ function requireSuccess(command: string, args: readonly string[]): void {
 }
 
 export function buildImages(): BuiltImages {
-	const prefix = `pi-evals-${createHash("sha256").update(repositoryRoot).digest("hex").slice(0, 12)}`;
+	const prefix = `a-pi-evals-${createHash("sha256").update(repositoryRoot).digest("hex").slice(0, 12)}`;
 	const images = {
 		without_docs: { name: `${prefix}-without-docs:local`, id: "" },
 		with_docs: { name: `${prefix}-with-docs:local`, id: "" },

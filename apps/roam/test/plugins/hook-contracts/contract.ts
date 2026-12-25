@@ -18,7 +18,7 @@ import {
 	type Static,
 	str,
 	viewer,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { hookContractsPlugin } from "./plugin.ts";
 
 /** An entry of a journal: its id, its text, when it was written (unique in its journal). */

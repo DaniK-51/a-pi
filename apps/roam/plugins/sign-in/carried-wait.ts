@@ -5,7 +5,7 @@
 // requests wait, every `LOOK_MS`; a look that fails (the file unreadable for a while: `EMFILE`) is reported and tried
 // again later, each time twice as late up to `MAX_BACKOFF_MS`: a failed look is no answer either.
 
-import { awaitWithContext, type Context } from "@earendil-works/pi-roam/v1";
+import { awaitWithContext, type Context } from "@danik-51/a-pi-roam/v1";
 
 /** How often a look runs while requests wait: every 200 ms, a decided interval (the apply ends the wait at once). */
 const LOOK_MS = 200;

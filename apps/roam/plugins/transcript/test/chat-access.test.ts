@@ -2,8 +2,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, PHONE } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, PHONE } from "@danik-51/a-pi-roam/v1/testing";
 import { noErrors } from "../../../test/coding-area.ts";
 import { codingWorld } from "../../../test/coding-world.ts";
 import { agentThingOf } from "../../../test/sessions-server.ts";

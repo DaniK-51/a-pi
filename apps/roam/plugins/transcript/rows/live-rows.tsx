@@ -1,8 +1,7 @@
 // The live tail's rows besides the streaming answer: a queued input, a run ended without an answer, a failed answer.
 
-import { Notice } from "@earendil-works/elanor-react";
-import type { PersonId } from "@earendil-works/pi-roam/v1";
-import { drawnInput, inputAuthor, type SentMention } from "@earendil-works/pi-roam/v1/harness";
+import type { PersonId } from "@danik-51/a-pi-roam/v1";
+import { drawnInput, inputAuthor, type SentMention } from "@danik-51/a-pi-roam/v1/harness";
 import {
 	type AssistantMessage,
 	CloseIcon,
@@ -12,7 +11,8 @@ import {
 	useMe,
 	useMessages,
 	useRegistry,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
+import { Notice } from "@earendil-works/elanor-react";
 import { type ComponentProps, use } from "react";
 import { saidValue } from "../chips.tsx";
 import { imagesOf, saidOf, textOf } from "../content.ts";

@@ -2,8 +2,8 @@
 // Every path Pi Roam stores or compares goes through it first, so two spellings of one folder never meet and equality
 // is `===`; a path is never `.normalize()`d here or anywhere: the machine's spelling is the only one.
 
-import type { Context } from "@earendil-works/chord/context";
-import { type ExecutionEnv, FileError, type Result } from "@earendil-works/pi-durable/env";
+import { type ExecutionEnv, FileError, type Result } from "@danik-51/a-pi-durable/env";
+import type { Context } from "@danik-51/chord/context";
 import { isFullPath } from "./api/v1/shared/full-paths.ts";
 import { type FolderPath, mintedFolder } from "./api/v1/shared/ids.ts";
 

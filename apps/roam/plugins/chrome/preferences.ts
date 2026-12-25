@@ -1,6 +1,6 @@
 // Personal preferences owned by the chrome.
 
-import { oneOf } from "@earendil-works/pi-roam/v1";
+import { oneOf } from "@danik-51/a-pi-roam/v1";
 import { chromePlugin } from "./plugin.ts";
 
 /** The person's appearance choice, not the scheme resolved by the device. */

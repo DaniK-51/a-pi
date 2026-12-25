@@ -2,7 +2,7 @@
 // a page-wide or process-wide holder and never takes it back, so every retired generation stays; the probe must report
 // each with a retaining path through the holder.
 
-import { defineFacet } from "@earendil-works/pi-roam/v1";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
 
 export default defineFacet(() => {
 	// Never removed: the window keeps this generation's closure.

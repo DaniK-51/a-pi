@@ -1,5 +1,5 @@
 // The server's relay for every channel to a Radius machine: the owner's Radius bearer never leaves the server, so each
-// pi-env connection to a machine (the server's own and each worker's) runs through one local socket of the server's,
+// a-pi-env connection to a machine (the server's own and each worker's) runs through one local socket of the server's,
 // in a short private folder (`socketFolder`: Unix socket paths take about 100 bytes). A refusal answers only
 // `error <message key>`: its words stay on the server. A ticket is random, one per holder of a machine; revoking it, or
 // closing a holder's or a machine's channels, ends its connections at once, those still opening included. The socket
@@ -12,7 +12,7 @@ import { createServer, type Server, type Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import type { Transport, TransportEvents } from "@earendil-works/pi-roam/v1/server";
+import type { Transport, TransportEvents } from "@danik-51/a-pi-roam/v1/server";
 import type { RadiusMachineId } from "./contract.ts";
 import { messages } from "./messages.ts";
 import type { RadiusTarget } from "./own.ts";
@@ -21,7 +21,7 @@ import { problemOf } from "./problems.ts";
 /** What a ticket stands for: its holder's key and machine, and what its opener needs. */
 export type Ticketed = { readonly key: string; readonly machine: RadiusMachineId };
 
-/** Opens `ticketed`'s channel for the pi-env session `token`; `signal` aborts an opening its connection left. */
+/** Opens `ticketed`'s channel for the a-pi-env session `token`; `signal` aborts an opening its connection left. */
 export type OpenChannel<T extends Ticketed> = (
 	ticketed: T,
 	token: string,

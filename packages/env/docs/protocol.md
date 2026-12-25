@@ -1,14 +1,14 @@
-# pi-env wire protocol
+# a-pi-env wire protocol
 
-Version 1. The client starts `pi-env serve --token <hex>` (over `ssh`, or directly in tests) and talks to it over the
+Version 1. The client starts `a-pi-env serve --token <hex>` (over `ssh`, or directly in tests) and talks to it over the
 process's stdin and stdout. stderr is diagnostic text for logs only.
 
-`pi-env agent` serves the same byte stream over a Radius env channel instead of stdio ([agent.md](agent.md)): the
-client's text head `{"type":"pi-env","token":"<hex>"}` takes the place of `--token`, the client's binary messages are
+`a-pi-env agent` serves the same byte stream over a Radius env channel instead of stdio ([agent.md](agent.md)): the
+client's text head `{"type":"a-pi-env","token":"<hex>"}` takes the place of `--token`, the client's binary messages are
 stdin and the agent's binary messages are stdout (message boundaries carry no meaning), and the end of the channel is
 the end of stdin. Everything below applies unchanged; only sessions of the agent have the `forwards` operations.
 
-`pi-env http --token <hex>` speaks the same protocol (sync line, frames, cancellation, liveness) with only `hello` and
+`a-pi-env http --token <hex>` speaks the same protocol (sync line, frames, cancellation, liveness) with only `hello` and
 its `http` and `httpCredit` operations, for HTTP requests from the machine; a client starts it with `process`
 ([http.md](http.md)).
 
@@ -87,13 +87,13 @@ daemon that opened them, so requests on them fail instead of reaching the new on
 The first request. `version` is the npm package version the daemon shipped with; `os` and `arch` are Rust's
 `std::env::consts` values (`linux`, `android`, `macos`, `windows`; `x86_64`, `aarch64`), which the client's
 `nodePlatform` maps to Node's names; `dataHome` is `LOCALAPPDATA` on Windows (left out elsewhere and when unset), which
-places Pi's folders there ([paths.md](paths.md)); `tmpdir` follows the remote Node's `os.tmpdir()` rules; `cwd` and
+places A-Pi's folders there ([paths.md](paths.md)); `tmpdir` follows the remote Node's `os.tmpdir()` rules; `cwd` and
 `driveCwds` (Windows' `=C:` variables) are what Node's `path.resolve` falls back to for drive-relative paths. `exe` is
-the full path of the running binary, which a client runs to start its other modes (`pi-env http`); older daemons omit
+the full path of the running binary, which a client runs to start its other modes (`a-pi-env http`); older daemons omit
 it, and so does a system that cannot tell. `features` lists operations added to protocol 1 after its first release
 (`listFiles`, `process`, `fsyncdir`, `search`, `pty`, `keptPty`, `stagedWrite`); older daemons omit the field and refuse those operations as
 unknown, so clients check it first. `pty` marks a daemon that runs terminals on every system: Unix daemons always did,
-Windows daemons before it answered `pty` with `ENOTSUP`. Sessions of `pi-env agent` also list `forwards`; `serve` never does.
+Windows daemons before it answered `pty` with `ENOTSUP`. Sessions of `a-pi-env agent` also list `forwards`; `serve` never does.
 
 File operations take `{ path }` (and the listed fields) and return `{}` unless noted:
 
@@ -220,7 +220,7 @@ with `ENOTSUP`), a terminal's program can outlive the connection, as under `dtac
 A later connection, after the client restarted or SSH dropped, finds it, reattaches and gets the output it missed.
 
 `pty { ..., keep: { scope, tag? } }` runs the program under a **holder**, a process of the daemon's binary
-(`pi-env hold`) started outside the daemon's groups: on Unix in a session of its own with stdio on `/dev/null`, on
+(`a-pi-env hold`) started outside the daemon's groups: on Unix in a session of its own with stdio on `/dev/null`, on
 Windows without a console, out of the job the daemon runs in where that job allows it (Node's job for its children
 does), in no job of the daemon's, and with its stdio closed once it runs. The daemon's exit, a hangup and the daemon's
 killing of what it started do not reach it. The holder owns the pseudo-terminal and the program, started as for `pty`
@@ -259,7 +259,7 @@ nobody closed exits on its own 24 hours after the end (`ENDED_LIFETIME` in `hold
 
 ### Where holders live
 
-Each holder has a metadata file in a private runtime folder, `<tmpdir>/pi-env-<user>` (`tmpdir` as in `hello`), and is
+Each holder has a metadata file in a private runtime folder, `<tmpdir>/a-pi-env-<user>` (`tmpdir` as in `hello`), and is
 reached through a Unix socket beside it or, on Windows, a named pipe. On macOS, when the holders' socket paths would not
 fit below `tmpdir` (a long `TMPDIR`, such as a Nix shell's), the runtime folder is in the per-user temporary folder
 instead (`confstr(_CS_DARWIN_USER_TEMP_DIR)`, what `TMPDIR` names by default): daemons with different `TMPDIR`s, too
@@ -281,7 +281,7 @@ The holder accepts connections only from processes of its own user (`SO_PEERCRED
 On Windows `<user>` is the first 12 hex digits of the SHA-256 of the user's SID. `tmpdir` (`TEMP`) is inside the user's
 profile, which only the user and administrators may enter, so the folders' own access lists are not checked; a link or
 junction is refused (`EACCES`). The scope folder holds only `<id>.json`. The holder listens on the named pipe
-`\\.\pipe\pi-env-<user>-<scope folder>-<id>`, whose access list admits only the user, with local clients only;
+`\\.\pipe\a-pi-env-<user>-<scope folder>-<id>`, whose access list admits only the user, with local clients only;
 the daemon connects with identification-level security (the holder cannot act as it), and each side checks that the
 other end's process runs as the user. The holder always keeps an instance of the pipe waiting, so `ptyList` and
 `ptyAttach` take a pipe that does not exist as a holder that is gone and remove its files. Since a pipe cannot be
@@ -293,7 +293,7 @@ the holder and `write`, `resize` and `foreground` requests from the daemon, and 
 through the end was sent.
 
 A holder lives in the cgroup of whoever started the daemon. Under a systemd unit with the default
-`KillMode=control-group`, such as `pi-env agent`'s user service, stopping or restarting the unit kills the holders too:
+`KillMode=control-group`, such as `a-pi-env agent`'s user service, stopping or restarting the unit kills the holders too:
 an agent restart or upgrade ends its kept terminals. On Windows a daemon started in a job that forbids leaving it keeps
 its holders in that job, which may end them with the daemon's session (an SSH server's job for a connection, say).
 
@@ -320,7 +320,7 @@ with `EBADF`.
 
 ## Forwards (agent only)
 
-With feature `forwards`, sessions of `pi-env agent` manage the machine's port forwards: HTTP services on its
+With feature `forwards`, sessions of `a-pi-env agent` manage the machine's port forwards: HTTP services on its
 `localhost` that the owner reaches at their own Radius origins. They are stored in the agent's `forwards.json` and
 shared by all its sessions. A forward is `{ id, port, name?, public, tag?, url?, publicUrl? }`: `id` is 10 random
 characters of `[a-z0-9]`, `tag` any JSON value the opener chose, `url` (`https://fwd--<label>--<id>.<domain>`, when

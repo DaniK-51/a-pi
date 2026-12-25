@@ -9,7 +9,7 @@ import {
 	type SpanAttributes,
 	type TelemetryContext,
 	type TelemetrySpan,
-} from "@earendil-works/pi-telemetry";
+} from "@danik-51/a-pi-telemetry";
 import {
 	awaitWithContext,
 	BACKGROUND_CONTEXT,

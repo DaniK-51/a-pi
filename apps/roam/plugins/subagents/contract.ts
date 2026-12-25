@@ -5,23 +5,10 @@
 // unless a place hides it or a nearer one overrides it (Override here, switched its own way). Pi's takes its switch from the files, where a lock fixes it
 // everywhere (`server.ts`). No view: the subagents live on the session's agent thing. Switching off or losing Use only
 // stops offering the tool: subagents already running go on, and messages already queued for one are still delivered.
-// Data only (`@earendil-works/pi-roam/v1/subagents`): every facet imports it.
+// Data only (`@danik-51/a-pi-roam/v1/subagents`): every facet imports it.
 
-import {
-	admin,
-	arr,
-	bool,
-	editor,
-	type IdOf,
-	method,
-	nul,
-	obj,
-	oneOf,
-	opt,
-	str,
-	viewer,
-} from "@earendil-works/pi-roam/v1";
-import { AgentTools, MANAGE } from "@earendil-works/pi-roam/v1/harness";
+import { admin, arr, bool, editor, type IdOf, method, nul, obj, oneOf, opt, str, viewer } from "@danik-51/a-pi-roam/v1";
+import { AgentTools, MANAGE } from "@danik-51/a-pi-roam/v1/harness";
 import { messages } from "./messages.ts";
 import { subagentsPlugin } from "./plugin.ts";
 

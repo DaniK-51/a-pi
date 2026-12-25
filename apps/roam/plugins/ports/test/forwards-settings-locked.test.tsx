@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { idOf } from "@earendil-works/pi-roam/v1";
-import { useThing } from "@earendil-works/pi-roam/v1/web";
+import { idOf } from "@danik-51/a-pi-roam/v1";
+import { useThing } from "@danik-51/a-pi-roam/v1/web";
 import { devicePolicy } from "../../../test/component-world.node.ts";
 import { Vault } from "../../../test/plugins/locked-machine/contract.ts";
 import { absent, gone, present, worldPage } from "../../../test/world-page.tsx";

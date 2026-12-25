@@ -12,14 +12,14 @@ import {
 	type SessionId,
 	type TableItem,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	createModels,
 	type ExecutionEnv,
 	type Extension,
 	type Models,
 	type Registry,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import type { Holding } from "./contract.worker.ts";
 import { GivenWaits } from "./given-waits.ts";
 import type {

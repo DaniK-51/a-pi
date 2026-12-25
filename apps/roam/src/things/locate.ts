@@ -24,7 +24,7 @@ import {
 	ThingId,
 	union,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { OpensWith } from "./contract.ts";
 import { GroupInfo } from "./group.ts";
 import { ManagedRow, ShareRow } from "./lists.ts";

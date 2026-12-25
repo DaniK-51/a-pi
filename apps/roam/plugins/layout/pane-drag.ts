@@ -31,10 +31,10 @@ export type Ghost = {
  * as it passes over (`PREVIEW`, `undefined` when it leaves), and its drop (`DROP`). A root takes outside drops while it
  * carries `ACCEPTS`.
  */
-export const PREVIEW = "pi-roam:pane-preview";
+export const PREVIEW = "a-pi-roam:pane-preview";
 
 /** See `PREVIEW`. */
-export const DROP = "pi-roam:pane-drop";
+export const DROP = "a-pi-roam:pane-drop";
 
 /** See `PREVIEW`. */
 export const ACCEPTS = "data-pane-drops";

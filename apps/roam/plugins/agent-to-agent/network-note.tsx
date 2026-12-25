@@ -5,10 +5,10 @@
 // One hold (`NetworkInEffect`, the server's composition of those) beside the place's own, which Share holds already, so
 // the note costs Share no wave of its own. A refusal or a failure of what it reads is said where the note would be.
 
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { RowNote, useHeld, useMessages, useNames, useWorkspace } from "@earendil-works/pi-roam/v1/web";
-import type { SharePartProps } from "@earendil-works/pi-roam/v1/web/things";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { RowNote, useHeld, useMessages, useNames, useWorkspace } from "@danik-51/a-pi-roam/v1/web";
+import type { SharePartProps } from "@danik-51/a-pi-roam/v1/web/things";
 import { HoldState } from "./hold-state.tsx";
 import { messages } from "./messages.ts";
 import { NetworkInEffect } from "./own.ts";

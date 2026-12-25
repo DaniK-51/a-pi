@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { stripVTControlCharacters } from "node:util";
-import { BROWSER_SKIP } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP } from "@danik-51/a-pi-roam/v1/testing";
 import { REPOSITORY } from "../scripts/build-release.ts";
 import { packed } from "./packed.ts";
 
@@ -24,10 +24,10 @@ describe("a component test in an author's plugin", { skip: BROWSER_SKIP, timeout
 		await writeFile(join(plugin, "package.json"), JSON.stringify({ name: "counter", type: "module" }));
 		// What `npm install` gives the author: Pi Roam, and what it depends on beside it.
 		const modules = join(plugin, "node_modules");
-		await mkdir(join(modules, "@earendil-works"), { recursive: true });
-		await symlink(await packed(), join(modules, "@earendil-works", "pi-roam"), "junction");
+		await mkdir(join(modules, "@danik-51"), { recursive: true });
+		await symlink(await packed(), join(modules, "@danik-51", "a-pi-roam"), "junction");
 		for (const name of await readdir(join(REPOSITORY, "node_modules")))
-			if (name !== "@earendil-works" && !name.startsWith("."))
+			if (name !== "@danik-51" && name !== "@earendil-works" && !name.startsWith("."))
 				await symlink(join(REPOSITORY, "node_modules", name), join(modules, name), "junction");
 	});
 	after(() => rm(plugin, { recursive: true, force: true }));
@@ -39,7 +39,7 @@ describe("a component test in an author's plugin", { skip: BROWSER_SKIP, timeout
 				process.execPath,
 				[
 					"--import",
-					"@earendil-works/pi-roam/v1/testing/register",
+					"@danik-51/a-pi-roam/v1/testing/register",
 					"--test-reporter=spec",
 					"--test",
 					"test/counter-view.tsx",

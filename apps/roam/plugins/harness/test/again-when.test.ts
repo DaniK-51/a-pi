@@ -12,7 +12,7 @@ import {
 	type PiRoamPrincipal,
 	plugin,
 	type Writable,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { collected } from "../../../test/until.ts";
 import { againWhen } from "../again-when.ts";
 

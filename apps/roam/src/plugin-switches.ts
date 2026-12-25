@@ -4,7 +4,7 @@
 // the app's switch, the manifest's `default`. `requires` never excludes anything: it only shapes what a switch asks to
 // turn off or on with it (`proposalFor`).
 
-import type { PluginManifest, PluginName, PluginRow } from "@earendil-works/pi-roam/v1";
+import type { PluginManifest, PluginName, PluginRow } from "@danik-51/a-pi-roam/v1";
 import type { ConfigSource } from "./api/v1/shared/config-layer.ts";
 import { pluginNameProblem } from "./api/v1/shared/plugin.ts";
 import {

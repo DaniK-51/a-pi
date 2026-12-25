@@ -35,9 +35,9 @@ import {
 	type ViewId,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { makeWorkspace, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	ids,
 	owner as machineOwner,
@@ -53,9 +53,9 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall, withChordHost } from "@earendil-works/pi-roam/v1/worker";
-import type { SessionObjects } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall, withChordHost } from "@danik-51/a-pi-roam/v1/worker";
+import type { SessionObjects } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { SessionDefaultsKind, SessionWorkspace } from "../contract.ts";
 import { sessionToolsOf } from "../session-tools.ts";
 import { AgentStore } from "../store.ts";

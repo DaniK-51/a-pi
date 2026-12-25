@@ -4,9 +4,9 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { SendPart } from "@earendil-works/pi-roam/v1/sessions";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { SendPart } from "@danik-51/a-pi-roam/v1/sessions";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { MessageComposer } from "../composer.tsx";
 

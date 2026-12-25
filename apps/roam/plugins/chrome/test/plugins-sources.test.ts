@@ -10,8 +10,8 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, openPage, owner, type Viewport } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, openPage, owner, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
 
 /** The Plugins app. */
 const PLUGINS_PAGE = "/?app=pi.chrome.plugins";
@@ -19,11 +19,11 @@ const PLUGINS_PAGE = "/?app=pi.chrome.plugins";
 /** A phone's viewport. */
 const PHONE: Viewport = { width: 400, height: 844, phone: true };
 
-/** Where the shots go: `PI_ROAM_SHOTS`, else `/tmp/pi-roam-shots/`. */
-const SHOTS = process.env.PI_ROAM_SHOTS ?? "/tmp/pi-roam-shots";
+/** Where the shots go: `PI_ROAM_SHOTS`, else `/tmp/a-pi-roam-shots/`. */
+const SHOTS = process.env.PI_ROAM_SHOTS ?? "/tmp/a-pi-roam-shots";
 
 /** A server facet that builds. */
-const SERVER_OK = 'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const SERVER_OK = 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** Whether `selector` matches something on the page. */
 const present = (selector: string) => `document.querySelector(${JSON.stringify(selector)}) !== null`;

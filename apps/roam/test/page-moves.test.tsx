@@ -8,12 +8,12 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { SelectionRow, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { ids, Place } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { navigate, redirect, useSelection, useSheet, useWorkspace } from "@earendil-works/pi-roam/v1/web";
-import { useAgentsPicker } from "@earendil-works/pi-roam/v1/web/kit";
+import type { SelectionRow, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { ids, Place } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { navigate, redirect, useSelection, useSheet, useWorkspace } from "@danik-51/a-pi-roam/v1/web";
+import { useAgentsPicker } from "@danik-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { memo, useEffect } from "react";
 import { flushSync } from "react-dom";

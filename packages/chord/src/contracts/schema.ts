@@ -1,4 +1,4 @@
-// Schema helpers: Chord's short constructors over pi-schema's builders (plain JSON Schema, typed with the values they
+// Schema helpers: Chord's short constructors over a-pi-schema's builders (plain JSON Schema, typed with the values they
 // accept), and method, keyed member and event member declarations. The helpers keep the shapes contracts were
 // fingerprinted with: literals carry their `type`, `oneOf` is a union of literals, `map` a pattern-property record.
 
@@ -18,9 +18,9 @@ import {
 	str as strSchema,
 	union as unionSchema,
 	unknown as unknownSchema,
-} from "@earendil-works/pi-schema";
+} from "@danik-51/a-pi-schema";
 
-export { Optional, opt, type Schema, type Static } from "@earendil-works/pi-schema";
+export { Optional, opt, type Schema, type Static } from "@danik-51/a-pi-schema";
 
 import type { HostKind, KindShape } from "./host-kind.ts";
 import type { Params } from "./params.ts";
@@ -32,7 +32,7 @@ export type Bounds = { readonly min?: number; readonly max?: number };
 export type Defaulted<T> = { readonly default: T };
 
 // Interfaces, not intersections: declarations of apps' exported contracts and tables name them (an intersection with
-// `Schema<T>` would print pi-schema's private brand, which declaration files cannot name).
+// `Schema<T>` would print a-pi-schema's private brand, which declaration files cannot name).
 
 // A brand's names are keys of one tag record, so brands stack: `Brand<string, "workspace"> & Brand<string, "session">`
 // holds both names (a single-name field would make that intersection `never`).
@@ -172,7 +172,7 @@ export function unknown(): Schema<unknown> {
 
 /**
  * A `Uint8Array` leaf, checked by `instanceof` and length, never enumerated: `{ type: "bytes", minLength?, maxLength? }`
- * (pi-schema's extension of JSON Schema for values that never pass through JSON).
+ * (a-pi-schema's extension of JSON Schema for values that never pass through JSON).
  */
 export function bytes(options: Bounds = {}): Schema<Uint8Array> {
 	return bytesSchema(limits(options, "minLength", "maxLength"));

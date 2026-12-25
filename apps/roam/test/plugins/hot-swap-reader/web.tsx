@@ -4,8 +4,8 @@
 // numbers (`"<plain>/<late>"`, each value numbered the first time it is drawn) in `globalThis.__hotSwapReaderLog`,
 // which the control reads and empties; the values are remembered weakly, never kept.
 
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { pageHold, useRegistry } from "@earendil-works/pi-roam/v1/web";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { pageHold, useRegistry } from "@danik-51/a-pi-roam/v1/web";
 import { useEffect } from "react";
 import { Late, Plain } from "./contract.web.ts";
 

@@ -2,8 +2,8 @@
 // agents' sign-in ask, and its texts.
 // The MCP server has no view of its own.
 
-import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { DataObjectIcon, KeyIcon, PlugConnectIcon, requestForm, thingPage } from "@earendil-works/pi-roam/v1/web";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { DataObjectIcon, KeyIcon, PlugConnectIcon, requestForm, thingPage } from "@danik-51/a-pi-roam/v1/web";
 import { McpServerKind } from "./contract.ts";
 import { McpFilesKind } from "./files-kind.ts";
 import { McpFilesMake, McpFilesSettings } from "./files-settings.tsx";

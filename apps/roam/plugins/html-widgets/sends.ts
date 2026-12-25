@@ -19,9 +19,9 @@ import {
 	type Watchable,
 	type WorkspaceId,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey, SessionAccess } from "@earendil-works/pi-roam/v1/server";
-import { SessionControl, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey, SessionAccess } from "@danik-51/a-pi-roam/v1/server";
+import { SessionControl, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import { type WidgetId, WidgetSend, type WidgetSendData } from "./contract.ts";
 import { tag } from "./own.ts";
 

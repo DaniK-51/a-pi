@@ -2,17 +2,7 @@
 // form's choices, a type everyone answers, one with a form of the test's own, one no page has a form for, and one that
 // expires at once. A test's page facet adds the forms it draws (`requestForm`); a test raises them (`test/requests.node.ts`).
 
-import {
-	bool,
-	everyone,
-	lit,
-	obj,
-	oneOf,
-	participant,
-	plugin,
-	type RequestType,
-	str,
-} from "@earendil-works/pi-roam/v1";
+import { bool, everyone, lit, obj, oneOf, participant, plugin, type RequestType, str } from "@danik-51/a-pi-roam/v1";
 
 const types = plugin("roam-test-request-types");
 

@@ -1,7 +1,7 @@
-// The Radius plugin's contract (`@earendil-works/pi-roam/v1/radius`, target §7, §15): the Pi's one Radius sign-in, the
+// The Radius plugin's contract (`@danik-51/a-pi-roam/v1/radius`, target §7, §15): the Pi's one Radius sign-in, the
 // owner's (`RadiusAccount`), the Radius machine (`RadiusMachine`) and Radius's models in Pi (`RadiusModels`).
 // Manage, an Admin's, shows the sign-in; only an owner signs it in or out, turns its switches, enrolls a machine and
-// adds This device to Radius (`DeviceAgent`: its pi-env agent).
+// adds This device to Radius (`DeviceAgent`: its a-pi-env agent).
 // Radius machines are made only by this plugin's sync, `RadiusModels` only by this plugin. A session's worker reaches
 // a Radius machine through the server's relay and never gets the bearer; that way and a machine's listing are the
 // plugin's own (`own.ts`).
@@ -22,10 +22,10 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/pi-roam/v1";
-import { AttemptId } from "@earendil-works/pi-roam/v1/auth";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
-import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
+} from "@danik-51/a-pi-roam/v1";
+import { AttemptId } from "@danik-51/a-pi-roam/v1/auth";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import { ModelProvider } from "@danik-51/a-pi-roam/v1/providers";
 import { messages } from "./messages.ts";
 import { radiusPlugin } from "./plugin.ts";
 
@@ -149,24 +149,24 @@ export const AccountState = union([
 /** The Pi's Radius sign-in as the Radius thing shows it (see `AccountState`). */
 export type AccountState = Static<typeof AccountState>;
 
-/** How This device's pi-env service stands: running, stopped, none installed, or a state Pi doesn't know. */
+/** How This device's a-pi-env service stands: running, stopped, none installed, or a state Pi doesn't know. */
 export const AgentService = oneOf("running", "stopped", "none", "unknown");
 
-/** How This device's pi-env service stands (see `AgentService`). */
+/** How This device's a-pi-env service stands (see `AgentService`). */
 export type AgentService = Static<typeof AgentService>;
 
-/** How This device's pi-env agent's link to Radius's relay stands (`revoked` is a state of its own, `DeviceAgent`). */
+/** How This device's a-pi-env agent's link to Radius's relay stands (`revoked` is a state of its own, `DeviceAgent`). */
 export const AgentRelay = oneOf("connecting", "connected", "retrying", "stopped", "unknown");
 
-/** How This device's pi-env agent's link to Radius's relay stands (see `AgentRelay`). */
+/** How This device's a-pi-env agent's link to Radius's relay stands (see `AgentRelay`). */
 export type AgentRelay = Static<typeof AgentRelay>;
 
 /**
- * This device's pi-env agent (one per user of the computer, shared by every Pi and install of that user) as `pi-env
+ * This device's a-pi-env agent (one per user of the computer, shared by every Pi and install of that user) as `a-pi-env
  * status` reports it and the Pi's sign-in judges it: `reading` (not read yet since the server started), `unavailable`
- * (`platform`: no pi-env daemon for this computer, or Windows, whose service is not supported yet; `signedOut`: the Pi
+ * (`platform`: no a-pi-env daemon for this computer, or Windows, whose service is not supported yet; `signedOut`: the Pi
  * isn't signed in to Radius), `failed` (the agent couldn't be read: why), `off` (not enrolled), `on` (enrolled with the
- * Pi's gateway, organization and principal: who installed it, `managedBy` (`"pi-roam"` when a Pi did, `null` when it was
+ * Pi's gateway, organization and principal: who installed it, `managedBy` (`"a-pi-roam"` when a Pi did, `null` when it was
  * installed by hand), its binary's version, its service and relay, and the notes of the last install a Pi ran, Linux's
  * lingering among them), `other` (enrolled with another account or gateway: that gateway and the agent's name there)
  * or `revoked` (of the Pi's account, and Radius revoked it: removed at Radius; left as it is when it was installed by
@@ -189,18 +189,18 @@ export const DeviceAgent = union([
 	obj({ kind: lit("revoked"), managedBy: union([str(), nul()]) }),
 ]);
 
-/** This device's pi-env agent (see `DeviceAgent`). */
+/** This device's a-pi-env agent (see `DeviceAgent`). */
 export type DeviceAgent = Static<typeof DeviceAgent>;
 
 /** The `managedBy` a Pi installs This device's agent with: Pi Roam's (installed by hand: none). */
-export const MANAGED_BY_PI = "pi-roam";
+export const MANAGED_BY_PI = "a-pi-roam";
 
 /**
  * The Pi's Radius sign-in: one in Pi, seeded, fixed there, signed in by the owner (`account.ts`). Manage (people, an
  * Admin's) shows whom the Pi is signed in as (`account`); whether the owner's machines at Radius are added to Pi by
  * themselves (`sync`, on until an owner turns it off), how Radius's listing of them stands (`listing`) and those
  * machines, a list of their own with where each is in Pi (`machines`, every row read whole, an unchanged row keeping
- * its object; This device's own pi-env agent, enrolled with the Pi's account, is never a Radius machine: its row says
+ * its object; This device's own a-pi-env agent, enrolled with the Pi's account, is never a Radius machine: its row says
  * `thisDevice`); whether a Radius model provider over the sign-in is kept in Pi (`models`) and Radius's MCP server
  * (`tools`), each on until an owner turns it off or deletes it, so agents can use Radius's models and tools; whether
  * this Pi is registered with Radius (`remote`, off until an owner turns it on: it opens the Pi to the owner through
@@ -321,7 +321,7 @@ export const RadiusMachineId = str<RadiusMachineId>();
 /**
  * Radius's models in Pi (`pi.radius.models`, a model provider): the one thing of it is made by this plugin only, in
  * Global while the Pi is signed in to Radius and the Radius thing's `models` switch is on (no make). Its `models` list
- * Radius's models while the Pi is signed in (the gateway's list for the sign-in's organization; pi-ai's shipped Radius
+ * Radius's models while the Pi is signed in (the gateway's list for the sign-in's organization; a-pi-ai's shipped Radius
  * list until it has one), none otherwise; Use's `authorize` gives the Pi's sign-in's fresh bearer, ignoring a request's
  * model and revision (its definitions have no configuration); `signInAgain` is refused: the Pi signs in under Global →
  * Radius. When the gateway's list was last fetched (`modelsRefreshedAt`, never until it was; none while the Pi has no

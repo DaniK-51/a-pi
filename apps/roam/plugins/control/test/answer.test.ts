@@ -1,4 +1,4 @@
-// The control plugin's answer to `apply` (`answer.ts`): the apply's record as it is, and the lines `pi-roam apply`
+// The control plugin's answer to `apply` (`answer.ts`): the apply's record as it is, and the lines `a-pi-roam apply`
 // prints from it: one per host (each failed plugin as the server names it, `name (path)`), each failure's lines
 // indented under its host, the step that stopped the apply, the base files that need a restart, a base not compared and
 // the installs Apply left;
@@ -9,8 +9,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ApplyRecord, ChangeAnswer, PluginSourceKey, SourceOutcome } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import type { ApplyRecord, ChangeAnswer, PluginSourceKey, SourceOutcome } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { applyAnswer, restartedText, sourceAnswer, sourceRowLines } from "../answer.ts";
 import {
 	type InstallAnswer,
@@ -58,7 +58,7 @@ describe("the apply's answer", () => {
 				},
 			],
 		});
-		assert.deepEqual(applyAnswer(record, "pi-roam restart"), {
+		assert.deepEqual(applyAnswer(record, "a-pi-roam restart"), {
 			...record,
 			lines: [
 				"server  server  reloaded",
@@ -89,7 +89,7 @@ describe("the apply's answer", () => {
 			],
 		});
 		const named = (plugin: string) => `acme.${plugin} (${plugin})`;
-		assert.deepEqual(applyAnswer(record, "pi-roam restart", named).lines, [
+		assert.deepEqual(applyAnswer(record, "a-pi-roam restart", named).lines, [
 			"server  server  failed: acme.probe (probe)",
 			"    broken",
 		]);
@@ -98,7 +98,7 @@ describe("the apply's answer", () => {
 	it("names the step that stopped the apply, with its error's lines", () => {
 		const answer = applyAnswer(
 			recordWith({ stopped: { step: "web", lines: ["aborted", "the page build waited"] } }),
-			"pi-roam restart",
+			"a-pi-roam restart",
 		);
 		assert.deepEqual(answer.stopped, { step: "web", lines: ["aborted", "the page build waited"] });
 		assert.deepEqual(answer.lines, ["stopped at its web step", "    aborted", "    the page build waited"]);
@@ -110,10 +110,10 @@ describe("the apply's answer", () => {
 				restartNeeded: ["/p4/src/api/v1/index.ts", "/p4/src/api/v1/worker.ts"],
 				comparison: { kind: "not_compared", failed: [{ base: "server", error: "Error: a syntax error" }] },
 			}),
-			"pi-roam restart",
+			"a-pi-roam restart",
 		);
 		assert.deepEqual(answer.lines, [
-			"restart needed: /p4/src/api/v1/index.ts, /p4/src/api/v1/worker.ts (pi-roam restart applies it once the checkout is installed and built)",
+			"restart needed: /p4/src/api/v1/index.ts, /p4/src/api/v1/worker.ts (a-pi-roam restart applies it once the checkout is installed and built)",
 			"base not compared: server: Error: a syntax error",
 		]);
 		// The agents' apply tool names its restart tool instead.
@@ -132,7 +132,7 @@ describe("the apply's answer", () => {
 		const left = (waiting: string[], restart: string[]) =>
 			applyAnswer(
 				recordWith({ installs: { waiting: waiting.map(ids.pluginPath), restart: restart.map(ids.pluginPath) } }),
-				"pi-roam restart",
+				"a-pi-roam restart",
 				named,
 			).lines;
 		assert.deepEqual(
@@ -181,7 +181,7 @@ describe("a plugin source answer", () => {
 			switched: null,
 			restartNeeded: false,
 		};
-		assert.deepEqual(sourceAnswer(answer, "pi-roam restart"), {
+		assert.deepEqual(sourceAnswer(answer, "a-pi-roam restart"), {
 			lines: ["installed npm:@acme/polls 1.2.0", "server  server  reloaded"],
 			failed: false,
 		});
@@ -201,11 +201,11 @@ describe("a plugin source answer", () => {
 					restartNeeded: false,
 					...fields,
 				},
-				"pi-roam restart",
+				"a-pi-roam restart",
 			).failed;
-		assert.equal(sourceAnswer({ kind: "refused", why: "no" }, "pi-roam restart").failed, true);
-		assert.equal(sourceAnswer({ kind: "failed", why: "offline" }, "pi-roam restart").failed, true);
-		assert.equal(sourceAnswer({ kind: "listed", source }, "pi-roam restart").failed, false);
+		assert.equal(sourceAnswer({ kind: "refused", why: "no" }, "a-pi-roam restart").failed, true);
+		assert.equal(sourceAnswer({ kind: "failed", why: "offline" }, "a-pi-roam restart").failed, true);
+		assert.equal(sourceAnswer({ kind: "listed", source }, "a-pi-roam restart").failed, false);
 		assert.equal(of({}), false, "a removal rolled out");
 		assert.equal(of({ sources: [{ source, label: "x", outcome: { kind: "pending", why: "restart" } }] }), true);
 		assert.equal(of({ rollout: { kind: "owed", record: null, why: "a host failed" } }), true);
@@ -225,7 +225,7 @@ describe("a plugin source answer", () => {
 			rollout: { kind: "applied", record: stopped },
 			restartNeeded: false,
 		};
-		assert.equal(sourceAnswer(answer, "pi-roam restart").failed, false);
+		assert.equal(sourceAnswer(answer, "a-pi-roam restart").failed, false);
 		assert.deepEqual(
 			(["installed", "updated", "removed", "retried", "pending", "refused", "failed"] as const).filter((kind) =>
 				outcomeUnsettled({ kind, why: "x", artifact: v12, from: v12, to: v12 } as SourceOutcome),
@@ -248,7 +248,7 @@ describe("a plugin source answer", () => {
 					switched,
 					restartNeeded: false,
 				},
-				"pi-roam restart",
+				"a-pi-roam restart",
 			);
 		assert.deepEqual(
 			installed({ kind: "refused", refusals: [{ kind: "also", off: [], on: [ids.plugin("pi.files")] }] }),
@@ -278,7 +278,7 @@ describe("a plugin source answer", () => {
 	it("says an update that found nothing newer changed nothing, and doesn't fail", () => {
 		const answer = sourceAnswer(
 			{ kind: "changed", sources: [], neededBy: [], rollout: { kind: "none" }, restartNeeded: false },
-			"pi-roam restart",
+			"a-pi-roam restart",
 		);
 		assert.deepEqual(answer, { lines: ["nothing to update"], failed: false });
 	});
@@ -292,7 +292,7 @@ describe("a plugin source answer", () => {
 				rollout: { kind: "none" },
 				restartNeeded: false,
 			},
-			"pi-roam restart",
+			"a-pi-roam restart",
 		);
 		assert.deepEqual(answer.lines, ["removed npm:@acme/polls", "ana.mine needs acme.polls, which is gone"]);
 	});
@@ -326,7 +326,7 @@ describe("the sources' lines", () => {
 			]),
 			[
 				"npm:@acme/polls            1.2.0         update available: 1.3.0",
-				"git:github.com/acme/tools  —             couldn't install: offline (pi-roam plugin retry git:github.com/acme/tools)",
+				"git:github.com/acme/tools  —             couldn't install: offline (a-pi-roam plugin retry git:github.com/acme/tools)",
 				"npm:@acme/pinned           2.0.0         pinned",
 			],
 		);

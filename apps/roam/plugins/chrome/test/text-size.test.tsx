@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, type FacetSelf, type PiRoamPrincipal, type PluginFacet } from "@earendil-works/pi-roam/v1";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { KeyRules } from "@earendil-works/pi-roam/v1/web/kit";
+import { defineFacet, type FacetSelf, type PiRoamPrincipal, type PluginFacet } from "@danik-51/a-pi-roam/v1";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { KeyRules } from "@danik-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { onPlatform } from "../../../test/platform.ts";
 import { present } from "../../../test/world-page.tsx";
@@ -55,7 +55,7 @@ async function press(page: ComponentPage, selector: string | null, keys: string)
 }
 
 /** The root's font size the page shows ("" at the page's own) and the size kept for the device. */
-const size = () => [document.documentElement.style.fontSize, localStorage.getItem("pi-roam.chrome.text-size")];
+const size = () => [document.documentElement.style.fontSize, localStorage.getItem("a-pi-roam.chrome.text-size")];
 
 describe("the text size's commands", () => {
 	onPlatform("Win32");
@@ -88,7 +88,7 @@ describe("the text size's commands", () => {
 		assert.deepEqual(size(), ["", null]);
 		assert.deepEqual(
 			runs.mock.calls.map(({ arguments: args }) => args),
-			[["pi-roam.chrome.text-size"]],
+			[["a-pi-roam.chrome.text-size"]],
 			"Actual text size doesn't repeat: a held Ctrl+0 runs it once",
 		);
 	});

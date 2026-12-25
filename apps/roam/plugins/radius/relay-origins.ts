@@ -4,7 +4,7 @@
 // input: a template is taken only when it makes an origin, the Pi's addresses only when both are an http(s) origin and
 // URL.
 
-import { nul, obj, type Static, str, union } from "@earendil-works/pi-roam/v1";
+import { nul, obj, type Static, str, union } from "@danik-51/a-pi-roam/v1";
 
 /** The templates of a forward's origins (`null`: Radius named none). */
 export const RemoteOrigins = obj({ forward: union([str(), nul()]), publicForward: union([str(), nul()]) });

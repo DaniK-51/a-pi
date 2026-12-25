@@ -2,12 +2,12 @@
 // keeps only the owner's Plugins chip and the title (no ☰, no account, no connection status), and a session's title is
 // its name over the machine and folder it works in ("This device · /home/anna/p3"). The rail still opens by its swipe.
 
-import { defineFacet, type SessionId } from "@earendil-works/pi-roam/v1";
-import { Components, componentOf, useWorkspace } from "@earendil-works/pi-roam/v1/web";
-import { TitleBarTitle, TitleBarView, type TitleBarViewProps } from "@earendil-works/pi-roam/v1/web/chrome";
-import { CodingScreenTitle, type CodingScreenTitleProps, RailOpenItem } from "@earendil-works/pi-roam/v1/web/coding";
-import { useMachines } from "@earendil-works/pi-roam/v1/web/environments";
-import { useConversationLocation } from "@earendil-works/pi-roam/v1/web/sessions";
+import { defineFacet, type SessionId } from "@danik-51/a-pi-roam/v1";
+import { Components, componentOf, useWorkspace } from "@danik-51/a-pi-roam/v1/web";
+import { TitleBarTitle, TitleBarView, type TitleBarViewProps } from "@danik-51/a-pi-roam/v1/web/chrome";
+import { CodingScreenTitle, type CodingScreenTitleProps, RailOpenItem } from "@danik-51/a-pi-roam/v1/web/coding";
+import { useMachines } from "@danik-51/a-pi-roam/v1/web/environments";
+import { useConversationLocation } from "@danik-51/a-pi-roam/v1/web/sessions";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [

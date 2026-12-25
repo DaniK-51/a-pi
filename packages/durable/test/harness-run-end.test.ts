@@ -4,8 +4,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
-import { fauxAssistantMessage, fauxToolCall, type Models } from "@earendil-works/pi-ai";
+import { fauxAssistantMessage, fauxToolCall, type Models } from "@danik-51/a-pi-ai";
 import {
 	type ConversationId,
 	defineExtension,
@@ -23,8 +22,9 @@ import {
 	type RunEnd,
 	type Storage,
 	type TaskId,
-} from "@earendil-works/pi-durable";
-import { obj } from "@earendil-works/pi-schema";
+} from "@danik-51/a-pi-durable";
+import { obj } from "@danik-51/a-pi-schema";
+import type { Context } from "@danik-51/chord/context";
 import { afterEach, describe, expect, it } from "vitest";
 import { UserEntry } from "../src/entries.ts";
 import type { SessionImpl } from "../src/session/session.ts";
@@ -46,7 +46,7 @@ afterEach(async () => {
 });
 
 async function sqlitePath(): Promise<string> {
-	const directory = await mkdtemp(join(tmpdir(), "pi-durable-run-end-"));
+	const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-run-end-"));
 	directories.add(directory);
 	return join(directory, "session.sqlite");
 }

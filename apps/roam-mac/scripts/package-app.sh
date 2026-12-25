@@ -1,11 +1,11 @@
 #!/bin/bash
 # Builds the app as it ships, locally (ERNDL-1375), in the variant PI_VARIANT names (scripts/variant.sh; dev by
-# default): this commit's Pi Roam build (`npm run pieces:roam:local`, as CI's build-pi-roam job makes it, without its
+# default): this commit's Pi Roam build (`npm run pieces:roam:local`, as CI's build-a-pi-roam job makes it, without its
 # trial), the payload assembled from it, the unsigned app, its signature from the inside out and the smoke test, one
 # script each, in the order CI's jobs run them (ERNDL-1089); then the app starting its own Pi end to end (the
 # PackagedApp test plan, AppTests/LaunchTests.swift's start test, ERNDL-1198, and its start of a named Pi picked in the
 # menu bar item, ERNDL-1220: it takes the screen briefly). scripts/dmg.sh packs the result. The build goes into a folder
-# of this run's own in $TMPDIR, removed at the end; it needs what the README's "Package" names, pi-env's daemons in the
+# of this run's own in $TMPDIR, removed at the end; it needs what the README's "Package" names, a-pi-env's daemons in the
 # checkout's packages/env/bin among it (scripts/nightly-daemons.sh puts the nightly's there), which the app carries.
 #
 #   ./scripts/package-app.sh   signed by the identity scripts/signing-identity.sh names (the environment, else .env),
@@ -23,7 +23,7 @@ cd "$(dirname "$0")/.."
 source scripts/variant.sh
 load_variant || exit 1
 app="build/$app_name"
-build="$(mktemp -d "${TMPDIR:-/tmp}/pi-roam-mac-build-XXXXXX")"
+build="$(mktemp -d "${TMPDIR:-/tmp}/a-pi-roam-mac-build-XXXXXX")"
 trap 'rm -rf "$build"' EXIT
 (cd ../.. && npm run pieces:roam:local -- --out "$build")
 ./scripts/payload.sh "$build"

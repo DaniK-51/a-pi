@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { renderToolOutputType } from "@earendil-works/pi-codemode/declarations";
+import { renderToolOutputType } from "@danik-51/a-pi-codemode/declarations";
 import {
 	createMcpResultSchema,
 	createMcpToolName,
@@ -12,8 +12,8 @@ import {
 	McpAuthRequiredError,
 	McpHttpError,
 	McpSessionExpiredError,
-} from "@earendil-works/pi-mcp";
-import { createInMemoryTransportPair, type InMemoryTransport } from "@earendil-works/pi-mcp/testing";
+} from "@danik-51/a-pi-mcp";
+import { createInMemoryTransportPair, type InMemoryTransport } from "@danik-51/a-pi-mcp/testing";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { InMemoryAuthStorageBackend } from "../src/core/auth-storage.ts";
 import {
@@ -43,7 +43,7 @@ describe("MCP config", () => {
 	});
 
 	function setup(global: unknown, project: unknown) {
-		const root = mkdtempSync(join(tmpdir(), "pi-mcp-config-"));
+		const root = mkdtempSync(join(tmpdir(), "a-pi-mcp-config-"));
 		dirs.push(root);
 		const agentDir = join(root, "agent");
 		const cwd = join(root, "project");
@@ -532,7 +532,7 @@ describe("MCP connections", () => {
 	it.skipIf(process.platform === "win32")(
 		"expands ~ in the command, arguments, and cwd of stdio servers",
 		async () => {
-			const home = mkdtempSync(join(tmpdir(), "pi-mcp-home-"));
+			const home = mkdtempSync(join(tmpdir(), "a-pi-mcp-home-"));
 			const previousHome = process.env.HOME;
 			process.env.HOME = home;
 			mkdirSync(join(home, "work"));
@@ -928,7 +928,7 @@ for await (const line of createInterface({ input: process.stdin })) {
 	});
 
 	it("appends server log messages to the log file", async () => {
-		const dir = mkdtempSync(join(tmpdir(), "pi-mcp-log-"));
+		const dir = mkdtempSync(join(tmpdir(), "a-pi-mcp-log-"));
 		try {
 			const path = join(dir, "mcp.log");
 			const { connection } = connect(

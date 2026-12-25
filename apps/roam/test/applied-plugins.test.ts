@@ -6,15 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type {
-	AppliedChanges,
-	Built,
-	BuiltFacet,
-	Plugin,
-	PluginScript,
-	RolloutHost,
-} from "@earendil-works/chord/plugins";
-import type { PluginName, PluginPath } from "@earendil-works/pi-roam/v1";
+import type { PluginName, PluginPath } from "@danik-51/a-pi-roam/v1";
+import type { AppliedChanges, Built, BuiltFacet, Plugin, PluginScript, RolloutHost } from "@danik-51/chord/plugins";
 import { AppliedPlugins, type NameOf } from "../src/applied-plugins.ts";
 import { deliveryOf } from "../src/delivery.ts";
 

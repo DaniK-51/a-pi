@@ -10,9 +10,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import type { InputAuthor } from "@earendil-works/pi-roam/v1/harness";
-import { BROWSER_SKIP, type Browser, DESKTOP, PHONE, type Viewport } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import type { InputAuthor } from "@danik-51/a-pi-roam/v1/harness";
+import { BROWSER_SKIP, type Browser, DESKTOP, PHONE, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { attributeValues, pathTo, recordAttribute } from "../../../test/page-tools.ts";
 import { TranscriptAnswer } from "../../../test/plugins/transcript-answer/contract.ts";

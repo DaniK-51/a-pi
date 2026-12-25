@@ -12,9 +12,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { DESKTOP } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { CommandScope } from "@earendil-works/pi-roam/v1/web";
+import { DESKTOP } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { CommandScope } from "@danik-51/a-pi-roam/v1/web";
 import {
 	applyPaneEdit,
 	closePanes,
@@ -25,7 +25,7 @@ import {
 	type PaneNode,
 	parsePaneTree,
 	zoomedGroup,
-} from "@earendil-works/pi-roam/v1/web/layout";
+} from "@danik-51/a-pi-roam/v1/web/layout";
 import { waitFor } from "@testing-library/dom";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 

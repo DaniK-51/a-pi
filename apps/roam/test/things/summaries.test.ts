@@ -14,8 +14,8 @@ import {
 	opt,
 	type SummaryDeclaration,
 	str,
-} from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { FormRecorder } from "../../src/things/kind-forms.ts";
 import { Summaries } from "../../src/things/summaries.ts";
 import { eventually } from "../until.ts";

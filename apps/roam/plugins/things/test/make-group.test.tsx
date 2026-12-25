@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type GroupId, Workspace, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { useAction, useWorkspace } from "@earendil-works/pi-roam/v1/web";
+import { type GroupId, Workspace, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useAction, useWorkspace } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { present } from "../../../test/world-page.tsx";

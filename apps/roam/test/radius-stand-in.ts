@@ -9,15 +9,15 @@
 // ids alone as Radius does (a case may hold an answer), and that member's email at
 // `GET /v1/organizations/<id>/members/<id>` (only their own). Access tokens are `access-<n>`, or every one the bearer the case names (a sentinel it
 // looks for wherever it must never show, and the one token another stand-in's API takes). A case may also take a
-// credential granted now (`credential`), as pi-ai's sign-in keeps one. `signInRadius` signs a test's Pi in to it.
+// credential granted now (`credential`), as a-pi-ai's sign-in keeps one. `signInRadius` signs a test's Pi in to it.
 
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
-import { type Context, type Host, type PiRoamPrincipal, until } from "@earendil-works/pi-roam/v1";
-import { FileVaultKind } from "@earendil-works/pi-roam/v1/secrets";
-import { OneThing, ServerCommands } from "@earendil-works/pi-roam/v1/server";
-import { RadiusAccess, type RadiusAccessValue } from "@earendil-works/pi-roam/v1/server/radius";
-import { within } from "@earendil-works/pi-roam/v1/testing";
+import { type Context, type Host, type PiRoamPrincipal, until } from "@danik-51/a-pi-roam/v1";
+import { FileVaultKind } from "@danik-51/a-pi-roam/v1/secrets";
+import { OneThing, ServerCommands } from "@danik-51/a-pi-roam/v1/server";
+import { RadiusAccess, type RadiusAccessValue } from "@danik-51/a-pi-roam/v1/server/radius";
+import { within } from "@danik-51/a-pi-roam/v1/testing";
 import { ORGANIZATION, ORGANIZATION_NAME, PRINCIPAL, USER } from "./radius-names.ts";
 
 export { ORGANIZATION, ORGANIZATION_NAME, PRINCIPAL, USER };
@@ -64,7 +64,7 @@ export type StandInOAuth = {
 	approve(): void;
 	/** Denies the latest device code. */
 	deny(): void;
-	/** A credential granted now for the current principal, as pi-ai's Radius sign-in keeps one. */
+	/** A credential granted now for the current principal, as a-pi-ai's Radius sign-in keeps one. */
 	credential(): { type: "oauth"; access: string; refresh: string; expires: number; gateway: string };
 	/** Answers a request of the sign-in side; `false`: not one of its paths. */
 	handle(request: IncomingMessage, body: string, response: ServerResponse): boolean;

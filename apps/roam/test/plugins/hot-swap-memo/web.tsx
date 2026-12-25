@@ -2,8 +2,8 @@
 // drawing a memoized button given `ByProp`'s handler as a prop, and a button reading `ById`'s handler itself
 // (`contract.web.ts`).
 
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { pageHold, useRegistry } from "@earendil-works/pi-roam/v1/web";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { pageHold, useRegistry } from "@danik-51/a-pi-roam/v1/web";
 import { memo } from "react";
 import { ById, ByProp } from "./contract.web.ts";
 

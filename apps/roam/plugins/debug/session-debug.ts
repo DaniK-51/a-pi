@@ -5,22 +5,10 @@
 import { readdir, stat } from "node:fs/promises";
 // machine-paths: this worker's own data folder, on the server's machine (never a machine's path).
 import { join } from "node:path";
-import {
-	type Context,
-	type FacetHost,
-	invalid,
-	type PiRoamPrincipal,
-	unknown,
-	until,
-} from "@earendil-works/pi-roam/v1";
-import { type ConversationKey, conversationId } from "@earendil-works/pi-roam/v1/harness";
-import {
-	admitBySessionAccess,
-	type Conversation,
-	type EntryId,
-	WorkerRuntime,
-} from "@earendil-works/pi-roam/v1/worker";
-import { HarnessSettings, type OpenHarness, SessionHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+import { type Context, type FacetHost, invalid, type PiRoamPrincipal, unknown, until } from "@danik-51/a-pi-roam/v1";
+import { type ConversationKey, conversationId } from "@danik-51/a-pi-roam/v1/harness";
+import { admitBySessionAccess, type Conversation, type EntryId, WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";
+import { HarnessSettings, type OpenHarness, SessionHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { conversationDetail } from "./conversation-detail.ts";
 import { SessionDebug, type StepsPage, type WorkerOverview } from "./own.ts";
 import { debugPlugin } from "./plugin.ts";

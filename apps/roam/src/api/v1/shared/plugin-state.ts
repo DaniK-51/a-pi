@@ -1,7 +1,7 @@
 // The base's plugin state as data (target §21), which the control plugin shows to the owner.
 // The base keeps it (`ServerRuntime.plugins`); server code only reads it.
 
-import { arr, type Brand, bool, int, lit, nul, obj, oneOf, opt, type Static, str, union } from "@earendil-works/chord";
+import { arr, type Brand, bool, int, lit, nul, obj, oneOf, opt, type Static, str, union } from "@danik-51/chord";
 import { ConfigSource } from "./config-layer.ts";
 import { EpochMs, PluginName, PluginPath, SessionId } from "./ids.ts";
 import { PluginManifest, PluginOrigin } from "./plugin-manifest.ts";
@@ -73,7 +73,7 @@ export const ApplyScope = union([
 export type ApplyScope = Static<typeof ApplyScope>;
 
 /**
- * One settled apply, as the base's one apply path records it (the Apply button, `pi-roam apply`, an agent's shell
+ * One settled apply, as the base's one apply path records it (the Apply button, `a-pi-roam apply`, an agent's shell
  * alike): its number (rising across restarts), when it settled, each step's hosts (the server, each worker, the page's
  * publish) and `unreported`, the plugins whose build for the step's kinds failed that no host of it reported (no host
  * ran to load them: the `workers` step while no session's worker runs; absent when none, so a failure shows once, on

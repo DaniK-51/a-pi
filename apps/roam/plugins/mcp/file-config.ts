@@ -14,7 +14,7 @@ import {
 	isMcpServerOverride,
 	STATELESS_PROTOCOL_VERSION,
 	validateMcpServerConfig,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import { ADDRESS_CREDENTIALS, carriesCredentials, hasVariable, isObject, UNEXPANDED } from "./file-entries.ts";
 
 /**
@@ -221,7 +221,7 @@ function invalid(reason: string): { readonly kind: "invalid"; readonly reason: s
 type Checked = { readonly kind: "transport"; readonly transport: FileTransport } | ReturnType<typeof invalid>;
 
 /**
- * An entry's address, checked (pi-mcp checked that it is an `http` or `https` URL): one carrying credentials
+ * An entry's address, checked (a-pi-mcp checked that it is an `http` or `https` URL): one carrying credentials
  * (`user:password@`) is refused without saying them, as it would be shown and reported.
  */
 function httpOf(url: string): Checked {
@@ -247,7 +247,7 @@ function stdioOf(config: StdioConfig): Checked {
 	return { kind: "transport", transport: { kind: "stdio", command: config.command, args, env, cwd: config.cwd } };
 }
 
-/** A stdio entry as pi-mcp checked it. */
+/** A stdio entry as a-pi-mcp checked it. */
 type StdioConfig = Extract<ReturnType<typeof validateMcpServerConfig>, { kind: "stdio" }>["config"];
 
 /**

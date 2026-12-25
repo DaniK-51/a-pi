@@ -2,8 +2,8 @@
 // A hold follows the members its holder reads, so its first answer carries them; the reference follows every member
 // its holders named until it is released. Browser only, exported from `/v1/web`.
 
-import { followedNames } from "@earendil-works/chord";
-import { useHost, watchStore } from "@earendil-works/chord/react";
+import { followedNames } from "@danik-51/chord";
+import { useHost, watchStore } from "@danik-51/chord/react";
 import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { messageOf, useErrorText } from "../../../things/texts.ts";
 import {
@@ -152,7 +152,7 @@ function useHeldOf<C extends Contract, const R extends Read<C> = readonly []>(
 			taken.set(key, take);
 			// One report per refusal: the reader whose take made it reports; readers sharing it while it stands don't.
 			if (take.kind === "refused" && take.fresh)
-				reportError("pi-roam web: a hold the host refused", take.error, BACKGROUND_CONTEXT);
+				reportError("a-pi-roam web: a hold the host refused", take.error, BACKGROUND_CONTEXT);
 		});
 		for (const [key, take] of before?.taken ?? NO_TAKES) if (same === undefined || !taken.has(key)) take.give();
 		const now = { store, Type, readKey, taken };

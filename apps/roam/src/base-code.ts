@@ -1,5 +1,5 @@
 // What Pi Roam's bases are (the page's bundle, the session workers' base, the server's own code), recorded so an apply
-// names the base files that changed: a base change is never applied live (things-decisions 174); `pi-roam restart`
+// names the base files that changed: a base change is never applied live (things-decisions 174); `a-pi-roam restart`
 // applies it.
 //
 // Recorded at the first apply or once the owner holds `ControlPlugins`: a server nobody applies on or opens as the
@@ -20,14 +20,14 @@
 // its web step publishes nothing then (`applying.ts`).
 //
 // An installed release records nothing: its code changes only by an upgrade, which restarts. The supervisor is in none
-// of the bases: `pi-roam restart` starts a new one.
+// of the bases: `a-pi-roam restart` starts a new one.
 
 import { realpath } from "node:fs/promises";
 import { resolve } from "node:path";
-import { awaitWithContext, BACKGROUND_CONTEXT, type Context, withAbortSignal } from "@earendil-works/chord/context";
-import type { BaseInputs, Plugins } from "@earendil-works/chord/plugins";
-import { editedSince, nodeBaseInputs, processConditions, type SurfaceBuilt } from "@earendil-works/chord/surfaces";
-import type { BaseComparison, EpochMs, ServerBase } from "@earendil-works/pi-roam/v1";
+import type { BaseComparison, EpochMs, ServerBase } from "@danik-51/a-pi-roam/v1";
+import { awaitWithContext, BACKGROUND_CONTEXT, type Context, withAbortSignal } from "@danik-51/chord/context";
+import type { BaseInputs, Plugins } from "@danik-51/chord/plugins";
+import { editedSince, nodeBaseInputs, processConditions, type SurfaceBuilt } from "@danik-51/chord/surfaces";
 
 /** What Pi Roam records of its bases. */
 export type BaseRecordsOptions = {

@@ -4,9 +4,9 @@
 // the page's main area only. Each view is keyed by its target, so a draft, a selection or an error of one target never
 // shows for the next.
 
-import type { OnPiece, Target } from "@earendil-works/pi-roam/v1/web";
+import type { OnPiece, Target } from "@danik-51/a-pi-roam/v1/web";
 // Through `/v1/web`, not by path: the page's one context, which the title bar's items read.
-import { Settings, useHostedRoute } from "@earendil-works/pi-roam/v1/web";
+import { Settings, useHostedRoute } from "@danik-51/a-pi-roam/v1/web";
 import {
 	type HostedViewProps,
 	InHostedView,
@@ -14,7 +14,7 @@ import {
 	type Shown,
 	targetKey,
 	useViewOrder,
-} from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web/kit";
 import { ErrorLine } from "./error-line.tsx";
 import { NotAvailable, NoView } from "./not-available.tsx";
 import { TargetCommandsView } from "./target-commands.tsx";

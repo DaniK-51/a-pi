@@ -3,8 +3,8 @@
 // spawned joins it. The rows A reports change with every report (a run, an entry's time): the answer is one object while
 // the keys and names stay, so a pane renders for them only when the list itself changes.
 
-import type { SessionId } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
+import type { SessionId } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
 import { useMemo, useState } from "react";
 import type { SubagentRow } from "./contract.ts";
 import { type NotReady, useMainConversation, useSessionAgent } from "./session-agent.ts";

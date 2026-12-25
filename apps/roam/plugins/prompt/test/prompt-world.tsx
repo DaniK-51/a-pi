@@ -5,12 +5,12 @@
 // place's Settings face draws a thing from above (read only below the place it lives in), or a composer. A file on it
 // names `// roam-test: server plugins/prompt/test/home-service.ts`.
 
-import { type AnyKind, type IdOf, sessionOf, type ThingId, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { type SendPart, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { ROOT_CONVERSATION } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage, ComponentPageOptions } from "@earendil-works/pi-roam/v1/testing/component";
-import { Composer } from "@earendil-works/pi-roam/v1/web/transcript";
+import { type AnyKind, type IdOf, sessionOf, type ThingId, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { type SendPart, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { ROOT_CONVERSATION } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage, ComponentPageOptions } from "@danik-51/a-pi-roam/v1/testing/component";
+import { Composer } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { homeFolder } from "../../../test/component-world.node.ts";
 import { present, type Tree, worldPage } from "../../../test/world-page.tsx";

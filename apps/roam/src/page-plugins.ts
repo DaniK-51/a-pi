@@ -2,8 +2,8 @@
 // load there. The base declares and serves it (`page-plugins-server.ts`) and its page entry calls it
 // (`web/page-plugins.ts`); no plugin uses it. Data only: the page bundle imports it.
 
-import { arr, method, nul, obj, remote } from "@earendil-works/chord";
-import { FailedPlugin, Server } from "@earendil-works/pi-roam/v1";
+import { FailedPlugin, Server } from "@danik-51/a-pi-roam/v1";
+import { arr, method, nul, obj, remote } from "@danik-51/chord";
 
 /**
  * The owner's pages' reports of their plugins: `failed` names each plugin whose web facet failed to load in a page (its

@@ -1,5 +1,5 @@
 {
-	"name": "@earendil-works/pi-ai",
+	"name": "@danik-51/a-pi-ai",
 	"version": "1.11.0",
 	"description": "Unified LLM API with automatic model discovery and provider configuration",
 	"type": "module",
@@ -62,7 +62,7 @@
 		}
 	},
 	"bin": {
-		"pi-ai": "dist/cli.js"
+		"a-pi-ai": "dist/cli.js"
 	},
 	"files": [
 		"dist",
@@ -83,8 +83,8 @@
 		"@anthropic-ai/sdk": "0.129.0",
 		"@aws-sdk/client-bedrock-runtime": "3.1127.0",
 		"@aws-sdk/credential-provider-node": "3.972.82",
-		"@earendil-works/pi-schema": "1.11.0",
-		"@earendil-works/pi-telemetry": "1.11.0",
+		"@danik-51/a-pi-schema": "1.11.0",
+		"@danik-51/a-pi-telemetry": "1.11.0",
 		"@google/genai": "3.6.1",
 		"@smithy/node-http-handler": "4.12.1",
 		"http-proxy-agent": "9.1.0",
@@ -106,7 +106,7 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/earendil-works/pi.git",
+		"url": "git+https://github.com/DaniK-51/a-pi.git",
 		"directory": "packages/ai"
 	},
 	"engines": {

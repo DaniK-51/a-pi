@@ -7,11 +7,10 @@
 // session's own view does. The tour is the session's area (`SessionSideProvider`): a thing a card opens (the agent's
 // `open` card, its name and Open) shows in the tour's right column (`onOpen`); entries (a file, a terminal) open nowhere.
 
-import { Notice } from "@earendil-works/elanor-react";
-import { sessionOf, type ThingId } from "@earendil-works/pi-roam/v1";
-import { AgentConversation, SessionPresence } from "@earendil-works/pi-roam/v1/sessions";
-import { ErrorLine, NotAvailable, type SidePartToken, useHeld } from "@earendil-works/pi-roam/v1/web";
-import { useMainConversation } from "@earendil-works/pi-roam/v1/web/sessions";
+import { sessionOf, type ThingId } from "@danik-51/a-pi-roam/v1";
+import { AgentConversation, SessionPresence } from "@danik-51/a-pi-roam/v1/sessions";
+import { ErrorLine, NotAvailable, type SidePartToken, useHeld } from "@danik-51/a-pi-roam/v1/web";
+import { useMainConversation } from "@danik-51/a-pi-roam/v1/web/sessions";
 import {
 	AttachDrop,
 	SessionComposer,
@@ -21,7 +20,8 @@ import {
 	Transcript,
 	TranscriptDock,
 	useMarkRead,
-} from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web/transcript";
+import { Notice } from "@earendil-works/elanor-react";
 import { type ReactNode, useId, useMemo, useRef } from "react";
 import type { ChatProps } from "./step-props.ts";
 import styles from "./tour-chat.module.css";

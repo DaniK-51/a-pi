@@ -1,4 +1,4 @@
-import { formatUserAgent } from "@earendil-works/pi-ai";
+import { formatUserAgent } from "@danik-51/a-pi-ai";
 import { type SpawnSyncReturns, spawnSync } from "child_process";
 import { chmodSync, createWriteStream, existsSync, mkdirSync, readdirSync, renameSync, rmSync } from "fs";
 import { arch, platform } from "os";
@@ -100,7 +100,7 @@ export async function getLatestVersion(repo: string): Promise<string> {
 	const response = await fetchWithRetry(
 		`https://github.com/${repo}/releases/latest`,
 		{
-			// GitHub gets pi's version and platform, not the client token only pi.dev requests carry.
+			// GitHub gets pi's version and platform, not the client token only github.com/DaniK-51/a-pi requests carry.
 			headers: { "User-Agent": formatUserAgent({ userAgent: "detailed", version: VERSION, client: "" }) },
 			redirect: "manual",
 		},

@@ -13,10 +13,10 @@ import {
 	str,
 	TypedPath,
 	union,
-} from "@earendil-works/pi-roam/v1";
-import { Machines } from "@earendil-works/pi-roam/v1/environments";
-import type { Location, LocationInput } from "@earendil-works/pi-roam/v1/harness";
-import type { SessionObjects } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { Machines } from "@danik-51/a-pi-roam/v1/environments";
+import type { Location, LocationInput } from "@danik-51/a-pi-roam/v1/harness";
+import type { SessionObjects } from "@danik-51/a-pi-roam/v1/worker/harness";
 
 /** Where an agent asks to work: a full path and a machine's id or name (left out: the one it works on); `null`: nowhere. */
 export const PlaceInput = union([obj({ folder: TypedPath, machine: opt(str({ min: 1, max: 200 })) }), nul()]);

@@ -3,7 +3,7 @@
 // line, else its last output line; without output, Durable's error), its word (its exit code, a timeout, an abort; a
 // script's command's from the error code mode keeps of it) and its errors apart from its output; read's, write's and
 // edit's verbs placing the file's name (words of their own for a call naming none), their descriptions (a failure's
-// first line, a missing or refused file or a folder in their words as This device and pi-env's daemon word them, never
+// first line, a missing or refused file or a folder in their words as This device and a-pi-env's daemon word them, never
 // matched inside a path, else a read's lines, else the path); a write's content in its language, an edit's changes
 // (Durable's diff once done, else the replacements read as Durable's edit reads its arguments, else the arguments), a
 // failure's error; a settled script's write or edit named by its tool's subject (none for one listed without), a read
@@ -12,9 +12,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { JsonObject } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import type { CallStatus, ToolCall } from "@earendil-works/pi-roam/v1/web/transcript";
+import type { JsonObject } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import type { CallStatus, ToolCall } from "@danik-51/a-pi-roam/v1/web/transcript";
 import {
 	bashWords,
 	commandErrors,
@@ -178,7 +178,7 @@ describe("read's card", () => {
 			);
 			return typeof line === "string" ? line : [line?.key, line?.params];
 		};
-		// As This device and pi-env's daemon word them alike.
+		// As This device and a-pi-env's daemon word them alike.
 		assert.deepEqual(said("ENOENT: no such file or directory, open '/home/kim/server/secrets.json'"), [
 			"noSuchFile",
 			["server/secrets.json"],

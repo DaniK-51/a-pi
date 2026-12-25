@@ -7,9 +7,9 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { CredentialSignIn, flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { caseServer, owner, thingsStore } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { CredentialSignIn, flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import { caseServer, owner, thingsStore } from "@danik-51/a-pi-roam/v1/testing";
 
 /** A provider of built-in kind `kind` named `name` at `workspace`, signed in with an API key; its thing. */
 export async function apiKeyProvider(workspace: WorkspaceId, kind: KindName, name: string): Promise<ThingId> {

@@ -10,8 +10,8 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { alive } from "../../../test/program.ts";
 import { eventually } from "../../../test/until.ts";
 import { Agent, type AgentPaths, agentPaths } from "../agent.ts";
@@ -24,7 +24,7 @@ let dataDir: string;
 let paths: AgentPaths;
 
 beforeEach(async () => {
-	dataDir = await mkdtemp(join(tmpdir(), "pi-roam-ssh-agent-"));
+	dataDir = await mkdtemp(join(tmpdir(), "a-pi-roam-ssh-agent-"));
 	paths = await agentPaths(dataDir);
 });
 
@@ -99,7 +99,7 @@ describe("a key leaving the agent", () => {
 	it("is confirmed by the agent's list; one that can't be confirmed stops the agent", async () => {
 		const agent = new Agent(paths);
 		try {
-			const key = makeManagedKey("pi-roam-ssh-test");
+			const key = makeManagedKey("a-pi-roam-ssh-test");
 			const blob = key.publicKey.split(" ").slice(0, 2).join(" ");
 			await agent.load(BOX, key.publicKey, key.privateKey);
 			assert.deepEqual(listed(), [blob]);

@@ -8,10 +8,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, plugin, Translations, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { defineFacet, plugin, Translations, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import {
 	type AppProps,
 	appView,
@@ -20,8 +20,8 @@ import {
 	PageView,
 	useLinks,
 	usePageView,
-} from "@earendil-works/pi-roam/v1/web";
-import { useDrawingApp, useRoute } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { useDrawingApp, useRoute } from "@danik-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { type ComponentProps, useEffect, useState } from "react";
 

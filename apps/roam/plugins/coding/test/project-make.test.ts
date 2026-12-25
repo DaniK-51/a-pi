@@ -10,9 +10,9 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import type { ModelChoice } from "@earendil-works/pi-roam/v1/harness";
-import { SessionDefaultsKind, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { BROWSER_SKIP, DESKTOP, type OpenedPage, PHONE, pageWorld, SHOTS } from "@earendil-works/pi-roam/v1/testing";
+import type { ModelChoice } from "@danik-51/a-pi-roam/v1/harness";
+import { SessionDefaultsKind, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { BROWSER_SKIP, DESKTOP, type OpenedPage, PHONE, pageWorld, SHOTS } from "@danik-51/a-pi-roam/v1/testing";
 import { codingWorld } from "../../../test/coding-world.ts";
 import {
 	commandRow,

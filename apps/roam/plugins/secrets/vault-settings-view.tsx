@@ -1,20 +1,8 @@
 // Settings → Things → Vault. The inventory shows metadata only; the outcome of a vault change lives in its own sheet.
 
-import {
-	Button,
-	CopyButton,
-	EmptyState,
-	IconButton,
-	InlineCode,
-	Notice,
-	Separator,
-	Stack,
-	Table,
-	Text,
-} from "@earendil-works/elanor-react";
-import { compareNames, type KindName, type ThingId, withAbortSignal } from "@earendil-works/pi-roam/v1";
-import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import { RadiusAccount } from "@earendil-works/pi-roam/v1/radius";
+import { compareNames, type KindName, type ThingId, withAbortSignal } from "@danik-51/a-pi-roam/v1";
+import { ModelProvider } from "@danik-51/a-pi-roam/v1/providers";
+import { RadiusAccount } from "@danik-51/a-pi-roam/v1/radius";
 import {
 	ActionRow,
 	ChevronRightIcon,
@@ -38,7 +26,19 @@ import {
 	useSheet,
 	useTargetNames,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
+import {
+	Button,
+	CopyButton,
+	EmptyState,
+	IconButton,
+	InlineCode,
+	Notice,
+	Separator,
+	Stack,
+	Table,
+	Text,
+} from "@earendil-works/elanor-react";
 import { useEffect, useRef, useState } from "react";
 import { FileVaultKind } from "./contract.ts";
 import { MacKeychainKind } from "./keychain-kind.ts";

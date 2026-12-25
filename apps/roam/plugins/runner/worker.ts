@@ -3,8 +3,8 @@
 // base only closes. An ending worker is never stopped here, even by a timer armed before: its end stops it once what
 // the end owes is done.
 
-import { contribute, defineFacet, untilAborted } from "@earendil-works/pi-roam/v1";
-import { WorkerBusy, WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";
+import { contribute, defineFacet, untilAborted } from "@danik-51/a-pi-roam/v1";
+import { WorkerBusy, WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";
 import { runnerPlugin } from "./plugin.ts";
 
 export default defineFacet((host) => {

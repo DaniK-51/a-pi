@@ -7,15 +7,15 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { admin, editor, method, Pi, participant, plugin, RUNGS, type Rung, viewer } from "@earendil-works/pi-roam/v1";
-import { BackupKind } from "@earendil-works/pi-roam/v1/backup";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { builtInModelProviders } from "@earendil-works/pi-roam/v1/providers";
-import { FileVaultKind } from "@earendil-works/pi-roam/v1/secrets";
-import { AgentKind, SessionDefaultsKind, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { CodingToolsKind } from "@earendil-works/pi-roam/v1/tools";
+import { admin, editor, method, Pi, participant, plugin, RUNGS, type Rung, viewer } from "@danik-51/a-pi-roam/v1";
+import { BackupKind } from "@danik-51/a-pi-roam/v1/backup";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { builtInModelProviders } from "@danik-51/a-pi-roam/v1/providers";
+import { FileVaultKind } from "@danik-51/a-pi-roam/v1/secrets";
+import { AgentKind, SessionDefaultsKind, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { CodingToolsKind } from "@danik-51/a-pi-roam/v1/tools";
 import { FauxModelProvider } from "../../src/api/v1/testing/faux-model-provider/contract.ts";
 import { recordedTicksOf } from "../../src/things/kind-forms.ts";
 import { type RungTable, rungTableOf, type TableTick, ticksAt } from "../../src/things/rung-table.ts";

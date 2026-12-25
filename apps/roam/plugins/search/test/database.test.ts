@@ -6,8 +6,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { epochOf } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { epochOf } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { SearchDatabase } from "../database.ts";
 import type { Batch } from "../own.server.ts";
 
@@ -25,7 +25,7 @@ describe("search index", () => {
 	let db: SearchDatabase;
 
 	beforeEach(() => {
-		dir = mkdtempSync(join(tmpdir(), "pi-roam-search-"));
+		dir = mkdtempSync(join(tmpdir(), "a-pi-roam-search-"));
 		path = join(dir, "search.sqlite");
 		db = new SearchDatabase(path, "startup");
 	});
@@ -117,7 +117,7 @@ describe("search index", () => {
 		});
 	}
 
-	// https://github.com/earendil-works/pi/issues/13595
+	// https://github.com/DaniK-51/a-pi/issues/13595
 	it("finds Chinese, Japanese and Korean words inside a sentence and leaves no trace of the split in the excerpt", () => {
 		const compaction = "帮我看看上下文压缩为什么失败了";
 		const database = "数据库换成PostgreSQL，原因是并发写入更稳定";

@@ -19,8 +19,8 @@ import {
 	Workspace,
 	WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { chord } from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1";
+import { chord } from "@danik-51/a-pi-roam/v1/worker";
 import { againWhen } from "./again-when.ts";
 import { inEffectAt, MAKER_NOTE, makeAsAgents, noPlace, WORKSPACE_FROM } from "./agent-make.ts";
 import {

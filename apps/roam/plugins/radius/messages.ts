@@ -1,6 +1,6 @@
 // Texts for Global → Radius connection, machines, This device at Radius, tools, remote access and port forwarding.
 
-import { formatNumber, formatTime } from "@earendil-works/pi-roam/v1";
+import { formatNumber, formatTime } from "@danik-51/a-pi-roam/v1";
 import { radiusPlugin } from "./plugin.ts";
 
 // A module constant: `formatTime` keeps its formatter per language and options object.
@@ -66,7 +66,7 @@ export const messages = radiusPlugin.messages({
 		modelsSignIn: "Radius models use this Pi's sign-in: sign in under Global → Radius connection.",
 		modelsOff: "Radius's models are turned off for this Pi.",
 		accountPolicyApplying: "Device policy for this Pi's Radius account is being applied. Try again in a moment.",
-		/** Radius's models in Pi while pi-ai's Radius provider can't be read. */
+		/** Radius's models in Pi while a-pi-ai's Radius provider can't be read. */
 		modelsUnlisted: "Radius's models can't be listed right now.",
 		toolsSwitch: "Add Radius tools to Pi",
 		toolsHint: "Adds an MCP server named radius so agents can use Radius tools with this sign-in.",
@@ -88,7 +88,7 @@ export const messages = radiusPlugin.messages({
 		addToPi: "Add to Pi",
 		addMachine: "Add a machine",
 		addHint:
-			"Run one of these commands on the machine you want to add. It installs the Radius agent (pi-env), which connects the machine to Radius. It then shows in your machines here, and in Pi by itself while the switch is on.",
+			"Run one of these commands on the machine you want to add. It installs the Radius agent (a-pi-env), which connects the machine to Radius. It then shows in your machines here, and in Pi by itself while the switch is on.",
 		asking: "Asking Radius for a code…",
 		expires: (at: string) => `The code works once, until ${formatTime(at, MOMENT)}.`,
 		shell: "macOS and Linux",
@@ -110,15 +110,15 @@ export const messages = radiusPlugin.messages({
 		removed: "Removed from Radius.",
 		notListed: "This machine isn't one of yours at Radius now.",
 		isThisDevice: "This machine is this device. It is in Pi as This device.",
-		// This device's own Radius agent (pi-env).
+		// This device's own Radius agent (a-pi-env).
 		thisDevice: "This device",
 		deviceSwitch: "Add this device to Radius",
 		deviceHint:
-			"Installs the Radius agent (pi-env) on this device, so it is one of your machines at Radius and your other Pis reach it. Turning this off removes it from Radius.",
+			"Installs the Radius agent (a-pi-env) on this device, so it is one of your machines at Radius and your other Pis reach it. Turning this off removes it from Radius.",
 		deviceSignedOut: "Sign this Pi in to Radius under Global → Radius connection to add this device to Radius.",
 		deviceStopped: "Not running",
 		deviceByHand: "Installed by hand",
-		deviceVersion: (version: string) => `pi-env ${version}`,
+		deviceVersion: (version: string) => `a-pi-env ${version}`,
 		deviceOther: (gateway: string) =>
 			`This device's Radius agent is connected to another Radius account or Radius (${gateway}). Replace it to use this Pi's account.`,
 		deviceOtherNamed: (name: string, gateway: string) =>
@@ -135,14 +135,14 @@ export const messages = radiusPlugin.messages({
 		deviceRevoked:
 			"This device was removed at Radius. Its agent, installed by hand, is left as it is. Turn this on to add the device again, or uninstall the agent.",
 		deviceUninstall: "Uninstall the agent from this device",
-		deviceFailed: "Couldn't use this device's Radius agent (pi-env). The details say what went wrong.",
+		deviceFailed: "Couldn't use this device's Radius agent (a-pi-env). The details say what went wrong.",
 		deviceChanged: "This device's Radius agent changed meanwhile. Look at it again, then try once more.",
 		ownerOnlyDevice: "Only an owner of this Pi can add this device to Radius or remove it there.",
 		signedInAgain: "This Pi signed in to Radius again meanwhile. Try again.",
 		notAgent: "Only a session's agent working on this machine may connect to it.",
 		staleTarget: "This connection to the machine is no longer valid. Ask for the machine again.",
 		machineOffline:
-			"The machine isn't connected to Radius. It is off or asleep, or its pi-env agent isn't running. Start it, then try again.",
+			"The machine isn't connected to Radius. It is off or asleep, or its a-pi-env agent isn't running. Start it, then try again.",
 		machineRemoved: "The machine was removed from Radius. Enroll it again, or delete it in Pi.",
 		connectFailed: "Couldn't connect to the machine through Radius. The details say what went wrong.",
 		remote: "Remote access",
@@ -177,6 +177,7 @@ export const messages = radiusPlugin.messages({
 			`This device has ${formatNumber(count)} port forwards already. Close one first.`,
 		ownPort: (port: number) => `Port ${port} is this Pi's own. It is never forwarded.`,
 		forwardsFailed: "Couldn't reach the machine's port forwards. The details say what went wrong.",
-		machineNoForwards: "This machine's Radius agent (pi-env) is too old to forward ports. Update it on the machine.",
+		machineNoForwards:
+			"This machine's Radius agent (a-pi-env) is too old to forward ports. Update it on the machine.",
 	},
 });

@@ -12,9 +12,9 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { makeWorkspace, OneThing, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	builtInPlugin,
 	ids,
@@ -24,7 +24,7 @@ import {
 	refused,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { type World, world } from "../../../../test/things/world.ts";
 import { eventually } from "../../../../test/until.ts";
 import { Hub, HubApp, MotdKind, Team } from "../contract.ts";

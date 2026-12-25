@@ -9,7 +9,7 @@ the images go.
 
 - **Model tools** (kind `pi.model-tools.tools`): a configuration thing with two switches, `classifiers` (gives
   `classify`) and `images` (gives `generate_images`); `models` comes with either. One made where none is in effect
-  starts with both on; one made over another (Override here) starts from its switches. Pi seeds one, both on, so every
+  starts with both on; one made over another (Override here) starts from its switches. A-Pi seeds one, both on, so every
   session has the tools unless a place hides it or a nearer one switches them off; a person makes one at a place
   (Editor; an agent needs Admin) to override it there. One per place.
 - **The three tools**, behind code mode, named under the kind's namespace: `pi__model_tools__tools__classify`,
@@ -47,7 +47,7 @@ The switches themselves, in the same namespace:
   don't get `make`, `config` and `switch` (a call is refused) until a person switches it on again.
 
 A tool names a model by its model provider (the thing's id) and its id there, as `models` answers them. Arguments and
-answers are pi-coding-agent's code mode `models.classify()` and `models.generateImages()`. Both answer the result with
+answers are a-pi-coding-agent's code mode `models.classify()` and `models.generateImages()`. Both answer the result with
 its `stopReason` and `errorMessage`: a provider's error is no throw, so check `stopReason`. A generated image comes back
 as its block in `output`: show it with `image(block)` (the model sees it, and code mode saves it) and never print its
 `data`; pass it to `classify` as it is. A picture on the machine comes in through `tools.read()`.
@@ -89,6 +89,6 @@ below with no model tools.
 
 ## More
 
-`pi:target-api` ("Built-in kinds an app makes"), `pi:harness`. Related: `pi.providers` (where the models come from:
+`a-pi:target-api` ("Built-in kinds an app makes"), `a-pi:harness`. Related: `pi.providers` (where the models come from:
 its Rules, "Image and classifier models"), `pi.tools` (the same switches over the coding tools), `pi.environments` (the
 machine and its uploads folder).

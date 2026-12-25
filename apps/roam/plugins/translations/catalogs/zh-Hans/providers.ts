@@ -1,7 +1,7 @@
 // Simplified Chinese catalog for pi.providers.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/providers";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/providers";
 
 /** How `refreshedAt` shows the time. */
 const REFRESHED: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };
@@ -132,7 +132,7 @@ export const catalog = {
 		keptField: (file: string) => `在此 Pi 的 ${file} 中设置：如需更改，请编辑该文件。`,
 		keyInFile: (file: string) => `其密钥在 ${file} 中设置：无需在此登录。`,
 		keeperWaiting: "暂时无法加载其提供商：已保持原样。",
-		keptPending: "其在 models.json 中的记录当前未生效：运行 pi-roam config check 查看详情。",
+		keptPending: "其在 models.json 中的记录当前未生效：运行 a-pi-roam config check 查看详情。",
 		configNoLongerFits: "其配置已不再符合 pi 的提供商记录格式：请以 JSON 格式编辑。",
 		connection: "连接",
 		advanced: "高级",

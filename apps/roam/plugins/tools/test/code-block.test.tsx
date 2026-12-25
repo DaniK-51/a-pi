@@ -9,11 +9,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import type { JsonObject } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { type FileLinking, FileLinkingContext } from "@earendil-works/pi-roam/v1/web/files";
-import type { ToolCall } from "@earendil-works/pi-roam/v1/web/transcript";
+import type { JsonObject } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { type FileLinking, FileLinkingContext } from "@danik-51/a-pi-roam/v1/web/files";
+import type { ToolCall } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { CommandDetail } from "../command-detail.tsx";
 import { EditDetail, WriteDetail } from "../file-details.tsx";

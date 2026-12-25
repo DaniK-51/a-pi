@@ -6,8 +6,8 @@
 // document's root: it holds for the page, survives a reload of this plugin, and needs no state of the module. While it
 // is off the plugin contributes nothing (`undefined`), so the dispatcher builds no press's details for it.
 
-import { contribute, type FacetHost, type PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
-import { type KeyDecision, KeyLog, type KeyLogValue } from "@earendil-works/pi-roam/v1/web/kit";
+import { contribute, type FacetHost, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
+import { type KeyDecision, KeyLog, type KeyLogValue } from "@danik-51/a-pi-roam/v1/web/kit";
 import { commandsPlugin } from "./plugin.ts";
 
 /** The attribute saying the log is on. */

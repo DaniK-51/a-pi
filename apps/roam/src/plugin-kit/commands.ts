@@ -1,4 +1,4 @@
-// The bodies of `pi-roam plugin check` and `pi-roam plugin new`, which the command's `pi-roam plugin` dispatch
+// The bodies of `a-pi-roam plugin check` and `a-pi-roam plugin new`, which the command's `a-pi-roam plugin` dispatch
 // (`src/bin.ts`) calls with its arguments: what they print and their exit code, so the dispatch only writes them out.
 // `new` checks the folder as typed, makes it absolute, checks the target, then chooses how before anything is written:
 // through the running Pi (its control plugin's `plugin-new`: the scaffold and the install as the agents' tool runs
@@ -6,7 +6,6 @@
 
 import { readFile, realpath } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
 import {
 	appendedPath,
 	checkValue,
@@ -14,7 +13,8 @@ import {
 	isChordError,
 	type JsonValue,
 	NewPluginArgs,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
+import type { Context } from "@danik-51/chord/context";
 import type { PiDirs } from "../files.ts";
 import type { Reply, ServerAnswer, ServerRequest } from "../local-socket.ts";
 import type { PluginPolicy } from "../plugin-policy.ts";
@@ -28,7 +28,7 @@ import type { PiRoamSource } from "./templates.ts";
 export type CommandRun = { readonly output: string; readonly code: number };
 
 /**
- * `pi-roam plugin check [<folder>] [--json]`: the repository in `folder` (the working folder's by default) checked
+ * `a-pi-roam plugin check [<folder>] [--json]`: the repository in `folder` (the working folder's by default) checked
  * against Pi Roam `version`, one line per finding (`error  <path>: <text>`), or the findings as JSON; exit 1 on an
  * error.
  */
@@ -42,7 +42,7 @@ export async function pluginCheckCommand(
 	if (real === undefined) {
 		const text = `${folder} is no folder`;
 		return {
-			output: json ? `${JSON.stringify([{ level: "error", path: folder, text }])}\n` : `pi-roam: ${text}\n`,
+			output: json ? `${JSON.stringify([{ level: "error", path: folder, text }])}\n` : `a-pi-roam: ${text}\n`,
 			code: 1,
 		};
 	}
@@ -59,7 +59,7 @@ function line({ level, path, text }: CheckFinding): string {
 }
 
 /**
- * What `pi-roam plugin new` is asked: the folder as typed, the plugin's name, description and title, a local release.
+ * What `a-pi-roam plugin new` is asked: the folder as typed, the plugin's name, description and title, a local release.
  */
 export type NewCommandArgs = {
 	readonly folder: string;
@@ -70,7 +70,7 @@ export type NewCommandArgs = {
 	readonly release?: string;
 };
 
-/** How `pi-roam plugin new` reaches the selected Pi and this machine. */
+/** How `a-pi-roam plugin new` reaches the selected Pi and this machine. */
 export type NewCommandPi = {
 	/** The selected Pi's folders: its plugin roots and data folder are avoided, its server asked. */
 	readonly dirs: PiDirs;
@@ -95,7 +95,7 @@ const NEW_MS = 30 * 60_000;
 const STATUS_MS = 5000;
 
 /**
- * `pi-roam plugin new <folder> --name <name> --description <text> [--title <text>] [--release <release>]`: the
+ * `a-pi-roam plugin new <folder> --name <name> --description <text> [--title <text>] [--release <release>]`: the
  * repository made and, through a running Pi, installed as a folder source (`made <folder>`, then the install's lines;
  * exit 1 when it failed); with no Pi running, or `--release`, made here (`made <folder>` and how to install it). A
  * reply lost after the request was sent is never taken for no Pi: the folder may have been made, and nothing is asked
@@ -170,7 +170,7 @@ async function offline(
 	const lines = [
 		`made ${made.folder}`,
 		...(dashed === undefined ? [] : [`warning: ${dashed}`]),
-		`start the Pi, then: pi-roam plugin install ${made.folder}`,
+		`start the Pi, then: a-pi-roam plugin install ${made.folder}`,
 	];
 	return { output: lines.map((line) => `${line}\n`).join(""), code: 0 };
 }
@@ -186,10 +186,10 @@ async function releaseSource(release: string, pi: NewCommandPi): Promise<PiRoamS
 		readonly dependencies?: Readonly<Record<string, unknown>>;
 		readonly overrides?: Readonly<Record<string, unknown>>;
 	};
-	const spec = manifest.dependencies?.["@earendil-works/pi-roam"];
+	const spec = manifest.dependencies?.["@danik-51/a-pi-roam"];
 	const overrides = Object.entries(manifest.overrides ?? {});
 	if (typeof spec !== "string" || overrides.some(([, override]) => typeof override !== "string"))
-		throw new Error(`pi-roam: ${path} is no local release's install: npm run release:roam:local -- --out <folder>`);
+		throw new Error(`a-pi-roam: ${path} is no local release's install: npm run release:roam:local -- --out <folder>`);
 	return {
 		kind: "release",
 		root: pi.root,
@@ -201,5 +201,5 @@ async function releaseSource(release: string, pi: NewCommandPi): Promise<PiRoamS
 
 /** A refusal's run: its line, exit 1. */
 function failed(why: string): CommandRun {
-	return { output: `pi-roam: ${why}\n`, code: 1 };
+	return { output: `a-pi-roam: ${why}\n`, code: 1 };
 }

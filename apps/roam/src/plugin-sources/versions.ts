@@ -1,12 +1,12 @@
 // Versions in the base (semver lives here: facets can't import it): whether a package's Pi Roam peer range admits this
 // Pi Roam, what `npm view` offers for a source (a trust boundary), and the one update a source's offers make.
 
-import type { Artifact, UpdateCheck } from "@earendil-works/pi-roam/v1";
+import type { Artifact, UpdateCheck } from "@danik-51/a-pi-roam/v1";
 import semver from "semver";
 import type { NpmWant } from "./source.ts";
 
 /** Pi Roam's package name, as a plugin's `package.json` declares its peer. */
-export const PI_ROAM_PACKAGE = "@earendil-works/pi-roam";
+export const PI_ROAM_PACKAGE = "@danik-51/a-pi-roam";
 
 /** An npm package's artifact: what an npm source runs. */
 export type NpmArtifact = Extract<Artifact, { kind: "npm" }>;
@@ -20,7 +20,7 @@ export function peerRangeFits(range: string, version: string): boolean {
 }
 
 /**
- * The `@earendil-works/pi-roam` peer range `pkg` (a parsed `package.json`: a trust boundary) declares: undefined when
+ * The `@danik-51/a-pi-roam` peer range `pkg` (a parsed `package.json`: a trust boundary) declares: undefined when
  * it declares none, or why it can't be read (no object, a range that isn't text or semver can't read).
  */
 export function piRoamPeerRange(

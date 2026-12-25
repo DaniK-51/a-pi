@@ -10,9 +10,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, isChordError, until } from "@earendil-works/pi-roam/v1";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { type KindServer, kindServer, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, isChordError, until } from "@danik-51/a-pi-roam/v1";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { type KindServer, kindServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	kindServerOn,
 	lockedAnewOn,
@@ -65,7 +65,7 @@ describe("Pi's MCP files locked from the files", () => {
 	let k: Awaited<ReturnType<typeof kindServerOn<typeof McpFilesKind>>>;
 
 	before(async () => {
-		admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-mcp-admin-")));
+		admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-mcp-admin-")));
 		k = await kindServerOn(PLUGIN, McpFilesKind, context, [], "recorded", { admin: { folder: admin } });
 	});
 

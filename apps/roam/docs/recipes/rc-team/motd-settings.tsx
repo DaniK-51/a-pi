@@ -1,8 +1,9 @@
 // The message of the day's Settings part: its text, shown to a reader, set by a person with Edit (on a place's Settings
 // face, where the kind's thing shows). What the person typed is written when the field loses the focus and stays shown
 // until the server took it; a refusal says why below it.
+
+import { ErrorLine, type ThingSettingsProps, useAction, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { Input, Stack, Text } from "@earendil-works/elanor-react";
-import { ErrorLine, type ThingSettingsProps, useAction, useMessages } from "@earendil-works/pi-roam/v1/web";
 import { useState } from "react";
 import type { MotdKind } from "./contract.ts";
 import { messages } from "./messages.ts";

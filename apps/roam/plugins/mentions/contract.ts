@@ -1,4 +1,4 @@
-// The mentions plugin's contract (`@earendil-works/pi-roam/v1/mentions`, target §6, §18): mention types, chips and parts.
+// The mentions plugin's contract (`@danik-51/a-pi-roam/v1/mentions`, target §6, §18): mention types, chips and parts.
 // Data only; every facet imports it.
 
 import {
@@ -20,8 +20,8 @@ import {
 	union,
 	unknown,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ConversationKey, type LocationInput } from "@earendil-works/pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { ConversationKey, type LocationInput } from "@danik-51/a-pi-roam/v1/harness";
 import { mentionsPlugin } from "./plugin.ts";
 
 // The plugin's message catalog, for translations (`translations`).

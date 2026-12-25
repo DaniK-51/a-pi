@@ -17,8 +17,8 @@ import {
 	pathParts,
 	type Static,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
+} from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
 import {
 	KeptDeclarations,
 	type KeptEntry,
@@ -28,7 +28,7 @@ import {
 	type LayerValue,
 	OneThing,
 	Things,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import { McpServerKind, type McpTransport } from "./contract.ts";
 import { McpFile, type McpFileSchema, placedTransport } from "./own.server.ts";
 import { layerEntriesOf, type PiFileEntry } from "./pi-file-config.ts";

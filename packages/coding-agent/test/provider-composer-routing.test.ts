@@ -9,7 +9,7 @@ import {
 	type Model,
 	type Provider,
 	type ProviderStreams,
-} from "@earendil-works/pi-ai";
+} from "@danik-51/a-pi-ai";
 import { afterEach, describe, expect, it } from "vitest";
 import { AuthStorage } from "../src/core/auth-storage.ts";
 import { ModelConfig } from "../src/core/model-config.ts";
@@ -110,7 +110,7 @@ describe("provider composer chat routing", () => {
 	});
 
 	it("routes as before for a base provider that lists no chat apis", async () => {
-		// Without a list or a model on the api, the model goes to pi-ai's openai-completions implementation.
+		// Without a list or a model on the api, the model goes to a-pi-ai's openai-completions implementation.
 		const runtime = await createRuntime();
 		const calls: string[] = [];
 		const streams = recordingStreams(calls);

@@ -34,9 +34,9 @@ import {
 	type PiRoamPrincipal,
 	until,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing, PI_ROAM_CODE, ServerRuntime, SHIPPED_DOCS } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing, PI_ROAM_CODE, ServerRuntime, SHIPPED_DOCS } from "@danik-51/a-pi-roam/v1/server";
 import {
 	ids,
 	person,
@@ -46,7 +46,7 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { listDocs } from "../docs-found.ts";
 import { type DocId, type DocRow, Docs, type DocsList, type PluginDocs } from "../own.ts";
 
@@ -76,8 +76,8 @@ async function writePlugin(dir: string, name: string, files: Record<string, stri
 			title: `Docs ${name}`,
 			description: `The ${name} plugin of the docs tests.`,
 		}),
-		"plugin.ts": `import { plugin } from "@earendil-works/pi-roam/v1";\n\n/** The maker. */\nexport const p = plugin("test.${name}");\n`,
-		"server.ts": 'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n',
+		"plugin.ts": `import { plugin } from "@danik-51/a-pi-roam/v1";\n\n/** The maker. */\nexport const p = plugin("test.${name}");\n`,
+		"server.ts": 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
 		...files,
 	};
 	for (const [path, text] of Object.entries(all)) {
@@ -94,7 +94,7 @@ function straddling(start: string): string {
 }
 
 before(async () => {
-	root = await mkdtemp(join(tmpdir(), "pi-roam-docs-"));
+	root = await mkdtemp(join(tmpdir(), "a-pi-roam-docs-"));
 	await writeFile(join(root, "secret.md"), "# Secret\n\nOutside every plugin.\n");
 	probe = await writePlugin(join(root, "docs-probe"), "docs-probe", {
 		"README.md": "# Probe\n\nThe README's own words.\n",
@@ -108,7 +108,7 @@ before(async () => {
 	if (process.platform !== "win32") await run("mkfifo", [join(probe, "docs", "fifo.md")]);
 	edited = await writePlugin(join(root, "docs-edited"), "docs-edited", {});
 	// One name in both owner roots: the Pi's own copy (in the data directory's `plugins/`) and the shared one.
-	const dataDir = await mkdtemp(join(tmpdir(), "pi-roam-docs-data-"));
+	const dataDir = await mkdtemp(join(tmpdir(), "a-pi-roam-docs-data-"));
 	own = await writePlugin(join(dataDir, "plugins", "docs-twin"), "docs-twin", TWIN("The Pi's own copy."));
 	// A plugin of the Pi's own root, which a switch may turn off (the tested root's are required).
 	await writePlugin(join(dataDir, "plugins", "docs-switched"), "docs-switched", {
@@ -213,7 +213,7 @@ describe("pi.docs.docs", () => {
 		assert.ok(overview.kind === "doc");
 		assert.equal(overview.title, "Pi Roam");
 		assert.match(overview.summary, /^What Pi and Pi Roam are/);
-		assert.equal(overview.tokens, Math.ceil(Buffer.byteLength(await file("pi-roam")) / 3.5));
+		assert.equal(overview.tokens, Math.ceil(Buffer.byteLength(await file("a-pi-roam")) / 3.5));
 		assert.ok(overview.whole);
 		const reference = listed.base.find(({ doc }) => doc === "pi:target-api")!;
 		assert.ok(reference.kind === "doc" && !reference.whole);
@@ -285,7 +285,7 @@ describe("pi.docs.docs", () => {
 		assert.equal(docOf(pluginOf(await list(), "test.docs-edited"), "test.docs-edited"), undefined);
 		await writeFile(
 			join(edited, "server.ts"),
-			'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => { /* edited */ });\n',
+			'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => { /* edited */ });\n',
 		);
 		await until(t.plugins, (marks) => marks.dirty.some((plugin) => plugin.endsWith("docs-edited")), context);
 		assert.equal(pluginOf(await list(), "test.docs-edited").state.kind, "changed");
@@ -450,32 +450,32 @@ describe("pi.docs.docs", () => {
 
 	it("shows paths and Pi Roam's code only while the session's agents hold Work on This device, asked at each call", async () => {
 		const withWork = await list();
-		assert.ok(paths(withWork)[0]!.endsWith("docs/pi-roam.md"));
+		assert.ok(paths(withWork)[0]!.endsWith("docs/a-pi-roam.md"));
 		assert.deepEqual(withWork.root, PI_ROAM_CODE);
 		const probed = pluginOf(withWork, "test.docs-probe");
 		assert.equal(probed.folder, probe);
 		const guide = docOf(probed, "test.docs-probe:guide");
 		assert.ok(guide?.kind === "doc" && guide.path === join(probe, "docs", "guide.md"));
-		const whole = await read({ doc: "pi:pi-roam" });
-		assert.ok(whole.path?.endsWith("docs/pi-roam.md"));
+		const whole = await read({ doc: "pi:a-pi-roam" });
+		assert.ok(whole.path?.endsWith("docs/a-pi-roam.md"));
 		await showDevice(false);
 		try {
 			const without = await list();
 			assert.deepEqual([paths(without), without.root], [[], undefined]);
-			assert.equal((await read({ doc: "pi:pi-roam" })).path, undefined);
+			assert.equal((await read({ doc: "pi:a-pi-roam" })).path, undefined);
 		} finally {
 			await showDevice(true);
 		}
 	});
 
 	it("reads a doc whole, a section-only doc by section only, and a part", async () => {
-		const whole = await read({ doc: "pi:pi-roam" });
-		const text = await file("pi-roam");
+		const whole = await read({ doc: "pi:a-pi-roam" });
+		const text = await file("a-pi-roam");
 		assert.deepEqual(
 			{ ...whole, path: undefined },
 			{
 				kind: "text",
-				doc: "pi:pi-roam",
+				doc: "pi:a-pi-roam",
 				title: "Pi Roam",
 				chars: text.length,
 				part: 0,

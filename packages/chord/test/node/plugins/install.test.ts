@@ -91,7 +91,7 @@ describe("installDependencies", () => {
 		expect(await rejection(running)).toMatchObject({ message: "stop" });
 	});
 
-	// https://github.com/earendil-works/pi/issues/8417: ssh asks for a passphrase on the terminal despite
+	// https://github.com/DaniK-51/a-pi/issues/8417: ssh asks for a passphrase on the terminal despite
 	// GIT_TERMINAL_PROMPT.
 	it("runs its commands without git or ssh prompts: ssh in batch mode, unless GIT_SSH_COMMAND names the user's ssh", async () => {
 		const tools = await tempRoot();
@@ -119,7 +119,7 @@ describe("installDependencies", () => {
 async function workerOf(root: string, name: string): Promise<string> {
 	const { plugins } = await discoverPlugins([root], { kinds: KINDS }, context);
 	const plugin = plugins.find((each) => each.name === name)!;
-	const options = { hostPackages: ["@earendil-works/chord"], platform: "node" } as const;
+	const options = { hostPackages: ["@danik-51/chord"], platform: "node" } as const;
 	const built = await buildFacet(plugin, "worker", options, context);
 	if (built.kind === "failed") throw new Error(built.errors.join("\n"));
 	return built.source;

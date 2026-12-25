@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { memberNames, ticksOf } from "@earendil-works/pi-roam/v1";
+import { memberNames, ticksOf } from "@danik-51/a-pi-roam/v1";
 import { SubagentToolsKind } from "../contract.ts";
 
 describe("the subagent tools kind", () => {

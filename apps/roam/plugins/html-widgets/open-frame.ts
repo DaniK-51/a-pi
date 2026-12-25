@@ -7,8 +7,8 @@
 // succeeded, and again after each report anew (the connection back, a new link), so one set early or while the link
 // was down is not lost; a frame loaded since (another version, a reload) starts with none.
 
-import { reportError, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { PageConnection, useAction, useHeld, useRegistry } from "@earendil-works/pi-roam/v1/web";
+import { reportError, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { PageConnection, useAction, useHeld, useRegistry } from "@danik-51/a-pi-roam/v1/web";
 import { type RefObject, useCallback, useEffect, useEffectEvent, useMemo, useRef } from "react";
 import { type FrameAnswer, type FrameId, type FrameSeen, WidgetFrame, type WidgetId } from "./contract.ts";
 import { BRIDGE_CHANNEL, sameSeen, type ViewMessage } from "./own.ts";

@@ -1,5 +1,5 @@
-import type { Usage } from "@earendil-works/pi-ai";
-import { obj, type Static, str } from "@earendil-works/pi-schema";
+import type { Usage } from "@danik-51/a-pi-ai";
+import { obj, type Static, str } from "@danik-51/a-pi-schema";
 import type { AgentTool, AgentToolResult } from "../../src/types.ts";
 
 export interface CalculateResult extends AgentToolResult<undefined> {

@@ -4,7 +4,7 @@
 // (`MachineFetches`, refused the same way), so its requests leave from the location's machine. Its token is asked of
 // the server before each request; after a 401 the server refreshes it or says a person must sign in, and the attempt
 // waits for `restart` (a sign-in kept or dropped for its key): the refresh token never reaches the worker. Every
-// request leaves from the location's machine (pi-env's `http` mode on a remote one), so TLS ends there: that machine
+// request leaves from the location's machine (a-pi-env's `http` mode on a remote one), so TLS ends there: that machine
 // handles the access token in transit. An attempt that ends is followed by the next after a pause (1 s, doubling to 60
 // s; from 1 s again after a minute connected), its tools kept meanwhile. An attempt that ends closes the program's
 // input, lets it end for 2 s, then kills its process group, and waits for a start still under way, so no program
@@ -17,8 +17,8 @@ import {
 	type Problem,
 	untilAborted,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import type { Location } from "@earendil-works/pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import type { Location } from "@danik-51/a-pi-roam/v1/harness";
 import {
 	type ExecutionEnv,
 	type McpAuthProvider,
@@ -34,9 +34,9 @@ import {
 	PipeTransport,
 	STATELESS_PROTOCOL_VERSION,
 	StreamableHttpTransport,
-} from "@earendil-works/pi-roam/v1/worker";
-import type { MachineFetcher, MachineProcessStarter } from "@earendil-works/pi-roam/v1/worker/environments";
-import type { OpenHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker";
+import type { MachineFetcher, MachineProcessStarter } from "@danik-51/a-pi-roam/v1/worker/environments";
+import type { OpenHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import type { McpStatus } from "./contract.ts";
 import type { FileToken } from "./file-auth.ts";
 import type { FileServer, FileTransport } from "./file-config.ts";
@@ -334,7 +334,7 @@ class NoMachine extends Error {
 	}
 }
 
-/** pi-mcp's error classes, from the worker's API, for the problems (`problems.ts`). */
+/** a-pi-mcp's error classes, from the worker's API, for the problems (`problems.ts`). */
 const WORKER_ERRORS: McpErrors = {
 	McpConnectionClosedError,
 	McpError,

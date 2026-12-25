@@ -11,9 +11,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { KindName, KindView, ThingListRow, WorkspaceKindView } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import type { InterfaceOffer } from "@earendil-works/pi-roam/v1/web";
+import type { KindName, KindView, ThingListRow, WorkspaceKindView } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import type { InterfaceOffer } from "@danik-51/a-pi-roam/v1/web";
 import {
 	type Above,
 	interfaceOffers,

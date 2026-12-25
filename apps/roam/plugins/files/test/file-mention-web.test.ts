@@ -18,11 +18,11 @@ import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { crc32, deflateSync } from "node:zlib";
-import { BACKGROUND_CONTEXT as context, sessionOf, until, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { Machine, type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import { BACKGROUND_CONTEXT as context, sessionOf, until, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { Machine, type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -37,7 +37,7 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { address } from "../../../test/coding-area.ts";
 import { at, pathTo } from "../../../test/page-tools.ts";
 import { TranscriptAnswer } from "../../../test/plugins/transcript-answer/contract.ts";
@@ -117,7 +117,7 @@ function addressOf(opened: Opened, path: readonly WorkspaceId[]): string {
 
 /** The world at `viewport`, its page on the session or the start screen at Global. */
 async function mentionWorld(viewport: Viewport, opened: Opened = "session"): Promise<MentionWorld> {
-	const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-file-mention-")));
+	const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-file-mention-")));
 	await mkdir(join(dir, "src"));
 	await writeFile(join(dir, "src", "app.ts"), "export const app = 1;");
 	await writeFile(join(dir, "zqabc.txt"), "burst");

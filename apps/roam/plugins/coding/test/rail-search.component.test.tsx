@@ -2,9 +2,9 @@
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { componentOf } from "@earendil-works/pi-roam/v1/web";
-import { CommandMenuButton } from "@earendil-works/pi-roam/v1/web/commands";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { componentOf } from "@danik-51/a-pi-roam/v1/web";
+import { CommandMenuButton } from "@danik-51/a-pi-roam/v1/web/commands";
 import { waitFor } from "@testing-library/dom";
 import { at, codingPage } from "../../../test/coding-page.tsx";
 import { menuClosed, menuRows, openMenu, pickRow } from "../../../test/command-menu.ts";

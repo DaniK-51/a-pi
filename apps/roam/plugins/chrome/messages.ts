@@ -1,6 +1,6 @@
 // The chrome's texts: everything that reaches the page is a message.
 
-import { formatNumber, formatTime, type MessagesOf, type Translator } from "@earendil-works/pi-roam/v1";
+import { formatNumber, formatTime, type MessagesOf, type Translator } from "@danik-51/a-pi-roam/v1";
 import { chromePlugin } from "./plugin.ts";
 
 /**
@@ -101,9 +101,9 @@ export const messages = chromePlugin.messages({
 		policyChanged: (fields: readonly string[], origins: readonly string[]) =>
 			`Device policy changed: ${LIST.format(fields)} (${LIST.format(origins)})`,
 		policyInvalid: "Device policy has a problem. The next start will refuse until it's fixed:",
-		policyCheck: "pi-roam config check says more.",
+		policyCheck: "a-pi-roam config check says more.",
 		ownFolderOff: (origin: string) =>
-			`Your plugin folders (pi-roam paths: plugins) aren't loaded: set by device policy (${origin})`,
+			`Your plugin folders (a-pi-roam paths: plugins) aren't loaded: set by device policy (${origin})`,
 		problems: "Plugins not loaded",
 		lastApply: (seq: number) => `Last apply #${seq}`,
 		lastApplyLabel: "Last apply",

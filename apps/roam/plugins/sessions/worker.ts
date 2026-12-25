@@ -1,6 +1,6 @@
 // The sessions plugin on a session's worker (target §9, §19).
 
-import { defineFacet } from "@earendil-works/pi-roam/v1";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
 import { serveAgentConversation } from "./agent-conversation.ts";
 import { serveHolding } from "./holding.ts";
 import { serveNaming } from "./naming.ts";

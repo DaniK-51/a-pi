@@ -1,11 +1,11 @@
 // What the Radius plugin's component tests' servers reach (`// roam-test: server plugins/radius/test/radius-fixture.ts`):
-// one stand-in Radius for the process (`radius.ts`), its shell, and one stand-in for this computer's pi-env
-// (`pi-env-stand-in.ts`). As a case starts, Radius answers, lists no machine and one model, and no agent is installed; a
+// one stand-in Radius for the process (`radius.ts`), its shell, and one stand-in for this computer's a-pi-env
+// (`a-pi-env-stand-in.ts`). As a case starts, Radius answers, lists no machine and one model, and no agent is installed; a
 // case changes that through `radius-case.node.ts`.
 
 import type { ComponentServer } from "../../../test/component-server.ts";
+import { NOT_ENROLLED, type PiEnvStandIn, piEnvStandIn, type StandInState } from "./a-pi-env-stand-in.ts";
 import { SHELL } from "./fake-relay.ts";
-import { NOT_ENROLLED, type PiEnvStandIn, piEnvStandIn, type StandInState } from "./pi-env-stand-in.ts";
 import { gatewayModel, type StandInRadius, startRadius } from "./radius.ts";
 
 /** What the process has while a server of it is up. */

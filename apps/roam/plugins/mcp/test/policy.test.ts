@@ -15,9 +15,9 @@ import { mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, afterEach, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { makeThing, ServerRuntime, ThingBlocks, Things } from "@earendil-works/pi-roam/v1/server";
-import { ids, type TestServer, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { makeThing, ServerRuntime, ThingBlocks, Things } from "@danik-51/a-pi-roam/v1/server";
+import { ids, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { McpConnection } from "../connection.ts";
 import { type McpServerId, McpServerKind, type McpStatus } from "../contract.ts";
@@ -36,7 +36,7 @@ const CALLER = { kind: "caller" } as const;
 const BY = { kind: "plugin", plugin: ids.plugin("test.maker") } as const;
 
 before(async () => {
-	admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-mcp-policy-")));
+	admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-mcp-policy-")));
 	server = await testServer({ admin: { folder: admin } }, context);
 	pi = await (await server.host.get(Things, {}, context)).pi({}, context);
 });
@@ -71,7 +71,7 @@ const judged = async (thing: McpServerId) => (await server.host.get(Things, {}, 
 async function allow(urls: readonly string[] | undefined): Promise<void> {
 	const kinds = urls === undefined ? {} : { [McpServerKind.name]: { allow: urls.map((url) => ({ url })) } };
 	await writeFile(join(admin, "pi.json"), JSON.stringify({ kinds }), { mode: 0o600 });
-	// `pi-roam config check` answers once every reporter reported the newest state: the store's policy among them.
+	// `a-pi-roam config check` answers once every reporter reported the newest state: the store's policy among them.
 	const { config } = (await server.host.registry(ServerRuntime, context)).value;
 	const check = await config.check(within("the policy reported", context));
 	const entries = check.files.find(({ name }) => name === "pi.json")?.entries ?? [];

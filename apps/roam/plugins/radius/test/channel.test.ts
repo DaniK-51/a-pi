@@ -1,6 +1,6 @@
 // A Radius machine's channel (`channel.ts`) and the server's relay (`relay.ts`, with `relayed.ts`), against a stand-in
-// Radius serving each channel with a real `pi-env serve`: a channel sends the head with the pi-env token and the
-// owner's bearer, then carries pi-env's protocol; an opening ended while its bearer came opens nothing; a refused upgrade says why from its own status (offline, removed, the
+// Radius serving each channel with a real `a-pi-env serve`: a channel sends the head with the a-pi-env token and the
+// owner's bearer, then carries a-pi-env's protocol; an opening ended while its bearer came opens nothing; a refused upgrade says why from its own status (offline, removed, the
 // bearer refused), with the listing down; no Radius body reaches a problem (the bearer echoed in one stays out, and the
 // server's log has it redacted); a connection through the relay works with its ticket, an unknown or revoked ticket is
 // refused, revoking closes an open channel, and a refusal crosses the relay as its message key alone; under a TMPDIR too
@@ -11,9 +11,9 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type Problem, withAbortSignal } from "@earendil-works/pi-roam/v1";
-import { Connection } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type Problem, withAbortSignal } from "@danik-51/a-pi-roam/v1";
+import { Connection } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { longTemp } from "../../../test/long-temp.ts";
 import { eventually } from "../../../test/until.ts";
 import { openChannel } from "../channel.ts";
@@ -34,7 +34,7 @@ const warn = console.warn;
 before(async () => {
 	if (DAEMON_SKIP !== false) return;
 	radius = await startRadius();
-	dir = await mkdtemp(join(tmpdir(), "pi-roam-radius-channel-"));
+	dir = await mkdtemp(join(tmpdir(), "a-pi-roam-radius-channel-"));
 });
 
 after(async () => {
@@ -71,14 +71,14 @@ function connectionTo(server: string, through: RadiusAccessValue | undefined) {
 }
 
 describe("a Radius machine's channel", { skip: DAEMON_SKIP }, () => {
-	it("sends the head with pi-env's token, then carries pi-env's protocol", async () => {
+	it("sends the head with a-pi-env's token, then carries a-pi-env's protocol", async () => {
 		const server = radius.add("Laptop");
 		const { connection } = connectionTo(server, access());
 		try {
 			const info = await connection.info();
 			assert.equal(info.protocol, 1);
 			const head = radius.heads.at(-1) as { type: string; token: string };
-			assert.equal(head.type, "pi-env");
+			assert.equal(head.type, "a-pi-env");
 			assert.match(head.token, /^[0-9a-f]+$/);
 		} finally {
 			connection.close();

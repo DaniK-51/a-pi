@@ -1,15 +1,15 @@
 // The coding plugin's look for session rows in the rail (its `CodingRailRows` entry, target §20).
 
-import { sessionOf, Workspace } from "@earendil-works/pi-roam/v1";
+import { sessionOf, Workspace } from "@danik-51/a-pi-roam/v1";
 import {
 	AgentConversation,
 	ROOT_MAIN,
 	type SessionSummary,
 	messages as sessionsMessages,
-} from "@earendil-works/pi-roam/v1/sessions";
-import { type PreHold, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { markOf, reasonOf, TimeAgo, useFailureWords } from "@earendil-works/pi-roam/v1/web/sessions";
-import { preHoldSessionComposer } from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/sessions";
+import { type PreHold, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { markOf, reasonOf, TimeAgo, useFailureWords } from "@danik-51/a-pi-roam/v1/web/sessions";
+import { preHoldSessionComposer } from "@danik-51/a-pi-roam/v1/web/transcript";
 import type { RailRow } from "./contract.web.ts";
 import styles from "./rail.module.css";
 import { SessionStatusMark } from "./session-status.tsx";

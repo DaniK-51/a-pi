@@ -4,9 +4,9 @@
 // stopping there, live) and asks, waiting for that list rather than saying "nobody" before it came (refused or failed:
 // why, in its stead); switching it off writes at once.
 
-import type { PrivateLeaving, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { ConfirmSheet, RowNote, useAction, useMessages, useWorkspace, ValueRow } from "@earendil-works/pi-roam/v1/web";
-import { usePrivatePreview } from "@earendil-works/pi-roam/v1/web/kit";
+import type { PrivateLeaving, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { ConfirmSheet, RowNote, useAction, useMessages, useWorkspace, ValueRow } from "@danik-51/a-pi-roam/v1/web";
+import { usePrivatePreview } from "@danik-51/a-pi-roam/v1/web/kit";
 import { useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import { HoldError } from "./hold-error.tsx";

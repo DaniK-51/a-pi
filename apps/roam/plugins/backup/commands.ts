@@ -1,4 +1,4 @@
-// The backup's server commands for `pi-roam restore` (the owner's, over the data directory's socket), over the
+// The backup's server commands for `a-pi-roam restore` (the owner's, over the data directory's socket), over the
 // onboarding's `backupsIn` and `restore` as the page's restore card calls them. The owner's Radius account is read
 // through this Pi's own Radius sign-in.
 
@@ -16,9 +16,9 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/pi-roam/v1";
-import { type MachineId, Machines, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing, ServerCommands, ServerRuntime, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { type MachineId, Machines, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing, ServerCommands, ServerRuntime, Things } from "@danik-51/a-pi-roam/v1/server";
 import type { TargetChoice } from "./contract.ts";
 import { messages, ownMessage } from "./messages.ts";
 import { Onboarding } from "./onboarding.ts";

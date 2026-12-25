@@ -1,6 +1,6 @@
-// A launched `pi-roam`'s home (`test/support.ts`: `launch` with `homeEnv`): the child runs with the case's own `HOME`
+// A launched `a-pi-roam`'s home (`test/support.ts`: `launch` with `homeEnv`): the child runs with the case's own `HOME`
 // and no `XDG_*` variables, so what it writes into its home lands there, never in the test process's home or XDG
-// folders. The launched command is a stand-in for `pi-roam` (Node's `-e`): it writes a marker into its `os.homedir()`
+// folders. The launched command is a stand-in for `a-pi-roam` (Node's `-e`): it writes a marker into its `os.homedir()`
 // and, when set, its `XDG_DATA_HOME`, and prints the port line `launch` waits for. Run by `test/home-isolation.test.ts`
 // too, under an empty `HOME` and `XDG_*` variables naming empty folders: a `launch` that kept the test process's would
 // write there.
@@ -21,7 +21,7 @@ const WRITES_MARKER = [
 ];
 
 it("runs a launched Pi Roam with the case's own HOME: what it writes into its home lands there", async (t) => {
-	const own = await mkdtemp(join(tmpdir(), "pi-roam-launch-home-"));
+	const own = await mkdtemp(join(tmpdir(), "a-pi-roam-launch-home-"));
 	t.after(() => rm(own, { recursive: true, force: true }));
 	const env = await homeEnv(t);
 	const child = await launch(WRITES_MARKER, join(own, "data"), env);

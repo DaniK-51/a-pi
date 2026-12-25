@@ -3,7 +3,7 @@
 // builds them as data (`messages.message("notGiven")`) for `deny` and `invalid`; pages render them.
 //
 // Import order: `/v1` is the entry. It re-exports this module, and this module imports `/v1`, so importing this
-// file before `@earendil-works/pi-roam/v1` throws a `ReferenceError` (a name used before the cycle initialized it). Plugin
+// file before `@danik-51/a-pi-roam/v1` throws a `ReferenceError` (a name used before the cycle initialized it). Plugin
 // authors import only `/v1`; the things layer's tests (`test/things/`) import `/v1` first (testing.md).
 
 import { thingsPlugin } from "./plugin.ts";

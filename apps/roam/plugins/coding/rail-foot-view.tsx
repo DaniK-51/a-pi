@@ -3,7 +3,6 @@
 // rail, Inbox and Settings sit above Expand. A plugin can replace this view
 // (`componentOf(RailFootView, MyFoot, { replaces: true })`).
 
-import { Sidebar, Stack, Tooltip } from "@earendil-works/elanor-react";
 import {
 	DockToRightIcon,
 	homePath,
@@ -12,7 +11,8 @@ import {
 	SettingsIcon,
 	useLinkHref,
 	useMessages,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
+import { Sidebar, Stack, Tooltip } from "@earendil-works/elanor-react";
 import styles from "./coding.module.css";
 import { messages } from "./messages.ts";
 import rail from "./rail.module.css";

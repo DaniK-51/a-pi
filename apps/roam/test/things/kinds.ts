@@ -22,15 +22,15 @@ import {
 	type ThingKind,
 	untilAborted,
 	viewer,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type Requirement,
 	thingServer,
 	type WorkspaceMade,
 	type WorkspaceThing,
 	workspaceServer,
-} from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { catalogOf } from "../../src/things/makes.ts";
 import { OPEN_POLICY } from "./policies.ts";
 

@@ -5,9 +5,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, SIGN_IN_STORAGE } from "@earendil-works/pi-roam/v1";
-import { PageHeadScripts } from "@earendil-works/pi-roam/v1/server";
-import { SignIns } from "@earendil-works/pi-roam/v1/server/sign-in";
+import { BACKGROUND_CONTEXT as context, SIGN_IN_STORAGE } from "@danik-51/a-pi-roam/v1";
+import { PageHeadScripts } from "@danik-51/a-pi-roam/v1/server";
+import { SignIns } from "@danik-51/a-pi-roam/v1/server/sign-in";
 import {
 	BROWSER_SKIP,
 	type Browser,
@@ -16,7 +16,7 @@ import {
 	type TestServer,
 	testPlugin,
 	testServer,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { SIGNED_OUT_SCRIPT } from "../signed-out.generated.ts";
 import { appBrowser } from "./fixture-pages.ts";
 
@@ -81,7 +81,7 @@ describe("the signed-out page's script in an app", { skip: BROWSER_SKIP }, () =>
 			(await sent()).map((message) => message.kind),
 			["hello", "signedOut", "ready"],
 		);
-		await browser.wait(`document.querySelector(".pi-roam-signed-out") !== null`);
+		await browser.wait(`document.querySelector(".a-pi-roam-signed-out") !== null`);
 	});
 
 	it("speaks for a page whose sign-in is revoked while it is shown: it loads again, says signedOut, then ready", async () => {

@@ -3,8 +3,8 @@
 // longer needs the file opened again); the page CSP's `media-src 'self'` lets it load. The player shows once the
 // address is known (a phone may read nothing before a press).
 
-import type { Context } from "@earendil-works/pi-roam/v1";
-import { useMessages } from "@earendil-works/pi-roam/v1/web";
+import type { Context } from "@danik-51/a-pi-roam/v1";
+import { useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { useEffect } from "react";
 import type { FileViewer, FileViewerProps, ViewedFile } from "./contract.web.ts";
 import { mediaExtensions } from "./file-type.ts";

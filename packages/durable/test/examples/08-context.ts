@@ -1,9 +1,10 @@
 // Transcript history and model context.
 // Run from packages/durable:
 //   node --conditions=source --experimental-strip-types test/examples/08-context.ts
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import type { AssistantMessage, Message, StopReason, ToolResultMessage } from "@earendil-works/pi-ai";
-import { createModels } from "@earendil-works/pi-ai/models";
+
+import type { AssistantMessage, Message, StopReason, ToolResultMessage } from "@danik-51/a-pi-ai";
+import { createModels } from "@danik-51/a-pi-ai/models";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import { createRegistry, Harness, MemoryStorage } from "../../src/index.ts";
 
 const context = BACKGROUND_CONTEXT;

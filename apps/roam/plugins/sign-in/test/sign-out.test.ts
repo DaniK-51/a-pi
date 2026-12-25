@@ -22,9 +22,9 @@ import {
 	SIGN_OUT_PATH,
 	type SignInId,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { Authenticators, Http, type HttpRequest, type Router } from "@earendil-works/pi-roam/v1/server";
-import { ids, person, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { Authenticators, Http, type HttpRequest, type Router } from "@danik-51/a-pi-roam/v1/server";
+import { ids, person, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { kindE2E } from "../../../test/things/kind-e2e.ts";
 import { SignIns } from "../contract.server.ts";
 import { issuedHere } from "../sign-ins.ts";
@@ -38,7 +38,7 @@ const BUILDS = { timeout: 600_000 };
 
 /** A WebSocket to the server's links endpoint signed in with `token`, once it opened. */
 async function linked(port: number, token: string): Promise<WebSocket> {
-	const socket = new WebSocket(`ws://127.0.0.1:${port}/chord`, ["pi-roam", `pi.token.${token}`]);
+	const socket = new WebSocket(`ws://127.0.0.1:${port}/chord`, ["a-pi-roam", `pi.token.${token}`]);
 	await new Promise<void>((resolve, reject) => {
 		socket.addEventListener("open", () => resolve(), { once: true });
 		socket.addEventListener("error", () => reject(new Error("the link did not open")), { once: true });

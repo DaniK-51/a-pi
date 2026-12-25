@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { INPUT_ENTRY } from "@earendil-works/pi-roam/v1/harness";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import type { EntryRecord, TranscriptItem } from "@earendil-works/pi-roam/v1/web";
+import { INPUT_ENTRY } from "@danik-51/a-pi-roam/v1/harness";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import type { EntryRecord, TranscriptItem } from "@danik-51/a-pi-roam/v1/web";
 import { CODEMODE_TOOL, type Standalone } from "../cards.ts";
 import type { NestedCall } from "../contract.web.ts";
 import { RowIndex } from "../list/row-index.ts";

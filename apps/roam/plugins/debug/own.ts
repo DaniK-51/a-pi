@@ -2,8 +2,8 @@
 // debugging, and the shapes its methods answer. Durable's raw values (documents, entries, the task graph) travel as
 // `unknown` and are typed here; the page casts each one once, where it reads it.
 
-import { int, method, obj, opt, Session, SessionId, unknown, whileFollowed } from "@earendil-works/pi-roam/v1";
-import { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
+import { int, method, obj, opt, Session, SessionId, unknown, whileFollowed } from "@danik-51/a-pi-roam/v1";
+import { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
 import { debugPlugin } from "./plugin.ts";
 
 /** How many entries one `steps` page holds at most. */
@@ -252,7 +252,7 @@ export type NestedCall = {
 	readonly error: string | null;
 };
 
-/** A model response's tokens and cost (pi-ai's `Usage`, the fields shown). */
+/** A model response's tokens and cost (a-pi-ai's `Usage`, the fields shown). */
 export type Usage = {
 	readonly input: number;
 	readonly output: number;

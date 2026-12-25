@@ -3,11 +3,11 @@
 // `@Anna` without a mention stay words. Who sent it is the input entry's author, never its text. Another agent's
 // message of this session is agent output, drawn as Markdown as an answer's.
 
+import type { EpochMs } from "@danik-51/a-pi-roam/v1";
+import type { MentionWhere } from "@danik-51/a-pi-roam/v1/mentions";
+import { ChatEntry } from "@danik-51/a-pi-roam/v1/sessions";
+import type { EntryRecord } from "@danik-51/a-pi-roam/v1/web";
 import { IconButton, Message } from "@earendil-works/elanor-react";
-import type { EpochMs } from "@earendil-works/pi-roam/v1";
-import type { MentionWhere } from "@earendil-works/pi-roam/v1/mentions";
-import { ChatEntry } from "@earendil-works/pi-roam/v1/sessions";
-import type { EntryRecord } from "@earendil-works/pi-roam/v1/web";
 import { Fragment, type ReactNode, use, useCallback, useMemo } from "react";
 import { AnswerMarkdown } from "../answer-markdown.tsx";
 import { imagesOf, type ShownMention, saidOf, sentAtOf, textOf } from "../content.ts";

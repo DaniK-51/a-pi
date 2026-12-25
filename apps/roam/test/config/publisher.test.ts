@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it, type TestContext } from "node:test";
-import type { JsonValue } from "@earendil-works/chord/json";
-import { BACKGROUND_CONTEXT as context, lit, map, obj, str, union, unknown } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, lit, map, obj, str, union, unknown } from "@danik-51/a-pi-roam/v1";
+import type { JsonValue } from "@danik-51/chord/json";
 import { CONFIG_FILE, declaredFile } from "../../src/config/config-file.ts";
 import type { Observation, SourceSeen } from "../../src/config/observation.ts";
 import { type AnyState, Publisher, SETTLE_MS } from "../../src/config/publisher.ts";

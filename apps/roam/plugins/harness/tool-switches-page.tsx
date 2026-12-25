@@ -2,8 +2,7 @@
 // with Agents pick their own tools (`manage`) last. Each Settings switch saves independently. Make
 // collects all choices in a draft and submits them together.
 
-import { Stack } from "@earendil-works/elanor-react";
-import type { AnyKind, Context, FacetSelf, MessageData, ThingId } from "@earendil-works/pi-roam/v1";
+import type { AnyKind, Context, FacetSelf, MessageData, ThingId } from "@danik-51/a-pi-roam/v1";
 import {
 	type CheckRow,
 	ErrorLine,
@@ -19,7 +18,8 @@ import {
 	useMessageText,
 	useOverriddenStart,
 	useWatch,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
+import { Stack } from "@earendil-works/elanor-react";
 import { type ComponentType, Fragment, useState } from "react";
 import { ManageRow } from "./manage-row.tsx";
 import { messages } from "./messages.ts";

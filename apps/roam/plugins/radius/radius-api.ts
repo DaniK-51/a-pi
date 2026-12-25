@@ -18,7 +18,7 @@ import {
 	type PiRoamPrincipal,
 	type Schema,
 	str,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { RadiusAccess, type RadiusAccessValue } from "./contract.server.ts";
 import { type AccountState, Enrollment, ListedMachine, RadiusServerId } from "./contract.ts";
 import { messages } from "./messages.ts";

@@ -34,11 +34,11 @@ import {
 	type Tx,
 	union,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { ConversationKey, Location, ToolsAllowlist } from "@earendil-works/pi-roam/v1/harness";
-import type { ProviderId } from "@earendil-works/pi-roam/v1/providers";
-import { ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { ConversationKey, Location, ToolsAllowlist } from "@danik-51/a-pi-roam/v1/harness";
+import type { ProviderId } from "@danik-51/a-pi-roam/v1/providers";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
 import { SessionRemoved } from "./contract.server.ts";
 import {
 	AddAgent,

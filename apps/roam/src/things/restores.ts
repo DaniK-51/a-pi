@@ -5,7 +5,7 @@
 // ends in a restart never ends here. It begins on the store's transaction line, so every write before it has committed
 // and every one after is refused.
 
-import { ChordError, isChordError, type KindName, uuidv7 } from "@earendil-works/pi-roam/v1";
+import { ChordError, isChordError, type KindName, uuidv7 } from "@danik-51/a-pi-roam/v1";
 import type { RestoreId } from "./contract.server.ts";
 import { messages } from "./messages.ts";
 import { thingsPlugin } from "./plugin.ts";

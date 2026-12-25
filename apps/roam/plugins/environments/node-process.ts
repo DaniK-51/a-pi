@@ -1,16 +1,16 @@
-// A program on This device started by Node itself (`MachineProcess`), for the mode without a pi-env daemon.
+// A program on This device started by Node itself (`MachineProcess`), for the mode without a a-pi-env daemon.
 // It keeps the daemon's `process` semantics: no shell, its own process group, killed with that group when it exits (a
 // wrapper such as `npx` that exits leaves nothing running) or is closed. A descendant in a group of its own that keeps
 // the output open holds nothing up: the output is read for a moment after the exit, then let go. The group is signalled
 // until its exit at most, never after (its id may be another group's by then). An exit by a signal answers 128 + the
-// signal's number, as pi-env and Durable answer.
+// signal's number, as a-pi-env and Durable answer.
 //
 // A worker that dies without its close (SIGKILL, a crash, out of memory) runs no code of its own, so a watchdog shell
 // in a process group of its own, started before the first program, is told each program's group over a pipe from the
 // worker; when that pipe closes (the system closes the worker's end, however it ended) it kills every group still
 // running. Only what left the group is not reached.
 //
-// Windows has no process groups and `taskkill /T` can't find a tree whose root exited: a program there needs pi-env's
+// Windows has no process groups and `taskkill /T` can't find a tree whose root exited: a program there needs a-pi-env's
 // daemon (its job object). This device's modes never start one here on Windows (`local-mode.ts`); a start there is
 // refused all the same, so a change that lets one through fails loudly instead of leaking programs.
 
@@ -40,7 +40,7 @@ export class NodeProcesses {
 	 */
 	async start(cwd: string, options: MachineProcessOptions): Promise<MachineProcess> {
 		if (process.platform === "win32") {
-			throw new Error("environments: a program on This device needs pi-env's daemon on Windows");
+			throw new Error("environments: a program on This device needs a-pi-env's daemon on Windows");
 		}
 		if (this.#closed) throw new Error("environments: This device's programs were closed");
 		const [program, ...args] = options.argv;
@@ -134,7 +134,7 @@ export class NodeProcesses {
 				else resolve(code ?? 128 + (signal === null ? 0 : constants.signals[signal]));
 			});
 		});
-		// An end nobody waits for (a program killed with its programs' close) is no unhandled rejection, as pi-env's.
+		// An end nobody waits for (a program killed with its programs' close) is no unhandled rejection, as a-pi-env's.
 		ended.catch(() => {});
 		return {
 			write: (data: Uint8Array | string) => {

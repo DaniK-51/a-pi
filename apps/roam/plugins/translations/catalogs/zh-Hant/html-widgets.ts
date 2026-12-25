@@ -1,7 +1,7 @@
 // Traditional Chinese catalog for pi.html-widgets.
 
-import type { MessagesOf, Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/html-widgets";
+import type { MessagesOf, Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/html-widgets";
 
 export const catalog = {
 	namespace: "pi.html-widgets",

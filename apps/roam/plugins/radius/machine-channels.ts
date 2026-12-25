@@ -20,8 +20,8 @@ import {
 	untilAborted,
 	WorkspaceId,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import { givesTo, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { givesTo, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
 import { openChannel } from "./channel.ts";
 import { RadiusAccess } from "./contract.server.ts";
 import { RadiusMachineId } from "./contract.ts";

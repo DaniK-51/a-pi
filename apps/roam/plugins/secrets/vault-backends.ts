@@ -11,8 +11,8 @@ import {
 	selectBinding,
 	type TableItem,
 	type ThingId,
-} from "@earendil-works/pi-roam/v1";
-import { ThingInterfaces, ThingKinds, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { ThingInterfaces, ThingKinds, Things } from "@danik-51/a-pi-roam/v1/server";
 import { FileVaultKind, Vault } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { secretsPlugin } from "./plugin.ts";

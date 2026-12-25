@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { InMemoryModelsStore } from "@earendil-works/pi-ai";
+import { InMemoryModelsStore } from "@danik-51/a-pi-ai";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AuthStorage } from "../src/core/auth-storage.ts";
 import { ModelRuntime } from "../src/core/model-runtime.ts";
@@ -140,7 +140,7 @@ describe("ModelRuntime classifiers", () => {
 		const classifier = runtime.getModelOfType("classifier", "home", "gemma4")!;
 		expect(classifier).toMatchObject({ type: "classifier", api: "typesafe-system-one", contextWindow: 32768 });
 
-		// pi-ai's built-in typesafe-system-one implementation serves a provider that has none.
+		// a-pi-ai's built-in typesafe-system-one implementation serves a provider that has none.
 		const requests: Array<{ url: string; authorization: string | null }> = [];
 		const result = await runtime.classify(classifier, context, {
 			fetch: async (input, init) => {
@@ -284,7 +284,7 @@ describe("ModelRuntime classifiers", () => {
 	});
 
 	it("uses the base provider's classifier implementation only for the APIs it lists", async () => {
-		// Cloudflare's own implementation fills in the account ID; pi-ai's generic one would not.
+		// Cloudflare's own implementation fills in the account ID; a-pi-ai's generic one would not.
 		const runtime = await createRuntime({
 			providers: {
 				"cloudflare-workers-ai": {
@@ -357,7 +357,7 @@ describe("ModelRuntime classifiers", () => {
 		const runtime = await createRuntime({
 			providers: { "ext-jev": { classifierModelOverrides: { jev: { headers: { "X-Route": "replacement" } } } } },
 		});
-		// The extension brings no classifiers map: pi-ai's built-in typesafe-system-one serves the model.
+		// The extension brings no classifiers map: a-pi-ai's built-in typesafe-system-one serves the model.
 		runtime.registerProvider("ext-jev", {
 			baseUrl: "https://ext.test/v1",
 			apiKey: "ext-key",

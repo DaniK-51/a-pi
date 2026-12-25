@@ -2,7 +2,6 @@
 // opens, shows it grouped for reading with Copy, and says why to keep it. The key is kept in the sheet only while it
 // shows, never in state the page holds.
 
-import { CopyButton, Stack, Text } from "@earendil-works/elanor-react";
 import {
 	ErrorLine,
 	SheetFrame,
@@ -12,7 +11,8 @@ import {
 	useMessages,
 	useSheet,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
+import { CopyButton, Stack, Text } from "@earendil-works/elanor-react";
 import { useEffect, useState } from "react";
 import { VaultRecovery } from "./contract.ts";
 import { messages } from "./messages.ts";

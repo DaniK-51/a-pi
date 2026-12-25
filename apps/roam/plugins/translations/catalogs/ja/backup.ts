@@ -1,7 +1,7 @@
 // Japanese catalog for pi.backup.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/backup";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/backup";
 
 /** How a time shows (a state's start, a backup's last one): one options object, so one formatter per language. */
 const WHEN: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };
@@ -122,6 +122,6 @@ export const catalog = {
 		restoreElsewhere: "復元中にほかの場所で行われた変更は保持されません。",
 		restoreCancel: "キャンセル",
 		notSupervised:
-			"このPiはフォアグラウンド（pi-roam server）で動作しているため、復元後に再起動する仕組みがありません。pi-roam startで起動してから復元してください。",
+			"このPiはフォアグラウンド（a-pi-roam server）で動作しているため、復元後に再起動する仕組みがありません。a-pi-roam startで起動してから復元してください。",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

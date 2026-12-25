@@ -15,7 +15,7 @@ import {
 	type ThingId,
 	type ThingOrWorkspaceId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { asThing, asWorkspace, type Item } from "../../../things/contract.ts";
 import { DESKTOP, type Viewport } from "./browser.ts";
 import { recordFrames, type SentHold, sentHolds } from "./frames.ts";

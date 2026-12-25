@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { AgentsFilesKind } from "@earendil-works/pi-roam/v1/prompt";
-import { PHONE } from "@earendil-works/pi-roam/v1/testing";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { AgentsFilesKind } from "@danik-51/a-pi-roam/v1/prompt";
+import { PHONE } from "@danik-51/a-pi-roam/v1/testing";
 import { waitFor } from "@testing-library/dom";
 import { FACE } from "./share-selectors.ts";
 import { BY, thingsPage } from "./things-page.tsx";

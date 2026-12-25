@@ -2,10 +2,10 @@
 // If refused, the previous choice shows again with a notice saying why. The picker never hands over the choice it
 // shows: picked again, it changes nothing.
 
-import type { Context } from "@earendil-works/pi-roam/v1";
-import type { ModelChoice } from "@earendil-works/pi-roam/v1/harness";
-import type { ProviderRows } from "@earendil-works/pi-roam/v1/providers";
-import { useAction, useMessages } from "@earendil-works/pi-roam/v1/web";
+import type { Context } from "@danik-51/a-pi-roam/v1";
+import type { ModelChoice } from "@danik-51/a-pi-roam/v1/harness";
+import type { ProviderRows } from "@danik-51/a-pi-roam/v1/providers";
+import { useAction, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ComposerProps } from "./contract.web.ts";
 import { messages } from "./messages.ts";

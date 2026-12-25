@@ -3,7 +3,7 @@
 // to the plugin whose script threw it. The base keeps them (`ServerRuntime.plugins.pageErrors`); the control plugin
 // shows them to the owner and its agents.
 
-import { arr, bool, int, nul, obj, oneOf, type Static, str, union } from "@earendil-works/chord";
+import { arr, bool, int, nul, obj, oneOf, type Static, str, union } from "@danik-51/chord";
 import { Caller } from "../../../things/contract.ts";
 import { EpochMs, PluginPath } from "./ids.ts";
 

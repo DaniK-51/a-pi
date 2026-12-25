@@ -32,7 +32,7 @@ import {
 	ThingId,
 	union,
 	type Watchable,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	effectsOpen,
 	isKeptRefusal,
@@ -43,7 +43,7 @@ import {
 	sameSlice,
 	ThingKinds,
 	Things,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import { type AccountSwitch, accountLock } from "./account-lock.ts";
 import { RadiusAccess } from "./contract.server.ts";
 import { RadiusAccount } from "./contract.ts";

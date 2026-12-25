@@ -1,7 +1,7 @@
 // Radius's models in Pi on the server (`RadiusModels`, a model provider).
 // `authorize` gives the Pi's sign-in's own fresh bearer: one refresh and identity check for every consumer;
 // `signInAgain` is refused (the Pi signs in under Global → Radius). The models are the gateway's list for the current
-// sign-in's organization (`GatewayModels`), pi-ai's shipped Radius list until the sign-in has one; none while signed out,
+// sign-in's organization (`GatewayModels`), a-pi-ai's shipped Radius list until the sign-in has one; none while signed out,
 // when `modelsRefreshedAt` is `none` and `refreshModels` refused: a gateway this Pi can't use loads nothing.
 // `authorize` is refused while the account's `models` switch is off or a lock on the account is being applied or held
 // closed (`effectsOpen`).
@@ -16,7 +16,7 @@ import {
 	obj,
 	type PiRoamPrincipal,
 	unknown,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	DEFAULT_PROMPT_CACHE,
 	ModelCatalog,
@@ -27,14 +27,14 @@ import {
 	PromptCache,
 	messages as providersMessages,
 	TypedModelInfo,
-} from "@earendil-works/pi-roam/v1/providers";
-import { effectsOpen, thingServer } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/providers";
+import { effectsOpen, thingServer } from "@danik-51/a-pi-roam/v1/server";
 import {
 	type ModelDefinitionSource,
 	ModelRows,
 	modelRows,
 	setPromptCache,
-} from "@earendil-works/pi-roam/v1/server/providers";
+} from "@danik-51/a-pi-roam/v1/server/providers";
 import { type AccountAccess, RadiusAccountSignIn } from "./account-sign-in.ts";
 import { type AccountState, RadiusAccount, RadiusModels } from "./contract.ts";
 import { GatewayModels, type Listing, NO_LISTING, NOT_REFRESHED } from "./gateway-models.ts";
@@ -47,8 +47,8 @@ import { ProviderSync } from "./provider-sync.ts";
 
 /**
  * The models Radius's models in Pi offer now, while the Pi is signed in to Radius (none otherwise), as the gateway
- * lists them for the sign-in (pi-ai's shipped Radius list until it has a list): their summaries (`rows`, the rows the
- * kind's `models` list reads), whether they can be listed (`catalog`: failed while pi-ai's Radius provider can't be
+ * lists them for the sign-in (a-pi-ai's shipped Radius list until it has a list): their summaries (`rows`, the rows the
+ * kind's `models` list reads), whether they can be listed (`catalog`: failed while a-pi-ai's Radius provider can't be
  * read), its image and classifier models apart (`typed`), when the gateway's list was last fetched (`refreshedAt`: `never` while there is none yet, `none` without a
  * usable sign-in), one of them as its definition (plain JSON; `null`: not offered), and a fetch now (`refresh`, refused
  * without a usable sign-in, and with its words when it fails). Server code of this plugin only.

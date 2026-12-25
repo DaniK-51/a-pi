@@ -2,9 +2,9 @@
 // built-in band. Its root spreads the tab's `mark` (a drop finds the tabs by it); its title shows the pane and starts
 // the drag, its × closes through the layout's host.
 
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { Components, componentOf } from "@earendil-works/pi-roam/v1/web";
-import { PaneTab, type PaneTabProps } from "@earendil-works/pi-roam/v1/web/layout";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { Components, componentOf } from "@danik-51/a-pi-roam/v1/web";
+import { PaneTab, type PaneTabProps } from "@danik-51/a-pi-roam/v1/web/layout";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [componentOf(PaneTab, MyTab, { replaces: true })]);

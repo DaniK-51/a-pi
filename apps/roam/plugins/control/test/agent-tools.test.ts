@@ -33,9 +33,9 @@ import {
 	until,
 	uuidv7,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { conversationKey } from "@earendil-works/pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { conversationKey } from "@danik-51/a-pi-roam/v1/harness";
 import {
 	makeWorkspace,
 	OneThing,
@@ -43,8 +43,8 @@ import {
 	ServerCommands,
 	ServerRuntime,
 	Things,
-} from "@earendil-works/pi-roam/v1/server";
-import { AgentConversation, AgentKind, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1/server";
+import { AgentConversation, AgentKind, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	callAnswer,
 	ids,
@@ -58,15 +58,15 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import type { ConversationView, EntryRecord } from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/testing";
+import type { ConversationView, EntryRecord } from "@danik-51/a-pi-roam/v1/web";
 import {
 	defineTask,
 	fauxAssistantMessage,
 	fauxText,
 	fauxToolCall,
 	ROOT_CONVERSATION_ID,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import { publishedFrame, reportPageErrors } from "../../../test/page-errors-report.ts";
 import { manifestOf, pluginFile } from "../../../test/support.ts";
 import { eventually } from "../../../test/until.ts";
@@ -76,11 +76,11 @@ import { warmWorkers } from "../../../test/worker-cache.ts";
 const CONTROL = fileURLToPath(new URL("../", import.meta.url));
 
 /** A plugin's server facet that builds and sets up nothing. */
-const SERVER_OK = 'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const SERVER_OK = 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** A plugin's web facet with an error it never throws: what a page's frame names in its published script. */
 const PAGED_WEB =
-	'import { defineFacet } from "@earendil-works/pi-roam/v1";\n' +
+	'import { defineFacet } from "@danik-51/a-pi-roam/v1";\n' +
 	'export default defineFacet(() => { if (Math.random() > 2) throw new Error("paged: boom"); });\n';
 
 /** A server facet that does not build: a syntax error, which the build locates. */
@@ -156,8 +156,8 @@ async function plugin(folder: string, name: string, requires: readonly string[] 
 	);
 	await writeFile(
 		join(dir, "server.ts"),
-		`import { contribute, defineFacet, plugin } from "@earendil-works/pi-roam/v1";
-import { ServerCommands } from "@earendil-works/pi-roam/v1/server";
+		`import { contribute, defineFacet, plugin } from "@danik-51/a-pi-roam/v1";
+import { ServerCommands } from "@danik-51/a-pi-roam/v1/server";
 
 export default defineFacet((host) => {
 	contribute(host, plugin("${name}").id("ping"), (self) => {
@@ -223,7 +223,7 @@ describe("the agents' apply, restart and config", () => {
 		// `defineFacet` is `/v1`'s, not `/v1/web`'s.
 		await writeFile(
 			file,
-			'import { defineFacet } from "@earendil-works/pi-roam/v1/web";\nexport default defineFacet(() => {});\n',
+			'import { defineFacet } from "@danik-51/a-pi-roam/v1/web";\nexport default defineFacet(() => {});\n',
 		);
 		const failed = (await script(`
 			const { record } = await tools.pi__control__plugins__apply({});
@@ -233,7 +233,7 @@ describe("the agents' apply, restart and config", () => {
 		assert.deepEqual(failed.failed, [
 			{
 				plugin: "fonts",
-				lines: ['web.tsx:1:10: No matching export in "@earendil-works/pi-roam/v1/web" for import "defineFacet"'],
+				lines: ['web.tsx:1:10: No matching export in "@danik-51/a-pi-roam/v1/web" for import "defineFacet"'],
 			},
 		]);
 		assert.equal(await applyStatus(), "error");
@@ -566,7 +566,7 @@ describe("an agent turning off the harness it runs on", () => {
 	});
 });
 
-/** The owner's `pi-roam plugin list`: the server's `plugin-list` command's answer. */
+/** The owner's `a-pi-roam plugin list`: the server's `plugin-list` command's answer. */
 async function ownersList(): Promise<PluginListAnswer> {
 	const list = (await t.host.registry(ServerCommands, context)).value.get("plugin-list")!;
 	// The control plugin's answer to its own command.

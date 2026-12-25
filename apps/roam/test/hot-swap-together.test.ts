@@ -6,7 +6,7 @@
 // roam-test: service worker (live updates to all plugins together)
 
 import { describe, it } from "node:test";
-import { BROWSER_SKIP } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP } from "@danik-51/a-pi-roam/v1/testing";
 import { builtInsCollected } from "./hot-swap-built-ins.ts";
 
 /** Three applies of every built-in facet with a tour between, each step's garbage collected on three hosts. */

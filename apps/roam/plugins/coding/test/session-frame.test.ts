@@ -18,10 +18,10 @@ import {
 	type SessionId,
 	until,
 	Workspace,
-} from "@earendil-works/pi-roam/v1";
-import { setRowFacts, Things } from "@earendil-works/pi-roam/v1/server";
-import { ReadAt, ROOT_MAIN, type SessionSummary, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { BROWSER_SKIP, DESKTOP, ids, PHONE, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { setRowFacts, Things } from "@danik-51/a-pi-roam/v1/server";
+import { ReadAt, ROOT_MAIN, type SessionSummary, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { BROWSER_SKIP, DESKTOP, ids, PHONE, within } from "@danik-51/a-pi-roam/v1/testing";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { attributeValues, pathTo, recordAttribute } from "../../../test/page-tools.ts";
 import { TranscriptAnswer } from "../../../test/plugins/transcript-answer/contract.ts";

@@ -12,9 +12,9 @@ import {
 	type Host,
 	type PiRoamPrincipal,
 	translationsFacet,
-} from "@earendil-works/pi-roam/v1";
-import { pageHold } from "@earendil-works/pi-roam/v1/web";
-import { PageHolds } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1";
+import { pageHold } from "@danik-51/a-pi-roam/v1/web";
+import { PageHolds } from "@danik-51/a-pi-roam/v1/web/kit";
 import { servePageRegistries } from "../../src/things/page-registries.ts";
 
 /** Components standing in for holds (never rendered here). */

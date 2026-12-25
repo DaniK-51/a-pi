@@ -1,7 +1,7 @@
 // The addresses inside Coding's Session Settings tab.
 
-import type { ThingId } from "@earendil-works/pi-roam/v1";
-import type { Destination, RouteShape } from "@earendil-works/pi-roam/v1/web";
+import type { ThingId } from "@danik-51/a-pi-roam/v1";
+import type { Destination, RouteShape } from "@danik-51/a-pi-roam/v1/web";
 import { codingRoute } from "./app-route.ts";
 import { CodingApp } from "./plugin.ts";
 import { codingWeb } from "./web-plugin.ts";

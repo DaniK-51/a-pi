@@ -1,6 +1,6 @@
 // A followed read's failure (`ReadFailure`) in the reader's words.
 
-import { useMessageText } from "@earendil-works/pi-roam/v1/web";
+import { useMessageText } from "@danik-51/a-pi-roam/v1/web";
 import { useCallback } from "react";
 import type { ReadFailure } from "./contract.ts";
 

@@ -29,11 +29,11 @@ import {
 	type Watchable,
 	type WorkspaceId,
 	type Writable,
-} from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { callerOfPrincipal, type ExecutionEnv, givesTo } from "@earendil-works/pi-roam/v1/server";
-import type { MachineHost, MachineKeep } from "@earendil-works/pi-roam/v1/server/environments";
-import { inFolders, PlaceFoldersOf, placeAccess } from "@earendil-works/pi-roam/v1/server/files";
+} from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { callerOfPrincipal, type ExecutionEnv, givesTo } from "@danik-51/a-pi-roam/v1/server";
+import type { MachineHost, MachineKeep } from "@danik-51/a-pi-roam/v1/server/environments";
+import { inFolders, PlaceFoldersOf, placeAccess } from "@danik-51/a-pi-roam/v1/server/files";
 import { HOME_FOLDER, type LookWithin, NO_PLACE } from "./listed-location.ts";
 import type { Looked } from "./looked.ts";
 import { promptPlugin } from "./plugin.ts";

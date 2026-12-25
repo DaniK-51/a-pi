@@ -2,11 +2,11 @@ import { mkdtemp, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import type { Context } from "@earendil-works/chord/context";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { SqliteDatabase, SqliteValue } from "@earendil-works/chord/sqlite";
-import { registerStorageConformance } from "@earendil-works/pi-durable/testing";
+import { registerStorageConformance } from "@danik-51/a-pi-durable/testing";
+import type { Context } from "@danik-51/chord/context";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
+import type { JsonValue } from "@danik-51/chord/json";
+import type { SqliteDatabase, SqliteValue } from "@danik-51/chord/sqlite";
 import { afterEach, describe, expect, it } from "vitest";
 import { COUNTS_COMPILES, compileCounting } from "../../chord/test/sqlite/helpers.ts";
 import { idFromNumber } from "../src/ids.ts";
@@ -45,7 +45,7 @@ afterEach(async () => {
 });
 
 async function createSqliteStorage(options: { readonly walAutoCheckpointPages?: number } = {}) {
-	const directory = await mkdtemp(join(tmpdir(), "pi-durable-sqlite-"));
+	const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-sqlite-"));
 	tempDirectories.add(directory);
 	const path = join(directory, "storage.sqlite");
 	const storage = await openNodeSqliteStorage(path, options);
@@ -128,7 +128,7 @@ registerStorageConformance({ describe, expect, it }, "SqliteStorage", async (use
 );
 
 registerStorageConformance({ describe, expect, it }, "SqliteStorage across reopen", async (use) => {
-	const directory = await mkdtemp(join(tmpdir(), "pi-durable-sqlite-conformance-"));
+	const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-sqlite-conformance-"));
 	const path = join(directory, "storage.sqlite");
 	const created = await openNodeSqliteStorage(path);
 	await created.close(context);
@@ -207,7 +207,7 @@ describe("Pico SqliteStorage", () => {
 	});
 
 	it("namespaces tables and indexes with a prefix across reopen", async () => {
-		const directory = await mkdtemp(join(tmpdir(), "pi-durable-sqlite-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-sqlite-"));
 		tempDirectories.add(directory);
 		const path = join(directory, "storage.sqlite");
 		const host = new DatabaseSync(path);
@@ -237,7 +237,7 @@ describe("Pico SqliteStorage", () => {
 	});
 
 	it("rejects an invalid prefix before creating the database", async () => {
-		const directory = await mkdtemp(join(tmpdir(), "pi-durable-sqlite-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-sqlite-"));
 		tempDirectories.add(directory);
 		const databaseDirectory = join(directory, "nested");
 		await expect(
@@ -753,7 +753,7 @@ describe("SqliteStorage batches", () => {
 	}
 
 	async function openDatabase(): Promise<SqliteDatabase> {
-		const directory = await mkdtemp(join(tmpdir(), "pi-durable-sqlite-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-sqlite-"));
 		tempDirectories.add(directory);
 		return openNodeSqliteDatabase(join(directory, "storage.sqlite"));
 	}

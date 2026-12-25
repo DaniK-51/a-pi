@@ -5,8 +5,8 @@
 // without a facet its job needs refuses the discovery (the start fails; an apply ships nothing and the old set keeps
 // running), and so does a targeted apply that would change which plugins are required outside what it takes.
 
-import type { PluginError } from "@earendil-works/chord/plugins";
-import type { PluginName, PluginPath, RequiredWhy } from "@earendil-works/pi-roam/v1";
+import type { PluginName, PluginPath, RequiredWhy } from "@danik-51/a-pi-roam/v1";
+import type { PluginError } from "@danik-51/chord/plugins";
 import { configSourceText } from "./api/v1/shared/config-layer.ts";
 import { plugin } from "./api/v1/shared/plugin.ts";
 import { failureLines } from "./failure-lines.ts";
@@ -87,7 +87,7 @@ export class RequiredRefused extends Error {
 	readonly problems: readonly string[];
 
 	constructor(problems: readonly string[]) {
-		super(`pi-roam: ${problems.join("; ")}`);
+		super(`a-pi-roam: ${problems.join("; ")}`);
 		this.name = "RequiredRefused";
 		this.problems = problems;
 	}
@@ -346,5 +346,5 @@ export function requiredFailed(
 		problems.push(line);
 		lines.push(line);
 	}
-	return new RequiredFailed(problems, `pi-roam: ${lines.join("; ")}`, error);
+	return new RequiredFailed(problems, `a-pi-roam: ${lines.join("; ")}`, error);
 }

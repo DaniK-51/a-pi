@@ -6,16 +6,12 @@
 // answer is one object while it says the same, so it renders only when it changes. A read that fails is shown as a
 // failure, never as another machine.
 
-import { type IdOf, idOf, type SessionId, type ThingListRow, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { Machine, type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { AgentKind } from "@earendil-works/pi-roam/v1/sessions";
-import { type Hold, useErrorText, useThing, useThings, type WholeHold } from "@earendil-works/pi-roam/v1/web";
-import {
-	useConversationLocation,
-	useMainConversation,
-	useNearestDefaults,
-} from "@earendil-works/pi-roam/v1/web/sessions";
+import { type IdOf, idOf, type SessionId, type ThingListRow, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { Machine, type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { AgentKind } from "@danik-51/a-pi-roam/v1/sessions";
+import { type Hold, useErrorText, useThing, useThings, type WholeHold } from "@danik-51/a-pi-roam/v1/web";
+import { useConversationLocation, useMainConversation, useNearestDefaults } from "@danik-51/a-pi-roam/v1/web/sessions";
 import { memo, type ReactNode, useMemo } from "react";
 
 /**

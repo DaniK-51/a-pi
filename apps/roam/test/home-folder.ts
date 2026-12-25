@@ -3,7 +3,7 @@
 
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
-import type { TestServer } from "@earendil-works/pi-roam/v1/testing";
+import type { TestServer } from "@danik-51/a-pi-roam/v1/testing";
 
 /** Folder `name` (names split by `/`) in `server`'s home, made if missing: its full path. */
 export async function homeFolder(server: Pick<TestServer, "home">, name: string): Promise<string> {

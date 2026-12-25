@@ -3,10 +3,10 @@
 // closed or made private, but none opens. A forward's addresses are unknown until a link that named them connected.
 // Pi Roam's own port is never forwarded.
 
-import { invalid, type Reference, type Watchable } from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import type { Forward, MachineForwards } from "@earendil-works/pi-roam/v1/ports";
-import type { ForwardCarrier } from "@earendil-works/pi-roam/v1/server/ports";
+import { invalid, type Reference, type Watchable } from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import type { Forward, MachineForwards } from "@danik-51/a-pi-roam/v1/ports";
+import type { ForwardCarrier } from "@danik-51/a-pi-roam/v1/server/ports";
 import type { DeviceForwardsStore, StoredForward } from "./device-forwards.ts";
 import { messages } from "./messages.ts";
 import { originFor, type RemoteOrigins } from "./relay-origins.ts";

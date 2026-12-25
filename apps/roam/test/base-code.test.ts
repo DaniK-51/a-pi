@@ -20,11 +20,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, it } from "node:test";
 import { promisify } from "node:util";
-import { type Context, BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/chord/context";
-import { createPlugins, type Plugins } from "@earendil-works/chord/plugins";
-import { nodeBaseInputs, type SurfaceBuilt, webSurface } from "@earendil-works/chord/surfaces";
-import { type EpochMs, epochNow, type ServerBase, until } from "@earendil-works/pi-roam/v1";
-import { within } from "@earendil-works/pi-roam/v1/testing";
+import { type EpochMs, epochNow, type ServerBase, until } from "@danik-51/a-pi-roam/v1";
+import { within } from "@danik-51/a-pi-roam/v1/testing";
+import { type Context, BACKGROUND_CONTEXT as context, withCancel } from "@danik-51/chord/context";
+import { createPlugins, type Plugins } from "@danik-51/chord/plugins";
+import { nodeBaseInputs, type SurfaceBuilt, webSurface } from "@danik-51/chord/surfaces";
 import { BASE_RECORD_MS, BaseRecords, type BaseRecordsOptions, INSTALLED_BASES } from "../src/base-code.ts";
 import { deadlines, eventually } from "./until.ts";
 
@@ -37,7 +37,7 @@ afterEach(async () => {
 
 /** Three bases of the test's own in a new directory: each an entry importing a file of its own. */
 async function bases() {
-	const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-base-code-")));
+	const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-base-code-")));
 	made.push(() => rm(dir, { recursive: true, force: true }));
 	for (const name of ["server", "worker", "page"]) {
 		await mkdir(join(dir, name));

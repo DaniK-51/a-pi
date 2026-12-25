@@ -1,7 +1,7 @@
 // The notes plugin's server facet: one route, the same whichever server runs it.
 
-import { defineFacet } from "@earendil-works/chord";
-import { Http } from "@earendil-works/chord/http";
+import { defineFacet } from "@danik-51/chord";
+import { Http } from "@danik-51/chord/http";
 
 export default defineFacet((_host, self) =>
 	self.contribute(Http, {

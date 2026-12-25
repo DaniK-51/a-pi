@@ -15,10 +15,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ControlPlugins } from "@earendil-works/pi-roam/v1/control";
-import { DESKTOP, ids, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { navigate } from "@earendil-works/pi-roam/v1/web";
+import { ControlPlugins } from "@danik-51/a-pi-roam/v1/control";
+import { DESKTOP, ids, PHONE } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { navigate } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { back, gone, here, present } from "../../../test/world-page.tsx";
 import { type PluginsRoute, pluginsPath, pluginsRoute } from "../plugins-route.ts";
@@ -60,7 +60,7 @@ const openView = async (page: ComponentPage, folder: string) =>
 	page.user.click((await rowOf(folder)).querySelector("a")!);
 
 /** A server facet that builds, and is not what `plugins-root.ts` wrote. */
-const EDITED = 'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => void 0);\n';
+const EDITED = 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => void 0);\n';
 
 /** The words of the page's status. */
 const statusSays = (words: string) =>

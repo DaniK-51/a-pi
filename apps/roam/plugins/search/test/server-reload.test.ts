@@ -5,15 +5,15 @@ import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, epochOf, until } from "@earendil-works/pi-roam/v1";
-import { ids, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, epochOf, until } from "@danik-51/a-pi-roam/v1";
+import { ids, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { SearchIndex } from "../own.server.ts";
 
 const TRANSCRIPT = { session: ids.session("first"), conversation: ids.conversation("2") };
 const QUERY = { query: "zircon", offset: 0, limit: 10 };
 
 it("keeps hits and bookmarks on a live apply of the search facet", async () => {
-	const root = await mkdtemp(join(tmpdir(), "pi-roam-search-server-reload-"));
+	const root = await mkdtemp(join(tmpdir(), "a-pi-roam-search-server-reload-"));
 	let t: Awaited<ReturnType<typeof testServer>> | undefined;
 	try {
 		const search = join(root, "search");

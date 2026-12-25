@@ -1,8 +1,8 @@
 # Shell environment
 
-Reads the environment variables of the login shell on the machine Pi's server runs on, as a terminal you open there
+Reads the environment variables of the login shell on the machine A-Pi's server runs on, as a terminal you open there
 would have them, and reads them again when a startup file changes. This is how a model provider's key written as
-`"$NAME"` finds its value: set it in your shell's startup files, and Pi picks it up without a restart. Nothing for
+`"$NAME"` finds its value: set it in your shell's startup files, and A-Pi picks it up without a restart. Nothing for
 agents or people to call.
 
 ## What it adds
@@ -39,6 +39,6 @@ agents or people to call.
 
 ## More
 
-`pi:target-api` ("The interfaces and their kinds: model providers, models.json", in "7. Interfaces: one contract, many
+`a-pi:target-api` ("The interfaces and their kinds: model providers, models.json", in "7. Interfaces: one contract, many
 kinds": the model providers' key values and the shell environment). Related plugins: `pi.providers` (its follower; key
 values `"$NAME"` and `"!command"`).

@@ -1,8 +1,8 @@
 // The mention kind probe on a session's worker: cards are mentionable, read as their title (Read on the reference
 // opened for the call, now), pins generically; no harness part and no tools.
 
-import { defineFacet, withTicks } from "@earendil-works/pi-roam/v1";
-import { thingMention } from "@earendil-works/pi-roam/v1/worker/mentions";
+import { defineFacet, withTicks } from "@danik-51/a-pi-roam/v1";
+import { thingMention } from "@danik-51/a-pi-roam/v1/worker/mentions";
 import { CardKind, PinKind } from "./contract.ts";
 
 export default defineFacet((_host, self) => {

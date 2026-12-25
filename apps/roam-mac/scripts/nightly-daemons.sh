@@ -1,17 +1,17 @@
 #!/bin/bash
-# Puts the pi-env daemons of Pi Roam's latest nightly into <pi-env folder>/bin, laid out as pi-env's bin/
-# (`pi-env-<system>/pi-env`, mode 755), for a local build of the app (scripts/package-app.sh), which needs every system's
+# Puts the a-pi-env daemons of Pi Roam's latest nightly into <a-pi-env folder>/bin, laid out as a-pi-env's bin/
+# (`a-pi-env-<system>/a-pi-env`, mode 755), for a local build of the app (scripts/package-app.sh), which needs every system's
 # daemon and has no CI run that built them. Each piece is checked against the nightly's manifest (size and sha256)
 # before it is unpacked; a bin/ there before is replaced. CI never uses this: its runs build the daemons from the
 # commit (env-daemons.yml).
 #
-#   ./scripts/nightly-daemons.sh <pi-env folder>     (usually the checkout's packages/env)
+#   ./scripts/nightly-daemons.sh <a-pi-env folder>     (usually the checkout's packages/env)
 #
 # PI_INSTALLER_DL_BASE points it at another dl origin, as the installer's tests do.
 set -euo pipefail
 unset CDPATH
-target="${1:?usage: nightly-daemons.sh <pi-env folder>}"
-base="${PI_INSTALLER_DL_BASE:-https://dl.earendil.com}/pi-roam/nightly"
+target="${1:?usage: nightly-daemons.sh <a-pi-env folder>}"
+base="${PI_INSTALLER_DL_BASE:-https://dl.earendil.com}/a-pi-roam/nightly"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 curl -fsSL --max-time 60 "$base/manifest.json" -o "$work/manifest.json"
@@ -29,7 +29,7 @@ jq -r '.pieces.piEnv | to_entries[] | "\(.key) \(.value.file) \(.value.sha256) \
 			exit 1
 		}
 		tar -xzf "$work/$file" -C "$work/bin"
-		[ -f "$work/bin/pi-env-$system/pi-env" ] || [ -f "$work/bin/pi-env-$system/pi-env.exe" ] || {
+		[ -f "$work/bin/a-pi-env-$system/a-pi-env" ] || [ -f "$work/bin/a-pi-env-$system/a-pi-env.exe" ] || {
 			echo "nightly-daemons: $file holds no daemon for $system" >&2
 			exit 1
 		}
@@ -38,4 +38,4 @@ chmod -R 755 "$work/bin"
 mkdir -p "$target"
 rm -rf "${target:?}/bin"
 mv "$work/bin" "$target/bin"
-echo "pi-env $version's daemons in $target/bin"
+echo "a-pi-env $version's daemons in $target/bin"

@@ -14,10 +14,10 @@ import {
 	type RolePlaceRow,
 	RolePlaces,
 	type SessionId,
-} from "@earendil-works/pi-roam/v1";
-import { type PreparedLabel, prepareLabel, rankLabel, rankPreparedLabel } from "@earendil-works/pi-roam/v1/mentions";
-import { ChatBubbleIcon, ForumIcon, useErrorText, useHeld } from "@earendil-works/pi-roam/v1/web";
-import { mentionType, type SourceItem, type SourceProps } from "@earendil-works/pi-roam/v1/web/mentions";
+} from "@danik-51/a-pi-roam/v1";
+import { type PreparedLabel, prepareLabel, rankLabel, rankPreparedLabel } from "@danik-51/a-pi-roam/v1/mentions";
+import { ChatBubbleIcon, ForumIcon, useErrorText, useHeld } from "@danik-51/a-pi-roam/v1/web";
+import { mentionType, type SourceItem, type SourceProps } from "@danik-51/a-pi-roam/v1/web/mentions";
 import { createElement, useEffect, useMemo, useState } from "react";
 import { SessionMention, type SessionSubject, SessionWorkspace } from "./contract.ts";
 import { messages } from "./messages.ts";

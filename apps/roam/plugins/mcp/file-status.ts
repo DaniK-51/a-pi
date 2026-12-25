@@ -16,8 +16,8 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/pi-roam/v1";
-import { MachineId } from "@earendil-works/pi-roam/v1/environments";
+} from "@danik-51/a-pi-roam/v1";
+import { MachineId } from "@danik-51/a-pi-roam/v1/environments";
 import { McpServerKey, McpStatus, McpTool } from "./contract.ts";
 import { McpFilesId } from "./files-kind.ts";
 import { mcpPlugin } from "./plugin.ts";

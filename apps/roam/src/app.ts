@@ -2,7 +2,7 @@
 // A principal is who someone is, never what they may do: that (being the owner among it) is data of apps and plugins,
 // read live by admissions. The API's modules ship this file.
 
-import { lit, obj, opt, type Static, str, union } from "@earendil-works/chord";
+import { lit, obj, opt, type Static, str, union } from "@danik-51/chord";
 import { type CallerKey, PersonId, SessionId, SignInId } from "./api/v1/shared/ids.ts";
 
 /**
@@ -20,7 +20,7 @@ export const PiRoamPrincipal = union([
 export type PiRoamPrincipal = Static<typeof PiRoamPrincipal>;
 
 /** Pi Roam's API: its package and its versions (newest first). */
-export const API = { name: "@earendil-works/pi-roam", versions: ["v1"] } as const;
+export const API = { name: "@danik-51/a-pi-roam", versions: ["v1"] } as const;
 
 /**
  * The facet kinds a plugin may have: one file per kind (`server.ts`, `worker.ts`, `web.tsx`), each with its host
@@ -36,14 +36,14 @@ export const API = { name: "@earendil-works/pi-roam", versions: ["v1"] } as cons
  * base change.
  */
 export const KINDS = {
-	server: { platform: "node", hostPackages: ["@earendil-works/pi-roam/v1", "@earendil-works/pi-roam/v1/server"] },
-	worker: { platform: "node", hostPackages: ["@earendil-works/pi-roam/v1", "@earendil-works/pi-roam/v1/worker"] },
+	server: { platform: "node", hostPackages: ["@danik-51/a-pi-roam/v1", "@danik-51/a-pi-roam/v1/server"] },
+	worker: { platform: "node", hostPackages: ["@danik-51/a-pi-roam/v1", "@danik-51/a-pi-roam/v1/worker"] },
 	web: {
 		platform: "browser",
 		hostPackages: [
-			"@earendil-works/pi-roam/v1",
-			"@earendil-works/pi-roam/v1/web",
-			"@earendil-works/pi-roam/v1/web/kit",
+			"@danik-51/a-pi-roam/v1",
+			"@danik-51/a-pi-roam/v1/web",
+			"@danik-51/a-pi-roam/v1/web/kit",
 			"react",
 			"react/jsx-runtime",
 			"react-dom",
@@ -106,7 +106,7 @@ export const HEAD_SIGNED_OUT = "data-pi-roam-signed-out";
  * out ends, whatever another tab keeps in `SIGN_IN_STORAGE` later. Storage, not a module's variable: the page's entry
  * and `/v1/web` may be two copies of the base's modules (a release's `/v1/web` is built, its entry is source).
  */
-export const PAGE_SIGN_IN_STORAGE = "pi-roam.page-sign-in";
+export const PAGE_SIGN_IN_STORAGE = "a-pi-roam.page-sign-in";
 
 /**
  * Forgets `token`, a page's sign-in, while the origin still keeps it: another tab may have kept a new one meanwhile
@@ -121,7 +121,7 @@ export function forgetSignIn(token: string): void {
  * The subprotocol a page offers first, which the server answers (so the token's own subprotocol is never echoed). The
  * server answers whichever name a link offers first: the name is the page's to choose.
  */
-export const LINK_PROTOCOL = "pi-roam";
+export const LINK_PROTOCOL = "a-pi-roam";
 
 /** The prefix of the subprotocol that carries a page's token: `pi.token.<token>`. */
 export const TOKEN_PROTOCOL = "pi.token.";

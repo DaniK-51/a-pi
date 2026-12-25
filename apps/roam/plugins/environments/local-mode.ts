@@ -1,12 +1,12 @@
 // How This device runs, on the server and on a session's worker alike (target §7): what goes through this machine's
-// pi-env daemon and what runs on Node.
+// a-pi-env daemon and what runs on Node.
 //
 // | Mode       | When                   | Files      | Commands (`exec`) | Listing, search, programs, kept terminals    |
 // | ---------- | ---------------------- | ---------- | ----------------- | -------------------------------------------- |
 // | `node`     | no daemon, not Windows | Node       | Node              | Node (a walk, its programs), no kept terminals |
 // | `listing`  | a daemon, not Windows  | Node       | Node              | the daemon                                   |
 // | `commands` | Windows                | Node       | the daemon        | the daemon                                   |
-// | `pi-env`   | `PI_ROAM_LOCAL_PI_ENV=1`    | the daemon | the daemon        | the daemon                                   |
+// | `a-pi-env`   | `PI_ROAM_LOCAL_PI_ENV=1`    | the daemon | the daemon        | the daemon                                   |
 //
 // Windows and the flag need a daemon. Files stay on Node: the daemon's file calls copy Node's, a round trip slower. Windows needs the daemon for everything
 // that starts a process: Node can't end what a command started there (`taskkill /T` misses a process whose parent
@@ -24,7 +24,7 @@ import type {
 	NodeExecutionEnv,
 	openProcess,
 	RemoteExecutionEnv,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import type { MachineProcess, MachineProcessOptions } from "./contract.worker.ts";
 import { NodeProcesses } from "./node-process.ts";
 
@@ -33,10 +33,10 @@ export type LocalMode =
 	| { readonly kind: "node" }
 	| { readonly kind: "listing"; readonly daemon: string }
 	| { readonly kind: "commands"; readonly daemon: string }
-	| { readonly kind: "pi-env"; readonly daemon: string };
+	| { readonly kind: "a-pi-env"; readonly daemon: string };
 
 /**
- * pi-env's and Node's environment classes, and pi-env's program start, as a facet's own API gives them (`/v1/server`,
+ * a-pi-env's and Node's environment classes, and a-pi-env's program start, as a facet's own API gives them (`/v1/server`,
  * `/v1/worker`: the same values).
  */
 export type EnvClasses = {
@@ -69,13 +69,13 @@ export type ThisDeviceEnvs = {
 
 /** How to get a daemon, for the refusals of a start that needs one. */
 const GET_ONE =
-	"set PI_ROAM_PI_ENV_DAEMONS to a directory laid out as pi-env's bin/, or run `npm run build:daemon` in packages/env";
+	"set PI_ROAM_PI_ENV_DAEMONS to a directory laid out as a-pi-env's bin/, or run `npm run build:daemon` in packages/env";
 
 /** Why the flag without a daemon refuses the start. */
-const FLAG_NEEDS_DAEMON = `environments: PI_ROAM_LOCAL_PI_ENV=1 needs a pi-env daemon: ${GET_ONE}`;
+const FLAG_NEEDS_DAEMON = `environments: PI_ROAM_LOCAL_PI_ENV=1 needs a a-pi-env daemon: ${GET_ONE}`;
 
 /** Why Windows without a daemon refuses the start. */
-const WINDOWS_NEEDS_DAEMON = `environments: This device on Windows needs a pi-env daemon to run commands and programs: ${GET_ONE}`;
+const WINDOWS_NEEDS_DAEMON = `environments: This device on Windows needs a a-pi-env daemon to run commands and programs: ${GET_ONE}`;
 
 /**
  * The mode `PI_ROAM_LOCAL_PI_ENV`, this machine's daemon (`piEnvDaemons().local`) and its platform give; throws where the
@@ -85,7 +85,7 @@ export function localMode(daemon: string | undefined, platform: NodeJS.Platform)
 	// A trust boundary: the process's environment, set where the Pi starts.
 	if (process.env.PI_ROAM_LOCAL_PI_ENV === "1") {
 		if (daemon === undefined) throw new Error(FLAG_NEEDS_DAEMON);
-		return { kind: "pi-env", daemon };
+		return { kind: "a-pi-env", daemon };
 	}
 	if (platform === "win32") {
 		if (daemon === undefined) throw new Error(WINDOWS_NEEDS_DAEMON);
@@ -102,7 +102,7 @@ const THIS_DEVICE_FILES = "node:local";
 
 /** Why a mode that runs commands on Node is refused on Windows. */
 const NODE_COMMANDS_ON_WINDOWS =
-	"environments: This device on Windows runs commands and programs only through pi-env's daemon, not in mode";
+	"environments: This device on Windows runs commands and programs only through a-pi-env's daemon, not in mode";
 
 /**
  * This device's environments in `mode`, made of `classes`: a daemon connection, where the mode has one, starts the
@@ -148,7 +148,7 @@ function daemonEnv(
 			return new classes.LocalExecutionEnv({ cwd, connection });
 		case "commands":
 			return new classes.DaemonCommandsExecutionEnv({ cwd, connection });
-		case "pi-env":
+		case "a-pi-env":
 			return new classes.RemoteExecutionEnv({ connection, id: THIS_DEVICE_FILES, cwd });
 	}
 }

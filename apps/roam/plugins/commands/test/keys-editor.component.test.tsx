@@ -14,11 +14,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { useCommand } from "@earendil-works/pi-roam/v1/web";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { MyPreferences } from "@danik-51/a-pi-roam/v1/preferences";
+import { DESKTOP, PHONE, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useCommand } from "@danik-51/a-pi-roam/v1/web";
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { devicePolicy } from "../../../test/component-world.node.ts";

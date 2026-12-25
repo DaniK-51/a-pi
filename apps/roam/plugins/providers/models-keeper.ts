@@ -1,5 +1,5 @@
 // The keeper of models.json (`ModelsKeeper`, the things layer's `keepThingsFrom`): one kept model provider per entry
-// of `providers`, keyed by its name in the file. An entry named as a pi-ai built-in provider is a provider of that
+// of `providers`, keyed by its name in the file. An entry named as a a-pi-ai built-in provider is a provider of that
 // built-in kind (`anthropic`), any other a compatible endpoint (`ollama`). Each entry is checked whole (`checkConfig`,
 // from a file, at its layer); one that fails is that entry's refusal, value-free, never a rejection of the pass. The
 // file is the one copy of a kept provider's configuration: a keep writes nothing of it; its `update` only settles the
@@ -14,7 +14,7 @@ import {
 	type JsonValue,
 	type PiRoamPrincipal,
 	type ThingId,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type ConfigGeneration,
 	KeptDeclarations,
@@ -23,7 +23,7 @@ import {
 	type LayerEntry,
 	type LayerValue,
 	Things,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import { type CheckKind, checkConfig } from "./check-config.ts";
 import { ModelProviderTypes } from "./contract.server.ts";
 import {
@@ -53,9 +53,9 @@ export function serveModelsKeeper(host: FacetHost<PiRoamPrincipal>): void {
 				// A kept thing of a model provider kind: a model provider.
 				await store.settleKept({ provider: thing as ProviderId, generation, route: routeOf(entry) }, context);
 			};
-		/** The check kind of a built-in kind's entry: its pi-ai provider's APIs (loaded); `undefined`: it can't load. */
+		/** The check kind of a built-in kind's entry: its a-pi-ai provider's APIs (loaded); `undefined`: it can't load. */
 		const builtInCheck = async (providerType: string): Promise<CheckKind | undefined> => {
-			// Named by a built-in kind: a pi-ai provider's id.
+			// Named by a built-in kind: a a-pi-ai provider's id.
 			const type = types.value.get(providerType as ProviderTypeId)?.value;
 			if (type === undefined) return undefined;
 			try {

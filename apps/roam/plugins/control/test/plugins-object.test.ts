@@ -26,7 +26,7 @@ import {
 	type PluginRow,
 	type PluginsPolicy,
 	until,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type AppliedIdentity,
 	type ApplyResult,
@@ -37,8 +37,8 @@ import {
 	ServerRuntime,
 	type StartCheck,
 	type SwitchProjection,
-} from "@earendil-works/pi-roam/v1/server";
-import { ids, owner as machineOwner, person, standInConfig, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/server";
+import { ids, owner as machineOwner, person, standInConfig, within } from "@danik-51/a-pi-roam/v1/testing";
 import { FollowedValue } from "../../../test/followed.ts";
 import { type World, world } from "../../../test/things/world.ts";
 import { eventually } from "../../../test/until.ts";
@@ -78,7 +78,7 @@ const PAGE_ERROR: PageError = {
 let folder: string;
 
 before(async () => {
-	folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-control-plugin-")));
+	folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-control-plugin-")));
 	await mkdir(join(folder, "docs"));
 	await writeFile(join(folder, "README.md"), "# A\n\nThe a plugin.\n");
 	await writeFile(join(folder, "CHANGELOG.md"), "## [1.0.0]\n");

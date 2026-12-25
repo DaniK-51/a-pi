@@ -2,8 +2,8 @@
 // present. A session uses its parent's children, the same live list the coding rail holds. Direct title search
 // across projects uses RolePlaces instead (session-mention-web.ts).
 
-import type { EpochMs, SessionId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { useErrorText, useWorkspace } from "@earendil-works/pi-roam/v1/web";
+import type { EpochMs, SessionId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { useErrorText, useWorkspace } from "@danik-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import { SessionWorkspace } from "./contract.ts";
 

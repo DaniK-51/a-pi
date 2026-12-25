@@ -14,8 +14,8 @@ describe("an old environment variable's name", () => {
 			get: () => assert.fail("the value is read"),
 		});
 		assert.deepEqual(renamedEnvWarnings(env), [
-			"pi-roam: P4_RADIUS_GATEWAY is no longer read; set PI_ROAM_RADIUS_GATEWAY",
-			"pi-roam: P4_PI_ENV_DAEMONS is no longer read; set PI_ROAM_PI_ENV_DAEMONS",
+			"a-pi-roam: P4_RADIUS_GATEWAY is no longer read; set PI_ROAM_RADIUS_GATEWAY",
+			"a-pi-roam: P4_PI_ENV_DAEMONS is no longer read; set PI_ROAM_PI_ENV_DAEMONS",
 		]);
 	});
 

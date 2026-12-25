@@ -1,10 +1,10 @@
 // When a background check of a catalog runs (`CheckSchedule`): the time the next one is due, whether checks are paused,
 // and the loop that waits for that time and runs its owner's check, woken when either changes, until its context ends.
 // The owner keeps its own rules: when a check is due, how long a failed one waits, what a check does, and that only one
-// runs at a time (a person's Refresh beside the loop's). Shared by pi.dev's catalogs (`provider-catalog.ts`), a login's
+// runs at a time (a person's Refresh beside the loop's). Shared by github.com/DaniK-51/a-pi's catalogs (`provider-catalog.ts`), a login's
 // own catalog (`account-catalog.ts`) and Radius's models (the radius plugin, through `/v1/server/providers`).
 
-import { type Context, sleep, untilAborted, withCancel } from "@earendil-works/pi-roam/v1";
+import { type Context, sleep, untilAborted, withCancel } from "@danik-51/a-pi-roam/v1";
 
 /** A background check's timer (see the file's head): never due and running until its owner says otherwise. */
 export class CheckSchedule {

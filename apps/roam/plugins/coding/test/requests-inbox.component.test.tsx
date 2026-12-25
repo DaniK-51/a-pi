@@ -8,11 +8,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, Question, Request, type RequestId, RequestInbox } from "@earendil-works/pi-roam/v1";
-import { PHONE } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { Components, componentOf } from "@earendil-works/pi-roam/v1/web";
-import { TranscriptEntryLink } from "@earendil-works/pi-roam/v1/web/transcript";
+import { defineFacet, Question, Request, type RequestId, RequestInbox } from "@danik-51/a-pi-roam/v1";
+import { PHONE } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { Components, componentOf } from "@danik-51/a-pi-roam/v1/web";
+import { TranscriptEntryLink } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { fireEvent, waitFor, within } from "@testing-library/dom";
 import { at, type CodingTree } from "../../../test/coding-page.tsx";
 import codingSide from "../../../test/plugins/coding-side/web.tsx";

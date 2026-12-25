@@ -1,8 +1,8 @@
 // The agents' terminal tools' answers as scripts get them: the contract's shapes with each field described for the
 // model (code mode shows the text beside the field's type in what `api("pi__terminals__tools")` answers).
 
-import { arr, bool, described, int, lit, obj, oneOf, opt, str } from "@earendil-works/pi-roam/v1";
-import { Location } from "@earendil-works/pi-roam/v1/harness";
+import { arr, bool, described, int, lit, obj, oneOf, opt, str } from "@danik-51/a-pi-roam/v1";
+import { Location } from "@danik-51/a-pi-roam/v1/harness";
 import { TerminalId } from "./contract.ts";
 import { Waited } from "./own.ts";
 

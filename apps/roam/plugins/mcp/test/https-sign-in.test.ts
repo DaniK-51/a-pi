@@ -24,12 +24,12 @@ import {
 	until,
 	withAbortSignal,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { FileVaultKind } from "@earendil-works/pi-roam/v1/secrets";
-import { makeThing, makeWorkspace, OneThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { OAUTH_CALLBACK_PATH as CALLBACK, CredentialSignIns } from "@earendil-works/pi-roam/v1/server/auth";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { owner, person, type TestServer, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { FileVaultKind } from "@danik-51/a-pi-roam/v1/secrets";
+import { makeThing, makeWorkspace, OneThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import { OAUTH_CALLBACK_PATH as CALLBACK, CredentialSignIns } from "@danik-51/a-pi-roam/v1/server/auth";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { owner, person, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { kindE2E } from "../../../test/things/kind-e2e.ts";
 import { eventually } from "../../../test/until.ts";
@@ -41,8 +41,8 @@ const ORIGIN = "https://pi.example.test";
 const OTHER_ORIGIN = "https://another.example.test";
 
 /** Admits the two Pi names as HTTPS in Chord; traffic still goes only to the test server's loopback listener. */
-const HOSTS_PLUGIN = `import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { Http } from "@earendil-works/pi-roam/v1/server";
+const HOSTS_PLUGIN = `import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { Http } from "@danik-51/a-pi-roam/v1/server";
 export default defineFacet((_host, self) => self.contribute(Http, {
 	hosts: ${JSON.stringify([new URL(ORIGIN).host, new URL(OTHER_ORIGIN).host])},
 }));
@@ -58,7 +58,7 @@ let plugins: string[];
 let shared: TestServer;
 
 before(async () => {
-	root = await mkdtemp(join(tmpdir(), "pi-roam-mcp-https-sign-in-"));
+	root = await mkdtemp(join(tmpdir(), "a-pi-roam-mcp-https-sign-in-"));
 	const hosts = join(root, "hosts");
 	await mkdir(hosts);
 	await writeFile(join(hosts, "server.ts"), HOSTS_PLUGIN);

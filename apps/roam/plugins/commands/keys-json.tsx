@@ -6,8 +6,7 @@
 // write replaces the person's whole value: it is theirs alone. A file that can't be read, or a copy that fails, says so
 // under the search.
 
-import { Button, IconButton, Text, TextArea } from "@earendil-works/elanor-react";
-import { parseKey } from "@earendil-works/pi-roam/v1";
+import { parseKey } from "@danik-51/a-pi-roam/v1";
 import {
 	ErrorLine,
 	Menu,
@@ -18,8 +17,9 @@ import {
 	useMessages,
 	useSheet,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
-import { keyLabel } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { keyLabel } from "@danik-51/a-pi-roam/v1/web/kit";
+import { Button, IconButton, Text, TextArea } from "@earendil-works/elanor-react";
 import { type ChangeEvent, useMemo, useRef, useState } from "react";
 import type { KeysWrite } from "./command-keys.tsx";
 import { changesBetween, type EntryChange, type KeyEntries, readEntries } from "./key-entries.ts";
@@ -27,7 +27,7 @@ import styles from "./keys-editor.module.css";
 import { messages } from "./messages.ts";
 
 /** The schema a file names (`keybindings.json`'s and an export's). */
-const SCHEMA = "https://pi.dev/schemas/pi-roam-keys.schema.json";
+const SCHEMA = "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-keys.schema.json";
 
 /** The tools' menu, the failure of a read or a copy, and their sheets while open. */
 export function KeysJson({

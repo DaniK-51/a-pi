@@ -2,8 +2,8 @@
 // so other plugins' tests get a session with models without a sign-in; and one image and one classifier model
 // (`FAUX_TYPED_MODELS`) answering fixed results, for tests of tools that call them.
 
-import { arr, editor, type JsonObject, obj, opt, plugin, str } from "@earendil-works/pi-roam/v1";
-import { type ModelId, ModelProvider, type ProviderTypeId } from "@earendil-works/pi-roam/v1/providers";
+import { arr, editor, type JsonObject, obj, opt, plugin, str } from "@danik-51/a-pi-roam/v1";
+import { type ModelId, ModelProvider, type ProviderTypeId } from "@danik-51/a-pi-roam/v1/providers";
 
 /** The maker of the test model provider's names (its plugin name, target §2 "Names"). */
 export const fauxPlugin = plugin("pi.test-model-provider");
@@ -20,10 +20,10 @@ export const FauxModelProvider = fauxPlugin.thing("faux", {
 	input: obj({ script: opt(arr(str({ max: 10_000 }))) }),
 });
 
-/** The pi-ai provider id of its models (made here, the test kind's own). */
+/** The a-pi-ai provider id of its models (made here, the test kind's own). */
 export const FAUX_PROVIDER = "faux" as ProviderTypeId;
 
-/** Its models' definitions (pi-ai's `Model`, plain JSON): one plain, one reasoning. */
+/** Its models' definitions (a-pi-ai's `Model`, plain JSON): one plain, one reasoning. */
 export const FAUX_MODELS = ["faux-1", "faux-thinking"].map((id) => ({
 	// Its models' ids, made here.
 	id: id as ModelId,
@@ -39,7 +39,7 @@ export const FAUX_MODELS = ["faux-1", "faux-thinking"].map((id) => ({
 }));
 
 /**
- * Its image and classifier models' definitions (pi-ai's `ImageModel` and `ClassifierModel`, plain JSON): `faux-image`
+ * Its image and classifier models' definitions (a-pi-ai's `ImageModel` and `ClassifierModel`, plain JSON): `faux-image`
  * answers one 1x1 PNG per call (`FAUX_IMAGE`), `faux-classifier` each question's first choice, its lowest level, or
  * `true`, each with certainty.
  */

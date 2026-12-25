@@ -27,11 +27,11 @@ import {
 	type Reference,
 	type ViewId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
-import { FIRST_DEFAULTS, SessionDefaultsKind, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { MyPreferences } from "@danik-51/a-pi-roam/v1/preferences";
+import { FIRST_DEFAULTS, SessionDefaultsKind, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -42,8 +42,8 @@ import {
 	PHONE,
 	type TestThings,
 	thingsStore,
-} from "@earendil-works/pi-roam/v1/testing";
-import { Theme } from "@earendil-works/pi-roam/v1/web/chrome";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { Theme } from "@danik-51/a-pi-roam/v1/web/chrome";
 import { homeFolder } from "./home-folder.ts";
 import { opensWithOf, starterOpensWith } from "./starter-coding.ts";
 import { pluginFile } from "./support.ts";
@@ -64,11 +64,11 @@ async function opened(options: Partial<OpenPageOptions> = {}): Promise<OpenedPag
 
 /** A plugin of the case's own: a folder with a manifest, outside the checkout. */
 async function ownPlugin(): Promise<string> {
-	const folder = await mkdtemp(join(tmpdir(), "pi-roam-kept-servers-"));
+	const folder = await mkdtemp(join(tmpdir(), "a-pi-roam-kept-servers-"));
 	const facet = await pluginFile(folder, "own", "server.ts");
 	await writeFile(
 		facet,
-		`import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n`,
+		`import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n`,
 	);
 	return dirname(facet);
 }

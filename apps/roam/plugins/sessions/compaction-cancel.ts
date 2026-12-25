@@ -10,10 +10,10 @@
 // pressed a moment late: whatever runs then stops, as a Stop does. An automatic one cancelled may start again at the
 // run's next step, as in pi's coding agent.
 
-import type { Context } from "@earendil-works/pi-roam/v1";
-import { type ConversationKey, conversationId } from "@earendil-works/pi-roam/v1/harness";
-import { LiveDoc } from "@earendil-works/pi-roam/v1/worker";
-import type { OpenHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+import type { Context } from "@danik-51/a-pi-roam/v1";
+import { type ConversationKey, conversationId } from "@danik-51/a-pi-roam/v1/harness";
+import { LiveDoc } from "@danik-51/a-pi-roam/v1/worker";
+import type { OpenHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { stopConversation } from "./stop.ts";
 
 /** Stops compaction `task` of `conversation` of `open` while it runs (see the file's head); nothing once it ended. */

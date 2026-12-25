@@ -11,9 +11,9 @@ import assert from "node:assert/strict";
 import { readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { after, afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { ids, type TestServer, testServer } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { ids, type TestServer, testServer } from "@danik-51/a-pi-roam/v1/testing";
 import { onlyBuiltIns } from "../support.ts";
 import { folders, followed, listing, plugin, serveSources, sourcesOf, staged, write } from "./sources-server.ts";
 
@@ -62,7 +62,7 @@ const manifest = (version: string, external = false) =>
 function writesLib(ran: string): string {
 	return [
 		'import { writeFileSync } from "node:fs";',
-		'import { defineFacet } from "@earendil-works/pi-roam/v1";',
+		'import { defineFacet } from "@danik-51/a-pi-roam/v1";',
 		'import lib from "lib";',
 		`export default defineFacet(() => writeFileSync(${JSON.stringify(ran)}, lib));`,
 	].join("\n");

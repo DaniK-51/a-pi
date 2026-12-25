@@ -11,8 +11,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { invalid } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
+import { invalid } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
 import { actionOverlap } from "../../../test/action-overlap.ts";
 import type { FileEntry, FilesFound } from "../contract.ts";
 import { filePathReading } from "../file-path.ts";

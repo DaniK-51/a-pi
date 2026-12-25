@@ -20,7 +20,7 @@ import {
 	type Static,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type { ListReads } from "./list-rows.ts";
 import { NOT_ASKED } from "./locate.ts";
 import { locatedOf, placedOf } from "./located.ts";

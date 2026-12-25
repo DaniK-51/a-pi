@@ -11,7 +11,7 @@ import { chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import "@earendil-works/pi-roam/v1";
+import "@danik-51/a-pi-roam/v1";
 import { MasterBackgrounded, masterArguments, startMaster } from "../master.ts";
 import { problemOf } from "../problems.ts";
 
@@ -19,7 +19,7 @@ let dir: string;
 let path: string | undefined;
 
 beforeEach(async () => {
-	dir = await mkdtemp(join(tmpdir(), "pi-roam-ssh-master-"));
+	dir = await mkdtemp(join(tmpdir(), "a-pi-roam-ssh-master-"));
 	path = process.env.PATH;
 });
 
@@ -33,7 +33,7 @@ function target(configFile?: string) {
 	return {
 		host: "box",
 		knownHostsFile: join(dir, "known_hosts"),
-		hostKeyAlias: "pi-roam-ssh-test",
+		hostKeyAlias: "a-pi-roam-ssh-test",
 		...(configFile === undefined ? {} : { configFile }),
 	};
 }

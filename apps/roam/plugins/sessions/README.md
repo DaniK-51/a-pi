@@ -21,7 +21,7 @@ location, and gives places Session defaults, what new sessions made below them s
   - Archive subagents (Participant): archive or restore a subagent.
   - Start subagents (Editor, agents only): register a subagent and choose its tools.
 - **Session defaults** (thing kind `pi.sessions.defaults`, a configuration): model, location, shared, and the view a new
-  session opens with. Pi has one, "Session defaults", at Global; a place below gets its own with Override here. Never
+  session opens with. A-Pi has one, "Session defaults", at Global; a place below gets its own with Override here. Never
   in a session: it shapes only sessions made below its place. Made and edited by an Editor (people) or an Admin
   (agents); read by Viewers.
 - **Session mentions** (mention type `pi.sessions.session`): a message names another session with `@`; its agents read
@@ -123,21 +123,21 @@ await tools.pi__sessions__session__configure({ thinking: "high" });
 - An archived session's work freezes: nobody reaches it until it is restored, then it resumes where it was. Removing
   one removes its worker, its data and its transcripts for good.
 - Only its sender takes a queued message back; Stop returns every person's queued typed messages to their composers.
-- A chat message mentioning the session's own agent (`@Pi`) goes to the agent. The agent hears the chat with the next
+- A chat message mentioning the session's own agent (`@A-Pi`) goes to the agent. The agent hears the chat with the next
   message any person sends it, at most the newest 100 messages, the rest counted.
 - Agents sending to other sessions is planned:
   [ERNDL-726 Agent-to-agent](https://linear.app/earendil/issue/ERNDL-726).
 
 ## Configuration
 
-`pi.json`'s `kinds["pi.sessions.defaults"].value` sets the fields of Pi's Session defaults, pushed when the file's
+`pi.json`'s `kinds["pi.sessions.defaults"].value` sets the fields of A-Pi's Session defaults, pushed when the file's
 value changes; a person's later change stands until then (no lock). A model's provider and a location's machine are
 named by id or by key (`{ "thing": "pi.providers.anthropic:anthropic" }`, `{ "thing": "pi.environments.this-device" }`).
 
 ## More
-The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
 
-`pi:sessions` (by section: "The session workspace", "The agent thing", "Models and locations", "Read marks"),
-`pi:target-api` ("9. Sessions and the agent thing", "Session defaults"), `pi:things`. Related plugins:
+`a-pi:sessions` (by section: "The session workspace", "The agent thing", "Models and locations", "Read marks"),
+`a-pi:target-api` ("9. Sessions and the agent thing", "Session defaults"), `a-pi:things`. Related plugins:
 `pi.transcript` (the conversation and composer), `pi.subagents`, `pi.harness` (the agents' runtime and things tools),
 `pi.environments` (machines), `pi.providers` (models), `pi.coding` (the start screen and session frame).

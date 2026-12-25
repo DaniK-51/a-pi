@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import type { ImageReference } from "@earendil-works/pi-roam/v1/sessions";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import type { ImageReference } from "@danik-51/a-pi-roam/v1/sessions";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { actionOverlap } from "../../../test/action-overlap.ts";
 import { PictureUrls } from "../picture-urls.ts";
 

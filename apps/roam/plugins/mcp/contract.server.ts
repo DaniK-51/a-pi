@@ -1,16 +1,9 @@
-// The mcp plugin's contract for server code (`@earendil-works/pi-roam/v1/server/mcp`): sign-in sources (`McpSignInSources`).
+// The mcp plugin's contract for server code (`@danik-51/a-pi-roam/v1/server/mcp`): sign-in sources (`McpSignInSources`).
 // A source is a sign-in Pi already has (the Pi's Radius sign-in for Radius's MCP server). It fixes the address, so the
 // token never goes anywhere else; only its plugin's server code makes a server using it, whose address and sign-in
 // nobody changes.
 
-import type {
-	Context,
-	Ctx,
-	MessageData,
-	NativeWatchable,
-	PiRoamPrincipal,
-	PluginName,
-} from "@earendil-works/pi-roam/v1";
+import type { Context, Ctx, MessageData, NativeWatchable, PiRoamPrincipal, PluginName } from "@danik-51/a-pi-roam/v1";
 import type { McpServerId } from "./contract.ts";
 import { mcpPlugin } from "./plugin.ts";
 

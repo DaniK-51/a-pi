@@ -62,7 +62,7 @@ async function serveRaw(answer: (socket: Socket) => void): Promise<string> {
 	return `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 }
 
-/** The pid of the `pi-env http` program the daemon behind `connection` runs; `ps`, so not on Windows. */
+/** The pid of the `a-pi-env http` program the daemon behind `connection` runs; `ps`, so not on Windows. */
 async function programPid(connection: Connection): Promise<number | undefined> {
 	const { pid } = await connection.info();
 	const program = execFileSync("ps", ["-axo", "pid=,ppid=,command="], { encoding: "utf8" })
@@ -269,35 +269,42 @@ describe("openHttp", () => {
 		expect(read).toBe(SIZE);
 	}, 60_000);
 
-	it("cancels a response dropped unread once it is collected", async () => {
-		setFlagsFromString("--expose-gc");
-		const gc = runInNewContext("gc") as () => void;
-		let closed = false;
-		const base = await serveRaw((socket) => {
-			socket.on("close", () => {
-				closed = true;
+	// V8 before Node 26 keeps a dropped response through a settled promise's resolvers, so it is never collected there.
+	const COLLECTS_DROPPED_RESPONSES = Number(process.versions.node.split(".")[0]) >= 26;
+
+	it.skipIf(!COLLECTS_DROPPED_RESPONSES)(
+		"cancels a response dropped unread once it is collected (skipped on V8 before Node 26, which keeps it)",
+		async () => {
+			setFlagsFromString("--expose-gc");
+			const gc = runInNewContext("gc") as () => void;
+			let closed = false;
+			const base = await serveRaw((socket) => {
+				socket.on("close", () => {
+					closed = true;
+				});
+				socket.write("HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n3\r\nabc\r\n");
 			});
-			socket.write("HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n3\r\nabc\r\n");
-		});
-		const { http } = await open();
-		let dropped: WeakRef<Response> | undefined;
-		// Not kept: only the request's own machinery refers to the response's body.
-		await (async () => {
-			const response = await http.fetch(base);
-			expect(response.status).toBe(200);
-			dropped = new WeakRef(response);
-		})();
-		// Nothing of the running request keeps the response (V8 before Node 26 kept it through a settled promise's
-		// resolvers), then collecting it cancels the request, which closes the socket.
-		await until(() => {
-			gc();
-			return dropped!.deref() === undefined;
-		}, 10_000);
-		await until(() => closed, 10_000);
-		// Its place is free: the program serves on.
-		const fine = await serve((_request, response) => response.end("ok"));
-		expect(await (await http.fetch(fine)).text()).toBe("ok");
-	}, 20_000);
+			const { http } = await open();
+			let dropped: WeakRef<Response> | undefined;
+			// Not kept: only the request's own machinery refers to the response's body.
+			await (async () => {
+				const response = await http.fetch(base);
+				expect(response.status).toBe(200);
+				dropped = new WeakRef(response);
+			})();
+			// Nothing of the running request keeps the response (V8 before Node 26 kept it through a settled promise's
+			// resolvers), then collecting it cancels the request, which closes the socket.
+			await until(() => {
+				gc();
+				return dropped!.deref() === undefined;
+			}, 10_000);
+			await until(() => closed, 10_000);
+			// Its place is free: the program serves on.
+			const fine = await serve((_request, response) => response.end("ok"));
+			expect(await (await http.fetch(fine)).text()).toBe("ok");
+		},
+		20_000,
+	);
 
 	it("refuses a daemon that does not name its binary", async () => {
 		const info = { features: ["process"] } as RemoteInfo;

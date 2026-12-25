@@ -15,9 +15,9 @@ import {
 	type Rung,
 	until,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { raiseAsServer, Things } from "@earendil-works/pi-roam/v1/server";
-import { ids, refused, type TestThings, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { raiseAsServer, Things } from "@danik-51/a-pi-roam/v1/server";
+import { ids, refused, type TestThings, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { refusalKey } from "../../src/things/messages.ts";
 import { TestArea } from "./kinds.ts";
 import { type World, world } from "./world.ts";

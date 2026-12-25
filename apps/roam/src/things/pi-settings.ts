@@ -1,6 +1,6 @@
 // The `PiSettings` registry (target §20): plugin settings rows on Pi's Settings face, for owners. Page-only.
 
-import type { ComposeContext, RegistryTable } from "@earendil-works/pi-roam/v1";
+import type { ComposeContext, RegistryTable } from "@danik-51/a-pi-roam/v1";
 import type { ComponentType } from "react";
 import { collectedByKey } from "./collect.ts";
 import { thingsPlugin } from "./plugin.ts";

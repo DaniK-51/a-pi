@@ -15,10 +15,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { PREFERRED_PROVIDER_IDS } from "@earendil-works/pi-ai/providers/preferred";
-import { QUERY_MAX } from "@earendil-works/pi-roam/v1";
-import { AgentTools } from "@earendil-works/pi-roam/v1/harness";
-import { BROWSER_SKIP, ids, type PageWorld, PHONE, pageWorld } from "@earendil-works/pi-roam/v1/testing";
+import { PREFERRED_PROVIDER_IDS } from "@danik-51/a-pi-ai/providers/preferred";
+import { QUERY_MAX } from "@danik-51/a-pi-roam/v1";
+import { AgentTools } from "@danik-51/a-pi-roam/v1/harness";
+import { BROWSER_SKIP, ids, type PageWorld, PHONE, pageWorld } from "@danik-51/a-pi-roam/v1/testing";
 import { TRACK_TRAVERSALS, TRAVERSALS_SETTLED } from "../../../test/held-traversals.ts";
 import {
 	EVERY_ROLE,

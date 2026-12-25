@@ -4,10 +4,10 @@
 // remote access, `RemoteOffer`); Add more providers (All model providers' add sheet over the act, only for whoever may
 // make one) and Continue on to Session defaults.
 
+import type { ThingId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { ModelProvider } from "@danik-51/a-pi-roam/v1/providers";
+import { AddThing, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { Button } from "@earendil-works/elanor-react";
-import type { ThingId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import { AddThing, useMessages } from "@earendil-works/pi-roam/v1/web";
 import { useRef, useState } from "react";
 import styles from "./defaults-act.module.css";
 import { useMakesProviders } from "./defaults-act.tsx";

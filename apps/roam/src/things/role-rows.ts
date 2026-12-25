@@ -23,7 +23,7 @@ import {
 	type ThingOrWorkspaceId,
 	type Tx,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type { AccessRules, Asks } from "./access-rules.ts";
 import type { Reads } from "./caches.ts";
 import {

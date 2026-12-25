@@ -56,9 +56,9 @@ import {
 	type ProviderRequestOptions,
 	type SimpleStreamOptions,
 	type StreamOptions,
-} from "@earendil-works/pi-ai";
-import * as builtinProviderCatalog from "@earendil-works/pi-ai/providers/all";
-import { personalizeOpenRouterCatalog } from "@earendil-works/pi-ai/providers/openrouter";
+} from "@danik-51/a-pi-ai";
+import * as builtinProviderCatalog from "@danik-51/a-pi-ai/providers/all";
+import { personalizeOpenRouterCatalog } from "@danik-51/a-pi-ai/providers/openrouter";
 import {
 	assertChatModel,
 	assertClassifierInputSupported,
@@ -66,7 +66,7 @@ import {
 	assertImageModel,
 	classifierErrorResult,
 	imageErrorResult,
-} from "@earendil-works/pi-ai/utils/model-operations";
+} from "@danik-51/a-pi-ai/utils/model-operations";
 import { getAgentDir } from "../config.ts";
 import { operationSignal, raceWithAbortSignal } from "../utils/abort.ts";
 import { AuthStorage as DefaultAuthStorage } from "./auth-storage.ts";
@@ -171,7 +171,7 @@ function mergeHeaders(
 	return merged;
 }
 
-/** Configured pi-ai Models collection used by coding-agent and SDK consumers. */
+/** Configured a-pi-ai Models collection used by coding-agent and SDK consumers. */
 export class ModelRuntime implements Models {
 	private readonly models: MutableModels;
 	private readonly credentials: RuntimeCredentials;
@@ -669,7 +669,7 @@ export class ModelRuntime implements Models {
 
 	/**
 	 * Retire this runtime when a session replaces it: its catalog refreshes and auth resolution stop,
-	 * so it starts no new OAuth refresh. Resolves when credential writes in progress have finished. pi-ai
+	 * so it starts no new OAuth refresh. Resolves when credential writes in progress have finished. a-pi-ai
 	 * finishes and saves an OAuth refresh whose token request has started even when it is aborted, so
 	 * exiting after this does not lose a rotated refresh token (#11692).
 	 */
@@ -937,7 +937,7 @@ export class ModelRuntime implements Models {
 			signal,
 			allowNetwork: options.allowNetwork ?? this.modelNetworkEnabled,
 		};
-		// Published pi-ai builds before ModelsStore returned void and accepted a provider ID.
+		// Published a-pi-ai builds before ModelsStore returned void and accepted a provider ID.
 		// The fallback keeps source-mode CLI tests working without rebuilding workspace dependencies.
 		const result = ((await this.models.refresh(refreshOptions)) as ModelsRefreshResult | undefined) ?? {
 			aborted: signal.aborted,

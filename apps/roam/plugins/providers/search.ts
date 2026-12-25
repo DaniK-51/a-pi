@@ -24,7 +24,7 @@ export function filtered<
 	return result;
 }
 
-/** The words of a provider's names, its own and its pi-ai provider's (each once), as `searchWords` folds them. */
+/** The words of a provider's names, its own and its a-pi-ai provider's (each once), as `searchWords` folds them. */
 function providerWords(row: Pick<ProviderRows, "name" | "providerName">): string[] {
 	if (row.name === row.providerName) return searchWords(row.name);
 	return [...new Set([...searchWords(row.name), ...searchWords(row.providerName)])];

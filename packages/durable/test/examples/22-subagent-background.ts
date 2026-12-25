@@ -9,12 +9,12 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import type { AssistantMessage, FauxResponseStep } from "@earendil-works/pi-ai";
-import { createModels } from "@earendil-works/pi-ai/models";
-import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@earendil-works/pi-ai/providers/faux";
-import { openaiProvider } from "@earendil-works/pi-ai/providers/openai";
-import { bool, obj, oneOf, opt, str } from "@earendil-works/pi-schema";
+import type { AssistantMessage, FauxResponseStep } from "@danik-51/a-pi-ai";
+import { createModels } from "@danik-51/a-pi-ai/models";
+import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@danik-51/a-pi-ai/providers/faux";
+import { openaiProvider } from "@danik-51/a-pi-ai/providers/openai";
+import { bool, obj, oneOf, opt, str } from "@danik-51/a-pi-schema";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import {
 	AssistantEntry,
 	type ConversationId,
@@ -256,7 +256,7 @@ if (process.env.OPENAI_API_KEY !== undefined) {
 }
 const registry = createRegistry();
 registry.install(SubagentTools);
-const directory = await mkdtemp(join(tmpdir(), "pi-durable-subagents-"));
+const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-subagents-"));
 const open = async () => {
 	const harness = await Harness.open(
 		await openNodeSqliteStorage(join(directory, "session.sqlite")),

@@ -17,7 +17,7 @@ import {
 	queries,
 	Server,
 	str,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { accessOf, type PlainAccess } from "../src/api/v1/web/access.ts";
 
 const Row = obj({ id: str() });

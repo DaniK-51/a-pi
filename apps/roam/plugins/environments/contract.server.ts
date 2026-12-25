@@ -1,4 +1,4 @@
-// The environments plugin's contract for server code (`@earendil-works/pi-roam/v1/server/environments`, target §7, §14).
+// The environments plugin's contract for server code (`@danik-51/a-pi-roam/v1/server/environments`, target §7, §14).
 // The machine rule is the one place that says who may use a machine: a person needs Use, an agent Work, the server
 // (trusted code) always may. The caller's answer lists every tick the given ones give, so a person let in only by a
 // kind's own tick (an SSH host's Edit) sees the machine but may not use it.
@@ -27,7 +27,7 @@ import {
 	type Watchable,
 	type WorkspaceId,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type {
 	AttachTerminalOptions,
 	ExecutionEnv,
@@ -35,7 +35,7 @@ import type {
 	RemoteTerminal,
 	TerminalOptions,
 	Things,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import { accessOfTicks } from "./access.ts";
 import { Machine, type MachineAccess, type MachineFetch, type MachineId, type MachineStatus } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -122,7 +122,7 @@ export function checkMachine(machine: ThingId, caller: Caller, answer: MachineAn
 
 /**
  * A machine's host: its files and commands, and Pi's own data folder (`hidden`). Valid until the keeper
- * drops its connection (a closed pi-env connection never works again): reach the machine again for each use, never
+ * drops its connection (a closed a-pi-env connection never works again): reach the machine again for each use, never
  * keep a host.
  */
 export type MachineHost = {
@@ -141,24 +141,24 @@ export type MachineHost = {
 	readonly platform: MachinePlatform;
 	/**
 	 * The machine's uploads folder, a full path (one folder per session below it, made when needed): Pi's uploads folder
-	 * where the machine's system puts it (pi-env's `envPathsOn` for This device, `remoteUploadsDir` from its daemon's
+	 * where the machine's system puts it (a-pi-env's `envPathsOn` for This device, `remoteUploadsDir` from its daemon's
 	 * `hello` elsewhere).
 	 */
 	readonly uploads: string;
 	/**
-	 * HTTP requests leaving from the machine (`MachineFetch`): This device's plain fetch; through pi-env's `http` mode
-	 * on its connection elsewhere (pi-env's `connectionFetch`). Bound to the connection: a dropped one refuses them.
+	 * HTTP requests leaving from the machine (`MachineFetch`): This device's plain fetch; through a-pi-env's `http` mode
+	 * on its connection elsewhere (a-pi-env's `connectionFetch`). Bound to the connection: a dropped one refuses them.
 	 */
 	readonly fetch: MachineFetch;
 	/**
-	 * The machine's kept terminals, through its pi-env connection (`keptTerminals`); absent where it has none (This
+	 * The machine's kept terminals, through its a-pi-env connection (`keptTerminals`); absent where it has none (This
 	 * device on Node without a daemon). A kept terminal's program outlives the connection that started it.
 	 */
 	readonly terminals?: KeptTerminals;
 };
 
 /**
- * Kept terminals on one machine (pi-env's `openTerminal` with `keep`, `attachTerminal`, `listTerminals`,
+ * Kept terminals on one machine (a-pi-env's `openTerminal` with `keep`, `attachTerminal`, `listTerminals`,
  * `closeTerminal`), bound to its connection: a program runs on in its holder on the machine when the connection ends,
  * and a later connection lists it and attaches to it. `scope` keeps one Pi's terminals apart from another's on the
  * same machine.
@@ -200,7 +200,7 @@ export type MachineConnection = {
 export type MachineConnector = {
 	readonly kind: KindName;
 	/**
-	 * Connects machine `machine`, ready to use (a pi-env connection has answered `hello`); rejects when it can't be
+	 * Connects machine `machine`, ready to use (a a-pi-env connection has answered `hello`); rejects when it can't be
 	 * reached now. The keeper calls it, under a context no caller cancels.
 	 */
 	connect(machine: MachineId, context: Context): Promise<MachineConnection>;

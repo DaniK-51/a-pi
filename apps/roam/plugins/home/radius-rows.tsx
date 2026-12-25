@@ -6,10 +6,9 @@
 // asks for remote access with that switch's row alone (`RemoteOffer`): a Radius sign-in leaves it off, as it opens the
 // Pi to the owner's Radius account, and without the ask a first run that goes straight on into Coding never meets it.
 
-import { Switch } from "@earendil-works/elanor-react";
-import { idOf, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { BackupKind } from "@earendil-works/pi-roam/v1/backup";
-import { RadiusAccount, RadiusModels } from "@earendil-works/pi-roam/v1/radius";
+import { idOf, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { BackupKind } from "@danik-51/a-pi-roam/v1/backup";
+import { RadiusAccount, RadiusModels } from "@danik-51/a-pi-roam/v1/radius";
 import {
 	type Access,
 	ChevronRightIcon,
@@ -22,7 +21,8 @@ import {
 	useMessages,
 	useThing,
 	useThings,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
+import { Switch } from "@earendil-works/elanor-react";
 import { type ComponentType, type ReactNode, useId } from "react";
 import { messages } from "./messages.ts";
 import { Mark } from "./provider-mark.tsx";

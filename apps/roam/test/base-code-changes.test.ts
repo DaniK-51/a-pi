@@ -11,14 +11,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Writable } from "node:stream";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { esbuildBuild } from "@earendil-works/chord/plugins";
+import { esbuildBuild } from "@danik-51/chord/plugins";
 import { stop } from "esbuild";
 import { BaseCodeChanges, codeOf } from "../src/base-code-changes.ts";
 
 let dir: string;
 
 beforeEach(async () => {
-	dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-base-code-")));
+	dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-base-code-")));
 });
 
 afterEach(async () => {

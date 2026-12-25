@@ -16,8 +16,8 @@
 // handles nothing, and the browser selects as it does. With the focus in a text field no pane handles it (the focus
 // followed, `useFocusInTextField`): `mod+a` selects the field's text.
 
-import { type FacetSelf, int, opt, type Schema } from "@earendil-works/pi-roam/v1";
-import { rankLabel } from "@earendil-works/pi-roam/v1/mentions";
+import { type FacetSelf, int, opt, type Schema } from "@danik-51/a-pi-roam/v1";
+import { rankLabel } from "@danik-51/a-pi-roam/v1/mentions";
 import {
 	CheckIcon,
 	CloseIcon,
@@ -28,9 +28,9 @@ import {
 	type KeyBinding,
 	useCommand,
 	useNarrowViewport,
-} from "@earendil-works/pi-roam/v1/web";
-import { CommandGroup, CommandItem, useCommandMenuQuery } from "@earendil-works/pi-roam/v1/web/commands";
-import { isTextField } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { CommandGroup, CommandItem, useCommandMenuQuery } from "@danik-51/a-pi-roam/v1/web/commands";
+import { isTextField } from "@danik-51/a-pi-roam/v1/web/kit";
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Pane, PaneLayoutProps } from "./contract.web.ts";
 import { messages } from "./messages.ts";

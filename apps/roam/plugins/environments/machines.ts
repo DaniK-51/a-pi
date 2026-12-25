@@ -24,8 +24,8 @@ import {
 	type ThingId,
 	type Watchable,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey, callerOfPrincipal, Gives, givesTo, NEW_AGENTS } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey, callerOfPrincipal, Gives, givesTo, NEW_AGENTS } from "@danik-51/a-pi-roam/v1/server";
 import { accessOfTicks } from "./access.ts";
 import { type MachineAnswer, MachineConnections } from "./contract.server.ts";
 import { Machine, MachineRow, Machines } from "./contract.ts";

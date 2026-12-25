@@ -9,7 +9,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
 import {
 	BROWSER_SKIP,
 	type Browser,
@@ -20,7 +20,7 @@ import {
 	PHONE,
 	SHOTS,
 	type Viewport,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { meOver, piSettings } from "../../../test/page-tools.ts";
 
 let page: OpenedPage | undefined;

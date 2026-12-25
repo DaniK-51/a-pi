@@ -21,7 +21,7 @@ const FILE = PiConfigFile[CONFIG_FILE];
 async function places(
 	t: TestContext,
 ): Promise<{ readonly root: string; readonly admin: string; readonly at: ConfigPlaces }> {
-	const root = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-observation-")));
+	const root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-observation-")));
 	t.after(() => rm(root, { recursive: true, force: true }));
 	const admin = join(root, "etc");
 	await mkdir(join(root, "config"));
@@ -70,7 +70,7 @@ describe("an observation", () => {
 
 	it("drops a file's $schema, also one naming a schema by its name from before the rename", async (t) => {
 		const { root, admin, at } = await places(t);
-		const schema = (name: string) => `https://pi.dev/schemas/${name}`;
+		const schema = (name: string) => `https://github.com/DaniK-51/a-pi/schemas/${name}`;
 		await writeFile(
 			join(root, "config", "pi.json"),
 			JSON.stringify({ $schema: schema("p4.schema.json"), port: 9000 }),

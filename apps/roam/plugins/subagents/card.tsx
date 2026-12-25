@@ -6,12 +6,12 @@
 // archived that has it now. The other actions (send, answer, update, stop, archive) name their subagent in the
 // run's line alone: a script archiving twelve put twelve rows under its line.
 
+import type { SessionId } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { OpenInFullIcon, SmartToyIcon, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { useSessionAgent } from "@danik-51/a-pi-roam/v1/web/sessions";
+import { type ItemCall, type ToolCard, useOpenConversation } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { FileCard, IconButton, Tooltip } from "@earendil-works/elanor-react";
-import type { SessionId } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { OpenInFullIcon, SmartToyIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { useSessionAgent } from "@earendil-works/pi-roam/v1/web/sessions";
-import { type ItemCall, type ToolCard, useOpenConversation } from "@earendil-works/pi-roam/v1/web/transcript";
 import { wordsOf } from "./card-words.ts";
 import { messages } from "./messages.ts";
 import styles from "./subagents.module.css";

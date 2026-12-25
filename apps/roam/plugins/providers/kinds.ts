@@ -1,13 +1,13 @@
-// pi-ai's built-in providers by id and name, with the labels of the ways each signs in, a kind declared for each.
+// a-pi-ai's built-in providers by id and name, with the labels of the ways each signs in, a kind declared for each.
 // A constant list, so the page, a session's worker and the server declare the kinds and list their sign-in flows
-// without loading pi-ai's providers and their model data. A test pins it both ways to pi-ai's `builtinProviders()` and
-// the Google AI Ultra plan's, which pi-ai leaves out of them (it needs the app's own Google client).
+// without loading a-pi-ai's providers and their model data. A test pins it both ways to a-pi-ai's `builtinProviders()` and
+// the Google AI Ultra plan's, which a-pi-ai leaves out of them (it needs the app's own Google client).
 
 import type { ProviderTypeId } from "./contract.ts";
 
 /**
- * Each built-in provider's id (pi-ai's: `providerType`), its name as people read it, and the labels of its sign-in
- * methods: `oauth` when it signs in by OAuth, `apiKey` when its API key has a login (pi-ai's own texts); `deviceCode`
+ * Each built-in provider's id (a-pi-ai's: `providerType`), its name as people read it, and the labels of its sign-in
+ * methods: `oauth` when it signs in by OAuth, `apiKey` when its API key has a login (a-pi-ai's own texts); `deviceCode`
  * when its OAuth shows a device code only, never the provider's page first (the sign-in form opens no tab for it).
  */
 export type BuiltInProvider = {
@@ -18,7 +18,7 @@ export type BuiltInProvider = {
 	readonly deviceCode?: true;
 };
 
-/** pi-ai's built-in providers (see `BuiltInProvider`), in pi-ai's order, the Google AI Ultra plan's after Google's. */
+/** a-pi-ai's built-in providers (see `BuiltInProvider`), in a-pi-ai's order, the Google AI Ultra plan's after Google's. */
 export const BUILT_IN_PROVIDERS = [
 	{ providerType: "amazon-bedrock", name: "Amazon Bedrock", apiKey: "AWS credentials or bearer token" },
 	{ providerType: "ant-ling", name: "Ant Ling", apiKey: "Ant Ling API key" },
@@ -97,7 +97,7 @@ export const BUILT_IN_PROVIDERS = [
 	{ providerType: "zai-coding-cn", name: "Z.AI Coding CN", apiKey: "Z.AI Coding CN API key" },
 ] as const satisfies readonly BuiltInProvider[];
 
-/** Built-in provider `provider`'s pi-ai id, as the server and the worker key its provider: made here, from the list. */
+/** Built-in provider `provider`'s a-pi-ai id, as the server and the worker key its provider: made here, from the list. */
 export function providerTypeOf(provider: BuiltInProvider): ProviderTypeId {
 	return provider.providerType as ProviderTypeId;
 }

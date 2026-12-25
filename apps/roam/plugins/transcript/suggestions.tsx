@@ -18,21 +18,15 @@
 // A mention left as text becomes its chip at a space after it or at a send only when exactly one reported mention item
 // is named by it, and, at a space, no item goes on past it (`@Anna` stays text while "Anna Smith" is reported).
 
-import {
-	Composer,
-	type ComposerSuggestionMatch,
-	type ComposerSuggestionsChangeReason,
-	type ComposerSuggestionTrigger,
-} from "@earendil-works/elanor-react";
-import type { JsonValue, TableItem } from "@earendil-works/pi-roam/v1";
-import type { MentionScope, MentionTypeName, MentionWhere } from "@earendil-works/pi-roam/v1/mentions";
+import type { JsonValue, TableItem } from "@danik-51/a-pi-roam/v1";
+import type { MentionScope, MentionTypeName, MentionWhere } from "@danik-51/a-pi-roam/v1/mentions";
 import {
 	ChevronRightIcon,
 	useMessages,
 	useMessageText,
 	useNarrowViewport,
 	useRegistry,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import {
 	type Found,
 	groupOrder,
@@ -43,7 +37,13 @@ import {
 	MentionTypes,
 	type ShownGroup,
 	useReportedList,
-} from "@earendil-works/pi-roam/v1/web/mentions";
+} from "@danik-51/a-pi-roam/v1/web/mentions";
+import {
+	Composer,
+	type ComposerSuggestionMatch,
+	type ComposerSuggestionsChangeReason,
+	type ComposerSuggestionTrigger,
+} from "@earendil-works/elanor-react";
 import {
 	type ComponentType,
 	memo,

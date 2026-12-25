@@ -7,12 +7,12 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { idOf, type SessionId } from "@earendil-works/pi-roam/v1";
-import { AgentKind } from "@earendil-works/pi-roam/v1/sessions";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { CommandScope } from "@earendil-works/pi-roam/v1/web";
-import { useMachines } from "@earendil-works/pi-roam/v1/web/environments";
+import { idOf, type SessionId } from "@danik-51/a-pi-roam/v1";
+import { AgentKind } from "@danik-51/a-pi-roam/v1/sessions";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { CommandScope } from "@danik-51/a-pi-roam/v1/web";
+import { useMachines } from "@danik-51/a-pi-roam/v1/web/environments";
 import { waitFor } from "@testing-library/dom";
 import { openMenu, pickRow, menuRows as rows } from "../../../test/command-menu.ts";
 import { ownerCalls } from "../../../test/owner-calls.node.ts";

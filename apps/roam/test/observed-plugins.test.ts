@@ -16,11 +16,11 @@ import { mkdir, mkdtemp, readFile, realpath, rename, rm, symlink, writeFile } fr
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { createPlugins, type Discovery, type RolloutStep } from "@earendil-works/chord/plugins";
-import type { PluginMarks } from "@earendil-works/pi-roam/v1";
-import type { DiscoveryRows } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import type { PluginMarks } from "@danik-51/a-pi-roam/v1";
+import type { DiscoveryRows } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { type Context, BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
+import { createPlugins, type Discovery, type RolloutStep } from "@danik-51/chord/plugins";
 import { BaseCodeChanges, codeOf } from "../src/base-code-changes.ts";
 import { ObservedPlugins } from "../src/observed-plugins.ts";
 import { PluginFailures } from "../src/plugin-failures.ts";
@@ -92,7 +92,7 @@ function selectionOf(): PluginSelection {
 }
 
 beforeEach(async () => {
-	root = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-observed-")));
+	root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-observed-")));
 	await pluginFolder("alpha", "server.ts");
 	await pluginFolder("beta", "web.tsx");
 	// Keep the fixture writes before the watcher starts, including on sub-millisecond file systems.
@@ -288,7 +288,7 @@ describe("judgements", () => {
 		);
 		await assert.rejects(
 			plugins.scripts("server", context),
-			/pi-roam: the plugins could not be read: out of descriptors/,
+			/a-pi-roam: the plugins could not be read: out of descriptors/,
 		);
 		await pluginFolder("gamma", "server.ts");
 		await plugins.build([], context);
@@ -343,7 +343,7 @@ describe("the base code", () => {
 	};
 
 	beforeEach(async () => {
-		base = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-observed-base-")));
+		base = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-observed-base-")));
 		file = join(base, "code.ts");
 		await writeFile(
 			file,

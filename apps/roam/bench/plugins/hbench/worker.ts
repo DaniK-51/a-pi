@@ -3,7 +3,7 @@
 // the session's settings choosing its model), a model-provider kind whose part gives a provider pointed at the stub
 // (`PI_ROAM_HBENCH_STUB`), a tools kind whose part gives `read` and `bash` stand-ins answering text, and the bench's
 // object, which submits through `SessionHarness`, prepares an image through the worker's image processor and reads
-// what V8 holds. The provider's request code is pi-ai's Anthropic provider with its SDK, kept out of the plugin's
+// what V8 holds. The provider's request code is a-pi-ai's Anthropic provider with its SDK, kept out of the plugin's
 // script (a plugin script inlines its imports and has no dynamic import) in a file of the plugin that Node loads on
 // the first request (`lazyStream`), as the providers plugin's request code will load from the base's own chunk
 // (`loadProvider`, ERNDL-1260); with `PI_ROAM_HBENCH_PROVIDER=eager` it loads with the plugin (the bench's row of a
@@ -13,8 +13,7 @@ import { createRequire } from "node:module";
 import { setTimeout as sleep } from "node:timers/promises";
 import { getHeapStatistics } from "node:v8";
 import { deflateSync } from "node:zlib";
-import { pluginFile } from "@earendil-works/chord/plugins";
-import type { Model } from "@earendil-works/pi-ai";
+import type { Model } from "@danik-51/a-pi-ai";
 import {
 	type Context,
 	constant,
@@ -30,11 +29,11 @@ import {
 	until,
 	uuidv7,
 	Workspace,
-} from "@earendil-works/pi-roam/v1";
-import { conversationKey } from "@earendil-works/pi-roam/v1/harness";
-import type { ModelId, ProviderId } from "@earendil-works/pi-roam/v1/providers";
-import { AgentKind } from "@earendil-works/pi-roam/v1/sessions";
-import { lazyStream, ROOT_CONVERSATION_ID, WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1";
+import { conversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import type { ModelId, ProviderId } from "@danik-51/a-pi-roam/v1/providers";
+import { AgentKind } from "@danik-51/a-pi-roam/v1/sessions";
+import { lazyStream, ROOT_CONVERSATION_ID, WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";
 import {
 	defineTool,
 	type HeldThing,
@@ -43,7 +42,8 @@ import {
 	SessionHarness,
 	SessionSettings,
 	thingHarness,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
+import { pluginFile } from "@danik-51/chord/plugins";
 import { HBench } from "./contract.ts";
 import { hbenchPlugin } from "./plugin.ts";
 
@@ -64,13 +64,13 @@ const PROVIDER = "provider-1" as ProviderId;
 /** The same thing as any thing: the bench's kind implements no model provider interface, so its held things compare so. */
 const PROVIDER_THING: ThingId = PROVIDER;
 
-/** The request code's file (`bench/harness.ts` bundles pi-ai's Anthropic provider into it). */
+/** The request code's file (`bench/harness.ts` bundles a-pi-ai's Anthropic provider into it). */
 const REQUEST_CODE = "request-code.cjs";
 
-/** pi-ai's Anthropic provider, its file loaded by Node now (the SDK's own code runs at its first request). */
+/** a-pi-ai's Anthropic provider, its file loaded by Node now (the SDK's own code runs at its first request). */
 function anthropic(): Promise<Provider> {
 	const path = pluginFile(REQUEST_CODE);
-	// The file is CommonJS: pi-ai's `anthropicProvider` bundled with its SDK (`bench/harness.ts`).
+	// The file is CommonJS: a-pi-ai's `anthropicProvider` bundled with its SDK (`bench/harness.ts`).
 	const { anthropicProvider } = createRequire(path)(path) as { anthropicProvider: () => Provider };
 	return Promise.resolve(anthropicProvider());
 }
@@ -99,7 +99,7 @@ export default defineFacet((host, facet) => {
 		contextWindow: 200_000,
 		maxTokens: 64_000,
 	};
-	// pi-ai's request code checks the model's own provider id: a request goes out as Anthropic's.
+	// a-pi-ai's request code checks the model's own provider id: a request goes out as Anthropic's.
 	const anthropicModel = (requested: Model<"anthropic-messages">) => ({ ...requested, provider: "anthropic" });
 	const provider: Provider<"anthropic-messages"> = {
 		id: PROVIDER,

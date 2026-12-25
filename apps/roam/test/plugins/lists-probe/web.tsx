@@ -17,8 +17,8 @@ import {
 	type ThingId,
 	type ViewId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
+} from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
 import {
 	type MakeProps,
 	navigate,
@@ -38,7 +38,7 @@ import {
 	useThings,
 	useWorkspace,
 	type WholeHold,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import {
 	KindMake,
 	type ListKind,
@@ -46,7 +46,7 @@ import {
 	useAgentsPicker,
 	usePicker,
 	useRoute,
-} from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web/kit";
 import { useState } from "react";
 import { listsProbePlugin } from "./plugin.ts";
 import { ByPlace, Here, Recent } from "./views.ts";

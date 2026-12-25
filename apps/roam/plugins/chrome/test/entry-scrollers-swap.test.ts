@@ -11,15 +11,15 @@
 import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, type Browser, type OpenedPage } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, type Browser, type OpenedPage } from "@danik-51/a-pi-roam/v1/testing";
 import { pluginFile } from "../../../test/support.ts";
 import { at, chromePage, pathTo } from "./chrome-page.ts";
 import { go, PLUGINS } from "./tall-page.ts";
 
 /** The view's plugin, generation `GEN`. */
-const SWAP_PANE = `import { defineFacet, plugin, Translations } from "@earendil-works/pi-roam/v1";
-import { workspaceView } from "@earendil-works/pi-roam/v1/web";
+const SWAP_PANE = `import { defineFacet, plugin, Translations } from "@danik-51/a-pi-roam/v1";
+import { workspaceView } from "@danik-51/a-pi-roam/v1/web";
 import { useEffect, useState } from "react";
 const swapPane = plugin("swap-pane");
 const messages = swapPane.messages({ en: { pane: "Pane" } });

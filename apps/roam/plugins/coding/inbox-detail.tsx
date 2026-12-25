@@ -1,7 +1,6 @@
 // Coding supplies the Inbox requester and navigation. The request's plugin supplies the form.
 
-import { Button, ButtonLink, Link, Stack } from "@earendil-works/elanor-react";
-import type { RequestId, RequestView } from "@earendil-works/pi-roam/v1";
+import type { RequestId, RequestView } from "@danik-51/a-pi-roam/v1";
 import {
 	ChevronLeftIcon,
 	InfoIcon,
@@ -9,8 +8,9 @@ import {
 	useMessages,
 	useNarrowViewport,
 	type useRequest,
-} from "@earendil-works/pi-roam/v1/web";
-import { TranscriptEntryLink } from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web";
+import { TranscriptEntryLink } from "@danik-51/a-pi-roam/v1/web/transcript";
+import { Button, ButtonLink, Link, Stack } from "@earendil-works/elanor-react";
 import { type ReactNode, useEffect, useRef } from "react";
 import styles from "./inbox.module.css";
 import { InboxEmpty, InboxError, InboxSource, RequestAge, requestEntry, useInboxSource } from "./inbox-parts.tsx";

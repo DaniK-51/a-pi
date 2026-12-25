@@ -1,9 +1,9 @@
 // A conversation's committed rows on the page, shared by every view building them at one detail level.
 // One build per change of the items, the cards or the detail, over one row cache, however many views show it.
 
-import type { EntryId } from "@earendil-works/pi-durable";
-import type { SessionId, TableItem } from "@earendil-works/pi-roam/v1";
-import type { TranscriptItem } from "@earendil-works/pi-roam/v1/web";
+import type { EntryId } from "@danik-51/a-pi-durable";
+import type { SessionId, TableItem } from "@danik-51/a-pi-roam/v1";
+import type { TranscriptItem } from "@danik-51/a-pi-roam/v1/web";
 import { resultPlacement, standaloneTools } from "./cards.ts";
 import type { ToolCardEntry } from "./contract.web.ts";
 import type { ConversationModel } from "./conversation-model.ts";

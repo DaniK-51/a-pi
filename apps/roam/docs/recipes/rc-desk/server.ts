@@ -1,14 +1,14 @@
 // The desk plugin on the server: the desk kind with its folders source, and a note read as far as its reader reaches.
-import { type Admission, allow, constant, defineFacet, deny, invalid } from "@earendil-works/pi-roam/v1";
-import { callerOfPrincipal, Things, workspaceServer } from "@earendil-works/pi-roam/v1/server";
-import { MachineConnections, reachMachine } from "@earendil-works/pi-roam/v1/server/environments";
+import { type Admission, allow, constant, defineFacet, deny, invalid } from "@danik-51/a-pi-roam/v1";
+import { callerOfPrincipal, Things, workspaceServer } from "@danik-51/a-pi-roam/v1/server";
+import { MachineConnections, reachMachine } from "@danik-51/a-pi-roam/v1/server/environments";
 import {
 	foldersNow,
 	PlaceFolders,
 	PlaceFoldersOf,
 	placeAccess,
 	reachablePath,
-} from "@earendil-works/pi-roam/v1/server/files";
+} from "@danik-51/a-pi-roam/v1/server/files";
 import { Desk, Note } from "./contract.ts";
 import { DeskFolders, serveDeskFolders } from "./place-folders.ts";
 import { serveStore } from "./store.ts";

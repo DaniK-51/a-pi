@@ -1,10 +1,10 @@
 // The Search messages page in the command menu. Its links open the matching transcript entries.
 
+import { foldName, Pi, QUERY_MAX } from "@danik-51/a-pi-roam/v1";
+import { ChatBubbleIcon, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { CommandResultContent, useCommandMenuQuery } from "@danik-51/a-pi-roam/v1/web/commands";
+import { TranscriptEntryLink } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { Button, Marker, SearchDialog, Stack, Strong, Text } from "@earendil-works/elanor-react";
-import { foldName, Pi, QUERY_MAX } from "@earendil-works/pi-roam/v1";
-import { ChatBubbleIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { CommandResultContent, useCommandMenuQuery } from "@earendil-works/pi-roam/v1/web/commands";
-import { TranscriptEntryLink } from "@earendil-works/pi-roam/v1/web/transcript";
 import { type ReactNode, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { SearchHit } from "./contract.ts";
 import { messageTerms, TOKEN } from "./message-query.ts";

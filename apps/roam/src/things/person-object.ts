@@ -13,8 +13,8 @@ import {
 	type PiRoamPrincipal,
 	type TickName,
 	type Watchable,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey } from "@danik-51/a-pi-roam/v1/server";
 import { OwnerAccess, ThingsStore } from "./contract.server.ts";
 import { messages } from "./messages.ts";
 import { Person } from "./person.ts";

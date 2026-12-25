@@ -4,10 +4,10 @@
 // command menu's "Change keys…" opens the settings there (a step over the page shown), and Show all takes the segment
 // away in place, as every change inside the modal route is.
 
-import { type RouteShape, useHostedRoute } from "@earendil-works/pi-roam/v1/web";
-import { MeModalRoute, meRoute } from "@earendil-works/pi-roam/v1/web/chrome";
-import { openModalRoute } from "@earendil-works/pi-roam/v1/web/kit";
-import type { PreferenceSectionProps } from "@earendil-works/pi-roam/v1/web/preferences";
+import { type RouteShape, useHostedRoute } from "@danik-51/a-pi-roam/v1/web";
+import { MeModalRoute, meRoute } from "@danik-51/a-pi-roam/v1/web/chrome";
+import { openModalRoute } from "@danik-51/a-pi-roam/v1/web/kit";
+import type { PreferenceSectionProps } from "@danik-51/a-pi-roam/v1/web/preferences";
 import { KeysEditor } from "./keys-editor.tsx";
 
 /** The section's name: its segment in the address. */

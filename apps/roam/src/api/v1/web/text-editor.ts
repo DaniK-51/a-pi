@@ -24,7 +24,7 @@ import {
 	Transaction,
 } from "@codemirror/state";
 import { Decoration, type DecorationSet, EditorView, keymap, WidgetType } from "@codemirror/view";
-import { useMessages } from "@earendil-works/chord/react";
+import { useMessages } from "@danik-51/chord/react";
 import { tags } from "@lezer/highlight";
 import { createElement, Fragment, Suspense, useLayoutEffect, useRef, useState } from "react";
 import { ErrorLine } from "../../../things/contract.web.ts";
@@ -249,7 +249,7 @@ function decorationsOf(cursors: readonly ShownCursor[], nameOf: (cursor: ShownCu
 		const to = Math.max(cursor.anchor, cursor.head);
 		// Classes, not style attributes: the page's CSP refuses those.
 		if (to > from)
-			ranges.push(Decoration.mark({ class: `pi-roam-text-tint pi-roam-text-colour-${colour}` }).range(from, to));
+			ranges.push(Decoration.mark({ class: `a-pi-roam-text-tint a-pi-roam-text-colour-${colour}` }).range(from, to));
 		ranges.push(Decoration.widget({ widget: new Caret(nameOf(cursor), colour), side: 1 }).range(cursor.head));
 	}
 	return Decoration.set(ranges, true);
@@ -272,10 +272,10 @@ class Caret extends WidgetType {
 
 	toDOM(): HTMLElement {
 		const caret = document.createElement("span");
-		caret.className = `pi-roam-text-caret pi-roam-text-colour-${this.colour}`;
+		caret.className = `a-pi-roam-text-caret a-pi-roam-text-colour-${this.colour}`;
 		caret.dataset.textCaret = this.name;
 		const name = document.createElement("span");
-		name.className = "pi-roam-text-caret-name";
+		name.className = "a-pi-roam-text-caret-name";
 		name.textContent = this.name;
 		caret.append(name);
 		return caret;
@@ -286,11 +286,11 @@ class Caret extends WidgetType {
 	}
 }
 
-/** The colour classes: each sets `--pi-roam-text-colour` to one of the design tokens' message senders' colours. */
+/** The colour classes: each sets `--a-pi-roam-text-colour` to one of the design tokens' message senders' colours. */
 const COLOUR_CLASSES = Object.fromEntries(
 	Array.from({ length: COLOURS }, (_, i) => [
-		`.pi-roam-text-colour-${i + 1}`,
-		{ "--pi-roam-text-colour": `var(--semantic-color-text-message-sender-${i + 1})` },
+		`.a-pi-roam-text-colour-${i + 1}`,
+		{ "--a-pi-roam-text-colour": `var(--semantic-color-text-message-sender-${i + 1})` },
 	]),
 );
 
@@ -327,20 +327,20 @@ const THEME: Extension = EditorView.theme({
 	".cm-content": { caretColor: "var(--semantic-color-text-primary)", minHeight: "100%" },
 	".cm-scroller": { overflow: "auto" },
 	...COLOUR_CLASSES,
-	".pi-roam-text-tint": { backgroundColor: "color-mix(in srgb, var(--pi-roam-text-colour) 20%, transparent)" },
-	".pi-roam-text-caret": {
+	".a-pi-roam-text-tint": { backgroundColor: "color-mix(in srgb, var(--a-pi-roam-text-colour) 20%, transparent)" },
+	".a-pi-roam-text-caret": {
 		position: "relative",
-		borderLeft: "2px solid var(--pi-roam-text-colour)",
+		borderLeft: "2px solid var(--a-pi-roam-text-colour)",
 		marginLeft: "-1px",
 		marginRight: "-1px",
 	},
-	".pi-roam-text-caret-name": {
+	".a-pi-roam-text-caret-name": {
 		position: "absolute",
 		bottom: "100%",
 		left: "-2px",
 		padding: "0 4px",
 		borderRadius: "var(--semantic-dimension-radius-small)",
-		backgroundColor: "var(--pi-roam-text-colour)",
+		backgroundColor: "var(--a-pi-roam-text-colour)",
 		color: "var(--semantic-color-text-on-primary-fill)",
 		fontFamily: "var(--semantic-font-family-ui)",
 		fontSize: "var(--semantic-typography-ui-label-font-size)",

@@ -22,7 +22,6 @@
 // never paid, also where no host of its kind runs), and no kind still runs one of theirs it removed or rebuilt without
 // that kind (the applied record after the rollout: a kind keeps an old facet where its step failed).
 
-import { awaitWithContext, type Context } from "@earendil-works/chord/context";
 import type {
 	ApplyRecord,
 	ApplyScope,
@@ -38,7 +37,7 @@ import type {
 	SourceOutcomeEntry,
 	SwitchRefusal,
 	SwitchRequest,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type {
 	ApplyResult,
 	OwedState,
@@ -46,7 +45,8 @@ import type {
 	PublishChange,
 	SettledAnswer,
 	SwitchProjection,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
+import { awaitWithContext, type Context } from "@danik-51/chord/context";
 import type { ConfigGeneration } from "./api/v1/shared/config-layer.ts";
 import { pluginNameProblem } from "./api/v1/shared/plugin.ts";
 import type { AppliedIdentity, AppliedPlugins } from "./applied-plugins.ts";

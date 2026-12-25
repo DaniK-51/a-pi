@@ -36,9 +36,9 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Gives, thingServer } from "@earendil-works/pi-roam/v1/server";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { Gives, thingServer } from "@danik-51/a-pi-roam/v1/server";
+import { ids, within } from "@danik-51/a-pi-roam/v1/testing";
 import { ThingsStore, WorkspaceKinds } from "../../src/things/contract.server.ts";
 import { partyKey } from "../../src/things/contract.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

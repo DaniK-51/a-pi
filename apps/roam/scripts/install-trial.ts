@@ -1,13 +1,13 @@
 // A trial of the command-line install on this machine (docs/install.md "On disk"), before any installer exists: this
 // machine's pieces from a channel folder `install-pieces.ts` wrote, checked against its manifest and unpacked into the
-// install's layout with the links the installer makes, and `pi-roam` as a link to `current/bin/pi-roam` on a bare
+// install's layout with the links the installer makes, and `a-pi-roam` as a link to `current/bin/a-pi-roam` on a bare
 // `PATH`. Then: the Pi Roam piece holds nothing of one platform and only its own links, which reach the build's Node
-// piece (esbuild) and pi-env (the daemons); the launcher starts Pi Roam on the build's Node, which applies (esbuild
+// piece (esbuild) and a-pi-env (the daemons); the launcher starts Pi Roam on the build's Node, which applies (esbuild
 // builds the page), forks a session's worker (the test probe), says its build and restarts; none of Pi Roam's processes
 // has `PI_ROAM_PI_ENV_DAEMONS`, `ESBUILD_BINARY_PATH` or `LD_LIBRARY_PATH`, which would reach the agent's commands; and
 // Pi Roam's release test passes on its Node. Run from the repository root, which must be built (the release test needs
 // it, as `release:roam:local` does):
-//   npm run pieces:roam:trial -- --pieces /tmp/pi-roam-pieces --out /tmp/pi-roam-trial
+//   npm run pieces:roam:trial -- --pieces /tmp/a-pi-roam-pieces --out /tmp/a-pi-roam-trial
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -29,7 +29,7 @@ const USAGE = `Usage: npm run pieces:roam:trial -- --pieces <dir> --out <dir>
 
 /** The links of the Pi Roam piece, by their paths in the build's folder, and what they name. */
 const PIECE_LINKS = new Map([
-	["node_modules/@earendil-works/pi-env/bin", "../../../pi-env"],
+	["node_modules/@danik-51/a-pi-env/bin", "../../../a-pi-env"],
 	...POSIX_NODE_PLATFORMS.map((platform) => [
 		`node_modules/@esbuild/${platform}/bin/esbuild`,
 		"../../../../node/bin/esbuild",
@@ -134,16 +134,16 @@ if (import.meta.main) {
 	const nodeName = nodePiece!.file.replace(/\.tar\.gz$/, "");
 	await unpack(await checked(pieces, nodePiece!), join(install, "node", nodeName));
 	for (const piece of Object.values(manifest.pieces.piEnv)) {
-		await unpack(await checked(pieces, piece), join(install, "pi-env", manifest.piEnv));
+		await unpack(await checked(pieces, piece), join(install, "a-pi-env", manifest.piEnv));
 	}
-	const build = join(install, "pi-roam", manifest.build);
-	await unpack(await checked(pieces, manifest.pieces["pi-roam"]), build);
+	const build = join(install, "a-pi-roam", manifest.build);
+	await unpack(await checked(pieces, manifest.pieces["a-pi-roam"]), build);
 	const shipped = await contents(build);
 	await symlink(`../../node/${nodeName}`, join(build, "node"));
-	await symlink(`../../pi-env/${manifest.piEnv}`, join(build, "pi-env"));
-	await symlink(`pi-roam/${manifest.build}`, join(install, "current"));
+	await symlink(`../../a-pi-env/${manifest.piEnv}`, join(build, "a-pi-env"));
+	await symlink(`a-pi-roam/${manifest.build}`, join(install, "current"));
 	await mkdir(join(out, "bin"));
-	await symlink(join(install, "current", "bin", "pi-roam"), join(out, "bin", "pi-roam"));
+	await symlink(join(install, "current", "bin", "a-pi-roam"), join(out, "bin", "a-pi-roam"));
 	console.log(`install-trial: installed ${manifest.build} (${manifest.sha}) in ${install}`);
 
 	// The Pi Roam piece: its own links only, and nothing of one platform.
@@ -154,13 +154,13 @@ if (import.meta.main) {
 	const esbuild = await realpath(join(build, "node_modules", "@esbuild", platform!, "bin", "esbuild"));
 	check(esbuild === (await realpath(join(install, "node", nodeName, "bin", "esbuild"))), `esbuild is ${esbuild}`);
 	const system = platform!;
-	const daemon = join(build, "node_modules", "@earendil-works", "pi-env", "bin", `pi-env-${system}`, "pi-env");
+	const daemon = join(build, "node_modules", "@danik-51", "a-pi-env", "bin", `a-pi-env-${system}`, "a-pi-env");
 	check((await lstat(await realpath(daemon))).isFile(), `no daemon at ${daemon}`);
 	console.log(
 		`install-trial: the Pi Roam piece holds ${shipped.files.length} files, none native, and its ${PIECE_LINKS.size} links`,
 	);
 
-	// The launcher, as a person runs it: `pi-roam` found on a bare PATH, through its link to `current`. Short paths: a
+	// The launcher, as a person runs it: `a-pi-roam` found on a bare PATH, through its link to `current`. Short paths: a
 	// Pi's socket paths must fit macOS's 103 bytes.
 	const scratch = await realpath(await mkdtemp(join(process.platform === "darwin" ? "/tmp" : tmpdir(), "p4t-")));
 	const env = {
@@ -177,18 +177,18 @@ if (import.meta.main) {
 	const node = await realpath(join(install, "node", nodeName, "bin", "node"));
 	const nodes = [join(build, "node", "bin", "node"), node];
 	const piRoam = (...args: string[]): Promise<string> =>
-		boundedOutput("pi-roam", [...args, "--dir", pi], { env, seconds: 180 });
+		boundedOutput("a-pi-roam", [...args, "--dir", pi], { env, seconds: 180 });
 	try {
 		const started = await piRoam("--port", "0");
-		check(/^Pi Roam on /m.test(started), `pi-roam started: ${started}`);
+		check(/^Pi Roam on /m.test(started), `a-pi-roam started: ${started}`);
 		const status = await piRoam("status");
 		const row = (name: string): number | undefined => {
 			const value = new RegExp(`^  ${name}\\s+(\\d+)$`, "m").exec(status)?.[1];
 			return value === undefined ? undefined : Number(value);
 		};
 		const server = row("pid");
-		check(server !== undefined, `pi-roam status: ${status}`);
-		check(row("build") === Number(manifest.build), `pi-roam status names no build ${manifest.build}: ${status}`);
+		check(server !== undefined, `a-pi-roam status: ${status}`);
+		check(row("build") === Number(manifest.build), `a-pi-roam status names no build ${manifest.build}: ${status}`);
 		// A runner with libatomic installed would otherwise pass even if the Node piece needed the system copy.
 		if (process.platform === "linux") {
 			const library = await realpath(join(build, "node", "lib", "libatomic.so.1"));
@@ -228,7 +228,7 @@ if (import.meta.main) {
 			await sample();
 			await sleep(50);
 		}
-		console.log(`install-trial: pi-roam apply:\n${await applied}`);
+		console.log(`install-trial: a-pi-roam apply:\n${await applied}`);
 		const asked = await askServer(pi, { kind: "command", name: "probe.start" }, 120_000);
 		check(asked.kind === "answered" && asked.answer.kind === "answer", `probe.start: ${JSON.stringify(asked)}`);
 		await sample();
@@ -245,19 +245,19 @@ if (import.meta.main) {
 			`install-trial: ${seen.size} processes on the build's Node and esbuild, none with ${OWN_VARIABLES.join(" or ")}`,
 		);
 		const restarted = await piRoam("restart");
-		check(/^Pi Roam on /m.test(restarted), `pi-roam restarted: ${restarted}`);
-		check((await piRoam("stop")).trim() === "stopped", "pi-roam stop did not stop it");
+		check(/^Pi Roam on /m.test(restarted), `a-pi-roam restarted: ${restarted}`);
+		check((await piRoam("stop")).trim() === "stopped", "a-pi-roam stop did not stop it");
 	} finally {
 		await piRoam("stop", "--wait", "1").catch(() => undefined);
 	}
 
 	// Pi Roam's release test against the build, on its Node, with test:release's flags. Skipped: "under a nested install
-	// too" installs the build's package.json again with npm, and the build has neither; "`pi-roam plugin new --release`"
+	// too" installs the build's package.json again with npm, and the build has neither; "`a-pi-roam plugin new --release`"
 	// makes a plugin against a local release's tarballs (`install/package.json` beside them), which the build is not;
 	// "forks a session's worker" finds the server's children through /proc, which only Linux has (the worker ran above).
 	const skipped = [
 		"under a nested install too",
-		"own `pi-roam plugin new --release`",
+		"own `a-pi-roam plugin new --release`",
 		...(process.platform === "linux" ? [] : ["forks a session's worker"]),
 	];
 	await bounded(

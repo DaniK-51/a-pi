@@ -1,12 +1,12 @@
 // The keeper's pure parts (`models-keeper.ts`): a layer's raw entries are the `providers` record itself, by file key
 // (an entry named `constructor` or `__proto__` is found as its own key only); each entry is kept as a provider of the
-// built-in kind its key names (named as pi-ai names it), else as a compatible endpoint, its prepared value `{}`; a bad
+// built-in kind its key names (named as a-pi-ai names it), else as a compatible endpoint, its prepared value `{}`; a bad
 // entry is that entry's refusal, value-free, never a rejection of the layer; `oauth` is applied without it and said; a
 // built-in provider that can't load waits; the entry's `update` gets the checked entry.
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { LayerEntry, LayerValue } from "@earendil-works/pi-roam/v1/server";
+import type { LayerEntry, LayerValue } from "@danik-51/a-pi-roam/v1/server";
 import type { CheckKind } from "../check-config.ts";
 import { CompatibleKind } from "../contract.ts";
 import type { ModelsFileValue } from "../models-file-schema.ts";
@@ -50,7 +50,7 @@ describe("a layer's raw entries", () => {
 });
 
 describe("a layer's entries", () => {
-	it("keeps a built-in provider's entry as its kind, named as pi-ai names it, and any other as a compatible endpoint", async () => {
+	it("keeps a built-in provider's entry as its kind, named as a-pi-ai names it, and any other as a compatible endpoint", async () => {
 		const ollama = {
 			baseUrl: "http://localhost:11434/v1",
 			api: "openai-completions",

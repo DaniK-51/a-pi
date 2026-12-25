@@ -3,11 +3,11 @@
 
 import { mkdir, realpath } from "node:fs/promises";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { caseServer, ids } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { makeWorkspace, Things } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { caseServer, ids } from "@danik-51/a-pi-roam/v1/testing";
 import { lockedOn } from "../../../test/things/kind-server.ts";
 import { BackupKind, type BackupState } from "../contract.ts";
 import { BackupStore } from "../store.ts";

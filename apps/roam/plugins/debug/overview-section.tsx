@@ -2,10 +2,10 @@
 // runs), the worker process, where the session is stored, Durable's scheduling, every model's usage and the run
 // settings the plugins give.
 
+import type { Context, SessionId } from "@danik-51/a-pi-roam/v1";
+import { ErrorLine, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { useSessionAgent } from "@danik-51/a-pi-roam/v1/web/sessions";
 import { Text } from "@earendil-works/elanor-react";
-import type { Context, SessionId } from "@earendil-works/pi-roam/v1";
-import { ErrorLine, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { useSessionAgent } from "@earendil-works/pi-roam/v1/web/sessions";
 import { useCallback } from "react";
 import styles from "./info.module.css";
 import { type Debug, useLoad } from "./loads.ts";
@@ -226,7 +226,7 @@ function usageRows(usage: unknown): UsageRow[] {
 	}));
 }
 
-/** pi-ai's usage as the worker sends it. */
+/** a-pi-ai's usage as the worker sends it. */
 type RawUsage = {
 	readonly input: number;
 	readonly output: number;

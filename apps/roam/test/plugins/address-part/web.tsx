@@ -2,8 +2,8 @@
 // and public address plugins contribute theirs, drawn at once: it reads nothing, so where it isn't shown right after the
 // link, it never comes (`plugins/things/test/invite-host.test.ts`).
 
-import { defineFacet, plugin } from "@earendil-works/pi-roam/v1";
-import { PublicAddressParts } from "@earendil-works/pi-roam/v1/web/things";
+import { defineFacet, plugin } from "@danik-51/a-pi-roam/v1";
+import { PublicAddressParts } from "@danik-51/a-pi-roam/v1/web/things";
 
 /** The maker of the plugin's names. */
 const addressPartPlugin = plugin("roam-test-address-part");

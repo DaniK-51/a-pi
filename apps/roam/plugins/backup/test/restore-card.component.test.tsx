@@ -10,13 +10,13 @@
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { type FolderPath, formatTime, idOf } from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { componentOf } from "@earendil-works/pi-roam/v1/web";
-import { LocationPicker, type LocationPickerProps } from "@earendil-works/pi-roam/v1/web/sessions";
+import { type FolderPath, formatTime, idOf } from "@danik-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { componentOf } from "@danik-51/a-pi-roam/v1/web";
+import { LocationPicker, type LocationPickerProps } from "@danik-51/a-pi-roam/v1/web/sessions";
 import { waitFor } from "@testing-library/dom";
 import { radiusSignedIn } from "../../../test/radius-case.node.ts";
 import { present, type Tree, worldPage } from "../../../test/world-page.tsx";

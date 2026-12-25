@@ -1,7 +1,7 @@
 // Spanish catalog for pi.coding.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/coding";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/coding";
 
 const WHEN: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };
 const ELEVATED_UNTIL: Intl.DateTimeFormatOptions = { dateStyle: "short", timeStyle: "short" };

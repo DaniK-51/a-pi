@@ -1,6 +1,6 @@
 // A new plugin on the server (writing-plugins.md, step 1): the base's scaffold writes the repository
 // (`ServerRuntime.newPlugin`: the name and the plugin roots checked there), then the sources' one add path installs it
-// as a folder source. One path for the agents' `new` and for `pi-roam plugin new` through the control plugin's
+// as a folder source. One path for the agents' `new` and for `a-pi-roam plugin new` through the control plugin's
 // `plugin-new` command, the owner's alone over the data directory's socket. The made folder is in every answer, also
 // when the install's answer was lost; the make is never tried again.
 
@@ -15,8 +15,8 @@ import {
 	NewPluginArgs,
 	type PiRoamPrincipal,
 	type Reference,
-} from "@earendil-works/pi-roam/v1";
-import { ServerCommands, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { ServerCommands, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
 import type { NewPluginAnswer } from "./agent-contract.ts";
 import { sourceAnswer } from "./answer.ts";
 import { controlPlugin } from "./plugin.ts";
@@ -63,11 +63,11 @@ export async function makeAndInstall(
 	};
 }
 
-/** What `pi-roam plugin new` names as what applies a restart. */
-const RESTART_BY = "pi-roam restart";
+/** What `a-pi-roam plugin new` names as what applies a restart. */
+const RESTART_BY = "a-pi-roam restart";
 
 /**
- * Serves the command `plugin-new` (`pi-roam plugin new` with a Pi running): its arguments checked, the answer whole.
+ * Serves the command `plugin-new` (`a-pi-roam plugin new` with a Pi running): its arguments checked, the answer whole.
  */
 export function serveNewPluginCommand(host: FacetHost<PiRoamPrincipal>): void {
 	contribute(host, controlPlugin.id("plugin-new"), (self) => {

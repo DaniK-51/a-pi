@@ -15,9 +15,9 @@ import {
 	union,
 	WorkspaceId,
 	whileFollowed,
-} from "@earendil-works/pi-roam/v1";
-import { flowOf } from "@earendil-works/pi-roam/v1/auth";
-import type { ProviderTypeId } from "@earendil-works/pi-roam/v1/providers";
+} from "@danik-51/a-pi-roam/v1";
+import { flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import type { ProviderTypeId } from "@danik-51/a-pi-roam/v1/providers";
 import { DeviceAgent, Listing, RadiusAccount, RadiusMachineId, RadiusMachineRow, RadiusServerId } from "./contract.ts";
 import { radiusPlugin } from "./plugin.ts";
 
@@ -27,7 +27,7 @@ export function filesOf(machine: RadiusMachineId): string {
 }
 
 /**
- * The owner's machines at Radius (servers of kind `env`, each running `pi-env agent`), for a machine's Settings:
+ * The owner's machines at Radius (servers of kind `env`, each running `a-pi-env agent`), for a machine's Settings:
  * `machines`, the sync's last listing as the Radius thing lists it (live: each pass of the sync, about once a minute
  * and after an enrollment or a removal; read whole, an unchanged row keeping its object), how that listing stands
  * (`listing`: why it failed, when it did), `remove` one (Radius forgets it and disconnects its agent; the sync then
@@ -45,7 +45,7 @@ export const RadiusMachines = radiusPlugin.remote("machines", {
 });
 
 /**
- * This device's pi-env agent for This device's Settings: This device's thing (`machine`, `""` while it is made: the
+ * This device's a-pi-env agent for This device's Settings: This device's thing (`machine`, `""` while it is made: the
  * part draws only on its Settings), how the agent stands (`device`), and the Radius thing's `setDevice` and
  * `replaceDevice` (`RadiusAccount`). Owners only.
  */
@@ -79,8 +79,8 @@ export const RadiusTargets = radiusPlugin.remote("targets", {
 	methods: { target: method(undefined, RadiusTarget) },
 });
 
-/** pi-ai's id of the Radius provider: the Pi's sign-in's, and the request code of Radius's models in Pi. */
-// pi-ai's provider id, written out here once: the brand is made here.
+/** a-pi-ai's id of the Radius provider: the Pi's sign-in's, and the request code of Radius's models in Pi. */
+// a-pi-ai's provider id, written out here once: the brand is made here.
 export const RADIUS_PROVIDER = "radius" as ProviderTypeId;
 
 /**

@@ -2,9 +2,9 @@
 // prompt, the tools, each role's messages) as one bar, beside the provider's count of the last request, and every
 // message of it with its size.
 
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { ErrorLine, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { Text } from "@earendil-works/elanor-react";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { ErrorLine, useMessages } from "@earendil-works/pi-roam/v1/web";
 import styles from "./info.module.css";
 import { type Debug, useConversationDetail } from "./loads.ts";
 import { type DebugWords, messages } from "./messages.ts";

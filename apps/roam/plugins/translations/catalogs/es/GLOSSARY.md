@@ -16,7 +16,7 @@ The README's "Translating" says how the work goes.
 - **Quotes:** `«…»` (`¿Eliminar «${name}»?`). Ellipsis: `…`.
 - **Gender:** avoid gendered forms for people where a neutral one exists (`la persona`, `quien`); a role name keeps
   the masculine generic only where nothing neutral reads well.
-- **Kept as is:** product and protocol names and code: Pi, Pi Roam, Radius, MCP, SSH, Git, GitHub, npm, Node,
+- **Kept as is:** product and protocol names and code: A-Pi, A-Pi Roam, Radius, MCP, SSH, Git, GitHub, npm, Node,
   AGENTS.md, JSON, URL, HTTP, API, OAuth; file names, commands, anything in backticks; keyboard keys.
 - **Placeholders:** every `${…}` of the English stays, its expression unchanged; move it where Spanish word order needs
   it. A sentence is one message with its values as parameters (a card's verb takes its object: `Opened by ${person}` →
@@ -36,7 +36,7 @@ The README's "Translating" says how the work goes.
 
 | English | Spanish | Notes |
 | --- | --- | --- |
-| Pi | Pi (el Pi) | never translated |
+| A-Pi | A-Pi (el A-Pi) | never translated |
 | Global (the top place) | Global | |
 | workspace; place (a workspace or Global) | espacio de trabajo; lugar | |
 | location (a machine and a folder) | ubicación | |
@@ -113,7 +113,7 @@ The README's "Translating" says how the work goes.
 | Start app; set the start app | App de inicio; Elegir la app de inicio | |
 | kept from a file | mantener (`Lo mantiene pi.json`) | |
 | Private in a sentence | capitalized and agreeing: `sigue siendo Privado` | |
-| the top of this Pi | el nivel superior de este Pi | never "raíz" |
+| the top of this A-Pi | el nivel superior de este A-Pi | never "raíz" |
 | Managed by <provider> | Se gestiona en <provider> | |
 | make/is Admin | dar/tener permisos de administrador | participles agree with permisos |
 | a switch, option, button or pane named in a sentence | «…» | `con «Iniciar sesión»`, `el panel «Cambios»`; Este dispositivo stays unquoted |
@@ -122,9 +122,9 @@ The README's "Translating" says how the work goes.
 | keyboard shortcuts; one key | atajos de teclado; tecla | |
 | folds of things in the rail | plural (`Heredados`, `Desactivados`) | |
 | inbox (a session's: who may message it) | recepción de mensajes | its setting's label: Mensajes de otras sesiones; never Bandeja de entrada (the requests') nor buzón |
-| docs (Pi Roam's documentation) | documentación | documento is a Markdown document |
+| docs (A-Pi Roam's documentation) | documentación | documento is a Markdown document |
 | id | ID | `ID de la sesión`, `El ID del modelo` |
 | keyboard keys | Shift, Ctrl, Alt, Esc, Tab | as is, never Mayús (`Shift+clic`) |
 | unseen (screen-reader text after a tab's title) | con novedades | no gender to agree with |
 | … for new sessions | … para las sesiones nuevas | |
-| reach (a host; this Pi) | conectar(se) con; acceder a | never llegar a |
+| reach (a host; this A-Pi) | conectar(se) con; acceder a | never llegar a |

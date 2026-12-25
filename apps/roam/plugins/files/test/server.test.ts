@@ -42,11 +42,11 @@ import {
 	type SignInId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { SignIns } from "@earendil-works/pi-roam/v1/server/sign-in";
-import { AgentKind, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { SignIns } from "@danik-51/a-pi-roam/v1/server/sign-in";
+import { AgentKind, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	owner,
 	person,
@@ -55,7 +55,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { RELAY_HEADER, SECRET, SHELL } from "../../../test/plugins/relay-probe/server.ts";
 import { agentThingOf } from "../../../test/sessions-server.ts";
 import { BY, type Person } from "../../../test/things/kind-server.ts";
@@ -99,7 +99,7 @@ after(async () => {
 });
 
 beforeEach(async () => {
-	dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-files-")));
+	dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-files-")));
 });
 
 afterEach(async () => {
@@ -808,7 +808,7 @@ describe("a session's participant", () => {
 	let outside: string;
 
 	beforeEach(async () => {
-		outside = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-files-out-")));
+		outside = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-files-out-")));
 		await writeFile(join(outside, "secret.txt"), "secret");
 	});
 
@@ -961,7 +961,7 @@ describe("a session's participant", () => {
 	});
 
 	it("loses a listing of the folder the session moved away from", async () => {
-		const next = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-files-next-")));
+		const next = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-files-next-")));
 		try {
 			const { session, ben } = await participantOf(dir);
 			const client = await server.client(ben, context);

@@ -17,10 +17,10 @@
 
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
-import { BACKGROUND_CONTEXT as context, type PiRoamPrincipal, type SessionId, until } from "@earendil-works/pi-roam/v1";
-import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import { callerKey, SessionAccess, Things } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PiRoamPrincipal, type SessionId, until } from "@danik-51/a-pi-roam/v1";
+import { ModelProvider } from "@danik-51/a-pi-roam/v1/providers";
+import { callerKey, SessionAccess, Things } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { FactsPublisher, healFacts } from "../plugins/sessions/facts.ts";
 import { OwnAgent, type Report } from "../plugins/sessions/own.ts";
 import { SESSIONS as PLUGIN, sessionsServer } from "../plugins/sessions/test/sessions.ts";

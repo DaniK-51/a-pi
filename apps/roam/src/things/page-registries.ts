@@ -8,8 +8,8 @@ import {
 	type FacetSelf,
 	type PiRoamPrincipal,
 	Translations,
-} from "@earendil-works/pi-roam/v1";
-import { FolderIcon, useHeld } from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1";
+import { FolderIcon, useHeld } from "@danik-51/a-pi-roam/v1/web";
 import { NO_READ } from "../api/v1/web/access.ts";
 import { serveApps } from "./apps.ts";
 import { collectedByKey, collectedByPlugin } from "./collect.ts";

@@ -1,26 +1,26 @@
 // A held model provider's provider on a session's worker (`heldProvider`).
-// Registered under the model provider thing's id, so two model providers of one pi-ai provider are two providers and a
+// Registered under the model provider thing's id, so two model providers of one a-pi-ai provider are two providers and a
 // `ModelChoice` `{ provider, model }` is Durable's `ModelRef { provider, modelId }` by name. Each request takes the auth
 // the thing's `authorize` gives at that request, as the agent: Use taken back refuses the next request, and the value
 // lives in memory for that request only. A model no longer held is refused, never sent.
 //
 // Another plugin's kind's request (Radius's models, the test kind) keeps its address (the auth's per-credential
-// endpoint pi-ai laid over it) and takes its auth through `Models` (`apiKey.resolve`: `authorize({})`). A request of
+// endpoint a-pi-ai laid over it) and takes its auth through `Models` (`apiKey.resolve`: `authorize({})`). A request of
 // this plugin's kinds is bound to its definition (`ModelProvider`): `resolve` only lets every request with Use
 // through, `check` says whether the provider is usable from its plain status, and at dispatch the request authorizes
 // with its model and the revision of the definition it holds. Refused `stale` (the configuration changed meanwhile), it
 // takes the newer definition once it is here (waiting for it within the request's one budget) and tries once more. It
 // goes out with that definition (its catalog headers kept off the model, so the request code spreads none of them),
 // the auth's address over the definition's, and the headers merged once: the definition's catalog headers, then the
-// auth's, then the request's own, names compared case-insensitively. A custom model on an API its pi-ai provider
-// doesn't stream goes through pi-ai's request code of that API. Its key and header values never reach an error the
+// auth's, then the request's own, names compared case-insensitively. A custom model on an API its a-pi-ai provider
+// doesn't stream goes through a-pi-ai's request code of that API. Its key and header values never reach an error the
 // conversation keeps: a value with a control character is refused before any request code sees it, and every value is
 // taken out of an error's message (a transport or a server may echo one).
 // A request asks for the thing's prompt cache retention unless it asked for its own (a compaction's none), so the
-// setting rules and pi-ai's `PI_CACHE_RETENTION` fallback never applies in a session; each request is told to `sent`
+// setting rules and a-pi-ai's `PI_CACHE_RETENTION` fallback never applies in a session; each request is told to `sent`
 // for cache warming, a bound one with where it went.
-// A request goes out at a level its model has: pi-ai's `clampThinkingLevel` at dispatch, on the definition it is sent
-// with (not all of pi-ai's request code clamps), no level counting as off. A cache refresh comes through here too: its
+// A request goes out at a level its model has: a-pi-ai's `clampThinkingLevel` at dispatch, on the definition it is sent
+// with (not all of a-pi-ai's request code clamps), no level counting as off. A cache refresh comes through here too: its
 // saved level is clamped again, against the definition of then. The level saved is never changed.
 //
 // Image generation and classification (`generateImages`, `classify`) take the same way for a model of those types the
@@ -36,7 +36,7 @@ import {
 	PluginError,
 	type Provider,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type AnyModel,
 	type AssistantMessageEvent,
@@ -51,8 +51,8 @@ import {
 	mergeHeaders,
 	type ProviderStreams,
 	type StreamOptions,
-} from "@earendil-works/pi-roam/v1/worker";
-import type { InterfaceHeld } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker";
+import type { InterfaceHeld } from "@danik-51/a-pi-roam/v1/worker/harness";
 import type { BoundAt, RequestBinding, SentRequest } from "./cache-warming.ts";
 import type { ModelId, ModelProvider, ProviderId, RequestAuth } from "./contract.ts";
 import { accountTypeOf, NOT_OFFERED, REQUEST_BUDGET_MS } from "./own.ts";
@@ -61,7 +61,7 @@ import { apisOf } from "./provider-apis.ts";
 
 /**
  * A model's definition as the worker holds it (a chat model, or an image or classifier one fetched for a call): of this
- * plugin's kinds (`bound`) pi-ai's model without headers, the revision a request of it is authorized for and its
+ * plugin's kinds (`bound`) a-pi-ai's model without headers, the revision a request of it is authorized for and its
  * catalog headers; of another plugin's kind (`plain`) its model, whose requests aren't bound.
  */
 export type Defined =
@@ -89,9 +89,9 @@ export type ProviderSource = {
 	 * gone); rejects when `signal` ends first.
 	 */
 	readonly redefined: (provider: ProviderId, model: string, revision: string, signal: AbortSignal) => Promise<void>;
-	/** The request code of kind `kind`: pi-ai's provider, loaded at its first use. */
+	/** The request code of kind `kind`: a-pi-ai's provider, loaded at its first use. */
 	readonly code: (kind: KindName) => Promise<Provider>;
-	/** pi-ai's request code of API `api`, for a model on an API its provider doesn't stream (made once). */
+	/** a-pi-ai's request code of API `api`, for a model on an API its provider doesn't stream (made once). */
 	readonly streams: (api: Api) => ProviderStreams;
 	/** Told each request `streamSimple` sends, with its stream. */
 	readonly sent: (stream: AssistantMessageEventStream, request: SentRequest) => void;
@@ -165,7 +165,7 @@ export function heldProvider(held: InterfaceHeld<typeof ModelProvider>, source: 
 	};
 	/**
 	 * A request of `model` made by the request code once it is loaded: the model as the provider holds it now, under
-	 * pi-ai's provider id (request code checks it: `anthropic`, `github-copilot`); refused when it holds it no more.
+	 * a-pi-ai's provider id (request code checks it: `anthropic`, `github-copilot`); refused when it holds it no more.
 	 */
 	const later = (
 		model: Model<Api>,
@@ -183,10 +183,10 @@ export function heldProvider(held: InterfaceHeld<typeof ModelProvider>, source: 
 					// no longer wanted by then is not sent.
 					if (!source.dispatchable(options?.signal, now, undefined))
 						throw new Error("providers: a prompt cache refresh no longer wanted is not sent");
-					// The request's own address kept: pi-ai lays the auth's per-credential endpoint over it (Copilot's).
+					// The request's own address kept: a-pi-ai lays the auth's per-credential endpoint over it (Copilot's).
 					return run(provider, { ...now, baseUrl: model.baseUrl, provider: provider.id }, options);
 				}
-				// pi-ai's model id, of a model of this provider's.
+				// a-pi-ai's model id, of a model of this provider's.
 				const { defined, auth } = await bind(model.id as ModelId, options?.signal);
 				const chat = chatOf(defined.model);
 				const at: BoundAt = { revision: defined.revision, destination: auth.auth.baseUrl ?? chat.baseUrl };
@@ -219,7 +219,7 @@ export function heldProvider(held: InterfaceHeld<typeof ModelProvider>, source: 
 			throw new PluginError(NOT_OFFERED, `providers: ${model.id} of ${thing} is no ${type} model`);
 		const provider = await source.code(kind);
 		if (!bound) return run(provider, { ...model, provider: provider.id }, options);
-		// pi-ai's model id, of a model of this provider's.
+		// a-pi-ai's model id, of a model of this provider's.
 		const { defined, auth } = await bind(model.id as ModelId, options?.signal);
 		// Checked above: the definition is of the call's type (a revision of one model keeps its type).
 		const sent = {
@@ -256,7 +256,7 @@ export function heldProvider(held: InterfaceHeld<typeof ModelProvider>, source: 
 					if (authorize === undefined) return undefined;
 					// A bound kind's request authorizes at dispatch, for its model's definition: any request with Use gets that far.
 					if (bound) return { auth: {} };
-					// On the agent's held reference; the request's own cancellation is pi-ai's.
+					// On the agent's held reference; the request's own cancellation is a-pi-ai's.
 					return authorize({}, BACKGROUND_CONTEXT);
 				},
 			},
@@ -368,7 +368,7 @@ type AuthOptions = Pick<StreamOptions, "apiKey" | "headers" | "env" | "signal">;
 const STALE = providersPlugin.id("stale");
 
 /**
- * `options` with a bound request's auth: its key (an explicit key in the options wins, as pi-ai's `Models` does), its
+ * `options` with a bound request's auth: its key (an explicit key in the options wins, as a-pi-ai's `Models` does), its
  * provider settings under the options' own, and the headers merged once (the definition's catalog headers, the
  * auth's, the request's own).
  */

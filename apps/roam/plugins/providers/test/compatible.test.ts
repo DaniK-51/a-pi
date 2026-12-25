@@ -3,7 +3,7 @@
 // address that is no http(s) one is refused. Made, it is signed in, offers no model (its models are its
 // configuration's: no catalog, nothing to refresh) and its address is no part of what everyone sees. The first model
 // added inherits the connection: offered, the key kept (its route unchanged), and a request bound to its definition
-// gets the key. Its request code sends each request through pi-ai's code of the model's API: for each API a local
+// gets the key. Its request code sends each request through a-pi-ai's code of the model's API: for each API a local
 // stand-in server sees the key and the request's headers. The model provider kit's cases pass for a configured one.
 
 import assert from "node:assert/strict";
@@ -16,10 +16,10 @@ import {
 	type Model,
 	type Reference,
 	type SessionId,
-} from "@earendil-works/pi-roam/v1";
-import { flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { ids, modelProviderCases } from "@earendil-works/pi-roam/v1/testing";
-import { createModels } from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1";
+import { flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import { ids, modelProviderCases } from "@danik-51/a-pi-roam/v1/testing";
+import { createModels } from "@danik-51/a-pi-roam/v1/worker";
 import { CompatibleStreams, compatibleProvider } from "../compatible-requests.ts";
 import {
 	COMPATIBLE_APIS,
@@ -158,7 +158,7 @@ describe("a compatible endpoint's sign-in again", () => {
 
 describe("a compatible endpoint's request code", () => {
 	for (const api of COMPATIBLE_APIS) {
-		it(`sends a request of ${api} through pi-ai's code of its API, with the key and the request's headers`, async () => {
+		it(`sends a request of ${api} through a-pi-ai's code of its API, with the key and the request's headers`, async () => {
 			const seen = Promise.withResolvers<IncomingHttpHeaders>();
 			const stub = createServer((request, response) => {
 				seen.resolve(request.headers);

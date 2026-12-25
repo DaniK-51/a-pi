@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { Me, type PersonId, type SessionId, sessionOf } from "@earendil-works/pi-roam/v1";
-import { SessionPresence, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { useHeld } from "@earendil-works/pi-roam/v1/web";
+import { Me, type PersonId, type SessionId, sessionOf } from "@danik-51/a-pi-roam/v1";
+import { SessionPresence, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { useHeld } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useEffect } from "react";
 import { join, leave } from "../../../test/session-presence.node.ts";

@@ -9,9 +9,7 @@
 // in the Markdown (`source-range.ts`), which is how a selection becomes a place in the Markdown, and that place an
 // anchor in the live text (`rendered-text.ts`: the renderer reads `\r\n` as `\n`), which moves with the edits.
 
-import { MarkdownBlock, MarkdownRoot, useMarkdownBlocks } from "@earendil-works/elanor-markdown/react";
-import { Button, Text } from "@earendil-works/elanor-react";
-import type { TextAnchor } from "@earendil-works/pi-roam/v1";
+import type { TextAnchor } from "@danik-51/a-pi-roam/v1";
 import {
 	type Access,
 	ErrorLine,
@@ -24,7 +22,9 @@ import {
 	useHost,
 	useMessages,
 	usePageSlot,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
+import { MarkdownBlock, MarkdownRoot, useMarkdownBlocks } from "@earendil-works/elanor-markdown/react";
+import { Button, Text } from "@earendil-works/elanor-react";
 import {
 	memo,
 	type ReactNode,

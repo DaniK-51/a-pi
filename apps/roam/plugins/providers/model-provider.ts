@@ -24,9 +24,9 @@ import {
 	PluginError,
 	type Self,
 	type Watchable,
-} from "@earendil-works/pi-roam/v1";
-import { type AttemptId, type FlowName, flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { OwnerAccess, thingServer } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { type AttemptId, type FlowName, flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import { OwnerAccess, thingServer } from "@danik-51/a-pi-roam/v1/server";
 import { schemaProblem } from "./check-config.ts";
 import { parseConfigValue, variablesOf } from "./config-value.ts";
 import type { ModelProviderType } from "./contract.server.ts";
@@ -68,7 +68,7 @@ import { refusal } from "./provider-request.ts";
 /** Who makes or signs in again: a person (a credential is a person's decision), by their id. */
 type By = { readonly kind: string; readonly person?: PersonId };
 
-/** Serves built-in model provider kind `Kind`, of pi-ai's provider `type` (its flow is named as the kind). */
+/** Serves built-in model provider kind `Kind`, of a-pi-ai's provider `type` (its flow is named as the kind). */
 export function serveBuiltInKind(
 	host: FacetHost<PiRoamPrincipal>,
 	Kind: BuiltInModelProvider,
@@ -119,12 +119,12 @@ export function serveBuiltInKind(
 	});
 }
 
-/** The pi-ai provider a configurable kind's object answers for: its id (`COMPATIBLE_TYPE` for a compatible endpoint) and name. */
+/** The a-pi-ai provider a configurable kind's object answers for: its id (`COMPATIBLE_TYPE` for a compatible endpoint) and name. */
 type ProviderOf = Pick<ModelProviderType, "providerType" | "name">;
 
 /**
  * The members every configurable model provider kind has (the built-in kinds', the compatible kind's) for
- * `caller`'s object of model provider `provider` of pi-ai provider `type`, signing in through `flow`: its `info`,
+ * `caller`'s object of model provider `provider` of a-pi-ai provider `type`, signing in through `flow`: its `info`,
  * models, source, last request's problem, configuration and its setters, prompt cache, `authorize` bound to a model's
  * definition and `signInAt` (`members`); and the store, account and setup they read, for each kind's own refresh and
  * sign-in again.
@@ -219,7 +219,7 @@ function providerMembers(
 	return { store, account, setup, members };
 }
 
-/** The compatible kind's pi-ai provider id and the name everyone let in sees: a stable label, never its address. */
+/** The compatible kind's a-pi-ai provider id and the name everyone let in sees: a stable label, never its address. */
 const COMPATIBLE: ProviderOf = { providerType: COMPATIBLE_TYPE, name: COMPATIBLE_NAME };
 
 /** A compatible endpoint's models have no live catalog: nothing to refresh. Never changed. */

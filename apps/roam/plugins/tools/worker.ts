@@ -7,8 +7,8 @@
 //
 // The tools act on the conversation's environment (`api.env`), never on the thing.
 
-import { type Context, contribute, defineFacet, forbidden, until, withTicks } from "@earendil-works/pi-roam/v1";
-import { createCodingTools, type Extension, WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";
+import { type Context, contribute, defineFacet, forbidden, until, withTicks } from "@danik-51/a-pi-roam/v1";
+import { createCodingTools, type Extension, WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";
 import {
 	againAll,
 	againWhen,
@@ -16,7 +16,7 @@ import {
 	type HeldThing,
 	managedPart,
 	thingHarness,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
 import { agentTools } from "./agent-tools.ts";
 import { CODING_SWITCHES, type CodingToolsId, CodingToolsKind } from "./contract.ts";
 import { toolsPlugin } from "./plugin.ts";

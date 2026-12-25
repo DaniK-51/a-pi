@@ -1,9 +1,8 @@
 import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
-import { type AssistantMessage, fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-ai";
-import { type CodemodeRun, CodemodeSandbox } from "@earendil-works/pi-codemode";
+import { type AssistantMessage, fauxAssistantMessage, fauxText, fauxToolCall } from "@danik-51/a-pi-ai";
+import { type CodemodeRun, CodemodeSandbox } from "@danik-51/a-pi-codemode";
 import {
 	defineExtension,
 	defineTool,
@@ -15,8 +14,9 @@ import {
 	ToolResultEntry,
 	ToolTask,
 	type ToolTaskInput,
-} from "@earendil-works/pi-durable";
-import { bool, num, obj, opt, str } from "@earendil-works/pi-schema";
+} from "@danik-51/a-pi-durable";
+import { bool, num, obj, opt, str } from "@danik-51/a-pi-schema";
+import type { Context } from "@danik-51/chord/context";
 import { afterEach, describe, expect, it } from "vitest";
 import {
 	type CodemodeGlobal,
@@ -59,7 +59,7 @@ afterEach(async () => {
 });
 
 async function sqlitePath(): Promise<string> {
-	const directory = await mkdtemp(join(tmpdir(), "pi-durable-codemode-"));
+	const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-codemode-"));
 	directories.add(directory);
 	return join(directory, "session.sqlite");
 }
@@ -1028,7 +1028,7 @@ describe("durable code mode output and tool search", () => {
 	/** Run `code` once in a chat with a Node environment; the result's content and details. */
 	async function runScript(code: string, chat = codemodeChat()) {
 		chat.holds.block = false;
-		const cwd = await mkdtemp(join(tmpdir(), "pi-codemode-env-"));
+		const cwd = await mkdtemp(join(tmpdir(), "a-pi-codemode-env-"));
 		directories.add(cwd);
 		chat.setup.faux.setResponses([script(code), DONE]);
 		const { harness, root } = await openChat(await openNodeSqliteStorage(await sqlitePath()), chat.setup, {
@@ -1164,7 +1164,7 @@ describe("durable code mode output and tool search", () => {
 	it("writes the result's files to the same paths when it reruns after a crash", async () => {
 		const chat = codemodeChat();
 		chat.holds.block = false;
-		const cwd = await mkdtemp(join(tmpdir(), "pi-codemode-env-"));
+		const cwd = await mkdtemp(join(tmpdir(), "a-pi-codemode-env-"));
 		directories.add(cwd);
 		const written = deferred<string>();
 		// The process dies after the full output was written and before the result was committed.
@@ -1207,7 +1207,7 @@ describe("durable code mode output and tool search", () => {
 	// #11015
 	it("resolves the built-in read with an image's block, which image() shows, and with a text file's text", async () => {
 		const png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
-		const files = await mkdtemp(join(tmpdir(), "pi-codemode-read-"));
+		const files = await mkdtemp(join(tmpdir(), "a-pi-codemode-read-"));
 		directories.add(files);
 		await writeFile(join(files, "pixel.png"), Buffer.from(png, "base64"));
 		await writeFile(join(files, "note.txt"), "hello");

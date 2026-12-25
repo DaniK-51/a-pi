@@ -2,17 +2,10 @@
 // and where the File pane shows (`~side/pi.files.file/<machine>/<path…>`). No spot is the pane's start (where the
 // conversation works, else This device's home), never written into the address; no conversation is the view's own.
 
-import {
-	checkValue,
-	fileUrlPath,
-	isFullPath,
-	pathSegments,
-	resolvedPath,
-	segmentsPath,
-} from "@earendil-works/pi-roam/v1";
-import { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import type { RouteShape } from "@earendil-works/pi-roam/v1/web";
+import { checkValue, fileUrlPath, isFullPath, pathSegments, resolvedPath, segmentsPath } from "@danik-51/a-pi-roam/v1";
+import { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import type { RouteShape } from "@danik-51/a-pi-roam/v1/web";
 
 /** A machine and a full path on it: where the pane shows. */
 export type FilesSpot = { readonly machine: MachineId; readonly path: string };

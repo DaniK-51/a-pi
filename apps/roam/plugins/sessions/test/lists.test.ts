@@ -26,8 +26,8 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ids, Place, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ids, Place, within } from "@danik-51/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { ReadAt, type RunState } from "../contract.ts";
 import { OwnAgent, type Report } from "../own.ts";

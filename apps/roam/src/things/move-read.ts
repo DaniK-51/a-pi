@@ -11,7 +11,7 @@ import {
 	type ThingId,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import type { MoveReport } from "./moves.ts";
 import { Workspace } from "./workspace.ts";

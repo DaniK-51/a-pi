@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { testModelProvider } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { testModelProvider } from "@danik-51/a-pi-roam/v1/testing";
 import { FauxModelProvider } from "../../../test/faux-model-provider.ts";
 import { drivenProvider, framesOf } from "./driven-provider.ts";
 import { type ProvidersServer, providersServer } from "./server-world.ts";

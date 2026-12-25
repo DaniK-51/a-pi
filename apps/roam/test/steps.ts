@@ -1,7 +1,7 @@
 // The steps view as tests name it: a finished tool call as a test writes it, the run's line that opens the steps, and a
 // step by its place. For the page tests (`steps-page.ts`) and the component tests, which run in the page.
 
-import type { JsonObject, JsonValue } from "@earendil-works/pi-roam/v1";
+import type { JsonObject, JsonValue } from "@danik-51/a-pi-roam/v1";
 
 /** A diagnostic as Durable records it. */
 export type Diagnostic = {

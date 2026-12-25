@@ -8,9 +8,8 @@
 // reach the Pi come first (`PublicAddressParts` at `device`: the relay's address to sign in at, an offer of a host
 // name), then the button making a link for another browser on this device, made only on a press.
 
-import { Button, CopyButton, Input, Stack } from "@earendil-works/elanor-react";
-import { type EpochMs, isLoopback, PublicBase } from "@earendil-works/pi-roam/v1";
-import { MySignIns } from "@earendil-works/pi-roam/v1/sign-in";
+import { type EpochMs, isLoopback, PublicBase } from "@danik-51/a-pi-roam/v1";
+import { MySignIns } from "@danik-51/a-pi-roam/v1/sign-in";
 import {
 	ErrorLine,
 	type Held,
@@ -19,8 +18,9 @@ import {
 	useAction,
 	useHeld,
 	useMessages,
-} from "@earendil-works/pi-roam/v1/web";
-import { PublicAddressPartsAt, QrCode } from "@earendil-works/pi-roam/v1/web/things";
+} from "@danik-51/a-pi-roam/v1/web";
+import { PublicAddressPartsAt, QrCode } from "@danik-51/a-pi-roam/v1/web/things";
+import { Button, CopyButton, Input, Stack } from "@earendil-works/elanor-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { DeviceLinkStart } from "./contract.web.ts";
 import styles from "./device-link-panel.module.css";

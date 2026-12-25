@@ -3,7 +3,7 @@
 // its own), another kind without views, and a kind whose workspaces open with a second app, `roam-test-app.nested`.
 // Data only: both facets import it.
 
-import { obj } from "@earendil-works/pi-roam/v1";
+import { obj } from "@danik-51/a-pi-roam/v1";
 import { testAppPlugin } from "./plugin.ts";
 
 /** The app `roam-test-app.app`, which `TestApp` workspaces open with. */

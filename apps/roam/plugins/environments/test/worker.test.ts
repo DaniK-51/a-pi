@@ -34,8 +34,8 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
 import {
 	ids,
 	type KindServer,
@@ -43,7 +43,7 @@ import {
 	type TestedPlugin,
 	testPlugin,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import {
 	type ConversationId,
 	type ExecutionEnv,
@@ -51,7 +51,7 @@ import {
 	NodeExecutionEnv,
 	piEnvDaemons,
 	RemoteExecutionEnv,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import {
 	type HarnessLocation,
 	type HarnessPart,
@@ -61,7 +61,7 @@ import {
 	SessionHarness,
 	type SessionObjects,
 	ThingHarnessParts,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
 import { serveHarnessParts } from "../../../test/harness-parts.ts";
 import { talked } from "../../../test/program.ts";
 import { BOX_ENVS, BOXES, type BoxEnv, boxEnvs, TestBox } from "../../../test/test-machine.ts";
@@ -570,7 +570,7 @@ describe("This device's modes on the worker", () => {
 		"is Node without a daemon (PI_ROAM_PI_ENV_DAEMONS on a directory without one): no listFiles, programs on Node",
 		{ skip: WINDOWS },
 		async () => {
-			empty = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-no-daemons-")));
+			empty = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-no-daemons-")));
 			process.env.PI_ROAM_PI_ENV_DAEMONS = empty;
 			delete process.env.PI_ROAM_LOCAL_PI_ENV;
 			const built = await worker();
@@ -585,7 +585,7 @@ describe("This device's modes on the worker", () => {
 	);
 
 	it("ends the programs started on Node with the worker", { skip: WINDOWS }, async () => {
-		empty = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-no-daemons-")));
+		empty = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-no-daemons-")));
 		process.env.PI_ROAM_PI_ENV_DAEMONS = empty;
 		delete process.env.PI_ROAM_LOCAL_PI_ENV;
 		const built = await worker();
@@ -598,7 +598,7 @@ describe("This device's modes on the worker", () => {
 	});
 
 	it("is Node with the daemon's listFiles without the flag: commands run in the worker's own process, programs through the daemon", async () => {
-		assert.ok(piEnvDaemons().local !== undefined, "no pi-env daemon: run `npm run build:daemon` in packages/env");
+		assert.ok(piEnvDaemons().local !== undefined, "no a-pi-env daemon: run `npm run build:daemon` in packages/env");
 		delete process.env.PI_ROAM_LOCAL_PI_ENV;
 		const built = await worker();
 		await giving(built, [{ thing: device, Kind: ThisDevice }], async (part, ctx) => {
@@ -611,7 +611,7 @@ describe("This device's modes on the worker", () => {
 	});
 
 	it("is wholly the daemon under PI_ROAM_LOCAL_PI_ENV=1, in the folder, programs too; its connection and programs end with the worker", async () => {
-		assert.ok(piEnvDaemons().local !== undefined, "no pi-env daemon: run `npm run build:daemon` in packages/env");
+		assert.ok(piEnvDaemons().local !== undefined, "no a-pi-env daemon: run `npm run build:daemon` in packages/env");
 		process.env.PI_ROAM_LOCAL_PI_ENV = "1";
 		const built = await worker();
 		const { env, program } = await giving(built, [{ thing: device, Kind: ThisDevice }], async (part, ctx) => {
@@ -636,7 +636,7 @@ describe("This device's modes on the worker", () => {
 	});
 
 	it("serves every folder from one daemon connection under PI_ROAM_LOCAL_PI_ENV=1", async () => {
-		assert.ok(piEnvDaemons().local !== undefined, "no pi-env daemon: run `npm run build:daemon` in packages/env");
+		assert.ok(piEnvDaemons().local !== undefined, "no a-pi-env daemon: run `npm run build:daemon` in packages/env");
 		process.env.PI_ROAM_LOCAL_PI_ENV = "1";
 		const built = await worker();
 		await giving(built, [{ thing: device, Kind: ThisDevice }], async (part, ctx) => {

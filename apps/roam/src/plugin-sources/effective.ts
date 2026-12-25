@@ -4,7 +4,7 @@
 // back after the file dropped it, or dropped. One answer for a plugin's source: `byLink`, by its link's name.
 
 import { dirname } from "node:path";
-import type { Artifact, PluginSourceKey, SourceLayer } from "@earendil-works/pi-roam/v1";
+import type { Artifact, PluginSourceKey, SourceLayer } from "@danik-51/a-pi-roam/v1";
 import { admitsSource, type PluginPolicy } from "../plugin-policy.ts";
 import type { AppSourceBootstrap, SourceRecordBootstrap } from "../selection-store.ts";
 import { approvedOf, runningOf, sameArtifact, targetOf } from "./records.ts";

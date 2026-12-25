@@ -1,6 +1,6 @@
 // The version control plugin's texts people read: the Changes pane's, its comments', and the server's refusals.
 
-import { formatNumber } from "@earendil-works/pi-roam/v1";
+import { formatNumber } from "@danik-51/a-pi-roam/v1";
 import { vcsPlugin } from "./plugin.ts";
 
 const SHORT: Intl.NumberFormatOptions = {

@@ -3,10 +3,10 @@
 // model providers), and Radius's rows under it while the Pi is signed in to Radius. Its rows are Home's value rows, the
 // provider choice's rows (value-rows.module.css).
 
-import type { ThingId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { ModelProvider, type ProviderRows } from "@earendil-works/pi-roam/v1/providers";
-import { AddThing, ChevronRightIcon, KeyIcon, SettingsIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { firstOffered, shownChoice, useSessionModels } from "@earendil-works/pi-roam/v1/web/providers";
+import type { ThingId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { ModelProvider, type ProviderRows } from "@danik-51/a-pi-roam/v1/providers";
+import { AddThing, ChevronRightIcon, KeyIcon, SettingsIcon, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { firstOffered, shownChoice, useSessionModels } from "@danik-51/a-pi-roam/v1/web/providers";
 import { useId, useState } from "react";
 import { useChosenModel, useMakesProviders } from "./defaults-act.tsx";
 import type { GlobalThing } from "./global-things.ts";

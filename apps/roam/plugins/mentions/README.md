@@ -11,7 +11,7 @@ other plugins add their own types.
   type, people and agents first, then "Things here", then each other type. The command menu (`mod+k`) ranks matches from
   openable sources alongside commands. Its session source searches titles across projects and supplies the
   containing workspace name as the result's `hint` for sessions outside Global.
-- **People and agents** (mention type `pi.mentions.party`): a person by id, or the session's own agent (`@pi`).
+- **People and agents** (mention type `pi.mentions.party`): a person by id, or the session's own agent (`@a-pi`).
   Always readable; the agent is told whether it is the one meant.
 - **Workspaces** (mention type `pi.mentions.workspace`): a place (never a session), so a message names where to work
   ("work in @webshop"). The `@` list offers the workspaces the person has a role in, anywhere, each with its path; a
@@ -56,7 +56,7 @@ each mention has a block, numbered by `n` in the order the mentions appear:
 
 Type `@` in a session's composer and pick from the list: Enter or Tab picks; Tab on a folder goes inside it. Words that
 name exactly one suggestion become its chip when you type a space after them. A chip the session's agents can't read
-shows "Pi can't read this" before you send. In the transcript, a sent chip opens what it names (a workspace, a thing,
+shows "A-Pi can't read this" before you send. In the transcript, a sent chip opens what it names (a workspace, a thing,
 a session, a file beside the conversation); dragged out, it carries its address or its words.
 
 ## Rules
@@ -76,7 +76,7 @@ a session, a file beside the conversation); dragged out, it carries its address 
   name. A stored mention whose subject no longer checks shows as its words.
 
 ## More
-The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
 
-`pi:target-api` ("Mentions", "Mentions on the page"), `pi:recipes` ("I want my kind to be mentionable"); related
+`a-pi:target-api` ("Mentions", "Mentions on the page"), `a-pi:recipes` ("I want my kind to be mentionable"); related
 plugins: `pi.transcript` (the composer), `pi.sessions`, `pi.files`, `pi.providers`, `pi.prompt`, `pi.environments`.

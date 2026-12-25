@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { promisify } from "node:util";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
 import { leaseServer } from "../src/api/v1/testing/kept-servers.ts";
 import { inOneDirectory } from "../src/files.ts";
 import { PLUGINS } from "../src/install.ts";
@@ -16,7 +16,7 @@ import { warmWorkers } from "./worker-cache.ts";
 
 describe("warmWorkers", () => {
 	it("links only workers to a folder of the run; one Pi's close leaves the other's cache", async (t) => {
-		const root = await mkdtemp(join(tmpdir(), "pi-roam-caches-"));
+		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-caches-"));
 		t.after(() => rm(root, { recursive: true, force: true }));
 		const a = join(root, "a");
 		const b = join(root, "b");
@@ -29,7 +29,7 @@ describe("warmWorkers", () => {
 	});
 
 	it("two fresh page servers share bytecode but a same-length edit at the same path runs the new source", async (t) => {
-		const dir = await mkdtemp(join(tmpdir(), "pi-roam-worker-source-"));
+		const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-worker-source-"));
 		t.after(() => rm(dir, { recursive: true, force: true }));
 		const source = join(dir, "entry.mts");
 		const run = async (value: string) => {
@@ -68,7 +68,7 @@ process.stdout.write(answer);
 	});
 
 	it("never replaces an existing worker cache", async (t) => {
-		const cache = await mkdtemp(join(tmpdir(), "pi-roam-cache-"));
+		const cache = await mkdtemp(join(tmpdir(), "a-pi-roam-cache-"));
 		t.after(() => rm(cache, { recursive: true, force: true }));
 		await mkdir(join(cache, "workers"));
 		await assert.rejects(warmWorkers(cache), { code: "EEXIST" });

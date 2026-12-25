@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, Place } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, Place } from "@danik-51/a-pi-roam/v1/testing";
 import { codingWorld } from "../../../test/coding-world.ts";
 import { homeFolder } from "../../../test/home-folder.ts";
 import { pathTo } from "../../../test/page-tools.ts";

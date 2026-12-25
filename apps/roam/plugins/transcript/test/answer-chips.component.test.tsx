@@ -9,8 +9,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { PartyMention, thingMentionType } from "@earendil-works/pi-roam/v1/mentions";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { PartyMention, thingMentionType } from "@danik-51/a-pi-roam/v1/mentions";
 import { waitFor } from "@testing-library/dom";
 import { written } from "../../../test/coding-page.tsx";
 import { CardKind } from "../../../test/plugins/mention-kind/contract.ts";

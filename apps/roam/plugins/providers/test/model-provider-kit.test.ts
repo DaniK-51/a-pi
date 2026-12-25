@@ -1,17 +1,17 @@
 // The built-in model provider kinds against the model provider interface's contract test kit (`modelProviderCases`,
 // `/v1/testing`, `ModelProvider`): what every model provider kind keeps, for a provider a person made with an API
-// key; one with a live catalog (a stand-in for pi.dev), one without (the server fetches none); and a configured one,
+// key; one with a live catalog (a stand-in for github.com/DaniK-51/a-pi), one without (the server fetches none); and a configured one,
 // whose request names its model and the revision of its definition (`request`).
 
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { modelProviderCases } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { modelProviderCases } from "@danik-51/a-pi-roam/v1/testing";
 import { builtInModelProviders } from "../contract.ts";
 import { ModelProviderAccount, ModelProviderStore } from "../own.server.ts";
 import { catalogStandIn } from "./catalog-stand-in.ts";
 import { own } from "./own-ids.ts";
 import { providersServer } from "./server-world.ts";
 
-// Two of pi-ai's providers made with an API key: their objects are one implementation, so two suffice.
+// Two of a-pi-ai's providers made with an API key: their objects are one implementation, so two suffice.
 for (const [kind, catalog] of [
 	["pi.providers.anthropic", true],
 	["pi.providers.openai", false],

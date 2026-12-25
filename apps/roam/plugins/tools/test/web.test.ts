@@ -9,9 +9,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { AgentTools } from "@earendil-works/pi-roam/v1/harness";
-import { BROWSER_SKIP, DESKTOP, ids, PHONE, pageWorld } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { AgentTools } from "@danik-51/a-pi-roam/v1/harness";
+import { BROWSER_SKIP, DESKTOP, ids, PHONE, pageWorld } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	gatedFrames,
 	gateFrames,

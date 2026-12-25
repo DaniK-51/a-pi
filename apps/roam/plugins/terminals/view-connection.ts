@@ -3,7 +3,7 @@
 // Kept outside the pane's own state, so a state told (a reattach's every try tells one) renders only the footer, and
 // only when it changed.
 
-import type { ConnectionState } from "@earendil-works/pi-roam/v1";
+import type { ConnectionState } from "@danik-51/a-pi-roam/v1";
 import { useState, useSyncExternalStore } from "react";
 import type { TerminalId } from "./contract.ts";
 

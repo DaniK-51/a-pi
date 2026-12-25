@@ -11,8 +11,6 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { createHost, type Host, type HostError, type TableDefinition } from "@earendil-works/chord";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
 import {
 	bool,
 	defineFacet,
@@ -24,9 +22,11 @@ import {
 	plugin,
 	Server,
 	str,
-} from "@earendil-works/pi-roam/v1";
-import { completeStaged, stagedDir } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { completeStaged, stagedDir } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { createHost, type Host, type HostError, type TableDefinition } from "@danik-51/chord";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
 import type { PluginSourceKey } from "../src/api/v1/shared/plugin-state.ts";
 import { callerKey, SERVER } from "../src/app.ts";
 import { openPrivateStore, takeStaged } from "../src/files.ts";
@@ -226,7 +226,7 @@ describe("readSelectionStore checks each table's record in Chord's catalog", () 
 				assert.throws(
 					() => readSelectionStore(file),
 					{
-						message: `pi-roam: the server store's table ${table}: the store has version 2, newer than the code's 1`,
+						message: `a-pi-roam: the server store's table ${table}: the store has version 2, newer than the code's 1`,
 					},
 					"refused as newer",
 				);
@@ -362,7 +362,7 @@ describe("readSelectionStore after a crash and a restore", () => {
 	});
 
 	it("a staged restore taken at the start replaces the rows read", async () => {
-		const dataDir = await mkdtemp(join(tmpdir(), "pi-roam-selection-restore-"));
+		const dataDir = await mkdtemp(join(tmpdir(), "a-pi-roam-selection-restore-"));
 		try {
 			const file = join(dataDir, "server", "store.sqlite");
 			await mkdir(join(dataDir, "server"));
@@ -468,7 +468,7 @@ function verdict(check: () => unknown): "accepted" | "refused" {
 
 /** Runs `work` with a store file's path in a fresh directory, removed after. */
 async function inStore(work: (file: string) => Promise<void>): Promise<void> {
-	const dir = await mkdtemp(join(tmpdir(), "pi-roam-selection-store-"));
+	const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-selection-store-"));
 	try {
 		await work(join(dir, "store.sqlite"));
 	} finally {

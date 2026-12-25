@@ -3,10 +3,10 @@
 // agent thing; a crash between the two leaves an idle conversation, its anchor and a carrier waiting for a registration
 // that never comes. Anchors are a session's subagents: few, read a page at a time.
 
-import type { Context } from "@earendil-works/pi-roam/v1";
-import { conversationKey } from "@earendil-works/pi-roam/v1/harness";
-import type { Tx } from "@earendil-works/pi-roam/v1/worker";
-import type { KnownSettings, OpenHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+import type { Context } from "@danik-51/a-pi-roam/v1";
+import { conversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import type { Tx } from "@danik-51/a-pi-roam/v1/worker";
+import type { KnownSettings, OpenHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { Anchor } from "./tasks.ts";
 
 /** How many anchors one read takes. */

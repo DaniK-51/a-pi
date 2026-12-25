@@ -18,9 +18,9 @@ import {
 	type Static,
 	str,
 	viewer,
-} from "@earendil-works/pi-roam/v1";
-import { AttemptId } from "@earendil-works/pi-roam/v1/auth";
-import { MachineId } from "@earendil-works/pi-roam/v1/environments";
+} from "@danik-51/a-pi-roam/v1";
+import { AttemptId } from "@danik-51/a-pi-roam/v1/auth";
+import { MachineId } from "@danik-51/a-pi-roam/v1/environments";
 import { McpAlias, McpServerKey, McpUrl } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { mcpPlugin } from "./plugin.ts";

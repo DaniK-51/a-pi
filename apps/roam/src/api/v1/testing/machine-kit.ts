@@ -3,9 +3,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, pathParts } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import type { MachineConnector, MachineHost } from "@earendil-works/pi-roam/v1/server/environments";
+import { BACKGROUND_CONTEXT as context, pathParts } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import type { MachineConnector, MachineHost } from "@danik-51/a-pi-roam/v1/server/environments";
 
 /** A connector under test and a machine of its kind it reaches. */
 export type MachineUnderTest = {
@@ -38,7 +38,7 @@ export function machineConnectorCases(name: string, setup: (t: TestContext) => P
 
 		it("writes a file and reads it back through its environment", async (t) => {
 			const host = await connected(t, await setup(t));
-			const dir = await host.env.createTempDir("pi-roam-machine-kit-", context);
+			const dir = await host.env.createTempDir("a-pi-roam-machine-kit-", context);
 			assert.ok(dir.ok, "a temporary folder");
 			const file = await host.env.joinPath([dir.value, "note.txt"], context);
 			assert.ok(file.ok);

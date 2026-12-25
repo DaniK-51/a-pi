@@ -3,7 +3,7 @@
 // and a drag of them as the browser makes them, and the page's uploads (`PUT`s to the files plugin's route) taken in
 // hand.
 
-import type { Browser } from "@earendil-works/pi-roam/v1/testing";
+import type { Browser } from "@danik-51/a-pi-roam/v1/testing";
 
 /** A 1x1 PNG. */
 export const PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";

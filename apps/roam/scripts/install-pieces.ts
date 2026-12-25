@@ -2,15 +2,15 @@
 // a folder laid out as a dl channel: `manifest.json` and `files/<file>`. The Node pieces come from nodejs.org's official
 // archives checked against apps/roam-mac/scripts/pins/pins.env, each with esbuild's binary of Pi Roam's version from
 // npm, checked against the repository's package-lock.json. Linux Node also gets its own libatomic (build needs ar and a
-// C++17 compiler). The pi-env pieces come from the daemons in packages/env/bin (CI builds them from the commit,
+// C++17 compiler). The a-pi-env pieces come from the daemons in packages/env/bin (CI builds them from the commit,
 // env-daemons.yml with `stamp`; their version, the host's daemon's, names the pieces). The
 // Pi Roam piece from `release:roam:local`'s install, built by the pinned Node, with what is not the same on every
-// platform taken out and replaced by relative links into the build's folder (`pi-env`, `node`), which the installer
+// platform taken out and replaced by relative links into the build's folder (`a-pi-env`, `node`), which the installer
 // makes. Downloads are cached in the system's temporary folder and checked again at every use; every download and
 // command has a time limit. Run from the repository root (this machine must be a macOS or Linux host with unzip, and
 // packages/env/bin must hold every system's daemon, as release:roam:local requires;
 // apps/roam-mac/scripts/nightly-daemons.sh puts the nightly's there):
-//   npm run pieces:roam:local -- --out /tmp/pi-roam-pieces [--force]
+//   npm run pieces:roam:local -- --out /tmp/a-pi-roam-pieces [--force]
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -47,14 +47,14 @@ export type Manifest = {
 	readonly node: string;
 	readonly piEnv: string;
 	readonly pieces: {
-		readonly "pi-roam": Piece;
+		readonly "a-pi-roam": Piece;
 		readonly node: Readonly<Record<string, Piece>>;
 		readonly piEnv: Readonly<Record<string, Piece>>;
 	};
 };
 
 /**
- * The manifest's format: 2 since the build's own piece is `pieces["pi-roam"]`, `pieces.p4` in format 1. A reader that
+ * The manifest's format: 2 since the build's own piece is `pieces["a-pi-roam"]`, `pieces.p4` in format 1. A reader that
  * knows neither refuses the manifest rather than missing a piece.
  */
 export const MANIFEST_FORMAT = 2;
@@ -81,7 +81,7 @@ export function manifestText(manifest: Manifest): string {
 		`\t"node": ${JSON.stringify(manifest.node)},`,
 		`\t"piEnv": ${JSON.stringify(manifest.piEnv)},`,
 		'\t"pieces": {',
-		`\t\t"pi-roam": ${piece(manifest.pieces["pi-roam"])},`,
+		`\t\t"a-pi-roam": ${piece(manifest.pieces["a-pi-roam"])},`,
 		'\t\t"node": {',
 		...systems(manifest.pieces.node),
 		"\t\t},",
@@ -137,7 +137,7 @@ export function nodePins(text: string): NodePins {
 	return { version: value("NODE_VERSION"), hashes };
 }
 
-/** The systems pi-env ships a daemon for, as pi-env names them: the keys of the manifest's pi-env pieces. */
+/** The systems a-pi-env ships a daemon for, as a-pi-env names them: the keys of the manifest's a-pi-env pieces. */
 export const DAEMON_SYSTEMS = [
 	"android-arm64",
 	"android-x64",
@@ -149,21 +149,21 @@ export const DAEMON_SYSTEMS = [
 	"windows-x64",
 ] as const;
 
-/** System `system`'s daemon in pi-env's `bin/`: `pi-env-<system>/pi-env`, `pi-env.exe` on Windows. */
+/** System `system`'s daemon in a-pi-env's `bin/`: `a-pi-env-<system>/a-pi-env`, `a-pi-env.exe` on Windows. */
 export function daemonPath(system: string): string {
-	return `pi-env-${system}/${system.startsWith("windows-") ? "pi-env.exe" : "pi-env"}`;
+	return `a-pi-env-${system}/${system.startsWith("windows-") ? "a-pi-env.exe" : "a-pi-env"}`;
 }
 
-/** The version a daemon's `--version` prints (`pi-env <version>`). */
+/** The version a daemon's `--version` prints (`a-pi-env <version>`). */
 export function daemonVersion(printed: string): string {
-	const version = /^pi-env (\S+)\n?$/.exec(printed)?.[1];
+	const version = /^a-pi-env (\S+)\n?$/.exec(printed)?.[1];
 	if (version === undefined)
 		throw new Error(`install-pieces: a daemon's --version printed ${JSON.stringify(printed)}`);
 	return version;
 }
 
 /**
- * The entries of the Pi Roam piece: `bin/pi-roam` (the launcher) and `node_modules/`, as docs/install.md lays it out.
+ * The entries of the Pi Roam piece: `bin/a-pi-roam` (the launcher) and `node_modules/`, as docs/install.md lays it out.
  */
 export async function piRoamEntries(
 	nodeModules: string,
@@ -172,13 +172,13 @@ export async function piRoamEntries(
 ): Promise<TarEntry[]> {
 	const entries: TarEntry[] = [
 		{ kind: "folder", path: "bin" },
-		{ kind: "file", path: "bin/pi-roam", source: launcher, executable: true },
+		{ kind: "file", path: "bin/a-pi-roam", source: launcher, executable: true },
 		{ kind: "folder", path: "node_modules" },
 	];
 	await walk(nodeModules, "node_modules", entries);
-	// Dangling until the installer makes the build's `pi-env` link: Pi Roam finds the daemons in pi-env's `bin/`
+	// Dangling until the installer makes the build's `a-pi-env` link: Pi Roam finds the daemons in a-pi-env's `bin/`
 	// (src/daemons.ts), through links.
-	entries.push({ kind: "link", path: "node_modules/@earendil-works/pi-env/bin", target: "../../../pi-env" });
+	entries.push({ kind: "link", path: "node_modules/@danik-51/a-pi-env/bin", target: "../../../a-pi-env" });
 	// On POSIX esbuild resolves @esbuild/<platform>/bin/esbuild through a link to the Node piece. PowerShell
 	// installs @esbuild/win32-<arch>/esbuild.exe directly; no Windows package or link goes in the shared piece.
 	entries.push({ kind: "folder", path: "node_modules/@esbuild" });
@@ -200,7 +200,7 @@ export type EsbuildPackages = ReadonlyMap<NodePlatform, string>;
 
 /**
  * Adds the entries of `folder` (as `path`) to `entries`, but what differs by platform or names something outside:
- * npm's `.bin` links, its hidden lock, pi-env's `bin/` (the daemons) and `@esbuild/` (esbuild's binary). Refuses a link.
+ * npm's `.bin` links, its hidden lock, a-pi-env's `bin/` (the daemons) and `@esbuild/` (esbuild's binary). Refuses a link.
  */
 async function walk(folder: string, path: string, entries: TarEntry[]): Promise<void> {
 	for (const name of (await readdir(folder)).sort(byBytes)) {
@@ -222,7 +222,7 @@ async function walk(folder: string, path: string, entries: TarEntry[]): Promise<
 /** What the Pi Roam piece leaves out of the install's `node_modules`, besides every `.bin`. */
 const LEFT_OUT = new Set([
 	"node_modules/.package-lock.json",
-	"node_modules/@earendil-works/pi-env/bin",
+	"node_modules/@danik-51/a-pi-env/bin",
 	"node_modules/@esbuild",
 ]);
 
@@ -256,7 +256,7 @@ const NATIVE = ["7f454c46", "feedface", "feedfacf", "cefaedfe", "cffaedfe", "caf
 );
 
 /** Downloads are kept here between runs, and checked again at every use. */
-const CACHE = join(tmpdir(), "pi-roam-pieces-cache");
+const CACHE = join(tmpdir(), "a-pi-roam-pieces-cache");
 
 /** A download's time limit. */
 const DOWNLOAD_MS = 600_000;
@@ -482,7 +482,7 @@ export async function writeLinuxNodePiece(
 }
 
 /**
- * The pi-env pieces of the daemons in `bin` (pi-env's `bin/` layout), one per system, named by `version`; every system
+ * The a-pi-env pieces of the daemons in `bin` (a-pi-env's `bin/` layout), one per system, named by `version`; every system
  * must have its daemon there.
  */
 async function piEnvPieces(bin: string, version: string, files: string): Promise<Record<string, Piece>> {
@@ -491,9 +491,9 @@ async function piEnvPieces(bin: string, version: string, files: string): Promise
 		const path = daemonPath(system);
 		const found = await lstat(join(bin, path)).catch(() => undefined);
 		if (found?.isFile() !== true) throw new Error(`install-pieces: ${join(bin, path)} is missing`);
-		const file = `pi-env-${version}-${system}.tar.gz`;
+		const file = `a-pi-env-${version}-${system}.tar.gz`;
 		const written = await writeTarGz(join(files, file), [
-			{ kind: "folder", path: `pi-env-${system}` },
+			{ kind: "folder", path: `a-pi-env-${system}` },
 			{ kind: "file", path, source: join(bin, path), executable: true },
 		]);
 		pieces[system] = { file, ...written };
@@ -533,10 +533,10 @@ async function piRoamPiece(
 	if (installed.version !== esbuild.version) {
 		throw new Error(`install-pieces: the release installed esbuild ${installed.version}, not ${esbuild.version}`);
 	}
-	// Beside its package.json, where `pi-roam status` reads which build it is (`build` in src/install.ts).
-	await writeFile(join(nodeModules, "@earendil-works", "pi-roam", "build.json"), `${JSON.stringify({ build })}\n`);
-	const entries = await piRoamEntries(nodeModules, join(ROAM, "scripts", "pi-roam-launcher.sh"), esbuild.packages);
-	const file = `pi-roam-${build}.tar.gz`;
+	// Beside its package.json, where `a-pi-roam status` reads which build it is (`build` in src/install.ts).
+	await writeFile(join(nodeModules, "@danik-51", "a-pi-roam", "build.json"), `${JSON.stringify({ build })}\n`);
+	const entries = await piRoamEntries(nodeModules, join(ROAM, "scripts", "a-pi-roam-launcher.sh"), esbuild.packages);
+	const file = `a-pi-roam-${build}.tar.gz`;
 	const written = await writeTarGz(join(files, file), entries, piRoamFileCheck([release, await realpath(release)]));
 	return { file, ...written };
 }
@@ -601,7 +601,7 @@ if (import.meta.main) {
 	const node = nodePins(await readFile(join(pins, "pins.env"), "utf8"));
 	const daemons = join(REPOSITORY, "packages", "env", "bin");
 	// The host's daemon says the version: CI's carry their build's (`<version>-build.<build>`), as every system's of one
-	// run does; the Mac workflow's build-pi-roam checks it names this build.
+	// run does; the Mac workflow's build-a-pi-roam checks it names this build.
 	const piEnvVersion = daemonVersion(
 		execFileSync(join(daemons, daemonPath(platform)), ["--version"], { encoding: "utf8", timeout: 60_000 }),
 	);
@@ -620,7 +620,7 @@ if (import.meta.main) {
 	const changedBefore = changed();
 	const out = await prepareChannel(values.out, values.force);
 	const files = join(out, "files");
-	const work = await mkdtemp(join(tmpdir(), "pi-roam-pieces-"));
+	const work = await mkdtemp(join(tmpdir(), "a-pi-roam-pieces-"));
 	try {
 		const packages = new Map<NodePlatform, string>();
 		const tools = await linuxTools(work);
@@ -645,7 +645,7 @@ if (import.meta.main) {
 			sha,
 			node: node.version,
 			piEnv: piEnvVersion,
-			pieces: { "pi-roam": built, node: nodePieces, piEnv },
+			pieces: { "a-pi-roam": built, node: nodePieces, piEnv },
 		};
 		await writeFile(join(out, "manifest.json"), manifestText(manifest));
 		const sizes = [built, ...Object.values(nodePieces), ...Object.values(piEnv)];

@@ -1,5 +1,5 @@
 // `TerminalTools { session }` (`tools-object.ts`, `output-wait.ts`), on Pi Roam's real server through this machine's
-// pi-env daemon, held as the session's own worker. Pins: only the session's own worker is admitted; a terminal opens
+// a-pi-env daemon, held as the session's own worker. Pins: only the session's own worker is admitted; a terminal opens
 // with its command typed once the prompt is out, read from its start; a keyed write is done once, also when its caller
 // gave up halfway (a worker's restart), and a rerun reads again; a read or a send reads from a given offset
 // (`cursor`'s); a call names a terminal by window or by id; reads answer the output since the last read, after a wait
@@ -12,9 +12,9 @@
 
 import assert from "node:assert/strict";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, withAbortSignal } from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
-import { ids, refused, type TestServer, thingsStore } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, withAbortSignal } from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import { ids, refused, type TestServer, thingsStore } from "@danik-51/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
 import { TerminalTools } from "../own.ts";

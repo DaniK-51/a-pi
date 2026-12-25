@@ -18,9 +18,9 @@ import {
 	Server,
 	type Source,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { admitOwner, callerKey, OwnerAccess } from "@earendil-works/pi-roam/v1/server";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { admitOwner, callerKey, OwnerAccess } from "@danik-51/a-pi-roam/v1/server";
+import { ids, within } from "@danik-51/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { type World, world } from "./world.ts";
 

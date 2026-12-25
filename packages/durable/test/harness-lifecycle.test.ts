@@ -1,9 +1,6 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
-import { withAbortSignal } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
 import {
 	createModels,
 	type FauxResponseFactory,
@@ -11,7 +8,7 @@ import {
 	fauxText,
 	fauxToolCall,
 	registerSessionResourceCleanup,
-} from "@earendil-works/pi-ai";
+} from "@danik-51/a-pi-ai";
 import {
 	type Conversation,
 	type ConversationId,
@@ -25,8 +22,11 @@ import {
 	ProviderDoc,
 	type Storage,
 	type TaskId,
-} from "@earendil-works/pi-durable";
-import { obj } from "@earendil-works/pi-schema";
+} from "@danik-51/a-pi-durable";
+import { obj } from "@danik-51/a-pi-schema";
+import type { Context } from "@danik-51/chord/context";
+import { withAbortSignal } from "@danik-51/chord/context";
+import type { JsonValue } from "@danik-51/chord/json";
 import { describe, expect, it } from "vitest";
 import type { SessionImpl } from "../src/session/session.ts";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
@@ -312,7 +312,7 @@ describe("Harness close", () => {
 	});
 
 	it("lets a new Harness open the same Storage once close resolved: no old invocation code runs", async () => {
-		const directory = await mkdtemp(join(tmpdir(), "pi-durable-lifecycle-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-lifecycle-"));
 		try {
 			const path = join(directory, "session.sqlite");
 			const log: string[] = [];

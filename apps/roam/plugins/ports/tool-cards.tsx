@@ -3,11 +3,11 @@
 // reader, live: a settled script keeps only its calls' arguments. A forward closed since shows as closed from the
 // call's arguments (its address is gone with it), so the open's row never stands empty.
 
+import { idOf, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { ErrorLine, LanIcon, OpenInNewIcon, useHeldEach, useMessages, useThings } from "@danik-51/a-pi-roam/v1/web";
+import { useMachines } from "@danik-51/a-pi-roam/v1/web/environments";
+import type { CardCall, Label, ToolCard } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { CopyButton, FileCard, IconButton, Stack, Tooltip } from "@earendil-works/elanor-react";
-import { idOf, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { ErrorLine, LanIcon, OpenInNewIcon, useHeldEach, useMessages, useThings } from "@earendil-works/pi-roam/v1/web";
-import { useMachines } from "@earendil-works/pi-roam/v1/web/environments";
-import type { CardCall, Label, ToolCard } from "@earendil-works/pi-roam/v1/web/transcript";
 import { Fragment, useMemo } from "react";
 import { type Forward, ForwardsOn, PortsKind } from "./contract.ts";
 import { messages } from "./messages.ts";

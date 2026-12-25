@@ -2,10 +2,10 @@
 // A thing's title keeps the text being typed in its `Name`'s state, which its Settings face's Rename row starts the
 // edit through (`title-scope.ts`); any other title in its own.
 
+import type { Context } from "@danik-51/a-pi-roam/v1";
+import { thingsMessages as messages, NAME_MAX } from "@danik-51/a-pi-roam/v1";
+import { useAction, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { Heading, Stack } from "@earendil-works/elanor-react";
-import type { Context } from "@earendil-works/pi-roam/v1";
-import { thingsMessages as messages, NAME_MAX } from "@earendil-works/pi-roam/v1";
-import { useAction, useMessages } from "@earendil-works/pi-roam/v1/web";
 import { type KeyboardEvent, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import styles from "./thing-title.module.css";

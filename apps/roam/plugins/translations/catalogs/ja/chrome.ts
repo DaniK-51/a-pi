@@ -1,7 +1,7 @@
 // Japanese catalog for pi.chrome.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/web/chrome";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/web/chrome";
 
 const USED: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
 const DAY: Intl.DateTimeFormatOptions = { dateStyle: "medium" };
@@ -87,7 +87,7 @@ export const catalog = {
 		policyInvalid: "デバイスポリシーに問題があります。修正されるまで、次回の起動は拒否されます：",
 		policyCheck: "詳しくはpi-roam config checkで確認できます。",
 		ownFolderOff: (origin: string) =>
-			`自分のプラグインフォルダー（pi-roam paths: plugins）は読み込まれません：デバイスポリシーによる設定（${origin}）`,
+			`自分のプラグインフォルダー（a-pi-roam paths: plugins）は読み込まれません：デバイスポリシーによる設定（${origin}）`,
 		problems: "読み込まれていないプラグイン",
 		lastApply: (seq: number) => `前回の適用 #${seq}`,
 		lastApplyLabel: "前回の適用",

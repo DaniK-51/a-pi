@@ -11,9 +11,9 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PluginName } from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE, thingsStore } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PluginName } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE, thingsStore } from "@danik-51/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { pluginsPath } from "../plugins-route.ts";
 import { modOf } from "./chrome-page.ts";
@@ -31,7 +31,7 @@ const README = `# Docs probe\n\n${Array.from({ length: 120 }, (_, i) => `Paragra
 let dir: string;
 
 before(async () => {
-	dir = await mkdtemp(join(tmpdir(), "pi-roam-plugin-view-"));
+	dir = await mkdtemp(join(tmpdir(), "a-pi-roam-plugin-view-"));
 	const probe = join(dir, "docs-probe");
 	await mkdir(join(probe, "docs"), { recursive: true });
 	await writeFile(
@@ -46,11 +46,11 @@ before(async () => {
 	);
 	await writeFile(
 		join(probe, "plugin.ts"),
-		'import { plugin } from "@earendil-works/pi-roam/v1";\n\n/** The maker of the plugin\'s names. */\nexport const docsProbePlugin = plugin("test.docs-probe");\n',
+		'import { plugin } from "@danik-51/a-pi-roam/v1";\n\n/** The maker of the plugin\'s names. */\nexport const docsProbePlugin = plugin("test.docs-probe");\n',
 	);
 	await writeFile(
 		join(probe, "web.ts"),
-		'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n',
+		'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
 	);
 	await writeFile(join(probe, "README.md"), README);
 	await writeFile(join(probe, "CHANGELOG.md"), "## [1.0.0]\n\n- First\n");

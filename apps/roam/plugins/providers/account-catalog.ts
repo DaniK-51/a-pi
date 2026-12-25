@@ -1,6 +1,6 @@
 // A login's own model catalog (`OwnCatalog`, on its account: `model-provider-account.ts`): OpenRouter's per key (its
-// key's list, `/models/user`, over the provider's live catalog: pi-ai's `personalizeOpenRouterCatalog`), a person's own
-// Radius login's from its gateway (`/v1/config`, through pi-ai's Radius `refreshModels` in a private `Models`). It is
+// key's list, `/models/user`, over the provider's live catalog: a-pi-ai's `personalizeOpenRouterCatalog`), a person's own
+// Radius login's from its gateway (`/v1/config`, through a-pi-ai's Radius `refreshModels` in a private `Models`). It is
 // saved in a table of its own with the key source it was fetched with (the stored credential's secret, or the
 // digest of an owner's key value or a file's key with its address, never its text: `keySourceOf`), only while the provider still
 // uses that source, and shown only while it does (`model-provider-store.ts`), so after a sign-in again or a new key
@@ -11,11 +11,11 @@
 // When: at once without a catalog, four hours after the last check, at once when OpenRouter's catalog is another than
 // the one the saved list was built from (`catalogAt`), and a person's Refresh. Paused while the login must sign in
 // again (its saved catalog kept and shown). A fetch's request has up to 30 s from its credential on (OpenRouter's
-// `/models/user` pi-ai's own 15 s), its save not included. A failed fetch (unreached, an error, no answer in time,
+// `/models/user` a-pi-ai's own 15 s), its save not included. A failed fetch (unreached, an error, no answer in time,
 // nothing usable) keeps the saved catalog and is tried again after a quarter of an hour, while the row selects the same
 // key source; one under a key source the login no longer uses is no failure. Until a login's own list was fetched once, its
 // time is `never` (it shows its provider's catalog meanwhile). One fetch at a time; the credential comes through the
-// store's `authorize`, under the row's lease, as a request's. Every fetch, a person's Refresh too (its pi.dev step
+// store's `authorize`, under the row's lease, as a request's. Every fetch, a person's Refresh too (its github.com/DaniK-51/a-pi step
 // included), stops at the account's end, saving and reporting nothing, and never with its caller. The fetched models
 // are checked with `usableModels` before they are saved: an unusable model is left out, the rest kept.
 
@@ -28,7 +28,7 @@ import {
 	type Model,
 	reportError,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type AnyModel,
 	createModels,
@@ -36,7 +36,7 @@ import {
 	type ModelsStoreEntry,
 	personalizeOpenRouterCatalog,
 	radiusGateway,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import { type AccountCatalog, usableModels } from "./catalog-models.ts";
 import { CheckSchedule } from "./check-schedule.ts";
 import type { ProviderId, ProviderTypeId, RequestAuth } from "./contract.ts";
@@ -45,7 +45,7 @@ import { redactedAnswer } from "./stored-credential.ts";
 /** Which own catalog a provider's logins have: OpenRouter's per key, Radius's from its gateway; none for the others. */
 export type OwnCatalogKind = "openrouter" | "radius";
 
-/** The own catalog kind of pi-ai's provider `providerType` (`undefined`: its logins show its provider's catalog). */
+/** The own catalog kind of a-pi-ai's provider `providerType` (`undefined`: its logins show its provider's catalog). */
 export function ownCatalogKindOf(providerType: ProviderTypeId): OwnCatalogKind | undefined {
 	if (providerType === "openrouter") return "openrouter";
 	return providerType === "radius" ? "radius" : undefined;
@@ -53,7 +53,7 @@ export function ownCatalogKindOf(providerType: ProviderTypeId): OwnCatalogKind |
 
 /**
  * A login's state as its account follows it: which secret its row selects (`token`), its saved catalog (`null`: none),
- * whether it must sign in again, and which pi.dev catalog its provider's models are now (`catalogAt`, OpenRouter's).
+ * whether it must sign in again, and which github.com/DaniK-51/a-pi catalog its provider's models are now (`catalogAt`, OpenRouter's).
  */
 export type OwnState = {
 	readonly token: string;
@@ -85,7 +85,7 @@ export type OwnCatalogSource = {
 	): Promise<{ readonly auth: RequestAuth; readonly keySource: string; readonly destination?: string }>;
 	/** Saves `catalog` while the row still selects `token`; whether it did. */
 	save(token: string, catalog: AccountCatalog, context: Context): Promise<boolean>;
-	/** The provider's live catalog's chat models now and which pi.dev catalog they are (OpenRouter's). */
+	/** The provider's live catalog's chat models now and which github.com/DaniK-51/a-pi catalog they are (OpenRouter's). */
 	providerModels(): { readonly models: readonly Model<Api>[]; readonly catalogAt: number };
 };
 
@@ -224,7 +224,7 @@ export class OwnCatalog {
 
 	/**
 	 * Sets the next fetch's time once a fetch with `token` ended (`saved`: the catalog it saved), from the state followed
-	 * now, never from the fetch alone: a newer secret or pi.dev catalog that came meanwhile keeps its own time. Its own
+	 * now, never from the fetch alone: a newer secret or github.com/DaniK-51/a-pi catalog that came meanwhile keeps its own time. Its own
 	 * save comes back through `follow` later; a save refused for a newer secret whose state hasn't come yet waits for it.
 	 */
 	#reschedule(token: string, saved: AccountCatalog | undefined): void {
@@ -264,7 +264,7 @@ export class OwnCatalog {
 
 /**
  * Where a catalog of `kind` that a login shows must come from (`undefined`: anywhere): a Radius catalog from the
- * gateway this Pi uses (its origin, as pi-ai's Radius provider names a catalog's source). Read once per account: the
+ * gateway this Pi uses (its origin, as a-pi-ai's Radius provider names a catalog's source). Read once per account: the
  * server's gateway doesn't change while it runs.
  */
 export function catalogSourceOf(kind: OwnCatalogKind): string | undefined {
@@ -291,12 +291,12 @@ function usable(models: readonly unknown[], source: string): AnyModel[] {
 const NO_AMBIENT: AuthContext = { env: async () => undefined, fileExists: async () => false };
 
 /**
- * The gateway's catalog for `auth`'s bearer, as a fresh pi-ai Radius provider persists it (its `refreshModels` in a
+ * The gateway's catalog for `auth`'s bearer, as a fresh a-pi-ai Radius provider persists it (its `refreshModels` in a
  * private `Models` whose store keeps what it writes): a provider shared across logins would show one's list to another.
  */
 async function gatewayEntry(auth: RequestAuth["auth"], signal: AbortSignal): Promise<ModelsStoreEntry> {
 	const provider = await loadProvider("radius");
-	if (provider === undefined) throw new Error("pi-ai has no Radius provider");
+	if (provider === undefined) throw new Error("a-pi-ai has no Radius provider");
 	let written: ModelsStoreEntry | undefined;
 	const models = createModels({
 		credentials: bearerOnly(provider.id, auth.apiKey),
@@ -323,7 +323,7 @@ async function gatewayEntry(auth: RequestAuth["auth"], signal: AbortSignal): Pro
 	return written;
 }
 
-/** pi-ai's credentials of one refresh: the login's bearer as an API key, read only. */
+/** a-pi-ai's credentials of one refresh: the login's bearer as an API key, read only. */
 function bearerOnly(providerId: string, key: string | undefined): CredentialStore {
 	const credential = key === undefined ? undefined : ({ type: "api_key", key } as const);
 	return {
@@ -339,7 +339,7 @@ function bearerOnly(providerId: string, key: string | undefined): CredentialStor
 }
 
 /**
- * A failed fetch's reason for the log and a Refresh's error: a thrown error's message (pi-ai's name the status or the
+ * A failed fetch's reason for the log and a Refresh's error: a thrown error's message (a-pi-ai's name the status or the
  * provider's answer), with the login's key `key` and any bearer the answer echoed taken out (`redactedAnswer`).
  */
 function reasonOf(error: unknown, key: string | undefined): string {

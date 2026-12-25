@@ -23,11 +23,11 @@ import {
 	type PiRoamPrincipal,
 	type PluginFacet,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { FileVaultKind } from "@earendil-works/pi-roam/v1/secrets";
-import { callerKey, Gives, OneThing, ServerRuntime, ThingRecords, Things } from "@earendil-works/pi-roam/v1/server";
-import { type RestoreCarryOver, RestoreCarryOvers } from "@earendil-works/pi-roam/v1/server/backup";
-import { Secrets } from "@earendil-works/pi-roam/v1/server/secrets";
+} from "@danik-51/a-pi-roam/v1";
+import { FileVaultKind } from "@danik-51/a-pi-roam/v1/secrets";
+import { callerKey, Gives, OneThing, ServerRuntime, ThingRecords, Things } from "@danik-51/a-pi-roam/v1/server";
+import { type RestoreCarryOver, RestoreCarryOvers } from "@danik-51/a-pi-roam/v1/server/backup";
+import { Secrets } from "@danik-51/a-pi-roam/v1/server/secrets";
 import {
 	builtInPlugin,
 	ids,
@@ -37,7 +37,7 @@ import {
 	pluginFacet,
 	standInConfig,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { type CarriedSignIn, hostKeyAlias, SshAccess } from "../access.ts";
 import { type SignInChoice, type SshAddress, SshHost, type SshHostId } from "../contract.ts";
 import { SshDraft } from "../own.ts";
@@ -67,7 +67,7 @@ let dir: string;
 let dataDir: string;
 
 beforeEach(async () => {
-	dir = await mkdtemp(join(tmpdir(), "pi-roam-ssh-carry-"));
+	dir = await mkdtemp(join(tmpdir(), "a-pi-roam-ssh-carry-"));
 	dataDir = join(dir, "data");
 	await mkdir(dataDir, { mode: 0o700 });
 	const runtime: PluginFacet<PiRoamPrincipal> = {

@@ -19,7 +19,7 @@ import {
 	type TableItem,
 	type ThingId,
 	type Tx,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type { KindHook, RegisteredKind } from "./contract.server.ts";
 import { thingsPlugin } from "./plugin.ts";
 import { CHANGING, NOT_ARCHIVED, type Tables, Things, UNJUDGED } from "./tables.ts";

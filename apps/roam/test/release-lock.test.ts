@@ -19,7 +19,7 @@ function registry(version: string, dependencies?: Record<string, string>, flags?
 }
 
 /**
- * A repository like this one: Pi Roam in apps/roam needs pi-ai (packages/ai) and react; pi-ai needs its own agent-base
+ * A repository like this one: Pi Roam in apps/roam needs a-pi-ai (packages/ai) and react; a-pi-ai needs its own agent-base
  * 9, nested in packages/ai, and gaxios, which needs agent-base 7 from the top; Pi Roam nests its own marked 18.3 under
  * apps/roam, as another workspace keeps marked 18.0 at the top; a dev-only tool and an optional package for another
  * system sit at the top too.
@@ -28,21 +28,21 @@ function repository(): Record<string, LockEntry> {
 	return {
 		"": { name: "repository", workspaces: ["apps/*", "packages/*"] },
 		"apps/roam": {
-			name: "@earendil-works/pi-roam",
+			name: "@danik-51/a-pi-roam",
 			version: "0.0.1",
-			dependencies: { "@earendil-works/pi-ai": "1.9.1", react: "19.3.0", marked: "18.3.0" },
+			dependencies: { "@danik-51/a-pi-ai": "1.9.1", react: "19.3.0", marked: "18.3.0" },
 			optionalDependencies: { "@esbuild/linux-x64": "0.28.2" },
 			devDependencies: { tool: "1.0.0" },
 		},
 		"apps/roam/node_modules/marked": registry("18.3.0"),
 		"packages/ai": {
-			name: "@earendil-works/pi-ai",
+			name: "@danik-51/a-pi-ai",
 			version: "1.9.1",
 			dependencies: { "agent-base": "9.0.0", gaxios: "7.1.4" },
 		},
 		"packages/ai/node_modules/agent-base": registry("9.0.0"),
-		"node_modules/@earendil-works/pi-roam": { resolved: "apps/roam", link: true },
-		"node_modules/@earendil-works/pi-ai": { resolved: "packages/ai", link: true },
+		"node_modules/@danik-51/a-pi-roam": { resolved: "apps/roam", link: true },
+		"node_modules/@danik-51/a-pi-ai": { resolved: "packages/ai", link: true },
 		"node_modules/agent-base": registry("7.1.4"),
 		"node_modules/gaxios": registry("7.1.4", { "agent-base": "^7.1.2" }),
 		"node_modules/react": registry("19.3.0"),
@@ -53,8 +53,8 @@ function repository(): Record<string, LockEntry> {
 }
 
 const TARBALLS = new Map<string, Tarball>([
-	["@earendil-works/pi-roam", { spec: "file:/out/tarballs/p4.tgz", integrity: "sha512-p4" }],
-	["@earendil-works/pi-ai", { spec: "file:/out/tarballs/pi-ai.tgz", integrity: "sha512-ai" }],
+	["@danik-51/a-pi-roam", { spec: "file:/out/tarballs/p4.tgz", integrity: "sha512-p4" }],
+	["@danik-51/a-pi-ai", { spec: "file:/out/tarballs/a-pi-ai.tgz", integrity: "sha512-ai" }],
 ]);
 
 /** The install's lock for the repository lock of `packages`. */
@@ -69,9 +69,9 @@ describe("the lock of a release's install", () => {
 			Object.keys(packages),
 			[
 				"",
-				"node_modules/@earendil-works/pi-ai",
-				"node_modules/@earendil-works/pi-ai/node_modules/agent-base",
-				"node_modules/@earendil-works/pi-roam",
+				"node_modules/@danik-51/a-pi-ai",
+				"node_modules/@danik-51/a-pi-ai/node_modules/agent-base",
+				"node_modules/@danik-51/a-pi-roam",
 				"node_modules/@esbuild/linux-x64",
 				"node_modules/agent-base",
 				"node_modules/gaxios",
@@ -86,18 +86,18 @@ describe("the lock of a release's install", () => {
 			"Pi Roam's own marked, hoisted: the only one Pi Roam needs",
 		);
 		assert.equal(packages["node_modules/agent-base"]!.version, "7.1.4", "the top's agent-base stays at the top");
-		assert.equal(packages["node_modules/@earendil-works/pi-ai/node_modules/agent-base"]!.version, "9.0.0");
-		assert.deepEqual(packages[""], { dependencies: { "@earendil-works/pi-roam": "file:/out/tarballs/p4.tgz" } });
+		assert.equal(packages["node_modules/@danik-51/a-pi-ai/node_modules/agent-base"]!.version, "9.0.0");
+		assert.deepEqual(packages[""], { dependencies: { "@danik-51/a-pi-roam": "file:/out/tarballs/p4.tgz" } });
 	});
 
 	it("takes the workspace packages from their tarballs, without their names, and keeps the other entries as they are", () => {
 		const { packages } = lockOf(repository());
-		const piAi = packages["node_modules/@earendil-works/pi-ai"]!;
-		assert.equal(piAi.resolved, "file:/out/tarballs/pi-ai.tgz");
+		const piAi = packages["node_modules/@danik-51/a-pi-ai"]!;
+		assert.equal(piAi.resolved, "file:/out/tarballs/a-pi-ai.tgz");
 		assert.equal(piAi.integrity, "sha512-ai");
 		assert.equal(piAi.name, undefined);
 		assert.equal(piAi.version, "1.9.1");
-		assert.equal(packages["node_modules/@earendil-works/pi-roam"]!.resolved, "file:/out/tarballs/p4.tgz");
+		assert.equal(packages["node_modules/@danik-51/a-pi-roam"]!.resolved, "file:/out/tarballs/p4.tgz");
 		assert.deepEqual(packages["node_modules/react"], repository()["node_modules/react"]);
 		assert.equal(
 			packages["node_modules/@esbuild/linux-x64"]!.optional,
@@ -117,12 +117,12 @@ describe("the lock of a release's install", () => {
 	});
 
 	it("refuses a workspace package without a tarball", () => {
-		const tarballs = new Map([...TARBALLS].filter(([name]) => name !== "@earendil-works/pi-ai"));
-		assert.throws(() => lockOf(repository(), tarballs), /@earendil-works\/pi-ai has no tarball/);
+		const tarballs = new Map([...TARBALLS].filter(([name]) => name !== "@danik-51/a-pi-ai"));
+		assert.throws(() => lockOf(repository(), tarballs), /@danik-51\/a-pi-ai has no tarball/);
 	});
 
 	it("refuses a tree in which a dependency would find another version than in the repository", () => {
-		// gaxios nested in packages/ai finds pi-ai's agent-base 9 there; hoisted, it would find the top's 7, which
+		// gaxios nested in packages/ai finds a-pi-ai's agent-base 9 there; hoisted, it would find the top's 7, which
 		// Pi Roam's proxy keeps needing.
 		const nested = repository();
 		nested["packages/ai/node_modules/gaxios"] = nested["node_modules/gaxios"]!;
@@ -134,7 +134,7 @@ describe("the lock of a release's install", () => {
 		};
 		assert.throws(
 			() => lockOf(nested),
-			/node_modules\/gaxios would not find agent-base at node_modules\/@earendil-works\/pi-ai\/node_modules\/agent-base/,
+			/node_modules\/gaxios would not find agent-base at node_modules\/@danik-51\/a-pi-ai\/node_modules\/agent-base/,
 			"a tree that resolves another version is refused",
 		);
 	});

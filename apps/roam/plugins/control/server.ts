@@ -4,8 +4,8 @@
 // `pi.control.agent-plugins` is only for a session's agents that hold Work on This device. The plugin tools kind's
 // switches are the harness's (`plugin-tools.ts`).
 
-import { contribute, defineFacet, SwitchRequest } from "@earendil-works/pi-roam/v1";
-import { checkValue, ServerCommands, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+import { contribute, defineFacet, SwitchRequest } from "@danik-51/a-pi-roam/v1";
+import { checkValue, ServerCommands, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
 import { serveAgentPlugins } from "./agent-plugins.ts";
 import { applyAnswer, configAnswer, type SwitchHints, switchAnswer } from "./answer.ts";
 import { serveNewPluginCommand } from "./new-plugin.ts";
@@ -19,13 +19,13 @@ import { SourcesObject, serveSourcesObject } from "./sources-object.ts";
 import { serveSourcesStore } from "./sources-store.ts";
 
 /**
- * What `pi-roam plugin on|off` says to change in the command a refusal answered: the names to add, or `--only`; never a
+ * What `a-pi-roam plugin on|off` says to change in the command a refusal answered: the names to add, or `--only`; never a
  * whole command, which would lose the caller's `--pi` or `--dir`. And what restarts.
  */
 const COMMAND_HINTS: Omit<SwitchHints, "named"> = {
 	also: (_named, more) => `add ${more.join(" ")} to the command`,
 	alone: "add --only to the command",
-	restartBy: "pi-roam restart",
+	restartBy: "a-pi-roam restart",
 };
 
 export default defineFacet((host) => {
@@ -36,7 +36,7 @@ export default defineFacet((host) => {
 		self.contribute(ServerCommands, {
 			name: "stop",
 			run: async () => {
-				// The close may end the socket before this answer reaches the caller: `pi-roam stop` waits for the server
+				// The close may end the socket before this answer reaches the caller: `a-pi-roam stop` waits for the server
 				// to be gone, never for the answer.
 				runtime.value.stop();
 				return "stopping";
@@ -50,11 +50,11 @@ export default defineFacet((host) => {
 			run: async (ctx) => {
 				const before = runtime.value.plugins.rows();
 				const { record } = await runtime.value.apply(ctx);
-				return applyAnswer(record, "pi-roam restart", namedBy(runtime.value.plugins.rows(), before));
+				return applyAnswer(record, "a-pi-roam restart", namedBy(runtime.value.plugins.rows(), before));
 			},
 		});
 	});
-	// The config report and its check (`pi-roam config`, `pi-roam config check`): never an error's text on the socket.
+	// The config report and its check (`a-pi-roam config`, `a-pi-roam config check`): never an error's text on the socket.
 	contribute(host, controlPlugin.id("config"), (self) => {
 		const runtime = self.registry(ServerRuntime);
 		self.contribute(ServerCommands, {
@@ -70,7 +70,7 @@ export default defineFacet((host) => {
 			run: (ctx) => configAnswer(() => runtime.value.config.check(ctx), ctx),
 		});
 	});
-	// `pi-roam plugin on|off` (args a `SwitchRequest`, checked: the socket is a trust boundary) and `pi-roam plugin
+	// `a-pi-roam plugin on|off` (args a `SwitchRequest`, checked: the socket is a trust boundary) and `a-pi-roam plugin
 	// list`.
 	contribute(host, controlPlugin.id("plugin-switch"), (self) => {
 		const runtime = self.registry(ServerRuntime);
@@ -78,7 +78,7 @@ export default defineFacet((host) => {
 			name: "plugin-switch",
 			run: async (ctx, args) => {
 				const problem = checkValue(SwitchRequest, args);
-				if (problem !== undefined) return { ok: false, lines: [`pi-roam: not a switch: ${problem}`] };
+				if (problem !== undefined) return { ok: false, lines: [`a-pi-roam: not a switch: ${problem}`] };
 				// Checked above.
 				const request = args as SwitchRequest;
 				const before = runtime.value.plugins.rows();

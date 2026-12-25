@@ -2,8 +2,8 @@
 // A restart needs a supervisor. The checkout and device policy must both pass.
 // Refused, the server keeps running; else it restarts once the call's answer is out.
 
-import { ChordError, type Context } from "@earendil-works/pi-roam/v1";
-import type { ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+import { ChordError, type Context } from "@danik-51/a-pi-roam/v1";
+import type { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
 import { messages } from "./messages.ts";
 
 /**

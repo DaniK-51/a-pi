@@ -15,7 +15,7 @@
 // withdrawn stops every server, Work back starts them; no MCP files thing held stops them; a program that ignores its
 // input's end and SIGTERM is killed at the stop; the close leaves no program, no watcher and no listener. What a place
 // shows: an entry the file refused, with its reason; a file that isn't JSON. A server by URL speaks through the machine
-// part's fetch at the location's environment, also pi-env http's on a daemon connection, as a remote machine's; it
+// part's fetch at the location's environment, also a-pi-env http's on a daemon connection, as a remote machine's; it
 // doesn't run while a Settings server has its key; one answering 401 asks for a sign-in and starts over once one is
 // kept for its key; none starts before the Settings servers' keys are known, and a key given twice counts once. A read
 // made stale while it ran (its switch turned off) is dropped, never reused. A switch turned off (or the hold lost)
@@ -31,18 +31,18 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
-import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { Machine, plainFetch } from "@earendil-works/pi-roam/v1/environments";
-import type { ConversationKey, Location } from "@earendil-works/pi-roam/v1/harness";
-import { ids, ROOT_CONVERSATION } from "@earendil-works/pi-roam/v1/testing";
+import { type Context, BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { Machine, plainFetch } from "@danik-51/a-pi-roam/v1/environments";
+import type { ConversationKey, Location } from "@danik-51/a-pi-roam/v1/harness";
+import { ids, ROOT_CONVERSATION } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	Connection,
 	connectionFetch,
 	type ExecutionEnv,
 	NodeExecutionEnv,
 	piEnvDaemons,
-} from "@earendil-works/pi-roam/v1/worker";
-import type { OpenHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker";
+import type { OpenHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { alive as processAlive } from "../../../test/program.ts";
 import { type ThisDevicePrograms, thisDevicePrograms } from "../../../test/this-device.ts";
 import { collected, eventually } from "../../../test/until.ts";
@@ -79,7 +79,7 @@ let watching: number;
 let files: FileServers;
 
 beforeEach(async () => {
-	folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-mcp-files-")));
+	folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-mcp-files-")));
 	home = process.env.HOME;
 	// The environment resolves `~` with Node's `homedir()`, which reads `HOME`.
 	process.env.HOME = join(folder, "home");
@@ -522,9 +522,9 @@ describe("a server by URL", () => {
 		}
 	});
 
-	it("lists its tools and answers a call through pi-env http on a daemon connection, as a remote machine sends them", async () => {
+	it("lists its tools and answers a call through a-pi-env http on a daemon connection, as a remote machine sends them", async () => {
 		const daemon = piEnvDaemons().local;
-		assert.ok(daemon !== undefined, "no pi-env daemon: run `npm run build:daemon` in packages/env");
+		assert.ok(daemon !== undefined, "no a-pi-env daemon: run `npm run build:daemon` in packages/env");
 		const http = await httpMcp();
 		const connection = new Connection({ command: [daemon] });
 		const machine = connectionFetch(connection);

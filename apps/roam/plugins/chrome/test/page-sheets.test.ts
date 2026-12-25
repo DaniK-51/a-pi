@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, PHONE } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP, PHONE } from "@danik-51/a-pi-roam/v1/testing";
 import { setTitlebarArea, titlebarAreas } from "../../../test/titlebar-area.ts";
 import { eventually } from "../../../test/until.ts";
 import { at, chromePage, clickElsewhere, meOver, openPages, pathTo } from "./chrome-page.ts";

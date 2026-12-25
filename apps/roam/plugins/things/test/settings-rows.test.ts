@@ -9,8 +9,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { BROWSER_SKIP, DESKTOP, ids, PHONE, pageWorld } from "@earendil-works/pi-roam/v1/testing";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { BROWSER_SKIP, DESKTOP, ids, PHONE, pageWorld } from "@danik-51/a-pi-roam/v1/testing";
 import { gatedFrames, gateFrames, PAINTED, press, releaseFrames, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { FACE, inPi, renameIn } from "./share-page.ts";
 

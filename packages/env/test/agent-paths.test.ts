@@ -1,4 +1,4 @@
-// `pi-env paths`, and where the agent keeps its files (docs/agent.md, "Files"): the platform's directories, the
+// `a-pi-env paths`, and where the agent keeps its files (docs/agent.md, "Files"): the platform's directories, the
 // `--state` directory, or `~/.pi/env` on a machine enrolled there. A temporary home: nothing of the real home is read
 // or written.
 
@@ -10,11 +10,11 @@ import { afterAll, describe, expect, it } from "vitest";
 import { envPathsOn } from "../src/paths.ts";
 import { daemon } from "./daemon.ts";
 
-const home = mkdtempSync(join(tmpdir(), "pi-env-paths-"));
+const home = mkdtempSync(join(tmpdir(), "a-pi-env-paths-"));
 afterAll(() => rmSync(home, { recursive: true, force: true }));
 
 /**
- * The environment of every run: the temporary home, and XDG variables pointing into it, which pi-env follows nowhere
+ * The environment of every run: the temporary home, and XDG variables pointing into it, which a-pi-env follows nowhere
  * (docs/paths.md): its folders are the defaults below the home.
  */
 const env = {
@@ -62,7 +62,7 @@ describe.skipIf(process.platform === "win32")("where the agent keeps its files",
 			data: old,
 			state: old,
 		},
-		// An older pi-env enrolling in ~/.pi/env later never moves the machine off its enrollment.
+		// An older a-pi-env enrolling in ~/.pi/env later never moves the machine off its enrollment.
 		{
 			name: "a machine enrolled in both: the platform's directories",
 			args: [],

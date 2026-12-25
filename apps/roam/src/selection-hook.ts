@@ -18,8 +18,6 @@
 // choices it answered (Chord pairs them with the discovery it installs, `discovery.choices`), so the rows the base
 // publishes are the ones Chord ran.
 
-import { type Context, createContextKey } from "@earendil-works/chord/context";
-import type { Discovery, PluginChoice } from "@earendil-works/chord/plugins";
 import {
 	appendedPath,
 	type PluginName,
@@ -28,7 +26,9 @@ import {
 	type PluginSwitch,
 	type PluginVerdict,
 	type RequiredWhy,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
+import { type Context, createContextKey } from "@danik-51/chord/context";
+import type { Discovery, PluginChoice } from "@danik-51/chord/plugins";
 import { CaptureMoved, capturedIn, changedIdentity, targetWords } from "./captured-identity.ts";
 import { unread } from "./observed-plugins.ts";
 import { type PluginSelection, type SelectionSnapshot, shadowedByChord } from "./plugin-selection.ts";
@@ -46,7 +46,7 @@ import { RequiredRefused, type RequiredScope } from "./required-plugins.ts";
  * A targeted apply's scope (`Applying.applyOnly`), in the context its discovery runs in: which Chord names it takes.
  * The required set's check reads it.
  */
-export const TARGETED_APPLY = createContextKey<(name: string) => boolean>("pi-roam.targeted-apply");
+export const TARGETED_APPLY = createContextKey<(name: string) => boolean>("a-pi-roam.targeted-apply");
 
 /** What the switches read besides the required set: the device policy's deny, the Pi's file, the app's switches. */
 export type SelectionInputs = Omit<SwitchInputs, "required">;
@@ -150,7 +150,7 @@ export class SelectionHook {
 		const changed = captured === undefined ? undefined : changedIdentity(captured, sourced);
 		if (changed !== undefined)
 			throw new CaptureMoved(
-				`pi-roam: ${targetWords(changed)} is not in the folder the change was made for any more: Apply delivers what the folders hold now`,
+				`a-pi-roam: ${targetWords(changed)} is not in the folder the change was made for any more: Apply delivers what the folders hold now`,
 			);
 		const switches = selectionOf(claimedPlugins(sourced), { ...this.#inputs, required });
 		const snapshot = { ...sourced, rows: sourced.rows.map((row) => withSwitch(row, switches)) };

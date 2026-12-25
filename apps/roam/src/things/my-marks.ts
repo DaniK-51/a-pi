@@ -14,8 +14,8 @@ import {
 	type TableItem,
 	type ThingOrWorkspaceId,
 	type Tx,
-} from "@earendil-works/pi-roam/v1";
-import { checkValue } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { checkValue } from "@danik-51/a-pi-roam/v1/server";
 import type { Caches, Reads } from "./caches.ts";
 import { ThingMarks, ThingsStore } from "./contract.server.ts";
 import { type Mark, MyMarks } from "./marks.ts";

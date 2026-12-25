@@ -3,9 +3,9 @@
 // The phone's strip-picker.tsx uses the same choices and the same dot: a "+" offering a thing not open marks it in its
 // corner (`UnopenedDot`), so the person knows something of the session is hidden behind it; side entries alone don't.
 
+import { AddIcon, Menu, useKindIcon, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import type { PaneGroupId } from "@danik-51/a-pi-roam/v1/web/layout";
 import { IconButton } from "@earendil-works/elanor-react";
-import { AddIcon, Menu, useKindIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
-import type { PaneGroupId } from "@earendil-works/pi-roam/v1/web/layout";
 import type { AddPick } from "./area-moves.ts";
 import { messages } from "./messages.ts";
 import type { SidePart } from "./session-parts.ts";

@@ -1,8 +1,8 @@
 // The skill mention type (`pi.prompt.skill`, target §6 and §18, "Mentions"): a skill, by its name as the skills
 // found where the conversation works name it. Data only: shared by the page side and the worker side.
 
-import { checkValue, obj, type Static, str } from "@earendil-works/pi-roam/v1";
-import { defineMentionType } from "@earendil-works/pi-roam/v1/mentions";
+import { checkValue, obj, type Static, str } from "@danik-51/a-pi-roam/v1";
+import { defineMentionType } from "@danik-51/a-pi-roam/v1/mentions";
 import { promptPlugin } from "./plugin.ts";
 
 /** What a skill mention names: a skill's name. Wire input and stored data: the worker checks it before reading it. */

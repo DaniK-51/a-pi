@@ -1,7 +1,7 @@
 // Traditional Chinese catalog for pi.terminals.
 
-import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/terminals";
+import { formatNumber, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/terminals";
 import { afterHan, spaced } from "./spacing.ts";
 
 export const catalog = {
@@ -81,7 +81,7 @@ export const catalog = {
 		cardTerminalTitle: (window: number) => `終端機 ${window}`,
 		cardOpen: (title: string) => `開啟${title}`,
 		restarting: "終端機正在重新啟動。請稍後再試。",
-		noKeptTerminals: "這台機器無法保留終端機：需要較新版的 pi-env 常駐程式。",
+		noKeptTerminals: "這台機器無法保留終端機：需要較新版的 a-pi-env 常駐程式。",
 		folderMissing: (path: string) => `這台機器上沒有資料夾 ${path}。`,
 		notAFolder: (path: string) => `${path} 是檔案，不是資料夾。`,
 		folderUnreadable: (path: string, why: string) => `無法讀取資料夾 ${path}：${why}`,

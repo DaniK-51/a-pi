@@ -1,6 +1,6 @@
 // The agents' terminal tools (`worker.ts`, `tools.ts`), run by a real session's agents on a faux model (`testHarness`)
 // against a real server, the session working in This device's home (`testHarness`'s `location`; the terminals run
-// through this machine's pi-env daemon, testing.md "Commands"). A script opens a terminal with a command and waits for
+// through this machine's a-pi-env daemon, testing.md "Commands"). A script opens a terminal with a command and waits for
 // its output to match, reads, interrupts with C-c and types on; a new terminal starts in `cwd` relative to the
 // conversation's folder; a full-screen program's screen comes as the read's `screen` and as a capture; list shows the
 // session's windows and close ends one; an open cut off by a worker's restart runs again on the next worker, which
@@ -17,10 +17,10 @@ import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { awaitWithContext, BACKGROUND_CONTEXT as context, until, uuidv7 } from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import type { Location } from "@earendil-works/pi-roam/v1/harness";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
+import { awaitWithContext, BACKGROUND_CONTEXT as context, until, uuidv7 } from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import type { Location } from "@danik-51/a-pi-roam/v1/harness";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
 import {
 	ids,
 	owner as machineOwner,
@@ -31,9 +31,9 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-roam/v1/worker";
-import { Shows } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@danik-51/a-pi-roam/v1/worker";
+import { Shows } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { liveHost, RunningTerminalsRegistry } from "../host.ts";
 import { TerminalTools, type ToolRead } from "../own.ts";

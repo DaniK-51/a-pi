@@ -5,8 +5,8 @@
 // Files where the pane is in a session's area, Copy path), one height whatever the file has. A line asked for the file
 // (`AskedLines`, a link of `FileLinks`) is marked by its viewers and brought into sight once its viewer shows; a file
 // shown otherwise than as text (a page, Markdown rendered) shows its text for it.
-import { Button, IconButton, Text } from "@earendil-works/elanor-react";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
+
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
 import {
 	CheckIcon,
 	DownloadIcon,
@@ -20,8 +20,9 @@ import {
 	usePageSlot,
 	usePopup,
 	useRegistry,
-} from "@earendil-works/pi-roam/v1/web";
-import { useSessionSide } from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web";
+import { useSessionSide } from "@danik-51/a-pi-roam/v1/web/transcript";
+import { Button, IconButton, Text } from "@earendil-works/elanor-react";
 import { type ComponentProps, type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AskedLines } from "./asked-line.ts";
 import type { FileEntry } from "./contract.ts";

@@ -1,9 +1,9 @@
-// The mentions plugin's worker contract (`@earendil-works/pi-roam/v1/worker/mentions`): how mentions expand for the agents.
+// The mentions plugin's worker contract (`@danik-51/a-pi-roam/v1/worker/mentions`): how mentions expand for the agents.
 // Expanders run as the session's agents, never as the person who sent it, each in a call scope of the session's worker
 // of its own (its references released when the call settles); `available` reads no content. The first by plugin name
 // wins a type name; a second is reported. The slash rewrite runs as the agents too, before the mentions expand.
 
-import type { ImageContent, TextContent } from "@earendil-works/pi-ai";
+import type { ImageContent, TextContent } from "@danik-51/a-pi-ai";
 import {
 	arr,
 	type Context,
@@ -17,16 +17,16 @@ import {
 	type PiRoamPrincipal,
 	str,
 	type TableItem,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	ConversationKey,
 	ExpandedInput,
 	type Location,
 	type LocationInput,
 	PlacedMention,
-} from "@earendil-works/pi-roam/v1/harness";
-import type { ExecutionEnv } from "@earendil-works/pi-roam/v1/worker";
-import type { SessionObjects } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/harness";
+import type { ExecutionEnv } from "@danik-51/a-pi-roam/v1/worker";
+import type { SessionObjects } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { MENTIONS_MAX, type MentionType } from "./contract.ts";
 import { mentionsPlugin } from "./plugin.ts";
 

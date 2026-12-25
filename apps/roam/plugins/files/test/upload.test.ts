@@ -15,17 +15,12 @@ import { request as httpRequest, type IncomingMessage } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	type PiRoamPrincipal,
-	until,
-	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { type ExecutionEnv, FileError, NodeExecutionEnv, OneThing } from "@earendil-works/pi-roam/v1/server";
-import type { MachineHost } from "@earendil-works/pi-roam/v1/server/environments";
-import { SignIns } from "@earendil-works/pi-roam/v1/server/sign-in";
-import { person, refused, type TestServer, testServer, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PiRoamPrincipal, until, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { type ExecutionEnv, FileError, NodeExecutionEnv, OneThing } from "@danik-51/a-pi-roam/v1/server";
+import type { MachineHost } from "@danik-51/a-pi-roam/v1/server/environments";
+import { SignIns } from "@danik-51/a-pi-roam/v1/server/sign-in";
+import { person, refused, type TestServer, testServer, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { signInBuiltIns } from "../../../test/support.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
@@ -58,7 +53,7 @@ after(async () => {
 });
 
 beforeEach(async () => {
-	dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-files-up-")));
+	dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-files-up-")));
 });
 
 afterEach(async () => {
@@ -139,7 +134,7 @@ async function* chunks(text: string): AsyncIterable<Uint8Array> {
 }
 
 /** What an upload's temp file's name holds. */
-const TEMP = ".pi-roam-upload-";
+const TEMP = ".a-pi-roam-upload-";
 
 /** The names in the case's folder, sorted. */
 const listed = async () => (await readdir(dir)).sort();

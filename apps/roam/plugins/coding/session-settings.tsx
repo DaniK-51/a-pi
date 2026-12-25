@@ -1,10 +1,9 @@
 // Session Settings: the session's Settings face in a tab, a thing's Settings in the tab or in a drawer on phones.
 
-import { Button, Stack } from "@earendil-works/elanor-react";
-import type { KindName, SessionId, ThingId } from "@earendil-works/pi-roam/v1";
-import { BackupKind } from "@earendil-works/pi-roam/v1/backup";
-import { RadiusAccount } from "@earendil-works/pi-roam/v1/radius";
-import { VaultSettingsKind } from "@earendil-works/pi-roam/v1/secrets";
+import type { KindName, SessionId, ThingId } from "@danik-51/a-pi-roam/v1";
+import { BackupKind } from "@danik-51/a-pi-roam/v1/backup";
+import { RadiusAccount } from "@danik-51/a-pi-roam/v1/radius";
+import { VaultSettingsKind } from "@danik-51/a-pi-roam/v1/secrets";
 import {
 	ChevronLeftIcon,
 	SettingsIcon,
@@ -14,9 +13,10 @@ import {
 	useSheet,
 	type ViewHost,
 	ViewHostProvider,
-} from "@earendil-works/pi-roam/v1/web";
-import { SettingsDetailSheet, ThingSettingsPane, WorkspaceSettingsPane } from "@earendil-works/pi-roam/v1/web/things";
-import { type SidePartProps, sidePart } from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web";
+import { SettingsDetailSheet, ThingSettingsPane, WorkspaceSettingsPane } from "@danik-51/a-pi-roam/v1/web/things";
+import { type SidePartProps, sidePart } from "@danik-51/a-pi-roam/v1/web/transcript";
+import { Button, Stack } from "@earendil-works/elanor-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { messages } from "./messages.ts";
 import {

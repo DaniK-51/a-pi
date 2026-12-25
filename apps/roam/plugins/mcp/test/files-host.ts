@@ -1,16 +1,16 @@
 // A stand-in session worker as a process of its own, for the cases that kill one hard (`file-kill.test.ts`): it runs
 // the servers of the machine's `mcp.json` (its `HOME`'s) at the folder given as its one argument, through This
 // device's programs as the environments plugin gives them on a worker (`test/this-device.ts`: its worker facet, built
-// as a Pi builds it, in the mode the variables decide: on Node, or through pi-env's daemon), prints `connected` once
+// as a Pi builds it, in the mode the variables decide: on Node, or through a-pi-env's daemon), prints `connected` once
 // every server there is connected, and runs until it is killed. Building that facet and its test worker first costs
 // its start about a quarter of a second. Run by `node --conditions=source` with this file.
 
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
-import { conversationKey, type Location } from "@earendil-works/pi-roam/v1/harness";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { ROOT_CONVERSATION_ID } from "@earendil-works/pi-roam/v1/worker";
-import type { OpenHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import { conversationKey, type Location } from "@danik-51/a-pi-roam/v1/harness";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { ROOT_CONVERSATION_ID } from "@danik-51/a-pi-roam/v1/worker";
+import type { OpenHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { thisDevicePrograms } from "../../../test/this-device.ts";
 import { FileServers } from "../file-servers.ts";
 import { McpFilesKind } from "../files-kind.ts";

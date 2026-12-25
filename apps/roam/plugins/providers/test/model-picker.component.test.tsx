@@ -14,11 +14,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { PersonId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { type ModelChoice, THINKING_LEVELS } from "@earendil-works/pi-roam/v1/harness";
-import { DESKTOP, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { PageView, RowList, usePageView } from "@earendil-works/pi-roam/v1/web";
+import type { PersonId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { type ModelChoice, THINKING_LEVELS } from "@danik-51/a-pi-roam/v1/harness";
+import { DESKTOP, PHONE } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { PageView, RowList, usePageView } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { createRef, type RefObject, useState } from "react";
 import { modelProvider } from "../../../test/component-world.node.ts";

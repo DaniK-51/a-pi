@@ -4,8 +4,8 @@
 // renders at each screen update; the line itself (`FooterLine`) is a memo component, so an update of another's screen,
 // or of this one's output, draws nothing.
 
+import { useMessages, useNarrowViewport } from "@danik-51/a-pi-roam/v1/web";
 import { Button, Text } from "@earendil-works/elanor-react";
-import { useMessages, useNarrowViewport } from "@earendil-works/pi-roam/v1/web";
 import { memo } from "react";
 import { useLocationWords } from "./location-words.ts";
 import { messages } from "./messages.ts";

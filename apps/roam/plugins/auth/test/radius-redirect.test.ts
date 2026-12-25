@@ -1,18 +1,18 @@
-// pi-ai's Radius browser sign-in (the built-in `pi.providers.radius` model provider's flow) finishing through Pi's
+// a-pi-ai's Radius browser sign-in (the built-in `pi.providers.radius` model provider's flow) finishing through Pi's
 // redirect catcher, end to end on the real server against a stand-in Radius (`test/radius-stand-in.ts`): a person's
 // page starts it over its link from a loopback page, picks the browser, the provider's address sends the browser back
 // to Pi's own callback on the page's origin, and the code exchanged there finishes the attempt with Radius's tokens.
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PiRoamPrincipal, until } from "@earendil-works/pi-roam/v1";
-import { type Attempt, CredentialSignIn, flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { builtInKindOf } from "@earendil-works/pi-roam/v1/providers";
-import { CredentialSignIns, OAUTH_CALLBACK_PATH } from "@earendil-works/pi-roam/v1/server/auth";
-import { person, type TestServer, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PiRoamPrincipal, until } from "@danik-51/a-pi-roam/v1";
+import { type Attempt, CredentialSignIn, flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import { builtInKindOf } from "@danik-51/a-pi-roam/v1/providers";
+import { CredentialSignIns, OAUTH_CALLBACK_PATH } from "@danik-51/a-pi-roam/v1/server/auth";
+import { person, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { type StandInRadius, startOAuthRadius } from "../../../test/radius-stand-in.ts";
 
-// pi-ai's Radius provider has a built-in kind.
+// a-pi-ai's Radius provider has a built-in kind.
 const RADIUS = flowOf(builtInKindOf("radius")!);
 
 let radius: StandInRadius;
@@ -51,7 +51,7 @@ describe("Radius's browser sign-in through Pi's redirect catcher", () => {
 	it("returns the browser to Pi's callback on the page's origin and finishes with Radius's tokens", async () => {
 		const origin = `http://127.0.0.1:${pi.port}`;
 		const annsPage = await pi.client(ann, context);
-		// pi-ai's Radius flow asks how to sign in: the start answers it, the browser.
+		// a-pi-ai's Radius flow asks how to sign in: the start answers it, the browser.
 		const attempt = await (await annsPage.get(CredentialSignIn, {}, context)).start(
 			{ flow: RADIUS, method: "oauth", way: { kind: "option", option: "browser" } },
 			context,

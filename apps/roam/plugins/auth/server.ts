@@ -1,6 +1,6 @@
 // Auth's server facet: sign-in flows, people's attempts, pending browser returns and the callback route.
 
-import { defineFacet, type TableItem } from "@earendil-works/pi-roam/v1";
+import { defineFacet, type TableItem } from "@danik-51/a-pi-roam/v1";
 import { serveCallbackRoute } from "./callback-route.ts";
 import { type CredentialFlow, CredentialFlows, OAuthReturnReceiver } from "./contract.server.ts";
 import type { FlowName } from "./contract.ts";

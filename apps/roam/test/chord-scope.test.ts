@@ -16,9 +16,9 @@ import {
 	plugin,
 	str,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { chord, hold, withChordHost } from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { chord, hold, withChordHost } from "@danik-51/a-pi-roam/v1/worker";
 
 const testNames = plugin("test");
 

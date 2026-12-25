@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { arr, bool, int, map, obj, opt, str, union, unknown } from "@earendil-works/pi-roam/v1";
+import { arr, bool, int, map, obj, opt, str, union, unknown } from "@danik-51/a-pi-roam/v1";
 import { declaredFile } from "../../src/config/config-file.ts";
 import {
 	type ConfigDisplay,

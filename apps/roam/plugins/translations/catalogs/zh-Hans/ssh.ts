@@ -1,7 +1,7 @@
 // Simplified Chinese catalog for pi.ssh.
 
-import type { MessagesOf, Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/ssh";
+import type { MessagesOf, Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/ssh";
 
 export const catalog = {
 	namespace: "pi.ssh",
@@ -90,7 +90,7 @@ export const catalog = {
 		hostKeyChanged: "主机的密钥在被信任后已更改：请测试连接，只有在你知道更改原因时才信任新密钥。",
 		signInRefused: (methods: string) => `登录主机失败：请检查用户名以及密码或密钥。主机支持的方式：${methods}。`,
 		noDaemon: (system: string) =>
-			`Pi 无法在此主机的系统（${system}）上运行：此 Pi 没有适用于该系统的 pi-env 守护进程。`,
+			`Pi 无法在此主机的系统（${system}）上运行：此 Pi 没有适用于该系统的 a-pi-env 守护进程。`,
 		noAgent: "此机器上没有可用的 ssh-agent，而使用密钥需要它：请安装 OpenSSH 的 ssh-agent，或改用密码登录。",
 		connectFailed: "无法连接到主机：详细信息中列出了 ssh 报告的内容。",
 		backgrounded: "ssh 转入后台运行，未保持连接：请重新测试。",

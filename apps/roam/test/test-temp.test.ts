@@ -133,10 +133,10 @@ function home(base: string): { env: NodeJS.ProcessEnv; root: string } {
 	const { NODE_TEST_CONTEXT: _, PI_ROAM_FACET_CACHE: __, PI_ROAM_TEST_JOB: ___, ...env } = process.env;
 	const root =
 		process.platform === "win32"
-			? join(local, "pi-roam-tests")
+			? join(local, "a-pi-roam-tests")
 			: process.platform === "darwin"
-				? join(dir, "Library", "Caches", "pi-roam-tests")
-				: join(cache, "pi-roam-tests");
+				? join(dir, "Library", "Caches", "a-pi-roam-tests")
+				: join(cache, "a-pi-roam-tests");
 	mkdirSync(root, { recursive: true });
 	return {
 		env: { ...env, HOME: dir, USERPROFILE: dir, LOCALAPPDATA: local, XDG_CACHE_HOME: cache },
@@ -189,7 +189,7 @@ function table(
 
 describe("a run's processes", { skip: SIGNALS }, () => {
 	it("a timed-out job's launched copy and its server end with the run; a process naming the run's folder runs on", async () => {
-		const base = mkdtempSync(join(tmpdir(), "pi-roam-reap-"));
+		const base = mkdtempSync(join(tmpdir(), "a-pi-roam-reap-"));
 		const { env, root } = home(base);
 		const install = installIn(join(base, "copy"));
 		const pids = join(base, "pids.json");
@@ -267,7 +267,7 @@ describe("a run's processes", { skip: SIGNALS }, () => {
 		"a timed-out job's process that outlives its group's SIGTERM gets SIGKILL a grace later (slow)",
 		{ skip: process.platform === "linux" ? false : "a job's own leftovers end at once on Linux only" },
 		() => {
-			const base = mkdtempSync(join(tmpdir(), "pi-roam-reap-"));
+			const base = mkdtempSync(join(tmpdir(), "a-pi-roam-reap-"));
 			const { env } = home(base);
 			const terms = join(base, "terms");
 			const survived = join(base, "survived");
@@ -315,7 +315,7 @@ describe("a run's processes", { skip: SIGNALS }, () => {
 	);
 
 	it("a job stopped at its limit and then by the runner's stop gets one SIGTERM", async () => {
-		const base = mkdtempSync(join(tmpdir(), "pi-roam-reap-"));
+		const base = mkdtempSync(join(tmpdir(), "a-pi-roam-reap-"));
 		const { env } = home(base);
 		const terms = join(base, "terms");
 		const ready = join(base, "ready.json");
@@ -354,7 +354,7 @@ describe("a run's processes", { skip: SIGNALS }, () => {
 	});
 
 	it("a stale run's launched copy ends before its folder goes; a live run, a link and its target are left", async () => {
-		const base = mkdtempSync(join(tmpdir(), "pi-roam-reap-"));
+		const base = mkdtempSync(join(tmpdir(), "a-pi-roam-reap-"));
 		const { env, root } = home(base);
 		const install = installIn(join(base, "copy"));
 		const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000);
@@ -423,7 +423,7 @@ describe("a run's processes", { skip: SIGNALS }, () => {
 	});
 
 	it("a SIGTERM to a caller of setTestTemp (the mutation runner) ends its launched copy and removes its folder", async () => {
-		const base = mkdtempSync(join(tmpdir(), "pi-roam-reap-"));
+		const base = mkdtempSync(join(tmpdir(), "a-pi-roam-reap-"));
 		const { env } = home(base);
 		const install = installIn(join(base, "copy"));
 		const pids = join(base, "pids.json");
@@ -462,7 +462,7 @@ describe("a run's processes", { skip: SIGNALS }, () => {
 	});
 
 	it("a Node tool given a supervisor's path and a path in the run is not a launched copy", async () => {
-		const base = mkdtempSync(join(tmpdir(), "pi-roam-reap-"));
+		const base = mkdtempSync(join(tmpdir(), "a-pi-roam-reap-"));
 		const run = join(base, "run-x");
 		mkdirSync(run);
 		const tool = spawn(
@@ -489,7 +489,7 @@ describe("a run's processes", { skip: SIGNALS }, () => {
 				process.platform !== "linux" || spawnSync("script", ["--version"]).status !== 0 ? "no Linux script" : false,
 		},
 		async () => {
-			const base = mkdtempSync(join(tmpdir(), "pi-roam-reap-"));
+			const base = mkdtempSync(join(tmpdir(), "a-pi-roam-reap-"));
 			const run = join(base, "run-x");
 			mkdirSync(run);
 			const pidFile = join(base, "pid");
@@ -514,7 +514,7 @@ describe("a run's processes", { skip: SIGNALS }, () => {
 });
 
 describe("which processes a run's end takes", () => {
-	const folder = (): string => mkdtempSync(join(tmpdir(), "pi-roam-reap-run-"));
+	const folder = (): string => mkdtempSync(join(tmpdir(), "a-pi-roam-reap-run-"));
 	/** An install's root, in this system's separators. */
 	const install = join(sep, "p4");
 
@@ -527,7 +527,7 @@ describe("which processes a run's end takes", () => {
 			join(install, "dist", "supervisor.js"),
 			join(run, "data"),
 			join(run, "state"),
-			join(install, "dist", "pi-roam.js"),
+			join(install, "dist", "a-pi-roam.js"),
 			"server",
 			"--port",
 			"8080",
@@ -552,7 +552,7 @@ describe("which processes a run's end takes", () => {
 				[916, { args: ["editor", join(install, "dist", "supervisor.js"), join(run, "out.log")] }],
 				[917, { args: [...copy.slice(0, -1), "status"] }],
 				[918, { args: release }],
-				[919, { args: [...release.slice(0, 4), join(sep, "other", "dist", "pi-roam.js"), "server"] }],
+				[919, { args: [...release.slice(0, 4), join(sep, "other", "dist", "a-pi-roam.js"), "server"] }],
 				[920, { args: [...release, "--host", "0.0.0.0", "--public-host", "pi.example.com:8443"] }],
 				[921, { args: [...release.slice(0, 6), "--public-host", "pi.example.com", "--host", "0.0.0.0"] }],
 				[922, { args: [...release, "--host", "192.168.1.5"] }],
@@ -756,7 +756,7 @@ describe("which run folders are stale", () => {
 	 * system says it `observed` (`null`: gone; `undefined`: it can't tell).
 	 */
 	const kept = (owner: string | "unreadable", observed: string | null | undefined): boolean => {
-		const base = mkdtempSync(join(tmpdir(), "pi-roam-reap-"));
+		const base = mkdtempSync(join(tmpdir(), "a-pi-roam-reap-"));
 		try {
 			const { env, root } = home(base);
 			const run = join(root, "run-live");
@@ -805,10 +805,10 @@ describe("macOS's ps answers", () => {
 	 * with `answer` (code of a function from its arguments to `{ status, stdout, stderr }`); no signal is sent.
 	 */
 	const startAsMac = (owner: string, answer: string): { kept: boolean; stderr: string } => {
-		const base = mkdtempSync(join(tmpdir(), "pi-roam-reap-"));
+		const base = mkdtempSync(join(tmpdir(), "a-pi-roam-reap-"));
 		try {
 			const dir = join(base, "home");
-			const run = join(dir, "Library", "Caches", "pi-roam-tests", "run-live");
+			const run = join(dir, "Library", "Caches", "a-pi-roam-tests", "run-live");
 			mkdirSync(run, { recursive: true });
 			writeFileSync(join(run, "owner"), owner);
 			const preload = join(base, "mac.mjs");
@@ -885,7 +885,7 @@ describe("macOS's ps answers", () => {
 
 describe("on Windows", { skip: process.platform === "win32" ? false : "Windows only" }, () => {
 	it("a run's end signals nothing and removes its folder", () => {
-		const base = mkdtempSync(join(tmpdir(), "pi-roam-reap-"));
+		const base = mkdtempSync(join(tmpdir(), "a-pi-roam-reap-"));
 		try {
 			const { env, root } = home(base);
 			setTestTempIn(base, env);

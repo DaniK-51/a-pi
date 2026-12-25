@@ -5,9 +5,9 @@
 // grant that opens one of the owner's or one shared with them, in its organization; every `/v1/pi/` request a 404 of
 // the feature gate while a case turns the person's Pi off, but for the listing and grants of the Pis shared with them,
 // as Radius answers a person with shared Pis alone) for that bearer, and each owner's client channel (`/v1/servers/<id>/connect`, `pi-server.client.v2`) of an
-// online machine with a real `pi-env serve` of this machine's daemon (or, for a machine a case gave one, a scripted
-// agent with forwards: `pi-env-agent.ts`), after the head `{ type: "pi-env", token }`, as a machine running
-// `pi-env agent` serves it. A refused channel answers as Radius
+// online machine with a real `a-pi-env serve` of this machine's daemon (or, for a machine a case gave one, a scripted
+// agent with forwards: `a-pi-env-agent.ts`), after the head `{ type: "a-pi-env", token }`, as a machine running
+// `a-pi-env agent` serves it. A refused channel answers as Radius
 // does: 401 for another bearer, 404 for a machine it doesn't list, 503 for one offline; every refusal's body echoes the
 // request's Authorization (as a careless gateway might), and the bearer is a sentinel, so a case finds it wherever it
 // leaks. A listing can be broken or down, the bearer refused, and open channels dropped. What the cases check is kept:
@@ -17,16 +17,16 @@
 import { type ChildProcessWithoutNullStreams, spawn } from "node:child_process";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
-import { uuidv7 } from "@earendil-works/pi-roam/v1";
-import { piEnvDaemons } from "@earendil-works/pi-roam/v1/server";
+import { uuidv7 } from "@danik-51/a-pi-roam/v1";
+import { piEnvDaemons } from "@danik-51/a-pi-roam/v1/server";
 import { WebSocketServer } from "ws";
 import { ORGANIZATION, oauthStandIn, type StandInOAuth } from "../../../test/radius-stand-in.ts";
-import { type ScriptedAgent, serveAgent } from "./pi-env-agent.ts";
+import { type ScriptedAgent, serveAgent } from "./a-pi-env-agent.ts";
 
-/** Why the channel cases can't run here: no pi-env daemon for this machine; `false`: they run. */
+/** Why the channel cases can't run here: no a-pi-env daemon for this machine; `false`: they run. */
 export const DAEMON_SKIP: string | false =
 	piEnvDaemons().local === undefined
-		? "no pi-env daemon for this machine (npm run build:daemon in packages/env, or PI_ROAM_PI_ENV_DAEMONS)"
+		? "no a-pi-env daemon for this machine (npm run build:daemon in packages/env, or PI_ROAM_PI_ENV_DAEMONS)"
 		: false;
 
 export { ORGANIZATION };
@@ -83,7 +83,7 @@ export function gatewayModel(id: string): GatewayModel {
 	};
 }
 
-/** An image model of the organization, as `/v1/config` lists it (pi-ai's `RadiusGatewayImageModel`). */
+/** An image model of the organization, as `/v1/config` lists it (a-pi-ai's `RadiusGatewayImageModel`). */
 export type GatewayImageModel = {
 	id: string;
 	name: string;
@@ -92,7 +92,7 @@ export type GatewayImageModel = {
 	cost: { input: number; output: number; cacheRead: number; cacheWrite: number };
 };
 
-/** A classifier model of the organization, as `/v1/config` lists it (pi-ai's `RadiusGatewayClassifierModel`). */
+/** A classifier model of the organization, as `/v1/config` lists it (a-pi-ai's `RadiusGatewayClassifierModel`). */
 export type GatewayClassifierModel = {
 	id: string;
 	name: string;
@@ -311,7 +311,7 @@ export async function startRadius(): Promise<StandInRadius> {
 				}
 				const parsed = JSON.parse(data.toString("utf8")) as { type?: string; token?: string };
 				heads.push(parsed);
-				if (binary || parsed.type !== "pi-env" || !/^[0-9a-f]{1,64}$/.test(parsed.token ?? "")) {
+				if (binary || parsed.type !== "a-pi-env" || !/^[0-9a-f]{1,64}$/.test(parsed.token ?? "")) {
 					channel.close(1008);
 					return;
 				}

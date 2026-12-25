@@ -2,7 +2,7 @@
 // The relay's control messages are wire input, checked here. The relay checks the host's as strictly: one it refuses
 // ends the whole host socket, so `controlText` measures each before it goes.
 
-import { arr, checkValue, int, lit, obj, oneOf, opt, type Static, str, union } from "@earendil-works/pi-roam/v1";
+import { arr, checkValue, int, lit, obj, oneOf, opt, type Static, str, union } from "@danik-51/a-pi-roam/v1";
 import { open } from "./radius-api.ts";
 
 /**

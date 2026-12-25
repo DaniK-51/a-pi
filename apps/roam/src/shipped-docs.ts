@@ -8,7 +8,7 @@
 // which `plugins/docs/test/doc-text.test.ts` holds under `PLUGIN_TEXT_MAX`; `test/shipped-docs.test.ts` holds every
 // whole doc under it.
 
-import type { Context } from "@earendil-works/chord/context";
+import type { Context } from "@danik-51/chord/context";
 import type { PluginText } from "./api/v1/shared/plugin-manifest.ts";
 import { REAL_ROOT } from "./install.ts";
 import {
@@ -29,7 +29,7 @@ export type ShippedDoc = { readonly topic: string; readonly file: string; readon
  * it links, the API reference. The large references (things, sessions, the target API) are read by section only.
  */
 export const SHIPPED_DOCS: readonly ShippedDoc[] = [
-	{ topic: "pi-roam", file: "docs/pi-roam.md", whole: true },
+	{ topic: "a-pi-roam", file: "docs/a-pi-roam.md", whole: true },
 	{ topic: "writing-plugins", file: "docs/writing-plugins.md", whole: true },
 	{ topic: "plugins", file: "docs/plugins.md", whole: true },
 	{ topic: "recipes", file: "docs/recipes.md", whole: true },

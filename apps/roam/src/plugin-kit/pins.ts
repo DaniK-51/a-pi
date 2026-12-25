@@ -1,9 +1,9 @@
-// What a repository `pi-roam plugin new` writes pins: the tools Pi Roam itself is checked and tested with (the checkout
+// What a repository `a-pi-roam plugin new` writes pins: the tools Pi Roam itself is checked and tested with (the checkout
 // root's and `apps/roam`'s `package.json`), so a plugin's check and tests run as Pi Roam's do, and the Node Pi Roam
 // needs. `test/plugin-kit.test.ts` keeps them equal to those files.
 
 /**
- * The repository's dev dependencies beside `@earendil-works/pi-roam`: its formatter and linter, compiler, Node's types,
+ * The repository's dev dependencies beside `@danik-51/a-pi-roam`: its formatter and linter, compiler, Node's types,
  * and what the page tests find their elements with.
  */
 export const TOOL_PINS = {

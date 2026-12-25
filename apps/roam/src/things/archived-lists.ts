@@ -27,7 +27,7 @@ import {
 	type Tx,
 	type WorkspaceId,
 	type WorkspacePath,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { partyKeysOf } from "./access-rules.ts";
 import { agentKeysOf, closesSession, placeOf, sessionOfAgent } from "./archive.ts";
 import type { Caches } from "./caches.ts";

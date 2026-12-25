@@ -5,14 +5,14 @@
 # It tests one commit, `sha`: build-binaries.yml calls it with a release's commit, `keep-tarball` and `skip-test` (a
 # release runs none of Pi Roam's tests: whoever tags it ran them before), and publishes the tarball it packed and
 # installed; a dispatch tests its input, or the dispatched ref's commit without one. The Mac app's workflow
-# runs the same test against the pieces it ships (its build-pi-roam's trial), not this npm form. A caller grants each of
+# runs the same test against the pieces it ships (its build-a-pi-roam's trial), not this npm form. A caller grants each of
 # its jobs `contents: read` at least: the jobs here ask for no more, and a called workflow can't have more than its
 # caller gave.
 #
-#   daemons  every system's pi-env daemon, built from the commit (env-daemons.yml): what an npm release of it ships in
-#            pi-env's bin/, and what release-local.ts refuses to build without. build-binaries.yml builds them once for
+#   daemons  every system's a-pi-env daemon, built from the commit (env-daemons.yml): what an npm release of it ships in
+#            a-pi-env's bin/, and what release-local.ts refuses to build without. build-binaries.yml builds them once for
 #            the whole run (its publish-npm takes the same artifacts) and passes `daemons-built`: none built again.
-#   release  the checkout installed with pi-ai's model data (the caller's artifact `model-data`, fetched once for its
+#   release  the checkout installed with a-pi-ai's model data (the caller's artifact `model-data`, fetched once for its
 #            whole run; without one, hydrate:model-data here), the daemons in packages/env/bin/ with mode 755 again
 #            (artifacts lose it), then release:roam:local, which builds Pi Roam and the workspace packages it ships,
 #            installs the tarballs in a temporary folder and, unless `skip-test`, runs the release test against it, its
@@ -23,7 +23,7 @@
 # No triggers of its own but a dispatch for now; which pushes and pull requests run it, and a nightly, is Pi Roam's
 # choice later. No concurrency group: a caller's signed run must never be cancelled or queued behind another run's test.
 
-name: pi-roam-release
+name: a-pi-roam-release
 
 on:
   workflow_call:
@@ -34,7 +34,7 @@ on:
         type: string
       keep-tarball:
         description: >-
-          Upload Pi Roam's tarball the run packed (artifact pi-roam.tgz), for build-binaries.yml's publish-pi-roam
+          Upload Pi Roam's tarball the run packed (artifact a-pi-roam.tgz), for build-binaries.yml's publish-a-pi-roam
         required: false
         type: boolean
         default: false
@@ -45,14 +45,14 @@ on:
         default: false
       daemons-built:
         description: >-
-          The caller's run already built the pi-env daemons of `sha` (artifacts pi-env-*): build none again (one run
+          The caller's run already built the a-pi-env daemons of `sha` (artifacts a-pi-env-*): build none again (one run
           refuses a second upload of an artifact's name)
         required: false
         type: boolean
         default: false
       model-data:
         description: >-
-          The artifact of the caller's run that holds pi-ai's model data of `sha` (packages/ai/src/providers/data/);
+          The artifact of the caller's run that holds a-pi-ai's model data of `sha` (packages/ai/src/providers/data/);
           empty: fetched here
         required: false
         type: string
@@ -115,7 +115,7 @@ jobs:
       - name: Install the checkout
         run: npm ci --ignore-scripts
 
-      # pi-ai's generated model data is gitignored; the build of pi-ai (`build:offline`) and the tests need it.
+      # a-pi-ai's generated model data is gitignored; the build of a-pi-ai (`build:offline`) and the tests need it.
       # The caller's run fetched it once for all its jobs (`model-data`), or it is fetched here, tried 3 times, 30 s and
       # then 90 s apart: the catalogs upstream sometimes refuse a request (an HTTP 429 of a rate limit).
       - name: Download the model data
@@ -131,10 +131,10 @@ jobs:
           for wait in 30 90; do npm run hydrate:model-data && exit 0; sleep "$wait"; done
           npm run hydrate:model-data
 
-      - name: Download the pi-env daemons
+      - name: Download the a-pi-env daemons
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          pattern: pi-env-*
+          pattern: a-pi-env-*
           path: packages/env/bin
 
       - name: Make the daemons executable
@@ -149,14 +149,14 @@ jobs:
           SKIP_TEST: ${{ inputs.skip-test }}
         run: |
           if [ "$SKIP_TEST" = true ]; then set -- --skip-test; fi
-          npm run release:roam:local -- --out "$RUNNER_TEMP/pi-roam-release" "$@"
+          npm run release:roam:local -- --out "$RUNNER_TEMP/a-pi-roam-release" "$@"
 
       # The device policy folder that case made (it marks it), gone also when the test failed or timed out mid-case;
       # a folder the case didn't make is left alone.
       - name: Remove the test's /etc/pi
         if: ${{ always() }}
         timeout-minutes: 1
-        run: if [ -e /etc/pi/.pi-roam-release-test ]; then sudo -n rm -rf /etc/pi; fi
+        run: if [ -e /etc/pi/.a-pi-roam-release-test ]; then sudo -n rm -rf /etc/pi; fi
 
       # The tarball installed, as it is: what an npm release of Pi Roam publishes (build-binaries.yml).
       - name: Keep Pi Roam's tarball
@@ -164,13 +164,13 @@ jobs:
         if: ${{ inputs.keep-tarball }}
         run: |
           mkdir "$RUNNER_TEMP/keep"
-          cp "$RUNNER_TEMP"/pi-roam-release/tarballs/earendil-works-pi-roam-*.tgz "$RUNNER_TEMP/keep/pi-roam.tgz"
-          echo "sha256=$(sha256sum "$RUNNER_TEMP/keep/pi-roam.tgz" | cut -c1-64)" >> "$GITHUB_OUTPUT"
+          cp "$RUNNER_TEMP"/a-pi-roam-release/tarballs/danik-51-a-pi-roam-*.tgz "$RUNNER_TEMP/keep/a-pi-roam.tgz"
+          echo "sha256=$(sha256sum "$RUNNER_TEMP/keep/a-pi-roam.tgz" | cut -c1-64)" >> "$GITHUB_OUTPUT"
 
       - name: Upload Pi Roam's tarball
         if: ${{ inputs.keep-tarball }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: ${{ runner.temp }}/keep/pi-roam.tgz
+          path: ${{ runner.temp }}/keep/a-pi-roam.tgz
           archive: false
           if-no-files-found: error

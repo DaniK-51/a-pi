@@ -20,10 +20,10 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { Machine, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, until, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { Machine, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { makeWorkspace, OneThing, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	BROWSER_SKIP,
 	type Browser,
@@ -36,7 +36,7 @@ import {
 	SHOTS,
 	type Viewport,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import {
 	gatedFrames,
 	gateFrames,

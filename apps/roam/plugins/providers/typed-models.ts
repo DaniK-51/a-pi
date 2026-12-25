@@ -1,8 +1,8 @@
 // The session's image and classifier models for other plugins' tools (`TypedModels`, `contract.worker.ts`), over the
 // worker's models in use: listed through `SessionModels.typed`, fetched one by one for a call (`ModelsInUse.typed`).
 
-import { type Context, PluginError } from "@earendil-works/pi-roam/v1";
-import { isModelType, type ModelTypeMap } from "@earendil-works/pi-roam/v1/worker";
+import { type Context, PluginError } from "@danik-51/a-pi-roam/v1";
+import { isModelType, type ModelTypeMap } from "@danik-51/a-pi-roam/v1/worker";
 import type { ModelId, ProviderId, TypedModelType } from "./contract.ts";
 import type { TypedModelAccess } from "./contract.worker.ts";
 import type { ModelsInUse } from "./models-in-use.ts";

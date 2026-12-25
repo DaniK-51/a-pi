@@ -2,7 +2,7 @@
 // is saved under its id as the gateway gave it, less the models Pi Roam can't use, at Pi Roam's own time of the save;
 // signing out deletes it; a list of a sign-in no longer current goes, whether another sign-in takes its place or the Pi
 // starts signed out; a saved list that can't be read says the models can't be listed (`modelsUnlisted`). And on a store
-// alone: a save stores Pi Roam's time of it, never pi-ai's check time.
+// alone: a save stores Pi Roam's time of it, never a-pi-ai's check time.
 
 import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -27,10 +27,10 @@ import {
 	str,
 	union,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { type AnyModel, callerKey, openNodeSqliteDatabase } from "@earendil-works/pi-roam/v1/server";
-import { AccountCatalog } from "@earendil-works/pi-roam/v1/server/providers";
-import { TEST_PLACES, type TestServer, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { type AnyModel, callerKey, openNodeSqliteDatabase } from "@danik-51/a-pi-roam/v1/server";
+import { AccountCatalog } from "@danik-51/a-pi-roam/v1/server/providers";
+import { TEST_PLACES, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { signInRadius } from "../../../test/radius-stand-in.ts";
 import { eventually } from "../../../test/until.ts";
 import { RadiusAccountSignIn } from "../account-sign-in.ts";
@@ -199,12 +199,12 @@ let path: string;
 /** A store file of its own for each case of the `describe` it is called in, at `path`. */
 function eachWithStoreFile(): void {
 	beforeEach(async () => {
-		path = join(await mkdtemp(join(tmpdir(), "pi-roam-radius-models-lists-")), "store.db");
+		path = join(await mkdtemp(join(tmpdir(), "a-pi-roam-radius-models-lists-")), "store.db");
 	});
 	afterEach(() => rm(join(path, ".."), { recursive: true, force: true }));
 }
 
-/** The current owner of the lists: a read, and a save of a pi-ai entry checked at `checkedAt` (`SignInList.write`). */
+/** The current owner of the lists: a read, and a save of a a-pi-ai entry checked at `checkedAt` (`SignInList.write`). */
 const NewLists = radiusPlugin.local("models-offered", {
 	version: 1,
 	params: {},
@@ -236,14 +236,14 @@ const newFacet = defineFacet((host) => {
 describe("a save", () => {
 	eachWithStoreFile();
 
-	it("stores Pi Roam's time of the save, never pi-ai's check time", async () => {
+	it("stores Pi Roam's time of the save, never a-pi-ai's check time", async () => {
 		await on(path, newFacet, async (host) => {
 			const lists = await host.get(NewLists, {}, context);
 			const before = Date.now();
 			await lists.save({ signIn: "s1", checkedAt: 1 }, context);
 			const after = Date.now();
 			const saved = await lists.read({ signIn: "s1" }, context);
-			assert.ok(saved !== null && saved.checkedAt !== 1, "not pi-ai's");
+			assert.ok(saved !== null && saved.checkedAt !== 1, "not a-pi-ai's");
 			assert.ok(saved.checkedAt >= before && saved.checkedAt <= after, "Pi Roam's clock at the save");
 		});
 	});

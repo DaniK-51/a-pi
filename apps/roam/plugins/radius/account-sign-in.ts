@@ -1,5 +1,5 @@
 // The Pi's Radius sign-in (`RadiusAccountSignIn`): Global Radius owns the Pi's OAuth credential.
-// Auth hands the same pi-ai login to a browser and the commands; Secrets binds it to the seeded Radius thing, and the
+// Auth hands the same a-pi-ai login to a browser and the commands; Secrets binds it to the seeded Radius thing, and the
 // plugin's own store keeps and refreshes it (`credential.ts`).
 // A sign-in pins the gateway, principal and organization; every new bearer is checked against them before use.
 // The identity (a document) and the credential (a table, its refresh lease a row's) are two stores, joined by the
@@ -34,16 +34,16 @@ import {
 	until,
 	uuidv7,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import { type Attempt, AttemptId, type SignInWay } from "@earendil-works/pi-roam/v1/auth";
-import { OneThing, radiusGateway, ServerRuntime, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { type Attempt, AttemptId, type SignInWay } from "@danik-51/a-pi-roam/v1/auth";
+import { OneThing, radiusGateway, ServerRuntime, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	type CredentialInteraction,
 	CredentialSignIns,
 	saveSignInCredential,
-} from "@earendil-works/pi-roam/v1/server/auth";
-import { piAiFlow } from "@earendil-works/pi-roam/v1/server/providers";
-import { Secrets } from "@earendil-works/pi-roam/v1/server/secrets";
+} from "@danik-51/a-pi-roam/v1/server/auth";
+import { piAiFlow } from "@danik-51/a-pi-roam/v1/server/providers";
+import { Secrets } from "@danik-51/a-pi-roam/v1/server/secrets";
 import {
 	CommandAttempt,
 	type CommandFinished,
@@ -71,7 +71,7 @@ export type AccountAccess = Static<typeof Access> | null;
 
 /**
  * A sign-in as a restore carries it: the record's id (a fresh one at each export, what marks it adopted), whom it is
- * (as `/v1/context` named them at sign-in) and pi-ai's credential, the token set. A file brings it back (a trust
+ * (as `/v1/context` named them at sign-in) and a-pi-ai's credential, the token set. A file brings it back (a trust
  * boundary): the credential is checked again as a sign-in's is.
  */
 export const CarriedSignIn = obj({
@@ -157,12 +157,12 @@ const Kept = radiusPlugin.document("global-sign-in", {
 	checkpointWhen: () => true,
 });
 
-/** The OAuth method of pi-ai's Radius sign-in: the one way the Pi signs in, and its credential's type. */
+/** The OAuth method of a-pi-ai's Radius sign-in: the one way the Pi signs in, and its credential's type. */
 const OAUTH = "oauth";
 
 /**
- * The Pi's Radius sign-in flow, the page's form's and the commands': pi-ai's Radius OAuth (by browser or device code),
- * run as providers runs a pi-ai login (`piAiFlow`).
+ * The Pi's Radius sign-in flow, the page's form's and the commands': a-pi-ai's Radius OAuth (by browser or device code),
+ * run as providers runs a a-pi-ai login (`piAiFlow`).
  */
 export const RADIUS_SIGN_IN = piAiFlow(LOGIN_FLOW, { oauth: messages.message("signIn") }, loadRadius);
 
@@ -350,7 +350,7 @@ export function serveAccountSignIn(host: FacetHost<PiRoamPrincipal>): void {
 	);
 }
 
-/** The browser way of pi-ai's Radius flow (its method question's option). */
+/** The browser way of a-pi-ai's Radius flow (its method question's option). */
 const BY_BROWSER: SignInWay = { kind: "option", option: "browser" };
 
 /** Whether `notice` is the provider's address the browser opens. */
@@ -435,7 +435,7 @@ class SignInFlow {
 		const { token, metadata } = await saveSignInCredential(
 			{ person, attempt, flow: LOGIN_FLOW, thing, binding: "unbound" },
 			async (credential) => {
-				// The matched flow hands Auth pi-ai's credential. Check its method even for server-held attempts.
+				// The matched flow hands Auth a-pi-ai's credential. Check its method even for server-held attempts.
 				const bearer = await initialBearer(credential as Credential, gateway);
 				const found = await identityOf(gateway, bearer, ctx);
 				const user = found.user ?? (await memberNameOf(gateway, bearer, found, ctx)) ?? found.principal;
@@ -473,7 +473,7 @@ class SignInFlow {
 		const { token } = await saveSignInCredential(
 			{ person, attempt, flow: LOGIN_FLOW, thing, binding: "unbound" },
 			(credential) => {
-				// `unknown` from the file; `oauthOf` checks it is pi-ai's Radius OAuth credential, and refuses it otherwise.
+				// `unknown` from the file; `oauthOf` checks it is a-pi-ai's Radius OAuth credential, and refuses it otherwise.
 				oauthOf(credential as Credential, gateway);
 				return { value: credential, metadata: null };
 			},
@@ -614,7 +614,7 @@ function shownName(identity: Identity): string | null {
 	return identity.user === identity.principal ? null : identity.user;
 }
 
-/** pi-ai checks its own gateway, which may have changed since we pinned the destination of `/v1/context`. */
+/** a-pi-ai checks its own gateway, which may have changed since we pinned the destination of `/v1/context`. */
 async function initialBearer(credential: Credential, gateway: string): Promise<string> {
 	const checked = oauthOf(credential, gateway);
 	try {
@@ -627,7 +627,7 @@ async function initialBearer(credential: Credential, gateway: string): Promise<s
 	throw radiusError(messages.message("accountFailed"), "");
 }
 
-/** `credential` as pi-ai's Radius OAuth credential issued by `gateway`; refused when it is not one. */
+/** `credential` as a-pi-ai's Radius OAuth credential issued by `gateway`; refused when it is not one. */
 function oauthOf(credential: Credential, gateway: string): Extract<Credential, { type: typeof OAUTH }> {
 	if (credential.type !== OAUTH) throw oauthOnly();
 	if (credential.gateway !== gateway) throw radiusError(messages.message("accountFailed"), "wrong issuing gateway");

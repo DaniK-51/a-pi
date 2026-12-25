@@ -15,12 +15,12 @@ import { stat } from "node:fs/promises";
 import { join } from "node:path";
 import { StatementSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, it, mock } from "node:test";
-import type { EntryId } from "@earendil-works/pi-durable";
-import { BACKGROUND_CONTEXT as context, type SessionId } from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import { ids, ROOT_CONVERSATION } from "@earendil-works/pi-roam/v1/testing";
+import type { EntryId } from "@danik-51/a-pi-durable";
+import { BACKGROUND_CONTEXT as context, type SessionId } from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { ModelProvider } from "@danik-51/a-pi-roam/v1/providers";
+import { ids, ROOT_CONVERSATION } from "@danik-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { AgentKind, type AgentThingId, type ConversationInfo, type RunState } from "../contract.ts";
 import type { Report } from "../own.ts";
@@ -583,7 +583,7 @@ describe("choices", () => {
 		assert.deepEqual((await row(agent))?.model, model("main"), "a subagent's model is its own");
 	});
 
-	// https://github.com/earendil-works/pi/issues/13510
+	// https://github.com/DaniK-51/a-pi/issues/13510
 	it("name a subagent's model always: main's as it is then where none is given, copied; main's own null clears", async () => {
 		const session = await s.session("Robot");
 		const agent = await s.agentOf(session);

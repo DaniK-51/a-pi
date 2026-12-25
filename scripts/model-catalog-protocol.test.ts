@@ -65,7 +65,7 @@ test("serves Pi user agents the catalog for their version", () => {
 		{ kind: "catalog", piVersion: "0.84.4", representation: "typed" },
 	);
 	assert.deepEqual(
-		parseModelCatalogRequest("https://pi.dev/api/models", "pi/0.84.4 (linux; node/v22.0.0; x64) pi-coding-agent"),
+		parseModelCatalogRequest("https://pi.dev/api/models", "pi/0.84.4 (linux; node/v22.0.0; x64) a-pi-coding-agent"),
 		{ kind: "catalog", piVersion: "0.84.4", representation: "legacy" },
 	);
 	assert.deepEqual(parseModelCatalogRequest("https://pi.dev/api/models", "pi/0.84.4"), {

@@ -10,15 +10,15 @@ import {
 	deny,
 	type Facet,
 	type PiRoamPrincipal,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey, callerOfPrincipal, OwnerAccess } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey, callerOfPrincipal, OwnerAccess } from "@danik-51/a-pi-roam/v1/server";
 import { PageErrors } from "./page-errors.ts";
 import type { PageErrorsStore } from "./page-errors-store.ts";
 
 /** The admissions: an owner's page, another person's, anyone else's (refused). */
 const OWNER: Admission<{ owner: boolean }> = allow({ owner: true });
 const PERSON: Admission<{ owner: boolean }> = allow({ owner: false });
-const NOT_PERSON: Admission<never> = deny("pi-roam: only a person's page reports its errors");
+const NOT_PERSON: Admission<never> = deny("a-pi-roam: only a person's page reports its errors");
 
 /** The base's facet serving `PageErrors` into `store`. */
 export function pageErrorsFacet(store: PageErrorsStore): Facet<PiRoamPrincipal> {

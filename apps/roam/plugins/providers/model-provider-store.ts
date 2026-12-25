@@ -52,10 +52,10 @@ import {
 	uuidv7,
 	withAbortSignal,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { configFile, ServerRuntime, staleConfig } from "@earendil-works/pi-roam/v1/server";
-import { saveSignInCredential } from "@earendil-works/pi-roam/v1/server/auth";
-import { Secrets, valueUnavailable, withSecret } from "@earendil-works/pi-roam/v1/server/secrets";
+} from "@danik-51/a-pi-roam/v1";
+import { configFile, ServerRuntime, staleConfig } from "@danik-51/a-pi-roam/v1/server";
+import { saveSignInCredential } from "@danik-51/a-pi-roam/v1/server/auth";
+import { Secrets, valueUnavailable, withSecret } from "@danik-51/a-pi-roam/v1/server/secrets";
 import { AccountCatalog } from "./catalog-models.ts";
 import { type CheckKind, checkConfig } from "./check-config.ts";
 import { isReference, parseConfigValue, variablesOf } from "./config-value.ts";
@@ -131,7 +131,7 @@ import {
 import { Turns } from "./turns.ts";
 
 /**
- * Every model provider (`provider`: its id; `providerType`: its pi-ai provider's), how it signs in, its opaque Secrets
+ * Every model provider (`provider`: its id; `providerType`: its a-pi-ai provider's), how it signs in, its opaque Secrets
  * token, when its credential was last unusable (0: it works), its model ids (`null`: all of the provider's), which
  * server host holds it for a refresh (`""`: none), its prompt cache settings (`PromptCache`: `longCache` for the long
  * retention, `warmCache` whether a session's worker keeps the cache warm), where the key comes from when not from
@@ -292,7 +292,7 @@ export function serveModelProviderStore(host: FacetHost<PiRoamPrincipal>): void 
 				const { [provider]: _dropped, ...others } = problems.value;
 				problems.set(others);
 			};
-			/** pi-ai's provider `providerType`, loaded at its first use (the registry's entry keeps it). */
+			/** a-pi-ai's provider `providerType`, loaded at its first use (the registry's entry keeps it). */
 			const providerOf = async (providerType: ProviderTypeId): Promise<Provider> => {
 				const found = types.value.get(providerType)?.value;
 				if (found === undefined) {
@@ -331,7 +331,7 @@ export function serveModelProviderStore(host: FacetHost<PiRoamPrincipal>): void 
 				};
 			};
 			const signedIn = async (providerType: ProviderTypeId, credential: Credential, ctx: Ctx<PiRoamPrincipal>) => {
-				// A compatible endpoint's key has no pi-ai provider: its models are its configuration's.
+				// A compatible endpoint's key has no a-pi-ai provider: its models are its configuration's.
 				if (providerType === COMPATIBLE_TYPE) {
 					return { method: credential.type, models: null, failedAt: NO_TIME, ...RELEASED };
 				}
@@ -376,7 +376,7 @@ export function serveModelProviderStore(host: FacetHost<PiRoamPrincipal>): void 
 				}
 				const { token, metadata } = await saveSignInCredential(
 					{ person, attempt, flow, thing: provider, binding: "unbound" },
-					// The matched provider flow supplies pi-ai's credential, including account-specific fields.
+					// The matched provider flow supplies a-pi-ai's credential, including account-specific fields.
 					async (credential) => ({
 						value: credential,
 						metadata: await signedIn(providerType, credential as Credential, context),
@@ -431,7 +431,7 @@ export function serveModelProviderStore(host: FacetHost<PiRoamPrincipal>): void 
 				dropProblem(provider);
 				return null;
 			};
-			/** The kind of check model provider `provider`'s configuration gets: its pi-ai provider's, or a compatible one's. */
+			/** The kind of check model provider `provider`'s configuration gets: its a-pi-ai provider's, or a compatible one's. */
 			const checkKindOf = async (provider: ProviderId, context: Context): Promise<CheckKind> => {
 				const row = await read(provider, context);
 				if (row === undefined) throw noProvider(provider);
@@ -1002,7 +1002,7 @@ export function serveModelProviderStore(host: FacetHost<PiRoamPrincipal>): void 
 					return found;
 				},
 				placeOf: async ({ providerType, credential, signedFor, among }, ctx) => {
-					// `logins` of the old Pi answered it: a credential its vault held, so pi-ai's (the carry-over sealed it
+					// `logins` of the old Pi answered it: a credential its vault held, so a-pi-ai's (the carry-over sealed it
 					// on the way, the schema only says JSON).
 					const carried = credential as Credential;
 					const wanted = new Set(among);

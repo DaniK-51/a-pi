@@ -2,7 +2,7 @@
 // machine there; when they may use another machine, its menu offers every place a terminal may open. A person who may
 // only watch gets neither.
 
-import { AddIcon, KeyboardArrowDownIcon, Menu, useMessages, usePopup } from "@earendil-works/pi-roam/v1/web";
+import { AddIcon, KeyboardArrowDownIcon, Menu, useMessages, usePopup } from "@danik-51/a-pi-roam/v1/web";
 import { memo } from "react";
 import { HOME_WORDS, type MachineRows, type PlaceWords, useLocationWords } from "./location-words.ts";
 import { messages } from "./messages.ts";

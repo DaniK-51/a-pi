@@ -1,7 +1,7 @@
 // Simplified Chinese catalog for pi.files.
 
-import { formatBytes, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/files";
+import { formatBytes, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/files";
 import { afterHan, beforeHan, spaced } from "./spacing.ts";
 
 export const catalog = {

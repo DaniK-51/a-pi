@@ -13,7 +13,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { stripVTControlCharacters } from "node:util";
-import { BROWSER_SKIP } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP } from "@danik-51/a-pi-roam/v1/testing";
 import { chromiumPath } from "../src/api/v1/testing/chromium-path.ts";
 
 /**
@@ -29,7 +29,7 @@ async function run(files: readonly string[], args: readonly string[] = []): Prom
 				"--conditions=source",
 				"--disable-warning=ExperimentalWarning",
 				"--import",
-				"@earendil-works/pi-roam/v1/testing/register",
+				"@danik-51/a-pi-roam/v1/testing/register",
 				"--test-force-exit",
 				"--test-reporter=spec",
 				...args,
@@ -228,7 +228,7 @@ describe("a component test's failures", { skip: BROWSER_SKIP }, () => {
 
 describe("the Chromium of a page test", () => {
 	it("is CHROMIUM_BIN's, else the PATH's, else the newest one Playwright downloaded, else none", async () => {
-		const home = await mkdtemp(join(tmpdir(), "pi-roam-chromium-"));
+		const home = await mkdtemp(join(tmpdir(), "a-pi-roam-chromium-"));
 		try {
 			const made = async (path: string) => {
 				await mkdir(dirname(join(home, path)), { recursive: true });

@@ -4,17 +4,17 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type JsonValue, obj, type TableItem, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
-import type { Location } from "@earendil-works/pi-roam/v1/harness";
+import { type JsonValue, obj, type TableItem, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import type { Location } from "@danik-51/a-pi-roam/v1/harness";
 import {
 	defineMentionType,
 	type MentionScope,
 	type MentionTypeName,
 	type MentionWhere,
-} from "@earendil-works/pi-roam/v1/mentions";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import type { MentionTypeEntry, MentionTypePage } from "@earendil-works/pi-roam/v1/web/mentions";
+} from "@danik-51/a-pi-roam/v1/mentions";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import type { MentionTypeEntry, MentionTypePage } from "@danik-51/a-pi-roam/v1/web/mentions";
 import { chipScopes, sameScope } from "../chip-scopes.ts";
 import type { Message } from "../chips.tsx";
 

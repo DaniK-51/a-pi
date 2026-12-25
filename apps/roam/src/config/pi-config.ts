@@ -4,9 +4,9 @@
 // observation (`adminProblems`: matcher URLs by a real parse, matcher folders full and made canonical, a Radius pin
 // refused). Who reports each section is `PiConfigFile.reporters`; the base's own entries are `piConfigReport`.
 
-import { arr, bool, int, map, oneOf, opt, type Static, str, union, unknown } from "@earendil-works/chord";
-import type { JsonValue } from "@earendil-works/chord/json";
-import { obj } from "@earendil-works/pi-schema";
+import { obj } from "@danik-51/a-pi-schema";
+import { arr, bool, int, map, oneOf, opt, type Static, str, union, unknown } from "@danik-51/chord";
+import type { JsonValue } from "@danik-51/chord/json";
 import { type ConfigSource, configSourceText } from "../api/v1/shared/config-layer.ts";
 import { pathOf, pathParts } from "../api/v1/shared/full-paths.ts";
 import { LISTEN_HOSTS, type ListenHost } from "../listen-hosts.ts";
@@ -108,7 +108,7 @@ export const AdminPiConfig = obj({
 /** The device policy's `pi.json` (see the schema). */
 export type AdminPiConfig = Static<typeof AdminPiConfig>;
 
-/** What `pi-roam config` shows of `pi.json`; open parts (a kind's `value`, matchers) only as set. */
+/** What `a-pi-roam config` shows of `pi.json`; open parts (a kind's `value`, matchers) only as set. */
 const PI_DISPLAY: ConfigDisplay = {
 	"/port": "value",
 	"/host": "value",

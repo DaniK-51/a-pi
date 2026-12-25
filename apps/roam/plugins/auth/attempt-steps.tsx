@@ -4,8 +4,7 @@
 // holds the steps only. A device code is for typing on any device, so its address shows as text under its link, and on
 // a desktop a QR code of it follows for a phone (the address with the code filled in, where the provider names one).
 
-import { Button, CopyButton, Input, Text } from "@earendil-works/elanor-react";
-import type { MessagesOf, Translator } from "@earendil-works/pi-roam/v1";
+import type { MessagesOf, Translator } from "@danik-51/a-pi-roam/v1";
 import {
 	ActionRow,
 	ErrorLine,
@@ -14,8 +13,9 @@ import {
 	useMessages,
 	useNarrowViewport,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
-import { QrCode } from "@earendil-works/pi-roam/v1/web/things";
+} from "@danik-51/a-pi-roam/v1/web";
+import { QrCode } from "@danik-51/a-pi-roam/v1/web/things";
+import { Button, CopyButton, Input, Text } from "@earendil-works/elanor-react";
 import { type ReactNode, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Attempt, Failure, Notice, Prompt, PromptId, Said } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -154,7 +154,7 @@ export function AttemptSteps({
 	);
 }
 
-/** Why the attempt ended, in the failure line, and pi-ai's words under it as a muted detail when kept. */
+/** Why the attempt ended, in the failure line, and a-pi-ai's words under it as a muted detail when kept. */
 function EndingRows({ ending, providerName }: { readonly ending: Failure; readonly providerName: string }) {
 	const { t } = useMessages(messages);
 	return (

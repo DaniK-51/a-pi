@@ -15,12 +15,12 @@
 // that code not out yet as not sent, and one handed over after it is refused so; a submit already out keeps its own
 // outcome.
 
-import { awaitWithContext, type Context, type Host, type PersonId, type SessionId } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import type { MentionWhere } from "@earendil-works/pi-roam/v1/mentions";
-import { AgentConversation } from "@earendil-works/pi-roam/v1/sessions";
-import { useAction, useHeld, useHost, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { useMainConversation } from "@earendil-works/pi-roam/v1/web/sessions";
+import { awaitWithContext, type Context, type Host, type PersonId, type SessionId } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import type { MentionWhere } from "@danik-51/a-pi-roam/v1/mentions";
+import { AgentConversation } from "@danik-51/a-pi-roam/v1/sessions";
+import { useAction, useHeld, useHost, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { useMainConversation } from "@danik-51/a-pi-roam/v1/web/sessions";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Attachers, type PartsReport } from "./attachers.tsx";
 import { isUpload, type Message, toParts } from "./chips.tsx";

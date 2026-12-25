@@ -7,7 +7,7 @@ import {
 	defineFacet,
 	type FacetHost,
 	type PiRoamPrincipal,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { InterfaceHarnessParts, ThingHarnessParts } from "./thing-harness.ts";
 import { KindTools } from "./thing-tools.ts";
 

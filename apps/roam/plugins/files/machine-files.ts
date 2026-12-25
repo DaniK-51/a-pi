@@ -1,9 +1,9 @@
 // One machine's `Files` as the reader reaches them from a workspace, held while a part shows them (`useHeld`).
 // `Files` gives no ticks, so every member is plain (`held.plain`).
 
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { type Hold, type PlainAccess, useHeld } from "@earendil-works/pi-roam/v1/web";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { type Hold, type PlainAccess, useHeld } from "@danik-51/a-pi-roam/v1/web";
 import { Files } from "./contract.ts";
 
 /** What a part calls of a machine's `Files`: its methods, every one plain. */

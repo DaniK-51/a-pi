@@ -1,7 +1,7 @@
 // What a failed SSH connection says to a person: plain words with what to do, ssh's own words as the details.
 // Never "exited N" as the message: an unknown failure says it couldn't connect, its words in the details.
 
-import { isChordError, type MessageData, type Problem } from "@earendil-works/pi-roam/v1";
+import { isChordError, type MessageData, type Problem } from "@danik-51/a-pi-roam/v1";
 import { MasterBackgrounded } from "./master.ts";
 import { messages } from "./messages.ts";
 
@@ -28,7 +28,7 @@ function messageOf(error: unknown, text: string): MessageData {
 		return messages.message("noSuchHost");
 	if (/Connection refused/i.test(text)) return messages.message("refused");
 	if (/timed out/i.test(text)) return messages.message("timedOut");
-	const daemon = /no pi-env daemon for (\S+)/.exec(text);
+	const daemon = /no a-pi-env daemon for (\S+)/.exec(text);
 	if (daemon !== null) return messages.message("noDaemon", daemon[1]!);
 	if (/ssh-agent is not available/.test(text)) return messages.message("noAgent");
 	return messages.message("connectFailed");

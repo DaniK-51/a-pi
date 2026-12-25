@@ -1,4 +1,4 @@
-// The providers plugin's contract (`@earendil-works/pi-roam/v1/providers`, target §7, §14): the model provider interface.
+// The providers plugin's contract (`@danik-51/a-pi-roam/v1/providers`, target §7, §14): the model provider interface.
 // A finished sign-in's credential stays on the server; only its attempt id reaches a make.
 
 import {
@@ -26,9 +26,9 @@ import {
 	unknown,
 	viewer,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { AttemptId } from "@earendil-works/pi-roam/v1/auth";
-import { ThinkingLevel } from "@earendil-works/pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { AttemptId } from "@danik-51/a-pi-roam/v1/auth";
+import { ThinkingLevel } from "@danik-51/a-pi-roam/v1/harness";
 import { BUILT_IN_PROVIDERS } from "./kinds.ts";
 import { messages } from "./messages.ts";
 import { providersPlugin } from "./plugin.ts";
@@ -37,17 +37,17 @@ export { BUILT_IN_PROVIDERS, providerTypeOf } from "./kinds.ts";
 // The plugin's message catalog, for translations (`translations`).
 export { messages } from "./messages.ts";
 
-/** A model's id within its model provider (pi-ai's `Model.id`): made where pi-ai's models become a provider's. */
+/** A model's id within its model provider (a-pi-ai's `Model.id`): made where a-pi-ai's models become a provider's. */
 export type ModelId = Brand<string, "pi.providers.model">;
 export const ModelId = str<ModelId>();
 
-/** A pi-ai provider's id (`anthropic`): what a built-in kind signs in, refreshes and lists models with. */
+/** A a-pi-ai provider's id (`anthropic`): what a built-in kind signs in, refreshes and lists models with. */
 export type ProviderTypeId = Brand<string, "pi.providers.providerType">;
 export const ProviderTypeId = str<ProviderTypeId>();
 
 /**
  * The APIs a compatible endpoint speaks (`pi.providers.compatible`), and a built-in kind's custom model may use beside
- * its provider's own: pi-ai's request code of each, loaded at the first request.
+ * its provider's own: a-pi-ai's request code of each, loaded at the first request.
  */
 export const COMPATIBLE_APIS = [
 	"openai-completions",
@@ -63,7 +63,7 @@ export const CompatibleApi = oneOf(...COMPATIBLE_APIS);
 /** An API a compatible endpoint speaks (see `COMPATIBLE_APIS`). */
 export type CompatibleApi = Static<typeof CompatibleApi>;
 
-/** The provider type of a compatible endpoint's rows: no pi-ai provider has this id (a test pins it). */
+/** The provider type of a compatible endpoint's rows: no a-pi-ai provider has this id (a test pins it). */
 export const COMPATIBLE_TYPE = "compatible" as ProviderTypeId;
 
 /** A compatible endpoint's provider name, as everyone let in sees it: a stable label, never its address. */
@@ -139,7 +139,7 @@ export const ModelCost = obj({ input: num(), output: num(), cacheRead: num(), ca
 
 /**
  * A model's summary, as pickers, `models__list` and the Settings part show it (one model's definition: `definition`).
- * `thinkingLevels`: the levels it runs at, in `THINKING_LEVELS`' order (pi-ai's `getSupportedThinkingLevels`; `off`
+ * `thinkingLevels`: the levels it runs at, in `THINKING_LEVELS`' order (a-pi-ai's `getSupportedThinkingLevels`; `off`
  * alone for a model that doesn't reason). A choice of another level runs at the nearest of them, the next higher one
  * first.
  */
@@ -170,7 +170,7 @@ export const ModelCatalog = union([
 export type ModelCatalog = Static<typeof ModelCatalog>;
 
 /**
- * What everyone let in on a model provider sees of its login: its pi-ai provider (`providerType` its id,
+ * What everyone let in on a model provider sees of its login: its a-pi-ai provider (`providerType` its id,
  * `providerName` its name, "Anthropic"), how it signed in, whether its credential needs sign-in again (`signInAgain`),
  * and whether its models can be listed now (`catalog`). Its account's models are a list of their own
  * (`ModelProvider`'s `models`).
@@ -186,7 +186,7 @@ export const ModelProviderInfo = obj({
 /** What everyone let in on a model provider sees of its login (see `ModelProviderInfo`). */
 export type ModelProviderInfo = Static<typeof ModelProviderInfo>;
 
-/** One model request's auth (pi-ai's `AuthResult`): its key, headers and address, the provider's settings, a label. */
+/** One model request's auth (a-pi-ai's `AuthResult`): its key, headers and address, the provider's settings, a label. */
 export const RequestAuth = obj({
 	auth: obj({ apiKey: opt(str()), headers: opt(map(union([str(), nul()]))), baseUrl: opt(str()) }),
 	env: opt(map(str())),
@@ -211,19 +211,19 @@ export const ModelsRefreshedAt = union([
 export type ModelsRefreshedAt = Static<typeof ModelsRefreshedAt>;
 
 /**
- * Which of pi-ai's prompt cache retention tiers a request asks for: `short` or `long`. How long each lasts is the
- * model's (pi-ai's `model.promptCache`, in seconds); what a request asking for it sends is pi-ai's, per API, also on a
+ * Which of a-pi-ai's prompt cache retention tiers a request asks for: `short` or `long`. How long each lasts is the
+ * model's (a-pi-ai's `model.promptCache`, in seconds); what a request asking for it sends is a-pi-ai's, per API, also on a
  * model without that tier.
  */
 export const PromptCacheRetention = oneOf("short", "long");
 
-/** Which of pi-ai's prompt cache retention tiers a request asks for (see `PromptCacheRetention`). */
+/** Which of a-pi-ai's prompt cache retention tiers a request asks for (see `PromptCacheRetention`). */
 export type PromptCacheRetention = Static<typeof PromptCacheRetention>;
 
 /**
  * A model provider's prompt cache settings: which retention tier its requests ask for (`retention`), and
  * whether a session's worker keeps a conversation's entry warm (`warm`: before it expires, it sends the conversation's
- * last request again with a one-token cap, while pi-ai's policy says that pays off, for at most an hour after the
+ * last request again with a one-token cap, while a-pi-ai's policy says that pays off, for at most an hour after the
  * request, half an hour once the run settled). A request that asks for no caching itself (a compaction's) keeps that.
  */
 export const PromptCache = obj({ retention: PromptCacheRetention, warm: bool() });
@@ -289,7 +289,7 @@ export const ModelProvider = providersPlugin.interface("model-provider", {
 export type ProviderId = IdOf<typeof ModelProvider>;
 export const ProviderId = str<ProviderId>();
 
-/** One prompt cache retention tier a model offers, with how long its entries live (pi-ai's `model.promptCache`). */
+/** One prompt cache retention tier a model offers, with how long its entries live (a-pi-ai's `model.promptCache`). */
 export const PromptCacheTier = obj({ retention: PromptCacheRetention, seconds: int({ min: 1 }) });
 
 /** One prompt cache retention tier a model offers (see `PromptCacheTier`). */
@@ -315,7 +315,7 @@ export const ModelProviderPromptCache = providersPlugin.remote("model-provider-p
 /** A make's input: a person's finished sign-in (none only for a provider kept from a file: the server sets that). */
 export const ModelProviderInput = obj({ attempt: opt(AttemptId) });
 
-/** A model's fields as Settings and the `config` tool show them (pi-ai's `Model`, the parts the model sheet draws). */
+/** A model's fields as Settings and the `config` tool show them (a-pi-ai's `Model`, the parts the model sheet draws). */
 export const ModelFields = obj({
 	name: str(),
 	api: str(),
@@ -417,7 +417,7 @@ const CONFIG_TICKS = {
 } as const;
 
 /**
- * The kind of pi-ai's built-in provider `providerType`, `<plugin>.<id>`: a model provider people make by signing in,
+ * The kind of a-pi-ai's built-in provider `providerType`, `<plugin>.<id>`: a model provider people make by signing in,
  * configurable (`CONFIG_STATE`: Configure and Sign in), its key's source (`source`, `LoginSourceInfo`: a sign-in, an
  * owner's key value, none) and the last request's `problem`, plain: everyone let in sees them, as `info`. Its make's
  * sign-in is optional for a provider kept from a file.
@@ -439,7 +439,7 @@ export function builtInModelProvider(providerType: string) {
 export type BuiltInModelProvider = ReturnType<typeof builtInModelProvider>;
 
 /**
- * One kind per provider of `BUILT_IN_PROVIDERS`, in its order (pinned to pi-ai by a test), made at the first call:
+ * One kind per provider of `BUILT_IN_PROVIDERS`, in its order (pinned to a-pi-ai by a test), made at the first call:
  * every plugin importing this contract has its own copy of it, and its more than 40 kinds are not made in a copy that
  * never asks for them (a worker's start pays each copy).
  */
@@ -490,7 +490,7 @@ const builtInKinds = new Map<string, BuiltInModelProvider>();
 /**
  * One model provider's models as a picker lists them: the model provider (its thing's id), its name as people know it
  * there (`name`: the thing's, "Personal Radius", else its provider's when the thing has none; what tells two logins
- * of one provider apart), its pi-ai provider's name (`providerName`: "Radius") and its account's models.
+ * of one provider apart), its a-pi-ai provider's name (`providerName`: "Radius") and its account's models.
  */
 export const ProviderRows = obj({ provider: ProviderId, name: str(), providerName: str(), models: arr(ModelInfo) });
 
@@ -505,7 +505,7 @@ export type TypedModelType = Static<typeof TypedModelType>;
 
 /**
  * One image or classifier model as a model provider offers it: its type, id and name, and what it takes and gives
- * (`input`: pi-ai's input modalities, `text` and `image`; `output`, an image model's: `image`, perhaps `text`).
+ * (`input`: a-pi-ai's input modalities, `text` and `image`; `output`, an image model's: `image`, perhaps `text`).
  */
 export const TypedModelInfo = obj({
 	type: TypedModelType,
@@ -548,7 +548,7 @@ export type ListedProvider = Static<typeof ListedProvider>;
  * composer and worker `own`, a start screen or a make form `new`), and `own` of a workspace that is no session lists
  * none (no such agents). `complete` once the agents' answers are in and every listed provider has its rows; while not,
  * only providers listed before stay listed (a provider is never listed before its models; what takes away applies at
- * once). The server and a session's own worker of its `own` list (`worker`) also get one model's definition (pi-ai's
+ * once). The server and a session's own worker of its `own` list (`worker`) also get one model's definition (a-pi-ai's
  * `Model`) as its provider's account has it now, the merged rows filtered by a search, and the listed providers' image
  * and classifier models (`typed`, never in the rows: pickers and the chat list show chat models only).
  */
@@ -566,7 +566,7 @@ export const SessionModels = providersPlugin.remote("session-models", {
 	state: { complete: bool(), providers: arr(ProviderId), listed: listOf(ListedProvider) },
 	methods: {
 		/**
-		 * Model `model` of model provider `provider` as pi-ai's definition (a chat model its rows offer, or an image or
+		 * Model `model` of model provider `provider` as a-pi-ai's definition (a chat model its rows offer, or an image or
 		 * classifier model its kind's `typed` offers); refused for one not listed or not offered.
 		 */
 		definition: method(obj({ provider: ProviderId, model: ModelId }), unknown()),

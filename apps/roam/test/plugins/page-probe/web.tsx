@@ -2,8 +2,8 @@
 // the address shown live, a button that pushes a history entry, a field whose text it echoes, and a button that logs
 // an error.
 
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { PageRoot } from "@earendil-works/pi-roam/v1/web/kit";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { PageRoot } from "@danik-51/a-pi-roam/v1/web/kit";
 import { useEffect, useState } from "react";
 
 export default defineFacet((_host, self) => {

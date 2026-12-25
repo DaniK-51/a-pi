@@ -2,24 +2,24 @@
 // Its byte stream goes through the server's relay, so every channel opens in one place, where its outcome becomes the
 // machine's last problem and a disconnect closes it. The relay's ticket is asked anew at each start: a relay that
 // restarted gives another. The connect waits for the agent's `hello`, so a machine that can't be reached now makes it
-// unavailable. Its HTTP requests go through `pi-env http` on the same connection (`connectionFetch`). `connections`
+// unavailable. Its HTTP requests go through `a-pi-env http` on the same connection (`connectionFetch`). `connections`
 // keeps each connection by host for the machine's forward carrier. The keeper closes what a connect opened.
 
-import { BACKGROUND_CONTEXT, type Context, type FolderPath, type Reference } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT, type Context, type FolderPath, type Reference } from "@danik-51/a-pi-roam/v1";
 import {
 	Connection,
 	connectionFetch,
 	placedFolder,
 	RemoteExecutionEnv,
 	remoteUploadsDir,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import {
 	keptTerminals,
 	type MachineConnection,
 	type MachineConnector,
 	type MachineHost,
 	type MachinePlatform,
-} from "@earendil-works/pi-roam/v1/server/environments";
+} from "@danik-51/a-pi-roam/v1/server/environments";
 import { RadiusMachine, type RadiusMachineId } from "./contract.ts";
 import type { RadiusChannels } from "./machine-channels.ts";
 import { filesOf } from "./own.ts";

@@ -4,10 +4,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, plugin, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { ids, Place } from "@earendil-works/pi-roam/v1/testing";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { useWorkspace, workspaceView } from "@earendil-works/pi-roam/v1/web";
+import { defineFacet, plugin, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { ids, Place } from "@danik-51/a-pi-roam/v1/testing";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useWorkspace, workspaceView } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useEffect } from "react";
 import { useViewOrder, type ViewPick } from "../src/things/use-view-order.ts";

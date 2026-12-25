@@ -69,7 +69,7 @@ import {
 	union,
 	Workspace,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type Agent,
 	CODEMODE_TOOL_NAME,
@@ -78,7 +78,7 @@ import {
 	namespacesOf,
 	section,
 	WorkerRuntime,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import { kindWord, noPlace, WORKSPACE_FROM } from "./agent-make.ts";
 import { archivedTool, archiveTool, restoreTool } from "./archive-tool.ts";
 import { HarnessPlugins, SessionHarness, shownText } from "./contract.worker.ts";

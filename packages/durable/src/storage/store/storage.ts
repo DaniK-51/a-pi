@@ -10,10 +10,10 @@ import {
 	type SeriesCommit,
 	type Store,
 	StoreOwnerTables,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { SqliteExecutor } from "@earendil-works/chord/sqlite";
+} from "@danik-51/chord";
+import type { Context } from "@danik-51/chord/context";
+import type { JsonValue } from "@danik-51/chord/json";
+import type { SqliteExecutor } from "@danik-51/chord/sqlite";
 import { StorageRequestError } from "../../errors.ts";
 import { idFromNumber, seqFromNumber } from "../../ids.ts";
 import type {

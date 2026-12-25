@@ -5,11 +5,11 @@
 // (`~c/<conversation>/~entry/<n>`). An older address of a subagent's whole view (`~c/<conversation>`, with a view of
 // its area after it) shows the session's, its view kept.
 
-import type { EntryId } from "@earendil-works/pi-durable";
-import { checkValue, type RequestId, type SessionId, type ThingId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import type { RouteShape } from "@earendil-works/pi-roam/v1/web";
-import type { Route } from "@earendil-works/pi-roam/v1/web/kit";
+import type { EntryId } from "@danik-51/a-pi-durable";
+import { checkValue, type RequestId, type SessionId, type ThingId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import type { RouteShape } from "@danik-51/a-pi-roam/v1/web";
+import type { Route } from "@danik-51/a-pi-roam/v1/web/kit";
 import { CodingApp } from "./plugin.ts";
 
 /**

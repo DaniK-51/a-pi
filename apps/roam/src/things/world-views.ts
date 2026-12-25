@@ -54,7 +54,7 @@ import {
 	type ThingOrWorkspaceId,
 	type WorkspaceId,
 	type WorkspacePath,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type { Caches, GroupLine, MarkLine, PartyRowLine, PlaceLine, ThingLine, WorkspaceLine } from "./caches.ts";
 import { asThing, asWorkspace, partyKey, partyOf } from "./contract.ts";
 import { Expiries, type Expiry, type WorldClock } from "./expiries.ts";

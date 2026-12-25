@@ -1,6 +1,6 @@
 // The private search contracts: a session worker reports only its own session.
 
-import type { EntryId } from "@earendil-works/pi-durable";
+import type { EntryId } from "@danik-51/a-pi-durable";
 import {
 	arr,
 	EpochMs,
@@ -14,8 +14,8 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/pi-roam/v1";
-import { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
 import { searchPlugin } from "./plugin.ts";
 
 const Through = int<EntryId | 0>({ min: 0 });

@@ -3,9 +3,9 @@
 // bubble, sender line and time the transcript's, by its author, its body the renderer's. Its data is typed by its
 // entry kind and never checked here.
 
-import type { JsonValue } from "@earendil-works/pi-roam/v1";
-import { drawnInput } from "@earendil-works/pi-roam/v1/harness";
-import { type EntryRecord, useRegistry } from "@earendil-works/pi-roam/v1/web";
+import type { JsonValue } from "@danik-51/a-pi-roam/v1";
+import { drawnInput } from "@danik-51/a-pi-roam/v1/harness";
+import { type EntryRecord, useRegistry } from "@danik-51/a-pi-roam/v1/web";
 import { type ReactNode, use, useMemo } from "react";
 import { contentOf, imagesOf, sentAtOf, textOf } from "../content.ts";
 import { type EntryRendererEntry, EntryRenderers } from "../contract.web.ts";

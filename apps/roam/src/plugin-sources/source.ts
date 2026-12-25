@@ -7,8 +7,8 @@ import { realpathSync } from "node:fs";
 import { readdir, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import { isAbsolute, join, resolve, sep } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
-import type { PluginSourceKey } from "@earendil-works/pi-roam/v1";
+import type { PluginSourceKey } from "@danik-51/a-pi-roam/v1";
+import type { Context } from "@danik-51/chord/context";
 import semver from "semver";
 import { KINDS } from "../app.ts";
 

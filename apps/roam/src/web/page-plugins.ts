@@ -11,7 +11,7 @@ import {
 	isChordError,
 	type PiRoamPrincipal,
 	type PluginFailure,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { failedPlugins } from "../failure-lines.ts";
 import { PagePlugins } from "../page-plugins.ts";
 
@@ -41,7 +41,7 @@ function send(host: Host<PiRoamPrincipal>, failed: FailedPlugin[]): void {
 		.root(async (ctx) => (await ctx.get(PagePlugins, {})).failed({ failed }, ctx), BACKGROUND_CONTEXT)
 		.catch((error: unknown) => {
 			if (isChordError(error, "forbidden")) return;
-			console.error("pi-roam: the page's plugin failures did not reach the server:", error);
+			console.error("a-pi-roam: the page's plugin failures did not reach the server:", error);
 		});
 }
 

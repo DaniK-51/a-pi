@@ -8,8 +8,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { GroupId, PersonId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, ids, PHONE, pageWorld, type StoreWrites } from "@earendil-works/pi-roam/v1/testing";
+import type { GroupId, PersonId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, ids, PHONE, pageWorld, type StoreWrites } from "@danik-51/a-pi-roam/v1/testing";
 import { at, pathTo, press, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { paging, personOf } from "../../../test/test-app-page.ts";
 

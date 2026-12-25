@@ -2,17 +2,10 @@
 // The home is `Files`' followed `home` (one reference per page, shared by every caller); until it is known, or for a
 // reader the machine rule keeps out, the folder reads from its root.
 
-import {
-	type FolderPath,
-	fromHome,
-	pathBelow,
-	pathParts,
-	type Static,
-	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import type { MachineId, MachineRow } from "@earendil-works/pi-roam/v1/environments";
-import { Files } from "@earendil-works/pi-roam/v1/files";
-import { useHeld, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { type FolderPath, fromHome, pathBelow, pathParts, type Static, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { MachineId, MachineRow } from "@danik-51/a-pi-roam/v1/environments";
+import { Files } from "@danik-51/a-pi-roam/v1/files";
+import { useHeld, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { messages } from "./messages.ts";
 import type { TerminalPlace } from "./own.ts";
 

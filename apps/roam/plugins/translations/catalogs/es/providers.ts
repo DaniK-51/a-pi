@@ -1,7 +1,7 @@
 // Spanish catalog for pi.providers.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/providers";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/providers";
 
 /** How `refreshedAt` shows the time. */
 const REFRESHED: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };
@@ -140,7 +140,7 @@ export const catalog = {
 		keptField: (file: string) => `Definido en ${file} de este Pi: edita el archivo para cambiarlo.`,
 		keyInFile: (file: string) => `Su clave está definida en ${file}: aquí no se inicia sesión.`,
 		keeperWaiting: "Ahora no se puede cargar su proveedor: se mantiene como estaba.",
-		keptPending: "Su entrada en models.json no está en vigor ahora: consulta `pi-roam config check`.",
+		keptPending: "Su entrada en models.json no está en vigor ahora: consulta `a-pi-roam config check`.",
 		configNoLongerFits: "Su configuración ya no encaja: edítala como JSON.",
 		connection: "Conexión",
 		advanced: "Avanzado",

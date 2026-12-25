@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { AddThing, ThingPart } from "@earendil-works/pi-roam/v1/web";
+import { AddThing, ThingPart } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { worldPage } from "../../../test/world-page.tsx";
 import { DocsToolsKind } from "../contract.ts";

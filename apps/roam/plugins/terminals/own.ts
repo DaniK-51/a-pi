@@ -23,9 +23,9 @@ import {
 	TypedPath,
 	union,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { type MachineAccess, MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { Location, LocationInput } from "@earendil-works/pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { type MachineAccess, MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { Location, LocationInput } from "@danik-51/a-pi-roam/v1/harness";
 import { TerminalId } from "./contract.ts";
 import { terminalsPlugin } from "./plugin.ts";
 
@@ -329,7 +329,7 @@ export const TerminalTools = terminalsPlugin.remote("terminal-tools", {
 	},
 });
 
-/** A kept terminal's id on its machine (pi-env's): what `MachineTerminals.kill` names. */
+/** A kept terminal's id on its machine (a-pi-env's): what `MachineTerminals.kill` names. */
 export const KeptId = str({ min: 1, max: 200 });
 
 /**

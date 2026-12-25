@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it, mock } from "node:test";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { Reports } from "../reports.ts";
 
 let errors: string[];
@@ -31,7 +31,7 @@ describe("reports", () => {
 		r.failed("a", "part", new Error("part broke"));
 		r.failed("a", "env", new Error("env broke"));
 		assert.deepEqual([reports("part broke"), reports("env broke")], [2, 2]);
-		assert.ok(errors.every((line) => line.includes("pi-roam harness: session s1: ")));
+		assert.ok(errors.every((line) => line.includes("a-pi-roam harness: session s1: ")));
 	});
 
 	it("reports a list's refused entries as they come, forgetting those given right since", () => {

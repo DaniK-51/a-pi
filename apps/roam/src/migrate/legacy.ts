@@ -1,6 +1,6 @@
 // The pre-reset build's `migrate` functions, frozen (ERNDL-1192): a stored value written below its definition's newest
 // pre-reset version is in an older shape that the pre-reset build migrated on every read and never wrote back, and the
-// reset build reads it as version 1, today's shape, with no migration left. `pi-roam migrate` brings each such value
+// reset build reads it as version 1, today's shape, with no migration left. `a-pi-roam migrate` brings each such value
 // to the pre-reset newest shape with these, before renumbering. Copied from main at 3f5ab4750d as they were (the
 // casts read what the older version's schema checked when the value was written); never changed, since the stores
 // they read never change either.
@@ -10,7 +10,7 @@
 // version 3 (a live one is refused, a terminal one never runs again); requests of `pi.things.thing` version 1 (their
 // input and answer are version 2's as they are).
 
-import type { JsonValue } from "@earendil-works/chord/json";
+import type { JsonValue } from "@danik-51/chord/json";
 
 /** A value stored at version `from` in the newest pre-reset version's shape. */
 export type Migrate = (old: JsonValue, from: number) => JsonValue;
@@ -36,7 +36,7 @@ export const LEGACY_CELLS: { readonly [column: string]: Migrate } = {
 		const v2 = from === 1 ? withHere(old) : old;
 		return v2 === null ? null : { ...asObj(v2), placeAtLeast: null };
 	},
-	// Version 2: an `AccountCatalog`; pi.dev's `lastModified` and `etag` go.
+	// Version 2: an `AccountCatalog`; github.com/DaniK-51/a-pi's `lastModified` and `etag` go.
 	"pi.radius.models-lists.entry": (old) => {
 		const v1 = asObj(old);
 		return { models: v1.models!, checkedAt: v1.checkedAt ?? 0, source: v1.source! };

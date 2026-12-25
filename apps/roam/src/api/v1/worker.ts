@@ -1,53 +1,39 @@
-// Pi Roam's API v1 for worker facets (`@earendil-works/pi-roam/v1/worker`): the base's names for a session's worker and
+// Pi Roam's API v1 for worker facets (`@danik-51/a-pi-roam/v1/worker`): the base's names for a session's worker and
 // the packages it pins. One instance per worker, a plugin inlines none of them: the harness must share the worker's one
 // Durable.
 
-import { type ChordStore, defineRegistry, type Host } from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import type { ImageProcessor } from "@earendil-works/pi-durable/tools";
+import type { ImageProcessor } from "@danik-51/a-pi-durable/tools";
+import { type ChordStore, defineRegistry, type Host } from "@danik-51/chord";
+import type { Context } from "@danik-51/chord/context";
 import type { PiRoamPrincipal } from "../../app.ts";
 // Load `/v1` before the things contracts below, including when a plugin imports only `/v1/worker`.
 import "./index.ts";
 import type { SessionId } from "./shared/ids.ts";
 
-// Chord's `uuidv7`, `/v1`'s: it takes the place of pi-ai's (its root is re-exported whole below), so every `/v1*` entry
-// gives the same function, one generator for the ids Pi Roam and its plugins mint (pi-ai and Durable keep their own).
-export { uuidv7 } from "@earendil-works/chord";
-// Chord's sync layer, for the backup plugin's worker facet: uploads from a store's outbox.
-export {
-	FileSyncStateStore,
-	FlushScheduler,
-	type PutBatchResult,
-	type SessionSyncUploader,
-	type SyncBody,
-	type SyncFileSystem,
-	type UploadResult,
-	uploadSession,
-} from "@earendil-works/chord/sync";
-// Both roots name a JSON object type: pi-ai's (the same shape as Durable's).
-export type { JsonObject } from "@earendil-works/pi-ai";
-// Durable's and pi-ai's roots whole, tied to the versions Pi Roam pins.
-export * from "@earendil-works/pi-ai";
-// pi-ai's request code of each API a compatible endpoint speaks (and a built-in model provider's custom model on
+// Both roots name a JSON object type: a-pi-ai's (the same shape as Durable's).
+export type { JsonObject } from "@danik-51/a-pi-ai";
+// Durable's and a-pi-ai's roots whole, tied to the versions Pi Roam pins.
+export * from "@danik-51/a-pi-ai";
+// a-pi-ai's request code of each API a compatible endpoint speaks (and a built-in model provider's custom model on
 // another API than its provider's), each loaded at its first request.
-export { anthropicMessagesApi } from "@earendil-works/pi-ai/api/anthropic-messages.lazy";
-export { googleGenerativeAIApi } from "@earendil-works/pi-ai/api/google-generative-ai.lazy";
-export { mistralConversationsApi } from "@earendil-works/pi-ai/api/mistral-conversations.lazy";
-export { openAICompletionsApi } from "@earendil-works/pi-ai/api/openai-completions.lazy";
-export { openAIResponsesApi } from "@earendil-works/pi-ai/api/openai-responses.lazy";
-export { CodemodeSandbox, type CodemodeSandboxBase, toCodemodeIdentifier } from "@earendil-works/pi-codemode";
-export * from "@earendil-works/pi-durable";
+export { anthropicMessagesApi } from "@danik-51/a-pi-ai/api/anthropic-messages.lazy";
+export { googleGenerativeAIApi } from "@danik-51/a-pi-ai/api/google-generative-ai.lazy";
+export { mistralConversationsApi } from "@danik-51/a-pi-ai/api/mistral-conversations.lazy";
+export { openAICompletionsApi } from "@danik-51/a-pi-ai/api/openai-completions.lazy";
+export { openAIResponsesApi } from "@danik-51/a-pi-ai/api/openai-responses.lazy";
+export { CodemodeSandbox, type CodemodeSandboxBase, toCodemodeIdentifier } from "@danik-51/a-pi-codemode";
+export * from "@danik-51/a-pi-durable";
 // `namespacesOf`: the namespace of each tool an agent's extensions bring, what `api()` lists a tool under (the
 // harness's lookup says which kinds have tools in the calling conversation).
-export { CODEMODE_TOOL_NAME, createCodemodeExtension, namespacesOf } from "@earendil-works/pi-durable/codemode";
-export type { ExecutionEnv } from "@earendil-works/pi-durable/env";
-export { NodeExecutionEnv } from "@earendil-works/pi-durable/env/node";
-export { createFitImagesExtension, fitImages } from "@earendil-works/pi-durable/images/fit";
-export { StoreStorage } from "@earendil-works/pi-durable/storage/store";
-export { createCodingTools, type ImageProcessor, imageLimits } from "@earendil-works/pi-durable/tools";
-// pi-env's client, for machine kinds' environments (This device through its daemon, remote machines: an SSH host's
+export { CODEMODE_TOOL_NAME, createCodemodeExtension, namespacesOf } from "@danik-51/a-pi-durable/codemode";
+export type { ExecutionEnv } from "@danik-51/a-pi-durable/env";
+export { NodeExecutionEnv } from "@danik-51/a-pi-durable/env/node";
+export { createFitImagesExtension, fitImages } from "@danik-51/a-pi-durable/images/fit";
+export { StoreStorage } from "@danik-51/a-pi-durable/storage/store";
+export { createCodingTools, type ImageProcessor, imageLimits } from "@danik-51/a-pi-durable/tools";
+// a-pi-env's client, for machine kinds' environments (This device through its daemon, remote machines: an SSH host's
 // connection, a Radius machine's relayed channel as a `Transport`) and programs started there with plain pipes
-// (`openProcess`) and HTTP requests sent from there (`connectionFetch`: `pi-env http` on its connection), and where a
+// (`openProcess`) and HTTP requests sent from there (`connectionFetch`: `a-pi-env http` on its connection), and where a
 // machine's uploads go (`envPathsOn` for This device, `remoteUploadsDir` from a daemon's `hello`); the daemons it
 // starts are found by `piEnvDaemons` (exported below).
 export {
@@ -66,8 +52,8 @@ export {
 	sshConnection,
 	type Transport,
 	type TransportEvents,
-} from "@earendil-works/pi-env";
-// pi-mcp's tool helpers, for the MCP servers' tools in code mode (the mcp plugin's part): a tool's name as pi names it,
+} from "@danik-51/a-pi-env";
+// a-pi-mcp's tool helpers, for the MCP servers' tools in code mode (the mcp plugin's part): a tool's name as pi names it,
 // a server's one-line summary, a tool's input schema as a tool declares it, its result's schema, and its result as
 // model content. Its client over a program's pipes, for the stdio servers of `mcp.json` files the worker starts where
 // the agents work, with the errors a failed connect tells apart (all those the server's API has, so the mcp plugin's
@@ -96,11 +82,25 @@ export {
 	StreamableHttpTransport,
 	toMcpModelContent,
 	validateMcpServerConfig,
-} from "@earendil-works/pi-mcp";
-export { type McpAuthProvider, McpOAuthAuthorizationRequiredError } from "@earendil-works/pi-mcp/oauth";
-export { type PiEnvDaemons, piEnvDaemons } from "../../daemons.ts";
+} from "@danik-51/a-pi-mcp";
+export { type McpAuthProvider, McpOAuthAuthorizationRequiredError } from "@danik-51/a-pi-mcp/oauth";
+// Chord's `uuidv7`, `/v1`'s: it takes the place of a-pi-ai's (its root is re-exported whole below), so every `/v1*` entry
+// gives the same function, one generator for the ids Pi Roam and its plugins mint (a-pi-ai and Durable keep their own).
+export { uuidv7 } from "@danik-51/chord";
+// Chord's sync layer, for the backup plugin's worker facet: uploads from a store's outbox.
+export {
+	FileSyncStateStore,
+	FlushScheduler,
+	type PutBatchResult,
+	type SessionSyncUploader,
+	type SyncBody,
+	type SyncFileSystem,
+	type UploadResult,
+	uploadSession,
+} from "@danik-51/chord/sync";
 // Where Pi Roam's code is on this machine, as the server names it too: the docs plugin's prompt section reads it here.
-export { PI_ROAM_CODE, type PiRoamCode } from "../../pi-roam-code.ts";
+export { PI_ROAM_CODE, type PiRoamCode } from "../../a-pi-roam-code.ts";
+export { type PiEnvDaemons, piEnvDaemons } from "../../daemons.ts";
 // The one placing of a typed folder by its machine's environment (the server's too: one mint), for a worker's make
 // whose input takes a placed folder (session defaults' location, through the agents' environment there).
 export { placedFolder } from "../../placed-folder.ts";
@@ -134,7 +134,7 @@ export type WorkerRuntime = {
 	readonly images: ImageProcessor;
 	/**
 	 * Where code mode's scripts run: `worker`, the entry each script's worker thread starts from (`undefined`:
-	 * pi-codemode's own worker file).
+	 * a-pi-codemode's own worker file).
 	 */
 	readonly codemode: { readonly worker: URL | undefined };
 	/**

@@ -91,7 +91,7 @@ export function nodePlatform(info: Pick<RemoteInfo, "os" | "arch">): { platform:
 /** What a transport tells its connection; nothing after `end`. */
 export interface TransportEvents {
 	/**
-	 * Bytes from the daemon as `pi-env serve` writes them to stdout: its sync line `PI-ENV <token>\n` (anything before it
+	 * Bytes from the daemon as `a-pi-env serve` writes them to stdout: its sync line `PI-ENV <token>\n` (anything before it
 	 * is logged as noise), then frames. Chunk boundaries carry no meaning.
 	 */
 	data(chunk: Uint8Array): void;
@@ -101,7 +101,7 @@ export interface TransportEvents {
 	end(reason: string | RemoteError): void;
 }
 
-/** A byte stream to one daemon, as its stdin and stdout are for `pi-env serve --token <token>`. */
+/** A byte stream to one daemon, as its stdin and stdout are for `a-pi-env serve --token <token>`. */
 export interface Transport {
 	/** Bytes to the daemon: frames, as on its stdin. */
 	write(data: Uint8Array): void;
@@ -116,7 +116,7 @@ export type ConnectionOptions = (
 	| {
 			/**
 			 * Command that starts the daemon, before its `serve --token <hex>` arguments, e.g. `["ssh", "-T", "--", "host",
-			 * "~/.local/share/pi/tools/pi-env"]`. A function computes it at each start (detecting and deploying first, for
+			 * "~/.local/share/pi/tools/a-pi-env"]`. A function computes it at each start (detecting and deploying first, for
 			 * example); its failure fails that start, and the next request tries again. Its `signal` aborts when the
 			 * connection closes: what it runs then stops, and it settles once that is gone.
 			 */
@@ -276,7 +276,7 @@ class Session {
 }
 
 /**
- * One connection to a pi-env daemon: started lazily on the first request and started again after it is lost. Requests
+ * One connection to a a-pi-env daemon: started lazily on the first request and started again after it is lost. Requests
  * in flight when it is lost fail with code `unknown`; for mutations their outcome is then unknown.
  */
 export class Connection {
@@ -312,7 +312,7 @@ export class Connection {
 		if (options.session !== undefined) {
 			const current = this.#session;
 			if (current === undefined || current.id !== options.session || !current.live) {
-				throw lost("pi-env connection lost");
+				throw lost("a-pi-env connection lost");
 			}
 			return this.#send(current, op, json, options);
 		}
@@ -352,7 +352,7 @@ export class Connection {
 	}
 
 	#send(session: Session, op: string, json: Json, options: RequestOptions): Promise<Reply> {
-		if (!session.live) return Promise.reject(lost("pi-env connection lost"));
+		if (!session.live) return Promise.reject(lost("a-pi-env connection lost"));
 		const id = this.#nextId++;
 		return new Promise((resolve, reject) => {
 			let grace: ReturnType<typeof setTimeout> | undefined;
@@ -437,13 +437,13 @@ export class Connection {
 		}
 		this.#session = session;
 		const startTimer = setTimeout(
-			() => fail(lost(`pi-env did not answer within ${START_TIMEOUT_MS / 1000} s`)),
+			() => fail(lost(`a-pi-env did not answer within ${START_TIMEOUT_MS / 1000} s`)),
 			START_TIMEOUT_MS,
 		);
 		session.timer = setInterval(() => {
 			this.#write(session, frame(PING, 0, {}));
 			if (ready && Date.now() - session.lastSeen > SILENCE_LIMIT_MS) {
-				this.#teardown(session, lost("pi-env connection timed out"));
+				this.#teardown(session, lost("a-pi-env connection timed out"));
 			}
 		}, PING_INTERVAL_MS);
 		session.timer.unref();
@@ -513,7 +513,7 @@ export class Connection {
 		while (session.live && session.buffered >= 4) {
 			const length = session.peek(4).readUInt32BE(0);
 			if (length < 9 || length > MAX_FRAME) {
-				this.#teardown(session, lost("Corrupt frame from pi-env"));
+				this.#teardown(session, lost("Corrupt frame from a-pi-env"));
 				return;
 			}
 			if (session.buffered < 4 + length) return;
@@ -529,7 +529,7 @@ export class Connection {
 					throw new Error("not an object");
 				json = parsed as Json;
 			} catch {
-				this.#teardown(session, lost("Corrupt frame from pi-env"));
+				this.#teardown(session, lost("Corrupt frame from a-pi-env"));
 				return;
 			}
 			// A plain Uint8Array copy, like `NodeExecutionEnv`'s reader results, not a view of the receive buffer.
@@ -575,17 +575,17 @@ function spawnTransport(
 	child.once("error", (error) =>
 		events.end(
 			ready()
-				? lost("pi-env connection lost")
+				? lost("a-pi-env connection lost")
 				: new RemoteError({ code: "spawn_error", message: error.message, lost: true }),
 		),
 	);
 	child.stdout.on("data", (chunk: Buffer) => events.data(chunk));
 	child.stderr.setEncoding("utf8").on("data", (text: string) => events.log(text));
 	child.on("exit", () => {
-		if (ready()) events.end("pi-env connection lost");
+		if (ready()) events.end("a-pi-env connection lost");
 	});
 	child.once("close", (code) =>
-		events.end(ready() ? "pi-env connection lost" : `pi-env exited with code ${code} before it was ready`),
+		events.end(ready() ? "a-pi-env connection lost" : `a-pi-env exited with code ${code} before it was ready`),
 	);
 	child.stdin.on("error", () => {});
 	// Gone once the process exited; one that never started is gone already.

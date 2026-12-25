@@ -15,10 +15,10 @@ import {
 	type Reference,
 	sessionOf,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { makeThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { CredentialSignIns } from "@earendil-works/pi-roam/v1/server/auth";
+} from "@danik-51/a-pi-roam/v1";
+import { flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import { makeThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import { CredentialSignIns } from "@danik-51/a-pi-roam/v1/server/auth";
 import {
 	ids,
 	owner as machineOwner,
@@ -30,9 +30,9 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import { withChordHost } from "@earendil-works/pi-roam/v1/worker";
-import type { SessionObjects } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { withChordHost } from "@danik-51/a-pi-roam/v1/worker";
+import type { SessionObjects } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { builtInModelProviders, CompatibleKind, type ModelId, NO_CONFIG, type ProviderId } from "../contract.ts";
 import { ModelsInUse } from "../models-in-use.ts";
 import { ModelProviderStore } from "../own.server.ts";

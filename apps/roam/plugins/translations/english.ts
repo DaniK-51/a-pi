@@ -4,7 +4,7 @@
 // what is left. Run from `apps/roam`: `npm run translations:english -- [--missing <locale>] > english.json`.
 
 import { parseArgs } from "node:util";
-import type { MessageValue } from "@earendil-works/pi-roam/v1";
+import type { MessageValue } from "@danik-51/a-pi-roam/v1";
 import { languages } from "./languages.ts";
 import { sources, untranslated } from "./sources.ts";
 

@@ -11,8 +11,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import type { EntryRecord } from "@earendil-works/pi-roam/v1/web";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import type { EntryRecord } from "@danik-51/a-pi-roam/v1/web";
 import { collected } from "../../../test/until.ts";
 import { activityWords, callStatus, nestedToolCall, resultPlacement, shownOutput, toolCallOf } from "../cards.ts";
 import type { CallStatus, NestedCall, ToolCall, ToolCard, ToolCardEntry, ToolDiagnostic } from "../contract.web.ts";

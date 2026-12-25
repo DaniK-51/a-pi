@@ -22,8 +22,8 @@ import {
 	type PersonId,
 	SIGN_OUT_PATH,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { ids, owner, type TestServer, testServer, thingsStore } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ids, owner, type TestServer, testServer, thingsStore } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	RELAY_HEADER as OTHER_RELAY_HEADER,
 	SECRET as OTHER_SECRET,

@@ -6,11 +6,11 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import type { HookApi, SignalState, ToolHookCall, ToolHooks } from "@earendil-works/pi-durable";
-import { agentKind, BACKGROUND_CONTEXT as context, type ThingId, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { ids, type KindServer, kindServer } from "@earendil-works/pi-roam/v1/testing";
-import { KindTools, type SessionObjects } from "@earendil-works/pi-roam/v1/worker/harness";
-import { type ExpandAt, MentionExpanders } from "@earendil-works/pi-roam/v1/worker/mentions";
+import type { HookApi, SignalState, ToolHookCall, ToolHooks } from "@danik-51/a-pi-durable";
+import { agentKind, BACKGROUND_CONTEXT as context, type ThingId, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { ids, type KindServer, kindServer } from "@danik-51/a-pi-roam/v1/testing";
+import { KindTools, type SessionObjects } from "@danik-51/a-pi-roam/v1/worker/harness";
+import { type ExpandAt, MentionExpanders } from "@danik-51/a-pi-roam/v1/worker/mentions";
 import { ADD_TOOL, TallyKind } from "../contract.ts";
 import { tallyPlugin } from "../plugin.ts";
 import tallyServer from "../server.ts";

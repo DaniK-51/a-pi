@@ -1,9 +1,9 @@
 // The coding plugin's web facet (target §5, §20): the project kind's look and the coding app, a global app, with its
 // rail's own sections (Search, Pinned, Places, Archive). Pi opens with the app from the plugin's starter pass.
 
-import { defineFacet, Pi, Translations } from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import { defineFacet, Pi, Translations } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	appView,
 	CodeIcon,
@@ -17,8 +17,8 @@ import {
 	Recommended,
 	useLinks,
 	workspacePage,
-} from "@earendil-works/pi-roam/v1/web";
-import { TranscriptEntryLink, type TranscriptEntryLinkProps } from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web";
+import { TranscriptEntryLink, type TranscriptEntryLinkProps } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { codingRoute, SETTINGS } from "./app-route.ts";
 import { CodingAppView } from "./coding-app.tsx";
 import { CodingCommandsHold, codingCommands } from "./commands.tsx";

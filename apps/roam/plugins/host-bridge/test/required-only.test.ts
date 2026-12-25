@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { after, afterEach, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, type Browser, DESKTOP } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, type Browser, DESKTOP } from "@danik-51/a-pi-roam/v1/testing";
 import { onlyBuiltIns, REQUIRED_BUILT_INS } from "../../../test/support.ts";
 import { AppPage, areas } from "./app-page.ts";
 import { appBrowser } from "./fixture-pages.ts";
@@ -37,7 +37,7 @@ describe("the bridge with only the plugins Pi can't run without", { skip: BROWSE
 		app = await appBrowser();
 		await app.open(`${pi.origin}/?capabilities=${capabilities}`);
 		await app.wait(`window.__sent.some((m) => m.kind === "ready")`);
-		await app.wait(`document.querySelector(".pi-roam-signed-out") !== null`);
+		await app.wait(`document.querySelector(".a-pi-roam-signed-out") !== null`);
 		return (await app.evaluate<{ readonly kind: string }[]>("window.__sent")).map(({ kind }) => kind);
 	};
 

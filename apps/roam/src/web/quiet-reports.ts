@@ -5,7 +5,6 @@
 // reports are held, then each judged; in between they are judged at once. A hold that fails or ends reports what it held
 // and judges nothing excluded until it is live again. Every other report goes on as it came.
 
-import type { PageOptions } from "@earendil-works/chord/web";
 import {
 	BACKGROUND_CONTEXT,
 	type ConnectionState,
@@ -14,7 +13,8 @@ import {
 	OffPlugins,
 	type PiRoamPrincipal,
 	type PluginName,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
+import type { PageOptions } from "@danik-51/chord/web";
 import { aboutExcluded } from "../excluded-names.ts";
 
 /** What Chord's page reports (`startPage`'s `onError`). */

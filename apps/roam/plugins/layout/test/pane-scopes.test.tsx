@@ -7,17 +7,17 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { DESKTOP, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, closePage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { type Command, command, plugin, useCommand, useComponent } from "@earendil-works/pi-roam/v1/web";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { DESKTOP, PHONE } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, closePage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { type Command, command, plugin, useCommand, useComponent } from "@danik-51/a-pi-roam/v1/web";
 import {
 	CommandScopeProvider,
 	commandsAt,
 	NamedCommandScope,
 	useMainCommandScope,
-} from "@earendil-works/pi-roam/v1/web/kit";
-import { type PaneId, PaneLayout, type PaneNode, parsePaneTree } from "@earendil-works/pi-roam/v1/web/layout";
+} from "@danik-51/a-pi-roam/v1/web/kit";
+import { type PaneId, PaneLayout, type PaneNode, parsePaneTree } from "@danik-51/a-pi-roam/v1/web/layout";
 import { waitFor } from "@testing-library/dom";
 import type { ReactNode } from "react";
 

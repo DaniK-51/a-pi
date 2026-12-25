@@ -5,9 +5,9 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { testServer } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { testServer } from "@danik-51/a-pi-roam/v1/testing";
 import { BaseRecords, INSTALLED_BASES } from "../src/base-code.ts";
 
 describe("testServer's bases", () => {
@@ -15,7 +15,7 @@ describe("testServer's bases", () => {
 		const bases = choice ?? "installed";
 		it(`uses ${bases} bases ${choice === undefined ? "by default" : "when asked"}, also after a restart`, async (t) => {
 			// An empty built-in root: only the server's own runtime is needed to ask for a recording.
-			const builtIn = await mkdtemp(join(tmpdir(), "pi-roam-bases-"));
+			const builtIn = await mkdtemp(join(tmpdir(), "a-pi-roam-bases-"));
 			t.after(() => rm(builtIn, { recursive: true, force: true }));
 			const recorded = t.mock.method(BaseRecords.prototype, "record", () => {});
 			const installed = t.mock.method(INSTALLED_BASES, "record");

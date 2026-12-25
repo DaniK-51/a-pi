@@ -20,9 +20,9 @@ import {
 	type Tx,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ThingKinds, thingServer } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ThingKinds, thingServer } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import type { Caches } from "../../src/things/caches.ts";
 import { Checks } from "../../src/things/checks.ts";
 import { type RegisteredKind, ThingsStore } from "../../src/things/contract.server.ts";

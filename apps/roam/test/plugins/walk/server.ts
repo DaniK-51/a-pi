@@ -1,8 +1,8 @@
 // The walk's server facet: the provider kind served (no data of its own) and the gate, whose state is one row of a
 // store of its own (`GateStore`), so every holder of `WalkGate` (the worker's script, the test) reads the same.
 
-import { bool, defineFacet, eq, int, method, obj, queries, query, str } from "@earendil-works/pi-roam/v1";
-import { thingServer } from "@earendil-works/pi-roam/v1/server";
+import { bool, defineFacet, eq, int, method, obj, queries, query, str } from "@danik-51/a-pi-roam/v1";
+import { thingServer } from "@danik-51/a-pi-roam/v1/server";
 import { WalkGate, WalkProvider } from "./contract.ts";
 import { walkPlugin } from "./plugin.ts";
 

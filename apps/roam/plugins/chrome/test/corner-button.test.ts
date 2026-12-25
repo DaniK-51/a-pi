@@ -12,8 +12,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE, thingsStore } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE, thingsStore } from "@danik-51/a-pi-roam/v1/testing";
 import { setTitlebarArea, titlebarAreas, token } from "../../../test/titlebar-area.ts";
 import { eventually } from "../../../test/until.ts";
 import {
@@ -156,12 +156,12 @@ describe("the corner button", { skip: BROWSER_SKIP }, () => {
 						`document.querySelector("[data-me] [data-error-line]")?.textContent === ${JSON.stringify(SIGN_OUT_FAILED)}`,
 					);
 					assert.equal(
-						await page.browser.evaluate(`document.querySelector(".pi-roam-signed-out") === null`),
+						await page.browser.evaluate(`document.querySelector(".a-pi-roam-signed-out") === null`),
 						true,
 					);
 					await restoreSignOut(page);
 					await page.browser.click("[data-me] [data-me-sign-out]");
-					await page.browser.wait(`document.querySelector(".pi-roam-signed-out") !== null`);
+					await page.browser.wait(`document.querySelector(".a-pi-roam-signed-out") !== null`);
 				},
 				{ viewport },
 			);

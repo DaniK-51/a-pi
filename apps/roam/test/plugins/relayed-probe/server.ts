@@ -7,9 +7,9 @@
 // identities it was told were redeemed for (`joined`) are listed at `JOINED_PATH`, in order.
 // roam-test: keeps state (who joined; `src/api/v1/testing/kept-servers.ts`)
 
-import { contribute, defineFacet } from "@earendil-works/pi-roam/v1";
-import { Http } from "@earendil-works/pi-roam/v1/server";
-import { RelayedIdentities, type RelayedIdentity } from "@earendil-works/pi-roam/v1/server/sign-in";
+import { contribute, defineFacet } from "@danik-51/a-pi-roam/v1";
+import { Http } from "@danik-51/a-pi-roam/v1/server";
+import { RelayedIdentities, type RelayedIdentity } from "@danik-51/a-pi-roam/v1/server/sign-in";
 import { relayedProbePlugin } from "./plugin.ts";
 
 /** The header and value a relayed request carries. */

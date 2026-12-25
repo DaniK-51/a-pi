@@ -18,11 +18,11 @@ import type {
 	ThingId,
 	ViewId,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { WorkspaceMention } from "@earendil-works/pi-roam/v1/mentions";
-import { SessionDefaultsKind, SessionMention, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { CodingToolsKind } from "@earendil-works/pi-roam/v1/tools";
+} from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { WorkspaceMention } from "@danik-51/a-pi-roam/v1/mentions";
+import { SessionDefaultsKind, SessionMention, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { CodingToolsKind } from "@danik-51/a-pi-roam/v1/tools";
 import {
 	type Destination,
 	type InterfaceHeading,
@@ -32,7 +32,7 @@ import {
 	type RegisteredApps,
 	type Target,
 	type WholeHold,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import type { ComponentType } from "react";
 import type { CodingRailRow, CodingRailSection, RailAction, RailRow } from "../contract.web.ts";
 import { messages } from "../messages.ts";

@@ -2,7 +2,7 @@
 // A private make is one commit (no row from above ever sees what it made), so the choice is made at the make, never
 // switched after.
 
-import { useMessages } from "@earendil-works/pi-roam/v1/web";
+import { useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { page } from "./page-messages.ts";
 import { CheckRow } from "./rows.tsx";
 

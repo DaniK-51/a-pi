@@ -7,9 +7,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { useCommand, useRegistry } from "@earendil-works/pi-roam/v1/web";
-import { PageRoot } from "@earendil-works/pi-roam/v1/web/kit";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useCommand, useRegistry } from "@danik-51/a-pi-roam/v1/web";
+import { PageRoot } from "@danik-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { openMenu } from "../../../test/command-menu.ts";
 import { onPlatform } from "../../../test/platform.ts";

@@ -18,9 +18,9 @@ import {
 	type SessionId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import { ids, within } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	builtInModelProviders,
 	type ModelId,

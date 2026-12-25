@@ -5,9 +5,9 @@
 // segment says which id follows, so every address reads one way; `topic/<topic>` after it opens one of its topics.
 // `policy` alone is the owner's Policy page (`policy-page.tsx`).
 
-import { type PluginName, type PluginPath, shadowedInStack } from "@earendil-works/pi-roam/v1";
-import type { PluginEntry } from "@earendil-works/pi-roam/v1/control";
-import { homePath, type RouteShape } from "@earendil-works/pi-roam/v1/web";
+import { type PluginName, type PluginPath, shadowedInStack } from "@danik-51/a-pi-roam/v1";
+import type { PluginEntry } from "@danik-51/a-pi-roam/v1/control";
+import { homePath, type RouteShape } from "@danik-51/a-pi-roam/v1/web";
 import { PluginsApp } from "./contract.web.ts";
 
 /** Which plugin a view shows: by its name, by its folder's Chord name, or the copy Chord shadowed under one. */

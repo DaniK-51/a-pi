@@ -13,12 +13,12 @@ import {
 	type SessionId,
 	sessionOf,
 	Translations,
-} from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { ROOT_CONVERSATION } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { Components, componentOf } from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { ROOT_CONVERSATION } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { Components, componentOf } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { written } from "../../../test/coding-page.tsx";
 import { asAgent } from "../../../test/component-world.node.ts";

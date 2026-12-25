@@ -6,11 +6,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { Place } from "@earendil-works/pi-roam/v1/testing";
-import { moveOption } from "@earendil-works/pi-roam/v1/web";
-import { useMoveRead } from "@earendil-works/pi-roam/v1/web/kit";
+import { defineFacet, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { Place } from "@danik-51/a-pi-roam/v1/testing";
+import { moveOption } from "@danik-51/a-pi-roam/v1/web";
+import { useMoveRead } from "@danik-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { BY, worldPage } from "./world-page.tsx";

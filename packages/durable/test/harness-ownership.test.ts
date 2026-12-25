@@ -1,7 +1,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { type AssistantMessage, fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-ai";
+import { type AssistantMessage, fauxAssistantMessage, fauxText, fauxToolCall } from "@danik-51/a-pi-ai";
 import {
 	type Conversation,
 	type ConversationHandle,
@@ -19,8 +19,8 @@ import {
 	type StorageWrite,
 	type Submission,
 	type TaskId,
-} from "@earendil-works/pi-durable";
-import { obj, str } from "@earendil-works/pi-schema";
+} from "@danik-51/a-pi-durable";
+import { obj, str } from "@danik-51/a-pi-schema";
 import { afterEach, describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { chatSetup, openChat } from "./chat-support.ts";
@@ -336,7 +336,7 @@ describe("ownership", () => {
 	});
 
 	it("holds an owner for work a commit creates below ended tasks loaded from storage", async () => {
-		const directory = await mkdtemp(join(tmpdir(), "pi-durable-ownership-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-ownership-"));
 		directories.add(directory);
 		const path = join(directory, "session.sqlite");
 		let opened = await openHarness(await openNodeSqliteStorage(path));
@@ -726,7 +726,7 @@ describe("ownership", () => {
 	});
 
 	it("decides idle after reopen from owner edges it has to load first", async () => {
-		const directory = await mkdtemp(join(tmpdir(), "pi-durable-ownership-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-ownership-"));
 		directories.add(directory);
 		const path = join(directory, "session.sqlite");
 		let opened = await openHarness(await openNodeSqliteStorage(path));
@@ -764,7 +764,7 @@ describe("ownership", () => {
 		["an abort-marked owner", true, { status: "pending", checkpoint: { phase: "hold" } }],
 	] as const) {
 		it(`derives marks a crash left unapplied below ${label} at open`, async () => {
-			const directory = await mkdtemp(join(tmpdir(), "pi-durable-ownership-"));
+			const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-ownership-"));
 			directories.add(directory);
 			const path = join(directory, "session.sqlite");
 			// Without a Harness, nothing derives marks: a cancelled owner with a live task below it.
@@ -817,7 +817,7 @@ describe("ownership", () => {
 	});
 
 	it("marks work admitted after reopen below a cancelled owner whose edge was not loaded", async () => {
-		const directory = await mkdtemp(join(tmpdir(), "pi-durable-ownership-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-ownership-"));
 		directories.add(directory);
 		const path = join(directory, "session.sqlite");
 		let opened = await openHarness(await openNodeSqliteStorage(path));
@@ -929,7 +929,7 @@ describe("ownership", () => {
 	});
 
 	it("applies marks found through an edge loaded after reopen once a failed cascade commit is reopened", async () => {
-		const directory = await mkdtemp(join(tmpdir(), "pi-durable-ownership-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-ownership-"));
 		directories.add(directory);
 		const path = join(directory, "session.sqlite");
 		let opened = await openHarness(await openNodeSqliteStorage(path));
@@ -1236,7 +1236,7 @@ describe("owned conversations from tools and supervisors", () => {
 	});
 
 	it("aborts the children of a tool call that throws or is interrupted, while the run continues", async () => {
-		const directory = await mkdtemp(join(tmpdir(), "pi-durable-tool-children-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-tool-children-"));
 		directories.add(directory);
 		const path = join(directory, "session.sqlite");
 		const children: TaskId[] = [];
@@ -1296,7 +1296,7 @@ describe("owned conversations from tools and supervisors", () => {
 	});
 
 	it("reruns a replay-safe subagent tool after a restart with the same child and submission", async () => {
-		const directory = await mkdtemp(join(tmpdir(), "pi-durable-safe-subagent-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-safe-subagent-"));
 		directories.add(directory);
 		const path = join(directory, "session.sqlite");
 		const children: ConversationId[] = [];
@@ -1351,7 +1351,7 @@ describe("owned conversations from tools and supervisors", () => {
 	});
 
 	it("lets a background supervisor resubmit after a restart without submitting twice", async () => {
-		const directory = await mkdtemp(join(tmpdir(), "pi-durable-supervisor-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-supervisor-"));
 		directories.add(directory);
 		const path = join(directory, "session.sqlite");
 		const Children = defineDoc<{ child?: ConversationId }>({

@@ -10,11 +10,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DESKTOP, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { type SidePartToken, useHostedRoute } from "@earendil-works/pi-roam/v1/web";
-import { groupOf, groupsOf, type PaneId } from "@earendil-works/pi-roam/v1/web/layout";
-import type { SessionPart, SessionSide } from "@earendil-works/pi-roam/v1/web/transcript";
+import { DESKTOP, PHONE } from "@danik-51/a-pi-roam/v1/testing";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { type SidePartToken, useHostedRoute } from "@danik-51/a-pi-roam/v1/web";
+import { groupOf, groupsOf, type PaneId } from "@danik-51/a-pi-roam/v1/web/layout";
+import type { SessionPart, SessionSide } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { useEffect, useState } from "react";
 import { codingRoute } from "../app-route.ts";

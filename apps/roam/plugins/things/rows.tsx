@@ -1,8 +1,7 @@
 // The rows a settings list is made of, on one grid: what the tokens of `row-tokens.ts` (`/v1/web`) draw.
 // The things plugin's own views draw these directly, and `FoldRow` and `ActRow`, which have no token.
 
-import { Checkbox, Dropdown, IconButton, Input, Search, Switch } from "@earendil-works/elanor-react";
-import { QUERY_MAX } from "@earendil-works/pi-roam/v1";
+import { QUERY_MAX } from "@danik-51/a-pi-roam/v1";
 import {
 	CheckIcon,
 	ChevronRightIcon,
@@ -13,7 +12,7 @@ import {
 	MoreHorizIcon,
 	useNarrowViewport,
 	usePopup,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import type {
 	ActionRowProps,
 	CheckRowProps,
@@ -29,7 +28,8 @@ import type {
 	SwitchRowProps,
 	TextRowProps,
 	ValueRowProps,
-} from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web/kit";
+import { Checkbox, Dropdown, IconButton, Input, Search, Switch } from "@earendil-works/elanor-react";
 import {
 	type ComponentType,
 	type CSSProperties,

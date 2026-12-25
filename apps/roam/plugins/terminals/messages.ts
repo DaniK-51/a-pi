@@ -1,6 +1,6 @@
 // The terminals plugin's texts people read: its pane's, a machine's kept terminals in Settings, the server's refusals.
 
-import { formatNumber } from "@earendil-works/pi-roam/v1";
+import { formatNumber } from "@danik-51/a-pi-roam/v1";
 import { terminalsPlugin } from "./plugin.ts";
 
 /** The terminals plugin's texts, by key. */
@@ -109,7 +109,7 @@ export const messages = terminalsPlugin.messages({
 		cardOpen: (title: string) => `Open ${title}`,
 		/** The server's refusals. */
 		restarting: "Terminals are restarting. Try again in a moment.",
-		noKeptTerminals: "This machine can't keep terminals: it needs a newer pi-env daemon.",
+		noKeptTerminals: "This machine can't keep terminals: it needs a newer a-pi-env daemon.",
 		/** A folder to open at that its machine can't place. */
 		folderMissing: (path: string) => `There is no folder ${path} on this machine.`,
 		notAFolder: (path: string) => `${path} is a file, not a folder.`,

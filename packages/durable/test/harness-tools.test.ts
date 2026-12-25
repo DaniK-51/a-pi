@@ -1,7 +1,6 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { JsonValue } from "@earendil-works/chord/json";
 import {
 	type AssistantMessage,
 	type FauxResponseStep,
@@ -11,7 +10,7 @@ import {
 	type Models,
 	type SystemMessage,
 	type ToolResultMessage,
-} from "@earendil-works/pi-ai";
+} from "@danik-51/a-pi-ai";
 import {
 	AgentDoc,
 	type Conversation,
@@ -30,8 +29,9 @@ import {
 	type ToolRegistration,
 	ToolResultEntry,
 	ToolTask,
-} from "@earendil-works/pi-durable";
-import { obj, opt, str } from "@earendil-works/pi-schema";
+} from "@danik-51/a-pi-durable";
+import { obj, opt, str } from "@danik-51/a-pi-schema";
+import type { JsonValue } from "@danik-51/chord/json";
 import { describe, expect, it } from "vitest";
 import { NodeExecutionEnv } from "../src/env/node.ts";
 import { createBashTool, createEditTool, createReadTool } from "../src/tools/index.ts";
@@ -530,7 +530,7 @@ describe("tool results", () => {
 		expect(byId.get("ok")).toEqual([false, ""]);
 		expect(byId.get("invalid")![0]).toBe(true);
 		expect(byId.get("invalid")![1]).toContain("Validation failed");
-		// pi-ai coerces a number to a string before the first validation.
+		// a-pi-ai coerces a number to a string before the first validation.
 		expect(byId.get("coerced")).toEqual([false, ""]);
 		expect(seen).toEqual(expect.arrayContaining([{ text: "1!" }, { text: "x!" }]));
 		expect(seen).toHaveLength(2);
@@ -769,7 +769,7 @@ describe("generation hooks", () => {
 			beforeProviderRequest: ({ payload }) => ({ payload: { ...(payload as object), last: true } }),
 		});
 		const sent: unknown[] = [];
-		// pi-ai builds a body per provider call, and again when it resends within one attempt.
+		// a-pi-ai builds a body per provider call, and again when it resends within one attempt.
 		const respond: FauxResponseStep = async (_context, options, _state, model) => {
 			sent.push(await options!.onPayload!({ body: 1 }, model));
 			sent.push(await options!.onPayload!({ body: 2 }, model));
@@ -993,7 +993,7 @@ describe("tool execution api", () => {
 
 describe("coding tools", () => {
 	it("answers a failing command with its retained tail and diagnostics in order", async () => {
-		const directory = mkdtempSync(join(tmpdir(), "pi-durable-coding-"));
+		const directory = mkdtempSync(join(tmpdir(), "a-pi-durable-coding-"));
 		try {
 			const setup = chatSetup();
 			addTool(setup.registry, createBashTool());
@@ -1023,7 +1023,7 @@ describe("coding tools", () => {
 	});
 
 	it("reads, edits, and runs a command in one run, then answers", async () => {
-		const directory = mkdtempSync(join(tmpdir(), "pi-durable-coding-"));
+		const directory = mkdtempSync(join(tmpdir(), "a-pi-durable-coding-"));
 		try {
 			writeFileSync(join(directory, "notes.txt"), "hello world\n");
 			const setup = chatSetup();

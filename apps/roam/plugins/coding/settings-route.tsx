@@ -1,7 +1,7 @@
 // Settings and Inbox replace the main area. Both keep the last ordinary screen, including a session's
 // focused tab or subagent, across moves within either page. Back still undoes one move at a time.
 
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import {
 	homePath,
 	redirect,
@@ -10,8 +10,8 @@ import {
 	type Target,
 	useLinks,
 	type ViewRoute,
-} from "@earendil-works/pi-roam/v1/web";
-import type { ViewPick } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import type { ViewPick } from "@danik-51/a-pi-roam/v1/web/kit";
 import { useCallback, useLayoutEffect, useRef } from "react";
 import { type CodingRoute, codingRoute, MAIN } from "./app-route.ts";
 import { CodingApp } from "./contract.ts";

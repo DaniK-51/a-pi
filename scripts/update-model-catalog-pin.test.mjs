@@ -94,7 +94,7 @@ function mockPiDev({ live = liveRevision, failure } = {}) {
 test("pins the newest typed catalog after verifying its immutable URL", async () => {
 	const requests = mockPiDev();
 	assert.deepEqual(await pinned(updateModelCatalogPin(root)), { revision: liveRevision, updated: true });
-	// No pi-version: main's version is the last release, which pi.dev answers
+	// No pi-version: main's version is the last release, which github.com/DaniK-51/a-pi answers
 	// with the catalog for released clients (#10985).
 	assert.deepEqual(requests, [
 		`https://pi.dev/api/models?${typed}`,

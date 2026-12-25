@@ -1,5 +1,5 @@
 {
-	"$schema": "https://pi.dev/schemas/theme.schema.json",
+	"$schema": "https://github.com/DaniK-51/a-pi/schemas/theme.schema.json",
 	"name": "light",
 	"appearance": "light",
 	"vars": {

@@ -1,5 +1,4 @@
-import type { Context } from "@earendil-works/chord/context";
-import { createModels, type Message } from "@earendil-works/pi-ai";
+import { createModels, type Message } from "@danik-51/a-pi-ai";
 import {
 	type ContextView,
 	createRegistry,
@@ -11,7 +10,8 @@ import {
 	type HarnessSettings,
 	MemoryStorage,
 	type Storage,
-} from "@earendil-works/pi-durable";
+} from "@danik-51/a-pi-durable";
+import type { Context } from "@danik-51/chord/context";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { addTask, assistant, describeMessage, openHarness, system, toolResult, user } from "./harness-support.ts";
 import { context } from "./session-support.ts";

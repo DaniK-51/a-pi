@@ -28,8 +28,8 @@ import {
 	str,
 	type TableItem,
 	uuidv7,
-} from "@earendil-works/pi-roam/v1";
-import { effectsOpen, type PutBatchResult, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { effectsOpen, type PutBatchResult, Things } from "@danik-51/a-pi-roam/v1/server";
 import { BackupKind, type BackupTargetId, type TargetChoice } from "./contract.ts";
 import { messages } from "./messages.ts";
 import {

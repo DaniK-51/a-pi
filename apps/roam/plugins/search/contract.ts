@@ -1,7 +1,7 @@
 // The person's search of session transcripts, and a session worker's search of its own conversations' history (the
 // context tools' `search`). Raw index data is not part of this contract.
 
-import type { EntryId } from "@earendil-works/pi-durable";
+import type { EntryId } from "@danik-51/a-pi-durable";
 import {
 	arr,
 	bool,
@@ -20,8 +20,8 @@ import {
 	type Static,
 	str,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
 import { searchPlugin } from "./plugin.ts";
 
 // The plugin's message catalog, for translations.

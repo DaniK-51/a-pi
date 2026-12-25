@@ -1,7 +1,7 @@
 // Writes `test/timings.github.json`, each test file's seconds on GitHub's runners, which spread the shards evenly
-// (`.github/workflows/pi-roam-tests.yml`, testing.md "On GitHub"): from the logs a run of the workflow uploaded.
+// (`.github/workflows/a-pi-roam-tests.yml`, testing.md "On GitHub"): from the logs a run of the workflow uploaded.
 //
-//   gh run download <run id> -R earendil-works/pi -p 'logs-*' -D <folder>
+//   gh run download <run id> -R DaniK-51/a-pi -p 'logs-*' -D <folder>
 //   node --conditions=source scripts/github-timings.ts <folder>
 //
 // Refresh it when the shards drift apart: an old file costs balance, never a test. A file it doesn't name counts by an

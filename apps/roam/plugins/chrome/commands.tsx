@@ -13,8 +13,8 @@
 // commands are `plugins-commands.tsx`'s; Copy link and Share… are the things plugin's, handled by each hosted view with
 // its target.
 
-import { type FacetSelf, Translations, type ViewId } from "@earendil-works/pi-roam/v1";
-import { rankLabel } from "@earendil-works/pi-roam/v1/mentions";
+import { type FacetSelf, Translations, type ViewId } from "@danik-51/a-pi-roam/v1";
+import { rankLabel } from "@danik-51/a-pi-roam/v1/mentions";
 import {
 	Apps,
 	AppsIcon,
@@ -36,10 +36,10 @@ import {
 	useMessages,
 	useMessageText,
 	useRegistry,
-} from "@earendil-works/pi-roam/v1/web";
-import { CommandGroup, CommandItem, useCommandMenuQuery } from "@earendil-works/pi-roam/v1/web/commands";
-import { openModalRoute, type PageShown } from "@earendil-works/pi-roam/v1/web/kit";
-import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
+} from "@danik-51/a-pi-roam/v1/web";
+import { CommandGroup, CommandItem, useCommandMenuQuery } from "@danik-51/a-pi-roam/v1/web/commands";
+import { openModalRoute, type PageShown } from "@danik-51/a-pi-roam/v1/web/kit";
+import { usePreference } from "@danik-51/a-pi-roam/v1/web/preferences";
 import { type ComponentType, useMemo } from "react";
 import { MeModalRoute } from "./contract.web.ts";
 import { offeredLanguages } from "./language.tsx";

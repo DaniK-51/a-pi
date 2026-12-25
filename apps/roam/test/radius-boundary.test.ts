@@ -26,13 +26,13 @@ const KNOWN: ReadonlySet<string> = new Set([
 	"src/api/v1/worker.ts",
 	"src/bin.ts",
 	"src/config/pi-config.ts",
-	// `pi-roam migrate`'s frozen manifests and migrations name every stored definition of the pre-reset and the reset
+	// `a-pi-roam migrate`'s frozen manifests and migrations name every stored definition of the pre-reset and the reset
 	// builds, the Radius plugin's among them: data, never a feature of the base's.
 	"src/migrate/legacy.ts",
 	"src/migrate/prereset.ts",
 	"src/migrate/reset.ts",
 	"src/renamed-env.ts",
-	// `pi-roam login`: asks the Radius plugin's commands by name over the socket, as `restore` does.
+	// `a-pi-roam login`: asks the Radius plugin's commands by name over the socket, as `restore` does.
 	"src/login-command.ts",
 	"src/web/page.css",
 ]);

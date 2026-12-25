@@ -1,10 +1,10 @@
 // The sign-in rows of a server by URL (`SignInRow`): Auth's form in place, its press the row Sign in or Sign in again,
 // its steps under it, for an MCP server's sign-in and an `mcp.json` file's server's alike.
 
-import type { Context, ThingId } from "@earendil-works/pi-roam/v1";
-import type { AttemptId, FlowName } from "@earendil-works/pi-roam/v1/auth";
-import { ErrorLine, KeyIcon, type Owned, useAction, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { SignInForm } from "@earendil-works/pi-roam/v1/web/auth";
+import type { Context, ThingId } from "@danik-51/a-pi-roam/v1";
+import type { AttemptId, FlowName } from "@danik-51/a-pi-roam/v1/auth";
+import { ErrorLine, KeyIcon, type Owned, useAction, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { SignInForm } from "@danik-51/a-pi-roam/v1/web/auth";
 import { useMemo } from "react";
 import { messages } from "./messages.ts";
 import { OAUTH } from "./own.ts";

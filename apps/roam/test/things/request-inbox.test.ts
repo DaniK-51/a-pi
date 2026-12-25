@@ -3,7 +3,6 @@
 import assert from "node:assert/strict";
 import { DatabaseSync, StatementSync } from "node:sqlite";
 import { type TestContext, test } from "node:test";
-import { OwnerTable } from "@earendil-works/chord";
 import {
 	bool,
 	type ColumnsOf,
@@ -31,16 +30,17 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	raiseAsServer,
 	serveRequestTypes,
 	Things,
 	WorkerRunners,
 	WorkerRunnerWraps,
-} from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { builtInPlugin, ids, pluginFacet, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { builtInPlugin, ids, pluginFacet, within } from "@danik-51/a-pi-roam/v1/testing";
+import { OwnerTable } from "@danik-51/chord";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_WORKSPACE, sourceKey } from "../../src/things/contract.ts";
 import { majority } from "../../src/things/request-rules.ts";

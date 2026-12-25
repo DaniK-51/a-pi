@@ -20,12 +20,12 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { type MachineAccess, type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { SignIns } from "@earendil-works/pi-roam/v1/server/sign-in";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { type MachineAccess, type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { SignIns } from "@danik-51/a-pi-roam/v1/server/sign-in";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	Browser,
 	ids,
@@ -39,7 +39,7 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { recordHistory } from "../../../test/page-tools.ts";
 import { starterOpensWith } from "../../../test/starter-coding.ts";
 import { BY } from "../../../test/things/kind-server.ts";
@@ -96,7 +96,7 @@ export async function terminalsWorld(viewport: Viewport, options: WorldOptions =
 	// front of the shell when a case closes a terminal (a busy close would ask first), whatever the person's shell is.
 	process.env.SHELL = "/bin/sh";
 	process.env.ENV = "";
-	const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-terminals-pane-")));
+	const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-terminals-pane-")));
 	// The copy replaces the built-in in a shipped root so it can keep its pi.terminals name.
 	const copy = options.copy === true ? join(dir, "copy", "terminals") : undefined;
 	if (copy !== undefined)

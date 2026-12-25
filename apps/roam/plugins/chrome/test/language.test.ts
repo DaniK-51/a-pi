@@ -7,13 +7,8 @@ import assert from "node:assert/strict";
 import { copyFile, mkdir, rm } from "node:fs/promises";
 import { dirname } from "node:path";
 import { describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	LocaleChoice,
-	type PersonId,
-	SIGN_IN_STORAGE,
-} from "@earendil-works/pi-roam/v1";
-import { SignIns } from "@earendil-works/pi-roam/v1/server/sign-in";
+import { BACKGROUND_CONTEXT as context, LocaleChoice, type PersonId, SIGN_IN_STORAGE } from "@danik-51/a-pi-roam/v1";
+import { SignIns } from "@danik-51/a-pi-roam/v1/server/sign-in";
 import {
 	BROWSER_SKIP,
 	Browser,
@@ -24,7 +19,7 @@ import {
 	PHONE,
 	person,
 	type Viewport,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { meOver } from "../../../test/page-tools.ts";
 import { pluginFile } from "../../../test/support.ts";
 import { Language } from "../language-preference.ts";

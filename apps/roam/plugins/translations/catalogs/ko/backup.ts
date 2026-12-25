@@ -1,7 +1,7 @@
 // Korean catalog for pi.backup.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/backup";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/backup";
 
 /** How a time shows (a state's start, a backup's last one): one options object, so one formatter per language. */
 const WHEN: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };
@@ -117,6 +117,6 @@ export const catalog = {
 		restoreElsewhere: "복원하는 동안 다른 곳에서 한 변경 사항은 유지되지 않습니다.",
 		restoreCancel: "취소",
 		notSupervised:
-			"이 Pi는 포그라운드(pi-roam server)에서 실행 중이라 복원 후 다시 시작해 줄 것이 없습니다. pi-roam start로 시작한 뒤 복원하세요.",
+			"이 Pi는 포그라운드(a-pi-roam server)에서 실행 중이라 복원 후 다시 시작해 줄 것이 없습니다. a-pi-roam start로 시작한 뒤 복원하세요.",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

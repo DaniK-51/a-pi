@@ -1,7 +1,7 @@
 // The secrets plugin's page facet: its Vault settings, the recovery-key row used by Backup Settings, and its texts.
 
-import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { Components, componentOf, KeyIcon, thingPage } from "@earendil-works/pi-roam/v1/web";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { Components, componentOf, KeyIcon, thingPage } from "@danik-51/a-pi-roam/v1/web";
 import { RecoveryKeyRow } from "./contract.web.ts";
 import { messages } from "./messages.ts";
 import { RecoveryKeyRowPart } from "./recovery-key-row.tsx";

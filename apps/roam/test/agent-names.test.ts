@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { toCodemodeIdentifier } from "@earendil-works/pi-codemode";
-import * as v1 from "@earendil-works/pi-roam/v1";
-import { agentKind, agentTool, kindOfAgent, toolOfAgent } from "@earendil-works/pi-roam/v1";
-import * as documents from "@earendil-works/pi-roam/v1/markdown-documents";
+import { toCodemodeIdentifier } from "@danik-51/a-pi-codemode";
+import * as v1 from "@danik-51/a-pi-roam/v1";
+import { agentKind, agentTool, kindOfAgent, toolOfAgent } from "@danik-51/a-pi-roam/v1";
+import * as documents from "@danik-51/a-pi-roam/v1/markdown-documents";
 
 /** Declared names and their agent forms. */
 const TABLE: readonly (readonly [string, string])[] = [

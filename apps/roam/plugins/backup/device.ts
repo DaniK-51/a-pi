@@ -7,8 +7,8 @@
 // Caveat: a copy of the whole data directory made by hand (not a backup and a restore) carries this file along, and the
 // two servers then share an id.
 
-import { type Context, type FacetHost, type PiRoamPrincipal, uuidv7 } from "@earendil-works/pi-roam/v1";
-import { type ExecutionEnv, NodeExecutionEnv, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+import { type Context, type FacetHost, type PiRoamPrincipal, uuidv7 } from "@danik-51/a-pi-roam/v1";
+import { type ExecutionEnv, NodeExecutionEnv, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
 import { DeviceId } from "./own.ts";
 import { backupPlugin } from "./plugin.ts";
 

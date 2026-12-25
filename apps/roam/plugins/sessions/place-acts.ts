@@ -5,8 +5,8 @@
 // so the menu never offers a command whose call would be refused; the pages over a place (`place-pages.tsx`) act
 // through the same ticks. Exported from the plugin's page contract, so the coding app's project commands read it too.
 
-import type { KindName, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { useWorkspace } from "@earendil-works/pi-roam/v1/web";
+import type { KindName, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { useWorkspace } from "@danik-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 
 /** A place's name, kind and parent, and which of the menu's acts the reader may do there. */

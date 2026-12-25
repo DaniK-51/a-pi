@@ -11,9 +11,9 @@
 
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { BROWSER_SKIP, DESKTOP, ids, type OpenedPage, openPage, owner } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { BROWSER_SKIP, DESKTOP, ids, type OpenedPage, openPage, owner } from "@danik-51/a-pi-roam/v1/testing";
 import { onlyBuiltIns, REQUIRED_BUILT_INS } from "./support.ts";
 
 /** Every built-in folder but those the base can't run without. */

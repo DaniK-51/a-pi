@@ -1,4 +1,4 @@
-// The board kind (`pi.canvas.board`, `@earendil-works/pi-roam/v1/canvas`): a shared board people and agents sketch on
+// The board kind (`pi.canvas.board`, `@danik-51/a-pi-roam/v1/canvas`): a shared board people and agents sketch on
 // together. Its items (pencil strokes, shapes, lines and arrows, text) are rows, each with a box, a rotation and a
 // style; who has the board open is Chord's presence (one `BoardViewer` per open tab); what moves (cursors, items being
 // drawn) travels as events, never stored. What a person's view shows goes with their note to the main agent of the
@@ -27,7 +27,7 @@ import {
 	union,
 	viewer,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { canvasPlugin } from "./plugin.ts";
 

@@ -35,7 +35,7 @@ import {
 	type Watchable,
 	type WorkspaceId,
 	type Writable,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	callerKey,
 	callerOfPrincipal,
@@ -43,7 +43,7 @@ import {
 	NEW_AGENTS,
 	ServerRuntime,
 	SessionAccess,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import { type ModelDefinitionSource, ModelDefinitions } from "./contract.server.ts";
 import {
 	type ListedProvider,

@@ -5,5 +5,5 @@ import { ISOLATED, shared } from "./vitest.config.ts";
 
 export default mergeConfig(
 	shared,
-	defineConfig({ test: { name: "pi-coding-agent-isolated", include: ISOLATED, isolate: true } }),
+	defineConfig({ test: { name: "a-pi-coding-agent-isolated", include: ISOLATED, isolate: true } }),
 );

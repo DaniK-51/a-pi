@@ -6,8 +6,8 @@ import { mkdir, mkdtemp, readdir, realpath, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { buildFacet, discoverPlugins, HostExports } from "@earendil-works/chord/plugins";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
+import { buildFacet, discoverPlugins, HostExports } from "@danik-51/chord/plugins";
 import { stop } from "esbuild";
 import { HOST_EXPORTS, RunHostExports } from "../src/api/v1/testing/host-exports.ts";
 import { KINDS } from "../src/app.ts";
@@ -28,7 +28,7 @@ describe("the test process's host packages", () => {
 	});
 });
 
-const API = "@earendil-works/pi-roam/v1";
+const API = "@danik-51/a-pi-roam/v1";
 
 /** Each new RunHostExports stands for a fresh test process, with nothing kept in memory. */
 async function folder(t: TestContext) {

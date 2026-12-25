@@ -25,8 +25,8 @@ import {
 	until,
 	Workspace,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey, OneThing, Things, thingAs } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey, OneThing, Things, thingAs } from "@danik-51/a-pi-roam/v1/server";
 import {
 	ids,
 	type KindServer,
@@ -34,7 +34,7 @@ import {
 	owner as machineOwner,
 	refused,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { BOXES, TestBox } from "../../../test/test-machine.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { world } from "../../../test/things/world.ts";

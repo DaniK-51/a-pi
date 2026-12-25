@@ -1,10 +1,10 @@
 // The version control plugin on the server: the backends' registry, the comments' store, emptied of a session deleted
 // for good (`SessionRemoved`), and `Vcs`.
 
-import { collectedByKey, defineFacet } from "@earendil-works/pi-roam/v1";
-import { switchesValue } from "@earendil-works/pi-roam/v1/harness";
-import { serveToolSwitches } from "@earendil-works/pi-roam/v1/server/harness";
-import { SessionRemoved } from "@earendil-works/pi-roam/v1/server/sessions";
+import { collectedByKey, defineFacet } from "@danik-51/a-pi-roam/v1";
+import { switchesValue } from "@danik-51/a-pi-roam/v1/harness";
+import { serveToolSwitches } from "@danik-51/a-pi-roam/v1/server/harness";
+import { SessionRemoved } from "@danik-51/a-pi-roam/v1/server/sessions";
 import { type VcsBackend, VcsBackends } from "./contract.server.ts";
 import { REVIEW_SWITCHES, ReviewToolsKind } from "./contract.ts";
 import { vcsPlugin } from "./plugin.ts";

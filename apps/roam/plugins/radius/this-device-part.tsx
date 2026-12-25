@@ -13,8 +13,8 @@ import {
 	useMessages,
 	useWatch,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
-import type { MachineSettingsPartProps } from "@earendil-works/pi-roam/v1/web/environments";
+} from "@danik-51/a-pi-roam/v1/web";
+import type { MachineSettingsPartProps } from "@danik-51/a-pi-roam/v1/web/environments";
 import { InPi } from "./address-parts.tsx";
 import { DeviceAgentRows, isShown } from "./device-agent-rows.tsx";
 import { messages } from "./messages.ts";

@@ -22,9 +22,9 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { McpServerKind } from "@earendil-works/pi-roam/v1/mcp";
-import { OneThing, Things, thingIdFor } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { McpServerKind } from "@danik-51/a-pi-roam/v1/mcp";
+import { OneThing, Things, thingIdFor } from "@danik-51/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	Place,
@@ -34,7 +34,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { signInRadius } from "../../../test/radius-stand-in.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";

@@ -3,14 +3,8 @@
 // plugin's step for removed persons; `worldWithEngine` and `engineOf` catch the store's live World.
 
 import { mock } from "node:test";
-import {
-	type Context,
-	defineFacet,
-	type Host,
-	type PiRoamPrincipal,
-	type PluginFacet,
-} from "@earendil-works/pi-roam/v1";
-import { PersonsRemoved } from "@earendil-works/pi-roam/v1/server";
+import { type Context, defineFacet, type Host, type PiRoamPrincipal, type PluginFacet } from "@danik-51/a-pi-roam/v1";
+import { PersonsRemoved } from "@danik-51/a-pi-roam/v1/server";
 import { type ThingsHost, type ThingsHostOptions, thingsHost } from "../../src/api/v1/testing/things-host.ts";
 import { AccessHandles } from "../../src/things/contract.server.ts";
 import { World as TheWorld } from "../../src/things/world.ts";

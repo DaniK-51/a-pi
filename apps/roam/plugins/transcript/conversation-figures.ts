@@ -7,7 +7,7 @@
 // the reader loads further back), never the part held as if it were all. Context edits (Durable's `edits`, which the
 // feed leaves out) are not counted: they replace an earlier entry's messages only in the model's context, rarely.
 //
-// These are copies, as neither Durable nor pi-ai loads on the page, and they can drift from their originals:
+// These are copies, as neither Durable nor a-pi-ai loads on the page, and they can drift from their originals:
 // - `contextOf` mirrors `estimateContext` (packages/durable/src/harness/compaction.ts), and `contributed` its
 //   `EXCLUDED_STOP_REASONS` (packages/durable/src/harness/context.ts);
 // - `contextTokens` mirrors `calculateContextTokens`, and `estimate` with its helpers `estimateMessageTokens` and
@@ -15,16 +15,16 @@
 // `test/conversation-figures.test.ts` pins them to the originals. The clean fix is Durable publishing its measure in
 // the conversation's view, which needs Mario's yes (a Durable change).
 
-import type { Spend } from "@earendil-works/pi-roam/v1/sessions";
-import type { AssistantMessage, EntryRecord, TranscriptItem } from "@earendil-works/pi-roam/v1/web";
+import type { Spend } from "@danik-51/a-pi-roam/v1/sessions";
+import type { AssistantMessage, EntryRecord, TranscriptItem } from "@danik-51/a-pi-roam/v1/web";
 
 /** One conversation's row of the session's spend. */
 export type ConversationSpend = Spend["conversations"][number];
 
-/** Dollars spent, by kind (pi-ai's `Usage["cost"]`). */
+/** Dollars spent, by kind (a-pi-ai's `Usage["cost"]`). */
 type Costs = ConversationSpend["costs"];
 
-/** pi-ai's `Usage`: tokens by kind and their cost in dollars. */
+/** a-pi-ai's `Usage`: tokens by kind and their cost in dollars. */
 export type Usage = AssistantMessage["usage"];
 
 /** A prompt's tokens by where they came from: read from the cache, written to it, not cached. */
@@ -127,23 +127,23 @@ function keptOf(items: readonly TranscriptItem[], marker: number, head: number):
 	return tokens;
 }
 
-/** A request's context as its usage measured it (pi-ai's `calculateContextTokens`). */
+/** A request's context as its usage measured it (a-pi-ai's `calculateContextTokens`). */
 function contextTokens(usage: Usage): number {
 	return usage.totalTokens || usage.input + usage.output + usage.cacheRead + usage.cacheWrite;
 }
 
-/** pi-ai's characters per token, and an image's characters (`utils/estimate.ts`). */
+/** a-pi-ai's characters per token, and an image's characters (`utils/estimate.ts`). */
 const CHARS_PER_TOKEN = 3.5;
 const IMAGE_CHARS = 4800;
 
-/** The estimated tokens of `messages`, each as pi-ai's `estimateMessageTokens` counts it. */
+/** The estimated tokens of `messages`, each as a-pi-ai's `estimateMessageTokens` counts it. */
 function estimate(messages: readonly Message[]): number {
 	let tokens = 0;
 	for (const message of messages) tokens += messageTokens(message);
 	return tokens;
 }
 
-/** One message's estimated tokens (pi-ai's `estimateMessageTokens`). */
+/** One message's estimated tokens (a-pi-ai's `estimateMessageTokens`). */
 function messageTokens(message: Message): number {
 	switch (message.role) {
 		case "system":
@@ -179,12 +179,12 @@ function systemText(message: Extract<Message, { role: "system" }>): string {
 	return parts.filter((part) => part.length > 0).join("\n\n");
 }
 
-/** Tools a system message adds or removes, estimated as their JSON (pi-ai's `estimateToolsTokens`). */
+/** Tools a system message adds or removes, estimated as their JSON (a-pi-ai's `estimateToolsTokens`). */
 function toolsTokens(tools: readonly unknown[] | undefined): number {
 	return tools === undefined || tools.length === 0 ? 0 : tokensOf(jsonOf(tools).length);
 }
 
-/** `value` as JSON for its length, as pi-ai's `safeJsonStringify` writes it. */
+/** `value` as JSON for its length, as a-pi-ai's `safeJsonStringify` writes it. */
 function jsonOf(value: unknown): string {
 	try {
 		return JSON.stringify(value) ?? "undefined";

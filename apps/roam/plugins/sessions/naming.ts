@@ -13,21 +13,21 @@ import {
 	type RegistryValue,
 	until,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { type ConversationKey, conversationId, inputAuthor, saidParts } from "@earendil-works/pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { type ConversationKey, conversationId, inputAuthor, saidParts } from "@danik-51/a-pi-roam/v1/harness";
 import {
 	type Conversation,
 	type ConversationView,
 	type EntryId,
 	type EntryRecord,
 	WorkerRuntime,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import {
 	type KnownSettings,
 	type OpenHarness,
 	SessionHarness,
 	SessionSettings,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
 import { Followed } from "./agent-conversation.ts";
 import { OwnAgent } from "./own.ts";
 import { sessionsPlugin } from "./plugin.ts";

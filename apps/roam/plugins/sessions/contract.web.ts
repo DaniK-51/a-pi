@@ -1,11 +1,11 @@
-// The sessions plugin's page contract (`@earendil-works/pi-roam/v1/web/sessions`, target §20): its components' tokens.
+// The sessions plugin's page contract (`@danik-51/a-pi-roam/v1/web/sessions`, target §20): its components' tokens.
 // The status mark's component is the web facet's, so a live apply changes it on every open page. A list draws the
 // mark's token per row: each reads the components' registry the page has, in its first render.
 
-import type { KindName, MessageData, SessionId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey, Location, ModelChoice } from "@earendil-works/pi-roam/v1/harness";
-import type { ProviderRows } from "@earendil-works/pi-roam/v1/providers";
-import { type CommandResult, plugin } from "@earendil-works/pi-roam/v1/web";
+import type { KindName, MessageData, SessionId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey, Location, ModelChoice } from "@danik-51/a-pi-roam/v1/harness";
+import type { ProviderRows } from "@danik-51/a-pi-roam/v1/providers";
+import { type CommandResult, plugin } from "@danik-51/a-pi-roam/v1/web";
 import type { LocationChoice, LocationChoiceOrNull } from "./contract.ts";
 import type { SessionStatus } from "./status.ts";
 

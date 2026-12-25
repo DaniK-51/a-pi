@@ -2,7 +2,7 @@
 // Pi Roam's history owner. Saying `push` or `replace` lets a host mirror the history without guessing from
 // `history.length`, which a push at the cap leaves.
 
-import { navigate, replaceAddress } from "@earendil-works/pi-roam/v1/web";
+import { navigate, replaceAddress } from "@danik-51/a-pi-roam/v1/web";
 import { isRouteKey, type RouteEntry, TITLE_MAX } from "./spec/schemas.ts";
 import { codePointsEnd } from "./spec/wire.ts";
 

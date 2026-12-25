@@ -1,7 +1,7 @@
 // Spanish catalog for pi.terminals.
 
-import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/terminals";
+import { formatNumber, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/terminals";
 
 export const catalog = {
 	namespace: "pi.terminals",
@@ -84,7 +84,7 @@ export const catalog = {
 		cardTerminalTitle: (window: number) => `Terminal ${window}`,
 		cardOpen: (title: string) => `Abrir ${title}`,
 		restarting: "Los terminales se están reiniciando. Vuelve a intentarlo en un momento.",
-		noKeptTerminals: "Este equipo no puede mantener terminales: necesita un daemon pi-env más reciente.",
+		noKeptTerminals: "Este equipo no puede mantener terminales: necesita un daemon a-pi-env más reciente.",
 		folderMissing: (path: string) => `No hay ninguna carpeta ${path} en este equipo.`,
 		notAFolder: (path: string) => `${path} es un archivo, no una carpeta.`,
 		folderUnreadable: (path: string, why: string) => `No se puede leer la carpeta ${path}: ${why}`,

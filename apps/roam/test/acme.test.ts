@@ -10,11 +10,11 @@ import { mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, ThingKindsView, until, Workspace } from "@earendil-works/pi-roam/v1";
-import { McpServerKind } from "@earendil-works/pi-roam/v1/mcp";
-import { builtInKindOf, builtInModelProviders, ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import { makeThing, ThingBlocks, Things } from "@earendil-works/pi-roam/v1/server";
-import { ids, owner, type TestServer, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, ThingKindsView, until, Workspace } from "@danik-51/a-pi-roam/v1";
+import { McpServerKind } from "@danik-51/a-pi-roam/v1/mcp";
+import { builtInKindOf, builtInModelProviders, ModelProvider } from "@danik-51/a-pi-roam/v1/providers";
+import { makeThing, ThingBlocks, Things } from "@danik-51/a-pi-roam/v1/server";
+import { ids, owner, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 
 /** Acme's MCP server, the one address its policy allows. */
 const ACME = "https://mcp.acme.example/";
@@ -42,7 +42,7 @@ let admin: string;
 const policy = (file: object) => writeFile(join(admin, "pi.json"), JSON.stringify(file), { mode: 0o600 });
 
 before(async () => {
-	admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-acme-")));
+	admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-acme-")));
 	server = await testServer({ admin: { folder: admin } }, context);
 });
 

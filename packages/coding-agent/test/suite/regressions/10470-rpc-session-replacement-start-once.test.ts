@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fauxAssistantMessage, registerFauxProvider } from "@earendil-works/pi-ai/compat";
+import { fauxAssistantMessage, registerFauxProvider } from "@danik-51/a-pi-ai/compat";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import {
 	type AgentSessionRuntime,
@@ -16,7 +16,7 @@ import { SessionManager } from "../../../src/core/session-manager.ts";
 import type { ExtensionAPI } from "../../../src/index.ts";
 import { runRpcMode } from "../../../src/modes/rpc/rpc-mode.ts";
 
-// Regression for https://github.com/earendil-works/pi/issues/10470
+// Regression for https://github.com/DaniK-51/a-pi/issues/10470
 
 const rpcIo = vi.hoisted(() => ({
 	outputLines: [] as string[],

@@ -15,9 +15,9 @@ import {
 	until,
 	Workspace,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { builtInKindOf } from "@earendil-works/pi-roam/v1/providers";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { builtInKindOf } from "@danik-51/a-pi-roam/v1/providers";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -27,7 +27,7 @@ import {
 	SHOTS,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { address, areaWorld, settledArea } from "../../../test/coding-area.ts";
 import { at, historyMoves, LOOKS, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { ORGANIZATION_NAME, signInRadius, USER, USER_CODE, vaultSeeded } from "../../../test/radius-stand-in.ts";

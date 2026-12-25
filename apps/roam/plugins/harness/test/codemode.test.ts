@@ -19,8 +19,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, it } from "node:test";
 import type { Worker } from "node:worker_threads";
-import { defineSignal, MemoryStorage, type Storage } from "@earendil-works/pi-durable";
-import { openNodeSqliteStorage } from "@earendil-works/pi-durable/storage/sqlite/node";
+import { defineSignal, MemoryStorage, type Storage } from "@danik-51/a-pi-durable";
+import { openNodeSqliteStorage } from "@danik-51/a-pi-durable/storage/sqlite/node";
 import {
 	agentTool,
 	type Context,
@@ -31,7 +31,7 @@ import {
 	plugin,
 	str,
 	untilAborted,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	CodemodeSandbox,
 	type CodemodeSandboxBase,
@@ -49,7 +49,7 @@ import {
 	type TaskId,
 	ToolTask,
 	WorkerBusy,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import { collected, eventually } from "../../../test/until.ts";
 import { CODEMODE_HEAP_BYTES, sessionCodemode, workerSandbox } from "../codemode.ts";
 import type { OpenHarness } from "../contract.worker.ts";
@@ -658,7 +658,7 @@ describe("limits", () => {
 	});
 });
 
-/** Pi Roam's sandbox as a checkout runs it: pi-codemode's own worker file. */
+/** Pi Roam's sandbox as a checkout runs it: a-pi-codemode's own worker file. */
 const fromSource = () => workerSandbox({ worker: undefined });
 
 /** Durable on `storage` with code mode from `make` and `extensions`, the root on the faux model. */
@@ -686,7 +686,7 @@ async function askDurable(durable: Harness, text: string): Promise<string> {
 
 describe("the sandbox's fingerprint", () => {
 	it("ends a script a restart interrupted when the heap cap changed, running none of its calls again", async () => {
-		const dir = await mkdtemp(join(tmpdir(), "pi-roam-codemode-"));
+		const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-codemode-"));
 		try {
 			const file = join(dir, "durable.sqlite");
 			const entered = gate();

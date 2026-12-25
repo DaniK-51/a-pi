@@ -4,12 +4,12 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ids, vaultBackendCases } from "@earendil-works/pi-roam/v1/testing";
+import { ids, vaultBackendCases } from "@danik-51/a-pi-roam/v1/testing";
 import { fileVaultBackend } from "../file-vault.ts";
 
 vaultBackendCases("the file vault", async (t) => {
 	// The keys live beside the data directory: a folder of the case's own holds both.
-	const dir = await mkdtemp(join(tmpdir(), "pi-roam-file-vault-"));
+	const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-file-vault-"));
 	t.after(() => rm(dir, { recursive: true, force: true }));
 	return {
 		backend: fileVaultBackend(() => join(dir, "data")),

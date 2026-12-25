@@ -10,7 +10,7 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type NativeWatchable, type Writable } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, type NativeWatchable, type Writable } from "@danik-51/a-pi-roam/v1";
 import type { AgentCli, AgentStatus, Registration } from "../agent-cli.ts";
 import type { RadiusAccessValue } from "../contract.server.ts";
 import type { DeviceAgent } from "../contract.ts";
@@ -39,7 +39,7 @@ const ON: AgentStatus = {
 	name: "studio",
 	service: { kind: "launchd", state: "running" },
 	relay: { relay: "connected" },
-	managedBy: "pi-roam",
+	managedBy: "a-pi-roam",
 	version: "1.9.0",
 };
 

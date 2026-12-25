@@ -2,6 +2,8 @@
 // Secrets go to the server only as `SshDraft` stages them, each under a one-time handle, never in a make's input or a
 // method's argument. A pasted key, once staged, is never shown again: only its type and fingerprint.
 
+import type { Context } from "@danik-51/a-pi-roam/v1";
+import { type PlainAccess, useMe, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import {
 	Button,
 	Checkbox,
@@ -15,8 +17,6 @@ import {
 	Text,
 	TextArea,
 } from "@earendil-works/elanor-react";
-import type { Context } from "@earendil-works/pi-roam/v1";
-import { type PlainAccess, useMe, useMessages } from "@earendil-works/pi-roam/v1/web";
 import type { SignInChoice } from "./contract.ts";
 import { messages } from "./messages.ts";
 import type { SshDraft, TestArgs } from "./own.ts";

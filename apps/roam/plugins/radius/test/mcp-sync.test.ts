@@ -27,11 +27,11 @@ import {
 	type ThingId,
 	until,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { type McpServerId, McpServerKind } from "@earendil-works/pi-roam/v1/mcp";
-import { LockedKeeps, thingIdFor } from "@earendil-works/pi-roam/v1/server";
-import { McpSignInSources } from "@earendil-works/pi-roam/v1/server/mcp";
-import { ids, person, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { type McpServerId, McpServerKind } from "@danik-51/a-pi-roam/v1/mcp";
+import { LockedKeeps, thingIdFor } from "@danik-51/a-pi-roam/v1/server";
+import { McpSignInSources } from "@danik-51/a-pi-roam/v1/server/mcp";
+import { ids, person, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { heldClosedOn, lockedOn } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
 import { RadiusAccess } from "../contract.server.ts";
@@ -225,7 +225,7 @@ describe("the tools switch under device policy", () => {
 	beforeEach(async () => {
 		// This describe's own world: the one the file's hook made has no device policy folder.
 		await w.close();
-		admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-radius-admin-")));
+		admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-radius-admin-")));
 		w = await radiusWorld({ admin: { folder: admin } });
 	});
 
@@ -364,8 +364,8 @@ describe("a lock coming in while the owner's switch-off removes the server", () 
 		// Radius plugin holds each removal of its kept thing until the test lets it go on, and, armed, a pass reading the
 		// thing's name.
 		await w.close();
-		admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-radius-admin-")));
-		copy = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-radius-built-in-")));
+		admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-radius-admin-")));
+		copy = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-radius-built-in-")));
 		await cp(PLUGINS, copy, {
 			recursive: true,
 			filter: (source) => !relative(PLUGINS, source).split(sep).includes("test"),

@@ -7,12 +7,12 @@
 # trusts, whose checks are notarytool's and the login keychain's, which stand-ins would only imitate, and a real
 # `security import`.
 
-workflow=../../.github/workflows/pi-roam-mac-release.yml
+workflow=../../.github/workflows/a-pi-roam-mac-release.yml
 team="$(sed -n 's/^  RELEASE_TEAM: //p' "$workflow")"
 signing_environment="$(sed -n 's/^  SIGNING_ENVIRONMENT: //p' "$workflow")"
 dev_environment="$(sed -n 's/^  DEV_ENVIRONMENT: //p' "$workflow")"
 public_environment="$(sed -n 's/^  PUBLIC_ENVIRONMENT: //p' "$workflow")"
-pending="$scratch/home/.pi-roam-certificate-request"
+pending="$scratch/home/.a-pi-roam-certificate-request"
 script="$PWD/scripts/release-keys.sh"
 
 # Runs release-keys.sh with the stand-ins, in a home and a temporary folder of the test's own, from the folder the test
@@ -243,8 +243,8 @@ test_a_sparkle_key_is_not_uploaded_while_the_workflow_trusts_none_of_the_variant
 	mkdir -p "$tree/apps/roam-mac/scripts" "$tree/.github/workflows"
 	cp scripts/release-keys.sh scripts/signing-identity.sh "$tree/apps/roam-mac/scripts/"
 	environment "$dev_environment" '[]'
-	printf '  DEV_DL_APP: pi-roam-mac-dev\n  DEV_ENVIRONMENT: %s\n  DEV_SPARKLE_PUBLIC_KEY: %s\n' \
-		"$dev_environment" "none (release-keys.sh dev make-sparkle-key)" >"$tree/.github/workflows/pi-roam-mac-release.yml"
+	printf '  DEV_DL_APP: a-pi-roam-mac-dev\n  DEV_ENVIRONMENT: %s\n  DEV_SPARKLE_PUBLIC_KEY: %s\n' \
+		"$dev_environment" "none (release-keys.sh dev make-sparkle-key)" >"$tree/.github/workflows/a-pi-roam-mac-release.yml"
 	script="$tree/apps/roam-mac/scripts/release-keys.sh" expect_failure "has no Sparkle public key for dev yet" \
 		release_keys dev upload-sparkle-key
 	[ -z "$(ls "$scratch/secrets")" ] || fail "uploaded: $(ls -R "$scratch/secrets")"
@@ -257,7 +257,7 @@ from_main='"deployment_branch_policy":{"protected_branches":false,"custom_branch
 # (JSON, default the branch main), with the required reviewers $2 (JSON), self-review prevented, and the deployment
 # branch policy $4 (JSON, default its branch policies only).
 environment() {
-	local path="$scratch/api/repos_earendil-works_pi_environments" policies="${3:-}" policy="${4:-}"
+	local path="$scratch/api/repos_DaniK-51_pi_environments" policies="${3:-}" policy="${4:-}"
 	[ -n "$policies" ] || policies='[{ "name": "main", "type": "branch" }]'
 	[ -n "$policy" ] || policy='{ "protected_branches": false, "custom_branch_policies": true }'
 	mkdir -p "$scratch/environments"
@@ -279,7 +279,7 @@ list_environments() {
 	local file
 	for file in "$scratch/environments/"*.json; do
 		[ ! -e "$file" ] || cat "$file"
-	done | jq -s '{ environments: . }' >"$scratch/api/repos_earendil-works_pi_environments.json"
+	done | jq -s '{ environments: . }' >"$scratch/api/repos_DaniK-51_pi_environments.json"
 }
 
 test_the_public_environment_gets_you_as_a_reviewer_beside_its_own_and_allows_self_review() {
@@ -288,7 +288,7 @@ test_the_public_environment_gets_you_as_a_reviewer_beside_its_own_and_allows_sel
 	echo '{ "id": 42, "login": "you" }' >"$scratch/api/user.json"
 	environment "$public_environment" '[{ "type": "Team", "reviewer": { "id": 7, "slug": "release" } }]'
 	expect_success_saying "you among its reviewers" release_keys public create-environment
-	grep -qxF "PUT repos/earendil-works/pi/environments/$public_environment {$from_main,$reviewers}" "$scratch/api.log" ||
+	grep -qxF "PUT repos/DaniK-51/a-pi/environments/$public_environment {$from_main,$reviewers}" "$scratch/api.log" ||
 		fail "the environment as set: $(cat "$scratch/api.log")"
 	said="$(expect_success release_keys public status)"
 	grep -qF "reviewers: release (self-review prevented)" <<<"$said" || fail "no reviewers: $said"
@@ -300,7 +300,7 @@ test_create_environment_keeps_an_environments_reviewers() {
 	stand_ins
 	environment "$dev_environment" '[{ "type": "Team", "reviewer": { "id": 7, "slug": "release" } }]'
 	expect_success release_keys dev create-environment >/dev/null
-	grep -qxF "PUT repos/earendil-works/pi/environments/$dev_environment {$from_main,$reviewers}" "$scratch/api.log" ||
+	grep -qxF "PUT repos/DaniK-51/a-pi/environments/$dev_environment {$from_main,$reviewers}" "$scratch/api.log" ||
 		fail "the environment as set: $(cat "$scratch/api.log")"
 }
 
@@ -308,7 +308,7 @@ test_create_environment_adds_the_branch_main_and_refuses_another_branch_or_tag()
 	stand_ins
 	environment "$dev_environment" '[]' '[]'
 	expect_success release_keys dev create-environment >/dev/null
-	grep -qxF "POST repos/earendil-works/pi/environments/$dev_environment/deployment-branch-policies name=maintype=branch" \
+	grep -qxF "POST repos/DaniK-51/a-pi/environments/$dev_environment/deployment-branch-policies name=maintype=branch" \
 		"$scratch/api.log" || fail "main not added: $(cat "$scratch/api.log")"
 	environment "$dev_environment" '[]' '[{ "name": "main", "type": "branch" }, { "name": "main", "type": "tag" },
 		{ "name": "release/*", "type": "branch" }]'
@@ -344,7 +344,7 @@ test_the_dev_and_the_signing_environment_get_no_reviewer() {
 		[ "$target" = dev ] || name="$signing_environment"
 		environment "$name" '[]'
 		expect_success release_keys "$target" create-environment >/dev/null
-		grep -qxF "PUT repos/earendil-works/pi/environments/$name {$from_main}" "$scratch/api.log" ||
+		grep -qxF "PUT repos/DaniK-51/a-pi/environments/$name {$from_main}" "$scratch/api.log" ||
 			fail "the environment as set: $(cat "$scratch/api.log")"
 	done
 }

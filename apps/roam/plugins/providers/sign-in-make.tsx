@@ -1,9 +1,9 @@
 // The model provider Make step, over Auth's shared sign-in form.
 
-import type { InputOf } from "@earendil-works/pi-roam/v1";
-import type { AttemptId, FlowName } from "@earendil-works/pi-roam/v1/auth";
-import { type MakeProps, useMakeState, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { SignInForm, SignInResume } from "@earendil-works/pi-roam/v1/web/auth";
+import type { InputOf } from "@danik-51/a-pi-roam/v1";
+import type { AttemptId, FlowName } from "@danik-51/a-pi-roam/v1/auth";
+import { type MakeProps, useMakeState, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { SignInForm, SignInResume } from "@danik-51/a-pi-roam/v1/web/auth";
 import { type ComponentType, useState } from "react";
 import { messages } from "./messages.ts";
 import type { BuiltInModelProvider } from "./own.ts";

@@ -36,7 +36,7 @@ function places(lines: readonly string[]): string[] {
 
 /** A tree of `files` (path to text) in a temporary root; its root. */
 async function tree(files: Readonly<Record<string, string>>): Promise<string> {
-	const root = await mkdtemp(join(tmpdir(), "pi-roam-machine-paths-"));
+	const root = await mkdtemp(join(tmpdir(), "a-pi-roam-machine-paths-"));
 	for (const [path, text] of Object.entries(files)) {
 		await mkdir(dirname(join(root, path)), { recursive: true });
 		await writeFile(join(root, path), text);
@@ -206,7 +206,7 @@ describe("the machine-paths guard", () => {
 		// Astra B, ERNDL-1769 round 4: `p4.FolderPath` and `p4.str<…>` passed the node rules; `this.#folder` did too.
 		const root = await tree({
 			"plugins/acme/server.ts": [
-				'import * as p4 from "@earendil-works/pi-roam/v1";',
+				'import * as p4 from "@danik-51/a-pi-roam/v1";',
 				"export const guess = (s: string) => s as p4.FolderPath;",
 				"export const column = p4.str<p4.FolderPath>();",
 				"export const plain = p4.str<FolderPath>();",
@@ -277,7 +277,7 @@ describe("the machine-paths guard", () => {
 	});
 
 	it("checks a plugin root or one plugin named, with no `src/`", async (t) => {
-		const root = await mkdtemp(join(tmpdir(), "pi-roam-machine-paths-"));
+		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-machine-paths-"));
 		t.after(() => rm(root, { recursive: true, force: true }));
 		await mkdir(join(root, "acme"));
 		await writeFile(join(root, "acme", "web.tsx"), 'import { join } from "node:path";\nconst n = dir.split("/");\n');

@@ -4,14 +4,8 @@
 // machine spells it. Its `deleted` also runs when the session's make was refused after A's `making`: it stops the
 // session's worker and deletes what it kept, runs the plugins' cleanup, then deletes A's rows.
 
-import {
-	type Caller,
-	type FacetHost,
-	type PersonId,
-	type PiRoamPrincipal,
-	sessionOf,
-} from "@earendil-works/pi-roam/v1";
-import { ServerRuntime, thingServer } from "@earendil-works/pi-roam/v1/server";
+import { type Caller, type FacetHost, type PersonId, type PiRoamPrincipal, sessionOf } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime, thingServer } from "@danik-51/a-pi-roam/v1/server";
 import { checkModel, placedMove } from "./choice-checks.ts";
 import { AgentKind } from "./contract.ts";
 import { FactsPublisher } from "./facts.ts";

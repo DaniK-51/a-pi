@@ -13,9 +13,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type Contract, defineFacet, Workspace, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { type ComponentPage, closePage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { type Hold, pageHold, useHeld, useHeldEach, useWorkspace } from "@earendil-works/pi-roam/v1/web";
+import { type Contract, defineFacet, Workspace, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { type ComponentPage, closePage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { type Hold, pageHold, useHeld, useHeldEach, useWorkspace } from "@danik-51/a-pi-roam/v1/web";
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { type ReactNode, StrictMode, useEffect, useState } from "react";
 import { heldOf, RESOURCE } from "../src/api/v1/web/access.ts";
@@ -31,7 +31,7 @@ const INFO = ["info"] as const;
 /** The warning a probe that never uses `info` gets, by its component's name. */
 function unused(component: string): RegExp {
 	return new RegExp(
-		`warning: pi-roam: ${component} \\(.*\\) reads "info" but never uses it: it re-renders on every change to it\\. Drop it from read\\.$`,
+		`warning: a-pi-roam: ${component} \\(.*\\) reads "info" but never uses it: it re-renders on every change to it\\. Drop it from read\\.$`,
 	);
 }
 

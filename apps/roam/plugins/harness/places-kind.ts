@@ -5,7 +5,7 @@
 // overrides it. Off, an agent can't list what it may reach, so only a person switches them back on. Data only: every
 // facet imports it.
 
-import type { IdOf } from "@earendil-works/pi-roam/v1";
+import type { IdOf } from "@danik-51/a-pi-roam/v1";
 import { harnessPlugin } from "./plugin.ts";
 import { toolSwitches } from "./tool-switches.ts";
 

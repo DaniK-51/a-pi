@@ -28,8 +28,8 @@ import {
 	until,
 	withCancel,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { type ServerConfig, ServerRuntime, ThingBlocks, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { type ServerConfig, ServerRuntime, ThingBlocks, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	builtInPlugin,
 	ids,
@@ -39,7 +39,7 @@ import {
 	serveConfigFiles,
 	standInConfig,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { McpConnection } from "../connection.ts";
 import { McpSignInSources } from "../contract.server.ts";
@@ -109,7 +109,7 @@ const gone: string[] = [];
 let goneHeld: PromiseWithResolvers<void> | undefined;
 
 beforeEach(async () => {
-	dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-mcp-source-")));
+	dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-mcp-source-")));
 	http = await httpMcp();
 	http.requireBearer("secret-1");
 	at = http.url;

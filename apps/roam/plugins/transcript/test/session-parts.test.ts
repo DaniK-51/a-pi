@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { RegistryConflict, RegistryTable } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { DescriptionIcon, plugin, type RouteShape, type ViewRoute } from "@earendil-works/pi-roam/v1/web";
+import type { RegistryConflict, RegistryTable } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { DescriptionIcon, plugin, type RouteShape, type ViewRoute } from "@danik-51/a-pi-roam/v1/web";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { type SessionPart, type SessionSide, type SidePartProps, sidePart } from "../contract.web.ts";

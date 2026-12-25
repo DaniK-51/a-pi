@@ -11,11 +11,11 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import { BACKGROUND_CONTEXT as context, until, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { makeWorkspace, OneThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	ids,
@@ -26,7 +26,7 @@ import {
 	TEST_MODEL_PROVIDER,
 	type Viewport,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { type TemplatesId, TemplatesKind } from "../contract.ts";
 import { TemplatesStore } from "../switches-store.ts";
@@ -54,7 +54,7 @@ async function put(path: string, text: string): Promise<string> {
 
 /** The world at `viewport`, signed in as the owner. */
 async function templatesWorld(viewport: Viewport): Promise<TemplatesWorld> {
-	const work = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-templates-form-")));
+	const work = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-templates-form-")));
 	const review = await put(
 		join(work, ".pi/prompts/review.md"),
 		'---\ndescription: Reviews code.\nargument-hint: "[focus]"\n---\nReview.\n',

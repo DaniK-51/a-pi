@@ -13,9 +13,9 @@ import {
 	type PiRoamPrincipal,
 	type PluginFacet,
 	plugin,
-} from "@earendil-works/pi-roam/v1";
-import { thingServer } from "@earendil-works/pi-roam/v1/server";
-import { within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { thingServer } from "@danik-51/a-pi-roam/v1/server";
+import { within } from "@danik-51/a-pi-roam/v1/testing";
 import { FauxModelProvider } from "../../../test/faux-model-provider.ts";
 import { DEFAULT_PROMPT_CACHE, type ModelCatalog, type ModelInfo } from "../contract.ts";
 import { messages } from "../messages.ts";

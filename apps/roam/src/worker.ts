@@ -6,28 +6,15 @@
 
 import { flushCompileCache, getCompileCacheDir } from "node:module";
 import { dirname, join } from "node:path";
-import {
-	createHost,
-	defineFacet,
-	type Facet,
-	type IpcPort,
-	ipcLink,
-	type Link,
-	TellingLink,
-} from "@earendil-works/chord";
-import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import {
-	CodeCache,
-	createPluginRuntime,
-	type PluginRuntime,
-	type PluginScript,
-} from "@earendil-works/chord/plugins/runtime";
-import { crossed, crossedReport, processLock } from "@earendil-works/chord/workers";
-import { createNodePiImages } from "@earendil-works/pi-durable/images/pi-images/node";
-import * as v1 from "@earendil-works/pi-roam/v1";
-import { reportError, Session } from "@earendil-works/pi-roam/v1";
-import * as v1worker from "@earendil-works/pi-roam/v1/worker";
-import { WorkerBusy, WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";
+import { createNodePiImages } from "@danik-51/a-pi-durable/images/pi-images/node";
+import * as v1 from "@danik-51/a-pi-roam/v1";
+import { reportError, Session } from "@danik-51/a-pi-roam/v1";
+import * as v1worker from "@danik-51/a-pi-roam/v1/worker";
+import { WorkerBusy, WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";
+import { createHost, defineFacet, type Facet, type IpcPort, ipcLink, type Link, TellingLink } from "@danik-51/chord";
+import { type Context, BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
+import { CodeCache, createPluginRuntime, type PluginRuntime, type PluginScript } from "@danik-51/chord/plugins/runtime";
+import { crossed, crossedReport, processLock } from "@danik-51/chord/workers";
 import { type FromWorker, type ToWorker, workerControl, workerMessage } from "./api/v1/shared/control.ts";
 import type { PluginName, SessionId } from "./api/v1/shared/ids.ts";
 import { callerKey, type PiRoamPrincipal, SERVER, workerPrincipal } from "./app.ts";
@@ -78,7 +65,7 @@ function runWorker(): void {
 		stopping = true;
 		setTimeout(() => {
 			reportError(
-				"pi-roam worker",
+				"a-pi-roam worker",
 				new Error(`its close did not finish within ${FORCED_EXIT_MS / 1000} s`),
 				context,
 			);
@@ -96,7 +83,7 @@ function runWorker(): void {
 				failed.push(error);
 			}
 		}
-		if (failed.length > 0) reportError("pi-roam worker: its close failed", failed, context);
+		if (failed.length > 0) reportError("a-pi-roam worker: its close failed", failed, context);
 		process.exit(failed.length === 0 ? 0 : 1);
 	};
 	/** Stops the worker (`shutdown`, its link's close, a signal). */
@@ -223,7 +210,7 @@ async function open(
 		store,
 		heartbeat: { close: SERVER_SILENCE_MS },
 		onError: (error) => {
-			if (!aboutExcluded(error, excluded())) reportError(`pi-roam worker ${message.session}`, error, context);
+			if (!aboutExcluded(error, excluded())) reportError(`a-pi-roam worker ${message.session}`, error, context);
 		},
 	});
 	host.connect(parent, { principal: SERVER, trusted: true }, context);
@@ -279,7 +266,7 @@ export function workerEnding(session: SessionId, close: () => void): Pick<Worker
 			void Promise.allSettled(runs).then((settled) => {
 				for (const each of settled) {
 					if (each.status === "rejected")
-						reportError(`pi-roam worker ${session}: its end failed`, each.reason, context);
+						reportError(`a-pi-roam worker ${session}: its end failed`, each.reason, context);
 				}
 				close();
 			});
@@ -297,7 +284,7 @@ export function workerEnding(session: SessionId, close: () => void): Pick<Worker
 
 /** An error nothing handles: printed (the server's log gets it), and the worker exits 1. */
 function fatal(error: unknown): void {
-	reportError("pi-roam worker: fatal", error, context);
+	reportError("a-pi-roam worker: fatal", error, context);
 	process.exit(1);
 }
 
@@ -305,7 +292,7 @@ function fatal(error: unknown): void {
  * The API's modules a session worker evaluates its plugins' worker facets with: this process's instances, by
  * specifier; never the server's module, which holds the HTTP stack.
  */
-export const WORKER_MODULES = { "@earendil-works/pi-roam/v1": v1, "@earendil-works/pi-roam/v1/worker": v1worker };
+export const WORKER_MODULES = { "@danik-51/a-pi-roam/v1": v1, "@danik-51/a-pi-roam/v1/worker": v1worker };
 
 /** The base's facet on a worker: it serves `WorkerRuntime` (the process values) and `WorkerBusy` (the counts' sum). */
 export function workerCoreFacet(runtime: WorkerRuntime): Facet<PiRoamPrincipal> {

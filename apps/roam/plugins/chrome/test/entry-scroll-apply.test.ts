@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
 import {
 	BROWSER_SKIP,
 	type Browser,
@@ -19,7 +19,7 @@ import {
 	owner,
 	thingsStore,
 	type Viewport,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { modOf, pathTo } from "./chrome-page.ts";
 import { MAIN, PLUGINS } from "./tall-page.ts";
 
@@ -70,7 +70,7 @@ describe("the main area's position over an apply of the chrome", { skip: BROWSER
  * chrome in a copy of the built-in plugins, and checks the frame mounted anew puts the main area back there.
  */
 async function overApply(viewport: Viewport, before: (browser: Browser) => Promise<number>): Promise<void> {
-	const builtIn = await mkdtemp(join(tmpdir(), "pi-roam-built-in-"));
+	const builtIn = await mkdtemp(join(tmpdir(), "a-pi-roam-built-in-"));
 	const plugins = fileURLToPath(new URL("../..", import.meta.url));
 	// The built-in plugins' files without their tests.
 	await cp(plugins, builtIn, {

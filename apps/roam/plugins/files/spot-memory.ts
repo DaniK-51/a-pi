@@ -6,11 +6,11 @@
 // the slot holds no more spots than the session has conversations to pick, and an archived subagent restored starts
 // where it works.
 
-import { map, obj, type SessionId } from "@earendil-works/pi-roam/v1";
-import { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { slotOf, useHost, usePageSlot } from "@earendil-works/pi-roam/v1/web";
-import { usePaneConversations } from "@earendil-works/pi-roam/v1/web/sessions";
+import { map, obj, type SessionId } from "@danik-51/a-pi-roam/v1";
+import { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { slotOf, useHost, usePageSlot } from "@danik-51/a-pi-roam/v1/web";
+import { usePaneConversations } from "@danik-51/a-pi-roam/v1/web/sessions";
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { FilePath } from "./contract.ts";
 import type { FilesSpot } from "./spot.ts";

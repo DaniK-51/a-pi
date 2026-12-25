@@ -11,7 +11,7 @@
 // - a launched copy's supervisor, by its whole command line as `bin.ts` `startedOn` launches it (`install.ts`
 //   `filesOf`): Node, its flags, `src/supervisor.ts` (`dist/supervisor.js` in a release), a data and a state folder
 //   under the run's folder, then the server's command of the same install (`src/bin.ts` with its flags, or
-//   `dist/pi-roam.js`), `server`, maybe `--port <n>`; the only evidence `ps` gives on macOS;
+//   `dist/a-pi-roam.js`), `server`, maybe `--port <n>`; the only evidence `ps` gives on macOS;
 // - the descendants of those, reached only through processes that still have the start the scan saw;
 // never a process with a controlling terminal: a run's are all detached.
 // Each is signalled only while its pid still has the start the scan saw, checked right before the signal (which
@@ -91,7 +91,7 @@ export interface ProcessTable {
  * handler ends the run's processes then too.
  */
 export function setTestTemp(stop?: () => void, table: ProcessTable = PROCESSES): string {
-	const rootPath = join(userCacheFolder(), "pi-roam-tests");
+	const rootPath = join(userCacheFolder(), "a-pi-roam-tests");
 	mkdirSync(rootPath, { recursive: true });
 	// Its real path once: an entry under it is never followed anywhere else.
 	const root = realpathSync(rootPath);
@@ -441,7 +441,7 @@ const SERVER_FLAGS: readonly (readonly [string, (value: string) => boolean])[] =
  * Whether `args` is the command line of a launched copy's supervisor whose data and state folders are `under` a run's
  * (see the file's head): `node [flags] <root>/src/supervisor.ts <data> <state> [flags] <root>/src/bin.ts server
  * [--port <n>] [--host <address>] [--public-host <name>]` (`startedOn`'s flags, in its order), or a release's
- * `node <root>/dist/supervisor.js <data> <state> <root>/dist/pi-roam.js server ...`.
+ * `node <root>/dist/supervisor.js <data> <state> <root>/dist/a-pi-roam.js server ...`.
  */
 function isCopyOf(args: readonly string[], under: (path: string) => boolean): boolean {
 	if (!/(^|[\\/])node(\.exe)?$/.test(args[0] ?? "")) return false;
@@ -454,7 +454,7 @@ function isCopyOf(args: readonly string[], under: (path: string) => boolean): bo
 	if (data === undefined || state === undefined || !under(data) || !under(state)) return false;
 	at += 3;
 	while (args[at]?.startsWith("--")) at++;
-	const server = entry.slice(0, -"supervisor.ts".length) + (release ? "pi-roam.js" : "bin.ts");
+	const server = entry.slice(0, -"supervisor.ts".length) + (release ? "a-pi-roam.js" : "bin.ts");
 	if (args[at] !== server || args[at + 1] !== "server") return false;
 	const flags = args.slice(at + 2);
 	let next = 0;

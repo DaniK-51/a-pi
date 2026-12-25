@@ -9,8 +9,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { createNodePiImages } from "@earendil-works/pi-durable/images/pi-images/node";
+import { createNodePiImages } from "@danik-51/a-pi-durable/images/pi-images/node";
 import {
 	type Context,
 	contribute,
@@ -27,15 +26,16 @@ import {
 	sqliteBackend,
 	until,
 	type Writable,
-} from "@earendil-works/pi-roam/v1";
-import { WorkerBusy, WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1";
+import { WorkerBusy, WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";
 import {
 	HeldThings,
 	type Holding,
 	type OpenHarness,
 	SessionHarness,
 	SessionSettings,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
+import { openNodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 import { workerRuntime } from "../../../test/base.ts";
 import { fauxWorker } from "../../../test/faux-model-provider.ts";
 import { type Held, harnessFacet, pairOf } from "../../../test/harness-world.ts";
@@ -61,7 +61,7 @@ export async function workerWorld(
 	session: SessionId,
 	context: Context,
 ): Promise<WorkerWorld> {
-	const dir = await mkdtemp(join(tmpdir(), "pi-roam-providers-worker-"));
+	const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-providers-worker-"));
 	const store = await openStore(sqliteBackend(await openNodeSqliteDatabase(join(dir, "store.sqlite"))), context);
 	const host = createHost<PiRoamPrincipal>({
 		address: Session({ session }),

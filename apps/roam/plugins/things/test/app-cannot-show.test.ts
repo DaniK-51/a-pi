@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, type OpenedPage, PHONE } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP, type OpenedPage, PHONE } from "@danik-51/a-pi-roam/v1/testing";
 
 import { at, historyMoves, pathTo, recordHistory } from "../../../test/page-tools.ts";
 import { paging, personOf } from "../../../test/test-app-page.ts";

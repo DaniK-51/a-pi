@@ -7,10 +7,10 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { CODEMODE_TOOL_NAME, PI_ROAM_CODE } from "@earendil-works/pi-roam/v1/worker";
-import type { HeldThing, Holding } from "@earendil-works/pi-roam/v1/worker/harness";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { CODEMODE_TOOL_NAME, PI_ROAM_CODE } from "@danik-51/a-pi-roam/v1/worker";
+import type { HeldThing, Holding } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { codeText, IDENTITY_BASE, IDENTITY_TEXT, identitySection } from "../identity-section.ts";
 import { DOCS_READ } from "../tool-names.ts";
 

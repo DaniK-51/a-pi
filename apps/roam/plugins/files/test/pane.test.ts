@@ -31,8 +31,8 @@ import { lstat, mkdtemp, readdir, readFile, realpath, rm, symlink, writeFile } f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, PHONE, SHOTS } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, PHONE, SHOTS } from "@danik-51/a-pi-roam/v1/testing";
 import { address, moved, settledArea } from "../../../test/coding-area.ts";
 import {
 	addView,
@@ -880,7 +880,7 @@ describe("the Files pane on a desktop", { skip: BROWSER_SKIP }, () => {
 describe("uploads in the Files pane", { skip: BROWSER_SKIP }, () => {
 	it("land a picked file and a dropped one in the folder, asking before a name already there is replaced", async () => {
 		const w = await filesWorld(DESKTOP);
-		const source = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-files-pick-")));
+		const source = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-files-pick-")));
 		try {
 			const { page } = w;
 			await writeFile(join(source, "picked.txt"), "picked bytes");

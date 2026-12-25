@@ -22,7 +22,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import type { ApplyAnswer } from "@earendil-works/pi-roam/v1/server";
+import type { ApplyAnswer } from "@danik-51/a-pi-roam/v1/server";
 import { askServer } from "../src/local-socket.ts";
 import { copyApp } from "../test/copied.ts";
 import { launchTracked, withServer } from "./support/launched.ts";
@@ -43,7 +43,7 @@ const SOAK = [1, 10, 50, 100, 200, 400, 600, 800, 1000];
 const HEAP = fileURLToPath(new URL("./plugins/heap/", import.meta.url));
 
 const copy = await copyApp();
-const root = await mkdtemp(join(tmpdir(), "pi-roam-apply-bench-"));
+const root = await mkdtemp(join(tmpdir(), "a-pi-roam-apply-bench-"));
 // A checkout's command has no compile cache, whatever this shell set.
 const env = { ...process.env, NODE_COMPILE_CACHE: undefined };
 /** The base file the bench edits: read by the workers' base and the server's own code. */
@@ -106,7 +106,7 @@ async function edit(): Promise<void> {
 }
 
 /**
- * An apply over `dataDir`'s socket, as `pi-roam apply` asks it, and its time; throws unless no step stopped, every host
+ * An apply over `dataDir`'s socket, as `a-pi-roam apply` asks it, and its time; throws unless no step stopped, every host
  * reloaded with no plugin failed, and it named exactly `restartNeeded` and compared every base.
  */
 async function applied(dataDir: string, restartNeeded: readonly string[]): Promise<{ readonly ms: number }> {

@@ -5,8 +5,8 @@
 // text as the viewers that draw it load it (`useViewerText`: shown once read, failed for a file past what `Files.read`
 // answers as text); and a file's bytes as the viewers fetch them (`bytesOf`).
 
-import { type Context, withAbortSignal } from "@earendil-works/pi-roam/v1";
-import { useAction, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { type Context, withAbortSignal } from "@danik-51/a-pi-roam/v1";
+import { useAction, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { useEffect, useEffectEvent, useState } from "react";
 import type { ViewedFile, ViewerStatus } from "./contract.web.ts";
 import { messages } from "./messages.ts";

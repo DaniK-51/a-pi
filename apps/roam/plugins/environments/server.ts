@@ -2,8 +2,8 @@
 // This device's mode is decided in the setup (`local-mode.ts`): where it needs a daemon (Windows, `PI_ROAM_LOCAL_PI_ENV=1`)
 // and there is none, it throws there, and the server refuses to start.
 
-import { contribute, defineFacet } from "@earendil-works/pi-roam/v1";
-import { piEnvDaemons, ServerRuntime, thingInterface, thingServer } from "@earendil-works/pi-roam/v1/server";
+import { contribute, defineFacet } from "@danik-51/a-pi-roam/v1";
+import { piEnvDaemons, ServerRuntime, thingInterface, thingServer } from "@danik-51/a-pi-roam/v1/server";
 import { MachineHosts, machineGone, machineStatus } from "./contract.server.ts";
 import { Machine, ThisDevice } from "./contract.ts";
 import { serveHosts } from "./hosts.ts";

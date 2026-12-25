@@ -6,8 +6,7 @@
 // the server, the plugins switched, the source, the new plugin), where it stands, and Plugins, the owner's Plugins
 // page; what it answered is its step's, in the steps view.
 
-import { FileCard, IconButton, Tooltip } from "@earendil-works/elanor-react";
-import type { MessageData } from "@earendil-works/pi-roam/v1";
+import type { MessageData } from "@danik-51/a-pi-roam/v1";
 import {
 	homePath,
 	navigate,
@@ -17,9 +16,10 @@ import {
 	UploadFileIcon,
 	useMessages,
 	useMessageText,
-} from "@earendil-works/pi-roam/v1/web";
-import { PluginsApp } from "@earendil-works/pi-roam/v1/web/chrome";
-import type { CardCall, ItemCall, Label, ToolCard } from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web";
+import { PluginsApp } from "@danik-51/a-pi-roam/v1/web/chrome";
+import type { CardCall, ItemCall, Label, ToolCard } from "@danik-51/a-pi-roam/v1/web/transcript";
+import { FileCard, IconButton, Tooltip } from "@earendil-works/elanor-react";
 import { type ComponentType, useMemo } from "react";
 import styles from "./cards.module.css";
 import { messages } from "./messages.ts";

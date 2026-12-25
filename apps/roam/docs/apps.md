@@ -13,19 +13,19 @@ Apps are page data: the server never reads them. Every app is global; a place pi
 | `src/things/view-host.ts`, `src/things/destination.ts` | links and moves to a target (`useLinks`: `href`, `open`, `replace`; `Destination`) |
 | `plugins/chrome/switcher.ts` | the page's apps: every listed app, for the corner button's menu, the apps sheet and the app tiles |
 | `plugins/things/app-cannot-show.tsx` | `AppCannotShow`: what an app shows for a place it can't show (the base's token, the things plugin's component) |
-| `plugins/coding/` | the app `pi.coding.app`, which Pi opens with (its starter pass) |
+| `plugins/coding/` | the app `pi.coding.app`, which A-Pi opens with (its starter pass) |
 
 An app draws where the address names it (`?app=`), where a place on the path opens with it, and at home:
 
 ```tsx
-// coding/web.tsx (shortened): Pi opens with it (its starter pass sets Pi's Opens with once), so it draws Pi and below
+// coding/web.tsx (shortened): A-Pi opens with it (its starter pass sets A-Pi's Opens with once), so it draws A-Pi and below
 appView(self, { id: CodingApp, title: messages.message("app"), icon: CodeIcon, component: CodingAppView,
   route: codingRoute });
 
 // apps.ts: what the app gets
 type AppProps<R = undefined> = {
   readonly root: WorkspaceId | null;  // the top of the run naming it in Opens with that reaches the target; else null
-  readonly path: readonly PathRow[];  // Pi down to the address's workspace: { workspace, kind, name, present }
+  readonly path: readonly PathRow[];  // A-Pi down to the address's workspace: { workspace, kind, name, present }
   readonly focus: Target | null;      // what the address names; null at home and at the app's start (its root)
   readonly route: ViewRoute<R>;       // its own piece of the address, after "-"
 };
@@ -77,21 +77,21 @@ First match (`pickApp`):
    only).
 
 ```text
-/w/<pi>/<project>/<deploy-fix>?app=pi.coding.app                        the coding app on Deploy fix
-/w/<pi>/<project>/<deploy-fix>/-/~settings?app=pi.coding.app             the app's piece: Deploy fix's Settings face
-/w/<pi>/<project>/<deploy-fix>?app=acme.board.app                       Board, from Switch app there
-/w/<pi>/<project>/<deploy-fix>?view=pi.transcript.session                the session's own view, no app
-/w/<pi>/<project>/<deploy-fix>/settings                                  the generic Settings face, no app
+/w/<a-pi>/<project>/<deploy-fix>?app=pi.coding.app                        the coding app on Deploy fix
+/w/<a-pi>/<project>/<deploy-fix>/-/~settings?app=pi.coding.app             the app's piece: Deploy fix's Settings face
+/w/<a-pi>/<project>/<deploy-fix>?app=acme.board.app                       Board, from Switch app there
+/w/<a-pi>/<project>/<deploy-fix>?view=pi.transcript.session                the session's own view, no app
+/w/<a-pi>/<project>/<deploy-fix>/settings                                  the generic Settings face, no app
 ```
 
 The page host writes its pick into the address in place (no history step). Inert rows count: Kim, a guest of Deploy
-fix only, gets the coding app rooted at Pi (Pi's Opens with, carried on her inert row). While the next address loads,
+fix only, gets the coding app rooted at A-Pi (A-Pi's Opens with, carried on her inert row). While the next address loads,
 the app drawn last stays mounted, so its frame survives every move inside it.
 
 **Home** (`/`) is drawn by an app with no path and no focus: `?app=`, else `DefaultApp` where registered,
 else the first listed app in plugin order (`pickHomeApp`; Chord's plugin order, by `PluginPath`, the folder path). A
-fresh Pi's default is the home plugin's app `pi.home.app`: its server calls `Things.offerDefaultApp({ app })` at start,
-which sets the default only while none is set, so an owner's choice (Start app under This Pi in Preferences) is
+fresh A-Pi's default is the home plugin's app `pi.home.app`: its server calls `Things.offerDefaultApp({ app })` at start,
+which sets the default only while none is set, so an owner's choice (Start app under This A-Pi in Preferences) is
 never replaced. Home draws a tile for Coding, then one for every plugin that adds one (`homePart` with `slot: "tile"`, `/v1/web/home`;
 recipes.md, "I want my app on Home: a tile"): registering an app puts none there. To list every app but the one drawing the page,
 a launcher can use `AppTiles` (`/v1/web/chrome`: the page's listed apps, `chrome/switcher.ts`, `entriesOf`).
@@ -134,8 +134,8 @@ a launcher can use `AppTiles` (`/v1/web/chrome`: the page's listed apps, `chrome
   />` there. Then `links.open(target, { kind: "settings" })` (and its `href`) from your app (your ⚙, the Settings face's
   own rows) stays in it. Without it the base's full-page Settings face shows, no app drawing it; a `/settings` address
   is always that generic face.
-- **Where an app draws comes from Opens with:** `coding/starter.ts` sets Pi's Opens with to the coding app once per
-  Pi, while it is `null`, and records that it decided, so an owner's later choice in Pi's Settings is never undone.
+- **Where an app draws comes from Opens with:** `coding/starter.ts` sets A-Pi's Opens with to the coding app once per
+  A-Pi, while it is `null`, and records that it decided, so an owner's later choice in A-Pi's Settings is never undone.
   Read then set, two steps: an owner changing it in the very instant of the plugin's first start is out of scope.
 - **Desktop and phone.** From 48rem the rail is a sidebar (Elanor's `Sidebar`); below, a left drawer that is a sheet
   ([page.md "Back and history"](page.md#back-and-history)), closed through the sheet when the viewport widens. The
@@ -177,7 +177,7 @@ a launcher can use `AppTiles` (`/v1/web/chrome`: the page's listed apps, `chrome
   behind ☰, the coding app's one title bar item (a `TitleBarItem`, starting the bar's row). In the shared phone
   bar (`useSharedPhoneBar()`), Coding gives the bar its sidebar button through `usePhoneNavigation` instead.
   The button goes before the host's switcher.
-- **The rail's foot** (`coding/rail-foot.tsx`) keeps the Pi mark in its brand colours at the bottom left (Mario, 2026-12-20), a link to Home (`/`,
+- **The rail's foot** (`coding/rail-foot.tsx`) keeps the A-Pi mark in its brand colours at the bottom left (Mario, 2026-12-20), a link to Home (`/`,
   tipped "Home"). Collapse sits to its right on an expanded desktop, Expand above it in the compact rail.
   Inbox, Things and Settings sit at the right on an expanded desktop and in the
   phone drawer. In the shared phone bar, open the account through Profile in the right menu. Elsewhere the account
@@ -263,7 +263,7 @@ a launcher can use `AppTiles` (`/v1/web/chrome`: the page's listed apps, `chrome
 Two sentences:
 
 - **A place that opens with an app opens in that app; any other place stays in the app you're in.** Example: the
-  coding app, which Pi opens with; opening `blog`, which opens with Board, goes to Board; from Board, opening Pi goes
+  coding app, which A-Pi opens with; opening `blog`, which opens with Board, goes to Board; from Board, opening A-Pi goes
   back to the coding app, and opening a session in blog stays in Board.
 - **A thing or a Settings face opens in the app you're in.** Only workspaces open with an app; your app shows a thing
   as it chooses. Example: the game lab's Settings, opened in Game lab, stay in Game lab, and so does a thing opened
@@ -281,7 +281,7 @@ ways on), from ⌘K's Switch app (`pi.chrome.switch-app`: every listed app in pl
 over a whole-page view from the corner button's menu (Home, the apps, the drawing one ✓). Each keeps the current path
 with `?app=` (at home, `/?app=<app>`), whatever Opens with says there: this place in that app; moves from there stay in
 it until one reaches a workspace that opens with another app. Home is available from ⌘K, the corner button, and
-hosts such as the macOS app. In Radius, Home is beside the machine switcher on desktop and in Pi's right menu on
+hosts such as the macOS app. In Radius, Home is beside the machine switcher on desktop and in A-Pi's right menu on
 phones. The Radius mark links to Radius itself. The app lists read only page-wide holds (`switcher.ts`), so they
 cost a page no wave.
 
@@ -297,7 +297,7 @@ bar leaves out this title to make room for the host. The coding app gives a titl
 out of view (a phone, a collapsed sidebar; `RailHidden`, `coding/screen-title.tsx`, the `CodingScreenTitle` token,
 below): the session (its status mark, its
 name or a subagent's breadcrumb) or the focus (its kind's icon and name). The place it is in goes under the name,
-except on a standalone phone where the two share a line, place first (`pi-roam / tabs`), without the idle session's chat
+except on a standalone phone where the two share a line, place first (`a-pi-roam / tabs`), without the idle session's chat
 bubble. No place at Global, where every path starts. Beside the expanded rail, which selects what shows, the bar
 names nothing. Settings faces, the start screen and the Plugins page
 name themselves in their content. The bar shows the items at its start in tree order (the app frame's first, then the
@@ -391,8 +391,8 @@ In a browser the rail and its resize grip start at the top if the row is free ac
 (`useTitleRow`). The rail's first row then sits 6 px from the top by default, centred on the tabs. Otherwise,
 and always in the Radius shell, they leave the shared row empty. Every other screen starts with that empty
 space (`TitleRowSpacer`, `coding/app-frame.tsx`). Settings and hosted views have the app's inset below it (`Inset`);
-Start and Inbox keep their own spacing (`BelowTitleRow`), as do a session loading, refused or failed and Pi refused
-or failed at home. While the app's root is unknown (Pi loading at home) it draws nothing. The main area still scrolls
+Start and Inbox keep their own spacing (`BelowTitleRow`), as do a session loading, refused or failed and A-Pi refused
+or failed at home. While the app's root is unknown (A-Pi loading at home) it draws nothing. The main area still scrolls
 in this form, from the row's top: an app sharing the row keeps its content from scrolling under the host's controls
 and the bar's items by filling the main area and scrolling its own parts (the coding app: the rail, each screen,
 each pane).
@@ -417,7 +417,7 @@ Never send the reader to the address without `?app=` yourself: the path's Opens 
 
 ### Settings screens
 
-In the coding app the rail foot's gear (named Settings) opens Global settings, Pi's Settings face, whose You group
+In the coding app the rail foot's gear (named Settings) opens Global settings, A-Pi's Settings face, whose You group
 leads on to the person's own modal route (Profile, Preferences); pressed again while Global settings is open,
 it closes them, back to the view where the reader entered Settings (even after changing levels; with no previous view
 the target's ordinary view or, for a target with none, the app's start). A project's or a thing's Settings are its rail
@@ -428,7 +428,7 @@ Delete (`codingManage`); a place's leaves Move, Archive and Delete to its rail r
 
 For a session, **⋯ → Settings** on its rail row opens a tab in the session holding the session's Settings face, the
 same sections as a project's (its head, Things, Inherit things, Disabled here, Share, Manage) without the way up and
-without Pi-wide kinds (Backup, Radius, Vault). A thing's row opens its Settings face in that tab on desktop or a drawer
+without A-Pi-wide kinds (Backup, Radius, Vault). A thing's row opens its Settings face in that tab on desktop or a drawer
 on a phone.
 
 A host that names the target itself (a session's pane, by its tab) draws `<Settings target={target} titled="host" />`:
@@ -473,12 +473,12 @@ effect alone, as the coding rail lists things):
 
 **Careful in a quiet place.** Where "Inherit things" is off (`showsThings: false`), the ones from above are
 hidden, and "Make one here" starts from the kind's defaults, never from a hidden one above. For coding tools that is
-every tool on, bash included, even where Pi's have bash off. To start from the one above, Enable it first (Enable under
+every tool on, bash included, even where A-Pi's have bash off. To start from the one above, Enable it first (Enable under
 Disabled here); it then applies, and Override here starts from it.
 
 **The coding app's settings are extended through kinds, not sections.** A plugin's setting is a thing kind with a
 Settings part: it shows on a place's face like any other (recipes.md, "I want my plugin's settings on a place's
-Settings face"). Install-wide settings use `PiSettings` in This Pi (`slot: "this-pi"`), or in Pi's Things section
+Settings face"). Install-wide settings use `PiSettings` in This A-Pi (`slot: "this-a-pi"`), or in A-Pi's Things section
 (`slot: "things"`).
 
 ### Built so the look can change
@@ -509,7 +509,7 @@ redesign changes views and CSS only, never the rules, the data or a plugin's con
   The model gives the view the sections in order, all the rows of a level (`level(held)`), its things (`things(...)`)
   and the rows' looks. `linkOf` gives the link to the row's target by id (`useLinks().href`). Dragging the link
   carries the mention `mentionOf` returns, and as its text the full address `addressOf` makes of the link (at the
-  Pi's public base once the page knows it, `usePublicHref`; the page's own meanwhile). The composed `MentionTypes` decide which (target §18, "Mentions on a drag").
+  A-Pi's public base once the page knows it, `usePublicHref`; the page's own meanwhile). The composed `MentionTypes` decide which (target §18, "Mentions on a drag").
   `opensIn(row, facts)` names the app a place opens in. The model also supplies `settingsOf` and `model.menus`.
 
   For a menu, `levelsOf(row)` names the levels it holds while open. Those levels give the calls each tick grants.
@@ -526,9 +526,9 @@ redesign changes views and CSS only, never the rules, the data or a plugin's con
   `useNarrowViewport()`.
 - **The foot** below the rail (the sidebar's, the phone drawer's) is a token too, `RailFootView { model }`
   (`/v1/web/coding`), over a plain `RailFootModel` the frame gathers (`coding/rail-foot.tsx`): `frame` (the sidebar,
-  `collapsed`; or the drawer and its `close`), `settings` (Pi's Settings: `pressed` while Global settings show,
-  `toggle`; `undefined` for a reader not present at Pi) and `things` (the rail's things switch, `shown` and `show`). The
-  built-in (`coding/rail-foot-view.tsx`) draws the Pi mark (a link to Home), Collapse (Elanor's `Sidebar.Trigger`) on a desktop,
+  `collapsed`; or the drawer and its `close`), `settings` (A-Pi's Settings: `pressed` while Global settings show,
+  `toggle`; `undefined` for a reader not present at A-Pi) and `things` (the rail's things switch, `shown` and `show`). The
+  built-in (`coding/rail-foot-view.tsx`) draws the A-Pi mark (a link to Home), Collapse (Elanor's `Sidebar.Trigger`) on a desktop,
   the things switch and ⚙, and in the collapsed sidebar ⚙ over Expand. A replacement can choose which
   controls to draw. Search already appears in the rail header.
 
@@ -555,7 +555,7 @@ redesign changes views and CSS only, never the rules, the data or a plugin's con
   The fixture page (`coding/test/fixture-page.tsx`) draws the rail over one state (`/?view=rail&fixture=things`),
   using the registered sections instead of stand-ins. `coding/test/fixture-world.ts` runs it as a page plugin
   beside a copy of the built-ins, so it reads the model and fixtures by path as the built-ins import each other
-  (testing.md's copies). To check a redesign against every state at both widths, with no Pi running:
+  (testing.md's copies). To check a redesign against every state at both widths, with no A-Pi running:
   `PI_ROAM_BROWSER_TESTS=1 CHROMIUM_BIN=… npm test -- plugins/coding/test/rail-view.test.ts --name "draws every state"` (in
   `apps/roam`).
 
@@ -728,7 +728,7 @@ full ordered list in `model.sections`. The rail stays mounted even when the phon
 - **Paged lists in chrome take the app's screen:** `useSelection(PinnedSessions, { workspace: root, screen:
   CodingApp })` keeps one list for the app's life. Without `screen`, the list belongs to the history entry.
 - **Page-wide holds belong in the first wave.** A page hold that walks levels adds a wave per level to every reload;
-  the app tiles read only the `Apps` registry, Pi and `DefaultApp`.
+  the app tiles read only the `Apps` registry, A-Pi and `DefaultApp`.
 
 ## Footguns
 
@@ -770,7 +770,7 @@ itself is keyed by the one it shows: [page.md "Memo and keys"](page.md#memo-and-
 
 - Registration: `coding/web.tsx` (its own registries served by `compose` from
   `coding/registries.ts`, its own entries contributed like any plugin's).
-- `AppProps` dispatch: `coding/coding-app.tsx` (`CodingAppView`: the rail's root from `root`, the path or Pi's hold, its
+- `AppProps` dispatch: `coding/coding-app.tsx` (`CodingAppView`: the rail's root from `root`, the path or A-Pi's hold, its
   links from its own id, `CodingApp`; `Frame`: keyed by root, its rail's model (`useRailModel`); `Main`: the focus, or
   its Settings face at `~settings`; `HostedFocus`: the order's view hosted, its Settings face where the order ends
   there).
@@ -793,7 +793,7 @@ itself is keyed by the one it shows: [page.md "Memo and keys"](page.md#memo-and-
   effective `override`), `src/things/override-state.ts` (`overrideStateOf`, for an app's own screen),
   `coding/settings-route.tsx` (`useRailExit` returns from Settings and Inbox, and `codingManage` selects the Manage
   rows by target).
-- Once per Pi: `coding/starter.ts` (Pi's Opens with set while `null`, a record), `coding/test/starter.test.ts`.
+- Once per A-Pi: `coding/starter.ts` (A-Pi's Opens with set while `null`, a record), `coding/test/starter.test.ts`.
 
 ## Where to read next
 

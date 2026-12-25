@@ -1,16 +1,9 @@
 // The harness plugin on the page: its tool cards in the transcript and their texts, the agent tools' heading in a
 // place's Settings, code mode's Settings part and make step, and the places and things tools' page.
 
-import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import {
-	CheckRow,
-	CodeIcon,
-	FolderIcon,
-	interfaceHeading,
-	SmartToyIcon,
-	thingPage,
-} from "@earendil-works/pi-roam/v1/web";
-import { toolCard } from "@earendil-works/pi-roam/v1/web/transcript";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { CheckRow, CodeIcon, FolderIcon, interfaceHeading, SmartToyIcon, thingPage } from "@danik-51/a-pi-roam/v1/web";
+import { toolCard } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { AgentTools } from "./agent-tools-interface.ts";
 import { ARCHIVE_CARD, ARCHIVE_TOOL, RESTORE_CARD, RESTORE_TOOL } from "./archive-card.ts";
 import { CodemodeKind } from "./codemode-kind.ts";

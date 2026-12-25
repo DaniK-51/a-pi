@@ -10,7 +10,7 @@ import {
 	reportError,
 	until,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { SYSTEM_CLOCK, type WorldClock } from "./expiries.ts";
 
 /** A deadline the loop waits for: when it is due, and what the apply reads of it. */

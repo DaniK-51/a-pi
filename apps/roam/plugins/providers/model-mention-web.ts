@@ -5,11 +5,11 @@
 // are told apart. A model's chip opens its provider's Settings face at the composer's place: seen from there, as the
 // session's agents see it.
 
-import type { FacetSelf } from "@earendil-works/pi-roam/v1";
-import { THINKING_LEVELS } from "@earendil-works/pi-roam/v1/harness";
-import { type MentionWhere, rankLabel } from "@earendil-works/pi-roam/v1/mentions";
-import { AutoAwesomeIcon, StepsIcon } from "@earendil-works/pi-roam/v1/web";
-import { mentionType, type OpenAt, type SourceItem, type SourceProps } from "@earendil-works/pi-roam/v1/web/mentions";
+import type { FacetSelf } from "@danik-51/a-pi-roam/v1";
+import { THINKING_LEVELS } from "@danik-51/a-pi-roam/v1/harness";
+import { type MentionWhere, rankLabel } from "@danik-51/a-pi-roam/v1/mentions";
+import { AutoAwesomeIcon, StepsIcon } from "@danik-51/a-pi-roam/v1/web";
+import { mentionType, type OpenAt, type SourceItem, type SourceProps } from "@danik-51/a-pi-roam/v1/web/mentions";
 import { useEffect } from "react";
 import type { ProviderRows } from "./contract.ts";
 import { useSessionModels } from "./contract.web.ts";

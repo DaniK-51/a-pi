@@ -5,10 +5,10 @@
 // one place to see and set the model and where the session works (its computer icon). No ⚙: a session's Settings are
 // its rail row's ⋯. No side entries: the area's "+" menus open them (`add-view.tsx`).
 
-import type { SessionId } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { ChatBubbleIcon, TitleRow, useWorkspace } from "@earendil-works/pi-roam/v1/web";
-import { markOf, type RowStatus, reasonOf } from "@earendil-works/pi-roam/v1/web/sessions";
+import type { SessionId } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { ChatBubbleIcon, TitleRow, useWorkspace } from "@danik-51/a-pi-roam/v1/web";
+import { markOf, type RowStatus, reasonOf } from "@danik-51/a-pi-roam/v1/web/sessions";
 import { type ReactNode, useMemo } from "react";
 import styles from "./coding.module.css";
 import type { HeaderPart } from "./session-parts.ts";

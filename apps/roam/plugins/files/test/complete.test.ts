@@ -11,16 +11,16 @@ import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { checkValue, BACKGROUND_CONTEXT as context, type FolderPath } from "@earendil-works/pi-roam/v1";
-import { type ExecutionEnv, NodeExecutionEnv } from "@earendil-works/pi-roam/v1/server";
-import type { MachineHost } from "@earendil-works/pi-roam/v1/server/environments";
+import { checkValue, BACKGROUND_CONTEXT as context, type FolderPath } from "@danik-51/a-pi-roam/v1";
+import { type ExecutionEnv, NodeExecutionEnv } from "@danik-51/a-pi-roam/v1/server";
+import type { MachineHost } from "@danik-51/a-pi-roam/v1/server/environments";
 import { COMPLETE_ENTRIES, COMPLETE_MAX, COMPLETE_MS, completeIn } from "../complete.ts";
 import { FilesCompleted } from "../contract.ts";
 
 let dir: string;
 
 beforeEach(async () => {
-	dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-files-complete-")));
+	dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-files-complete-")));
 });
 
 afterEach(async () => {
@@ -163,7 +163,7 @@ describe("a link among equals", () => {
 	it("is resolved before the best are taken: a link to a folder goes before the files it ties", async () => {
 		for (let n = 1; n <= COMPLETE_MAX; n++) await writeFile(join(dir, `a${String(n).padStart(2, "0")}`), "");
 		await mkdir(join(dir, "target"));
-		const outside = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-files-complete-out-")));
+		const outside = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-files-complete-out-")));
 		try {
 			await symlink(outside, join(dir, "z"));
 			const found = await completeIn(host(new NodeExecutionEnv({ cwd: dir })), dir, "", context);

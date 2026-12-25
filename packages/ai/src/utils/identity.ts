@@ -23,25 +23,29 @@ export interface ClientAttribution {
 	categories?: string[];
 }
 
-/** pi's attribution, used by pi-agent-core, pi-durable, and the coding agent. */
-export const PI_ATTRIBUTION: ClientAttribution = { name: "pi", url: "https://pi.dev", categories: ["cli-agent"] };
+/** pi's attribution, used by a-pi-agent-core, a-pi-durable, and the coding agent. */
+export const PI_ATTRIBUTION: ClientAttribution = {
+	name: "pi",
+	url: "https://pi.dev",
+	categories: ["cli-agent"],
+};
 
 /**
- * How pi-ai identifies the calling app to providers. Every field is optional; absent fields use pi-ai's defaults:
- * a detailed `User-Agent` with pi-ai's version and no attribution headers. Plain JSON, so it can be persisted.
+ * How a-pi-ai identifies the calling app to providers. Every field is optional; absent fields use a-pi-ai's defaults:
+ * a detailed `User-Agent` with a-pi-ai's version and no attribution headers. Plain JSON, so it can be persisted.
  */
 export interface ClientIdentity {
 	/** Default: `"detailed"`. */
 	userAgent?: UserAgentMode;
 	/** Provider attribution headers. Absent or `null`: none; `null` also turns off attribution set by a merged identity. */
 	attribution?: ClientAttribution | null;
-	/** Version in the detailed `User-Agent`. Default: the pi-ai version. */
+	/** Version in the detailed `User-Agent`. Default: the a-pi-ai version. */
 	version?: string;
 	/**
 	 * Trailing product token of `"detailed"` and `"short"` `User-Agent` values in first-party requests (pi.dev and its
 	 * subdomains, such as Radius) and of `formatUserAgent()`: one token without spaces, optionally with a version
 	 * (`my-app`, `my-app/1.2`). Second- and third-party requests never carry it. An empty string appends none.
-	 * Default: `"pi-ai"`.
+	 * Default: `"a-pi-ai"`.
 	 */
 	client?: string;
 }
@@ -69,7 +73,7 @@ export function mergeClientIdentity(...sources: (ClientIdentity | undefined)[]):
 	return merged;
 }
 
-const DEFAULT_CLIENT = "pi-ai";
+const DEFAULT_CLIENT = "a-pi-ai";
 
 /** The version in the detailed `User-Agent`. */
 export function getClientVersion(identity?: ClientIdentity): string {
@@ -170,7 +174,7 @@ export function getOpenCodeSessionHeaders(
  * provider, and request headers, so configured headers override them and `null` request headers remove them.
  */
 export function getIdentityHeaders(target: ClientIdentityTarget, identity?: ClientIdentity): Record<string, string> {
-	// Only pi's own services learn which app built on pi-ai sent a request; second and third parties get pi's version
+	// Only pi's own services learn which app built on a-pi-ai sent a request; second and third parties get pi's version
 	// and platform alone.
 	const client = isFirstParty(target) ? (identity?.client ?? DEFAULT_CLIENT) : "";
 	return { "User-Agent": formatUserAgentWithClient(identity, client), ...getAttributionHeaders(target, identity) };

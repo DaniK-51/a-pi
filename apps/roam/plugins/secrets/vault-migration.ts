@@ -12,8 +12,8 @@ import {
 	str,
 	type ThingId,
 	unknown,
-} from "@earendil-works/pi-roam/v1";
-import { OneThing, ServerRuntime, ThingRecords, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { OneThing, ServerRuntime, ThingRecords, Things } from "@danik-51/a-pi-roam/v1/server";
 import { Secrets } from "./contract.server.ts";
 import { FileVaultKind } from "./contract.ts";
 import { EncryptedValueStore } from "./encrypted-value-store.ts";

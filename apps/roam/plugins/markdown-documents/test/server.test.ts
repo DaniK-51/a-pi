@@ -11,9 +11,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { type Context, BACKGROUND_CONTEXT as context, type Reference, until } from "@earendil-works/pi-roam/v1";
-import { makeThing, ThingKinds, Things } from "@earendil-works/pi-roam/v1/server";
-import { ids, type KindServer, kindServer, refused, within } from "@earendil-works/pi-roam/v1/testing";
+import { type Context, BACKGROUND_CONTEXT as context, type Reference, until } from "@danik-51/a-pi-roam/v1";
+import { makeThing, ThingKinds, Things } from "@danik-51/a-pi-roam/v1/server";
+import { ids, type KindServer, kindServer, refused, within } from "@danik-51/a-pi-roam/v1/testing";
 import { kindHooks } from "../../../test/things/kind-hooks.ts";
 import { collected } from "../../../test/until.ts";
 import { DOCUMENT_BYTES_MAX, type DocumentId, DocumentKind } from "../contract.ts";

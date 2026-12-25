@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { hostNameOf } from "@earendil-works/pi-roam/v1";
+import { hostNameOf } from "@danik-51/a-pi-roam/v1";
 
 describe("a host name as a browser sends it (`hostNameOf`)", () => {
 	it("is the URL parser's: lowercase, in punycode, its port without leading zeros or https's own", () => {

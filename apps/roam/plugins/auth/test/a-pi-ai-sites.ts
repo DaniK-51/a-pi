@@ -1,6 +1,6 @@
-// biome-ignore-all lint/suspicious/noTemplateCurlyInString: `${…}` here is pi-ai's source, quoted as it is written.
-// Where pi-ai makes each login text Auth's form reads (`pi-ai-texts.ts`), for `pi-ai-texts.test.ts`: every site, as the
-// whole expression pi-ai's source writes (its literal from the opening to the closing delimiter, and the call or field
+// biome-ignore-all lint/suspicious/noTemplateCurlyInString: `${…}` here is a-pi-ai's source, quoted as it is written.
+// Where a-pi-ai makes each login text Auth's form reads (`a-pi-ai-texts.ts`), for `a-pi-ai-texts.test.ts`: every site, as the
+// whole expression a-pi-ai's source writes (its literal from the opening to the closing delimiter, and the call or field
 // around it), what it makes at run time (its placeholders filled; a server's answer filled with `tok-SECRET`, which
 // must never leave the server), and what the form says for it. A changed text, a prefix or suffix of it included, no
 // longer finds its expression; a site the table misses no longer maps.
@@ -8,7 +8,7 @@
 /** A message key of Auth's. */
 type Key = string;
 
-/** One place in pi-ai's source that makes a text the form reads. */
+/** One place in a-pi-ai's source that makes a text the form reads. */
 export type Site = {
 	/** The file, under `packages/ai/src/`. */
 	readonly file: string;
@@ -961,7 +961,7 @@ export const SITES: readonly Site[] = [
 		with: [[`${A}openrouter.ts`, 'providerName: "OpenRouter",']],
 	},
 
-	// Google AI Ultra plan. Its notice of the Unpaid Services terms has no key: it goes as pi-ai says it.
+	// Google AI Ultra plan. Its notice of the Unpaid Services terms has no key: it goes as a-pi-ai says it.
 	{
 		file: `${A}google-ai-ultra.ts`,
 		source:
@@ -1052,15 +1052,15 @@ export const SITES: readonly Site[] = [
 	},
 ];
 
-/** Texts that come from elsewhere than pi-ai's source (Node; `publicText`): what the form says for each. */
+/** Texts that come from elsewhere than a-pi-ai's source (Node; `publicText`): what the form says for each. */
 export const OUTSIDE_TEXTS: readonly Pick<Site, "said" | "kind" | "key">[] = [
 	// Node's own text for a request that reached no server.
 	{ said: "fetch failed", kind: "failure", key: "unreachable" },
-	// `publicText`'s for a pi-ai failure no rule takes, with the status it held.
+	// `publicText`'s for a a-pi-ai failure no rule takes, with the status it held.
 	{ said: "HTTP 418", kind: "failure", key: "failedTo" },
 ];
 
-/** pi-ai's OAuth flows the built-in model providers sign in with, and the helpers they share: every failure they throw. */
+/** a-pi-ai's OAuth flows the built-in model providers sign in with, and the helpers they share: every failure they throw. */
 export const FLOW_FILES: readonly string[] = [
 	"anthropic.ts",
 	"openai-codex.ts",
@@ -1152,7 +1152,7 @@ export const UNREACHED: readonly (readonly [file: string, source: string, why: s
 
 /**
  * Failures those files make from no literal (a value thrown on, a text from elsewhere), each as the scan shows it, with
- * where its text comes from: a site's or an `UNREACHED` entry's literal, or a failure outside pi-ai's source (a
+ * where its text comes from: a site's or an `UNREACHED` entry's literal, or a failure outside a-pi-ai's source (a
  * request's, a parser's), which the server says in general words (`publicText`).
  */
 export const DYNAMIC: readonly (readonly [file: string, made: string, why: string])[] = [

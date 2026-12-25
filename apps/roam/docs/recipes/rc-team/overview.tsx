@@ -1,8 +1,8 @@
 // The overview on every workspace (an all-workspace view) and the teams' home app: the workspaces right below, or the
 // reader's topmost ones, each a link opening it in its own view; the overview adds the built-in Share (its people; a
 // Share holder's role menus, invites and links).
-import { ButtonLink, Stack, Text } from "@earendil-works/elanor-react";
-import { type ChildRow, compareNames, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/pi-roam/v1";
+
+import { type ChildRow, compareNames, PI_WORKSPACE, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import {
 	type AppProps,
 	ErrorLine,
@@ -11,7 +11,8 @@ import {
 	useMessages,
 	useWorkspace,
 	type WorkspaceViewProps,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
+import { ButtonLink, Stack, Text } from "@earendil-works/elanor-react";
 import { useMemo } from "react";
 import { messages } from "./messages.ts";
 import { Unavailable } from "./unavailable.tsx";

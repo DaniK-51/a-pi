@@ -1,9 +1,9 @@
 // Deploy fix at its main conversation in Chromium: codingPage opens it, the transcript-answer writer puts the
 // messages there through its real worker.
 
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey, InputAuthor } from "@earendil-works/pi-roam/v1/harness";
-import { ROOT_CONVERSATION, type Viewport } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey, InputAuthor } from "@danik-51/a-pi-roam/v1/harness";
+import { ROOT_CONVERSATION, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
 import { at, codingPage, written } from "../../../test/coding-page.tsx";
 import { asAgent } from "../../../test/component-world.node.ts";
 import { present } from "../../../test/world-page.tsx";

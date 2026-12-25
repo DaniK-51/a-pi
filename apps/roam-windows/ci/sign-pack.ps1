@@ -2,7 +2,7 @@
 # checked (publish-zip.ps1), checks that every program in them but Pi.exe is Microsoft's (Package/code.ps1), signs each
 # Pi.exe, packs the signed folders into the variant's bundle with its channel's App Installer file (Package/pack.ps1),
 # signs the bundle (Package/sign.ps1). Runs only Microsoft's tools and this checkout's scripts on what it unpacked,
-# nothing of the app. The certificate as sign.ps1 takes it: -Thumbprint (pi-roam-windows-release.yml's sign-test job: a
+# nothing of the app. The certificate as sign.ps1 takes it: -Thumbprint (a-pi-roam-windows-release.yml's sign-test job: a
 # throwaway test certificate) or -Metadata and -Dlib (its sign job: Artifact Signing). The variant (dev or public,
 # README "Variants") and the channel, its folder's address (ending in /), go to pack.ps1, which names
 # the bundle (<file name>_<version>.msixbundle, Package/variants.conf) and places it at <channel>files/ in the channel's

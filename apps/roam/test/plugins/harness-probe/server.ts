@@ -1,8 +1,8 @@
 // The harness probe on the server: its store, and what a counter is for one caller (its value and last counter for
 // Read, the add for Count, written as that caller).
 
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { thingServer } from "@earendil-works/pi-roam/v1/server";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { thingServer } from "@danik-51/a-pi-roam/v1/server";
 import { CounterKind } from "./contract.ts";
 import { CounterStore, serveStore } from "./store.ts";
 

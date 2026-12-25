@@ -1,4 +1,3 @@
-import type { Context } from "@earendil-works/chord/context";
 import {
 	type ExecutionEnv,
 	err,
@@ -11,8 +10,9 @@ import {
 	type ListFilesOptions,
 	ok,
 	type Result,
-} from "@earendil-works/pi-durable/env";
-import { NodeExecutionEnv } from "@earendil-works/pi-durable/env/node";
+} from "@danik-51/a-pi-durable/env";
+import { NodeExecutionEnv } from "@danik-51/a-pi-durable/env/node";
+import type { Context } from "@danik-51/chord/context";
 import type { Connection } from "./connection.ts";
 import { abortResult, toFileError } from "./errors.ts";
 import { openFileSearchOver } from "./file-search.ts";
@@ -40,7 +40,7 @@ export async function listFilesOver(
 	if (aborted) return aborted;
 	try {
 		if (!(await connection.info(context.abortSignal)).features?.includes("listFiles")) {
-			return err(new FileError("not_supported", "The pi-env daemon does not list files; update it", path));
+			return err(new FileError("not_supported", "The a-pi-env daemon does not list files; update it", path));
 		}
 		const { json, payload } = await connection.request(
 			"listFiles",
@@ -80,7 +80,7 @@ export type LocalExecutionEnvOptions = ConstructorParameters<typeof NodeExecutio
 };
 
 /**
- * `NodeExecutionEnv` with `listFiles` and `openFileSearch` through a pi-env daemon on the same machine, so local and remote environments
+ * `NodeExecutionEnv` with `listFiles` and `openFileSearch` through a a-pi-env daemon on the same machine, so local and remote environments
  * list files with the same code. Everything else is `NodeExecutionEnv`'s. The connection belongs to the caller, who
  * closes it; several environments may share it.
  */

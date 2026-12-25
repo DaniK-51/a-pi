@@ -1,9 +1,9 @@
 // The plugin tools kind on the server (`PluginToolsKind`): its switches a value per thing of the control plugin's
 // (`switchesValue`), served by the harness's helper.
 
-import type { FacetHost, PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
-import { switchesValue } from "@earendil-works/pi-roam/v1/harness";
-import { serveToolSwitches } from "@earendil-works/pi-roam/v1/server/harness";
+import type { FacetHost, PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
+import { switchesValue } from "@danik-51/a-pi-roam/v1/harness";
+import { serveToolSwitches } from "@danik-51/a-pi-roam/v1/server/harness";
 import { PLUGIN_SWITCHES, PluginToolsKind } from "./contract.ts";
 import { controlPlugin } from "./plugin.ts";
 

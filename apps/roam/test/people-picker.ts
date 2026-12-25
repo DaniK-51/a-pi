@@ -1,7 +1,7 @@
 // Reads the real people picker for a test's held workspace without exporting its contract to plugins.
 
-import { type Ctx, type PiRoamPrincipal, until, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { within } from "@earendil-works/pi-roam/v1/testing";
+import { type Ctx, type PiRoamPrincipal, until, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { within } from "@danik-51/a-pi-roam/v1/testing";
 import { PickerList } from "../src/things/lists.ts";
 
 /** Follows Share's picker in the caller's context, optionally waiting for a named row. */

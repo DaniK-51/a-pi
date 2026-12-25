@@ -1,9 +1,9 @@
 // The reader of a plugin's manifest (`plugin.json`) and of the name its maker (`plugin.ts`) declares, the rules both
-// are judged by (plugins.md §1, "The manifest"): what the selection, the scaffold and `pi-roam plugin check` share. The
+// are judged by (plugins.md §1, "The manifest"): what the selection, the scaffold and `a-pi-roam plugin check` share. The
 // files' bytes come from the shared reader (`plugin-files.ts`), bounded there; this module judges their text.
 
-import { MANIFEST_BOUNDS, type PluginManifest, type PluginName, type PluginOrigin } from "@earendil-works/pi-roam/v1";
-import { arr, obj, oneOf, opt, type Schema, str } from "@earendil-works/pi-schema";
+import { MANIFEST_BOUNDS, type PluginManifest, type PluginName, type PluginOrigin } from "@danik-51/a-pi-roam/v1";
+import { arr, obj, oneOf, opt, type Schema, str } from "@danik-51/a-pi-schema";
 import { kebabPart, pluginNameProblem } from "./api/v1/shared/plugin.ts";
 
 /** A manifest's text as read: its manifest with warnings, or why it is refused and the name it says, if any. */
@@ -410,7 +410,7 @@ function textField(max: number, description: string): Schema<string> {
 
 /**
  * `plugin.json` as written, before defaults: what the reader reads with no warning, for the published
- * `pi-roam-plugin.schema.json` (`scripts/generate-schemas.ts`), so an editor flags what Pi Roam refuses or warns on.
+ * `a-pi-roam-plugin.schema.json` (`scripts/generate-schemas.ts`), so an editor flags what Pi Roam refuses or warns on.
  * What it can't say, since it doesn't know where the file sits: `version` is required outside Pi Roam's shipped plugins
  * and left out in them, and a name under `pi` or `earendil` is refused outside them (`reservedName`); nor does it bound
  * the file's bytes (`MANIFEST_BOUNDS.file`).

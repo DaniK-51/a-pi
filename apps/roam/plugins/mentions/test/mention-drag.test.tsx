@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { plainDragData } from "../../../test/drag-data.ts";
 import { type MentionPart, mentionPart, PartyMention, thingMentionType, WorkspaceMention } from "../contract.ts";
 import {

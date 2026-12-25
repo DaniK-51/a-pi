@@ -27,10 +27,9 @@
 // The tree's open folders, its root and its current row stay while the pane moves between its spots; each folder shown
 // is listed by the server while it shows (`folders.ts`), and the machine's home is `Files`' followed `home`.
 
-import { Text } from "@earendil-works/elanor-react";
-import { parentPath, pathBelow, type SessionId, type WorkspaceId, withAbortSignal } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
+import { parentPath, pathBelow, type SessionId, type WorkspaceId, withAbortSignal } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
 import {
 	FolderIcon,
 	Menu,
@@ -38,10 +37,11 @@ import {
 	useMessages,
 	useNarrowViewport,
 	type ViewRoute,
-} from "@earendil-works/pi-roam/v1/web";
-import { usePaneShown } from "@earendil-works/pi-roam/v1/web/layout";
-import { ConversationPicker } from "@earendil-works/pi-roam/v1/web/sessions";
-import { type SidePartProps, useSessionSide } from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web";
+import { usePaneShown } from "@danik-51/a-pi-roam/v1/web/layout";
+import { ConversationPicker } from "@danik-51/a-pi-roam/v1/web/sessions";
+import { type SidePartProps, useSessionSide } from "@danik-51/a-pi-roam/v1/web/transcript";
+import { Text } from "@earendil-works/elanor-react";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Failure, HeldPart, Spot } from "./answer.tsx";
 import type { FileEntry, FilesReach, HomeRead } from "./contract.ts";

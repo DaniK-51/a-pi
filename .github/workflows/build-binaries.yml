@@ -85,8 +85,8 @@ jobs:
           VERSION="${VERSION#v}"  # Remove 'v' prefix
           node scripts/release-notes.mjs extract --version "${VERSION}" --tag "${RELEASE_TAG}" --out release-assets/RELEASE_NOTES.md
           node scripts/generate-coding-agent-install-lock.mjs --check
-          cp packages/coding-agent/install-lock/package.json release-assets/pi-coding-agent-install-package.json
-          cp packages/coding-agent/install-lock/package-lock.json release-assets/pi-coding-agent-install-package-lock.json
+          cp packages/coding-agent/install-lock/package.json release-assets/a-pi-coding-agent-install-package.json
+          cp packages/coding-agent/install-lock/package-lock.json release-assets/a-pi-coding-agent-install-package-lock.json
 
           cd packages/coding-agent/binaries
 
@@ -115,8 +115,8 @@ jobs:
             pi-linux-arm64.tar.gz
             pi-windows-x64.zip
             pi-windows-arm64.zip
-            pi-coding-agent-install-package.json
-            pi-coding-agent-install-package-lock.json
+            a-pi-coding-agent-install-package.json
+            a-pi-coding-agent-install-package-lock.json
           )
           sha256sum "${release_assets[@]}" > SHA256SUMS
 
@@ -241,8 +241,8 @@ jobs:
             pi-linux-arm64.tar.gz
             pi-windows-x64.zip
             pi-windows-arm64.zip
-            pi-coding-agent-install-package.json
-            pi-coding-agent-install-package-lock.json
+            a-pi-coding-agent-install-package.json
+            a-pi-coding-agent-install-package-lock.json
             SHA256SUMS
             RELEASE_NOTES.md
           )
@@ -271,8 +271,8 @@ jobs:
             pi-linux-arm64.tar.gz
             pi-windows-x64.zip
             pi-windows-arm64.zip
-            pi-coding-agent-install-package.json
-            pi-coding-agent-install-package-lock.json
+            a-pi-coding-agent-install-package.json
+            a-pi-coding-agent-install-package-lock.json
             SHA256SUMS
           )
 
@@ -301,15 +301,15 @@ jobs:
             exit 1
           fi
 
-  # The pi-env daemon for every remote system @earendil-works/pi-env supports; the npm package ships them all.
-  # Built once for the whole run, from the release's commit: pi-roam-release takes the same artifacts (`daemons-built`).
+  # The a-pi-env daemon for every remote system @danik-51/a-pi-env supports; the npm package ships them all.
+  # Built once for the whole run, from the release's commit: a-pi-roam-release takes the same artifacts (`daemons-built`).
   env-daemons:
-    needs: pi-roam-commit
+    needs: a-pi-roam-commit
     uses: ./.github/workflows/env-daemons.yml
     permissions:
       contents: read
     with:
-      ref: ${{ needs.pi-roam-commit.outputs.sha }}
+      ref: ${{ needs.a-pi-roam-commit.outputs.sha }}
 
   publish-npm:
     runs-on: ubuntu-latest
@@ -344,22 +344,22 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
-      - name: Download pi-env daemons
+      - name: Download a-pi-env daemons
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          pattern: pi-env-*
+          pattern: a-pi-env-*
           path: packages/env/bin
 
-      - name: Check pi-env daemons
+      - name: Check a-pi-env daemons
         run: |
           set -euo pipefail
           for name in linux-x64 linux-arm64 android-arm64 android-x64 darwin-arm64 darwin-x64; do
-            test -s "packages/env/bin/pi-env-${name}/pi-env"
+            test -s "packages/env/bin/a-pi-env-${name}/a-pi-env"
           done
           for name in windows-x64 windows-arm64; do
-            test -s "packages/env/bin/pi-env-${name}/pi-env.exe"
+            test -s "packages/env/bin/a-pi-env-${name}/a-pi-env.exe"
           done
-          chmod +x packages/env/bin/*/pi-env*
+          chmod +x packages/env/bin/*/a-pi-env*
           ls -lR packages/env/bin
 
       - name: Build
@@ -368,7 +368,7 @@ jobs:
       - name: Check
         run: npm run check
 
-      - name: Build the pi-env daemon for tests
+      - name: Build the a-pi-env daemon for tests
         run: npm run build:daemon --workspace packages/env
 
       - name: Test
@@ -388,12 +388,12 @@ jobs:
       - name: Publish npm packages
         run: node scripts/publish.mjs
 
-  # The release's commit, once: the pi-env daemons and Pi Roam's package build from it. Pi Roam (apps/roam) goes to npm
+  # The release's commit, once: the a-pi-env daemons and Pi Roam's package build from it. Pi Roam (apps/roam) goes to npm
   # with each release, at the packages' version (scripts/sync-versions.js), once they are published: its dependencies
-  # are theirs. The tarball published is the one pi-roam-release.yml packed and installed on the release's commit,
+  # are theirs. The tarball published is the one a-pi-roam-release.yml packed and installed on the release's commit,
   # checked by its sha256; npm never packs it again here. The release runs none of Pi Roam's tests (`skip-test`):
   # whoever tags the release ran them before.
-  pi-roam-commit:
+  a-pi-roam-commit:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -413,20 +413,20 @@ jobs:
         id: sha
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-  pi-roam-release:
-    needs: [pi-roam-commit, env-daemons]
-    uses: ./.github/workflows/pi-roam-release.yml # zizmor: ignore[self-repository]
+  a-pi-roam-release:
+    needs: [a-pi-roam-commit, env-daemons]
+    uses: ./.github/workflows/a-pi-roam-release.yml # zizmor: ignore[self-repository]
     with:
-      sha: ${{ needs.pi-roam-commit.outputs.sha }}
+      sha: ${{ needs.a-pi-roam-commit.outputs.sha }}
       keep-tarball: true
       skip-test: true
       daemons-built: true
     permissions:
       contents: read
 
-  publish-pi-roam:
+  publish-a-pi-roam:
     runs-on: ubuntu-latest
-    needs: [publish-npm, pi-roam-release]
+    needs: [publish-npm, a-pi-roam-release]
     environment: npm-publish
     permissions:
       contents: read
@@ -435,21 +435,21 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          # Pi Roam's pinned Node (pi-roam-release.yml's NODE_VERSION): it needs 26.15.1 or newer.
+          # Pi Roam's pinned Node (a-pi-roam-release.yml's NODE_VERSION): it needs 26.15.1 or newer.
           node-version: 26.15.1
           registry-url: 'https://registry.npmjs.org'
 
       - name: Download Pi Roam's tarball
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: pi-roam.tgz
+          name: a-pi-roam.tgz
           path: ${{ runner.temp }}/in
           skip-decompress: true
 
       - name: Check the tarball is the one packed
         env:
-          SHA256: ${{ needs.pi-roam-release.outputs.sha256 }}
-        run: echo "$SHA256  $RUNNER_TEMP/in/pi-roam.tgz" | sha256sum --check --strict
+          SHA256: ${{ needs.a-pi-roam-release.outputs.sha256 }}
+        run: echo "$SHA256  $RUNNER_TEMP/in/a-pi-roam.tgz" | sha256sum --check --strict
 
       - name: Upgrade npm for trusted publishing
         run: |
@@ -457,7 +457,7 @@ jobs:
           npm --version
 
       - name: Publish Pi Roam
-        run: npm publish "$RUNNER_TEMP/in/pi-roam.tgz" --provenance --access public
+        run: npm publish "$RUNNER_TEMP/in/a-pi-roam.tgz" --provenance --access public
 
   announce-pi-dev-release:
     runs-on: ubuntu-latest
@@ -491,7 +491,7 @@ jobs:
       - name: Verify AWS CLI
         run: aws --version
 
-      - name: Announce verified release on pi.dev
+      - name: Announce verified release on github.com/DaniK-51/a-pi
         run: |
           node scripts/publish-release-announcement.mjs \
             --version "${RELEASE_TAG#v}" \

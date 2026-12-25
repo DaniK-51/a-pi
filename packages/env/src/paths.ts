@@ -1,8 +1,8 @@
 // Where Pi's tools keep their files on each platform (docs/paths.md, the one statement of the layout): the family
-// folders of each kind (`piFoldersOn`, which Pi Roam builds its Pis' folders on), and the folders found through pi-env
+// folders of each kind (`piFoldersOn`, which Pi Roam builds its Pis' folders on), and the folders found through a-pi-env
 // below them: its data (enrollment, credentials, the installed binary), its state (`agent.log`, `status.json`), the
 // Tools folder a deployment over SSH puts the binary in, and the uploads folder of the sessions working on the machine.
-// The daemon computes pi-env's the same way (`daemon/src/paths.rs`); both are checked against the shared fixture
+// The daemon computes a-pi-env's the same way (`daemon/src/paths.rs`); both are checked against the shared fixture
 // `docs/platform-paths.json`.
 
 import { posix, win32 } from "node:path";
@@ -21,13 +21,13 @@ export type PiFolders = {
 	readonly cache: string;
 };
 
-/** pi-env's folders, and the other folders found through it, in the platform's own spelling. */
+/** a-pi-env's folders, and the other folders found through it, in the platform's own spelling. */
 export type EnvPaths = {
 	/** The enrollment, the credentials, the port forwards and the installed binary. */
 	readonly data: string;
 	/** The agent's log and the status it reports. */
 	readonly state: string;
-	/** The pi-env binaries a deployment over SSH puts there. */
+	/** The a-pi-env binaries a deployment over SSH puts there. */
 	readonly tools: string;
 	/**
 	 * Pi Roam's uploads: the files people attach and the agents make, one folder per session (or workspace) working on
@@ -73,8 +73,8 @@ export function piFoldersOn(platform: NodeJS.Platform, env: NodeJS.ProcessEnv, h
 }
 
 /**
- * pi-env's folders on `platform` (`piFoldersOn`): `env`, `tools` and `uploads`, lower case on every system. On Linux
- * and Android no `XDG_*` variable counts: pi-env's files are found from every shell, service manager and `ssh` command,
+ * a-pi-env's folders on `platform` (`piFoldersOn`): `env`, `tools` and `uploads`, lower case on every system. On Linux
+ * and Android no `XDG_*` variable counts: a-pi-env's files are found from every shell, service manager and `ssh` command,
  * whose variables differ, so they are where the defaults put them (docs/paths.md).
  */
 export function envPathsOn(platform: NodeJS.Platform, env: NodeJS.ProcessEnv, home: string): EnvPaths {
@@ -89,7 +89,7 @@ export function envPathsOn(platform: NodeJS.Platform, env: NodeJS.ProcessEnv, ho
 }
 
 /**
- * The Tools folder on the remote system `remote` (`detectPlatform`), where `deployDaemon` puts `pi-env-<hash>`: from
+ * The Tools folder on the remote system `remote` (`detectPlatform`), where `deployDaemon` puts `a-pi-env-<hash>`: from
  * its home and, on Windows, the `LOCALAPPDATA` its probe reported.
  */
 export function remoteToolsDir(remote: Pick<RemotePlatform, "platform" | "home" | "dataHome">): string {

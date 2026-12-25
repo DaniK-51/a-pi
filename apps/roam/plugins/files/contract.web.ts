@@ -1,4 +1,4 @@
-// The files plugin's web contract (`@earendil-works/pi-roam/v1/web/files`, target §18): what it offers other plugins' pages.
+// The files plugin's web contract (`@danik-51/a-pi-roam/v1/web/files`, target §18): what it offers other plugins' pages.
 // Tokens, their implementations coming with its web facet (`Components`); and `FileLinks`, which places its token and
 // keeps what it holds without it, with the links it gives read through a named context.
 
@@ -10,9 +10,9 @@ import {
 	type SessionId,
 	type TableItem,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { namedContext, plugin, useComponent } from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { namedContext, plugin, useComponent } from "@danik-51/a-pi-roam/v1/web";
 import {
 	type ComponentType,
 	createElement,

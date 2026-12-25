@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { checkValue } from "@earendil-works/pi-roam/v1";
+import { checkValue } from "@danik-51/a-pi-roam/v1";
 import { FileModel, FileOverride, FileProvider, ModelsFileRoot } from "../models-file-schema.ts";
 
 describe("the root", () => {

@@ -23,11 +23,11 @@ import {
 	until,
 	viewer,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	owner,
 	type PagePerson,
@@ -36,7 +36,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { AgentsFilesList, type FoundFile } from "../agents-files-list.ts";
 import { HOME_FOLDER } from "../listed-location.ts";
@@ -61,7 +61,7 @@ let w: World | undefined;
 let home: string | undefined;
 
 beforeEach(async () => {
-	const folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-agents-files-list-")));
+	const folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-agents-files-list-")));
 	home = process.env.HOME;
 	// The server's machine's global file is found through Node's home folder, which reads `HOME`.
 	process.env.HOME = join(folder, "home");

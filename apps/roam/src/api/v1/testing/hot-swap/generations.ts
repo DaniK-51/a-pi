@@ -9,8 +9,8 @@
 
 import { cp, mkdtemp, readdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { basename, join, relative, sep } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
-import { discoverPlugins } from "@earendil-works/chord/plugins";
+import type { Context } from "@danik-51/chord/context";
+import { discoverPlugins } from "@danik-51/chord/plugins";
 import { KINDS } from "../../../../app.ts";
 import { ROOT } from "../../../../install.ts";
 
@@ -46,7 +46,7 @@ const BUILT_IN = join(ROOT, "plugins");
 
 /** Copies the built-in plugins without their tests into a new folder in `temp`; answers it. */
 export async function copyBuiltIns(temp: string): Promise<string> {
-	const copy = await mkdtemp(join(temp, "pi-roam-hot-swap-built-in-"));
+	const copy = await mkdtemp(join(temp, "a-pi-roam-hot-swap-built-in-"));
 	try {
 		await cp(BUILT_IN, copy, { recursive: true, filter: (source) => !inTests(BUILT_IN, source) });
 		return copy;

@@ -4,14 +4,7 @@
 // store's handle attaches again), the installed policy's report for owners (`PolicyReportView`), and what the config
 // files fix on seeded kinds (`FilePolicy` for anyone signed in, `PolicyValuesView` for owners).
 
-import type {
-	FacetHost,
-	KindName,
-	NativeWatchable,
-	PiRoamPrincipal,
-	Self,
-	Watchable,
-} from "@earendil-works/pi-roam/v1";
+import type { FacetHost, KindName, NativeWatchable, PiRoamPrincipal, Self, Watchable } from "@danik-51/a-pi-roam/v1";
 import {
 	AccessHandles,
 	attachToWorld,

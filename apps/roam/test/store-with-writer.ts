@@ -1,8 +1,7 @@
 // A store with its outbox on and a writer of one row per commit, as a session's store commits: for the backup
-// plugin's tests (the uploader's, the paused outbox's, the store uploads') and the `pi-roam` command's restore cases.
+// plugin's tests (the uploader's, the paused outbox's, the store uploads') and the `a-pi-roam` command's restore cases.
 
 import assert from "node:assert/strict";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT as context,
 	createHost,
@@ -15,7 +14,8 @@ import {
 	plugin,
 	Server,
 	sqliteBackend,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
+import { openNodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 
 const backupTestPlugin = plugin("backup-test");
 

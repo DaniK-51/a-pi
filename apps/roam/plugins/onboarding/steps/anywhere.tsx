@@ -7,8 +7,7 @@
 // switch coming once signed in. No Radius thing (its plugin off): neither. End the tour, under the phone, finishes the
 // track (onboarding-app.tsx).
 
-import { Button, CopyButton, Input } from "@earendil-works/elanor-react";
-import type { RemoteStatus } from "@earendil-works/pi-roam/v1/radius";
+import type { RemoteStatus } from "@danik-51/a-pi-roam/v1/radius";
 import {
 	ErrorLine,
 	RowList,
@@ -17,10 +16,11 @@ import {
 	useComponent,
 	useMessages,
 	useMessageText,
-} from "@earendil-works/pi-roam/v1/web";
-import type { SignInPressState } from "@earendil-works/pi-roam/v1/web/auth";
-import { RadiusSignIn } from "@earendil-works/pi-roam/v1/web/radius";
-import { QrCode } from "@earendil-works/pi-roam/v1/web/things";
+} from "@danik-51/a-pi-roam/v1/web";
+import type { SignInPressState } from "@danik-51/a-pi-roam/v1/web/auth";
+import { RadiusSignIn } from "@danik-51/a-pi-roam/v1/web/radius";
+import { QrCode } from "@danik-51/a-pi-roam/v1/web/things";
+import { Button, CopyButton, Input } from "@earendil-works/elanor-react";
 import { useState } from "react";
 import { messages } from "../messages.ts";
 import type { StepProps } from "../step-props.ts";

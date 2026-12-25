@@ -1,5 +1,5 @@
 // The sign-in form (`sign-in-form.tsx`) in a page of its own on the real server, over a flow that does what the case says
-// (`sign-in-world.tsx`), a sign-in waiting in the browser (as pi-ai's Anthropic login: the provider's address, then its
+// (`sign-in-world.tsx`), a sign-in waiting in the browser (as a-pi-ai's Anthropic login: the provider's address, then its
 // pasted-code question with the address it waits on): for an address this browser can't come back from (a login another
 // machine's page started), pasting that address is step 2 from the start, in words saying which page to copy it from,
 // with Sign in, and no "Signing in…" claimed; the whole address, its query, `code#state` or a bare code goes to the flow
@@ -22,9 +22,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { invalid } from "@earendil-works/pi-roam/v1";
-import { ids, PHONE, type Viewport } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { invalid } from "@danik-51/a-pi-roam/v1";
+import { ids, PHONE, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor, within } from "@testing-library/dom";
 import {
 	SCRIPTED_FLOW,
@@ -464,11 +464,11 @@ describe("a sign-in for a thing", () => {
 	});
 });
 
-// Page audit round 2 (auth-small-1 M3): the page classified pi-ai's English itself; the server says each text now.
+// Page audit round 2 (auth-small-1 M3): the page classified a-pi-ai's English itself; the server says each text now.
 describe("a sign-in's texts as the server said them", () => {
 	noTab();
 
-	it("says Auth's messages with the provider's name, a flow's own words as they are, pi-ai's kept text under a failure", async () => {
+	it("says Auth's messages with the provider's name, a flow's own words as they are, a-pi-ai's kept text under a failure", async () => {
 		const page = await pressed([
 			{ does: "opens", url: "https://claude.ai/oauth/authorize" },
 			{ does: "notes", message: "Your workspace's own note." },
@@ -486,7 +486,7 @@ describe("a sign-in's texts as the server said them", () => {
 	});
 });
 
-// As pi-ai's Radius login: `oauth` asks a choice of way whose default (the browser) the server answers by the start's
+// As a-pi-ai's Radius login: `oauth` asks a choice of way whose default (the browser) the server answers by the start's
 // way, then waits on the provider's address and the pasted code; `code` asks a choice without a default, which the
 // person answers.
 describe("a flow's choice of way", () => {

@@ -4,8 +4,8 @@
 // folder made canonical), so nothing here waits; a layer that turned unreadable keeps what the config held for it, and
 // one with nothing held restricts every restrictable kind until a good read.
 
-import type { ConfigLayer, JsonValue } from "@earendil-works/pi-roam/v1";
-import type { LayerRead } from "@earendil-works/pi-roam/v1/server";
+import type { ConfigLayer, JsonValue } from "@danik-51/a-pi-roam/v1";
+import type { LayerRead } from "@danik-51/a-pi-roam/v1/server";
 import type { AdminPiConfig, FileMatcher, PiConfig } from "../config/pi-config.ts";
 import type { KindEntry, LayerInput, Matcher } from "./policy-compile.ts";
 

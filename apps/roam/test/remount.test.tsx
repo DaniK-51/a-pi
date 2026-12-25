@@ -11,10 +11,10 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { usePageState } from "@earendil-works/chord/react";
-import type { IdOf, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { navigate, plugin, usePageSlot, useThing } from "@earendil-works/pi-roam/v1/web";
+import type { IdOf, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { navigate, plugin, usePageSlot, useThing } from "@danik-51/a-pi-roam/v1/web";
+import { usePageState } from "@danik-51/chord/react";
 import { waitFor } from "@testing-library/dom";
 import { useEffect, useState } from "react";
 import { heldStoreOf, paramsKey } from "../src/api/v1/web/held-store.ts";

@@ -1,7 +1,7 @@
 // The context plugin's own names, which its facets share (the tools' installed names, for their cards too): not its
 // public API, so no other plugin imports them.
 
-import { agentTool } from "@earendil-works/pi-roam/v1";
+import { agentTool } from "@danik-51/a-pi-roam/v1";
 import { ContextToolsKind } from "./contract.ts";
 
 /** The history search, behind code mode: `pi__context__tools__search`. */

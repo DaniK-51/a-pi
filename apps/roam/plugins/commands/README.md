@@ -2,7 +2,7 @@
 
 Commands are the named actions of the page (New terminal, Stop run, Rename session) that the command menu lists and a
 key, the menu or a button runs. This plugin gives the command menu (Cmd+K, Ctrl+K), a person's own keyboard shortcuts
-with their editor, and the Pi's and the device policy's `keybindings.json`, which change the keys for everyone.
+with their editor, and the A-Pi's and the device policy's `keybindings.json`, which change the keys for everyone.
 
 ## What it adds
 
@@ -11,7 +11,7 @@ with their editor, and the Pi's and the device policy's `keybindings.json`, whic
   bottom drawer. Apps place its button (`CommandMenuButton`) where their navigation is.
 - **Keyboard shortcuts** (preference `pi.commands.keys`): a person's own changes to the keys, per command `{ add,
   remove }`, edited in their settings.
-- **`keybindings.json`**: the Pi's keys, and the device policy's, read live from the config folders, never written.
+- **`keybindings.json`**: the A-Pi's keys, and the device policy's, read live from the config folders, never written.
 - **Log key presses** (command `pi.commands.log-keys`, in the menu): a line per press in the browser console.
 - Failure notices: a command that failed says so at the bottom of the window ("Stop run didn't work: …").
 - For other plugins' menu pages: `CommandGroup`, `CommandItem`, `CommandResultContent`, `useCommandMenuQuery`
@@ -30,7 +30,7 @@ with their editor, and the Pi's and the device policy's `keybindings.json`, whic
   title becomes a chip in the field, and Backspace in the empty field goes back (a menu a button opened on a page
   closes). Escape or Back closes the menu.
 - **Keyboard shortcuts** (your settings, "Your preferences"): every command by plugin, with its keys as key caps and
-  where each comes from (From device policy, From this Pi, Yours), "Also on: …" when a key runs other commands too.
+  where each comes from (From device policy, From this A-Pi, Yours), "Also on: …" when a key runs other commands too.
   For a command with more than three keys, **Show all** reveals the rest and **Show fewer keys** folds them again.
   + records a key (a press with Cmd, Ctrl, Alt or the Windows key, or a function key; a second press within a second
   makes a two-step key such as `mod+k s`), or type its name (`escape`); × removes one, Restore brings a removed
@@ -40,7 +40,7 @@ with their editor, and the Pi's and the device policy's `keybindings.json`, whic
 
 ## Rules
 
-- Keys apply in layers: each command's defaults, then the device policy's file, then the Pi's, then the person's, each
+- Keys apply in layers: each command's defaults, then the device policy's file, then the A-Pi's, then the person's, each
   taking keys away (`remove`) and adding its own (`add`). A change naming a command no plugin declares is kept and
   ignored; one holding a key that doesn't parse is skipped whole.
 - A key runs the nearest command bound to it from where the focus is (or the view shown, with nothing focused),
@@ -52,18 +52,18 @@ with their editor, and the Pi's and the device policy's `keybindings.json`, whic
 - Key names: steps of modifiers (`mod`: Cmd on a Mac, Ctrl elsewhere; `ctrl`, `alt`, `shift`, `super`) and one key
   (`a`-`z`, `0`-`9`, `escape`, `enter`, `tab`, `space`, `up`, `f1`-`f12`, unshifted symbols such as `=`, or a physical
   key `[KeyA]`), joined by `+`; two steps one space apart (`mod+; right`).
-- The Pi's keys are everyone's defaults: every person signed in reads them; only owners see the files' state.
+- The A-Pi's keys are everyone's defaults: every person signed in reads them; only owners see the files' state.
 
 ## Configuration
 
 `keybindings.json` (jsonc: comments and trailing commas read), a map from command id to `{ add, remove }`, `add`
 holding keys or `{ key, args? }`, and an optional `$schema`:
-- the Pi's, in its config folder beside `pi.json` (`~/.config/pi/server/<name>/keybindings.json`);
-- the device policy's, `/etc/pi/keybindings.json` and `/etc/pi/keybindings.d/*.json` (macOS:
-  `/Library/Application Support/Pi/`), applied below the Pi's.
+- the A-Pi's, in its config folder beside `pi.json` (`~/.config/a-pi/server/<name>/keybindings.json`);
+- the device policy's, `/etc/a-pi/keybindings.json` and `/etc/a-pi/keybindings.d/*.json` (macOS:
+  `/Library/Application Support/A-Pi/`), applied below the A-Pi's.
 
 An edit reaches every page as it is saved. A file that stops parsing keeps its last good content while the server
-runs. `pi-roam config check` reports skipped entries; `pi-roam config` shows a key by its text.
+runs. `a-pi-roam config check` reports skipped entries; `a-pi-roam config` shows a key by its text.
 
 ```jsonc
 {
@@ -73,8 +73,8 @@ runs. `pi-roam config check` reports skipped entries; `pi-roam config` shows a k
 ```
 
 ## More
-The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
 
-`pi:target-api` ("Commands and keys", "28. Configuration files"). Related plugins: `pi.preferences` (where the person's
+`a-pi:target-api` ("Commands and keys", "28. Configuration files"). Related plugins: `pi.preferences` (where the person's
 keys are kept), `pi.mentions` (Go to's search), `pi.layout` (the pane grid's `mod+;` keys), `pi.transcript` (the
 composer's Send, Queue and Stop keys).

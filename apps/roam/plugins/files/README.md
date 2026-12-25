@@ -21,7 +21,7 @@ with Read only the place's folders (a session's: where its conversations work) a
 - **Folder and file pickers** (`FolderPicker`, `FilePicker`): a machine browsed in a sheet, offered to other plugins'
   pages to pick a path on it.
 
-- **What a person reaches at a place** (`@earendil-works/pi-roam/v1/server/files`): the place kinds' folders sources
+- **What a person reaches at a place** (`@danik-51/a-pi-roam/v1/server/files`): the place kinds' folders sources
   (`PlaceFolders`, one per workspace kind; the sessions plugin's gives where a session's main conversation and each
   subagent not archived work), followed for a place by `PlaceFoldersOf`, and the checks every plugin reading a machine
   for a person uses (`placeAccess`, `foldersNow`, `placeReachNow`, `reachablePath`, `inFolders`): Files, the Changes pane (`pi.vcs`) and the AGENTS.md, skills and
@@ -39,7 +39,7 @@ mention, expanded into the message:
   no content, saying why.
 
 A file a person attached lands in `<uploads>/<session>/` on the conversation's machine (the machine's uploads folder;
-on macOS `~/Library/Application Support/Pi/uploads`), under a name with a short random prefix, and reaches the agents
+on macOS `~/Library/Application Support/A-Pi/uploads`), under a name with a short random prefix, and reaches the agents
 as a mention of that path.
 
 A person without Use on the machine (a session's Participant or Viewer) reaches only the session's folders and its
@@ -85,7 +85,7 @@ the transcript about other folders those people can't open.
 
 ## Rules
 - What a person reaches, read at the place the pane is opened in (live): Use on the machine there reaches every folder
-  its connection reaches, Pi's own data folder too. Read alone (a session's Participant or Viewer) reaches only the
+  its connection reaches, A-Pi's own data folder too. Read alone (a session's Participant or Viewer) reaches only the
   place's folders and its uploads folder: every path is checked after following its links, so a link inside leading
   out is refused, and a path outside is refused the same whether it exists or not ("Only people who may use this
   machine can open files outside this place's folders."). A link leading out is refused the same whether its target
@@ -102,13 +102,13 @@ the transcript about other folders those people can't open.
 - A file opens as text up to 1 MiB of UTF-8; past that, or not text, it is downloaded or shown by a viewer for its
   bytes. An upload is at most 2 GiB and lands whole, replacing a file of its name; a cut upload lands nothing.
 - A download address is signed for that file only, for one request within 60 s, or for every request within an hour
-  or a day (a sound or a video seeking). A download is an attachment: it never runs on Pi's origin.
+  or a day (a sound or a video seeking). A download is an attachment: it never runs on A-Pi's origin.
 - The panes read a folder once while it shows, and again after an upload landed in it or on Retry: a change made
   otherwise shows at the next read.
 
 ## More
-The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
-`pi:target-api` ("Mentions" and "Mentions on the page": the `file` mention type; "18. Reusing built-ins":
-`FileViewers`, `FileTypes`, the pickers), `pi:recipes` ("I want files of a type shown my way"), `pi:sessions` ("The
+The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
+`a-pi:target-api` ("Mentions" and "Mentions on the page": the `file` mention type; "18. Reusing built-ins":
+`FileViewers`, `FileTypes`, the pickers), `a-pi:recipes` ("I want files of a type shown my way"), `a-pi:sessions` ("The
 transcript": attachments and chips). Related plugins: `pi.environments` (machines, the machine rule), `pi.terminals`,
 `pi.mentions`, `pi.transcript`.

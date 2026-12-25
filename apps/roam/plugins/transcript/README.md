@@ -23,7 +23,7 @@ their own entries and tool cards.
   through `Components`. Given a session, conversation and entry, it calls `children(href)` so the caller can
   draw its own link. Coding supplies the default used by Search and the Inbox.
 - **Commands**: Stop run, Compact context…, Detail level…, and the composer's keys Send message (Enter), Queue message
-  (Alt+Enter), Send to Pi in chat mode, to people otherwise (Mod+Enter), Turn chat mode on or off (Mod+Shift+Enter)
+  (Alt+Enter), Send to A-Pi in chat mode, to people otherwise (Mod+Enter), Turn chat mode on or off (Mod+Shift+Enter)
   and Stop the agent (Escape).
 
 ## For people
@@ -39,11 +39,11 @@ their own entries and tool cards.
   messages** to go further back. A failed load offers **Retry**.
 - **Detail level** (Answers only, Standard, With thinking, Every step): set in your own settings or with Detail
   level… in the command menu.
-- **Writing.** "Message Pi…": Send (Enter) steers a working agent, taken at its next step; Queue (Alt+Enter, or Send's
+- **Writing.** "Message A-Pi…": Send (Enter) steers a working agent, taken at its next step; Queue (Alt+Enter, or Send's
   menu by right click or long press) waits until its run ended.
 - **Chat mode**, each person's own, in a session's main conversation: the switch right after Attach (or
-  Mod+Shift+Enter). While on, messages go to the people here ("Message the people here… @Pi asks Pi") and show with
-  "Chat" below them; mentioning @Pi, Mod+Enter or Send's menu's Send to Pi sends one to Pi, which then also reads what
+  Mod+Shift+Enter). While on, messages go to the people here ("Message the people here… @A-Pi asks A-Pi") and show with
+  "Chat" below them; mentioning @A-Pi, Mod+Enter or Send's menu's Send to A-Pi sends one to A-Pi, which then also reads what
   was said since it last heard. Off, Mod+Enter or Send to people sends one to the people. It starts on when someone
   else is in the session the first time you open it on a device, off when you are alone, and only you change it. Your queued messages have Edit and Cancel. `@` names
   people, things and files; `/` offers prompt templates and `/compact`. The draft is kept per device across page
@@ -77,8 +77,8 @@ their own entries and tool cards.
 - A pick and a send go out at once, unordered: a send right after a model pick may go to the previous model.
 
 ## More
-The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
 
-`pi:sessions` ("The transcript", "Read marks"), `pi:target-api` ("Tool cards", "Mentions on the page", "Commands and
+`a-pi:sessions` ("The transcript", "Read marks"), `a-pi:target-api` ("Tool cards", "Mentions on the page", "Commands and
 keys"). Related plugins: `pi.sessions` (the conversations it shows), `pi.subagents`, `pi.mentions` (`@`), `pi.prompt`
 (prompt templates), `pi.files` (uploads), `pi.coding` (the session frame).

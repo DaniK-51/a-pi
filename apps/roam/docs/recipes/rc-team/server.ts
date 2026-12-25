@@ -1,7 +1,7 @@
 // The team plugin on the server: its store, the team workspace kind's hook, the hub (opening with the hub app), the
 // Selections of sessions and documents, the message of the day, the owners' settings.
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { serveSelections, thingServer, workspaceServer } from "@earendil-works/pi-roam/v1/server";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { serveSelections, thingServer, workspaceServer } from "@danik-51/a-pi-roam/v1/server";
 import { Hub, HubApp, MotdKind, Team, TeamDocuments, TeamSessions } from "./contract.ts";
 import { serveStore, TeamStore } from "./store.ts";
 import { serveTeamSettings } from "./team-settings.ts";

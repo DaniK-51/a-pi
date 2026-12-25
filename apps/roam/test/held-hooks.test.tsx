@@ -17,7 +17,6 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { HostProvider } from "@earendil-works/chord/react";
 import {
 	constant,
 	BACKGROUND_CONTEXT as context,
@@ -33,10 +32,11 @@ import {
 	Translations,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ids, Place } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { type Hold, useHeld, useHeldEach, useMessages, useThing } from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1";
+import { ids, Place } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { type Hold, useHeld, useHeldEach, useMessages, useThing } from "@danik-51/a-pi-roam/v1/web";
+import { HostProvider } from "@danik-51/chord/react";
 import { waitFor } from "@testing-library/dom";
 import { memo, StrictMode, Suspense, startTransition, useEffect, useLayoutEffect, useState } from "react";
 import { flushSync } from "react-dom";

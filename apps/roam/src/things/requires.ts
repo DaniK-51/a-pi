@@ -11,7 +11,7 @@ import {
 	type PiRoamPrincipal,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type { Asks } from "./access-rules.ts";
 import type { Caller } from "./contract.ts";
 import { messages } from "./messages.ts";

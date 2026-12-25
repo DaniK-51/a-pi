@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import { waitFor } from "@testing-library/dom";
 import { type TourFacts, useTourFacts } from "../tour-facts.ts";
 import { tourPage } from "./tour-world.tsx";

@@ -1,12 +1,12 @@
 // Prompt cache warming on a session's worker: before the cache entry a conversation's last request wrote expires, that
-// request is sent again with a one-token cap, while pi-ai's policy says it pays off. The request is remembered by its
+// request is sent again with a one-token cap, while a-pi-ai's policy says it pays off. The request is remembered by its
 // response because only a byte-identical prompt hits the cache; a refresh goes through the current held providers with
 // Use (`WarmingHost.models`), so it takes the provider's auth at that moment and Use taken back refuses it. No hook's
 // `HookApi` is kept past its call: it holds its generation's agent, and with it every tool of the turn. Nothing is
 // durable: a reload or the worker's stop ends every run, and the next response starts warming again.
 //
 // Every time is counted from the entry: a request's entry is written when it is sent, and a refresh's when the refresh
-// is sent, only once it answered. A refresh is sent before the entry's safe deadline (pi-ai's delay plus half the margin
+// is sent, only once it answered. A refresh is sent before the entry's safe deadline (a-pi-ai's delay plus half the margin
 // left to the entry's end, for a timer that fires late) or not at all, since a refresh past the entry's end writes the
 // whole prompt again: checked right before the send. After the request's auth the held provider also rechecks the run,
 // the deadlines and the current model definition (`dispatchable`: a tier changed or dropped, the hour passed, or prices
@@ -19,7 +19,7 @@
 // they are sent (Durable's `beforeRequest`, `beforeCompact`), so a refresh never overlaps them.
 
 import { isDeepStrictEqual } from "node:util";
-import { BACKGROUND_CONTEXT, reportError } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT, reportError } from "@danik-51/a-pi-roam/v1";
 import {
 	type Api,
 	type AssistantMessage,
@@ -44,8 +44,8 @@ import {
 	type Models,
 	recordUsage,
 	type SimpleStreamOptions,
-} from "@earendil-works/pi-roam/v1/worker";
-import { topLevel } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker";
+import { topLevel } from "@danik-51/a-pi-roam/v1/worker/harness";
 import type { ProviderId } from "./contract.ts";
 
 /**
@@ -480,7 +480,7 @@ function end(run: Run): void {
 }
 
 /**
- * The latest time `run`'s refresh is sent: its delay after the entry was written plus half the margin pi-ai leaves
+ * The latest time `run`'s refresh is sent: its delay after the entry was written plus half the margin a-pi-ai leaves
  * before the entry's end, kept for a late timer and the send; past it a refresh is none.
  */
 function safeUntil(run: Run): number {

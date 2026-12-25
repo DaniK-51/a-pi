@@ -1,7 +1,7 @@
 // Traditional Chinese catalog for pi.sign-in.
 
-import { formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/sign-in";
+import { formatTime, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/sign-in";
 import { spaced } from "./spacing.ts";
 
 /** When a device link stops working: its hour and minute. */

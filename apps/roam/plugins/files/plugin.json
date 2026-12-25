@@ -1,5 +1,5 @@
 {
-	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"$schema": "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-plugin.schema.json",
 	"name": "pi.files",
 	"title": "Files",
 	"description": "A machine's files from a session: browsing, previews, downloads and uploads, and the composer's attachments.",

@@ -4,7 +4,7 @@
 // kind no plugin registers now is read from its recorded ticks (`kind-forms.ts`) at version 0, its `placeAtLeast` too;
 // one never registered here has an empty table (its things answer nobody).
 
-import type { KindName, TableItem } from "@earendil-works/pi-roam/v1";
+import type { KindName, TableItem } from "@danik-51/a-pi-roam/v1";
 import { WORKSPACE_KIND } from "./contract.ts";
 import { implementedName, type OwnerHistories } from "./interface.ts";
 import type { KindInfo } from "./kind.ts";

@@ -5,8 +5,8 @@
 // key) is written by its name: `escape`, `mod+k s`. Tab moves the focus as always. Pure: the field calls it in its own
 // `keydown` and prevents the default of what it records, so the page's dispatcher leaves those presses alone.
 
-import { isPlainStep, type KeyStep, keyText, stepText } from "@earendil-works/pi-roam/v1";
-import { isModifierKey, pressedOf, pressedStep } from "@earendil-works/pi-roam/v1/web/kit";
+import { isPlainStep, type KeyStep, keyText, stepText } from "@danik-51/a-pi-roam/v1";
+import { isModifierKey, pressedOf, pressedStep } from "@danik-51/a-pi-roam/v1/web/kit";
 
 /** The field as it records: its text, and the first step pressed with its time, while a second may follow. */
 export type Recording = {

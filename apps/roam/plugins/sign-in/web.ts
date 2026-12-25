@@ -2,8 +2,8 @@
 // person's own modal route's "Owner link", `MySignIn.via`), and "Sign in another device" (`SignInAnotherDevice`). A
 // provider of another plugin brings its own title's texts to the page too.
 
-import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { Components, componentOf } from "@earendil-works/pi-roam/v1/web";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { Components, componentOf } from "@danik-51/a-pi-roam/v1/web";
 import { SignInAnotherDevice } from "./contract.web.ts";
 import { DeviceLinkPanel } from "./device-link-panel.tsx";
 import { messages } from "./messages.ts";

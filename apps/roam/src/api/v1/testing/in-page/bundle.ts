@@ -46,7 +46,7 @@ export type Bundle = {
 /** Bundles the test files `paths`, each with the folders of the plugin it is in, and serves the bundle until `close`. */
 export async function bundleOf(paths: readonly string[]): Promise<Bundle> {
 	const files = new Map(paths.map((file) => [file, pluginOf(file)]));
-	const folder = await mkdtemp(join(tmpdir(), "pi-roam-in-page-"));
+	const folder = await mkdtemp(join(tmpdir(), "a-pi-roam-in-page-"));
 	const server = createServer((request, response) => void answered(folder, request.url ?? "", response));
 	const close = async () => {
 		server.close();
@@ -192,11 +192,11 @@ async function bundled(
  */
 export async function faultOf(file: string): Promise<Error | undefined> {
 	const packagesApart: Plugin = {
-		name: "pi-roam-packages-apart",
+		name: "a-pi-roam-packages-apart",
 		setup: (builder) =>
 			// Node's own modules are looked up: those the page has none of are the fault.
 			builder.onResolve({ filter: /^[^./]/ }, ({ path }) =>
-				/^(node:|pi-roam-)/.test(path) ? undefined : { path, external: true },
+				/^(node:|a-pi-roam-)/.test(path) ? undefined : { path, external: true },
 			),
 	};
 	try {
@@ -227,7 +227,7 @@ const HERE = Symbol("resolved from Pi Roam's own");
 /** What a test file imports of Node and `/v1/testing`, as the page has it; the built-ins' page facets; `?url` assets. */
 function inPage(own: readonly string[]): Plugin {
 	return {
-		name: "pi-roam-in-page",
+		name: "a-pi-roam-in-page",
 		setup(builder) {
 			builder.onResolve({ filter: /^node:test$/ }, () => page("page-tests"));
 			// The one assert of the page, under each of Node's two modules with the names that has (`import { equal } from`).
@@ -246,9 +246,9 @@ function inPage(own: readonly string[]): Plugin {
 				const contents = `import own from "own";\nexport default ${own};\nexport const { ${names} } = ${own};`;
 				return { contents, resolveDir: ROOT, loader: "js" };
 			});
-			builder.onResolve({ filter: /^@earendil-works\/pi-roam\/v1\/testing$/ }, () => page("page-testing"));
+			builder.onResolve({ filter: /^@danik-51\/a-pi-roam\/v1\/testing$/ }, () => page("page-testing"));
 			// What a page gives every plugin is Pi Roam's own, wherever the plugin is: one copy of each, as on a Pi's page.
-			builder.onResolve({ filter: /^@earendil-works\/pi-roam\// }, ({ path }) => ({
+			builder.onResolve({ filter: /^@danik-51\/a-pi-roam\// }, ({ path }) => ({
 				path: fileURLToPath(import.meta.resolve(path)),
 			}));
 			builder.onResolve({ filter: HOSTED }, ({ path, kind, pluginData }) =>
@@ -265,17 +265,17 @@ function inPage(own: readonly string[]): Plugin {
 				return { contents: `export default {${lines.join(",\n")}};`, resolveDir: ROOT, loader: "js" as const };
 			};
 			const builtIns = readdirSync(PLUGINS).map((name) => join(PLUGINS, name));
-			builder.onResolve({ filter: /^pi-roam-test:/ }, ({ path }) => ({ path, namespace: "pi-roam-test" }));
-			builder.onLoad({ filter: /.*/, namespace: "pi-roam-test" }, ({ path }) =>
-				path === "pi-roam-test:own"
+			builder.onResolve({ filter: /^a-pi-roam-test:/ }, ({ path }) => ({ path, namespace: "a-pi-roam-test" }));
+			builder.onLoad({ filter: /.*/, namespace: "a-pi-roam-test" }, ({ path }) =>
+				path === "a-pi-roam-test:own"
 					? facets(own, (folder) => folder)
 					: facets(builtIns, (folder) => basename(folder)),
 			);
 			builder.onResolve({ filter: /\?url$/ }, async ({ path, resolveDir, kind }) => {
 				const found = await builder.resolve(path.slice(0, -4), { resolveDir, kind });
-				return { path: found.path, namespace: "pi-roam-url" };
+				return { path: found.path, namespace: "a-pi-roam-url" };
 			});
-			builder.onLoad({ filter: /.*/, namespace: "pi-roam-url" }, async ({ path }) => ({
+			builder.onLoad({ filter: /.*/, namespace: "a-pi-roam-url" }, async ({ path }) => ({
 				contents: readFileSync(path),
 				loader: "file",
 			}));

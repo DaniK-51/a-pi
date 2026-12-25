@@ -1,10 +1,10 @@
-// The subagents plugin's contract for web facets (`@earendil-works/pi-roam/v1/web/subagents`): tokens a host places.
+// The subagents plugin's contract for web facets (`@danik-51/a-pi-roam/v1/web/subagents`): tokens a host places.
 // The subagents' look stays this plugin's; a host decides where it goes and which message to reveal.
 
-import type { EntryId } from "@earendil-works/pi-durable";
-import type { SessionId } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { namedContext, plugin } from "@earendil-works/pi-roam/v1/web";
+import type { EntryId } from "@danik-51/a-pi-durable";
+import type { SessionId } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { namedContext, plugin } from "@danik-51/a-pi-roam/v1/web";
 
 /** The plugin's names on the page: its component tokens. */
 const subagentsWeb = plugin("pi.subagents");

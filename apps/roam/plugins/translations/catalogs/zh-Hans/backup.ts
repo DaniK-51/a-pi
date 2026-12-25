@@ -1,7 +1,7 @@
 // Simplified Chinese catalog for pi.backup.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/backup";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/backup";
 import { spaced } from "./spacing.ts";
 
 /** How a time shows (a state's start, a backup's last one): one options object, so one formatter per language. */
@@ -113,6 +113,6 @@ export const catalog = {
 		restoreElsewhere: "恢复期间在其他地方所做的更改不会保留。",
 		restoreCancel: "取消",
 		notSupervised:
-			"恢复后没有任何程序会重新启动此 Pi：它在前台运行（pi-roam server）。请用 pi-roam start 启动它，然后再恢复。",
+			"恢复后没有任何程序会重新启动此 Pi：它在前台运行（a-pi-roam server）。请用 a-pi-roam start 启动它，然后再恢复。",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

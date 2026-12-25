@@ -1,8 +1,8 @@
 // A seeded kind's row of what the config files fix on it, on the page (`FilePolicy`, target §4 "Device policy: a
 // seeded kind's values and locks"): its seed, its lock and its defaults from the files.
 
-import type { ConfigLayer, KindName, ThingId } from "@earendil-works/pi-roam/v1";
-import { useHeld } from "@earendil-works/pi-roam/v1/web";
+import type { ConfigLayer, KindName, ThingId } from "@danik-51/a-pi-roam/v1";
+import { useHeld } from "@danik-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import { FilePolicy, type FilePolicyRow } from "./file-policy.ts";
 

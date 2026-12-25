@@ -2,7 +2,7 @@
 // `source-records` a running one and a target, each a group of scalar columns (read below Chord at the start, so no
 // JSON), its kind column the fact that the group is set.
 
-import type { Artifact, PluginSourceKey } from "@earendil-works/pi-roam/v1";
+import type { Artifact, PluginSourceKey } from "@danik-51/a-pi-roam/v1";
 import type { AppSourceBootstrap, SourceRecord, SourceRecordBootstrap } from "../selection-store.ts";
 
 /** One artifact's columns, unprefixed: its kind, and the columns of each kind (the others absent). */

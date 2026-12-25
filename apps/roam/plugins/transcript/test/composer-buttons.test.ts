@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BROWSER_SKIP } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP } from "@danik-51/a-pi-roam/v1/testing";
 import { closing, fieldReads, MENTION_LOOKS, type MentionsWorld, mentionsWorld } from "../../../test/mentions-world.ts";
 
 /** Whether the field has the focus. */

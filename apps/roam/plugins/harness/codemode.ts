@@ -1,4 +1,4 @@
-// The session's code mode (target §6): Durable's `codemode` extension, its scripts run by pi-codemode's worker sandbox.
+// The session's code mode (target §6): Durable's `codemode` extension, its scripts run by a-pi-codemode's worker sandbox.
 // Each script gets a worker thread with a QuickJS VM of its own, so a computing script never blocks the session
 // worker's thread and Stop ends it at once. The sandbox is made at the first script and never closed: its only threads
 // are its scripts', each ending with its script, and Durable's close joins every invocation.
@@ -9,7 +9,7 @@ import {
 	createCodemodeExtension,
 	type Extension,
 	type WorkerRuntime,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 
 /**
  * The heap cap of each script's VM: past it the script fails with `InternalError: out of memory`, the worker stays.

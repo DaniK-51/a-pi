@@ -6,7 +6,6 @@
 // The face shows at once, whole: hidden while its parts load (each drawn by its own plugin once its hold answers), at
 // most `DRAW_WAIT_MS`, so it never arrives in stages.
 
-import { Button } from "@earendil-works/elanor-react";
 import {
 	type Context,
 	type KeptFrom,
@@ -15,7 +14,7 @@ import {
 	type PathRow,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	ActionRow,
 	AddThing,
@@ -40,8 +39,9 @@ import {
 	useRegistry,
 	useWatch,
 	useWorkspace,
-} from "@earendil-works/pi-roam/v1/web";
-import { type ThingFaceShown, ThingPages, useThingFaces } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { type ThingFaceShown, ThingPages, useThingFaces } from "@danik-51/a-pi-roam/v1/web/kit";
+import { Button } from "@earendil-works/elanor-react";
 import { type ComponentProps, type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ThingSettingsPane } from "./contract.web.ts";
 import { ErrorLine } from "./error-line.tsx";

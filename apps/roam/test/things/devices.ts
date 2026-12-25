@@ -24,8 +24,8 @@ import {
 	ThingId,
 	until,
 	viewer,
-} from "@earendil-works/pi-roam/v1";
-import { thingInterface, thingServer } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { thingInterface, thingServer } from "@danik-51/a-pi-roam/v1/server";
 import { KindHooks } from "../../src/things/contract.server.ts";
 import type { World } from "./world.ts";
 

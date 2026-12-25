@@ -5,15 +5,9 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { rename, stat } from "node:fs/promises";
 import { dirname } from "node:path";
 import { it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	contribute,
-	defineFacet,
-	PluginError,
-	plugin,
-} from "@earendil-works/pi-roam/v1";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { owner as machineOwner } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, contribute, defineFacet, PluginError, plugin } from "@danik-51/a-pi-roam/v1";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { owner as machineOwner } from "@danik-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { Secrets, withSecret } from "../contract.server.ts";
 import { FileVaultKind } from "../contract.ts";

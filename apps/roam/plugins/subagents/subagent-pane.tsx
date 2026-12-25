@@ -4,10 +4,10 @@
 // choice alone): the one way a subagent is viewed. Its read mark is none: only the main conversation's answers mark the
 // session read.
 
-import { checkValue } from "@earendil-works/pi-roam/v1";
-import { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { AgentConversation, ConversationChoice } from "@earendil-works/pi-roam/v1/sessions";
-import { type RouteShape, useHeld, usePageSlot, useScreenId } from "@earendil-works/pi-roam/v1/web";
+import { checkValue } from "@danik-51/a-pi-roam/v1";
+import { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { AgentConversation, ConversationChoice } from "@danik-51/a-pi-roam/v1/sessions";
+import { type RouteShape, useHeld, usePageSlot, useScreenId } from "@danik-51/a-pi-roam/v1/web";
 import {
 	AttachDrop,
 	type Quote,
@@ -17,7 +17,7 @@ import {
 	type SideTabNameProps,
 	Transcript,
 	TranscriptDock,
-} from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web/transcript";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { revealKey, SubagentAddress, SubagentReveal } from "./contract.web.ts";
 import styles from "./subagents.module.css";

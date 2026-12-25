@@ -2,11 +2,11 @@
 // This device's Settings or another machine's, for the Pi's owner or an Admin of Pi who is none, marked once the agent's
 // object answered (or refused) the page.
 
-import { type ThingId, ThingsList, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { useHeld } from "@earendil-works/pi-roam/v1/web";
-import { MachineSettingsExtras } from "@earendil-works/pi-roam/v1/web/environments";
+import { type ThingId, ThingsList, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useHeld } from "@danik-51/a-pi-roam/v1/web";
+import { MachineSettingsExtras } from "@danik-51/a-pi-roam/v1/web/environments";
 import { present, worldPage } from "../../../test/world-page.tsx";
 import { RadiusAccount } from "../contract.ts";
 import { RadiusThisDevice } from "../own.ts";

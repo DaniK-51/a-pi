@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { isChordError } from "@earendil-works/pi-roam/v1";
+import { isChordError } from "@danik-51/a-pi-roam/v1";
 import { lockedOn, valueHooksOf } from "../../../test/things/kind-server.ts";
 import { BackupKind } from "../contract.ts";
 import { type BackupWorld, folderChoice, oneOf, setEnabled, withBackup } from "./backup-world.ts";

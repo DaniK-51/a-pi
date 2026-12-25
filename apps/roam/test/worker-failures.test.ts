@@ -9,9 +9,9 @@ import assert from "node:assert/strict";
 import { cp, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, type HostFailures, until } from "@earendil-works/pi-roam/v1";
-import { ServerRuntime, WorkerRunners } from "@earendil-works/pi-roam/v1/server";
-import { ids, type TestServer, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type HostFailures, until } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime, WorkerRunners } from "@danik-51/a-pi-roam/v1/server";
+import { ids, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { PLUGINS } from "../src/install.ts";
 import { atEnd, caseFolder, compiledCodeApart } from "./case-end.ts";
 import { recording } from "./observer.ts";
@@ -29,18 +29,18 @@ async function probe(t: TestContext, server: TestServer, id: ReturnType<typeof i
 
 /** What a setup that throws `thrown` (an expression) looks like as a worker facet. */
 const throwingAtSetup = (thrown: string) =>
-	`import { defineFacet, invalid } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => { void invalid; throw ${thrown}; });\n`;
+	`import { defineFacet, invalid } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => { void invalid; throw ${thrown}; });\n`;
 
 describe("an optional worker facet that fails", () => {
 	it("is reported on its session's host while the worker says ready and another plugin's object goes live", async (t) => {
-		const data = await caseFolder(t, "pi-roam-worker-");
+		const data = await caseFolder(t, "a-pi-roam-worker-");
 		await compiledCodeApart(data);
 		const plugins = join(data, "plugins");
 		const facets: Readonly<Record<string, string>> = {
 			"at-evaluation": 'throw new Error("broken at evaluation");\nexport default {};\n',
 			"at-setup": throwingAtSetup('new Error("broken at setup")'),
 			"chord-error":
-				'import { invalid } from "@earendil-works/pi-roam/v1";\nthrow invalid("args", "refused at evaluation");\nexport default {};\n',
+				'import { invalid } from "@danik-51/a-pi-roam/v1";\nthrow invalid("args", "refused at evaluation");\nexport default {};\n',
 			unreadable: throwingAtSetup(
 				'Object.defineProperty(new Error("x"), "message", { get() { throw new Error("no message"); } })',
 			),
@@ -86,7 +86,7 @@ describe("an optional worker facet that fails", () => {
 describe("a required plugin's worker facet that fails", () => {
 	it("fails every session's start as an ordinary crash, again at a retry", async (t) => {
 		// The built-ins the probe's sessions need, control's worker facet throwing.
-		const copy = await caseFolder(t, "pi-roam-builtin-");
+		const copy = await caseFolder(t, "a-pi-roam-builtin-");
 		// The whole root, so the kept plugins' contract imports resolve; only the runner and control run.
 		await cp(PLUGINS, copy, { recursive: true, filter: (path) => basename(path) !== "test" });
 		await writeFile(join(copy, "control", "worker.ts"), throwingAtSetup('new Error("control broken")'));

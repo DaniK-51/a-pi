@@ -1,14 +1,14 @@
 // The environments plugin's web facet: This device's look and Settings part, and the machine interface's page parts.
 // The interface's owner gives the face of every machine kind's Settings: no Share.
 
-import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
 import {
 	BuildIcon,
 	ComputerIcon,
 	interfaceHeading,
 	type ThingSettingsProps,
 	thingPage,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { Machine, ThisDevice } from "./contract.ts";
 import { composeMachineSettingsParts, MachineSettingsExtras, MachineSettingsParts } from "./machine-settings-parts.ts";
 import { messages } from "./messages.ts";

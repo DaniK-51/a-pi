@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Api, Model, OAuthCredential, Provider } from "@earendil-works/pi-ai";
+import type { Api, Model, OAuthCredential, Provider } from "@danik-51/a-pi-ai";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
 	AgentSessionRuntime,

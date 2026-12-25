@@ -1,5 +1,5 @@
 // `Terminals { session }` (`terminals-object.ts`) and the attach socket (`attach.ts`), on Pi Roam's real server through
-// this machine's pi-env daemon. Pins: admission is presence in the session (an outsider is denied); opening, closing,
+// this machine's a-pi-env daemon. Pins: admission is presence in the session (an outsider is denied); opening, closing,
 // renaming, sizing and colouring need Use on the terminal's machine there, attaching Read (refused with the machine
 // rule's message); a person with Read alone watches: their keys never reach the program; every access withdrawn while
 // attached closes the socket for good (`CLOSE_FORBIDDEN`), a change between Use and Read closes it to be attached again
@@ -12,11 +12,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import type { RemoteTerminal, TerminalOptions } from "@earendil-works/pi-roam/v1/server";
-import { MachineConnections } from "@earendil-works/pi-roam/v1/server/environments";
-import { ids, person, refused, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import type { RemoteTerminal, TerminalOptions } from "@danik-51/a-pi-roam/v1/server";
+import { MachineConnections } from "@danik-51/a-pi-roam/v1/server/environments";
+import { ids, person, refused, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { BY, type Person } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
 import type { TerminalId } from "../contract.ts";

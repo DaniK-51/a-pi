@@ -1,6 +1,6 @@
 // The files plugin's texts people see, imported by the server's refusals and by every facet that renders.
 
-import { formatBytes } from "@earendil-works/pi-roam/v1";
+import { formatBytes } from "@danik-51/a-pi-roam/v1";
 import { filesPlugin } from "./plugin.ts";
 
 /** The files plugin's texts, by key. */

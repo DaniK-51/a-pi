@@ -55,7 +55,7 @@ async function runAndKill(path: string, phase: "first" | "replay"): Promise<Repo
 
 describe("a parked script and SIGKILL", () => {
 	it("is parked by one process, woken by another killed in its replay, and finished by a third, each effect once", async () => {
-		const directory = await mkdtemp(join(tmpdir(), "pi-durable-codemode-kill-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-codemode-kill-"));
 		directories.add(directory);
 		const path = join(directory, "session.sqlite");
 

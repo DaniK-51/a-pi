@@ -61,8 +61,8 @@ import {
 	type Watchable,
 	WorkspaceId,
 	WorkspacePath,
-} from "@earendil-works/pi-roam/v1";
-import type { KeptDeclaration } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import type { KeptDeclaration } from "@danik-51/a-pi-roam/v1/server";
 import type { ArchivedSource } from "./archived-lists.ts";
 import { BlockSchema } from "./block.ts";
 import type { Asker } from "./callers.ts";

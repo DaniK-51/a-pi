@@ -1,13 +1,13 @@
 # Durable specification
 
-`@earendil-works/pi-durable` is a durable, extensible agent harness. This document is normative.
+`@danik-51/a-pi-durable` is a durable, extensible agent harness. This document is normative.
 It uses existing package types as follows:
 
 ```ts
-import type { Context } from "@earendil-works/chord/context";
-import type { Draft, Op } from "@earendil-works/chord/delta";
-import type { JsonRepresentation, JsonValue } from "@earendil-works/chord/json";
-import type { WatchCall, WatchEnd, WatchHandle } from "@earendil-works/chord/watch";
+import type { Context } from "@danik-51/chord/context";
+import type { Draft, Op } from "@danik-51/chord/delta";
+import type { JsonRepresentation, JsonValue } from "@danik-51/chord/json";
+import type { WatchCall, WatchEnd, WatchHandle } from "@danik-51/chord/watch";
 import type {
   AssistantMessage,
   CacheRetention,
@@ -22,15 +22,15 @@ import type {
   ToolResultMessage,
   Transport,
   UserMessage,
-} from "@earendil-works/pi-ai";
-import type { ExecutionEnv } from "@earendil-works/pi-durable/env";
+} from "@danik-51/a-pi-ai";
+import type { ExecutionEnv } from "@danik-51/a-pi-durable/env";
 
 type JsonObject = { [key: string]: JsonValue };
 type TaskOutcomeError = { message: string; detail?: JsonValue };
 ```
 
-Durable targets the transcript `SystemMessage` contract from pi-ai PR
-[#9548](https://github.com/earendil-works/pi/pull/9548). `Message` includes that
+Durable targets the transcript `SystemMessage` contract from a-pi-ai PR
+[#9548](https://github.com/DaniK-51/a-pi/pull/9548). `Message` includes that
 type once the PR lands.
 
 The core rule is:
@@ -132,7 +132,7 @@ type ConversationRecord = {
 };
 ```
 
-The referenced pi-ai member is:
+The referenced a-pi-ai member is:
 
 ```ts
 interface SystemMessage {
@@ -145,7 +145,7 @@ interface SystemMessage {
 }
 ```
 
-In pi-ai, `content` is the base prompt on the leading message and additional
+In a-pi-ai, `content` is the base prompt on the leading message and additional
 instruction text on later messages. `sections` is an ordered named patch: a
 string adds or replaces a section, while `null` removes it. `toolsRemoved` is
 applied before `toolsAdded` within one message. Replaying every system message
@@ -377,7 +377,7 @@ type SubmissionDraft = {
       readonly whenIdle?: "reject";
       /** `keep`: a conversation abort or abort cascade leaves the input queued (section 6). */
       readonly onAbort?: "withdraw" | "keep";
-      /** Place the input as this entry (`{ kind, data? }`); default `pi.user` without data; `pi.` kinds are reserved for pi core. */
+      /** Place the input as this entry (`{ kind, data? }`); default `pi.user` without data; `pi.` kinds are reserved for a-pi core. */
       readonly entry?: InputEntry;
     }
   | {
@@ -422,7 +422,7 @@ type AnyTask = {
 };
 
 type HarnessOptions<Tool extends ToolRegistration = ToolRegistration> = {
-  /** The pi-ai Models interface, or a function returning the current one, called at each use. */
+  /** The a-pi-ai Models interface, or a function returning the current one, called at each use. */
   readonly models: Models | (() => Models);
   readonly registry: RegistryReader<Tool>; // section 7.1
   /** Run settings, or a function returning the current ones; read at each use either way. */
@@ -462,7 +462,7 @@ type HarnessOptions<Tool extends ToolRegistration = ToolRegistration> = {
   readonly onReport?: (report: Report) => void;
 };
 
-/** Curated pi-ai request options; absent fields use pi-ai defaults. */
+/** Curated a-pi-ai request options; absent fields use a-pi-ai defaults. */
 type ConversationStreamOptions = {
   transport?: Transport;
   timeoutMs?: number;
@@ -475,7 +475,7 @@ type ConversationStreamOptions = {
   deferred?: boolean | { window?: "15m" | "1h" | "24h" };
 };
 
-/** Durable generation attempt retries; the JSON shape of pi-ai `RetryPolicy`. */
+/** Durable generation attempt retries; the JSON shape of a-pi-ai `RetryPolicy`. */
 type ConversationRetryPolicy = {
   enabled: boolean;
   maxRetries: number;
@@ -979,7 +979,7 @@ The UUID is a provider-facing conversation identity, not the numeric Durable
 `ConversationId` and not an enclosing application's Session ID. Every new,
 task-owned, raw-created, and forked conversation receives its own UUID in its
 creating commit; a fork never copies its parent's UUID. Generation requests and
-compaction summarization pass it to pi-ai as `options.sessionId`. Reset,
+compaction summarization pass it to a-pi-ai as `options.sessionId`. Reset,
 compaction, model changes, and reopen do not change it. A legacy conversation without the document creates and persists it
 on the Session line before its first generation or compaction provider request.
 Concurrent callers therefore observe one winner. Provider behavior still
@@ -2971,7 +2971,7 @@ function defineSignal<S extends object>(definition: {
   readonly name: string;
   /** A positive integer. */
   readonly version: number;
-  /** A pi-schema schema of a JSON value; the value type is `Static<S>`. */
+  /** A a-pi-schema schema of a JSON value; the value type is `Static<S>`. */
   readonly schema: S;
   /** A value stored by an older version, to the current shape. */
   readonly migrate?: (value: JsonValue, fromVersion: number) => Static<S>;
@@ -2997,7 +2997,7 @@ declare const SubmissionSettled: SignalToken<SettledSubmissionRecord>;
 ```
 
 `defineSignal()` throws for a name with `/`, a version that is not a positive
-integer, and a schema that admits non-JSON values (pi-schema's `bigint()`,
+integer, and a schema that admits non-JSON values (a-pi-schema's `bigint()`,
 `bytes()`).
 
 **Delivery.** `tx.signal(taskId, token, key, value)` reads the task record and,
@@ -3024,7 +3024,7 @@ of its own (section 2.2). Neither checks who calls it.
 **Storage.** A key's state lives in the task's memos (section 5.2) under
 `pi.signal.<signal name>/<key>`: `{ version, value }`, with `consumed: true`
 once a wake used it, or `{ expired: true }`. Signal names contain no `/`, so
-names never collide; the `pi.` memo prefix belongs to pi core (section 12, "Reserved `pi.` names"). Memos have
+names never collide; the `pi.` memo prefix belongs to a-pi core (section 12, "Reserved `pi.` names"). Memos have
 the lifetime a signal needs: kept through checkpoints, reconciliation,
 handover, and migration, dropped with the terminal or `completing` state.
 Within one transaction every write to a task record (a delivery, the consumed
@@ -3139,7 +3139,7 @@ and data; its entry gets the Harness clock's timestamp at placement.
 An input is placed as one entry whose `model` is the user message of its
 `content`: a `pi.user` entry, or, with `entry: { kind, data }`, an entry of that
 kind carrying that data. Only `kind` and `data` are taken from `entry`; admission
-rejects a kind that is not a non-empty string; `pi.` kinds are reserved for pi
+rejects a kind that is not a non-empty string; `pi.` kinds are reserved for a-pi
 core by convention (section 12, "Reserved `pi.` names"). Nothing in
 the Harness reads input entries by kind; context, compaction, and run
 accounting go by `model` and the submission records.
@@ -3435,7 +3435,7 @@ The `Tool` parameter lets an application attach metadata, such as prompt
 snippets, to its tools and read it typed in its section renderers. The Harness
 only relies on `ToolRegistration`; its own surfaces, such as `runtime.agent()`,
 use the default. Metadata fields must be optional: the registry does not check
-them, and a default-typed extension may be installed. Pi-ai declarations derived from a tool keep only pi-ai `Tool`
+them, and a default-typed extension may be installed. A-Pi-ai declarations derived from a tool keep only a-pi-ai `Tool`
 fields (`toToolDeclaration`), so application metadata never enters the
 transcript.
 
@@ -3669,7 +3669,7 @@ interface GenerationHooks {
     api: HookApi,
     context: Context,
   ): HookResult<{ readonly messages: readonly Message[] }>;
-  /** After pi-ai builds the provider request body, before it is sent; replaces the body for that request only. */
+  /** After a-pi-ai builds the provider request body, before it is sent; replaces the body for that request only. */
   beforeProviderRequest(
     request: { readonly model: Model<Api>; readonly payload: unknown },
     api: HookApi,
@@ -4257,7 +4257,7 @@ once `execute()` has returned, and rejects when the caller is aborted or the
 Harness closes; cancelling its `context` stops only the wait. An abort that
 arrives during this cleanup still aborts the caller, whose finished result is
 then replaced by the `aborted` one. The caller's result message lists none
-of its nested calls (no pi-ai `nestedCalls`): their task records keep every
+of its nested calls (no a-pi-ai `nestedCalls`): their task records keep every
 call and its arguments, and a tool that wants a list in its result, as code
 mode does, writes one into its own `details`. A crash between the
 caller's return and its result commit leaves it in `execute`: a replay-safe
@@ -4421,7 +4421,7 @@ tool loads deferred tools with `control.addTools`, which writes their names to
 fork's entry, loaded tools are per branch, and a baseline after a head marker
 declares them, built from the resolved tools. Loaded tools follow the other
 tools in load order, so a load appends declarations to the transcript and the
-cached prefix holds. `@earendil-works/pi-durable/tool-search` provides the
+cached prefix holds. `@danik-51/a-pi-durable/tool-search` provides the
 coding agent's `tool_search` (`createToolSearchExtension()`): it ranks
 `Agent.deferred` with the coding agent's tool ranking and loads the matches.
 The ranking is BM25 over the tools' descriptions and parameter names and
@@ -4469,7 +4469,7 @@ pause. Changes made during the delay
 coalesce into the next commit. The throttle is Harness policy, not part of
 `outputLimits`, which only bounds what is retained. Explicit
 text in explicit result content is bounded by the same limits before transcript
-persistence; non-text content is retained as declared by its pi-ai type. When
+persistence; non-text content is retained as declared by its a-pi-ai type. When
 bounding drops text, the Harness adds a `warn` diagnostic with code `truncated`
 stating the dropped lines and bytes.
 
@@ -4806,7 +4806,7 @@ A tool result may request `addTools`, `terminate`, or `handoff`. The
 generation's `tools` phase (section 8.5) adds the named tools to the
 conversation's stored tools filter; they take effect at the next preparation. The round
 terminates only when every result of the round requests `terminate`, as in the
-pi agent loop, or when an `afterTools` task completes with `{ terminate: true }`
+a-pi agent loop, or when an `afterTools` task completes with `{ terminate: true }`
 (section 8.3); the `tools` phase then uses a final boundary. Any
 `handoff` in the round, the last one in call order when several ask, appends a
 `pi.reset` entry with `head: "self"` and the handoff text as a user message
@@ -4839,7 +4839,7 @@ diagnostic with one of the codes `tool_unavailable`, `invalid_arguments`,
 and the error text as its message. Their content is the durable partial output,
 if any, and `details` is the tool's last reported value, if any.
 
-`@earendil-works/pi-durable/tools` provides `read`, `write`, `edit`, and `bash`
+`@danik-51/a-pi-durable/tools` provides `read`, `write`, `edit`, and `bash`
 factories, ported from the agent harness tools, the `CodingTools` extension
 with all four, and `createCodingTools({ images })`, the same with an image
 processor for `read`. They use only `api.env`; nothing installs them
@@ -4889,10 +4889,10 @@ animated PNG reaches the model as a static PNG of its first frame, without a
 note; JPEG-LS neither decoder reads), and within the limits, and otherwise
 re-encode it at the largest size within the limits as PNG or JPEG at qualities
 80, 70, 55, 40 (JPEG first for JPEG sources), then 3/4 smaller at a time down
-to 1x1, until the base64 fits. `@earendil-works/pi-durable/images` provides
+to 1x1, until the base64 fits. `@danik-51/a-pi-durable/images` provides
 `createPhotonImages(wasm)`, on Photon's WebAssembly, given its module or
 bytes: it decodes whole and resizes with Lanczos3, and its memory never
-shrinks. `/images/pi-images` provides `createPiImages(module)`, on
+shrinks. `/images/a-pi-images` provides `createPiImages(module)`, on
 `@earendil-works/pi-images`, given its compiled module or a promise of it: it
 reads the format from the bytes, streams PNG rows and decodes JPEG at a
 reduced size into an area filter, turns the image upright as it writes it, and
@@ -4909,9 +4909,9 @@ back before the engine's next collection can start one there. Each has a
 images in a worker thread that exits after 30 s without images (`{ worker:
 false }` prepares them on the calling thread), and a `/cloudflare` entry,
 which imports the wasm as a Workers module and prepares on the calling thread
-(pi-images with `idleMs: 0`: no timer that only frees memory stays armed).
+(a-pi-images with `idleMs: 0`: no timer that only frees memory stays armed).
 None is loaded unless imported.
-A conversation whose model does not take images still gets the image; pi-ai
+A conversation whose model does not take images still gets the image; a-pi-ai
 replaces it with a placeholder in requests, and the diagnostic says so.
 
 Images reach the model in two other ways, which `/images/fit` fits with any
@@ -5032,7 +5032,7 @@ skills does not select the skills extension, and a cwd section renders
 Renderers must be deterministic for equal inputs: any change in rendered text,
 such as an embedded timestamp, appends a system delta. That delta always costs
 tokens; on providers with mid-conversation system messages it follows the
-earlier messages and the cached prefix holds, while pi-ai folds it into the
+earlier messages and the cached prefix holds, while a-pi-ai folds it into the
 leading system prompt for the others, which can invalidate their prompt caches.
 
 Replay applies messages in transcript order. Non-empty `content` appends
@@ -5071,7 +5071,7 @@ values, so every later preparation finds a `pi.system` entry after the marker.
 Head rebaselining takes precedence over the minimal patch.
 
 Tool changes ride on the section patch's entry, or on one entry of their own
-when sections are unchanged. They are pi-ai's `getToolStateChanges()` between
+when sections are unchanged. They are a-pi-ai's `getToolStateChanges()` between
 the offered tools and the desired ones, as the coding agent declares them:
 declarations are compared with `declarationsEqual()` and written with
 `toToolDeclaration()`, so application metadata never enters the transcript; a
@@ -5083,7 +5083,7 @@ order may differ from the agent's until the next baseline. A head rebaseline
 adds every desired tool.
 
 The rendered strings stored in historical `SystemMessage.sections` remain
-authoritative even if the current renderer changes. Pi-ai decides whether to
+authoritative even if the current renderer changes. A-Pi-ai decides whether to
 send the messages positionally to a capable provider or fold them into one
 leading system message; Durable does not rewrite its stored transcript for provider
 compatibility.
@@ -5129,9 +5129,9 @@ any more (section 2.2).
 
 ### 7.6 Code mode
 
-`@earendil-works/pi-durable/codemode` provides the `codemode` tool (`createCodemodeExtension({ sandbox })`):
+`@danik-51/a-pi-durable/codemode` provides the `codemode` tool (`createCodemodeExtension({ sandbox })`):
 `callers: ["model"]`, `replay: "safe"`. Its argument is a script, run with
-pi-codemode's deterministic `sandbox.start()`. The script calls the agent's
+a-pi-codemode's deterministic `sandbox.start()`. The script calls the agent's
 `callable` tools as `tools.<name>(args)`; each call is a nested call with key
 `c<id>`, the VM's own number for the call. As in the coding agent, a tool that
 declares `structuredOutputSchema` resolves with its `structuredOutput`, also on an
@@ -5220,7 +5220,7 @@ calls of one script run at once, and a call waiting for a slot when the script
 has ended is not started. A script that
 received generated images and showed none gets a note in its result. The tool's
 declaration carries the Lark grammar of the script source as
-`constrainedSampling`, which pi-ai applies for models that support it.
+`constrainedSampling`, which a-pi-ai applies for models that support it.
 
 The result's `details` list the script's tool calls in call order
 (`CodemodeToolDetails`: id, name, cut arguments, status `ok`/`error`/
@@ -5386,12 +5386,12 @@ The initial implementation provides:
 | `pi.compaction` | select a transcript range, summarize, place a headed summary |
 
 Generation uses `HarnessOptions.models` without a Durable-specific model adapter. It
-resolves `models.getModel(ref.provider, ref.modelId)`, builds a pi-ai `Context`
+resolves `models.getModel(ref.provider, ref.modelId)`, builds a a-pi-ai `Context`
 from the prepared prompt/messages/tools, and calls `models.streamSimple()` with
 the task invocation's abort signal, the agent's thinking level, and the
 settings' stream options. Deferred
 continuation calls `models.fetchDeferred()` and `models.cancelDeferred()` with
-that same model and signal. Missing models and synchronous/streamed pi-ai errors
+that same model and signal. Missing models and synchronous/streamed a-pi-ai errors
 are classified into the durable generation outcomes below.
 
 Generation and tool progress are throttled document commits, deferred
@@ -5783,7 +5783,7 @@ The run's inputs live in `pi.live.run`, not in the task input.
   `contextWindow` is positive, and `compacted` is absent. The estimate starts at
   the newest assistant message in the committed model context whose entry was
   appended after the head marker (all qualify without one) and whose usage is
-  nonzero: pi-ai `calculateContextTokens()` of its usage, plus pi-ai
+  nonzero: a-pi-ai `calculateContextTokens()` of its usage, plus a-pi-ai
   `estimateMessageTokens()` of every context message after it and of the planned
   system message. Its request included the marker, because a head is placed
   only while no request is in flight. Without such a message, every message is
@@ -5837,9 +5837,9 @@ The run's inputs live in `pi.live.run`, not in the task input.
   (section 4.1), so Storage gets them at the next commit that reads `pi.live`
   or within `settings.progress.persistWithinMs`.
   Before streaming, the `beforeRequest` chain may
-  replace the messages for this request only. Once pi-ai has built the provider
+  replace the messages for this request only. Once a-pi-ai has built the provider
   request body, the `beforeProviderRequest` chain may replace it, again for this
-  request only; it runs each time pi-ai builds a body. After a close, recovery resends
+  request only; it runs each time a-pi-ai builds a body. After a close, recovery resends
   the same committed messages with the same pinned model, thinking level, and
   stream options, and reruns `beforeRequest`; after a crash the attempt is
   charged instead, as above.
@@ -5878,7 +5878,7 @@ The run's inputs live in `pi.live.run`, not in the task input.
   - `toolUse` with at least one tool call: the commit appends the assistant
     entry and starts the tool round described below, moving to `waiting` in the
     `tools` phase. A `toolUse` message without calls is classified like `stop`.
-  - `error` that pi-ai `isContextOverflow()` recognizes, while the
+  - `error` that a-pi-ai `isContextOverflow()` recognizes, while the
     compaction policy (section 8.7) is enabled, `compacted` is absent, and range selection finds a cut:
     the commit appends the error entry, removes `generation`, creates a
     compaction owned by the generation with reason `overflow`, adds its status,
@@ -5962,7 +5962,7 @@ hook's tasks concatenated, and they can only start new work.
 
 A tool round starts in the commit that appends the tool-calling answer:
 
-1. The offered tools are replayed with pi-ai `getCurrentTools()` from the
+1. The offered tools are replayed with a-pi-ai `getCurrentTools()` from the
    committed model context through `cutoff`: `request` already holds it, and
    `poll` derives it again.
 2. Every call gets a `pi.tool` task owned by the generation, in call order, with
@@ -6023,7 +6023,7 @@ Below, `{ entryId }` is a model-issued call's result.
 
 - `call` reads the call with `runtime.entry()`, resolves the tool among the
   phase's agent `tools` (section 7.3), validates
-  the arguments with pi-ai
+  the arguments with a-pi-ai
   `validateToolArguments()`, runs the `beforeTool` chain, and validates again
   (section 7.3). A `sleep` from the chain parks the call at its gates: one
   commit sets the slot `sleeping` and commits `sleeping` at `{ phase: "call" }`,
@@ -6292,7 +6292,7 @@ markers, and the resolved `keepRecentTokens`.
    candidates, so a kept assistant message keeps its tool results. A user entry
    is not a candidate either while a result for a call of the assistant before
    it follows it, before the next assistant (section 2.1, rule 7).
-2. Walk the non-marker entries from newest to oldest, adding pi-ai
+2. Walk the non-marker entries from newest to oldest, adding a-pi-ai
    `estimateMessageTokens()` of each contribution. At the first entry where the
    sum reaches `keepRecentTokens`, the cut is the first candidate at or after
    that entry in transcript order, or the newest candidate when none follows.
@@ -6498,7 +6498,7 @@ final commit, with neither, so `unanswered` with reason `faulted`.
 ### 9.1 Watches
 
 Durable exposes committed state only through watches: Chord's `WatchHandle`
-and its end type `WatchEnd`, exported by `@earendil-works/chord/watch` (Durable
+and its end type `WatchEnd`, exported by `@danik-51/chord/watch` (Durable
 re-exports both):
 
 ```ts
@@ -7564,7 +7564,7 @@ These are contracts, not invitations to add defensive machinery:
   that summary still describes 10-84. Place such writes before compacting.
 - **Summary timestamps:** a queued summary's user message carries the time its
   compaction finished, not its placement. Code that judges usage staleness by
-  message timestamps, such as pi-ai `estimateContextTokens()` over view
+  message timestamps, such as a-pi-ai `estimateContextTokens()` over view
   messages, can misjudge; the Harness estimate uses entry order (section 8.3).
 - **Raw head writes into the past:** a head written directly with `tx.appendEntry()`
   that targets an entry before the conversation's active range changes model
@@ -7621,7 +7621,7 @@ These are contracts, not invitations to add defensive machinery:
   `admit(tx, draft)`, before its table writes; one submitted outside a commit
   should carry a stable `requestId`, as a rerun after a crash submits it again.
 - **Hook memo names:** hooks share the asking task's memo namespace with the
-  task and other hooks. Prefix memo names; `pi.` is pi core's.
+  task and other hooks. Prefix memo names; `pi.` is a-pi core's.
 - **Work before a park:** a crash after a tool's external call and before its
   park is stored reruns a replay-safe `execute()`. Use an idempotency key the
   tool owns, memoized before the call.
@@ -7695,8 +7695,8 @@ These are contracts, not invitations to add defensive machinery:
 - **Raw transcript:** view entries are not model context. Rendering edits,
   display-only entries, and model filtering require the appropriate reducer.
 - **Reserved `pi.` names:** task names, document kinds, entry kinds, and memo
-  names starting with `pi.` are reserved for pi core: the Harness's built-ins
-  and the pi app built on Durable (its plugins name theirs `pi.<plugin>.<name>`).
+  names starting with `pi.` are reserved for a-pi core: the Harness's built-ins
+  and the a-pi app built on Durable (its plugins name theirs `pi.<plugin>.<name>`).
   Others name theirs under a prefix of their own. This is a convention: nothing
   enforces it, and reusing a built-in name collides with Harness behavior, such
   as `pi.system` entries being replayed as system messages.
@@ -7721,7 +7721,7 @@ These are contracts, not invitations to add defensive machinery:
   section's text or a tool's declaration appends a `pi.system` entry (a change
   of order alone appends nothing). The entry costs tokens. A section change
   keeps the cached prefix on providers with mid-conversation system messages;
-  on the others pi-ai folds it into the leading system prompt, which can miss
+  on the others a-pi-ai folds it into the leading system prompt, which can miss
   the provider prompt cache. A tool change may rewrite the request's top-level
   tool list, which can miss it even on a provider with mid-conversation system
   messages.

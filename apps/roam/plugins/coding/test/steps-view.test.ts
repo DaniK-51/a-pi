@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type JsonObject } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, type OpenedPage, PHONE, type Viewport } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type JsonObject } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, type OpenedPage, PHONE, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
 import { areaWorld, noErrors } from "../../../test/coding-area.ts";
 import type { CodingWorld } from "../../../test/coding-world.ts";
 import { TranscriptAnswer } from "../../../test/plugins/transcript-answer/contract.ts";

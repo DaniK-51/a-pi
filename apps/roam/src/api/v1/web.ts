@@ -1,10 +1,10 @@
-// Pi Roam's API v1 for web facets (`@earendil-works/pi-roam/v1/web`, target §18-§21): what a plugin's pages use, one
+// Pi Roam's API v1 for web facets (`@danik-51/a-pi-roam/v1/web`, target §18-§21): what a plugin's pages use, one
 // instance per page. What only the base's component implementations and the page host use is `/v1/web/kit`. Browser
 // only.
 
 /// <reference path="./web/css.d.ts" />
 
-import { type ConnectionState, defineRegistry } from "@earendil-works/chord";
+import { type ConnectionState, defineRegistry } from "@danik-51/chord";
 import type { FunctionComponent } from "react";
 import { type Plugin, plugin as sharedPlugin } from "./index.ts";
 import { type ComponentToken, defineComponent } from "./web/component-tokens.ts";
@@ -17,10 +17,17 @@ import {
 	type StoredSlotValue,
 } from "./web/page-slot.ts";
 
+// The shapes of a conversation as Durable and a-pi-ai give them, for views of a transcript (types only: nothing loads).
+// a-pi-ai's `ToolCall` is left out: target-api.md §18 gives that name to a tool card's call.
+export type { AssistantMessage } from "@danik-51/a-pi-ai";
+export type { ConversationView, EntryRecord, LiveState } from "@danik-51/a-pi-durable";
+// Durable's client-side transcript (run time: a page facet can't import Durable): what a page holds of a conversation,
+// every view merged into it and earlier pages and gaps loaded through it (the transcript plugin's rows read its items).
+export { ConversationTranscript, type EntryLoader, type TranscriptItem } from "@danik-51/a-pi-durable";
 // Chord's React bindings a page uses beside Pi Roam's holds: the host, member watches and events, registries, messages.
 // Chord's `useHold`, `useLive`, `useRefState` and `usePageState` are not the page's: a page holds through `useHeld`
 // (a `Hold`), and keeps state across a plugin reload in a page slot (`pageSlot`).
-export { useEvents, useHost, useMessages, useRegistry, useWatch } from "@earendil-works/chord/react";
+export { useEvents, useHost, useMessages, useRegistry, useWatch } from "@danik-51/chord/react";
 // The icons Pi Roam offers web facets, by name: Elanor's whole set would weigh 695 KB gzipped in every page, so a
 // plugin imports icons from here (one outside the set fails its type check) and a new one is an API addition.
 export { AddIcon } from "@earendil-works/elanor-icons-react/add";
@@ -119,13 +126,6 @@ export { ViewColumn2Icon } from "@earendil-works/elanor-icons-react/view-column-
 export { VisibilityIcon } from "@earendil-works/elanor-icons-react/visibility";
 export { VisibilityOffIcon } from "@earendil-works/elanor-icons-react/visibility-off";
 export { WarningIcon } from "@earendil-works/elanor-icons-react/warning";
-// The shapes of a conversation as Durable and pi-ai give them, for views of a transcript (types only: nothing loads).
-// pi-ai's `ToolCall` is left out: target-api.md §18 gives that name to a tool card's call.
-export type { AssistantMessage } from "@earendil-works/pi-ai";
-export type { ConversationView, EntryRecord, LiveState } from "@earendil-works/pi-durable";
-// Durable's client-side transcript (run time: a page facet can't import Durable): what a page holds of a conversation,
-// every view merged into it and earlier pages and gaps loaded through it (the transcript plugin's rows read its items).
-export { ConversationTranscript, type EntryLoader, type TranscriptItem } from "@earendil-works/pi-durable";
 // React DOM's portal, for a component that renders into an element elsewhere on the page (a title bar item's container): the
 // page's one React DOM, which a web facet also imports as the host package `react-dom`.
 export { createPortal } from "react-dom";

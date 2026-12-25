@@ -1,18 +1,18 @@
 // The sign-in flows (`credential-flows.ts`): one entry per flow, the first by plugin name keeping a name another plugin
 // contributes too (reported); a model provider kind's flow offers OAuth first, then its API key, each labelled with the
-// provider's own text (the built-in list's, pinned to pi-ai by `kinds.test.ts`), loads its provider only when a
-// sign-in runs, and starts no login for a sign-in cancelled while its provider loaded; its failures are pi-ai's, so a
-// login that fails ends with pi-ai's failure only as far as Auth's table passes it, any other in general words with at
+// provider's own text (the built-in list's, pinned to a-pi-ai by `kinds.test.ts`), loads its provider only when a
+// sign-in runs, and starts no login for a sign-in cancelled while its provider loaded; its failures are a-pi-ai's, so a
+// login that fails ends with a-pi-ai's failure only as far as Auth's table passes it, any other in general words with at
 // most its status (Copilot's real login on GitHub's stubbed answers).
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet, type Provider, until } from "@earendil-works/pi-roam/v1";
-import type { Failure, FlowName } from "@earendil-works/pi-roam/v1/auth";
-import { loadProvider } from "@earendil-works/pi-roam/v1/server";
-import { type CredentialFlow, CredentialFlows } from "@earendil-works/pi-roam/v1/server/auth";
-import { within } from "@earendil-works/pi-roam/v1/testing";
-import { fauxProvider } from "@earendil-works/pi-roam/v1/worker";
+import { BACKGROUND_CONTEXT as context, defineFacet, type Provider, until } from "@danik-51/a-pi-roam/v1";
+import type { Failure, FlowName } from "@danik-51/a-pi-roam/v1/auth";
+import { loadProvider } from "@danik-51/a-pi-roam/v1/server";
+import { type CredentialFlow, CredentialFlows } from "@danik-51/a-pi-roam/v1/server/auth";
+import { within } from "@danik-51/a-pi-roam/v1/testing";
+import { fauxProvider } from "@danik-51/a-pi-roam/v1/worker";
 import { labelsOf, piAiFlow } from "../credential-flows.ts";
 import { own } from "./own-ids.ts";
 import { type ProvidersServer, providersServer } from "./server-world.ts";
@@ -186,11 +186,11 @@ describe("a model provider kind's failed login", () => {
 		},
 	});
 
-	it("says its failures are pi-ai's", () => {
-		assert.equal(piAiFlow(own.flow("test.kind"), labelsOf({}), async () => throwing("")).failures, "pi-ai");
+	it("says its failures are a-pi-ai's", () => {
+		assert.equal(piAiFlow(own.flow("test.kind"), labelsOf({}), async () => throwing("")).failures, "a-pi-ai");
 	});
 
-	it("ends with pi-ai's failure as far as Auth's table passes it", async () => {
+	it("ends with a-pi-ai's failure as far as Auth's table passes it", async () => {
 		const said = 'OpenAI Codex token exchange failed (400): {"access_token":"tok-SECRET"}';
 		assert.deepEqual(await ending(async () => throwing(new Error(said))), {
 			said: { kind: "known", key: "notCompleted" },

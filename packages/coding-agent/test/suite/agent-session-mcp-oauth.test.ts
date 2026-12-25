@@ -2,8 +2,8 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { type AddressInfo, createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/pi-ai";
-import type { ToolResultMessage } from "@earendil-works/pi-ai/compat";
+import { fauxAssistantMessage, fauxToolCall } from "@danik-51/a-pi-ai";
+import type { ToolResultMessage } from "@danik-51/a-pi-ai/compat";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { InMemoryAuthStorageBackend } from "../../src/core/auth-storage.ts";
 import { emitSessionShutdownEvent } from "../../src/core/extensions/runner.ts";
@@ -236,7 +236,7 @@ describe("AgentSession MCP OAuth", () => {
 	it("gives up on pi mcp login after --timeout, also while the authorization server hangs", async () => {
 		const server = await startOAuthMcpServer();
 		cleanups.push(server.close);
-		const agentDir = mkdtempSync(join(tmpdir(), "pi-mcp-login-"));
+		const agentDir = mkdtempSync(join(tmpdir(), "a-pi-mcp-login-"));
 		cleanups.push(() => rmSync(agentDir, { recursive: true, force: true }));
 		writeFileSync(join(agentDir, "mcp.json"), JSON.stringify({ mcpServers: { issues: { url: server.url } } }));
 		const login = async () => {
@@ -266,7 +266,7 @@ describe("AgentSession MCP OAuth", () => {
 
 	it("uses credentials from pi mcp login on the next turn", async () => {
 		const { harness, server, backend } = await setup("follow");
-		const agentDir = mkdtempSync(join(tmpdir(), "pi-mcp-login-"));
+		const agentDir = mkdtempSync(join(tmpdir(), "a-pi-mcp-login-"));
 		cleanups.push(() => rmSync(agentDir, { recursive: true, force: true }));
 		writeFileSync(join(agentDir, "mcp.json"), JSON.stringify({ mcpServers: { issues: { url: server.url } } }));
 

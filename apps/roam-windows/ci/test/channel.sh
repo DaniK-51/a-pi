@@ -26,7 +26,7 @@ state() {
 		esac
 	STUB
 	chmod +x "$scratch/bin/gh"
-	PATH="$scratch/bin:$PATH" GH_TOKEN=token GITHUB_REPOSITORY=earendil-works/pi GITHUB_RUN_ID=200 \
+	PATH="$scratch/bin:$PATH" GH_TOKEN=token GITHUB_REPOSITORY=DaniK-51/a-pi GITHUB_RUN_ID=200 \
 		STUB_COMMITTED="$3" STUB_COMPARE="$4" ci/channel.sh "$dl/pi-roam-windows-dev/nightly" "$sha"
 }
 

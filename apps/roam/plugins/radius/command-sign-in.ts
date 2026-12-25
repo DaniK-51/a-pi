@@ -1,10 +1,10 @@
-// The commands' Radius sign-in (`radius-login`, for `pi-roam` and the desktop apps, which have no page), by device code
+// The commands' Radius sign-in (`radius-login`, for `a-pi-roam` and the desktop apps, which have no page), by device code
 // or by the system browser. The device code runs the page form's flow (`RADIUS_SIGN_IN`) on the server; the browser way
 // is the owner's attempt through Auth, as a page's (Auth's callback on the Pi's own origin finishes it, its deadline
 // ends it), handed over once like a page's. What it shows (the code, or Radius's address to open) is kept in memory: a
 // restart forgets it. Once approved, it signs the Pi in as the choice it started as: a sign-out or another sign-in
 // meanwhile wins. One at a time: a new start, a sign-out, a sign-in on the page and the object's end each end the one
-// under way; once the object ended, nothing of it is written. What pi-ai's flow throws may carry the gateway's answer:
+// under way; once the object ended, nothing of it is written. What a-pi-ai's flow throws may carry the gateway's answer:
 // none of it is shown or logged, only a fixed message and its kind.
 // A sign-in started with `remote` also turns remote access on once it signed the Pi in, here and not in the command
 // that asked: a person who approved it and closed their terminal still gets a Pi they can open.
@@ -33,9 +33,9 @@ import {
 	str,
 	union,
 	type Writable,
-} from "@earendil-works/pi-roam/v1";
-import type { AttemptId } from "@earendil-works/pi-roam/v1/auth";
-import type { CredentialInteraction } from "@earendil-works/pi-roam/v1/server/auth";
+} from "@danik-51/a-pi-roam/v1";
+import type { AttemptId } from "@danik-51/a-pi-roam/v1/auth";
+import type { CredentialInteraction } from "@danik-51/a-pi-roam/v1/server/auth";
 import type { Claim } from "./account-sign-in.ts";
 import { messages } from "./messages.ts";
 import { isRadiusError, nameOf, problemOf } from "./problems.ts";
@@ -84,7 +84,7 @@ export const CommandAttempt = union([
 export type CommandAttempt = Static<typeof CommandAttempt>;
 
 /**
- * What a sign-in finished with: pi-ai's credential (the device code's flow, run here), or the owner's finished attempt
+ * What a sign-in finished with: a-pi-ai's credential (the device code's flow, run here), or the owner's finished attempt
  * (the browser's, run by Auth).
  */
 export type CommandFinished =
@@ -110,7 +110,7 @@ type CommandSignInParts = {
 /** No sign-in under way, and nothing to say. */
 const NONE: CommandSignInState = { kind: "none", problem: null };
 
-/** pi-ai's Radius flow's option for a device code (its method question's). */
+/** a-pi-ai's Radius flow's option for a device code (its method question's). */
 const DEVICE_CODE = "device-code";
 
 /** What a failure of the sign-in that is no problem of the plugin's says. */

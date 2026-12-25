@@ -43,9 +43,9 @@ import {
 	until,
 	withCancel,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { FileVaultKind, VaultRecovery } from "@earendil-works/pi-roam/v1/secrets";
+} from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { FileVaultKind, VaultRecovery } from "@danik-51/a-pi-roam/v1/secrets";
 import {
 	completeStaged,
 	FileSyncStateStore,
@@ -59,10 +59,10 @@ import {
 	stagedDir,
 	Things,
 	uploadSession,
-} from "@earendil-works/pi-roam/v1/server";
-import { Secrets, withSecret } from "@earendil-works/pi-roam/v1/server/secrets";
-import { SignIns } from "@earendil-works/pi-roam/v1/server/sign-in";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1/server";
+import { Secrets, withSecret } from "@danik-51/a-pi-roam/v1/server/secrets";
+import { SignIns } from "@danik-51/a-pi-roam/v1/server/sign-in";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
@@ -71,7 +71,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { BackupProbe, CarryProbe } from "../../../test/plugins/backup-probe/contract.ts";
 import { isRestoreRefusal, RestoreGate } from "../../../test/restore-gate.ts";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";
@@ -108,7 +108,7 @@ import {
  */
 async function backedUp(world: BackupWorld, device: string): Promise<void> {
 	const opened = await storeWithWriter();
-	const state = await mkdtemp(join(tmpdir(), "pi-roam-onboarding-state-"));
+	const state = await mkdtemp(join(tmpdir(), "a-pi-roam-onboarding-state-"));
 	try {
 		for (const n of [1, 2, 3]) await opened.add(n);
 		const files = new NodeExecutionEnv({ cwd: world.folder });
@@ -133,7 +133,7 @@ async function restore(world: BackupWorld, device: string): Promise<null> {
 }
 
 /**
- * Has `host`'s server runtime say a supervisor runs it (`pi-roam start`): the plugin tier's and the test server's say
+ * Has `host`'s server runtime say a supervisor runs it (`a-pi-roam start`): the plugin tier's and the test server's say
  * none. Undone after each case.
  */
 async function supervise(host: TestServer["host"]): Promise<void> {
@@ -253,7 +253,7 @@ describe("a restore", () => {
 
 	it("is refused on a server no supervisor runs, nothing staged: its restart would only stop it", async () => {
 		await withBackup(async (world) => {
-			// Page audit round 2: a foreground `pi-roam server` staged the restore and stopped, the page waiting for it
+			// Page audit round 2: a foreground `a-pi-roam server` staged the restore and stopped, the page waiting for it
 			// forever.
 			await backedUp(world, "a");
 			await refused(
@@ -795,7 +795,7 @@ describe("a restore under way", () => {
 	});
 
 	it("tells the command why when the backup plugin is reloaded mid-pull", async (t) => {
-		// Astra's probe (Q6 r4): `pi-roam restore` heard "pi.backup.onboarding: released" instead of the reload's words.
+		// Astra's probe (Q6 r4): `a-pi-roam restore` heard "pi.backup.onboarding: released" instead of the reload's words.
 		const caught = catchLoads(t);
 		const ended = t.mock.method(RestoreGate.prototype, "end");
 		await withBackup(async (world) => {
@@ -924,7 +924,7 @@ async function folderOn(t: TestServer, path: string): Promise<TargetChoice> {
  */
 async function restoredEndToEnd(t: TestContext, typed: "right" | "none"): Promise<void> {
 	{
-		const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-onboarding-")));
+		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-onboarding-")));
 		const folder = join(dir, "backups");
 		await mkdir(folder);
 		// Workers stay up past their first flush (the test server's 300 ms would stop them first).

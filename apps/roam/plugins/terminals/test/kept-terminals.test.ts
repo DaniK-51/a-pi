@@ -3,9 +3,9 @@
 import assert from "node:assert/strict";
 import { tmpdir } from "node:os";
 import { it } from "node:test";
-import { uuidv7 } from "@earendil-works/pi-roam/v1";
-import { closeTerminal, listTerminals, openTerminal } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { uuidv7 } from "@danik-51/a-pi-roam/v1";
+import { closeTerminal, listTerminals, openTerminal } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { daemonConnection } from "../../../test/kept-terminals.ts";
 import { closeTerminalTest, keptOf, scopeOf } from "./kept-terminals.ts";
 

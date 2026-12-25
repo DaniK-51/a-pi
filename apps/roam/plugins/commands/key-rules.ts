@@ -4,9 +4,9 @@
 // layer by layer (the plugins' defaults, the device policy's, the Pi's, the person's). Until they first answer, none:
 // the defaults alone. A side that didn't change keeps its map, so a change of one never rebuilds the others.
 
-import { contribute, type FacetHost, type PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
-import { MyPreferences, readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
-import { type KeyChange, KeyRules, type KeyRulesValue } from "@earendil-works/pi-roam/v1/web/kit";
+import { contribute, type FacetHost, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
+import { MyPreferences, readPreferenceValue } from "@danik-51/a-pi-roam/v1/preferences";
+import { type KeyChange, KeyRules, type KeyRulesValue } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Keys, PiKeys, type StoredChanges } from "./own.ts";
 import { commandsPlugin } from "./plugin.ts";
 

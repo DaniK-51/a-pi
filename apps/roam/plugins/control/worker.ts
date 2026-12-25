@@ -34,9 +34,9 @@ import {
 	sleep,
 	str,
 	union,
-} from "@earendil-works/pi-roam/v1";
-import { chord, WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";
-import { answered, defineTool, switchedTools, switchesTools } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { chord, WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";
+import { answered, defineTool, switchedTools, switchesTools } from "@danik-51/a-pi-roam/v1/worker/harness";
 import {
 	type AgentApplied,
 	AgentConfig,
@@ -139,13 +139,13 @@ export default defineFacet((host, self) => {
 	});
 });
 
-/** `apply`: the base's one apply path, as `pi-roam apply` runs it; the record as the answer. */
+/** `apply`: the base's one apply path, as `a-pi-roam apply` runs it; the record as the answer. */
 function applyTool(session: SessionId) {
 	return defineTool({
 		name: APPLY_TOOL,
 		description:
 			"Builds the plugins whose files changed and loads them on the server and in every session's worker (this " +
-			"one too), as `pi-roam apply` does; the pages get the new web scripts published and load them after this call " +
+			"one too), as `a-pi-roam apply` does; the pages get the new web scripts published and load them after this call " +
 			"answers, so a web facet that builds but fails to load in a page shows in the next apply's web step (and on " +
 			"the Plugins page and in the server log); errors a page hits later while it runs (a view throwing, a " +
 			`handler, a promise) are not in this answer: read them with ${ERRORS_TOOL} after a change to page code. ` +
@@ -211,7 +211,7 @@ function restartTool(session: SessionId) {
 			"server stops and starts again at once, this session's worker with it; your run continues after the " +
 			"restart, and this call answers then (`{ restarted: true }`). Should a start still die before it serves, " +
 			"its supervisor starts it again a few times (about 30 s); the answer then says how many starts failed and " +
-			"where the log is. Only where a supervisor runs the server (`pi-roam start`): refused otherwise, with why. " +
+			"where the log is. Only where a supervisor runs the server (`a-pi-roam start`): refused otherwise, with why. " +
 			"Needs Work on This device.",
 		parameters: obj({}),
 		structuredOutputSchema: obj({ restarted: lit(true) }),
@@ -242,7 +242,7 @@ function restartTool(session: SessionId) {
 }
 
 /**
- * `config`: the server's config files as `pi-roam config` prints them: each layer's sources (the device policy's, the
+ * `config`: the server's config files as `a-pi-roam config` prints them: each layer's sources (the device policy's, the
  * Pi's own), the parts they may show, problems, and each owner's entries; with `check` everything read again first and
  * the owners' reports waited for. Nothing of a credential is in it.
  */
@@ -251,7 +251,7 @@ function configTool(session: SessionId) {
 		name: CONFIG_TOOL,
 		description:
 			"Reads the server's config files (pi.json, mcp.json, models.json, keybindings.json and the plugins' own), as " +
-			"`pi-roam config` prints them: per file its layers (device policy, this Pi), where each source's chain of links " +
+			"`a-pi-roam config` prints them: per file its layers (device policy, this Pi), where each source's chain of links " +
 			"ends, the values its file lets show (others as `(set)`), its problems (a file that doesn't parse, an owner " +
 			"or mode refused), and each owner's entries (applied, not applied, waiting, held, next start) with why. " +
 			"Answers why a setting is what it is (for example why `bash` is off: the coding tools' entry says). `check: " +
@@ -309,12 +309,12 @@ function errorsTool(session: SessionId) {
 	});
 }
 
-/** `list`: every listed plugin as `pi-roam plugin list --json` prints it. */
+/** `list`: every listed plugin as `a-pi-roam plugin list --json` prints it. */
 function listTool(session: SessionId) {
 	return defineTool({
 		name: LIST_TOOL,
 		description:
-			"Lists Pi's plugins as `pi-roam plugin list --json` prints them: per plugin its `name`, `title`, `description`, " +
+			"Lists Pi's plugins as `a-pi-roam plugin list --json` prints them: per plugin its `name`, `title`, `description`, " +
 			"`origin` (earendil, installed, yours), its `switch` (`required`; `free` with `on` and whether the app or the " +
 			"manifest's default set it; `locked` with `on` and what locks it: pi.json, the device policy, or the base; " +
 			"`null` for a refused or shadowed folder), its `state` (off, off_pending: off but not removed everywhere " +
@@ -347,7 +347,7 @@ function switchTool(session: SessionId) {
 	return defineTool({
 		name: SWITCH_TOOL,
 		description:
-			"Turns plugins on or off (`on`), as the Plugins page's switch and `pi-roam plugin on|off` do: written, then " +
+			"Turns plugins on or off (`on`), as the Plugins page's switch and `a-pi-roam plugin on|off` do: written, then " +
 			"rolled out to the server, every session's worker and the pages. The switch is checked whole first: a " +
 			"plugin required, locked (pi.json, the device policy, the base) or unknown refuses it, and so does a " +
 			"plugin other plugins need (turning off) or one needing plugins that are off (turning on): name them too, " +
@@ -502,7 +502,7 @@ function newTool(session: SessionId) {
 		description:
 			"Creates a new Pi Roam plugin in a new folder on the server's machine and installs it as a plugin source: " +
 			"plugin.json, a starter counter kind with a view and two tests, README, CHANGELOG, tsconfig and Biome config, " +
-			"and package.json with the npm metadata people find it by (description, keyword pi-roam-plugin, license MIT; " +
+			"and package.json with the npm metadata people find it by (description, keyword a-pi-roam-plugin, license MIT; " +
 			"add repository once it has a remote, never make one up). " +
 			'Read the guide first: pi__docs__tools__read({ doc: "pi:writing-plugins" }) (or the file docs/writing-plugins.md in ' +
 			"Pi Roam's folder). Then in a shell there: npm install --ignore-scripts, npm run format, npm run check, npm test, " +

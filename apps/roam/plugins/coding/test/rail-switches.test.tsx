@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { PersonId } from "@earendil-works/pi-roam/v1";
+import type { PersonId } from "@danik-51/a-pi-roam/v1";
 import { waitFor } from "@testing-library/dom";
 import { Known, remount, storageNow, storedPage } from "../../../test/stored-slots.tsx";
 import { useRailSwitches } from "../rail-switches.ts";

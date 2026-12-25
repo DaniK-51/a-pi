@@ -14,10 +14,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
 import { setImmediate as tick } from "node:timers/promises";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { contribute, defineFacet, SIGN_IN_STORAGE } from "@earendil-works/pi-roam/v1";
-import { Http, WorkerRunnerWraps } from "@earendil-works/pi-roam/v1/server";
-import { BROWSER_SKIP, Browser, person, type TestServer, testServer } from "@earendil-works/pi-roam/v1/testing";
+import { contribute, defineFacet, SIGN_IN_STORAGE } from "@danik-51/a-pi-roam/v1";
+import { Http, WorkerRunnerWraps } from "@danik-51/a-pi-roam/v1/server";
+import { BROWSER_SKIP, Browser, person, type TestServer, testServer } from "@danik-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
 import { HEAD_SIGNED_OUT } from "../src/app.ts";
 import { PLUGINS } from "../src/install.ts";
 import { held, manifestOf, pageHtml, scriptPlugin, starting, written } from "./support.ts";
@@ -45,7 +45,7 @@ const C = `window.__always = true;`;
  * run always, in its user root; closed after `t`.
  */
 async function withScripts(t: TestContext): Promise<TestServer> {
-	const dataDir = await mkdtemp(join(tmpdir(), "pi-roam-head-scripts-"));
+	const dataDir = await mkdtemp(join(tmpdir(), "a-pi-roam-head-scripts-"));
 	for (const [name, source, when] of [
 		["a-script", A, "signedOut"],
 		["b-script", B, "signedOut"],
@@ -68,7 +68,7 @@ async function opened(t: TestContext): Promise<{ running: TestServer; browser: B
 	return { running, browser, token };
 }
 
-const SIGNED_OUT = `document.querySelector(".pi-roam-signed-out") !== null`;
+const SIGNED_OUT = `document.querySelector(".a-pi-roam-signed-out") !== null`;
 
 /** Keeps `token` as the page's sign-in in the origin's storage of the browser's page. */
 function signIn(browser: Browser, token: string): Promise<unknown> {

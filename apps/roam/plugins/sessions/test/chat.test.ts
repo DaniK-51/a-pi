@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { PlacedMention } from "@earendil-works/pi-roam/v1/harness";
-import { type MentionTypeName, PartyMention } from "@earendil-works/pi-roam/v1/mentions";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import type { PlacedMention } from "@danik-51/a-pi-roam/v1/harness";
+import { type MentionTypeName, PartyMention } from "@danik-51/a-pi-roam/v1/mentions";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { chatMentions, digestText, mentionsOwnAgent } from "../chat.ts";
 
 const SESSION = ids.session("robot");

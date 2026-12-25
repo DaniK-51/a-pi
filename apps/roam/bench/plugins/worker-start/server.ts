@@ -9,8 +9,8 @@ import {
 	type Reference,
 	type SessionId,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { ServerCommands, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { ServerCommands, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
 import { BenchWorker } from "./contract.ts";
 
 export default defineFacet((host) => {

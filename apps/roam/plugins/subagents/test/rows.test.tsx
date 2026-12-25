@@ -7,10 +7,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId } from "@earendil-works/pi-roam/v1";
-import { ROOT_CONVERSATION } from "@earendil-works/pi-roam/v1/testing";
-import { useSessionAgent } from "@earendil-works/pi-roam/v1/web/sessions";
-import { OpenConversationProvider } from "@earendil-works/pi-roam/v1/web/transcript";
+import { BACKGROUND_CONTEXT as context, type SessionId } from "@danik-51/a-pi-roam/v1";
+import { ROOT_CONVERSATION } from "@danik-51/a-pi-roam/v1/testing";
+import { useSessionAgent } from "@danik-51/a-pi-roam/v1/web/sessions";
+import { OpenConversationProvider } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { AgentList } from "../agent-list.tsx";
 import { SubagentsBarView } from "../subagents-bar.tsx";

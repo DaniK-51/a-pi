@@ -1,14 +1,14 @@
-// This device's pi-env agent (`RadiusDeviceAgent`, server code of this plugin only): the one agent of the computer's
+// This device's a-pi-env agent (`RadiusDeviceAgent`, server code of this plugin only): the one agent of the computer's
 // user, which makes This device one of the owner's machines at Radius. The machine holds its state, not Pi's store:
-// what shows is what `pi-env status` reports (`agent-cli.ts`), judged against the Pi's sign-in, so every Pi of the user
+// what shows is what `a-pi-env status` reports (`agent-cli.ts`), judged against the Pi's sign-in, so every Pi of the user
 // on this computer sees the same agent and a Pi restored elsewhere claims none.
 //
-// An owner turns it on (an enrollment code from Radius, then `pi-env install` with it, recorded as a Pi's) and off
-// (`pi-env uninstall`, which unregisters with the agent's own grant; when that fails, the Pi's sign-in removes it at
+// An owner turns it on (an enrollment code from Radius, then `a-pi-env install` with it, recorded as a Pi's) and off
+// (`a-pi-env uninstall`, which unregisters with the agent's own grant; when that fails, the Pi's sign-in removes it at
 // Radius and the agent is uninstalled keeping no registration). An agent installed by hand with the Pi's account is
 // adopted: shown on, updated, and removed by Off alike. One of another account or gateway is replaced only on an
 // owner's word. Its own rules: once it reads on after the server started, an agent whose version differs from the
-// daemon's is installed again (pi-env keeps a newer binary itself), so app updates reach it; an agent of the Pi's
+// daemon's is installed again (a-pi-env keeps a newer binary itself), so app updates reach it; an agent of the Pi's
 // account that Radius revoked and a Pi installed is uninstalled. Neither rule touches another account's agent. The
 // agent is read at the start, after each change, at each sync pass, and every few seconds while it connects (`settle`);
 // its commands run one at a time.
@@ -28,8 +28,8 @@ import {
 	str,
 	union,
 	type Writable,
-} from "@earendil-works/pi-roam/v1";
-import { piEnvDaemons, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { piEnvDaemons, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
 import { type AgentCli, type AgentStatus, agentCli } from "./agent-cli.ts";
 import { RadiusAccess, type RadiusAccessValue } from "./contract.server.ts";
 import { type AgentRelay, type AgentService, DeviceAgent, MANAGED_BY_PI } from "./contract.ts";
@@ -155,8 +155,8 @@ const SETTLE_READS = 15;
 export class DeviceAgentControl {
 	readonly #parts: DeviceAgentParts;
 	// Its commands, one at a time: a read waits for an install under way, so it sees what the install made.
-	// TODO: only within this server. Two Pis on one computer (the Mac app and a dev server, say) may run `pi-env install`
-	// or `uninstall` on the one agent at once, both at their start; pi-env should take a file lock around them.
+	// TODO: only within this server. Two Pis on one computer (the Mac app and a dev server, say) may run `a-pi-env install`
+	// or `uninstall` on the one agent at once, both at their start; a-pi-env should take a file lock around them.
 	readonly #line = new Queue();
 	/** Whether the update rule ran since the object started. */
 	#upgraded = false;
@@ -249,7 +249,7 @@ export class DeviceAgentControl {
 
 	/**
 	 * The update rule, once per object: the agent, on, is installed again from this daemon when its version differs
-	 * (pi-env keeps a newer installed binary), or when launchd can't start it: the Mac app it starts through was moved
+	 * (a-pi-env keeps a newer installed binary), or when launchd can't start it: the Mac app it starts through was moved
 	 * or deleted, which an install finds again or does without. A failure is reported.
 	 */
 	async upgradeOnce(context: Context): Promise<void> {
@@ -322,7 +322,8 @@ export class DeviceAgentControl {
 	/** The agent's commands, there whenever the agent read as anything but unavailable for the platform. */
 	#cli(): AgentCli {
 		const { cli } = this.#parts;
-		if (cli === undefined) throw radiusError(messages.message("deviceChanged"), "no pi-env daemon on this computer");
+		if (cli === undefined)
+			throw radiusError(messages.message("deviceChanged"), "no a-pi-env daemon on this computer");
 		return cli;
 	}
 }
@@ -391,7 +392,7 @@ function originOf(url: string): string {
 	return URL.canParse(url) ? new URL(url).origin : url;
 }
 
-/** Agent `status`'s service as `DeviceAgent` names it (pi-env's words, wire input: one Pi doesn't know is `unknown`). */
+/** Agent `status`'s service as `DeviceAgent` names it (a-pi-env's words, wire input: one Pi doesn't know is `unknown`). */
 function serviceOf(status: AgentStatus): AgentService {
 	switch (status.service?.state) {
 		case undefined:

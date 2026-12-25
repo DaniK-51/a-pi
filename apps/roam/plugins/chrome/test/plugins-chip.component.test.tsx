@@ -5,14 +5,14 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import {
 	ErrorIcon,
 	PolicyIcon,
 	PublishedWithChangesIcon,
 	RestartAltIcon,
 	ShapesIcon,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PluginsChip } from "../plugins-chip.tsx";

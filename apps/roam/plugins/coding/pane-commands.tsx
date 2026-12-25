@@ -11,16 +11,9 @@
 // (an agent's open beside, a tab picked, a view focused and left), as its tab's ×, the focus going to its neighbour. No
 // default keys: Cmd+B and Ctrl+B are the browsers' bookmarks.
 
-import type { FacetSelf } from "@earendil-works/pi-roam/v1";
-import {
-	CloseIcon,
-	type Command,
-	command,
-	DockToRightIcon,
-	MenuIcon,
-	useCommand,
-} from "@earendil-works/pi-roam/v1/web";
-import { groupsOf, type PaneId, panesOf } from "@earendil-works/pi-roam/v1/web/layout";
+import type { FacetSelf } from "@danik-51/a-pi-roam/v1";
+import { CloseIcon, type Command, command, DockToRightIcon, MenuIcon, useCommand } from "@danik-51/a-pi-roam/v1/web";
+import { groupsOf, type PaneId, panesOf } from "@danik-51/a-pi-roam/v1/web/layout";
 import { type RefObject, useEffect, useRef } from "react";
 import { TRANSCRIPT } from "./area-grid.ts";
 import type { AreaMoves } from "./area-moves.ts";

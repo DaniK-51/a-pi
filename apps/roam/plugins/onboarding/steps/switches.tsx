@@ -3,9 +3,9 @@
 // wrote it (coding tools' `switchTool`, the others' `set` of the one switch). The shell draws them once the step's
 // thing is placed in the box.
 
-import { AgentsFilesKind, SkillsKind } from "@earendil-works/pi-roam/v1/prompt";
-import { CODING_TOOLS, type CodingTool, CodingToolsKind } from "@earendil-works/pi-roam/v1/tools";
-import { ErrorLine, RowList, SwitchRow, useAction, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { AgentsFilesKind, SkillsKind } from "@danik-51/a-pi-roam/v1/prompt";
+import { CODING_TOOLS, type CodingTool, CodingToolsKind } from "@danik-51/a-pi-roam/v1/tools";
+import { ErrorLine, RowList, SwitchRow, useAction, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import type { ReactNode } from "react";
 import { messages } from "../messages.ts";
 import type { StepProps } from "../step-props.ts";

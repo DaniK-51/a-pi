@@ -17,7 +17,6 @@ import { dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { after, afterEach, before, describe, it, mock } from "node:test";
 import { deflateSync } from "node:zlib";
-import { createContextKey, withContextValue } from "@earendil-works/chord/context";
 import {
 	bool,
 	type Context,
@@ -35,18 +34,11 @@ import {
 	untilAborted,
 	type Writable,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
-import type { MentionTypeName } from "@earendil-works/pi-roam/v1/mentions";
-import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import {
-	builtInPlugin,
-	ids,
-	pluginFacet,
-	ROOT_CONVERSATION,
-	refused,
-	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import type { MentionTypeName } from "@danik-51/a-pi-roam/v1/mentions";
+import { ModelProvider } from "@danik-51/a-pi-roam/v1/providers";
+import { builtInPlugin, ids, pluginFacet, ROOT_CONVERSATION, refused, within } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	AgentDoc,
 	type Conversation,
@@ -70,7 +62,8 @@ import {
 	type Tx,
 	WorkerBusy,
 	WorkerRuntime,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
+import { createContextKey, withContextValue } from "@danik-51/chord/context";
 import { type SessionsServer, sessionsServer } from "../../../test/sessions-server.ts";
 import { collected, eventually } from "../../../test/until.ts";
 import { againWhen } from "../again-when.ts";
@@ -222,7 +215,7 @@ describe("a worker's first input", () => {
 		world.hold(holdingOf({ [ModelProviderKind.name]: [PROVIDER] }));
 		const id = await harness.submit(undefined, { text: "hi", requestId: "r-identity", author: SENDER }, context);
 		assert.equal(await settled(harness, id), "done");
-		assert.deepEqual(seen, [{ client: "pi-roam", attribution: "pi" }]);
+		assert.deepEqual(seen, [{ client: "a-pi-roam", attribution: "pi" }]);
 	});
 
 	it("after a restart, runs on a model changed while the worker was down", async () => {
@@ -1948,7 +1941,7 @@ describe("a worker restart", () => {
 		const id = await submitRun(await first.harness(context), "r-crash");
 		await entered.promise;
 		// What a crash now leaves on disk: the store as it is, the run's tasks running.
-		const crashed = join(await mkdtemp(join(tmpdir(), "pi-roam-crash-")), "store.sqlite");
+		const crashed = join(await mkdtemp(join(tmpdir(), "a-pi-roam-crash-")), "store.sqlite");
 		t.after(() => rm(dirname(crashed), { recursive: true, force: true }));
 		{
 			using db = new DatabaseSync(first.path, { readOnly: true });
@@ -1961,7 +1954,7 @@ describe("a worker restart", () => {
 			world = await toolsWorld({ at: crashed });
 			assert.equal(await settled(await world.harness(context), id), "done");
 			assert.deepEqual(
-				reported.filter((line) => line.includes("pi-roam harness")),
+				reported.filter((line) => line.includes("a-pi-roam harness")),
 				[],
 				"no harness report while Durable opens on a crash's store",
 			);

@@ -20,12 +20,12 @@ tools=PiKit/.build/artifacts/sparkle/Sparkle/bin
 # The version of minute $1 of 2026-12-10, 0 to 59.
 version() { printf '2026121000%02d' "$1"; }
 
-# Starts the stand-in of dl with an empty channel `pi-roam-mac-dev/nightly`: $feed is then its feed, $channel its folder
+# Starts the stand-in of dl with an empty channel `a-pi-roam-mac-dev/nightly`: $feed is then its feed, $channel its folder
 # and $current its version as channel.sh answers it.
 stand_in_channel() {
 	stand_in_dl
-	feed="$dl/pi-roam-mac-dev/nightly/appcast.xml"
-	channel="$scratch/dl/pi-roam-mac-dev/nightly"
+	feed="$dl/a-pi-roam-mac-dev/nightly/appcast.xml"
+	channel="$scratch/dl/a-pi-roam-mac-dev/nightly"
 	mkdir -p "$channel/files"
 	current=none
 }

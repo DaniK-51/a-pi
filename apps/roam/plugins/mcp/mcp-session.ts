@@ -5,8 +5,8 @@
 // Imported by facets of both sides, so it imports only types of their APIs (a value of one would load it into the
 // other's bundle).
 
-import { awaitWithContext, type Context, type JsonValue, sleep } from "@earendil-works/pi-roam/v1";
-import type { McpClient } from "@earendil-works/pi-roam/v1/worker";
+import { awaitWithContext, type Context, type JsonValue, sleep } from "@danik-51/a-pi-roam/v1";
+import type { McpClient } from "@danik-51/a-pi-roam/v1/worker";
 import type { McpTool } from "./contract.ts";
 
 /** A tool as listed: what Read shows (`McpTool`), and its input and output schemas (if any), the JSON the server sent. */
@@ -41,7 +41,7 @@ const LISTEN_PAUSE_MS = 5_000;
 /**
  * While `client` is connected: lists the tools, and again at each change the server announces, telling each listing
  * (`listed`); resolves once the server ended the connection or `context` ended, rejects when a listing or a check
- * fails. `stateless` is pi-mcp's `STATELESS_PROTOCOL_VERSION` (a value of the caller's API).
+ * fails. `stateless` is a-pi-mcp's `STATELESS_PROTOCOL_VERSION` (a value of the caller's API).
  */
 export async function followTools(
 	client: McpClient,
@@ -164,7 +164,7 @@ function toolOf(tool: {
 		name: tool.name,
 		title: tool.title ?? "",
 		description: tool.description ?? "",
-		// Parsed from the server's JSON-RPC message: JSON, typed loosely by pi-mcp.
+		// Parsed from the server's JSON-RPC message: JSON, typed loosely by a-pi-mcp.
 		inputSchema: tool.inputSchema as JsonValue,
 		...(tool.outputSchema === undefined ? {} : { outputSchema: tool.outputSchema as JsonValue }),
 	};

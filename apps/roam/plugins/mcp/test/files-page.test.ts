@@ -25,11 +25,11 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { SessionStart, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { SessionStart, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -42,7 +42,7 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { address } from "../../../test/coding-area.ts";
 import { press } from "../../../test/page-tools.ts";
 import { BY } from "../../../test/things/kind-server.ts";
@@ -81,8 +81,8 @@ async function filesWorld(
 	servers: Record<string, object>,
 	{ started = true }: { readonly started?: boolean } = {},
 ): Promise<FilesWorld> {
-	const folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-mcp-files-page-")));
-	const home = await mkdtemp("/tmp/pi-roam-home-");
+	const folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-mcp-files-page-")));
+	const home = await mkdtemp("/tmp/a-pi-roam-home-");
 	homeBefore = process.env.HOME;
 	// This device resolves `~` with the home of the process (the worker inherits it).
 	process.env.HOME = home;

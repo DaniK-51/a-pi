@@ -11,8 +11,8 @@ import {
 	sessionOf,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { type TestThings, thingsStore } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { type TestThings, thingsStore } from "@danik-51/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { Board, TestArea } from "../../../test/things/kinds.ts";
 import type { World } from "../../../test/things/world.ts";
@@ -40,7 +40,7 @@ export async function secretsServer(
 	more: readonly PluginFacet<PiRoamPrincipal>[] = [],
 	facet = secretsFacet,
 ): Promise<SecretsServer> {
-	return start(await vaultRoot("pi-roam-secrets"), [{ name: "pi.secrets", facet }, ...more]);
+	return start(await vaultRoot("a-pi-roam-secrets"), [{ name: "pi.secrets", facet }, ...more]);
 }
 
 async function start(root: string, facets: readonly PluginFacet<PiRoamPrincipal>[]): Promise<SecretsServer> {

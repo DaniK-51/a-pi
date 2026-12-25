@@ -25,9 +25,9 @@ import {
 	type WithTicks,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
 import {
 	builtInPlugin,
 	ids,
@@ -36,7 +36,7 @@ import {
 	testPlugin,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { agentThingOf } from "../../../test/sessions-server.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { type BackupId, BackupKind, type ChosenTarget, type TargetChoice } from "../contract.ts";
@@ -71,7 +71,7 @@ export async function withBackup(
 	];
 	const t = await testPlugin(PLUGIN, { kind: "server", stubs }, context);
 	// Real: a stored folder is the path its open placed (macOS's /var is /private/var).
-	const folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-backup-target-")));
+	const folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-backup-target-")));
 	try {
 		const store = await thingsStore(t.host, context);
 		const { person, name } = await machineOwner(t, context);

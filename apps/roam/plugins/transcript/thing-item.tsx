@@ -4,9 +4,8 @@
 // person likes. The thing is located as the reader: where it lives, and from the session only where that refuses (a
 // guest of the session sees a thing coming down to it).
 
-import { FileCard, IconButton, Tooltip } from "@earendil-works/elanor-react";
-import type { KindName, ManagedRow, ThingId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { ThingPlace } from "@earendil-works/pi-roam/v1";
+import type { KindName, ManagedRow, ThingId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { ThingPlace } from "@danik-51/a-pi-roam/v1";
 import {
 	ErrorLine,
 	type Hold,
@@ -19,7 +18,8 @@ import {
 	useLocate,
 	useMessages,
 	useNames,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
+import { FileCard, IconButton, Tooltip } from "@earendil-works/elanor-react";
 import { type ThingItemProps, useSessionSide } from "./contract.web.ts";
 import { messages } from "./messages.ts";
 import styles from "./thing-item.module.css";

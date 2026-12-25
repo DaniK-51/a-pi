@@ -1,7 +1,7 @@
 // French catalog for pi.chrome.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/web/chrome";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/web/chrome";
 
 const USED: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
 const DAY: Intl.DateTimeFormatOptions = { dateStyle: "medium" };
@@ -102,9 +102,9 @@ export const catalog = {
 			`Stratégie de l’appareil modifiée : ${LIST.format(fields)} (${LIST.format(origins)})`,
 		policyInvalid:
 			"La stratégie de l’appareil a un problème. Pi refusera de démarrer tant qu’il ne sera pas corrigé :",
-		policyCheck: "pi-roam config check en dit plus.",
+		policyCheck: "a-pi-roam config check en dit plus.",
 		ownFolderOff: (origin: string) =>
-			`Vos dossiers de plugins (pi-roam paths: plugins) ne sont pas chargés : défini par la stratégie de l’appareil (${origin})`,
+			`Vos dossiers de plugins (a-pi-roam paths: plugins) ne sont pas chargés : défini par la stratégie de l’appareil (${origin})`,
 		problems: "Plugins non chargés",
 		lastApply: (seq: number) => `Dernière application n° ${seq}`,
 		lastApplyLabel: "Dernière application",

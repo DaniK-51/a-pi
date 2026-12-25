@@ -1,14 +1,13 @@
 import { mkdtempSync, rmSync, truncateSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { JsonValue } from "@earendil-works/chord/json";
 import {
 	type AssistantMessage,
 	fauxAssistantMessage,
 	fauxText,
 	fauxToolCall,
 	type ToolResultMessage,
-} from "@earendil-works/pi-ai";
+} from "@danik-51/a-pi-ai";
 import {
 	defineTool,
 	type JsonObject,
@@ -20,8 +19,9 @@ import {
 	type ToolRegistration,
 	ToolResultEntry,
 	ToolTask,
-} from "@earendil-works/pi-durable";
-import { nul, num, obj } from "@earendil-works/pi-schema";
+} from "@danik-51/a-pi-durable";
+import { nul, num, obj } from "@danik-51/a-pi-schema";
+import type { JsonValue } from "@danik-51/chord/json";
 import { describe, expect, it } from "vitest";
 import { type ExecutionEnv, FileError } from "../src/env/index.ts";
 import { NodeExecutionEnv } from "../src/env/node.ts";
@@ -369,7 +369,7 @@ describe("structured output", () => {
 	});
 
 	it("gives callers of bash its output and exit code, also for a nonzero exit", async () => {
-		const directory = mkdtempSync(join(tmpdir(), "pi-durable-structured-"));
+		const directory = mkdtempSync(join(tmpdir(), "a-pi-durable-structured-"));
 		try {
 			const setup = chatSetup();
 			addTool(setup.registry, createBashTool());
@@ -435,7 +435,7 @@ describe("shell output for programs", () => {
 	}
 
 	async function withEnv<T>(use: (env: ReadingEnv, directory: string) => Promise<T>): Promise<T> {
-		const directory = mkdtempSync(join(tmpdir(), "pi-durable-program-output-"));
+		const directory = mkdtempSync(join(tmpdir(), "a-pi-durable-program-output-"));
 		try {
 			return await use(new ReadingEnv({ cwd: directory }), directory);
 		} finally {

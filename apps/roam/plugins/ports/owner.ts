@@ -9,8 +9,8 @@ import {
 	forbidden,
 	type PersonId,
 	type PiRoamPrincipal,
-} from "@earendil-works/pi-roam/v1";
-import { OwnerAccess } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { OwnerAccess } from "@danik-51/a-pi-roam/v1/server";
 import { messages } from "./messages.ts";
 
 /** `caller` as the owner it must be: their person id; refused for anyone else. */

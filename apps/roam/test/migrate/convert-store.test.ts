@@ -1,4 +1,4 @@
-// `pi-roam migrate`'s conversion of one store (`src/migrate/convert-store.ts`, ERNDL-1192), on stores written as the
+// `a-pi-roam migrate`'s conversion of one store (`src/migrate/convert-store.ts`, ERNDL-1192), on stores written as the
 // pre-reset build recorded them (`fixture.ts`) and judged by the frozen manifests: each table of a reset definition at
 // the reset's version 1 and fingerprint (cells, `$v`, indexes), the renamed and dropped tables, values in an older
 // shape migrated first, documents and job runs renumbered, leftovers dropped and another plugin's records kept, the
@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
 import { openPrivateStore } from "../../src/files.ts";
 import { checkStore } from "../../src/migrate/check-store.ts";
 import { convertStore, Refusal } from "../../src/migrate/convert-store.ts";

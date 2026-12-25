@@ -4,10 +4,10 @@
 // `kind="agent"`. Fixed text, so it is one system entry while given. No loop guard beyond its words: a person's Stop
 // withdraws the peers' queued messages.
 
-import { agentTool } from "@earendil-works/pi-roam/v1";
-import { conversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { section } from "@earendil-works/pi-roam/v1/worker";
-import type { SessionSettings } from "@earendil-works/pi-roam/v1/worker/harness";
+import { agentTool } from "@danik-51/a-pi-roam/v1";
+import { conversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { section } from "@danik-51/a-pi-roam/v1/worker";
+import type { SessionSettings } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { MessagesKind } from "./contract.ts";
 
 /** The send tool's name, whose being callable gives the section. */

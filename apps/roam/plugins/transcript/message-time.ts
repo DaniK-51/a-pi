@@ -1,6 +1,6 @@
 // When a message was sent, as every row with a time shows it (Max's Message spec, "When it was sent").
 
-import { useMessages } from "@earendil-works/pi-roam/v1/web";
+import { useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import { messages } from "./messages.ts";
 

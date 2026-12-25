@@ -23,8 +23,8 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { ThingsStore } from "../src/things/contract.server.ts";
 import { ArchivedList } from "../src/things/lists.ts";
 import { NO_PARENT } from "../src/things/tables.ts";

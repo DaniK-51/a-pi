@@ -20,11 +20,11 @@ import {
 	type Reference,
 	reportError,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import type { ConversationKey, Location } from "@earendil-works/pi-roam/v1/harness";
-import { type ExecutionEnv, mcpNamespace } from "@earendil-works/pi-roam/v1/worker";
-import type { MachineFetcher, MachineProcessStarter } from "@earendil-works/pi-roam/v1/worker/environments";
-import type { OpenHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey, Location } from "@danik-51/a-pi-roam/v1/harness";
+import { type ExecutionEnv, mcpNamespace } from "@danik-51/a-pi-roam/v1/worker";
+import type { MachineFetcher, MachineProcessStarter } from "@danik-51/a-pi-roam/v1/worker/environments";
+import type { OpenHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import type { McpServerKey } from "./contract.ts";
 import { type McpFileAuth, SIGN_IN } from "./file-auth.ts";
 import {

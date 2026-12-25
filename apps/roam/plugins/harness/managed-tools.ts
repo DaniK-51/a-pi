@@ -3,8 +3,8 @@
 // (`managedPart`) and a call of one the model emitted before is refused (`managedTools`): the nearest held with Read
 // decides; with none held they are given, so an agent may make the first.
 
-import { type AnyKind, agentKind, forbidden, type NativeWatchable } from "@earendil-works/pi-roam/v1";
-import { chord } from "@earendil-works/pi-roam/v1/worker";
+import { type AnyKind, agentKind, forbidden, type NativeWatchable } from "@danik-51/a-pi-roam/v1";
+import { chord } from "@danik-51/a-pi-roam/v1/worker";
 import { inEffectAt } from "./agent-make.ts";
 import type { CodeModeTool, HarnessPart, SessionObjects } from "./harness-part.ts";
 import { MANAGE } from "./tool-switches.ts";

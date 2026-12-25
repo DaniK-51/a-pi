@@ -1,9 +1,9 @@
 // The config probe on the server: a plugin's own config file (target §28) as a third party writes one. It declares
 // `roam-test-config-probe.json` (a greeting, shown) in its facet, and a host-lifetime keeper follows it and reports the
-// greeting of each generation, so a test sees through `pi-roam config`'s reports what the keeper got, and when.
+// greeting of each generation, so a test sees through `a-pi-roam config`'s reports what the keeper got, and when.
 
-import { contribute, defineFacet, obj, opt, str } from "@earendil-works/pi-roam/v1";
-import { ConfigFiles, configFile, defineConfigFile, shownValue } from "@earendil-works/pi-roam/v1/server";
+import { contribute, defineFacet, obj, opt, str } from "@danik-51/a-pi-roam/v1";
+import { ConfigFiles, configFile, defineConfigFile, shownValue } from "@danik-51/a-pi-roam/v1/server";
 import { configProbePlugin } from "./plugin.ts";
 
 const KEEPER = configProbePlugin.id("keeper");

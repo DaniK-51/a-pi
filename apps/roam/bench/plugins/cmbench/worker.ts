@@ -1,6 +1,6 @@
 // The code-mode bench on a session's worker (see `contract.ts`): what the sessions plugin gives the harness, stood in
 // for (a holding with one model provider and the session's real objects, held as the worker; the session's settings
-// choosing its model), a model-provider kind whose part gives pi-ai's faux provider, answering every request from what
+// choosing its model), a model-provider kind whose part gives a-pi-ai's faux provider, answering every request from what
 // it asks (a user message `script:<code>` is a `codemode` call of that code, anything else a plain answer, a script's
 // result checked first), a kind with two tools (`thingTools`: `cmbench__bench__hold` parks until it is stopped, a
 // gate's wait; `cmbench__bench__mark` marks a script's first call), and the bench's object, which submits through
@@ -20,10 +20,10 @@ import {
 	until,
 	uuidv7,
 	Workspace,
-} from "@earendil-works/pi-roam/v1";
-import { conversationKey } from "@earendil-works/pi-roam/v1/harness";
-import type { ModelId, ProviderId } from "@earendil-works/pi-roam/v1/providers";
-import { AgentKind } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { conversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import type { ModelId, ProviderId } from "@danik-51/a-pi-roam/v1/providers";
+import { AgentKind } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	type Conversation,
 	fauxAssistantMessage,
@@ -32,7 +32,7 @@ import {
 	fauxToolCall,
 	ROOT_CONVERSATION_ID,
 	WorkerRuntime,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import {
 	defineTool,
 	type HeldThing,
@@ -43,7 +43,7 @@ import {
 	SessionSettings,
 	thingHarness,
 	thingTools,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
 import { CmBench } from "./contract.ts";
 import { cmbenchPlugin } from "./plugin.ts";
 import { scriptGave, textOf } from "./result.ts";

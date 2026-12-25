@@ -1,10 +1,10 @@
-// The shell environment plugin's contract for server code (`@earendil-works/pi-roam/v1/server/shell-env`), with the one
+// The shell environment plugin's contract for server code (`@danik-51/a-pi-roam/v1/server/shell-env`), with the one
 // runner of programs (`runProgram`) server code that reads what a program prints uses.
 // The variables are the login shell's on the server's machine (what a terminal the owner opens has), not the server's
 // own `process.env`, which nothing here writes. Values reach only the server code that asked: never a page, a worker,
 // a log or a trace.
 
-import type { Ctx, NativeWatchable, PiRoamPrincipal, TableItem } from "@earendil-works/pi-roam/v1";
+import type { Ctx, NativeWatchable, PiRoamPrincipal, TableItem } from "@danik-51/a-pi-roam/v1";
 import { shellEnvPlugin } from "./plugin.ts";
 
 export {

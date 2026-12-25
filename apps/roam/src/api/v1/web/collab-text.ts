@@ -3,7 +3,7 @@
 // One of the base's own hooks (page.md, "Page code calls only through `useAction`": the exception): the session's
 // calls are its own, made with the page's background context, and need no render each (a batch a frame while typing).
 
-import { useHost } from "@earendil-works/chord/react";
+import { useHost } from "@danik-51/chord/react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { TextLog, TextOpened } from "../../../things/text-log.ts";
 import { type Schedule, type TextPort, TextSession } from "../../../things/text-session.ts";
@@ -106,7 +106,7 @@ export function useCollabText<S extends string>(
 			edit: (args, ctx) => {
 				const edit = (current().write as unknown as Writing | undefined)?.[`${short}Edit`];
 				// Write withdrawn while an edit waited: refused as the server would refuse it.
-				if (edit === undefined) throw forbidden("pi-roam: this text may no longer be written");
+				if (edit === undefined) throw forbidden("a-pi-roam: this text may no longer be written");
 				return edit(args, ctx);
 			},
 		};
@@ -123,7 +123,7 @@ export function useCollabText<S extends string>(
 		const close = (session: TextSession) =>
 			session
 				.close()
-				.catch((error: unknown) => reportError("pi-roam: closing a shared text", error))
+				.catch((error: unknown) => reportError("a-pi-roam: closing a shared text", error))
 				.finally(end);
 		let session: TextSession | undefined;
 		TextSession.open(port, undefined, nextFrame, context).then(
@@ -170,4 +170,4 @@ type Reading = Readonly<Record<string, unknown>>;
 type Writing = Readonly<Record<string, TextPort["edit"]>>;
 
 /** Why a session's context ends: its editor went. */
-const GONE = new Error("pi-roam: the text's editor went");
+const GONE = new Error("a-pi-roam: the text's editor went");

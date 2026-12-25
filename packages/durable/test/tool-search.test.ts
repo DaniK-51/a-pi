@@ -1,4 +1,4 @@
-import { type AssistantMessage, fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-ai";
+import { type AssistantMessage, fauxAssistantMessage, fauxText, fauxToolCall } from "@danik-51/a-pi-ai";
 import {
 	AgentDoc,
 	type Conversation,
@@ -8,8 +8,8 @@ import {
 	type JsonObject,
 	MemoryStorage,
 	type ToolRegistration,
-} from "@earendil-works/pi-durable";
-import { num, obj, opt } from "@earendil-works/pi-schema";
+} from "@danik-51/a-pi-durable";
+import { num, obj, opt } from "@danik-51/a-pi-schema";
 import { describe, expect, it } from "vitest";
 import { createToolSearchExtension } from "../src/tool-search/index.ts";
 import { allEntries, type ChatSetup, chatSetup, openChat } from "./chat-support.ts";

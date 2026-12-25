@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { it } from "node:test";
-import { Browser } from "@earendil-works/pi-roam/v1/testing";
+import { Browser } from "@danik-51/a-pi-roam/v1/testing";
 
 /** The pids `chromium.sh` recorded, one per launch. */
 async function launches(): Promise<string[]> {

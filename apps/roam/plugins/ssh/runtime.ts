@@ -12,8 +12,8 @@
 import { createHash } from "node:crypto";
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { broken, invalid } from "@earendil-works/pi-roam/v1";
-import type { SshTarget as PiEnvTarget } from "@earendil-works/pi-roam/v1/server";
+import { broken, invalid } from "@danik-51/a-pi-roam/v1";
+import type { SshTarget as PiEnvTarget } from "@danik-51/a-pi-roam/v1/server";
 import { AskpassBroker } from "./askpass.ts";
 import type { SshHostId } from "./contract.ts";
 import { type Master, MasterError, masterSocket, PASSWORD_ASKS, startMaster } from "./master.ts";

@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import "@earendil-works/pi-roam/v1";
+import "@danik-51/a-pi-roam/v1";
 import type { TerminalId } from "../contract.ts";
 import { terminalRoute } from "../terminal-route.ts";
 

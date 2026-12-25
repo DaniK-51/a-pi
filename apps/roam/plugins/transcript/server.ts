@@ -1,8 +1,8 @@
 // The transcript on the server: the person's detail level and the chat switch's check for another sender.
 
-import { allow, constant, defineFacet, deny, Group, ShareList } from "@earendil-works/pi-roam/v1";
-import { callerKey, givesTo, SessionAccess } from "@earendil-works/pi-roam/v1/server";
-import { Preferences } from "@earendil-works/pi-roam/v1/server/preferences";
+import { allow, constant, defineFacet, deny, Group, ShareList } from "@danik-51/a-pi-roam/v1";
+import { callerKey, givesTo, SessionAccess } from "@danik-51/a-pi-roam/v1/server";
+import { Preferences } from "@danik-51/a-pi-roam/v1/server/preferences";
 import { ChatMember, NO_GROUP } from "./chat-member.ts";
 import { DetailLevel } from "./detail.ts";
 

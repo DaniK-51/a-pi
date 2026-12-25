@@ -3,7 +3,7 @@
 // manager sees one from above as a bare row: neither movable (from above) nor hideable (an override kind), only
 // shareable, its Settings face Share alone; and Share's More roles offers Operator on an agents' row only.
 
-import { obj } from "@earendil-works/pi-roam/v1";
+import { obj } from "@danik-51/a-pi-roam/v1";
 import { agentKitPlugin } from "./plugin.ts";
 
 const label = (key: string) => ({ namespace: agentKitPlugin.name, key, params: [] });

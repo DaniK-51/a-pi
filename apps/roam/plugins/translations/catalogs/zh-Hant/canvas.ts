@@ -1,7 +1,7 @@
 // Traditional Chinese catalog for pi.canvas.
 
-import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/canvas";
+import { formatNumber, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/canvas";
 import { afterHan, spaced } from "./spacing.ts";
 
 export const catalog = {

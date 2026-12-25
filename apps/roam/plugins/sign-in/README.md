@@ -1,15 +1,15 @@
 # Sign-in
 
-Who someone is on this Pi: the sign-ins of every browser and device, the owner link that signs in the machine's owner,
+Who someone is on this A-Pi: the sign-ins of every browser and device, the owner link that signs in the machine's owner,
 the device link a signed-in person makes to sign in another browser or device as themself, and the invite page that
-lets a new person join. A person sees and ends their own sign-ins; the owners end those of anyone who isn't an owner. Pi can't start without this plugin, and agents get no tools from it.
+lets a new person join. A person sees and ends their own sign-ins; the owners end those of anyone who isn't an owner. A-Pi can't start without this plugin, and agents get no tools from it.
 
 ## What it adds
 - **Sign-ins** (`SignIns`, on the server): one per browser or device a person signed in on, each with its provider,
   a label (the browser and system, "Chrome · Android") and when it was made and last used. A token is shown once and
   kept only as its hash; no cookie is ever set.
 - **The owner link** (provider `owner`, at `/_pi-roam/sign-in/owner/`): a one-time link that signs in the machine's
-  owner. `pi-roam` (or `pi-roam start`) prints a fresh one with the server's port, through the server command
+  owner. `a-pi-roam` (or `a-pi-roam start`) prints a fresh one with the server's port, through the server command
   `owner-link`.
 - **The device link** (provider `link`, "Sign-in link", at `/_pi-roam/sign-in/link/`): a one-time link a signed-in
   person makes for themself on their page (`MySignIns.linkDevice`), which signs one more browser or device in as them.
@@ -29,16 +29,16 @@ lets a new person join. A person sees and ends their own sign-ins; the owners en
   makes name `/_pi-roam/`. The old prefix goes once neither asks there (`apps/roam/docs/install.md`, "Open").
 
 ## For people
-- **The first sign-in**: run `pi-roam` on the machine; open the owner link it prints in a browser there.
-  `pi-roam login` gets in at any time, as often as needed: through Radius from any browser, or by a fresh link. A used or
-  expired link in a browser still signed in says "You're already signed in as <name>." and offers **Continue to Pi**.
+- **The first sign-in**: run `a-pi-roam` on the machine; open the owner link it prints in a browser there.
+  `a-pi-roam login` gets in at any time, as often as needed: through Radius from any browser, or by a fresh link. A used or
+  expired link in a browser still signed in says "You're already signed in as <name>." and offers **Continue to A-Pi**.
 - **Another device**: open **Your settings** → **Sign-ins and security** → **Sign in another device** (it makes a link
-  as it opens), or press **Sign in another device** in This Pi's Public address. Open the link it shows on the other device (Copy it, or scan its QR code) before
+  as it opens), or press **Sign in another device** in This A-Pi's Public address. Open the link it shows on the other device (Copy it, or scan its QR code) before
   the time it says; it signs that browser in as you, and its sign-in shows in your list ("with Sign-in link"), where
   you can sign it out. **Make a new link** replaces the one shown. With a host name in Public address the link opens
   there, from anywhere. Without one, the other ways come first, and below them **Sign in another browser on this device**
   makes a link only on a press: on `localhost` it works only in another browser on this machine (the page says so); on
-  a page that came through Radius none is made. The other ways: an owner whose Pi has
+  a page that came through Radius none is made. The other ways: an owner whose A-Pi has
   remote access sees its page in Radius, to open on the other device and sign in with Radius there (or a link to
   turning remote access on), and whoever may change Public address sees how to add a host name.
 - **Joining by invite**: open the link someone sent; give **Your name** ("The name the others here see.") and press
@@ -48,21 +48,21 @@ lets a new person join. A person sees and ends their own sign-ins; the owners en
   with when it was last used and which provider signed it in. **Sign out** on a row asks in place, then ends that
   sign-in (this browser's signs the page out). In the macOS and Windows apps and the Radius shell, which keep their
   own sign-in, this browser's row has no Sign out.
-- Global's Settings → **This Pi** → **All people** (owners): each person's sign-ins in a line; a person's sheet has
+- Global's Settings → **This A-Pi** → **All people** (owners): each person's sign-ins in a line; a person's sheet has
   **End sign-ins**, which ends all of theirs. They stay a person and may sign in again by a link.
 
 ## Rules
 - An owner link lasts 10 minutes and is used once; a fresh one makes the previous invalid. A device link too, one per
   person; only the person makes one, for themself, from their page: a session's agents (a worker) and the server are
   refused, and no agent tool makes one. Its secret is kept only as its hash, and a removed person's goes with them.
-- A device link opens at the page's own address when that is one of the Pi's host names, else at the Pi's host name
+- A device link opens at the page's own address when that is one of the A-Pi's host names, else at the A-Pi's host name
   (the public address's first, as https: `PublicAddresses`' `host` address), else at the page's loopback address.
   Never through a relay, also when the relay's address ranks first for invites: through a relay (Radius) a sign-in
-  counts only as the identity the relay names, so a page that came through one gets no link while the Pi has no host
+  counts only as the identity the relay names, so a page that came through one gets no link while the A-Pi has no host
   name. Without a host name the panel shows the parts other plugins add at `device` (`PublicAddressParts`) first and makes
   no link at once. Any process
   of the owner's
-  OS user may ask the server for one over the data directory's socket: Pi trusts that user.
+  OS user may ask the server for one over the data directory's socket: A-Pi trusts that user.
 - A valid owner link always signs in, whoever the browser is signed in as. On an invite link, a browser signed in as a
   person who exists keeps its sign-in and gets the invite's role as that person.
 - In the Radius shell, the invite page stays behind the shell's loading screen while it redeems the link. It shows
@@ -79,12 +79,12 @@ lets a new person join. A person sees and ends their own sign-ins; the owners en
   route lets in the owner and a person with a role here, and tells anyone else whom to ask for access.
 
 ## Configuration
-- `pi-roam login --link` prints a fresh owner link (`--radius`: through Radius, the Radius plugin's README).
-- `pi-roam` and `pi-roam start` print the server's port and a fresh owner link; `pi-roam restore` prints the restored
+- `a-pi-roam login --link` prints a fresh owner link (`--radius`: through Radius, the Radius plugin's README).
+- `a-pi-roam` and `a-pi-roam start` print the server's port and a fresh owner link; `a-pi-roam restore` prints the restored
   owner's link.
-- `pi-roam --pi <name>` and `pi-roam --dir <path>` choose the Pi whose link is printed.
+- `a-pi-roam --a-pi <name>` and `a-pi-roam --dir <path>` choose the A-Pi whose link is printed.
 
 ## More
-`pi:target-api` §10 ("Signing in", "The sign-in plugin") and §20 ("A place's Settings": This Pi); `pi:names`
+`a-pi:target-api` §10 ("Signing in", "The sign-in plugin") and §20 ("A place's Settings": This A-Pi); `a-pi:names`
 (person, owner, sign-in, invite). Related plugins: `pi.things` (people, groups, invites, Share), `pi.chrome` (Your
 settings), `pi.radius` (sharing through Radius), `pi.auth` (signing in to outside services, a different thing).

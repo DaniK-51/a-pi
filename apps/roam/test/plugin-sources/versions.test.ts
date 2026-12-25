@@ -1,4 +1,4 @@
-// Versions in the base (`src/plugin-sources/versions.ts`): the `@earendil-works/pi-roam` peer range a package declares
+// Versions in the base (`src/plugin-sources/versions.ts`): the `@danik-51/a-pi-roam` peer range a package declares
 // and whether it admits the running Pi Roam, what `npm view` answered checked at its boundary, and the one update a
 // source's offers make.
 
@@ -22,7 +22,7 @@ describe("peerRangeFits", () => {
 
 describe("piRoamPeerRange", () => {
 	it("reads the declared range, none, or why it can't", () => {
-		const peer = (range: unknown) => ({ peerDependencies: { "@earendil-works/pi-roam": range } });
+		const peer = (range: unknown) => ({ peerDependencies: { "@danik-51/a-pi-roam": range } });
 		assert.equal(piRoamPeerRange(peer("^1.12.0")), "^1.12.0");
 		assert.equal(piRoamPeerRange({ name: "x" }), undefined);
 		assert.equal(piRoamPeerRange({ peerDependencies: { react: "^19" } }), undefined);
@@ -41,7 +41,7 @@ describe("npmOffers", () => {
 		});
 		const listed = npmOffers(
 			[
-				{ name: "polls", version: "1.2.0", peerDependencies: { "@earendil-works/pi-roam": "^1.12.0" } },
+				{ name: "polls", version: "1.2.0", peerDependencies: { "@danik-51/a-pi-roam": "^1.12.0" } },
 				{ name: "polls", version: "1.3.0" },
 			],
 			"polls",
@@ -61,7 +61,7 @@ describe("npmUpdate", () => {
 	const offer = (version: string, range?: string): NpmOffer => ({
 		name: "polls",
 		version,
-		peerDependencies: range === undefined ? undefined : { "@earendil-works/pi-roam": range },
+		peerDependencies: range === undefined ? undefined : { "@danik-51/a-pi-roam": range },
 	});
 	const to = (version: string): NpmArtifact => ({ kind: "npm", name: "polls", version });
 

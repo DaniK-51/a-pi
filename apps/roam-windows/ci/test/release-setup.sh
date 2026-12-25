@@ -21,7 +21,7 @@ me=42
 
 # A federated credential's issuer, audience and subject for environment $1's tokens.
 credential() {
-	jq -n --arg subject "repo:earendil-works/pi:environment:$1" '{ issuer: "https://token.actions.githubusercontent.com",
+	jq -n --arg subject "repo:DaniK-51/a-pi:environment:$1" '{ issuer: "https://token.actions.githubusercontent.com",
 		subject: $subject, audiences: ["api://AzureADTokenExchange"] }'
 }
 
@@ -39,7 +39,7 @@ stand_ins() {
 	mkdir -p "$scratch/bin" "$scratch/state/env" "$scratch/state/az"
 	: >"$scratch/state/log"
 	echo 0 >"$scratch/state/az/next"
-	echo '{"use_default": true, "use_immutable_subject": false, "sub_claim_prefix": "repo:earendil-works/pi"}' \
+	echo '{"use_default": true, "use_immutable_subject": false, "sub_claim_prefix": "repo:DaniK-51/a-pi"}' \
 		>"$scratch/state/oidc"
 	cat >"$scratch/bin/gh" <<-'STUB'
 		#!/bin/bash
@@ -47,7 +47,7 @@ stand_ins() {
 		echo "gh $*" >>"$STUB_STATE/log"
 		env="$STUB_STATE/env"
 		case "$1 $2" in
-			"api repos/earendil-works/pi/actions/oidc/customization/sub") cat "$STUB_STATE/oidc" ;;
+			"api repos/DaniK-51/a-pi/actions/oidc/customization/sub") cat "$STUB_STATE/oidc" ;;
 			"api user") echo 42 ;;
 			"api --paginate")
 				case "$3" in
@@ -56,7 +56,7 @@ stand_ins() {
 						jq -Rn '{ branch_policies: [inputs | split(" ") | { type: .[0], name: .[1] }] }' \
 							<"$env/${name##*/}/branches"
 						;;
-					repos/earendil-works/pi/environments\?per_page=100)
+					repos/DaniK-51/a-pi/environments\?per_page=100)
 						for dir in "$env"/*/; do
 							[ -d "$dir" ] || continue
 							name="${dir%/}"
@@ -70,7 +70,7 @@ stand_ins() {
 				;;
 			"api -X")
 				case "$3 $4 ${6:-} ${8:-}" in
-					"PUT repos/earendil-works/pi/environments/"*)
+					"PUT repos/DaniK-51/a-pi/environments/"*)
 						# As GitHub: the PUT sets the environment's whole protection, its reviewers as it lists them.
 						dir="$env/${4##*/}"
 						mkdir -p "$dir/vars"
@@ -81,7 +81,7 @@ stand_ins() {
 							reviewers: [.reviewers[] | { type, reviewer: { id, login: "user-\(.id)" } }] }] else [] end' \
 							<<<"$body" >"$dir/rules"
 						;;
-					"POST repos/earendil-works/pi/environments/"*"/deployment-branch-policies name=main type=branch")
+					"POST repos/DaniK-51/a-pi/environments/"*"/deployment-branch-policies name=main type=branch")
 						name="${4%/deployment-branch-policies}"
 						echo "branch main" >>"$env/${name##*/}/branches"
 						;;
@@ -186,11 +186,11 @@ stand_ins() {
 }
 
 # The commands azure prints for the repository's admin, for the client ID $1 and the repository $2 (default
-# earendil-works/pi): the same three for each environment.
+# DaniK-51/a-pi): the same three for each environment.
 variables_commands() {
 	local set="  gh variable set" to environment
 	for environment in "$dev" "$public"; do
-		to="--env $environment --repo ${2:-earendil-works/pi} --body"
+		to="--env $environment --repo ${2:-DaniK-51/a-pi} --body"
 		printf '%s\n' "$set AZURE_CLIENT_ID $to $1" "$set AZURE_TENANT_ID $to $tenant" \
 			"$set AZURE_SUBSCRIPTION_ID $to $subscription"
 	done
@@ -277,7 +277,7 @@ test_an_environment_named_in_another_case_fails_before_its_put() {
 	echo '[{ "type": "required_reviewers", "prevent_self_review": false,
 		"reviewers": [{ "type": "Team", "reviewer": { "id": 7, "slug": "releasers" } }] }]' >"$dir/rules"
 	expect_failure "the environment Pi-Roam-Windows-Release is $public in another case" release_setup environments
-	[ "$(calls "api -X PUT repos/earendil-works/pi/environments/$public")" = 0 ] ||
+	[ "$(calls "api -X PUT repos/DaniK-51/a-pi/environments/$public")" = 0 ] ||
 		fail "it changed: $(cat "$scratch/state/log")"
 	expect_failure "the environment Pi-Roam-Windows-Release is $public in another case" release_setup status
 }
@@ -286,10 +286,10 @@ test_a_repository_whose_oidc_subject_differs_is_refused_before_any_change() {
 	stand_ins
 	local template
 	for template in '{"use_default": true, "use_immutable_subject": true}' \
-		'{"use_default": true, "sub_claim_prefix": "repo:earendil-works@1/pi@2"}' \
+		'{"use_default": true, "sub_claim_prefix": "repo:DaniK-51@1/pi@2"}' \
 		'{"use_default": false, "include_claim_keys": ["repo", "context", "job_workflow_ref"]}'; do
 		echo "$template" >"$scratch/state/oidc"
-		expect_failure "OIDC subject is not repo:earendil-works/pi:environment:<environment>'s format" \
+		expect_failure "OIDC subject is not repo:DaniK-51/a-pi:environment:<environment>'s format" \
 			release_setup environments
 	done
 	[ "$(calls "api -X")" = 0 ] || fail "it changed: $(cat "$scratch/state/log")"
@@ -319,7 +319,7 @@ test_azure_makes_the_identity_once_and_a_second_run_changes_nothing() {
 	[ "$(calls " create ")" = 5 ] || fail "the second run made more: $(cat "$scratch/state/log")"
 	# Another repository's identity is an app of its own, and its commands name that repository.
 	said="$(REPO=octo-org/octo-repo expect_success release_setup azure)"
-	app="$(jq -r '.[] | select(.displayName == "octo-org/octo-repo pi-roam-windows") | .appId' "$az/apps.json")"
+	app="$(jq -r '.[] | select(.displayName == "octo-org/octo-repo a-pi-roam-windows") | .appId' "$az/apps.json")"
 	[[ "$said" == *"$(variables_commands "$app" octo-org/octo-repo)"* ]] || fail "no commands: $said"
 }
 
@@ -328,8 +328,8 @@ test_azure_reuses_an_app_credential_and_assignment_made_before() {
 	local az="$scratch/state/az" scope said
 	# Made by hand: an app whose name starts with the app's, the credential under another name, the scope in lower case.
 	scope="$(tr '[:upper:]' '[:lower:]' <<<"$account_id/certificateProfiles/earendil-public")"
-	jq -n --arg client "$client" '[{ displayName: "earendil-works/pi pi-roam-windows (old)", appId: "other" },
-		{ displayName: "earendil-works/pi pi-roam-windows", appId: $client }]' >"$az/apps.json"
+	jq -n --arg client "$client" '[{ displayName: "DaniK-51/a-pi a-pi-roam-windows (old)", appId: "other" },
+		{ displayName: "DaniK-51/a-pi a-pi-roam-windows", appId: $client }]' >"$az/apps.json"
 	jq -n --arg client "$client" '[{ appId: $client, id: "principal" }]' >"$az/sps.json"
 	jq -n --arg client "$client" --argjson for_dev "$(credential "$dev")" --argjson for_public "$(credential "$public")" \
 		'[{ app: $client, name: "github-dev" } + $for_dev, { app: $client, name: "github" } + $for_public]' \
@@ -338,9 +338,9 @@ test_azure_reuses_an_app_credential_and_assignment_made_before() {
 		roleDefinitionId: "/providers/Microsoft.Authorization/roleDefinitions/\($role)" }]' >"$az/assignments.json"
 	said="$(expect_success release_setup azure)"
 	[[ "$said" == *"$(variables_commands "$client")"* ]] || fail "no commands: $said"
-	grep -qF "federated credential github-dev: for repo:earendil-works/pi:environment:$dev" <<<"$said" ||
+	grep -qF "federated credential github-dev: for repo:DaniK-51/a-pi:environment:$dev" <<<"$said" ||
 		fail "dev's credential not found: $said"
-	grep -qF "federated credential github: for repo:earendil-works/pi:environment:$public" <<<"$said" ||
+	grep -qF "federated credential github: for repo:DaniK-51/a-pi:environment:$public" <<<"$said" ||
 		fail "public's credential not found: $said"
 	[ "$(calls " create ")" = 0 ] || fail "made a second: $(cat "$scratch/state/log")"
 }
@@ -350,7 +350,7 @@ test_the_app_of_before_renamed_keeps_its_client_id_and_its_old_credential_is_nam
 	local az="$scratch/state/az" said
 	# The identity of before the variants, its app renamed to the script's: its credential for pi-windows-release, its
 	# role on the profile.
-	jq -n --arg client "$client" '[{ displayName: "earendil-works/pi pi-roam-windows", appId: $client }]' \
+	jq -n --arg client "$client" '[{ displayName: "DaniK-51/a-pi a-pi-roam-windows", appId: $client }]' \
 		>"$az/apps.json"
 	jq -n --arg client "$client" '[{ appId: $client, id: "principal" }]' >"$az/sps.json"
 	jq -n --arg client "$client" --argjson old "$(credential pi-windows-release)" \
@@ -365,7 +365,7 @@ test_the_app_of_before_renamed_keeps_its_client_id_and_its_old_credential_is_nam
 		"$az/credentials.json" >/dev/null || fail "credentials: $(cat "$az/credentials.json")"
 	release_setup environments >/dev/null
 	said="$(expect_success release_setup status)"
-	local old="repo:earendil-works/pi:environment:pi-windows-release"
+	local old="repo:DaniK-51/a-pi:environment:pi-windows-release"
 	grep -qxF "  federated credential pi-windows-release: unexpected, for $old (remove it unless it is wanted)" \
 		<<<"$said" || fail "the old credential not named: $said"
 	[ "$(grep -c "unexpected" <<<"$said")" = 1 ] || fail "others named unexpected: $said"
@@ -374,12 +374,12 @@ test_the_app_of_before_renamed_keeps_its_client_id_and_its_old_credential_is_nam
 test_azure_refuses_a_credential_named_for_an_environment_but_for_another_subject() {
 	stand_ins
 	local az="$scratch/state/az"
-	jq -n --arg client "$client" '[{ displayName: "earendil-works/pi pi-roam-windows", appId: $client }]' \
+	jq -n --arg client "$client" '[{ displayName: "DaniK-51/a-pi a-pi-roam-windows", appId: $client }]' \
 		>"$az/apps.json"
 	jq -n --arg client "$client" '[{ appId: $client, id: "principal" }]' >"$az/sps.json"
 	jq -n --arg client "$client" --arg public "$public" --argjson for_dev "$(credential "$dev")" \
 		'[{ app: $client, name: $public } + $for_dev]' >"$az/credentials.json"
-	expect_failure "the app's federated credential $public is not for repo:earendil-works/pi:environment:$public" \
+	expect_failure "the app's federated credential $public is not for repo:DaniK-51/a-pi:environment:$public" \
 		release_setup azure
 }
 
@@ -406,9 +406,9 @@ test_status_names_what_is_set_up() {
 	grep -qxF "    variables: none" <<<"$said" || fail "dev's variables: $said"
 	grep -qxF "    variables: AZURE_CLIENT_ID, AZURE_SUBSCRIPTION_ID, AZURE_TENANT_ID" <<<"$said" ||
 		fail "no variables: $said"
-	grep -qxF "  federated credential for repo:earendil-works/pi:environment:$dev: $dev" <<<"$said" ||
+	grep -qxF "  federated credential for repo:DaniK-51/a-pi:environment:$dev: $dev" <<<"$said" ||
 		fail "no dev credential: $said"
-	grep -qxF "  federated credential for repo:earendil-works/pi:environment:$public: $public" <<<"$said" ||
+	grep -qxF "  federated credential for repo:DaniK-51/a-pi:environment:$public: $public" <<<"$said" ||
 		fail "no public credential: $said"
 	grep -qxF "  role Artifact Signing Certificate Profile Signer on earendil-public: assigned" <<<"$said" ||
 		fail "no assignment: $said"

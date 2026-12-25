@@ -22,7 +22,7 @@ import {
 	Server,
 	Session,
 	type SessionId,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	callerKey,
 	ServerRuntime,
@@ -30,8 +30,8 @@ import {
 	WorkerRunners,
 	type WorkerRunnerWrap,
 	WorkerRunnerWraps,
-} from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { admitRoute, startWorker, usedRunner } from "../../../test/base.ts";
 import { sessionsServer as sharedServer } from "../../../test/sessions-server.ts";
 import { eventually } from "../../../test/until.ts";

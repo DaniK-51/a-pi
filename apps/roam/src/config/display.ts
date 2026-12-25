@@ -1,14 +1,14 @@
-// What of a config file may be shown (`pi-roam config`, `check`, the agents' tool, problems, the start result): nothing
+// What of a config file may be shown (`a-pi-roam config`, `check`, the agents' tool, problems, the start result): nothing
 // of a value unless its declaration's `display` says so, by JSON pointer pattern (`*`: one key). "present" shows only
 // that it is set (and its key); "value" shows the value, allowed only where the schema types it throughout (no
 // `unknown()`, no open object inside it); a function shows the safe label it answers. A pointer no pattern covers is
 // cut back to the deepest one that is (`/` for the file). The base's own texts for schema errors are written per
-// keyword, never pi-schema's message. Owners show values they validated through `shownValue`.
+// keyword, never a-pi-schema's message. Owners show values they validated through `shownValue`.
 
-import type { Schema } from "@earendil-works/chord";
-import type { JsonValue } from "@earendil-works/chord/json";
-import { reportError } from "@earendil-works/pi-roam/v1";
-import { compile, type JsonSchema, type ValidationError, type Validator } from "@earendil-works/pi-schema";
+import { reportError } from "@danik-51/a-pi-roam/v1";
+import { compile, type JsonSchema, type ValidationError, type Validator } from "@danik-51/a-pi-schema";
+import type { Schema } from "@danik-51/chord";
+import type { JsonValue } from "@danik-51/chord/json";
 
 /** What may be shown of a config file, by JSON pointer pattern (`*` matches one key; `/plugins/on`, `/kinds/*\/lock`). */
 export type ConfigDisplay = Readonly<Record<string, "value" | "present" | ((value: JsonValue) => JsonValue)>>;
@@ -117,7 +117,7 @@ const TYPE_WORDS: Readonly<Record<string, string>> = {
 function errorText(error: ValidationError): string {
 	switch (error.keyword) {
 		case "type": {
-			// pi-schema's message names the schema's types first ("expected string or null, got number"): only those.
+			// a-pi-schema's message names the schema's types first ("expected string or null, got number"): only those.
 			const expected = /^expected (.*), got /.exec(error.message)?.[1] ?? "";
 			const words = expected.split(" or ").map((type) => TYPE_WORDS[type] ?? type);
 			return `wrong type: ${words.join(" or ")} is expected`;
@@ -257,7 +257,7 @@ function leafOf(value: JsonValue, at: string, shown: ConfigDisplay[string]): Sho
 		return { at, value: shown(value) };
 	} catch (error) {
 		// The log gets where and the error's kind, never its message: it may quote the value.
-		reportError(`pi-roam: the display label of ${at} failed`, error instanceof Error ? error.name : typeof error);
+		reportError(`a-pi-roam: the display label of ${at} failed`, error instanceof Error ? error.name : typeof error);
 		return { at, value: HIDDEN_LABEL };
 	}
 }

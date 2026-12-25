@@ -17,9 +17,9 @@ import {
 	Workspace,
 	WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { MANAGE } from "@earendil-works/pi-roam/v1/harness";
-import { chord } from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1";
+import { MANAGE } from "@danik-51/a-pi-roam/v1/harness";
+import { chord } from "@danik-51/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -34,7 +34,7 @@ import {
 	type SessionObjects,
 	thingTools,
 	WORKSPACE_FROM,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
 import { SubagentToolsDisabled, SubagentToolsId, SubagentToolsKind } from "./contract.ts";
 
 /** Where a subagent tools make applies for the agent that made it (see the file's head). */

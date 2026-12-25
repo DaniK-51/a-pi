@@ -8,7 +8,7 @@
 // reloaded, so module-level by design, as the build memo is.
 
 import { resolve } from "node:path";
-import { FacetCache } from "@earendil-works/chord/plugins";
+import { FacetCache } from "@danik-51/chord/plugins";
 import { INSTALLED, ROOT } from "../../../install.ts";
 
 /** The run's facet cache over the checkout, when the run made one. */

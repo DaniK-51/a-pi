@@ -4,9 +4,9 @@
 // those, so it adds no system entry at a request otherwise and keeps the provider's prompt cache. Kept short: every
 // request carries it, and the docs carry the rest.
 
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { CODEMODE_TOOL_NAME, PI_ROAM_CODE, type PiRoamCode, section } from "@earendil-works/pi-roam/v1/worker";
-import { type Holding, shownText } from "@earendil-works/pi-roam/v1/worker/harness";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { CODEMODE_TOOL_NAME, PI_ROAM_CODE, type PiRoamCode, section } from "@danik-51/a-pi-roam/v1/worker";
+import { type Holding, shownText } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { DOCS_READ, DOCS_TOOLS } from "./tool-names.ts";
 
 /** What the model is told it is (English: prompts are never translated), without the docs. */
@@ -19,13 +19,13 @@ export const IDENTITY_BASE =
 /** What the model is told it is while it can read the docs: where to look before guessing. */
 export const IDENTITY_TEXT =
 	`${IDENTITY_BASE} For questions about Pi, Pi Roam or its plugins, read the docs (\`${DOCS_TOOLS}\` namespace; ` +
-	"start with `pi:pi-roam`) instead of guessing.";
+	"start with `pi:a-pi-roam`) instead of guessing.";
 
 /** Where Pi Roam's code is at `code`, as the model reads it while its agents hold Work on This device. */
 export function codeText(code: PiRoamCode): string {
 	return (
 		`Pi Roam's code on this machine, for writing plugins: \`${code.root}\` holds the built-in plugins (\`plugins/\`) ` +
-		`and the API (\`src/api/\`, \`src/web/\`) as source; Chord's, Durable's and pi-ai's .d.ts in ` +
+		`and the API (\`src/api/\`, \`src/web/\`) as source; Chord's, Durable's and a-pi-ai's .d.ts in ` +
 		`\`${code.chord}\`, \`${code.durable}\`, \`${code.ai}\`; Chord's docs in \`${code.chordDocs}\`.`
 	);
 }

@@ -1,4 +1,5 @@
-import { BACKGROUND_CONTEXT, type Context } from "@earendil-works/chord/context";
+import type { TelemetryCarrier } from "@danik-51/a-pi-telemetry";
+import { BACKGROUND_CONTEXT, type Context } from "@danik-51/chord/context";
 import {
 	type Change,
 	type Draft,
@@ -7,9 +8,8 @@ import {
 	type Prepared,
 	type Tracker,
 	track,
-} from "@earendil-works/chord/delta";
-import { copyJson, type JsonValue } from "@earendil-works/chord/json";
-import type { TelemetryCarrier } from "@earendil-works/pi-telemetry";
+} from "@danik-51/chord/delta";
+import { copyJson, type JsonValue } from "@danik-51/chord/json";
 import {
 	type AnyDocDefinition,
 	type AnyDocToken,

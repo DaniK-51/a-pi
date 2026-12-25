@@ -35,8 +35,8 @@ const MUTATIONS: readonly Mutation[] = [
 	{
 		rule: "a sign-out the server refuses rejects, the page signed in",
 		file: "plugins/sign-in/contract.web.ts",
-		find: "if (!response.ok && response.status !== 401) throw",
-		replace: "if (false) throw",
+		find: "if (!response.ok && response.status !== 401)",
+		replace: "if (false)",
 		tests: [`${C}/test/account.test.ts`],
 	},
 	{
@@ -149,7 +149,7 @@ const MUTATIONS: readonly Mutation[] = [
 	{
 		rule: "each callback is called on its own, a throw reported",
 		file: "src/api/v1/web/page-history.ts",
-		find: 'reportError("pi-roam web: a history callback failed", error, BACKGROUND_CONTEXT);',
+		find: 'reportError("a-pi-roam web: a history callback failed", error, BACKGROUND_CONTEXT);',
 		replace: "throw error;",
 		tests: ["test/sheet.test.ts", "test/page-history.test.ts"],
 	},

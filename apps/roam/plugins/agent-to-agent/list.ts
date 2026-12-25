@@ -20,8 +20,8 @@ import {
 	type SessionId,
 	sessionOf,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import type { ListedSession, ListPage } from "./contract.ts";
 import { type InEffect, targetOf } from "./facts.ts";
 import { A2AStore } from "./own.server.ts";

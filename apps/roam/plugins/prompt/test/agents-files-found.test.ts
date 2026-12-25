@@ -7,8 +7,8 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, sep } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { FileError, NodeExecutionEnv } from "@earendil-works/pi-roam/v1/server";
+import { type Context, BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { FileError, NodeExecutionEnv } from "@danik-51/a-pi-roam/v1/server";
 import { foundFiles, type Where } from "../agents-files-found.ts";
 import { applied } from "../agents-files-list.ts";
 
@@ -29,7 +29,7 @@ let folder: string | undefined;
 let home: string | undefined;
 
 beforeEach(async () => {
-	folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-agents-files-found-")));
+	folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-agents-files-found-")));
 	home = process.env.HOME;
 	// The global folder's `~` is Node's home, which reads `HOME`.
 	process.env.HOME = join(folder, "home");

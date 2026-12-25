@@ -42,7 +42,7 @@ describe("path comparison", () => {
 		Object.defineProperty(process, "platform", { value: platform });
 	}
 
-	// Regression test for https://github.com/earendil-works/pi/issues/10488
+	// Regression test for https://github.com/DaniK-51/a-pi/issues/10488
 	it("treats drive letters and path components case-insensitively on Windows", () => {
 		simulatePlatform("win32");
 		expect(getPathComparisonKey("c:\\Users\\me\\.agents\\skills")).toBe(
@@ -248,7 +248,7 @@ describe("isLocalPath", () => {
 
 describe("resolveLinkUrl", () => {
 	it("keeps URLs a terminal can open", () => {
-		expect(resolveLinkUrl("https://pi.dev/", "/repo")).toBe("https://pi.dev/");
+		expect(resolveLinkUrl("https://github.com/DaniK-51/a-pi/", "/repo")).toBe("https://github.com/DaniK-51/a-pi/");
 		expect(resolveLinkUrl("mailto:a@b.c", "/repo")).toBe("mailto:a@b.c");
 	});
 

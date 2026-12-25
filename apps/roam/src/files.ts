@@ -4,7 +4,7 @@
 // Node runs. The plugin roots and the folders holding them hold plugin code the server runs: checked, never changed
 // (the family folder is the person's own).
 //
-// Where each kind goes is the platform's convention, stated once for every Pi tool in pi-env's `docs/paths.md`. On
+// Where each kind goes is the platform's convention, stated once for every Pi tool in a-pi-env's `docs/paths.md`. On
 // macOS no variable is read: an app started from Finder does not see a shell's variables, and the command and the Mac
 // app must find one Pi in one place.
 
@@ -13,11 +13,11 @@ import { fchmodSync, openSync, type Stats } from "node:fs";
 import { chmod, lstat, mkdir, open, readdir, readFile, realpath, rename, rm, stat, unlink } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, join, parse, posix, resolve, win32 } from "node:path";
-import { type ChordStore, openStore, type StoreOptions, sqliteBackend } from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import { flushDir } from "@earendil-works/chord/files";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { piFoldersOn } from "@earendil-works/pi-env";
+import { piFoldersOn } from "@danik-51/a-pi-env";
+import { type ChordStore, openStore, type StoreOptions, sqliteBackend } from "@danik-51/chord";
+import type { Context } from "@danik-51/chord/context";
+import { flushDir } from "@danik-51/chord/files";
+import { openNodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 import type { EpochMs } from "./api/v1/shared/ids.ts";
 import { piOwners, userPrivateGroup } from "./config/places.ts";
 import { distrust } from "./config/trust.ts";
@@ -118,7 +118,7 @@ export function piDirsOn(platform: NodeJS.Platform, env: NodeJS.ProcessEnv, home
 }
 
 /**
- * The folders the Pis on `platform` keep their files in, by kind, for the user whose home is `home`, in pi-env's family
+ * The folders the Pis on `platform` keep their files in, by kind, for the user whose home is `home`, in a-pi-env's family
  * folders (`piFoldersOn`, its `docs/paths.md`): the config in the servers' folder, which holds the Pis' folders alone,
  * `server`; the rest in `pis` (the names below the family folders are lower case on every system).
  */
@@ -145,7 +145,7 @@ export async function pis(): Promise<{ readonly name: string; readonly dirs: PiD
 	const root = pisDirsOn(process.platform, process.env, homedir()).data;
 	const entries = await readdir(root, { withFileTypes: true }).catch((error: NodeJS.ErrnoException) => {
 		if (error.code === "ENOENT") return [];
-		throw new Error(`pi-roam: cannot list the Pis in ${root}: ${error.message}`);
+		throw new Error(`a-pi-roam: cannot list the Pis in ${root}: ${error.message}`);
 	});
 	return entries
 		.filter((entry) => entry.isDirectory() && isPiName(entry.name))
@@ -170,7 +170,7 @@ export async function pickedPort(dataDir: string): Promise<number | undefined> {
 	// A trust boundary: a file in the data directory, which its owner may edit.
 	const { port } = JSON.parse(text) as { readonly port?: unknown };
 	if (!(typeof port === "number" && Number.isInteger(port) && port > 0 && port <= 65535)) {
-		throw new Error(`pi-roam: ${path}: "port" must be a port number`);
+		throw new Error(`a-pi-roam: ${path}: "port" must be a port number`);
 	}
 	return port;
 }
@@ -255,7 +255,7 @@ function dirRules(): DirRules {
 async function checkOwnPlace(dir: string): Promise<void> {
 	const home = await realpath(homedir());
 	if (dir === home || dir === parse(dir).root) {
-		throw new Error(`pi-roam: the directory ${dir} must be a directory of Pi Roam's own`);
+		throw new Error(`a-pi-roam: the directory ${dir} must be a directory of Pi Roam's own`);
 	}
 }
 
@@ -288,7 +288,7 @@ const POSIX_DIRS: DirRules = {
 		if ((mode & 0o077) !== 0) {
 			const shown = (mode & 0o777).toString(8);
 			throw new Error(
-				`pi-roam: the data directory ${dataDir} is not private (mode ${shown}; Pi Roam makes it 0700 at every start)`,
+				`a-pi-roam: the data directory ${dataDir} is not private (mode ${shown}; Pi Roam makes it 0700 at every start)`,
 			);
 		}
 	},
@@ -363,7 +363,7 @@ export class UntrustedFolder extends Error {
 	readonly reason: string;
 
 	constructor(path: string, reason: string) {
-		super(`pi-roam: ${path} holds what Pi Roam reads and runs: ${reason}`);
+		super(`a-pi-roam: ${path} holds what Pi Roam reads and runs: ${reason}`);
 		this.name = "UntrustedFolder";
 		this.path = path;
 		this.reason = reason;
@@ -387,7 +387,7 @@ async function openCacheDir(path: string): Promise<string> {
 	if (othersWrite(mode)) {
 		if ((await lstat(path)).isSymbolicLink()) {
 			throw new Error(
-				`pi-roam: the cache directory ${path} is a link to ${dir}, which others may write to; remove the link (Pi Roam makes its cache again)`,
+				`a-pi-roam: the cache directory ${path} is a link to ${dir}, which others may write to; remove the link (Pi Roam makes its cache again)`,
 			);
 		}
 		for (const entry of CACHE_ENTRIES) await rm(join(dir, entry), { recursive: true, force: true });
@@ -412,7 +412,7 @@ async function checkOwnDir(dir: string): Promise<{ readonly mode: number }> {
 	await checkOwnPlace(dir);
 	const { uid, mode } = await stat(dir);
 	const own = process.getuid!();
-	if (uid !== own) throw new Error(`pi-roam: the directory ${dir} belongs to another user (uid ${uid})`);
+	if (uid !== own) throw new Error(`a-pi-roam: the directory ${dir} belongs to another user (uid ${uid})`);
 	await checkParent(dir, own);
 	return { mode };
 }
@@ -428,7 +428,7 @@ async function checkParent(dir: string, own: number): Promise<void> {
 	const { uid, mode } = await stat(parent);
 	const othersWrite = (mode & 0o002) !== 0 && (mode & 0o1000) === 0;
 	if ((uid === own || uid === 0) && !othersWrite) return;
-	throw new Error(`pi-roam: the directory ${dir} is in ${parent}, which other users may change; choose another`);
+	throw new Error(`a-pi-roam: the directory ${dir} is in ${parent}, which other users may change; choose another`);
 }
 
 /**
@@ -478,7 +478,7 @@ async function warnOutsideProfile(dataDir: string): Promise<void> {
 	const profile = await realpath(homedir());
 	if (insideFolder(dataDir, profile)) return;
 	console.error(
-		`pi-roam: the data directory ${dataDir} is outside your profile (${profile}); Windows may let other users read it, the keys that prove this Pi's server and the key of its saved values beside it included; keep it in your profile, or restrict it yourself (icacls)`,
+		`a-pi-roam: the data directory ${dataDir} is outside your profile (${profile}); Windows may let other users read it, the keys that prove this Pi's server and the key of its saved values beside it included; keep it in your profile, or restrict it yourself (icacls)`,
 	);
 }
 

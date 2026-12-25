@@ -5,12 +5,12 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { editor, obj, Pi, plugin } from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { recommendedAt } from "@earendil-works/pi-roam/v1/web/kit";
+import { editor, obj, Pi, plugin } from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { recommendedAt } from "@danik-51/a-pi-roam/v1/web/kit";
 import { byPlace, type RecommendedEntry } from "../../src/things/recommended.ts";
 
 const CODING = ids.view("pi.coding.app");

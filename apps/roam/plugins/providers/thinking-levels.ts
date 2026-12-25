@@ -2,7 +2,7 @@
 // (`levelsShown`), which it offers (`offeredLevels`), and which one a choice's level runs at (`levelRunAt`); and a choice
 // as other plugins' texts name it (`shownChoice`, in the providers' page contract).
 
-import { type ModelChoice, THINKING_LEVELS, type ThinkingLevel } from "@earendil-works/pi-roam/v1/harness";
+import { type ModelChoice, THINKING_LEVELS, type ThinkingLevel } from "@danik-51/a-pi-roam/v1/harness";
 import type { ProviderRows } from "./contract.ts";
 import { type OfferedModel, offeredModel } from "./model-offer.ts";
 
@@ -18,7 +18,7 @@ export function offeredLevels(chosen: OfferedModel | undefined): readonly Thinki
 
 /**
  * The level a choice of `level` runs at on `chosen`: `level` where it offers it, else the next higher one it offers,
- * else its highest. A copy of the rule of pi-ai's `clampThinkingLevel`, which takes a whole model definition where the
+ * else its highest. A copy of the rule of a-pi-ai's `clampThinkingLevel`, which takes a whole model definition where the
  * page has only the levels; a test holds the two together.
  */
 export function levelRunAt(level: ThinkingLevel, chosen: OfferedModel | undefined): ThinkingLevel {

@@ -9,7 +9,7 @@ import { type ChildProcess, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { type SshTarget as PiEnvTarget, sshArguments } from "@earendil-works/pi-roam/v1/server";
+import { type SshTarget as PiEnvTarget, sshArguments } from "@danik-51/a-pi-roam/v1/server";
 import type { AskpassEnv } from "./askpass.ts";
 
 /**
@@ -33,7 +33,7 @@ const FOREGROUND_OPTIONS: readonly string[] = [
 ];
 
 /**
- * The options that let ssh sign in with a password (asked through askpass), before pi-env's own and the host's route
+ * The options that let ssh sign in with a password (asked through askpass), before a-pi-env's own and the host's route
  * file (which turns every method off for the workers' connections): the first value wins.
  */
 export const PASSWORD_OPTIONS: readonly string[] = [
@@ -160,7 +160,7 @@ function checkMaster(target: PiEnvTarget, controlPath: string): Promise<void> {
 	});
 }
 
-/** The arguments of a master connection to `target` at `controlPath`: foreground, password, then pi-env's own. */
+/** The arguments of a master connection to `target` at `controlPath`: foreground, password, then a-pi-env's own. */
 export function masterArguments(target: PiEnvTarget, controlPath: string): string[] {
 	return ["-M", "-N", ...FOREGROUND_OPTIONS, ...PASSWORD_OPTIONS, ...sshArguments({ ...target, controlPath })];
 }

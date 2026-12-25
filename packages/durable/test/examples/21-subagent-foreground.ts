@@ -6,14 +6,14 @@
 // Run from packages/durable:
 //   node --conditions=source --experimental-strip-types test/examples/21-subagent-foreground.ts
 
-import type { Context } from "@earendil-works/chord/context";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import type { AssistantMessage, FauxResponseStep } from "@earendil-works/pi-ai";
-import { createModels } from "@earendil-works/pi-ai/models";
-import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@earendil-works/pi-ai/providers/faux";
-import { openaiProvider } from "@earendil-works/pi-ai/providers/openai";
-import { discover } from "@earendil-works/pi-codemode/discovery";
-import { arr, num, obj, opt, str } from "@earendil-works/pi-schema";
+import type { AssistantMessage, FauxResponseStep } from "@danik-51/a-pi-ai";
+import { createModels } from "@danik-51/a-pi-ai/models";
+import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@danik-51/a-pi-ai/providers/faux";
+import { openaiProvider } from "@danik-51/a-pi-ai/providers/openai";
+import { discover } from "@danik-51/a-pi-codemode/discovery";
+import { arr, num, obj, opt, str } from "@danik-51/a-pi-schema";
+import type { Context } from "@danik-51/chord/context";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import { discoveryCatalog } from "../../src/codemode/index.ts";
 import {
 	AssistantEntry,

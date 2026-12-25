@@ -1,15 +1,15 @@
 # Changing stored data: versions and migrations
 
-Pi Roam's first release starts every stored definition at version 1: each table, `json(...)` column, document, thing
+A-Pi Roam's first release starts every stored definition at version 1: each table, `json(...)` column, document, thing
 value, the shared texts' store and each kind is declared once, in its shape at the release, with no history before it.
 From then on every change to stored data bumps its version, with a migration and a test that opens the old store;
 nothing stored is edited in place. Chord refuses a store whose recorded version has another definition: the owning
-object fails `broken`, its data unread. For the things store that stops the Pi, as dropping a column from the records
+object fails `broken`, its data unread. For the things store that stops the A-Pi, as dropping a column from the records
 table (`things.records`) in place at version 1 would.
 
 A version bump is reviewed by a person with an impact assessment on existing plugins and data, and we aim for few of
 them: prefer a change that needs none (a new table, an optional column, a new value), since every migration is a risk
-of breaking someone's data (Pi Roam's process.md, "Who decides", a developers' doc not shipped with the package).
+of breaking someone's data (A-Pi Roam's process.md, "Who decides", a developers' doc not shipped with the package).
 
 ## What is stored, and what versions it
 
@@ -83,7 +83,7 @@ The edits, in the order the editor's types enforce (`packages/chord/src/store/ta
 - One `evolveTable` per version. Versions start at 1 at the first release and grow with migrations from there: keep
   every version since the release in code and never change a shipped step, since a store or backup of any older
   version replays them all. The one exception: a `rows` patch that threw is fixed in place, at its version ("A patch
-  that threw", below). (Before the release, Pi Roam's own definitions were collapsed to version 1 with their shapes
+  that threw", below). (Before the release, A-Pi Roam's own definitions were collapsed to version 1 with their shapes
   then; a separate command converted the development stores. That reset is not a pattern for a shipped plugin.)
 - A key column can only be renamed; a different key is a new table whose rows code of your own moves: a design
   question, settled before building.
@@ -136,9 +136,9 @@ apply v2   the server's store and each session's store record the table at versi
 revert v1  every one of them refuses: "the store has version 2, newer than the code's 1"
 ```
 
-Pi Roam has no rollback. A broken migration is fixed forward ("A patch that threw"), or the whole Pi is restored by hand
+A-Pi Roam has no rollback. A broken migration is fixed forward ("A patch that threw"), or the whole A-Pi is restored by hand
 from a copy taken with the old version: stop it, set its data directory aside, and bring back a copy of the data
-directory made before the update while the Pi was stopped. The backup plugin's backup follows the stores as they
+directory made before the update while the A-Pi was stopped. The backup plugin's backup follows the stores as they
 change, so it holds the migrated data too. (An automatic restore point before such an update is not built yet:
 [ERNDL-1712 Roll back a plugin update that migrated stored data: an automatic restore point before the
 update](https://linear.app/earendil/issue/ERNDL-1712).)
@@ -225,7 +225,7 @@ or contributor built against the old one is never bound.
 Write rows with the old definition, close the store, open it with the new code, and read them back. Here the notes
 plugin's version 2 adds `pinned` (`evolveTable(RowsV1, (t) => t.add("pinned", bool({ default: false })))`); the notes
 plugin had this test (it is gone, taken over by Markdown documents); one like it type-checks and passes against
-today's API (Pi Roam's own definitions start at version 1 at the first release, so none of its stores has one yet):
+today's API (A-Pi Roam's own definitions start at version 1 at the first release, so none of its stores has one yet):
 
 ```ts
 // test/store.test.ts: version 1 writes through an object of the store's own name, so the table is the same one

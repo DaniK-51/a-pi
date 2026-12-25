@@ -1,7 +1,7 @@
 // The subagents plugin's texts people see: its title, the subagent tools' title, tick labels and switch, and the page's
 // words.
 
-import { formatNumber } from "@earendil-works/pi-roam/v1";
+import { formatNumber } from "@danik-51/a-pi-roam/v1";
 import { subagentsPlugin } from "./plugin.ts";
 
 // The summary's counts, as the language lists measures: "2 running, 1 failed".

@@ -3,8 +3,8 @@
 // links, admits and deletes documents. A make's first text is the text's before the commit that makes the document
 // (`making`).
 
-import { callerKeyOf, defineFacet, invalid } from "@earendil-works/pi-roam/v1";
-import { Gives, ServerRuntime, thingServer, WorkspaceKindOf } from "@earendil-works/pi-roam/v1/server";
+import { callerKeyOf, defineFacet, invalid } from "@danik-51/a-pi-roam/v1";
+import { Gives, ServerRuntime, thingServer, WorkspaceKindOf } from "@danik-51/a-pi-roam/v1/server";
 import { DOCUMENT_BYTES_MAX, DocumentKind, DocumentText } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { markdownDocumentsPlugin } from "./plugin.ts";

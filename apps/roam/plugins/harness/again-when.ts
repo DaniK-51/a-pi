@@ -1,7 +1,7 @@
 // `againWhen` (target §6): how a part follows live state that isn't a grant (an MCP server's tools, a skills folder).
 // The part is called again only when a decision on a watched value changes.
 
-import { BACKGROUND_CONTEXT, type NativeWatchable, reportError, withCancel } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT, type NativeWatchable, reportError, withCancel } from "@danik-51/a-pi-roam/v1";
 import type { HarnessPart } from "./harness-part.ts";
 
 /**
@@ -29,7 +29,7 @@ export function againWhen<T, D>(
 		for (const source of watchables) {
 			watch(source, decides(source.value)).catch((error: unknown) => {
 				if (context.abortSignal?.aborted !== true)
-					reportError("pi-roam harness: againWhen", error, BACKGROUND_CONTEXT);
+					reportError("a-pi-roam harness: againWhen", error, BACKGROUND_CONTEXT);
 			});
 		}
 		return () => cancel("the part was given again");

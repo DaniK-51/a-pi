@@ -1,20 +1,20 @@
-import {
-	awaitWithContext,
-	type Context,
-	withAbortSignal,
-	withoutAbortSignal,
-	withTelemetry,
-} from "@earendil-works/chord/context";
-import { ownedSlice } from "@earendil-works/chord/delta";
-import { copyJson, type JsonValue } from "@earendil-works/chord/json";
-import type { Models } from "@earendil-works/pi-ai";
+import type { Models } from "@danik-51/a-pi-ai";
 import {
 	createTypedMetrics,
 	createTypedSpanStarter,
 	NOOP_TELEMETRY_CONTEXT,
 	NOOP_TELEMETRY_METRICS,
 	type TelemetryCarrier,
-} from "@earendil-works/pi-telemetry";
+} from "@danik-51/a-pi-telemetry";
+import {
+	awaitWithContext,
+	type Context,
+	withAbortSignal,
+	withoutAbortSignal,
+	withTelemetry,
+} from "@danik-51/chord/context";
+import { ownedSlice } from "@danik-51/chord/delta";
+import { copyJson, type JsonValue } from "@danik-51/chord/json";
 import type { ExecutionEnv } from "../env/index.ts";
 import { errorMessage, ReadOnlySession } from "../errors.ts";
 import { ALL_KEYS, conversationKey, INTENT_KEY, ownedKey, ROOTS_KEY, taskKey } from "../session/keys.ts";

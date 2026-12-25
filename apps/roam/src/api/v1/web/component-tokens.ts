@@ -1,8 +1,8 @@
 // The components plugins offer each other as typed tokens (target §18, "A component's token is a component").
 // Browser only.
 
-import { defineRegistry, type TableItem } from "@earendil-works/chord";
-import { useRegistry } from "@earendil-works/chord/react";
+import { defineRegistry, type TableItem } from "@danik-51/chord";
+import { useRegistry } from "@danik-51/chord/react";
 import { type ComponentType, createElement, type FunctionComponent, type ReactNode, useEffect } from "react";
 import { BACKGROUND_CONTEXT, reportError } from "../index.ts";
 
@@ -71,7 +71,7 @@ export function useComponent<Props>(token: ComponentToken<Props>): ComponentType
 	useEffect(() => {
 		if (missing)
 			reportError(
-				"pi-roam web: a component this page's base does not have (restart the server)",
+				"a-pi-roam web: a component this page's base does not have (restart the server)",
 				undefined,
 				BACKGROUND_CONTEXT,
 			);

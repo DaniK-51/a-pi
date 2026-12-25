@@ -1,7 +1,7 @@
 # Sign-in methods
 
 The sign-in to an outside service (a model provider, an MCP server, Radius) that other plugins show: the form a
-person signs in with, the attempt running on the server, and the browser's return to Pi's own callback. Auth only
+person signs in with, the attempt running on the server, and the browser's return to A-Pi's own callback. Auth only
 carries the sign-in (no kinds, no agent tools): the plugin that asked for it keeps the credential and decides who may.
 
 ## What it adds
@@ -13,7 +13,7 @@ carries the sign-in (no kinds, no agent tools): the plugin that asked for it kee
   A Make request uses `SignInResume` with `started-here`: the sign-in must start in that open form, even when a
   previous sign-in for the same provider finished without being used.
 - **Sign-in flows** (registry `CredentialFlows`, `/v1/server/auth`): each flow is named as the kind it signs in for
-  (`flowOf`: a model provider kind's, the MCP server's; the Pi's Radius sign-in is `pi.radius.account`), with its
+  (`flowOf`: a model provider kind's, the MCP server's; the A-Pi's Radius sign-in is `pi.radius.account`), with its
   methods (a browser login, a device code, an API key). The first in plugin order wins a name.
 - **Attempts** (`CredentialSignIn` for the page, `CredentialSignIns` per person for server code): one running sign-in
   per person, in the server's memory, and the credential of a finished one waiting for whoever adopts it.
@@ -32,18 +32,18 @@ The form shows where the plugin using it puts it. Nothing starts until you press
   it with the code filled in where the provider allows), and on a desktop a QR code of the link to scan with a
   phone; a key or a question is a field. Secret fields start masked. **Show** and **Hide** beside
   the field change only what you see. **Cancel** stops the sign-in attempt.
-- Where the browser comes back to Pi by itself, the sign-in finishes on its own ("Waiting for you to sign in…"). Where
-  it can't (a phone or another computer reaching Pi's public address, with a provider that returns only to
+- Where the browser comes back to A-Pi by itself, the sign-in finishes on its own ("Waiting for you to sign in…"). Where
+  it can't (a phone or another computer reaching A-Pi's public address, with a provider that returns only to
   `localhost`), the browser ends on a page that can't load: copy that page's address and paste it into the form.
 - **Doesn't work?** unfolds under the steps: paste the address the browser ended on, or take another way ("Use a code
   on another device", "Paste a code instead").
 - After a failure, **Try again** repeats the same way where it may work (an old or wrong paste, time running out) and
   **Sign in another way** asks the way again. Leaving the form while the sign-in runs cancels it.
-- The page the browser lands on after the provider says Pi received the reply, or that signing in didn't finish; go
-  back to Pi's tab either way.
+- The page the browser lands on after the provider says A-Pi received the reply, or that signing in didn't finish; go
+  back to A-Pi's tab either way.
 
-Failures read in plain words ("The code ran out before you signed in. Try again for a new code."); pi-ai's own
-English and a provider's raw answer never reach the page. One notice stays in pi-ai's English: Google's Unpaid Services
+Failures read in plain words ("The code ran out before you signed in. Try again for a new code."); a-pi-ai's own
+English and a provider's raw answer never reach the page. One notice stays in a-pi-ai's English: Google's Unpaid Services
 terms, shown with their link while signing in to the Google AI Ultra plan.
 
 ## Rules
@@ -58,16 +58,16 @@ terms, shown with their link while signing in to the Google AI Ultra plan.
 - The callback is public (another site's navigation, never signed in). It hands a return once, matched by its state,
   origin and path, to the attempt still waiting; its page has no scripts or links and shows none of the provider's
   words. No return survives a reload.
-- The browser returns to Pi's callback only where the provider accepts that address: a loopback page
+- The browser returns to A-Pi's callback only where the provider accepts that address: a loopback page
   (`http://127.0.0.1:<port>`, `http://localhost:<port>`) for providers that return to loopback, also an `https:`
   page for providers that take any address. Otherwise the flow listens itself and pasting the address works. A
   desktop app's own catcher is planned:
-  [ERNDL-1689 OAuth redirects back to a remote Pi](https://linear.app/earendil/issue/ERNDL-1689).
-- A flow's failures are passed on only as Auth's table of pi-ai's failures keeps them (at most an HTTP status or an
-  OAuth error code beyond pi-ai's words); one no rule knows reads "Signing in to <provider> failed." A flow written
+  [ERNDL-1689 OAuth redirects back to a remote A-Pi](https://linear.app/earendil/issue/ERNDL-1689).
+- A flow's failures are passed on only as Auth's table of a-pi-ai's failures keeps them (at most an HTTP status or an
+  OAuth error code beyond a-pi-ai's words); one no rule knows reads "Signing in to <provider> failed." A flow written
   for people (the MCP server's) is shown in its own words.
 
 ## More
-`pi:target-api` §7 ("External sign-ins", "The redirect catcher", "MCP OAuth in Settings") and §15 ("Secrets: the
-vault"); `pi:page` for links to a provider's page. Related plugins: `pi.providers`, `pi.mcp`, `pi.radius`,
+`a-pi:target-api` §7 ("External sign-ins", "The redirect catcher", "MCP OAuth in Settings") and §15 ("Secrets: the
+vault"); `a-pi:page` for links to a provider's page. Related plugins: `pi.providers`, `pi.mcp`, `pi.radius`,
 `pi.secrets`.

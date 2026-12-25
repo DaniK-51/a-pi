@@ -3,10 +3,10 @@
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet, isChordError, LocaleChoice } from "@earendil-works/pi-roam/v1";
-import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
-import { PageHeadScripts } from "@earendil-works/pi-roam/v1/server";
-import { builtInPlugin, ids, pluginFacet } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, defineFacet, isChordError, LocaleChoice } from "@danik-51/a-pi-roam/v1";
+import { MyPreferences } from "@danik-51/a-pi-roam/v1/preferences";
+import { PageHeadScripts } from "@danik-51/a-pi-roam/v1/server";
+import { builtInPlugin, ids, pluginFacet } from "@danik-51/a-pi-roam/v1/testing";
 import { world } from "../../../test/things/world.ts";
 import { Language } from "../language-preference.ts";
 import chrome from "../server.ts";

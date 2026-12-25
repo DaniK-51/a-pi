@@ -1,4 +1,4 @@
-// The sign-in plugin's contract (`@earendil-works/pi-roam/v1/sign-in`, target §10): its page objects.
+// The sign-in plugin's contract (`@danik-51/a-pi-roam/v1/sign-in`, target §10): its page objects.
 // A sign-in shown to a page never carries its token or hash.
 
 import {
@@ -16,7 +16,7 @@ import {
 	SignInId,
 	type Static,
 	str,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { signInPlugin } from "./plugin.ts";
 
 // The plugin's message catalog, for translations (`translations`).

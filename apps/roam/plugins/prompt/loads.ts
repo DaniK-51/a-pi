@@ -16,11 +16,11 @@ import {
 	type NativeWatchable,
 	reportError,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
-import { conversationKey, type Location } from "@earendil-works/pi-roam/v1/harness";
-import type { ConversationId, ExecutionEnv } from "@earendil-works/pi-roam/v1/worker";
-import type { Holding, InterfaceHeld, OpenHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import { conversationKey, type Location } from "@danik-51/a-pi-roam/v1/harness";
+import type { ConversationId, ExecutionEnv } from "@danik-51/a-pi-roam/v1/worker";
+import type { Holding, InterfaceHeld, OpenHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import type { AgentsFilesSwitches } from "./contract.ts";
 import { locationKey } from "./listed-location.ts";
 import { type ContextFile, projectContextFiles, type WatchTarget, watchTargets } from "./project-context.ts";
@@ -159,7 +159,11 @@ export class AgentsLoads {
 			},
 			(error: unknown) => {
 				if (!this.#closed)
-					reportError("pi-roam prompt: the server's AGENTS.md file could not be read", error, BACKGROUND_CONTEXT);
+					reportError(
+						"a-pi-roam prompt: the server's AGENTS.md file could not be read",
+						error,
+						BACKGROUND_CONTEXT,
+					);
 			},
 		);
 		return this.#outsideWarm;
@@ -178,7 +182,7 @@ export class AgentsLoads {
 	async close(): Promise<void> {
 		this.#harnesses = undefined;
 		this.#closed = true;
-		this.#own.cancel(new Error("pi-roam prompt: the AGENTS.md loads closed"));
+		this.#own.cancel(new Error("a-pi-roam prompt: the AGENTS.md loads closed"));
 		const loads = [...this.#loads.values()];
 		this.#loads.clear();
 		const server = this.#serverWatching.watchers.splice(0).map((watcher) => watcher.stop(BACKGROUND_CONTEXT));
@@ -366,7 +370,7 @@ class Load {
 		void this.#warm()
 			.catch((error: unknown) => {
 				if (!this.#closed)
-					reportError("pi-roam prompt: an AGENTS.md load could not read again", error, BACKGROUND_CONTEXT);
+					reportError("a-pi-roam prompt: an AGENTS.md load could not read again", error, BACKGROUND_CONTEXT);
 			})
 			.finally(() => {
 				this.#refreshing = false;
@@ -388,7 +392,8 @@ class Load {
 	 */
 	warm(): void {
 		this.warmed = this.#warm().catch((error: unknown) => {
-			if (!this.#closed) reportError("pi-roam prompt: an AGENTS.md load could not warm", error, BACKGROUND_CONTEXT);
+			if (!this.#closed)
+				reportError("a-pi-roam prompt: an AGENTS.md load could not warm", error, BACKGROUND_CONTEXT);
 		});
 	}
 

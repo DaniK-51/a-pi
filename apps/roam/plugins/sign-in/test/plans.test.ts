@@ -6,7 +6,6 @@
 // reads the sign-ins whole (nothing of the table is kept in memory, things-decisions 178).
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { NodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT as context,
 	createHost,
@@ -15,9 +14,10 @@ import {
 	type PiRoamPrincipal,
 	Server,
 	sqliteBackend,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey, createHttp } from "@earendil-works/pi-roam/v1/server";
-import { person } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey, createHttp } from "@danik-51/a-pi-roam/v1/server";
+import { person } from "@danik-51/a-pi-roam/v1/testing";
+import { NodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 import { serverCoreFacet } from "../../../test/base.ts";
 import { assertPlans, pages, recorded } from "../../../test/things/plans.ts";
 import { THINGS } from "../../../test/things/world.ts";

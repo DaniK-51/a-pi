@@ -3,7 +3,7 @@
 // compaction, a stop, a chat message), so a page test drives the real feed, rows and list without a model; and an entry kind of its
 // own, drawn by its renderer.
 
-import type { EntryId, SubmissionId } from "@earendil-works/pi-durable";
+import type { EntryId, SubmissionId } from "@danik-51/a-pi-durable";
 import {
 	arr,
 	bool,
@@ -21,9 +21,9 @@ import {
 	SessionId,
 	str,
 	union,
-} from "@earendil-works/pi-roam/v1";
-import { ConversationKey, InputAuthor } from "@earendil-works/pi-roam/v1/harness";
-import { type ModelId, ModelProvider, type ProviderTypeId } from "@earendil-works/pi-roam/v1/providers";
+} from "@danik-51/a-pi-roam/v1";
+import { ConversationKey, InputAuthor } from "@danik-51/a-pi-roam/v1/harness";
+import { type ModelId, ModelProvider, type ProviderTypeId } from "@danik-51/a-pi-roam/v1/providers";
 import { transcriptProbePlugin } from "./plugin.ts";
 
 /**
@@ -39,10 +39,10 @@ export const ProbeProvider = transcriptProbePlugin.thing("provider", {
 	input: obj({}),
 });
 
-/** The pi-ai provider id of its model (the probe's own). */
+/** The a-pi-ai provider id of its model (the probe's own). */
 export const PROBE_PROVIDER = "probe" as ProviderTypeId;
 
-/** Its model's definition (pi-ai's `Model`, plain JSON). */
+/** Its model's definition (a-pi-ai's `Model`, plain JSON). */
 export const PROBE_MODEL = {
 	// Its model's id, made here.
 	id: "m1" as ModelId,

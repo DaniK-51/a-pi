@@ -4,7 +4,7 @@
 // long-lived object made under a short-lived call keeps neither that call, nor the attempt or object that made it, nor
 // their code (a retired plugin generation).
 
-import { NOOP_TELEMETRY_CONTEXT } from "@earendil-works/pi-telemetry";
+import { NOOP_TELEMETRY_CONTEXT } from "@danik-51/a-pi-telemetry";
 import {
 	BACKGROUND_CONTEXT,
 	type Context,

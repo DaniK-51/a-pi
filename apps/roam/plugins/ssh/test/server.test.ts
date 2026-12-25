@@ -31,11 +31,11 @@ import {
 	type SessionId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
-import { FileVaultKind } from "@earendil-works/pi-roam/v1/secrets";
-import { OneThing, type ServerConfig, ServerRuntime, ThingBlocks } from "@earendil-works/pi-roam/v1/server";
-import { Secrets } from "@earendil-works/pi-roam/v1/server/secrets";
+} from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import { FileVaultKind } from "@danik-51/a-pi-roam/v1/secrets";
+import { OneThing, type ServerConfig, ServerRuntime, ThingBlocks } from "@danik-51/a-pi-roam/v1/server";
+import { Secrets } from "@danik-51/a-pi-roam/v1/server/secrets";
 import {
 	builtInPlugin,
 	ids,
@@ -45,7 +45,7 @@ import {
 	pluginFacet,
 	standInConfig,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { type PolicedConfig, policedConfig } from "../../../test/device-runtime.ts";
 import { eventually } from "../../../test/until.ts";
 import { hostKeyAlias, SshAccess } from "../access.ts";
@@ -72,7 +72,7 @@ let dir: string;
 let dataDir: string;
 
 beforeEach(async () => {
-	dir = await mkdtemp(join(tmpdir(), "pi-roam-ssh-"));
+	dir = await mkdtemp(join(tmpdir(), "a-pi-roam-ssh-"));
 	dataDir = join(dir, "data");
 	await mkdir(dataDir, { mode: 0o700 });
 	k = await sshServerOn(standInConfig());
@@ -688,7 +688,7 @@ describe("an SSH host device policy holds back", () => {
 	beforeEach(async () => {
 		// This describe's own server, its runtime reading a device policy folder of the test's own.
 		await k.close();
-		admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-ssh-admin-")));
+		admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-ssh-admin-")));
 		reader = await policedConfig(dir, admin, context);
 		k = await sshServerOn(reader);
 	});

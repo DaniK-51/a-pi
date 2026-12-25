@@ -1,9 +1,9 @@
 // The docs tools kind (`pi.docs.tools`, target §6): whether the session's agents get the docs tools (`pi__docs__tools__list`,
 // `pi__docs__tools__read`), one switch each. The plugin seeds one in Pi, so every session has them unless a place hides it or a
-// nearer one overrides it. Data only (`@earendil-works/pi-roam/v1/docs`): every facet imports it.
+// nearer one overrides it. Data only (`@danik-51/a-pi-roam/v1/docs`): every facet imports it.
 
-import type { IdOf } from "@earendil-works/pi-roam/v1";
-import { toolSwitches } from "@earendil-works/pi-roam/v1/harness";
+import type { IdOf } from "@danik-51/a-pi-roam/v1";
+import { toolSwitches } from "@danik-51/a-pi-roam/v1/harness";
 import { docsPlugin } from "./plugin.ts";
 
 // The plugin's message catalog, for translations (`translations`).

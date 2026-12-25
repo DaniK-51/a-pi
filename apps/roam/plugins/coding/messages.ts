@@ -1,6 +1,6 @@
 // The coding plugin's texts people see: the project kind's titles, the app's screens and the refusals people cause.
 
-import { formatNumber, formatTime } from "@earendil-works/pi-roam/v1";
+import { formatNumber, formatTime } from "@danik-51/a-pi-roam/v1";
 import { codingPlugin } from "./plugin.ts";
 
 const WHEN: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };

@@ -14,7 +14,7 @@ import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, PHONE } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, PHONE } from "@danik-51/a-pi-roam/v1/testing";
 import type { CodingWorld } from "../../../test/coding-world.ts";
 import { pasteFiles, plainFile, uploadsIn } from "../../../test/page-uploads.ts";
 import { manifestOf } from "../../../test/support.ts";
@@ -26,7 +26,7 @@ const SESSION_FIELD = "[data-coding-session] [data-composer] [data-message]";
 describe("held files across a plugin apply", { skip: BROWSER_SKIP }, () => {
 	for (const failed of [false, true])
 		it(`says to attach a ${failed ? "failed" : "held"} file again after a plugin reload, offering no Retry`, async () => {
-			const dir = join(await mkdtemp(join(tmpdir(), "pi-roam-start-reload-")), "transcript");
+			const dir = join(await mkdtemp(join(tmpdir(), "a-pi-roam-start-reload-")), "transcript");
 			await cp("plugins/transcript", dir, { recursive: true });
 			const w = await startWorld(PHONE, { colorScheme: "dark", shipped: [dir], leaveOut: ["transcript"] });
 			const { browser } = w.page;
@@ -57,7 +57,7 @@ describe("held files across a plugin apply", { skip: BROWSER_SKIP }, () => {
 		});
 
 	it("gives a send under way back into its session once its file landed when a plugin apply replaces the senders", async () => {
-		const dir = join(await mkdtemp(join(tmpdir(), "pi-roam-start-apply-")), "transcript");
+		const dir = join(await mkdtemp(join(tmpdir(), "a-pi-roam-start-apply-")), "transcript");
 		await cp("plugins/transcript", dir, { recursive: true });
 		const w = await startWorld(DESKTOP, { shipped: [dir], leaveOut: ["transcript"] });
 		const { browser } = w.page;
@@ -84,7 +84,7 @@ describe("held files across a plugin apply", { skip: BROWSER_SKIP }, () => {
 	});
 
 	it("gives a send waiting for its part's report back after a plugin apply, never with an internal error", async () => {
-		const root = await mkdtemp(join(tmpdir(), "pi-roam-start-apply-"));
+		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-start-apply-"));
 		const dir = join(root, "transcript");
 		await cp("plugins/transcript", dir, { recursive: true });
 		// An attach part that says `loading` in a session until the page says otherwise.
@@ -117,7 +117,7 @@ describe("held files across a plugin apply", { skip: BROWSER_SKIP }, () => {
 	});
 
 	it("says a later file again after its notice was closed for an earlier one", async () => {
-		const dir = join(await mkdtemp(join(tmpdir(), "pi-roam-start-apply-")), "transcript");
+		const dir = join(await mkdtemp(join(tmpdir(), "a-pi-roam-start-apply-")), "transcript");
 		await cp("plugins/transcript", dir, { recursive: true });
 		const w = await startWorld(DESKTOP, { shipped: [dir], leaveOut: ["transcript"] });
 		const { browser } = w.page;
@@ -169,7 +169,7 @@ describe("an upload in a session across a plugin apply", { skip: BROWSER_SKIP },
 	 * applied (the code before keeps its try, which the code after can't abort), then its chip removed.
 	 */
 	async function removedAfterApply(): Promise<{ readonly w: CodingWorld; readonly dir: string }> {
-		const dir = join(await mkdtemp(join(tmpdir(), "pi-roam-session-apply-")), "transcript");
+		const dir = join(await mkdtemp(join(tmpdir(), "a-pi-roam-session-apply-")), "transcript");
 		await cp("plugins/transcript", dir, { recursive: true });
 		const w = await startWorld(DESKTOP, { shipped: [dir], leaveOut: ["transcript"] });
 		const { browser } = w.page;

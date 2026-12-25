@@ -1,5 +1,5 @@
 // The Pi's own Radius credential (`credential.ts`) on the real server against the stand-in Radius: a start keeps only
-// the selected credential's secret (a replacement a stop interrupted left another), and pi-ai's Radius provider is made
+// the selected credential's secret (a replacement a stop interrupted left another), and a-pi-ai's Radius provider is made
 // once for the object, not for every bearer read (Radius's models make their own per run of their list). Sign-in,
 // refresh, identity and sign-out: `server.test.ts`.
 
@@ -8,19 +8,19 @@ import { registerHooks } from "node:module";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type ThingId, until, withTicks } from "@earendil-works/pi-roam/v1";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { Secrets } from "@earendil-works/pi-roam/v1/server/secrets";
-import { type TestServer, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type ThingId, until, withTicks } from "@danik-51/a-pi-roam/v1";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { Secrets } from "@danik-51/a-pi-roam/v1/server/secrets";
+import { type TestServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { RadiusAccount } from "../contract.ts";
 import { RadiusModelsOffered } from "../radius-models.ts";
 import { accessUntil, type RadiusWorld, radiusWorld } from "./radius-world.ts";
 
-// Counts the Radius providers pi-ai's factory makes (the module itself, at the server's lazy import).
+// Counts the Radius providers a-pi-ai's factory makes (the module itself, at the server's lazy import).
 const made = globalThis as { radiusProvidersMade?: number };
 registerHooks({
 	resolve(specifier, hookContext, next) {
-		if (specifier !== "@earendil-works/pi-ai/providers/radius" || hookContext.parentURL?.startsWith("data:"))
+		if (specifier !== "@danik-51/a-pi-ai/providers/radius" || hookContext.parentURL?.startsWith("data:"))
 			return next(specifier, hookContext);
 		const real = JSON.stringify(next(specifier, hookContext).url);
 		const source = `import { radiusProvider as real } from ${real};
@@ -80,7 +80,7 @@ describe("the Pi's Radius credential", () => {
 		assert.deepEqual(secretsOf(next.dataDir, account), [0, 0], "none after sign-out");
 	});
 
-	it("makes pi-ai's Radius provider once, not for every bearer read", async () => {
+	it("makes a-pi-ai's Radius provider once, not for every bearer read", async () => {
 		const access = await w.signIn();
 		// The machines' sync reads bearers too.
 		await w.managing((account, ctx) => account.setSync({ on: false }, ctx));

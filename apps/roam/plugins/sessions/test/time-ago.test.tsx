@@ -3,8 +3,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { epochOf } from "@earendil-works/pi-roam/v1";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { epochOf } from "@danik-51/a-pi-roam/v1";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { useLayoutEffect, useRef } from "react";
 import { TimeAgo } from "../time-ago.ts";

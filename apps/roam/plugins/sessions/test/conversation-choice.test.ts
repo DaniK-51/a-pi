@@ -11,10 +11,10 @@ import {
 	type PiRoamPrincipal,
 	type Reference,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import { ids, ROOT_CONVERSATION, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { ModelProvider } from "@danik-51/a-pi-roam/v1/providers";
+import { ids, ROOT_CONVERSATION, within } from "@danik-51/a-pi-roam/v1/testing";
 import { ConversationChoice, type ConversationInfo } from "../contract.ts";
 import { type SessionsServer, sessionsServer } from "./sessions.ts";
 

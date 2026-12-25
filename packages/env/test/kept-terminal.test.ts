@@ -40,7 +40,7 @@ afterEach(async () => {
 	await Promise.all(connections.splice(0).map((connection) => connection.close()));
 });
 
-function newPlace(folder = mkdtempSync(windows ? join(tmpdir(), "pi-env-kept-") : "/tmp/pi-env-kept-")): Place {
+function newPlace(folder = mkdtempSync(windows ? join(tmpdir(), "a-pi-env-kept-") : "/tmp/a-pi-env-kept-")): Place {
 	const place = { tmpdir: folder, scopes: new Set<string>() };
 	places.push(place);
 	return place;
@@ -384,7 +384,7 @@ describe("kept terminals", () => {
 		"live in the per-user temporary folder on macOS when TMPDIR is too long for their socket paths",
 		async () => {
 			// A Nix shell's TMPDIR, long enough that the holders' socket paths below it would not fit in 103 bytes.
-			const long = () => newPlace(mkdtempSync(`/tmp/pi-env-kept-${"x".repeat(50)}-`));
+			const long = () => newPlace(mkdtempSync(`/tmp/a-pi-env-kept-${"x".repeat(50)}-`));
 			const place = long();
 			const scope = `long-${Date.now()}`;
 			const output = collector();
@@ -494,7 +494,7 @@ describe("kept terminals", () => {
 
 			// macOS goes to its per-user temporary folder instead (the case above).
 			if (process.platform === "darwin") return;
-			const long = newPlace(mkdtempSync("/tmp/pi-env-kept-"));
+			const long = newPlace(mkdtempSync("/tmp/a-pi-env-kept-"));
 			const deep = join(long.tmpdir, "d".repeat(100));
 			mkdirSync(deep);
 			const far = connectTo({ tmpdir: deep, scopes: new Set() });

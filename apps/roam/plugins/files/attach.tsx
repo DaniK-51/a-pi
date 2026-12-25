@@ -7,17 +7,17 @@
 // session the send made: never before a session exists, as the place and location may still change. Where nothing
 // attaches (no session, no machine, no Use) it reports `none` with why.
 
-import { type FacetSelf, type MessageData, type SessionId, withAbortSignal } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { mentionPart } from "@earendil-works/pi-roam/v1/mentions";
-import { type Action, type Hold, useAction, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { type FacetSelf, type MessageData, type SessionId, withAbortSignal } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { mentionPart } from "@danik-51/a-pi-roam/v1/mentions";
+import { type Action, type Hold, useAction, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import {
 	type Attach,
 	type AttacherProps,
 	type AttachReport,
 	composerPart,
-} from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web/transcript";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import type { Files } from "./contract.ts";
 import { FileMention } from "./file-mention.ts";

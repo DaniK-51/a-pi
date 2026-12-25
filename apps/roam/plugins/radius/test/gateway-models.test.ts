@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, until, withTicks } from "@earendil-works/pi-roam/v1";
-import { type TestServer, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until, withTicks } from "@danik-51/a-pi-roam/v1";
+import { type TestServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { MODELS_REFRESH_MS, MODELS_RETRY_MS, savedDueAt } from "../gateway-models.ts";
 import { gatewayModel } from "./radius.ts";
@@ -114,7 +114,7 @@ describe("a background check that fails", () => {
 		assert.ok(!reported().some((line) => line.includes("sentinel-bearer")), "the bearer never reported");
 	});
 
-	it("leaves a sign-in without a list on pi-ai's shipped one, and is reported", async (t) => {
+	it("leaves a sign-in without a list on a-pi-ai's shipped one, and is reported", async (t) => {
 		w.radius.configDown = true;
 		const reported = reports(t);
 		await w.signIn();
@@ -123,7 +123,7 @@ describe("a background check that fails", () => {
 				async () => reported(),
 				(lines) => lines.some((line) => line.includes("radius: Radius's models were not refreshed")),
 			);
-			assert.deepEqual(ref.models.value.rows, [], "pi-ai ships no Radius models for this gateway");
+			assert.deepEqual(ref.models.value.rows, [], "a-pi-ai ships no Radius models for this gateway");
 			assert.deepEqual(ref.modelsRefreshedAt.value, { kind: "never" });
 		});
 	});

@@ -17,8 +17,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, ids, type OpenedPage, openPage, PHONE } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, ids, type OpenedPage, openPage, PHONE } from "@danik-51/a-pi-roam/v1/testing";
 
 import { type HistoryMove, historyMoves, LOOKS, recordHistory } from "../../../test/page-tools.ts";
 

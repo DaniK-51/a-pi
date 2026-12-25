@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { useMe } from "@earendil-works/pi-roam/v1/web";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useMe } from "@danik-51/a-pi-roam/v1/web";
 import { present } from "../../../test/world-page.tsx";
 import { VaultRecovery } from "../contract.ts";
 import { RecoveryKeyRowPart } from "../recovery-key-row.tsx";

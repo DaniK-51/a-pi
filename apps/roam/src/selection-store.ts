@@ -32,7 +32,7 @@ import {
 	type Static,
 	str,
 	type TableDefinition,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { pluginNameProblem } from "./api/v1/shared/plugin.ts";
 import { Artifact, PluginOnOff, PluginSourceKey } from "./api/v1/shared/plugin-state.ts";
 import type { ServerConfig } from "./config/config-file.ts";
@@ -197,7 +197,7 @@ export const PluginStateStore = pluginState.local("store", {
 /** A publication judged against a `pi.json` generation that is no longer the newest. */
 export class PiConfigMoved extends Error {
 	constructor() {
-		super("pi-roam: pi.json changed while the plugin sources were being published");
+		super("a-pi-roam: pi.json changed while the plugin sources were being published");
 		this.name = "PiConfigMoved";
 	}
 }
@@ -292,7 +292,7 @@ type StoredRow = { readonly [column: string]: unknown };
 /** A bad cell or catalog record: fails the start, naming the table. */
 class StoredTableError extends Error {
 	constructor(table: string, why: string) {
-		super(`pi-roam: the server store's table ${table}: ${why}`);
+		super(`a-pi-roam: the server store's table ${table}: ${why}`);
 	}
 }
 

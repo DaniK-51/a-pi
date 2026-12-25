@@ -9,8 +9,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type Brand, memberNames } from "@earendil-works/pi-roam/v1";
-import type { AttemptId, FlowName, PromptId } from "@earendil-works/pi-roam/v1/auth";
+import { type Brand, memberNames } from "@danik-51/a-pi-roam/v1";
+import type { AttemptId, FlowName, PromptId } from "@danik-51/a-pi-roam/v1/auth";
 import {
 	builtInModelProviders,
 	CompatibleKind,
@@ -99,7 +99,7 @@ describe("provider and sign-in ids", () => {
 			const asProviders: DeviceId = backup;
 			// @ts-expect-error another plugin's brand is no model id
 			const model: ModelId = other;
-			// @ts-expect-error nor a pi-ai provider's id
+			// @ts-expect-error nor a a-pi-ai provider's id
 			const providerType: ProviderTypeId = other;
 			// @ts-expect-error nor an attempt's
 			const attempt: AttemptId = other;

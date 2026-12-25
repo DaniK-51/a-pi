@@ -3,16 +3,8 @@
 // time in the value's transaction (two flips at once both hold), and retired with its thing by the base.
 // `serveToolSwitches` registers a plugin's kind over it.
 
-import type {
-	Contract,
-	Ctx,
-	FacetHost,
-	PiRoamPrincipal,
-	ThingId,
-	ThingKind,
-	ThingValue,
-} from "@earendil-works/pi-roam/v1";
-import { type ThingImplementArgs, type ThingImplementation, thingServer } from "@earendil-works/pi-roam/v1/server";
+import type { Contract, Ctx, FacetHost, PiRoamPrincipal, ThingId, ThingKind, ThingValue } from "@danik-51/a-pi-roam/v1";
+import { type ThingImplementArgs, type ThingImplementation, thingServer } from "@danik-51/a-pi-roam/v1/server";
 import { MANAGE } from "./tool-switches.ts";
 
 /**

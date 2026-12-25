@@ -4,10 +4,10 @@
 
 import { lstat, realpath, stat } from "node:fs/promises";
 import { dirname, isAbsolute, parse, sep } from "node:path";
-import { arr, bool, type Schema, type Static, str } from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { ConfigSource, PluginName, PluginSourceKey } from "@earendil-works/pi-roam/v1";
+import type { ConfigSource, PluginName, PluginSourceKey } from "@danik-51/a-pi-roam/v1";
+import { arr, bool, type Schema, type Static, str } from "@danik-51/chord";
+import type { Context } from "@danik-51/chord/context";
+import type { JsonValue } from "@danik-51/chord/json";
 import { configSourceText } from "./api/v1/shared/config-layer.ts";
 import { pathBelow } from "./api/v1/shared/full-paths.ts";
 import { pluginNameProblem } from "./api/v1/shared/plugin.ts";
@@ -98,7 +98,7 @@ export class PolicyRefused extends Error {
 	readonly problems: readonly PluginPolicyProblem[];
 
 	constructor(problems: readonly PluginPolicyProblem[]) {
-		super(`pi-roam: device policy over plugins can't apply: ${problems.map(problemText).join("; ")}`);
+		super(`a-pi-roam: device policy over plugins can't apply: ${problems.map(problemText).join("; ")}`);
 		this.name = "PolicyRefused";
 		this.problems = problems;
 	}
@@ -249,7 +249,7 @@ export function policyReport(
 }
 
 /**
- * The `/plugins/*` report of `state` with no server running (`pi-roam config` offline): its fields as the next start
+ * The `/plugins/*` report of `state` with no server running (`a-pi-roam config` offline): its fields as the next start
  * would compile them, `applied`, and its problems; no discovery, so no denied name is judged against the plugins.
  */
 export async function offlinePolicyReport(
@@ -674,7 +674,7 @@ const SHOWN_SCHEMAS: Readonly<Record<PolicyField, Schema>> = {
 	deny: arr(str()),
 };
 
-/** `field`'s value in `policy` as `pi-roam config` shows it, if its schema takes it. */
+/** `field`'s value in `policy` as `a-pi-roam config` shows it, if its schema takes it. */
 function shownField(field: PolicyField, policy: PluginPolicy): ShownValue | undefined {
 	const value = fieldValue(field, policy);
 	return value === undefined ? undefined : shownValue(value, SHOWN_SCHEMAS[field]);

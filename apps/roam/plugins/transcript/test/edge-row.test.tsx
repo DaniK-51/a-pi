@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { SessionId } from "@earendil-works/pi-roam/v1";
-import type { EntriesPage } from "@earendil-works/pi-roam/v1/sessions";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import type { SessionId } from "@danik-51/a-pi-roam/v1";
+import type { EntriesPage } from "@danik-51/a-pi-roam/v1/sessions";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { useLayoutEffect, useSyncExternalStore } from "react";
 import { actionOverlap } from "../../../test/action-overlap.ts";

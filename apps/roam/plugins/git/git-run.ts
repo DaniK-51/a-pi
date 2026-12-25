@@ -4,8 +4,8 @@
 // reading a diff runs no program of the repository's choosing. Stdout is kept to a bound: past it the command is
 // stopped and its output answered cut.
 
-import { type Context, invalid, withCancel } from "@earendil-works/pi-roam/v1";
-import type { ExecutionEnv } from "@earendil-works/pi-roam/v1/server";
+import { type Context, invalid, withCancel } from "@danik-51/a-pi-roam/v1";
+import type { ExecutionEnv } from "@danik-51/a-pi-roam/v1/server";
 import { messages } from "./messages.ts";
 
 /** What a git command answered: its exit code, its stdout (cut at the bound: `cut`), its stderr's start. */

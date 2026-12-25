@@ -14,9 +14,9 @@ import {
 	PluginError,
 	type PluginFacet,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { OneThing, type ServerRuntime as Runtime, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { ids, refused, standInConfig, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { OneThing, type ServerRuntime as Runtime, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { ids, refused, standInConfig, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { Board } from "../../../test/things/kinds.ts";
 import { type World, world } from "../../../test/things/world.ts";
 import { eventually } from "../../../test/until.ts";
@@ -62,7 +62,7 @@ async function testWorld(t: TestContext, dataDir: () => string): Promise<World> 
 
 describe("the secrets server facet", () => {
 	it("seeds the fixed file vault and makes its key available to the file custodian", async (t) => {
-		const root = await mkdtemp(join(tmpdir(), "pi-roam-secrets-server-"));
+		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-secrets-server-"));
 		const dataDir = join(root, "data");
 		await mkdir(dataDir, { mode: 0o700 });
 		const running = await testWorld(t, () => dataDir);
@@ -96,7 +96,7 @@ describe("the secrets server facet", () => {
 	});
 
 	it("reuses published vault selection when a crash interrupts the vault Thing make", async (t) => {
-		const root = await mkdtemp(join(tmpdir(), "pi-roam-secrets-selection-make-"));
+		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-secrets-selection-make-"));
 		const dataDir = join(root, "data");
 		await mkdir(dataDir, { mode: 0o700 });
 		const path = join(root, "original.sqlite");
@@ -169,7 +169,7 @@ describe("the secrets server facet", () => {
 	});
 
 	it("keeps the file vault fixed in Pi: it can't be removed, so it and its key stay", async (t) => {
-		const root = await mkdtemp(join(tmpdir(), "pi-roam-secrets-server-"));
+		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-secrets-server-"));
 		const dataDir = join(root, "data");
 		await mkdir(dataDir, { mode: 0o700 });
 		const running = await testWorld(t, () => dataDir);
@@ -194,7 +194,7 @@ describe("the secrets server facet", () => {
 
 	it("does not commit the vault thing and refuses put when key provisioning fails", async (t) => {
 		t.mock.method(console, "error", () => {});
-		const root = await mkdtemp(join(tmpdir(), "pi-roam-secrets-server-failure-"));
+		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-secrets-server-failure-"));
 		let attempts = 0;
 		const unavailable = join(root, "missing-parent", "data");
 		// Key custody is a prerequisite for the vault thing: provisioning failure must fail the make.

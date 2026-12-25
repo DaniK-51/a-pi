@@ -5,10 +5,10 @@
 // the range made with many files (generated output, a copied tree) is one entry in place of its files
 // (`new-folders.ts`).
 
-import { appendedPath, type Context, epochNow, type FolderPath, invalid } from "@earendil-works/pi-roam/v1";
-import type { ExecutionEnv } from "@earendil-works/pi-roam/v1/server";
-import { placedFolder } from "@earendil-works/pi-roam/v1/server";
-import type { VcsBackend } from "@earendil-works/pi-roam/v1/server/vcs";
+import { appendedPath, type Context, epochNow, type FolderPath, invalid } from "@danik-51/a-pi-roam/v1";
+import type { ExecutionEnv } from "@danik-51/a-pi-roam/v1/server";
+import { placedFolder } from "@danik-51/a-pi-roam/v1/server";
+import type { VcsBackend } from "@danik-51/a-pi-roam/v1/server/vcs";
 import {
 	type ChangedFile,
 	type ChangedFiles,
@@ -19,7 +19,7 @@ import {
 	STACK_MAX,
 	type Stack,
 	type VcsRange,
-} from "@earendil-works/pi-roam/v1/vcs";
+} from "@danik-51/a-pi-roam/v1/vcs";
 import { changedFiles, LOG_FORMAT, logRevisions, nameStatus, numStats } from "./git-parse.ts";
 import { Git } from "./git-run.ts";
 import { messages } from "./messages.ts";

@@ -1,5 +1,5 @@
 // The terminals host on the server (`TerminalHost`, one per Pi, held for the plugin's life).
-// pi-env keeps the program, not the connection: at its start (the server's, or a reload of this plugin) the host
+// a-pi-env keeps the program, not the connection: at its start (the server's, or a reload of this plugin) the host
 // reattaches each stored terminal from offset 0, replaying the machine's kept output into a fresh headless terminal; a
 // lost attachment is tried again where the output stopped, backing off while the machine can't be reached. A session
 // archived or removed (confirmed by `Things.archivedOf`) has its programs killed and its rows deleted.
@@ -26,9 +26,9 @@ import {
 	uuidv7,
 	type Writable,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import type { LocationInput } from "@earendil-works/pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import type { LocationInput } from "@danik-51/a-pi-roam/v1/harness";
 import {
 	callerKey,
 	type FileError,
@@ -36,14 +36,14 @@ import {
 	type RemoteTerminal,
 	SessionAccess,
 	Things,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import {
 	type KeptTerminals,
 	MachineConnections,
 	type MachineHost,
 	type MachineKeep,
 	reachMachine,
-} from "@earendil-works/pi-roam/v1/server/environments";
+} from "@danik-51/a-pi-roam/v1/server/environments";
 import type { TerminalId } from "./contract.ts";
 import type { Ghostty } from "./ghostty.ts";
 import { loadGhostty } from "./ghostty-wasm.ts";
@@ -762,7 +762,7 @@ function tagFor({ session, terminal, number, name, location }: StoredTerminal): 
 	return { owner: { kind: "session", session }, terminal, number, name, folder: location.folder };
 }
 
-/** The code of a machine's failure (pi-env's `RemoteError`, a trust boundary: another process's answer). */
+/** The code of a machine's failure (a-pi-env's `RemoteError`, a trust boundary: another process's answer). */
 export function codeOf(error: unknown): string | undefined {
 	if (typeof error !== "object" || error === null || !("code" in error)) return undefined;
 	return typeof error.code === "string" ? error.code : undefined;
@@ -791,9 +791,9 @@ function interrupted() {
 	);
 }
 
-/** The refusal of a machine without kept terminals (no pi-env daemon, or one too old). */
+/** The refusal of a machine without kept terminals (no a-pi-env daemon, or one too old). */
 export function noKeptTerminals(machine: MachineId) {
-	return invalid("args", `terminals: machine ${machine} can't keep terminals (no pi-env daemon)`, {
+	return invalid("args", `terminals: machine ${machine} can't keep terminals (no a-pi-env daemon)`, {
 		message: messages.message("noKeptTerminals"),
 	});
 }
@@ -812,7 +812,7 @@ function unplaced(path: string, error: FileError) {
 /** The refusal of a daemon too old to keep terminals. */
 function noKeptTerminalsOf(error: unknown) {
 	const why = error instanceof Error ? error.message : "";
-	return invalid("args", `terminals: the machine's pi-env daemon can't keep terminals: ${why}`, {
+	return invalid("args", `terminals: the machine's a-pi-env daemon can't keep terminals: ${why}`, {
 		message: messages.message("noKeptTerminals"),
 	});
 }

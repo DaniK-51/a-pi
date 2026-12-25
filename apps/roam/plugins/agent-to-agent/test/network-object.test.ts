@@ -15,8 +15,8 @@ import {
 	type Reference,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Place, refused, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { Place, refused, within } from "@danik-51/a-pi-roam/v1/testing";
 import { type MessagesId, MessagesKind } from "../contract.ts";
 import { AgentNetwork } from "../network-object.ts";
 import { NetworkInEffect, type NetworkShown } from "../own.ts";

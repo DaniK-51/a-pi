@@ -11,7 +11,7 @@ import {
 	type ThinkingBudgets,
 	type Transport,
 	toToolDeclaration,
-} from "@earendil-works/pi-ai";
+} from "@danik-51/a-pi-ai";
 import { runAgentLoop, runAgentLoopContinue } from "./agent-loop.ts";
 import { getDefaultStreamFn } from "./stream-fn.ts";
 import type {
@@ -142,7 +142,7 @@ export interface AgentOptions {
 	toolExecution?: ToolExecutionMode;
 	/**
 	 * How requests identify the app to providers, merged field by field over `DEFAULT_AGENT_IDENTITY`
-	 * (`{ attribution: PI_ATTRIBUTION, client: "pi-agent-core" }`). Pass `{ attribution: null }` to send no attribution
+	 * (`{ attribution: PI_ATTRIBUTION, client: "a-pi-agent-core" }`). Pass `{ attribution: null }` to send no attribution
 	 * headers.
 	 */
 	identity?: ClientIdentity;

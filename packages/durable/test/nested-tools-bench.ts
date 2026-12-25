@@ -13,10 +13,10 @@
 import { mkdtemp, readdir, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { createModels } from "@earendil-works/pi-ai/models";
-import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@earendil-works/pi-ai/providers/faux";
-import { num, obj } from "@earendil-works/pi-schema";
+import { createModels } from "@danik-51/a-pi-ai/models";
+import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@danik-51/a-pi-ai/providers/faux";
+import { num, obj } from "@danik-51/a-pi-schema";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
 import {
 	type Conversation,
 	createRegistry,
@@ -93,7 +93,7 @@ function noWrites(): Written {
 }
 
 async function runScenario(scenario: Scenario): Promise<{ perRun: Run[]; closedBytes: number }> {
-	const directory = await mkdtemp(join(tmpdir(), "pi-durable-nested-bench-"));
+	const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-nested-bench-"));
 	try {
 		const faux = fauxProvider();
 		const models = createModels();

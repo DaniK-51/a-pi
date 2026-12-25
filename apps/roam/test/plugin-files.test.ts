@@ -24,9 +24,9 @@ import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
-import { BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/chord/context";
-import type { Plugin } from "@earendil-works/chord/plugins";
-import { MANIFEST_BOUNDS } from "@earendil-works/pi-roam/v1";
+import { MANIFEST_BOUNDS } from "@danik-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, withCancel } from "@danik-51/chord/context";
+import type { Plugin } from "@danik-51/chord/plugins";
 import {
 	folderLocation,
 	listPluginTopics,
@@ -43,7 +43,7 @@ let scratch: string;
 let outside: string;
 
 before(async () => {
-	scratch = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-plugin-files-")));
+	scratch = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-plugin-files-")));
 	outside = join(scratch, "outside");
 	await mkdir(outside);
 	await writeFile(join(outside, "secret.md"), "# Not the plugin's\n");
@@ -491,7 +491,7 @@ describe("descriptors", () => {
 		const reader = pathToFileURL(join(import.meta.dirname, "../src/plugin-files.ts")).href;
 		const script = `
 			import { openSync, writeSync } from "node:fs";
-			import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+			import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 			import { folderLocation, readPluginFile } from ${JSON.stringify(reader)};
 			const location = folderLocation(${JSON.stringify(dir)});
 			const held = [];

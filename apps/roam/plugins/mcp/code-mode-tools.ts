@@ -1,7 +1,7 @@
 // How an MCP server's tools look in code mode on a session's worker, for server things and `mcp.json` servers alike.
 
 import { createHash } from "node:crypto";
-import type { JsonValue } from "@earendil-works/pi-roam/v1";
+import type { JsonValue } from "@danik-51/a-pi-roam/v1";
 import {
 	type CallToolResult,
 	createMcpResultSchema,
@@ -9,13 +9,13 @@ import {
 	normalizeMcpInputSchema,
 	type ToolNamespace,
 	toMcpModelContent,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import type { McpTool } from "./contract.ts";
 
 /**
  * A server's name as a name part: everything but letters and digits as `_`, as pi names MCP tools, one `_` at most in
  * a row and none at the ends (a `__` would read as the namespace's end), at most `MAX_PART` characters (a tool's name
- * keeps its namespace whole when pi-mcp shortens it to 64).
+ * keeps its namespace whole when a-pi-mcp shortens it to 64).
  */
 export function namePart(name: string): string {
 	const part = name
@@ -84,7 +84,7 @@ export function toolShape(server: string, tool: McpTool, schema: Record<string, 
 
 /** The answer of tool `tool` of server `server` to a script: `called`, the server's result, as code mode takes it. */
 export async function answerOf(server: string, tool: string, called: unknown) {
-	// The server's answer to `tools/call`, as pi-mcp's client gave it (its result schema checked it).
+	// The server's answer to `tools/call`, as a-pi-mcp's client gave it (its result schema checked it).
 	const result = called as CallToolResult;
 	const content = await toMcpModelContent(server, result);
 	if (result.isError === true && !content.some((block) => block.type === "text" && block.text.trim() !== "")) {

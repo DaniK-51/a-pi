@@ -5,7 +5,7 @@
 # a name twice, a tar whose manifest has another name and one whose files/ has another mode each fail before anything
 # is unpacked; a hard link that lists as a regular file fails after, and leaves nothing.
 
-# The modes build-pi-roam packs with, whatever the harness's umask.
+# The modes build-a-pi-roam packs with, whatever the harness's umask.
 umask 022
 
 # $scratch/build.tar of a folder as `pieces:roam:local` writes it (the manifest and one piece), made of tar's arguments
@@ -13,7 +13,7 @@ umask 022
 build_tar() {
 	mkdir -p "$scratch/build/files"
 	echo "{}" >"$scratch/build/manifest.json"
-	echo piece >"$scratch/build/files/pi-roam-202612140837.tar.gz"
+	echo piece >"$scratch/build/files/a-pi-roam-202612140837.tar.gz"
 	rm -f "$scratch/build.tar"
 	(cd "$scratch/build" && COPYFILE_DISABLE=1 tar -cf ../build.tar "$@")
 	shasum -a 256 "$scratch/build.tar" | cut -c1-64
@@ -28,7 +28,7 @@ test_a_build_s_tar_unpacks_into_a_fresh_folder() {
 	local sha256
 	sha256="$(build_tar manifest.json files)"
 	[ "$(expect_success unpack "$sha256")" = "$scratch/out" ] || fail "it printed no folder"
-	[ "$(cat "$scratch/out/files/pi-roam-202612140837.tar.gz")" = piece ] || fail "the piece is not unpacked"
+	[ "$(cat "$scratch/out/files/a-pi-roam-202612140837.tar.gz")" = piece ] || fail "the piece is not unpacked"
 	expect_failure "$scratch/out exists" unpack "$sha256"
 }
 
@@ -52,7 +52,7 @@ test_a_name_outside_or_not_in_lowercase_fails() {
 	local name sha256
 	mkdir -p "$scratch/build/files"
 	echo other >"$scratch/build/files/other.tar.gz"
-	for name in ../pi-roam.tar.gz files/../pi-roam.tar.gz files/pi-roam.js files/PI-ROAM-202612140837.tar.gz; do
+	for name in ../a-pi-roam.tar.gz files/../a-pi-roam.tar.gz files/a-pi-roam.js files/PI-ROAM-202612140837.tar.gz; do
 		sha256="$(build_tar -s ",^files/other\.tar\.gz\$,$name," manifest.json files)"
 		expect_failure "is not one manifest.json, one files/ and its pieces" unpack "$sha256"
 	done
@@ -61,7 +61,7 @@ test_a_name_outside_or_not_in_lowercase_fails() {
 
 test_a_name_twice_fails() {
 	local sha256
-	sha256="$(build_tar manifest.json files files/pi-roam-202612140837.tar.gz)"
+	sha256="$(build_tar manifest.json files files/a-pi-roam-202612140837.tar.gz)"
 	expect_failure "holds a name twice" unpack "$sha256"
 	[ ! -e "$scratch/out" ] || fail "something was unpacked"
 }
@@ -98,12 +98,12 @@ linked_tar() {
 		    folder = tarfile.TarInfo("files/")
 		    folder.type, folder.mode = tarfile.DIRTYPE, 0o755
 		    tar.addfile(folder)
-		    for name, data in [("manifest.json", b"{}"), ("files/pi-roam.tar.gz", b"piece")]:
+		    for name, data in [("manifest.json", b"{}"), ("files/a-pi-roam.tar.gz", b"piece")]:
 		        entry = tarfile.TarInfo(name)
 		        entry.size, entry.mode = len(data), 0o644
 		        tar.addfile(entry, io.BytesIO(data))
 		    link = tarfile.TarInfo("files/other.tar.gz")
-		    link.type, link.linkname, link.mode, link.size = tarfile.LNKTYPE, "files/pi-roam.tar.gz", 0o644, 5
+		    link.type, link.linkname, link.mode, link.size = tarfile.LNKTYPE, "files/a-pi-roam.tar.gz", 0o644, 5
 		    header = link.tobuf(tarfile.PAX_FORMAT)
 		    tar.fileobj.write(header + b"other".ljust(512, b"\0"))
 		    tar.offset += len(header) + 512

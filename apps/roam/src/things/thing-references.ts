@@ -10,7 +10,7 @@ import {
 	type PiRoamPrincipal,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type { Caches } from "./caches.ts";
 import type { ChoiceCount } from "./moves.ts";
 import { thingsPlugin } from "./plugin.ts";

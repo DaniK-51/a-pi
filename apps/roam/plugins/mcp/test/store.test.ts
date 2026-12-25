@@ -16,9 +16,9 @@ import {
 	type PiRoamPrincipal,
 	Server,
 	sqliteBackend,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey, openNodeSqliteDatabase } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey, openNodeSqliteDatabase } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { RUNTIME, THINGS } from "../../../test/things/world.ts";
 import { McpServerKind } from "../contract.ts";
 import { mcpPlugin } from "../plugin.ts";
@@ -27,7 +27,7 @@ import { LEGACY_LIFE, McpStore, serveStore } from "../store.ts";
 let path: string;
 
 beforeEach(async () => {
-	path = join(await mkdtemp(join(tmpdir(), "pi-roam-mcp-store-")), "store.db");
+	path = join(await mkdtemp(join(tmpdir(), "a-pi-roam-mcp-store-")), "store.db");
 });
 
 afterEach(() => rm(join(path, ".."), { recursive: true, force: true }));

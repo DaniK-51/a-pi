@@ -8,7 +8,7 @@
 #     channel of PI_FEED_URL and PI_SPARKLE_PUBLIC_KEY, with Sparkle's other keys as App/Info.plist sets them;
 #   - hold the pinned Node (scripts/pins/pins.env), the file that gets the JIT entitlements;
 #   - hold native code (Mach-O, ELF, PE, found by content) only where it belongs: the app's executable, Sparkle's
-#     framework, the payload's code of scripts/pins/payload-code.txt (each of its one architecture), and pi-env's
+#     framework, the payload's code of scripts/pins/payload-code.txt (each of its one architecture), and a-pi-env's
 #     daemons for the other systems, which Pi Roam sends to the machines it reaches.
 #
 # Then it signs the payload's code (each with its identifier; Node with scripts/pins/node.entitlements), writes the
@@ -121,13 +121,13 @@ grep -v -e '^#' -e '^$' scripts/pins/payload-code.txt >"$work/code"
 	print "$kind\t", substr($_, 2), "\n" if $kind ne "";
 ' | LC_ALL=C sort -t $'\t' -k2 >"$work/native"
 payload=Contents/Resources/runtime
-daemons="$payload/pi-roam/node_modules/@earendil-works/pi-env/bin"
+daemons="$payload/a-pi-roam/node_modules/@danik-51/a-pi-env/bin"
 while IFS=$'\t' read -r kind path; do
 	case "$kind $path" in
 		"mach-o Contents/MacOS/$product_name" | "mach-o Contents/Frameworks/Sparkle.framework/"*) continue ;;
 		"mach-o $payload/"*) grep -qxF -- "${path#"$payload/"}" <(cut -f1 "$work/code") && continue ;;
-		"elf $daemons/pi-env-linux-"*/pi-env | "elf $daemons/pi-env-android-"*/pi-env) continue ;;
-		"pe $daemons/pi-env-windows-"*/pi-env.exe) continue ;;
+		"elf $daemons/a-pi-env-linux-"*/a-pi-env | "elf $daemons/a-pi-env-android-"*/a-pi-env) continue ;;
+		"pe $daemons/a-pi-env-windows-"*/a-pi-env.exe) continue ;;
 	esac
 	fail "native code where none belongs ($kind): $path"
 done <"$work/native"

@@ -1,9 +1,9 @@
 // A path reader for answer-chip tests without a machine. In plugin order it precedes the files plugin's reader. A chip
 // of its type is dragged and copied as its path in full, under `/home/me` (`dragText`), as a file's is.
 
-import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { DescriptionIcon } from "@earendil-works/pi-roam/v1/web";
-import { mentionType, type PathReaderProps, type PathReading } from "@earendil-works/pi-roam/v1/web/mentions";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { DescriptionIcon } from "@danik-51/a-pi-roam/v1/web";
+import { mentionType, type PathReaderProps, type PathReading } from "@danik-51/a-pi-roam/v1/web/mentions";
 import { useEffect } from "react";
 import { KnownPath, messages } from "./contract.ts";
 

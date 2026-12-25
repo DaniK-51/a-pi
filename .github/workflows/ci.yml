@@ -11,7 +11,7 @@ on:
 
 # A pull request checks its newest commit only. A push (main, a release tag) is never cancelled, and each push's commit
 # has a group of its own, as GitHub keeps one waiting run per group: every push's commit gets its own verdict, which
-# pi-roam-mac-release.yml needs of a commit to sign it.
+# a-pi-roam-mac-release.yml needs of a commit to sign it.
 concurrency:
   group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -57,18 +57,22 @@ jobs:
 
       # The checkout has no tags; the released changelog sections are compared with the newest release tag.
       - name: Fetch the newest release tag
+        id: release-tag
         run: |
-          tag=$(git ls-remote --tags --sort=-v:refname origin 'v*.*.*' | grep -v '\^{}' | head -1 | sed 's#.*refs/tags/##')
-          git fetch --depth=1 origin "refs/tags/$tag:refs/tags/$tag"
+          # No tag yet (this repository's first release is ahead): nothing is released to compare, so the check is skipped.
+          tag=$(git ls-remote --tags --sort=-v:refname origin 'v*.*.*' | grep -v '\^{}' | head -1 | sed 's#.*refs/tags/##' || true)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ -n "$tag" ]; then git fetch --depth=1 origin "refs/tags/$tag:refs/tags/$tag"; fi
 
       - name: Check released changelog sections
+        if: steps.release-tag.outputs.tag != ''
         run: npm run check:released-changelogs
 
   # Pi Roam's repository-wide checks: fast (seconds), and the ones a push straight to main has broken unseen
   # (2026-12-14): plugin tests import only their own files and /v1* (api-surface), every mutation rule finds its line
   # (mutation-paths), no strict assert takes a DOM element (assert-operands), every built-in message has German
   # (catalogs), and the entry points export exactly what they pin (entry-points). Pi Roam needs Node 26.
-  pi-roam-checks:
+  a-pi-roam-checks:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -112,19 +116,19 @@ jobs:
 
   # Pi Roam's whole suite, browser tests included, over 32 machines: a job of this workflow, so whatever waits for CI
   # (the release workflows, preview-packages.yml, whoever pushed) waits for it too. Not on pull requests: started by
-  # hand for a branch (pi-roam-tests.yml).
-  pi-roam-tests:
+  # hand for a branch (a-pi-roam-tests.yml).
+  a-pi-roam-tests:
     if: github.event_name == 'push'
     # Workspace-relative as build-binaries.yml calls its own: actionlint refuses GitHub's `$/` form yet.
-    uses: ./.github/workflows/pi-roam-tests.yml # zizmor: ignore[self-repository]
+    uses: ./.github/workflows/a-pi-roam-tests.yml # zizmor: ignore[self-repository]
     permissions:
       contents: read
 
   # The test hook (`/v1/testing/register`) leans on Node's experimental `stripTypeScriptTypes` and module hooks: its
-  # test also runs on Pi Roam's floor (`engines.node`), which is also the release's pinned Node (pi-roam-release.yml's
+  # test also runs on Pi Roam's floor (`engines.node`), which is also the release's pinned Node (a-pi-roam-release.yml's
   # NODE_VERSION), beside the current Node 26 above. When the two part, list both.
-  pi-roam-register-floor:
-    name: pi-roam-register-floor (${{ matrix.node }})
+  a-pi-roam-register-floor:
+    name: a-pi-roam-register-floor (${{ matrix.node }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -182,7 +186,7 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Build the pi-env daemon
+      - name: Build the a-pi-env daemon
         if: matrix.name == 'other'
         run: npm run build:daemon --workspace packages/env
 

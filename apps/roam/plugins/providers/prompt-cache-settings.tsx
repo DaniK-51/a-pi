@@ -1,6 +1,6 @@
 // A model provider's prompt cache settings in its Settings part (`PromptCacheSettings`, `/v1/web/providers`), shown
 // only while its models have prompt cache tiers (`ModelProviderPromptCache`, read on the server from each model's
-// definition). Each tier is named as pi-ai names it, with the lifetimes its models give it. Each change is sent at once;
+// definition). Each tier is named as a-pi-ai names it, with the lifetimes its models give it. Each change is sent at once;
 // without `set` (no Manage, or the part shown read-only) the rows can't be changed.
 
 import {
@@ -12,7 +12,7 @@ import {
 	useAction,
 	useHeld,
 	useMessages,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { ModelProviderPromptCache, type PromptCacheRetention } from "./contract.ts";
 import type { PromptCacheSettingsProps } from "./contract.web.ts";
 import { messages } from "./messages.ts";

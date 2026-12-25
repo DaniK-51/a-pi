@@ -7,11 +7,10 @@
 // and with it the list, shows only while one is not archived). Stopping is the subagent's own composer's, as for the
 // main one.
 
-import { Button, Collapsible, IconButton, type IconButtonProps, Tooltip } from "@earendil-works/elanor-react";
-import { matchesWords, type SessionId } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey, ModelChoice } from "@earendil-works/pi-roam/v1/harness";
-import type { ProviderRows } from "@earendil-works/pi-roam/v1/providers";
-import type { ConversationInfo, SubagentRow } from "@earendil-works/pi-roam/v1/sessions";
+import { matchesWords, type SessionId } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey, ModelChoice } from "@danik-51/a-pi-roam/v1/harness";
+import type { ProviderRows } from "@danik-51/a-pi-roam/v1/providers";
+import type { ConversationInfo, SubagentRow } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	ArchiveIcon,
 	CallSplitIcon,
@@ -22,10 +21,11 @@ import {
 	UnarchiveIcon,
 	useAction,
 	useMessages,
-} from "@earendil-works/pi-roam/v1/web";
-import { useSessionModels } from "@earendil-works/pi-roam/v1/web/providers";
-import { type SessionAgent, TimeAgo, useFailureWords, useSessionAgent } from "@earendil-works/pi-roam/v1/web/sessions";
-import { WorkingMark } from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web";
+import { useSessionModels } from "@danik-51/a-pi-roam/v1/web/providers";
+import { type SessionAgent, TimeAgo, useFailureWords, useSessionAgent } from "@danik-51/a-pi-roam/v1/web/sessions";
+import { WorkingMark } from "@danik-51/a-pi-roam/v1/web/transcript";
+import { Button, Collapsible, IconButton, type IconButtonProps, Tooltip } from "@earendil-works/elanor-react";
 import {
 	cloneElement,
 	memo,

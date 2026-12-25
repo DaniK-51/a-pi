@@ -22,7 +22,7 @@ describe("a test job's built-ins", () => {
 	});
 
 	it("leaves a root linking another folder to the live watcher", async (t) => {
-		const dir = await mkdtemp(join(tmpdir(), "pi-roam-linked-"));
+		const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-linked-"));
 		t.after(() => rm(dir, { recursive: true, force: true }));
 		const root = join(dir, "plugins");
 		await mkdir(root);
@@ -31,7 +31,7 @@ describe("a test job's built-ins", () => {
 	});
 
 	it("fails a process waiting for a change to the guarded tree, naming the file and what to do", async (t) => {
-		const root = await mkdtemp(join(tmpdir(), "pi-roam-guarded-"));
+		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-guarded-"));
 		t.after(() => rm(root, { recursive: true, force: true }));
 		await mkdir(join(root, "one"));
 		const file = join(root, "one", "server.ts");

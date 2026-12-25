@@ -6,12 +6,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 // Runs in a page: what it calls comes from a component's module.
-import "@earendil-works/pi-roam/v1/testing/component";
-import type { KindName, ThingId } from "@earendil-works/pi-roam/v1";
+import "@danik-51/a-pi-roam/v1/testing/component";
+import type { KindName, ThingId } from "@danik-51/a-pi-roam/v1";
 
-import { McpServerKind } from "@earendil-works/pi-roam/v1/mcp";
-import { RadiusAccount, RadiusMachine, RadiusModels } from "@earendil-works/pi-roam/v1/radius";
-import { SettingsIcon } from "@earendil-works/pi-roam/v1/web";
+import { McpServerKind } from "@danik-51/a-pi-roam/v1/mcp";
+import { RadiusAccount, RadiusMachine, RadiusModels } from "@danik-51/a-pi-roam/v1/radius";
+import { SettingsIcon } from "@danik-51/a-pi-roam/v1/web";
 import { floorLayout } from "../floor.tsx";
 import { floorOf, type GlobalThing } from "../global-things.ts";
 

@@ -2,7 +2,7 @@
 
 // Checks that released pi versions can use the model catalog we are about to publish.
 //
-// Problem: pi.dev serves each published catalog to every released pi at or above
+// Problem: github.com/DaniK-51/a-pi serves each published catalog to every released pi at or above
 // MINIMUM_PI_VERSION. Released clients use it right away, without updating pi.
 // If the catalog needs code they don't have, they break.
 //
@@ -11,8 +11,8 @@
 // anthropic-messages, so 1.2.0 sent requests to the wrong API and they failed.
 //
 // Check: build the model list a released client would end up with (its built-in
-// models, overlaid by the new catalog), and compile the release's pi-ai source
-// against it. pi-ai's types tie each provider to the APIs it implements, so a
+// models, overlaid by the new catalog), and compile the release's a-pi-ai source
+// against it. a-pi-ai's types tie each provider to the APIs it implements, so a
 // model with an API its provider lacks is a type error.
 //
 // Only the latest release on npm is checked. If it is older than
@@ -31,7 +31,7 @@ import { parseArgs } from "node:util";
 import { MINIMUM_PI_VERSION } from "./model-catalog-minimum-version.mjs";
 import { compareModelCatalogPiVersions } from "./model-catalog-protocol.ts";
 
-const PI_AI_PACKAGE = "@earendil-works/pi-ai";
+const PI_AI_PACKAGE = "@danik-51/a-pi-ai";
 
 /** Read a release's built-in model data (`dist/providers/data`) as model lists by provider. */
 function readBuiltinModels(dataDir) {
@@ -76,7 +76,15 @@ function main() {
 	const { values } = parseArgs({ options: { catalog: { type: "string" } } });
 	const catalogPath = resolve(values.catalog ?? join(root, ".artifacts/model-catalog/models.all.json"));
 
-	const release = run("npm", ["view", PI_AI_PACKAGE, "version"], root).trim();
+	let release;
+	try {
+		release = run("npm", ["view", PI_AI_PACKAGE, "version"], root).trim();
+	} catch (error) {
+		// Not published yet (a repository before its first release): no released pi receives this catalog.
+		if (!String(error).includes("E404")) throw error;
+		console.log(`Skipped: ${PI_AI_PACKAGE} has no release on npm yet, so no released pi receives this catalog.`);
+		return;
+	}
 	if (compareModelCatalogPiVersions(release, MINIMUM_PI_VERSION) < 0) {
 		console.log(
 			`Skipped: the latest release ${release} is older than MINIMUM_PI_VERSION ${MINIMUM_PI_VERSION}, so no released pi receives this catalog.`,
@@ -105,13 +113,13 @@ function main() {
 
 		console.log("Installing the release's dependencies...");
 		run("npm", ["ci", "--ignore-scripts", "--no-audit", "--no-fund"], releaseDir);
-		// pi-ai's types depend on the declarations of its workspace dependencies.
+		// a-pi-ai's types depend on the declarations of its workspace dependencies.
 		const { dependencies } = JSON.parse(readFileSync(join(releaseDir, "packages/ai/package.json"), "utf8"));
-		for (const name of Object.keys(dependencies).filter((name) => name.startsWith("@earendil-works/"))) {
+		for (const name of Object.keys(dependencies).filter((name) => name.startsWith("@danik-51/"))) {
 			run("npm", ["run", "build", "--workspace", name], releaseDir);
 		}
 
-		console.log("Type-checking the release's pi-ai with the merged models...");
+		console.log("Type-checking the release's a-pi-ai with the merged models...");
 		run(process.execPath, ["packages/ai/scripts/hydrate-model-catalog.ts", mergedPath], releaseDir);
 		try {
 			run(process.execPath, ["node_modules/typescript/bin/tsc", "-p", "packages/ai/tsconfig.build.json", "--noEmit"], releaseDir);
@@ -120,8 +128,8 @@ function main() {
 				[
 					error.message,
 					"",
-					`The model catalog does not type-check against pi ${release}'s pi-ai (errors above).`,
-					`pi.dev serves it to released pi >= ${MINIMUM_PI_VERSION}, so those clients would receive models`,
+					`The model catalog does not type-check against pi ${release}'s a-pi-ai (errors above).`,
+					`github.com/DaniK-51/a-pi serves it to released pi >= ${MINIMUM_PI_VERSION}, so those clients would receive models`,
 					"their code cannot handle, e.g. a model whose api its provider does not implement.",
 					"If the change is intended, set MINIMUM_PI_VERSION in scripts/model-catalog-minimum-version.mjs",
 					"to the next release in the same commit.",

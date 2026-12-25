@@ -8,12 +8,12 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { CommandScope } from "@earendil-works/pi-roam/v1/web";
-import { OpenConversationProvider } from "@earendil-works/pi-roam/v1/web/transcript";
+import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { CommandScope } from "@danik-51/a-pi-roam/v1/web";
+import { OpenConversationProvider } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { menuClosed, menuRows, openMenu, pickRow } from "../../../test/command-menu.ts";

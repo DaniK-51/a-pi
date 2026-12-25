@@ -10,9 +10,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT, forbidden, withAbortSignal } from "@earendil-works/pi-roam/v1";
-import type { EntriesQuery } from "@earendil-works/pi-roam/v1/sessions";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT, forbidden, withAbortSignal } from "@danik-51/a-pi-roam/v1";
+import type { EntriesQuery } from "@danik-51/a-pi-roam/v1/sessions";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { actionOverlap } from "../../../test/action-overlap.ts";
 import { collected, eventually } from "../../../test/until.ts";
 import { ConversationModel, ConversationModels, type FeedRef, type Run } from "../conversation-model.ts";

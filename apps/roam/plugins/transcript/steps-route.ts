@@ -1,9 +1,9 @@
 // The steps view's piece of the address (`~side/pi.transcript.steps/<conversation>/<run>[/<step>]`): the conversation,
 // the run by its first step's id and the step opened in it. No piece is the view without a run.
 
-import { checkValue } from "@earendil-works/pi-roam/v1";
-import { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import type { RouteShape } from "@earendil-works/pi-roam/v1/web";
+import { checkValue } from "@danik-51/a-pi-roam/v1";
+import { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import type { RouteShape } from "@danik-51/a-pi-roam/v1/web";
 import type { StepsSpot } from "./contract.web.ts";
 
 /** The steps view's route shape: a run and its opened step, or none. */

@@ -8,7 +8,7 @@ import {
 	McpSignInCancelledError,
 	type OAuthChallenge,
 	OAuthIssuerMismatchError,
-} from "@earendil-works/pi-mcp/oauth";
+} from "@danik-51/a-pi-mcp/oauth";
 import { afterEach, describe, expect, it } from "vitest";
 import { InMemoryAuthStorageBackend } from "../src/core/auth-storage.ts";
 import {
@@ -29,7 +29,7 @@ describe("MCP OAuth refresh", () => {
 	async function signedIn() {
 		const server = await startOAuthMcpServer();
 		cleanups.push(server.close);
-		const lockDir = mkdtempSync(join(tmpdir(), "pi-mcp-refresh-"));
+		const lockDir = mkdtempSync(join(tmpdir(), "a-pi-mcp-refresh-"));
 		cleanups.push(() => rmSync(lockDir, { recursive: true, force: true }));
 		// Stores sharing the credential file and lock directory stand in for separate pi processes.
 		const backend = new InMemoryAuthStorageBackend();

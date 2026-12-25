@@ -1,14 +1,14 @@
 // The Radius plugin on the server: the Pi's sign-in to Radius, its models, machines and MCP server, remote access, and
-// This device's own pi-env agent at Radius.
+// This device's own a-pi-env agent at Radius.
 // It syncs the connected organization's people and groups (`roster-sync.ts`) and carries the sign-in over a restore
 // (`restore-carry-over.ts`), tells each person whether they are linked to Radius (`my-link.ts`), and says which Pi a
 // Radius server id names (`pi-relay.ts`).
 
-import { contribute, defineFacet, type Reference } from "@earendil-works/pi-roam/v1";
-import type { Connection } from "@earendil-works/pi-roam/v1/server";
-import { CredentialFlows } from "@earendil-works/pi-roam/v1/server/auth";
-import { type MachineHost, MachineHosts } from "@earendil-works/pi-roam/v1/server/environments";
-import { ModelDefinitions } from "@earendil-works/pi-roam/v1/server/providers";
+import { contribute, defineFacet, type Reference } from "@danik-51/a-pi-roam/v1";
+import type { Connection } from "@danik-51/a-pi-roam/v1/server";
+import { CredentialFlows } from "@danik-51/a-pi-roam/v1/server/auth";
+import { type MachineHost, MachineHosts } from "@danik-51/a-pi-roam/v1/server/environments";
+import { ModelDefinitions } from "@danik-51/a-pi-roam/v1/server/providers";
 import { serveAccount } from "./account.ts";
 import { type AccountAccess, RADIUS_SIGN_IN, RadiusAccountSignIn, serveAccountSignIn } from "./account-sign-in.ts";
 import { serveCommands } from "./commands.ts";

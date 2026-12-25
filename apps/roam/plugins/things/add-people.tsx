@@ -6,9 +6,8 @@
 // their session make that session Private in the same commit (target §11, "A setup agent"), so the sheet says so before
 // Add; while that is unknown, Add waits.
 
-import { Button, Heading, Stack, Text } from "@earendil-works/elanor-react";
-import type { Rung, ThingId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { RUNGS } from "@earendil-works/pi-roam/v1";
+import type { Rung, ThingId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { RUNGS } from "@danik-51/a-pi-roam/v1";
 import {
 	ArrowBackIcon,
 	PickRow,
@@ -18,8 +17,9 @@ import {
 	useMessages,
 	useNarrowViewport,
 	useWorkspace,
-} from "@earendil-works/pi-roam/v1/web";
-import { useDialog } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { useDialog } from "@danik-51/a-pi-roam/v1/web/kit";
+import { Button, Heading, Stack, Text } from "@earendil-works/elanor-react";
 import { createElement, useEffect, useId, useRef, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import { page, RUNG_WORD } from "./page-messages.ts";

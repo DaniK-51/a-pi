@@ -1,4 +1,4 @@
-import type { AgentTool, ThinkingLevel } from "@earendil-works/pi-agent-core";
+import type { AgentTool, ThinkingLevel } from "@danik-51/a-pi-agent-core";
 import {
 	fauxAssistantMessage,
 	fauxToolCall,
@@ -6,7 +6,7 @@ import {
 	type JsonObject,
 	type Model,
 	type Usage,
-} from "@earendil-works/pi-ai";
+} from "@danik-51/a-pi-ai";
 import { Type } from "typebox";
 import { afterEach, describe, expect, it } from "vitest";
 import type { BuildSystemPromptOptions, ExtensionAPI } from "../../src/index.ts";
@@ -197,7 +197,7 @@ describe("AgentSession model and extension characterization", () => {
 		expect(harness.session.thinkingLevel).toBe("high");
 	});
 
-	// Regression test for https://github.com/earendil-works/pi/issues/11806
+	// Regression test for https://github.com/DaniK-51/a-pi/issues/11806
 	it("cycles to the only scoped model and to the first scoped model from outside the scope", async () => {
 		const harness = await createHarness({
 			models: [

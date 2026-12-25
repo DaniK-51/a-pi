@@ -4,15 +4,15 @@
 import { mkdir, mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
 import {
 	FileSyncStateStore,
 	FileSystemSyncRemote,
 	NodeExecutionEnv,
 	Things,
 	uploadSession,
-} from "@earendil-works/pi-roam/v1/server";
-import { caseServer } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/server";
+import { caseServer } from "@danik-51/a-pi-roam/v1/testing";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { BackupKind, type PiBackup } from "../contract.ts";
 import { messages } from "../messages.ts";
@@ -21,7 +21,7 @@ import { holds, type StoreAtRadius } from "./radius-backups.ts";
 /** Backs a Pi's server store up as `device` into `folder`, as the Pi `device` leaves it there: three commits. */
 async function backedUpInto(folder: string, device: string): Promise<void> {
 	const opened = await storeWithWriter();
-	const state = await mkdtemp(join(tmpdir(), "pi-roam-restore-case-"));
+	const state = await mkdtemp(join(tmpdir(), "a-pi-roam-restore-case-"));
 	try {
 		for (const n of [1, 2, 3]) await opened.add(n);
 		const files = new NodeExecutionEnv({ cwd: folder });
@@ -55,7 +55,7 @@ export async function radiusHolds(backups: readonly PiBackup[]): Promise<void> {
  * `answered` of which are never answered: a restore of it stops at those.
  */
 export async function radiusHoldsBack(device: string, answered: number, total: number): Promise<void> {
-	const folder = await mkdtemp(join(tmpdir(), "pi-roam-restore-case-"));
+	const folder = await mkdtemp(join(tmpdir(), "a-pi-roam-restore-case-"));
 	try {
 		await backedUpInto(folder, device);
 		const remote = new FileSystemSyncRemote(new NodeExecutionEnv({ cwd: folder }), folder);

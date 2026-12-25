@@ -9,8 +9,8 @@
 // nothing, even after a sign-out or another sign-in. The Radius machines need nothing: the sync lists them from the
 // account once signed in, and makes each under its Radius server id, so the restored machines are the ones it finds.
 
-import { contribute, type FacetHost, type PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
-import { RestoreCarryOvers, restoreCarryOver } from "@earendil-works/pi-roam/v1/server/backup";
+import { contribute, type FacetHost, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
+import { RestoreCarryOvers, restoreCarryOver } from "@danik-51/a-pi-roam/v1/server/backup";
 import { CarriedSignIn, RadiusAccountSignIn } from "./account-sign-in.ts";
 import { radiusPlugin } from "./plugin.ts";
 

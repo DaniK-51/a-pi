@@ -12,8 +12,8 @@
 // server applies it to its own state, which may well take it. A widget only draws from `watch` and changes through
 // `change`: the optimism is this module's.
 
-import { applyImmutable, type Draft, type Op, track } from "@earendil-works/chord/delta";
-import type { Static } from "@earendil-works/pi-roam/v1";
+import type { Static } from "@danik-51/a-pi-roam/v1";
+import { applyImmutable, type Draft, type Op, track } from "@danik-51/chord/delta";
 import type { WidgetStateValue } from "./contract.ts";
 
 /** A widget's state: one JSON object. */

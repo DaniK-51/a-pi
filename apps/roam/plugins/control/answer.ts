@@ -1,9 +1,9 @@
 // The control plugin's answers: to `apply` (`ApplyAnswer`, `/v1/server`), the apply's record and its lines, a record's
-// one text (what `pi-roam apply` prints and the agents' apply tool's text); to a switch (`SwitchAnswer`: what `pi-roam
+// one text (what `a-pi-roam apply` prints and the agents' apply tool's text); to a switch (`SwitchAnswer`: what `a-pi-roam
 // plugin on|off` prints, the agents' switch tool's text), a refusal in words that say what to send instead; to `config`
 // and `config-check` (the report, or a failure's own words: no error's text crosses the socket); the agents' restart
 // tool's text; and a plugin source change's lines and whether it failed (`sourceAnswer`: the tools, their cards and
-// `pi-roam plugin`).
+// `a-pi-roam plugin`).
 
 import {
 	type AppliedHost,
@@ -21,8 +21,8 @@ import {
 	type SwitchRefusal,
 	type SwitchRequest,
 	shownVersion,
-} from "@earendil-works/pi-roam/v1";
-import type { ApplyAnswer, ConfigCheck, SwitchAnswer } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import type { ApplyAnswer, ConfigCheck, SwitchAnswer } from "@danik-51/a-pi-roam/v1/server";
 import type { FailedStart } from "./agent-contract.ts";
 import {
 	type InstallAnswer,
@@ -44,7 +44,7 @@ export type Named = (plugin: string) => string;
 export const AS_RECORDED: Named = (plugin) => plugin;
 
 /**
- * `record` with its lines, a restart needed naming `restartBy` as what applies it (`pi-roam restart`, a tool's name),
+ * `record` with its lines, a restart needed naming `restartBy` as what applies it (`a-pi-roam restart`, a tool's name),
  * then the installs Apply left (one line for those waiting for `npm install`, one for those only a restart of Pi
  * loads), each plugin as `named` names it.
  */
@@ -83,7 +83,7 @@ export function applyAnswer(record: ApplyRecord, restartBy: string, named: Named
 
 /**
  * What an answer says to send instead of a refused switch (the named plugins with `more` too, the named plugins alone),
- * and what applies a restart its rollout needs (`pi-roam restart`, a tool's name).
+ * and what applies a restart its rollout needs (`a-pi-roam restart`, a tool's name).
  */
 export type SwitchHints = {
 	also(named: readonly string[], more: readonly string[]): string;
@@ -119,7 +119,7 @@ export function switchAnswer(request: SwitchRequest, answer: SwitchedAnswer, hin
 	};
 }
 
-/** A plugin's state in a few words: after a switch, and in `pi-roam plugin list`'s notes. */
+/** A plugin's state in a few words: after a switch, and in `a-pi-roam plugin list`'s notes. */
 export const STATE_WORDS: Readonly<Record<PluginEntryStateKind, string>> = {
 	refused: "refused",
 	refused_running: "refused, still running",
@@ -374,7 +374,7 @@ function rowState(row: SourceRow): string {
 	const { state } = row;
 	switch (state.kind) {
 		case "failed":
-			return `couldn't install: ${state.why} (pi-roam plugin retry ${row.source})`;
+			return `couldn't install: ${state.why} (a-pi-roam plugin retry ${row.source})`;
 		case "working":
 			return `${state.step}…`;
 		case "pending":

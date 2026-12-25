@@ -1,9 +1,9 @@
 // Owns the rebuildable SQLite index and purges it as part of permanent session removal.
 
 import { join } from "node:path";
-import { allow, constant, defineFacet, deny, type PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { SessionRemoved } from "@earendil-works/pi-roam/v1/server/sessions";
+import { allow, constant, defineFacet, deny, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { SessionRemoved } from "@danik-51/a-pi-roam/v1/server/sessions";
 import { SearchHistory } from "./contract.ts";
 import { SearchDatabase } from "./database.ts";
 import { SearchIndex } from "./own.server.ts";

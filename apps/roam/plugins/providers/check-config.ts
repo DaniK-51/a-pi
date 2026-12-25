@@ -3,14 +3,14 @@
 // setters, `replaceConfig`, owners' key values, the agents' tool through the setters). A refusal is a value-free text:
 // it names fields and rules, never a value from the configuration.
 
-import { checkValue, type MessageData } from "@earendil-works/pi-roam/v1";
+import { checkValue, type MessageData } from "@danik-51/a-pi-roam/v1";
 import { isReference } from "./config-value.ts";
 import { messages } from "./messages.ts";
 import { FileProvider, type FileProviderValue } from "./models-file-schema.ts";
 import { isCompatibleApi } from "./own.ts";
 
 /**
- * Whose configuration it is: a built-in kind's (its pi-ai provider `providerType` and the APIs that provider streams),
+ * Whose configuration it is: a built-in kind's (its a-pi-ai provider `providerType` and the APIs that provider streams),
  * or the compatible kind's.
  */
 export type CheckKind =
@@ -56,7 +56,7 @@ export function checkConfig(kind: CheckKind, config: unknown, from: CheckFrom): 
 
 /**
  * Why `config` is not pi's provider entry (the open schema alone, no rule), as a value-free text; `undefined` when it
- * is one: what a stored configuration is read again with, since pi-ai's schema may change under it.
+ * is one: what a stored configuration is read again with, since a-pi-ai's schema may change under it.
  */
 export function schemaProblem(config: unknown): MessageData | undefined {
 	const problem = checkValue(FileProvider, config);

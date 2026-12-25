@@ -16,11 +16,11 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until, uuidv7, Workspace, withTicks } from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { INPUT_ENTRY, inputMentions, type PlacedMention } from "@earendil-works/pi-roam/v1/harness";
-import type { MentionTypeName } from "@earendil-works/pi-roam/v1/mentions";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, until, uuidv7, Workspace, withTicks } from "@danik-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { INPUT_ENTRY, inputMentions, type PlacedMention } from "@danik-51/a-pi-roam/v1/harness";
+import type { MentionTypeName } from "@danik-51/a-pi-roam/v1/mentions";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
 import {
 	ids,
 	owner,
@@ -31,9 +31,9 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import { type EntryRecord, fauxAssistantMessage } from "@earendil-works/pi-roam/v1/worker";
-import { Expansion } from "@earendil-works/pi-roam/v1/worker/mentions";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { type EntryRecord, fauxAssistantMessage } from "@danik-51/a-pi-roam/v1/worker";
+import { Expansion } from "@danik-51/a-pi-roam/v1/worker/mentions";
 import { harnessBuiltIns } from "../../../test/support.ts";
 import { eventually } from "../../../test/until.ts";
 import { type TemplatesId, TemplatesKind } from "../contract.ts";

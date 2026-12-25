@@ -9,7 +9,7 @@ import {
 	PluginError,
 	type Reference,
 	type ThingId,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	admitOwner,
 	ServerRuntime,
@@ -17,7 +17,7 @@ import {
 	ThingKinds,
 	ThingRecords,
 	Things,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import { FileVaultKind, VaultRecovery } from "./contract.ts";
 import { EncryptedValueStore } from "./encrypted-value-store.ts";
 import { messages } from "./messages.ts";

@@ -1,11 +1,11 @@
-// What the Pi's `pi.json` `plugins.off` and `plugins.on` entries did (target §21, "On and off"; `pi-roam config` prints
+// What the Pi's `pi.json` `plugins.off` and `plugins.on` entries did (target §21, "On and off"; `a-pi-roam config` prints
 // it): the reporter `pi.plugin-state`'s entries for one generation, each judged against the plugins listed now and the
 // rule's other sources. A name that is no plugin name, or one in both lists, is not applied; an entry asking the other
 // way from what the device policy denies, the base keeps on or the required set needs loses to it, saying so with the
 // position in force; one asking what those hold applies; a name no plugin has is kept, waiting for one; every other
 // entry is applied. Value-free: an entry's text names the plugin, never another value.
 
-import { bool, type PluginName } from "@earendil-works/pi-roam/v1";
+import { bool, type PluginName } from "@danik-51/a-pi-roam/v1";
 import { pluginNameProblem } from "./api/v1/shared/plugin.ts";
 import type { PluginSwitch } from "./api/v1/shared/plugin-state.ts";
 import type { ConfigEntryReport, ConfigReport, ConfigState } from "./config/config-file.ts";

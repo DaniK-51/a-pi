@@ -4,8 +4,7 @@
 // whose answer it changed (`pane-screens.ts`): the pane takes only what stays while screens change (the list, the
 // calls), and its parts are memo components with stable props.
 
-import { Text } from "@earendil-works/elanor-react";
-import type { SessionId } from "@earendil-works/pi-roam/v1";
+import type { SessionId } from "@danik-51/a-pi-roam/v1";
 import {
 	type Action,
 	ConfirmSheet,
@@ -16,9 +15,10 @@ import {
 	useMessages,
 	useNarrowViewport,
 	type ViewRoute,
-} from "@earendil-works/pi-roam/v1/web";
-import { useMachines } from "@earendil-works/pi-roam/v1/web/environments";
-import type { SidePartProps } from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web";
+import { useMachines } from "@danik-51/a-pi-roam/v1/web/environments";
+import type { SidePartProps } from "@danik-51/a-pi-roam/v1/web/transcript";
+import { Text } from "@earendil-works/elanor-react";
 import { memo, useRef } from "react";
 import type { TerminalId } from "./contract.ts";
 import { EmptyPane } from "./empty-pane.tsx";

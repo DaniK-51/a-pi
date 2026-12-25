@@ -13,7 +13,7 @@
 // the memberships the link added: `removePeople`), naming those it removes from the Pi as well (the people the link
 // made whom nothing else names: `goes`).
 
-import type { GroupId, LinkPerson, LinkRow, ThingId, WorkspaceId } from "@earendil-works/pi-roam/v1";
+import type { GroupId, LinkPerson, LinkRow, ThingId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import {
 	ActionRow,
 	CheckRow,
@@ -28,8 +28,8 @@ import {
 	useLinks,
 	useMessages,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
-import { useInviteLink, useInviteLinks } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { useInviteLink, useInviteLinks } from "@danik-51/a-pi-roam/v1/web/kit";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import { HoldError } from "./hold-error.tsx";

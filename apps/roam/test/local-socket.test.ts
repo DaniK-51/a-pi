@@ -28,8 +28,8 @@ import { connect, createServer, type Server, type Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/chord/context";
-import { processLock } from "@earendil-works/chord/workers";
+import { BACKGROUND_CONTEXT as context, withCancel } from "@danik-51/chord/context";
+import { processLock } from "@danik-51/chord/workers";
 import { pipeOf } from "../src/local-pipe.ts";
 import {
 	askServer,
@@ -45,7 +45,7 @@ import {
 let dir: string;
 
 beforeEach(async () => {
-	dir = await mkdtemp(join(tmpdir(), "pi-roam-sock-"));
+	dir = await mkdtemp(join(tmpdir(), "a-pi-roam-sock-"));
 });
 
 /** What a case opened, closed after it also when it failed: a holder left open would keep the runner from ending. */
@@ -122,7 +122,7 @@ describe("a local socket", () => {
 	// temporary socket listening in the private directory.
 	it("ends a take waiting for its guard when its context aborts, leaving nothing behind", async () => {
 		const path = join(dir, "server.sock");
-		const guard = await processLock(`pi-roam-socket:${path}`, context);
+		const guard = await processLock(`a-pi-roam-socket:${path}`, context);
 		try {
 			const { context: cancellable, cancel } = withCancel(context);
 			const taking = takeSocket(path, cancellable);

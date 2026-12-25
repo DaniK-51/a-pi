@@ -46,8 +46,8 @@ format="$(jq -c .format "$manifest")"
 [ "$format" = 2 ] || fail "$manifest is of format $format, not 2"
 build="$(jq -r .build "$manifest")"
 [[ "$build" =~ ^[0-9]{12}$ ]] || fail "$manifest names no build: $build"
-# Every piece, `<file> <sha256> <size>` per line: the Pi Roam piece, then each system's Node and pi-env pieces.
-jq -r '[.pieces["pi-roam"]] + [.pieces.node[]] + [.pieces.piEnv[]] | .[] | "\(.file) \(.sha256) \(.size)"' "$manifest" \
+# Every piece, `<file> <sha256> <size>` per line: the Pi Roam piece, then each system's Node and a-pi-env pieces.
+jq -r '[.pieces["a-pi-roam"]] + [.pieces.node[]] + [.pieces.piEnv[]] | .[] | "\(.file) \(.sha256) \(.size)"' "$manifest" \
 	>"$work/pieces"
 while read -r file hash size; do
 	[[ "$file" =~ ^[A-Za-z0-9._-]+\.tar\.gz$ ]] || fail "$manifest names a piece $file"

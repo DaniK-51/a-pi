@@ -9,9 +9,9 @@
 // session's work ending meanwhile ends the follower's work. Anchors no registry row names (a spawn cut off between its
 // Durable conversation and A's row) are ended when the harness opens.
 
-import { type Context, contribute, defineFacet, until, withTicks } from "@earendil-works/pi-roam/v1";
-import { type ConversationKey, conversationId, MANAGE } from "@earendil-works/pi-roam/v1/harness";
-import { defineExtension, LiveDoc } from "@earendil-works/pi-roam/v1/worker";
+import { type Context, contribute, defineFacet, until, withTicks } from "@danik-51/a-pi-roam/v1";
+import { type ConversationKey, conversationId, MANAGE } from "@danik-51/a-pi-roam/v1/harness";
+import { defineExtension, LiveDoc } from "@danik-51/a-pi-roam/v1/worker";
 import {
 	againAll,
 	againWhen,
@@ -23,8 +23,8 @@ import {
 	SessionSettings,
 	type SessionSettings as Settings,
 	thingHarness,
-} from "@earendil-works/pi-roam/v1/worker/harness";
-import { emptyQueue, stopConversation } from "@earendil-works/pi-roam/v1/worker/sessions";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
+import { emptyQueue, stopConversation } from "@danik-51/a-pi-roam/v1/worker/sessions";
 import { agentTools } from "./agent-tools.ts";
 import { type SubagentToolsId, SubagentToolsKind } from "./contract.ts";
 import { endOrphans } from "./orphans.ts";

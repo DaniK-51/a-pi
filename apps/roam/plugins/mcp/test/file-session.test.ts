@@ -1,5 +1,5 @@
 // The servers of `mcp.json` files in a real session (`testHarness`, the environments plugin's worker facet giving This
-// device's environment and starting its programs; with `PI_ROAM_LOCAL_PI_ENV=1` through pi-env's daemon, the path
+// device's environment and starting its programs; with `PI_ROAM_LOCAL_PI_ENV=1` through a-pi-env's daemon, the path
 // remote machines take), the session working in a folder of the case's own, the home in a folder of its own: the
 // machine's file's server gives its tools in code mode (`mcp__<server>__<tool>`), which a script calls; a server thing
 // of the same name keeps the plain name and the file's server gets a short hash; Pi's MCP files thing with the
@@ -22,11 +22,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until, withTicks } from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import type { Location } from "@earendil-works/pi-roam/v1/harness";
-import { makeThing, OneThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { CredentialSignIns } from "@earendil-works/pi-roam/v1/server/auth";
+import { BACKGROUND_CONTEXT as context, until, withTicks } from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import type { Location } from "@danik-51/a-pi-roam/v1/harness";
+import { makeThing, OneThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import { CredentialSignIns } from "@danik-51/a-pi-roam/v1/server/auth";
 import {
 	ids,
 	owner as machineOwner,
@@ -37,8 +37,8 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@danik-51/a-pi-roam/v1/worker";
 import { harnessBuiltIns, runningProcess } from "../../../test/support.ts";
 import { eventually } from "../../../test/until.ts";
 import { McpServerKind } from "../contract.ts";
@@ -81,7 +81,7 @@ before(async () => {
 after(() => shared && closePi(shared));
 
 beforeEach(async () => {
-	folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-mcp-session-")));
+	folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-mcp-session-")));
 	home = process.env.HOME;
 	// This device resolves `~` with the home of the process (Node's `homedir()`, a daemon started from it).
 	process.env.HOME = join(folder, "home");

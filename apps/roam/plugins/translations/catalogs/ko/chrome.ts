@@ -1,7 +1,7 @@
 // Korean catalog for pi.chrome.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/web/chrome";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/web/chrome";
 
 const USED: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
 const DAY: Intl.DateTimeFormatOptions = { dateStyle: "medium" };
@@ -84,9 +84,9 @@ export const catalog = {
 		policyChanged: (fields: readonly string[], origins: readonly string[]) =>
 			`기기 정책 변경됨: ${LIST.format(fields)} (${LIST.format(origins)})`,
 		policyInvalid: "기기 정책에 문제가 있습니다. 문제를 해결할 때까지 서버가 다음번에 시작되지 않습니다:",
-		policyCheck: "자세한 내용은 pi-roam config check에서 확인하세요.",
+		policyCheck: "자세한 내용은 a-pi-roam config check에서 확인하세요.",
 		ownFolderOff: (origin: string) =>
-			`내 플러그인 폴더(pi-roam paths: plugins)를 불러오지 않음: 기기 정책으로 설정됨 (${origin})`,
+			`내 플러그인 폴더(a-pi-roam paths: plugins)를 불러오지 않음: 기기 정책으로 설정됨 (${origin})`,
 		problems: "불러오지 못한 플러그인",
 		lastApply: (seq: number) => `최근 적용 #${seq}`,
 		lastApplyLabel: "최근 적용",

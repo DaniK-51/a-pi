@@ -4,7 +4,7 @@
 // own worker and the server also get one model's definition (refused for a provider not listed or a model it doesn't
 // offer) and the merged rows filtered by a search; of a workspace that is no session it lists none. `agents: "new"`
 // lists what a new session's agents there would get, for anyone present there. Each listed provider is named by its
-// thing ("Personal Anthropic"; `names` and the rows' `name`), its pi-ai provider's name beside it, so two logins of one
+// thing ("Personal Anthropic"; `names` and the rows' `name`), its a-pi-ai provider's name beside it, so two logins of one
 // provider are told apart. `ModelProviderModels` names the provider, never the thing, follows the thing's own `models`
 // list row by row (an unchanged model keeping its row; the session's list follows it), and lists no models of a thing
 // removed while followed, reporting no failure.
@@ -28,9 +28,9 @@ import {
 	type Reference,
 	type SessionId,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { thingServer } from "@earendil-works/pi-roam/v1/server";
-import { ids, refused, testModelProvider, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { thingServer } from "@danik-51/a-pi-roam/v1/server";
+import { ids, refused, testModelProvider, within } from "@danik-51/a-pi-roam/v1/testing";
 import { FauxModelProvider, fauxServer } from "../../../test/faux-model-provider.ts";
 import { collected } from "../../../test/until.ts";
 import { builtInModelProviders, DEFAULT_PROMPT_CACHE, ModelInfo, ModelProvider, SessionModels } from "../contract.ts";

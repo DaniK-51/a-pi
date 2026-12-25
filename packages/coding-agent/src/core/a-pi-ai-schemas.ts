@@ -1,5 +1,5 @@
 /**
- * pi-ai's configuration schemas (built with pi-schema) as TypeBox schemas, for the coding agent's own TypeBox-built
+ * a-pi-ai's configuration schemas (built with a-pi-schema) as TypeBox schemas, for the coding agent's own TypeBox-built
  * configuration schemas (models.json, settings.json): the same JSON, typed for TypeBox's `Static`.
  */
 
@@ -8,7 +8,7 @@ import {
 	ProviderCompatSchema as ProviderCompatJsonSchema,
 	type SystemOneCompat,
 	SystemOneCompatSchema as SystemOneCompatJsonSchema,
-} from "@earendil-works/pi-ai/providers/compat-schema";
+} from "@danik-51/a-pi-ai/providers/compat-schema";
 import {
 	type ModelCost,
 	ModelCostSchema as ModelCostJsonSchema,
@@ -22,7 +22,7 @@ import {
 	ModelThinkingLevelSchema as ModelThinkingLevelJsonSchema,
 	type ThinkingLevelMap,
 	ThinkingLevelMapSchema as ThinkingLevelMapJsonSchema,
-} from "@earendil-works/pi-ai/providers/model-schema";
+} from "@danik-51/a-pi-ai/providers/model-schema";
 import { Type } from "typebox";
 
 export const ProviderCompatSchema = Type.Unsafe<ProviderCompat>(ProviderCompatJsonSchema);

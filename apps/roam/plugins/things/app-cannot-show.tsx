@@ -2,8 +2,7 @@
 // Open with its default replaces, so the screen that couldn't show the place is no Back step. That default is the
 // target's own view, never the address without `?app=`: there the path's Opens with may name the same app again.
 
-import { Button, EmptyState, Text } from "@earendil-works/elanor-react";
-import type { ViewId } from "@earendil-works/pi-roam/v1";
+import type { ViewId } from "@danik-51/a-pi-roam/v1";
 import {
 	Apps,
 	type Destination,
@@ -15,9 +14,10 @@ import {
 	useNames,
 	useNarrowViewport,
 	useRegistry,
-} from "@earendil-works/pi-roam/v1/web";
-import { AppTiles } from "@earendil-works/pi-roam/v1/web/chrome";
-import { useViewOrder, type ViewPick } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { AppTiles } from "@danik-51/a-pi-roam/v1/web/chrome";
+import { useViewOrder, type ViewPick } from "@danik-51/a-pi-roam/v1/web/kit";
+import { Button, EmptyState, Text } from "@earendil-works/elanor-react";
 import { page } from "./page-messages.ts";
 import styles from "./page-parts.module.css";
 

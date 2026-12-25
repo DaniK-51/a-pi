@@ -13,7 +13,6 @@
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import {
 	type ChordStore,
 	BACKGROUND_CONTEXT as context,
@@ -29,16 +28,17 @@ import {
 	Server,
 	sqliteBackend,
 	str,
-} from "@earendil-works/pi-roam/v1";
-import type { BackupStatus } from "@earendil-works/pi-roam/v1/backup";
+} from "@danik-51/a-pi-roam/v1";
+import type { BackupStatus } from "@danik-51/a-pi-roam/v1/backup";
 import {
 	FileSyncStateStore,
 	FileSystemSyncRemote,
 	FlushScheduler,
 	NodeExecutionEnv,
 	uploadSession,
-} from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { openNodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 import type { DeviceId } from "../plugins/backup/own.ts";
 import { StreamedUpload } from "../plugins/backup/streamed-upload.ts";
 import { BackupUploader } from "../plugins/backup/uploader.ts";
@@ -217,7 +217,7 @@ async function relay(dir: string): Promise<void> {
 }
 
 if (globalThis.gc === undefined) throw new Error("bench: run with --expose-gc");
-const dir = await mkdtemp(join(tmpdir(), "pi-roam-bench-backup-"));
+const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-bench-backup-"));
 try {
 	await commitCost(dir);
 	await upload(dir);

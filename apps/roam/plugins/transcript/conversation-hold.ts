@@ -3,10 +3,10 @@
 // child may take it). While a part holds the feed ready, the model follows its view through the part's `useAction`
 // of the feed (its `overlap` of the language when it began: a language change follows nothing again).
 
-import type { SessionId } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { AgentConversation } from "@earendil-works/pi-roam/v1/sessions";
-import { type Held, useAction, useHeld } from "@earendil-works/pi-roam/v1/web";
+import type { SessionId } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { AgentConversation } from "@danik-51/a-pi-roam/v1/sessions";
+import { type Held, useAction, useHeld } from "@danik-51/a-pi-roam/v1/web";
 import { useEffect, useEffectEvent, useMemo } from "react";
 import type { ConversationModel, ConversationModels } from "./conversation-model.ts";
 

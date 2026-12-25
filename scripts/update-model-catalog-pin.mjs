@@ -27,7 +27,7 @@ async function fetchRevision(revision) {
 /**
  * Discover the newest published catalog. It is generated from main, which is
  * what this checkout builds. Do not send `pi-version`: on main it is the last
- * released version, and pi.dev answers it with the catalog for released
+ * released version, and github.com/DaniK-51/a-pi answers it with the catalog for released
  * clients, which predates any `MINIMUM_PI_VERSION` bump main depends on.
  */
 async function fetchLiveCatalog() {

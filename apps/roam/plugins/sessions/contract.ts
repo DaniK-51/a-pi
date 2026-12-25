@@ -1,7 +1,7 @@
-// The sessions plugin's contract (`@earendil-works/pi-roam/v1/sessions`, target §9, §20): the agent thing and session kind.
+// The sessions plugin's contract (`@danik-51/a-pi-roam/v1/sessions`, target §9, §20): the agent thing and session kind.
 // The objects between a session's worker and the server and a person's recent folders are the plugin's own (`own.ts`).
 
-import type { EntryId } from "@earendil-works/pi-durable";
+import type { EntryId } from "@danik-51/a-pi-durable";
 import {
 	admin,
 	arr,
@@ -35,8 +35,8 @@ import {
 	ViewId,
 	viewer,
 	whileFollowed,
-} from "@earendil-works/pi-roam/v1";
-import { MachineId } from "@earendil-works/pi-roam/v1/environments";
+} from "@danik-51/a-pi-roam/v1";
+import { MachineId } from "@danik-51/a-pi-roam/v1/environments";
 import {
 	ConversationKey,
 	InputAuthor,
@@ -45,8 +45,8 @@ import {
 	ModelChoice,
 	SentMention,
 	ToolsAllowlist,
-} from "@earendil-works/pi-roam/v1/harness";
-import { defineMentionType, MentionPart, type MentionTypeName } from "@earendil-works/pi-roam/v1/mentions";
+} from "@danik-51/a-pi-roam/v1/harness";
+import { defineMentionType, MentionPart, type MentionTypeName } from "@danik-51/a-pi-roam/v1/mentions";
 import { messages } from "./messages.ts";
 import { sessionsPlugin } from "./plugin.ts";
 
@@ -518,7 +518,7 @@ export const ImageRef = union([
 export type ImageRef = Static<typeof ImageRef>;
 
 /**
- * An image part as the feed sends it, in place of pi-ai's `{ type: "image", data, mimeType }`: its type, where its
+ * An image part as the feed sends it, in place of a-pi-ai's `{ type: "image", data, mimeType }`: its type, where its
  * bytes are, and its size in pixels when its header says it (`null` otherwise), so a row lays it out before it loads.
  */
 export type ImageReference = {
@@ -695,7 +695,7 @@ export const AgentConversation = sessionsPlugin.remote("agent-conversation", {
 	},
 });
 
-/** Dollars spent, by kind: the five amounts of pi-ai's `Usage["cost"]`, summed. */
+/** Dollars spent, by kind: the five amounts of a-pi-ai's `Usage["cost"]`, summed. */
 const Costs = obj({
 	input: num({ min: 0 }),
 	output: num({ min: 0 }),

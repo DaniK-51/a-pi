@@ -13,7 +13,7 @@ let repository: Promise<{ readonly source: string }> | undefined;
 
 export async function server(): Promise<ComponentServer> {
 	repository ??= gitRepository("given", plugin("acme.given"), folders().temp);
-	const dataDir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-no-checks-")));
+	const dataDir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-no-checks-")));
 	await writeFile(join(dataDir, "pi.json"), JSON.stringify({ plugins: { updateChecks: false } }), { mode: 0o600 });
 	const { close, ...root } = await overRoot({ dataDir });
 	return {

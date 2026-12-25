@@ -28,11 +28,11 @@ import {
 	str,
 	type ThingId,
 	unknown,
-} from "@earendil-works/pi-roam/v1";
-import { flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { Gives, makeThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { CredentialSignIns } from "@earendil-works/pi-roam/v1/server/auth";
-import { RestoreCarryOvers, restoreCarryOver } from "@earendil-works/pi-roam/v1/server/backup";
+} from "@danik-51/a-pi-roam/v1";
+import { flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import { Gives, makeThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import { CredentialSignIns } from "@danik-51/a-pi-roam/v1/server/auth";
+import { RestoreCarryOvers, restoreCarryOver } from "@danik-51/a-pi-roam/v1/server/backup";
 import { BUILT_IN_PROVIDERS, builtInKindOf, ModelProvider, ProviderId, ProviderTypeId } from "./contract.ts";
 import { type LoginPlace, ModelProviderStore, Route } from "./own.server.ts";
 import { providersPlugin } from "./plugin.ts";

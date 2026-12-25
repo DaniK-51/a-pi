@@ -13,8 +13,8 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE } from "@danik-51/a-pi-roam/v1/testing";
 import { applyMarked, piSettings } from "../../../test/page-tools.ts";
 
 /** The Policy page's address. */
@@ -60,7 +60,7 @@ describe("the owner's Policy page", { skip: BROWSER_SKIP }, () => {
 				);
 				await page.browser.evaluate("history.back()");
 				await page.browser.wait(`location.pathname === ${JSON.stringify(settings)}`);
-				// A deep link (from `pi-roam config`, an agent) lands on it directly.
+				// A deep link (from `a-pi-roam config`, an agent) lands on it directly.
 				await page.open(POLICY);
 				await page.browser.wait(`${text('[data-chrome-policy-lock="pi.mcp.files"]')}.includes("Locked")`);
 				assert.deepEqual(page.browser.errors, []);
@@ -88,7 +88,7 @@ describe("the owner's Policy page", { skip: BROWSER_SKIP }, () => {
 	});
 
 	it("draws the lock row by the new code once an edit of it is applied while it shows (desktop)", async () => {
-		const dir = await mkdtemp(join(tmpdir(), "pi-roam-chrome-copy-"));
+		const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-chrome-copy-"));
 		const copy = join(dir, "chrome");
 		await cp(fileURLToPath(new URL("../", import.meta.url)), copy, {
 			recursive: true,

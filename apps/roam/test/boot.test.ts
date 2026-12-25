@@ -1,4 +1,4 @@
-// The boot smoke: a Pi launched as `pi-roam` launches it, on a fresh data directory. `pi-roam` prints the owner link;
+// The boot smoke: a Pi launched as `a-pi-roam` launches it, on a fresh data directory. `a-pi-roam` prints the owner link;
 // the link's page posts its fragment's token to the owner provider, which answers a sign-in token (no cookie set); a
 // client links with that token as its link's second subprotocol, as the page does; `Me` answers the owner's person; a
 // document made by server code in Pi (the boot plugin's command) is readable and writable by the owner. The base's
@@ -20,9 +20,9 @@ import {
 	TOKEN_PROTOCOL,
 	webSocketLink,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { LINK_PROTOCOL } from "../src/app.ts";
 import { COMMAND } from "../src/install.ts";
 import { exchange, serverSocket } from "../src/local-socket.ts";
@@ -41,7 +41,7 @@ const OLD_OWNER_PATH = "/_p4/sign-in/owner/";
 const BOOT = fileURLToPath(new URL("./plugins/boot/", import.meta.url));
 
 it("signs the owner in through the owner link of a fresh Pi, who reads and writes a document server code made in Pi", async (t) => {
-	const home = await temporaryHome("pi-roam-boot-");
+	const home = await temporaryHome("a-pi-roam-boot-");
 	const env = envWithHome(home);
 	const roam = async (...args: string[]) =>
 		(await run(process.execPath, [...COMMAND, ...args], { env, timeout: 60_000 })).stdout;
@@ -53,7 +53,7 @@ it("signs the owner in through the owner link of a fresh Pi, who reads and write
 	await mkdir(configDir, { recursive: true, mode: 0o700 });
 	await cp(BOOT, join(configDir, "plugins", "boot"), { recursive: true });
 
-	// `pi-roam` starts the Pi and prints its owner link.
+	// `a-pi-roam` starts the Pi and prints its owner link.
 	const started = await roam("--port", "0");
 	const printed = /port (\d+)\. Open http:\/\/127\.0\.0\.1:\d+\/_pi-roam\/sign-in\/owner\/#(\S+)$/m.exec(started);
 	assert.ok(printed !== null, started);

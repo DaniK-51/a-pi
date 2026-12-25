@@ -16,7 +16,7 @@ import { manifest, SERVER } from "./plugins-root-files.ts";
 
 /** Polls' page facet, which names what a case's page errors are found by (`pageErrors`). */
 const WEB = [
-	'import { defineFacet } from "@earendil-works/pi-roam/v1";',
+	'import { defineFacet } from "@danik-51/a-pi-roam/v1";',
 	"function List(words) {",
 	'	return [words, "polls first place"];',
 	"}",
@@ -69,7 +69,7 @@ export function pluginsRoot(): string {
 
 /** A server over a root of its own; `options` more of its options. */
 export async function overRoot(options: ComponentServer["options"] = {}): Promise<ComponentServer> {
-	const root = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-plugins-root-")));
+	const root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-plugins-root-")));
 	for (const [path, text] of Object.entries(FILES)) {
 		await mkdir(dirname(join(root, path)), { recursive: true });
 		await writeFile(join(root, path), text);

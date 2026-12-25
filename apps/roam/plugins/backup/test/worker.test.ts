@@ -28,11 +28,11 @@ import {
 	plugin,
 	Server,
 	union,
-} from "@earendil-works/pi-roam/v1";
-import { INPUT_ENTRY } from "@earendil-works/pi-roam/v1/harness";
-import { ids, testPlugin } from "@earendil-works/pi-roam/v1/testing";
-import { WorkerBusy, WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";
-import { type OpenHarness, SessionHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { INPUT_ENTRY } from "@danik-51/a-pi-roam/v1/harness";
+import { ids, testPlugin } from "@danik-51/a-pi-roam/v1/testing";
+import { WorkerBusy, WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";
+import { type OpenHarness, SessionHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { eventually } from "../../../test/until.ts";
 import { BackupStatus, BackupTargetId } from "../contract.ts";
 import { type DeviceId, SessionBackup } from "../own.ts";

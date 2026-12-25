@@ -17,9 +17,9 @@ import {
 	type SessionId,
 	type Source,
 	sessionOf,
-} from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -31,8 +31,8 @@ import {
 	TEST_MODEL_PROVIDER,
 	testModelProvider,
 	type Viewport,
-} from "@earendil-works/pi-roam/v1/testing";
-import type { EntryId } from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/testing";
+import type { EntryId } from "@danik-51/a-pi-roam/v1/worker";
 import { TranscriptProbe } from "../../../test/plugins/transcript-probe/contract.ts";
 import { asAgents } from "../../../test/sessions-server.ts";
 import { beforeLoad, frames } from "../../../test/transcript-page.ts";

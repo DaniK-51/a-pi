@@ -3,14 +3,7 @@
 // caller's motion here, stamped with who they are, and hands out `motion`; nothing is stored, and a lost event is
 // replaced by the next.
 
-import {
-	callerKeyOf,
-	event,
-	type FacetHost,
-	method,
-	type PiRoamPrincipal,
-	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+import { callerKeyOf, event, type FacetHost, method, type PiRoamPrincipal, WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import { BoardId, Motion } from "./contract.ts";
 import { canvasPlugin } from "./plugin.ts";
 

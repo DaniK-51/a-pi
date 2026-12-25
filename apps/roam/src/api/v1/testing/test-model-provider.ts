@@ -3,10 +3,10 @@
 // like the built-in plugins; nothing of it is in `/v1/server`.
 
 import { join } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
-import type { PiRoamPrincipal, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { ProviderId } from "@earendil-works/pi-roam/v1/providers";
-import { makeThing, Things } from "@earendil-works/pi-roam/v1/server";
+import type { PiRoamPrincipal, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { ProviderId } from "@danik-51/a-pi-roam/v1/providers";
+import { makeThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import type { Context } from "@danik-51/chord/context";
 import { ROOT } from "../../../install.ts";
 import { FauxModelProvider } from "./faux-model-provider/contract.ts";
 import type { TestServer } from "./test-server.ts";

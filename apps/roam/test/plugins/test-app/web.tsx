@@ -22,7 +22,7 @@
 // (`pi.things.person`, `pi.things.group`). The global app at its piece `bar` fills the title bar with wide items, one
 // of them mounted later though declared first.
 
-import { defineFacet, type PersonId, Translations, type ViewId, type WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { defineFacet, type PersonId, Translations, type ViewId, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import {
 	AppCannotShow,
 	type AppProps,
@@ -41,8 +41,8 @@ import {
 	type WorkspaceViewProps,
 	workspacePage,
 	workspaceView,
-} from "@earendil-works/pi-roam/v1/web";
-import { TitleBarItem, TitleBarTitle, useChrome } from "@earendil-works/pi-roam/v1/web/chrome";
+} from "@danik-51/a-pi-roam/v1/web";
+import { TitleBarItem, TitleBarTitle, useChrome } from "@danik-51/a-pi-roam/v1/web/chrome";
 import {
 	activatePane,
 	applyPaneEdit,
@@ -54,7 +54,7 @@ import {
 	paneTree,
 	parsePaneTree,
 	startPaneDrag,
-} from "@earendil-works/pi-roam/v1/web/layout";
+} from "@danik-51/a-pi-roam/v1/web/layout";
 import { type ReactNode, useRef, useState } from "react";
 import {
 	TestApp,

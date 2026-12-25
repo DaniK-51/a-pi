@@ -3,9 +3,8 @@
 // and a pick changes only its value (`configure`), so another person's change meanwhile stays. One column, desktop and
 // phone alike.
 
-import { Stack } from "@earendil-works/elanor-react";
-import type { ThingId } from "@earendil-works/pi-roam/v1";
-import { MANAGE } from "@earendil-works/pi-roam/v1/harness";
+import type { ThingId } from "@danik-51/a-pi-roam/v1";
+import { MANAGE } from "@danik-51/a-pi-roam/v1/harness";
 import {
 	CheckRow,
 	ErrorLine,
@@ -21,8 +20,9 @@ import {
 	useMessages,
 	useOverriddenStart,
 	useWatch,
-} from "@earendil-works/pi-roam/v1/web";
-import { LimitRow, type LimitRowProps, ManageRow } from "@earendil-works/pi-roam/v1/web/harness";
+} from "@danik-51/a-pi-roam/v1/web";
+import { LimitRow, type LimitRowProps, ManageRow } from "@danik-51/a-pi-roam/v1/web/harness";
+import { Stack } from "@earendil-works/elanor-react";
 import { useState } from "react";
 import {
 	CODING_TOOLS,

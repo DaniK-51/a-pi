@@ -5,12 +5,12 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { AgentTools } from "@earendil-works/pi-roam/v1/harness";
-import { messages as radius } from "@earendil-works/pi-roam/v1/radius";
-import { ForwardCarriers } from "@earendil-works/pi-roam/v1/server/ports";
-import { BROWSER_SKIP, DESKTOP, ids, PHONE, SHOTS } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { AgentTools } from "@danik-51/a-pi-roam/v1/harness";
+import { messages as radius } from "@danik-51/a-pi-roam/v1/radius";
+import { ForwardCarriers } from "@danik-51/a-pi-roam/v1/server/ports";
+import { BROWSER_SKIP, DESKTOP, ids, PHONE, SHOTS } from "@danik-51/a-pi-roam/v1/testing";
 import { codingWorld } from "../../../test/coding-world.ts";
 import { pathTo, press } from "../../../test/page-tools.ts";
 import { Box, type TestCarrier } from "../../../test/plugins/ports-carrier/contract.ts";

@@ -22,8 +22,8 @@ import {
 	type Watchable,
 	Workspace,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey, Gives, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey, Gives, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
 import type { AgentThingId } from "./contract.ts";
 import { FactsPublisher } from "./facts.ts";
 import { nameSession } from "./first-message-name.ts";

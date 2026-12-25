@@ -10,9 +10,9 @@
 // folders its answer names near it (`WrittenPath`): a press tries it in each where it names nothing where it was placed,
 // so the same words in two answers are two chips, each checked on its own.
 
-import type { JsonValue } from "@earendil-works/pi-roam/v1";
-import type { MentionTypeName } from "@earendil-works/pi-roam/v1/mentions";
-import type { PathReading, PathSubject } from "@earendil-works/pi-roam/v1/web/mentions";
+import type { JsonValue } from "@danik-51/a-pi-roam/v1";
+import type { MentionTypeName } from "@danik-51/a-pi-roam/v1/mentions";
+import type { PathReading, PathSubject } from "@danik-51/a-pi-roam/v1/web/mentions";
 import { createContext, use, useCallback, useMemo, useSyncExternalStore } from "react";
 import type { ChipCheck } from "./mention-chip.tsx";
 

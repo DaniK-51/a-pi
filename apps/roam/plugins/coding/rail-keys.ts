@@ -4,8 +4,8 @@
 // and Cmd+K doesn't list it. Its keys are the platforms' own for a context menu, which Chromium on macOS turns into no
 // `contextmenu` event. Registered by the web facet (`railKeys`).
 
-import type { FacetSelf } from "@earendil-works/pi-roam/v1";
-import { type Command, command } from "@earendil-works/pi-roam/v1/web";
+import type { FacetSelf } from "@danik-51/a-pi-roam/v1";
+import { type Command, command } from "@danik-51/a-pi-roam/v1/web";
 import { messages } from "./messages.ts";
 import { codingPlugin } from "./plugin.ts";
 

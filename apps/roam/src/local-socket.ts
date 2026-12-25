@@ -13,7 +13,7 @@
 // leaves an inert temporary file, never swept by name: another starter's live one looks the same.
 //
 // A socket's path is short (`MAX_SOCKET_PATH_BYTES`) and a data directory on macOS is long, so a longer path goes
-// through a symbolic link to the data directory in a folder private to the user (pi-env's `docs/paths.md`). The link
+// through a symbolic link to the data directory in a folder private to the user (a-pi-env's `docs/paths.md`). The link
 // holds no state (the socket file stays the lock) and is made again when missing or wrong. Its folder is trusted only
 // in a parent no one else may change: whoever could swap the link could have the command trust a socket outside the
 // data directory.
@@ -25,9 +25,9 @@ import { chmod, lstat, mkdir, readlink, rename, stat, symlink } from "node:fs/pr
 import { connect, createServer, type Server, type Socket } from "node:net";
 import { basename, dirname, isAbsolute, join } from "node:path";
 import { promisify } from "node:util";
-import { type Context, withAbortSignal } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import { processLock } from "@earendil-works/chord/workers";
+import { type Context, withAbortSignal } from "@danik-51/chord/context";
+import type { JsonValue } from "@danik-51/chord/json";
+import { processLock } from "@danik-51/chord/workers";
 import type { EpochMs } from "./api/v1/shared/ids.ts";
 import { type FailedStart, isFailedStarts } from "./files.ts";
 import type { HandOver } from "./hand-over.ts";
@@ -50,14 +50,14 @@ export type ServerRequest =
 
 /**
  * What the server answers its `status`: still starting (no port yet), or running. `workers`: the pids of its session
- * workers' processes, each the leader of a process group of its own (`pi-roam stop`'s kill ends them too).
+ * workers' processes, each the leader of a process group of its own (`a-pi-roam stop`'s kill ends them too).
  */
 export type ServerStatus =
 	| {
 			readonly kind: "starting";
 			readonly pid: number;
 			readonly workers: readonly number[];
-			/** What the start does now, value-free ("loading the plugins"): `pi-roam start` prints each new one. */
+			/** What the start does now, value-free ("loading the plugins"): `a-pi-roam start` prints each new one. */
 			readonly step?: string;
 	  }
 	| {
@@ -296,7 +296,7 @@ export async function checkSocketPaths(dataDir: string): Promise<void> {
 			? "and XDG_RUNTIME_DIR names no folder for a short link to it"
 			: `and so is its short link ${linked}`;
 	throw new Error(
-		`pi-roam: the socket path ${path} is ${bytes} bytes, longer than the ${MAX_SOCKET_PATH_BYTES} this system allows, ${why}; use a data directory with a shorter path`,
+		`a-pi-roam: the socket path ${path} is ${bytes} bytes, longer than the ${MAX_SOCKET_PATH_BYTES} this system allows, ${why}; use a data directory with a shorter path`,
 	);
 }
 
@@ -316,7 +316,7 @@ export async function socketAddress(path: string): Promise<string> {
 export async function shortLink(dir: string): Promise<string> {
 	const folder = await linkFolder();
 	if (folder === undefined)
-		throw new Error(`pi-roam: no folder for a short link to ${dir}: XDG_RUNTIME_DIR is not set`);
+		throw new Error(`a-pi-roam: no folder for a short link to ${dir}: XDG_RUNTIME_DIR is not set`);
 	await checkPrivate(dirname(folder));
 	await mkdir(folder, { mode: 0o700 }).catch((error: NodeJS.ErrnoException) => {
 		// Something else there by that name: refused below.
@@ -325,7 +325,7 @@ export async function shortLink(dir: string): Promise<string> {
 	// Its parent is the user's alone: a folder there that is no directory of the user's was not made by Pi Roam.
 	const found = await lstat(folder);
 	if (!found.isDirectory() || found.uid !== process.getuid!()) {
-		throw new Error(`pi-roam: ${folder} is not a directory of this user's; remove it`);
+		throw new Error(`a-pi-roam: ${folder} is not a directory of this user's; remove it`);
 	}
 	await chmod(folder, 0o700);
 	const link = linkIn(folder, dir);
@@ -350,7 +350,7 @@ async function checkPrivate(dir: string): Promise<void> {
 	const { uid, mode } = await stat(dir);
 	if (uid === process.getuid!() && (mode & 0o077) === 0) return;
 	throw new Error(
-		`pi-roam: ${dir} is not private to this user (mode ${(mode & 0o777).toString(8)}); it can hold no short link`,
+		`a-pi-roam: ${dir} is not private to this user (mode ${(mode & 0o777).toString(8)}); it can hold no short link`,
 	);
 }
 
@@ -380,7 +380,7 @@ function darwinUserTemp(): Promise<string> {
 		({ stdout }) => {
 			const said = stdout.trim();
 			// A trust boundary: another program's output.
-			if (!said.startsWith("/")) throw new Error(`pi-roam: getconf DARWIN_USER_TEMP_DIR said "${said}"`);
+			if (!said.startsWith("/")) throw new Error(`a-pi-roam: getconf DARWIN_USER_TEMP_DIR said "${said}"`);
 			return said;
 		},
 	);
@@ -444,7 +444,7 @@ function answered(line: string, path: string): Turn {
 	try {
 		return { kind: "reply", reply: { kind: "answered", answer: JSON.parse(line) } };
 	} catch {
-		throw new Error(`pi-roam: ${path} answered no JSON`);
+		throw new Error(`a-pi-roam: ${path} answered no JSON`);
 	}
 }
 
@@ -524,7 +524,7 @@ async function known<A>(
 	const reply = await exchange(path, request, ms);
 	if (reply.kind !== "answered") return reply;
 	if (is(reply.answer)) return { kind: "answered", answer: reply.answer };
-	throw new Error(`pi-roam: ${path} answered ${JSON.stringify(reply.answer).slice(0, 200)}`);
+	throw new Error(`a-pi-roam: ${path} answered ${JSON.stringify(reply.answer).slice(0, 200)}`);
 }
 
 /**
@@ -566,11 +566,11 @@ async function placed(
 async function guardOf(path: string, context: Context) {
 	const deadline = AbortSignal.timeout(GUARD_MS);
 	try {
-		return await processLock(`pi-roam-socket:${path}`, withAbortSignal(deadline, context));
+		return await processLock(`a-pi-roam-socket:${path}`, withAbortSignal(deadline, context));
 	} catch (error) {
 		if (!deadline.aborted || context.abortSignal?.aborted === true) throw error;
 		throw new Error(
-			`pi-roam: the take guard of ${path} stayed held for ${GUARD_MS / 1000} s: another process holds it (on Linux and Android any local user can)`,
+			`a-pi-roam: the take guard of ${path} stayed held for ${GUARD_MS / 1000} s: another process holds it (on Linux and Android any local user can)`,
 		);
 	}
 }
@@ -582,7 +582,7 @@ async function heldAt(path: string): Promise<boolean> {
 		throw error;
 	});
 	if (found === undefined) return false;
-	if (!found.isSocket()) throw new Error(`pi-roam: ${path} is not a socket; remove it if no Pi runs there`);
+	if (!found.isSocket()) throw new Error(`a-pi-roam: ${path} is not a socket; remove it if no Pi runs there`);
 	const address = await socketAddress(path);
 	return new Promise<boolean>((resolve, reject) => {
 		const socket = connect(address);
@@ -780,5 +780,5 @@ export function applyNotDone(dataDir: string, waited: number, status: ServerStat
 		waiting === null
 			? "the server does not say what it waits on"
 			: `it waits on ${waiting.on} since ${new Date(waiting.since).toISOString()}`;
-	return `pi-roam: the apply on ${dataDir} did not finish within ${waited / 60_000} min; ${what}`;
+	return `a-pi-roam: the apply on ${dataDir} did not finish within ${waited / 60_000} min; ${what}`;
 }

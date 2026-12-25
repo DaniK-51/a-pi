@@ -3,8 +3,8 @@
 // input, changed by a switch or `configure` in the value's transaction (two at once both hold), and retired with its
 // thing by the base. The plugin makes no thing itself but through its `seed`.
 
-import { arr, defineFacet, obj } from "@earendil-works/pi-roam/v1";
-import { thingServer } from "@earendil-works/pi-roam/v1/server";
+import { arr, defineFacet, obj } from "@danik-51/a-pi-roam/v1";
+import { thingServer } from "@danik-51/a-pi-roam/v1/server";
 import { CONTEXT_SWITCHES, ContextSwitch, ContextToolsKind, DEFAULT_SEARCH_LIMIT, SearchLimit } from "./contract.ts";
 import { contextPlugin } from "./plugin.ts";
 

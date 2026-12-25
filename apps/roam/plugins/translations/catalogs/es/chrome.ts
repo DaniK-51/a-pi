@@ -1,7 +1,7 @@
 // Spanish catalog for pi.chrome.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/web/chrome";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/web/chrome";
 
 const USED: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
 const DAY: Intl.DateTimeFormatOptions = { dateStyle: "medium" };
@@ -92,9 +92,9 @@ export const catalog = {
 			`Política del dispositivo modificada: ${LIST.format(fields)} (${LIST.format(origins)})`,
 		policyInvalid:
 			"La política del dispositivo tiene un problema. El servidor no podrá volver a iniciarse hasta que se corrija:",
-		policyCheck: "pi-roam config check da más detalles.",
+		policyCheck: "a-pi-roam config check da más detalles.",
 		ownFolderOff: (origin: string) =>
-			`Tus carpetas de complementos (pi-roam paths: plugins) no se cargan: lo establece la política del dispositivo (${origin})`,
+			`Tus carpetas de complementos (a-pi-roam paths: plugins) no se cargan: lo establece la política del dispositivo (${origin})`,
 		problems: "Complementos no cargados",
 		lastApply: (seq: number) => `Última aplicación de cambios n.º ${seq}`,
 		lastApplyLabel: "Última aplicación de cambios",

@@ -2,7 +2,7 @@
 // it now, the system prompt and tools the model has (replayed from the context's system messages, so what was sent,
 // never a fresh render), the context's messages by size, and its Durable documents.
 
-import type { Context } from "@earendil-works/pi-roam/v1";
+import type { Context } from "@danik-51/a-pi-roam/v1";
 import {
 	type Agent,
 	AgentDoc,
@@ -14,7 +14,7 @@ import {
 	type Message,
 	ProviderDoc,
 	UsageDoc,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import type {
 	AgentDetail,
 	ContextDetail,
@@ -77,7 +77,7 @@ function agentDetail(agent: Agent): AgentDetail {
 }
 
 /**
- * The prompt and tools the model has: the context's system messages replayed in order, as pi-ai's
+ * The prompt and tools the model has: the context's system messages replayed in order, as a-pi-ai's
  * `getCurrentSystemMessage` does (a section set in place, `null` removes it, one set again appends; tools removed, then
  * added).
  */

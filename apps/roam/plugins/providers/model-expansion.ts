@@ -13,13 +13,13 @@ import {
 	until,
 	withCancel,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type Availability,
 	type ExpandAt,
 	type MentionTypeWorker,
 	mentionExpander,
-} from "@earendil-works/pi-roam/v1/worker/mentions";
+} from "@danik-51/a-pi-roam/v1/worker/mentions";
 import { SessionModels } from "./contract.ts";
 import { ModelMention, type ModelSubject, ThinkingMention, type ThinkingSubject } from "./model-mention.ts";
 import { ModelProviderModels, NOT_OFFERED } from "./own.ts";
@@ -91,7 +91,7 @@ export const MODEL_EXPANDER: MentionTypeWorker<ModelSubject> = {
 	},
 };
 
-/** What the block reads of a model's definition (pi-ai's `Model`). */
+/** What the block reads of a model's definition (a-pi-ai's `Model`). */
 type Defined = { readonly name: string };
 
 /** How long the composer's check of a model takes at most before it marks the model unreadable. */
@@ -118,7 +118,7 @@ async function offered(
 	// refuses every model as not offered.
 	await until(models.complete, (complete) => complete, waiting);
 	try {
-		// The server answers pi-ai's definition of a model it offers (`SessionModels.definition`): it has a name.
+		// The server answers a-pi-ai's definition of a model it offers (`SessionModels.definition`): it has a name.
 		return { model: (await models.definition(subject, ctx)) as Defined, listed: models };
 	} catch (error) {
 		if (error instanceof PluginError && error.code === NOT_OFFERED) return undefined;

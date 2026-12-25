@@ -22,8 +22,8 @@ import {
 	type PiRoamPrincipal,
 	type SessionId,
 	type Watchable,
-} from "@earendil-works/pi-roam/v1";
-import { givesTo, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { givesTo, Things } from "@danik-51/a-pi-roam/v1/server";
 import { liveHost, RunningTerminalsRegistry, type TerminalHost } from "./host.ts";
 import { tmuxKey } from "./keys.ts";
 import { sessionLocations, worksOn } from "./locations.ts";

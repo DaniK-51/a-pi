@@ -3,7 +3,7 @@
 // growing with what is written. Escape or a press outside commits; an empty text adds nothing (an existing one emptied
 // is erased). It stops at `TEXT_MAX` characters and says so under the field.
 
-import { ErrorLine, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { ErrorLine, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { useEffect, useRef, useState } from "react";
 import styles from "./board.module.css";
 import type { Camera } from "./camera.ts";

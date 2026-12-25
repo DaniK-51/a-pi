@@ -11,13 +11,13 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
-import { AgentsFilesKind } from "@earendil-works/pi-roam/v1/prompt";
-import { DESKTOP, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { useHeld, useWorkspace } from "@earendil-works/pi-roam/v1/web";
-import { Theme } from "@earendil-works/pi-roam/v1/web/chrome";
+} from "@danik-51/a-pi-roam/v1";
+import { MyPreferences } from "@danik-51/a-pi-roam/v1/preferences";
+import { AgentsFilesKind } from "@danik-51/a-pi-roam/v1/prompt";
+import { DESKTOP, PHONE } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useHeld, useWorkspace } from "@danik-51/a-pi-roam/v1/web";
+import { Theme } from "@danik-51/a-pi-roam/v1/web/chrome";
 import { waitFor } from "@testing-library/dom";
 import { memo, useEffect } from "react";
 import {

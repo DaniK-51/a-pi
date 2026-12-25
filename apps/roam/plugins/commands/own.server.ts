@@ -1,13 +1,13 @@
 // The Pi's and the device policy's `keybindings.json` as the commands plugin declares it to the config reader (target
 // §21, "Commands and keys"; target §28): comments and trailing commas taken; the entries raw, each checked by the plugin
-// (`keybindings-file.ts`), so one bad entry is skipped and reported, never the whole file dropped; what `pi-roam
+// (`keybindings-file.ts`), so one bad entry is skipped and reported, never the whole file dropped; what `a-pi-roam
 // config` may show: a key's text and whether it has args, never the args (any JSON a handler takes).
 
-import { type JsonValue, map, parseKey, unknown } from "@earendil-works/pi-roam/v1";
-import { defineConfigFile } from "@earendil-works/pi-roam/v1/server";
+import { type JsonValue, map, parseKey, unknown } from "@danik-51/a-pi-roam/v1";
+import { defineConfigFile } from "@danik-51/a-pi-roam/v1/server";
 import { commandsPlugin } from "./plugin.ts";
 
-/** The reporter of the file's entries (`pi-keys-server.ts`): `pi-roam config check` waits for its report. */
+/** The reporter of the file's entries (`pi-keys-server.ts`): `a-pi-roam config check` waits for its report. */
 export const KEYS_REPORTER = commandsPlugin.id("keys");
 
 /** The Pi's `keybindings.json` and the device policy's, both layers apart. */

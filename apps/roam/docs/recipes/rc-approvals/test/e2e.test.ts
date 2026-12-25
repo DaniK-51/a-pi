@@ -25,10 +25,10 @@ import {
 	uuidv7,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { makeThing, makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
-import { AgentConversation, AgentKind, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { makeThing, makeWorkspace, Things } from "@danik-51/a-pi-roam/v1/server";
+import { AgentConversation, AgentKind, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	callAnswer,
 	ids,
@@ -39,8 +39,8 @@ import {
 	testModelProvider,
 	testServer,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import type { ConversationView, EntryRecord } from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/testing";
+import type { ConversationView, EntryRecord } from "@danik-51/a-pi-roam/v1/web";
 import { RulesKind } from "../contract.ts";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));

@@ -1,8 +1,8 @@
 // Core only, side-effect free: no generated catalogs, no provider factories,
 // no api-registry, no OAuth implementations, no compat. Provider factories
-// live under "@earendil-works/pi-ai/providers/*", API implementations under
-// "@earendil-works/pi-ai/api/*", the old global API under
-// "@earendil-works/pi-ai/compat".
+// live under "@danik-51/a-pi-ai/providers/*", API implementations under
+// "@danik-51/a-pi-ai/api/*", the old global API under
+// "@danik-51/a-pi-ai/compat".
 export type {
 	AnthropicEffort,
 	AnthropicMessagesSettings,

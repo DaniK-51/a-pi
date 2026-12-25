@@ -26,9 +26,9 @@ import {
 	until,
 	Workspace,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
 import {
 	builtInPlugin,
 	ids,
@@ -39,7 +39,7 @@ import {
 	serveConfigFiles,
 	standInConfig,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { alive } from "../../../test/program.ts";
 import type { Person } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
@@ -71,7 +71,7 @@ let home: FolderPath;
 let http: HttpMcp;
 
 beforeEach(async () => {
-	dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-mcp-")));
+	dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-mcp-")));
 	// A test's home: made here, a full path.
 	home = dir as FolderPath;
 	const runtime: PluginFacet<PiRoamPrincipal> = {

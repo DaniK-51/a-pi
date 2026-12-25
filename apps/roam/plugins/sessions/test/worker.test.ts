@@ -13,7 +13,6 @@
 import assert from "node:assert/strict";
 import { StatementSync } from "node:sqlite";
 import { after, afterEach, before, beforeEach, describe, it, type TestContext } from "node:test";
-import { binaryCodec } from "@earendil-works/chord";
 import {
 	type Context,
 	BACKGROUND_CONTEXT as context,
@@ -29,12 +28,12 @@ import {
 	until,
 	untilAborted,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
-import { conversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import { OneThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { builtInPlugin, ids, pluginFacet, ROOT_CONVERSATION, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import { conversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { ModelProvider } from "@danik-51/a-pi-roam/v1/providers";
+import { OneThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import { builtInPlugin, ids, pluginFacet, ROOT_CONVERSATION, within } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	defineExtension,
 	defineTask,
@@ -45,7 +44,7 @@ import {
 	ROOT_CONVERSATION_ID,
 	WorkerBusy,
 	WorkerRuntime,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import {
 	defineTool,
 	type HarnessPart,
@@ -56,7 +55,8 @@ import {
 	SessionHarness,
 	SessionSettings,
 	thingHarness,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
+import { binaryCodec } from "@danik-51/chord";
 import {
 	FAUX,
 	type HarnessWorld,

@@ -1,7 +1,7 @@
 // The checkouts `bench:compare` runs (ERNDL-1288): the base ref in a scratch worktree beside the comparing checkout
 // (`<checkout>-bench-base`, visible and removed with the checkout's own worktree), moved to the ref's commit, which it
 // is used only while it is this repository's own detached worktree with no change of any file; what a bench run needs
-// built in a checkout (the packages' `dist`: Pi Roam runs from source, but pi-ai has no source exports), built again
+// built in a checkout (the packages' `dist`: Pi Roam runs from source, but a-pi-ai has no source exports), built again
 // only when the checkout's commit or any of its files changed; and the locks that let one compare at a time use a
 // checkout.
 
@@ -9,8 +9,8 @@ import { createHash } from "node:crypto";
 import { lstat, mkdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
-import { BACKGROUND_CONTEXT, withAbortSignal } from "@earendil-works/chord/context";
-import { type ProcessLock, processLock } from "@earendil-works/chord/workers";
+import { BACKGROUND_CONTEXT, withAbortSignal } from "@danik-51/chord/context";
+import { type ProcessLock, processLock } from "@danik-51/chord/workers";
 import { outputOf, runProcess } from "./process.ts";
 
 /** A checkout's commit and its `apps/roam` directory. */
@@ -30,7 +30,7 @@ export async function lockCheckouts(paths: readonly string[]): Promise<() => Pro
 	try {
 		// Two paths of one checkout (a head and a base directory both in it) take its lock once.
 		const names = new Map<string, string>();
-		for (const path of paths) names.set(`pi-roam-bench-compare:${await canonical(path)}`, path);
+		for (const path of paths) names.set(`a-pi-roam-bench-compare:${await canonical(path)}`, path);
 		for (const [name, path] of names) {
 			// A held lock is refused at once: a compare does not wait for another.
 			const refused = withAbortSignal(AbortSignal.timeout(1), BACKGROUND_CONTEXT);
@@ -243,7 +243,7 @@ async function lockfileHash(root: string): Promise<string> {
 async function startBuild(root: string, name: string, log: (line: string) => void): Promise<string> {
 	const logFile = join(
 		tmpdir(),
-		`pi-roam-bench-build-${createHash("sha256").update(root).digest("hex").slice(0, 12)}.log`,
+		`a-pi-roam-bench-build-${createHash("sha256").update(root).digest("hex").slice(0, 12)}.log`,
 	);
 	log(`${name}: building ${root} (log: ${logFile})`);
 	await rm(stampFileOf(root), { force: true });

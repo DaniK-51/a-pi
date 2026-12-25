@@ -36,7 +36,7 @@ import {
 	untilAborted,
 	viewer,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type Applied,
 	checkLocks,
@@ -44,8 +44,8 @@ import {
 	policySnapshot,
 	thingNamed,
 	thingServer,
-} from "@earendil-works/pi-roam/v1/server";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/server";
+import { ids, within } from "@danik-51/a-pi-roam/v1/testing";
 import { PolicySnapshots, ThingsStore } from "../../src/things/contract.server.ts";
 import { STEP_DEADLINE } from "../../src/things/policy-push.ts";
 import { PushRecords } from "../../src/things/policy-records.ts";
@@ -74,7 +74,7 @@ const allWritten = (given: Record<string, unknown>) =>
 /** A test host with `facets` and a real config reader; its `pi.json` writer; removed with the case. */
 async function hostWith(t: TestContext, facets: Parameters<typeof world>[1]) {
 	resetLamp();
-	const admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-admin-")));
+	const admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-admin-")));
 	const w = await world(context, facets, { admin: { folder: admin } });
 	t.after(async () => {
 		await w.close(context);

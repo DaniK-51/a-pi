@@ -13,9 +13,9 @@
 // answers came the frame hears their `changed` first, then that value (the newest so released). Changes sent later
 // don't hold it, so a frame changing all the time still sees others' values about one round trip late.
 
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { reportError } from "@earendil-works/pi-roam/v1";
-import { type Access, ErrorLine, useAction, useMessages } from "@earendil-works/pi-roam/v1/web";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { reportError } from "@danik-51/a-pi-roam/v1";
+import { type Access, ErrorLine, useAction, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { bridgeMessage, withinSend } from "./bridge-message.ts";
 import {

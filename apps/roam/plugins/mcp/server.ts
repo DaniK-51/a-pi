@@ -3,10 +3,10 @@
 // checks no caller: the things layer admits every one. The plugin's one MCP files thing in Pi is fixed; nearer ones
 // people make can go.
 
-import { contribute, defineFacet, keyedEntries } from "@earendil-works/pi-roam/v1";
-import { ConfigFiles, serveRequestTypes } from "@earendil-works/pi-roam/v1/server";
-import { CredentialFlows, OAuthReturnReceiver } from "@earendil-works/pi-roam/v1/server/auth";
-import { MachineConnections } from "@earendil-works/pi-roam/v1/server/environments";
+import { contribute, defineFacet, keyedEntries } from "@danik-51/a-pi-roam/v1";
+import { ConfigFiles, serveRequestTypes } from "@danik-51/a-pi-roam/v1/server";
+import { CredentialFlows, OAuthReturnReceiver } from "@danik-51/a-pi-roam/v1/server/auth";
+import { MachineConnections } from "@danik-51/a-pi-roam/v1/server/environments";
 import { serveConnection } from "./connection.ts";
 import { McpSignInSources } from "./contract.server.ts";
 import { serveFileBoard } from "./file-board.ts";

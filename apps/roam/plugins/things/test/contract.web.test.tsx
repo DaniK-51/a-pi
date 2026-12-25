@@ -8,10 +8,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type IdOf, withTicks } from "@earendil-works/pi-roam/v1";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { useRegistry } from "@earendil-works/pi-roam/v1/web";
-import { PageRoot } from "@earendil-works/pi-roam/v1/web/kit";
+import { BACKGROUND_CONTEXT as context, type IdOf, withTicks } from "@danik-51/a-pi-roam/v1";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useRegistry } from "@danik-51/a-pi-roam/v1/web";
+import { PageRoot } from "@danik-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { BellKind } from "../../../test/plugins/hooks-probe/contract.ts";
 import hooksWeb from "../../../test/plugins/hooks-probe/web.tsx";

@@ -1,4 +1,4 @@
-// `pi-env agent` against a fake Radius (fixtures/agent-relay.ts): enrollment and refresh, env channels running pi-env
+// `a-pi-env agent` against a fake Radius (fixtures/agent-relay.ts): enrollment and refresh, env channels running a-pi-env
 // sessions, the forward operations and proxy, reconnecting, replacement and revocation; installing again (no
 // downgrade, no restart without a change) and uninstalling (unregistering at the gateway).
 
@@ -8,8 +8,8 @@ import { createServer, type IncomingMessage, type Server } from "node:http";
 import { type AddressInfo, createServer as createNetServer, type Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import { getOrThrow } from "@earendil-works/pi-durable/env";
+import { getOrThrow } from "@danik-51/a-pi-durable/env";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { Connection } from "../src/connection.ts";
 import { RemoteExecutionEnv } from "../src/remote-env.ts";
@@ -25,7 +25,7 @@ afterAll(() => {
 });
 
 function stateDir(): string {
-	const dir = mkdtempSync(join(tmpdir(), "pi-env-agent-"));
+	const dir = mkdtempSync(join(tmpdir(), "a-pi-env-agent-"));
 	cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
 	return dir;
 }
@@ -60,7 +60,7 @@ function lastJson(stdout: string): Record<string, unknown> {
 	return JSON.parse(lines[lines.length - 1] as string) as Record<string, unknown>;
 }
 
-/** A running `pi-env agent`; killed when the tests end. */
+/** A running `a-pi-env agent`; killed when the tests end. */
 function startAgent(state: string): { child: ChildProcess; log: () => string } {
 	const child = spawn(daemon, ["agent", "--state", state], { stdio: ["ignore", "ignore", "pipe"], env: AGENT_ENV });
 	let log = "";
@@ -139,7 +139,7 @@ async function localServer(
 	return { server, port: (server.address() as AddressInfo).port, requests };
 }
 
-describe.skipIf(process.platform === "win32")("pi-env agent", () => {
+describe.skipIf(process.platform === "win32")("a-pi-env agent", () => {
 	let relay: FakeRelay;
 	let state: string;
 	let agent: ReturnType<typeof startAgent>;
@@ -330,14 +330,14 @@ describe.skipIf(process.platform === "win32")("pi-env agent", () => {
 			});
 		});
 
-		it("serves a pi-env session over an env channel", async () => {
+		it("serves a a-pi-env session over an env channel", async () => {
 			const connection = new Connection({ command: [process.execPath, bridge, relay.clientUrl("owner")] });
 			cleanups.push(() => connection.close());
 			const info = await connection.info();
 			expect(info.features).toContain("forwards");
 			expect(info.features).toContain("process");
 			const cwd = realpathSync(stateDir());
-			const env = new RemoteExecutionEnv({ connection, id: "pi-env:agent", cwd });
+			const env = new RemoteExecutionEnv({ connection, id: "a-pi-env:agent", cwd });
 			getOrThrow(await env.writeFile("hello.txt", "through the relay", context));
 			expect(readFileSync(join(cwd, "hello.txt"), "utf8")).toBe("through the relay");
 			expect(getOrThrow(await env.readTextFile("hello.txt", context))).toBe("through the relay");
@@ -360,7 +360,7 @@ describe.skipIf(process.platform === "win32")("pi-env agent", () => {
 		it("kills what a session started when its channel ends", async () => {
 			const connection = new Connection({ command: [process.execPath, bridge, relay.clientUrl("owner")] });
 			const cwd = stateDir();
-			const env = new RemoteExecutionEnv({ connection, id: "pi-env:agent-kill", cwd });
+			const env = new RemoteExecutionEnv({ connection, id: "a-pi-env:agent-kill", cwd });
 			const running = env.exec(
 				[
 					process.execPath,
@@ -383,7 +383,7 @@ describe.skipIf(process.platform === "win32")("pi-env agent", () => {
 			const start = async (name: string) => {
 				const connection = new Connection({ command: [process.execPath, bridge, relay.clientUrl("owner")] });
 				const cwd = stateDir();
-				const env = new RemoteExecutionEnv({ connection, id: `pi-env:agent-${name}`, cwd });
+				const env = new RemoteExecutionEnv({ connection, id: `a-pi-env:agent-${name}`, cwd });
 				const running = env.exec(
 					[
 						process.execPath,
@@ -989,16 +989,16 @@ describe.skipIf(process.platform === "win32")("pi-env agent", () => {
 		});
 
 		it("records who installed it and the binary's version, and keeps both", async () => {
-			const first = await install("--gateway", fake.url, "--code", fake.code(), "--managed-by", "pi-roam");
+			const first = await install("--gateway", fake.url, "--code", fake.code(), "--managed-by", "a-pi-roam");
 			expect(first).toMatchObject({ changed: true, binary: "replaced" });
-			expect(config()).toMatchObject({ managedBy: "pi-roam", version });
+			expect(config()).toMatchObject({ managedBy: "a-pi-roam", version });
 			// Not running: installed again, but the binary and the manager stay.
 			expect(await install()).toMatchObject({ changed: true, binary: "kept" });
-			expect(config()).toMatchObject({ managedBy: "pi-roam", version });
+			expect(config()).toMatchObject({ managedBy: "a-pi-roam", version });
 			const status = lastJson((await cli(["status", "--state", dir])).stdout);
 			expect(status).toMatchObject({
 				enrolled: true,
-				managedBy: "pi-roam",
+				managedBy: "a-pi-roam",
 				version,
 				principalId: OWNER.id,
 				organizationId: OWNER.organization_id,

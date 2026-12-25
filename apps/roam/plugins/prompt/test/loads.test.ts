@@ -21,17 +21,12 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { awaitWithContext, type Context, BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
-import {
-	type ConversationKey,
-	conversationId,
-	conversationKey,
-	type Location,
-} from "@earendil-works/pi-roam/v1/harness";
-import { ids, ROOT_CONVERSATION, within } from "@earendil-works/pi-roam/v1/testing";
-import { type ExecutionEnv, NodeExecutionEnv } from "@earendil-works/pi-roam/v1/worker";
-import type { HeldThing, OpenHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+import { awaitWithContext, type Context, BACKGROUND_CONTEXT as context, withCancel } from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import { type ConversationKey, conversationId, conversationKey, type Location } from "@danik-51/a-pi-roam/v1/harness";
+import { ids, ROOT_CONVERSATION, within } from "@danik-51/a-pi-roam/v1/testing";
+import { type ExecutionEnv, NodeExecutionEnv } from "@danik-51/a-pi-roam/v1/worker";
+import type { HeldThing, OpenHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { collected, eventually } from "../../../test/until.ts";
 import type { AgentsFilesKind, AgentsFilesSwitches } from "../contract.ts";
 import { AgentsLoads } from "../loads.ts";
@@ -71,7 +66,7 @@ let harnesses: Box<OpenHarness | undefined>;
 let gate: { readonly hit: PromiseWithResolvers<void>; readonly release: PromiseWithResolvers<void> } | undefined;
 
 beforeEach(async () => {
-	folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-agents-loads-")));
+	folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-agents-loads-")));
 	home = process.env.HOME;
 	// The environment resolves `~` with Node's `homedir()`, which reads `HOME`.
 	process.env.HOME = join(folder, "home");

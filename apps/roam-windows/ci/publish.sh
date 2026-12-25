@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Publishes a verified bundle and its channel's App Installer file to dl.earendil.com (ERNDL-1710, ERNDL-1608;
-# earendil-works/pkg's README, "dl.earendil.com: desktop apps"), as pi-roam-windows-release.yml's publish job runs it:
+# DaniK-51/pkg's README, "dl.earendil.com: desktop apps"), as a-pi-roam-windows-release.yml's publish job runs it:
 # the bundle first (`PUT <channel>/files/<bundle>?sha=<commit>` with its sha256, which dl checks while storing), then
 # the file (`PUT <feed URL>?sha=<commit>`), which dl checks (its own Uri the feed's, the MainBundle an uploaded file of
 # the channel) and which moves the channel. Every request carries a GitHub Actions OIDC token of its own for dl's origin

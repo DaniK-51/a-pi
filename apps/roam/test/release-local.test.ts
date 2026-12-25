@@ -1,7 +1,7 @@
 // The output directory of a local release (`scripts/release-local.ts`): what the script refuses before it removes
 // anything, and that `--force` removes only what a previous run made (its command's link only when it is that link;
 // a run before the rename's too, its mark `.p4-release` and link `p4`); the repository's lock naming Pi Roam's command
-// as its package.json does; and the daemons it requires in pi-env's `bin/` and its tarball, checked before anything is
+// as its package.json does; and the daemons it requires in a-pi-env's `bin/` and its tarball, checked before anything is
 // removed.
 
 import assert from "node:assert/strict";
@@ -22,7 +22,7 @@ const REPOSITORY = fileURLToPath(new URL("../../../", import.meta.url));
 
 /** A directory of test `t`'s own, removed after it. */
 async function tempDir(t: TestContext): Promise<string> {
-	const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-out-")));
+	const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-out-")));
 	t.after(() => rm(dir, { recursive: true, force: true }));
 	return dir;
 }
@@ -33,7 +33,7 @@ describe("a local release's output directory", () => {
 		await symlink(dirname(REPOSITORY), link);
 		const inside = [
 			join(REPOSITORY, "apps", "roam", "out"),
-			join(REPOSITORY, "..pi-roam-release"),
+			join(REPOSITORY, "..a-pi-roam-release"),
 			join(link, basename(REPOSITORY), "out"),
 		];
 		for (const out of [parse(REPOSITORY).root, REPOSITORY, dirname(REPOSITORY), link, ...inside]) {
@@ -41,16 +41,16 @@ describe("a local release's output directory", () => {
 				await assert.rejects(prepareOutput(out, force), /must be outside the repository/, out);
 			}
 		}
-		assert.ok(!(await readdir(REPOSITORY)).includes("..pi-roam-release"));
+		assert.ok(!(await readdir(REPOSITORY)).includes("..a-pi-roam-release"));
 	});
 
 	it("is made when missing and used when empty, and marked as this script's", async (t) => {
 		const base = await tempDir(t);
 		assert.equal(await prepareOutput(join(base, "new", "release"), false), join(base, "new", "release"));
-		assert.deepEqual(await readdir(join(base, "new", "release")), [".pi-roam-release"]);
+		assert.deepEqual(await readdir(join(base, "new", "release")), [".a-pi-roam-release"]);
 		await mkdir(join(base, "empty"));
 		await prepareOutput(join(base, "empty"), false);
-		assert.deepEqual(await readdir(join(base, "empty")), [".pi-roam-release"]);
+		assert.deepEqual(await readdir(join(base, "empty")), [".a-pi-roam-release"]);
 	});
 
 	it("is not touched when it holds anything but a release of this script, forced or not", async (t) => {
@@ -68,11 +68,11 @@ describe("a local release's output directory", () => {
 		await prepareOutput(out, false);
 		for (const name of ["tarballs", "install", "kept"]) await mkdir(join(out, name));
 		await writeFile(join(out, "install", "old"), "");
-		await symlink(join("install", "node_modules", ".bin", "pi-roam"), join(out, "pi-roam"));
+		await symlink(join("install", "node_modules", ".bin", "a-pi-roam"), join(out, "a-pi-roam"));
 		await assert.rejects(prepareOutput(out, false), /holds a release \(pass --force to replace it\)/);
 		assert.deepEqual(await readdir(join(out, "install")), ["old"]);
 		await prepareOutput(out, true);
-		assert.deepEqual((await readdir(out)).sort(), [".pi-roam-release", "kept"]);
+		assert.deepEqual((await readdir(out)).sort(), [".a-pi-roam-release", "kept"]);
 	});
 
 	it("replaces a release from before the rename with --force, its command's link `p4` with it", async (t) => {
@@ -82,18 +82,18 @@ describe("a local release's output directory", () => {
 		await symlink(join("install", "node_modules", ".bin", "p4"), join(out, "p4"));
 		await assert.rejects(prepareOutput(out, false), /holds a release \(pass --force to replace it\)/);
 		await prepareOutput(out, true);
-		assert.deepEqual(await readdir(out), [".pi-roam-release"]);
+		assert.deepEqual(await readdir(out), [".a-pi-roam-release"]);
 	});
 
-	it("keeps with --force what only shares a command link's name: a folder `pi-roam/`, a link elsewhere", async (t) => {
+	it("keeps with --force what only shares a command link's name: a folder `a-pi-roam/`, a link elsewhere", async (t) => {
 		const out = await tempDir(t);
 		await prepareOutput(out, false);
-		await mkdir(join(out, "pi-roam"));
-		await writeFile(join(out, "pi-roam", "notes.txt"), "mine");
+		await mkdir(join(out, "a-pi-roam"));
+		await writeFile(join(out, "a-pi-roam", "notes.txt"), "mine");
 		await symlink("elsewhere", join(out, "p4"));
 		await prepareOutput(out, true);
-		assert.deepEqual((await readdir(out)).sort(), [".pi-roam-release", "p4", "pi-roam"]);
-		assert.deepEqual(await readdir(join(out, "pi-roam")), ["notes.txt"]);
+		assert.deepEqual((await readdir(out)).sort(), [".a-pi-roam-release", "p4", "a-pi-roam"]);
+		assert.deepEqual(await readdir(join(out, "a-pi-roam")), ["notes.txt"]);
 	});
 });
 
@@ -108,20 +108,21 @@ describe("the repository's lock", () => {
 });
 
 describe("the daemons a release carries", () => {
-	/** Daemon `system`'s path in pi-env's `bin/`. */
-	const file = (system: string) => join(`pi-env-${system}`, system.startsWith("windows-") ? "pi-env.exe" : "pi-env");
+	/** Daemon `system`'s path in a-pi-env's `bin/`. */
+	const file = (system: string) =>
+		join(`a-pi-env-${system}`, system.startsWith("windows-") ? "a-pi-env.exe" : "a-pi-env");
 
-	/** A pi-env package folder of test `t`'s own, its `bin/` holding every system's daemon, runnable. */
+	/** A a-pi-env package folder of test `t`'s own, its `bin/` holding every system's daemon, runnable. */
 	async function envWithDaemons(t: TestContext): Promise<string> {
 		const env = await tempDir(t);
 		for (const system of DAEMON_SYSTEMS) {
-			await mkdir(join(env, "bin", `pi-env-${system}`), { recursive: true });
+			await mkdir(join(env, "bin", `a-pi-env-${system}`), { recursive: true });
 			await writeFile(join(env, "bin", file(system)), "daemon", { mode: 0o755 });
 		}
 		return env;
 	}
 
-	it("are every system's in pi-env's bin/, each a regular file with mode 0755: any other is named", async (t) => {
+	it("are every system's in a-pi-env's bin/, each a regular file with mode 0755: any other is named", async (t) => {
 		const empty = await tempDir(t);
 		assert.equal((await missingDaemons(empty)).length, DAEMON_SYSTEMS.length);
 		const env = await envWithDaemons(t);
@@ -143,15 +144,15 @@ describe("the daemons a release carries", () => {
 
 	it("are in real folders: a linked bin/ or system folder is left out by npm pack, so its daemons are missing", async (t) => {
 		const env = await envWithDaemons(t);
-		await rename(join(env, "bin", "pi-env-linux-x64"), join(env, "linux-x64"));
-		await symlink(join(env, "linux-x64"), join(env, "bin", "pi-env-linux-x64"));
+		await rename(join(env, "bin", "a-pi-env-linux-x64"), join(env, "linux-x64"));
+		await symlink(join(env, "linux-x64"), join(env, "bin", "a-pi-env-linux-x64"));
 		assert.deepEqual(await missingDaemons(env), [file("linux-x64")], "a linked system folder's daemon is missing");
 		const linked = await tempDir(t);
 		await symlink(join(env, "bin"), join(linked, "bin"));
 		assert.equal((await missingDaemons(linked)).length, DAEMON_SYSTEMS.length, "a linked bin/ holds none");
 	});
 
-	it("are checked in pi-env's tarball too, as npm pack lists it, each with mode 0755", () => {
+	it("are checked in a-pi-env's tarball too, as npm pack lists it, each with mode 0755", () => {
 		const packed = DAEMON_SYSTEMS.map((system) => ({ path: `bin/${file(system)}`, size: 6, mode: 0o755 }));
 		assert.deepEqual(unpackedDaemons(packed), []);
 		const lacking = packed.filter(({ path }) => !path.includes("linux-x64"));
@@ -173,9 +174,9 @@ describe("the daemons a release carries", () => {
 		return out;
 	}
 
-	/** The workspace of a release whose pi-env package is at `directory`. */
+	/** The workspace of a release whose a-pi-env package is at `directory`. */
 	const workspaceAt = (directory: string) => [
-		{ name: "@earendil-works/pi-env", version: "0", directory, dependencies: {}, scripts: {} },
+		{ name: "@danik-51/a-pi-env", version: "0", directory, dependencies: {}, scripts: {} },
 	];
 
 	it("a failed preflight keeps the prior release: the daemons are checked before --force removes anything", async (t) => {
@@ -197,13 +198,13 @@ describe("the daemons a release carries", () => {
 		assert.deepEqual(await readdir(join(out, "install")), ["old"], "the prior release kept with a linked bin/");
 	});
 
-	it("a workspace without pi-env fails the preflight and keeps the prior release", async (t) => {
+	it("a workspace without a-pi-env fails the preflight and keeps the prior release", async (t) => {
 		const out = await priorRelease(t);
 		await assert.rejects(
 			prepareRelease(out, true, []),
-			/pi-env is not among Pi Roam's workspace dependencies/,
-			"the preflight refuses a workspace without pi-env",
+			/a-pi-env is not among Pi Roam's workspace dependencies/,
+			"the preflight refuses a workspace without a-pi-env",
 		);
-		assert.deepEqual(await readdir(join(out, "install")), ["old"], "the prior release kept without pi-env");
+		assert.deepEqual(await readdir(join(out, "install")), ["old"], "the prior release kept without a-pi-env");
 	});
 });

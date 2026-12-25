@@ -1,10 +1,10 @@
 // The installed release: Pi Roam as `npm run release:roam:local` built, packed and installed it outside the repository.
 // `PI_ROAM_RELEASE` names the install directory; the release script sets it. Not part of `npm test`: it needs that install.
 // It checks what the package holds (the test model provider `/v1/testing` names among it), the command, this machine's
-// pi-env daemon found in the installed pi-env's `bin/` (a start under `PI_ROAM_LOCAL_PI_ENV=1` needs it), a session's
+// a-pi-env daemon found in the installed a-pi-env's `bin/` (a start under `PI_ROAM_LOCAL_PI_ENV=1` needs it), a session's
 // worker forked from the release's own bundle (fitting an image with the installed pi-images and collecting after it,
 // and running a code-mode script in a thread of the shipped `codemode-worker.js` on the installed quickjs-wasi; both
-// also under a nested install, where npm hoists nothing), pi-ai's OAuth flows and Bedrock's request code loaded from
+// also under a nested install, where npm hoists nothing), a-pi-ai's OAuth flows and Bedrock's request code loaded from
 // the bundle's own chunks on the server and a worker, the page's base bundle built in the install by an apply (a
 // launched server has no sign-in to fetch the page with; one copy of the history's and the sheets' modules in it) and
 // the fonts it links served from the installed packages, an apply that compares no base (a release's shipped files are
@@ -12,7 +12,7 @@
 // installed API: type-checked, its own tests run on the installed `/v1/testing` (the plugin tier, end to end: the
 // installed server with its workers forked from the release's bundle, and its tool called from a script by an agent on
 // a faux model through `testHarness`), loaded from the Pi's user root, and asked over the data directory's socket; a
-// plugin made by the installed `pi-roam plugin new --release <release>`, installed from the release's tarballs, formatted,
+// plugin made by the installed `a-pi-roam plugin new --release <release>`, installed from the release's tarballs, formatted,
 // checked and tested as an author does after a publish, a test of it importing another package's contract from npm; a
 // third party's web facet (JSX, the page's host packages, `/v1/web`'s icons) type-checked against the install's
 // declarations alone, an icon outside the set refused; and, where the runner may write /etc/pi as root, a start refused
@@ -26,7 +26,7 @@ import { join } from "node:path";
 import { after, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import type { ApplyAnswer } from "@earendil-works/pi-roam/v1/server";
+import type { ApplyAnswer } from "@danik-51/a-pi-roam/v1/server";
 import { chromiumPath } from "../../src/api/v1/testing/chromium-path.ts";
 import { askServer } from "../../src/local-socket.ts";
 import { ASKED, PAYLOAD_MADE } from "../plugins/probe/contract.ts";
@@ -50,10 +50,10 @@ if (PI_ROAM_RELEASE === undefined) throw new Error("release.test.ts: set PI_ROAM
 
 /** The install's node_modules and the installed package. */
 const MODULES = join(PI_ROAM_RELEASE, "node_modules");
-const PACKAGE = join(MODULES, "@earendil-works", "pi-roam");
+const PACKAGE = join(MODULES, "@danik-51", "a-pi-roam");
 
 /** Node's arguments that run the installed command. */
-const ROAM = [join(PACKAGE, "dist", "pi-roam.js")];
+const ROAM = [join(PACKAGE, "dist", "a-pi-roam.js")];
 
 /** The repository's TypeScript: a plugin author's own would do the same. */
 const TSC = fileURLToPath(new URL("../../../../node_modules/typescript/bin/tsc", import.meta.url));
@@ -64,11 +64,11 @@ const TSC = fileURLToPath(new URL("../../../../node_modules/typescript/bin/tsc",
  * 2: a `TMPDIR` through a link failed a good install), and short enough for the sockets of a Pi in a home there
  * (`temporaryHome`).
  */
-const root = await temporaryHome("pi-roam-release-test-");
+const root = await temporaryHome("a-pi-roam-release-test-");
 after(() => rm(root, { recursive: true, force: true }));
 
 /** Prints this machine's daemon as the installed Pi Roam finds it, then the version it answers with when started. */
-const DAEMON_PROBE = `import { Connection, piEnvDaemons } from "@earendil-works/pi-roam/v1/server";
+const DAEMON_PROBE = `import { Connection, piEnvDaemons } from "@danik-51/a-pi-roam/v1/server";
 const { local } = piEnvDaemons();
 const connection = new Connection({ command: [local] });
 try {
@@ -78,8 +78,8 @@ try {
 }`;
 
 /** Prints each shipped doc's topic, how the installed reader answers it, and its first line. */
-const SHIPPED_DOCS_PROBE = `import { BACKGROUND_CONTEXT } from "@earendil-works/pi-roam/v1";
-import { readShippedDoc, SHIPPED_DOCS } from "@earendil-works/pi-roam/v1/server";
+const SHIPPED_DOCS_PROBE = `import { BACKGROUND_CONTEXT } from "@danik-51/a-pi-roam/v1";
+import { readShippedDoc, SHIPPED_DOCS } from "@danik-51/a-pi-roam/v1/server";
 for (const { topic } of SHIPPED_DOCS) {
 	const read = await readShippedDoc(topic, BACKGROUND_CONTEXT);
 	console.log(topic + " " + read.kind + " " + (read.kind === "text" ? read.text.split("\\n")[0] : ""));
@@ -89,7 +89,7 @@ for (const { topic } of SHIPPED_DOCS) {
 const ETC_PI = "/etc/pi";
 
 /** The mark of a device policy folder this test made (a dot file: no config file the reader looks for). */
-const ETC_PI_MARK = ".pi-roam-release-test";
+const ETC_PI_MARK = ".a-pi-roam-release-test";
 
 /** Why the device policy's case is skipped here, if it is: it writes `/etc/pi` as root. */
 const ETC_PI_SKIP =
@@ -109,7 +109,7 @@ describe("the installed release", () => {
 	it("holds the bundles, the API's types and the built-in plugins as source, and nothing else", async () => {
 		const dist = await readdir(join(PACKAGE, "dist"));
 		for (const file of [
-			"pi-roam.js",
+			"a-pi-roam.js",
 			"main.js",
 			"worker.js",
 			"codemode-worker.js",
@@ -138,7 +138,7 @@ describe("the installed release", () => {
 			[
 				"--input-type=module",
 				"-e",
-				'import { TEST_MODEL_PROVIDER } from "@earendil-works/pi-roam/v1/testing"; import { readdirSync } from "node:fs"; console.log(readdirSync(TEST_MODEL_PROVIDER).sort().join(" "));',
+				'import { TEST_MODEL_PROVIDER } from "@danik-51/a-pi-roam/v1/testing"; import { readdirSync } from "node:fs"; console.log(readdirSync(TEST_MODEL_PROVIDER).sort().join(" "));',
 			],
 			{ cwd: PI_ROAM_RELEASE, env: { ...process.env, NODE_TEST_CONTEXT: undefined } },
 		);
@@ -152,13 +152,13 @@ describe("the installed release", () => {
 		});
 		const lines = read.stdout.trim().split("\n");
 		assert.ok(lines.length > 1 && lines.every((line) => / text # /.test(line)), read.stdout);
-		assert.ok(lines.includes("pi-roam text # Pi Roam"), read.stdout);
+		assert.ok(lines.includes("a-pi-roam text # Pi Roam"), read.stdout);
 		assert.ok((await readdir(join(PACKAGE, "docs", "recipes"))).length > 0, "the recipes ship with the docs");
 	});
 
 	it("starts in the background, says it runs with an owner link, and stops, also with socket paths too long", async (t) => {
 		// In the system's temporary folder: on macOS its sockets' paths are too long, and are bound through a short link.
-		const home = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-release-home-")));
+		const home = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-release-home-")));
 		const dataDir = piDirsIn(home).data;
 		t.after(async () => {
 			await rm(home, { recursive: true, force: true });
@@ -192,7 +192,7 @@ describe("the installed release", () => {
 			t.after(() => sudo("rm", "-rf", ETC_PI));
 			await sudo("touch", `${ETC_PI}/${ETC_PI_MARK}`);
 			await sudo("sh", "-c", `printf '%s' "$1" > ${ETC_PI}/pi.json`, "sh", '{ "kinds": { "x": nope } }');
-			const home = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-release-policy-")));
+			const home = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-release-policy-")));
 			const dataDir = piDirsIn(home).data;
 			t.after(async () => {
 				await rm(home, { recursive: true, force: true });
@@ -218,9 +218,9 @@ describe("the installed release", () => {
 		},
 	);
 
-	it("finds this machine's pi-env daemon in the installed pi-env's bin/, which answers, and starts wholly through it on request", async (t) => {
+	it("finds this machine's a-pi-env daemon in the installed a-pi-env's bin/, which answers, and starts wholly through it on request", async (t) => {
 		const env = { ...process.env, NODE_TEST_CONTEXT: undefined, PI_ROAM_PI_ENV_DAEMONS: undefined };
-		// The installed daemon runs: it answers `hello` (`Connection.info`) with the pi-env version it was built as: the
+		// The installed daemon runs: it answers `hello` (`Connection.info`) with the a-pi-env version it was built as: the
 		// checkout's, with its build (`-build.<build>`) where CI built it for the Mac app and dl's pieces.
 		const found = await run(process.execPath, ["--input-type=module", "-e", DAEMON_PROBE], {
 			cwd: PI_ROAM_RELEASE,
@@ -228,12 +228,12 @@ describe("the installed release", () => {
 		});
 		const [daemon, version] = found.stdout.trim().split("\n");
 		const system = `${process.platform === "win32" ? "windows" : process.platform}-${process.arch}`;
-		const installed = join(await realpath(MODULES), "@earendil-works", "pi-env");
-		assert.equal(daemon, join(installed, "bin", `pi-env-${system}`, "pi-env"));
+		const installed = join(await realpath(MODULES), "@danik-51", "a-pi-env");
+		assert.equal(daemon, join(installed, "bin", `a-pi-env-${system}`, "a-pi-env"));
 		assert.match(version, /^\d+\.\d+\.\d+/, "the installed daemon answered");
 		// The bundled server's environments plugin decides This device's mode in its setup: without a daemon the start
 		// would fail.
-		const home = join(root, "home-pi-env");
+		const home = join(root, "home-a-pi-env");
 		await mkdir(home);
 		// Its sockets' paths may be too long on macOS: the short link they were bound through goes with the case.
 		t.after(() => removeShortLink(piDirsIn(home).data));
@@ -271,7 +271,7 @@ describe("the installed release", () => {
 				kind: "answered",
 				answer: { kind: "answer", value: { width: 1, height: 1, collected: true } },
 			});
-			// A code-mode script in a thread of the shipped `codemode-worker.js` (bundled, pi-codemode's own default would
+			// A code-mode script in a thread of the shipped `codemode-worker.js` (bundled, a-pi-codemode's own default would
 			// start the session worker's bundle), its VM on the installed quickjs-wasi's wasm, found from the bundle.
 			const script = await askServer(dataDir, { kind: "command", name: "probe.script" }, 60_000);
 			assert.deepEqual(script, { kind: "answered", answer: { kind: "answer", value: { ok: true, text: "2,4,6" } } });
@@ -292,15 +292,15 @@ describe("the installed release", () => {
 		const modules = join(nested, "node_modules");
 		assert.deepEqual(
 			(await readdir(modules)).filter((name) => !name.startsWith(".")),
-			["@earendil-works"],
+			["@danik-51"],
 		);
-		const installed = join(modules, "@earendil-works", "pi-roam");
+		const installed = join(modules, "@danik-51", "a-pi-roam");
 		assert.ok((await readdir(join(installed, "node_modules"))).includes("quickjs-wasi"));
 		assert.ok((await readdir(join(installed, "node_modules", "@earendil-works"))).includes("pi-images"));
 		const dataDir = join(root, "nested-data");
 		await mkdir(dataDir, { mode: 0o700 });
 		await cp(PROBE, join(dataDir, "plugins", "probe"), { recursive: true });
-		const server = await launch([join(installed, "dist", "pi-roam.js")], dataDir, await homeEnv(t));
+		const server = await launch([join(installed, "dist", "a-pi-roam.js")], dataDir, await homeEnv(t));
 		try {
 			const started = await askServer(dataDir, { kind: "command", name: "probe.start" }, 60_000);
 			assert.ok(started.kind === "answered" && started.answer.kind === "answer", JSON.stringify(started));
@@ -316,9 +316,9 @@ describe("the installed release", () => {
 		}
 	});
 
-	// The signed nightly's sign-in failed: pi-ai loads a flow (and Bedrock's request code) by a path next to its own
+	// The signed nightly's sign-in failed: a-pi-ai loads a flow (and Bedrock's request code) by a path next to its own
 	// module unless a host registers its literal imports, and the bundle has only its chunks there.
-	it("loads pi-ai's OAuth flows and Bedrock's request code from the bundle's own chunks, on the server and a worker", async (t) => {
+	it("loads a-pi-ai's OAuth flows and Bedrock's request code from the bundle's own chunks, on the server and a worker", async (t) => {
 		const dataDir = join(root, "lazy");
 		await mkdir(dataDir, { mode: 0o700 });
 		await cp(PROBE, join(dataDir, "plugins", "probe"), { recursive: true });
@@ -403,7 +403,7 @@ describe("the installed release", () => {
 		const plugin = join(dataDir, "plugins", "hello");
 		await mkdir(join(plugin, "test"), { recursive: true });
 		for (const [name, text] of Object.entries(HELLO)) await writeFile(join(plugin, name), text);
-		// The author's project resolves `@earendil-works/pi-roam` from the install, as an npm dependency would.
+		// The author's project resolves `@danik-51/a-pi-roam` from the install, as an npm dependency would.
 		await symlink(MODULES, join(plugin, "node_modules"));
 		const checked = await run(process.execPath, [TSC, "-p", plugin]).catch((error: { stdout: string }) => error);
 		assert.equal(checked.stdout, "", "the plugin type-checks against the installed API");
@@ -428,7 +428,7 @@ describe("the installed release", () => {
 	// Network: the repository's tools (TypeScript, Biome, Testing Library) come from the registry, Pi Roam and
 	// its workspace packages from the release's tarballs: `PI_ROAM_RELEASE` is `release:roam:local`'s `install/`, its
 	// folder the release `--release` takes (the pieces' trial and the Mac app's smoke have neither, and skip it).
-	it("makes a plugin with the release's own `pi-roam plugin new --release`, which installs, formats, checks and tests as after a publish", async (t) => {
+	it("makes a plugin with the release's own `a-pi-roam plugin new --release`, which installs, formats, checks and tests as after a publish", async (t) => {
 		const dir = join(root, "scaffolded");
 		await mkdir(dir);
 		// Found here: the home is the test's own there, where a browser of the machine's isn't looked for.
@@ -559,7 +559,7 @@ describe("the installed release", () => {
 		}).catch((error: { stdout: string }) => error);
 		assert.match(
 			outside.stdout,
-			/^outside\.tsx\(\d+,\d+\): error TS2305: Module '"@earendil-works\/pi-roam\/v1\/web"' has no exported member 'AbcIcon'\.\n$/,
+			/^outside\.tsx\(\d+,\d+\): error TS2305: Module '"@danik-51\/a-pi-roam\/v1\/web"' has no exported member 'AbcIcon'\.\n$/,
 		);
 	});
 });
@@ -589,7 +589,7 @@ const HELLO = {
 		include: ["contract.ts", "server.ts", "worker.ts"],
 	}),
 	"contract.ts": [
-		'import { method, obj, oneOf, plugin, Server, Session, SessionId, str } from "@earendil-works/pi-roam/v1";',
+		'import { method, obj, oneOf, plugin, Server, Session, SessionId, str } from "@danik-51/a-pi-roam/v1";',
 		"",
 		"/** The maker of the plugin's names: its plugin name. */",
 		'export const hello = plugin("someone.hello");',
@@ -612,8 +612,8 @@ const HELLO = {
 		"});",
 	].join("\n"),
 	"server.ts": [
-		'import { constant, contribute, defineFacet, forbidden } from "@earendil-works/pi-roam/v1";',
-		'import { ServerCommands } from "@earendil-works/pi-roam/v1/server";',
+		'import { constant, contribute, defineFacet, forbidden } from "@danik-51/a-pi-roam/v1";',
+		'import { ServerCommands } from "@danik-51/a-pi-roam/v1/server";',
 		'import { Hello, hello } from "./contract.ts";',
 		"",
 		"/** What the greeting says in `tone`. */",
@@ -630,9 +630,9 @@ const HELLO = {
 		"});",
 	].join("\n"),
 	"worker.ts": [
-		'import { constant, defineFacet, obj, str } from "@earendil-works/pi-roam/v1";',
-		'import { defineExtension, defineTool, WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";',
-		'import { HarnessPlugins } from "@earendil-works/pi-roam/v1/worker/harness";',
+		'import { constant, defineFacet, obj, str } from "@danik-51/a-pi-roam/v1";',
+		'import { defineExtension, defineTool, WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";',
+		'import { HarnessPlugins } from "@danik-51/a-pi-roam/v1/worker/harness";',
 		'import { hello, Where } from "./contract.ts";',
 		"",
 		"/** `hello__greet`, in every conversation: the agent greets someone. */",
@@ -659,8 +659,8 @@ const HELLO = {
 		'import assert from "node:assert/strict";',
 		'import { it } from "node:test";',
 		'import { fileURLToPath } from "node:url";',
-		'import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";',
-		'import { ids, testPlugin } from "@earendil-works/pi-roam/v1/testing";',
+		'import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";',
+		'import { ids, testPlugin } from "@danik-51/a-pi-roam/v1/testing";',
 		'import { Hello } from "../contract.ts";',
 		"",
 		'it("greets a person, loud; the server itself is refused", async () => {',
@@ -686,10 +686,10 @@ const HELLO = {
 		'import assert from "node:assert/strict";',
 		'import { it } from "node:test";',
 		'import { fileURLToPath } from "node:url";',
-		'import { BACKGROUND_CONTEXT as context, sessionOf } from "@earendil-works/pi-roam/v1";',
-		'import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";',
-		'import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";',
-		'import { ids, testServer } from "@earendil-works/pi-roam/v1/testing";',
+		'import { BACKGROUND_CONTEXT as context, sessionOf } from "@danik-51/a-pi-roam/v1";',
+		'import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";',
+		'import { makeWorkspace, Things } from "@danik-51/a-pi-roam/v1/server";',
+		'import { ids, testServer } from "@danik-51/a-pi-roam/v1/testing";',
 		'import { Hello, Where } from "../contract.ts";',
 		"",
 		'it("greets a person over /chord, and runs on a session\'s worker of its own", async () => {',
@@ -719,9 +719,9 @@ const HELLO = {
 		'import assert from "node:assert/strict";',
 		'import { it } from "node:test";',
 		'import { fileURLToPath } from "node:url";',
-		'import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";',
-		'import { TEST_MODEL_PROVIDER, testHarness, testServer } from "@earendil-works/pi-roam/v1/testing";',
-		'import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-roam/v1/worker";',
+		'import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";',
+		'import { TEST_MODEL_PROVIDER, testHarness, testServer } from "@danik-51/a-pi-roam/v1/testing";',
+		'import { fauxAssistantMessage, fauxText, fauxToolCall } from "@danik-51/a-pi-roam/v1/worker";',
 		"",
 		'it("greets from a script the agent runs on a faux model", async () => {',
 		'	const root = fileURLToPath(new URL("../", import.meta.url));',
@@ -772,9 +772,9 @@ const PAGE = {
 	"web.tsx": [
 		'import { Collapsible } from "@base-ui/react/collapsible";',
 		'import { Collapsible as ElanorCollapsible } from "@earendil-works/elanor-react";',
-		'import { checkValue, defineFacet, int, obj } from "@earendil-works/pi-roam/v1";',
-		'import { LanIcon } from "@earendil-works/pi-roam/v1/web";',
-		'import { PageRoot } from "@earendil-works/pi-roam/v1/web/kit";',
+		'import { checkValue, defineFacet, int, obj } from "@danik-51/a-pi-roam/v1";',
+		'import { LanIcon } from "@danik-51/a-pi-roam/v1/web";',
+		'import { PageRoot } from "@danik-51/a-pi-roam/v1/web/kit";',
 		'import { lexer } from "marked";',
 		'import { createPortal } from "react-dom";',
 		"",
@@ -800,7 +800,7 @@ const PAGE = {
 		"}",
 	].join("\n"),
 	"outside.tsx": [
-		'import { AbcIcon } from "@earendil-works/pi-roam/v1/web";',
+		'import { AbcIcon } from "@danik-51/a-pi-roam/v1/web";',
 		"",
 		"export const icon = <AbcIcon />;",
 	].join("\n"),

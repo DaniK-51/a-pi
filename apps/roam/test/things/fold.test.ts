@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { compareNames, foldName, matches, matchesWords, wordsOf } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { compareNames, foldName, matches, matchesWords, wordsOf } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { collected } from "../until.ts";
 
 describe("a name folded and searched", () => {

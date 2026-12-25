@@ -1,5 +1,5 @@
-import type { Context } from "@earendil-works/chord/context";
-import { uuidv7 } from "@earendil-works/pi-ai/utils/uuid";
+import { uuidv7 } from "@danik-51/a-pi-ai/utils/uuid";
+import type { Context } from "@danik-51/chord/context";
 import { defineDoc } from "../documents.ts";
 import type { TaskRuntime } from "../types.ts";
 

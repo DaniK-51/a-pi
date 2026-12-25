@@ -4,7 +4,7 @@
 // (commands run there, in its home), it shows ready, the machine picker lists it, and the session's worker runs
 // commands and programs on it through its own connection. The sign-in replaced by a passphrase-protected key (its
 // passphrase in the vault, given to the agent through askpass) still connects; a key the host doesn't know leaves it
-// unavailable with the reason (the methods it offers). Skipped where no sshd or no pi-env daemon for this machine is
+// unavailable with the reason (the methods it offers). Skipped where no sshd or no a-pi-env daemon for this machine is
 // found.
 
 import assert from "node:assert/strict";
@@ -13,9 +13,9 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir, userInfo } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/pi-roam/v1";
-import { Machines } from "@earendil-works/pi-roam/v1/environments";
-import { within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@danik-51/a-pi-roam/v1";
+import { Machines } from "@danik-51/a-pi-roam/v1/environments";
+import { within } from "@danik-51/a-pi-roam/v1/testing";
 import { talked } from "../../../test/program.ts";
 import { SshHost } from "../contract.ts";
 import { type E2eWorld, e2eWorld, output } from "./e2e-world.ts";
@@ -28,7 +28,7 @@ let dir: string;
 before(async () => {
 	if (SSHD_SKIP !== false) return;
 	sshd = await startSshd();
-	dir = await mkdtemp(join(tmpdir(), "pi-roam-ssh-e2e-"));
+	dir = await mkdtemp(join(tmpdir(), "a-pi-roam-ssh-e2e-"));
 	w = await e2eWorld();
 });
 

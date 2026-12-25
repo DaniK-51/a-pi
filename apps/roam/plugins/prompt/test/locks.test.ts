@@ -10,9 +10,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, isChordError, until } from "@earendil-works/pi-roam/v1";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, isChordError, until } from "@danik-51/a-pi-roam/v1";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { ids, within } from "@danik-51/a-pi-roam/v1/testing";
 import { kindServerOn, lockedAnewOn, lockedOn, lockRegistration } from "../../../test/things/kind-server.ts";
 import { AgentsFilesStore } from "../agents-files-store.ts";
 import { AgentsFilesKind, SkillsKind, TemplatesKind } from "../contract.ts";
@@ -51,7 +51,7 @@ function started() {
 }
 
 beforeEach(async () => {
-	admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-prompt-admin-")));
+	admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-prompt-admin-")));
 	n = await started();
 });
 

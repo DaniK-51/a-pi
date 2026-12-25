@@ -1,5 +1,5 @@
 // The base's files (`src/files.ts`): which Pi a command line names and where it keeps its files by kind (each
-// platform's folders, checked against the fixture shared with pi-env; `--dir` in one directory), the port a Pi takes at its first
+// platform's folders, checked against the fixture shared with a-pi-env; `--dir` in one directory), the port a Pi takes at its first
 // start, its directories and stores made private (also when they existed looser), what is refused as a Pi's directory
 // (its parent included), whether a data directory is inside the Windows profile (warned about outside it), a config
 // people edit, and data staged to replace a Pi's (taken at a start once complete, unmarked durably).
@@ -27,8 +27,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { completeStaged, stagedDir, unmarkStaged } from "@earendil-works/pi-roam/v1/server";
+import { completeStaged, stagedDir, unmarkStaged } from "@danik-51/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
 import { userPrivateGroup } from "../src/config/places.ts";
 import {
 	DEFAULT_PORT,
@@ -74,7 +74,7 @@ const SHARED_GROUP = process.getgroups?.().find((group) => group !== process.get
 let home: string;
 
 before(async () => {
-	home = await temporaryHome("pi-roam-files-");
+	home = await temporaryHome("a-pi-roam-files-");
 	process.env.HOME = home;
 	withoutXdg(process.env);
 });
@@ -93,7 +93,7 @@ function xdgUnder(root: string): NodeJS.ProcessEnv {
 	return Object.fromEntries(Object.values(XDG_VARIABLES).map((name) => [name, join(root, name.toLowerCase())]));
 }
 
-/** A case of the shared fixture (pi-env's `docs/platform-paths.json`): a platform, a home, an environment. */
+/** A case of the shared fixture (a-pi-env's `docs/platform-paths.json`): a platform, a home, an environment. */
 type PathsCase = {
 	readonly name: string;
 	readonly platform: NodeJS.Platform;
@@ -103,10 +103,10 @@ type PathsCase = {
 	readonly expect: { readonly pis: string; readonly pi: PiDirs };
 };
 
-/** Where every Pi tool keeps its files, per platform: the cases Pi Roam and pi-env are both checked against. */
+/** Where every Pi tool keeps its files, per platform: the cases Pi Roam and a-pi-env are both checked against. */
 const PLATFORM_PATHS = JSON.parse(
 	readFileSync(
-		join(fileURLToPath(import.meta.resolve("@earendil-works/pi-env")), "..", "..", "docs", "platform-paths.json"),
+		join(fileURLToPath(import.meta.resolve("@danik-51/a-pi-env")), "..", "..", "docs", "platform-paths.json"),
 		"utf8",
 	),
 ) as { readonly cases: readonly PathsCase[] };
@@ -294,7 +294,7 @@ describe("a Pi's directories", () => {
 		"refuse a config another group of the user's may write to",
 		{ skip: SHARED_GROUP === undefined && "the user is in no group but its own" },
 		async (t) => {
-			const own = await temporaryHome("pi-roam-shared-group-");
+			const own = await temporaryHome("a-pi-roam-shared-group-");
 			t.after(() => rm(own, { recursive: true, force: true }));
 			const dirs = piDirsIn(own, "shared");
 			await mkdir(dirs.config, { recursive: true });
@@ -311,7 +311,7 @@ describe("a Pi's directories", () => {
 	for (const [i, { what, skip, setUp, error, left }] of REFUSED.entries()) {
 		it(`refuse ${what}`, { skip }, async (t) => {
 			// A home of the case's own: a refused kind's parent made loose must not reach another case.
-			const own = await temporaryHome(`pi-roam-refused-${i}-`);
+			const own = await temporaryHome(`a-pi-roam-refused-${i}-`);
 			t.after(() => rm(own, { recursive: true, force: true }));
 			const dirs = piDirsIn(own, "refused");
 			await setUp(dirs);
@@ -364,7 +364,7 @@ describe("a Pi", () => {
 	// Opus (N1) and Fable (S10), review round 2: with `HOME` reached through a link, the default Pi was not known
 	// and took a free port at its first start, kept for ever.
 	it("is the default one by its real path, also when HOME is a link", async () => {
-		const linked = join(await realpath(await mkdtemp(join(tmpdir(), "pi-roam-link-"))), "home");
+		const linked = join(await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-link-"))), "home");
 		await symlink(home, linked);
 		process.env.HOME = linked;
 		try {

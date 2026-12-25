@@ -24,7 +24,7 @@ const FAILURE: StartFailure = {
 
 describe("a failed start's result", () => {
 	it("is kept as version 1, read back, and forgotten", async (t) => {
-		const dir = await mkdtemp(join(tmpdir(), "pi-roam-start-result-"));
+		const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-start-result-"));
 		t.after(() => rm(dir, { recursive: true, force: true }));
 		assert.equal(await lastStartFailure(dir), undefined, "none before a failure");
 		await keepStartFailure(dir, FAILURE);
@@ -37,13 +37,13 @@ describe("a failed start's result", () => {
 	});
 
 	it("is none for a file of another version or shape", async (t) => {
-		const dir = await mkdtemp(join(tmpdir(), "pi-roam-start-result-"));
+		const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-start-result-"));
 		t.after(() => rm(dir, { recursive: true, force: true }));
 		await writeFile(join(dir, START_FILE), JSON.stringify({ v: 2, at: 1, failure: FAILURE }));
 		assert.equal(await lastStartFailure(dir), undefined);
 		await writeFile(join(dir, START_FILE), JSON.stringify({ v: 1, at: 1, failure: { code: "x", problems: [] } }));
 		assert.equal(await lastStartFailure(dir), undefined);
-		// Astra and Opus, code review: `null` and a file that isn't JSON threw out of `pi-roam start` and `pi-roam
+		// Astra and Opus, code review: `null` and a file that isn't JSON threw out of `a-pi-roam start` and `a-pi-roam
 		// status`.
 		for (const text of ["null", "{ not json", '"v"', JSON.stringify({ v: 1, at: 1e300, failure: FAILURE })]) {
 			await writeFile(join(dir, START_FILE), text);

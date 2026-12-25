@@ -19,9 +19,9 @@ import {
 	type WithTicks,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { Http, OneThing, PublicAddresses } from "@earendil-works/pi-roam/v1/server";
-import { owner, person, type TestServer, testServer, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { Http, OneThing, PublicAddresses } from "@danik-51/a-pi-roam/v1/server";
+import { owner, person, type TestServer, testServer, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { HOSTS_MAX, type PublicAddressId, PublicAddressKind } from "../contract.ts";
 
 /** A test plugin allowing `other.example`. */

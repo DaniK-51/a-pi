@@ -11,15 +11,8 @@ import {
 	epochPlus,
 	type FacetHost,
 	type PiRoamPrincipal,
-} from "@earendil-works/pi-roam/v1";
-import {
-	hashToken,
-	matchesHash,
-	newToken,
-	People,
-	ServerCommands,
-	ServerRuntime,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { hashToken, matchesHash, newToken, People, ServerCommands, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
 import { asRequested } from "./base-routes.ts";
 import { browserLabel } from "./browser-label.ts";
 import { SIGN_IN_PREFIX, SignInFlow, SignInProviders } from "./contract.server.ts";
@@ -74,12 +67,12 @@ export function serveOwner(host: FacetHost<PiRoamPrincipal>): void {
 				},
 			},
 		});
-		// `pi-roam` asks it over the data directory's socket, which only the owner's processes reach.
+		// `a-pi-roam` asks it over the data directory's socket, which only the owner's processes reach.
 		self.contribute(ServerCommands, {
 			name: "owner-link",
 			run: async () => {
 				const listening = runtime.value.listening();
-				if (listening === undefined) throw new Error("pi-roam: the server does not listen yet");
+				if (listening === undefined) throw new Error("a-pi-roam: the server does not listen yet");
 				return ownerLink.renew(`http://127.0.0.1:${listening.port}`);
 			},
 		});

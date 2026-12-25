@@ -1,10 +1,10 @@
 // The locked machine's server facet (test code): the vault is always ready and can always forward, with no forward open;
 // its one policy value, `closed`, stands as every policy asks it, so a lock is in force as soon as it is read.
 
-import { bool, constant, contribute, defineFacet } from "@earendil-works/pi-roam/v1";
-import type { MachineForwards } from "@earendil-works/pi-roam/v1/ports";
-import { thingServer } from "@earendil-works/pi-roam/v1/server";
-import { type ForwardCarrier, ForwardCarriers } from "@earendil-works/pi-roam/v1/server/ports";
+import { bool, constant, contribute, defineFacet } from "@danik-51/a-pi-roam/v1";
+import type { MachineForwards } from "@danik-51/a-pi-roam/v1/ports";
+import { thingServer } from "@danik-51/a-pi-roam/v1/server";
+import { type ForwardCarrier, ForwardCarriers } from "@danik-51/a-pi-roam/v1/server/ports";
 import { Vault } from "./contract.ts";
 import { lockedMachinePlugin } from "./plugin.ts";
 

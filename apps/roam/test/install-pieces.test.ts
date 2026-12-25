@@ -1,5 +1,5 @@
 // The pieces of the command-line install (`scripts/install-pieces.ts`): the manifest laid out as the `sh` installer
-// reads it, the Node pins and Windows pieces, where each system's pi-env daemon is and which version it
+// reads it, the Node pins and Windows pieces, where each system's a-pi-env daemon is and which version it
 // says, and what the Pi Roam piece takes from a release's `node_modules`, leaves out, refuses and adds.
 
 import assert from "node:assert/strict";
@@ -32,7 +32,7 @@ const MAC_PINS = fileURLToPath(new URL("../../roam-mac/scripts/pins/", import.me
 
 /** A folder of test `t`'s own, removed after it. */
 async function tempDir(t: TestContext): Promise<string> {
-	const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-pieces-")));
+	const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-pieces-")));
 	t.after(() => rm(dir, { recursive: true, force: true }));
 	return dir;
 }
@@ -46,12 +46,12 @@ const MANIFEST: Manifest = {
 	node: "v26.13.1",
 	piEnv: "1.9.0",
 	pieces: {
-		"pi-roam": piece("pi-roam-202612140837.tar.gz", 31457280),
+		"a-pi-roam": piece("a-pi-roam-202612140837.tar.gz", 31457280),
 		node: {
 			"linux-x64": piece(`node-v26.13.1-esbuild-0.28.2-linux-x64-atomic-${"ab".repeat(12)}.tar.gz`, 2),
 			"darwin-arm64": piece("node-v26.13.1-esbuild-0.28.2-darwin-arm64.tar.gz", 1),
 		},
-		piEnv: { "linux-x64": piece("pi-env-1.9.0-linux-x64.tar.gz", 3) },
+		piEnv: { "linux-x64": piece("a-pi-env-1.9.0-linux-x64.tar.gz", 3) },
 	},
 };
 
@@ -68,13 +68,13 @@ describe("the manifest", () => {
 				'\t"node": "v26.13.1",',
 				'\t"piEnv": "1.9.0",',
 				'\t"pieces": {',
-				`\t\t"pi-roam": { "file": "pi-roam-202612140837.tar.gz", "sha256": "${hash}", "size": 31457280 },`,
+				`\t\t"a-pi-roam": { "file": "a-pi-roam-202612140837.tar.gz", "sha256": "${hash}", "size": 31457280 },`,
 				'\t\t"node": {',
 				`\t\t\t"darwin-arm64": { "file": "node-v26.13.1-esbuild-0.28.2-darwin-arm64.tar.gz", "sha256": "${hash}", "size": 1 },`,
 				`\t\t\t"linux-x64": { "file": "node-v26.13.1-esbuild-0.28.2-linux-x64-atomic-${hash.slice(0, 24)}.tar.gz", "sha256": "${hash}", "size": 2 }`,
 				"\t\t},",
 				'\t\t"piEnv": {',
-				`\t\t\t"linux-x64": { "file": "pi-env-1.9.0-linux-x64.tar.gz", "sha256": "${hash}", "size": 3 }`,
+				`\t\t\t"linux-x64": { "file": "a-pi-env-1.9.0-linux-x64.tar.gz", "sha256": "${hash}", "size": 3 }`,
 				"\t\t}",
 				"\t}",
 				"}",
@@ -112,18 +112,18 @@ describe("the pins", () => {
 		);
 	});
 
-	it("finds each system's daemon in pi-env's bin/ layout, and reads the version a daemon prints", () => {
+	it("finds each system's daemon in a-pi-env's bin/ layout, and reads the version a daemon prints", () => {
 		assert.deepEqual(DAEMON_SYSTEMS.map(daemonPath), [
-			"pi-env-android-arm64/pi-env",
-			"pi-env-android-x64/pi-env",
-			"pi-env-darwin-arm64/pi-env",
-			"pi-env-darwin-x64/pi-env",
-			"pi-env-linux-arm64/pi-env",
-			"pi-env-linux-x64/pi-env",
-			"pi-env-windows-arm64/pi-env.exe",
-			"pi-env-windows-x64/pi-env.exe",
+			"a-pi-env-android-arm64/a-pi-env",
+			"a-pi-env-android-x64/a-pi-env",
+			"a-pi-env-darwin-arm64/a-pi-env",
+			"a-pi-env-darwin-x64/a-pi-env",
+			"a-pi-env-linux-arm64/a-pi-env",
+			"a-pi-env-linux-x64/a-pi-env",
+			"a-pi-env-windows-arm64/a-pi-env.exe",
+			"a-pi-env-windows-x64/a-pi-env.exe",
 		]);
-		assert.equal(daemonVersion("pi-env 1.10.0-build.202612181130\n"), "1.10.0-build.202612181130");
+		assert.equal(daemonVersion("a-pi-env 1.10.0-build.202612181130\n"), "1.10.0-build.202612181130");
 		assert.throws(() => daemonVersion("something else\n"), /--version printed/);
 	});
 });
@@ -253,10 +253,10 @@ async function nodeModules(dir: string): Promise<string> {
 	const modules = join(dir, "node_modules");
 	const files: Record<string, string> = {
 		".package-lock.json": "{}",
-		"@earendil-works/pi-roam/package.json": "{}",
-		"@earendil-works/pi-roam/dist/pi-roam.js": "#!/usr/bin/env node\n",
-		"@earendil-works/pi-env/package.json": "{}",
-		"@earendil-works/pi-env/bin/pi-env-linux-x64/pi-env": "\x7fELF",
+		"@danik-51/a-pi-roam/package.json": "{}",
+		"@danik-51/a-pi-roam/dist/a-pi-roam.js": "#!/usr/bin/env node\n",
+		"@danik-51/a-pi-env/package.json": "{}",
+		"@danik-51/a-pi-env/bin/a-pi-env-linux-x64/a-pi-env": "\x7fELF",
 		"@esbuild/darwin-arm64/bin/esbuild": "\xcf\xfa\xed\xfe",
 		"@esbuild/darwin-arm64/package.json": "{}",
 		"esbuild/package.json": "{}",
@@ -276,14 +276,14 @@ async function nodeModules(dir: string): Promise<string> {
 describe("the Pi Roam piece", () => {
 	it("the launcher neither sets LD_LIBRARY_PATH nor changes an inherited one", async (t) => {
 		const dir = await tempDir(t);
-		const launcher = join(dir, "bin", "pi-roam");
-		const dist = join(dir, "node_modules/@earendil-works/pi-roam/dist");
+		const launcher = join(dir, "bin", "a-pi-roam");
+		const dist = join(dir, "node_modules/@danik-51/a-pi-roam/dist");
 		await mkdir(join(dir, "bin"));
-		await copyFile(new URL("../scripts/pi-roam-launcher.sh", import.meta.url), launcher);
+		await copyFile(new URL("../scripts/a-pi-roam-launcher.sh", import.meta.url), launcher);
 		await mkdir(join(dir, "node/bin"), { recursive: true });
 		await symlink(process.execPath, join(dir, "node/bin/node"));
 		await mkdir(dist, { recursive: true });
-		await writeFile(join(dist, "pi-roam.js"), 'console.log(process.env.LD_LIBRARY_PATH ?? "unset")');
+		await writeFile(join(dist, "a-pi-roam.js"), 'console.log(process.env.LD_LIBRARY_PATH ?? "unset")');
 		for (const value of [undefined, dir]) {
 			const output = execFileSync("sh", [launcher], {
 				env: { PATH: "/usr/bin:/bin", LD_LIBRARY_PATH: value },
@@ -294,7 +294,7 @@ describe("the Pi Roam piece", () => {
 		}
 	});
 
-	it("takes the release's node_modules but npm's links and lock, pi-env's bin/ and @esbuild/, and adds the launcher and the links", async (t) => {
+	it("takes the release's node_modules but npm's links and lock, a-pi-env's bin/ and @esbuild/, and adds the launcher and the links", async (t) => {
 		const dir = await tempDir(t);
 		const modules = await nodeModules(dir);
 		const esbuild = new Map(NODE_PLATFORMS.map((platform) => [platform, join(dir, "esbuild", platform)] as const));
@@ -317,22 +317,22 @@ describe("the Pi Roam piece", () => {
 		]);
 		assert.deepEqual(entries.map(shown), [
 			"bin/",
-			`bin/pi-roam 755 ${join(dir, "launcher")}`,
+			`bin/a-pi-roam 755 ${join(dir, "launcher")}`,
 			"node_modules/",
-			"node_modules/@earendil-works/",
-			"node_modules/@earendil-works/pi-env/",
-			`node_modules/@earendil-works/pi-env/package.json 644 ${join(modules, "@earendil-works/pi-env/package.json")}`,
-			"node_modules/@earendil-works/pi-roam/",
-			"node_modules/@earendil-works/pi-roam/dist/",
-			`node_modules/@earendil-works/pi-roam/dist/pi-roam.js 755 ${join(modules, "@earendil-works/pi-roam/dist/pi-roam.js")}`,
-			`node_modules/@earendil-works/pi-roam/package.json 644 ${join(modules, "@earendil-works/pi-roam/package.json")}`,
+			"node_modules/@danik-51/",
+			"node_modules/@danik-51/a-pi-env/",
+			`node_modules/@danik-51/a-pi-env/package.json 644 ${join(modules, "@danik-51/a-pi-env/package.json")}`,
+			"node_modules/@danik-51/a-pi-roam/",
+			"node_modules/@danik-51/a-pi-roam/dist/",
+			`node_modules/@danik-51/a-pi-roam/dist/a-pi-roam.js 755 ${join(modules, "@danik-51/a-pi-roam/dist/a-pi-roam.js")}`,
+			`node_modules/@danik-51/a-pi-roam/package.json 644 ${join(modules, "@danik-51/a-pi-roam/package.json")}`,
 			"node_modules/esbuild/",
 			"node_modules/esbuild/node_modules/",
 			`node_modules/esbuild/package.json 644 ${join(modules, "esbuild/package.json")}`,
 			"node_modules/marked/",
 			"node_modules/marked/bin/",
 			`node_modules/marked/bin/marked.js 755 ${join(modules, "marked/bin/marked.js")}`,
-			"node_modules/@earendil-works/pi-env/bin -> ../../../pi-env",
+			"node_modules/@danik-51/a-pi-env/bin -> ../../../a-pi-env",
 			"node_modules/@esbuild/",
 			...esbuildEntries,
 		]);
@@ -346,16 +346,16 @@ describe("the Pi Roam piece", () => {
 	});
 
 	it("refuses a native file of any platform and a file naming the release's folder, and takes the rest", () => {
-		const check = piRoamFileCheck(["/tmp/pi-roam-pieces-x/release"]);
+		const check = piRoamFileCheck(["/tmp/a-pi-roam-pieces-x/release"]);
 		const file = (path: string): TarEntry => ({ kind: "file", path, source: "", executable: false });
 		const native = ["7f454c46", "cffaedfe", "cafebabe", "4d5a9000"].map((hex) => Buffer.from(hex, "hex"));
 		for (const bytes of native) assert.throws(() => check(file("x"), bytes), /native file/);
 		assert.throws(() => check(file("addon.node"), Buffer.from("text")), /native file/);
 		assert.throws(
-			() => check(file("a.json"), Buffer.from('{"x":"file:/tmp/pi-roam-pieces-x/release/t.tgz"}')),
+			() => check(file("a.json"), Buffer.from('{"x":"file:/tmp/a-pi-roam-pieces-x/release/t.tgz"}')),
 			/names/,
 		);
-		check(file("pi-roam.js"), Buffer.from("#!/usr/bin/env node\n"));
+		check(file("a-pi-roam.js"), Buffer.from("#!/usr/bin/env node\n"));
 		check(file("image.wasm"), Buffer.from("\0asm"));
 	});
 });

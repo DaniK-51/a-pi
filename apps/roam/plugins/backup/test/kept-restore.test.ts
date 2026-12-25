@@ -17,22 +17,22 @@ import {
 	type ThingId,
 	type WithTicks,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
+} from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
 import {
 	FileSystemSyncRemote,
 	keyedThingId,
 	NodeExecutionEnv,
 	ServerRuntime,
 	Things,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	type TestServer,
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { BackupKind } from "../contract.ts";
 import { BackupDevice } from "../device.ts";
@@ -42,7 +42,7 @@ import { oneOf } from "./backup-world.ts";
 /** This Pi's mcp.json with one server, `linear`. */
 const MCP_JSON = JSON.stringify({ mcpServers: { linear: { url: "https://mcp.linear.example/mcp" } } });
 
-/** Waits until the keeper reported its newest state of `server`'s mcp.json (`pi-roam config check`). */
+/** Waits until the keeper reported its newest state of `server`'s mcp.json (`a-pi-roam config check`). */
 async function checked(server: TestServer): Promise<void> {
 	const { config } = (await server.host.registry(ServerRuntime, context)).value;
 	await config.check(within("the keeper's report", context));
@@ -75,7 +75,7 @@ async function keptOf(server: TestServer, thing: ThingId) {
 
 describe("a restored Pi's kept things", () => {
 	it("are kept by the restored Pi's own mcp.json: present the same, absent removed, unreadable held", async () => {
-		const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-kept-restore-")));
+		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-kept-restore-")));
 		const folder = join(dir, "backups");
 		await mkdir(folder);
 		const first = await testServer({}, context);

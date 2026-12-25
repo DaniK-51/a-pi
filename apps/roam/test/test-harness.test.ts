@@ -32,11 +32,11 @@ import {
 	type WorkspaceId,
 	withCancel,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { conversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { makeThing, makeWorkspace, OneThing, ServerRuntime, Things } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { conversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { makeThing, makeWorkspace, OneThing, ServerRuntime, Things } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
@@ -49,7 +49,7 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import {
 	fauxAssistantMessage,
 	fauxText,
@@ -57,7 +57,7 @@ import {
 	Harness,
 	ROOT_CONVERSATION_ID,
 	WorkerRuntime,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import { type CounterId, CounterKind } from "./plugins/harness-probe/contract.ts";
 
 const PROBE = fileURLToPath(new URL("./plugins/harness-probe/", import.meta.url));
@@ -425,7 +425,7 @@ describe("a reload", () => {
 
 	beforeEach(async () => {
 		// A copy of the probe, edited by the case.
-		copy = join(await mkdtemp(join(tmpdir(), "pi-roam-harness-probe-")), "harness-probe");
+		copy = join(await mkdtemp(join(tmpdir(), "a-pi-roam-harness-probe-")), "harness-probe");
 		await cp(PROBE, copy, { recursive: true });
 		t = await testServer({ plugins: [copy, TEST_MODEL_PROVIDER] }, context);
 		h = await testHarness(t, { plugins: [copy] }, context);
@@ -458,7 +458,7 @@ describe("a reload", () => {
 
 describe("a repository of several plugins", () => {
 	it("loads every plugin of a repository the server loaded, at the start and at a restart", async () => {
-		const repo = await mkdtemp(join(tmpdir(), "pi-roam-harness-suite-"));
+		const repo = await mkdtemp(join(tmpdir(), "a-pi-roam-harness-suite-"));
 		const loaded: string[] = [];
 		(globalThis as { suiteLoaded?: string[] }).suiteLoaded = loaded;
 		let t: TestServer | undefined;
@@ -473,7 +473,7 @@ describe("a repository of several plugins", () => {
 				await writeFile(
 					join(repo, plugin, "worker.ts"),
 					[
-						'import { defineFacet } from "@earendil-works/pi-roam/v1";',
+						'import { defineFacet } from "@danik-51/a-pi-roam/v1";',
 						`export default defineFacet(() => void (globalThis as { suiteLoaded?: string[] }).suiteLoaded?.push("${plugin}"));`,
 					].join("\n"),
 				);
@@ -531,12 +531,12 @@ describe("refusals", () => {
 	});
 
 	it("refuses a worker facet that throws at load, naming its plugin, leaving no directory", async () => {
-		copy = join(await mkdtemp(join(tmpdir(), "pi-roam-harness-probe-")), "harness-probe");
+		copy = join(await mkdtemp(join(tmpdir(), "a-pi-roam-harness-probe-")), "harness-probe");
 		await cp(PROBE, copy, { recursive: true });
 		await writeFile(
 			join(copy, "worker.ts"),
 			[
-				'import { defineFacet } from "@earendil-works/pi-roam/v1";',
+				'import { defineFacet } from "@danik-51/a-pi-roam/v1";',
 				"",
 				"export default defineFacet(() => {",
 				'\tthrow new Error("probe: broken");',
@@ -564,7 +564,7 @@ describe("refusals", () => {
 
 	it("removes its directory and closes its store when cancelled while setting up", FDS, async (test) => {
 		t = await testServer({ plugins: [TEST_MODEL_PROVIDER] }, context);
-		copy = join(await mkdtemp(join(tmpdir(), "pi-roam-harness-cancel-")), "harness");
+		copy = join(await mkdtemp(join(tmpdir(), "a-pi-roam-harness-cancel-")), "harness");
 		const temporary = join(copy, "..", "tmp");
 		await mkdir(temporary);
 		const { context: cancellable, cancel } = withCancel(context);

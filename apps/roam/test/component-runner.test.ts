@@ -11,7 +11,7 @@ import { access, mkdir, mkdtemp, readFile, rm, symlink } from "node:fs/promises"
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BROWSER_SKIP } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP } from "@danik-51/a-pi-roam/v1/testing";
 
 const ROAM = join(import.meta.dirname, "..");
 const ONE = "test/component-tests/run/one.test.tsx";

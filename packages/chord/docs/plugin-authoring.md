@@ -449,7 +449,7 @@ state (the app's API shows it): another incarnation is another run.
 | a package in the `dependencies` of the importing file's nearest `package.json`: `@bob/notes`, `@bob/notes/web` | inlined from `node_modules` at the installed version, through the package's `exports` |
 | a plugin inside a dependency on a whole repository of several: `@bob/plugins/notes/contract.ts` | inlined, as any package file |
 | a `chord.external` package, a Node builtin (Node facets) | loaded when the script runs |
-| `pluginFile` from `@earendil-works/chord/plugins` | the absolute path of a file of this plugin |
+| `pluginFile` from `@danik-51/chord/plugins` | the absolute path of a file of this plugin |
 
 **Everything a plugin imports is its own copy, but the host packages** (the app's API and the packages the app
 provides, such as React): a contract file copied into two plugins is two module instances, so plugins share identity
@@ -460,7 +460,7 @@ Refused at build, each with the file, line and rule:
 
 - `@acme/app/v1` when the app does not list v1 ("@acme/app/v1 is not available: this app provides v3, v2");
   another kind's module (`@acme/app/v3/web` from a worker facet); two API versions in one facet.
-- Chord itself (`@earendil-works/chord`): the app's API re-exports what plugins may use.
+- Chord itself (`@danik-51/chord`): the app's API re-exports what plugins may use.
 - A relative path leaving the plugin's root (base code is reached through the app's API, other repositories' plugins
   through dependencies).
 - A package not in the `dependencies` of the importing file's nearest `package.json`, or whose files lie, by their real
@@ -605,7 +605,7 @@ export const messages = defineMessages("bob.stats", {
   `installPlugin(source, root, kinds, ctx, options)` takes them. Refused: a root that is one repository (its
   `package.json` lists its plugins), a repository discovery reports a problem in (plugins overlapping through a link
   included), a plugin path the app has already, an existing directory, a ref or name starting with `-`.
-- The standalone `fetchPlugin(source, dir, ctx, { npmCommand, maxUnpackedBytes })` from `@earendil-works/chord/plugins`
+- The standalone `fetchPlugin(source, dir, ctx, { npmCommand, maxUnpackedBytes })` from `@danik-51/chord/plugins`
   is the fetch alone: the repository written into `dir` (a new folder), nothing discovered, named or installed, an npm
   package refused before extraction when it unpacks to more than `maxUnpackedBytes` (its archive's bytes decompressed,
   headers included). An app that shows a repository before trusting it checks the folder, then installs its dependencies
@@ -615,7 +615,7 @@ export const messages = defineMessages("bob.stats", {
 ## Testing a plugin alone
 
 ```ts
-import { testPlugin } from "@earendil-works/chord/plugins";
+import { testPlugin } from "@danik-51/chord/plugins";
 import * as apiV3 from "@acme/app/v3";
 import * as apiV3Worker from "@acme/app/v3/worker";
 

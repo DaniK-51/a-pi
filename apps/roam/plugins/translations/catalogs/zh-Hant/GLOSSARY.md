@@ -20,7 +20,7 @@ change. The README's "Translating" says how the work goes.
 - **Spacing:** one half-width space between Chinese and Latin letters or digits (`Git 分支`, `3 個檔案`), none next
   to full-width punctuation. A parameter that may be either (a name, a place, a title) gets its space from the
   helpers in `spacing.ts` (`afterHan`, `beforeHan`, `spaced`), never a fixed one.
-- **Kept as is:** product and protocol names and code: Pi, Pi Roam, Radius, MCP, SSH, Git, GitHub, npm, Node,
+- **Kept as is:** product and protocol names and code: A-Pi, A-Pi Roam, Radius, MCP, SSH, Git, GitHub, npm, Node,
   AGENTS.md, JSON, URL, HTTP, API, OAuth, Token, Agent, Context; file names, commands, keys, anything in backticks;
   keyboard keys (Esc, Enter, ⌘K).
 - **Placeholders:** every `${…}` of the English stays, its expression unchanged; move it where Chinese word order needs
@@ -42,7 +42,7 @@ change. The README's "Translating" says how the work goes.
 - **Two sentences stay two:** `Couldn't save. Try again.` → `無法儲存。請再試一次。`, not joined with `，`. `Try again
   later` / `in a moment` → `請稍後再試。`; `This can't be undone.` → `此動作無法復原。`
 - **This:** `this machine` → `這台機器`, `this device` → `這部裝置`, `this browser` → `這個瀏覽器`; otherwise `此`
-  (`此 Pi`, `此工作階段`, `此資料夾`). `here and below` → `此處及下層`.
+  (`此 A-Pi`, `此工作階段`, `此資料夾`). `here and below` → `此處及下層`.
 - **Names of pages and apps** inside a sentence take `「」` (`在「設定」中`, `「全域 → Radius」`); a place's name from a
   parameter does not (`在 ${place} 由 ${by} 設定`).
 
@@ -50,7 +50,7 @@ change. The README's "Translating" says how the work goes.
 
 | English | Traditional Chinese (Taiwan) | Notes |
 | --- | --- | --- |
-| Pi (one installation) | Pi | never translated |
+| A-Pi (one installation) | A-Pi | never translated |
 | Global (the top place) | 全域 | |
 | workspace | 工作區 | |
 | place (a workspace or Global) | 位置 | |
@@ -132,7 +132,7 @@ change. The README's "Translating" says how the work goes.
 | inherit, inherited; Inherit things | 繼承; 繼承項目 | |
 | kept by a file or policy | 由…管理 | |
 | this machine's administrator | 系統管理員 | 管理員 is the Admin role |
-| Radius agent (pi-env, a program) | Radius 代理程式 | the AI agent is Agent |
+| Radius agent (a-pi-env, a program) | Radius 代理程式 | the AI agent is Agent |
 | entry (a stored record) | 條目 | 項目 stays for things |
 | Conversation record (debug) | 對話資料 | 對話紀錄 is the transcript |
 | host; port; proxy; daemon | 主機; 連接埠; Proxy; 常駐程式 | proxy stays Latin, apart from 代理程式: reverse proxy 反向 Proxy |
@@ -163,7 +163,7 @@ change. The README's "Translating" says how the work goes.
 | works on no machine / folder | 沒有使用任何機器 / 沒有工作資料夾 | not 未在任何…上運作 |
 | The details say what went wrong | 詳細資料會說明錯誤原因 | |
 | Try signing in again; timed out; meanwhile | 請重新登入。; 逾時; 在此期間 | |
-| base (Pi Roam's code) | 基礎程式碼 | |
+| base (A-Pi Roam's code) | 基礎程式碼 | |
 | switch tools on / off | 開啟 / 關閉 | never 開關 as a verb; plugins keep 啟用 / 停用 |
 | See … (a tick's sentence) | 查看 | 檢視 as the one-word label |
 | Kill (a terminal) | 強制結束 | |

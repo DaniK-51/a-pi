@@ -5,7 +5,7 @@ import {
 	BACKGROUND_CONTEXT as context,
 	type NativeWatchable,
 	type Writable,
-} from "@earendil-works/pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 
 /** A value the test sets, watched as Chord's natives are: each new value its own call, never inline. */
 export class Box<T> implements Writable<T> {

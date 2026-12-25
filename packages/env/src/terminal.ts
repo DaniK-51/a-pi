@@ -92,7 +92,7 @@ interface TerminalRequest {
 }
 
 /**
- * A program running in a pseudo-terminal of a pi-env daemon. An unkept terminal ends when the program exits, `close()`
+ * A program running in a pseudo-terminal of a a-pi-env daemon. An unkept terminal ends when the program exits, `close()`
  * kills it, or the connection is lost (the daemon then kills it). A kept terminal's program keeps running when the
  * attachment ends (`detach()`, a lost connection); `close()` kills it.
  */
@@ -178,7 +178,7 @@ async function requireTerminals(connection: Connection): Promise<void> {
 	if (info.os === "windows" && !info.features?.includes("pty")) {
 		throw new RemoteError({
 			code: "not_supported",
-			message: "The pi-env daemon cannot run terminals on Windows; update it",
+			message: "The a-pi-env daemon cannot run terminals on Windows; update it",
 		});
 	}
 }
@@ -188,7 +188,7 @@ async function requireKept(connection: Connection): Promise<void> {
 	if (!(await connection.info()).features?.includes("keptPty")) {
 		throw new RemoteError({
 			code: "not_supported",
-			message: "The pi-env daemon cannot keep terminals; update it",
+			message: "The a-pi-env daemon cannot keep terminals; update it",
 		});
 	}
 }

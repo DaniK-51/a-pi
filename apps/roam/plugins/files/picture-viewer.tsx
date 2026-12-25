@@ -7,9 +7,9 @@
 // closed (its `ended`): on a phone the view under the picture leaves as the File pane shows, and its sheet closing with
 // it would take the page back over a move made while it was open.
 
+import type { Context } from "@danik-51/a-pi-roam/v1";
+import { DockToRightIcon, DownloadIcon, useMessages, useSheet } from "@danik-51/a-pi-roam/v1/web";
 import { IconButton, ImageViewer, type ImageViewerHandle, type ImageViewerItem } from "@earendil-works/elanor-react";
-import type { Context } from "@earendil-works/pi-roam/v1";
-import { DockToRightIcon, DownloadIcon, useMessages, useSheet } from "@earendil-works/pi-roam/v1/web";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FileViewer, FileViewerProps, ViewedFile } from "./contract.web.ts";
 import { mediaExtensions } from "./file-type.ts";

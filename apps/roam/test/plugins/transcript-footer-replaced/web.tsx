@@ -1,9 +1,9 @@
 // A redesign of the session composer's footer row (test code): `ComposerFooterView` replaced through `Components` with
 // `replaces`, rendering the built-in row (`BuiltIn`) without where the conversation works, marked as its own.
 
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { Components, componentOf } from "@earendil-works/pi-roam/v1/web";
-import { ComposerFooterView, type ComposerFooterViewProps } from "@earendil-works/pi-roam/v1/web/transcript";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { Components, componentOf } from "@danik-51/a-pi-roam/v1/web";
+import { ComposerFooterView, type ComposerFooterViewProps } from "@danik-51/a-pi-roam/v1/web/transcript";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [componentOf(ComposerFooterView, MyFooter, { replaces: true })]);

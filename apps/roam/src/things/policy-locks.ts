@@ -9,7 +9,7 @@
 // settle never puts a lock in force on a read made before its release. Never inferred from a record or an earlier
 // state: only a verified read puts a lock in force. Synchronous, in memory: the store installs the result.
 
-import type { JsonValue, KindName, MessageData, TableItem, ThingId } from "@earendil-works/pi-roam/v1";
+import type { JsonValue, KindName, MessageData, TableItem, ThingId } from "@danik-51/a-pi-roam/v1";
 import type { RegisteredKind } from "./contract.server.ts";
 import { messages } from "./messages.ts";
 import type { LockEntry, LockedField, LockGate, PolicyNow } from "./policy.ts";

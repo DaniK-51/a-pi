@@ -13,8 +13,8 @@ import {
 import { createServer, Socket } from "node:net";
 import { tmpdir, userInfo } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import { getOrThrow } from "@earendil-works/pi-durable/env";
+import { getOrThrow } from "@danik-51/a-pi-durable/env";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { Connection } from "../src/connection.ts";
 import { LocalExecutionEnv } from "../src/list-files.ts";
@@ -37,7 +37,7 @@ import {
 import { daemon } from "./daemon.ts";
 
 /** The deployed daemon is named by its content. */
-const deployedName = `pi-env-${createHash("sha256").update(readFileSync(daemon)).digest("hex").slice(0, 32)}`;
+const deployedName = `a-pi-env-${createHash("sha256").update(readFileSync(daemon)).digest("hex").slice(0, 32)}`;
 const context = BACKGROUND_CONTEXT;
 
 function which(program: string): string | undefined {
@@ -77,9 +77,9 @@ async function waitForPort(port: number): Promise<void> {
 
 // A disposable sshd on localhost with its own host key, client key and home directory.
 describe.skipIf(sshd === undefined)("SSH bootstrap", () => {
-	const root = mkdtempSync(join(tmpdir(), "pi-env-ssh-"));
+	const root = mkdtempSync(join(tmpdir(), "a-pi-env-ssh-"));
 	const home = join(root, "home");
-	// An XDG_DATA_HOME the remote sets, which pi-env follows nowhere; macOS's Tools folder's path has a space
+	// An XDG_DATA_HOME the remote sets, which a-pi-env follows nowhere; macOS's Tools folder's path has a space
 	// (Application Support), which every remote command must quote.
 	const dataHome = join(root, "share");
 	const tools =
@@ -119,7 +119,7 @@ describe.skipIf(sshd === undefined)("SSH bootstrap", () => {
 			user: userInfo().username,
 			identityFile: join(root, "client_key"),
 			knownHostsFile: join(root, "known_hosts"),
-			hostKeyAlias: "pi-env-test",
+			hostKeyAlias: "a-pi-env-test",
 			configFile: join(root, "ssh_config"),
 		};
 	});
@@ -140,11 +140,11 @@ describe.skipIf(sshd === undefined)("SSH bootstrap", () => {
 		await acceptHostKey(target, scanned.lines);
 
 		mkdirSync(tools, { recursive: true });
-		writeFileSync(join(tools, "pi-env-0123456789abcdef0123456789abcdef"), "old");
+		writeFileSync(join(tools, "a-pi-env-0123456789abcdef0123456789abcdef"), "old");
 		// The old layout's Tools folder is left as it is.
 		const oldTools = join(home, ".pi/mobile/tools");
 		mkdirSync(oldTools, { recursive: true });
-		writeFileSync(join(oldTools, "pi-env-0123456789abcdef0123456789abcdef"), "old");
+		writeFileSync(join(oldTools, "a-pi-env-0123456789abcdef0123456789abcdef"), "old");
 		const { connection, remote } = await connectSsh({ ...target, binary: daemon });
 		try {
 			expect(remote.home).toBe(home);
@@ -152,9 +152,9 @@ describe.skipIf(sshd === undefined)("SSH bootstrap", () => {
 			const deployed = readFileSync(join(tools, deployedName));
 			expect(deployed.equals(readFileSync(daemon))).toBe(true);
 			// Daemons of other contents are removed.
-			expect(readdirSync(tools).filter((name) => name.startsWith("pi-env-"))).toEqual([deployedName]);
-			expect(readdirSync(oldTools)).toEqual(["pi-env-0123456789abcdef0123456789abcdef"]);
-			const env = new RemoteExecutionEnv({ connection, id: "pi-env:test", cwd: home });
+			expect(readdirSync(tools).filter((name) => name.startsWith("a-pi-env-"))).toEqual([deployedName]);
+			expect(readdirSync(oldTools)).toEqual(["a-pi-env-0123456789abcdef0123456789abcdef"]);
+			const env = new RemoteExecutionEnv({ connection, id: "a-pi-env:test", cwd: home });
 			getOrThrow(await env.writeFile("over-ssh.txt", "hello", context));
 			expect(getOrThrow(await env.readTextFile("over-ssh.txt", context))).toBe("hello");
 			const output: string[] = [];
@@ -221,7 +221,7 @@ describe.skipIf(sshd === undefined)("SSH bootstrap", () => {
 		const { connection } = await connectSsh({ ...target, binary: daemon });
 		const local = new Connection({ command: [daemon] });
 		try {
-			const remote = new RemoteExecutionEnv({ connection, id: "pi-env:test", cwd: home });
+			const remote = new RemoteExecutionEnv({ connection, id: "a-pi-env:test", cwd: home });
 			const listing = getOrThrow(await remote.listFiles("tree", { exclude: ["skip"] }, context));
 			expect(listing).toEqual({
 				entries: [
@@ -250,7 +250,7 @@ describe.skipIf(sshd === undefined)("SSH bootstrap", () => {
 		const login = async (loginShell: boolean) => {
 			const { connection } = await connectSsh({ ...target, binary: daemon, loginShell });
 			try {
-				const env = new RemoteExecutionEnv({ connection, id: "pi-env:test", cwd: home });
+				const env = new RemoteExecutionEnv({ connection, id: "a-pi-env:test", cwd: home });
 				const output: string[] = [];
 				getOrThrow(
 					await env.exec(
@@ -273,7 +273,7 @@ describe.skipIf(sshd === undefined)("SSH bootstrap", () => {
 		const { connection, remote } = sshConnection({ ...lazyTarget, binary: daemon });
 		try {
 			expect(remote()).toBeUndefined();
-			const env = new RemoteExecutionEnv({ connection, id: "pi-env:test", cwd: home });
+			const env = new RemoteExecutionEnv({ connection, id: "a-pi-env:test", cwd: home });
 			// Nothing is trusted yet: each operation fails with the reason and tries again.
 			const read = await env.readTextFile("missing.txt", context);
 			expect(read.ok ? "ok" : read.error.message).toMatch(/not trusted/);
@@ -299,16 +299,16 @@ describe.skipIf(sshd === undefined)("SSH bootstrap", () => {
 		const first = key("accept_first");
 		const second = key("accept_second");
 		await expect(acceptHostKey(scoped, [`other-alias ${first}`])).rejects.toThrow();
-		await expect(acceptHostKey(scoped, [`@cert-authority pi-env-test ${first}`])).rejects.toThrow();
+		await expect(acceptHostKey(scoped, [`@cert-authority a-pi-env-test ${first}`])).rejects.toThrow();
 		await Promise.all([
-			acceptHostKey(scoped, [`pi-env-test ${first}`]),
-			acceptHostKey(scoped, [`pi-env-test ${first}`]),
+			acceptHostKey(scoped, [`a-pi-env-test ${first}`]),
+			acceptHostKey(scoped, [`a-pi-env-test ${first}`]),
 		]);
-		expect(readFileSync(knownHosts, "utf8")).toBe(`pi-env-test ${first}\n`);
-		await expect(acceptHostKey(scoped, [`pi-env-test ${second}`])).rejects.toBeInstanceOf(HostKeyChangedError);
+		expect(readFileSync(knownHosts, "utf8")).toBe(`a-pi-env-test ${first}\n`);
+		await expect(acceptHostKey(scoped, [`a-pi-env-test ${second}`])).rejects.toBeInstanceOf(HostKeyChangedError);
 		await forgetHostKey(scoped);
-		await acceptHostKey(scoped, [`pi-env-test ${second}`]);
-		expect(readFileSync(knownHosts, "utf8")).toBe(`pi-env-test ${second}\n`);
+		await acceptHostKey(scoped, [`a-pi-env-test ${second}`]);
+		expect(readFileSync(knownHosts, "utf8")).toBe(`a-pi-env-test ${second}\n`);
 	});
 
 	it("refuses a changed host key", async () => {
@@ -316,7 +316,7 @@ describe.skipIf(sshd === undefined)("SSH bootstrap", () => {
 		execFileSync("ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-f", other]);
 		const key = readFileSync(`${other}.pub`, "utf8").split(" ").slice(0, 2).join(" ");
 		const knownHosts = join(root, "changed_known_hosts");
-		writeFileSync(knownHosts, `pi-env-test ${key}\n`);
+		writeFileSync(knownHosts, `a-pi-env-test ${key}\n`);
 		await expect(connectSsh({ ...target, knownHostsFile: knownHosts, binary: daemon })).rejects.toBeInstanceOf(
 			HostKeyChangedError,
 		);
@@ -332,7 +332,7 @@ describe.skipIf(sshd === undefined)("SSH bootstrap", () => {
 			},
 		});
 		try {
-			const env = new RemoteExecutionEnv({ connection, id: "pi-env:test", cwd: home });
+			const env = new RemoteExecutionEnv({ connection, id: "a-pi-env:test", cwd: home });
 			const ran = await env.exec(["sh", "-c", "exit 0"], undefined, context);
 			expect(ran.ok ? ran.value.exitCode : ran.error.message).toBe(0);
 			const detected = remote();
@@ -345,7 +345,7 @@ describe.skipIf(sshd === undefined)("SSH bootstrap", () => {
 	it("runs over the application's master connection (controlPath), needing no credentials of its own", async () => {
 		// ssh binds `<path>.<16 random characters>` first; under a deep TMPDIR (test.sh's on macOS) that passes the
 		// 104-byte socket path limit and the master never listens, so the socket gets a short directory of its own.
-		const socketDir = mkdtempSync("/tmp/pi-env-");
+		const socketDir = mkdtempSync("/tmp/a-pi-env-");
 		const controlPath = join(socketDir, "m.sock");
 		const master = spawn("ssh", ["-M", "-N", ...sshArguments({ ...target, controlPath })], { stdio: "ignore" });
 		try {
@@ -392,7 +392,7 @@ describe.skipIf(sshd === undefined)("SSH bootstrap", () => {
 
 describe("closing an SSH connection while it starts", () => {
 	it.skipIf(process.platform === "win32")("stops the detection's ssh and resolves once it exited", async () => {
-		const dir = mkdtempSync(join(tmpdir(), "pi-env-ssh-stop-"));
+		const dir = mkdtempSync(join(tmpdir(), "a-pi-env-ssh-stop-"));
 		const ready = join(dir, "ready");
 		const exited = join(dir, "exited");
 		// An ssh that never answers and takes a moment to exit when stopped.
@@ -406,7 +406,7 @@ describe("closing an SSH connection while it starts", () => {
 			const { connection } = sshConnection({
 				host: "example.invalid",
 				knownHostsFile: join(dir, "known_hosts"),
-				hostKeyAlias: "pi-env-stop",
+				hostKeyAlias: "a-pi-env-stop",
 				ssh,
 			});
 			const starting = connection.info().catch((error: unknown) => error);
@@ -426,7 +426,7 @@ describe.skipIf(process.platform === "win32")("detecting a remote system", () =>
 
 	/** Run `body` with a target whose `ssh` answers the POSIX probe, else (Windows) the PowerShell probe, with `answer`. */
 	async function withRemote(answer: Answer, body: (target: SshTarget) => Promise<void>): Promise<void> {
-		const dir = mkdtempSync(join(tmpdir(), "pi-env-ssh-probe-"));
+		const dir = mkdtempSync(join(tmpdir(), "a-pi-env-ssh-probe-"));
 		const lines = (probe: readonly string[] | undefined) =>
 			probe === undefined ? "exit 1" : `printf '%s\\n' ${probe.map((line) => `'${line}'`).join(" ")}`;
 		const ssh = join(dir, "ssh");
@@ -480,9 +480,9 @@ describe.skipIf(process.platform === "win32")("detecting a remote system", () =>
 		withRemote(windows("C:\\Users\\a&b", "-"), async (target) => {
 			const remote = await detectPlatform(target);
 			expect(remote).toMatchObject({ platform: "windows", shell: "cmd" });
-			await expect(runDaemon(target, remote, `${remoteToolsDir(remote)}\\pi-env-0.exe`, ["status"])).rejects.toThrow(
-				/cmd.exe cannot start pi-env/,
-			);
+			await expect(
+				runDaemon(target, remote, `${remoteToolsDir(remote)}\\a-pi-env-0.exe`, ["status"]),
+			).rejects.toThrow(/cmd.exe cannot start a-pi-env/);
 		}));
 });
 
@@ -490,7 +490,7 @@ describe("sshArguments", () => {
 	it.skipIf(which("ssh") === undefined)(
 		"win over a configuration that weakens trust or authentication (ssh -G)",
 		() => {
-			const dir = mkdtempSync(join(tmpdir(), "pi-env-ssh-g-"));
+			const dir = mkdtempSync(join(tmpdir(), "a-pi-env-ssh-g-"));
 			try {
 				const config = join(dir, "config");
 				writeFileSync(
@@ -516,7 +516,7 @@ describe("sshArguments", () => {
 					host: "box",
 					configFile: config,
 					knownHostsFile: join(dir, "known_hosts"),
-					hostKeyAlias: "pi-env-box",
+					hostKeyAlias: "a-pi-env-box",
 					identityFile: join(dir, "key.pub"),
 					identityAgent: join(dir, "agent.sock"),
 				};
@@ -566,7 +566,7 @@ describe("sshArguments", () => {
 		const args = sshArguments({
 			host: "box",
 			knownHostsFile: "/k",
-			hostKeyAlias: "pi-env-box",
+			hostKeyAlias: "a-pi-env-box",
 			identityFile: "/keys/box.pub",
 			identityAgent: "/run/agent 100%.sock",
 		});

@@ -1,21 +1,21 @@
-import type { Context } from "@earendil-works/chord/context";
-import { withAbortSignal, withoutAbortSignal } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { Models } from "@earendil-works/pi-ai";
-import { cleanupSessionResources } from "@earendil-works/pi-ai/session-resources";
+import type { Models } from "@danik-51/a-pi-ai";
+import { cleanupSessionResources } from "@danik-51/a-pi-ai/session-resources";
 import {
 	type ClientIdentity,
 	mergeClientIdentity,
 	PI_ATTRIBUTION,
 	withClientIdentity,
-} from "@earendil-works/pi-ai/utils/identity";
+} from "@danik-51/a-pi-ai/utils/identity";
 import {
 	createTypedMetrics,
 	NOOP_TELEMETRY_CONTEXT,
 	NOOP_TELEMETRY_METRICS,
 	type SpanAttributes,
 	type TelemetryContext,
-} from "@earendil-works/pi-telemetry";
+} from "@danik-51/a-pi-telemetry";
+import type { Context } from "@danik-51/chord/context";
+import { withAbortSignal, withoutAbortSignal } from "@danik-51/chord/context";
+import type { JsonValue } from "@danik-51/chord/json";
 import { ResetEntry } from "../entries.ts";
 import type { ExecutionEnv } from "../env/index.ts";
 import { contained, SessionImpl } from "../session/session.ts";
@@ -110,10 +110,10 @@ type ConversationHost<Tool extends ToolRegistration> = {
 };
 
 /** Key of the Harness's internal index-size getter, for tests. */
-export const SCHEDULER_INDEX_SIZES = Symbol.for("pi-durable.schedulerIndexSizes");
+export const SCHEDULER_INDEX_SIZES = Symbol.for("a-pi-durable.schedulerIndexSizes");
 
 /** Key of the Harness's internal idle-state getter (kept contexts against a full recompute), for tests. */
-export const SCHEDULER_IDLE_STATE = Symbol.for("pi-durable.schedulerIdleState");
+export const SCHEDULER_IDLE_STATE = Symbol.for("a-pi-durable.schedulerIdleState");
 
 class ConversationImpl<Tool extends ToolRegistration> implements Conversation {
 	readonly id: ConversationId;
@@ -193,10 +193,10 @@ class ConversationImpl<Tool extends ToolRegistration> implements Conversation {
 }
 
 /**
- * Request identity of a Harness's model requests: pi-ai's defaults with `client: "pi-durable"` and provider
+ * Request identity of a Harness's model requests: a-pi-ai's defaults with `client: "a-pi-durable"` and provider
  * attribution to pi.
  */
-export const DEFAULT_HARNESS_IDENTITY: ClientIdentity = { attribution: PI_ATTRIBUTION, client: "pi-durable" };
+export const DEFAULT_HARNESS_IDENTITY: ClientIdentity = { attribution: PI_ATTRIBUTION, client: "a-pi-durable" };
 
 /**
  * `HarnessOptions.models` as a function with `HarnessOptions.identity` applied. A plain `Models` is wrapped once; a

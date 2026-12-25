@@ -1,5 +1,5 @@
 // A kind's end-to-end tests' server: Pi Roam's real server (`testServer`) on the checkout's built-in plugins but a copy
-// of those a test edits, so it can edit a kind's facet and apply it as `pi-roam apply` does (the others load from the
+// of those a test edits, so it can edit a kind's facet and apply it as `a-pi-roam apply` does (the others load from the
 // checkout, whose builds the run's facet cache serves); people given Editor in Pi, things of a kind made there, roles
 // on them set, clients signed in as those people (over `/chord`, as a page), and `reload`, a real edit of a kind's
 // facet (its server facet by default) and its rollout.
@@ -17,9 +17,9 @@ import type {
 	Role,
 	ThingId,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import type { ApplyResult, RolloutResult } from "@earendil-works/pi-roam/v1/server";
-import { type TestServer, type TestServerOptions, testServer } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import type { ApplyResult, RolloutResult } from "@danik-51/a-pi-roam/v1/server";
+import { type TestServer, type TestServerOptions, testServer } from "@danik-51/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";
 import { BY, type Person } from "./kind-server.ts";
@@ -64,7 +64,7 @@ export async function kindE2E(
 	plugins: readonly string[] = [],
 	{ leaveOut = [], ...options }: Pick<TestServerOptions, "leaveOut" | "bases"> = {},
 ): Promise<KindE2E> {
-	const dir = await mkdtemp(join(tmpdir(), "pi-roam-kind-e2e-"));
+	const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-kind-e2e-"));
 	const root = join(dir, "edited");
 	for (const folder of edited)
 		await cp(join(PLUGINS, folder), join(root, folder), {

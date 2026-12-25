@@ -2,7 +2,7 @@
  * Test that BashExecutionComponent's collapsed output respects the render-time width,
  * not a stale captured width. Regression test for #2569.
  */
-import { setKeybindings, visibleWidth } from "@earendil-works/pi-tui";
+import { setKeybindings, visibleWidth } from "@danik-51/a-pi-tui";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { KeybindingsManager } from "../src/core/keybindings.ts";
 import { BashExecutionComponent } from "../src/modes/interactive/components/bash-execution.ts";
@@ -80,7 +80,7 @@ describe("BashExecutionComponent width handling (#2569)", () => {
 	});
 });
 
-// Regression test for https://github.com/earendil-works/pi/issues/12517
+// Regression test for https://github.com/DaniK-51/a-pi/issues/12517
 describe("BashExecutionComponent cancel hint", () => {
 	beforeAll(() => {
 		initTheme(undefined, false);

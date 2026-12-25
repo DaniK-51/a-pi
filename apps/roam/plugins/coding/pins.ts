@@ -3,8 +3,8 @@
 // both) and the page (sets the mark, names the Selection); not in the plugin's contract: a third-party sidebar declares
 // its own pin mark.
 
-import { bool, marked } from "@earendil-works/pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import { bool, marked } from "@danik-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import { codingPlugin } from "./plugin.ts";
 
 /** Whether the person pinned a session (`pi.coding.pinned`); the fallback `false` is stored as no mark. */

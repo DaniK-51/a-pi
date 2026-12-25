@@ -24,13 +24,13 @@ import {
 	uuidv7,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { Files, FolderListing } from "@earendil-works/pi-roam/v1/files";
-import type { LocationInput, ModelChoice } from "@earendil-works/pi-roam/v1/harness";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { MachineConnections, scratchRootOf } from "@earendil-works/pi-roam/v1/server/environments";
-import { AgentConversation, AgentKind, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { Files, FolderListing } from "@danik-51/a-pi-roam/v1/files";
+import type { LocationInput, ModelChoice } from "@danik-51/a-pi-roam/v1/harness";
+import { makeWorkspace, OneThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import { MachineConnections, scratchRootOf } from "@danik-51/a-pi-roam/v1/server/environments";
+import { AgentConversation, AgentKind, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	callAnswer,
 	ids,
@@ -42,8 +42,8 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import type { ConversationView, EntryRecord } from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/testing";
+import type { ConversationView, EntryRecord } from "@danik-51/a-pi-roam/v1/web";
 
 /** This machine's system, as its paths are spelled. */
 const SYSTEM = process.platform === "win32" ? "windows" : "posix";

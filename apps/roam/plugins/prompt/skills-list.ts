@@ -4,18 +4,7 @@
 // skills thing in effect turn on and settles a name clash after them (`offered.ts`).
 // Plugin-internal, data only: the server, the worker and the page import it.
 
-import {
-	arr,
-	bool,
-	KindName,
-	lit,
-	obj,
-	oneOf,
-	Server,
-	type Static,
-	str,
-	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+import { arr, bool, KindName, lit, obj, oneOf, Server, type Static, str, WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import { ListedFolder, ListedMachine, LookWithin } from "./listed-location.ts";
 import { lookedOf } from "./looked.ts";
 import { promptPlugin } from "./plugin.ts";

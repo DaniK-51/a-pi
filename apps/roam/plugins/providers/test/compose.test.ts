@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { Api, Model } from "@earendil-works/pi-roam/v1";
+import type { Api, Model } from "@danik-51/a-pi-roam/v1";
 import { composeModels } from "../compose.ts";
 
 /** A catalog model `id` of API `api` at `baseUrl`. */

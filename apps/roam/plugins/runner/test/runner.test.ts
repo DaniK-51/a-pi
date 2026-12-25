@@ -40,9 +40,9 @@ import {
 	Session,
 	type SessionId,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { type PluginScript, processLock, type WorkerIncarnation } from "@earendil-works/pi-roam/v1/server";
-import { ids, workerScripts } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { type PluginScript, processLock, type WorkerIncarnation } from "@danik-51/a-pi-roam/v1/server";
+import { ids, workerScripts } from "@danik-51/a-pi-roam/v1/testing";
 import { FORCED_EXIT_MS, WORKER } from "../../../test/base.ts";
 import { collected, eventually } from "../../../test/until.ts";
 import { warmWorkers } from "../../../test/worker-cache.ts";
@@ -113,7 +113,7 @@ type Rig = {
 
 /** A rig whose workers are stand-ins (or `worker`'s processes), idle for `idleMs` before they stop themselves. */
 async function rig(worker?: RunnerRuntime["worker"], idleMs = 60_000): Promise<Rig> {
-	const dataDir = await mkdtemp(join(tmpdir(), "pi-roam-runner-"));
+	const dataDir = await mkdtemp(join(tmpdir(), "a-pi-roam-runner-"));
 	// Apart from the data directory's cache/: the cache-path case checks that workers take this one.
 	const cacheDir = join(dataDir, "elsewhere", "cache");
 	await warmWorkers(cacheDir);
@@ -811,7 +811,7 @@ describe("the local runner's stops and exits", () => {
 		assert.ok(await collected([link]), "the link is not kept by the session's queue");
 	});
 
-	// Astra B1, review round 3: `pi-roam stop` kills the workers of a server that does not stop, by these pids.
+	// Astra B1, review round 3: `a-pi-roam stop` kills the workers of a server that does not stop, by these pids.
 	it("lists the pid of every worker process not exited: running, leaving, also while it closes; none once exited", async () => {
 		const a = await ready(t, A);
 		const b = await ready(t, B);
@@ -1216,7 +1216,7 @@ describe("the local runner with the real worker", () => {
 	// Astra B4, review round 3: taking the lock after the store opened passed every test, two workers on one store.
 	it("a worker opens no store while its session's lock is held; once it is free, it does", async () => {
 		const dir = join(t.runtime.dataDir, "workers", "a");
-		const holder = await processLock(`pi-roam-session:${dir}`, context);
+		const holder = await processLock(`a-pi-roam-session:${dir}`, context);
 		try {
 			await t.runner.start(Session({ session: A }), context);
 			assert.deepEqual(await eventually(() => readdir(dir)), [], "no store while the lock is held");

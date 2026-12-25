@@ -3,8 +3,8 @@
 // received the reply (the flow's exchange is still ahead), or that it couldn't finish.
 
 import { createHash } from "node:crypto";
-import type { FacetSelf } from "@earendil-works/pi-roam/v1";
-import { Http, type HttpResponse, OAUTH_PAGE_STYLE } from "@earendil-works/pi-roam/v1/server";
+import type { FacetSelf } from "@danik-51/a-pi-roam/v1";
+import { Http, type HttpResponse, OAUTH_PAGE_STYLE } from "@danik-51/a-pi-roam/v1/server";
 import { OAUTH_CALLBACK_PATH, type OAuthReturnHandler } from "./contract.server.ts";
 import { returnPageHtml } from "./return-page.ts";
 

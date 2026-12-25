@@ -1,6 +1,6 @@
 // The transcript plugin's texts people see, in the reader's language.
 
-import { formatBytes, formatNumber, formatTime } from "@earendil-works/pi-roam/v1";
+import { formatBytes, formatNumber, formatTime } from "@danik-51/a-pi-roam/v1";
 import { transcriptPlugin } from "./plugin.ts";
 
 // Module constants: `formatTime` caches its formatter per language and options object.

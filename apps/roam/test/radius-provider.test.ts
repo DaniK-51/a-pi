@@ -1,18 +1,18 @@
-// pi-ai's Radius provider as the base loads it (`loadProvider("radius")`): pi-ai refuses a Radius credential another
-// gateway issued, and the base reads one that records no gateway (every one from before pi-ai recorded it) as the
+// a-pi-ai's Radius provider as the base loads it (`loadProvider("radius")`): a-pi-ai refuses a Radius credential another
+// gateway issued, and the base reads one that records no gateway (every one from before a-pi-ai recorded it) as the
 // default gateway's, since the base used only that one then. So with `PI_ROAM_RADIUS_GATEWAY` set, such a credential is
 // refused (sign in again) by refresh, request auth and the catalog refresh, and its tokens go nowhere; without it, it
 // works as before.
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { createModels, InMemoryCredentialStore, type OAuthCredential, type Provider } from "@earendil-works/pi-ai";
-import { loadProvider } from "@earendil-works/pi-roam/v1/server";
+import { createModels, InMemoryCredentialStore, type OAuthCredential, type Provider } from "@danik-51/a-pi-ai";
+import { loadProvider } from "@danik-51/a-pi-roam/v1/server";
 
 /** A gateway on this machine that nothing serves: no request may reach it. */
 const CUSTOM_GATEWAY = "http://127.0.0.1:9";
 
-/** A credential from before pi-ai recorded the issuing gateway. */
+/** A credential from before a-pi-ai recorded the issuing gateway. */
 const UNRECORDED: OAuthCredential = {
 	type: "oauth",
 	access: "secret-access",

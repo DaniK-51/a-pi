@@ -20,12 +20,12 @@ import {
 	until,
 	viewer,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { ids, owner, person, type TestServer, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { makeWorkspace, OneThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { ids, owner, person, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { HOME_FOLDER } from "../listed-location.ts";
 import { type FoundTemplates, TemplatesList } from "../templates-list.ts";
@@ -45,7 +45,7 @@ type World = {
 let w: World | undefined;
 
 beforeEach(async () => {
-	const folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-templates-list-")));
+	const folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-templates-list-")));
 	const work = join(folder, "work");
 	await mkdir(work);
 	const t = await testServer({ plugins: [] }, context);

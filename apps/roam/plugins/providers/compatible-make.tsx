@@ -2,8 +2,8 @@
 // sign-in form over the kind's own flow (a local server takes any key). The frame's Make is held until the address is
 // an http(s) one and the sign-in is done; the name proposed is the address's host. Inert while the frame makes it.
 
-import type { InputOf } from "@earendil-works/pi-roam/v1";
-import type { AttemptId, FlowName } from "@earendil-works/pi-roam/v1/auth";
+import type { InputOf } from "@danik-51/a-pi-roam/v1";
+import type { AttemptId, FlowName } from "@danik-51/a-pi-roam/v1/auth";
 import {
 	InputRow,
 	type MakeProps,
@@ -12,8 +12,8 @@ import {
 	RowNote,
 	useMakeState,
 	useMessages,
-} from "@earendil-works/pi-roam/v1/web";
-import { SignInForm } from "@earendil-works/pi-roam/v1/web/auth";
+} from "@danik-51/a-pi-roam/v1/web";
+import { SignInForm } from "@danik-51/a-pi-roam/v1/web/auth";
 import { type ComponentType, useState } from "react";
 import { isHttpAddress } from "./check-config.ts";
 import { COMPATIBLE_APIS, type CompatibleApi, type CompatibleKind } from "./contract.ts";

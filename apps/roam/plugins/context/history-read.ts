@@ -1,20 +1,9 @@
 // Reads a bounded page of original Durable entries of the calling conversation.
 
 import { Buffer } from "node:buffer";
-import {
-	arr,
-	checkValue,
-	described,
-	int,
-	invalid,
-	obj,
-	oneOf,
-	opt,
-	type Static,
-	str,
-} from "@earendil-works/pi-roam/v1";
-import { HistoryEntryId } from "@earendil-works/pi-roam/v1/search";
-import type { ConversationId, EntryId, EntryRecord, Tx } from "@earendil-works/pi-roam/v1/worker";
+import { arr, checkValue, described, int, invalid, obj, oneOf, opt, type Static, str } from "@danik-51/a-pi-roam/v1";
+import { HistoryEntryId } from "@danik-51/a-pi-roam/v1/search";
+import type { ConversationId, EntryId, EntryRecord, Tx } from "@danik-51/a-pi-roam/v1/worker";
 import { READ_TOOL, SEARCH_TOOL } from "./own.ts";
 
 /** Arguments to read selected entries, an ascending range, or the tail before the current context. */

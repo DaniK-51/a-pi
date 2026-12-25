@@ -5,8 +5,7 @@
 // owner saw (a change meanwhile is refused). A literal key is typed with Sign in, a literal header in Headers. Read only
 // for a kept provider (its file's) and where the part is read only. Back closes the editor.
 
-import { Button, Form, Stack } from "@earendil-works/elanor-react";
-import type { Context } from "@earendil-works/pi-roam/v1";
+import type { Context } from "@danik-51/a-pi-roam/v1";
 import {
 	ErrorLine,
 	InputRow,
@@ -20,7 +19,8 @@ import {
 	useMe,
 	useMessages,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
+import { Button, Form, Stack } from "@earendil-works/elanor-react";
 import { useEffect, useState } from "react";
 import { HeadersForm } from "./config-sheets.tsx";
 import type { ConfigRevision, LoginSourceInfo, ProviderId } from "./contract.ts";

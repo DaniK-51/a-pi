@@ -9,7 +9,7 @@
 // apply is given back at the turn's end, not lingered: a retired generation's contract leaves with it. Browser only
 // (base).
 
-import { reloadState } from "@earendil-works/chord";
+import { reloadState } from "@danik-51/chord";
 import {
 	BACKGROUND_CONTEXT,
 	type Contract,

@@ -17,14 +17,14 @@ import {
 	type Translation,
 	Translations,
 	translationsFacet,
-} from "@earendil-works/pi-roam/v1";
-import { messages as backup } from "@earendil-works/pi-roam/v1/backup";
-import { messages as docs } from "@earendil-works/pi-roam/v1/docs";
-import { messages as search } from "@earendil-works/pi-roam/v1/search";
-import { messages as thingsPage } from "@earendil-works/pi-roam/v1/things";
-import { messages as transcript } from "@earendil-works/pi-roam/v1/transcript";
-import { PluginTexts, type PluginTextsEntry } from "@earendil-works/pi-roam/v1/web";
-import { messages as chrome } from "@earendil-works/pi-roam/v1/web/chrome";
+} from "@danik-51/a-pi-roam/v1";
+import { messages as backup } from "@danik-51/a-pi-roam/v1/backup";
+import { messages as docs } from "@danik-51/a-pi-roam/v1/docs";
+import { messages as search } from "@danik-51/a-pi-roam/v1/search";
+import { messages as thingsPage } from "@danik-51/a-pi-roam/v1/things";
+import { messages as transcript } from "@danik-51/a-pi-roam/v1/transcript";
+import { PluginTexts, type PluginTextsEntry } from "@danik-51/a-pi-roam/v1/web";
+import { messages as chrome } from "@danik-51/a-pi-roam/v1/web/chrome";
 import { languages } from "../languages.ts";
 import { sources, untranslated } from "../sources.ts";
 import translations from "../web.ts";

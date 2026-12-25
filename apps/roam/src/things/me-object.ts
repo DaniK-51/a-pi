@@ -2,7 +2,7 @@
 // A person's name and owner flag are read live from the things store; while their row is gone, their sign-in's name and
 // no owner flag (their sign-ins end with them).
 
-import { constant, type FacetHost, forbidden, type PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
+import { constant, type FacetHost, forbidden, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
 import { ThingsStore } from "./contract.server.ts";
 import { Me } from "./me.ts";
 

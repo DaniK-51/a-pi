@@ -1,5 +1,5 @@
 // Where the SSH plugin's sockets go in the temporary folder (`packages/env/docs/paths.md`, "Short paths for sockets"):
-// the rule the base's short links and pi-env's kept terminals follow; the Radius relay keeps a copy of its own.
+// the rule the base's short links and a-pi-env's kept terminals follow; the Radius relay keeps a copy of its own.
 
 import { execFile } from "node:child_process";
 import { tmpdir } from "node:os";

@@ -24,9 +24,9 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import type { ThingId } from "@earendil-works/pi-roam/v1";
-import { InstructionsKind } from "@earendil-works/pi-roam/v1/prompt";
-import { BROWSER_SKIP, DESKTOP, type OpenedPage, SHOTS } from "@earendil-works/pi-roam/v1/testing";
+import type { ThingId } from "@danik-51/a-pi-roam/v1";
+import { InstructionsKind } from "@danik-51/a-pi-roam/v1/prompt";
+import { BROWSER_SKIP, DESKTOP, type OpenedPage, SHOTS } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	address,
 	areaWorld,

@@ -3,7 +3,7 @@
 // a mistake. Chord carries no names of absent plugins, so Pi Roam filters its own reporters (the server's, each
 // worker's, the page's) by the names of the plugins the installed discovery excluded.
 
-import type { HostError, PluginName, PluginRow } from "@earendil-works/pi-roam/v1";
+import type { HostError, PluginName, PluginRow } from "@danik-51/a-pi-roam/v1";
 import { switchedOff } from "./api/v1/shared/plugin-state.ts";
 
 /**

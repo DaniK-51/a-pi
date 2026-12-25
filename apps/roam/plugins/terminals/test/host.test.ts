@@ -1,5 +1,5 @@
 // The terminals host (`host.ts`, `running.ts`), on Pi Roam's real server with This device in the mode the process's
-// `PI_ROAM_LOCAL_PI_ENV` picks (both run it), through this machine's pi-env daemon. Pins: a terminal opens at the
+// `PI_ROAM_LOCAL_PI_ENV` picks (both run it), through this machine's a-pi-env daemon. Pins: a terminal opens at the
 // session's location as a kept terminal of the Pi's scope, numbered in the session, its screen published; its output
 // reaches an attaching page as a snapshot, then live; a restart of the server keeps the program running and shows the
 // same screen, reattached from the start; a program that ended while the server was away keeps its exit code, one whose
@@ -16,11 +16,11 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { attachTerminal, closeTerminal, type TerminalOptions } from "@earendil-works/pi-roam/v1/server";
-import { MachineConnections } from "@earendil-works/pi-roam/v1/server/environments";
-import { refused, type TestServer, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { attachTerminal, closeTerminal, type TerminalOptions } from "@danik-51/a-pi-roam/v1/server";
+import { MachineConnections } from "@danik-51/a-pi-roam/v1/server/environments";
+import { refused, type TestServer, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { daemonConnection } from "../../../test/kept-terminals.ts";
 import { eventually } from "../../../test/until.ts";
 import type { TerminalId } from "../contract.ts";

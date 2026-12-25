@@ -1,13 +1,7 @@
 // Who calls, as a `Caller`, from its other forms; and the source and history actor a principal writes as.
 // A caller key comes in params, which are server code's, so any other text is refused.
 
-import {
-	type CallerKey,
-	invalid,
-	type PersonId,
-	type PiRoamPrincipal,
-	type SessionId,
-} from "@earendil-works/pi-roam/v1";
+import { type CallerKey, invalid, type PersonId, type PiRoamPrincipal, type SessionId } from "@danik-51/a-pi-roam/v1";
 import { type Caller, NEW_AGENTS, type Source, THINGS_PLUGIN } from "./contract.ts";
 
 /** The server as a caller. */

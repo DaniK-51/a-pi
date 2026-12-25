@@ -1,12 +1,12 @@
 /**
- * Source of the published `mcp.json` schema (https://pi.dev/schemas/mcp.schema.json).
+ * Source of the published `mcp.json` schema (https://github.com/DaniK-51/a-pi/schemas/mcp.schema.json).
  *
- * The shared `mcpServers` fields come from pi-mcp's `config-schema`, the owner of that shape. This
+ * The shared `mcpServers` fields come from a-pi-mcp's `config-schema`, the owner of that shape. This
  * file re-annotates some of them with pi's behavior (`${NAME}` and `!cmd` values, the session working
- * directory, pi's OAuth defaults) while keeping pi-mcp's validation keywords, adds pi's fields
+ * directory, pi's OAuth defaults) while keeping a-pi-mcp's validation keywords, adds pi's fields
  * (`exposure`, `toolExposure`, `auth`, `autoEnableCodemode`, project overrides), and assembles the
  * published document. pi's configuration types (`mcp-servers.ts`) derive from it. Runtime validation
- * stays in `mcp-servers.ts` and pi-mcp, which keep unknown fields for forward compatibility; the
+ * stays in `mcp-servers.ts` and a-pi-mcp, which keep unknown fields for forward compatibility; the
  * published schema rejects them so editors flag mistyped keys. `test/config-schemas.test.ts` pins
  * agreement with the runtime validators. Known, intentional differences:
  *
@@ -29,7 +29,7 @@ import {
 	mcpOAuthProperties,
 	mcpServerBaseProperties,
 	mcpStdioServerProperties,
-} from "@earendil-works/pi-mcp/config-schema";
+} from "@danik-51/a-pi-mcp/config-schema";
 import {
 	type Annotations,
 	bool,
@@ -42,7 +42,7 @@ import {
 	str,
 	union,
 	unsafe,
-} from "@earendil-works/pi-schema";
+} from "@danik-51/a-pi-schema";
 import { Type } from "typebox";
 import { MCP_EXPOSURE_ALIASES, MCP_EXPOSURES, type McpExposure } from "./mcp-servers.ts";
 
@@ -80,7 +80,7 @@ function toolExposureField() {
 	);
 }
 
-/** A shared field of pi-mcp with pi's annotations; its validation keywords stay pi-mcp's. */
+/** A shared field of a-pi-mcp with pi's annotations; its validation keywords stay a-pi-mcp's. */
 function annotated<T>(schema: Schema<T>, annotations: Annotations<T>): Schema<T> {
 	return { ...schema, ...annotations };
 }
@@ -125,7 +125,7 @@ const mcpOAuthJson = obj(
 			annotated(mcpOAuthProperties.clientRegistration.schema, {
 				description:
 					"How pi identifies itself without clientId. auto (default): pi's Client ID Metadata Document on " +
-					"pi.dev when the authorization server supports it, otherwise dynamic client registration; with " +
+					"github.com/DaniK-51/a-pi when the authorization server supports it, otherwise dynamic client registration; with " +
 					"clientName or a callbackUrl other than /callback on localhost or 127.0.0.1, always dynamic " +
 					"client registration. dcr: always dynamic client registration. cimd: always the document; " +
 					"cannot be combined with clientId or clientName, and callbackUrl must be /callback on " +
@@ -203,7 +203,7 @@ const mcpServerOverrideJson = obj(
 
 const mcpServerEntryJson = union([mcpStdioServerJson, mcpHttpServerJson, mcpServerOverrideJson]);
 
-// pi-schema has no builder for pattern-keyed records; the shape is asserted and pinned by the tests.
+// a-pi-schema has no builder for pattern-keyed records; the shape is asserted and pinned by the tests.
 const mcpServersJson = unsafe<Record<string, Static<typeof mcpServerEntryJson>>>({
 	type: "object",
 	patternProperties: { "^[A-Za-z0-9_-]+$": mcpServerEntryJson },

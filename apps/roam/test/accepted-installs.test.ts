@@ -12,14 +12,14 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { type AcceptInstall, type Plugin, packageHashOf } from "@earendil-works/chord/plugins";
+import { type Context, BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
+import { type AcceptInstall, type Plugin, packageHashOf } from "@danik-51/chord/plugins";
 import { acceptInstalls, restartOnly } from "../src/accepted-installs.ts";
 
 let root: string;
 
 beforeEach(async () => {
-	root = await mkdtemp(join(tmpdir(), "pi-roam-accepted-"));
+	root = await mkdtemp(join(tmpdir(), "a-pi-roam-accepted-"));
 });
 
 afterEach(async () => {

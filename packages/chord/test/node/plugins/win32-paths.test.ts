@@ -57,7 +57,7 @@ describe("the plugins' path checks under Windows' path rules (ERNDL-1588, Astra 
 			assets: [],
 			digest: "x",
 			source:
-				'(function (require, module) { module.exports.default = { setup() {}, file: require("@earendil-works/chord/plugins").pluginFile }; })',
+				'(function (require, module) { module.exports.default = { setup() {}, file: require("@danik-51/chord/plugins").pluginFile }; })',
 		};
 		const { file } = evaluateFacet(built, { plugin, hostPackages: {} }) as unknown as {
 			file(path: string): string;

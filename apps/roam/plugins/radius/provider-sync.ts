@@ -2,9 +2,9 @@
 // turning the switch back on restores its id and saved model choices work again. Neither turning it off nor deleting
 // it by hand touches the Pi's sign-in or a Radius model provider with its own sign-in.
 
-import { bool, contribute, type FacetHost, method, obj, type PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
-import { ProviderId } from "@earendil-works/pi-roam/v1/providers";
-import { LockedKeeps, makeThing, Things } from "@earendil-works/pi-roam/v1/server";
+import { bool, contribute, type FacetHost, method, obj, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
+import { ProviderId } from "@danik-51/a-pi-roam/v1/providers";
+import { LockedKeeps, makeThing, Things } from "@danik-51/a-pi-roam/v1/server";
 import { RadiusAccount, RadiusModels } from "./contract.ts";
 import { FIRST_KEPT, Kept, keepOne } from "./kept-thing.ts";
 import { radiusPlugin } from "./plugin.ts";

@@ -1,8 +1,8 @@
 // The things plugin's shared page layout, target commands, the parts other plugins show where a link works only on
 // this device (`PublicAddressParts`), the notes other plugins show where access is given (`ShareParts`) and QR code.
 
-import type { KindName, ThingId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { plugin, type SettingsManage, type SheetFrame, type Target } from "@earendil-works/pi-roam/v1/web";
+import type { KindName, ThingId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { plugin, type SettingsManage, type SheetFrame, type Target } from "@danik-51/a-pi-roam/v1/web";
 import type { ComponentProps, ComponentType, ReactNode } from "react";
 import { thingsPlugin } from "./plugin.ts";
 

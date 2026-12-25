@@ -5,7 +5,7 @@
 // end-to-end files a few at once. One pool runs them all, each taking its share of the machine. The component tests run
 // wherever the machine has a Chromium (`chromium-path.ts`); the page tests' browser cases only when asked for as well
 // (PI_ROAM_BROWSER_TESTS=1), their files then taking a larger share. What did not run is said last, with how to run it.
-// Before a run the local pi-env daemon is put in place when it is missing (a build of the same sources is reused):
+// Before a run the local a-pi-env daemon is put in place when it is missing (a build of the same sources is reused):
 // without it the files that need one would each fail, some only after minutes of waiting.
 //
 //   node scripts/test.ts [files...] [--page | --no-page] [--ungrouped] [--serial] [--concurrency <n>]
@@ -183,7 +183,7 @@ const NODE_TEST = [
 const timings: Timings = readTimings(values.timings);
 const concurrency = pickConcurrency();
 const fileTimeoutMs = Number(values["file-timeout"]) * 1000;
-const logs = values.logs ?? mkdtempSync(join(tmpdir(), "pi-roam-test-"));
+const logs = values.logs ?? mkdtempSync(join(tmpdir(), "a-pi-roam-test-"));
 mkdirSync(logs, { recursive: true });
 
 const { files, browserFiles, componentFiles, slowFiles, heavyFiles } = selectFiles();
@@ -244,7 +244,7 @@ placeDaemon();
 // made for this run and removed when this process exits however it ends (its end, a stop, an error it did not catch;
 // not a SIGKILL), so no kept facet outlives the run; one the caller named is used as it is and left to the caller.
 if (process.env.PI_ROAM_FACET_CACHE === undefined) {
-	const facetCache = mkdtempSync(join(tmpdir(), "pi-roam-facet-cache-"));
+	const facetCache = mkdtempSync(join(tmpdir(), "a-pi-roam-facet-cache-"));
 	process.env.PI_ROAM_FACET_CACHE = facetCache;
 	process.on("exit", () => rmSync(facetCache, { recursive: true, force: true }));
 }
@@ -313,18 +313,18 @@ function sayNotRun(): void {
 }
 
 /**
- * Puts the local pi-env daemon in place when this checkout has none (a fresh worktree, a CI runner): a kept build of the
+ * Puts the local a-pi-env daemon in place when this checkout has none (a fresh worktree, a CI runner): a kept build of the
  * same sources is copied at once, else cargo builds it. When neither works the run says so first and goes on.
  */
 function placeDaemon(): void {
 	if (process.env.PI_ROAM_PI_ENV_DAEMONS !== undefined) return;
 	const env = join(ROAM, "..", "..", "packages", "env");
-	const binary = join(env, "daemon", "target", "debug", process.platform === "win32" ? "pi-env.exe" : "pi-env");
+	const binary = join(env, "daemon", "target", "debug", process.platform === "win32" ? "a-pi-env.exe" : "a-pi-env");
 	if (existsSync(binary)) return;
 	const built = spawnSync(process.execPath, [join(env, "scripts", "build-daemon.mjs")], { encoding: "utf8" });
 	if (built.status === 0) return;
 	const why = `${built.stderr}`.trim().split("\n").at(-1) ?? "";
-	console.log(`Pi Roam tests: no pi-env daemon (${why}): the files that need one fail`);
+	console.log(`Pi Roam tests: no a-pi-env daemon (${why}): the files that need one fail`);
 }
 
 /** The recorded timings at `path`; none when it is missing (every file then counts as unknown: first). */

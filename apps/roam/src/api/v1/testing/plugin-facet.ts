@@ -3,9 +3,9 @@
 
 import { realpath } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
-import { buildFacet, type Discovery, discoverPlugins, evaluateFacet, type Plugin } from "@earendil-works/chord/plugins";
-import type { PiRoamPrincipal, PluginFacet } from "@earendil-works/pi-roam/v1";
+import type { PiRoamPrincipal, PluginFacet } from "@danik-51/a-pi-roam/v1";
+import type { Context } from "@danik-51/chord/context";
+import { buildFacet, type Discovery, discoverPlugins, evaluateFacet, type Plugin } from "@danik-51/chord/plugins";
 import { KINDS } from "../../../app.ts";
 import { PLUGIN_API, PLUGINS } from "../../../install.ts";
 import { discoverOneRepository } from "../../../repository-discovery.ts";
