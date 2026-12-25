@@ -9,7 +9,6 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { NodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT as context,
 	createHost,
@@ -25,6 +24,7 @@ import {
 import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
 import { callerKey, openNodeSqliteDatabase } from "@earendil-works/a-pi-roam/v1/server";
 import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { NodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import { assertPlans, pages, type Recorded, recorded } from "../../../test/things/plans.ts";
 import type { TerminalId } from "../contract.ts";
 import { serveStore, TerminalsStore } from "../store.ts";

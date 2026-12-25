@@ -2,7 +2,7 @@ import { type AssistantMessage, fauxAssistantMessage, fauxToolCall, type Message
 import { afterEach, describe, expect, it } from "vitest";
 import { createHarness, type Harness } from "../harness.ts";
 
-// https://github.com/DaniK-51/pi/issues/11227
+// https://github.com/DaniK-51/a-pi/issues/11227
 describe("issue #11227 recovery omits tool results with their tool call", () => {
 	const harnesses: Harness[] = [];
 

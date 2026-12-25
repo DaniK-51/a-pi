@@ -1,9 +1,6 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
-import { withAbortSignal } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
 import {
 	createModels,
 	type FauxResponseFactory,
@@ -27,6 +24,9 @@ import {
 	type TaskId,
 } from "@earendil-works/a-pi-durable";
 import { obj } from "@earendil-works/a-pi-schema";
+import type { Context } from "@earendil-works/chord/context";
+import { withAbortSignal } from "@earendil-works/chord/context";
+import type { JsonValue } from "@earendil-works/chord/json";
 import { describe, expect, it } from "vitest";
 import type { SessionImpl } from "../src/session/session.ts";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";

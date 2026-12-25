@@ -31,6 +31,16 @@ import {
 } from "@earendil-works/a-pi-roam/v1";
 import { ModelsError } from "@earendil-works/a-pi-roam/v1/server";
 import {
+	known,
+	noteOf,
+	optionOf,
+	type Pasted,
+	pastedOf,
+	piAiFailure,
+	placeholderOf,
+	questionOf,
+} from "./a-pi-ai-texts.ts";
+import {
 	type CredentialFlow,
 	CredentialFlows,
 	type CredentialInteraction,
@@ -50,16 +60,6 @@ import {
 	type SignInWay,
 } from "./contract.ts";
 import { messages } from "./messages.ts";
-import {
-	known,
-	noteOf,
-	optionOf,
-	type Pasted,
-	pastedOf,
-	piAiFailure,
-	placeholderOf,
-	questionOf,
-} from "./a-pi-ai-texts.ts";
 import { redirectCatcher } from "./redirect-catcher.ts";
 
 /** How long a sign-in may take before it ends. */

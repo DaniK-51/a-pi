@@ -7,8 +7,6 @@
 import assert from "node:assert/strict";
 import { describe, it, mock } from "node:test";
 import { fileURLToPath } from "node:url";
-import { createHost } from "@earendil-works/chord";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
 import {
 	ChordError,
 	constant,
@@ -24,6 +22,8 @@ import {
 	withAbortSignal,
 	withCancel,
 } from "@earendil-works/a-pi-roam/v1";
+import { createHost } from "@earendil-works/chord";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
 import { build, type Metafile } from "esbuild";
 
 const testNames = plugin("test");

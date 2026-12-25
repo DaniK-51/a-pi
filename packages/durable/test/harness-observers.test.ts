@@ -2,8 +2,6 @@
 // document) and for task document watches, which end with their task.
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
-import { withAbortSignal } from "@earendil-works/chord/context";
-import type { WatchCall } from "@earendil-works/chord/watch";
 import {
 	type ConversationId,
 	type ConversationView,
@@ -15,6 +13,8 @@ import {
 	type TaskGraph,
 	type TaskId,
 } from "@earendil-works/a-pi-durable";
+import { withAbortSignal } from "@earendil-works/chord/context";
+import type { WatchCall } from "@earendil-works/chord/watch";
 import { describe, expect, it } from "vitest";
 import type { SessionImpl } from "../src/session/session.ts";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";

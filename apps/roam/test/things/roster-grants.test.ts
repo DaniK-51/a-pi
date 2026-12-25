@@ -11,7 +11,11 @@ import {
 	until,
 	type Writable,
 } from "@earendil-works/a-pi-roam/v1";
-import { type PluginGroupSource, PluginGroupSources, type PluginRosterScope } from "@earendil-works/a-pi-roam/v1/server";
+import {
+	type PluginGroupSource,
+	PluginGroupSources,
+	type PluginRosterScope,
+} from "@earendil-works/a-pi-roam/v1/server";
 import { ids, refused, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { partyKey } from "../../src/things/contract.ts";

@@ -38,9 +38,6 @@ import { DatabaseSync } from "node:sqlite";
 import { describe, it as each, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { encodeSnapshot } from "@earendil-works/chord/sync";
-import { processLock } from "@earendil-works/chord/workers";
 import {
 	type Host,
 	type KindName,
@@ -59,6 +56,9 @@ import {
 	Things,
 } from "@earendil-works/a-pi-roam/v1/server";
 import { testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import { encodeSnapshot } from "@earendil-works/chord/sync";
+import { processLock } from "@earendil-works/chord/workers";
 import { FAILED_STARTS, RESTART_EXIT, serverLog } from "../src/files.ts";
 import { COMMAND, filesOf, SUPERVISOR } from "../src/install.ts";
 import { pipeOf } from "../src/local-pipe.ts";

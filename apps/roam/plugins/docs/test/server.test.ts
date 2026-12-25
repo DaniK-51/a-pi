@@ -77,7 +77,8 @@ async function writePlugin(dir: string, name: string, files: Record<string, stri
 			description: `The ${name} plugin of the docs tests.`,
 		}),
 		"plugin.ts": `import { plugin } from "@earendil-works/a-pi-roam/v1";\n\n/** The maker. */\nexport const p = plugin("test.${name}");\n`,
-		"server.ts": 'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
+		"server.ts":
+			'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
 		...files,
 	};
 	for (const [path, text] of Object.entries(all)) {

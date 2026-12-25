@@ -13,8 +13,8 @@ import {
 import { createServer, Socket } from "node:net";
 import { tmpdir, userInfo } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import { getOrThrow } from "@earendil-works/a-pi-durable/env";
+import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { Connection } from "../src/connection.ts";
 import { LocalExecutionEnv } from "../src/list-files.ts";
@@ -480,9 +480,9 @@ describe.skipIf(process.platform === "win32")("detecting a remote system", () =>
 		withRemote(windows("C:\\Users\\a&b", "-"), async (target) => {
 			const remote = await detectPlatform(target);
 			expect(remote).toMatchObject({ platform: "windows", shell: "cmd" });
-			await expect(runDaemon(target, remote, `${remoteToolsDir(remote)}\\a-pi-env-0.exe`, ["status"])).rejects.toThrow(
-				/cmd.exe cannot start a-pi-env/,
-			);
+			await expect(
+				runDaemon(target, remote, `${remoteToolsDir(remote)}\\a-pi-env-0.exe`, ["status"]),
+			).rejects.toThrow(/cmd.exe cannot start a-pi-env/);
 		}));
 });
 

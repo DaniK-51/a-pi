@@ -26,6 +26,17 @@
 // (`onWaiting`), so a stuck apply says where it is.
 
 import {
+	type AppliedHost,
+	type ApplyRecord,
+	type ApplyScope,
+	type BaseComparison,
+	type EpochMs,
+	epochNow,
+	type FailedPlugin,
+	type PluginPath,
+} from "@earendil-works/a-pi-roam/v1";
+import type { ApplyResult } from "@earendil-works/a-pi-roam/v1/server";
+import {
 	type Context,
 	withAbortSignal,
 	withCancel,
@@ -40,17 +51,6 @@ import {
 	type RolloutHost,
 	type RolloutStep,
 } from "@earendil-works/chord/plugins";
-import {
-	type AppliedHost,
-	type ApplyRecord,
-	type ApplyScope,
-	type BaseComparison,
-	type EpochMs,
-	epochNow,
-	type FailedPlugin,
-	type PluginPath,
-} from "@earendil-works/a-pi-roam/v1";
-import type { ApplyResult } from "@earendil-works/a-pi-roam/v1/server";
 import type { InstallsLeft } from "./accepted-installs.ts";
 import type { ApplyRecords } from "./apply-records.ts";
 import type { Bases } from "./base-code.ts";

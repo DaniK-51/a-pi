@@ -8,7 +8,6 @@
 // access: the Radius thing's `setRemote`), says it connects once on, and otherwise links to Global → Radius, where the
 // sign-in, the lock's words or the problem are. Nothing for anyone else, or while what they read loads.
 
-import { Button, CopyButton, Input, Link, Stack } from "@earendil-works/elanor-react";
 import { idOf, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import {
 	type Access,
@@ -25,6 +24,7 @@ import {
 	useWorkspace,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { QrCode } from "@earendil-works/a-pi-roam/v1/web/things";
+import { Button, CopyButton, Input, Link, Stack } from "@earendil-works/elanor-react";
 import type { ReactNode } from "react";
 import styles from "./address-parts.module.css";
 import { type AccountState, RadiusAccount, type RadiusAccountId, type RemoteStatus } from "./contract.ts";

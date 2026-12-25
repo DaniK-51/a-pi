@@ -9,7 +9,6 @@
 // them changed is dropped (each place is shown by its own part, so its crumbs never show over the place before's rows),
 // and a link's lookup to the person's latest pick.
 
-import { Button, Input, Stack, Text } from "@earendil-works/elanor-react";
 import { fromHome, isFullPath, matchesWords, type WorkspaceId, withAbortSignal } from "@earendil-works/a-pi-roam/v1";
 import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
 import {
@@ -24,6 +23,7 @@ import {
 	useAction,
 	useMessages,
 } from "@earendil-works/a-pi-roam/v1/web";
+import { Button, Input, Stack, Text } from "@earendil-works/elanor-react";
 import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Unavailable } from "./answer.tsx";
 import type { FileEntry, FolderEntry } from "./contract.ts";

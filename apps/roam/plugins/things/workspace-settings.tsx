@@ -4,7 +4,6 @@
 // face's own state, never stored or in the address. A reader inert here (only on the path to where they are present)
 // sees nothing.
 
-import { Button } from "@earendil-works/elanor-react";
 import {
 	compareNames,
 	type KindName,
@@ -60,6 +59,7 @@ import {
 	WorkspacePages,
 	workspaceFaceOf,
 } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { Button } from "@earendil-works/elanor-react";
 import { type ComponentProps, memo, type ReactNode, useMemo, useState } from "react";
 import { AccountRows } from "./account-rows.tsx";
 import type { WorkspaceSettingsPane } from "./contract.web.ts";

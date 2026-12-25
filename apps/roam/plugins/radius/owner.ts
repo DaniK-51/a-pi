@@ -2,7 +2,13 @@
 // opens the Pi to the owner's Radius account), so only an owner signs it in or out and changes what uses it. A
 // declaration policy the rungs can't express (an Admin need not be an owner), checked where it applies.
 
-import { type Ctx, forbidden, type MessageData, type PersonId, type PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
+import {
+	type Ctx,
+	forbidden,
+	type MessageData,
+	type PersonId,
+	type PiRoamPrincipal,
+} from "@earendil-works/a-pi-roam/v1";
 import { callerKey, OwnerAccess } from "@earendil-works/a-pi-roam/v1/server";
 
 /** Refuses `person` unless they are an owner, saying `message`. */

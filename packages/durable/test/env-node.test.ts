@@ -864,7 +864,7 @@ describe("NodeExecutionEnv shell", () => {
 		expect(result).toEqual({ exitCode: 7 });
 	});
 
-	// Regression test for https://github.com/DaniK-51/pi/issues/8992
+	// Regression test for https://github.com/DaniK-51/a-pi/issues/8992
 	it.skipIf(process.platform === "win32")("maps signal-killed processes to a non-zero exit code", async () => {
 		const root = createTempDir();
 		const env = new NodeExecutionEnv({ cwd: root });
@@ -883,7 +883,7 @@ describe("NodeExecutionEnv shell", () => {
 		}
 	});
 
-	// Regression test for https://github.com/DaniK-51/pi/issues/11613. Unix only: on Windows the timeout cannot
+	// Regression test for https://github.com/DaniK-51/a-pi/issues/11613. Unix only: on Windows the timeout cannot
 	// kill what the shell left running once the shell is gone, so the call would wait until its output pauses.
 	it.skipIf(process.platform === "win32")(
 		"gives the exit code and run time of a process that exited before a timeout its background output reached",

@@ -10,7 +10,6 @@
 // differs from where the screen starts over (the rail's root, the location its Defaults give), putting both back. Each
 // shape is one message with the pills as its slots (`/v1/web`'s `slot`), so each language orders its words around them.
 
-import { Button, IconButton, Tooltip } from "@earendil-works/elanor-react";
 import { Pi, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
 import type { LocationChoice, LocationChoiceOrNull } from "@earendil-works/a-pi-roam/v1/sessions";
@@ -32,6 +31,7 @@ import {
 	LocationPicker,
 	type LocationPreset,
 } from "@earendil-works/a-pi-roam/v1/web/sessions";
+import { Button, IconButton, Tooltip } from "@earendil-works/elanor-react";
 import { Fragment, type ReactNode } from "react";
 import styles from "./coding.module.css";
 import { messages } from "./messages.ts";

@@ -10,7 +10,12 @@ import {
 	useWatch,
 	useWorkspace,
 } from "@earendil-works/a-pi-roam/v1/web";
-import { type ListKind, type MakeElsewhereEntry, ThingPages, WorkspacePages } from "@earendil-works/a-pi-roam/v1/web/kit";
+import {
+	type ListKind,
+	type MakeElsewhereEntry,
+	ThingPages,
+	WorkspacePages,
+} from "@earendil-works/a-pi-roam/v1/web/kit";
 import { type ReactNode, useCallback } from "react";
 import { type Above, type Offer, offersFrom } from "./add-offers.ts";
 import { ErrorLine } from "./error-line.tsx";

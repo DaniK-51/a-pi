@@ -1,7 +1,6 @@
 // Admission for hosts that must not start runs: `whenIdle: "reject"`, and `submit(tx, draft)` inside the caller's
 // commit (#11149).
 
-import { withTelemetry } from "@earendil-works/chord/context";
 import {
 	type AssistantMessage,
 	type FauxResponseStep,
@@ -28,6 +27,7 @@ import {
 } from "@earendil-works/a-pi-durable";
 import { obj } from "@earendil-works/a-pi-schema";
 import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
+import { withTelemetry } from "@earendil-works/chord/context";
 import { describe, expect, it } from "vitest";
 import { type ChatSetup, chatSetup, openChat, unanswered, waitFor } from "./chat-support.ts";
 import { addTask, addTool } from "./harness-support.ts";

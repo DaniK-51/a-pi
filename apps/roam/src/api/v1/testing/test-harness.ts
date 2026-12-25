@@ -9,17 +9,6 @@
 import { mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import {
-	type ChordStore,
-	createHost,
-	defineFacet,
-	type Facet,
-	type Host,
-	type HostError,
-	memoryLinkPair,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import { createPluginRuntime, type PluginRuntime, type PluginScript } from "@earendil-works/chord/plugins/runtime";
 import type { FauxResponseStep } from "@earendil-works/a-pi-ai";
 import { ProviderDoc } from "@earendil-works/a-pi-durable";
 import { createNodePiImages } from "@earendil-works/a-pi-durable/images/pi-images/node";
@@ -56,6 +45,17 @@ import {
 	SessionSettings,
 	thingHarness,
 } from "@earendil-works/a-pi-roam/v1/worker/harness";
+import {
+	type ChordStore,
+	createHost,
+	defineFacet,
+	type Facet,
+	type Host,
+	type HostError,
+	memoryLinkPair,
+} from "@earendil-works/chord";
+import type { Context } from "@earendil-works/chord/context";
+import { createPluginRuntime, type PluginRuntime, type PluginScript } from "@earendil-works/chord/plugins/runtime";
 import harnessWorker from "../../../../plugins/harness/worker.ts";
 import { serveHolding } from "../../../../plugins/sessions/holding.ts";
 import { sessionMentionWorker } from "../../../../plugins/sessions/session-expansion.ts";

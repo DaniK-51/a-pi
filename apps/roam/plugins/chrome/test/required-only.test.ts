@@ -9,7 +9,14 @@ import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { BACKGROUND_CONTEXT as context, SIGN_IN_STORAGE } from "@earendil-works/a-pi-roam/v1";
 import { ServerCommands } from "@earendil-works/a-pi-roam/v1/server";
-import { BROWSER_SKIP, Browser, DESKTOP, PHONE, type TestServer, testServer } from "@earendil-works/a-pi-roam/v1/testing";
+import {
+	BROWSER_SKIP,
+	Browser,
+	DESKTOP,
+	PHONE,
+	type TestServer,
+	testServer,
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { onlyBuiltIns, REQUIRED_BUILT_INS } from "../../../test/support.ts";
 
 /** A page expression: whether something matches `selector`. */

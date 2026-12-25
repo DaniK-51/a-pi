@@ -1,6 +1,6 @@
 // The sessions view on Pi: the sessions right in it, newest first, a page at a time, each a link to it with its
 // status mark, bold while unread for the reader.
-import { Button, ButtonLink, Stack } from "@earendil-works/elanor-react";
+
 import type { SelectionRow } from "@earendil-works/a-pi-roam/v1";
 import {
 	ErrorLine,
@@ -11,6 +11,7 @@ import {
 	type WorkspaceViewProps,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { markOf, reasonOf, SessionMark } from "@earendil-works/a-pi-roam/v1/web/sessions";
+import { Button, ButtonLink, Stack } from "@earendil-works/elanor-react";
 import { memo } from "react";
 import { TeamSessions } from "./contract.ts";
 import { messages } from "./messages.ts";

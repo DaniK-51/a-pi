@@ -1,6 +1,3 @@
-import type { Context } from "@earendil-works/chord/context";
-import { withAbortSignal, withoutAbortSignal } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
 import type { Models } from "@earendil-works/a-pi-ai";
 import { cleanupSessionResources } from "@earendil-works/a-pi-ai/session-resources";
 import {
@@ -16,6 +13,9 @@ import {
 	type SpanAttributes,
 	type TelemetryContext,
 } from "@earendil-works/a-pi-telemetry";
+import type { Context } from "@earendil-works/chord/context";
+import { withAbortSignal, withoutAbortSignal } from "@earendil-works/chord/context";
+import type { JsonValue } from "@earendil-works/chord/json";
 import { ResetEntry } from "../entries.ts";
 import type { ExecutionEnv } from "../env/index.ts";
 import { contained, SessionImpl } from "../session/session.ts";

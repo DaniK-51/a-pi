@@ -5,8 +5,8 @@
 // may come to match a plugin). Compiles run one at a time: a generation that came meanwhile is judged next, and one
 // overtaken before its compile ended publishes nothing.
 
-import type { Context } from "@earendil-works/chord/context";
 import { type FollowObserver, type PluginsPolicy, reportError } from "@earendil-works/a-pi-roam/v1";
+import type { Context } from "@earendil-works/chord/context";
 import { configSourceText } from "./api/v1/shared/config-layer.ts";
 import type { ServerConfig } from "./config/config-file.ts";
 import { PiConfigFile, shownPiPointer } from "./config/pi-config.ts";

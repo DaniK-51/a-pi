@@ -5,7 +5,6 @@
 // model says "Added here" and is removed; "+ Add model" adds one by id, name, API and limits (`setModel`). Anything
 // else of a model goes through Edit as JSON. Back in a step returns to the same filtered list.
 
-import { Button, Form, Search, Stack, Text } from "@earendil-works/elanor-react";
 import type { Context } from "@earendil-works/a-pi-roam/v1";
 import {
 	ActionRow,
@@ -26,6 +25,7 @@ import {
 	useMessages,
 	ValueRow,
 } from "@earendil-works/a-pi-roam/v1/web";
+import { Button, Form, Search, Stack, Text } from "@earendil-works/elanor-react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { RouteChoice } from "./config-sheets.tsx";
 import { COMPATIBLE_APIS, type ModelId, type ModelInfo, type ModelView, type ProviderConfigView } from "./contract.ts";

@@ -38,7 +38,12 @@ import {
 	useCommandMenuInput,
 	useCommandMenuQuery,
 } from "@earendil-works/a-pi-roam/v1/web/commands";
-import { ModelChoices, shownChoice, ThinkingChoices, useSessionModels } from "@earendil-works/a-pi-roam/v1/web/providers";
+import {
+	ModelChoices,
+	shownChoice,
+	ThinkingChoices,
+	useSessionModels,
+} from "@earendil-works/a-pi-roam/v1/web/providers";
 import { useMemo, useState } from "react";
 import { SessionDefaultsKind } from "./contract.ts";
 import type { MakeDefaultCommandProps } from "./contract.web.ts";

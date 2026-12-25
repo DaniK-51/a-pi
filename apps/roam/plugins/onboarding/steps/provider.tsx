@@ -6,7 +6,6 @@
 // with its models' count and Disconnect, Add another provider) with Session defaults' model rows: Next waits for a model
 // picked. The last provider disconnected, the step starts over at the choice.
 
-import { Button } from "@earendil-works/elanor-react";
 import { type ThingId, ThingKindsView, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import { ModelProvider, type ProviderRows } from "@earendil-works/a-pi-roam/v1/providers";
 import {
@@ -30,6 +29,7 @@ import {
 	type SignedIn,
 } from "@earendil-works/a-pi-roam/v1/web/home";
 import { ProviderMark, useSessionModels } from "@earendil-works/a-pi-roam/v1/web/providers";
+import { Button } from "@earendil-works/elanor-react";
 import { useCallback, useEffect, useState } from "react";
 import { type Flight, type Landing, NO_LANDING, type Stage, useGlobalStage } from "../global-stage.tsx";
 import { messages } from "../messages.ts";

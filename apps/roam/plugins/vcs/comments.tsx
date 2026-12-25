@@ -3,8 +3,6 @@
 // the reader, the agent), its state (a draft until its person sends it, resolved) and what it says, as Markdown. Its
 // author edits and removes it; anyone present replies, resolves and opens it again.
 
-import { Markdown } from "@earendil-works/elanor-markdown/react";
-import { Button, FileCard, IconButton, Text, TextArea } from "@earendil-works/elanor-react";
 import type { Context } from "@earendil-works/a-pi-roam/v1";
 import {
 	CheckIcon,
@@ -21,6 +19,8 @@ import {
 	useMessages,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { TimeAgo } from "@earendil-works/a-pi-roam/v1/web/sessions";
+import { Markdown } from "@earendil-works/elanor-markdown/react";
+import { Button, FileCard, IconButton, Text, TextArea } from "@earendil-works/elanor-react";
 import { createContext, memo, use, useCallback, useRef, useState } from "react";
 import type { Thread } from "./anchors.ts";
 import { COMMENT_MAX, type Comment, type CommentId, type Vcs } from "./contract.ts";

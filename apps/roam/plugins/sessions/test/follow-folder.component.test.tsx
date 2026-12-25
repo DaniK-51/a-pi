@@ -8,7 +8,12 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { BACKGROUND_CONTEXT as context, sessionOf } from "@earendil-works/a-pi-roam/v1";
 import { Machine, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { AgentKind, FIRST_DEFAULTS, SessionDefaultsKind, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import {
+	AgentKind,
+	FIRST_DEFAULTS,
+	SessionDefaultsKind,
+	SessionWorkspace,
+} from "@earendil-works/a-pi-roam/v1/sessions";
 import { ids, ROOT_CONVERSATION } from "@earendil-works/a-pi-roam/v1/testing";
 import { asAgent, homeFolder } from "../../../test/component-world.node.ts";
 import { ownerCalls } from "../../../test/owner-calls.node.ts";

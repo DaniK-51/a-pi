@@ -1290,7 +1290,7 @@ export default function(pi: ExtensionAPI) {
 	});
 
 	describe("loadProjectContextFiles - same file through different paths", () => {
-		// https://github.com/DaniK-51/pi/issues/12534
+		// https://github.com/DaniK-51/a-pi/issues/12534
 		it("should load the global context once when the agent dir is a symlink to an ancestor", () => {
 			const sharedDir = join(tempDir, "shared");
 			const projectDir = join(sharedDir, "project");
@@ -1304,7 +1304,7 @@ export default function(pi: ExtensionAPI) {
 			expect(files.map((f) => f.path)).toEqual([join(linkedAgentDir, "AGENTS.md")]);
 		});
 
-		// https://github.com/DaniK-51/pi/issues/8116
+		// https://github.com/DaniK-51/a-pi/issues/8116
 		it("should load an ancestor context once when it symlinks to the global file", () => {
 			writeFileSync(join(agentDir, "AGENTS.md"), "global instructions");
 			symlinkSync(join(agentDir, "AGENTS.md"), join(cwd, "AGENTS.md"));
@@ -1314,7 +1314,7 @@ export default function(pi: ExtensionAPI) {
 			expect(files.map((f) => f.path)).toEqual([join(agentDir, "AGENTS.md")]);
 		});
 
-		// https://github.com/DaniK-51/pi/issues/13004
+		// https://github.com/DaniK-51/a-pi/issues/13004
 		it.runIf(process.platform === "win32")(
 			"should load the global context once when the agent dir differs from disk only in casing",
 			() => {
@@ -1377,7 +1377,7 @@ export default function(pi: ExtensionAPI) {
 			expect(files.map((f) => f.content)).toEqual(["worktree instructions"]);
 		});
 
-		// https://github.com/DaniK-51/pi/issues/10681
+		// https://github.com/DaniK-51/a-pi/issues/10681
 		it("should load the worktree's context once when it symlinks to the main repo's file", () => {
 			const { main, worktree, worktreeSrc } = setupNestedWorktree();
 			writeFileSync(join(main, "AGENTS.md"), "main repo instructions");

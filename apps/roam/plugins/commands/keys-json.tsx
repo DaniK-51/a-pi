@@ -6,7 +6,6 @@
 // write replaces the person's whole value: it is theirs alone. A file that can't be read, or a copy that fails, says so
 // under the search.
 
-import { Button, IconButton, Text, TextArea } from "@earendil-works/elanor-react";
 import { parseKey } from "@earendil-works/a-pi-roam/v1";
 import {
 	ErrorLine,
@@ -20,6 +19,7 @@ import {
 	ValueRow,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { keyLabel } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { Button, IconButton, Text, TextArea } from "@earendil-works/elanor-react";
 import { type ChangeEvent, useMemo, useRef, useState } from "react";
 import type { KeysWrite } from "./command-keys.tsx";
 import { changesBetween, type EntryChange, type KeyEntries, readEntries } from "./key-entries.ts";

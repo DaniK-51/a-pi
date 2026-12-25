@@ -26,7 +26,12 @@ import {
 	thingsStore,
 	within,
 } from "@earendil-works/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall, ROOT_CONVERSATION_ID } from "@earendil-works/a-pi-roam/v1/worker";
+import {
+	fauxAssistantMessage,
+	fauxText,
+	fauxToolCall,
+	ROOT_CONVERSATION_ID,
+} from "@earendil-works/a-pi-roam/v1/worker";
 
 let t: TestServer;
 let h: TestHarness;

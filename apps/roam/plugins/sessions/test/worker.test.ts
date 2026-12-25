@@ -13,7 +13,6 @@
 import assert from "node:assert/strict";
 import { StatementSync } from "node:sqlite";
 import { after, afterEach, before, beforeEach, describe, it, type TestContext } from "node:test";
-import { binaryCodec } from "@earendil-works/chord";
 import {
 	type Context,
 	BACKGROUND_CONTEXT as context,
@@ -57,6 +56,7 @@ import {
 	SessionSettings,
 	thingHarness,
 } from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { binaryCodec } from "@earendil-works/chord";
 import {
 	FAUX,
 	type HarnessWorld,

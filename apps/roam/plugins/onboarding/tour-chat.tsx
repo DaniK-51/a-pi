@@ -7,7 +7,6 @@
 // session's own view does. The tour is the session's area (`SessionSideProvider`): a thing a card opens (the agent's
 // `open` card, its name and Open) shows in the tour's right column (`onOpen`); entries (a file, a terminal) open nowhere.
 
-import { Notice } from "@earendil-works/elanor-react";
 import { sessionOf, type ThingId } from "@earendil-works/a-pi-roam/v1";
 import { AgentConversation, SessionPresence } from "@earendil-works/a-pi-roam/v1/sessions";
 import { ErrorLine, NotAvailable, type SidePartToken, useHeld } from "@earendil-works/a-pi-roam/v1/web";
@@ -22,6 +21,7 @@ import {
 	TranscriptDock,
 	useMarkRead,
 } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { Notice } from "@earendil-works/elanor-react";
 import { type ReactNode, useId, useMemo, useRef } from "react";
 import type { ChatProps } from "./step-props.ts";
 import styles from "./tour-chat.module.css";

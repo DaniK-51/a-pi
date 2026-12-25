@@ -16,7 +16,6 @@
 // It holds the same feed as the transcript. The field's `check` over the conversation's `Mentions` is held only while
 // the feed is held with Send, so asking never starts a worker the feed hadn't.
 
-import { Composer as ElanorComposer, Notice } from "@earendil-works/elanor-react";
 import { type Context, type SessionId, uuidv7 } from "@earendil-works/a-pi-roam/v1";
 import type { ModelChoice } from "@earendil-works/a-pi-roam/v1/harness";
 import { Mentions, type MentionWhere } from "@earendil-works/a-pi-roam/v1/mentions";
@@ -50,6 +49,7 @@ import {
 	SessionLocation,
 	useSessionAgent,
 } from "@earendil-works/a-pi-roam/v1/web/sessions";
+import { Composer as ElanorComposer, Notice } from "@earendil-works/elanor-react";
 import {
 	type ReactNode,
 	type RefObject,

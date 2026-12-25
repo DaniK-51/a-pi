@@ -3,7 +3,6 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { JsonValue } from "@earendil-works/chord/json";
 import {
 	type AssistantMessage,
 	fauxAssistantMessage,
@@ -29,6 +28,7 @@ import {
 	wrapTool,
 } from "@earendil-works/a-pi-durable";
 import { obj, str } from "@earendil-works/a-pi-schema";
+import type { JsonValue } from "@earendil-works/chord/json";
 import { afterEach, describe, expect, it } from "vitest";
 import type { ExecutionEnv } from "../src/env/index.ts";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";

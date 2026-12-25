@@ -221,10 +221,7 @@ describe("the types of a contract's members", () => {
 		const directory = mkdtempSync(join(tmpdir(), "chord-declarations-"));
 		try {
 			mkdirSync(join(directory, "node_modules", "@DaniK-51"), { recursive: true });
-			symlinkSync(
-				resolve(import.meta.dirname, "../.."),
-				join(directory, "node_modules", "@DaniK-51", "chord"),
-			);
+			symlinkSync(resolve(import.meta.dirname, "../.."), join(directory, "node_modules", "@DaniK-51", "chord"));
 			writeFileSync(join(directory, "contract.ts"), EVERY_MEMBER_KIND);
 			writeFileSync(join(directory, "tsconfig.json"), JSON.stringify(DECLARATIONS));
 			const tsc = resolve(import.meta.dirname, "../../../../node_modules/typescript/bin/tsc");

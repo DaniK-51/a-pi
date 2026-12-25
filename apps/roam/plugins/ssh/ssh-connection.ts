@@ -2,7 +2,12 @@
 // Both facets import it, so it imports neither API's values, only types (which load nothing): each passes its own
 // `sshConnection` and `piEnvDaemons`.
 
-import type { PiEnvDaemons, RemotePlatform, SshConnectOptions, sshConnection } from "@earendil-works/a-pi-roam/v1/worker";
+import type {
+	PiEnvDaemons,
+	RemotePlatform,
+	SshConnectOptions,
+	sshConnection,
+} from "@earendil-works/a-pi-roam/v1/worker";
 import type { SshHostId } from "./contract.ts";
 import type { SshTarget } from "./own.ts";
 

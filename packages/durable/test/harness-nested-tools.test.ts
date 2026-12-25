@@ -1,9 +1,6 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { withAbortSignal } from "@earendil-works/chord/context";
-import { applyImmutable } from "@earendil-works/chord/delta";
-import type { JsonValue } from "@earendil-works/chord/json";
 import {
 	type AssistantMessage,
 	fauxAssistantMessage,
@@ -33,6 +30,9 @@ import {
 	UsageDoc,
 } from "@earendil-works/a-pi-durable";
 import { obj, opt, str } from "@earendil-works/a-pi-schema";
+import { withAbortSignal } from "@earendil-works/chord/context";
+import { applyImmutable } from "@earendil-works/chord/delta";
+import type { JsonValue } from "@earendil-works/chord/json";
 import { afterEach, describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { commitWrites } from "../src/testing/commit-writes.ts";

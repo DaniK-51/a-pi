@@ -4,6 +4,22 @@
 import { mkdir, mkdtemp, readdir, readFile, realpath, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { hostname, tmpdir, userInfo } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
+import { createNodePiImages } from "@earendil-works/a-pi-durable/images/pi-images/node";
+import type { ImageProcessor } from "@earendil-works/a-pi-durable/tools";
+import {
+	constant,
+	defineFacet,
+	type FolderPath,
+	forbidden,
+	LocaleChoice,
+	type PluginName,
+	type PluginOrigin,
+	Server,
+	Session,
+	type SessionId,
+} from "@earendil-works/a-pi-roam/v1";
+import type { ApplyResult, ServerRuntime, WorkerState } from "@earendil-works/a-pi-roam/v1/server";
+import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
 import {
 	type ChordStore,
 	createHost,
@@ -25,22 +41,6 @@ import {
 	type PluginsState,
 	type TestedPlugin,
 } from "@earendil-works/chord/plugins";
-import { createNodePiImages } from "@earendil-works/a-pi-durable/images/pi-images/node";
-import type { ImageProcessor } from "@earendil-works/a-pi-durable/tools";
-import {
-	constant,
-	defineFacet,
-	type FolderPath,
-	forbidden,
-	LocaleChoice,
-	type PluginName,
-	type PluginOrigin,
-	Server,
-	Session,
-	type SessionId,
-} from "@earendil-works/a-pi-roam/v1";
-import type { ApplyResult, ServerRuntime, WorkerState } from "@earendil-works/a-pi-roam/v1/server";
-import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
 import { WebSocket } from "ws";
 import { callerKey, KINDS, type PiRoamPrincipal, SERVER, workerPrincipal } from "../../../app.ts";
 import { type ConfigReader, openConfig } from "../../../config/config-reader.ts";

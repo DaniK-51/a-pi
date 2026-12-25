@@ -3,7 +3,6 @@
 // an Admin. One row, scrolling sideways where the view is too narrow for it (a phone). Elanor's buttons, pressed or
 // not; it holds no state: the view owns what is picked.
 
-import { Button, IconButton } from "@earendil-works/elanor-react";
 import {
 	DeleteIcon,
 	DrawIcon,
@@ -14,6 +13,7 @@ import {
 	useCommandKeys,
 	useMessages,
 } from "@earendil-works/a-pi-roam/v1/web";
+import { Button, IconButton } from "@earendil-works/elanor-react";
 import type { ReactNode } from "react";
 import styles from "./board.module.css";
 import { RedoCommand, TOOL_COMMANDS, type Tool, UndoCommand } from "./commands.ts";

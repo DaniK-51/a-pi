@@ -583,7 +583,7 @@ describe("choices", () => {
 		assert.deepEqual((await row(agent))?.model, model("main"), "a subagent's model is its own");
 	});
 
-	// https://github.com/DaniK-51/pi/issues/13510
+	// https://github.com/DaniK-51/a-pi/issues/13510
 	it("name a subagent's model always: main's as it is then where none is given, copied; main's own null clears", async () => {
 		const session = await s.session("Robot");
 		const agent = await s.agentOf(session);

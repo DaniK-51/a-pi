@@ -223,7 +223,10 @@ function packageJson({ name, description }: NewPluginNames, roam: PiRoamSource):
 		exports: { "./contract": "./contract.ts" },
 		engines: { node: NODE_ENGINE },
 		peerDependencies: { "@earendil-works/a-pi-roam": `^${roam.version}` },
-		devDependencies: { "@earendil-works/a-pi-roam": roam.kind === "release" ? roam.spec : roam.version, ...TOOL_PINS },
+		devDependencies: {
+			"@earendil-works/a-pi-roam": roam.kind === "release" ? roam.spec : roam.version,
+			...TOOL_PINS,
+		},
 		...(roam.kind === "release" ? { overrides: roam.overrides } : {}),
 		scripts: SCRIPTS,
 	};

@@ -3,7 +3,6 @@
 // caret stays where it was (`keepFocus` around each entry, `keepFocusOnControls` around the composer's notices, whose
 // words still select; the field's own controls have Elanor's): the More menu takes no focus either.
 
-import { Composer, IconButton } from "@earendil-works/elanor-react";
 import type { TableItem } from "@earendil-works/a-pi-roam/v1";
 import type { MentionWhere } from "@earendil-works/a-pi-roam/v1/mentions";
 import {
@@ -14,6 +13,7 @@ import {
 	usePopup,
 	useRegistry,
 } from "@earendil-works/a-pi-roam/v1/web";
+import { Composer, IconButton } from "@earendil-works/elanor-react";
 import { type MouseEvent, useMemo } from "react";
 import type { MessageChip } from "./chips.tsx";
 import styles from "./composer.module.css";

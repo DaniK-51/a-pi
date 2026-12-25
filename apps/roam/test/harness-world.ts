@@ -16,7 +16,6 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import type { Extension } from "@earendil-works/a-pi-durable";
 import { createNodePiImages } from "@earendil-works/a-pi-durable/images/pi-images/node";
 import {
@@ -68,6 +67,7 @@ import {
 	thingHarness,
 } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import type { TelemetryContext } from "@earendil-works/a-pi-telemetry";
+import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import { workerRuntime } from "../src/worker.ts";
 import { agentThingOf, type SessionsServer, sessionsServer } from "./sessions-server.ts";
 

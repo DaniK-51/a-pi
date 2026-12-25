@@ -7,8 +7,7 @@
  * tool listings): a nested durable call with its own task, live row, abort, usage accounting, and replay policy. The
  * code mode tool turns a script's call of the global into a call of that tool.
  */
-import type { Context } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
+
 import type {
 	AnyModel,
 	ClassifierContext,
@@ -19,6 +18,8 @@ import type {
 	Usage,
 } from "@earendil-works/a-pi-ai";
 import { obj, unknown } from "@earendil-works/a-pi-schema";
+import type { Context } from "@earendil-works/chord/context";
+import type { JsonValue } from "@earendil-works/chord/json";
 import { defineTool } from "../harness/define.ts";
 import type { ToolRegistration } from "../harness/types.ts";
 

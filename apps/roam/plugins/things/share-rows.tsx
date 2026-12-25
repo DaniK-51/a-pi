@@ -14,7 +14,6 @@
 // (`RemovePersonAct`). Past `FILTER_FROM` parties a filter by name above
 // the list; the list scrolls in a box of its own.
 
-import { Button, Heading, Stack } from "@earendil-works/elanor-react";
 import {
 	matchesWords,
 	NO_THING,
@@ -52,6 +51,7 @@ import {
 } from "@earendil-works/a-pi-roam/v1/web";
 import { MeModalRoute, meRoute } from "@earendil-works/a-pi-roam/v1/web/chrome";
 import { useAllPeople, useModalRouteHref } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { Button, Heading, Stack } from "@earendil-works/elanor-react";
 import { type ComponentType, createElement, memo, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { AddPeople, AddPeopleDialog } from "./add-people.tsx";
 import { ErrorLine } from "./error-line.tsx";

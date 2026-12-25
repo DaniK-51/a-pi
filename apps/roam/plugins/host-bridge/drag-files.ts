@@ -1,7 +1,13 @@
 // The files a drag starting on the page carries out of it (`spec/README.md`, "Capabilities", `fileDrag`).
 // Read in `dragstart`, after the source's own handler (the page's root takes the event before the window).
 
-import { type Ctx, checkValue, type JsonValue, type PiRoamPrincipal, type TableItem } from "@earendil-works/a-pi-roam/v1";
+import {
+	type Ctx,
+	checkValue,
+	type JsonValue,
+	type PiRoamPrincipal,
+	type TableItem,
+} from "@earendil-works/a-pi-roam/v1";
 import { droppedMentions, type MentionTypeEntry } from "@earendil-works/a-pi-roam/v1/web/mentions";
 import type { OfferedFile } from "./file-drag.ts";
 

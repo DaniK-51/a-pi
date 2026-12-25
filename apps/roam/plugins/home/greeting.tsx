@@ -1,9 +1,9 @@
 // The greeting Home shows a person coming back: their initial beside "Welcome, <name>". The returning Home draws it in
 // the hero's room (`first-run.tsx` `Welcome`), the guest Home at its top (`guest-home.tsx`).
 
-import { Heading } from "@earendil-works/elanor-react";
 import { useComponent, useMe, useMessages } from "@earendil-works/a-pi-roam/v1/web";
 import { PersonInitial } from "@earendil-works/a-pi-roam/v1/web/chrome";
+import { Heading } from "@earendil-works/elanor-react";
 import styles from "./greeting.module.css";
 import { messages } from "./messages.ts";
 

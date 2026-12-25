@@ -9,7 +9,6 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { NodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT as context,
 	createHost,
@@ -32,6 +31,7 @@ import {
 } from "@earendil-works/a-pi-roam/v1";
 import { People, thingServer } from "@earendil-works/a-pi-roam/v1/server";
 import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { NodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { AskElevation } from "../../src/things/request-elevation.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

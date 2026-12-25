@@ -25,7 +25,6 @@
 // start one somewhere else at or below the rail's root. Where they may start one nowhere, the rail's root opens the
 // first of their places instead (a guest of one session lands in it).
 
-import { Heading, Text } from "@earendil-works/elanor-react";
 import {
 	awaitWithContext,
 	type Context,
@@ -79,6 +78,7 @@ import {
 	type SendHow,
 	TranscriptColumn,
 } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { Heading, Text } from "@earendil-works/elanor-react";
 import { type RefObject, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import styles from "./coding.module.css";
 import type { StartComposerProps } from "./contract.web.ts";

@@ -4,9 +4,9 @@
 // Run from packages/durable:
 //   node --conditions=source --experimental-strip-types test/examples/48-run-ends.ts
 
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import { createModels } from "@earendil-works/a-pi-ai/models";
 import { fauxAssistantMessage, fauxProvider } from "@earendil-works/a-pi-ai/providers/faux";
+import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import {
 	createRegistry,
 	defineExtension,

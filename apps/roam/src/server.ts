@@ -7,6 +7,40 @@ import { chmod, lstat, mkdir, readdir, readFile, realpath, stat } from "node:fs/
 import { createRequire } from "node:module";
 import { homedir, hostname, userInfo } from "node:os";
 import { dirname, extname, join } from "node:path";
+import * as v1 from "@earendil-works/a-pi-roam/v1";
+import {
+	type EpochMs,
+	epochNow,
+	epochOf,
+	type FailedPlugin,
+	type FolderPath,
+	type PluginName,
+	type PluginPath,
+	type PluginsPolicy,
+	reportError,
+	Server,
+	type ServerBase,
+	Session,
+	until,
+} from "@earendil-works/a-pi-roam/v1";
+import * as v1server from "@earendil-works/a-pi-roam/v1/server";
+import {
+	LinkOpened,
+	type LinkOpenedHook,
+	type PageHeadScript,
+	PageHeadScripts,
+	ServerCommands,
+	ServerRuntime,
+	SessionAccess,
+	type StartedWorker,
+	WorkerRefusals,
+	type WorkerRunner,
+	WorkerRunners,
+	type WorkerRunnerWrap,
+	WorkerRunnerWraps,
+} from "@earendil-works/a-pi-roam/v1/server";
+import * as v1worker from "@earendil-works/a-pi-roam/v1/worker";
+import type { TelemetryContext } from "@earendil-works/a-pi-telemetry";
 import {
 	type Address,
 	type AdmitSelf,
@@ -55,40 +89,6 @@ import {
 	type RolloutStep,
 } from "@earendil-works/chord/plugins";
 import { type BuildMemo, type PageAssets, pageScripts, WEB_PREFIX, webSurface } from "@earendil-works/chord/surfaces";
-import * as v1 from "@earendil-works/a-pi-roam/v1";
-import {
-	type EpochMs,
-	epochNow,
-	epochOf,
-	type FailedPlugin,
-	type FolderPath,
-	type PluginName,
-	type PluginPath,
-	type PluginsPolicy,
-	reportError,
-	Server,
-	type ServerBase,
-	Session,
-	until,
-} from "@earendil-works/a-pi-roam/v1";
-import * as v1server from "@earendil-works/a-pi-roam/v1/server";
-import {
-	LinkOpened,
-	type LinkOpenedHook,
-	type PageHeadScript,
-	PageHeadScripts,
-	ServerCommands,
-	ServerRuntime,
-	SessionAccess,
-	type StartedWorker,
-	WorkerRefusals,
-	type WorkerRunner,
-	WorkerRunners,
-	type WorkerRunnerWrap,
-	WorkerRunnerWraps,
-} from "@earendil-works/a-pi-roam/v1/server";
-import * as v1worker from "@earendil-works/a-pi-roam/v1/worker";
-import type { TelemetryContext } from "@earendil-works/a-pi-telemetry";
 import { acceptInstalls } from "./accepted-installs.ts";
 import { mintedFolder } from "./api/v1/shared/ids.ts";
 import {

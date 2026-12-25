@@ -36,7 +36,12 @@ import {
 	reportError,
 	type Writable,
 } from "@earendil-works/a-pi-roam/v1";
-import type { ModelCatalog, ModelInfo, ModelsRefreshedAt, TypedModelInfo } from "@earendil-works/a-pi-roam/v1/providers";
+import type {
+	ModelCatalog,
+	ModelInfo,
+	ModelsRefreshedAt,
+	TypedModelInfo,
+} from "@earendil-works/a-pi-roam/v1/providers";
 import { type AnyModel, createModels, isModelType, type ModelTypeMap } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	type AccountCatalog,

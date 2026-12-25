@@ -3,7 +3,6 @@
 // forwards (an SSH host) isn't shown. In a session's Settings it lists only what that session's agents opened. One
 // column on a phone and a desktop alike.
 
-import { Stack } from "@earendil-works/elanor-react";
 import type { PersonId, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
 import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
@@ -25,6 +24,7 @@ import {
 	ValueRow,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { useMachines } from "@earendil-works/a-pi-roam/v1/web/environments";
+import { Stack } from "@earendil-works/elanor-react";
 import { memo, useMemo, useRef, useState } from "react";
 import { type Forward, ForwardsOn, type Opened, type PortsKind } from "./contract.ts";
 import { ForwardDisclosure, ForwardSheet } from "./forward-sheet.tsx";

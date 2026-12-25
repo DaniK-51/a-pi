@@ -7,7 +7,7 @@ function hasLoneSurrogate(text: string): boolean {
 	return /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(text);
 }
 
-// https://github.com/DaniK-51/pi/issues/7121
+// https://github.com/DaniK-51/a-pi/issues/7121
 describe("surrogate-safe slicing", () => {
 	it("truncateLine does not cut an emoji in half at the limit", () => {
 		const line = `${"a".repeat(499)}${EMOJI}tail`;

@@ -6,7 +6,13 @@
 // nothing to what is tested.
 
 import { defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { CodeLines, CodeText, type ShownLines, useCodeColors, useWarmCodeColors } from "@earendil-works/a-pi-roam/v1/web";
+import {
+	CodeLines,
+	CodeText,
+	type ShownLines,
+	useCodeColors,
+	useWarmCodeColors,
+} from "@earendil-works/a-pi-roam/v1/web";
 import { PageRoot } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { useState } from "react";
 

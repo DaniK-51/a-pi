@@ -2,7 +2,6 @@
 // A curated handle over the things layer's own store (no API: its members change with Pi Roam's versions), so a
 // plugin's test never holds the store itself. Server code is trusted: no write checks a caller.
 
-import type { Context } from "@earendil-works/chord/context";
 import type {
 	GroupId,
 	Host,
@@ -17,6 +16,7 @@ import type {
 	ThingOrWorkspaceId,
 	WorkspaceId,
 } from "@earendil-works/a-pi-roam/v1";
+import type { Context } from "@earendil-works/chord/context";
 import {
 	type ElevationRow as ElevationRowSchema,
 	type GroupMemberNamed as GroupMemberNamedSchema,

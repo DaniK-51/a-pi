@@ -5,7 +5,7 @@
 	"type": "module",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/DaniK-51/pi.git",
+		"url": "git+https://github.com/DaniK-51/a-pi.git",
 		"directory": "apps/roam"
 	},
 	"bin": {
@@ -147,7 +147,7 @@
 		"@earendil-works/a-pi-codemode": "1.11.0",
 		"@earendil-works/a-pi-durable": "1.11.0",
 		"@earendil-works/a-pi-env": "1.11.0",
-		"@earendil-works/a-pi-images": "0.1.1",
+		"@earendil-works/pi-images": "0.1.1",
 		"@earendil-works/a-pi-mcp": "1.11.0",
 		"@earendil-works/a-pi-schema": "1.11.0",
 		"@lezer/highlight": "1.2.5",

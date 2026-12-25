@@ -1,7 +1,7 @@
 // The sender line (`SenderLine`): who sent a message that is not the reader's, above its text (Max's Message spec).
 
-import { Message } from "@earendil-works/elanor-react";
 import { ShapesIcon, SmartToyIcon, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { Message } from "@earendil-works/elanor-react";
 import type { SenderLineProps } from "./contract.web.ts";
 import { useOpenConversation } from "./contract.web.ts";
 import { messages } from "./messages.ts";

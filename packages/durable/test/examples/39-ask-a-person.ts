@@ -2,9 +2,10 @@
 // meanwhile. The first question is answered; the second expires, and its late answer is refused.
 // Run from packages/durable:
 //   node --conditions=source --experimental-strip-types test/examples/39-ask-a-person.ts
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+
 import { createModels } from "@earendil-works/a-pi-ai/models";
 import { obj, str } from "@earendil-works/a-pi-schema";
+import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import {
 	createRegistry,
 	defineExtension,

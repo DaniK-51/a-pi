@@ -161,7 +161,9 @@ describe("Radius provider", () => {
 		});
 
 		expect(runtime.getAvailableSnapshot().filter((model) => model.provider === RADIUS_PROVIDER_ID)).toEqual([]);
-		expect(fetchSpy.mock.calls.some(([url]) => String(url).includes("radius.github.com/DaniK-51/a-pi/v1/config"))).toBe(false);
+		expect(
+			fetchSpy.mock.calls.some(([url]) => String(url).includes("radius.github.com/DaniK-51/a-pi/v1/config")),
+		).toBe(false);
 	});
 
 	it("warns once per switch from membership to PAYG on the same Radius model", async () => {

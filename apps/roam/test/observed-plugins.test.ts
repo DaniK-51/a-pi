@@ -16,11 +16,11 @@ import { mkdir, mkdtemp, readFile, realpath, rename, rm, symlink, writeFile } fr
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { createPlugins, type Discovery, type RolloutStep } from "@earendil-works/chord/plugins";
 import type { PluginMarks } from "@earendil-works/a-pi-roam/v1";
 import type { DiscoveryRows } from "@earendil-works/a-pi-roam/v1/server";
 import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import { createPlugins, type Discovery, type RolloutStep } from "@earendil-works/chord/plugins";
 import { BaseCodeChanges, codeOf } from "../src/base-code-changes.ts";
 import { ObservedPlugins } from "../src/observed-plugins.ts";
 import { PluginFailures } from "../src/plugin-failures.ts";

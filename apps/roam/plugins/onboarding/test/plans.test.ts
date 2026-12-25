@@ -3,7 +3,6 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { NodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT as context,
 	createHost,
@@ -13,6 +12,7 @@ import {
 	sqliteBackend,
 } from "@earendil-works/a-pi-roam/v1";
 import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { NodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import { assertPlans, recorded } from "../../../test/things/plans.ts";
 import { RUNTIME, THINGS } from "../../../test/things/world.ts";
 import onboardingServer from "../server.ts";

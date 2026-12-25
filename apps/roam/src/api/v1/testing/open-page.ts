@@ -5,9 +5,9 @@
 // of the sign-in plugin: the page's own check (`/_pi-roam/signed-in`) and its link accept it.
 
 import { readFileSync } from "node:fs";
-import type { Context } from "@earendil-works/chord/context";
 import { type PiRoamPrincipal, SIGN_IN_STORAGE } from "@earendil-works/a-pi-roam/v1";
 import { SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
+import type { Context } from "@earendil-works/chord/context";
 import { Browser, type Viewport, withoutServiceWorker } from "./browser.ts";
 import { isTestFile } from "./case-waits.ts";
 import { leaseServer } from "./kept-servers.ts";

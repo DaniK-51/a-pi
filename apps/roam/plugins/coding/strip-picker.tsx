@@ -1,7 +1,6 @@
 // The phone's "+": side entries and the session's things in one scrollable sheet, then New… where the reader may make a
 // thing in the session.
 
-import { IconButton } from "@earendil-works/elanor-react";
 import {
 	AddIcon,
 	ChoiceRow,
@@ -11,6 +10,7 @@ import {
 	useKindIcon,
 	useMessages,
 } from "@earendil-works/a-pi-roam/v1/web";
+import { IconButton } from "@earendil-works/elanor-react";
 import { useRef, useState } from "react";
 import { type AddChoices, hasUnopened, UnopenedDot } from "./add-view.tsx";
 import type { AddPick } from "./area-moves.ts";

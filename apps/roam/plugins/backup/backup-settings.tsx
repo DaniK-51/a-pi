@@ -8,7 +8,6 @@
 // Backups are coming soon: while off, the switch is read only and says so; one already on stays on and may be turned
 // off.
 
-import { Button, Stack, Text } from "@earendil-works/elanor-react";
 import { type FolderPath, idOf, thingsMessages, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
 import type { Location } from "@earendil-works/a-pi-roam/v1/harness";
@@ -40,6 +39,7 @@ import {
 } from "@earendil-works/a-pi-roam/v1/web";
 import { RecoveryKeyRow } from "@earendil-works/a-pi-roam/v1/web/secrets";
 import { LocationPicker } from "@earendil-works/a-pi-roam/v1/web/sessions";
+import { Button, Stack, Text } from "@earendil-works/elanor-react";
 import { memo, useRef, useState } from "react";
 import styles from "./backup.module.css";
 import {

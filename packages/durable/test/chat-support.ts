@@ -1,4 +1,3 @@
-import type { Context } from "@earendil-works/chord/context";
 import {
 	createModels,
 	type FauxProviderHandle,
@@ -20,6 +19,7 @@ import {
 	type Storage,
 	type ToolRegistration,
 } from "@earendil-works/a-pi-durable";
+import type { Context } from "@earendil-works/chord/context";
 import type { ExecutionEnv } from "../src/env/index.ts";
 import { context } from "./session-support.ts";
 

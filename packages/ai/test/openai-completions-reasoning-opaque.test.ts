@@ -82,7 +82,7 @@ function assistantPayload(index: number): Record<string, unknown> | undefined {
 	return messages.find((message) => message.role === "assistant");
 }
 
-// https://github.com/DaniK-51/pi/issues/12418
+// https://github.com/DaniK-51/a-pi/issues/12418
 describe("openai-completions reasoning_opaque replay", () => {
 	beforeEach(() => {
 		mockState.chunkSets = [];

@@ -7,8 +7,8 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { buildFacet, discoverPlugins } from "@earendil-works/chord/plugins";
 import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { buildFacet, discoverPlugins } from "@earendil-works/chord/plugins";
 import { KINDS } from "../src/app.ts";
 import { PLUGIN_API } from "../src/install.ts";
 

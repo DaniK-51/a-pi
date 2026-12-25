@@ -2,10 +2,17 @@
 // Who set it is named under the hidden-names rule (`ShareBy`): an agent the reader may not name is "an agent", in the
 // words after "by" (`byAgent`: languages that inflect take that case, not the base's `anAgent`).
 
-import { Text } from "@earendil-works/elanor-react";
-import type { MessagesOf, RoleValue, ShareRow, ShareSetter, Translator, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import type {
+	MessagesOf,
+	RoleValue,
+	ShareRow,
+	ShareSetter,
+	Translator,
+	WorkspaceId,
+} from "@earendil-works/a-pi-roam/v1";
 import { NO_TIME } from "@earendil-works/a-pi-roam/v1";
 import { useMessages, useMessageText } from "@earendil-works/a-pi-roam/v1/web";
+import { Text } from "@earendil-works/elanor-react";
 import { useCallback } from "react";
 import { page, RUNG_WORD } from "./page-messages.ts";
 import styles from "./page-parts.module.css";

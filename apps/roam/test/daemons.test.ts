@@ -27,7 +27,10 @@ async function binWith(name: string, systems: readonly System[]): Promise<string
 	const bin = join(dir, name);
 	for (const { platform, arch } of systems) {
 		await mkdir(join(bin, `a-pi-env-${platform}-${arch}`), { recursive: true });
-		await writeFile(join(bin, `a-pi-env-${platform}-${arch}`, platform === "windows" ? "a-pi-env.exe" : "a-pi-env"), "");
+		await writeFile(
+			join(bin, `a-pi-env-${platform}-${arch}`, platform === "windows" ? "a-pi-env.exe" : "a-pi-env"),
+			"",
+		);
 	}
 	await mkdir(bin, { recursive: true });
 	return bin;

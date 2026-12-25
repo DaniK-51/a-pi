@@ -22,7 +22,6 @@
 // above the groups, Update all (while updates exist) below them; what a source change
 // couldn't do stays above the list until dismissed (`SourceNotice`).
 
-import { Button, Heading, InlineCode, Stack, Text } from "@earendil-works/elanor-react";
 import {
 	type ApplyRecord,
 	type Context,
@@ -67,6 +66,7 @@ import {
 	WarningIcon,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { pluginIcon, useDialog, usePluginWords } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { Button, Heading, InlineCode, Stack, Text } from "@earendil-works/elanor-react";
 import { type ReactNode, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useState } from "react";
 import { AddPluginRow } from "./add-plugin.tsx";
 import { type ChromeWords, messages } from "./messages.ts";

@@ -1,4 +1,3 @@
-import { withTelemetry } from "@earendil-works/chord/context";
 import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/a-pi-ai";
 import { CodemodeSandbox } from "@earendil-works/a-pi-codemode";
 import {
@@ -18,6 +17,7 @@ import {
 	NOOP_TELEMETRY_METRICS,
 	type TelemetryContext,
 } from "@earendil-works/a-pi-telemetry";
+import { withTelemetry } from "@earendil-works/chord/context";
 import { describe, expect, it, vi } from "vitest";
 import { createCodemodeTool } from "../src/codemode/codemode.ts";
 import { type ChatSetup, chatSetup, waitFor } from "./chat-support.ts";

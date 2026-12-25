@@ -2,7 +2,6 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { JsonValue } from "@earendil-works/chord/json";
 import {
 	defineSignal,
 	defineTask,
@@ -15,6 +14,7 @@ import {
 	type WakeReason,
 } from "@earendil-works/a-pi-durable";
 import { bigint, bytes, int, obj, str } from "@earendil-works/a-pi-schema";
+import type { JsonValue } from "@earendil-works/chord/json";
 import { afterEach, describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { commitWrites } from "../src/testing/commit-writes.ts";

@@ -3,8 +3,6 @@
 
 import { GCProfiler, getHeapStatistics, setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
-import type { Draft } from "@earendil-works/chord/delta";
-import { applyImmutable, type Op } from "@earendil-works/chord/delta";
 import {
 	type AssistantMessage,
 	type FauxResponseStep,
@@ -23,6 +21,8 @@ import {
 	MemoryStorage,
 } from "@earendil-works/a-pi-durable";
 import { num, obj } from "@earendil-works/a-pi-schema";
+import type { Draft } from "@earendil-works/chord/delta";
+import { applyImmutable, type Op } from "@earendil-works/chord/delta";
 import { describe, expect, it } from "vitest";
 import { type ChatSetup, chatSetup, openChat, textOf, waitFor } from "./chat-support.ts";
 import { addTool } from "./harness-support.ts";

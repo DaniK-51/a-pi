@@ -13,7 +13,7 @@ const script = join(dirname(fileURLToPath(import.meta.url)), "preview-packages.m
 const sha = "a".repeat(40);
 const newerSha = "b".repeat(40);
 const mainSha = "c".repeat(40);
-const REPO_API = "/repos/DaniK-51/pi/";
+const REPO_API = "/repos/DaniK-51/a-pi/";
 
 function temporaryDirectory(t) {
 	const directory = mkdtempSync(join(tmpdir(), "pi-preview-packages-test-"));
@@ -89,7 +89,7 @@ function publish(server, dir, args = ["--event", "pull_request", "--ref", "pr-1"
 			ACTIONS_ID_TOKEN_REQUEST_URL: `${server.url}/token`,
 			ACTIONS_ID_TOKEN_REQUEST_TOKEN: "runner",
 			GITHUB_API_URL: server.url,
-			GITHUB_REPOSITORY: "DaniK-51/pi",
+			GITHUB_REPOSITORY: "DaniK-51/a-pi",
 			GH_TOKEN: "job-token",
 		},
 	});

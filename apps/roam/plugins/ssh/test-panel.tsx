@@ -1,6 +1,8 @@
 // Test connection's steps as they run (the person's last test through an `SshDraft`), for Make and Settings.
 // A changed host key is a red warning naming both fingerprints, trusted only with an explicit "Trust the new key".
 
+import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { useHeld, useMessages, useMessageText } from "@earendil-works/a-pi-roam/v1/web";
 import {
 	Button,
 	CodeSnippet,
@@ -11,8 +13,6 @@ import {
 	Stack,
 	Text,
 } from "@earendil-works/elanor-react";
-import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { useHeld, useMessages, useMessageText } from "@earendil-works/a-pi-roam/v1/web";
 import { messages } from "./messages.ts";
 import { type DraftOf, type PresentedRow, type ShownRun, SshDraft, type StepFacts, type StepRow } from "./own.ts";
 import styles from "./test-panel.module.css";

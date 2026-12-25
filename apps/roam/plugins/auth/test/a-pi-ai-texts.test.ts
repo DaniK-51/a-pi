@@ -14,7 +14,6 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import type { AuthEvent, AuthPrompt } from "@earendil-works/a-pi-roam/v1";
 import { loadProvider } from "@earendil-works/a-pi-roam/v1/server";
-import type { Said } from "../contract.ts";
 import {
 	FAILURES,
 	failureOf,
@@ -30,6 +29,7 @@ import {
 	QUESTIONS,
 	questionOf,
 } from "../a-pi-ai-texts.ts";
+import type { Said } from "../contract.ts";
 import { DYNAMIC, FLOW_FILES, OUTSIDE_TEXTS, SITES, type Site, UNREACHED } from "./a-pi-ai-sites.ts";
 
 /** What a server answered, in the sites' texts: it must never leave the server. */

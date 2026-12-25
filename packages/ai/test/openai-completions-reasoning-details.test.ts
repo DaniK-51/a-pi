@@ -252,7 +252,7 @@ describe("openai-completions reasoning_details streaming", () => {
 		expect(getAssistantPayload(mockState.payloads[1])?.reasoning_details).toEqual(expectedReasoningDetails);
 	});
 
-	// https://github.com/DaniK-51/pi/issues/9534
+	// https://github.com/DaniK-51/a-pi/issues/9534
 	it("preserves a signature delivered in a text-less reasoning.text delta", async () => {
 		const textDelta = { type: "reasoning.text", text: "I should call the read tool.", index: 0 };
 		const signatureOnlyDelta = {
@@ -294,7 +294,7 @@ describe("openai-completions reasoning_details streaming", () => {
 		expect(getAssistantPayload(mockState.payloads[1])?.reasoning_details).toEqual(expectedReasoningDetails);
 	});
 
-	// https://github.com/DaniK-51/pi/issues/9534
+	// https://github.com/DaniK-51/a-pi/issues/9534
 	it("normalizes standalone signature-only reasoning.text deltas with null or missing text", async () => {
 		const signatureOnlyDelta = {
 			type: "reasoning.text",
@@ -324,7 +324,7 @@ describe("openai-completions reasoning_details streaming", () => {
 		expect(getAssistantPayload(mockState.payloads[1])?.reasoning_details).toEqual(expectedReasoningDetails);
 	});
 
-	// https://github.com/DaniK-51/pi/issues/12615
+	// https://github.com/DaniK-51/a-pi/issues/12615
 	it("keeps reasoning.text entries with different indexes separate so both signatures survive", async () => {
 		const expectedReasoningDetails = [
 			{
@@ -379,7 +379,7 @@ describe("openai-completions reasoning and content in one delta", () => {
 		mockState.payloads = [];
 	});
 
-	// https://github.com/DaniK-51/pi/issues/10926
+	// https://github.com/DaniK-51/a-pi/issues/10926
 	it("places thinking before text when one delta carries reasoning_content and content", async () => {
 		mockState.chunkSets = [[chunk({ role: "assistant", reasoning_content: "thinking", content: "answer" }, "stop")]];
 

@@ -3,7 +3,6 @@
 // Continue into Coding, the app that asked (the map's tiles open either app). While no model is chosen the rows show what a new session uses: the first one offered (as the
 // coding app's start screen shows it), nothing written until the person picks.
 
-import { Button } from "@earendil-works/elanor-react";
 import { idOf, ThingKindsView, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import type { ModelChoice } from "@earendil-works/a-pi-roam/v1/harness";
 import { ModelProvider } from "@earendil-works/a-pi-roam/v1/providers";
@@ -19,6 +18,7 @@ import {
 	useWorkspace,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { firstOffered, ModelPicker, useSessionModels } from "@earendil-works/a-pi-roam/v1/web/providers";
+import { Button } from "@earendil-works/elanor-react";
 import styles from "./defaults-act.module.css";
 import type { GlobalThing } from "./global-things.ts";
 import { messages } from "./messages.ts";

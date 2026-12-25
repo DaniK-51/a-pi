@@ -17,6 +17,13 @@ import {
 	type StoredSlotValue,
 } from "./web/page-slot.ts";
 
+// The shapes of a conversation as Durable and a-pi-ai give them, for views of a transcript (types only: nothing loads).
+// a-pi-ai's `ToolCall` is left out: target-api.md §18 gives that name to a tool card's call.
+export type { AssistantMessage } from "@earendil-works/a-pi-ai";
+export type { ConversationView, EntryRecord, LiveState } from "@earendil-works/a-pi-durable";
+// Durable's client-side transcript (run time: a page facet can't import Durable): what a page holds of a conversation,
+// every view merged into it and earlier pages and gaps loaded through it (the transcript plugin's rows read its items).
+export { ConversationTranscript, type EntryLoader, type TranscriptItem } from "@earendil-works/a-pi-durable";
 // Chord's React bindings a page uses beside Pi Roam's holds: the host, member watches and events, registries, messages.
 // Chord's `useHold`, `useLive`, `useRefState` and `usePageState` are not the page's: a page holds through `useHeld`
 // (a `Hold`), and keeps state across a plugin reload in a page slot (`pageSlot`).
@@ -119,13 +126,6 @@ export { ViewColumn2Icon } from "@earendil-works/elanor-icons-react/view-column-
 export { VisibilityIcon } from "@earendil-works/elanor-icons-react/visibility";
 export { VisibilityOffIcon } from "@earendil-works/elanor-icons-react/visibility-off";
 export { WarningIcon } from "@earendil-works/elanor-icons-react/warning";
-// The shapes of a conversation as Durable and a-pi-ai give them, for views of a transcript (types only: nothing loads).
-// a-pi-ai's `ToolCall` is left out: target-api.md §18 gives that name to a tool card's call.
-export type { AssistantMessage } from "@earendil-works/a-pi-ai";
-export type { ConversationView, EntryRecord, LiveState } from "@earendil-works/a-pi-durable";
-// Durable's client-side transcript (run time: a page facet can't import Durable): what a page holds of a conversation,
-// every view merged into it and earlier pages and gaps loaded through it (the transcript plugin's rows read its items).
-export { ConversationTranscript, type EntryLoader, type TranscriptItem } from "@earendil-works/a-pi-durable";
 // React DOM's portal, for a component that renders into an element elsewhere on the page (a title bar item's container): the
 // page's one React DOM, which a web facet also imports as the host package `react-dom`.
 export { createPortal } from "react-dom";

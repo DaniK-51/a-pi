@@ -8,13 +8,6 @@
 // hands the send over to the session it made (`HandOver`), and the page sends it there from then on
 // (`handed-sends.tsx`), its held files uploaded into that session; a send waiting on its files says so above the field.
 
-import {
-	Composer,
-	type ComposerActions,
-	type ComposerAttachDetails,
-	type ComposerSubmitDetails,
-	Notice,
-} from "@earendil-works/elanor-react";
 import { checkValue, type PersonId } from "@earendil-works/a-pi-roam/v1";
 import type { MentionWhere } from "@earendil-works/a-pi-roam/v1/mentions";
 import type { SendPart, SendTo, WhenBusy } from "@earendil-works/a-pi-roam/v1/sessions";
@@ -29,6 +22,13 @@ import {
 } from "@earendil-works/a-pi-roam/v1/web";
 import { mayTakeFocus } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { MentionTypes, pastedMentionParts } from "@earendil-works/a-pi-roam/v1/web/mentions";
+import {
+	Composer,
+	type ComposerActions,
+	type ComposerAttachDetails,
+	type ComposerSubmitDetails,
+	Notice,
+} from "@earendil-works/elanor-react";
 import {
 	type KeyboardEvent,
 	memo,

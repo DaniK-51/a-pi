@@ -7,11 +7,11 @@ import { copyFile, lstat, mkdir, mkdtemp, realpath, rm } from "node:fs/promises"
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { it } from "node:test";
-import { encodeSnapshot } from "@earendil-works/chord/sync";
 import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/a-pi-roam/v1";
 import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
 import { FileSystemSyncRemote, NodeExecutionEnv, OneThing, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
 import { testServer, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { encodeSnapshot } from "@earendil-works/chord/sync";
 import { restoreServerStore } from "../../../test/server-restore.ts";
 import { Secrets, withSecret } from "../contract.server.ts";
 import { FileVaultKind } from "../contract.ts";

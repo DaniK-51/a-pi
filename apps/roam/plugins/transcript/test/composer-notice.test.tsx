@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { Notice } from "@earendil-works/elanor-react";
 import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { Notice } from "@earendil-works/elanor-react";
 import { waitFor } from "@testing-library/dom";
 import { MessageComposer } from "../composer.tsx";
 

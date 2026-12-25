@@ -4,7 +4,6 @@
 // is reported. Tokens, types and registrations only (and the few lines by which `sidePart` hosts an entry): each
 // importing plugin bundles a copy, its contexts shared through `namedContext`.
 
-import type { ComposerSuggestionTrigger } from "@earendil-works/elanor-react";
 import type { EntryId } from "@earendil-works/a-pi-durable";
 import type {
 	Context,
@@ -38,6 +37,7 @@ import {
 	type ViewRoute,
 } from "@earendil-works/a-pi-roam/v1/web";
 import type { Found, MentionChip } from "@earendil-works/a-pi-roam/v1/web/mentions";
+import type { ComposerSuggestionTrigger } from "@earendil-works/elanor-react";
 import { type ComponentType, createElement, type ReactNode, type Ref, type RefObject, useContext } from "react";
 import { transcriptPlugin } from "./plugin.ts";
 import { transcriptWeb } from "./web-plugin.ts";

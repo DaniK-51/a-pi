@@ -10,7 +10,13 @@ import { describe, it } from "node:test";
 import type { PathRow, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { navigate, type RouteShape, type Sheet, useHostedRoute, type ViewRoute } from "@earendil-works/a-pi-roam/v1/web";
+import {
+	navigate,
+	type RouteShape,
+	type Sheet,
+	useHostedRoute,
+	type ViewRoute,
+} from "@earendil-works/a-pi-roam/v1/web";
 import { useDialog, usePageStep } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { startTransition, use, useEffect, useLayoutEffect, useState } from "react";

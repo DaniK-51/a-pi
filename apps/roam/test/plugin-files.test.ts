@@ -24,9 +24,9 @@ import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
+import { MANIFEST_BOUNDS } from "@earendil-works/a-pi-roam/v1";
 import { BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/chord/context";
 import type { Plugin } from "@earendil-works/chord/plugins";
-import { MANIFEST_BOUNDS } from "@earendil-works/a-pi-roam/v1";
 import {
 	folderLocation,
 	listPluginTopics,

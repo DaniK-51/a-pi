@@ -4,8 +4,8 @@
 // case changes that through `radius-case.node.ts`.
 
 import type { ComponentServer } from "../../../test/component-server.ts";
-import { SHELL } from "./fake-relay.ts";
 import { NOT_ENROLLED, type PiEnvStandIn, piEnvStandIn, type StandInState } from "./a-pi-env-stand-in.ts";
+import { SHELL } from "./fake-relay.ts";
 import { gatewayModel, type StandInRadius, startRadius } from "./radius.ts";
 
 /** What the process has while a server of it is up. */

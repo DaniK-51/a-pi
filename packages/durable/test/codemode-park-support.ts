@@ -1,8 +1,7 @@
 // A chat for code mode's park (spec §7.6, "Parking"): code mode with counters on what a park costs, tools a gate parks
 // until a test answers, and helpers that read what the Harness committed. Also loaded outside vitest, by the process
 // a kill test forks (test/fixtures/codemode-park-process.ts), so it imports nothing of vitest.
-import type { Context } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
+
 import { type AssistantMessage, fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/a-pi-ai";
 import { CodemodeSandbox } from "@earendil-works/a-pi-codemode";
 import {
@@ -24,6 +23,8 @@ import {
 	type ToolTaskInput,
 } from "@earendil-works/a-pi-durable";
 import { bool, obj, opt, str } from "@earendil-works/a-pi-schema";
+import type { Context } from "@earendil-works/chord/context";
+import type { JsonValue } from "@earendil-works/chord/json";
 import {
 	type CodemodeGlobal,
 	CodemodeJournalDoc,

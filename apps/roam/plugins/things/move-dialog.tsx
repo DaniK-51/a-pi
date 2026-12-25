@@ -13,7 +13,6 @@
 // which checks the rest (let in on it where it lives, one of an `override` kind per place). The token `MoveDialog`'s
 // component (another plugin may replace it); the kinds' options are its extension point.
 
-import { Button, Stack } from "@earendil-works/elanor-react";
 import {
 	type ChildRow,
 	compareNames,
@@ -51,6 +50,7 @@ import {
 	useMove,
 	useMoveRead,
 } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { Button, Stack } from "@earendil-works/elanor-react";
 import { memo, useCallback, useMemo, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import own from "./move-dialog.module.css";

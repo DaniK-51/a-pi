@@ -1,4 +1,3 @@
-import type { Context } from "@earendil-works/chord/context";
 import {
 	type CommitResult,
 	createSession,
@@ -8,6 +7,7 @@ import {
 	type StorageWrite,
 	type TaskId,
 } from "@earendil-works/a-pi-durable";
+import type { Context } from "@earendil-works/chord/context";
 import { describe, expect, it } from "vitest";
 import { commitWrites } from "../src/testing/commit-writes.ts";
 import { context, flush } from "./session-support.ts";

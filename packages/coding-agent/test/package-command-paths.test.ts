@@ -809,7 +809,7 @@ if (process.platform !== "win32") fs.chmodSync(piPath, 0o755);
 	});
 
 	it("removes older managed releases after an update", async () => {
-		// https://github.com/DaniK-51/pi/issues/10392
+		// https://github.com/DaniK-51/a-pi/issues/10392
 		const targetVersion = getNewerPatchVersion();
 		const { managedRoot } = prepareManagedInstall(targetVersion);
 		const releasesRoot = join(managedRoot, "releases");
@@ -830,7 +830,7 @@ if (process.platform !== "win32") fs.chmodSync(piPath, 0o755);
 	it.skipIf(process.platform === "win32")(
 		"verifies a managed update with the running Node when an older node is first on PATH",
 		async () => {
-			// https://github.com/DaniK-51/pi/issues/12048
+			// https://github.com/DaniK-51/a-pi/issues/12048
 			const targetVersion = getNewerPatchVersion();
 			const { managedRoot } = prepareManagedInstall(targetVersion, 0, true);
 			const oldNodeDir = join(tempDir, "old-node");
@@ -891,7 +891,7 @@ if (process.platform !== "win32") fs.chmodSync(piPath, 0o755);
 	});
 
 	it.skipIf(process.platform === "win32")("rejects updating the Windows managed install from WSL", async () => {
-		// https://github.com/DaniK-51/pi/issues/12172
+		// https://github.com/DaniK-51/a-pi/issues/12172
 		const targetVersion = getNewerPatchVersion();
 		const { managedRoot, npmRecordPath } = prepareManagedInstall(targetVersion);
 		writeFileSync(

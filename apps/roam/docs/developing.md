@@ -17,7 +17,7 @@ Node 26.15.1 or newer, a checkout of the a-pi repository, its dependencies and b
 a-pi-ai's built files; the a-pi-env daemon: This device's tools and Files run through it, testing.md "Commands"):
 
 ```sh
-git clone git@github.com:DaniK-51/pi.git ~/a-pi && cd ~/a-pi
+git clone git@github.com:DaniK-51/a-pi.git ~/a-pi && cd ~/a-pi
 npm ci --ignore-scripts && npm run hydrate:model-data && npm run build
 (cd packages/env && npm run build:daemon)     # cargo; or PI_ROAM_PI_ENV_DAEMONS=<a released a-pi-env's bin/>
 ```

@@ -20,7 +20,8 @@ const { temp, clean } = folders();
 after(clean);
 
 /** A server facet that builds. */
-const SERVER_OK = 'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const SERVER_OK =
+	'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 let server: TestServer | undefined;
 /** The folder source of `z.base`, installed before each case. */

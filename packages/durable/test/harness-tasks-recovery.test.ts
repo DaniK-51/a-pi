@@ -1,8 +1,6 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
 import { createModels } from "@earendil-works/a-pi-ai";
 import {
 	createRegistry,
@@ -17,6 +15,8 @@ import {
 	type TaskRuntime,
 } from "@earendil-works/a-pi-durable";
 import { obj } from "@earendil-works/a-pi-schema";
+import type { Context } from "@earendil-works/chord/context";
+import type { JsonValue } from "@earendil-works/chord/json";
 import { afterEach, describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { addTask, addTool } from "./harness-support.ts";

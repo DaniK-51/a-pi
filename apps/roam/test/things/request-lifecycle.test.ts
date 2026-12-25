@@ -24,7 +24,13 @@ import {
 	until,
 	type WorkspaceId,
 } from "@earendil-works/a-pi-roam/v1";
-import { People, RequestOutcomeOf, raiseAsServer, serveRequestTypes, Things } from "@earendil-works/a-pi-roam/v1/server";
+import {
+	People,
+	RequestOutcomeOf,
+	raiseAsServer,
+	serveRequestTypes,
+	Things,
+} from "@earendil-works/a-pi-roam/v1/server";
 import { ids, refused, type TestThings, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { custom, majority } from "../../src/things/request-rules.ts";
 import { Board, TestArea } from "./kinds.ts";

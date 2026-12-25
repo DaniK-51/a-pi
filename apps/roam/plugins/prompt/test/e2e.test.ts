@@ -47,7 +47,11 @@ import {
 import { fauxAssistantMessage, ROOT_CONVERSATION_ID } from "@earendil-works/a-pi-roam/v1/worker";
 import type { OpenHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { type HeldThing, interfaceSlot } from "@earendil-works/a-pi-roam/v1/worker/harness";
-import { type MentionExpanderEntry, MentionExpanders, SlashRewrites } from "@earendil-works/a-pi-roam/v1/worker/mentions";
+import {
+	type MentionExpanderEntry,
+	MentionExpanders,
+	SlashRewrites,
+} from "@earendil-works/a-pi-roam/v1/worker/mentions";
 import {
 	FAUX,
 	type HarnessWorld,

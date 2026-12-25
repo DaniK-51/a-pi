@@ -91,7 +91,7 @@ describe("installDependencies", () => {
 		expect(await rejection(running)).toMatchObject({ message: "stop" });
 	});
 
-	// https://github.com/DaniK-51/pi/issues/8417: ssh asks for a passphrase on the terminal despite
+	// https://github.com/DaniK-51/a-pi/issues/8417: ssh asks for a passphrase on the terminal despite
 	// GIT_TERMINAL_PROMPT.
 	it("runs its commands without git or ssh prompts: ssh in batch mode, unless GIT_SSH_COMMAND names the user's ssh", async () => {
 		const tools = await tempRoot();

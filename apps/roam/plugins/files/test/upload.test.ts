@@ -25,7 +25,14 @@ import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environ
 import { type ExecutionEnv, FileError, NodeExecutionEnv, OneThing } from "@earendil-works/a-pi-roam/v1/server";
 import type { MachineHost } from "@earendil-works/a-pi-roam/v1/server/environments";
 import { SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
-import { person, refused, type TestServer, testServer, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
+import {
+	person,
+	refused,
+	type TestServer,
+	testServer,
+	thingsStore,
+	within,
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { signInBuiltIns } from "../../../test/support.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";

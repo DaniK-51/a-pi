@@ -2,10 +2,11 @@
 // Participant on the document alone (a role on one thing, enough for its Write), off takes that row away again. A
 // switch changes only the row it writes: where Write comes from elsewhere (a role from above, a higher row of their
 // own here) it shows on and can't be turned off here. A refused change says why below the switches.
-import { SelectionControlAndLabel, Stack, Switch } from "@earendil-works/elanor-react";
+
 import { participant, reaches, type ShareRow, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import type { DocumentId } from "@earendil-works/a-pi-roam/v1/markdown-documents";
 import { ErrorLine, useAction, useErrorText, usePeople, useWorkspace } from "@earendil-works/a-pi-roam/v1/web";
+import { SelectionControlAndLabel, Stack, Switch } from "@earendil-works/elanor-react";
 
 /** The switches: on where the person's role on the document reaches Participant; drawn for Share holders only. */
 export function WriteSwitches({ workspace, thing }: { readonly workspace: WorkspaceId; readonly thing: DocumentId }) {

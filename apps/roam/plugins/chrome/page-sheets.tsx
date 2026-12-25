@@ -2,7 +2,6 @@
 // modal route and an owner's Plugins (the Plugins page is no listed app). It opens through `useSheet`, so Back closes
 // it first; a pick navigates, the new page taking the sheet's entry.
 
-import { Text } from "@earendil-works/elanor-react";
 import {
 	Apps,
 	CheckIcon,
@@ -20,6 +19,7 @@ import {
 	useRegistry,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { type PageShown, useModalRouteHref } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { Text } from "@earendil-works/elanor-react";
 import { MeModalRoute } from "./contract.web.ts";
 import { messages } from "./messages.ts";
 import styles from "./page-sheets.module.css";

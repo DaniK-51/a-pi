@@ -1,7 +1,13 @@
 // The page's connection to its server, separate from the host's machine status.
 
 import type { ConnectionState } from "@earendil-works/a-pi-roam/v1";
-import { CloudOffIcon, CloudSyncIcon, PageConnection, useMessages, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
+import {
+	CloudOffIcon,
+	CloudSyncIcon,
+	PageConnection,
+	useMessages,
+	useRegistry,
+} from "@earendil-works/a-pi-roam/v1/web";
 import { messages } from "./messages.ts";
 import styles from "./top-bar.module.css";
 

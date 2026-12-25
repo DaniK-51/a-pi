@@ -1,4 +1,3 @@
-import type { Op } from "@earendil-works/chord/delta";
 import {
 	defineDoc,
 	defineDocFamily,
@@ -6,6 +5,7 @@ import {
 	type JsonObject,
 	type StorageWrite,
 } from "@earendil-works/a-pi-durable";
+import type { Op } from "@earendil-works/chord/delta";
 import { describe, expect, it } from "vitest";
 import {
 	context,

@@ -26,7 +26,11 @@ import { join } from "node:path";
 import type { AgentTool } from "@earendil-works/a-pi-agent-core";
 import type { CodemodeJsonSchema, CodemodeTool } from "@earendil-works/a-pi-codemode";
 import { describeToolOutput, toCodemodeIdentifier } from "@earendil-works/a-pi-codemode/declarations";
-import { CODEMODE_DESCRIPTION, codemodeSection, type DiscoveryNamespace } from "@earendil-works/a-pi-codemode/discovery";
+import {
+	CODEMODE_DESCRIPTION,
+	codemodeSection,
+	type DiscoveryNamespace,
+} from "@earendil-works/a-pi-codemode/discovery";
 import { CODEMODE_SOURCE_GRAMMAR } from "@earendil-works/a-pi-codemode/source";
 import { type Static, Type } from "typebox";
 import { getDocsPath } from "../../config.ts";

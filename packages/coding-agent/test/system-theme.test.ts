@@ -83,7 +83,7 @@ describe("generateSystemThemeColors", () => {
 		expect(Math.abs(hue(resolved(DRACULA, "error")) - hue(DRACULA.palette![1]))).toBeLessThan(8);
 	});
 
-	// https://github.com/DaniK-51/pi/issues/10255
+	// https://github.com/DaniK-51/a-pi/issues/10255
 	it("keeps pastel palette colors pastel at other lightnesses", () => {
 		const frappe: SystemThemeInput = {
 			background: rgb("#303446"),

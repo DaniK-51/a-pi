@@ -197,7 +197,7 @@ describe("AgentSession model and extension characterization", () => {
 		expect(harness.session.thinkingLevel).toBe("high");
 	});
 
-	// Regression test for https://github.com/DaniK-51/pi/issues/11806
+	// Regression test for https://github.com/DaniK-51/a-pi/issues/11806
 	it("cycles to the only scoped model and to the first scoped model from outside the scope", async () => {
 		const harness = await createHarness({
 			models: [

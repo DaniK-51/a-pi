@@ -14,7 +14,12 @@ import {
 	testServer,
 } from "@earendil-works/a-pi-roam/v1/testing";
 import type { EntryRecord } from "@earendil-works/a-pi-roam/v1/web";
-import { fauxAssistantMessage, fauxText, fauxToolCall, ROOT_CONVERSATION_ID } from "@earendil-works/a-pi-roam/v1/worker";
+import {
+	fauxAssistantMessage,
+	fauxText,
+	fauxToolCall,
+	ROOT_CONVERSATION_ID,
+} from "@earendil-works/a-pi-roam/v1/worker";
 import { toolCallOf } from "../cards.ts";
 import { codemodeWords, scriptOutput } from "../codemode-card.ts";
 import type { CardCall, ToolCall } from "../contract.web.ts";

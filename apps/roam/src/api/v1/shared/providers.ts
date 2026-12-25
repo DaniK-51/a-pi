@@ -129,7 +129,8 @@ const BUILT_IN: Readonly<Record<string, () => Promise<Provider>>> = {
 	// Not one of a-pi-ai's `builtinProviders()`: the app passes its Google client.
 	"google-ai-ultra": async () =>
 		(await import("@earendil-works/a-pi-ai/providers/google-ai-ultra")).googleAiUltraProvider(GOOGLE_AI_ULTRA_CLIENT),
-	"google-vertex": async () => (await import("@earendil-works/a-pi-ai/providers/google-vertex")).googleVertexProvider(),
+	"google-vertex": async () =>
+		(await import("@earendil-works/a-pi-ai/providers/google-vertex")).googleVertexProvider(),
 	groq: async () => (await import("@earendil-works/a-pi-ai/providers/groq")).groqProvider(),
 	huggingface: async () => (await import("@earendil-works/a-pi-ai/providers/huggingface")).huggingfaceProvider(),
 	"kimi-coding": async () => (await import("@earendil-works/a-pi-ai/providers/kimi-coding")).kimiCodingProvider(),
@@ -138,7 +139,8 @@ const BUILT_IN: Readonly<Record<string, () => Promise<Provider>>> = {
 	"minimax-cn": async () => (await import("@earendil-works/a-pi-ai/providers/minimax-cn")).minimaxCnProvider(),
 	mistral: async () => (await import("@earendil-works/a-pi-ai/providers/mistral")).mistralProvider(),
 	moonshotai: async () => (await import("@earendil-works/a-pi-ai/providers/moonshotai")).moonshotaiProvider(),
-	"moonshotai-cn": async () => (await import("@earendil-works/a-pi-ai/providers/moonshotai-cn")).moonshotaiCnProvider(),
+	"moonshotai-cn": async () =>
+		(await import("@earendil-works/a-pi-ai/providers/moonshotai-cn")).moonshotaiCnProvider(),
 	nvidia: async () => (await import("@earendil-works/a-pi-ai/providers/nvidia")).nvidiaProvider(),
 	openai: async () => (await import("@earendil-works/a-pi-ai/providers/openai")).openaiProvider(),
 	"openai-codex": async () => (await import("@earendil-works/a-pi-ai/providers/openai-codex")).openaiCodexProvider(),

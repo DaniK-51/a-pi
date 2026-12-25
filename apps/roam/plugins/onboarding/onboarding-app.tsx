@@ -10,7 +10,6 @@
 // with no step goes where its owner left it (its first step when new or finished), in place. Next and Back are history
 // steps; each step reached is recorded on the server.
 
-import { Button, Text } from "@earendil-works/elanor-react";
 import { PI_WORKSPACE, type ThingId, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import { CodingApp } from "@earendil-works/a-pi-roam/v1/coding";
 import { HomeApp } from "@earendil-works/a-pi-roam/v1/home";
@@ -30,6 +29,7 @@ import {
 	type ViewRoute,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { useChrome } from "@earendil-works/a-pi-roam/v1/web/chrome";
+import { Button, Text } from "@earendil-works/elanor-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Onboarding, type TrackProgress } from "./contract.ts";
 import { TourBar, type TourBarProps, TourCard, TourFrame, TourNav } from "./frame.tsx";

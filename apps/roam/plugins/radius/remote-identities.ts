@@ -8,7 +8,11 @@
 // prefix, `/_p4/sign-in/radius/`, served too) and holds sign-ins to these identities.
 
 import type { Ctx } from "@earendil-works/a-pi-roam/v1";
-import type { RelayedIdentity, RelayedIdentitySource, SignInProvider } from "@earendil-works/a-pi-roam/v1/server/sign-in";
+import type {
+	RelayedIdentity,
+	RelayedIdentitySource,
+	SignInProvider,
+} from "@earendil-works/a-pi-roam/v1/server/sign-in";
 import { DEFAULT_GATEWAY } from "./gateway.ts";
 import { messages } from "./messages.ts";
 import { RADIUS_SIGN_IN_PROVIDER, radiusPlugin } from "./plugin.ts";

@@ -6,6 +6,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
+import { createModels } from "@earendil-works/a-pi-ai";
+import { registerStorageConformance } from "@earendil-works/a-pi-durable/testing";
+import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
 import {
 	applyBatch,
 	type ChordStore,
@@ -30,9 +33,6 @@ import { BACKGROUND_CONTEXT, withTelemetry } from "@earendil-works/chord/context
 import type { JsonValue } from "@earendil-works/chord/json";
 import type { SqliteValue } from "@earendil-works/chord/sqlite";
 import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { createModels } from "@earendil-works/a-pi-ai";
-import { registerStorageConformance } from "@earendil-works/a-pi-durable/testing";
-import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
 import { describe, expect, it } from "vitest";
 import { COUNTS_COMPILES, compileCounting } from "../../chord/test/sqlite/helpers.ts";
 import { StorageRequestError } from "../src/errors.ts";

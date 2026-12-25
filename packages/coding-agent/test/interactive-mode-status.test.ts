@@ -169,7 +169,7 @@ describe("InteractiveMode.setToolsExpanded", () => {
 	});
 });
 
-// Regression tests for https://github.com/DaniK-51/pi/issues/11875
+// Regression tests for https://github.com/DaniK-51/a-pi/issues/11875
 describe("InteractiveMode pending user bash output", () => {
 	function createPendingBashComponent() {
 		return { render: () => [], invalidate: () => {}, setExpanded: vi.fn() };
@@ -243,7 +243,7 @@ describe("InteractiveMode pending user bash output", () => {
 	});
 });
 
-// Regression test for https://github.com/DaniK-51/pi/issues/12426
+// Regression test for https://github.com/DaniK-51/a-pi/issues/12426
 describe("InteractiveMode rebuilt user bash output", () => {
 	beforeAll(() => {
 		initTheme("dark");

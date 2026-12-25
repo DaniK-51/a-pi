@@ -14,9 +14,9 @@ import { mkdir, mkdtemp, realpath, rename, rm, symlink, writeFile } from "node:f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
+import { within } from "@earendil-works/a-pi-roam/v1/testing";
 import { awaitWithContext, type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
 import { FileWatcher } from "@earendil-works/chord/files";
-import { within } from "@earendil-works/a-pi-roam/v1/testing";
 import { CONFIG_FILE, type ConfigState } from "../../src/config/config-file.ts";
 import { openConfig } from "../../src/config/config-reader.ts";
 import { observe } from "../../src/config/observation.ts";

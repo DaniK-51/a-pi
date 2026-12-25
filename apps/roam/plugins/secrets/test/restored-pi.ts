@@ -11,7 +11,6 @@ import { existsSync } from "node:fs";
 import { copyFile, mkdir, mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { encodeSnapshot } from "@earendil-works/chord/sync";
 import {
 	BACKGROUND_CONTEXT as context,
 	type JsonValue,
@@ -23,6 +22,7 @@ import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
 import { FileSystemSyncRemote, NodeExecutionEnv, OneThing, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
 import { RestoreCarryOvers } from "@earendil-works/a-pi-roam/v1/server/backup";
 import { owner, type TestServer, testServer, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { encodeSnapshot } from "@earendil-works/chord/sync";
 import { restoreServerStore } from "../../../test/server-restore.ts";
 import { type Sealed, Secrets, withSecret } from "../contract.server.ts";
 import { FileVaultKind, VaultRecovery } from "../contract.ts";

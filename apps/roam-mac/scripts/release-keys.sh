@@ -29,7 +29,7 @@
 #   upload-sparkle-key           upload the variant's Sparkle key in your login keychain (never makes one)
 #   status                       the environment's reviewers and branch policies, its secrets' names and dates
 #
-# Needs `gh`, signed in with admin rights on the repository; REPO names another repository (default DaniK-51/pi).
+# Needs `gh`, signed in with admin rights on the repository; REPO names another repository (default DaniK-51/a-pi).
 set -euo pipefail
 unset CDPATH
 usage="usage: release-keys.sh signing create-environment | request-certificate | upload-certificate <file.cer>
@@ -44,7 +44,7 @@ fail() {
 app="$(cd "$(dirname "$0")/.." && pwd)"
 # shellcheck source=scripts/signing-identity.sh
 source "$app/scripts/signing-identity.sh"
-REPO="${REPO:-DaniK-51/pi}"
+REPO="${REPO:-DaniK-51/a-pi}"
 WORKFLOW="$(cd "$app/../.." && pwd)/.github/workflows/a-pi-roam-mac-release.yml"
 # Between request-certificate and upload-certificate the private key waits here, readable by you only.
 PENDING="$HOME/.a-pi-roam-certificate-request"

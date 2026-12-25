@@ -38,7 +38,10 @@ describe("an SSH host's connection", () => {
 		const options = optionsOf("/daemons/a-pi-env-linux-x64/a-pi-env");
 		const { revision: _revision, ...address } = TARGET;
 		assert.deepEqual({ ...options, binary: undefined }, { ...address, binary: undefined });
-		assert.equal(typeof options.binary === "function" && options.binary(LINUX), "/daemons/a-pi-env-linux-x64/a-pi-env");
+		assert.equal(
+			typeof options.binary === "function" && options.binary(LINUX),
+			"/daemons/a-pi-env-linux-x64/a-pi-env",
+		);
 	});
 
 	it("fails its start for a system Pi Roam has no daemon for, naming it", () => {

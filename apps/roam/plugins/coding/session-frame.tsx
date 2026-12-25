@@ -11,7 +11,6 @@
 // title bar names the session (`SessionTitle`). Only the app's own screen sets `extendIntoTitleBar`.
 // In native windows the grid always starts below the bar.
 
-import { Notice, Skeleton } from "@earendil-works/elanor-react";
 import { Me, type SessionId } from "@earendil-works/a-pi-roam/v1";
 import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
 import { AgentConversation, SessionPresence } from "@earendil-works/a-pi-roam/v1/sessions";
@@ -58,6 +57,7 @@ import {
 	TranscriptDock,
 	useMarkRead,
 } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { Notice, Skeleton } from "@earendil-works/elanor-react";
 import {
 	createContext,
 	memo,

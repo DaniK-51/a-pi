@@ -14,7 +14,12 @@ import { idOf, type ThingId, type ThingListRow, type WorkspaceId } from "@earend
 import { WidgetKind } from "@earendil-works/a-pi-roam/v1/html-widgets";
 import { AgentKind } from "@earendil-works/a-pi-roam/v1/sessions";
 import { ErrorLine, useKindIcon, useMessages, useThings } from "@earendil-works/a-pi-roam/v1/web";
-import { type GlobalThing, type SquareLight, type SquareTone, ThingSquare } from "@earendil-works/a-pi-roam/v1/web/home";
+import {
+	type GlobalThing,
+	type SquareLight,
+	type SquareTone,
+	ThingSquare,
+} from "@earendil-works/a-pi-roam/v1/web/home";
 import { type ComponentType, useEffect, useId, useMemo, useState } from "react";
 import { useGlobalStage } from "./global-stage.tsx";
 import { messages } from "./messages.ts";

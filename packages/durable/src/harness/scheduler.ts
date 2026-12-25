@@ -1,3 +1,11 @@
+import type { Models } from "@earendil-works/a-pi-ai";
+import {
+	createTypedMetrics,
+	createTypedSpanStarter,
+	NOOP_TELEMETRY_CONTEXT,
+	NOOP_TELEMETRY_METRICS,
+	type TelemetryCarrier,
+} from "@earendil-works/a-pi-telemetry";
 import {
 	awaitWithContext,
 	type Context,
@@ -7,14 +15,6 @@ import {
 } from "@earendil-works/chord/context";
 import { ownedSlice } from "@earendil-works/chord/delta";
 import { copyJson, type JsonValue } from "@earendil-works/chord/json";
-import type { Models } from "@earendil-works/a-pi-ai";
-import {
-	createTypedMetrics,
-	createTypedSpanStarter,
-	NOOP_TELEMETRY_CONTEXT,
-	NOOP_TELEMETRY_METRICS,
-	type TelemetryCarrier,
-} from "@earendil-works/a-pi-telemetry";
 import type { ExecutionEnv } from "../env/index.ts";
 import { errorMessage, ReadOnlySession } from "../errors.ts";
 import { ALL_KEYS, conversationKey, INTENT_KEY, ownedKey, ROOTS_KEY, taskKey } from "../session/keys.ts";

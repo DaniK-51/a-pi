@@ -3,10 +3,10 @@
 // which the viewer steps through. Each is laid out at its size from the start. A result's images that are a file's (a
 // read of a picture, `ToolCard.file`) carry its path, so the viewer opens the file too and saves it under its name.
 
-import { Button, ImageGrid, ImageViewer } from "@earendil-works/elanor-react";
 import { lastName } from "@earendil-works/a-pi-roam/v1";
 import type { ImageReference } from "@earendil-works/a-pi-roam/v1/sessions";
 import { useAction, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { Button, ImageGrid, ImageViewer } from "@earendil-works/elanor-react";
 import { useCallback, useEffect, useEffectEvent, useMemo, useSyncExternalStore } from "react";
 import { messages } from "../messages.ts";
 import type { PictureItem } from "../picture-viewer.tsx";

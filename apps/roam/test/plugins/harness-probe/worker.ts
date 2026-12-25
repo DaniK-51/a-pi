@@ -3,7 +3,17 @@
 // `agentTool`), `counter__peek` (direct: offered to the model too, keeping its name) answering one count, and a prompt
 // section naming each held counter's count.
 
-import { agentTool, arr, bool, defineFacet, forbidden, int, invalid, obj, withTicks } from "@earendil-works/a-pi-roam/v1";
+import {
+	agentTool,
+	arr,
+	bool,
+	defineFacet,
+	forbidden,
+	int,
+	invalid,
+	obj,
+	withTicks,
+} from "@earendil-works/a-pi-roam/v1";
 import { defineTool, type HeldThing, thingHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { CounterId, CounterKind } from "./contract.ts";
 

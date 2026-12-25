@@ -322,7 +322,8 @@ export class DeviceAgentControl {
 	/** The agent's commands, there whenever the agent read as anything but unavailable for the platform. */
 	#cli(): AgentCli {
 		const { cli } = this.#parts;
-		if (cli === undefined) throw radiusError(messages.message("deviceChanged"), "no a-pi-env daemon on this computer");
+		if (cli === undefined)
+			throw radiusError(messages.message("deviceChanged"), "no a-pi-env daemon on this computer");
 		return cli;
 	}
 }

@@ -7,7 +7,6 @@
 // above the buttons. The request grants nothing: the sign-in goes through the server's own Edit, admitted as for its
 // Settings. The description names the server through the target names, holding nothing live.
 
-import { Button, Stack, Text } from "@earendil-works/elanor-react";
 import type { Context, Static } from "@earendil-works/a-pi-roam/v1";
 import type { AttemptId } from "@earendil-works/a-pi-roam/v1/auth";
 import {
@@ -19,6 +18,7 @@ import {
 	useThing,
 	useWatch,
 } from "@earendil-works/a-pi-roam/v1/web";
+import { Button, Stack, Text } from "@earendil-works/elanor-react";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { type McpServerId, McpServerKind, type McpStatus } from "./contract.ts";
 import { messages } from "./messages.ts";

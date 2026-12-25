@@ -2,7 +2,18 @@
 // Instructions (target §18): Edit and making one are a person's at Editor, the agents' only at Admin, since it changes
 // what agents do: a setup agent writes them, a session's own agents (Editors of their session) don't.
 
-import { admin, bool, editor, type IdOf, method, obj, opt, type Static, str, viewer } from "@earendil-works/a-pi-roam/v1";
+import {
+	admin,
+	bool,
+	editor,
+	type IdOf,
+	method,
+	obj,
+	opt,
+	type Static,
+	str,
+	viewer,
+} from "@earendil-works/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { promptPlugin } from "./plugin.ts";
 

@@ -27,7 +27,13 @@ import type {
 	WorkspaceId,
 } from "@earendil-works/a-pi-roam/v1";
 import type { AgentKind } from "@earendil-works/a-pi-roam/v1/sessions";
-import type { Agent, ConversationId, ExecutionEnv, Extension, PromptSection } from "@earendil-works/a-pi-roam/v1/worker";
+import type {
+	Agent,
+	ConversationId,
+	ExecutionEnv,
+	Extension,
+	PromptSection,
+} from "@earendil-works/a-pi-roam/v1/worker";
 
 /**
  * Where a thing is in the list its kind's part was given, once that give is installed: the nearest (`"last"`: in

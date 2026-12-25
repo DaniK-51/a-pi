@@ -41,7 +41,10 @@ export async function fetchPiDevCatalog(
 	} catch (error) {
 		if (signal.aborted) throw error;
 		// Its name only: a fetch's message may hold the address.
-		return { kind: "unreached", reason: `github.com/DaniK-51/a-pi not reached (${error instanceof Error ? error.name : "an error"})` };
+		return {
+			kind: "unreached",
+			reason: `github.com/DaniK-51/a-pi not reached (${error instanceof Error ? error.name : "an error"})`,
+		};
 	}
 	const checkedAt = Date.now();
 	if (response.status === 304 && saved !== undefined) return { kind: "unchanged", entry: { ...saved, checkedAt } };
@@ -61,7 +64,8 @@ export async function fetchPiDevCatalog(
 		return { kind: "failed", reason: "github.com/DaniK-51/a-pi's answer is no JSON" };
 	}
 	const models = catalogModels(providerType, body);
-	if (models === undefined) return { kind: "failed", reason: "github.com/DaniK-51/a-pi's answer holds no usable model" };
+	if (models === undefined)
+		return { kind: "failed", reason: "github.com/DaniK-51/a-pi's answer holds no usable model" };
 	const lastModified = Date.parse(response.headers.get("last-modified") ?? "");
 	return {
 		kind: "catalog",

@@ -1,4 +1,4 @@
-// `@earendil-works/a-pi-durable/images/pi-images`: an `ImageProcessor` on `@earendil-works/a-pi-images`, a small
+// `@earendil-works/a-pi-durable/images/pi-images`: an `ImageProcessor` on `@earendil-works/pi-images`, a small
 // WebAssembly image library that streams PNG rows and decodes JPEG at a reduced size into an area filter, so a
 // 12-megapixel photo fits into 2000x2000 with an 18 MiB peak; its memory goes with the instance, which is kept for a
 // burst of images and dropped after it.
@@ -25,7 +25,7 @@ export type PiImagesOptions = {
 
 /**
  * An `ImageProcessor` on pi-images, for `createCodingTools({ images })` and `/images/fit`. `module` is
- * `@earendil-works/a-pi-images/pi-images.wasm` compiled, or a promise of it: `/images/pi-images/node` reads and compiles
+ * `@earendil-works/pi-images/pi-images.wasm` compiled, or a promise of it: `/images/pi-images/node` reads and compiles
  * it, `/images/pi-images/cloudflare` imports it as a Workers module; a browser passes
  * `WebAssembly.compileStreaming(fetch(url))`.
  *

@@ -8,8 +8,6 @@
 // its name to another folder. The memory holds the folders of the last judgement only.
 
 import { realpath } from "node:fs/promises";
-import type { Context } from "@earendil-works/chord/context";
-import type { Discovery, Plugin } from "@earendil-works/chord/plugins";
 import {
 	type PluginManifest,
 	type PluginName,
@@ -21,6 +19,8 @@ import {
 	shadowedInStack,
 	type UnshownWhy,
 } from "@earendil-works/a-pi-roam/v1";
+import type { Context } from "@earendil-works/chord/context";
+import type { Discovery, Plugin } from "@earendil-works/chord/plugins";
 import { type PluginLocation, pluginLocation, readPluginFile, statPluginFile } from "./plugin-files.ts";
 import {
 	type MakerName,

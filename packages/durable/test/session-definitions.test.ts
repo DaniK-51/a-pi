@@ -1,4 +1,3 @@
-import type { Draft } from "@earendil-works/chord/delta";
 import {
 	type ConversationId,
 	createSession,
@@ -15,6 +14,7 @@ import {
 	type Tx,
 	type TypedEntry,
 } from "@earendil-works/a-pi-durable";
+import type { Draft } from "@earendil-works/chord/delta";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import { idFromNumber } from "../src/ids.ts";
 import { context } from "./session-support.ts";

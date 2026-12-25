@@ -23,7 +23,13 @@ import {
 } from "@earendil-works/a-pi-roam/v1";
 import { ANSWER_ENTRIES_MAX } from "@earendil-works/a-pi-roam/v1/sessions";
 import { chord } from "@earendil-works/a-pi-roam/v1/worker";
-import { answered, defineTool, getThingWith, type Holding, ROLE_FIX } from "@earendil-works/a-pi-roam/v1/worker/harness";
+import {
+	answered,
+	defineTool,
+	getThingWith,
+	type Holding,
+	ROLE_FIX,
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import {
 	Answers,
 	Cursor,

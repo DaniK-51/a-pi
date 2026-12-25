@@ -14,10 +14,14 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { describe, it, mock, type TestContext } from "node:test";
 import { setImmediate as tick } from "node:timers/promises";
-import { createHost, type HostError, type Link, memoryLinkPair, openStore, sqliteBackend } from "@earendil-works/chord";
-import { type Context, BACKGROUND_CONTEXT as context, withAbortSignal } from "@earendil-works/chord/context";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { contribute, defineFacet, type PiRoamPrincipal, Session, until, WebScripts } from "@earendil-works/a-pi-roam/v1";
+import {
+	contribute,
+	defineFacet,
+	type PiRoamPrincipal,
+	Session,
+	until,
+	WebScripts,
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	type HttpRequest,
 	LinkOpened,
@@ -30,6 +34,9 @@ import {
 	WorkerRunnerWraps,
 } from "@earendil-works/a-pi-roam/v1/server";
 import { ids, type TestServerOptions, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { createHost, type HostError, type Link, memoryLinkPair, openStore, sqliteBackend } from "@earendil-works/chord";
+import { type Context, BACKGROUND_CONTEXT as context, withAbortSignal } from "@earendil-works/chord/context";
+import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import { PLUGINS } from "../src/install.ts";
 import { exchange, serverSocket } from "../src/local-socket.ts";
 import { type RunningServer, serverCoreFacet, startWorker, usedRunner } from "../src/server.ts";

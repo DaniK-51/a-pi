@@ -14,7 +14,7 @@
 #
 #   GH_TOKEN=<token with actions: read> ci/previous-contents.sh <name> <folder>   (the folder must not exist)
 #
-# GITHUB_REPOSITORY names the repository (default DaniK-51/pi), GITHUB_RUN_ID this run (without it, the bound is
+# GITHUB_REPOSITORY names the repository (default DaniK-51/a-pi), GITHUB_RUN_ID this run (without it, the bound is
 # now). Needs gh and GNU date (Git for Windows' bash on the runner).
 set -euo pipefail
 [ $# = 2 ] || {
@@ -28,7 +28,7 @@ fail() {
 name="$1"
 folder="$2"
 [ ! -e "$folder" ] || fail "$folder exists"
-repository="${GITHUB_REPOSITORY:-DaniK-51/pi}"
+repository="${GITHUB_REPOSITORY:-DaniK-51/a-pi}"
 if [ -n "${GITHUB_RUN_ID:-}" ]; then
 	before="$(gh api "repos/$repository/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
 else

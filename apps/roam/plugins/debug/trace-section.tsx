@@ -4,10 +4,10 @@
 // loads again at each tick (with every page between it and what was loaded, so nothing is skipped); earlier pages load
 // on demand.
 
-import { Button, Text } from "@earendil-works/elanor-react";
 import type { Context } from "@earendil-works/a-pi-roam/v1";
 import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
 import { ErrorLine, ExpandLessIcon, ExpandMoreIcon, useAction, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { Button, Text } from "@earendil-works/elanor-react";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import styles from "./info.module.css";
 import { type Debug, pageOf, useLoad } from "./loads.ts";

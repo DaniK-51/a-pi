@@ -139,7 +139,8 @@ export const catalog = {
 		deviceRevoked:
 			"Este dispositivo se quitó de Radius. Su agente, instalado a mano, se queda como está. Activa esto para volver a añadir el dispositivo, o desinstala el agente.",
 		deviceUninstall: "Desinstalar el agente de este dispositivo",
-		deviceFailed: "No se pudo usar el agente de Radius (a-pi-env) de este dispositivo. Los detalles indican qué falló.",
+		deviceFailed:
+			"No se pudo usar el agente de Radius (a-pi-env) de este dispositivo. Los detalles indican qué falló.",
 		deviceChanged:
 			"El agente de Radius de este dispositivo ha cambiado mientras tanto. Revísalo de nuevo y después vuelve a intentarlo.",
 		ownerOnlyDevice: "Solo un propietario de este Pi puede añadir este dispositivo a Radius o quitarlo de allí.",

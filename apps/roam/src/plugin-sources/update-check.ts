@@ -1,8 +1,8 @@
 // A plugin source's update check (target §21, "Plugin sources"; base.md "Plugin sources"): what its registry or remote
 // offers beyond its running artifact, judged against this Pi Roam. Reads only: nothing is fetched or installed.
 
-import type { Context } from "@earendil-works/chord/context";
 import type { Artifact, UpdateCheck } from "@earendil-works/a-pi-roam/v1";
+import type { Context } from "@earendil-works/chord/context";
 import { lsRemote, npmView } from "./registry.ts";
 import type { SourceSpec } from "./source.ts";
 import { npmUpdate } from "./versions.ts";

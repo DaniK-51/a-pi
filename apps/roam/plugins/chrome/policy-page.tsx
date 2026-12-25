@@ -6,7 +6,6 @@
 // (`PolicyValuesView`, `PolicyReportView`): never a raw file value. Owners only: anyone else holds nothing and sees
 // nothing; the owner flag lost while it is open empties it. Also This Pi's "Policy" row, linking to it.
 
-import { Heading, Text } from "@earendil-works/elanor-react";
 import {
 	type ConfigLayer,
 	type MessageData,
@@ -27,6 +26,7 @@ import {
 	useMessageText,
 	ValueRow,
 } from "@earendil-works/a-pi-roam/v1/web";
+import { Heading, Text } from "@earendil-works/elanor-react";
 import { type ChromeWords, messages } from "./messages.ts";
 import styles from "./plugins-page.module.css";
 import { pluginsPath } from "./plugins-route.ts";

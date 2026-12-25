@@ -27,8 +27,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
 import { completeStaged, stagedDir, unmarkStaged } from "@earendil-works/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
 import { userPrivateGroup } from "../src/config/places.ts";
 import {
 	DEFAULT_PORT,

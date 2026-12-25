@@ -362,7 +362,8 @@ describe("the run's facet build cache", () => {
 	}
 
 	/** The facet caches the runner made in `dir` and left. */
-	const madeIn = (dir: string): string[] => readdirSync(dir).filter((name) => name.startsWith("a-pi-roam-facet-cache-"));
+	const madeIn = (dir: string): string[] =>
+		readdirSync(dir).filter((name) => name.startsWith("a-pi-roam-facet-cache-"));
 
 	it("gives every job a folder of its own made for the run, removed when it ends; one the caller names is kept", () => {
 		const dir = mkdtempSync(join(tmpdir(), "a-pi-roam-test-plan-"));

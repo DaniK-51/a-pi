@@ -1,6 +1,6 @@
+import { bool, num, obj, opt, type Static, str } from "@earendil-works/a-pi-schema";
 import type { Context } from "@earendil-works/chord/context";
 import { sanitizeOutput } from "@earendil-works/chord/output";
-import { bool, num, obj, opt, type Static, str } from "@earendil-works/a-pi-schema";
 import {
 	type BinaryReader,
 	type ExecutionEnv,

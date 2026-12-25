@@ -218,7 +218,7 @@ describe("a subagent's model", () => {
 		);
 	});
 
-	// https://github.com/DaniK-51/pi/issues/13510
+	// https://github.com/DaniK-51/a-pi/issues/13510
 	it("left out is main's at the spawn, kept once main runs on another and the worker restarted", async () => {
 		// The subagent makes the spawn's call too (its script is main's), refused.
 		const { session, other } = await sessionWith(

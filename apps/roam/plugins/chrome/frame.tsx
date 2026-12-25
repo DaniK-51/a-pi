@@ -12,7 +12,6 @@
 // shows, from the page's start; the frame reads only the page's part of the address and keeps the main area's history
 // entries apart (`EntryScroll`), so a modal route opened, changed or closed renders nothing of the frame or the page.
 
-import { ButtonLink, EmptyState, Layout } from "@earendil-works/elanor-react";
 import {
 	Components,
 	PageView,
@@ -31,6 +30,7 @@ import {
 	useMainCommandScope,
 	useRoute,
 } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { ButtonLink, EmptyState, Layout } from "@earendil-works/elanor-react";
 import { type RefObject, useCallback, useLayoutEffect, useRef, useState } from "react";
 import { ChromeChoice } from "./chrome-choice.ts";
 import { PageCommands } from "./commands.tsx";

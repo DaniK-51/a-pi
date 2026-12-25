@@ -10,8 +10,6 @@
 // Raw HTML in a text shows as text and only web and mail addresses become links (Elanor's `Markdown`, as the files
 // plugin's viewer).
 
-import { Markdown } from "@earendil-works/elanor-markdown/react";
-import { Button, ButtonLink, Heading, InlineCode, Link, Stack, Text } from "@earendil-works/elanor-react";
 import {
 	appendedPath,
 	type Context,
@@ -43,6 +41,8 @@ import {
 	type ViewRoute,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { pluginIcon, usePluginWords } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { Markdown } from "@earendil-works/elanor-markdown/react";
+import { Button, ButtonLink, Heading, InlineCode, Link, Stack, Text } from "@earendil-works/elanor-react";
 import { type ReactNode, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { type ChromeWords, messages } from "./messages.ts";
 import { PluginSwitchFacts } from "./plugin-switch.tsx";

@@ -9,7 +9,6 @@
 // tabs go up into the row where they have room. Other screens leave it empty (`TitleRowSpacer`). In a browser the
 // rail starts at the top if the row is free across its width. In a native window the entire app starts below the bar.
 
-import { Drawer, IconButton, Sidebar } from "@earendil-works/elanor-react";
 import { bool } from "@earendil-works/a-pi-roam/v1";
 import {
 	DockToRightIcon,
@@ -21,6 +20,7 @@ import {
 } from "@earendil-works/a-pi-roam/v1/web";
 import { TitleBarItem, useSharedPhoneBar, useTitleRow } from "@earendil-works/a-pi-roam/v1/web/chrome";
 import { CommandScopeMark } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { Drawer, IconButton, Sidebar } from "@earendil-works/elanor-react";
 import {
 	type CSSProperties,
 	createContext,

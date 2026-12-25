@@ -5,7 +5,13 @@
 // On a request a relay with identities verified (`RelayedIdentities`) the answer names where the page leaves to
 // (`{ leave }`, the relay's path): the relay's own sign-in (a cookie) would sign it in again on the next load.
 
-import { contribute, type FacetHost, forbidden, type PiRoamPrincipal, SIGN_OUT_PATH } from "@earendil-works/a-pi-roam/v1";
+import {
+	contribute,
+	type FacetHost,
+	forbidden,
+	type PiRoamPrincipal,
+	SIGN_OUT_PATH,
+} from "@earendil-works/a-pi-roam/v1";
 import { Http } from "@earendil-works/a-pi-roam/v1/server";
 import { baseRoutes } from "./base-routes.ts";
 import { RelayedIdentities, SignIns } from "./contract.server.ts";

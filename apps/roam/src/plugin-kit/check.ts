@@ -6,9 +6,9 @@
 
 import { readdir, readFile, stat } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
+import { changelogSince, dashedNameWarning } from "@earendil-works/a-pi-roam/v1";
 import type { Context } from "@earendil-works/chord/context";
 import type { Plugin } from "@earendil-works/chord/plugins";
-import { changelogSince, dashedNameWarning } from "@earendil-works/a-pi-roam/v1";
 import { KINDS } from "../app.ts";
 import { HOST_PACKAGES, hostDependencyIn } from "../host-packages.ts";
 import { type PluginLocation, pluginLocation, readPluginFile } from "../plugin-files.ts";

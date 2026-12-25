@@ -14,7 +14,6 @@
 // A backup folder is on one of the Pi's machines, so the card also lists and adds machines: a folder on a machine
 // skipped in the first start's Machines step needs that machine first.
 
-import { Button, Input, Stack, Text } from "@earendil-works/elanor-react";
 import { idOf, PI_WORKSPACE, type Problem, type WorkspaceId, withAbortSignal } from "@earendil-works/a-pi-roam/v1";
 import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
 import type { Location } from "@earendil-works/a-pi-roam/v1/harness";
@@ -39,6 +38,7 @@ import {
 } from "@earendil-works/a-pi-roam/v1/web";
 import { useMachines } from "@earendil-works/a-pi-roam/v1/web/environments";
 import { LocationPicker } from "@earendil-works/a-pi-roam/v1/web/sessions";
+import { Button, Input, Stack, Text } from "@earendil-works/elanor-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { type BackupId, BackupKind, type PiBackup, type TargetChoice } from "./contract.ts";
 import { messages } from "./messages.ts";

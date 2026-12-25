@@ -5,7 +5,6 @@
 // set here, for whoever came to sign in from elsewhere (without this plugin's own offer of a host name, which leads
 // here).
 
-import { Button, Field, Form, IconButton, Input, Stack, Text } from "@earendil-works/elanor-react";
 import { hostNameOf, withAbortSignal } from "@earendil-works/a-pi-roam/v1";
 import {
 	type Access,
@@ -28,6 +27,7 @@ import {
 } from "@earendil-works/a-pi-roam/v1/web";
 import { SignInAnotherDevice } from "@earendil-works/a-pi-roam/v1/web/sign-in";
 import { SettingsDetailSheet } from "@earendil-works/a-pi-roam/v1/web/things";
+import { Button, Field, Form, IconButton, Input, Stack, Text } from "@earendil-works/elanor-react";
 import { useEffect, useState } from "react";
 import { InAddressSettings } from "./address-parts.tsx";
 import type { PublicAddressKind } from "./contract.ts";

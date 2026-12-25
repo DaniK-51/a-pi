@@ -2,7 +2,6 @@
 // The templates listed under the switches are held as the person: the machine rule decides. One column, desktop and
 // phone alike.
 
-import { Stack } from "@earendil-works/elanor-react";
 import {
 	type MakeProps,
 	RowHeading,
@@ -13,6 +12,7 @@ import {
 	useHeld,
 	useMessages,
 } from "@earendil-works/a-pi-roam/v1/web";
+import { Stack } from "@earendil-works/elanor-react";
 import { memo } from "react";
 import { TemplatesKind, type TemplatesSwitches } from "./contract.ts";
 import { messages } from "./messages.ts";

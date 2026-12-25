@@ -2,8 +2,8 @@
 // A long line wraps at every width (`step-code.module.css`): nothing scrolls sideways, on a phone neither. Code of more than 12 lines draws its first 12 and "Show more" opens the rest in place:
 // nothing scrolls down inside the pane that scrolls the steps (a wheel caught in a block).
 
-import { Button, CodeSnippet, CopyButton } from "@earendil-works/elanor-react";
 import { CodeText, ExpandLessIcon, ExpandMoreIcon, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { Button, CodeSnippet, CopyButton } from "@earendil-works/elanor-react";
 import { type ReactNode, useMemo, useState } from "react";
 import type { StepCode } from "./contract.web.ts";
 import { messages } from "./messages.ts";

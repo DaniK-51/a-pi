@@ -60,7 +60,8 @@ const openView = async (page: ComponentPage, folder: string) =>
 	page.user.click((await rowOf(folder)).querySelector("a")!);
 
 /** A server facet that builds, and is not what `plugins-root.ts` wrote. */
-const EDITED = 'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => void 0);\n';
+const EDITED =
+	'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => void 0);\n';
 
 /** The words of the page's status. */
 const statusSays = (words: string) =>

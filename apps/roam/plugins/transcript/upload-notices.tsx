@@ -2,8 +2,8 @@
 // Each × closes its notice; the failed chips stay negative.
 // While a send waits on its files, an active information notice says so with how far they went.
 
-import { Notice } from "@earendil-works/elanor-react";
 import { useMessages, useMessageText } from "@earendil-works/a-pi-roam/v1/web";
+import { Notice } from "@earendil-works/elanor-react";
 import { useCallback, useSyncExternalStore } from "react";
 import type { UploadFailure } from "./contract.web.ts";
 import { messages } from "./messages.ts";

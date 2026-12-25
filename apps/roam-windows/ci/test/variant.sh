@@ -32,7 +32,7 @@ test_another_variant_or_a_missing_value_fails() {
 test_each_channel_is_one_variants_on_its_dl_app() {
 	[ "$(channel_variant nightly) $(channel_variant test) $(channel_variant stable)" = "dev dev public" ] ||
 		fail "channels: $(channel_variant nightly) $(channel_variant test) $(channel_variant stable)"
-	[ "$(variant_value DL_APP dev) $(variant_value DL_APP public)" = "a-pi-roam-windows-dev a-pi-roam-windows" ] ||
+	[ "$(variant_value DL_APP dev) $(variant_value DL_APP public)" = "pi-roam-windows-dev pi-roam-windows" ] ||
 		fail "dl apps: $(variant_value DL_APP dev) $(variant_value DL_APP public)"
 	expect_failure "variant: beta is a channel of neither variant" channel_variant beta
 	expect_failure "variant: night is a channel of neither variant" channel_variant night

@@ -15,7 +15,12 @@ import {
 	type SwitchRefusal,
 	type SwitchRequest,
 } from "@earendil-works/a-pi-roam/v1";
-import type { ControlPlugins, PluginEntry, PluginEntryState, SwitchedAnswer } from "@earendil-works/a-pi-roam/v1/control";
+import type {
+	ControlPlugins,
+	PluginEntry,
+	PluginEntryState,
+	SwitchedAnswer,
+} from "@earendil-works/a-pi-roam/v1/control";
 import {
 	CheckRow,
 	ConfirmSheet,

@@ -1,6 +1,5 @@
 // Requests and their per-person Inbox on the Things store's transaction line.
 
-import type { JsonValue } from "@earendil-works/chord/json";
 import {
 	and,
 	type ColumnsOf,
@@ -37,6 +36,7 @@ import {
 	uuidv7,
 	type WorkspaceId,
 } from "@earendil-works/a-pi-roam/v1";
+import type { JsonValue } from "@earendil-works/chord/json";
 import type { Asks } from "./access-rules.ts";
 import { type Checks, shareCheck } from "./checks.ts";
 import type { RegisteredKind } from "./contract.server.ts";

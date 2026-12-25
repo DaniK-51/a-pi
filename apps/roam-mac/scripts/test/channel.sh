@@ -33,7 +33,7 @@ channel() {
 		esac
 	GH
 	chmod +x "$scratch/bin/gh"
-	PATH="$scratch/bin:$PATH" GH_TOKEN=token GITHUB_REPOSITORY=DaniK-51/pi GITHUB_RUN_ID=200 \
+	PATH="$scratch/bin:$PATH" GH_TOKEN=token GITHUB_REPOSITORY=DaniK-51/a-pi GITHUB_RUN_ID=200 \
 		STUB_COMMITTED="$committed" STUB_COMPARE="$compare" scripts/channel.sh "$dl/a-pi-roam-mac-dev/nightly" "$sha"
 }
 

@@ -37,7 +37,11 @@ describe("the published schemas", () => {
 	it("take a Pi's own pi.json with $schema, and refuse in device policy what the reader refuses there", async () => {
 		const own = compile(await published("a-pi-roam.schema.json"));
 		assert.ok(
-			own.check({ $schema: "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam.schema.json", port: 9000, plugins: { off: ["pi.ssh"] } }),
+			own.check({
+				$schema: "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam.schema.json",
+				port: 9000,
+				plugins: { off: ["pi.ssh"] },
+			}),
 		);
 		const admin = compile(await published("a-pi-roam-admin.schema.json"));
 		assert.ok(admin.check({ $schema: "x", kinds: { "pi.mcp.server": { allow: [{ url: "https://mcp.acme/" }] } } }));
@@ -109,7 +113,12 @@ describe("the published schemas", () => {
 	it("take a keybindings.json with $schema, and flag an entry the commands plugin skips", async () => {
 		const keys = compile(await published("a-pi-roam-keys.schema.json"));
 		const entry = { add: ["mod+k", { key: "mod+j", args: { session: "s1" } }], remove: ["mod+t"] };
-		assert.ok(keys.check({ $schema: "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-keys.schema.json", "pi.commands.open": entry }));
+		assert.ok(
+			keys.check({
+				$schema: "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-keys.schema.json",
+				"pi.commands.open": entry,
+			}),
+		);
 		for (const skipped of [
 			{ "a.b": ["mod+k"] },
 			{ "a.b": { add: "mod+k" } },

@@ -3,7 +3,6 @@
 // The files listed under the switches are held as the person (the machine rule decides), and only under the thing in
 // effect at the place as the reader sees it: under another thing (a nearer one overrides it), one line says so.
 
-import { Stack } from "@earendil-works/elanor-react";
 import type { ThingId } from "@earendil-works/a-pi-roam/v1";
 import {
 	type MakeProps,
@@ -17,6 +16,7 @@ import {
 	useMessages,
 	useOverriddenStart,
 } from "@earendil-works/a-pi-roam/v1/web";
+import { Stack } from "@earendil-works/elanor-react";
 import { memo, useState } from "react";
 import { AgentsFilesList, applied } from "./agents-files-list.ts";
 import { AgentsFilesKind, type AgentsFilesSwitches } from "./contract.ts";

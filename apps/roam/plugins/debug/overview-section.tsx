@@ -2,10 +2,10 @@
 // runs), the worker process, where the session is stored, Durable's scheduling, every model's usage and the run
 // settings the plugins give.
 
-import { Text } from "@earendil-works/elanor-react";
 import type { Context, SessionId } from "@earendil-works/a-pi-roam/v1";
 import { ErrorLine, useMessages } from "@earendil-works/a-pi-roam/v1/web";
 import { useSessionAgent } from "@earendil-works/a-pi-roam/v1/web/sessions";
+import { Text } from "@earendil-works/elanor-react";
 import { useCallback } from "react";
 import styles from "./info.module.css";
 import { type Debug, useLoad } from "./loads.ts";

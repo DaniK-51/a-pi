@@ -116,7 +116,9 @@ describe("client identity", () => {
 		const userAgent = (baseUrl: string, identity?: ClientIdentity) =>
 			getIdentityHeaders(target("custom", baseUrl), { userAgent: "short", ...identity })["User-Agent"];
 		expect(userAgent("https://pi.dev/api")).toBe("pi a-pi-ai");
-		expect(userAgent("https://radius.github.com/DaniK-51/a-pi/v1", { client: "a-pi-coding-agent" })).toBe("pi a-pi-coding-agent");
+		expect(userAgent("https://radius.github.com/DaniK-51/a-pi/v1", { client: "a-pi-coding-agent" })).toBe(
+			"pi a-pi-coding-agent",
+		);
 		expect(userAgent("https://radius.github.com/DaniK-51/a-pi/v1", { client: "" })).toBe("pi");
 		expect(userAgent("https://openrouter.ai/api/v1", { client: "a-pi-coding-agent" })).toBe("pi");
 		expect(userAgent("https://notgithub.com/DaniK-51/a-pi/v1", { client: "a-pi-coding-agent" })).toBe("pi");

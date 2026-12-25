@@ -4,7 +4,7 @@
  * This file is copied verbatim into two repositories. Change both copies in
  * the same pair of pull requests and keep them byte for byte identical:
  *
- *   DaniK-51/pi      scripts/model-catalog-protocol.ts
+ *   DaniK-51/a-pi      scripts/model-catalog-protocol.ts
  *   DaniK-51/github.com/DaniK-51/a-pi  src/shared/models/protocol.ts
  *
  * pi uses it to publish catalog revisions and to test clients against the

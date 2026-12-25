@@ -21,7 +21,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { encodeSnapshot } from "@earendil-works/chord/sync";
 import {
 	BACKGROUND_CONTEXT as context,
 	type PiRoamPrincipal,
@@ -48,6 +47,7 @@ import {
 	testServer,
 	thingsStore,
 } from "@earendil-works/a-pi-roam/v1/testing";
+import { encodeSnapshot } from "@earendil-works/chord/sync";
 import { BackupProbe } from "../../../test/plugins/backup-probe/contract.ts";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { eventually } from "../../../test/until.ts";

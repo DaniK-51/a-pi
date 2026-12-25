@@ -6,6 +6,7 @@
 // Run from packages/durable:
 //   node --conditions=source --experimental-strip-types test/examples/37-harness-registry.ts
 
+import { createModels } from "@earendil-works/a-pi-ai";
 import {
 	arr,
 	createHost,
@@ -21,7 +22,6 @@ import {
 } from "@earendil-works/chord";
 import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { createModels } from "@earendil-works/a-pi-ai";
 import {
 	createRegistry,
 	defineExtension,

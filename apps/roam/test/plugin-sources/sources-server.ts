@@ -47,7 +47,8 @@ export async function write(dir: string, files: Readonly<Record<string, string>>
 export function plugin(name: string, version = "1.0.0"): Record<string, string> {
 	return {
 		"plugin.json": JSON.stringify({ name, version, title: name, description: `The ${name} plugin.` }),
-		"server.ts": 'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
+		"server.ts":
+			'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
 	};
 }
 

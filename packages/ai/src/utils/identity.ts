@@ -24,7 +24,11 @@ export interface ClientAttribution {
 }
 
 /** pi's attribution, used by a-pi-agent-core, a-pi-durable, and the coding agent. */
-export const PI_ATTRIBUTION: ClientAttribution = { name: "pi", url: "https://github.com/DaniK-51/a-pi", categories: ["cli-agent"] };
+export const PI_ATTRIBUTION: ClientAttribution = {
+	name: "pi",
+	url: "https://github.com/DaniK-51/a-pi",
+	categories: ["cli-agent"],
+};
 
 /**
  * How a-pi-ai identifies the calling app to providers. Every field is optional; absent fields use a-pi-ai's defaults:

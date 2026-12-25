@@ -23,16 +23,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { promisify } from "node:util";
-import { type Context, BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/chord/context";
-import {
-	type AppliedChanges,
-	type Built,
-	createPlugins,
-	type PluginScript,
-	type RolloutHost,
-	type RolloutStep,
-} from "@earendil-works/chord/plugins";
-import { type SurfaceBuilt, type WebSurface, webSurface } from "@earendil-works/chord/surfaces";
 import {
 	type ApplyRecord,
 	type ApplyScope,
@@ -46,6 +36,16 @@ import {
 	WebScripts,
 } from "@earendil-works/a-pi-roam/v1";
 import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { type Context, BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/chord/context";
+import {
+	type AppliedChanges,
+	type Built,
+	createPlugins,
+	type PluginScript,
+	type RolloutHost,
+	type RolloutStep,
+} from "@earendil-works/chord/plugins";
+import { type SurfaceBuilt, type WebSurface, webSurface } from "@earendil-works/chord/surfaces";
 import type { InstallsLeft } from "../src/accepted-installs.ts";
 import { ApplyRecords } from "../src/apply-records.ts";
 import { Applying, PAGE_BASE_CHANGED } from "../src/applying.ts";

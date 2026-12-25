@@ -3,7 +3,6 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { JsonValue } from "@earendil-works/chord/json";
 import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/a-pi-ai";
 import {
 	type AfterToolsDecision,
@@ -20,6 +19,7 @@ import {
 	type YieldDecision,
 } from "@earendil-works/a-pi-durable";
 import { obj } from "@earendil-works/a-pi-schema";
+import type { JsonValue } from "@earendil-works/chord/json";
 import { afterEach, describe, expect, it } from "vitest";
 import { settleSchedulerOutcome } from "../src/harness/live.ts";
 import type { Transaction } from "../src/session/transaction.ts";

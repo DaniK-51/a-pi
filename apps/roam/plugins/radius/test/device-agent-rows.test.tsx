@@ -13,8 +13,8 @@ import { describe, it } from "node:test";
 import { waitFor } from "@testing-library/dom";
 import { gone, present } from "../../../test/world-page.tsx";
 import { RadiusAccount } from "../contract.ts";
-import { AccountPart, accountPage, callsOf, readOnly } from "./account-world.tsx";
 import type { StandInStatus } from "./a-pi-env-stand-in.ts";
+import { AccountPart, accountPage, callsOf, readOnly } from "./account-world.tsx";
 import { agentCalls, agentIs, radiusLists, signedIn } from "./radius-case.node.ts";
 
 /** The switch. */

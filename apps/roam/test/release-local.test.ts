@@ -109,7 +109,8 @@ describe("the repository's lock", () => {
 
 describe("the daemons a release carries", () => {
 	/** Daemon `system`'s path in a-pi-env's `bin/`. */
-	const file = (system: string) => join(`a-pi-env-${system}`, system.startsWith("windows-") ? "a-pi-env.exe" : "a-pi-env");
+	const file = (system: string) =>
+		join(`a-pi-env-${system}`, system.startsWith("windows-") ? "a-pi-env.exe" : "a-pi-env");
 
 	/** A a-pi-env package folder of test `t`'s own, its `bin/` holding every system's daemon, runnable. */
 	async function envWithDaemons(t: TestContext): Promise<string> {

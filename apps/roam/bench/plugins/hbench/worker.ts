@@ -13,7 +13,6 @@ import { createRequire } from "node:module";
 import { setTimeout as sleep } from "node:timers/promises";
 import { getHeapStatistics } from "node:v8";
 import { deflateSync } from "node:zlib";
-import { pluginFile } from "@earendil-works/chord/plugins";
 import type { Model } from "@earendil-works/a-pi-ai";
 import {
 	type Context,
@@ -44,6 +43,7 @@ import {
 	SessionSettings,
 	thingHarness,
 } from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { pluginFile } from "@earendil-works/chord/plugins";
 import { HBench } from "./contract.ts";
 import { hbenchPlugin } from "./plugin.ts";
 

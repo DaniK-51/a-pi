@@ -3,8 +3,8 @@
 // update; the list itself (`ListView`) and its rows are memo components, so an update renders only the row whose name
 // or marker it changed.
 
-import { FileTree, Text } from "@earendil-works/elanor-react";
 import { CloseIcon, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { FileTree, Text } from "@earendil-works/elanor-react";
 import { type CSSProperties, memo, useMemo, useRef } from "react";
 import type { TerminalId } from "./contract.ts";
 import { useListWidth } from "./list-width.ts";

@@ -2,7 +2,6 @@
 // "Agents pick their own tools" (`manage`), then a search's default hit count. A flip or a pick changes only its
 // own field in its value's transaction, so another person's change meanwhile stays. One column, desktop and phone alike.
 
-import { Stack } from "@earendil-works/elanor-react";
 import type { ThingId } from "@earendil-works/a-pi-roam/v1";
 import { MANAGE } from "@earendil-works/a-pi-roam/v1/harness";
 import {
@@ -20,6 +19,7 @@ import {
 	useWatch,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { LimitRow, ManageRow } from "@earendil-works/a-pi-roam/v1/web/harness";
+import { Stack } from "@earendil-works/elanor-react";
 import { useState } from "react";
 import {
 	CONTEXT_TOOLS,

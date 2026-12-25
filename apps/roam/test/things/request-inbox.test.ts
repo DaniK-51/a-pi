@@ -3,7 +3,6 @@
 import assert from "node:assert/strict";
 import { DatabaseSync, StatementSync } from "node:sqlite";
 import { type TestContext, test } from "node:test";
-import { OwnerTable } from "@earendil-works/chord";
 import {
 	bool,
 	type ColumnsOf,
@@ -41,6 +40,7 @@ import {
 } from "@earendil-works/a-pi-roam/v1/server";
 import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import { builtInPlugin, ids, pluginFacet, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { OwnerTable } from "@earendil-works/chord";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_WORKSPACE, sourceKey } from "../../src/things/contract.ts";
 import { majority } from "../../src/things/request-rules.ts";

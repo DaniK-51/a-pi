@@ -80,7 +80,11 @@ import {
 } from "@earendil-works/a-pi-roam/v1/web";
 import { useSharedPhoneBar, useTitleRow } from "@earendil-works/a-pi-roam/v1/web/chrome";
 import { useDrawerSwipe, useSessionTabs } from "@earendil-works/a-pi-roam/v1/web/coding";
-import { useCommandMenuInput, useCommandMenuQuery, useOpenCommandMenu } from "@earendil-works/a-pi-roam/v1/web/commands";
+import {
+	useCommandMenuInput,
+	useCommandMenuQuery,
+	useOpenCommandMenu,
+} from "@earendil-works/a-pi-roam/v1/web/commands";
 import { useMachines } from "@earendil-works/a-pi-roam/v1/web/environments";
 import { useFileLink } from "@earendil-works/a-pi-roam/v1/web/files";
 import {

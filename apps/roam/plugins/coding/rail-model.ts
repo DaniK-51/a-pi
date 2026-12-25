@@ -17,7 +17,12 @@ import type {
 	WorkspaceId,
 } from "@earendil-works/a-pi-roam/v1";
 import { compareNames, Pi, sessionOf } from "@earendil-works/a-pi-roam/v1";
-import { type MentionPart, mentionPart, thingMentionType, WorkspaceMention } from "@earendil-works/a-pi-roam/v1/mentions";
+import {
+	type MentionPart,
+	mentionPart,
+	thingMentionType,
+	WorkspaceMention,
+} from "@earendil-works/a-pi-roam/v1/mentions";
 import { SessionMention, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	type Destination,

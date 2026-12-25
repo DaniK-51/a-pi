@@ -7,6 +7,7 @@
 // The things layer's modules call `plugin()` at their top level while `/v1` (which re-exports this module) is still
 // loading, so this module's top level is declarations only: no constant a call reads before the module ran.
 
+import { defineEntry, type Entry } from "@earendil-works/a-pi-durable";
 import {
 	type Brand,
 	type Catalog,
@@ -29,7 +30,6 @@ import {
 	type Static,
 } from "@earendil-works/chord";
 import type { JsonValue } from "@earendil-works/chord/json";
-import { defineEntry, type Entry } from "@earendil-works/a-pi-durable";
 import { pluginOfName, type THING_PARAMS, type ThingAdmission } from "../../../things/contract.ts";
 import type { ChordTicks, Events, Methods, States } from "../../../things/declaration.ts";
 import {

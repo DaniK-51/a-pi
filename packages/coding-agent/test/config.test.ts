@@ -427,7 +427,8 @@ describe("detectInstallMethod", () => {
 		expect(command).toEqual({
 			command: "yarn",
 			args: ["global", "add", "--ignore-scripts", "@new-scope/pi"],
-			display: "yarn global remove @mariozechner/a-pi-coding-agent && yarn global add --ignore-scripts @new-scope/pi",
+			display:
+				"yarn global remove @mariozechner/a-pi-coding-agent && yarn global add --ignore-scripts @new-scope/pi",
 			steps: [
 				{
 					command: "yarn",

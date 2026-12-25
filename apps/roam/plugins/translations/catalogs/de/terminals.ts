@@ -86,7 +86,8 @@ export const catalog = {
 		cardTerminalTitle: (window: number) => `Terminal ${window}`,
 		cardOpen: (title: string) => `${title} öffnen`,
 		restarting: "Die Terminals starten neu. Versuche es gleich erneut.",
-		noKeptTerminals: "Dieser Rechner kann keine Terminals am Laufen halten: Er braucht einen neueren a-pi-env-Daemon.",
+		noKeptTerminals:
+			"Dieser Rechner kann keine Terminals am Laufen halten: Er braucht einen neueren a-pi-env-Daemon.",
 		folderMissing: (path: string) => `Auf diesem Rechner gibt es keinen Ordner ${path}.`,
 		notAFolder: (path: string) => `${path} ist eine Datei, kein Ordner.`,
 		folderUnreadable: (path: string, why: string) => `Der Ordner ${path} kann nicht gelesen werden: ${why}`,

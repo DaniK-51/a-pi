@@ -159,7 +159,11 @@ export class AgentsLoads {
 			},
 			(error: unknown) => {
 				if (!this.#closed)
-					reportError("a-pi-roam prompt: the server's AGENTS.md file could not be read", error, BACKGROUND_CONTEXT);
+					reportError(
+						"a-pi-roam prompt: the server's AGENTS.md file could not be read",
+						error,
+						BACKGROUND_CONTEXT,
+					);
 			},
 		);
 		return this.#outsideWarm;
@@ -388,7 +392,8 @@ class Load {
 	 */
 	warm(): void {
 		this.warmed = this.#warm().catch((error: unknown) => {
-			if (!this.#closed) reportError("a-pi-roam prompt: an AGENTS.md load could not warm", error, BACKGROUND_CONTEXT);
+			if (!this.#closed)
+				reportError("a-pi-roam prompt: an AGENTS.md load could not warm", error, BACKGROUND_CONTEXT);
 		});
 	}
 

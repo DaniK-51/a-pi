@@ -10,7 +10,14 @@
 
 import { bool, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import { SessionModels } from "@earendil-works/a-pi-roam/v1/providers";
-import { type AppProps, useComponent, useHeld, useMe, usePageSlot, useWorkspace } from "@earendil-works/a-pi-roam/v1/web";
+import {
+	type AppProps,
+	useComponent,
+	useHeld,
+	useMe,
+	usePageSlot,
+	useWorkspace,
+} from "@earendil-works/a-pi-roam/v1/web";
 import { ModelPicker } from "@earendil-works/a-pi-roam/v1/web/providers";
 import { useRef, useState } from "react";
 import { type Entrance, FirstRun } from "./first-run.tsx";

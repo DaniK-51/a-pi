@@ -90,7 +90,9 @@ async function stepFor(way: "radius" | undefined, account: Account | undefined, 
 	}
 	if (way === "radius") return "signIn";
 	if (pi.choose === undefined)
-		throw new Error("a-pi-roam: not interactive: add --radius (open it from any browser) or --link (on this machine)");
+		throw new Error(
+			"a-pi-roam: not interactive: add --radius (open it from any browser) or --link (on this machine)",
+		);
 	return ask("How do you want to open this Pi?", pi.choose, [
 		["signIn", "Sign in with Radius: open it from any browser"],
 		link,
@@ -116,7 +118,8 @@ async function ask(
 /** Prints a fresh owner link. */
 async function sayLink(pi: LoginPi): Promise<void> {
 	const link = await pi.run("owner-link");
-	if (typeof link !== "string") throw new Error("a-pi-roam: this Pi makes no sign-in links: its sign-in plugin is off");
+	if (typeof link !== "string")
+		throw new Error("a-pi-roam: this Pi makes no sign-in links: its sign-in plugin is off");
 	pi.say(`Open ${link}`);
 	if (pi.publicHost !== undefined) pi.say(throughProxy(link, pi.publicHost));
 	pi.say(`It works once, for 10 minutes. \`${again(pi)}\` makes a new one.`);

@@ -2,7 +2,6 @@
 // access off, an owner gets Radius's own offer of it (`RemoteAccessOffer`, which turns it on in place), anyone else the
 // link to Global → Radius; signed out, everyone the link.
 
-import { CodeSnippet, Collapsible, CopyButton, Link, Notice, Stack } from "@earendil-works/elanor-react";
 import { PI_WORKSPACE, type Problem, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import { RadiusAccount, messages as radius } from "@earendil-works/a-pi-roam/v1/radius";
 import {
@@ -16,6 +15,7 @@ import {
 	useWorkspace,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { RemoteAccessOffer } from "@earendil-works/a-pi-roam/v1/web/radius";
+import { CodeSnippet, Collapsible, CopyButton, Link, Notice, Stack } from "@earendil-works/elanor-react";
 import { messages } from "./messages.ts";
 
 /** The short reason to show beside the setup link, without the carrier's navigation instructions. */

@@ -18,7 +18,11 @@ import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
 import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import type { ViewRoute } from "@earendil-works/a-pi-roam/v1/web";
 import { usePaneConversations } from "@earendil-works/a-pi-roam/v1/web/sessions";
-import { type SessionSide, SessionSideProvider, type SideOpenOptions } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import {
+	type SessionSide,
+	SessionSideProvider,
+	type SideOpenOptions,
+} from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { useEffect, useMemo, useState } from "react";
 import { written } from "../../../test/coding-page.tsx";

@@ -15,7 +15,6 @@
 // plugins (`useHomeTiles`): lit from the start and wired to nothing (they need no provider: Show me around's tour
 // begins by adding one), each opens where its plugin says at any time.
 
-import { Button } from "@earendil-works/elanor-react";
 import type { IdOf, KindName, ThingId, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import { CodingApp } from "@earendil-works/a-pi-roam/v1/coding";
 import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
@@ -32,6 +31,7 @@ import {
 	useSheet,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { useSessionModels } from "@earendil-works/a-pi-roam/v1/web/providers";
+import { Button } from "@earendil-works/elanor-react";
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Act, type ActDrawer, type ActHead, enterFromSide } from "./act.tsx";
 import { Mini } from "./act-mini.tsx";

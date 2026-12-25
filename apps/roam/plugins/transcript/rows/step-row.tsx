@@ -1,9 +1,9 @@
 // A call as a row of its own (detail 4): its step's line as the steps view shows it, on a Ticker of one item; the same
 // line heads a `standalone` tool's call's row (`call-row.tsx`, `nested-row.tsx`).
 
-import { Ticker } from "@earendil-works/elanor-react";
 import type { MessageData } from "@earendil-works/a-pi-roam/v1";
 import { ChevronRightIcon, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
+import { Ticker } from "@earendil-works/elanor-react";
 import { useMemo } from "react";
 import { CallIcon, CallWords, Extra, useFailureWord } from "../call-words.tsx";
 import { callFailed, cardCallOf, toolCallOf } from "../cards.ts";

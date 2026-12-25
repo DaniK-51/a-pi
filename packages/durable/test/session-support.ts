@@ -1,5 +1,3 @@
-import type { Context } from "@earendil-works/chord/context";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import {
 	type CommitChange,
 	type CommitPublication,
@@ -17,6 +15,8 @@ import {
 	type Storage,
 	type StorageWrite,
 } from "@earendil-works/a-pi-durable";
+import type { Context } from "@earendil-works/chord/context";
+import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import { type ObservedCommit, SessionImpl } from "../src/session/session.ts";
 
 export const context: Context = BACKGROUND_CONTEXT;

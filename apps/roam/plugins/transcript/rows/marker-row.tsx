@@ -7,7 +7,6 @@
 // phone's sheet, a session's tab: `useOpenContext`), as a run's line opens its steps: its words and a chevron, never the
 // text itself in the transcript. The live marker and the committed one keep one Root, so the end is still announced.
 
-import { Marker } from "@earendil-works/elanor-react";
 import type { PersonId } from "@earendil-works/a-pi-roam/v1";
 import { conversationKey } from "@earendil-works/a-pi-roam/v1/harness";
 import type { AgentConversation } from "@earendil-works/a-pi-roam/v1/sessions";
@@ -22,6 +21,7 @@ import {
 	useMe,
 	useMessages,
 } from "@earendil-works/a-pi-roam/v1/web";
+import { Marker } from "@earendil-works/elanor-react";
 import { type ComponentType, useRef } from "react";
 import { conversationDraft, useDraftStore } from "../draft.ts";
 import { messages } from "../messages.ts";

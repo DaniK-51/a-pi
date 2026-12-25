@@ -8,7 +8,6 @@
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { NodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT as context,
 	createHost,
@@ -21,6 +20,7 @@ import {
 	sqliteBackend,
 } from "@earendil-works/a-pi-roam/v1";
 import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { NodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import { assertPlans, first, recorded } from "../../../test/things/plans.ts";
 import { A2AStore } from "../own.server.ts";
 import { serveStore } from "../store.ts";

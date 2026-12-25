@@ -4,10 +4,10 @@
 
 import { lstat, realpath, stat } from "node:fs/promises";
 import { dirname, isAbsolute, parse, sep } from "node:path";
+import type { ConfigSource, PluginName, PluginSourceKey } from "@earendil-works/a-pi-roam/v1";
 import { arr, bool, type Schema, type Static, str } from "@earendil-works/chord";
 import type { Context } from "@earendil-works/chord/context";
 import type { JsonValue } from "@earendil-works/chord/json";
-import type { ConfigSource, PluginName, PluginSourceKey } from "@earendil-works/a-pi-roam/v1";
 import { configSourceText } from "./api/v1/shared/config-layer.ts";
 import { pathBelow } from "./api/v1/shared/full-paths.ts";
 import { pluginNameProblem } from "./api/v1/shared/plugin.ts";

@@ -12,8 +12,6 @@
 // (`changelogSince`; with no such heading the whole CHANGELOG, saying earlier versions aren't marked), the boundary the
 // source's record keeps per plugin.
 
-import { Markdown } from "@earendil-works/elanor-markdown/react";
-import { Button, Stack, Text } from "@earendil-works/elanor-react";
 import { changelogSince, type PluginName, type PluginText, shownVersion } from "@earendil-works/a-pi-roam/v1";
 import {
 	type ControlPlugins,
@@ -38,6 +36,8 @@ import {
 	ValueRow,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { usePluginInfo } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { Markdown } from "@earendil-works/elanor-markdown/react";
+import { Button, Stack, Text } from "@earendil-works/elanor-react";
 import { useMemo, useState } from "react";
 import { type ChromeWords, messages } from "./messages.ts";
 import { useOwnerPlugins } from "./plugins-chip.tsx";

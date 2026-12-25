@@ -2,7 +2,6 @@
 // The frame mounts the menu or the phone's sheet by the viewport, so the sheet's history entry goes with the phone's
 // button when the viewport widens (no sheet stays open unseen).
 
-import { IconButton } from "@earendil-works/elanor-react";
 import {
 	Apps,
 	CheckIcon,
@@ -20,6 +19,7 @@ import {
 	useSheet,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { type PageShown, useModalRouteHref } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { IconButton } from "@earendil-works/elanor-react";
 import { MeModalRoute } from "./contract.web.ts";
 import styles from "./corner-button.module.css";
 import { messages } from "./messages.ts";

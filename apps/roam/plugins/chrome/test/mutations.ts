@@ -35,8 +35,8 @@ const MUTATIONS: readonly Mutation[] = [
 	{
 		rule: "a sign-out the server refuses rejects, the page signed in",
 		file: "plugins/sign-in/contract.web.ts",
-		find: "if (!response.ok && response.status !== 401) throw",
-		replace: "if (false) throw",
+		find: "if (!response.ok && response.status !== 401)",
+		replace: "if (false)",
 		tests: [`${C}/test/account.test.ts`],
 	},
 	{

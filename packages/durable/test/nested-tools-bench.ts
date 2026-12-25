@@ -13,10 +13,10 @@
 import { mkdtemp, readdir, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
 import { createModels } from "@earendil-works/a-pi-ai/models";
 import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@earendil-works/a-pi-ai/providers/faux";
 import { num, obj } from "@earendil-works/a-pi-schema";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
 import {
 	type Conversation,
 	createRegistry,

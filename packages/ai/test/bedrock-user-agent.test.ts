@@ -76,6 +76,8 @@ describe("bedrock user agent", () => {
 	});
 
 	it("passes a custom user agent unchanged", async () => {
-		expect(await customUserAgent({ userAgent: { custom: "acme/1.0" }, client: "a-pi-coding-agent" })).toBe("acme/1.0");
+		expect(await customUserAgent({ userAgent: { custom: "acme/1.0" }, client: "a-pi-coding-agent" })).toBe(
+			"acme/1.0",
+		);
 	});
 });

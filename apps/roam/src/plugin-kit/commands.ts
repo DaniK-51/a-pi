@@ -6,7 +6,6 @@
 
 import { readFile, realpath } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
 import {
 	appendedPath,
 	checkValue,
@@ -15,6 +14,7 @@ import {
 	type JsonValue,
 	NewPluginArgs,
 } from "@earendil-works/a-pi-roam/v1";
+import type { Context } from "@earendil-works/chord/context";
 import type { PiDirs } from "../files.ts";
 import type { Reply, ServerAnswer, ServerRequest } from "../local-socket.ts";
 import type { PluginPolicy } from "../plugin-policy.ts";

@@ -23,7 +23,6 @@
 // one report (a reader moved under another host: `held-hooks.test.tsx`).
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type ReloadState, reloadState } from "@earendil-works/chord";
 import {
 	binaryCodec,
 	constant,
@@ -41,6 +40,7 @@ import {
 	whileFollowed,
 } from "@earendil-works/a-pi-roam/v1";
 import { BROWSER_SKIP, DESKTOP, ids, openPage, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { type ReloadState, reloadState } from "@earendil-works/chord";
 import { HELD_LINGER_CAP, HeldStore, heldStoreOf, type Reloads, type Taken } from "../src/api/v1/web/held-store.ts";
 import { collected, eventually } from "./until.ts";
 

@@ -94,7 +94,8 @@ export function useLineColors(
 					if (loaded.kind === "ready" && !run.stopped) start(loaded.tokenize, 0);
 				},
 				(error: unknown) => {
-					if (!run.stopped) reportError("a-pi-roam web: the code colors could not load", error, BACKGROUND_CONTEXT);
+					if (!run.stopped)
+						reportError("a-pi-roam web: the code colors could not load", error, BACKGROUND_CONTEXT);
 				},
 			);
 		return () => {

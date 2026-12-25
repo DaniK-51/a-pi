@@ -1,8 +1,9 @@
 // The tally's view: the count for a reader, +1 for a counter, a mark when the goal is reached; `data-tally` hooks for
 // tests. Its piece of the address is the view's mode (`tally-route.ts`); the mode's button is a step (a button: in a
 // session's area a press on it is that step alone, its pane not focused first).
-import { Button, Stack, Text } from "@earendil-works/elanor-react";
+
 import { ErrorLine, type ThingViewProps, useAction, useEvents, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { Button, Stack, Text } from "@earendil-works/elanor-react";
 import { useState } from "react";
 import type { TallyKind } from "./contract.ts";
 import { messages } from "./messages.ts";

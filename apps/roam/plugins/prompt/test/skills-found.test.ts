@@ -235,7 +235,7 @@ describe("what a watch of the skills must cover", () => {
 		);
 	});
 
-	// https://github.com/DaniK-51/pi/issues/13542
+	// https://github.com/DaniK-51/a-pi/issues/13542
 	it("asks for no new watchers when the machine answers for the same links in another order", async () => {
 		const skills = join(folder, "repo/app/.pi/skills");
 		const [a, b] = [

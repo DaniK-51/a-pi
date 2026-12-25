@@ -15,8 +15,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { FileSyncStateStore, pullSession } from "@earendil-works/chord/sync";
 import {
 	type Context,
 	BACKGROUND_CONTEXT as context,
@@ -40,6 +38,8 @@ import {
 } from "@earendil-works/a-pi-roam/v1/server";
 import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import { ids, owner as machineOwner, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+import { FileSyncStateStore, pullSession } from "@earendil-works/chord/sync";
 import { BackupProbe } from "../../../test/plugins/backup-probe/contract.ts";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { kindE2E, restarted } from "../../../test/things/kind-e2e.ts";

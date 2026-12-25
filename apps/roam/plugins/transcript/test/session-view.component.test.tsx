@@ -12,7 +12,12 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import {
+	BACKGROUND_CONTEXT as context,
+	type SessionId,
+	sessionOf,
+	type WorkspaceId,
+} from "@earendil-works/a-pi-roam/v1";
 import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
 import { AgentConversation, SessionPresence, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import { PHONE, ROOT_CONVERSATION } from "@earendil-works/a-pi-roam/v1/testing";

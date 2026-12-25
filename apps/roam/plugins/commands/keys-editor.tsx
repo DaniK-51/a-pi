@@ -11,7 +11,6 @@
 // `pi.commands.keys`) change through `CommandKeys` and the file tools, each write computed from the newest value at the
 // write.
 
-import { Button, IconButton } from "@earendil-works/elanor-react";
 import { type Context, type PluginName, parseKey } from "@earendil-works/a-pi-roam/v1";
 import {
 	ErrorLine,
@@ -32,6 +31,7 @@ import {
 	usePluginInfo,
 } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { usePreference } from "@earendil-works/a-pi-roam/v1/web/preferences";
+import { Button, IconButton } from "@earendil-works/elanor-react";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { KeysWrite } from "./command-keys.tsx";
 import { CommandGrid, CommandList } from "./command-list.tsx";

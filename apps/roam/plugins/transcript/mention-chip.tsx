@@ -8,7 +8,6 @@
 // takes no look with it. A chip with a `check` (a path's, placed from its form alone) asks what it names when pressed
 // and opens that. A sent chip keeps what a copy of it gives (`data-mention-copy`, `keepChip`).
 
-import { Button, Chip, Text, Tooltip, type TooltipHandle } from "@earendil-works/elanor-react";
 import { checkValue, type JsonValue, type TableItem } from "@earendil-works/a-pi-roam/v1";
 import { type MentionTypeName, type MentionWhere, mentionPart } from "@earendil-works/a-pi-roam/v1/mentions";
 import {
@@ -29,6 +28,7 @@ import {
 	MentionTypes,
 	type OpenAt,
 } from "@earendil-works/a-pi-roam/v1/web/mentions";
+import { Button, Chip, Text, Tooltip, type TooltipHandle } from "@earendil-works/elanor-react";
 import {
 	type ComponentType,
 	cloneElement,

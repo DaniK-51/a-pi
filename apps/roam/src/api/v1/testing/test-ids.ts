@@ -2,7 +2,6 @@
 // Types only, but a folder goes through the placed spelling's mint: no machine asked, so a test folder is placed only
 // where the test made it real, `realpath` first.
 
-import type { Brand, Contract } from "@earendil-works/chord";
 import type { EntryId } from "@earendil-works/a-pi-durable";
 import type {
 	EpochMs,
@@ -20,6 +19,7 @@ import type {
 } from "@earendil-works/a-pi-roam/v1";
 import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
 import type { ModelId } from "@earendil-works/a-pi-roam/v1/providers";
+import type { Brand, Contract } from "@earendil-works/chord";
 import { mintedFolder } from "../shared/ids.ts";
 
 /** Full folder path `path` minted as a placed folder is (`mintedFolder`: joined, `FolderPath`'s schema checked). */

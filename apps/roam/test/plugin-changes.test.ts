@@ -11,8 +11,6 @@ import { mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { type Context, withCancel } from "@earendil-works/chord/context";
-import type { AppliedChanges, Built, BuiltFacet, Plugin, RolloutHost } from "@earendil-works/chord/plugins";
 import {
 	type AppliedHost,
 	type ApplyRecord,
@@ -33,6 +31,8 @@ import {
 	type SourcePublished,
 } from "@earendil-works/a-pi-roam/v1/server";
 import { ids, owner, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { type Context, withCancel } from "@earendil-works/chord/context";
+import type { AppliedChanges, Built, BuiltFacet, Plugin, RolloutHost } from "@earendil-works/chord/plugins";
 import { FACET_CACHE } from "../src/api/v1/testing/facet-cache.ts";
 import type { AppliedFolder, AppliedIdentity } from "../src/applied-plugins.ts";
 import type { AppliedRollout } from "../src/applying.ts";

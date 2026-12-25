@@ -6,6 +6,11 @@
 
 import { flushCompileCache, getCompileCacheDir } from "node:module";
 import { dirname, join } from "node:path";
+import { createNodePiImages } from "@earendil-works/a-pi-durable/images/pi-images/node";
+import * as v1 from "@earendil-works/a-pi-roam/v1";
+import { reportError, Session } from "@earendil-works/a-pi-roam/v1";
+import * as v1worker from "@earendil-works/a-pi-roam/v1/worker";
+import { WorkerBusy, WorkerRuntime } from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	createHost,
 	defineFacet,
@@ -23,11 +28,6 @@ import {
 	type PluginScript,
 } from "@earendil-works/chord/plugins/runtime";
 import { crossed, crossedReport, processLock } from "@earendil-works/chord/workers";
-import { createNodePiImages } from "@earendil-works/a-pi-durable/images/pi-images/node";
-import * as v1 from "@earendil-works/a-pi-roam/v1";
-import { reportError, Session } from "@earendil-works/a-pi-roam/v1";
-import * as v1worker from "@earendil-works/a-pi-roam/v1/worker";
-import { WorkerBusy, WorkerRuntime } from "@earendil-works/a-pi-roam/v1/worker";
 import { type FromWorker, type ToWorker, workerControl, workerMessage } from "./api/v1/shared/control.ts";
 import type { PluginName, SessionId } from "./api/v1/shared/ids.ts";
 import { callerKey, type PiRoamPrincipal, SERVER, workerPrincipal } from "./app.ts";

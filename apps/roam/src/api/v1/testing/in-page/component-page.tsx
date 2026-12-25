@@ -7,16 +7,6 @@ import "../../../../web/page.css";
 import builtInFacets from "a-pi-roam-test:built-ins";
 import ownFacets from "a-pi-roam-test:own";
 import {
-	createHost,
-	followActiveLanguage,
-	type HostError,
-	translationsFacet,
-	webSocketLink,
-} from "@earendil-works/chord";
-import { HostProvider } from "@earendil-works/chord/react";
-import { MarkdownEnginesProvider } from "@earendil-works/elanor-markdown/react";
-import { CSPProvider } from "@earendil-works/elanor-react";
-import {
 	type AnyKind,
 	BACKGROUND_CONTEXT,
 	defineFacet,
@@ -33,6 +23,16 @@ import {
 } from "@earendil-works/a-pi-roam/v1";
 import { navigate, PageView, usePageView, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
 import { type ComponentEntry, PageHolds } from "@earendil-works/a-pi-roam/v1/web/kit";
+import {
+	createHost,
+	followActiveLanguage,
+	type HostError,
+	translationsFacet,
+	webSocketLink,
+} from "@earendil-works/chord";
+import { HostProvider } from "@earendil-works/chord/react";
+import { MarkdownEnginesProvider } from "@earendil-works/elanor-markdown/react";
+import { CSPProvider } from "@earendil-works/elanor-react";
 import { type BoundFunctions, getQueriesForElement, type queries, waitFor } from "@testing-library/dom";
 import { type ReactNode, StrictMode } from "react";
 import { createRoot } from "react-dom/client";

@@ -3,7 +3,12 @@
 
 import { mkdir, realpath } from "node:fs/promises";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import {
+	BACKGROUND_CONTEXT as context,
+	type SessionId,
+	sessionOf,
+	type WorkspaceId,
+} from "@earendil-works/a-pi-roam/v1";
 import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
 import { makeWorkspace, Things } from "@earendil-works/a-pi-roam/v1/server";
 import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";

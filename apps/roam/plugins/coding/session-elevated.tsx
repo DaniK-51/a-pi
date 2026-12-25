@@ -4,7 +4,6 @@
 // Take back all where they hold it on more than one. The list is the World's (`useSessionElevations`), held while the
 // dock shows; a sheet stays open while its last row goes, so Back still closes what is shown.
 
-import { Button } from "@earendil-works/elanor-react";
 import {
 	type AgentElevation,
 	NO_TIME,
@@ -28,6 +27,7 @@ import {
 	useSheet,
 	ValueRow,
 } from "@earendil-works/a-pi-roam/v1/web";
+import { Button } from "@earendil-works/elanor-react";
 import { useMemo } from "react";
 import styles from "./coding.module.css";
 import { messages } from "./messages.ts";

@@ -9,7 +9,6 @@
 // refusal (a path outside the folders a reader without Use may see) or another failure is said there in its words and
 // keeps nothing. Nothing links where the session shows without an area.
 
-import { Button, Text } from "@earendil-works/elanor-react";
 import { isFullPath, type Reference } from "@earendil-works/a-pi-roam/v1";
 import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
 import {
@@ -22,6 +21,7 @@ import {
 	usePopup,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { type SessionSide, useSessionSide } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { Button, Text } from "@earendil-works/elanor-react";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AskedLines } from "./asked-line.ts";
 import type { Files } from "./contract.ts";

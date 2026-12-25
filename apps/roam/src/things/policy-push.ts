@@ -24,7 +24,6 @@
 // is given up: its root is cancelled (its scope sealed, its references released, a write under it refused), then the
 // kind is freed; its fields count as unanswered, and a later answer changes nothing.
 
-import { withAbortSignal, withoutAbortSignal } from "@earendil-works/chord/context";
 import {
 	awaitWithContext,
 	BACKGROUND_CONTEXT,
@@ -45,6 +44,7 @@ import {
 	withCancel,
 } from "@earendil-works/a-pi-roam/v1";
 import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
+import { withAbortSignal, withoutAbortSignal } from "@earendil-works/chord/context";
 import type { ConfigLayer } from "../api/v1/shared/config-layer.ts";
 import { pointerOf } from "../config/display.ts";
 import { type KindHook, KindHooks, type RegisteredKind, ThingKinds, ThingsStore } from "./contract.server.ts";

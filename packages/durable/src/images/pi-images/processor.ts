@@ -1,6 +1,6 @@
 // The pi-images processor behind `createPiImages` and the Node entries: one library instance per burst of images, and
 // the policy every processor shares (`encode.ts`) on top of the library's job.
-import { type ImageJob, openImageJob } from "@earendil-works/a-pi-images";
+import { type ImageJob, openImageJob } from "@earendil-works/pi-images";
 import { imageDimensions } from "../../tools/image.ts";
 import { type ImageLimits, type ImageProcessor, type PreparedImage, toBase64 } from "../../tools/image-processor.ts";
 import { encodeToFit, mayReturnAsIs, withinLimits } from "../encode.ts";

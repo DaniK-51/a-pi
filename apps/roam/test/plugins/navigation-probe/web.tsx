@@ -3,7 +3,6 @@
 // with one id and drives navigation, unmount and a late open. `?probe=links` gives the page's click listener links
 // to follow or leave to the browser.
 
-import { Menu } from "@earendil-works/elanor-react";
 import { defineFacet } from "@earendil-works/a-pi-roam/v1";
 import {
 	navigate,
@@ -15,6 +14,7 @@ import {
 	useSheet,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { PageRoot, useModalRouteHref, useRoute } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { Menu } from "@earendil-works/elanor-react";
 import { startTransition, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 

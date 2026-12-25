@@ -1,3 +1,4 @@
+import { createModels } from "@earendil-works/a-pi-ai/models";
 import {
 	arr,
 	createHost,
@@ -11,7 +12,6 @@ import {
 	str,
 } from "@earendil-works/chord";
 import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { createModels } from "@earendil-works/a-pi-ai/models";
 import { describe, expect, it } from "vitest";
 import {
 	createRegistry,

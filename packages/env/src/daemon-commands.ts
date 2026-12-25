@@ -4,7 +4,6 @@
 // timeout, an abort, `cleanup()` or a lost connection ends everything the command started; on Windows Node can't
 // (`taskkill /T` misses a process whose parent exited).
 
-import type { Context } from "@earendil-works/chord/context";
 import {
 	ExecutionError,
 	err,
@@ -15,6 +14,7 @@ import {
 	type ShellOutputInfo,
 	type ShellOutputSkip,
 } from "@earendil-works/a-pi-durable/env";
+import type { Context } from "@earendil-works/chord/context";
 import { type Connection, RemoteError } from "./connection.ts";
 import { LocalExecutionEnv, type LocalExecutionEnvOptions } from "./list-files.ts";
 

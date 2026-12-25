@@ -25,7 +25,12 @@
  *   pi -e ./built-in-tool-renderer.ts
  */
 
-import type { BashToolDetails, EditToolDetails, ExtensionAPI, ReadToolDetails } from "@earendil-works/a-pi-coding-agent";
+import type {
+	BashToolDetails,
+	EditToolDetails,
+	ExtensionAPI,
+	ReadToolDetails,
+} from "@earendil-works/a-pi-coding-agent";
 import {
 	createBashToolDefinition,
 	createEditToolDefinition,

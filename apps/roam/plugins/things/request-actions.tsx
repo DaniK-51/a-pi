@@ -1,6 +1,5 @@
 // Consequential requests open the same full form from either the transcript or the Inbox.
 
-import { Button, Notice, Stack, Text } from "@earendil-works/elanor-react";
 import {
 	checkValue,
 	epochNow,
@@ -40,6 +39,7 @@ import {
 	type ThingRequestAnswer,
 	type ThingRequestForm,
 } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { Button, Notice, Stack, Text } from "@earendil-works/elanor-react";
 import { type ReactNode, useState } from "react";
 import type { Offer } from "./add-offers.ts";
 import { OffersHold } from "./offers-hold.tsx";

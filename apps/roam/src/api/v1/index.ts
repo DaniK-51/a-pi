@@ -27,6 +27,60 @@ import type { PiRoamPrincipal } from "../../app.ts";
 import { SessionId } from "./shared/ids.ts";
 import { reportSink } from "./shared/report-sink.ts";
 
+// a-pi-ai's types of providers and their auth, for every kind's facets (types only: nothing loads).
+export type {
+	Api,
+	AuthContext,
+	AuthEvent,
+	AuthPrompt,
+	AuthRedirect,
+	AuthRedirectAccepts,
+	AuthRedirectRequest,
+	AuthResult,
+	Credential,
+	CredentialStore,
+	Model,
+	OAuthAuth,
+	Provider,
+	ProviderAuth,
+} from "@earendil-works/a-pi-ai";
+// a-pi-ai's schemas of a model's configuration (models.json's parts, pi's format), for a plugin's own configuration of
+// models: compat, cost, input limits and modalities, prompt cache lifetimes, thinking levels, and a-pi-ai's builder of
+// an object open to other fields, as pi's files are (pure schemas: nothing loads).
+export { ProviderCompatSchema } from "@earendil-works/a-pi-ai/providers/compat-schema";
+export {
+	ModelCostSchema,
+	ModelInputLimitsSchema,
+	ModelInputModalitySchema,
+	ModelPromptCacheSchema,
+	ThinkingLevelMapSchema,
+} from "@earendil-works/a-pi-ai/providers/model-schema";
+// a-pi-ai's preferred provider ordering (pure data and comparator: no provider or model catalog loads).
+export {
+	compareProviders,
+	isPreferredProvider,
+	PREFERRED_PROVIDER_IDS,
+} from "@earendil-works/a-pi-ai/providers/preferred";
+export { openObject } from "@earendil-works/a-pi-ai/providers/schema-builders";
+// Durable's typed entry kinds, for every host: a plugin declares its own in its contract (`plugin(...).entry<D>(name)`,
+// the transcript draws it with `entryRenderer`), and the built-in kinds are the transcript's own rows.
+export {
+	AssistantEntry,
+	CompactionEntry,
+	type Entry,
+	ResetEntry,
+	SystemEntry,
+	ToolResultEntry,
+	UserEntry,
+} from "@earendil-works/a-pi-durable";
+// Chord's root, less its definers of names (`local`, `remote`, `defineRegistry`, `defineTable`, `defineDocument`,
+// `defineJob`, `defineMessages`, `defineColumns`, `hostKind`): a plugin names what it declares through `plugin()`
+// ("Names", target §2); the base declares its own `pi.` names with Chord's definers directly. `defineFacet` is this
+// module's own.
+// a-pi-schema's root whole, tied to the version Pi Roam pins (Chord's schema language is built on it; Chord's own names,
+// listed below, win where both have one). Its `obj` is the one: `obj(fields)` is Chord's closed object, and
+// `obj(fields, { open: true })` the one spelling of an open one.
+export * from "@earendil-works/a-pi-schema";
 export {
 	type AcceptsTable,
 	type ActivityCounts,
@@ -463,60 +517,6 @@ export {
 export type { JsonValue } from "@earendil-works/chord/json";
 /** What `until` follows: a reference's state, a member, any watchable. */
 export type { NativeWatchable } from "@earendil-works/chord/watch";
-// a-pi-ai's types of providers and their auth, for every kind's facets (types only: nothing loads).
-export type {
-	Api,
-	AuthContext,
-	AuthEvent,
-	AuthPrompt,
-	AuthRedirect,
-	AuthRedirectAccepts,
-	AuthRedirectRequest,
-	AuthResult,
-	Credential,
-	CredentialStore,
-	Model,
-	OAuthAuth,
-	Provider,
-	ProviderAuth,
-} from "@earendil-works/a-pi-ai";
-// a-pi-ai's schemas of a model's configuration (models.json's parts, pi's format), for a plugin's own configuration of
-// models: compat, cost, input limits and modalities, prompt cache lifetimes, thinking levels, and a-pi-ai's builder of
-// an object open to other fields, as pi's files are (pure schemas: nothing loads).
-export { ProviderCompatSchema } from "@earendil-works/a-pi-ai/providers/compat-schema";
-export {
-	ModelCostSchema,
-	ModelInputLimitsSchema,
-	ModelInputModalitySchema,
-	ModelPromptCacheSchema,
-	ThinkingLevelMapSchema,
-} from "@earendil-works/a-pi-ai/providers/model-schema";
-// a-pi-ai's preferred provider ordering (pure data and comparator: no provider or model catalog loads).
-export {
-	compareProviders,
-	isPreferredProvider,
-	PREFERRED_PROVIDER_IDS,
-} from "@earendil-works/a-pi-ai/providers/preferred";
-export { openObject } from "@earendil-works/a-pi-ai/providers/schema-builders";
-// Durable's typed entry kinds, for every host: a plugin declares its own in its contract (`plugin(...).entry<D>(name)`,
-// the transcript draws it with `entryRenderer`), and the built-in kinds are the transcript's own rows.
-export {
-	AssistantEntry,
-	CompactionEntry,
-	type Entry,
-	ResetEntry,
-	SystemEntry,
-	ToolResultEntry,
-	UserEntry,
-} from "@earendil-works/a-pi-durable";
-// Chord's root, less its definers of names (`local`, `remote`, `defineRegistry`, `defineTable`, `defineDocument`,
-// `defineJob`, `defineMessages`, `defineColumns`, `hostKind`): a plugin names what it declares through `plugin()`
-// ("Names", target §2); the base declares its own `pi.` names with Chord's definers directly. `defineFacet` is this
-// module's own.
-// a-pi-schema's root whole, tied to the version Pi Roam pins (Chord's schema language is built on it; Chord's own names,
-// listed below, win where both have one). Its `obj` is the one: `obj(fields)` is Chord's closed object, and
-// `obj(fields, { open: true })` the one spelling of an open one.
-export * from "@earendil-works/a-pi-schema";
 export {
 	forgetSignIn,
 	INVITE_PATH,

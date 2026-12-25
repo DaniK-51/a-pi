@@ -288,7 +288,7 @@ test_the_public_environment_gets_you_as_a_reviewer_beside_its_own_and_allows_sel
 	echo '{ "id": 42, "login": "you" }' >"$scratch/api/user.json"
 	environment "$public_environment" '[{ "type": "Team", "reviewer": { "id": 7, "slug": "release" } }]'
 	expect_success_saying "you among its reviewers" release_keys public create-environment
-	grep -qxF "PUT repos/DaniK-51/pi/environments/$public_environment {$from_main,$reviewers}" "$scratch/api.log" ||
+	grep -qxF "PUT repos/DaniK-51/a-pi/environments/$public_environment {$from_main,$reviewers}" "$scratch/api.log" ||
 		fail "the environment as set: $(cat "$scratch/api.log")"
 	said="$(expect_success release_keys public status)"
 	grep -qF "reviewers: release (self-review prevented)" <<<"$said" || fail "no reviewers: $said"
@@ -300,7 +300,7 @@ test_create_environment_keeps_an_environments_reviewers() {
 	stand_ins
 	environment "$dev_environment" '[{ "type": "Team", "reviewer": { "id": 7, "slug": "release" } }]'
 	expect_success release_keys dev create-environment >/dev/null
-	grep -qxF "PUT repos/DaniK-51/pi/environments/$dev_environment {$from_main,$reviewers}" "$scratch/api.log" ||
+	grep -qxF "PUT repos/DaniK-51/a-pi/environments/$dev_environment {$from_main,$reviewers}" "$scratch/api.log" ||
 		fail "the environment as set: $(cat "$scratch/api.log")"
 }
 
@@ -308,7 +308,7 @@ test_create_environment_adds_the_branch_main_and_refuses_another_branch_or_tag()
 	stand_ins
 	environment "$dev_environment" '[]' '[]'
 	expect_success release_keys dev create-environment >/dev/null
-	grep -qxF "POST repos/DaniK-51/pi/environments/$dev_environment/deployment-branch-policies name=maintype=branch" \
+	grep -qxF "POST repos/DaniK-51/a-pi/environments/$dev_environment/deployment-branch-policies name=maintype=branch" \
 		"$scratch/api.log" || fail "main not added: $(cat "$scratch/api.log")"
 	environment "$dev_environment" '[]' '[{ "name": "main", "type": "branch" }, { "name": "main", "type": "tag" },
 		{ "name": "release/*", "type": "branch" }]'
@@ -344,7 +344,7 @@ test_the_dev_and_the_signing_environment_get_no_reviewer() {
 		[ "$target" = dev ] || name="$signing_environment"
 		environment "$name" '[]'
 		expect_success release_keys "$target" create-environment >/dev/null
-		grep -qxF "PUT repos/DaniK-51/pi/environments/$name {$from_main}" "$scratch/api.log" ||
+		grep -qxF "PUT repos/DaniK-51/a-pi/environments/$name {$from_main}" "$scratch/api.log" ||
 			fail "the environment as set: $(cat "$scratch/api.log")"
 	done
 }

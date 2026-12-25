@@ -3,8 +3,8 @@
 @layer reset, elanor, katex;
 
 @import "./reset.css" layer(reset);
-@import "@dani-k-51/elanor-react/elanor.min.css";
-@import "@dani-k-51/elanor-markdown/markdown.css";
+@import "@earendil-works/elanor-react/elanor.min.css";
+@import "@earendil-works/elanor-markdown/markdown.css";
 @import "katex/dist/katex.min.css" layer(katex);
 
 /* The page signed out (signed-out.tsx), in a browser too old for it (too-old.tsx) or with no root (no-root.tsx):

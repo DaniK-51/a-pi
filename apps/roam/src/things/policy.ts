@@ -5,7 +5,6 @@
 // `checkLocks`). Nothing here reads a store or waits: the store installs, the readers judge synchronously, a
 // transaction's check included.
 
-import { withAbortSignal, withoutAbortSignal } from "@earendil-works/chord/context";
 import {
 	ChordError,
 	type Context,
@@ -26,6 +25,7 @@ import {
 	union,
 } from "@earendil-works/a-pi-roam/v1";
 import type { KeptClaim } from "@earendil-works/a-pi-roam/v1/server";
+import { withAbortSignal, withoutAbortSignal } from "@earendil-works/chord/context";
 // The config layers straight from their file: `/v1` re-exports this module, a value read at load needs its source.
 import type { ConfigGeneration, ConfigLayer } from "../api/v1/shared/config-layer.ts";
 import type { Block } from "./block.ts";

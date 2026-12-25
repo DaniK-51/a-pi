@@ -6,8 +6,6 @@
 
 import { lstat, mkdir, mkdtemp, readFile, rename, rm, rmdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { invalid } from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
 import { NodeExecutionEnv } from "@earendil-works/a-pi-durable/env/node";
 import {
 	appendedPath,
@@ -17,6 +15,8 @@ import {
 	parentPath,
 	pathBelow,
 } from "@earendil-works/a-pi-roam/v1";
+import { invalid } from "@earendil-works/chord";
+import type { Context } from "@earendil-works/chord/context";
 import { normalPath } from "../api/v1/shared/full-paths.ts";
 import { type FolderPath, mintedFolder } from "../api/v1/shared/ids.ts";
 import { placedFolder } from "../placed-folder.ts";

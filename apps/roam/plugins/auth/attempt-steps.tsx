@@ -4,7 +4,6 @@
 // holds the steps only. A device code is for typing on any device, so its address shows as text under its link, and on
 // a desktop a QR code of it follows for a phone (the address with the code filled in, where the provider names one).
 
-import { Button, CopyButton, Input, Text } from "@earendil-works/elanor-react";
 import type { MessagesOf, Translator } from "@earendil-works/a-pi-roam/v1";
 import {
 	ActionRow,
@@ -16,6 +15,7 @@ import {
 	ValueRow,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { QrCode } from "@earendil-works/a-pi-roam/v1/web/things";
+import { Button, CopyButton, Input, Text } from "@earendil-works/elanor-react";
 import { type ReactNode, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Attempt, Failure, Notice, Prompt, PromptId, Said } from "./contract.ts";
 import { messages } from "./messages.ts";

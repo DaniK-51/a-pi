@@ -4,7 +4,6 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
 import { fauxAssistantMessage, fauxToolCall, type Models } from "@earendil-works/a-pi-ai";
 import {
 	type ConversationId,
@@ -25,6 +24,7 @@ import {
 	type TaskId,
 } from "@earendil-works/a-pi-durable";
 import { obj } from "@earendil-works/a-pi-schema";
+import type { Context } from "@earendil-works/chord/context";
 import { afterEach, describe, expect, it } from "vitest";
 import { UserEntry } from "../src/entries.ts";
 import type { SessionImpl } from "../src/session/session.ts";

@@ -1,6 +1,3 @@
-import type { Context } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { WatchHandle } from "@earendil-works/chord/watch";
 import type {
 	Api,
 	AssistantMessage,
@@ -20,6 +17,9 @@ import type {
 } from "@earendil-works/a-pi-ai";
 import type { Static } from "@earendil-works/a-pi-schema";
 import type { TelemetryContext } from "@earendil-works/a-pi-telemetry";
+import type { Context } from "@earendil-works/chord/context";
+import type { JsonValue } from "@earendil-works/chord/json";
+import type { WatchHandle } from "@earendil-works/chord/watch";
 import type { ExecutionEnv, ShellOutputSkip, ShellOutputWindow } from "../env/index.ts";
 import type { SignalKey, SignalResult, SignalState, SignalToken } from "../signals.ts";
 import type {

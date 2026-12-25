@@ -32,7 +32,6 @@
 
 import { spawnSync } from "node:child_process";
 import { parseArgs } from "node:util";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import {
 	allow,
 	type CallerKey,
@@ -76,7 +75,12 @@ import {
 } from "@earendil-works/a-pi-roam/v1";
 import { callerKey, Gives, OneThing, Things, thingServer, workspaceServer } from "@earendil-works/a-pi-roam/v1/server";
 import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import { InMemoryTelemetryContext, NOOP_TELEMETRY_CONTEXT, type TelemetryContext } from "@earendil-works/a-pi-telemetry";
+import {
+	InMemoryTelemetryContext,
+	NOOP_TELEMETRY_CONTEXT,
+	type TelemetryContext,
+} from "@earendil-works/a-pi-telemetry";
+import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import { ThingsStore } from "../src/things/contract.server.ts";
 import type { CleanupSource } from "../src/things/contract.ts";
 import { PickerList } from "../src/things/lists.ts";

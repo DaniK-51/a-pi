@@ -5,8 +5,6 @@
 
 import { lstat, mkdir, readdir, readFile, realpath, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative, sep } from "node:path";
-import { type Context, withAbortSignal } from "@earendil-works/chord/context";
-import { FetchRefused, fetchPlugin, type Plugin } from "@earendil-works/chord/plugins";
 import {
 	type Artifact,
 	type PluginManifest,
@@ -15,6 +13,8 @@ import {
 	type PluginSourceKey,
 	uuidv7,
 } from "@earendil-works/a-pi-roam/v1";
+import { type Context, withAbortSignal } from "@earendil-works/chord/context";
+import { FetchRefused, fetchPlugin, type Plugin } from "@earendil-works/chord/plugins";
 import { hostDependencyIn } from "../host-packages.ts";
 import { readPluginFile } from "../plugin-files.ts";
 import { pluginTsName, readManifest, reservedName } from "../plugin-manifest.ts";

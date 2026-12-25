@@ -41,7 +41,8 @@ const AFTER = "Back after the restart.";
 const AFTER_APPLY = "Applied it.";
 
 /** A plugin's worker facet that builds and sets up nothing. */
-const WORKER_OK = 'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const WORKER_OK =
+	'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** Where the shots go: `PI_ROAM_SHOTS`, else `/tmp/a-pi-roam-shots/`. */
 const SHOTS = process.env.PI_ROAM_SHOTS ?? "/tmp/a-pi-roam-shots";

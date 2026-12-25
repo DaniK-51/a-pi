@@ -11,9 +11,9 @@ import { syncBuiltinESMExports } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
+import type { PluginName, PluginOrigin } from "@earendil-works/a-pi-roam/v1";
 import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
 import type { Discovery, Plugin } from "@earendil-works/chord/plugins";
-import type { PluginName, PluginOrigin } from "@earendil-works/a-pi-roam/v1";
 import { readManifest } from "../src/plugin-manifest.ts";
 import {
 	type CandidateRead,

@@ -11,7 +11,14 @@
 
 import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import type { ModelChoice } from "@earendil-works/a-pi-roam/v1/harness";
-import { type Result, useAction, useMakeIn, useMessages, useThing, useWorkspace } from "@earendil-works/a-pi-roam/v1/web";
+import {
+	type Result,
+	useAction,
+	useMakeIn,
+	useMessages,
+	useThing,
+	useWorkspace,
+} from "@earendil-works/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import { FIRST_DEFAULTS, type LocationChoice, SessionDefaultsKind } from "./contract.ts";
 import { messages } from "./messages.ts";

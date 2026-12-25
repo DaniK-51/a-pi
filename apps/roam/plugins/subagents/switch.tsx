@@ -2,7 +2,6 @@
 // the kind's note over the `subagent` tool's row and Agents pick their own tools (`manage`, the harness's row). A flip
 // switches its switch alone. One column, desktop and phone alike.
 
-import { Stack } from "@earendil-works/elanor-react";
 import type { ThingId } from "@earendil-works/a-pi-roam/v1";
 import { MANAGE } from "@earendil-works/a-pi-roam/v1/harness";
 import {
@@ -22,6 +21,7 @@ import {
 	useWatch,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { ManageRow } from "@earendil-works/a-pi-roam/v1/web/harness";
+import { Stack } from "@earendil-works/elanor-react";
 import { useState } from "react";
 import { SubagentToolsKind } from "./contract.ts";
 import { messages } from "./messages.ts";

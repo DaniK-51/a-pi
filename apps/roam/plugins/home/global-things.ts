@@ -8,7 +8,14 @@
 // is in effect. Home's floor leaves out what
 // stands for a model provider and what a provider's sign-in brings in besides it (`useFloorThings`).
 
-import { type IdOf, idOf, type KindName, PublicBase, type ThingId, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import {
+	type IdOf,
+	idOf,
+	type KindName,
+	PublicBase,
+	type ThingId,
+	type WorkspaceId,
+} from "@earendil-works/a-pi-roam/v1";
 import { BackupKind } from "@earendil-works/a-pi-roam/v1/backup";
 import { McpServerKind } from "@earendil-works/a-pi-roam/v1/mcp";
 import { ModelProvider } from "@earendil-works/a-pi-roam/v1/providers";

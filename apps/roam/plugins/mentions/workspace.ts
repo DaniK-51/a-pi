@@ -19,7 +19,11 @@ import {
 } from "@earendil-works/a-pi-roam/v1";
 import { Machines } from "@earendil-works/a-pi-roam/v1/environments";
 import type { ModelChoice } from "@earendil-works/a-pi-roam/v1/harness";
-import { type LocationChoiceOrNull, SessionDefaultsKind, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import {
+	type LocationChoiceOrNull,
+	SessionDefaultsKind,
+	SessionWorkspace,
+} from "@earendil-works/a-pi-roam/v1/sessions";
 import { inEffectAt } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { WorkspaceMention } from "./contract.ts";
 import { type Availability, type Expanded, mentionExpander } from "./contract.worker.ts";

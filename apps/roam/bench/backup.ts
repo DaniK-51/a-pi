@@ -13,7 +13,6 @@
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import {
 	type ChordStore,
 	BACKGROUND_CONTEXT as context,
@@ -39,6 +38,7 @@ import {
 	uploadSession,
 } from "@earendil-works/a-pi-roam/v1/server";
 import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import type { DeviceId } from "../plugins/backup/own.ts";
 import { StreamedUpload } from "../plugins/backup/streamed-upload.ts";
 import { BackupUploader } from "../plugins/backup/uploader.ts";

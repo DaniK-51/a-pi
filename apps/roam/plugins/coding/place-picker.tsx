@@ -9,7 +9,6 @@
 // removing it asks for the folder at once; a scratch folder is the location page's first row there. The places are
 // held only while the page shows. Read only while the commands plugin is off (no menu to open): the words alone.
 
-import { Button } from "@earendil-works/elanor-react";
 import { type KindName, mayMake, Pi, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import { rankLabel } from "@earendil-works/a-pi-roam/v1/mentions";
 import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
@@ -34,6 +33,7 @@ import {
 	useOpenCommandMenu,
 } from "@earendil-works/a-pi-roam/v1/web/commands";
 import { LocationPage, type LocationPageProps } from "@earendil-works/a-pi-roam/v1/web/sessions";
+import { Button } from "@earendil-works/elanor-react";
 import { type ReactNode, useMemo, useState } from "react";
 import styles from "./coding.module.css";
 import { Project } from "./contract.ts";

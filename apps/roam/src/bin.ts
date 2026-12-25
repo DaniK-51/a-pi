@@ -12,8 +12,6 @@ import { isAbsolute, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
-import { type Context, BACKGROUND_CONTEXT as context, withAbortSignal } from "@earendil-works/chord/context";
-import { processLock } from "@earendil-works/chord/workers";
 import {
 	type ConfigFileReport,
 	configReportLines,
@@ -28,6 +26,8 @@ import type {
 	PluginListAnswer,
 	SwitchAnswer,
 } from "@earendil-works/a-pi-roam/v1/server";
+import { type Context, BACKGROUND_CONTEXT as context, withAbortSignal } from "@earendil-works/chord/context";
+import { processLock } from "@earendil-works/chord/workers";
 import { configSourceText } from "./api/v1/shared/config-layer.ts";
 import { hostNameOf } from "./api/v1/shared/host-name.ts";
 import { pluginNameProblem } from "./api/v1/shared/plugin.ts";
@@ -1101,7 +1101,8 @@ async function stop(path: string, waitMs: number): Promise<"not running" | "stop
 	else if (server.kind !== "silent") await askStop(dataDir, deadline);
 	if (await gone(dataDir, deadline)) return "stopped";
 	await kill(dataDir);
-	if (!(await gone(dataDir, Date.now() + STOP_MS))) throw new Error(`a-pi-roam: the server on ${dataDir} did not stop`);
+	if (!(await gone(dataDir, Date.now() + STOP_MS)))
+		throw new Error(`a-pi-roam: the server on ${dataDir} did not stop`);
 	return "killed";
 }
 
@@ -1442,7 +1443,8 @@ async function config(dirs: PiDirs, check: boolean, json: boolean): Promise<void
 	else {
 		for (const line of configReportLines(answer.files)) console.log(line);
 		// Said also when nobody is pending: a file that never settled within the check's time.
-		if (check && !answer.checked) console.log("not checked: the check ran out of time; `a-pi-roam config check` again");
+		if (check && !answer.checked)
+			console.log("not checked: the check ran out of time; `a-pi-roam config check` again");
 	}
 	if (check && !clean(output)) process.exitCode = 1;
 }

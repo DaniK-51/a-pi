@@ -24,10 +24,10 @@
 
 import { realpath } from "node:fs/promises";
 import { resolve } from "node:path";
+import type { BaseComparison, EpochMs, ServerBase } from "@earendil-works/a-pi-roam/v1";
 import { awaitWithContext, BACKGROUND_CONTEXT, type Context, withAbortSignal } from "@earendil-works/chord/context";
 import type { BaseInputs, Plugins } from "@earendil-works/chord/plugins";
 import { editedSince, nodeBaseInputs, processConditions, type SurfaceBuilt } from "@earendil-works/chord/surfaces";
-import type { BaseComparison, EpochMs, ServerBase } from "@earendil-works/a-pi-roam/v1";
 
 /** What Pi Roam records of its bases. */
 export type BaseRecordsOptions = {

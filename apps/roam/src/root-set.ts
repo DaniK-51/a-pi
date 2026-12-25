@@ -3,9 +3,9 @@
 // source, an owner's plugin folder, a test's own root).
 
 import { realpath } from "node:fs/promises";
+import type { ConfigSource, PluginOrigin, PluginSourceKey, SourceLayer } from "@earendil-works/a-pi-roam/v1";
 import type { Context } from "@earendil-works/chord/context";
 import type { Discovery, DiscoveryProblem, Plugin } from "@earendil-works/chord/plugins";
-import type { ConfigSource, PluginOrigin, PluginSourceKey, SourceLayer } from "@earendil-works/a-pi-roam/v1";
 import { UntrustedFolder } from "./files.ts";
 import type { PluginPolicy } from "./plugin-policy.ts";
 import type { OwnerLayer } from "./plugin-selection.ts";

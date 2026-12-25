@@ -4,15 +4,6 @@
 // ("Personal Radius" and "Radius" apart, though both are Radius). A ghost trigger has no ▾ (Max's Composer spec,
 // its footer's pickers): its fill under the pointer says it is a control.
 
-import {
-	Button,
-	Dropdown,
-	type DropdownTriggerProps,
-	SearchableDropdown,
-	type SearchableDropdownTriggerProps,
-	Skeleton,
-	Text,
-} from "@earendil-works/elanor-react";
 import { map, num, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import type { ModelChoice, ThinkingLevel } from "@earendil-works/a-pi-roam/v1/harness";
 import {
@@ -28,6 +19,15 @@ import {
 	ValueRow,
 	WarningIcon,
 } from "@earendil-works/a-pi-roam/v1/web";
+import {
+	Button,
+	Dropdown,
+	type DropdownTriggerProps,
+	SearchableDropdown,
+	type SearchableDropdownTriggerProps,
+	Skeleton,
+	Text,
+} from "@earendil-works/elanor-react";
 import {
 	memo,
 	type ReactNode,

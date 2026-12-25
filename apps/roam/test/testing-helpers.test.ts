@@ -11,7 +11,13 @@ import { join } from "node:path";
 import { it } from "node:test";
 import { BACKGROUND_CONTEXT as context, defineFacet } from "@earendil-works/a-pi-roam/v1";
 import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { builtInPlugin, kindServer, pluginFacet, thingsStore, workerScripts } from "@earendil-works/a-pi-roam/v1/testing";
+import {
+	builtInPlugin,
+	kindServer,
+	pluginFacet,
+	thingsStore,
+	workerScripts,
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { ThingsStore } from "../src/things/contract.server.ts";
 import { manifestOf } from "./support.ts";
 import { world } from "./things/world.ts";

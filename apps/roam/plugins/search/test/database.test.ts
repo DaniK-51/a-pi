@@ -117,7 +117,7 @@ describe("search index", () => {
 		});
 	}
 
-	// https://github.com/DaniK-51/pi/issues/13595
+	// https://github.com/DaniK-51/a-pi/issues/13595
 	it("finds Chinese, Japanese and Korean words inside a sentence and leaves no trace of the split in the excerpt", () => {
 		const compaction = "帮我看看上下文压缩为什么失败了";
 		const database = "数据库换成PostgreSQL，原因是并发写入更稳定";

@@ -3,8 +3,8 @@
 // it ends; from then on each use is refused with the case's name, whatever still runs of the case (its port and paths
 // stay readable). What the case made on the server is not its matter: the baseline proves that gone (`baseline.ts`).
 
-import type { Context } from "@earendil-works/chord/context";
 import type { Host, PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
+import type { Context } from "@earendil-works/chord/context";
 import type { TestServer } from "./test-server.ts";
 
 export class ServerLease {

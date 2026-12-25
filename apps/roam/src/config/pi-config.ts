@@ -4,9 +4,9 @@
 // observation (`adminProblems`: matcher URLs by a real parse, matcher folders full and made canonical, a Radius pin
 // refused). Who reports each section is `PiConfigFile.reporters`; the base's own entries are `piConfigReport`.
 
+import { obj } from "@earendil-works/a-pi-schema";
 import { arr, bool, int, map, oneOf, opt, type Static, str, union, unknown } from "@earendil-works/chord";
 import type { JsonValue } from "@earendil-works/chord/json";
-import { obj } from "@earendil-works/a-pi-schema";
 import { type ConfigSource, configSourceText } from "../api/v1/shared/config-layer.ts";
 import { pathOf, pathParts } from "../api/v1/shared/full-paths.ts";
 import { LISTEN_HOSTS, type ListenHost } from "../listen-hosts.ts";

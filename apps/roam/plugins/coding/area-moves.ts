@@ -25,7 +25,12 @@ import {
 	type PaneGroupId,
 	type PaneId,
 } from "@earendil-works/a-pi-roam/v1/web/layout";
-import type { SessionSide, SideOpenOptions, SidePlacement, SideTabs } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import type {
+	SessionSide,
+	SideOpenOptions,
+	SidePlacement,
+	SideTabs,
+} from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef } from "react";
 import { type CodingRoute, MAIN } from "./app-route.ts";
 import {

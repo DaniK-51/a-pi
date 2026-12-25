@@ -2,7 +2,6 @@
 // plugin's tests (the uploader's, the paused outbox's, the store uploads') and the `a-pi-roam` command's restore cases.
 
 import assert from "node:assert/strict";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT as context,
 	createHost,
@@ -16,6 +15,7 @@ import {
 	Server,
 	sqliteBackend,
 } from "@earendil-works/a-pi-roam/v1";
+import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 
 const backupTestPlugin = plugin("backup-test");
 

@@ -1,4 +1,3 @@
-import type { Context } from "@earendil-works/chord/context";
 import type { Message, SystemMessage, Tool } from "@earendil-works/a-pi-ai";
 import {
 	getCurrentTools,
@@ -6,6 +5,7 @@ import {
 	type ToolStateChanges,
 	toToolDeclaration,
 } from "@earendil-works/a-pi-ai/utils/transcript";
+import type { Context } from "@earendil-works/chord/context";
 import { SystemEntry } from "../entries.ts";
 import type { ContextEdit, TypedEntryDraft } from "../types.ts";
 import type { ContextView, PromptInput, PromptSection, ToolRegistration } from "./types.ts";

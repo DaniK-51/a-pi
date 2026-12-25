@@ -16,7 +16,6 @@
 // workspace), so a click on it restores it and opens it, as a pick in the menu's Restore session… does; where its place
 // gives no Move, it is plain text.
 
-import { Button, IconButton, SideNavigation, Text } from "@earendil-works/elanor-react";
 import {
 	type ArchivedRow,
 	type ChildRow,
@@ -42,6 +41,7 @@ import {
 	VisibilityOffIcon,
 } from "@earendil-works/a-pi-roam/v1/web";
 import { TimeAgo } from "@earendil-works/a-pi-roam/v1/web/sessions";
+import { Button, IconButton, SideNavigation, Text } from "@earendil-works/elanor-react";
 import {
 	type ComponentType,
 	type CSSProperties,

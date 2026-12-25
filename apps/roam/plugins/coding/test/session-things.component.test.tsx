@@ -16,7 +16,12 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import {
+	BACKGROUND_CONTEXT as context,
+	type SessionId,
+	sessionOf,
+	type WorkspaceId,
+} from "@earendil-works/a-pi-roam/v1";
 import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
 import { DESKTOP, PHONE, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
 import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";

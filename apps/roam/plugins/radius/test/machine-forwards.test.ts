@@ -14,8 +14,8 @@ import type { ForwardId, MachineForwards, Opened } from "@earendil-works/a-pi-ro
 import { type ForwardCarrier, ForwardCarriers } from "@earendil-works/a-pi-roam/v1/server/ports";
 import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { RadiusMachine } from "../contract.ts";
-import { named } from "./fake-relay.ts";
 import { type ScriptedAgent, scriptedAgent } from "./a-pi-env-agent.ts";
+import { named } from "./fake-relay.ts";
 import { type RadiusWorld, radiusWorld } from "./radius-world.ts";
 
 let w: RadiusWorld;

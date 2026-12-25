@@ -1,7 +1,7 @@
 // The tally plugin on the page: the kind's title, icon, view with its piece, and Settings part; tallies as mentions
 // (`@` in a composer) and a composer button that asks to count; the add tool's card in transcripts (keyed by its
 // installed name, `ADD_TOOL`, as nested script calls carry it) and its note entries' renderer; its texts.
-import { IconButton } from "@earendil-works/elanor-react";
+
 import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
 import { BuildIcon, HowToVoteIcon, thingPage, useMessages } from "@earendil-works/a-pi-roam/v1/web";
 import { thingMention } from "@earendil-works/a-pi-roam/v1/web/mentions";
@@ -11,6 +11,7 @@ import {
 	entryRenderer,
 	toolCard,
 } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { IconButton } from "@earendil-works/elanor-react";
 import { ADD_TOOL, TallyKind, TallyNote, TallyView } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { tallyPlugin } from "./plugin.ts";

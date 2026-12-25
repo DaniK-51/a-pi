@@ -49,43 +49,6 @@ import type {
 // level, so a module whose first import is this one finds `/v1` loaded.
 import "./index.ts";
 
-// Chord's `uuidv7`, `/v1`'s: it takes the place of a-pi-ai's (its root is re-exported whole below), so every `/v1*` entry
-// gives the same function, one generator for the ids Pi Roam and its plugins mint (a-pi-ai and Durable keep their own).
-export { uuidv7 } from "@earendil-works/chord";
-// Chord Delta's ops, for a store that takes changes as ops from a page or a model (the HTML widgets' state), checked at
-// the boundary (`assertDeltaOp`); the store applies them through its document's draft.
-export { assertValidOp as assertDeltaOp, type Op as DeltaOp } from "@earendil-works/chord/delta";
-export * from "@earendil-works/chord/http";
-// Whether a value is strict JSON (finite numbers, plain objects and arrays, no cycles): stored by a JSON column as is.
-export { isJsonValue } from "@earendil-works/chord/json";
-export type { PluginScript, RolloutHost, RolloutResult, RolloutStep } from "@earendil-works/chord/plugins";
-// SQLite opened for a store file of this machine: the backup's restore writes a new Pi's stores before it starts.
-export { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-// Chord's sync layer, for the backup plugin's server facet: targets, the relay, the upload of the server's own store,
-// and the restore.
-export {
-	FileSyncStateStore,
-	FileSystemSyncRemote,
-	FlushScheduler,
-	type JsonObject,
-	LOG_START,
-	type PutBatchResult,
-	pullSession,
-	type RemoteListing,
-	type SessionSyncStore,
-	type SessionSyncUploader,
-	SYNC_PROTOCOL,
-	type SyncBody,
-	type SyncFileSystem,
-	type UploadResult,
-	uploadSession,
-} from "@earendil-works/chord/sync";
-export {
-	/**
-	 * Takes the lock of a name (a session's), owned by the kernel for the holder's life; waits while another holds it.
-	 */
-	processLock,
-} from "@earendil-works/chord/workers";
 // Durable's and a-pi-ai's roots whole, tied to the versions Pi Roam pins.
 export * from "@earendil-works/a-pi-ai";
 // When a-pi-ai's built-in model data was generated, read from its manifest alone (no provider loaded): a remote catalog
@@ -177,6 +140,43 @@ export {
 	startMcpSignIn,
 	waitForLoopbackSignIn,
 } from "@earendil-works/a-pi-mcp/oauth";
+// Chord's `uuidv7`, `/v1`'s: it takes the place of a-pi-ai's (its root is re-exported whole below), so every `/v1*` entry
+// gives the same function, one generator for the ids Pi Roam and its plugins mint (a-pi-ai and Durable keep their own).
+export { uuidv7 } from "@earendil-works/chord";
+// Chord Delta's ops, for a store that takes changes as ops from a page or a model (the HTML widgets' state), checked at
+// the boundary (`assertDeltaOp`); the store applies them through its document's draft.
+export { assertValidOp as assertDeltaOp, type Op as DeltaOp } from "@earendil-works/chord/delta";
+export * from "@earendil-works/chord/http";
+// Whether a value is strict JSON (finite numbers, plain objects and arrays, no cycles): stored by a JSON column as is.
+export { isJsonValue } from "@earendil-works/chord/json";
+export type { PluginScript, RolloutHost, RolloutResult, RolloutStep } from "@earendil-works/chord/plugins";
+// SQLite opened for a store file of this machine: the backup's restore writes a new Pi's stores before it starts.
+export { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+// Chord's sync layer, for the backup plugin's server facet: targets, the relay, the upload of the server's own store,
+// and the restore.
+export {
+	FileSyncStateStore,
+	FileSystemSyncRemote,
+	FlushScheduler,
+	type JsonObject,
+	LOG_START,
+	type PutBatchResult,
+	pullSession,
+	type RemoteListing,
+	type SessionSyncStore,
+	type SessionSyncUploader,
+	SYNC_PROTOCOL,
+	type SyncBody,
+	type SyncFileSystem,
+	type UploadResult,
+	uploadSession,
+} from "@earendil-works/chord/sync";
+export {
+	/**
+	 * Takes the lock of a name (a session's), owned by the kernel for the holder's life; waits while another holds it.
+	 */
+	processLock,
+} from "@earendil-works/chord/workers";
 // Marked, the Markdown reader the page's Markdown is built on, for server code reading Markdown's blocks as the page
 // does (the docs plugin's headings): a parser of its own (`new Marked()`) and its token shapes.
 export { Marked, type Tokens } from "marked";

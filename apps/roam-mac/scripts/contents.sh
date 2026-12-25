@@ -116,7 +116,7 @@ changes() {
 	echo
 	if [ -z "$run" ]; then
 		echo "No diff: $channel has no build yet."
-	elif ! gh run download "$run" --repo "${GITHUB_REPOSITORY:-DaniK-51/pi}" --name Pi-contents \
+	elif ! gh run download "$run" --repo "${GITHUB_REPOSITORY:-DaniK-51/a-pi}" --name Pi-contents \
 		--dir "$work/before" >/dev/null 2>&1; then
 		echo "No diff: run $run, which published $channel's build, keeps no report."
 	elif ! cmp -s <(head -1 "$work/before/files.tsv") <(head -1 "$out/files.tsv") ||

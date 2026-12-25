@@ -1,5 +1,5 @@
 // A session's worker stops while its calls wait for a person (target §9 "Keeping a session's work going", §12; Durable's
-// code mode park, DaniK-51/pi#12026), on real worker processes: a call a gate parks, the same call from a code
+// code mode park, DaniK-51/a-pi#12026), on real worker processes: a call a gate parks, the same call from a code
 // mode script, two calls in one round or one script (`Promise.all`, `Promise.race`) answered B then A, and a worker
 // killed while parked. Each answer reaches a worker started cold by the probe's hold, through a transaction (as an
 // inbox's delivery would); the run stays busy throughout, the worker does not. One server: each case makes its own

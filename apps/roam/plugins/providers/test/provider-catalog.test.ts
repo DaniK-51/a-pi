@@ -178,7 +178,11 @@ describe("the catalog", () => {
 		stand.answer = () => catalog([remoteModel(replaced, "Renamed by github.com/DaniK-51/a-pi")], '"two"');
 		await holdingCatalog(async (ref) => {
 			await ref.refresh({}, context);
-			assert.equal(infosOf(ref.models.value)[0]?.name, "Renamed by github.com/DaniK-51/a-pi", "the renamed model in its place");
+			assert.equal(
+				infosOf(ref.models.value)[0]?.name,
+				"Renamed by github.com/DaniK-51/a-pi",
+				"the renamed model in its place",
+			);
 			assert.deepEqual(idsOf(ref), shipped, "the same models in the same order");
 		});
 	});
@@ -421,7 +425,11 @@ describe("a Refresh", () => {
 			const before = ref.refreshedAt.value;
 			await ref.refresh({}, context);
 			assert.equal(stand.requests.length, 1, "the Refresh's check alone");
-			assert.equal(stand.requests[0]?.headers["if-none-match"], '"saved"', "the Refresh asked github.com/DaniK-51/a-pi");
+			assert.equal(
+				stand.requests[0]?.headers["if-none-match"],
+				'"saved"',
+				"the Refresh asked github.com/DaniK-51/a-pi",
+			);
 			assert.ok(idsOf(ref).includes("claude-catalog-new"), "the new catalog at once");
 			const after = ref.refreshedAt.value;
 			assert.ok(after.kind === "refreshed" && before.kind === "refreshed" && after.at > before.at, "its time moved");
@@ -482,7 +490,11 @@ describe("an account", () => {
 			async (ctx) => {
 				const account = await ctx.get(ModelProviderAccount, { provider: thing, providerType: ANTHROPIC });
 				const model = own.model("claude-catalog-new");
-				assert.equal(await account.definition({ model }, ctx), null, "the shipped models while github.com/DaniK-51/a-pi answers");
+				assert.equal(
+					await account.definition({ model }, ctx),
+					null,
+					"the shipped models while github.com/DaniK-51/a-pi answers",
+				);
 				gate.resolve();
 				const ref = await ctx.get(Anthropic.contract, { workspace: s.pi, thing });
 				await modelListed(ref.models, "claude-catalog-new", ctx);

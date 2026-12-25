@@ -17,7 +17,6 @@ import { dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { after, afterEach, before, describe, it, mock } from "node:test";
 import { deflateSync } from "node:zlib";
-import { createContextKey, withContextValue } from "@earendil-works/chord/context";
 import {
 	bool,
 	type Context,
@@ -71,6 +70,7 @@ import {
 	WorkerBusy,
 	WorkerRuntime,
 } from "@earendil-works/a-pi-roam/v1/worker";
+import { createContextKey, withContextValue } from "@earendil-works/chord/context";
 import { type SessionsServer, sessionsServer } from "../../../test/sessions-server.ts";
 import { collected, eventually } from "../../../test/until.ts";
 import { againWhen } from "../again-when.ts";

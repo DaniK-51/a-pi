@@ -3,7 +3,6 @@
 // part reading `agent` is tested with `testHarness`.
 
 import assert from "node:assert/strict";
-import type { TestedPlugin } from "@earendil-works/chord/plugins";
 import {
 	BACKGROUND_CONTEXT,
 	type ChordError,
@@ -38,6 +37,7 @@ import {
 	type SessionObjects,
 	ThingHarnessParts,
 } from "@earendil-works/a-pi-roam/v1/worker/harness";
+import type { TestedPlugin } from "@earendil-works/chord/plugins";
 import type { PagePerson } from "./open-page.ts";
 import { Place } from "./places/contract.ts";
 import placesServer from "./places/server.ts";

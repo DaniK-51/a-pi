@@ -13,9 +13,6 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import * as chord from "@earendil-works/chord";
-import * as http from "@earendil-works/chord/http";
-import * as react from "@earendil-works/chord/react";
 import * as ai from "@earendil-works/a-pi-ai";
 import * as durable from "@earendil-works/a-pi-durable";
 import * as v1 from "@earendil-works/a-pi-roam/v1";
@@ -25,6 +22,9 @@ import * as web from "@earendil-works/a-pi-roam/v1/web";
 import * as kit from "@earendil-works/a-pi-roam/v1/web/kit";
 import * as worker from "@earendil-works/a-pi-roam/v1/worker";
 import * as schema from "@earendil-works/a-pi-schema";
+import * as chord from "@earendil-works/chord";
+import * as http from "@earendil-works/chord/http";
+import * as react from "@earendil-works/chord/react";
 import { parseAst } from "rolldown/parseAst";
 
 /** `module`'s exported names that none of `surfaces` exports, sorted. */

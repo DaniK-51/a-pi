@@ -23,7 +23,8 @@ const PHONE: Viewport = { width: 400, height: 844, phone: true };
 const SHOTS = process.env.PI_ROAM_SHOTS ?? "/tmp/a-pi-roam-shots";
 
 /** A server facet that builds. */
-const SERVER_OK = 'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const SERVER_OK =
+	'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** Whether `selector` matches something on the page. */
 const present = (selector: string) => `document.querySelector(${JSON.stringify(selector)}) !== null`;

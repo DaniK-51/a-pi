@@ -19,7 +19,6 @@ import { networkInterfaces, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import type { TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
 import {
 	type Context,
 	contribute,
@@ -33,6 +32,7 @@ import {
 } from "@earendil-works/a-pi-roam/v1";
 import { callerKey } from "@earendil-works/a-pi-roam/v1/server";
 import { ids, type ServerError, type TestServerOptions } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
 import { startOf as liveStart } from "../scripts/test-temp.ts";
 import { FACET_CACHE } from "../src/api/v1/testing/facet-cache.ts";
 import { HOST_EXPORTS } from "../src/api/v1/testing/host-exports.ts";

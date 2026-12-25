@@ -76,7 +76,8 @@ import { warmWorkers } from "../../../test/worker-cache.ts";
 const CONTROL = fileURLToPath(new URL("../", import.meta.url));
 
 /** A plugin's server facet that builds and sets up nothing. */
-const SERVER_OK = 'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const SERVER_OK =
+	'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** A plugin's web facet with an error it never throws: what a page's frame names in its published script. */
 const PAGED_WEB =

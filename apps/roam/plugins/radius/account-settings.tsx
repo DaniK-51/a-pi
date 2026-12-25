@@ -3,7 +3,6 @@
 // (`useLockedFields`) is read only for everyone, the lock's words below the switches; while that loads, none is
 // offered.
 
-import { Notice, Stack } from "@earendil-works/elanor-react";
 import { thingsMessages } from "@earendil-works/a-pi-roam/v1";
 import {
 	type Access,
@@ -19,6 +18,7 @@ import {
 	useWatch,
 	ValueRow,
 } from "@earendil-works/a-pi-roam/v1/web";
+import { Notice, Stack } from "@earendil-works/elanor-react";
 import { useState } from "react";
 import { AccountMachines } from "./account-machines.tsx";
 import { AccountRemote, PortForwards } from "./account-remote.tsx";

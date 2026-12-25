@@ -17,7 +17,12 @@ import {
 	SessionId,
 	type Static,
 } from "@earendil-works/a-pi-roam/v1";
-import { type MachineAccess, type MachineId, type MachineRow, Machines } from "@earendil-works/a-pi-roam/v1/environments";
+import {
+	type MachineAccess,
+	type MachineId,
+	type MachineRow,
+	Machines,
+} from "@earendil-works/a-pi-roam/v1/environments";
 import { abortWhenLost, Http, type HttpRequest, type WebSocketHandle } from "@earendil-works/a-pi-roam/v1/server";
 import { TerminalId } from "./contract.ts";
 import { type RunningTerminals, RunningTerminalsRegistry } from "./host.ts";

@@ -14,7 +14,6 @@
 // section drew (an open sheet, its scroll) goes with it. A plugin's section no plugin offers (any more) is "Not
 // available" there.
 
-import { Button, Drawer, Heading, IconButton, Modal, SideNavigation } from "@earendil-works/elanor-react";
 import {
 	type Action,
 	ActionRow,
@@ -47,6 +46,7 @@ import {
 	useOverlayCommandScope,
 } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { type PreferenceSection, PreferenceSections } from "@earendil-works/a-pi-roam/v1/web/preferences";
+import { Button, Drawer, Heading, IconButton, Modal, SideNavigation } from "@earendil-works/elanor-react";
 import {
 	type ComponentType,
 	type ReactNode,

@@ -2,28 +2,14 @@
 // the packages it pins. One instance per worker, a plugin inlines none of them: the harness must share the worker's one
 // Durable.
 
+import type { ImageProcessor } from "@earendil-works/a-pi-durable/tools";
 import { type ChordStore, defineRegistry, type Host } from "@earendil-works/chord";
 import type { Context } from "@earendil-works/chord/context";
-import type { ImageProcessor } from "@earendil-works/a-pi-durable/tools";
 import type { PiRoamPrincipal } from "../../app.ts";
 // Load `/v1` before the things contracts below, including when a plugin imports only `/v1/worker`.
 import "./index.ts";
 import type { SessionId } from "./shared/ids.ts";
 
-// Chord's `uuidv7`, `/v1`'s: it takes the place of a-pi-ai's (its root is re-exported whole below), so every `/v1*` entry
-// gives the same function, one generator for the ids Pi Roam and its plugins mint (a-pi-ai and Durable keep their own).
-export { uuidv7 } from "@earendil-works/chord";
-// Chord's sync layer, for the backup plugin's worker facet: uploads from a store's outbox.
-export {
-	FileSyncStateStore,
-	FlushScheduler,
-	type PutBatchResult,
-	type SessionSyncUploader,
-	type SyncBody,
-	type SyncFileSystem,
-	type UploadResult,
-	uploadSession,
-} from "@earendil-works/chord/sync";
 // Both roots name a JSON object type: a-pi-ai's (the same shape as Durable's).
 export type { JsonObject } from "@earendil-works/a-pi-ai";
 // Durable's and a-pi-ai's roots whole, tied to the versions Pi Roam pins.
@@ -98,9 +84,23 @@ export {
 	validateMcpServerConfig,
 } from "@earendil-works/a-pi-mcp";
 export { type McpAuthProvider, McpOAuthAuthorizationRequiredError } from "@earendil-works/a-pi-mcp/oauth";
-export { type PiEnvDaemons, piEnvDaemons } from "../../daemons.ts";
+// Chord's `uuidv7`, `/v1`'s: it takes the place of a-pi-ai's (its root is re-exported whole below), so every `/v1*` entry
+// gives the same function, one generator for the ids Pi Roam and its plugins mint (a-pi-ai and Durable keep their own).
+export { uuidv7 } from "@earendil-works/chord";
+// Chord's sync layer, for the backup plugin's worker facet: uploads from a store's outbox.
+export {
+	FileSyncStateStore,
+	FlushScheduler,
+	type PutBatchResult,
+	type SessionSyncUploader,
+	type SyncBody,
+	type SyncFileSystem,
+	type UploadResult,
+	uploadSession,
+} from "@earendil-works/chord/sync";
 // Where Pi Roam's code is on this machine, as the server names it too: the docs plugin's prompt section reads it here.
 export { PI_ROAM_CODE, type PiRoamCode } from "../../a-pi-roam-code.ts";
+export { type PiEnvDaemons, piEnvDaemons } from "../../daemons.ts";
 // The one placing of a typed folder by its machine's environment (the server's too: one mint), for a worker's make
 // whose input takes a placed folder (session defaults' location, through the agents' environment there).
 export { placedFolder } from "../../placed-folder.ts";

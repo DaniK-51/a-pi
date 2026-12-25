@@ -18,8 +18,6 @@
 // choices it answered (Chord pairs them with the discovery it installs, `discovery.choices`), so the rows the base
 // publishes are the ones Chord ran.
 
-import { type Context, createContextKey } from "@earendil-works/chord/context";
-import type { Discovery, PluginChoice } from "@earendil-works/chord/plugins";
 import {
 	appendedPath,
 	type PluginName,
@@ -29,6 +27,8 @@ import {
 	type PluginVerdict,
 	type RequiredWhy,
 } from "@earendil-works/a-pi-roam/v1";
+import { type Context, createContextKey } from "@earendil-works/chord/context";
+import type { Discovery, PluginChoice } from "@earendil-works/chord/plugins";
 import { CaptureMoved, capturedIn, changedIdentity, targetWords } from "./captured-identity.ts";
 import { unread } from "./observed-plugins.ts";
 import { type PluginSelection, type SelectionSnapshot, shadowedByChord } from "./plugin-selection.ts";
