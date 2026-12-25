@@ -8,7 +8,7 @@ import { PI_AI_VERSION } from "./version.ts";
  * - `"short"`: `pi`.
  * - `{ custom }`: the given value.
  *
- * First-party requests (github.com/DaniK-51/a-pi and its subdomains, such as Radius) add `ClientIdentity.client` to the detailed and
+ * First-party requests (pi.dev and its subdomains, such as Radius) add `ClientIdentity.client` to the detailed and
  * short forms.
  */
 export type UserAgentMode = "short" | "detailed" | { custom: string };
@@ -26,7 +26,7 @@ export interface ClientAttribution {
 /** pi's attribution, used by a-pi-agent-core, a-pi-durable, and the coding agent. */
 export const PI_ATTRIBUTION: ClientAttribution = {
 	name: "pi",
-	url: "https://github.com/DaniK-51/a-pi",
+	url: "https://pi.dev",
 	categories: ["cli-agent"],
 };
 
@@ -42,7 +42,7 @@ export interface ClientIdentity {
 	/** Version in the detailed `User-Agent`. Default: the a-pi-ai version. */
 	version?: string;
 	/**
-	 * Trailing product token of `"detailed"` and `"short"` `User-Agent` values in first-party requests (github.com/DaniK-51/a-pi and its
+	 * Trailing product token of `"detailed"` and `"short"` `User-Agent` values in first-party requests (pi.dev and its
 	 * subdomains, such as Radius) and of `formatUserAgent()`: one token without spaces, optionally with a version
 	 * (`my-app`, `my-app/1.2`). Second- and third-party requests never carry it. An empty string appends none.
 	 * Default: `"a-pi-ai"`.
@@ -88,7 +88,7 @@ function runtimeDescription(): string | undefined {
 	return undefined;
 }
 
-/** The `User-Agent` value of an identity, with its client token, for an app's own requests to github.com/DaniK-51/a-pi. */
+/** The `User-Agent` value of an identity, with its client token, for an app's own requests to pi.dev. */
 export function formatUserAgent(identity?: ClientIdentity): string {
 	return formatUserAgentWithClient(identity, identity?.client ?? DEFAULT_CLIENT);
 }
@@ -112,9 +112,9 @@ function matchesHost(baseUrl: string, expectedHost: string): boolean {
 	}
 }
 
-const FIRST_PARTY_HOST = "github.com/DaniK-51/a-pi";
+const FIRST_PARTY_HOST = "pi.dev";
 
-/** Whether a request goes to pi's own services: github.com/DaniK-51/a-pi and its subdomains, such as Radius. */
+/** Whether a request goes to pi's own services: pi.dev and its subdomains, such as Radius. */
 function isFirstParty(target: ClientIdentityTarget): boolean {
 	try {
 		const host = new URL(target.baseUrl).hostname;

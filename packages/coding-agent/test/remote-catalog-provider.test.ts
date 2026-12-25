@@ -53,7 +53,7 @@ function builtinProvider(): Provider {
 }
 
 function testProvider(localGeneratedAt?: number) {
-	return withRemoteCatalog(builtinProvider(), "https://github.com/DaniK-51/a-pi", localGeneratedAt);
+	return withRemoteCatalog(builtinProvider(), "https://pi.dev", localGeneratedAt);
 }
 
 async function refreshProvider(

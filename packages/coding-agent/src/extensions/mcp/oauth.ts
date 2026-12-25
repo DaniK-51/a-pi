@@ -156,9 +156,9 @@ export class McpOAuthCredentialStore {
 	}
 }
 
-/** pi's Client ID Metadata Documents on github.com/DaniK-51/a-pi: `client.json` and `<callback ID>/client.json`. */
+/** pi's Client ID Metadata Documents on pi.dev: `client.json` and `<callback ID>/client.json`. */
 const PI_CLIENT_METADATA_DOCUMENTS: McpClientMetadataDocuments = {
-	baseUrl: "https://github.com/DaniK-51/a-pi/oauth",
+	baseUrl: "https://pi.dev/oauth",
 	listsRedirectUrl: isClientMetadataDocumentCallback,
 };
 

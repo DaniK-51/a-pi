@@ -15,12 +15,12 @@ import type { McpServerKey } from "./contract.ts";
 import { serverKey } from "./own.ts";
 
 /**
- * pi's Client ID Metadata Documents on github.com/DaniK-51/a-pi: they list the loopback redirect addresses
+ * pi's Client ID Metadata Documents on pi.dev: they list the loopback redirect addresses
  * `http://127.0.0.1/callback` and `http://localhost/callback` on any port, so a sign-in returning there may use them
  * where the authorization server takes them; elsewhere Pi registers itself (dynamic client registration).
  */
 const PI_DOCUMENTS: McpClientMetadataDocuments = {
-	baseUrl: "https://github.com/DaniK-51/a-pi/oauth",
+	baseUrl: "https://pi.dev/oauth",
 	listsRedirectUrl: (redirectUrl) => {
 		const url = new URL(redirectUrl);
 		return (

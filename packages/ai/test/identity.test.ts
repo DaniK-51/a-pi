@@ -112,22 +112,22 @@ describe("client identity", () => {
 		expect(getIdentityHeaders(openRouter)).toEqual({ "User-Agent": formatUserAgent({ client: "" }) });
 	});
 
-	it("adds the client token only to first-party requests: github.com/DaniK-51/a-pi and its subdomains", () => {
+	it("adds the client token only to first-party requests: pi.dev and its subdomains", () => {
 		const userAgent = (baseUrl: string, identity?: ClientIdentity) =>
 			getIdentityHeaders(target("custom", baseUrl), { userAgent: "short", ...identity })["User-Agent"];
 		expect(userAgent("https://pi.dev/api")).toBe("pi a-pi-ai");
 		expect(userAgent("https://radius.pi.dev/v1", { client: "a-pi-coding-agent" })).toBe("pi a-pi-coding-agent");
 		expect(userAgent("https://radius.pi.dev/v1", { client: "" })).toBe("pi");
 		expect(userAgent("https://openrouter.ai/api/v1", { client: "a-pi-coding-agent" })).toBe("pi");
-		expect(userAgent("https://notgithub.com/DaniK-51/a-pi/v1", { client: "a-pi-coding-agent" })).toBe("pi");
-		expect(userAgent("https://github.com/DaniK-51/a-pi.example.com/v1", { client: "a-pi-coding-agent" })).toBe("pi");
+		expect(userAgent("https://notpi.dev/v1", { client: "a-pi-coding-agent" })).toBe("pi");
+		expect(userAgent("https://pi.dev.example.com/v1", { client: "a-pi-coding-agent" })).toBe("pi");
 		expect(userAgent("not a url", { client: "a-pi-coding-agent" })).toBe("pi");
 	});
 
 	it("attributes OpenRouter requests", () => {
 		const openRouter = target("openrouter", "https://openrouter.ai/api/v1");
 		expect(getAttributionHeaders(openRouter, { attribution: PI_ATTRIBUTION })).toEqual({
-			"HTTP-Referer": "https://github.com/DaniK-51/a-pi",
+			"HTTP-Referer": "https://pi.dev",
 			"X-OpenRouter-Title": "pi",
 			"X-OpenRouter-Categories": "cli-agent",
 		});
@@ -215,7 +215,7 @@ describe("client identity in requests", () => {
 	});
 
 	it("merges request identity over the Models and wrapper identities", async () => {
-		// The provider id selects OpenRouter attribution; the github.com/DaniK-51/a-pi host shows the client token.
+		// The provider id selects OpenRouter attribution; the pi.dev host shows the client token.
 		const model = completionsModel("openrouter", "https://radius.pi.dev/v1");
 		const attribution = (name: string) => ({ name, url: "https://acme.example" });
 		const models = createModels({ identity: { attribution: attribution("models"), userAgent: "short" } });

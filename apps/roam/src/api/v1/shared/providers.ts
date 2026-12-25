@@ -32,12 +32,12 @@ export function radiusGateway(): string {
 	return configuredOrigin("PI_ROAM_RADIUS_GATEWAY", DEFAULT_RADIUS_GATEWAY);
 }
 
-/** github.com/DaniK-51/a-pi, where live model catalogs come from unless `PI_ROAM_MODEL_CATALOG` names another origin. */
-const PI_DEV = "https://github.com/DaniK-51/a-pi";
+/** pi.dev, where live model catalogs come from unless `PI_ROAM_MODEL_CATALOG` names another origin. */
+const PI_DEV = "https://pi.dev";
 
 /**
  * Where this Pi's server fetches live model catalogs (`ServerRuntime.modelCatalogOrigin`), by `radiusGateway`'s rule:
- * `PI_ROAM_MODEL_CATALOG`'s origin when set, else github.com/DaniK-51/a-pi. Any other value throws, naming the variable.
+ * `PI_ROAM_MODEL_CATALOG`'s origin when set, else pi.dev. Any other value throws, naming the variable.
  */
 export function modelCatalogOrigin(): string {
 	return configuredOrigin("PI_ROAM_MODEL_CATALOG", PI_DEV);
