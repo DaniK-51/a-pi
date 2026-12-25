@@ -9,9 +9,9 @@
 // pending; the wait ends on a value, a stop, the name's withdrawal (then missing) or the caller's context ending.
 // Values stay in this object's memory, never logged.
 
-import { contribute, type FacetHost, type PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
-import { type ConfigState, configFile, type KeptDeclaration } from "@earendil-works/a-pi-roam/v1/server";
-import { ShellVariableFollowers } from "@earendil-works/a-pi-roam/v1/server/shell-env";
+import { contribute, type FacetHost, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
+import { type ConfigState, configFile, type KeptDeclaration } from "@danik-51/a-pi-roam/v1/server";
+import { ShellVariableFollowers } from "@danik-51/a-pi-roam/v1/server/shell-env";
 import { parseConfigValue, variablesOf } from "./config-value.ts";
 import { ModelsFile } from "./models-file.ts";
 import type { ModelsFileValue } from "./models-file-schema.ts";

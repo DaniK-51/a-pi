@@ -3,7 +3,7 @@
 // measures the grace after the person switched away, while the output they saw arrives (`outputAt` is published at
 // most once a second, so the command just typed would otherwise mark the terminal left).
 
-import type { EpochMs } from "@earendil-works/a-pi-roam/v1";
+import type { EpochMs } from "@danik-51/a-pi-roam/v1";
 import type { TerminalId } from "./contract.ts";
 import type { TerminalRow, TerminalScreen } from "./own.ts";
 

@@ -4,10 +4,10 @@
 // reads no preference. The chrome is required on every page, so it serves the language; a test server that leaves it
 // out serves `LocaleChoice` with no pick in its place (`/v1/testing`).
 
-import { constant, defineFacet, forbidden, LocaleChoice } from "@earendil-works/a-pi-roam/v1";
-import { MyPreferences, readPreferenceValue } from "@earendil-works/a-pi-roam/v1/preferences";
-import { PageHeadScripts } from "@earendil-works/a-pi-roam/v1/server";
-import { Preferences } from "@earendil-works/a-pi-roam/v1/server/preferences";
+import { constant, defineFacet, forbidden, LocaleChoice } from "@danik-51/a-pi-roam/v1";
+import { MyPreferences, readPreferenceValue } from "@danik-51/a-pi-roam/v1/preferences";
+import { PageHeadScripts } from "@danik-51/a-pi-roam/v1/server";
+import { Preferences } from "@danik-51/a-pi-roam/v1/server/preferences";
 import { Language } from "./language-preference.ts";
 import { Theme } from "./preferences.ts";
 import { THEME_HEAD_SCRIPT } from "./theme-head.ts";

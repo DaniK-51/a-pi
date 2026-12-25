@@ -1,10 +1,10 @@
 // The probe's worker facet: `TranscriptProbe`, writing the main conversation as Durable would through the session's
 // open harness (`writes.ts`), and its model, which answers only once its run is aborted or `letAnswer` lets it.
 
-import { allow, constant, defineFacet, type Provider, until } from "@earendil-works/a-pi-roam/v1";
-import { fauxAssistantMessage, fauxProvider } from "@earendil-works/a-pi-roam/v1/worker";
-import { type OpenHarness, SessionHarness, thingHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
-import { ModelProviderCode } from "@earendil-works/a-pi-roam/v1/worker/providers";
+import { allow, constant, defineFacet, type Provider, until } from "@danik-51/a-pi-roam/v1";
+import { fauxAssistantMessage, fauxProvider } from "@danik-51/a-pi-roam/v1/worker";
+import { type OpenHarness, SessionHarness, thingHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
+import { ModelProviderCode } from "@danik-51/a-pi-roam/v1/worker/providers";
 import { PROBE_PROVIDER, ProbeProvider, TranscriptProbe } from "./contract.ts";
 import { probeClock, probeWrites } from "./writes.ts";
 

@@ -6,10 +6,10 @@
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createModels } from "@earendil-works/a-pi-ai/models";
-import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@earendil-works/a-pi-ai/providers/faux";
-import { arr, obj, str } from "@earendil-works/a-pi-schema";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+import { createModels } from "@danik-51/a-pi-ai/models";
+import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@danik-51/a-pi-ai/providers/faux";
+import { arr, obj, str } from "@danik-51/a-pi-schema";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import { NodeExecutionEnv } from "../../src/env/node.ts";
 import {
 	createRegistry,

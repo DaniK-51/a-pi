@@ -5,8 +5,8 @@
 // path in a tooltip and in the words' description (a screen reader's, where no pointer rests). A picker of a location
 // choice (`takes: "choice"`) also offers a new scratch folder on each machine (`location-page.tsx`).
 
-import { ChevronRightIcon, ComputerIcon, KeyboardArrowDownIcon, useMessages } from "@earendil-works/a-pi-roam/v1/web";
-import { useOpenCommandMenu } from "@earendil-works/a-pi-roam/v1/web/commands";
+import { ChevronRightIcon, ComputerIcon, KeyboardArrowDownIcon, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { useOpenCommandMenu } from "@danik-51/a-pi-roam/v1/web/commands";
 import { Button, type ButtonProps, IconButton, type IconButtonProps, Tooltip } from "@earendil-works/elanor-react";
 import { type ReactElement, type ReactNode, useId } from "react";
 import type { LocationPickerProps } from "./contract.web.ts";

@@ -1,7 +1,7 @@
 // The page the owner's plugin commands' component tests open: the chrome's frame with the commands plugin, everything it
 // asked for in.
 
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { CHROME, Root } from "./chrome-world.tsx";
 
 /** The page of the Pi's owner, or of an Editor who is none. */

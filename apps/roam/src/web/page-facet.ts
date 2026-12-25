@@ -1,9 +1,9 @@
 // The base's page facet: the registries every page has, and the listener that follows a plain click on a link to an
 // address of the page's own in place.
 
-import { type ConnectionState, contribute, defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { Components, LinkBase, PageConnection } from "@earendil-works/a-pi-roam/v1/web";
-import { CommandMenu, Commands, KeyLog, KeyRules, PageRoot } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { type ConnectionState, contribute, defineFacet } from "@danik-51/a-pi-roam/v1";
+import { Components, LinkBase, PageConnection } from "@danik-51/a-pi-roam/v1/web";
+import { CommandMenu, Commands, KeyLog, KeyRules, PageRoot } from "@danik-51/a-pi-roam/v1/web/kit";
 import { composeCommands } from "../api/v1/web/commands.ts";
 import { dispatchKeys } from "../api/v1/web/key-dispatch.ts";
 import { followLinks } from "../api/v1/web/links.ts";

@@ -14,8 +14,8 @@ import {
 	plugin,
 	Server,
 	sqliteBackend,
-} from "@earendil-works/a-pi-roam/v1";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+} from "@danik-51/a-pi-roam/v1";
+import { openNodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 
 const backupTestPlugin = plugin("backup-test");
 

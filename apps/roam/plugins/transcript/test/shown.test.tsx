@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import "@earendil-works/a-pi-roam/v1/testing/component";
+import "@danik-51/a-pi-roam/v1/testing/component";
 import { ShownTracker } from "../shown.ts";
 
 /** The document's `visibilitychange` listeners, as added and removed. */

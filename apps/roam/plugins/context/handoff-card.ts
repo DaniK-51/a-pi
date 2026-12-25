@@ -1,6 +1,6 @@
 // The handoff step names the attempt; the transcript marker confirms the context changed.
 
-import type { ToolCard } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import type { ToolCard } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { messages } from "./messages.ts";
 
 /** Names a handoff attempt without showing the model's note. */

@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { ChordError, type ConnectionState, type Context, forbidden } from "@earendil-works/a-pi-roam/v1";
-import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { ChordError, type ConnectionState, type Context, forbidden } from "@danik-51/a-pi-roam/v1";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { actionOverlap } from "../../../test/action-overlap.ts";
 import { AttachSocket } from "../attach-socket.ts";

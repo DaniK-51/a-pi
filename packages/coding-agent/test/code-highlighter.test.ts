@@ -1,5 +1,5 @@
 // vitest: isolated (loading every highlight grammar must change the output: no other file loaded them yet, module-level)
-import type { TUI } from "@earendil-works/a-pi-tui";
+import type { TUI } from "@danik-51/a-pi-tui";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { writeRenderers } from "../src/core/tools/renderers/write.ts";
 import { codemodeRenderers } from "../src/extensions/codemode/renderer.ts";

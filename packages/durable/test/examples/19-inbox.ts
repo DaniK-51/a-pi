@@ -2,10 +2,10 @@
 // Run from packages/durable:
 //   node --conditions=source --experimental-strip-types test/examples/19-inbox.ts
 
-import type { FauxResponseStep } from "@earendil-works/a-pi-ai";
-import { createModels } from "@earendil-works/a-pi-ai/models";
-import { fauxAssistantMessage, fauxProvider } from "@earendil-works/a-pi-ai/providers/faux";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+import type { FauxResponseStep } from "@danik-51/a-pi-ai";
+import { createModels } from "@danik-51/a-pi-ai/models";
+import { fauxAssistantMessage, fauxProvider } from "@danik-51/a-pi-ai/providers/faux";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import { createRegistry, Harness, InboxDoc, MemoryStorage, type Submission } from "../../src/index.ts";
 
 const context = BACKGROUND_CONTEXT;

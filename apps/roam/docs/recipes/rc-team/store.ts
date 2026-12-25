@@ -10,7 +10,7 @@ import {
 	queries,
 	query,
 	str,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { MotdId } from "./contract.ts";
 import { teamPlugin } from "./plugin.ts";
 

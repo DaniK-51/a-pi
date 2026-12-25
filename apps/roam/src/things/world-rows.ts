@@ -16,7 +16,7 @@ import {
 	sortedSplices,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type { Caller } from "./contract.ts";
 import { addTo, removeFrom } from "./keyed-sets.ts";
 

@@ -7,7 +7,7 @@ import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
 import { openPrivateStore } from "../../src/files.ts";
 import type { TableEntry } from "../../src/migrate/manifest.ts";
 import { PRERESET } from "../../src/migrate/prereset.ts";

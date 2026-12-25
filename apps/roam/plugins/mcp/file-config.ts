@@ -14,7 +14,7 @@ import {
 	isMcpServerOverride,
 	STATELESS_PROTOCOL_VERSION,
 	validateMcpServerConfig,
-} from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import { ADDRESS_CREDENTIALS, carriesCredentials, hasVariable, isObject, UNEXPANDED } from "./file-entries.ts";
 
 /**

@@ -13,7 +13,7 @@ import {
 	type PiRoamPrincipal,
 	type Reference,
 	ThingId,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	newToken,
 	OneThing,
@@ -22,7 +22,7 @@ import {
 	ThingRecords,
 	thingInterface,
 	thingServer,
-} from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import { Secrets } from "./contract.server.ts";
 import { FileVaultKind, Vault } from "./contract.ts";
 import { EncryptedValueStore, serveEncryptedValueStore } from "./encrypted-value-store.ts";

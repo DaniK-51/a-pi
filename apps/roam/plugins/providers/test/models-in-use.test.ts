@@ -30,9 +30,9 @@ import {
 	type SessionId,
 	until,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
-import { conversationKey } from "@earendil-works/a-pi-roam/v1/harness";
-import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { conversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { ids, within } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	type AssistantMessage,
 	createModels,
@@ -44,8 +44,8 @@ import {
 	MemoryStorage,
 	ROOT_CONVERSATION_ID,
 	withChordHost,
-} from "@earendil-works/a-pi-roam/v1/worker";
-import type { InterfaceHeld, SessionObjects, SessionSettings } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker";
+import type { InterfaceHeld, SessionObjects, SessionSettings } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { alive, publishPid, startedPid } from "../../../test/program.ts";
 import { eventually } from "../../../test/until.ts";
 import { CacheWarming } from "../cache-warming.ts";

@@ -3,7 +3,7 @@
 // run shown) until it shows again. Every grid that keeps panes mounted provides it around each pane's content. A named
 // context: the views reading it are other plugins', each with its own copy of this contract.
 
-import { namedContext } from "@earendil-works/a-pi-roam/v1/web";
+import { namedContext } from "@danik-51/a-pi-roam/v1/web";
 import { useContext } from "react";
 import { layoutPlugin } from "./plugin.ts";
 

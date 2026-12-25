@@ -35,17 +35,12 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
-import { agentTool, BACKGROUND_CONTEXT as context, plugin, type TableItem } from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import { createRegistry } from "@earendil-works/a-pi-roam/v1/worker";
-import type {
-	HarnessEffects,
-	Holding as Held,
-	HeldThing,
-	ThingHarness,
-} from "@earendil-works/a-pi-roam/v1/worker/harness";
-import { defineTool } from "@earendil-works/a-pi-roam/v1/worker/harness";
-import { obj } from "@earendil-works/a-pi-schema";
+import { agentTool, BACKGROUND_CONTEXT as context, plugin, type TableItem } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { createRegistry } from "@danik-51/a-pi-roam/v1/worker";
+import type { HarnessEffects, Holding as Held, HeldThing, ThingHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
+import { defineTool } from "@danik-51/a-pi-roam/v1/worker/harness";
+import { obj } from "@danik-51/a-pi-schema";
 import { build } from "esbuild";
 import { AgentParts } from "../plugins/harness/agent-parts.ts";
 import { COMMAND, WORKER_V8_FLAGS } from "../src/install.ts";
@@ -66,7 +61,7 @@ const { release } = parseArgs({ options: { release: { type: "string" } } }).valu
 const ROAM =
 	release === undefined
 		? COMMAND
-		: [join(release, "install", "node_modules", "@earendil-works", "a-pi-roam", "dist", "a-pi-roam.js")];
+		: [join(release, "install", "node_modules", "@danik-51", "a-pi-roam", "dist", "a-pi-roam.js")];
 console.log(
 	`Pi Roam from ${release === undefined ? "source" : `the release in ${release}`}, Node ${process.versions.node}`,
 );
@@ -334,7 +329,7 @@ async function processorAlone(): Promise<void> {
 	const flags = release === undefined ? ["--conditions=source", ...WORKER_V8_FLAGS] : WORKER_V8_FLAGS;
 	// Each process ends by itself after 90 s, whatever happens to the bench.
 	const idle = "setTimeout(() => process.exit(0), 90_000);";
-	const made = `const { createNodePiImages } = await import("@earendil-works/a-pi-durable/images/pi-images/node"); globalThis.images = await createNodePiImages({ worker: false }); ${idle}`;
+	const made = `const { createNodePiImages } = await import("@danik-51/a-pi-durable/images/pi-images/node"); globalThis.images = await createNodePiImages({ worker: false }); ${idle}`;
 	for (const [name, code] of [
 		["a bare Node process with the worker's flags, idle", idle],
 		["the same, Durable's image processor made", made],
@@ -402,8 +397,8 @@ async function heapAndNative(fleet: Fleet, when: string, readings: readonly numb
 async function withoutHarness(release: string, root: string): Promise<string[]> {
 	const copy = join(root, "release-without-harness");
 	await run("cp", ["-al", join(release, "install"), copy]);
-	await rm(join(copy, "node_modules", "@earendil-works", "a-pi-roam", "plugins", "harness"), { recursive: true });
-	return [join(copy, "node_modules", "@earendil-works", "a-pi-roam", "dist", "a-pi-roam.js")];
+	await rm(join(copy, "node_modules", "@danik-51", "a-pi-roam", "plugins", "harness"), { recursive: true });
+	return [join(copy, "node_modules", "@danik-51", "a-pi-roam", "dist", "a-pi-roam.js")];
 }
 
 /** Runs `command` with `args`, at most 120 s; throws unless it exits 0. */

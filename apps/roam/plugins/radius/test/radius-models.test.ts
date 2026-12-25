@@ -20,10 +20,10 @@ import {
 	type Reference,
 	until,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { thingIdFor } from "@earendil-works/a-pi-roam/v1/server";
-import { ModelDefinitions } from "@earendil-works/a-pi-roam/v1/server/providers";
-import { ids, type TestServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { thingIdFor } from "@danik-51/a-pi-roam/v1/server";
+import { ModelDefinitions } from "@danik-51/a-pi-roam/v1/server/providers";
+import { ids, type TestServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { signInRadius } from "../../../test/radius-stand-in.ts";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { deadlines, eventually } from "../../../test/until.ts";

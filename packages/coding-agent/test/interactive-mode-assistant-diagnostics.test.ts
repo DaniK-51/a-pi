@@ -1,5 +1,5 @@
-import type { AssistantMessage } from "@earendil-works/a-pi-ai";
-import { Container } from "@earendil-works/a-pi-tui";
+import type { AssistantMessage } from "@danik-51/a-pi-ai";
+import { Container } from "@danik-51/a-pi-tui";
 import { describe, expect, test } from "vitest";
 import { InteractiveMode } from "../src/modes/interactive/interactive-mode.ts";
 import { initTheme } from "../src/modes/interactive/theme/theme.ts";

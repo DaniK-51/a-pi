@@ -14,11 +14,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/a-pi-roam/v1";
-import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
-import { builtInModelProviders } from "@earendil-works/a-pi-roam/v1/providers";
-import { CredentialSignIns } from "@earendil-works/a-pi-roam/v1/server/auth";
-import { BROWSER_SKIP, type PageWorld, pageWorld, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@danik-51/a-pi-roam/v1";
+import { flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import { builtInModelProviders } from "@danik-51/a-pi-roam/v1/providers";
+import { CredentialSignIns } from "@danik-51/a-pi-roam/v1/server/auth";
+import { BROWSER_SKIP, type PageWorld, pageWorld, within } from "@danik-51/a-pi-roam/v1/testing";
 
 import { LOOKS, THINGS_PROBE } from "../../../test/page-tools.ts";
 

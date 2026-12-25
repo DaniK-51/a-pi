@@ -9,7 +9,7 @@ import {
 	type Model,
 	type Provider,
 	type ProviderStreams,
-} from "@earendil-works/a-pi-ai";
+} from "@danik-51/a-pi-ai";
 import { afterEach, describe, expect, it } from "vitest";
 import { AuthStorage } from "../src/core/auth-storage.ts";
 import { ModelConfig } from "../src/core/model-config.ts";

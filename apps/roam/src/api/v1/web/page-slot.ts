@@ -23,7 +23,7 @@
 // A record still to be read that any write evicts is kept on its part for that read (and stays evicted).
 // Browser only, exported from `/v1/web`.
 
-import { useHost } from "@earendil-works/chord/react";
+import { useHost } from "@danik-51/chord/react";
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { Me, type MeValue } from "../../../things/me.ts";
 import {

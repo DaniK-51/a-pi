@@ -10,7 +10,7 @@ import {
 	fauxText,
 	fauxToolCall,
 	type ToolResultMessage,
-} from "@earendil-works/a-pi-ai";
+} from "@danik-51/a-pi-ai";
 import {
 	defineTool,
 	type EntryRecord,
@@ -27,9 +27,9 @@ import {
 	type ToolRegistration,
 	ToolResultEntry,
 	ToolTask,
-} from "@earendil-works/a-pi-durable";
-import { bool, obj, opt, str } from "@earendil-works/a-pi-schema";
-import type { JsonValue } from "@earendil-works/chord/json";
+} from "@danik-51/a-pi-durable";
+import { bool, obj, opt, str } from "@danik-51/a-pi-schema";
+import type { JsonValue } from "@danik-51/chord/json";
 import { afterEach, describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { commitWrites } from "../src/testing/commit-writes.ts";

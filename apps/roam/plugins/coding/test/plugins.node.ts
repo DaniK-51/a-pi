@@ -1,13 +1,13 @@
 // What a case of the coding app does to its server's plugins, in the test process.
 
 import { writeFile } from "node:fs/promises";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { caseServer } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { caseServer } from "@danik-51/a-pi-roam/v1/testing";
 import { devicePolicy } from "../../../test/component-world.node.ts";
 import { pluginFile } from "../../../test/support.ts";
 
 /** A web facet that adds nothing. */
-const WEB = 'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const WEB = 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** Loads plugin `name` of the owner's, so that an edit changes a loaded one. The case's server is its alone then. */
 export async function loadPlugin(name: string): Promise<void> {

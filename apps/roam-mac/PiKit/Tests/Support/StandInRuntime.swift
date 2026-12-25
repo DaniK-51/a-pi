@@ -32,7 +32,7 @@ struct StandInRuntime {
 	var homesRecord: URL { folder.appending(path: "homes") }
 
 	/// The pi-roam command's path in a payload.
-	static let roam = "pi-roam/node_modules/@earendil-works/pi-roam/dist/pi-roam.js"
+	static let roam = "a-pi-roam/node_modules/@danik-51/a-pi-roam/dist/a-pi-roam.js"
 
 	init(differing: Bool = false) throws {
 		folder = URL(filePath: "/tmp", directoryHint: .isDirectory)

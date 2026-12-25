@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, PHONE } from "@danik-51/a-pi-roam/v1/testing";
 import { address } from "../../../test/coding-area.ts";
 import { noErrors, piece, screenShows, showing, terminalsWorld, typeLine } from "./terminals-world.ts";
 

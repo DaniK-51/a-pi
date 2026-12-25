@@ -1,4 +1,4 @@
-import type { Usage } from "@earendil-works/a-pi-ai/compat";
+import type { Usage } from "@danik-51/a-pi-ai/compat";
 import type { SessionEntry } from "./session-manager.ts";
 
 export interface UsageTotals {

@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ThingId, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { Settings } from "@earendil-works/a-pi-roam/v1/web";
+import type { ThingId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { Settings } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { BellKind } from "../../../test/plugins/hooks-probe/contract.ts";
 

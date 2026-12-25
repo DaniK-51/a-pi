@@ -20,14 +20,14 @@ import {
 	type RecheckAnswer,
 	type RunningHost,
 	withAbortSignal,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type {
 	ControlPlugins,
 	FailingPlugin,
 	PluginDetails,
 	PluginEntry,
 	TopicRow,
-} from "@earendil-works/a-pi-roam/v1/control";
+} from "@danik-51/a-pi-roam/v1/control";
 import {
 	ChevronLeftIcon,
 	ErrorLine,
@@ -39,8 +39,8 @@ import {
 	useMessages,
 	ValueRow,
 	type ViewRoute,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { pluginIcon, usePluginWords } from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { pluginIcon, usePluginWords } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Markdown } from "@earendil-works/elanor-markdown/react";
 import { Button, ButtonLink, Heading, InlineCode, Link, Stack, Text } from "@earendil-works/elanor-react";
 import { type ReactNode, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";

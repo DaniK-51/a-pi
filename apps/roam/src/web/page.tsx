@@ -22,12 +22,12 @@
 // generation's code; what the page shows comes back from page state, slots, the address and the held references.
 
 import "./page.css";
-import type { ConnectionState, Host, PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
-import { useRegistry } from "@earendil-works/a-pi-roam/v1/web";
-import { PageRoot } from "@earendil-works/a-pi-roam/v1/web/kit";
-import { reloadState } from "@earendil-works/chord";
-import { HostProvider, useHost } from "@earendil-works/chord/react";
-import { startPage } from "@earendil-works/chord/web";
+import type { ConnectionState, Host, PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
+import { useRegistry } from "@danik-51/a-pi-roam/v1/web";
+import { PageRoot } from "@danik-51/a-pi-roam/v1/web/kit";
+import { reloadState } from "@danik-51/chord";
+import { HostProvider, useHost } from "@danik-51/chord/react";
+import { startPage } from "@danik-51/chord/web";
 import * as ElanorMarkdown from "@earendil-works/elanor-markdown/react";
 import * as Elanor from "@earendil-works/elanor-react";
 import type { ReactNode } from "react";

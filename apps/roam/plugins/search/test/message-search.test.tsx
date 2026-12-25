@@ -3,12 +3,12 @@
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, sessionOf } from "@earendil-works/a-pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { componentOf } from "@earendil-works/a-pi-roam/v1/web";
-import { Commands } from "@earendil-works/a-pi-roam/v1/web/kit";
-import { TranscriptEntryLink } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { BACKGROUND_CONTEXT as context, sessionOf } from "@danik-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { componentOf } from "@danik-51/a-pi-roam/v1/web";
+import { Commands } from "@danik-51/a-pi-roam/v1/web/kit";
+import { TranscriptEntryLink } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { menuClosed, menuRows, openMenu, pickRow } from "../../../test/command-menu.ts";
 import { onPlatform } from "../../../test/platform.ts";

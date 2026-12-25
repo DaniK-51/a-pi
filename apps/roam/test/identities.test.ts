@@ -1,4 +1,4 @@
-// The people a plugin's test signs in as (`person`, `owner` of `@earendil-works/a-pi-roam/v1/testing`). `person`: a new
+// The people a plugin's test signs in as (`person`, `owner` of `@danik-51/a-pi-roam/v1/testing`). `person`: a new
 // person, stored as made by hand and signed in through a client as themselves (no owner); put into each workspace its
 // `in` names by hand, and into no other; a workspace that doesn't exist rejects. `owner`: the machine's owner, whom an
 // owner's object admits.
@@ -14,9 +14,9 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { ControlPlugins } from "@earendil-works/a-pi-roam/v1/control";
-import { Things } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { ControlPlugins } from "@danik-51/a-pi-roam/v1/control";
+import { Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	ids,
 	owner,
@@ -26,7 +26,7 @@ import {
 	type TestServer,
 	testServer,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { ThingsStore } from "../src/things/contract.server.ts";
 import { partyKey } from "../src/things/contract.ts";
 import { Me } from "../src/things/me.ts";

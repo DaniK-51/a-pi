@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { isChordError, type KindName, type Static, type ThingId } from "@earendil-works/a-pi-roam/v1";
-import { BACKGROUND_CONTEXT, createContextKey, withAbortSignal, withContextValue } from "@earendil-works/chord/context";
+import { isChordError, type KindName, type Static, type ThingId } from "@danik-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT, createContextKey, withAbortSignal, withContextValue } from "@danik-51/chord/context";
 import type { Block } from "../../src/things/block.ts";
 import {
 	bindsServer,

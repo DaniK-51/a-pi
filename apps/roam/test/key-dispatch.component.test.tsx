@@ -16,15 +16,15 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { useRegistry } from "@earendil-works/a-pi-roam/v1/web";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useRegistry } from "@danik-51/a-pi-roam/v1/web";
 import {
 	bindingsOf,
 	Commands,
 	type DeclaredCommands,
 	KeyRules,
 	type KeyRulesValue,
-} from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { useLayoutEffect } from "react";
 import { decide } from "../src/api/v1/web/key-dispatch.ts";

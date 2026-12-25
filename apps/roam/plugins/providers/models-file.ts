@@ -3,7 +3,7 @@
 // and the administrator's (the device policy's places), in pi's format with comments. Each entry may hold a key, headers
 // and addresses: only that an entry is set is ever shown. Its one reporter is the keeper (`models-keeper.ts`).
 
-import { defineConfigFile } from "@earendil-works/a-pi-roam/v1/server";
+import { defineConfigFile } from "@danik-51/a-pi-roam/v1/server";
 import { ModelsFileRoot } from "./models-file-schema.ts";
 import { providersPlugin } from "./plugin.ts";
 

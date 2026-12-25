@@ -7,15 +7,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import {
-	BACKGROUND_CONTEXT as context,
-	type PiRoamPrincipal,
-	until,
-	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, person, refused, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PiRoamPrincipal, until, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { makeWorkspace, OneThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import { ids, person, refused, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { Desk, Note } from "../contract.ts";
 import { DeskStore } from "../store.ts";
 

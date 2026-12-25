@@ -34,9 +34,9 @@ import {
 	type PiRoamPrincipal,
 	until,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
-import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { OneThing, PI_ROAM_CODE, ServerRuntime, SHIPPED_DOCS } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing, PI_ROAM_CODE, ServerRuntime, SHIPPED_DOCS } from "@danik-51/a-pi-roam/v1/server";
 import {
 	ids,
 	person,
@@ -46,7 +46,7 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { listDocs } from "../docs-found.ts";
 import { type DocId, type DocRow, Docs, type DocsList, type PluginDocs } from "../own.ts";
 
@@ -76,9 +76,8 @@ async function writePlugin(dir: string, name: string, files: Record<string, stri
 			title: `Docs ${name}`,
 			description: `The ${name} plugin of the docs tests.`,
 		}),
-		"plugin.ts": `import { plugin } from "@earendil-works/a-pi-roam/v1";\n\n/** The maker. */\nexport const p = plugin("test.${name}");\n`,
-		"server.ts":
-			'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
+		"plugin.ts": `import { plugin } from "@danik-51/a-pi-roam/v1";\n\n/** The maker. */\nexport const p = plugin("test.${name}");\n`,
+		"server.ts": 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
 		...files,
 	};
 	for (const [path, text] of Object.entries(all)) {
@@ -286,7 +285,7 @@ describe("pi.docs.docs", () => {
 		assert.equal(docOf(pluginOf(await list(), "test.docs-edited"), "test.docs-edited"), undefined);
 		await writeFile(
 			join(edited, "server.ts"),
-			'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => { /* edited */ });\n',
+			'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => { /* edited */ });\n',
 		);
 		await until(t.plugins, (marks) => marks.dirty.some((plugin) => plugin.endsWith("docs-edited")), context);
 		assert.equal(pluginOf(await list(), "test.docs-edited").state.kind, "changed");

@@ -9,9 +9,9 @@ import assert from "node:assert/strict";
 import { cp, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, type HostFailures, until } from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime, WorkerRunners } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type HostFailures, until } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime, WorkerRunners } from "@danik-51/a-pi-roam/v1/server";
+import { ids, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { PLUGINS } from "../src/install.ts";
 import { atEnd, caseFolder, compiledCodeApart } from "./case-end.ts";
 import { recording } from "./observer.ts";
@@ -29,7 +29,7 @@ async function probe(t: TestContext, server: TestServer, id: ReturnType<typeof i
 
 /** What a setup that throws `thrown` (an expression) looks like as a worker facet. */
 const throwingAtSetup = (thrown: string) =>
-	`import { defineFacet, invalid } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => { void invalid; throw ${thrown}; });\n`;
+	`import { defineFacet, invalid } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => { void invalid; throw ${thrown}; });\n`;
 
 describe("an optional worker facet that fails", () => {
 	it("is reported on its session's host while the worker says ready and another plugin's object goes live", async (t) => {
@@ -40,7 +40,7 @@ describe("an optional worker facet that fails", () => {
 			"at-evaluation": 'throw new Error("broken at evaluation");\nexport default {};\n',
 			"at-setup": throwingAtSetup('new Error("broken at setup")'),
 			"chord-error":
-				'import { invalid } from "@earendil-works/a-pi-roam/v1";\nthrow invalid("args", "refused at evaluation");\nexport default {};\n',
+				'import { invalid } from "@danik-51/a-pi-roam/v1";\nthrow invalid("args", "refused at evaluation");\nexport default {};\n',
 			unreadable: throwingAtSetup(
 				'Object.defineProperty(new Error("x"), "message", { get() { throw new Error("no message"); } })',
 			),

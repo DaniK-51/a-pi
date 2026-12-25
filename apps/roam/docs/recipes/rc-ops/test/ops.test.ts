@@ -24,15 +24,15 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { BackupKind } from "@earendil-works/a-pi-roam/v1/backup";
-import { Project } from "@earendil-works/a-pi-roam/v1/coding";
-import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { type DocumentId, DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { FileVaultKind } from "@earendil-works/a-pi-roam/v1/secrets";
-import { callerKey, makeWorkspace, OneThing, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { Secrets, withSecret } from "@earendil-works/a-pi-roam/v1/server/secrets";
-import { AgentConversation, AgentKind } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { BackupKind } from "@danik-51/a-pi-roam/v1/backup";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { type DocumentId, DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { FileVaultKind } from "@danik-51/a-pi-roam/v1/secrets";
+import { callerKey, makeWorkspace, OneThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import { Secrets, withSecret } from "@danik-51/a-pi-roam/v1/server/secrets";
+import { AgentConversation, AgentKind } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
@@ -43,8 +43,8 @@ import {
 	testModelProvider,
 	testServer,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
-import type { ConversationView, EntryRecord } from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/testing";
+import type { ConversationView, EntryRecord } from "@danik-51/a-pi-roam/v1/web";
 import { setUpHome, startSession } from "../setup.ts";
 
 let t: TestServer;

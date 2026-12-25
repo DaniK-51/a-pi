@@ -4,8 +4,8 @@
 // use (`places.ts`, `transfer.ts`), the file types names say (`FileTypes`: the extensions it knows, any plugin's beside
 // them), which the download route types files by, and the page's permission to show the viewers' media and frames.
 
-import { collectedByKey, contribute, defineFacet, keyedEntries } from "@earendil-works/a-pi-roam/v1";
-import { Http } from "@earendil-works/a-pi-roam/v1/server";
+import { collectedByKey, contribute, defineFacet, keyedEntries } from "@danik-51/a-pi-roam/v1";
+import { Http } from "@danik-51/a-pi-roam/v1/server";
 import { serveAttachSlots } from "./attach-slots.ts";
 import { PlaceFolders } from "./contract.server.ts";
 import { type FileType, FileTypes, fileTypes } from "./contract.ts";

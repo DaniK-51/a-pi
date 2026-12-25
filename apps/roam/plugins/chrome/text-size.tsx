@@ -6,13 +6,7 @@
 // measured in them). The keys are the person's to change (the commands plugin's preference); the size is kept per
 // device, in `localStorage`: a phone and a desktop want different sizes.
 
-import {
-	ArrowDownwardIcon,
-	ArrowUpwardIcon,
-	type Command,
-	TitleIcon,
-	useCommand,
-} from "@earendil-works/a-pi-roam/v1/web";
+import { ArrowDownwardIcon, ArrowUpwardIcon, type Command, TitleIcon, useCommand } from "@danik-51/a-pi-roam/v1/web";
 import { useLayoutEffect, useRef } from "react";
 import { messages } from "./messages.ts";
 import { chromePlugin } from "./plugin.ts";

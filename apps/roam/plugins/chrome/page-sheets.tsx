@@ -17,8 +17,8 @@ import {
 	useMessages,
 	useMessageText,
 	useRegistry,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { type PageShown, useModalRouteHref } from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { type PageShown, useModalRouteHref } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Text } from "@earendil-works/elanor-react";
 import { MeModalRoute } from "./contract.web.ts";
 import { messages } from "./messages.ts";

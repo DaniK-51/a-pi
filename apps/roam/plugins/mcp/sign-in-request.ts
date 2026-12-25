@@ -8,7 +8,7 @@
 // where the agents reached it (`workspace`: the session, else its place), so the request grants nothing by itself and
 // someone without Edit there sees that they can't sign in.
 
-import { editor, obj, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { editor, obj, WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import { McpServerId } from "./contract.ts";
 import { mcpPlugin } from "./plugin.ts";
 

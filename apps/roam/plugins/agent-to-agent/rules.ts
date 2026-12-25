@@ -9,7 +9,7 @@
 // the call came through the caller's own thing in effect with the verb's switch on is decided before (`Called`, the
 // broker's one check), so the network here is that thing.
 
-import type { SessionId, ThingId } from "@earendil-works/a-pi-roam/v1";
+import type { SessionId, ThingId } from "@danik-51/a-pi-roam/v1";
 import type { Inbox, InboxState } from "./contract.ts";
 
 /** What the broker does for another session: `send` (which may be a reply), `answer` or `stop`. */

@@ -1,4 +1,4 @@
-import { Container } from "@earendil-works/a-pi-tui";
+import { Container } from "@danik-51/a-pi-tui";
 import { describe, expect, test } from "vitest";
 import { createChatViewport } from "../src/modes/interactive/chat-viewport.ts";
 

@@ -1,7 +1,7 @@
 // The test carrier's page facet (test code): both machine kinds registered on the page.
 
-import { defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { thingPage } from "@earendil-works/a-pi-roam/v1/web";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { thingPage } from "@danik-51/a-pi-roam/v1/web";
 import { Bare, Box } from "./contract.ts";
 
 export default defineFacet((_host, self) => {

@@ -37,9 +37,9 @@ import {
 	viewer,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { Gives, ServerRuntime, ThingBlocks, Things, thingServer } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { Gives, ServerRuntime, ThingBlocks, Things, thingServer } from "@danik-51/a-pi-roam/v1/server";
+import { ids, within } from "@danik-51/a-pi-roam/v1/testing";
 import { PolicySnapshots, ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_KIND } from "../../src/things/contract.ts";
 import { ShareList, ThingsList } from "../../src/things/lists.ts";

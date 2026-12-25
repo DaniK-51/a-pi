@@ -14,7 +14,7 @@
 // in while a new sign-in waits, and also when that one fails or another takes its place.
 
 import { randomUUID } from "node:crypto";
-import type { JsonValue } from "@earendil-works/a-pi-roam/v1";
+import type { JsonValue } from "@danik-51/a-pi-roam/v1";
 import { terminalQr } from "./terminal-qr.ts";
 
 /** How to get into the Pi: through Radius, or by a link on this machine. */

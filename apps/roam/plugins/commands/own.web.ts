@@ -2,7 +2,7 @@
 // the page it shows (read through the contract's `useCommandMenuQuery`), its field's setters for that page
 // (`useCommandMenuInput`, `useCommandMenuChip`), and the plugin's names on the page.
 
-import { namedContext, plugin } from "@earendil-works/a-pi-roam/v1/web";
+import { namedContext, plugin } from "@danik-51/a-pi-roam/v1/web";
 import { commandsPlugin } from "./plugin.ts";
 
 /** The plugin's names on the page: its component tokens. */

@@ -10,7 +10,7 @@ import {
 	type ThingId,
 	type Tx,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type { InterfaceEntry, RegisteredKind } from "./contract.server.ts";
 import { implementedName } from "./interface.ts";
 import { type MakeStore, make, treeMakeWrite } from "./make.ts";

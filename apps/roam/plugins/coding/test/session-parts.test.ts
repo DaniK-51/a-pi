@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DescriptionIcon, plugin } from "@earendil-works/a-pi-roam/v1/web";
-import { type SessionPart, sidePart } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { DescriptionIcon, plugin } from "@danik-51/a-pi-roam/v1/web";
+import { type SessionPart, sidePart } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { messages } from "../messages.ts";
 import { frameParts } from "../session-parts.ts";
 

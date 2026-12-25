@@ -1,10 +1,10 @@
-// The providers plugin's contract for worker facets (`@earendil-works/a-pi-roam/v1/worker/providers`, target §7, §19).
+// The providers plugin's contract for worker facets (`@danik-51/a-pi-roam/v1/worker/providers`, target §7, §19).
 // Each model provider kind's request code, keyed by kind: a held model provider gets a provider only when its kind has
 // an entry here, and the code loads at its first request. The session's image and classifier models (`TypedModels`),
 // for another plugin's tools: listed and fetched for a call, then called through the harness's `Models`.
 
-import type { Context, KindName, Provider, TableItem } from "@earendil-works/a-pi-roam/v1";
-import type { ModelTypeMap } from "@earendil-works/a-pi-roam/v1/worker";
+import type { Context, KindName, Provider, TableItem } from "@danik-51/a-pi-roam/v1";
+import type { ModelTypeMap } from "@danik-51/a-pi-roam/v1/worker";
 import type { ModelId, ProviderId, TypedModelType, TypedProviderRows } from "./contract.ts";
 import { providersPlugin } from "./plugin.ts";
 

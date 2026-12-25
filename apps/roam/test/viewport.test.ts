@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, ids, openPage } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, ids, openPage } from "@danik-51/a-pi-roam/v1/testing";
 
 /**
  * What the page runs before its own scripts: every `matchMedia` of the 48rem query counted, with weak references to

@@ -1,7 +1,7 @@
 // The pad kind (`acme.pad.pad`): a text several people and agents edit at once. Read follows it (and shows the
 // reader's cursor); Write edits it, replaces exact text in it (what an agent's tool calls) and includes Read. Data only:
 // every facet imports it.
-import { arr, editor, int, method, obj, participant, TextReplacement, viewer } from "@earendil-works/a-pi-roam/v1";
+import { arr, editor, int, method, obj, participant, TextReplacement, viewer } from "@danik-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { padPlugin } from "./plugin.ts";
 

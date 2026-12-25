@@ -10,11 +10,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ManagedRow } from "@earendil-works/a-pi-roam/v1";
-import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { componentOf, navigate, type WholeHold } from "@earendil-works/a-pi-roam/v1/web";
+import type { ManagedRow } from "@danik-51/a-pi-roam/v1";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { DESKTOP, PHONE, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { componentOf, navigate, type WholeHold } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { absent, back, present } from "../../../test/world-page.tsx";
 import { type CodingRailSection, type RailAction, RailRowView } from "../contract.web.ts";

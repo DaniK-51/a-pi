@@ -8,7 +8,7 @@ import {
 	McpSignInCancelledError,
 	type OAuthChallenge,
 	OAuthIssuerMismatchError,
-} from "@earendil-works/a-pi-mcp/oauth";
+} from "@danik-51/a-pi-mcp/oauth";
 import { afterEach, describe, expect, it } from "vitest";
 import { InMemoryAuthStorageBackend } from "../src/core/auth-storage.ts";
 import {

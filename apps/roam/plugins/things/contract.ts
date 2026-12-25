@@ -1,4 +1,4 @@
-// The things plugin's contract (`@earendil-works/a-pi-roam/v1/things`): its pages' message catalog, for translations
+// The things plugin's contract (`@danik-51/a-pi-roam/v1/things`): its pages' message catalog, for translations
 // (`translations`). The things layer its pages draw is the base's (`/v1`, `/v1/web`).
 
 export { page as messages } from "./page-messages.ts";

@@ -12,9 +12,9 @@ import {
 	type PiRoamPrincipal,
 	type Reference,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { type CodemodeId, CodemodeKind } from "@earendil-works/a-pi-roam/v1/harness";
-import { makeThing, Things } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { type CodemodeId, CodemodeKind } from "@danik-51/a-pi-roam/v1/harness";
+import { makeThing, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	TEST_MODEL_PROVIDER,
@@ -23,8 +23,8 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@danik-51/a-pi-roam/v1/worker";
 import { harnessBuiltIns } from "../../../test/support.ts";
 import { eventually } from "../../../test/until.ts";
 

@@ -13,10 +13,10 @@ import {
 	BACKGROUND_CONTEXT as context,
 	type SessionId,
 	type ThingOrWorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
-import { Things } from "@earendil-works/a-pi-roam/v1/server";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { Things } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { AgentKind, ROOT_MAIN, type RunState } from "../contract.ts";
 import { FactsPublisher, factsOf, healFacts, sameFacts } from "../facts.ts";

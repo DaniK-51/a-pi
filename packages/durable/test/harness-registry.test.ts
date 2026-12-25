@@ -13,8 +13,8 @@ import {
 	ToolTask,
 	wrapSection,
 	wrapTool,
-} from "@earendil-works/a-pi-durable";
-import { obj } from "@earendil-works/a-pi-schema";
+} from "@danik-51/a-pi-durable";
+import { obj } from "@danik-51/a-pi-schema";
 import { describe, expect, it } from "vitest";
 import { agentHooks, resolveAgent, resolveSettings } from "../src/harness/agent.ts";
 import { context } from "./session-support.ts";

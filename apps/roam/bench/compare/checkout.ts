@@ -9,8 +9,8 @@ import { createHash } from "node:crypto";
 import { lstat, mkdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
-import { BACKGROUND_CONTEXT, withAbortSignal } from "@earendil-works/chord/context";
-import { type ProcessLock, processLock } from "@earendil-works/chord/workers";
+import { BACKGROUND_CONTEXT, withAbortSignal } from "@danik-51/chord/context";
+import { type ProcessLock, processLock } from "@danik-51/chord/workers";
 import { outputOf, runProcess } from "./process.ts";
 
 /** A checkout's commit and its `apps/roam` directory. */

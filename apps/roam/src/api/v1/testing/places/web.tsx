@@ -1,9 +1,9 @@
 // A place on the page: its title and icon, its make form (Private), and what "+ New" recommends in one (documents,
 // sessions, places), so the page tests' Team, a place, offers what a workspace holding things offers.
 
-import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	FolderIcon,
 	type MakeProps,
@@ -12,7 +12,7 @@ import {
 	RowList,
 	useMakeState,
 	workspacePage,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { useState } from "react";
 import { Place } from "./contract.ts";
 import { placesPlugin } from "./plugin.ts";

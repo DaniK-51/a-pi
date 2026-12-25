@@ -8,7 +8,7 @@ import { mkdir, mkdtemp, realpath, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
 import { inOneDirectory } from "../src/files.ts";
 import { PLUGINS } from "../src/install.ts";
 import { pluginRootsToAvoid } from "../src/plugin-kit/roots.ts";

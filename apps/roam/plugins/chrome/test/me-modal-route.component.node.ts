@@ -2,9 +2,9 @@
 // server makes them, at times of the case's.
 
 import { setImmediate } from "node:timers/promises";
-import { BACKGROUND_CONTEXT as context, type PersonId, type SignInId } from "@earendil-works/a-pi-roam/v1";
-import { SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
-import { caseServer } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PersonId, type SignInId } from "@danik-51/a-pi-roam/v1";
+import { SignIns } from "@danik-51/a-pi-roam/v1/server/sign-in";
+import { caseServer } from "@danik-51/a-pi-roam/v1/testing";
 
 /** The person's sign-in the page came with: the only one before a case makes more. */
 export async function ownSignIn(person: PersonId): Promise<SignInId> {

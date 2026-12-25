@@ -4,9 +4,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { EpochMs } from "@earendil-works/a-pi-roam/v1";
-import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import type { EntryRecord } from "@earendil-works/a-pi-roam/v1/web";
+import type { EpochMs } from "@danik-51/a-pi-roam/v1";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import type { EntryRecord } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { RowView } from "../rows/row-view.tsx";
 import type { Row } from "../rows.ts";

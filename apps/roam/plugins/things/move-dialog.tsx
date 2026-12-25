@@ -21,7 +21,7 @@ import {
 	PI_WORKSPACE,
 	PlaceNeeds,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	ArrowUpwardIcon,
 	CheckIcon,
@@ -40,7 +40,7 @@ import {
 	useNames,
 	useNarrowViewport,
 	useWorkspace,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import {
 	type Move,
 	type MoveDialogProps,
@@ -49,7 +49,7 @@ import {
 	useDialog,
 	useMove,
 	useMoveRead,
-} from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web/kit";
 import { Button, Stack } from "@earendil-works/elanor-react";
 import { memo, useCallback, useMemo, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";

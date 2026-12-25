@@ -35,21 +35,16 @@ import {
 	type Model,
 	reportError,
 	type Writable,
-} from "@earendil-works/a-pi-roam/v1";
-import type {
-	ModelCatalog,
-	ModelInfo,
-	ModelsRefreshedAt,
-	TypedModelInfo,
-} from "@earendil-works/a-pi-roam/v1/providers";
-import { type AnyModel, createModels, isModelType, type ModelTypeMap } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import type { ModelCatalog, ModelInfo, ModelsRefreshedAt, TypedModelInfo } from "@danik-51/a-pi-roam/v1/providers";
+import { type AnyModel, createModels, isModelType, type ModelTypeMap } from "@danik-51/a-pi-roam/v1/server";
 import {
 	type AccountCatalog,
 	CheckSchedule,
 	modelDefinition,
 	modelInfo,
 	typedModelInfo,
-} from "@earendil-works/a-pi-roam/v1/server/providers";
+} from "@danik-51/a-pi-roam/v1/server/providers";
 import { messages } from "./messages.ts";
 import { type ModelsLists, SignInList } from "./models-lists.ts";
 import { RADIUS_PROVIDER } from "./own.ts";

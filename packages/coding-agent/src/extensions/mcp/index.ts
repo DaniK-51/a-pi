@@ -35,8 +35,8 @@ import {
 	type Tool as McpTool,
 	mcpNamespace,
 	mcpServerSummary,
-} from "@earendil-works/a-pi-mcp";
-import type { SelectItem } from "@earendil-works/a-pi-tui";
+} from "@danik-51/a-pi-mcp";
+import type { SelectItem } from "@danik-51/a-pi-tui";
 import type { TSchema } from "typebox";
 import { getAgentDir } from "../../config.ts";
 import type {

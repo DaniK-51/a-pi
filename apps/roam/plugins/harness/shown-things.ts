@@ -4,8 +4,8 @@
 // which every page showing the session holds, re-exposing that event. Nothing is kept: an event reaches the holders
 // bound when it is emitted.
 
-import { event, type FacetHost, method, type PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
-import { admitBySessionAccess } from "@earendil-works/a-pi-roam/v1/worker";
+import { event, type FacetHost, method, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
+import { admitBySessionAccess } from "@danik-51/a-pi-roam/v1/worker";
 import { ShownPart, ShownThing, ShownThings } from "./contract.ts";
 import { harnessPlugin } from "./plugin.ts";
 

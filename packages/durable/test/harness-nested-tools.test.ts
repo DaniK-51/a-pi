@@ -8,7 +8,7 @@ import {
 	fauxToolCall,
 	type ToolResultMessage,
 	type Usage,
-} from "@earendil-works/a-pi-ai";
+} from "@danik-51/a-pi-ai";
 import {
 	AssistantEntry,
 	type ConversationView,
@@ -28,11 +28,11 @@ import {
 	type ToolTaskInput,
 	type ToolTaskResult,
 	UsageDoc,
-} from "@earendil-works/a-pi-durable";
-import { obj, opt, str } from "@earendil-works/a-pi-schema";
-import { withAbortSignal } from "@earendil-works/chord/context";
-import { applyImmutable } from "@earendil-works/chord/delta";
-import type { JsonValue } from "@earendil-works/chord/json";
+} from "@danik-51/a-pi-durable";
+import { obj, opt, str } from "@danik-51/a-pi-schema";
+import { withAbortSignal } from "@danik-51/chord/context";
+import { applyImmutable } from "@danik-51/chord/delta";
+import type { JsonValue } from "@danik-51/chord/json";
 import { afterEach, describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { commitWrites } from "../src/testing/commit-writes.ts";

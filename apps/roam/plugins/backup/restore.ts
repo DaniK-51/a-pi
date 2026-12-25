@@ -15,7 +15,7 @@ import { chmod, mkdir, mkdtemp, open, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { type Context, epochOf, sqliteBackend } from "@earendil-works/a-pi-roam/v1";
+import { type Context, epochOf, sqliteBackend } from "@danik-51/a-pi-roam/v1";
 import {
 	FileSyncStateStore,
 	LOG_START,
@@ -24,7 +24,7 @@ import {
 	type RemoteListing,
 	type SessionSyncStore,
 	type SyncFileSystem,
-} from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import type { BackupTargetId, PiBackup } from "./contract.ts";
 import { backupPlugin } from "./plugin.ts";
 import { bookmarksOf } from "./uploader.ts";

@@ -3,8 +3,8 @@
  * Uses Kitty keyboard protocol for smooth movement (press/release detection)
  */
 
-import type { ExtensionAPI } from "@earendil-works/a-pi-coding-agent";
-import { isKeyRelease, Key, matchesKey, visibleWidth } from "@earendil-works/a-pi-tui";
+import type { ExtensionAPI } from "@danik-51/a-pi-coding-agent";
+import { isKeyRelease, Key, matchesKey, visibleWidth } from "@danik-51/a-pi-tui";
 
 const GAME_WIDTH = 60;
 const GAME_HEIGHT = 24;

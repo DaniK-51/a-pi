@@ -5,19 +5,9 @@
 // is made a host name first (`hostNameOf`, `/v1`), as the Settings field does. Nothing is held: each tool opens the
 // thing for its call.
 
-import {
-	agentTool,
-	arr,
-	defineFacet,
-	hostNameOf,
-	invalid,
-	obj,
-	opt,
-	str,
-	Workspace,
-} from "@earendil-works/a-pi-roam/v1";
-import { chord } from "@earendil-works/a-pi-roam/v1/worker";
-import { answered, defineTool, getThingWith, thingTools } from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { agentTool, arr, defineFacet, hostNameOf, invalid, obj, opt, str, Workspace } from "@danik-51/a-pi-roam/v1";
+import { chord } from "@danik-51/a-pi-roam/v1/worker";
+import { answered, defineTool, getThingWith, thingTools } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { Hosts, PublicAddressId, PublicAddressKind } from "./contract.ts";
 
 export default defineFacet((_host, self) => {

@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { flightStart, onScreen } from "../flight.ts";
 
 /** An element of the page drawn at a box, or one gone from it (none given): a mark whose card was drawn anew. */

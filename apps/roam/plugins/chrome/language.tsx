@@ -1,12 +1,8 @@
 // The person's language's control in their own modal route, listing languages offered by installed catalogs.
 
-import { checkValue, Translations } from "@earendil-works/a-pi-roam/v1";
-import { useMessages, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
-import {
-	PreferenceChoice,
-	type PreferenceControlProps,
-	usePreference,
-} from "@earendil-works/a-pi-roam/v1/web/preferences";
+import { checkValue, Translations } from "@danik-51/a-pi-roam/v1";
+import { useMessages, useRegistry } from "@danik-51/a-pi-roam/v1/web";
+import { PreferenceChoice, type PreferenceControlProps, usePreference } from "@danik-51/a-pi-roam/v1/web/preferences";
 import { useMemo } from "react";
 import { Language } from "./language-preference.ts";
 import { messages } from "./messages.ts";

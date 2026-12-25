@@ -18,9 +18,9 @@ import {
 	type TableItem,
 	type ThingId,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { ThingInterfaces, thingInterface, thingServer, workspaceServer } from "@earendil-works/a-pi-roam/v1/server";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ThingInterfaces, thingInterface, thingServer, workspaceServer } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { type World, world } from "./world.ts";
 
 const testNames = plugin("test");

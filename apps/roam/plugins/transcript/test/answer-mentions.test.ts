@@ -9,10 +9,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { INPUT_ENTRY, type SentMention } from "@earendil-works/a-pi-roam/v1/harness";
-import { type MentionTypeName, PartyMention } from "@earendil-works/a-pi-roam/v1/mentions";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import type { TranscriptItem } from "@earendil-works/a-pi-roam/v1/web";
+import { INPUT_ENTRY, type SentMention } from "@danik-51/a-pi-roam/v1/harness";
+import { type MentionTypeName, PartyMention } from "@danik-51/a-pi-roam/v1/mentions";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import type { TranscriptItem } from "@danik-51/a-pi-roam/v1/web";
 import {
 	codeMention,
 	foldersNear,
@@ -232,7 +232,7 @@ describe("a path's shape", () => {
 			"origin/main",
 			"feat/x",
 			"src/lib",
-			"@earendil-works/a-pi-roam/v1/web",
+			"@danik-51/a-pi-roam/v1/web",
 			"@scope/pkg/index.ts",
 		])
 			assert.equal(pathOf(written), undefined, written);

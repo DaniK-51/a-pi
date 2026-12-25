@@ -10,8 +10,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { DESKTOP, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
-import { type ComponentPage, closePage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { DESKTOP, PHONE } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, closePage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import {
 	applyPaneEdit,
 	groupOf,
@@ -23,7 +23,7 @@ import {
 	panesOf,
 	paneTree,
 	parsePaneTree,
-} from "@earendil-works/a-pi-roam/v1/web/layout";
+} from "@danik-51/a-pi-roam/v1/web/layout";
 import { waitFor } from "@testing-library/dom";
 import { useEffect, useLayoutEffect, useState } from "react";
 

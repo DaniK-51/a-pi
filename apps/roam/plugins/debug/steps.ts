@@ -11,7 +11,7 @@ import {
 	type SystemMessage,
 	type ToolResultMessage,
 	type UserMessage,
-} from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import type { NestedCall, Step, StepMessage, Usage } from "./own.ts";
 
 /** How many characters of a message's text a step keeps as its preview. */

@@ -12,9 +12,9 @@ import {
 	type Observer,
 	type TaskGraph,
 	type TaskId,
-} from "@earendil-works/a-pi-durable";
-import { withAbortSignal } from "@earendil-works/chord/context";
-import type { WatchCall } from "@earendil-works/chord/watch";
+} from "@danik-51/a-pi-durable";
+import { withAbortSignal } from "@danik-51/chord/context";
+import type { WatchCall } from "@danik-51/chord/watch";
 import { describe, expect, it } from "vitest";
 import type { SessionImpl } from "../src/session/session.ts";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";

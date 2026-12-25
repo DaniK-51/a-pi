@@ -1,9 +1,9 @@
 // The cached provider probe on a session's worker: its kind registered, each answering with the test model
 // provider's scripted faux provider (the script in the request's auth), and the probe listing the requests it got.
 
-import { allow, constant, defineFacet, deny, type Provider } from "@earendil-works/a-pi-roam/v1";
-import { thingHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
-import { ModelProviderCode } from "@earendil-works/a-pi-roam/v1/worker/providers";
+import { allow, constant, defineFacet, deny, type Provider } from "@danik-51/a-pi-roam/v1";
+import { thingHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
+import { ModelProviderCode } from "@danik-51/a-pi-roam/v1/worker/providers";
 import { scripted } from "../../../src/api/v1/testing/faux-model-provider/worker.ts";
 import { CachedProvider, type CachedRequest, CachedRequests } from "./contract.ts";
 

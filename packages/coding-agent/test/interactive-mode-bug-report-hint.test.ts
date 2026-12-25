@@ -1,4 +1,4 @@
-import { type AssistantMessage, fauxAssistantMessage } from "@earendil-works/a-pi-ai";
+import { type AssistantMessage, fauxAssistantMessage } from "@danik-51/a-pi-ai";
 import { describe, expect, test, vi } from "vitest";
 import { formatCrashExtensionHint, InteractiveMode } from "../src/modes/interactive/interactive-mode.ts";
 

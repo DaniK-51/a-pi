@@ -1,6 +1,6 @@
 // Transcript Markdown resolves mentions and paths inside Elanor’s blocks, and draws GitHub's HTML (pictures as links).
 
-import { useLinkHref } from "@earendil-works/a-pi-roam/v1/web";
+import { useLinkHref } from "@danik-51/a-pi-roam/v1/web";
 import type { UrlTransform } from "@earendil-works/elanor-markdown/core";
 import {
 	CodeBlock,

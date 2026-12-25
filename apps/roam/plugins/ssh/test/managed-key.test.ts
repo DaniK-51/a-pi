@@ -7,7 +7,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import "@earendil-works/a-pi-roam/v1";
+import "@danik-51/a-pi-roam/v1";
 import { makeManagedKey } from "../managed-key.ts";
 
 describe("a key Pi makes", () => {

@@ -3,7 +3,7 @@
 // rename ask the sign-in check there. The sign-in plugin serves its share so too (`plugins/sign-in/base-routes.ts`):
 // `/v1` names neither prefix, so each keeps them.
 
-import type { HttpRoute, HttpRouteOptions } from "@earendil-works/chord/http";
+import type { HttpRoute, HttpRouteOptions } from "@danik-51/chord/http";
 import { BASE_PREFIX, OLD_BASE_PREFIX } from "./app.ts";
 
 /** Routes as a facet contributes them to `Http`: by `"<METHOD> <path>"`. */

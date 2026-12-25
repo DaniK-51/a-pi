@@ -12,9 +12,9 @@ import fs, { readlink, rm, unlink, writeFile } from "node:fs/promises";
 import { syncBuiltinESMExports } from "node:module";
 import { join } from "node:path";
 import { after, afterEach, describe, it, mock } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import type { TestServer } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import type { TestServer } from "@danik-51/a-pi-roam/v1/testing";
 import { folders, gitRepository, listing, plugin, serveSources, sourcesOf, staged, write } from "./sources-server.ts";
 
 const { temp, clean } = folders();

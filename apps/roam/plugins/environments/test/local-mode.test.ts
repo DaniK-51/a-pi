@@ -10,7 +10,7 @@ import { chmod, mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
 import {
 	Connection,
 	DaemonCommandsExecutionEnv,
@@ -20,7 +20,7 @@ import {
 	openProcess,
 	piEnvDaemons,
 	RemoteExecutionEnv,
-} from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import { localMode, type ThisDeviceEnvs, thisDeviceEnvs } from "../local-mode.ts";
 
 const DAEMON = "/opt/a-pi-env/a-pi-env";

@@ -1,4 +1,4 @@
-import { NOOP_TELEMETRY_CONTEXT, type TelemetrySpan } from "@earendil-works/a-pi-telemetry";
+import { NOOP_TELEMETRY_CONTEXT, type TelemetrySpan } from "@danik-51/a-pi-telemetry";
 import { describe, expect, it } from "vitest";
 import { buildBaseOptions } from "../src/api/simple-options.ts";
 import { generateImages } from "../src/images.ts";

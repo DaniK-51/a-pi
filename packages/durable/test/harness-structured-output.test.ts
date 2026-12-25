@@ -7,7 +7,7 @@ import {
 	fauxText,
 	fauxToolCall,
 	type ToolResultMessage,
-} from "@earendil-works/a-pi-ai";
+} from "@danik-51/a-pi-ai";
 import {
 	defineTool,
 	type JsonObject,
@@ -19,9 +19,9 @@ import {
 	type ToolRegistration,
 	ToolResultEntry,
 	ToolTask,
-} from "@earendil-works/a-pi-durable";
-import { nul, num, obj } from "@earendil-works/a-pi-schema";
-import type { JsonValue } from "@earendil-works/chord/json";
+} from "@danik-51/a-pi-durable";
+import { nul, num, obj } from "@danik-51/a-pi-schema";
+import type { JsonValue } from "@danik-51/chord/json";
 import { describe, expect, it } from "vitest";
 import { type ExecutionEnv, FileError } from "../src/env/index.ts";
 import { NodeExecutionEnv } from "../src/env/node.ts";

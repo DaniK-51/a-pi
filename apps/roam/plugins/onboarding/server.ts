@@ -2,15 +2,9 @@
 // (`Onboarding`, owner-only). A track's session is made at the owner's first press that needs it (`open`), not at the
 // plugin's start, so a Pi whose owners never take the tour gets none.
 
-import {
-	type Ctx,
-	defineFacet,
-	type PersonId,
-	type PiRoamPrincipal,
-	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { admitOwner, makeWorkspace, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { type Ctx, defineFacet, type PersonId, type PiRoamPrincipal, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { admitOwner, makeWorkspace, Things } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import { Onboarding } from "./contract.ts";
 import type { Track } from "./steps.ts";
 import { OnboardingStore, serveStore } from "./store.ts";

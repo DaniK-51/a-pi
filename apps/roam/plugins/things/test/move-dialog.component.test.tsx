@@ -8,12 +8,12 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { PHONE } from "@earendil-works/a-pi-roam/v1/testing";
-import { useRegistry } from "@earendil-works/a-pi-roam/v1/web";
-import { PageRoot } from "@earendil-works/a-pi-roam/v1/web/kit";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { PHONE } from "@danik-51/a-pi-roam/v1/testing";
+import { useRegistry } from "@danik-51/a-pi-roam/v1/web";
+import { PageRoot } from "@danik-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import moveProbe from "../../../test/plugins/move-probe/web.tsx";
 import { absent, present, type Tree, worldPage } from "../../../test/world-page.tsx";

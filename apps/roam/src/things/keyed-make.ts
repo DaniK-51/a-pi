@@ -31,7 +31,7 @@ import {
 	until,
 	type Watchable,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { thingsPlugin } from "./plugin.ts";
 

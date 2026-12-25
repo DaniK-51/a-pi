@@ -14,12 +14,12 @@ import type {
 	Transport,
 	Usage,
 	UserMessage,
-} from "@earendil-works/a-pi-ai";
-import type { Static } from "@earendil-works/a-pi-schema";
-import type { TelemetryContext } from "@earendil-works/a-pi-telemetry";
-import type { Context } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { WatchHandle } from "@earendil-works/chord/watch";
+} from "@danik-51/a-pi-ai";
+import type { Static } from "@danik-51/a-pi-schema";
+import type { TelemetryContext } from "@danik-51/a-pi-telemetry";
+import type { Context } from "@danik-51/chord/context";
+import type { JsonValue } from "@danik-51/chord/json";
+import type { WatchHandle } from "@danik-51/chord/watch";
 import type { ExecutionEnv, ShellOutputSkip, ShellOutputWindow } from "../env/index.ts";
 import type { SignalKey, SignalResult, SignalState, SignalToken } from "../signals.ts";
 import type {

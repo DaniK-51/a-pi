@@ -2,7 +2,7 @@
 // the live status, including on a phone where only changes and updates show a count.
 // A person who isn't an owner never holds the object (the frame's page hold asks only for an owner).
 
-import { ControlPlugins, type PluginsStatus } from "@earendil-works/a-pi-roam/v1/control";
+import { ControlPlugins, type PluginsStatus } from "@danik-51/a-pi-roam/v1/control";
 import {
 	ErrorIcon,
 	type Hold,
@@ -16,7 +16,7 @@ import {
 	useLinkHref,
 	useMe,
 	useMessages,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { ButtonLink } from "@earendil-works/elanor-react";
 import { useId } from "react";
 import { PluginsApp } from "./contract.web.ts";

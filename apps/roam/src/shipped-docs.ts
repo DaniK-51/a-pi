@@ -8,7 +8,7 @@
 // which `plugins/docs/test/doc-text.test.ts` holds under `PLUGIN_TEXT_MAX`; `test/shipped-docs.test.ts` holds every
 // whole doc under it.
 
-import type { Context } from "@earendil-works/chord/context";
+import type { Context } from "@danik-51/chord/context";
 import type { PluginText } from "./api/v1/shared/plugin-manifest.ts";
 import { REAL_ROOT } from "./install.ts";
 import {

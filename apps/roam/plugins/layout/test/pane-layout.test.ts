@@ -19,12 +19,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	type PersonId,
-	type Source,
-	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, type PersonId, type Source, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -33,7 +28,7 @@ import {
 	openPage,
 	PHONE,
 	thingsStore,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { TRACK_TRAVERSALS, TRAVERSALS_SETTLED } from "../../../test/held-traversals.ts";
 import {
 	at,

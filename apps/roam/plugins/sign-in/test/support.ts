@@ -5,9 +5,9 @@
 import { randomUUID } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Context, PiRoamPrincipal, PluginFacet, SignInId } from "@earendil-works/a-pi-roam/v1";
-import type { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { standInConfig } from "@earendil-works/a-pi-roam/v1/testing";
+import type { Context, PiRoamPrincipal, PluginFacet, SignInId } from "@danik-51/a-pi-roam/v1";
+import type { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { standInConfig } from "@danik-51/a-pi-roam/v1/testing";
 import { SIGNED_IN, serverCoreFacet } from "../../../test/base.ts";
 import { type World, world } from "../../../test/things/world.ts";
 import signInServer from "../server.ts";

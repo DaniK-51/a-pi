@@ -15,14 +15,14 @@ import {
 	deny,
 	type FacetHost,
 	type PiRoamPrincipal,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	admitOwner,
 	type ConfigEntryReport,
 	type ConfigState,
 	configFile,
 	type LayerRead,
-} from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import { type Entries, entriesOf } from "./keybindings-file.ts";
 import { KEYS_REPORTER, KeybindingsFile } from "./own.server.ts";
 import { type KeysLayerStatus, PiKeys, PiKeysFile, type StoredChanges } from "./own.ts";

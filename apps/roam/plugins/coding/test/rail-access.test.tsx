@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DESKTOP } from "@earendil-works/a-pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { DESKTOP } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { RailAccess } from "../rail-access.tsx";
 

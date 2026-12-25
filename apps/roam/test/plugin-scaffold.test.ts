@@ -17,7 +17,7 @@ import {
 	dashedNameWarning,
 	type NewPluginArgs,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { ROOT, version } from "../src/install.ts";
 import { checkPluginRepository } from "../src/plugin-kit/check.ts";
 import { newPluginProblems } from "../src/plugin-kit/input.ts";
@@ -144,23 +144,23 @@ describe("the files", () => {
 		assert.equal(published.license, "MIT");
 		assert.equal(published.repository, undefined);
 		assert.equal(published.type, "module");
-		assert.deepEqual(published.peerDependencies, { "@earendil-works/a-pi-roam": "^1.12.0" });
-		assert.equal(published.devDependencies["@earendil-works/a-pi-roam"], "1.12.0");
+		assert.deepEqual(published.peerDependencies, { "@danik-51/a-pi-roam": "^1.12.0" });
+		assert.equal(published.devDependencies["@danik-51/a-pi-roam"], "1.12.0");
 		assert.equal(published.overrides, undefined);
 		const release: PiRoamSource = {
 			kind: "release",
 			root: APP,
 			version: "1.12.0",
-			spec: "file:/r/DaniK-51-a-pi-roam-1.12.0.tgz",
-			overrides: { "@earendil-works/chord": "file:/r/DaniK-51-chord-1.12.0.tgz" },
+			spec: "file:/r/danik-51-a-pi-roam-1.12.0.tgz",
+			overrides: { "@danik-51/chord": "file:/r/danik-51-chord-1.12.0.tgz" },
 		};
 		const released = JSON.parse(
 			repositoryFiles({ name: "acme.reading-list", title: "R", description: "D" }, release, texts).get(
 				"package.json",
 			)!,
 		);
-		assert.equal(released.devDependencies["@earendil-works/a-pi-roam"], "file:/r/DaniK-51-a-pi-roam-1.12.0.tgz");
-		assert.deepEqual(released.peerDependencies, { "@earendil-works/a-pi-roam": "^1.12.0" });
+		assert.equal(released.devDependencies["@danik-51/a-pi-roam"], "file:/r/danik-51-a-pi-roam-1.12.0.tgz");
+		assert.deepEqual(released.peerDependencies, { "@danik-51/a-pi-roam": "^1.12.0" });
 		assert.deepEqual(released.overrides, release.overrides);
 	});
 });
@@ -370,8 +370,8 @@ describe("the longest name", () => {
 		assert.equal(name.length, 128);
 		const made = await scaffoldPlugin(request(join(dir, "long"), name), dir, ROAM, [], context);
 		// The repository's Biome base, as an install has it.
-		await mkdir(join(made.folder, "node_modules", "@earendil-works"), { recursive: true });
-		await symlink(APP, join(made.folder, "node_modules", "@earendil-works", "a-pi-roam"));
+		await mkdir(join(made.folder, "node_modules", "@danik-51"), { recursive: true });
+		await symlink(APP, join(made.folder, "node_modules", "@danik-51", "a-pi-roam"));
 		const formatted = await run("biome", ["check", "--write", "."], made.folder);
 		assert.equal(formatted.code, 0, formatted.output);
 		const checked = await run("biome", ["check", "--error-on-warnings", "."], made.folder);

@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import type { MachineProcess, MachineProcessOptions } from "@earendil-works/a-pi-roam/v1/worker/environments";
+import type { MachineProcess, MachineProcessOptions } from "@danik-51/a-pi-roam/v1/worker/environments";
 import { eventually } from "./until.ts";
 
 /** Shell code to publish the shell's pid in `path`. A reader must never see the empty file between open and write. */

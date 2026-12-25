@@ -13,8 +13,8 @@ import {
 	OffPlugins,
 	type PiRoamPrincipal,
 	type PluginName,
-} from "@earendil-works/a-pi-roam/v1";
-import type { PageOptions } from "@earendil-works/chord/web";
+} from "@danik-51/a-pi-roam/v1";
+import type { PageOptions } from "@danik-51/chord/web";
 import { aboutExcluded } from "../excluded-names.ts";
 
 /** What Chord's page reports (`startPage`'s `onError`). */

@@ -3,14 +3,8 @@
 // registry or remote through the base's `check` (reads only: never a retry, never an install), four at a time, each
 // result kept with the running artifact, request and record revision it judged. A refused source is never asked.
 
-import {
-	type Artifact,
-	type Context,
-	epochNow,
-	type PluginSourceKey,
-	type UpdateCheck,
-} from "@earendil-works/a-pi-roam/v1";
-import type { ListedSource } from "@earendil-works/a-pi-roam/v1/server";
+import { type Artifact, type Context, epochNow, type PluginSourceKey, type UpdateCheck } from "@danik-51/a-pi-roam/v1";
+import type { ListedSource } from "@danik-51/a-pi-roam/v1/server";
 import type { SourceUpdateRow } from "./sources-store.ts";
 
 /** How many sources are asked at once: N sources take at most ⌈N / 4⌉ checks' time (each bounded by the base). */

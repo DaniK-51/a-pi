@@ -15,13 +15,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type PluginRow, until } from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PluginRow, until } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { ids, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { manifestOf, onlyBuiltIns, written } from "./support.ts";
 
 /** A server facet that loads. */
-const FACET = 'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const FACET = 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** The built-in copied: a server-only plugin of a few files. */
 const BUILT_IN = fileURLToPath(new URL("../plugins/shell-env/", import.meta.url));

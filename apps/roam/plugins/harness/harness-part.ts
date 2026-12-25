@@ -9,7 +9,7 @@ import type {
 	ToolExecutionResult,
 	ToolPark,
 	ToolRegistration,
-} from "@earendil-works/a-pi-durable";
+} from "@danik-51/a-pi-durable";
 import type {
 	AnyKind,
 	Context,
@@ -25,15 +25,9 @@ import type {
 	ThingInterface,
 	Workspace,
 	WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import type { AgentKind } from "@earendil-works/a-pi-roam/v1/sessions";
-import type {
-	Agent,
-	ConversationId,
-	ExecutionEnv,
-	Extension,
-	PromptSection,
-} from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1";
+import type { AgentKind } from "@danik-51/a-pi-roam/v1/sessions";
+import type { Agent, ConversationId, ExecutionEnv, Extension, PromptSection } from "@danik-51/a-pi-roam/v1/worker";
 
 /**
  * Where a thing is in the list its kind's part was given, once that give is installed: the nearest (`"last"`: in

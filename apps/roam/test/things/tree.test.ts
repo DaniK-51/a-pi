@@ -22,9 +22,9 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { makeThing, ThingKinds, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { makeThing, ThingKinds, Things } from "@danik-51/a-pi-roam/v1/server";
+import { ids, within } from "@danik-51/a-pi-roam/v1/testing";
 import { ThingsStore, WorkspaceKinds } from "../../src/things/contract.server.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";
 import { eventually } from "../until.ts";

@@ -3,7 +3,7 @@
 // session defaults in a session would shape nothing). The make catalog is built once per registries' generation;
 // `makes` is computed from it and the caller's rung, never stored.
 
-import { arr, type ConfigLayer, KindName, type Static, type TableItem } from "@earendil-works/a-pi-roam/v1";
+import { arr, type ConfigLayer, KindName, type Static, type TableItem } from "@danik-51/a-pi-roam/v1";
 import { covers } from "./declaration.ts";
 import type { KindInfo, Make } from "./kind.ts";
 import type { KindFacts } from "./kind-facts.ts";

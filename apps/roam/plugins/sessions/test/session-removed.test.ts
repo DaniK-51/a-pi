@@ -2,7 +2,7 @@
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet, type SessionId } from "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, defineFacet, type SessionId } from "@danik-51/a-pi-roam/v1";
 import { eventually } from "../../../test/until.ts";
 import { SessionRemoved } from "../contract.server.ts";
 import { sessionsServer } from "./sessions.ts";

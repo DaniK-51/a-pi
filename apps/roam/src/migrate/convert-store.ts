@@ -8,8 +8,8 @@
 // name pre-reset versions. The store schema's marker (Chord's entry 4) is the caller's, after the commit.
 
 import type { DatabaseSync, SQLInputValue } from "node:sqlite";
-import { apply, type Op } from "@earendil-works/chord/delta";
-import type { JsonValue } from "@earendil-works/chord/json";
+import { apply, type Op } from "@danik-51/chord/delta";
+import type { JsonValue } from "@danik-51/chord/json";
 import {
 	LEGACY_CELLS,
 	LEGACY_DOCUMENTS,

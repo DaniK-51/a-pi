@@ -2,7 +2,7 @@
 // Whole and live: the World asks it again when a group, a member, a name or a workspace changes. One pass over the
 // groups' cache and a keyed read of each one's members: no walk of anything else.
 
-import type { GroupId, PersonId } from "@earendil-works/a-pi-roam/v1";
+import type { GroupId, PersonId } from "@danik-51/a-pi-roam/v1";
 import type { Caches } from "./caches.ts";
 import type { Caller } from "./contract.ts";
 import type { ListReads } from "./list-rows.ts";

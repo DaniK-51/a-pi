@@ -26,7 +26,7 @@ import { join } from "node:path";
 import { after, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import type { ApplyAnswer } from "@earendil-works/a-pi-roam/v1/server";
+import type { ApplyAnswer } from "@danik-51/a-pi-roam/v1/server";
 import { chromiumPath } from "../../src/api/v1/testing/chromium-path.ts";
 import { askServer } from "../../src/local-socket.ts";
 import { ASKED, PAYLOAD_MADE } from "../plugins/probe/contract.ts";
@@ -50,7 +50,7 @@ if (PI_ROAM_RELEASE === undefined) throw new Error("release.test.ts: set PI_ROAM
 
 /** The install's node_modules and the installed package. */
 const MODULES = join(PI_ROAM_RELEASE, "node_modules");
-const PACKAGE = join(MODULES, "@earendil-works", "a-pi-roam");
+const PACKAGE = join(MODULES, "@danik-51", "a-pi-roam");
 
 /** Node's arguments that run the installed command. */
 const ROAM = [join(PACKAGE, "dist", "a-pi-roam.js")];
@@ -68,7 +68,7 @@ const root = await temporaryHome("a-pi-roam-release-test-");
 after(() => rm(root, { recursive: true, force: true }));
 
 /** Prints this machine's daemon as the installed Pi Roam finds it, then the version it answers with when started. */
-const DAEMON_PROBE = `import { Connection, piEnvDaemons } from "@earendil-works/a-pi-roam/v1/server";
+const DAEMON_PROBE = `import { Connection, piEnvDaemons } from "@danik-51/a-pi-roam/v1/server";
 const { local } = piEnvDaemons();
 const connection = new Connection({ command: [local] });
 try {
@@ -78,8 +78,8 @@ try {
 }`;
 
 /** Prints each shipped doc's topic, how the installed reader answers it, and its first line. */
-const SHIPPED_DOCS_PROBE = `import { BACKGROUND_CONTEXT } from "@earendil-works/a-pi-roam/v1";
-import { readShippedDoc, SHIPPED_DOCS } from "@earendil-works/a-pi-roam/v1/server";
+const SHIPPED_DOCS_PROBE = `import { BACKGROUND_CONTEXT } from "@danik-51/a-pi-roam/v1";
+import { readShippedDoc, SHIPPED_DOCS } from "@danik-51/a-pi-roam/v1/server";
 for (const { topic } of SHIPPED_DOCS) {
 	const read = await readShippedDoc(topic, BACKGROUND_CONTEXT);
 	console.log(topic + " " + read.kind + " " + (read.kind === "text" ? read.text.split("\\n")[0] : ""));
@@ -138,7 +138,7 @@ describe("the installed release", () => {
 			[
 				"--input-type=module",
 				"-e",
-				'import { TEST_MODEL_PROVIDER } from "@earendil-works/a-pi-roam/v1/testing"; import { readdirSync } from "node:fs"; console.log(readdirSync(TEST_MODEL_PROVIDER).sort().join(" "));',
+				'import { TEST_MODEL_PROVIDER } from "@danik-51/a-pi-roam/v1/testing"; import { readdirSync } from "node:fs"; console.log(readdirSync(TEST_MODEL_PROVIDER).sort().join(" "));',
 			],
 			{ cwd: PI_ROAM_RELEASE, env: { ...process.env, NODE_TEST_CONTEXT: undefined } },
 		);
@@ -228,7 +228,7 @@ describe("the installed release", () => {
 		});
 		const [daemon, version] = found.stdout.trim().split("\n");
 		const system = `${process.platform === "win32" ? "windows" : process.platform}-${process.arch}`;
-		const installed = join(await realpath(MODULES), "@earendil-works", "a-pi-env");
+		const installed = join(await realpath(MODULES), "@danik-51", "a-pi-env");
 		assert.equal(daemon, join(installed, "bin", `a-pi-env-${system}`, "a-pi-env"));
 		assert.match(version, /^\d+\.\d+\.\d+/, "the installed daemon answered");
 		// The bundled server's environments plugin decides This device's mode in its setup: without a daemon the start
@@ -292,9 +292,9 @@ describe("the installed release", () => {
 		const modules = join(nested, "node_modules");
 		assert.deepEqual(
 			(await readdir(modules)).filter((name) => !name.startsWith(".")),
-			["@earendil-works"],
+			["@danik-51"],
 		);
-		const installed = join(modules, "@earendil-works", "a-pi-roam");
+		const installed = join(modules, "@danik-51", "a-pi-roam");
 		assert.ok((await readdir(join(installed, "node_modules"))).includes("quickjs-wasi"));
 		assert.ok((await readdir(join(installed, "node_modules", "@earendil-works"))).includes("pi-images"));
 		const dataDir = join(root, "nested-data");
@@ -403,7 +403,7 @@ describe("the installed release", () => {
 		const plugin = join(dataDir, "plugins", "hello");
 		await mkdir(join(plugin, "test"), { recursive: true });
 		for (const [name, text] of Object.entries(HELLO)) await writeFile(join(plugin, name), text);
-		// The author's project resolves `@earendil-works/a-pi-roam` from the install, as an npm dependency would.
+		// The author's project resolves `@danik-51/a-pi-roam` from the install, as an npm dependency would.
 		await symlink(MODULES, join(plugin, "node_modules"));
 		const checked = await run(process.execPath, [TSC, "-p", plugin]).catch((error: { stdout: string }) => error);
 		assert.equal(checked.stdout, "", "the plugin type-checks against the installed API");
@@ -559,7 +559,7 @@ describe("the installed release", () => {
 		}).catch((error: { stdout: string }) => error);
 		assert.match(
 			outside.stdout,
-			/^outside\.tsx\(\d+,\d+\): error TS2305: Module '"@earendil-works\/a-pi-roam\/v1\/web"' has no exported member 'AbcIcon'\.\n$/,
+			/^outside\.tsx\(\d+,\d+\): error TS2305: Module '"@danik-51\/a-pi-roam\/v1\/web"' has no exported member 'AbcIcon'\.\n$/,
 		);
 	});
 });
@@ -589,7 +589,7 @@ const HELLO = {
 		include: ["contract.ts", "server.ts", "worker.ts"],
 	}),
 	"contract.ts": [
-		'import { method, obj, oneOf, plugin, Server, Session, SessionId, str } from "@earendil-works/a-pi-roam/v1";',
+		'import { method, obj, oneOf, plugin, Server, Session, SessionId, str } from "@danik-51/a-pi-roam/v1";',
 		"",
 		"/** The maker of the plugin's names: its plugin name. */",
 		'export const hello = plugin("someone.hello");',
@@ -612,8 +612,8 @@ const HELLO = {
 		"});",
 	].join("\n"),
 	"server.ts": [
-		'import { constant, contribute, defineFacet, forbidden } from "@earendil-works/a-pi-roam/v1";',
-		'import { ServerCommands } from "@earendil-works/a-pi-roam/v1/server";',
+		'import { constant, contribute, defineFacet, forbidden } from "@danik-51/a-pi-roam/v1";',
+		'import { ServerCommands } from "@danik-51/a-pi-roam/v1/server";',
 		'import { Hello, hello } from "./contract.ts";',
 		"",
 		"/** What the greeting says in `tone`. */",
@@ -630,9 +630,9 @@ const HELLO = {
 		"});",
 	].join("\n"),
 	"worker.ts": [
-		'import { constant, defineFacet, obj, str } from "@earendil-works/a-pi-roam/v1";',
-		'import { defineExtension, defineTool, WorkerRuntime } from "@earendil-works/a-pi-roam/v1/worker";',
-		'import { HarnessPlugins } from "@earendil-works/a-pi-roam/v1/worker/harness";',
+		'import { constant, defineFacet, obj, str } from "@danik-51/a-pi-roam/v1";',
+		'import { defineExtension, defineTool, WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";',
+		'import { HarnessPlugins } from "@danik-51/a-pi-roam/v1/worker/harness";',
 		'import { hello, Where } from "./contract.ts";',
 		"",
 		"/** `hello__greet`, in every conversation: the agent greets someone. */",
@@ -659,8 +659,8 @@ const HELLO = {
 		'import assert from "node:assert/strict";',
 		'import { it } from "node:test";',
 		'import { fileURLToPath } from "node:url";',
-		'import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";',
-		'import { ids, testPlugin } from "@earendil-works/a-pi-roam/v1/testing";',
+		'import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";',
+		'import { ids, testPlugin } from "@danik-51/a-pi-roam/v1/testing";',
 		'import { Hello } from "../contract.ts";',
 		"",
 		'it("greets a person, loud; the server itself is refused", async () => {',
@@ -686,10 +686,10 @@ const HELLO = {
 		'import assert from "node:assert/strict";',
 		'import { it } from "node:test";',
 		'import { fileURLToPath } from "node:url";',
-		'import { BACKGROUND_CONTEXT as context, sessionOf } from "@earendil-works/a-pi-roam/v1";',
-		'import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";',
-		'import { makeWorkspace, Things } from "@earendil-works/a-pi-roam/v1/server";',
-		'import { ids, testServer } from "@earendil-works/a-pi-roam/v1/testing";',
+		'import { BACKGROUND_CONTEXT as context, sessionOf } from "@danik-51/a-pi-roam/v1";',
+		'import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";',
+		'import { makeWorkspace, Things } from "@danik-51/a-pi-roam/v1/server";',
+		'import { ids, testServer } from "@danik-51/a-pi-roam/v1/testing";',
 		'import { Hello, Where } from "../contract.ts";',
 		"",
 		'it("greets a person over /chord, and runs on a session\'s worker of its own", async () => {',
@@ -719,9 +719,9 @@ const HELLO = {
 		'import assert from "node:assert/strict";',
 		'import { it } from "node:test";',
 		'import { fileURLToPath } from "node:url";',
-		'import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";',
-		'import { TEST_MODEL_PROVIDER, testHarness, testServer } from "@earendil-works/a-pi-roam/v1/testing";',
-		'import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/a-pi-roam/v1/worker";',
+		'import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";',
+		'import { TEST_MODEL_PROVIDER, testHarness, testServer } from "@danik-51/a-pi-roam/v1/testing";',
+		'import { fauxAssistantMessage, fauxText, fauxToolCall } from "@danik-51/a-pi-roam/v1/worker";',
 		"",
 		'it("greets from a script the agent runs on a faux model", async () => {',
 		'	const root = fileURLToPath(new URL("../", import.meta.url));',
@@ -772,9 +772,9 @@ const PAGE = {
 	"web.tsx": [
 		'import { Collapsible } from "@base-ui/react/collapsible";',
 		'import { Collapsible as ElanorCollapsible } from "@earendil-works/elanor-react";',
-		'import { checkValue, defineFacet, int, obj } from "@earendil-works/a-pi-roam/v1";',
-		'import { LanIcon } from "@earendil-works/a-pi-roam/v1/web";',
-		'import { PageRoot } from "@earendil-works/a-pi-roam/v1/web/kit";',
+		'import { checkValue, defineFacet, int, obj } from "@danik-51/a-pi-roam/v1";',
+		'import { LanIcon } from "@danik-51/a-pi-roam/v1/web";',
+		'import { PageRoot } from "@danik-51/a-pi-roam/v1/web/kit";',
 		'import { lexer } from "marked";',
 		'import { createPortal } from "react-dom";',
 		"",
@@ -800,7 +800,7 @@ const PAGE = {
 		"}",
 	].join("\n"),
 	"outside.tsx": [
-		'import { AbcIcon } from "@earendil-works/a-pi-roam/v1/web";',
+		'import { AbcIcon } from "@danik-51/a-pi-roam/v1/web";',
 		"",
 		"export const icon = <AbcIcon />;",
 	].join("\n"),

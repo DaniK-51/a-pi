@@ -1,7 +1,7 @@
 import { createHook } from "node:async_hooks";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
+import { InMemoryTelemetryContext } from "@danik-51/a-pi-telemetry";
 import { afterEach, beforeEach, describe, expect, expectTypeOf, it, vi } from "vitest";
 import { type Context, BACKGROUND_CONTEXT as context, withCancel, withTelemetry } from "../../src/context/index.ts";
 import {

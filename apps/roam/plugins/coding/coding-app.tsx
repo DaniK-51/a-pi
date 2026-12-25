@@ -1,15 +1,8 @@
 // The coding app (`pi.coding.app`, target §20): a global app drawing the rail beside the main area, which follows the
 // focus. Its frame keeps the rail's state for its whole life.
 
-import {
-	type PathRow,
-	PI_WORKSPACE,
-	Pi,
-	type SessionId,
-	sessionOf,
-	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { type PathRow, PI_WORKSPACE, Pi, type SessionId, sessionOf, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	type AppProps,
 	ErrorLine,
@@ -23,8 +16,8 @@ import {
 	useSheet,
 	useWorkspace,
 	type ViewRoute,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { useViewOrder, type ViewPick } from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { useViewOrder, type ViewPick } from "@danik-51/a-pi-roam/v1/web/kit";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { AppFrame, BelowTitleRow, Inset } from "./app-frame.tsx";
 import { type CodingRoute, INBOX, MAIN } from "./app-route.ts";

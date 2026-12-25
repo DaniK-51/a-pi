@@ -1,9 +1,9 @@
 // The public address on the page: its kind's title and icon, its Settings part, and its offer of a host name where a
 // link would work only on this device (`PublicAddressParts`). It has no view of its own: a press opens its Settings.
 
-import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
-import { PublicIcon, thingPage } from "@earendil-works/a-pi-roam/v1/web";
-import { PublicAddressParts } from "@earendil-works/a-pi-roam/v1/web/things";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { PublicIcon, thingPage } from "@danik-51/a-pi-roam/v1/web";
+import { PublicAddressParts } from "@danik-51/a-pi-roam/v1/web/things";
 import { HostNameOffer } from "./address-parts.tsx";
 import { AddressSettings, SETTINGS_READ } from "./address-settings.tsx";
 import { PublicAddressKind } from "./contract.ts";

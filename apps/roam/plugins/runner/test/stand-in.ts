@@ -19,7 +19,7 @@
 import { spawn } from "node:child_process";
 import { connect, type Socket } from "node:net";
 import { join } from "node:path";
-import type { FromWorker, PluginScript, Runs, ToWorker } from "@earendil-works/a-pi-roam/v1/server";
+import type { FromWorker, PluginScript, Runs, ToWorker } from "@danik-51/a-pi-roam/v1/server";
 import { workerControl, workerMessage } from "../../../test/worker-control.ts";
 
 /** A set of worker scripts: the stand-in reads only each plugin's name and directory and its script's digest. */

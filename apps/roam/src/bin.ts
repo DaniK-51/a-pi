@@ -18,16 +18,16 @@ import {
 	type JsonValue,
 	reportError,
 	reportWarning,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type {
 	ApplyAnswer,
 	ConfigCheck,
 	LayerRead,
 	PluginListAnswer,
 	SwitchAnswer,
-} from "@earendil-works/a-pi-roam/v1/server";
-import { type Context, BACKGROUND_CONTEXT as context, withAbortSignal } from "@earendil-works/chord/context";
-import { processLock } from "@earendil-works/chord/workers";
+} from "@danik-51/a-pi-roam/v1/server";
+import { type Context, BACKGROUND_CONTEXT as context, withAbortSignal } from "@danik-51/chord/context";
+import { processLock } from "@danik-51/chord/workers";
 import { configSourceText } from "./api/v1/shared/config-layer.ts";
 import { hostNameOf } from "./api/v1/shared/host-name.ts";
 import { pluginNameProblem } from "./api/v1/shared/plugin.ts";
@@ -127,7 +127,7 @@ Commands:
              Make a plugin repository in a new folder (outside every plugin root): a starter counter kind with a view
              and its tests, plugin.json, README, CHANGELOG, the tsconfig and Biome config. With the Pi running it is
              added as a plugin source and rolled out; else start the Pi, then a-pi-roam plugin install <folder>.
-             --release: depend on a local release (npm run release:roam:local) instead of @earendil-works/a-pi-roam from
+             --release: depend on a local release (npm run release:roam:local) instead of @danik-51/a-pi-roam from
              npm; exit 1 when it wasn't made, or its install failed
   plugin check [<folder>] [--json]
              Check a plugin's repository (the working folder by default) as Pi Roam would load it: one line per

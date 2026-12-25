@@ -30,7 +30,7 @@ import {
 	type PluginMarks,
 	type PluginName,
 	type PluginOrigin,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type {
 	ApplyChange,
 	ApplyWhy,
@@ -39,7 +39,7 @@ import type {
 	PluginsStatus,
 	SourceRow,
 	UpdatesState,
-} from "@earendil-works/a-pi-roam/v1/control";
+} from "@danik-51/a-pi-roam/v1/control";
 import {
 	type AppProps,
 	ConfirmSheet,
@@ -64,8 +64,8 @@ import {
 	useSheet,
 	ValueRow,
 	WarningIcon,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { pluginIcon, useDialog, usePluginWords } from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { pluginIcon, useDialog, usePluginWords } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Button, Heading, InlineCode, Stack, Text } from "@earendil-works/elanor-react";
 import { type ReactNode, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useState } from "react";
 import { AddPluginRow } from "./add-plugin.tsx";

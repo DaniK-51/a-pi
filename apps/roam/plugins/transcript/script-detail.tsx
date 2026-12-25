@@ -1,7 +1,7 @@
 // Code mode's card's detail in the steps view (target §18, "Tool cards"): the script's calls, then its output.
 // A call's output lives only while it runs: an opened call over without one says it isn't kept.
 
-import { useMessages, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
+import { useMessages, useRegistry } from "@danik-51/a-pi-roam/v1/web";
 import { Text } from "@earendil-works/elanor-react";
 import { memo, useMemo } from "react";
 import { CallImages, type CallPart, CallParts, DescriptionWords, OUTPUT_PART, StepEnd } from "./call-parts.tsx";

@@ -15,9 +15,9 @@
 // keeping the model; or the location page (`location-page.tsx`) over the defaults' location, its machine chip after the
 // place's. No default keys.
 
-import { type FacetSelf, type KindName, PI_WORKSPACE, Pi, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import type { ModelChoice } from "@earendil-works/a-pi-roam/v1/harness";
-import { rankLabel } from "@earendil-works/a-pi-roam/v1/mentions";
+import { type FacetSelf, type KindName, PI_WORKSPACE, Pi, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { ModelChoice } from "@danik-51/a-pi-roam/v1/harness";
+import { rankLabel } from "@danik-51/a-pi-roam/v1/mentions";
 import {
 	AutoAwesomeIcon,
 	CheckIcon,
@@ -30,20 +30,15 @@ import {
 	useNames,
 	useRolePlaces,
 	useWorkspace,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import {
 	CommandGroup,
 	CommandItem,
 	useCommandMenuChip,
 	useCommandMenuInput,
 	useCommandMenuQuery,
-} from "@earendil-works/a-pi-roam/v1/web/commands";
-import {
-	ModelChoices,
-	shownChoice,
-	ThinkingChoices,
-	useSessionModels,
-} from "@earendil-works/a-pi-roam/v1/web/providers";
+} from "@danik-51/a-pi-roam/v1/web/commands";
+import { ModelChoices, shownChoice, ThinkingChoices, useSessionModels } from "@danik-51/a-pi-roam/v1/web/providers";
 import { useMemo, useState } from "react";
 import { SessionDefaultsKind } from "./contract.ts";
 import type { MakeDefaultCommandProps } from "./contract.web.ts";

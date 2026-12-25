@@ -5,7 +5,7 @@
 // machine from `/`: nothing of Pi's is on it to hide. Its HTTP requests go through `a-pi-env http` on the same
 // connection (`connectionFetch`). The keeper closes what a connect opened.
 
-import type { Context, FolderPath, Reference } from "@earendil-works/a-pi-roam/v1";
+import type { Context, FolderPath, Reference } from "@danik-51/a-pi-roam/v1";
 import {
 	connectionFetch,
 	piEnvDaemons,
@@ -13,12 +13,12 @@ import {
 	RemoteExecutionEnv,
 	remoteUploadsDir,
 	sshConnection,
-} from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import {
 	keptTerminals,
 	type MachineConnection,
 	type MachineConnector,
-} from "@earendil-works/a-pi-roam/v1/server/environments";
+} from "@danik-51/a-pi-roam/v1/server/environments";
 import type { SshAccess } from "./access.ts";
 import { SshHost, type SshHostId } from "./contract.ts";
 import { problemOf } from "./problems.ts";

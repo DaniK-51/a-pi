@@ -9,9 +9,9 @@
 import { mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { FauxResponseStep } from "@earendil-works/a-pi-ai";
-import { ProviderDoc } from "@earendil-works/a-pi-durable";
-import { createNodePiImages } from "@earendil-works/a-pi-durable/images/pi-images/node";
+import type { FauxResponseStep } from "@danik-51/a-pi-ai";
+import { ProviderDoc } from "@danik-51/a-pi-durable";
+import { createNodePiImages } from "@danik-51/a-pi-durable/images/pi-images/node";
 import {
 	BACKGROUND_CONTEXT,
 	type PiRoamPrincipal,
@@ -24,17 +24,17 @@ import {
 	until,
 	uuidv7,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { conversationKey, type Location } from "@earendil-works/a-pi-roam/v1/harness";
-import type { ProviderId } from "@earendil-works/a-pi-roam/v1/providers";
-import { callerKey, makeWorkspace, ServerRuntime, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { conversationKey, type Location } from "@danik-51/a-pi-roam/v1/harness";
+import type { ProviderId } from "@danik-51/a-pi-roam/v1/providers";
+import { callerKey, makeWorkspace, ServerRuntime, Things } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	fauxProvider,
 	type Message,
 	ROOT_CONVERSATION_ID,
 	type SettledSubmissionRecord,
-} from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import {
 	type HeldThing,
 	HeldThings,
@@ -44,7 +44,7 @@ import {
 	SessionHarness,
 	SessionSettings,
 	thingHarness,
-} from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
 import {
 	type ChordStore,
 	createHost,
@@ -53,9 +53,9 @@ import {
 	type Host,
 	type HostError,
 	memoryLinkPair,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import { createPluginRuntime, type PluginRuntime, type PluginScript } from "@earendil-works/chord/plugins/runtime";
+} from "@danik-51/chord";
+import type { Context } from "@danik-51/chord/context";
+import { createPluginRuntime, type PluginRuntime, type PluginScript } from "@danik-51/chord/plugins/runtime";
 import harnessWorker from "../../../../plugins/harness/worker.ts";
 import { serveHolding } from "../../../../plugins/sessions/holding.ts";
 import { sessionMentionWorker } from "../../../../plugins/sessions/session-expansion.ts";

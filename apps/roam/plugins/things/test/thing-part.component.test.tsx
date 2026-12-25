@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, type IdOf, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { defineFacet, type IdOf, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	type RouteShape,
 	ThingPart,
@@ -14,7 +14,7 @@ import {
 	thingPage,
 	useLocate,
 	useThing,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { BellKind, messages } from "../../../test/plugins/hooks-probe/contract.ts";
 import { worldPage } from "../../../test/world-page.tsx";

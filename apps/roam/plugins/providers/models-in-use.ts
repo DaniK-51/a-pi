@@ -36,9 +36,9 @@ import {
 	type Watchable,
 	withAbortSignal,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
-import { type AnyModel, hold, isModelType } from "@earendil-works/a-pi-roam/v1/worker";
-import type { InterfaceHeld, SessionObjects, SessionSettings } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { type AnyModel, hold, isModelType } from "@danik-51/a-pi-roam/v1/worker";
+import type { InterfaceHeld, SessionObjects, SessionSettings } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { CompatibleStreams } from "./compatible-requests.ts";
 import {
 	type ModelId,

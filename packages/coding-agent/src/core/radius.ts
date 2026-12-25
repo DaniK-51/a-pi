@@ -1,5 +1,5 @@
-import type { Api, Model, ProviderResponse } from "@earendil-works/a-pi-ai";
-import { DEFAULT_RADIUS_GATEWAY, normalizeRadiusGatewayUrl } from "@earendil-works/a-pi-ai/providers/radius-config";
+import type { Api, Model, ProviderResponse } from "@danik-51/a-pi-ai";
+import { DEFAULT_RADIUS_GATEWAY, normalizeRadiusGatewayUrl } from "@danik-51/a-pi-ai/providers/radius-config";
 import type { AgentSession } from "./agent-session.ts";
 
 export const RADIUS_PROVIDER_ID = "radius";

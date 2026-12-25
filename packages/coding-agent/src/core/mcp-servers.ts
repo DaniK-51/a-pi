@@ -7,7 +7,7 @@
  * a-pi-mcp's shared `mcpServers` fields and pi's own), as validated here.
  */
 
-import { validateMcpServerConfig as validateMcpServerFields } from "@earendil-works/a-pi-mcp";
+import { validateMcpServerConfig as validateMcpServerFields } from "@danik-51/a-pi-mcp";
 import type { McpHttpServerEntry, McpStdioServerEntry } from "./mcp-config-schema.ts";
 
 export type { McpOAuthConfig } from "./mcp-config-schema.ts";

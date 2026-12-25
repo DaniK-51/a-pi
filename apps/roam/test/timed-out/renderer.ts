@@ -2,7 +2,7 @@
 // and a page paused by a dialog answers nothing. The wait's name must survive.
 
 import { after, before, it } from "node:test";
-import { Browser } from "@earendil-works/a-pi-roam/v1/testing";
+import { Browser } from "@danik-51/a-pi-roam/v1/testing";
 
 let opener: Browser;
 let modal: Browser;

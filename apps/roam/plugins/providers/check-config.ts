@@ -3,7 +3,7 @@
 // setters, `replaceConfig`, owners' key values, the agents' tool through the setters). A refusal is a value-free text:
 // it names fields and rules, never a value from the configuration.
 
-import { checkValue, type MessageData } from "@earendil-works/a-pi-roam/v1";
+import { checkValue, type MessageData } from "@danik-51/a-pi-roam/v1";
 import { isReference } from "./config-value.ts";
 import { messages } from "./messages.ts";
 import { FileProvider, type FileProviderValue } from "./models-file-schema.ts";

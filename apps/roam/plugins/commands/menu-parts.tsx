@@ -7,8 +7,8 @@
 // A choice that goes on keeps its continue where the field's Tab finds it (`Menu.continues`, by the row's element,
 // which the field names as its active descendant).
 
-import { type EpochMs, type MessageData, NO_TIME } from "@earendil-works/a-pi-roam/v1";
-import { type CommandResult, useMessages, useMessageText } from "@earendil-works/a-pi-roam/v1/web";
+import { type EpochMs, type MessageData, NO_TIME } from "@danik-51/a-pi-roam/v1";
+import { type CommandResult, useMessages, useMessageText } from "@danik-51/a-pi-roam/v1/web";
 import { Chip, SearchDialog, Stack, Text } from "@earendil-works/elanor-react";
 import {
 	type ComponentType,

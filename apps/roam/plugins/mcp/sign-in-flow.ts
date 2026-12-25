@@ -16,8 +16,8 @@ import {
 	type PiRoamPrincipal,
 	type Static,
 	withAbortSignal,
-} from "@earendil-works/a-pi-roam/v1";
-import type { MachineFetch } from "@earendil-works/a-pi-roam/v1/environments";
+} from "@danik-51/a-pi-roam/v1";
+import type { MachineFetch } from "@danik-51/a-pi-roam/v1/environments";
 import {
 	type Block,
 	completeMcpSignIn,
@@ -32,15 +32,15 @@ import {
 	ThingBlocks,
 	Things,
 	waitForLoopbackSignIn,
-} from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import {
 	type CredentialFlow,
 	type CredentialInteraction,
 	OAUTH_CALLBACK_PATH,
 	type OAuthReturnHandler,
 	returnPageHtml,
-} from "@earendil-works/a-pi-roam/v1/server/auth";
-import { type MachineKeep, machineFetch } from "@earendil-works/a-pi-roam/v1/server/environments";
+} from "@danik-51/a-pi-roam/v1/server/auth";
+import { type MachineKeep, machineFetch } from "@danik-51/a-pi-roam/v1/server/environments";
 import { type Challenge, McpConnection } from "./connection.ts";
 import { type McpServerId, McpServerKind } from "./contract.ts";
 import { type FileCredential, type FileTarget, type McpCredential, PI_CLIENT, targetKey } from "./credential.ts";

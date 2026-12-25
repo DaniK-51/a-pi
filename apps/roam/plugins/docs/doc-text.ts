@@ -2,8 +2,8 @@
 // top-level headings, as the page reads them) with their keys `h<n>`, what a section key or heading answers, lossless
 // parts of any text, and the outline's pages. Pure: the server reads the file, these cut it.
 
-import { invalid } from "@earendil-works/a-pi-roam/v1";
-import { Marked, type Tokens } from "@earendil-works/a-pi-roam/v1/server";
+import { invalid } from "@danik-51/a-pi-roam/v1";
+import { Marked, type Tokens } from "@danik-51/a-pi-roam/v1/server";
 import { DOCS_READ } from "./tool-names.ts";
 
 /** A doc's heading: its key (`h<n>`, its 1-based index in the doc), level (1 to 6), text, and where its line starts. */

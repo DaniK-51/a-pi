@@ -18,7 +18,7 @@ import {
 	reportError,
 	type TableItem,
 	untilAborted,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { ShellEnv, type ShellVariableFollower, ShellVariableFollowers } from "./contract.server.ts";
 import { EnvWatch, systemWatchDeps, type WatchDeps } from "./env-watch.ts";
 

@@ -4,16 +4,11 @@
 import { rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import {
-	BACKGROUND_CONTEXT as context,
-	type KindName,
-	type PersonId,
-	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { type AttemptId, flowOf } from "@earendil-works/a-pi-roam/v1/auth";
-import { makeThing, ServerRuntime, Things, thingIdFor } from "@earendil-works/a-pi-roam/v1/server";
-import { CredentialSignIns } from "@earendil-works/a-pi-roam/v1/server/auth";
-import { caseServer } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type KindName, type PersonId, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { type AttemptId, flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import { makeThing, ServerRuntime, Things, thingIdFor } from "@danik-51/a-pi-roam/v1/server";
+import { CredentialSignIns } from "@danik-51/a-pi-roam/v1/server/auth";
+import { caseServer } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	builtInModelProviders,
 	CompatibleKind,

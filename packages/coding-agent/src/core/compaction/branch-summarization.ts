@@ -5,10 +5,10 @@
  * a summary of the branch being left so context isn't lost.
  */
 
-import type { AgentMessage, StreamFn, ThinkingLevel } from "@earendil-works/a-pi-agent-core";
-import type { RetryCallbacks, RetryPolicy } from "@earendil-works/a-pi-ai";
-import { contentText, normalizeContext } from "@earendil-works/a-pi-ai";
-import type { Model, SimpleStreamOptions, Usage } from "@earendil-works/a-pi-ai/compat";
+import type { AgentMessage, StreamFn, ThinkingLevel } from "@danik-51/a-pi-agent-core";
+import type { RetryCallbacks, RetryPolicy } from "@danik-51/a-pi-ai";
+import { contentText, normalizeContext } from "@danik-51/a-pi-ai";
+import type { Model, SimpleStreamOptions, Usage } from "@danik-51/a-pi-ai/compat";
 import {
 	convertToLlm,
 	createBranchSummaryMessage,

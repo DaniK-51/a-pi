@@ -1,7 +1,7 @@
 // Spanish catalog for pi.ports.
 
-import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/a-pi-roam/v1";
-import type { messages } from "@earendil-works/a-pi-roam/v1/ports";
+import { formatNumber, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/ports";
 
 export const catalog = {
 	namespace: "pi.ports",

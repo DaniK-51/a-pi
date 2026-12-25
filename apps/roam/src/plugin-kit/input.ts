@@ -2,7 +2,7 @@
 // (`NewPluginArgs`, checked first by each caller at its trust boundary): the name, the title, the description and the
 // typed folder (writing-plugins.md, step 1). The command and the server run the same rules.
 
-import { isFullPath, lastSeparator, MANIFEST_BOUNDS, type NewPluginArgs } from "@earendil-works/a-pi-roam/v1";
+import { isFullPath, lastSeparator, MANIFEST_BOUNDS, type NewPluginArgs } from "@danik-51/a-pi-roam/v1";
 import { pluginNameProblem } from "../api/v1/shared/plugin.ts";
 import { reservedName } from "../plugin-manifest.ts";
 import { derivedTitle } from "./templates.ts";

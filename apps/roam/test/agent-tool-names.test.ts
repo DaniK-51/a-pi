@@ -9,15 +9,9 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import {
-	BACKGROUND_CONTEXT as context,
-	ThingKindsView,
-	toolOfAgent,
-	until,
-	Workspace,
-} from "@earendil-works/a-pi-roam/v1";
-import { PortsKind } from "@earendil-works/a-pi-roam/v1/ports";
-import { makeThing, OneThing, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, ThingKindsView, toolOfAgent, until, Workspace } from "@danik-51/a-pi-roam/v1";
+import { PortsKind } from "@danik-51/a-pi-roam/v1/ports";
+import { makeThing, OneThing, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	TEST_MODEL_PROVIDER,
@@ -27,7 +21,7 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { CounterKind } from "./plugins/harness-probe/contract.ts";
 
 /** A plugin's folder, from `apps/roam`. */

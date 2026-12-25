@@ -38,9 +38,9 @@ import {
 	untilAborted,
 	type Watchable,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
-import { THINKING_LEVELS } from "@earendil-works/a-pi-roam/v1/harness";
-import { ServerRuntime, Things, thingAs } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { THINKING_LEVELS } from "@danik-51/a-pi-roam/v1/harness";
+import { ServerRuntime, Things, thingAs } from "@danik-51/a-pi-roam/v1/server";
 import { type ModelInfo, ModelProvider, type ModelProviderInfo, ModelsRefreshedAt, ProviderId } from "./contract.ts";
 import { ModelRows } from "./model-rows.ts";
 import { ModelProviderAccount } from "./own.server.ts";

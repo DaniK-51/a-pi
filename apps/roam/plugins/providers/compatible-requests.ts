@@ -3,8 +3,8 @@
 // (`compatibleProvider`), which sends each request through the code of its model's API. A built-in kind's custom model on
 // one of these APIs its a-pi-ai provider doesn't stream goes the same way (`models-in-use.ts`).
 
-import type { Api, Provider } from "@earendil-works/a-pi-roam/v1";
-import { PluginError } from "@earendil-works/a-pi-roam/v1";
+import type { Api, Provider } from "@danik-51/a-pi-roam/v1";
+import { PluginError } from "@danik-51/a-pi-roam/v1";
 import {
 	anthropicMessagesApi,
 	googleGenerativeAIApi,
@@ -12,7 +12,7 @@ import {
 	openAICompletionsApi,
 	openAIResponsesApi,
 	type ProviderStreams,
-} from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import { COMPATIBLE_APIS, COMPATIBLE_NAME, COMPATIBLE_TYPE, type CompatibleApi } from "./contract.ts";
 import { isCompatibleApi } from "./own.ts";
 import { providersPlugin } from "./plugin.ts";

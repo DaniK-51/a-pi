@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { EpochMs } from "@earendil-works/a-pi-roam/v1";
-import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import type { Location } from "@earendil-works/a-pi-roam/v1/harness";
+import type { EpochMs } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import type { Location } from "@danik-51/a-pi-roam/v1/harness";
 import type { TerminalId } from "../contract.ts";
 import type { TerminalRow, TerminalScreen } from "../own.ts";
 import { GRACE_MS, type Looked, noteLooked, unseenOf } from "../unseen.ts";

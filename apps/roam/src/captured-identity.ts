@@ -7,8 +7,8 @@
 // (`CaptureMoved`), so a targeted apply never ships what it wasn't made for. A target the rows refuse at the capture
 // rolls nothing out (fail closed).
 
-import type { PluginName, PluginPath, PluginRowKey } from "@earendil-works/a-pi-roam/v1";
-import { type Context, createContextKey, withContextValue } from "@earendil-works/chord/context";
+import type { PluginName, PluginPath, PluginRowKey } from "@danik-51/a-pi-roam/v1";
+import { type Context, createContextKey, withContextValue } from "@danik-51/chord/context";
 import type { AppliedFolder, AppliedIdentity } from "./applied-plugins.ts";
 import { type NameScope, type PluginRows, pluginRows, sameFolder } from "./plugin-rows.ts";
 import type { SelectionSnapshot } from "./plugin-selection.ts";

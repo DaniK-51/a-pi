@@ -20,17 +20,11 @@ import {
 	type ThingId,
 	type ViewId,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { navigate, PageView, usePageView, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
-import { type ComponentEntry, PageHolds } from "@earendil-works/a-pi-roam/v1/web/kit";
-import {
-	createHost,
-	followActiveLanguage,
-	type HostError,
-	translationsFacet,
-	webSocketLink,
-} from "@earendil-works/chord";
-import { HostProvider } from "@earendil-works/chord/react";
+} from "@danik-51/a-pi-roam/v1";
+import { navigate, PageView, usePageView, useRegistry } from "@danik-51/a-pi-roam/v1/web";
+import { type ComponentEntry, PageHolds } from "@danik-51/a-pi-roam/v1/web/kit";
+import { createHost, followActiveLanguage, type HostError, translationsFacet, webSocketLink } from "@danik-51/chord";
+import { HostProvider } from "@danik-51/chord/react";
 import { MarkdownEnginesProvider } from "@earendil-works/elanor-markdown/react";
 import { CSPProvider } from "@earendil-works/elanor-react";
 import { type BoundFunctions, getQueriesForElement, type queries, waitFor } from "@testing-library/dom";

@@ -4,8 +4,8 @@
 // bottom of the window, above the page: the command's title and why, in the reader's words (`useErrorText`). It closes
 // with its × or on its own after a while; a few at most stay, the newest last.
 
-import { createPortal, useErrorText, useMessages, useMessageText, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
-import { Commands } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { createPortal, useErrorText, useMessages, useMessageText, useRegistry } from "@danik-51/a-pi-roam/v1/web";
+import { Commands } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Notice } from "@earendil-works/elanor-react";
 import { useEffect } from "react";
 import styles from "./failure-notices.module.css";

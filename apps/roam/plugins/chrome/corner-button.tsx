@@ -17,8 +17,8 @@ import {
 	usePopup,
 	useRegistry,
 	useSheet,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { type PageShown, useModalRouteHref } from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { type PageShown, useModalRouteHref } from "@danik-51/a-pi-roam/v1/web/kit";
 import { IconButton } from "@earendil-works/elanor-react";
 import { MeModalRoute } from "./contract.web.ts";
 import styles from "./corner-button.module.css";

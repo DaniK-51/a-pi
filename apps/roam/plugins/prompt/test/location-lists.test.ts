@@ -13,9 +13,9 @@ import {
 	type KindName,
 	type Watchable,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
-import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import type { MachineHost, MachineKeep } from "@earendil-works/a-pi-roam/v1/server/environments";
+} from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import type { MachineHost, MachineKeep } from "@danik-51/a-pi-roam/v1/server/environments";
 import { eventually } from "../../../test/until.ts";
 import { ANYWHERE, followLocation, type LookBound } from "../location-lists.ts";
 import type { Looked } from "../looked.ts";

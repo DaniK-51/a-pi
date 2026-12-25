@@ -1,7 +1,7 @@
 // A component file the runner's test runs (`test/component-runner.test.ts`): one case fails there when asked to.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { asked } from "./asked.node.ts";
 
 describe("a suite", () => {

@@ -4,15 +4,10 @@ import { appendFileSync, mkdirSync, rmSync } from "node:fs";
 import { symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type {
-	ToolDiagnostic,
-	ToolExecutionApi,
-	ToolExecutionResult,
-	ToolRegistration,
-} from "@earendil-works/a-pi-durable";
-import type { Context } from "@earendil-works/chord/context";
-import { BACKGROUND_CONTEXT, withAbortSignal } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
+import type { ToolDiagnostic, ToolExecutionApi, ToolExecutionResult, ToolRegistration } from "@danik-51/a-pi-durable";
+import type { Context } from "@danik-51/chord/context";
+import { BACKGROUND_CONTEXT, withAbortSignal } from "@danik-51/chord/context";
+import type { JsonValue } from "@danik-51/chord/json";
 import { applyPatch } from "diff";
 import { afterAll, describe, expect, it } from "vitest";
 import {

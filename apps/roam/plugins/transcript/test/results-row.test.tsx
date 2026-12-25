@@ -6,12 +6,12 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, type JsonValue, plugin, str, Translations } from "@earendil-works/a-pi-roam/v1";
-import { defineMentionType, type MentionWhere } from "@earendil-works/a-pi-roam/v1/mentions";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { DescriptionIcon, type EntryRecord } from "@earendil-works/a-pi-roam/v1/web";
-import { mentionType, type PathCheck } from "@earendil-works/a-pi-roam/v1/web/mentions";
+import { defineFacet, type JsonValue, plugin, str, Translations } from "@danik-51/a-pi-roam/v1";
+import { defineMentionType, type MentionWhere } from "@danik-51/a-pi-roam/v1/mentions";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { DescriptionIcon, type EntryRecord } from "@danik-51/a-pi-roam/v1/web";
+import { mentionType, type PathCheck } from "@danik-51/a-pi-roam/v1/web/mentions";
 import { waitFor } from "@testing-library/dom";
 import { KnownMentionsContext, PathChipPart } from "../answer-chips.tsx";
 import { resultPlacement } from "../cards.ts";

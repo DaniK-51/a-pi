@@ -2,9 +2,9 @@
 // with `replaces`, so it wins whatever its place in plugin order. It draws its own controls over the model it is given:
 // a collapse of its own (Elanor's `Sidebar.Trigger`) in the sidebar, Close in the drawer, the things switch and Settings.
 
-import { defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { Components, componentOf } from "@earendil-works/a-pi-roam/v1/web";
-import { type RailFootModel, RailFootView } from "@earendil-works/a-pi-roam/v1/web/coding";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { Components, componentOf } from "@danik-51/a-pi-roam/v1/web";
+import { type RailFootModel, RailFootView } from "@danik-51/a-pi-roam/v1/web/coding";
 import { Sidebar } from "@earendil-works/elanor-react";
 
 export default defineFacet((_host, self) => {

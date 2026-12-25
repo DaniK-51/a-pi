@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import type { EpochMs } from "@earendil-works/a-pi-roam/v1";
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import type { EpochMs } from "@danik-51/a-pi-roam/v1";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import type { TerminalId } from "../contract.ts";
 import type { TerminalScreen } from "../own.ts";

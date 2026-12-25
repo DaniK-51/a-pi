@@ -24,7 +24,7 @@ import {
 	resolvedPath,
 	segmentsPath,
 	TypedPath,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { normalPath } from "../src/api/v1/shared/full-paths.ts";
 
 describe("the rules a path's spelling picks", () => {

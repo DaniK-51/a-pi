@@ -5,8 +5,8 @@
 // refused, the file gone, bytes the browser can't decode) ends `failed`, and the chip opens as it does without one: the
 // File pane says why. The blob URL is released when the look leaves.
 
-import { type Context, lastName } from "@earendil-works/a-pi-roam/v1";
-import type { LookProps, MentionLook } from "@earendil-works/a-pi-roam/v1/web/mentions";
+import { type Context, lastName } from "@danik-51/a-pi-roam/v1";
+import type { LookProps, MentionLook } from "@danik-51/a-pi-roam/v1/web/mentions";
 import { ImageViewer, type ImageViewerItem } from "@earendil-works/elanor-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { FileSubject } from "./file-mention.ts";

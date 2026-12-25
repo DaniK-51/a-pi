@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { obj, plugin, ticksOf, Workspace } from "@earendil-works/a-pi-roam/v1";
+import { obj, plugin, ticksOf, Workspace } from "@danik-51/a-pi-roam/v1";
 import { isInternalTick } from "../../src/things/workspace.ts";
 import { TestSession } from "./kinds.ts";
 

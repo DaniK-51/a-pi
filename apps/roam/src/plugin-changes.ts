@@ -37,7 +37,7 @@ import type {
 	SourceOutcomeEntry,
 	SwitchRefusal,
 	SwitchRequest,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type {
 	ApplyResult,
 	OwedState,
@@ -45,8 +45,8 @@ import type {
 	PublishChange,
 	SettledAnswer,
 	SwitchProjection,
-} from "@earendil-works/a-pi-roam/v1/server";
-import { awaitWithContext, type Context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-roam/v1/server";
+import { awaitWithContext, type Context } from "@danik-51/chord/context";
 import type { ConfigGeneration } from "./api/v1/shared/config-layer.ts";
 import { pluginNameProblem } from "./api/v1/shared/plugin.ts";
 import type { AppliedIdentity, AppliedPlugins } from "./applied-plugins.ts";

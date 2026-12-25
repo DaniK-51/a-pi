@@ -13,9 +13,9 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { AgentKind, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { AgentKind, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	ids,
 	person,
@@ -25,7 +25,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { SessionSearch } from "../contract.ts";
 import { SearchIndex } from "../own.server.ts";

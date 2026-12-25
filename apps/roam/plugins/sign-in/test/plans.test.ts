@@ -14,10 +14,10 @@ import {
 	type PiRoamPrincipal,
 	Server,
 	sqliteBackend,
-} from "@earendil-works/a-pi-roam/v1";
-import { callerKey, createHttp } from "@earendil-works/a-pi-roam/v1/server";
-import { person } from "@earendil-works/a-pi-roam/v1/testing";
-import { NodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey, createHttp } from "@danik-51/a-pi-roam/v1/server";
+import { person } from "@danik-51/a-pi-roam/v1/testing";
+import { NodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 import { serverCoreFacet } from "../../../test/base.ts";
 import { assertPlans, pages, recorded } from "../../../test/things/plans.ts";
 import { THINGS } from "../../../test/things/world.ts";

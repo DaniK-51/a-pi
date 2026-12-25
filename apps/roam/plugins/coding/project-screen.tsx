@@ -2,7 +2,7 @@
 // screen places it (`coding.module.css`, `.startPlace`). Drawn alone where no app draws the project, or hosted by the
 // coding app under its header. Its host holds the project; the composer draws only once the project is held.
 
-import type { WorkspaceViewProps } from "@earendil-works/a-pi-roam/v1/web";
+import type { WorkspaceViewProps } from "@danik-51/a-pi-roam/v1/web";
 import styles from "./coding.module.css";
 import { ProjectCommands } from "./commands.tsx";
 import { StartComposer } from "./contract.web.ts";

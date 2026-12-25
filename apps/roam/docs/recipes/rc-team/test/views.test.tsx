@@ -1,14 +1,14 @@
 // The team's board, sessions and documents views in a page of a real browser on a real Pi, each drawn as its host draws it
 // (the team held): a list whose hold failed shows the failure's own words, never Not available; the documents say where
 // each one is, a hidden team's too. The team's rows offer Move to only where the reader has Move on the team. Run with
-// `node --import @earendil-works/a-pi-roam/v1/testing/register --test ./test/views.test.tsx`.
+// `node --import @danik-51/a-pi-roam/v1/testing/register --test ./test/views.test.tsx`.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { SelectionList, ThingsList, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import { type ComponentPageOptions, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { useWorkspace, type ViewRoute, type WorkspaceViewProps } from "@earendil-works/a-pi-roam/v1/web";
+import { SelectionList, ThingsList, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPageOptions, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useWorkspace, type ViewRoute, type WorkspaceViewProps } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import type { ComponentType } from "react";
 import { Team } from "../contract.ts";

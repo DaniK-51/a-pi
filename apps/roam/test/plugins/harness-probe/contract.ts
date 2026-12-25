@@ -2,7 +2,7 @@
 // `/v1*`): a counter, whose Read tick gives its value and who counted last, and whose Count tick adds to it. People
 // and the agents get Count by default. Data only: every facet imports it.
 
-import { Caller, type IdOf, int, method, nul, obj, str, union } from "@earendil-works/a-pi-roam/v1";
+import { Caller, type IdOf, int, method, nul, obj, str, union } from "@danik-51/a-pi-roam/v1";
 import { harnessProbePlugin } from "./plugin.ts";
 
 /** The probe's texts. */

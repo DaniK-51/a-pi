@@ -6,10 +6,10 @@ import { createModelRegistry, getModelRuntime } from "./model-runtime-test-utils
 import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { Agent } from "@earendil-works/a-pi-agent-core";
-import type { OAuthCredentials } from "@earendil-works/a-pi-ai";
-import { getModel, streamSimple } from "@earendil-works/a-pi-ai/compat";
-import { builtinProviders } from "@earendil-works/a-pi-ai/providers/all";
+import { Agent } from "@danik-51/a-pi-agent-core";
+import type { OAuthCredentials } from "@danik-51/a-pi-ai";
+import { getModel, streamSimple } from "@danik-51/a-pi-ai/compat";
+import { builtinProviders } from "@danik-51/a-pi-ai/providers/all";
 import { AgentSession } from "../src/core/agent-session.ts";
 import { AuthStorage } from "../src/core/auth-storage.ts";
 import { createEventBus } from "../src/core/event-bus.ts";

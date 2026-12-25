@@ -4,8 +4,8 @@
 import { mkdir, mkdtemp, readdir, readFile, realpath, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { hostname, tmpdir, userInfo } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
-import { createNodePiImages } from "@earendil-works/a-pi-durable/images/pi-images/node";
-import type { ImageProcessor } from "@earendil-works/a-pi-durable/tools";
+import { createNodePiImages } from "@danik-51/a-pi-durable/images/pi-images/node";
+import type { ImageProcessor } from "@danik-51/a-pi-durable/tools";
 import {
 	constant,
 	defineFacet,
@@ -17,9 +17,9 @@ import {
 	Server,
 	Session,
 	type SessionId,
-} from "@earendil-works/a-pi-roam/v1";
-import type { ApplyResult, ServerRuntime, WorkerState } from "@earendil-works/a-pi-roam/v1/server";
-import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
+} from "@danik-51/a-pi-roam/v1";
+import type { ApplyResult, ServerRuntime, WorkerState } from "@danik-51/a-pi-roam/v1/server";
+import { InMemoryTelemetryContext } from "@danik-51/a-pi-telemetry";
 import {
 	type ChordStore,
 	createHost,
@@ -29,8 +29,8 @@ import {
 	type PluginFacet,
 	type Watchable,
 	webSocketLink,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
+} from "@danik-51/chord";
+import type { Context } from "@danik-51/chord/context";
 import {
 	type AppApi,
 	CodeCache,
@@ -40,7 +40,7 @@ import {
 	type PluginScript,
 	type PluginsState,
 	type TestedPlugin,
-} from "@earendil-works/chord/plugins";
+} from "@danik-51/chord/plugins";
 import { WebSocket } from "ws";
 import { callerKey, KINDS, type PiRoamPrincipal, SERVER, workerPrincipal } from "../../../app.ts";
 import { type ConfigReader, openConfig } from "../../../config/config-reader.ts";
@@ -814,7 +814,7 @@ export async function omittedNames(builtIn: string, leaveOut: readonly string[])
 
 /**
  * The API a server whose built-in root is `builtIn` builds against: Pi Roam's, with the built-in contracts
- * (`@earendil-works/a-pi-roam/v1/<plugin>`, `/v1/<facet>/<plugin>`) resolved in `builtIn` instead of Pi Roam's own
+ * (`@danik-51/a-pi-roam/v1/<plugin>`, `/v1/<facet>/<plugin>`) resolved in `builtIn` instead of Pi Roam's own
  * `plugins/`. Its `package.json` gets Pi Roam's contract patterns rebased onto it (`./plugins/*` becomes `./*`), so a
  * copy's plugins import the copy's contracts: an edit of one reaches its importers, and every build finds them in the
  * root it was given (watched from the start). Pi Roam's own built-in root keeps Pi Roam's API.

@@ -24,7 +24,7 @@ import {
 	type ShareRow,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	ActionRow,
 	AddIcon,
@@ -48,9 +48,9 @@ import {
 	useNames,
 	usePeople,
 	ValueRow,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { MeModalRoute, meRoute } from "@earendil-works/a-pi-roam/v1/web/chrome";
-import { useAllPeople, useModalRouteHref } from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { MeModalRoute, meRoute } from "@danik-51/a-pi-roam/v1/web/chrome";
+import { useAllPeople, useModalRouteHref } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Button, Heading, Stack } from "@earendil-works/elanor-react";
 import { type ComponentType, createElement, memo, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { AddPeople, AddPeopleDialog } from "./add-people.tsx";

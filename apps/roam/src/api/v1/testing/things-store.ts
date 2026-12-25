@@ -15,8 +15,8 @@ import type {
 	ThingId,
 	ThingOrWorkspaceId,
 	WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import type { Context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-roam/v1";
+import type { Context } from "@danik-51/chord/context";
 import {
 	type ElevationRow as ElevationRowSchema,
 	type GroupMemberNamed as GroupMemberNamedSchema,

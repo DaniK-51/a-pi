@@ -9,7 +9,7 @@ are not in the repo.
 
 The items are records of their time and keep its names: the app was p3 until p4 was built from its base ([ERNDL-1295 p4
 skeleton: apps/roam from p3's base](https://linear.app/earendil/issue/ERNDL-1295), 2026-11-30), so they say `p3`,
-`@earendil-works/p3/v1`, `P3Principal`, `p3.*` tokens and `apps/p3/...` paths where p4's names
+`@danik-51/p3/v1`, `P3Principal`, `p3.*` tokens and `apps/p3/...` paths where p4's names
 ([`names.md`](names.md), [`target-api.md`](target-api.md)) now apply. Read an item by its number, never the file whole.
 
 # Decisions and directions of 2026-11-24 (with Mario, Armin in the morning)
@@ -3098,10 +3098,10 @@ builds it.
 ## The plugin API: contracts as entry points, the things layer in the base (ERNDL-1704, 2026-12-10)
 
 248. DECIDED (Mario, ERNDL-1704): **a plugin's public API is its contract files; built-ins and third-party plugins use
-     the same API, with no internal tier.** `@earendil-works/a-pi-roam/v1`, `/v1/server`, `/v1/worker`, `/v1/web` and
+     the same API, with no internal tier.** `@danik-51/a-pi-roam/v1`, `/v1/server`, `/v1/worker`, `/v1/web` and
      `/v1/testing` export the base's own names and the package roots p4 pins (Chord's root less its raw definers,
      Durable's, a-pi-ai's and a-pi-schema's whole), one instance per process. A built-in plugin's `contract.ts` and
-     `contract.<facet>.ts` are `@earendil-works/a-pi-roam/v1/<plugin>` and `/v1/<facet>/<plugin>`, through four `exports`
+     `contract.<facet>.ts` are `@danik-51/a-pi-roam/v1/<plugin>` and `/v1/<facet>/<plugin>`, through four `exports`
      patterns in `apps/roam/package.json`; nothing is generated. A plugin importing another's contract gets it bundled as
      a tracked copy (Chord's build resolves an API subpath that is no host package through the patterns), so an edit of
      a built-in's contract is a reload of its importers, never a restart. What must be one object across copies is

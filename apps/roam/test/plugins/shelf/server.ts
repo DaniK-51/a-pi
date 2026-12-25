@@ -1,7 +1,7 @@
 // The shelf plugin on the server (test code): its kinds, which answer nothing, its places, its mark and its Selections.
 
-import { defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { serveMarks, serveSelections, thingServer, workspaceServer } from "@earendil-works/a-pi-roam/v1/server";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { serveMarks, serveSelections, thingServer, workspaceServer } from "@danik-51/a-pi-roam/v1/server";
 import { Booth, Draft, Lent, Page, Policed, Room, SHELF_SELECTIONS, Starred, Tool } from "./contract.ts";
 
 export default defineFacet((host) => {

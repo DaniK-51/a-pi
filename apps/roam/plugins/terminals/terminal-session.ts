@@ -12,8 +12,8 @@
 // size: where that is larger than the box, the screen pans (`data-pans`: the browser scrolls it, the wheel and fingers
 // its own, not the scrollback).
 
-import type { ConnectionState, Context } from "@earendil-works/a-pi-roam/v1";
-import type { Action } from "@earendil-works/a-pi-roam/v1/web";
+import type { ConnectionState, Context } from "@danik-51/a-pi-roam/v1";
+import type { Action } from "@danik-51/a-pi-roam/v1/web";
 import { AttachSocket } from "./attach-socket.ts";
 import type { Colors, Ghostty, KeyInput, VtTerminal } from "./ghostty.ts";
 import { ghosttyOf } from "./ghostty-module.ts";

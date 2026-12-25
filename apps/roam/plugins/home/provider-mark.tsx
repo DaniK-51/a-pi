@@ -3,11 +3,11 @@
 // kind; while that token is absent, the first letter of the provider's name. And how Home sizes a mark in its squares
 // (`markShapeOf`): Radius's symbol and OpenRouter's glyph at sizes of their own, every other mark alike.
 
-import type { KindName } from "@earendil-works/a-pi-roam/v1";
-import { builtInKindOf } from "@earendil-works/a-pi-roam/v1/providers";
-import { RadiusModels } from "@earendil-works/a-pi-roam/v1/radius";
-import { useComponent } from "@earendil-works/a-pi-roam/v1/web";
-import { ProviderMark } from "@earendil-works/a-pi-roam/v1/web/providers";
+import type { KindName } from "@danik-51/a-pi-roam/v1";
+import { builtInKindOf } from "@danik-51/a-pi-roam/v1/providers";
+import { RadiusModels } from "@danik-51/a-pi-roam/v1/radius";
+import { useComponent } from "@danik-51/a-pi-roam/v1/web";
+import { ProviderMark } from "@danik-51/a-pi-roam/v1/web/providers";
 import styles from "./provider-mark.module.css";
 
 /** The mark of a provider thing of kind `kind`, hidden from assistive tech (`name` stands beside it), sized by its place. */

@@ -5,10 +5,10 @@
 // drain per draft takes them one at a time, so one arriving while a take waits goes after it. Nothing is asked or
 // polled: a record written after the run ended arrives as any change of the feed does.
 
-import type { PersonId, SessionId } from "@earendil-works/a-pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
-import { AgentConversation, type Returned } from "@earendil-works/a-pi-roam/v1/sessions";
-import { type Access, useAction, useHeld } from "@earendil-works/a-pi-roam/v1/web";
+import type { PersonId, SessionId } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { AgentConversation, type Returned } from "@danik-51/a-pi-roam/v1/sessions";
+import { type Access, useAction, useHeld } from "@danik-51/a-pi-roam/v1/web";
 import { useEffect, useEffectEvent } from "react";
 import { type Message, saidValue } from "./chips.tsx";
 import { type DraftStore, useDraftStore } from "./draft.ts";

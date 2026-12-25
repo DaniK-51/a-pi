@@ -16,11 +16,11 @@ import {
 	type SessionId,
 	type ThingId,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
-import { ForwardCarriers } from "@earendil-works/a-pi-roam/v1/server/ports";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { ForwardCarriers } from "@danik-51/a-pi-roam/v1/server/ports";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -30,7 +30,7 @@ import {
 	pageWorld,
 	SHOTS,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { THINGS_PROBE } from "../../../test/page-tools.ts";
 import { Bare, Box, type TestCarrier } from "../../../test/plugins/ports-carrier/contract.ts";
 import { BY } from "../../../test/things/kind-server.ts";

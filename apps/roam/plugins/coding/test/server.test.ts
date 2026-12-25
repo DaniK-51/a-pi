@@ -5,16 +5,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	MyMarks,
-	SelectionList,
-	type SessionId,
-	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { setRowFacts, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { builtInPlugin, ids, pluginFacet, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, MyMarks, SelectionList, type SessionId, until } from "@danik-51/a-pi-roam/v1";
+import { setRowFacts, Things } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { builtInPlugin, ids, pluginFacet, within } from "@danik-51/a-pi-roam/v1/testing";
 import { type SessionsServer, sessionsServer, withMachines, withModels } from "../../../test/sessions-server.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";

@@ -1,13 +1,13 @@
-import * as bundledPiAgentCore from "@earendil-works/a-pi-agent-core";
-import * as bundledPiAiModels from "@earendil-works/a-pi-ai/models";
-import * as bundledPiAiOauth from "@earendil-works/a-pi-ai/oauth";
-import * as bundledPiAiProviders from "@earendil-works/a-pi-ai/providers/all";
-import * as bundledPiTui from "@earendil-works/a-pi-tui";
+import * as bundledPiAgentCore from "@danik-51/a-pi-agent-core";
+import * as bundledPiAiModels from "@danik-51/a-pi-ai/models";
+import * as bundledPiAiOauth from "@danik-51/a-pi-ai/oauth";
+import * as bundledPiAiProviders from "@danik-51/a-pi-ai/providers/all";
+import * as bundledPiTui from "@danik-51/a-pi-tui";
 import * as bundledTypebox from "typebox";
 import * as bundledTypeboxCompile from "typebox/compile";
 import * as bundledTypeboxValue from "typebox/value";
 // This import is safe because loader.ts exports are not re-exported from index.ts.
-// Extensions can therefore import from @earendil-works/a-pi-coding-agent.
+// Extensions can therefore import from @danik-51/a-pi-coding-agent.
 import * as bundledPiCodingAgent from "../../index.ts";
 import * as bundledPiAiExtensionView from "./a-pi-ai-extension-view.ts";
 
@@ -19,18 +19,18 @@ export const VIRTUAL_MODULES: Record<string, unknown> = {
 	"@sinclair/typebox": bundledTypebox,
 	"@sinclair/typebox/compile": bundledTypeboxCompile,
 	"@sinclair/typebox/value": bundledTypeboxValue,
-	"@earendil-works/a-pi-agent-core": bundledPiAgentCore,
-	"@earendil-works/a-pi-tui": bundledPiTui,
+	"@danik-51/a-pi-agent-core": bundledPiAgentCore,
+	"@danik-51/a-pi-tui": bundledPiTui,
 	// Extensions resolve the a-pi-ai root to the compat entrypoint (a strict
 	// superset of the core entrypoint) plus TypeBox's Type, Static and TSchema:
 	// existing extensions using the old global API and a-pi-ai's former TypeBox
 	// re-exports keep working.
-	"@earendil-works/a-pi-ai": bundledPiAiExtensionView,
-	"@earendil-works/a-pi-ai/compat": bundledPiAiExtensionView,
-	"@earendil-works/a-pi-ai/models": bundledPiAiModels,
-	"@earendil-works/a-pi-ai/oauth": bundledPiAiOauth,
-	"@earendil-works/a-pi-ai/providers/all": bundledPiAiProviders,
-	"@earendil-works/a-pi-coding-agent": bundledPiCodingAgent,
+	"@danik-51/a-pi-ai": bundledPiAiExtensionView,
+	"@danik-51/a-pi-ai/compat": bundledPiAiExtensionView,
+	"@danik-51/a-pi-ai/models": bundledPiAiModels,
+	"@danik-51/a-pi-ai/oauth": bundledPiAiOauth,
+	"@danik-51/a-pi-ai/providers/all": bundledPiAiProviders,
+	"@danik-51/a-pi-coding-agent": bundledPiCodingAgent,
 	"@mariozechner/a-pi-agent-core": bundledPiAgentCore,
 	"@mariozechner/a-pi-tui": bundledPiTui,
 	"@mariozechner/a-pi-ai": bundledPiAiExtensionView,

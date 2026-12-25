@@ -12,7 +12,7 @@ import {
 	type Facet,
 	type OpensWith,
 	type PiRoamPrincipal,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	BROWSER_SKIP,
 	builtInPlugin,
@@ -23,7 +23,7 @@ import {
 	PHONE,
 	pluginFacet,
 	thingsStore,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { type SessionsServer, sessionsServer, withMachines, withModels } from "../../../test/sessions-server.ts";
 import { opensWithOf, starterOpensWith } from "../../../test/starter-coding.ts";
 import { eventually } from "../../../test/until.ts";

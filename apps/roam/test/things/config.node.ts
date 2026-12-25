@@ -3,8 +3,8 @@
 
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT as context, type PluginName, type ThingId } from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, type PluginName, type ThingId } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime, Things } from "@danik-51/a-pi-roam/v1/server";
 import { caseServer } from "../../src/api/v1/testing/in-page/case-server.ts";
 
 /** Writes this Pi's config file `file` (`pi.json`, `mcp.json`), as its owner does; in force once the server read it. */

@@ -65,8 +65,8 @@ Each catalog file is typed by its English catalog:
 
 ```ts
 // German catalog for pi.sessions.
-import type { MessagesOf, Translation } from "@earendil-works/a-pi-roam/v1";
-import type { messages } from "@earendil-works/a-pi-roam/v1/sessions";
+import type { MessagesOf, Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/sessions";
 
 export const catalog = {
 	namespace: "pi.sessions",

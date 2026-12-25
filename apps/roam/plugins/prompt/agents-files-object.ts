@@ -3,18 +3,11 @@
 // the server's own, before a look. The list admits by the machine rule, with the machine's kind as its admission: which
 // connector reaches it, and whether it is the server's own machine.
 
-import {
-	type Admission,
-	constant,
-	deny,
-	type FacetHost,
-	KindName,
-	type PiRoamPrincipal,
-} from "@earendil-works/a-pi-roam/v1";
-import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { callerOfPrincipal, type ExecutionEnv } from "@earendil-works/a-pi-roam/v1/server";
-import { MachineConnections } from "@earendil-works/a-pi-roam/v1/server/environments";
-import { inFolders } from "@earendil-works/a-pi-roam/v1/server/files";
+import { type Admission, constant, deny, type FacetHost, KindName, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { callerOfPrincipal, type ExecutionEnv } from "@danik-51/a-pi-roam/v1/server";
+import { MachineConnections } from "@danik-51/a-pi-roam/v1/server/environments";
+import { inFolders } from "@danik-51/a-pi-roam/v1/server/files";
 import { foundFiles, type Where, watchTargets } from "./agents-files-found.ts";
 import { AgentsFilesList, FoundFiles } from "./agents-files-list.ts";
 import { ListedFolder, ListedMachine, ListedPlace } from "./listed-location.ts";

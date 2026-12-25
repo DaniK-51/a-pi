@@ -1,9 +1,9 @@
 // The terminals plugin on the server: what it serves, and the page's permission to compile WebAssembly.
 
-import { contribute, defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { switchesValue } from "@earendil-works/a-pi-roam/v1/harness";
-import { Http } from "@earendil-works/a-pi-roam/v1/server";
-import { serveToolSwitches } from "@earendil-works/a-pi-roam/v1/server/harness";
+import { contribute, defineFacet } from "@danik-51/a-pi-roam/v1";
+import { switchesValue } from "@danik-51/a-pi-roam/v1/harness";
+import { Http } from "@danik-51/a-pi-roam/v1/server";
+import { serveToolSwitches } from "@danik-51/a-pi-roam/v1/server/harness";
 import { serveAttach } from "./attach.ts";
 import { TERMINAL_SWITCHES, TerminalToolsKind } from "./contract.ts";
 import { serveHost } from "./host.ts";

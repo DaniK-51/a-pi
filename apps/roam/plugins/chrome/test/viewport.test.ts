@@ -3,7 +3,7 @@
 // `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, PHONE } from "@danik-51/a-pi-roam/v1/testing";
 import { chromePage } from "./chrome-page.ts";
 
 describe("the chrome's form by the viewport", { skip: BROWSER_SKIP }, () => {

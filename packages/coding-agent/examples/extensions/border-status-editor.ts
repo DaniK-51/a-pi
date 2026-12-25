@@ -3,9 +3,9 @@ import {
 	type ExtensionAPI,
 	type ExtensionContext,
 	type KeybindingsManager,
-} from "@earendil-works/a-pi-coding-agent";
-import type { Component, EditorTheme, TUI } from "@earendil-works/a-pi-tui";
-import { truncateToWidth, visibleWidth } from "@earendil-works/a-pi-tui";
+} from "@danik-51/a-pi-coding-agent";
+import type { Component, EditorTheme, TUI } from "@danik-51/a-pi-tui";
+import { truncateToWidth, visibleWidth } from "@danik-51/a-pi-tui";
 
 function fitBorder(
 	left: string,

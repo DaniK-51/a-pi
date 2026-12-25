@@ -1,7 +1,7 @@
 import type * as FsModule from "node:fs";
 import { existsSync, readFileSync } from "node:fs";
 import type * as OsModule from "node:os";
-import type { NativeClipboard } from "@earendil-works/a-pi-tui";
+import type { NativeClipboard } from "@danik-51/a-pi-tui";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { copyToClipboard, readClipboardText } from "../src/utils/clipboard.ts";
 
@@ -22,7 +22,7 @@ const mocks = vi.hoisted(() => ({
 		>(),
 	platform: vi.fn<() => NodeJS.Platform>(),
 }));
-vi.mock("@earendil-works/a-pi-tui", () => ({ getNativeClipboard: mocks.getNativeClipboard }));
+vi.mock("@danik-51/a-pi-tui", () => ({ getNativeClipboard: mocks.getNativeClipboard }));
 vi.mock("../src/utils/clipboard-command.ts", () => ({ runClipboardCommand: mocks.command }));
 // Tests select WSL through its variables; hide the host's /proc/version so a WSL host behaves like any Linux host.
 vi.mock("node:fs", async () => {

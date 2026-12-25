@@ -3,7 +3,7 @@
 // One of the base's own hooks (page.md, "Page code calls only through `useAction`": the exception): the session's
 // calls are its own, made with the page's background context, and need no render each (a batch a frame while typing).
 
-import { useHost } from "@earendil-works/chord/react";
+import { useHost } from "@danik-51/chord/react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { TextLog, TextOpened } from "../../../things/text-log.ts";
 import { type Schedule, type TextPort, TextSession } from "../../../things/text-session.ts";

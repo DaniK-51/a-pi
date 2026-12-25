@@ -11,9 +11,9 @@ import {
 	type SourceLayer,
 	type SourceOutcome,
 	shownVersion,
-} from "@earendil-works/a-pi-roam/v1";
-import type { SourcePublished } from "@earendil-works/a-pi-roam/v1/server";
-import type { Context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-roam/v1";
+import type { SourcePublished } from "@danik-51/a-pi-roam/v1/server";
+import type { Context } from "@danik-51/chord/context";
 import type { AppSource, SourceRecord } from "../selection-store.ts";
 import { copyHolds, copyPackage, linkTarget, wholeAt } from "./disk.ts";
 import type { EffectiveSources, SourceView } from "./effective.ts";

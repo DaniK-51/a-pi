@@ -17,17 +17,17 @@ import {
 	resolvedPath,
 	type SessionId,
 	str,
-} from "@earendil-works/a-pi-roam/v1";
-import type { Location, LocationInput } from "@earendil-works/a-pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import type { Location, LocationInput } from "@danik-51/a-pi-roam/v1/harness";
 import {
 	type ConversationId,
 	chord,
 	type TaskId,
 	type ToolExecutionApi,
 	type ToolOutcome,
-} from "@earendil-works/a-pi-roam/v1/worker";
-import type { CodeModeTool } from "@earendil-works/a-pi-roam/v1/worker/harness";
-import { defineTool, Shows } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker";
+import type { CodeModeTool } from "@danik-51/a-pi-roam/v1/worker/harness";
+import { defineTool, Shows } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { usedTerminal } from "./call-line.ts";
 import type { TerminalId } from "./contract.ts";
 import { TerminalName, TerminalTools, type ToolRead, WindowName } from "./own.ts";

@@ -13,8 +13,8 @@ import {
 	defineFacet,
 	type PiRoamPrincipal,
 	type PluginFacet,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids, type TestedPlugin, testPlugin } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ids, type TestedPlugin, testPlugin } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	type HeldThing,
 	InterfaceHarnessParts,
@@ -22,7 +22,7 @@ import {
 	type SessionObjects,
 	SessionSettings,
 	ThingHarnessParts,
-} from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
 import { serveHarnessParts } from "../../../test/harness-parts.ts";
 import { builtInModelProviders, CompatibleKind, ModelProvider } from "../contract.ts";
 import { ModelProviderCode } from "../contract.worker.ts";

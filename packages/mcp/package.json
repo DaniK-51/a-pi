@@ -1,5 +1,5 @@
 {
-	"name": "@earendil-works/a-pi-mcp",
+	"name": "@danik-51/a-pi-mcp",
 	"version": "1.11.0",
 	"description": "Standalone Model Context Protocol client for pi and other applications",
 	"type": "module",
@@ -56,7 +56,7 @@
 		"node": ">=22.19.0"
 	},
 	"dependencies": {
-		"@earendil-works/a-pi-schema": "1.11.0",
+		"@danik-51/a-pi-schema": "1.11.0",
 		"cross-spawn": "7.1.2"
 	},
 	"devDependencies": {

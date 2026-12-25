@@ -9,7 +9,7 @@
 
 import assert from "node:assert/strict";
 import { after, before, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId, type ThingId, Workspace } from "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, type SessionId, type ThingId, Workspace } from "@danik-51/a-pi-roam/v1";
 import { eventually } from "../../../test/until.ts";
 import { A2AStore } from "../own.server.ts";
 import { type A2AWorld, a2aWorld, type Controls, controls } from "./a2a-world.ts";

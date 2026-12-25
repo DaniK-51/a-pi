@@ -20,11 +20,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, it } from "node:test";
 import { promisify } from "node:util";
-import { type EpochMs, epochNow, type ServerBase, until } from "@earendil-works/a-pi-roam/v1";
-import { within } from "@earendil-works/a-pi-roam/v1/testing";
-import { type Context, BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/chord/context";
-import { createPlugins, type Plugins } from "@earendil-works/chord/plugins";
-import { nodeBaseInputs, type SurfaceBuilt, webSurface } from "@earendil-works/chord/surfaces";
+import { type EpochMs, epochNow, type ServerBase, until } from "@danik-51/a-pi-roam/v1";
+import { within } from "@danik-51/a-pi-roam/v1/testing";
+import { type Context, BACKGROUND_CONTEXT as context, withCancel } from "@danik-51/chord/context";
+import { createPlugins, type Plugins } from "@danik-51/chord/plugins";
+import { nodeBaseInputs, type SurfaceBuilt, webSurface } from "@danik-51/chord/surfaces";
 import { BASE_RECORD_MS, BaseRecords, type BaseRecordsOptions, INSTALLED_BASES } from "../src/base-code.ts";
 import { deadlines, eventually } from "./until.ts";
 

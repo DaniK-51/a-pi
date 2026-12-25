@@ -1,5 +1,5 @@
 {
-	"name": "@earendil-works/a-pi-tui",
+	"name": "@danik-51/a-pi-tui",
 	"version": "1.11.0",
 	"description": "Terminal User Interface library with differential rendering for efficient text-based applications",
 	"type": "module",

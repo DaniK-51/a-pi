@@ -2,9 +2,9 @@
 // prompt templates once for every holder. The templates folders are watched before a look (where the environment
 // can). Admitted by the machine rule, with the machine's kind as its admission.
 
-import { type Admission, deny, type FacetHost, KindName, type PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
-import { MachineConnections } from "@earendil-works/a-pi-roam/v1/server/environments";
-import { inFolders } from "@earendil-works/a-pi-roam/v1/server/files";
+import { type Admission, deny, type FacetHost, KindName, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
+import { MachineConnections } from "@danik-51/a-pi-roam/v1/server/environments";
+import { inFolders } from "@danik-51/a-pi-roam/v1/server/files";
 import { ListedFolder, ListedMachine, ListedPlace } from "./listed-location.ts";
 import {
 	admitPartiesByMachineRule,

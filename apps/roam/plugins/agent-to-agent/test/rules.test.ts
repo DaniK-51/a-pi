@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ThingId } from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import type { ThingId } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import type { Inbox } from "../contract.ts";
 import { type Decision, decide, type Facts, inboxState, type Target, type Verb } from "../rules.ts";
 

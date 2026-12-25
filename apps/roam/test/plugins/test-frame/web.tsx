@@ -6,9 +6,9 @@
 // counts the page's registry reads by registry name (`window.registryReads`), for the cases that pin what a component
 // subscribes to.
 
-import { defineFacet, type Registry } from "@earendil-works/a-pi-roam/v1";
-import { PageView, useHost, usePageView, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
-import { PageHolds, PageRoot, useDrawnPage } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { defineFacet, type Registry } from "@danik-51/a-pi-roam/v1";
+import { PageView, useHost, usePageView, useRegistry } from "@danik-51/a-pi-roam/v1/web";
+import { PageHolds, PageRoot, useDrawnPage } from "@danik-51/a-pi-roam/v1/web/kit";
 
 export default defineFacet((_host, self) => {
 	self.contribute(PageRoot, Frame);

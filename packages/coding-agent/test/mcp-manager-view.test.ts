@@ -1,4 +1,4 @@
-import { setKeybindings, type TUI } from "@earendil-works/a-pi-tui";
+import { setKeybindings, type TUI } from "@danik-51/a-pi-tui";
 import { beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { KeybindingsManager } from "../src/core/keybindings.ts";
 import { McpManagerView } from "../src/extensions/mcp/ui.ts";

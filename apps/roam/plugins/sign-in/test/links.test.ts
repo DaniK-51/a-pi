@@ -7,13 +7,8 @@
 // roam-test: heavy (launches a copy of Pi Roam or applies with builds: a few at once, scripts/test-plan.ts)
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	createHost,
-	type PiRoamPrincipal,
-	webSocketLink,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids, person, testServer } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, createHost, type PiRoamPrincipal, webSocketLink } from "@danik-51/a-pi-roam/v1";
+import { ids, person, testServer } from "@danik-51/a-pi-roam/v1/testing";
 import { kindE2E } from "../../../test/things/kind-e2e.ts";
 import { SignIns } from "../contract.server.ts";
 

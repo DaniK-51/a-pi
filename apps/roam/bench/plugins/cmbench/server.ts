@@ -19,9 +19,9 @@ import {
 	type Source,
 	sessionOf,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { makeWorkspace, ServerCommands, ServerRuntime, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { makeWorkspace, ServerCommands, ServerRuntime, Things } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import { CmBench } from "./contract.ts";
 import { cmbenchPlugin } from "./plugin.ts";
 

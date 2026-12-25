@@ -1,7 +1,7 @@
 // The agents' docs tools' installed names: named under the docs tools kind (`pi.docs.tools`), beside its own make,
 // config and switch, for the worker facet that installs them and the texts that name them. Data only.
 
-import { agentKind, agentTool } from "@earendil-works/a-pi-roam/v1";
+import { agentKind, agentTool } from "@danik-51/a-pi-roam/v1";
 import { DocsToolsKind } from "./contract.ts";
 
 /** The tools' namespace: the docs tools kind's. */

@@ -8,8 +8,8 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createModels } from "@earendil-works/a-pi-ai/models";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import { createModels } from "@danik-51/a-pi-ai/models";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
 import {
 	type ConversationId,
 	createRegistry,

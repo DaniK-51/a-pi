@@ -32,9 +32,9 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { Gives, thingServer } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { Gives, thingServer } from "@danik-51/a-pi-roam/v1/server";
+import { ids, within } from "@danik-51/a-pi-roam/v1/testing";
 import { ThingCalls } from "../../src/things/calls.ts";
 import { type AccessHandle, AccessHandles, ThingsStore } from "../../src/things/contract.server.ts";
 import { thingsPlugin } from "../../src/things/plugin.ts";

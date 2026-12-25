@@ -289,7 +289,7 @@ async function itemPlugin(root: string, dir: string, label: string): Promise<voi
 /** The worker facet of `itemPlugin`'s plugin `dir`. */
 function itemSource(dir: string, label: string): string {
 	return [
-		'import { constant, defineFacet, local, str } from "@earendil-works/chord";',
+		'import { constant, defineFacet, local, str } from "@danik-51/chord";',
 		`const Item = local("test.${dir}", { version: 1, params: {}, members: { label: str() } });`,
 		`export default defineFacet((host) => host.serve(Item, () => ({ label: constant(${JSON.stringify(label)}) })));`,
 	].join("\n");
@@ -332,7 +332,7 @@ describe("per plugin at startup", () => {
 		});
 		await writePlugin(root, "setup", {
 			"worker.ts":
-				'import { defineFacet } from "@earendil-works/chord";\nexport default defineFacet(() => { throw new Error("in setup"); });',
+				'import { defineFacet } from "@danik-51/chord";\nexport default defineFacet(() => { throw new Error("in setup"); });',
 		});
 		const { plugins } = await component(root);
 		const host = createHost({ onError: () => {} });
@@ -438,13 +438,13 @@ describe("per plugin at reload", () => {
 		const root = await tempRoot();
 		const provider = (version: number) =>
 			[
-				'import { constant, defineFacet, local, int } from "@earendil-works/chord";',
+				'import { constant, defineFacet, local, int } from "@danik-51/chord";',
 				`export const P = local("test.provider", { version: ${version}, params: {}, members: { n: int() } });`,
 				`export default defineFacet((host) => host.serve(P, () => ({ n: constant(${version}) })));`,
 			].join("\n");
 		const consumer = (version: number) =>
 			[
-				'import { defineFacet, local, int, str } from "@earendil-works/chord";',
+				'import { defineFacet, local, int, str } from "@danik-51/chord";',
 				`const P = local("test.provider", { version: ${version}, params: {}, members: { n: int() } });`,
 				'const C = local("test.consumer", { version: 1, params: {}, members: { label: str() } });',
 				`export default defineFacet((host) => host.serve(C, (_, self) => ({ label: self.derive([self.get(P, {}).n], ([n]) => "v${version} " + n) })));`,
@@ -2383,7 +2383,7 @@ describe("the app's API, required roots and installs (slice 12 §1, §5)", () =>
 	});
 
 	it("rejects load when a required root is missing, holds a broken package or loses a name to an earlier root (Opus M3)", async () => {
-		const facet = 'import { defineFacet } from "@earendil-works/chord";\nexport default defineFacet(() => {});';
+		const facet = 'import { defineFacet } from "@danik-51/chord";\nexport default defineFacet(() => {});';
 		const broken = await tempRoot();
 		await writePlugin(broken, "core", { "server.ts": facet });
 		await writeFile(join(broken, "core", "package.json"), "{ not json");
@@ -2476,7 +2476,7 @@ describe("the app's API, required roots and installs (slice 12 §1, §5)", () =>
 			].join("\n"),
 		});
 		const Shown = local("c.shown", { version: 1, params: {}, members: { label: str() } });
-		const modules = { "@acme/app/v3": HOST_PACKAGES["@earendil-works/chord"]! };
+		const modules = { "@acme/app/v3": HOST_PACKAGES["@danik-51/chord"]! };
 		await settleFileEvents();
 		const plugins = createPlugins(
 			{
@@ -2512,7 +2512,7 @@ describe("plugins whose files move, and removed plugins (slice 12 fix round 2, S
 		const root = await tempRoot();
 		const facet = (label: string) =>
 			[
-				'import { constant, defineFacet, local, str } from "@earendil-works/chord";',
+				'import { constant, defineFacet, local, str } from "@danik-51/chord";',
 				'const Item = local("test.hello", { version: 1, params: {}, members: { label: str() } });',
 				`export default defineFacet((host) => host.serve(Item, () => ({ label: constant(${JSON.stringify(label)}) })));`,
 			].join("\n");
@@ -2558,8 +2558,8 @@ describe("plugins whose files move, and removed plugins (slice 12 fix round 2, S
 	it("moves a plugin whose winning root's copy is removed to the next root's, its identical script evaluated for the new directory", async () => {
 		const [first, second] = [await tempRoot(), await tempRoot()];
 		const source = [
-			'import { constant, defineFacet, local, str } from "@earendil-works/chord";',
-			'import { pluginFile } from "@earendil-works/chord/plugins";',
+			'import { constant, defineFacet, local, str } from "@danik-51/chord";',
+			'import { pluginFile } from "@danik-51/chord/plugins";',
 			'const Notes = local("test.notes", { version: 1, params: {}, members: { file: str() } });',
 			'export default defineFacet((host) => host.serve(Notes, () => ({ file: constant(pluginFile("notes.txt")) })));',
 		].join("\n");
@@ -2586,7 +2586,7 @@ describe("copied contracts and removed plugins (ERNDL-1292, D98 Q3, D60 Q-13)", 
 	/** The polls plugin's contract file: a contract of version `version` and data labelled `label`. */
 	const pollsContract = (version: number, label: string) =>
 		[
-			'import { int, local } from "@earendil-works/chord";',
+			'import { int, local } from "@danik-51/chord";',
 			`export const Tally = local("polls.tally", { version: ${version}, params: {}, members: { votes: int() } });`,
 			`export const PollsInfo = { name: "polls.poll", label: ${JSON.stringify(label)} };`,
 		].join("\n");
@@ -2594,7 +2594,7 @@ describe("copied contracts and removed plugins (ERNDL-1292, D98 Q3, D60 Q-13)", 
 
 	/** A facet serving `Shown`, labelled with the polls data's label and its contract's version (from its copy). */
 	const showsPolls = [
-		'import { constant, defineFacet, local, str } from "@earendil-works/chord";',
+		'import { constant, defineFacet, local, str } from "@danik-51/chord";',
 		'import { PollsInfo, Tally } from "../polls/contract.ts";',
 		'const Shown = local("c.shown", { version: 1, params: {}, members: { label: str() } });',
 		'export default defineFacet((host) => host.serve(Shown, () => ({ label: constant(PollsInfo.label + " v" + Tally.version) })));',
@@ -2606,14 +2606,14 @@ describe("copied contracts and removed plugins (ERNDL-1292, D98 Q3, D60 Q-13)", 
 		// Each importer inlines its own copy of the contract: the server of the contract and its user share no object.
 		await writePlugin(a, "counter", {
 			"worker.ts": [
-				'import { constant, defineFacet } from "@earendil-works/chord";',
+				'import { constant, defineFacet } from "@danik-51/chord";',
 				'import { Tally } from "../polls/contract.ts";',
 				"export default defineFacet((host) => host.serve(Tally, () => ({ votes: constant(Tally.version * 10) })));",
 			].join("\n"),
 		});
 		await writePlugin(a, "shower", {
 			"worker.ts": [
-				'import { defineFacet, local, str } from "@earendil-works/chord";',
+				'import { defineFacet, local, str } from "@danik-51/chord";',
 				'import { PollsInfo, Tally } from "../polls/contract.ts";',
 				'const Shown = local("c.shown", { version: 1, params: {}, members: { label: str() } });',
 				"export default defineFacet((host) => host.serve(Shown, (_, self) => ({",
@@ -2644,7 +2644,7 @@ describe("copied contracts and removed plugins (ERNDL-1292, D98 Q3, D60 Q-13)", 
 
 	it("builds again what copied a removed plugin's file, unnamed: it fails naming the file, keeps its facet, stays dirty", async () => {
 		const a = await tempRoot();
-		const facet = 'import { defineFacet } from "@earendil-works/chord";\nexport default defineFacet(() => {});';
+		const facet = 'import { defineFacet } from "@danik-51/chord";\nexport default defineFacet(() => {});';
 		await writePlugin(a, "polls", { "contract.ts": pollsContract(1, "first"), "server.ts": facet });
 		await writePlugin(a, "near", { "server.ts": showsPolls });
 		const { plugins } = await component(a);
@@ -3248,7 +3248,7 @@ describe("GC", () => {
 		const probe = { made: (closure: object) => void made.push(new WeakRef(closure)) };
 		const source = (label: string) =>
 			[
-				'import { constant, defineFacet, local, str } from "@earendil-works/chord";',
+				'import { constant, defineFacet, local, str } from "@danik-51/chord";',
 				'import { made } from "@test/probe";',
 				'const Item = local("test.gc", { version: 1, params: {}, members: { label: str() } });',
 				// A closure per evaluation, which only this evaluation's code holds.
@@ -3422,7 +3422,7 @@ describe("fix round 1", () => {
 		// The plugin keeps a server facet only.
 		await rm(join(root, "a", "worker.ts"));
 		await writeFiles(join(root, "a"), {
-			"server.ts": 'import { defineFacet } from "@earendil-works/chord";\nexport default defineFacet(() => {});',
+			"server.ts": 'import { defineFacet } from "@danik-51/chord";\nexport default defineFacet(() => {});',
 		});
 		await waitFor(() => expect(plugins.state.value).toMatchObject({ set: true }));
 		const built = await plugins.build(["a"], context);
@@ -3499,7 +3499,7 @@ describe("the reload queues and garbage collection", () => {
 		const probe = { made: (value: object) => made.push(new WeakRef(value)) };
 		const source = (bad: boolean) =>
 			[
-				'import { constant, defineFacet, int, local } from "@earendil-works/chord";',
+				'import { constant, defineFacet, int, local } from "@danik-51/chord";',
 				'import { made } from "@test/probe";',
 				`const state = { bad: ${bad}, big: new Array(10000).fill("payload") };`,
 				"made(state);",
@@ -5313,7 +5313,7 @@ describe("a selection of plugins (ERNDL-1839)", () => {
 	/** A facet serving `test.<name>` labelled `label`. */
 	const serving = (name: string, label: string) =>
 		[
-			'import { constant, defineFacet, local, str } from "@earendil-works/chord";',
+			'import { constant, defineFacet, local, str } from "@danik-51/chord";',
 			`const T = local("test.${name}", { version: 1, params: {}, members: { label: str() } });`,
 			`export default defineFacet((host) => host.serve(T, () => ({ label: constant(${JSON.stringify(label)}) })));`,
 		].join("\n");
@@ -5336,7 +5336,7 @@ describe("a selection of plugins (ERNDL-1839)", () => {
 		});
 		await writePlugin(root, "b", {
 			"server.ts": [
-				'import { constant, defineFacet, local, str } from "@earendil-works/chord";',
+				'import { constant, defineFacet, local, str } from "@danik-51/chord";',
 				'import { label } from "../a/contract.ts";',
 				'const T = local("test.b", { version: 1, params: {}, members: { label: str() } });',
 				"export default defineFacet((host) => host.serve(T, () => ({ label: constant(label) })));",
@@ -6075,7 +6075,7 @@ describe("a selection of plugins (ERNDL-1839)", () => {
 		};
 		return { runtime, host, step, removed };
 	};
-	const workerFacet = 'import { defineFacet } from "@earendil-works/chord";\nexport default defineFacet(() => {});';
+	const workerFacet = 'import { defineFacet } from "@danik-51/chord";\nexport default defineFacet(() => {});';
 
 	it("names a plugin a host took beyond a scoped apply's build: its failed removal stays dirty and is delivered again (Astra)", async () => {
 		const root = await tempRoot();

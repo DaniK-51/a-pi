@@ -2,8 +2,8 @@
 // are judged by (plugins.md §1, "The manifest"): what the selection, the scaffold and `a-pi-roam plugin check` share. The
 // files' bytes come from the shared reader (`plugin-files.ts`), bounded there; this module judges their text.
 
-import { MANIFEST_BOUNDS, type PluginManifest, type PluginName, type PluginOrigin } from "@earendil-works/a-pi-roam/v1";
-import { arr, obj, oneOf, opt, type Schema, str } from "@earendil-works/a-pi-schema";
+import { MANIFEST_BOUNDS, type PluginManifest, type PluginName, type PluginOrigin } from "@danik-51/a-pi-roam/v1";
+import { arr, obj, oneOf, opt, type Schema, str } from "@danik-51/a-pi-schema";
 import { kebabPart, pluginNameProblem } from "./api/v1/shared/plugin.ts";
 
 /** A manifest's text as read: its manifest with warnings, or why it is refused and the name it says, if any. */

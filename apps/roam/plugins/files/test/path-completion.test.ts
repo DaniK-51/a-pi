@@ -14,11 +14,11 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, sessionOf, until, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { Project } from "@earendil-works/a-pi-roam/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { BACKGROUND_CONTEXT as context, sessionOf, until, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -30,7 +30,7 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { address } from "../../../test/coding-area.ts";
 import { starterOpensWith } from "../../../test/starter-coding.ts";
 import { BY } from "../../../test/things/kind-server.ts";

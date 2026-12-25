@@ -1,10 +1,10 @@
-// The Radius plugin's web contract (`@earendil-works/a-pi-roam/v1/web/radius`, target §18): the components it offers others, as
+// The Radius plugin's web contract (`@danik-51/a-pi-roam/v1/web/radius`, target §18): the components it offers others, as
 // tokens (its symbol, its sign-in, its offer of remote access); their implementations come with the plugin's web facet
 // (`Components`).
 
-import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { plugin } from "@earendil-works/a-pi-roam/v1/web";
-import type { SignInPressState } from "@earendil-works/a-pi-roam/v1/web/auth";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { plugin } from "@danik-51/a-pi-roam/v1/web";
+import type { SignInPressState } from "@danik-51/a-pi-roam/v1/web/auth";
 import type { ReactNode } from "react";
 
 /** The plugin's names on the page: its component tokens. */

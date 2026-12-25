@@ -1,4 +1,4 @@
-// `@earendil-works/a-pi-durable/images/pi-images`: an `ImageProcessor` on `@earendil-works/pi-images`, a small
+// `@danik-51/a-pi-durable/images/pi-images`: an `ImageProcessor` on `@earendil-works/pi-images`, a small
 // WebAssembly image library that streams PNG rows and decodes JPEG at a reduced size into an area filter, so a
 // 12-megapixel photo fits into 2000x2000 with an 18 MiB peak; its memory goes with the instance, which is kept for a
 // burst of images and dropped after it.

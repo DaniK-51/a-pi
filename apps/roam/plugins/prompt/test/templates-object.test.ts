@@ -20,12 +20,12 @@ import {
 	until,
 	viewer,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { Project } from "@earendil-works/a-pi-roam/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { ids, owner, person, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { makeWorkspace, OneThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { ids, owner, person, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { HOME_FOLDER } from "../listed-location.ts";
 import { type FoundTemplates, TemplatesList } from "../templates-list.ts";

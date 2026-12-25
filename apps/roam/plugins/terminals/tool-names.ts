@@ -2,7 +2,7 @@
 // own make, config and switch, for the worker facet that installs them and the web facet whose cards draw their calls.
 // Data only.
 
-import { agentKind, agentTool } from "@earendil-works/a-pi-roam/v1";
+import { agentKind, agentTool } from "@danik-51/a-pi-roam/v1";
 import { TerminalToolsKind } from "./contract.ts";
 
 /** The tools' namespace: the terminal tools kind's. */

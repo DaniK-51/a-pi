@@ -24,7 +24,7 @@ import {
 	type Session,
 	type SessionId,
 	TellingLink,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type FromWorker,
 	type PluginScript,
@@ -41,7 +41,7 @@ import {
 	type WorkerIncarnation,
 	workerControl,
 	workerMessage,
-} from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 
 /**
  * What the runner reads of the server's runtime (read at each use): where workers keep what they keep and how they

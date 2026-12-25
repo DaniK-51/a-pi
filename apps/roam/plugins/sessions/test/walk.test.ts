@@ -11,10 +11,10 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, sessionOf, until, withTicks } from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { ModelProvider } from "@earendil-works/a-pi-roam/v1/providers";
-import { makeThing, makeWorkspace, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, sessionOf, until, withTicks } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { ModelProvider } from "@danik-51/a-pi-roam/v1/providers";
+import { makeThing, makeWorkspace, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	ids,
 	owner,
@@ -24,7 +24,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { Walk, WalkGate, WalkProvider } from "../../../test/plugins/walk/contract.ts";
 import { SessionWorkspace } from "../contract.ts";
 import { AgentStore } from "../store.ts";

@@ -2,7 +2,7 @@
 // one after the other, each closed. Outside the runner a Chromium lives while a page of it is open, so the script ends
 // by itself once its last page closed: nothing keeps Node's event loop.
 
-import { Browser } from "@earendil-works/a-pi-roam/v1/testing";
+import { Browser } from "@danik-51/a-pi-roam/v1/testing";
 
 for (let page = 0; page < 2; page++) {
 	const browser = await Browser.start();

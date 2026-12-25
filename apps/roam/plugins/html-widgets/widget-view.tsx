@@ -7,7 +7,7 @@ import {
 	ErrorIcon,
 	type ThingViewProps,
 	useMessages,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { Button, IconButton, Text } from "@earendil-works/elanor-react";
 import type { WidgetKind } from "./contract.ts";
 import { messages } from "./messages.ts";

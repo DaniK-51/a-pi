@@ -10,9 +10,9 @@ import {
 	type ListFilesOptions,
 	ok,
 	type Result,
-} from "@earendil-works/a-pi-durable/env";
-import { NodeExecutionEnv } from "@earendil-works/a-pi-durable/env/node";
-import type { Context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-durable/env";
+import { NodeExecutionEnv } from "@danik-51/a-pi-durable/env/node";
+import type { Context } from "@danik-51/chord/context";
 import type { Connection } from "./connection.ts";
 import { abortResult, toFileError } from "./errors.ts";
 import { openFileSearchOver } from "./file-search.ts";

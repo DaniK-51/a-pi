@@ -6,10 +6,10 @@
 // `CommandMenuButton`, which an app places); the keys editor, a section of its own
 // in the person's settings, Keyboard shortcuts (`keys-section.tsx`); and its texts.
 
-import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
-import { Components, command, componentOf, KeyboardIcon, pageHold } from "@earendil-works/a-pi-roam/v1/web";
-import { CommandMenu } from "@earendil-works/a-pi-roam/v1/web/kit";
-import { preferenceSection } from "@earendil-works/a-pi-roam/v1/web/preferences";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { Components, command, componentOf, KeyboardIcon, pageHold } from "@danik-51/a-pi-roam/v1/web";
+import { CommandMenu } from "@danik-51/a-pi-roam/v1/web/kit";
+import { preferenceSection } from "@danik-51/a-pi-roam/v1/web/preferences";
 import {
 	CommandGroup,
 	CommandItem,

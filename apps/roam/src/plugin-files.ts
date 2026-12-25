@@ -6,9 +6,9 @@
 import { constants, type Stats } from "node:fs";
 import { type FileHandle, open, readdir, realpath } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, sep } from "node:path";
-import { MANIFEST_BOUNDS, type PluginText, type UnshownWhy } from "@earendil-works/a-pi-roam/v1";
-import type { Context } from "@earendil-works/chord/context";
-import type { Plugin } from "@earendil-works/chord/plugins";
+import { MANIFEST_BOUNDS, type PluginText, type UnshownWhy } from "@danik-51/a-pi-roam/v1";
+import type { Context } from "@danik-51/chord/context";
+import type { Plugin } from "@danik-51/chord/plugins";
 
 /**
  * Where a plugin's files are: its folder and its maker's folder (the facet files' folder: `src/` in layout B), both

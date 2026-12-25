@@ -14,7 +14,7 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import type { ApplyAnswer } from "@earendil-works/a-pi-roam/v1/server";
+import type { ApplyAnswer } from "@danik-51/a-pi-roam/v1/server";
 import { inOneDirectory } from "../src/files.ts";
 import { askServer, type ServerStatus } from "../src/local-socket.ts";
 import { type CopiedApp, copyApp } from "./copied.ts";

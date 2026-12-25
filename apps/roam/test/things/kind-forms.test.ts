@@ -5,13 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	type KindInfo,
-	type KindName,
-	type TableItem,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type KindInfo, type KindName, type TableItem } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { FormRecorder, type KindFormRow, recordedTicksOf } from "../../src/things/kind-forms.ts";
 import { lookupOf } from "../../src/things/lookup.ts";
 import { NO_LOCKS } from "../../src/things/policy-locks.ts";

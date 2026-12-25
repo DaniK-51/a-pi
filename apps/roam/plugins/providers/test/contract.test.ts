@@ -9,8 +9,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type Brand, memberNames } from "@earendil-works/a-pi-roam/v1";
-import type { AttemptId, FlowName, PromptId } from "@earendil-works/a-pi-roam/v1/auth";
+import { type Brand, memberNames } from "@danik-51/a-pi-roam/v1";
+import type { AttemptId, FlowName, PromptId } from "@danik-51/a-pi-roam/v1/auth";
 import {
 	builtInModelProviders,
 	CompatibleKind,

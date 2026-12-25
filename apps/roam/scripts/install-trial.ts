@@ -29,7 +29,7 @@ const USAGE = `Usage: npm run pieces:roam:trial -- --pieces <dir> --out <dir>
 
 /** The links of the Pi Roam piece, by their paths in the build's folder, and what they name. */
 const PIECE_LINKS = new Map([
-	["node_modules/@earendil-works/a-pi-env/bin", "../../../a-pi-env"],
+	["node_modules/@danik-51/a-pi-env/bin", "../../../a-pi-env"],
 	...POSIX_NODE_PLATFORMS.map((platform) => [
 		`node_modules/@esbuild/${platform}/bin/esbuild`,
 		"../../../../node/bin/esbuild",
@@ -154,7 +154,7 @@ if (import.meta.main) {
 	const esbuild = await realpath(join(build, "node_modules", "@esbuild", platform!, "bin", "esbuild"));
 	check(esbuild === (await realpath(join(install, "node", nodeName, "bin", "esbuild"))), `esbuild is ${esbuild}`);
 	const system = platform!;
-	const daemon = join(build, "node_modules", "@earendil-works", "a-pi-env", "bin", `a-pi-env-${system}`, "a-pi-env");
+	const daemon = join(build, "node_modules", "@danik-51", "a-pi-env", "bin", `a-pi-env-${system}`, "a-pi-env");
 	check((await lstat(await realpath(daemon))).isFile(), `no daemon at ${daemon}`);
 	console.log(
 		`install-trial: the Pi Roam piece holds ${shipped.files.length} files, none native, and its ${PIECE_LINKS.size} links`,

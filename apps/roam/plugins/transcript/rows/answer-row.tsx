@@ -3,8 +3,8 @@
 // entry will be, so committing it keeps its elements (a code block scrolled sideways, an open `<details>`): only it
 // re-renders per frame. The row under a finished answer is the `AnswerFoot` token's (the built-in `answer-foot.tsx`).
 
-import { type EpochMs, epochOf } from "@earendil-works/a-pi-roam/v1";
-import { type AssistantMessage, ReplyIcon, useMessages, useNarrowViewport } from "@earendil-works/a-pi-roam/v1/web";
+import { type EpochMs, epochOf } from "@danik-51/a-pi-roam/v1";
+import { type AssistantMessage, ReplyIcon, useMessages, useNarrowViewport } from "@danik-51/a-pi-roam/v1/web";
 import { CopyButton, IconButton, TextReveal, Tooltip } from "@earendil-works/elanor-react";
 import { type ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnswerMarkdown } from "../answer-markdown.tsx";

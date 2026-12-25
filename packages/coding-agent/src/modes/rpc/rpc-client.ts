@@ -5,8 +5,8 @@
  */
 
 import { type ChildProcess, spawn } from "node:child_process";
-import type { AgentMessage, ThinkingLevel } from "@earendil-works/a-pi-agent-core";
-import type { ImageContent } from "@earendil-works/a-pi-ai";
+import type { AgentMessage, ThinkingLevel } from "@danik-51/a-pi-agent-core";
+import type { ImageContent } from "@danik-51/a-pi-ai";
 import type { PromptDisposition, QueuedInputDisposition, SessionStats } from "../../core/agent-session.ts";
 import type { BashResult } from "../../core/bash-executor.ts";
 import type { CompactionResult } from "../../core/compaction/index.ts";

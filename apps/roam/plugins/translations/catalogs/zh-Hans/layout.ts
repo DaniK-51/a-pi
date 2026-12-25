@@ -1,7 +1,7 @@
 // Simplified Chinese catalog for pi.layout.
 
-import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/a-pi-roam/v1";
-import type { messages } from "@earendil-works/a-pi-roam/v1/web/layout";
+import { formatNumber, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/web/layout";
 import { afterHan } from "./spacing.ts";
 
 export const catalog = {

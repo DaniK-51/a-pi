@@ -2,8 +2,8 @@
 // the Radius thing takes it over (`signIn`: it verifies who signed in); meanwhile the form is replaced by a line saying
 // so, with nothing to press (Auth's form, its attempt adopted, would offer Sign in again).
 
-import { ErrorLine, useAction, useMessages } from "@earendil-works/a-pi-roam/v1/web";
-import { SignInForm } from "@earendil-works/a-pi-roam/v1/web/auth";
+import { ErrorLine, useAction, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { SignInForm } from "@danik-51/a-pi-roam/v1/web/auth";
 import { Text } from "@earendil-works/elanor-react";
 import type { Managed } from "./account-settings.tsx";
 import { messages } from "./messages.ts";

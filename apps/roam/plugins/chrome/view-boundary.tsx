@@ -3,7 +3,7 @@
 // or new code for what renders it (an apply), renders it again. A failure is told to the frame, which then puts its own
 // items into the title bar over an app that placed them itself: they went with its view.
 
-import { reportError } from "@earendil-works/a-pi-roam/v1";
+import { reportError } from "@danik-51/a-pi-roam/v1";
 import { CodeSnippet, Collapsible, EmptyState } from "@earendil-works/elanor-react";
 import { Component, type ComponentType, type ReactNode } from "react";
 

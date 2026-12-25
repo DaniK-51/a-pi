@@ -3,7 +3,7 @@
 // compaction, a stop, a chat message), so a page test drives the real feed, rows and list without a model; and an entry kind of its
 // own, drawn by its renderer.
 
-import type { EntryId, SubmissionId } from "@earendil-works/a-pi-durable";
+import type { EntryId, SubmissionId } from "@danik-51/a-pi-durable";
 import {
 	arr,
 	bool,
@@ -21,9 +21,9 @@ import {
 	SessionId,
 	str,
 	union,
-} from "@earendil-works/a-pi-roam/v1";
-import { ConversationKey, InputAuthor } from "@earendil-works/a-pi-roam/v1/harness";
-import { type ModelId, ModelProvider, type ProviderTypeId } from "@earendil-works/a-pi-roam/v1/providers";
+} from "@danik-51/a-pi-roam/v1";
+import { ConversationKey, InputAuthor } from "@danik-51/a-pi-roam/v1/harness";
+import { type ModelId, ModelProvider, type ProviderTypeId } from "@danik-51/a-pi-roam/v1/providers";
 import { transcriptProbePlugin } from "./plugin.ts";
 
 /**

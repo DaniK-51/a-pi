@@ -18,9 +18,9 @@ import {
 	Workspace,
 	WorkspaceId,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import type { Location, LocationInput } from "@earendil-works/a-pi-roam/v1/harness";
-import { chord, placedFolder, WorkerRuntime } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1";
+import type { Location, LocationInput } from "@danik-51/a-pi-roam/v1/harness";
+import { chord, placedFolder, WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -36,7 +36,7 @@ import {
 	thingTools,
 	WORKSPACE_FROM,
 	workspaceTools,
-} from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
 import { archiveOwnExtension } from "./archive-own.ts";
 import {
 	DefaultsFields,

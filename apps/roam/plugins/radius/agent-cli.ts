@@ -16,7 +16,7 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { MANAGED_BY_PI } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { radiusError } from "./problems.ts";

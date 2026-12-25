@@ -24,12 +24,12 @@ import {
 	TargetNames,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { ids, Place } from "@earendil-works/a-pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { type TargetNamesAnswer, useTargetNames } from "@earendil-works/a-pi-roam/v1/web";
-import { HostProvider } from "@earendil-works/chord/react";
+} from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { ids, Place } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { type TargetNamesAnswer, useTargetNames } from "@danik-51/a-pi-roam/v1/web";
+import { HostProvider } from "@danik-51/chord/react";
 import { waitFor } from "@testing-library/dom";
 import { Suspense, startTransition, use, useLayoutEffect } from "react";
 import { heldStoreOf, paramsKey } from "../src/api/v1/web/held-store.ts";

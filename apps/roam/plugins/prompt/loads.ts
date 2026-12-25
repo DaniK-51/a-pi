@@ -16,11 +16,11 @@ import {
 	type NativeWatchable,
 	reportError,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
-import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
-import { conversationKey, type Location } from "@earendil-works/a-pi-roam/v1/harness";
-import type { ConversationId, ExecutionEnv } from "@earendil-works/a-pi-roam/v1/worker";
-import type { Holding, InterfaceHeld, OpenHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import { conversationKey, type Location } from "@danik-51/a-pi-roam/v1/harness";
+import type { ConversationId, ExecutionEnv } from "@danik-51/a-pi-roam/v1/worker";
+import type { Holding, InterfaceHeld, OpenHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import type { AgentsFilesSwitches } from "./contract.ts";
 import { locationKey } from "./listed-location.ts";
 import { type ContextFile, projectContextFiles, type WatchTarget, watchTargets } from "./project-context.ts";

@@ -6,14 +6,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	type Host,
-	type PiRoamPrincipal,
-	type SessionId,
-} from "@earendil-works/a-pi-roam/v1";
-import { withChordHost } from "@earendil-works/a-pi-roam/v1/worker";
-import type { HarnessTool } from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { BACKGROUND_CONTEXT as context, type Host, type PiRoamPrincipal, type SessionId } from "@danik-51/a-pi-roam/v1";
+import { withChordHost } from "@danik-51/a-pi-roam/v1/worker";
+import type { HarnessTool } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { TerminalTools } from "../own.ts";
 import { READ_TOOL, SEND_TOOL } from "../tool-names.ts";
 import { terminalTools } from "../tools.ts";

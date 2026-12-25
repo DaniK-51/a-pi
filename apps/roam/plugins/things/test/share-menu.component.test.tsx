@@ -8,11 +8,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { NO_TIME, partyKey, sessionOf } from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { DESKTOP, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { NO_TIME, partyKey, sessionOf } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { DESKTOP, PHONE } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import type { Tree } from "../../../test/world-page.tsx";
 import { sheetOf } from "./share-selectors.ts";

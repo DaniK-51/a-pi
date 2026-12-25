@@ -3,9 +3,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DefaultApp, type ViewId } from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { DefaultApp, type ViewId } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import testHome from "../../../test/plugins/test-home/web.tsx";
 import testTiles from "../../../test/plugins/test-tiles/web.tsx";

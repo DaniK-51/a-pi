@@ -22,8 +22,8 @@ import {
 	type Reference,
 	SelectionList,
 	type SelectionRow,
-} from "@earendil-works/a-pi-roam/v1";
-import { testServer } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { testServer } from "@danik-51/a-pi-roam/v1/testing";
 import { PolicySnapshots, ThingMarks, ThingsStore } from "../../src/things/contract.server.ts";
 import { policyNow } from "../../src/things/policy.ts";
 import type { World as Engine } from "../../src/things/world.ts";

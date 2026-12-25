@@ -3,11 +3,11 @@
 // frame, but a new array only when its rows come or go. A script's nested calls are keyed alike settled and live, so
 // the list keeps their place. Every row comes from the row cache: an unchanged row is the same object.
 
-import type { EntryId } from "@earendil-works/a-pi-durable";
-import { type EpochMs, epochOf, type JsonObject } from "@earendil-works/a-pi-roam/v1";
-import { INPUT_ENTRY } from "@earendil-works/a-pi-roam/v1/harness";
-import { ChatEntry } from "@earendil-works/a-pi-roam/v1/sessions";
-import type { AssistantMessage, EntryRecord, TranscriptItem } from "@earendil-works/a-pi-roam/v1/web";
+import type { EntryId } from "@danik-51/a-pi-durable";
+import { type EpochMs, epochOf, type JsonObject } from "@danik-51/a-pi-roam/v1";
+import { INPUT_ENTRY } from "@danik-51/a-pi-roam/v1/harness";
+import { ChatEntry } from "@danik-51/a-pi-roam/v1/sessions";
+import type { AssistantMessage, EntryRecord, TranscriptItem } from "@danik-51/a-pi-roam/v1/web";
 import { githubTags, repairOpenEnd } from "@earendil-works/elanor-markdown/core";
 import { isStandalone, listedArgs, listedCalls, type Standalone } from "./cards.ts";
 import { answerOf, contextText, entryTime } from "./content.ts";

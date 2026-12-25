@@ -9,7 +9,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createNodePiImages } from "@earendil-works/a-pi-durable/images/pi-images/node";
+import { createNodePiImages } from "@danik-51/a-pi-durable/images/pi-images/node";
 import {
 	type Context,
 	contribute,
@@ -26,16 +26,16 @@ import {
 	sqliteBackend,
 	until,
 	type Writable,
-} from "@earendil-works/a-pi-roam/v1";
-import { WorkerBusy, WorkerRuntime } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1";
+import { WorkerBusy, WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";
 import {
 	HeldThings,
 	type Holding,
 	type OpenHarness,
 	SessionHarness,
 	SessionSettings,
-} from "@earendil-works/a-pi-roam/v1/worker/harness";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
+import { openNodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 import { workerRuntime } from "../../../test/base.ts";
 import { fauxWorker } from "../../../test/faux-model-provider.ts";
 import { type Held, harnessFacet, pairOf } from "../../../test/harness-world.ts";

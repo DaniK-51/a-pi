@@ -2,7 +2,7 @@
 // linked to Radius (`MyRadiusLink`), its end a link to their account's settings at Radius, opened outside the page;
 // "Linked" where the Pi knows no Radius shell of its gateway.
 
-import { ErrorLine, NotAvailable, useHeld, useMessages, ValueRow } from "@earendil-works/a-pi-roam/v1/web";
+import { ErrorLine, NotAvailable, useHeld, useMessages, ValueRow } from "@danik-51/a-pi-roam/v1/web";
 import { Link } from "@earendil-works/elanor-react";
 import { messages } from "./messages.ts";
 import { MyRadiusLink } from "./own.ts";

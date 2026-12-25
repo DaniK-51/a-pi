@@ -24,7 +24,7 @@ import type {
 	NodeExecutionEnv,
 	openProcess,
 	RemoteExecutionEnv,
-} from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import type { MachineProcess, MachineProcessOptions } from "./contract.worker.ts";
 import { NodeProcesses } from "./node-process.ts";
 

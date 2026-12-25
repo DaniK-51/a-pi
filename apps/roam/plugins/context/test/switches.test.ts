@@ -13,8 +13,8 @@ import {
 	type PiRoamPrincipal,
 	type ThingId,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { makeThing, Things } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { makeThing, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	TEST_MODEL_PROVIDER,
@@ -23,8 +23,8 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@danik-51/a-pi-roam/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { type ContextSwitch, type ContextToolsId, ContextToolsKind } from "../contract.ts";
 

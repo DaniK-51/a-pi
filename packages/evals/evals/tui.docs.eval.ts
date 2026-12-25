@@ -1,6 +1,6 @@
 import { setTimeout } from "node:timers/promises";
 import { stripVTControlCharacters } from "node:util";
-import type { AssistantMessage } from "@earendil-works/a-pi-ai";
+import type { AssistantMessage } from "@danik-51/a-pi-ai";
 import {
 	type AgentSession,
 	AgentSessionRuntime,
@@ -8,7 +8,7 @@ import {
 	InteractiveMode,
 	SessionManager,
 	createAgentSessionFromServices,
-} from "@earendil-works/a-pi-coding-agent";
+} from "@danik-51/a-pi-coding-agent";
 import { createJudge, describeEval } from "vitest-evals";
 import { createPiDocumentationEvalHarness, type PiCodingAgentInput } from "../src/harness.ts";
 

@@ -9,10 +9,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { FolderPath, SessionId } from "@earendil-works/a-pi-roam/v1";
-import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import type { FolderPath, SessionId } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { DESKTOP, PHONE, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { homeFolder } from "../../../test/component-world.node.ts";
 import { absent, gone, present, worldPage } from "../../../test/world-page.tsx";

@@ -3,8 +3,8 @@
 // arguments; a script's call whose arguments were kept cut names none. A generation is a row of its own, its images'
 // cards (`images-card.tsx`).
 
-import { agentTool } from "@earendil-works/a-pi-roam/v1";
-import type { CardCall, Label, ToolCard } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { agentTool } from "@danik-51/a-pi-roam/v1";
+import type { CardCall, Label, ToolCard } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { ModelToolsKind } from "./contract.ts";
 import { GeneratedImages } from "./images-card.tsx";
 import { messages } from "./messages.ts";

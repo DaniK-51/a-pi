@@ -1,7 +1,7 @@
 // A plugin's state in a short word (the Plugins app's rows and a plugin's view).
 
-import type { PluginEntryState } from "@earendil-works/a-pi-roam/v1/control";
-import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import type { PluginEntryState } from "@danik-51/a-pi-roam/v1/control";
+import { useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { type ChromeWords, messages } from "./messages.ts";
 import styles from "./plugins-page.module.css";
 

@@ -1,8 +1,8 @@
 // Whether a model provider list (`SessionModels`, held by the caller as the server) offers a model (target §14).
 // The choice's thinking level is not checked: the held provider clamps it as it sends a request.
 
-import { type Ctx, type PiRoamPrincipal, type Reference, until } from "@earendil-works/a-pi-roam/v1";
-import type { ModelChoice } from "@earendil-works/a-pi-roam/v1/harness";
+import { type Ctx, type PiRoamPrincipal, type Reference, until } from "@danik-51/a-pi-roam/v1";
+import type { ModelChoice } from "@danik-51/a-pi-roam/v1/harness";
 import type { SessionModels } from "./contract.ts";
 import { ModelProviderModels } from "./own.ts";
 

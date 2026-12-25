@@ -1,14 +1,9 @@
 // Someone else changing a thing while a component test's page shows it: the machine's owner, on another host of theirs than
 // the page, so the page's own calls (`page.calls.log`) stay the page's.
 
-import {
-	BACKGROUND_CONTEXT as context,
-	type KindName,
-	type ThingId,
-	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { ThingKinds } from "@earendil-works/a-pi-roam/v1/server";
-import { caseServer, owner } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type KindName, type ThingId, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { ThingKinds } from "@danik-51/a-pi-roam/v1/server";
+import { caseServer, owner } from "@danik-51/a-pi-roam/v1/testing";
 
 /** Calls `method` of thing `thing` (a `kind` reached at `workspace`) with `args` as the machine's owner; its answer. */
 export async function ownerCalls(

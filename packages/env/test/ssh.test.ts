@@ -13,8 +13,8 @@ import {
 import { createServer, Socket } from "node:net";
 import { tmpdir, userInfo } from "node:os";
 import { join } from "node:path";
-import { getOrThrow } from "@earendil-works/a-pi-durable/env";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+import { getOrThrow } from "@danik-51/a-pi-durable/env";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { Connection } from "../src/connection.ts";
 import { LocalExecutionEnv } from "../src/list-files.ts";

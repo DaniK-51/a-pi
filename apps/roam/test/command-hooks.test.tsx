@@ -7,10 +7,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { contribute, defineFacet, type Writable } from "@earendil-works/a-pi-roam/v1";
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { command, useCommand, useCommandKeys, useCommandTakes, useKeyMatch } from "@earendil-works/a-pi-roam/v1/web";
-import { KeyRules, type KeyRulesValue, NamedCommandScope } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { contribute, defineFacet, type Writable } from "@danik-51/a-pi-roam/v1";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { command, useCommand, useCommandKeys, useCommandTakes, useKeyMatch } from "@danik-51/a-pi-roam/v1/web";
+import { KeyRules, type KeyRulesValue, NamedCommandScope } from "@danik-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { ANNA, Clear, COMMANDS, NewTerminal, SaveAll, Send } from "./plugins/commands-probe/commands.ts";
 

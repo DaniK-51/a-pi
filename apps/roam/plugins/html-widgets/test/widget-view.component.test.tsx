@@ -10,8 +10,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it, type TestContext } from "node:test";
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { useThing } from "@earendil-works/a-pi-roam/v1/web";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useThing } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useEffect } from "react";
 import { ownerCalls } from "../../../test/owner-calls.node.ts";

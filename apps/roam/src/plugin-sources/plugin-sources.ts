@@ -22,10 +22,10 @@ import {
 	type SourceOutcome,
 	shownVersion,
 	type UpdateCheck,
-} from "@earendil-works/a-pi-roam/v1";
-import type { PublishChange, SettledAnswer, SourcePublished } from "@earendil-works/a-pi-roam/v1/server";
-import { type Context, withAbortSignal } from "@earendil-works/chord/context";
-import { installDependencies } from "@earendil-works/chord/plugins";
+} from "@danik-51/a-pi-roam/v1";
+import type { PublishChange, SettledAnswer, SourcePublished } from "@danik-51/a-pi-roam/v1/server";
+import { type Context, withAbortSignal } from "@danik-51/chord/context";
+import { installDependencies } from "@danik-51/chord/plugins";
 import type { ConfigEntryReport, ConfigState, ServerConfig, SourceRead } from "../config/config-file.ts";
 import { type PiConfig, PiConfigFile, SOURCES_REPORTER } from "../config/pi-config.ts";
 import { privateDirectory } from "../files.ts";

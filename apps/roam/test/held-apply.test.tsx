@@ -14,11 +14,11 @@ import {
 	type PiRoamPrincipal,
 	plugin,
 	Server,
-} from "@earendil-works/a-pi-roam/v1";
-import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { useHeld } from "@earendil-works/a-pi-roam/v1/web";
-import { defineRegistry, local } from "@earendil-works/chord";
-import { HostProvider, useRegistry } from "@earendil-works/chord/react";
+} from "@danik-51/a-pi-roam/v1";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useHeld } from "@danik-51/a-pi-roam/v1/web";
+import { defineRegistry, local } from "@danik-51/chord";
+import { HostProvider, useRegistry } from "@danik-51/chord/react";
 import { waitFor } from "@testing-library/dom";
 import { type ComponentType, useLayoutEffect, useState } from "react";
 import { flushSync } from "react-dom";

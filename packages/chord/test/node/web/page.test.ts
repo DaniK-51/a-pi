@@ -7,7 +7,7 @@
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { renderTrace } from "@earendil-works/a-pi-telemetry/render";
+import { renderTrace } from "@danik-51/a-pi-telemetry/render";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { BACKGROUND_CONTEXT as context } from "../../../src/context/index.ts";
 import { ThemeChoice } from "../../../src/index.ts";

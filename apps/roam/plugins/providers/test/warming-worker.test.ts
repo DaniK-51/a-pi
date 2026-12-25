@@ -7,19 +7,12 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf, until } from "@earendil-works/a-pi-roam/v1";
-import { THINKING_LEVELS } from "@earendil-works/a-pi-roam/v1/harness";
-import { SessionModels } from "@earendil-works/a-pi-roam/v1/providers";
-import { makeThing, makeWorkspace, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import {
-	callAnswer,
-	owner,
-	type TestServer,
-	testServer,
-	thingsStore,
-	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf, until } from "@danik-51/a-pi-roam/v1";
+import { THINKING_LEVELS } from "@danik-51/a-pi-roam/v1/harness";
+import { SessionModels } from "@danik-51/a-pi-roam/v1/providers";
+import { makeThing, makeWorkspace, Things } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { callAnswer, owner, type TestServer, testServer, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	CACHED_MODEL,
 	CACHED_MODELS,

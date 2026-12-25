@@ -4,8 +4,8 @@
 // a plugin's replacement). No app or view draws a bar of its own: they may put items and a title in this one. The chrome
 // names nothing itself: no app, no title of its own.
 
-import type { PluginsStatus } from "@earendil-works/a-pi-roam/v1/control";
-import { homePath, LinkBase, PiMark, useLinkHref, useMessages, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
+import type { PluginsStatus } from "@danik-51/a-pi-roam/v1/control";
+import { homePath, LinkBase, PiMark, useLinkHref, useMessages, useRegistry } from "@danik-51/a-pi-roam/v1/web";
 import { createContext, type ReactNode, useCallback, useContext, useLayoutEffect, useMemo, useState } from "react";
 import { BarAccount, PhoneBarAccount } from "./account.tsx";
 import { SharedPhoneBar } from "./chrome-choice.ts";

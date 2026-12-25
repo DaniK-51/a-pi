@@ -1,8 +1,8 @@
 // Serves the owner's recovery key (`VaultRecovery`, `contract.ts`): the built-in file vault's key shown as text, for the
 // owner to keep and type on the restore card of a new Pi (`Secrets.stageRecoveryKey` checks it there).
 
-import type { FacetHost, PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
-import { admitOwner } from "@earendil-works/a-pi-roam/v1/server";
+import type { FacetHost, PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
+import { admitOwner } from "@danik-51/a-pi-roam/v1/server";
 import { VaultRecovery } from "./contract.ts";
 import { EncryptedValueStore } from "./encrypted-value-store.ts";
 import { fileVaultOf } from "./file-vault.ts";

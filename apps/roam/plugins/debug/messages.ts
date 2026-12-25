@@ -1,6 +1,6 @@
 // The debug plugin's texts people read: the Session Info pane's.
 
-import { formatBytes, formatNumber, formatTime, type MessagesOf, type Translator } from "@earendil-works/a-pi-roam/v1";
+import { formatBytes, formatNumber, formatTime, type MessagesOf, type Translator } from "@danik-51/a-pi-roam/v1";
 import { debugPlugin } from "./plugin.ts";
 
 // Module constants: `formatTime` and `formatNumber` cache their formatters per language and options object.

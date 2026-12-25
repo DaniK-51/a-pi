@@ -1,10 +1,10 @@
 // The documents plugin's web facet: the kind's page entry (its title and icon, its one view), its documents as mentions
 // (`@` in a composer), a person's comments in the transcript, the plugin's heading in the add dialog, and its texts.
 
-import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
-import { DraftIcon, thingPage } from "@earendil-works/a-pi-roam/v1/web";
-import { thingMention } from "@earendil-works/a-pi-roam/v1/web/mentions";
-import { entryRenderer } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { DraftIcon, thingPage } from "@danik-51/a-pi-roam/v1/web";
+import { thingMention } from "@danik-51/a-pi-roam/v1/web/mentions";
+import { entryRenderer } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { DocumentComments, DocumentKind, DocumentView } from "./contract.ts";
 import { DOCUMENT_READ, DocumentScreen } from "./document-view.tsx";
 import { messages } from "./messages.ts";

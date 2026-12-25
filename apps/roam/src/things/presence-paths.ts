@@ -11,7 +11,7 @@ import type {
 	PersonId,
 	SessionId,
 	WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { type AccessRules, partyKeysOf, type Who } from "./access-rules.ts";
 import type { Caches } from "./caches.ts";
 import { asThing, partyKey } from "./contract.ts";

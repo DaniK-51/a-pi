@@ -164,7 +164,7 @@ jobs:
         if: ${{ inputs.keep-tarball }}
         run: |
           mkdir "$RUNNER_TEMP/keep"
-          cp "$RUNNER_TEMP"/a-pi-roam-release/tarballs/DaniK-51-a-pi-roam-*.tgz "$RUNNER_TEMP/keep/a-pi-roam.tgz"
+          cp "$RUNNER_TEMP"/a-pi-roam-release/tarballs/danik-51-a-pi-roam-*.tgz "$RUNNER_TEMP/keep/a-pi-roam.tgz"
           echo "sha256=$(sha256sum "$RUNNER_TEMP/keep/a-pi-roam.tgz" | cut -c1-64)" >> "$GITHUB_OUTPUT"
 
       - name: Upload Pi Roam's tarball

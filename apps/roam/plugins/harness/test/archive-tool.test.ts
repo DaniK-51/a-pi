@@ -10,8 +10,8 @@
 
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, sessionOf, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { makeWorkspace, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, sessionOf, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { makeWorkspace, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	Place,
@@ -23,8 +23,8 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@earendil-works/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall, withChordHost } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall, withChordHost } from "@danik-51/a-pi-roam/v1/worker";
 import { ARCHIVE_TOOL, RESTORE_TOOL } from "../archive-card.ts";
 import { thingsExtension } from "./world.ts";
 

@@ -8,8 +8,8 @@ import {
 	type FollowAttachment,
 	type FollowObserver,
 	type JsonValue,
-} from "@earendil-works/a-pi-roam/v1";
-import type { WatchEnd } from "@earendil-works/chord/watch";
+} from "@danik-51/a-pi-roam/v1";
+import type { WatchEnd } from "@danik-51/chord/watch";
 
 /**
  * JSON, also in readonly types (a config file's state): Chord's `JsonValue` has no readonly form, and a state's types

@@ -13,7 +13,7 @@
  * Try it in a project containing .pi, AGENTS.md/CLAUDE.md, or .agents/skills.
  */
 
-import type { ExtensionAPI, ProjectTrustEventResult } from "@earendil-works/a-pi-coding-agent";
+import type { ExtensionAPI, ProjectTrustEventResult } from "@danik-51/a-pi-coding-agent";
 
 export default function (pi: ExtensionAPI) {
 	let loadCount = 0;

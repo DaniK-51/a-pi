@@ -3,10 +3,10 @@
 // managing or adding plugin is named by its manifest's title (`PluginInfo`, held once for each plugin the list shows),
 // by its name while that isn't known.
 
-import type { PluginName } from "@earendil-works/a-pi-roam/v1";
-import { compareNames, groupRosterPlugin, type ManagedBy, type Named, type Source } from "@earendil-works/a-pi-roam/v1";
-import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
-import { usePluginInfo } from "@earendil-works/a-pi-roam/v1/web/kit";
+import type { PluginName } from "@danik-51/a-pi-roam/v1";
+import { compareNames, groupRosterPlugin, type ManagedBy, type Named, type Source } from "@danik-51/a-pi-roam/v1";
+import { useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { usePluginInfo } from "@danik-51/a-pi-roam/v1/web/kit";
 import { useMemo } from "react";
 import { page } from "./page-messages.ts";
 

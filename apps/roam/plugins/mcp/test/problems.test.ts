@@ -13,7 +13,7 @@ import {
 	McpInitializeRejectedError,
 	McpSessionExpiredError,
 	McpTimeoutError,
-} from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import { problemOf } from "../problems.ts";
 
 const ERRORS = {

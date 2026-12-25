@@ -17,7 +17,7 @@ import {
 	str,
 	type Translator,
 	Workspace,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type EntryRecord,
 	ReplyIcon,
@@ -25,8 +25,8 @@ import {
 	type RequestSettlement,
 	useMessages,
 	useRequest,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { AskElevation, AskRole } from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { AskElevation, AskRole } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Card, Stack, Text } from "@earendil-works/elanor-react";
 import { type ReactNode, use } from "react";
 import { sentAtOf } from "./content.ts";

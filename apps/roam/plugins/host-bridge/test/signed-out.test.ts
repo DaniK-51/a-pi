@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";
-import { BROWSER_SKIP, Browser } from "@earendil-works/a-pi-roam/v1/testing";
+import { BROWSER_SKIP, Browser } from "@danik-51/a-pi-roam/v1/testing";
 import { signedOutBridge } from "../signed-out.ts";
 import { FakePage } from "./fake-page.ts";
 import { type Served, serveFixture, servePage } from "./fixture-pages.ts";

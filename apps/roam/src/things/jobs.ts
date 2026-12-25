@@ -26,7 +26,7 @@ import {
 	type TableItem,
 	type Tx,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type { KindHook } from "./contract.server.ts";
 import { thingsPlugin } from "./plugin.ts";
 

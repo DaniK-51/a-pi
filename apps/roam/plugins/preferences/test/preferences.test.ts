@@ -10,8 +10,8 @@ import {
 	plugin,
 	str,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { world } from "../../../test/things/world.ts";
 import { Preferences } from "../contract.server.ts";
 import { MyPreferences, readPreferenceValue } from "../contract.ts";

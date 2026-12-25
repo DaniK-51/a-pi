@@ -16,18 +16,10 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir, userInfo } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { makeThing, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { Secrets, withSecret } from "@earendil-works/a-pi-roam/v1/server/secrets";
-import {
-	BROWSER_SKIP,
-	DESKTOP,
-	ids,
-	type PageWorld,
-	PHONE,
-	pageWorld,
-	SHOTS,
-} from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { makeThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import { Secrets, withSecret } from "@danik-51/a-pi-roam/v1/server/secrets";
+import { BROWSER_SKIP, DESKTOP, ids, type PageWorld, PHONE, pageWorld, SHOTS } from "@danik-51/a-pi-roam/v1/testing";
 import { LOOKS, recordFrames, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { eventually } from "../../../test/until.ts";
 import { SshAccess } from "../access.ts";

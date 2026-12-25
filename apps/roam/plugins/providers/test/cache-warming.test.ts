@@ -15,7 +15,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it, mock } from "node:test";
-import { type Api, BACKGROUND_CONTEXT as context, type Model } from "@earendil-works/a-pi-roam/v1";
+import { type Api, BACKGROUND_CONTEXT as context, type Model } from "@danik-51/a-pi-roam/v1";
 import {
 	type AssistantMessage,
 	type AssistantMessageEventStream,
@@ -35,8 +35,8 @@ import {
 	type SimpleStreamOptions,
 	type Usage,
 	type UsageState,
-} from "@earendil-works/a-pi-roam/v1/worker";
-import type { InterfaceHeld } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker";
+import type { InterfaceHeld } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { collected } from "../../../test/until.ts";
 import { CacheWarming, type SentRequest } from "../cache-warming.ts";
 import type { ModelProvider, ProviderId } from "../contract.ts";

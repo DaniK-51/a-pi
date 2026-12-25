@@ -1,7 +1,7 @@
 // Spanish catalog for pi.ssh.
 
-import type { MessagesOf, Translation } from "@earendil-works/a-pi-roam/v1";
-import type { messages } from "@earendil-works/a-pi-roam/v1/ssh";
+import type { MessagesOf, Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/ssh";
 
 export const catalog = {
 	namespace: "pi.ssh",

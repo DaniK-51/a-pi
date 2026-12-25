@@ -5,9 +5,9 @@
 // composer's `below` slot), opening the track too, and draws nothing in a session's own composer. Both are offered to
 // every owner, also after the tour was finished: a finished track opens again at its first step.
 
-import { homePath, PiMark, useLinkHref, useMe, useMessages } from "@earendil-works/a-pi-roam/v1/web";
-import type { HomeTileProps, PixelGlyph } from "@earendil-works/a-pi-roam/v1/web/home";
-import type { ComposerButtonProps } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { homePath, PiMark, useLinkHref, useMe, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import type { HomeTileProps, PixelGlyph } from "@danik-51/a-pi-roam/v1/web/home";
+import type { ComposerButtonProps } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { useLayoutEffect } from "react";
 import { OnboardingApp } from "./contract.ts";
 import type { ShowAroundProps } from "./contract.web.ts";

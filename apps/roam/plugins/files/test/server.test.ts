@@ -42,11 +42,11 @@ import {
 	type SignInId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
-import { SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
-import { AgentKind, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { SignIns } from "@danik-51/a-pi-roam/v1/server/sign-in";
+import { AgentKind, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	owner,
 	person,
@@ -55,7 +55,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { RELAY_HEADER, SECRET, SHELL } from "../../../test/plugins/relay-probe/server.ts";
 import { agentThingOf } from "../../../test/sessions-server.ts";
 import { BY, type Person } from "../../../test/things/kind-server.ts";

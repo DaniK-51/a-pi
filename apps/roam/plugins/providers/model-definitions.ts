@@ -1,8 +1,8 @@
 // a-pi-ai's model definitions as a model provider kind gives them, a summary (a chat model's, or an image or classifier
 // model's) and plain JSON, for any kind using a-pi-ai's.
 
-import type { Api, JsonValue, Model } from "@earendil-works/a-pi-roam/v1";
-import { type AnyModel, getSupportedThinkingLevels, type ModelTypeMap } from "@earendil-works/a-pi-roam/v1/server";
+import type { Api, JsonValue, Model } from "@danik-51/a-pi-roam/v1";
+import { type AnyModel, getSupportedThinkingLevels, type ModelTypeMap } from "@danik-51/a-pi-roam/v1/server";
 import type { ModelId, ModelInfo, TypedModelInfo } from "./contract.ts";
 
 /** `model` (a-pi-ai's definition) as pickers and the Settings part show it. */

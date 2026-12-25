@@ -1,12 +1,12 @@
-// The environments plugin's contract for worker facets (`@earendil-works/a-pi-roam/v1/worker/environments`, target §7, §19).
+// The environments plugin's contract for worker facets (`@danik-51/a-pi-roam/v1/worker/environments`, target §7, §19).
 // The owner's harness part asks the entry of a held machine's kind for its environment. A missing entry gives none,
 // except that This device's own entry is awaited through a reload. Programs start and HTTP requests leave only where an
 // environment the part gave runs (`MachineProcesses`, `MachineFetches`). Of a kind contributed twice, the first by
 // plugin name keeps it; the second is reported.
 
-import type { Context, KindName, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import type { ExecutionEnv } from "@earendil-works/a-pi-roam/v1/worker";
-import type { HarnessLocation } from "@earendil-works/a-pi-roam/v1/worker/harness";
+import type { Context, KindName, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { ExecutionEnv } from "@danik-51/a-pi-roam/v1/worker";
+import type { HarnessLocation } from "@danik-51/a-pi-roam/v1/worker/harness";
 import type { MachineFetch, MachineId } from "./contract.ts";
 import { environmentsPlugin } from "./plugin.ts";
 

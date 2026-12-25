@@ -1,4 +1,4 @@
-// The home plugin's app token (`@earendil-works/a-pi-roam/v1/home`): the home app's name for the page, server and plugins.
+// The home plugin's app token (`@danik-51/a-pi-roam/v1/home`): the home app's name for the page, server and plugins.
 // Data only: every facet imports it.
 
 import { homePlugin } from "./plugin.ts";

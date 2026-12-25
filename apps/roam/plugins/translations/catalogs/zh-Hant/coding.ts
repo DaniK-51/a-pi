@@ -1,7 +1,7 @@
 // Traditional Chinese catalog for pi.coding.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/a-pi-roam/v1";
-import type { messages } from "@earendil-works/a-pi-roam/v1/coding";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/coding";
 import { afterHan, beforeHan, spaced } from "./spacing.ts";
 
 const WHEN: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };

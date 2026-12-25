@@ -2,7 +2,7 @@
 // (one public address in Pi, so one value), and their change. Server only; it checks no caller (the things layer
 // admits the thing's holders; the admission reads it as the server).
 
-import { type FacetHost, hostNameOf, invalid, method, obj, type PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
+import { type FacetHost, hostNameOf, invalid, method, obj, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
 import { HOSTS_MAX, Hosts, HostsChange } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { publicAddressPlugin } from "./plugin.ts";

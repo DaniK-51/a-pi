@@ -17,11 +17,11 @@ import {
 	type RefState,
 	type SessionId,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
-import { ModelProvider } from "@earendil-works/a-pi-roam/v1/providers";
-import { Things } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, ROOT_CONVERSATION, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import { ModelProvider } from "@danik-51/a-pi-roam/v1/providers";
+import { Things } from "@danik-51/a-pi-roam/v1/server";
+import { ids, ROOT_CONVERSATION, within } from "@danik-51/a-pi-roam/v1/testing";
 import { RowFacts } from "../../../test/things/faults.ts";
 import { collected } from "../../../test/until.ts";
 import { OwnAgent, type Report } from "../own.ts";

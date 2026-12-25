@@ -26,9 +26,9 @@ import {
 	Server,
 	str,
 	type Writable,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+} from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import {
 	type PageSlot,
 	type PageSlotOptions,
@@ -37,7 +37,7 @@ import {
 	slotOf,
 	useMe,
 	usePageSlot,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { type ReactNode, useEffect, useState } from "react";
 import { heldStoreOf, paramsKey } from "../src/api/v1/web/held-store.ts";

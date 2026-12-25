@@ -1,5 +1,5 @@
 // The one runner of programs for server code that reads what a program prints: the login shell's read here, the model
-// providers' key commands (`@earendil-works/a-pi-roam/v1/server/shell-env`). Each caller passes its own limits and texts. The
+// providers' key commands (`@danik-51/a-pi-roam/v1/server/shell-env`). Each caller passes its own limits and texts. The
 // program's input is closed and both its outputs are piped and bounded. On POSIX it runs in a process group of its own,
 // killed whole (`SIGKILL`) at the deadline or when the caller's signal ends; both pipes are destroyed then and the call
 // settles at once, whatever a descendant in another group still holds. On Windows the program itself is killed

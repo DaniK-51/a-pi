@@ -1,8 +1,8 @@
 // Messages in the server's search index, as a session's worker feeds it, without starting one: what the message search's
 // component tests look for.
 
-import { BACKGROUND_CONTEXT as context, epochOf, type SessionId } from "@earendil-works/a-pi-roam/v1";
-import { caseServer, ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, epochOf, type SessionId } from "@danik-51/a-pi-roam/v1";
+import { caseServer, ids } from "@danik-51/a-pi-roam/v1/testing";
 import { SearchIndex } from "../own.server.ts";
 
 /** Indexes `messages` of `session`'s conversation `conversation`, a person's, undated, by their entries in order. */

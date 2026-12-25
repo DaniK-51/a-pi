@@ -2,8 +2,8 @@
 // Ranked at each keystroke from the session's people list, held whole once per page: no request per keystroke. Only in
 // the composer's own place: a place a chip added finds nothing. A refused list is nothing found.
 
-import type { FacetSelf, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { PersonIcon, SmartToyIcon, useErrorText, useMessages, usePeople } from "@earendil-works/a-pi-roam/v1/web";
+import type { FacetSelf, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { PersonIcon, SmartToyIcon, useErrorText, useMessages, usePeople } from "@danik-51/a-pi-roam/v1/web";
 import { Mention } from "@earendil-works/elanor-react";
 import { createElement, useEffect } from "react";
 import { PartyMention, type PartySubject } from "./contract.ts";

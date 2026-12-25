@@ -34,10 +34,10 @@ parts() {
 		chmod 755 "$scratch/a-pi-env/$node/a-pi-env-$node/a-pi-env"
 	done
 	piece="$scratch/a-pi-roam/node_modules"
-	mkdir -p "$scratch/a-pi-roam/bin" "$piece/@earendil-works/a-pi-roam/dist" "$piece/@earendil-works/a-pi-env"
+	mkdir -p "$scratch/a-pi-roam/bin" "$piece/@danik-51/a-pi-roam/dist" "$piece/@danik-51/a-pi-env"
 	echo launcher >"$scratch/a-pi-roam/bin/a-pi-roam"
-	echo a-pi-roam >"$piece/@earendil-works/a-pi-roam/dist/a-pi-roam.js"
-	ln -s ../../../a-pi-env "$piece/@earendil-works/a-pi-env/bin"
+	echo a-pi-roam >"$piece/@danik-51/a-pi-roam/dist/a-pi-roam.js"
+	ln -s ../../../a-pi-env "$piece/@danik-51/a-pi-env/bin"
 	for node in darwin-arm64 linux-x64; do
 		mkdir -p "$piece/@esbuild/$node/bin"
 		echo "{}" >"$piece/@esbuild/$node/package.json"
@@ -107,16 +107,16 @@ test_the_runtime_is_the_build_s_pieces_with_their_links_made_what_they_name() {
 			./node/bin/node
 			./a-pi-roam
 			./a-pi-roam/node_modules
-			./a-pi-roam/node_modules/@earendil-works
-			./a-pi-roam/node_modules/@earendil-works/a-pi-env
-			./a-pi-roam/node_modules/@earendil-works/a-pi-env/bin
-			./a-pi-roam/node_modules/@earendil-works/a-pi-env/bin/a-pi-env-darwin-arm64
-			./a-pi-roam/node_modules/@earendil-works/a-pi-env/bin/a-pi-env-darwin-arm64/a-pi-env
-			./a-pi-roam/node_modules/@earendil-works/a-pi-env/bin/a-pi-env-linux-x64
-			./a-pi-roam/node_modules/@earendil-works/a-pi-env/bin/a-pi-env-linux-x64/a-pi-env
-			./a-pi-roam/node_modules/@earendil-works/a-pi-roam
-			./a-pi-roam/node_modules/@earendil-works/a-pi-roam/dist
-			./a-pi-roam/node_modules/@earendil-works/a-pi-roam/dist/a-pi-roam.js
+			./a-pi-roam/node_modules/@danik-51
+			./a-pi-roam/node_modules/@danik-51/a-pi-env
+			./a-pi-roam/node_modules/@danik-51/a-pi-env/bin
+			./a-pi-roam/node_modules/@danik-51/a-pi-env/bin/a-pi-env-darwin-arm64
+			./a-pi-roam/node_modules/@danik-51/a-pi-env/bin/a-pi-env-darwin-arm64/a-pi-env
+			./a-pi-roam/node_modules/@danik-51/a-pi-env/bin/a-pi-env-linux-x64
+			./a-pi-roam/node_modules/@danik-51/a-pi-env/bin/a-pi-env-linux-x64/a-pi-env
+			./a-pi-roam/node_modules/@danik-51/a-pi-roam
+			./a-pi-roam/node_modules/@danik-51/a-pi-roam/dist
+			./a-pi-roam/node_modules/@danik-51/a-pi-roam/dist/a-pi-roam.js
 			./a-pi-roam/node_modules/@esbuild
 			./a-pi-roam/node_modules/@esbuild/darwin-arm64
 			./a-pi-roam/node_modules/@esbuild/darwin-arm64/bin
@@ -132,7 +132,7 @@ test_the_runtime_is_the_build_s_pieces_with_their_links_made_what_they_name() {
 	[ "$(cat "$runtime/node/bin/node")" = "node of darwin-arm64" ] || fail "not darwin-arm64's Node"
 	[ "$(cat "$modules/@esbuild/darwin-arm64/bin/esbuild")" = "esbuild of darwin-arm64" ] ||
 		fail "not darwin-arm64's esbuild"
-	[ "$(cat "$modules/@earendil-works/a-pi-env/bin/a-pi-env-linux-x64/a-pi-env")" = "daemon of linux-x64" ] ||
+	[ "$(cat "$modules/@danik-51/a-pi-env/bin/a-pi-env-linux-x64/a-pi-env")" = "daemon of linux-x64" ] ||
 		fail "not linux-x64's daemon"
 	commit="$(git -C "$tree" rev-parse HEAD)"
 	committed="$(TZ=UTC git -C "$tree" log -1 --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ)"
@@ -166,9 +166,9 @@ test_a_link_of_the_pi_roam_piece_besides_its_five_is_refused() {
 	parts
 	pieces
 	used
-	ln -s a-pi-roam.js "$scratch/a-pi-roam/node_modules/@earendil-works/a-pi-roam/dist/main.js"
+	ln -s a-pi-roam.js "$scratch/a-pi-roam/node_modules/@danik-51/a-pi-roam/dist/main.js"
 	pieces
-	expect_failure "links are not shipped:"$'\n'"./a-pi-roam/node_modules/@earendil-works/a-pi-roam/dist/main.js" \
+	expect_failure "links are not shipped:"$'\n'"./a-pi-roam/node_modules/@danik-51/a-pi-roam/dist/main.js" \
 		"$tree/scripts/payload.sh" "$build"
 	left ""
 }

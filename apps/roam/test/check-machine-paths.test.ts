@@ -206,7 +206,7 @@ describe("the machine-paths guard", () => {
 		// Astra B, ERNDL-1769 round 4: `p4.FolderPath` and `p4.str<…>` passed the node rules; `this.#folder` did too.
 		const root = await tree({
 			"plugins/acme/server.ts": [
-				'import * as p4 from "@earendil-works/a-pi-roam/v1";',
+				'import * as p4 from "@danik-51/a-pi-roam/v1";',
 				"export const guess = (s: string) => s as p4.FolderPath;",
 				"export const column = p4.str<p4.FolderPath>();",
 				"export const plain = p4.str<FolderPath>();",

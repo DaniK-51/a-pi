@@ -15,8 +15,8 @@
 
 import assert from "node:assert/strict";
 import { after, before, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type JsonValue, uuidv7 } from "@earendil-works/a-pi-roam/v1";
-import { OneThing, ServerCommands } from "@earendil-works/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, type JsonValue, uuidv7 } from "@danik-51/a-pi-roam/v1";
+import { OneThing, ServerCommands } from "@danik-51/a-pi-roam/v1/server";
 import { ORGANIZATION } from "../../../test/radius-stand-in.ts";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { RadiusAccess } from "../contract.server.ts";

@@ -1,4 +1,4 @@
-// The document kind (`pi.markdown-documents.document`, `@earendil-works/a-pi-roam/v1/markdown-documents`): a Markdown document
+// The document kind (`pi.markdown-documents.document`, `@danik-51/a-pi-roam/v1/markdown-documents`): a Markdown document
 // the agents and people write (a plan, a report, notes): one live text several people and agents edit at once, each
 // edit kept as it is made, no versions. People read it as text, rendered without raw HTML, so Read gives the Markdown
 // itself. A person's comments, anchored to the live text, go to the main agent of the session the document lives in,
@@ -17,7 +17,7 @@ import {
 	str,
 	TextAnchor,
 	viewer,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { markdownDocumentsPlugin } from "./plugin.ts";
 

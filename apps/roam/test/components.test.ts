@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { RegistryConflict, RegistryTable } from "@earendil-works/a-pi-roam/v1";
-import { componentOf, plugin } from "@earendil-works/a-pi-roam/v1/web";
-import type { ComponentEntry } from "@earendil-works/a-pi-roam/v1/web/kit";
+import type { RegistryConflict, RegistryTable } from "@danik-51/a-pi-roam/v1";
+import { componentOf, plugin } from "@danik-51/a-pi-roam/v1/web";
+import type { ComponentEntry } from "@danik-51/a-pi-roam/v1/web/kit";
 import { composedComponents } from "../src/web/components.ts";
 
 const Token = plugin("roam-test-owner").component<{ readonly label: string }>("token");

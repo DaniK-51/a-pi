@@ -4,9 +4,9 @@
 // always does). A failure says why under the card. While the Radius thing loads (or for someone who can't manage it)
 // the card is drawn with a press that can't start; with no Radius thing in the Pi, nothing.
 
-import { idOf } from "@earendil-works/a-pi-roam/v1";
-import { ErrorLine, useAction, useComponent, useMessages, useThing, useThings } from "@earendil-works/a-pi-roam/v1/web";
-import { SignInPress } from "@earendil-works/a-pi-roam/v1/web/auth";
+import { idOf } from "@danik-51/a-pi-roam/v1";
+import { ErrorLine, useAction, useComponent, useMessages, useThing, useThings } from "@danik-51/a-pi-roam/v1/web";
+import { SignInPress } from "@danik-51/a-pi-roam/v1/web/auth";
 import { RadiusAccount } from "./contract.ts";
 import type { RadiusSignInProps } from "./contract.web.ts";
 import { messages } from "./messages.ts";

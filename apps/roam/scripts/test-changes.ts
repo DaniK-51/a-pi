@@ -205,7 +205,7 @@ const CONTRACTS: Readonly<Record<string, string>> = {
 	web: "contract.web.ts",
 };
 
-/** The base's own entry points under `@earendil-works/a-pi-roam/v1/`, which are no plugin's. */
+/** The base's own entry points under `@danik-51/a-pi-roam/v1/`, which are no plugin's. */
 const BASE_ENTRIES = new Set([
 	"server",
 	"worker",
@@ -222,7 +222,7 @@ const BASE_ENTRIES = new Set([
  */
 function resolveImport(from: string, specifier: string): string | undefined {
 	if (specifier.startsWith(".")) return posix.join(posix.dirname(from), specifier);
-	const subpath = /^@earendil-works\/a-pi-roam\/v1\/(.+)$/.exec(specifier)?.[1];
+	const subpath = /^@danik-51\/a-pi-roam\/v1\/(.+)$/.exec(specifier)?.[1];
 	if (subpath === undefined || BASE_ENTRIES.has(subpath)) return undefined;
 	const [first, second] = subpath.split("/");
 	return second === undefined ? `plugins/${first}/${CONTRACTS[""]}` : `plugins/${second}/${CONTRACTS[first]}`;
@@ -234,10 +234,7 @@ function resolveImport(from: string, specifier: string): string | undefined {
  */
 export function chordSuite(changed: readonly string[]): { readonly run: boolean; readonly why: string } {
 	const folders = workspaceFolders();
-	const watched = [
-		"packages/chord/",
-		...dependencyFolders("@earendil-works/chord", folders).map((folder) => `${folder}/`),
-	];
+	const watched = ["packages/chord/", ...dependencyFolders("@danik-51/chord", folders).map((folder) => `${folder}/`)];
 	const hit = changed.find(
 		(file) => file === "package-lock.json" || watched.some((folder) => file.startsWith(folder)),
 	);

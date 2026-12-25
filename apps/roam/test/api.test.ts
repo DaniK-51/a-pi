@@ -21,9 +21,9 @@ import {
 	type Writable,
 	withAbortSignal,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
-import { createHost } from "@earendil-works/chord";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-roam/v1";
+import { createHost } from "@danik-51/chord";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
 import { build, type Metafile } from "esbuild";
 
 const testNames = plugin("test");
@@ -227,7 +227,7 @@ async function piRoamInputsOf(entry: string): Promise<Metafile["inputs"]> {
 				name: "a-pi-roam-only",
 				setup: (on) =>
 					on.onResolve({ filter: /^[^./]/ }, ({ path }) =>
-						path.startsWith("@earendil-works/a-pi-roam/") ? undefined : { path, external: true },
+						path.startsWith("@danik-51/a-pi-roam/") ? undefined : { path, external: true },
 					),
 			},
 		],
@@ -273,7 +273,7 @@ describe("the API's module graphs", () => {
 			[],
 		);
 		assert.deepEqual(
-			externalImports(inputs).filter((path) => path.startsWith("@earendil-works/chord/http")),
+			externalImports(inputs).filter((path) => path.startsWith("@danik-51/chord/http")),
 			[],
 		);
 	});

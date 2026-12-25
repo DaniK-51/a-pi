@@ -78,7 +78,7 @@ The app carries its own A-Pi Roam; it puts no `a-pi-roam` on your PATH. Run the 
 
    ```sh
    R="/Applications/A-Pi Roam.app/Contents/Resources/runtime"
-   PI_ROAM="$R/a-pi-roam/node_modules/@earendil-works/a-pi-roam/dist/a-pi-roam.js"
+   PI_ROAM="$R/a-pi-roam/node_modules/@danik-51/a-pi-roam/dist/a-pi-roam.js"
    "$R/node/bin/node" "$PI_ROAM" list
    "$R/node/bin/node" "$PI_ROAM" [--a-pi <name>] migrate --dry-run
    "$R/node/bin/node" "$PI_ROAM" [--a-pi <name>] migrate

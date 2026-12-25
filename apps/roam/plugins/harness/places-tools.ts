@@ -1,7 +1,7 @@
 // The places and things tools kind on the server (`PlacesToolsKind`): its switches a value per thing of the harness
 // plugin's (`switchesValue`), served by the tool switches' helper.
 
-import type { FacetHost, PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
+import type { FacetHost, PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
 import { PLACES_SWITCHES, PlacesToolsKind } from "./places-kind.ts";
 import { harnessPlugin } from "./plugin.ts";
 import { switchesValue } from "./tool-switches.ts";

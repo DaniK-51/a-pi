@@ -14,9 +14,9 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { envPathsOn } from "@earendil-works/a-pi-roam/v1/server";
-import { AgentConversation, AgentKind } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { envPathsOn } from "@danik-51/a-pi-roam/v1/server";
+import { AgentConversation, AgentKind } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	owner,
 	ROOT_CONVERSATION,
@@ -24,8 +24,8 @@ import {
 	testModelProvider,
 	type Viewport,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
-import type { ConversationView } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/testing";
+import type { ConversationView } from "@danik-51/a-pi-roam/v1/worker";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { recordFrames } from "../../../test/page-tools.ts";
 import { pasteFiles, plainFile } from "../../../test/page-uploads.ts";
@@ -204,8 +204,8 @@ export async function apply(w: CodingWorld, dir: string): Promise<void> {
 }
 
 /** A test plugin's page facet: an `attach` part saying `loading` in a session (counted in `window.laterParts`). */
-export const LATER_PART = `import { defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { composerPart } from "@earendil-works/a-pi-roam/v1/web/transcript";
+export const LATER_PART = `import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { composerPart } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { useEffect } from "react";
 
 export function Later({ where, report }) {

@@ -15,7 +15,7 @@ import {
 	type JsonValue,
 	type Provider,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type Attempt,
 	type AttemptId,
@@ -23,10 +23,10 @@ import {
 	flowOf,
 	type Said,
 	type SaidKey,
-} from "@earendil-works/a-pi-roam/v1/auth";
-import { CredentialFlows, CredentialSignIns } from "@earendil-works/a-pi-roam/v1/server/auth";
-import { ids, refused, within } from "@earendil-works/a-pi-roam/v1/testing";
-import { fauxProvider } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/auth";
+import { CredentialFlows, CredentialSignIns } from "@danik-51/a-pi-roam/v1/server/auth";
+import { ids, refused, within } from "@danik-51/a-pi-roam/v1/testing";
+import { fauxProvider } from "@danik-51/a-pi-roam/v1/worker";
 import { builtInModelProviders } from "../contract.ts";
 import { own } from "./own-ids.ts";
 import { type ProvidersServer, providersServer } from "./server-world.ts";

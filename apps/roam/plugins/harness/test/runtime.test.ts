@@ -34,18 +34,11 @@ import {
 	untilAborted,
 	type Writable,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
-import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
-import type { MentionTypeName } from "@earendil-works/a-pi-roam/v1/mentions";
-import { ModelProvider } from "@earendil-works/a-pi-roam/v1/providers";
-import {
-	builtInPlugin,
-	ids,
-	pluginFacet,
-	ROOT_CONVERSATION,
-	refused,
-	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import type { MentionTypeName } from "@danik-51/a-pi-roam/v1/mentions";
+import { ModelProvider } from "@danik-51/a-pi-roam/v1/providers";
+import { builtInPlugin, ids, pluginFacet, ROOT_CONVERSATION, refused, within } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	AgentDoc,
 	type Conversation,
@@ -69,8 +62,8 @@ import {
 	type Tx,
 	WorkerBusy,
 	WorkerRuntime,
-} from "@earendil-works/a-pi-roam/v1/worker";
-import { createContextKey, withContextValue } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-roam/v1/worker";
+import { createContextKey, withContextValue } from "@danik-51/chord/context";
 import { type SessionsServer, sessionsServer } from "../../../test/sessions-server.ts";
 import { collected, eventually } from "../../../test/until.ts";
 import { againWhen } from "../again-when.ts";

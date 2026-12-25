@@ -1,6 +1,6 @@
 // The providers plugin's texts people see, the refusals a person can cause among them.
 
-import { formatNumber, formatTime } from "@earendil-works/a-pi-roam/v1";
+import { formatNumber, formatTime } from "@danik-51/a-pi-roam/v1";
 import { providersPlugin } from "./plugin.ts";
 
 /** How `refreshedAt` shows the time: one options object, so Chord keeps one formatter for it per reader's language. */

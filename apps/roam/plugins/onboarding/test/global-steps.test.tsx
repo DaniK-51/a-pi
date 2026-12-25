@@ -10,14 +10,14 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type IdOf, type WorkspaceId, withTicks } from "@earendil-works/a-pi-roam/v1";
-import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import type { ModelChoice } from "@earendil-works/a-pi-roam/v1/harness";
-import { AgentsFilesKind, SkillsKind } from "@earendil-works/a-pi-roam/v1/prompt";
-import { SessionDefaultsKind } from "@earendil-works/a-pi-roam/v1/sessions";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { CodingToolsKind } from "@earendil-works/a-pi-roam/v1/tools";
-import { componentOf } from "@earendil-works/a-pi-roam/v1/web";
+import { BACKGROUND_CONTEXT as context, type IdOf, type WorkspaceId, withTicks } from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import type { ModelChoice } from "@danik-51/a-pi-roam/v1/harness";
+import { AgentsFilesKind, SkillsKind } from "@danik-51/a-pi-roam/v1/prompt";
+import { SessionDefaultsKind } from "@danik-51/a-pi-roam/v1/sessions";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { CodingToolsKind } from "@danik-51/a-pi-roam/v1/tools";
+import { componentOf } from "@danik-51/a-pi-roam/v1/web";
 import {
 	ProviderChoice,
 	type ProviderChoiceProps,
@@ -27,14 +27,14 @@ import {
 	type SlotSquareProps,
 	ThingSquare,
 	type ThingSquareProps,
-} from "@earendil-works/a-pi-roam/v1/web/home";
+} from "@danik-51/a-pi-roam/v1/web/home";
 import {
 	ModelPicker,
 	type ModelPickerProps,
 	ProviderMark,
 	type ProviderMarkProps,
-} from "@earendil-works/a-pi-roam/v1/web/providers";
-import { LocationPicker, type LocationPickerProps } from "@earendil-works/a-pi-roam/v1/web/sessions";
+} from "@danik-51/a-pi-roam/v1/web/providers";
+import { LocationPicker, type LocationPickerProps } from "@danik-51/a-pi-roam/v1/web/sessions";
 import { waitFor } from "@testing-library/dom";
 import type { ComponentType } from "react";
 import { present } from "../../../test/world-page.tsx";

@@ -4,9 +4,9 @@
 // the day in Pi (`acme.team.motd`: everyone reads it, people with Edit change it), the hub
 // `acme.team.hub` (it opens with the hub app), and the Selections of a workspace's sessions and of every document below
 // one.
-import { bool, editor, type IdOf, method, obj, opt, str, viewer } from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { bool, editor, type IdOf, method, obj, opt, str, viewer } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import { messages } from "./messages.ts";
 import { teamPlugin } from "./plugin.ts";
 

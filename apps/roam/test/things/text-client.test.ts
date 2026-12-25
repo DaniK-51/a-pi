@@ -13,7 +13,7 @@ import { describe, it } from "node:test";
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
 // The things layer's modules import `/v1`, which imports them back: `/v1` first (testing.md, "Ids and keys").
-import "@earendil-works/a-pi-roam/v1";
+import "@danik-51/a-pi-roam/v1";
 import { ChangeSet, type Text } from "@codemirror/state";
 import { BATCH_TEXT_MAX, type CursorIds, TextClient } from "../../src/things/text-client.ts";
 import { type FoldWatch, foldDue, foldStep, foldWatch, measureIds } from "../../src/things/text-fold.ts";

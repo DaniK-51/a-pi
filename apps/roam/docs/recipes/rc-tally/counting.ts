@@ -1,5 +1,5 @@
 // One tally's counting, shared by every caller's object: the add and the event it fires after the add committed.
-import { event, type FacetHost, int, method, obj, type PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
+import { event, type FacetHost, int, method, obj, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
 import { Counted, TallyId } from "./contract.ts";
 import { tallyPlugin } from "./plugin.ts";
 import { TallyStore } from "./store.ts";

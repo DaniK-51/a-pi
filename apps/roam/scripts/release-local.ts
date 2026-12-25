@@ -129,13 +129,13 @@ export function unpackedDaemons(files: readonly PackedFile[]): string[] {
 }
 
 /** The package that carries the daemons. */
-const PI_ENV = "@earendil-works/a-pi-env";
+const PI_ENV = "@danik-51/a-pi-env";
 
 /** How a local release gets its daemons: prebuilt, never built here. */
 const NO_DAEMONS =
 	"packages/env/bin/ must hold every system's a-pi-env daemon before a release, each a regular file with mode 0755, " +
 	"not a link nor in a linked folder (prebuilt: CI's env-daemons artifacts of this commit, `chmod 755` again, or a " +
-	"released a-pi-env's bin/ of the same version, e.g. from `npm pack @earendil-works/a-pi-env@<version>`)";
+	"released a-pi-env's bin/ of the same version, e.g. from `npm pack @danik-51/a-pi-env@<version>`)";
 
 /**
  * Builds the workspace package `found` for packing: `build:offline` when it has one (a-pi-ai's `build` first regenerates

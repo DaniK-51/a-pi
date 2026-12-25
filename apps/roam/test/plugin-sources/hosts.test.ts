@@ -9,9 +9,9 @@ import assert from "node:assert/strict";
 import { realpath } from "node:fs/promises";
 import { join } from "node:path";
 import { after, describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, type JsonValue } from "@earendil-works/a-pi-roam/v1";
-import { ServerCommands, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, owner, testServer } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type JsonValue } from "@danik-51/a-pi-roam/v1";
+import { ServerCommands, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { ids, owner, testServer } from "@danik-51/a-pi-roam/v1/testing";
 import { sourceDirs } from "../../src/files.ts";
 import { Probe } from "../plugins/probe/contract.ts";
 import { AGENTS_PROBE, letIn, onlyBuiltIns, PROBE, pageHtml } from "../support.ts";
@@ -22,7 +22,7 @@ const { temp, clean } = folders();
 after(clean);
 
 /** A facet that builds and does nothing. */
-const QUIET = 'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const QUIET = 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** A repository's files: plugin `name` at `version` with a server, a worker and a web facet. */
 function everywhere(name: string, version: string): Record<string, string> {

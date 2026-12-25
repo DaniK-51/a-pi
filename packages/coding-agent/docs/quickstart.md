@@ -19,7 +19,7 @@ powershell -c "irm https://github.com/DaniK-51/a-pi/install.ps1 | iex"
 Both installers pin all dependencies and update A-Pi with `a-pi update`. Alternatively, install A-Pi from npm, which does not pin transitive dependencies. This requires Node.js 22.19 or newer:
 
 ```bash
-npm install -g --ignore-scripts @earendil-works/a-pi-coding-agent
+npm install -g --ignore-scripts @danik-51/a-pi-coding-agent
 ```
 
 A-Pi does not require dependency lifecycle scripts for a normal npm installation.
@@ -122,7 +122,7 @@ Start with the least powerful mechanism that meets your need:
 If you installed A-Pi with npm, run:
 
 ```bash
-npm uninstall -g @earendil-works/a-pi-coding-agent
+npm uninstall -g @danik-51/a-pi-coding-agent
 ```
 
 If you used the installer, run it again and choose **Uninstall A-Pi**:

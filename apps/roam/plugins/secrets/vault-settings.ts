@@ -15,7 +15,7 @@ import {
 	ThingId,
 	union,
 	whileFollowed,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { secretsPlugin } from "./plugin.ts";
 

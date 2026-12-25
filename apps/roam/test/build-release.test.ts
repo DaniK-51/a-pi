@@ -8,9 +8,9 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import { buildFacet, discoverPlugins, HostExports } from "@earendil-works/chord/plugins";
-import { buildBase, WEB_PREFIX } from "@earendil-works/chord/surfaces";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
+import { buildFacet, discoverPlugins, HostExports } from "@danik-51/chord/plugins";
+import { buildBase, WEB_PREFIX } from "@danik-51/chord/surfaces";
 import { build } from "esbuild";
 import {
 	bundleOptions,
@@ -160,30 +160,30 @@ describe("the build's guards", () => {
 	});
 
 	it("refuse a dependency pinned to another version than the workspace's, which the bundle inlines", () => {
-		const manifest = { version: "0.0.1", dependencies: { "@earendil-works/chord": "1.5.2", esbuild: "0.28.2" } };
-		checkVersions(manifest, { "@earendil-works/chord": "1.5.2" });
+		const manifest = { version: "0.0.1", dependencies: { "@danik-51/chord": "1.5.2", esbuild: "0.28.2" } };
+		checkVersions(manifest, { "@danik-51/chord": "1.5.2" });
 		assert.throws(
-			() => checkVersions(manifest, { "@earendil-works/chord": "1.5.3" }),
-			/@earendil-works\/chord is pinned to 1\.5\.2, the workspace has 1\.5\.3$/,
+			() => checkVersions(manifest, { "@danik-51/chord": "1.5.3" }),
+			/@danik-51\/chord is pinned to 1\.5\.2, the workspace has 1\.5\.3$/,
 		);
 	});
 
 	it("refuse a dependency Pi Roam pins to another version than a workspace package it depends on", () => {
 		const manifest = {
 			version: "0.0.1",
-			dependencies: { "@earendil-works/a-pi-codemode": "1.7.0", "quickjs-wasi": "3.6.2" },
+			dependencies: { "@danik-51/a-pi-codemode": "1.7.0", "quickjs-wasi": "3.6.2" },
 		};
-		const codemode = { name: "@earendil-works/a-pi-codemode", dependencies: { "quickjs-wasi": "3.6.2" } };
+		const codemode = { name: "@danik-51/a-pi-codemode", dependencies: { "quickjs-wasi": "3.6.2" } };
 		checkSharedPins(manifest, [codemode]);
 		assert.throws(
 			() => checkSharedPins(manifest, [{ ...codemode, dependencies: { "quickjs-wasi": "3.6.3" } }]),
-			/quickjs-wasi is pinned to 3\.6\.2, @earendil-works\/a-pi-codemode depends on 3\.6\.3$/,
+			/quickjs-wasi is pinned to 3\.6\.2, @danik-51\/a-pi-codemode depends on 3\.6\.3$/,
 		);
 	});
 
 	it("check only workspace packages: a registry dependency is installed as pinned, whatever the root holds", () => {
-		const manifest = { version: "0.0.1", dependencies: { "@earendil-works/chord": "1.5.2", react: "19.3.0" } };
-		checkVersions(manifest, { "@earendil-works/chord": "1.5.2" });
+		const manifest = { version: "0.0.1", dependencies: { "@danik-51/chord": "1.5.2", react: "19.3.0" } };
+		checkVersions(manifest, { "@danik-51/chord": "1.5.2" });
 	});
 });
 
@@ -230,7 +230,7 @@ describe("the API's compile", () => {
 		assert.deepEqual([tsconfig, biome], ["./config/tsconfig.plugin.json", "./config/biome.plugin.json"]);
 		const exported = Object.entries(code).map(([path, target]) => {
 			assert.ok(typeof target === "object", path);
-			return [`@earendil-works/a-pi-roam${path.slice(1)}`, [target.source]];
+			return [`@danik-51/a-pi-roam${path.slice(1)}`, [target.source]];
 		});
 		assert.deepEqual(config.compilerOptions.paths, Object.fromEntries(exported));
 	});
@@ -277,7 +277,7 @@ describe("the packed release's plugin builds", () => {
 			await mkdir(root);
 			await writeFile(
 				join(root, "fonts.web.tsx"),
-				'import { defineFacet } from "@earendil-works/a-pi-roam/v1/web";\nexport default defineFacet(() => {});\n',
+				'import { defineFacet } from "@danik-51/a-pi-roam/v1/web";\nexport default defineFacet(() => {});\n',
 			);
 			const { plugins } = await discoverPlugins([root], { kinds: ["web"] }, BACKGROUND_CONTEXT);
 			const built = await buildFacet(
@@ -291,7 +291,7 @@ describe("the packed release's plugin builds", () => {
 				BACKGROUND_CONTEXT,
 			);
 			assert.deepEqual(built.kind === "failed" ? built.errors : [], [
-				'fonts.web.tsx:1:10: No matching export in "@earendil-works/a-pi-roam/v1/web" for import "defineFacet"',
+				'fonts.web.tsx:1:10: No matching export in "@danik-51/a-pi-roam/v1/web" for import "defineFacet"',
 			]);
 			assert.deepEqual(hostsOf(files).conditions, [], "an install's hosts run without `source`");
 		} finally {

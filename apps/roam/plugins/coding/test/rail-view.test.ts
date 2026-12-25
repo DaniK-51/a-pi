@@ -22,16 +22,10 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	epochNow,
-	epochPlus,
-	MyMarks,
-	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { setRowFacts, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { ReadAt, ROOT_MAIN, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { BROWSER_SKIP, DESKTOP, ids, PHONE, Place, SHOTS } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, epochNow, epochPlus, MyMarks, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { setRowFacts, Things } from "@danik-51/a-pi-roam/v1/server";
+import { ReadAt, ROOT_MAIN, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { BROWSER_SKIP, DESKTOP, ids, PHONE, Place, SHOTS } from "@danik-51/a-pi-roam/v1/testing";
 import { codingWorld } from "../../../test/coding-world.ts";
 import { homeFolder } from "../../../test/home-folder.ts";
 import { gatedFrames, gateFrames, pathTo, recordFrames, releaseFrames, sentHolds } from "../../../test/page-tools.ts";

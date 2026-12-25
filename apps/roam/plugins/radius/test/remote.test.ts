@@ -32,10 +32,10 @@ import {
 	until,
 	Workspace,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { RolePersons, ServerCommands, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { SignInFlow } from "@earendil-works/a-pi-roam/v1/server/sign-in";
-import { ids, owner, person, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { RolePersons, ServerCommands, Things } from "@danik-51/a-pi-roam/v1/server";
+import { SignInFlow } from "@danik-51/a-pi-roam/v1/server/sign-in";
+import { ids, owner, person, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { signInOver } from "../../../test/login-over.ts";
 import { ORGANIZATION, signInRadius, USER_CODE } from "../../../test/radius-stand-in.ts";
 import { onlyBuiltIns } from "../../../test/support.ts";

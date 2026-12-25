@@ -1,6 +1,6 @@
 // The tally kind's next version (recipes.md, "A kind's next version"): a Reset tick for people at Editor and its method. In a
 // real plugin this replaces `TallyKind` in contract.ts, and server.ts implements `reset`.
-import { editor, obj } from "@earendil-works/a-pi-roam/v1";
+import { editor, obj } from "@danik-51/a-pi-roam/v1";
 import { TallyKind as TallyKindV1 } from "./contract.ts";
 import { messages } from "./messages.ts";
 

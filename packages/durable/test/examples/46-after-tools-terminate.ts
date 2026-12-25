@@ -4,10 +4,10 @@
 // Run from packages/durable:
 //   node --conditions=source --experimental-strip-types test/examples/46-after-tools-terminate.ts
 
-import { createModels } from "@earendil-works/a-pi-ai/models";
-import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@earendil-works/a-pi-ai/providers/faux";
-import { obj, oneOf, str } from "@earendil-works/a-pi-schema";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+import { createModels } from "@danik-51/a-pi-ai/models";
+import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@danik-51/a-pi-ai/providers/faux";
+import { obj, oneOf, str } from "@danik-51/a-pi-schema";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import {
 	type AfterToolsDecision,
 	createRegistry,

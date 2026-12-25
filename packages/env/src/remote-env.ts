@@ -26,8 +26,8 @@ import {
 	type TextLine,
 	type TextLineReader,
 	type WatchTarget,
-} from "@earendil-works/a-pi-durable/env";
-import type { Context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-durable/env";
+import type { Context } from "@danik-51/chord/context";
 import { type Connection, type Json, nodePlatform, RemoteError, type RemoteInfo } from "./connection.ts";
 import { DaemonCommands } from "./daemon-commands.ts";
 import { abortResult, toFileError } from "./errors.ts";

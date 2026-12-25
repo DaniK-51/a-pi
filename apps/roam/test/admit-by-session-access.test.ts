@@ -21,11 +21,11 @@ import {
 	Session,
 	until,
 	type Writable,
-} from "@earendil-works/a-pi-roam/v1";
-import { callerKey, SessionAccess } from "@earendil-works/a-pi-roam/v1/server";
-import { AgentKind, type AgentThingId } from "@earendil-works/a-pi-roam/v1/sessions";
-import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
-import { admitBySessionAccess, WorkerRuntime } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey, SessionAccess } from "@danik-51/a-pi-roam/v1/server";
+import { AgentKind, type AgentThingId } from "@danik-51/a-pi-roam/v1/sessions";
+import { ids, within } from "@danik-51/a-pi-roam/v1/testing";
+import { admitBySessionAccess, WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";
 
 const testNames = plugin("test");
 

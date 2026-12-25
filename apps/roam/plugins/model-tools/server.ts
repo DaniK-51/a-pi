@@ -18,8 +18,8 @@ import {
 	query,
 	str,
 	type Tx,
-} from "@earendil-works/a-pi-roam/v1";
-import { checkLocks, policySnapshot, thingServer } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { checkLocks, policySnapshot, thingServer } from "@danik-51/a-pi-roam/v1/server";
 import { Disabled, MODEL_SWITCHES, ModelSwitch, ModelToolsId, ModelToolsKind } from "./contract.ts";
 import { modelToolsPlugin } from "./plugin.ts";
 

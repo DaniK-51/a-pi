@@ -1,7 +1,7 @@
 // The keys a touch screen's keyboard lacks, under the terminal in two rows that fit a phone.
 // Every button keeps the focus (and the on-screen keyboard) in the terminal's field.
 
-import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { Button } from "@earendil-works/elanor-react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { useSyncExternalStore } from "react";

@@ -1,4 +1,4 @@
-import { Box, Spacer } from "@earendil-works/a-pi-tui";
+import { Box, Spacer } from "@danik-51/a-pi-tui";
 import { theme } from "../theme/theme.ts";
 import { ThemedText } from "./themed-text.ts";
 

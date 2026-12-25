@@ -3,9 +3,9 @@
 // roster's sync, a sign-in through Radius) or the owner's through Radius (`RemoteOwnerSignIn`). The link goes to that
 // account's settings at the gateway's Radius shell.
 
-import { type FacetHost, forbidden, type PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
-import { radiusGateway } from "@earendil-works/a-pi-roam/v1/server";
-import { SignInFlow } from "@earendil-works/a-pi-roam/v1/server/sign-in";
+import { type FacetHost, forbidden, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
+import { radiusGateway } from "@danik-51/a-pi-roam/v1/server";
+import { SignInFlow } from "@danik-51/a-pi-roam/v1/server/sign-in";
 import { shellOf } from "./gateway.ts";
 import { MyRadiusLink, type RadiusLink } from "./own.ts";
 import { RemoteOwnerSignIn, rosterProvider } from "./remote-identities.ts";

@@ -28,8 +28,8 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+} from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
 import {
 	makeThing,
 	makeWorkspace,
@@ -39,8 +39,8 @@ import {
 	thingServer,
 	type WorkspaceMaking,
 	workspaceServer,
-} from "@earendil-works/a-pi-roam/v1/server";
-import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/server";
+import { ids, within } from "@danik-51/a-pi-roam/v1/testing";
 import { ThingCalls } from "../../src/things/calls.ts";
 import { KindHooks, ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { LayerEntry, LayerValue } from "@earendil-works/a-pi-roam/v1/server";
+import type { LayerEntry, LayerValue } from "@danik-51/a-pi-roam/v1/server";
 import type { CheckKind } from "../check-config.ts";
 import { CompatibleKind } from "../contract.ts";
 import type { ModelsFileValue } from "../models-file-schema.ts";

@@ -18,8 +18,8 @@ import {
 	PluginError,
 	type Reference,
 	type SessionId,
-} from "@earendil-works/a-pi-roam/v1";
-import { SessionControl } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { SessionControl } from "@danik-51/a-pi-roam/v1/sessions";
 import type { Answers, ListPage, MessagesId, Sent } from "./contract.ts";
 import { type InEffect, inEffectAt, type LiveSession, sessionNow, targetOf } from "./facts.ts";
 import { listPage } from "./list.ts";

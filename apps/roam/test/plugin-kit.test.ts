@@ -1,8 +1,8 @@
 // The config bases Pi Roam ships for plugin repositories (`config/`, exported as
-// `@earendil-works/a-pi-roam/tsconfig.plugin.json` and `@earendil-works/a-pi-roam/biome.plugin.json`) hold Pi Roam's own
+// `@danik-51/a-pi-roam/tsconfig.plugin.json` and `@danik-51/a-pi-roam/biome.plugin.json`) hold Pi Roam's own
 // rules: each compiler option the tsconfig base sets is Pi Roam's effective one (`tsc --showConfig`), and the Biome
 // base's formatter and linter are `apps/roam/biome.json`'s (Pi Roam keeps its own file: its WASM fallback,
-// `scripts/biome-check.mjs`, reads no `extends`). A scratch repository outside the checkout, `@earendil-works/a-pi-roam`
+// `scripts/biome-check.mjs`, reads no `extends`). A scratch repository outside the checkout, `@danik-51/a-pi-roam`
 // linked into its `node_modules`, extends both by the package's name as a plugin repository does: TypeScript and Biome
 // resolve them through `exports`, and both apply. The tools and the Node a scaffolded repository pins
 // (`src/plugin-kit/pins.ts`) are Pi Roam's own.
@@ -14,7 +14,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { checkValue } from "@earendil-works/a-pi-roam/v1";
+import { checkValue } from "@danik-51/a-pi-roam/v1";
 import { NODE_ENGINE, TOOL_PINS } from "../src/plugin-kit/pins.ts";
 import { RunsStored } from "../src/things/tables.ts";
 
@@ -66,19 +66,19 @@ describe("the shipped config bases", () => {
 	it("a repository outside the checkout extends both by the package's name: TypeScript and Biome apply them", async (t) => {
 		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-plugin-kit-"));
 		t.after(() => rm(root, { recursive: true, force: true }));
-		await mkdir(join(root, "node_modules", "@earendil-works"), { recursive: true });
+		await mkdir(join(root, "node_modules", "@danik-51"), { recursive: true });
 		await mkdir(join(root, "node_modules", "@types"));
-		await symlink(APP, join(root, "node_modules", "@earendil-works", "a-pi-roam"));
+		await symlink(APP, join(root, "node_modules", "@danik-51", "a-pi-roam"));
 		await symlink(join(REPO, "node_modules", "@types", "node"), join(root, "node_modules", "@types", "node"));
 		await symlink(join(REPO, "node_modules", "undici-types"), join(root, "node_modules", "undici-types"));
 		await writeFile(join(root, "package.json"), '{ "name": "acme-kit", "type": "module" }\n');
 		await writeFile(
 			join(root, "tsconfig.json"),
-			'{ "extends": "@earendil-works/a-pi-roam/tsconfig.plugin.json", "include": ["*.ts"] }\n',
+			'{ "extends": "@danik-51/a-pi-roam/tsconfig.plugin.json", "include": ["*.ts"] }\n',
 		);
 		await writeFile(
 			join(root, "biome.json"),
-			'{ "root": true, "extends": ["@earendil-works/a-pi-roam/biome.plugin.json"] }\n',
+			'{ "root": true, "extends": ["@danik-51/a-pi-roam/biome.plugin.json"] }\n',
 		);
 		// 100 columns: Pi Roam's line width keeps it on one line, Biome's default (80) would break it.
 		const line = `export const kept = ["${"a".repeat(36)}", "${"b".repeat(35)}"];`;

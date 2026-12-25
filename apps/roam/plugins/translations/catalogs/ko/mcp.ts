@@ -1,7 +1,7 @@
 // Korean catalog for pi.mcp.
 
-import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/a-pi-roam/v1";
-import type { messages } from "@earendil-works/a-pi-roam/v1/mcp";
+import { formatNumber, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/mcp";
 
 export const catalog = {
 	namespace: "pi.mcp",

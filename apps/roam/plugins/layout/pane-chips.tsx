@@ -11,12 +11,8 @@
 // element taking its touches itself (a canvas), is never this layout's. The same tree as the split form: a pane opened
 // here shows in its group on a wider screen.
 
-import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
-import {
-	CommandScopeProvider,
-	useDefaultCommandScope,
-	useKeyedCommandScopes,
-} from "@earendil-works/a-pi-roam/v1/web/kit";
+import { useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { CommandScopeProvider, useDefaultCommandScope, useKeyedCommandScopes } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Chip } from "@earendil-works/elanor-react";
 import {
 	type PointerEvent as ReactPointerEvent,

@@ -1,7 +1,7 @@
-// The harness plugin's contract (`@earendil-works/a-pi-roam/v1/harness`, target §9): conversations' names, places and models,
+// The harness plugin's contract (`@danik-51/a-pi-roam/v1/harness`, target §9): conversations' names, places and models,
 // and who sent an input. Data only; browser-safe (Durable's types only, nothing of Durable loads).
 
-import type { ConversationId, InputEntry, UserInput } from "@earendil-works/a-pi-durable";
+import type { ConversationId, InputEntry, UserInput } from "@danik-51/a-pi-durable";
 import {
 	arr,
 	type Brand,
@@ -22,10 +22,10 @@ import {
 	TypedPath,
 	union,
 	unknown,
-} from "@earendil-works/a-pi-roam/v1";
-import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import type { MentionTypeName } from "@earendil-works/a-pi-roam/v1/mentions";
-import type { ModelId, ProviderId } from "@earendil-works/a-pi-roam/v1/providers";
+} from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import type { MentionTypeName } from "@danik-51/a-pi-roam/v1/mentions";
+import type { ModelId, ProviderId } from "@danik-51/a-pi-roam/v1/providers";
 import { senderText } from "./own.ts";
 import { harnessPlugin } from "./plugin.ts";
 

@@ -2,11 +2,11 @@
 // the first probe's own; a button in the row below the field that inserts `z`, after the first probe's three; a chip in
 // the row under the composer's frame that inserts `an idea`.
 
-import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
-import { rankLabel } from "@earendil-works/a-pi-roam/v1/mentions";
-import { DescriptionIcon } from "@earendil-works/a-pi-roam/v1/web";
-import { mentionType, type SourceProps } from "@earendil-works/a-pi-roam/v1/web/mentions";
-import { composerPart } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { rankLabel } from "@danik-51/a-pi-roam/v1/mentions";
+import { DescriptionIcon } from "@danik-51/a-pi-roam/v1/web";
+import { mentionType, type SourceProps } from "@danik-51/a-pi-roam/v1/web/mentions";
+import { composerPart } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { useEffect } from "react";
 import { messages, PickMention, secondProbePlugin } from "./contract.ts";
 

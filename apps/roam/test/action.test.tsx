@@ -21,9 +21,9 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import type { BACKGROUND_CONTEXT, IdOf, ThingId, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { type Action, type Held, type Result, useAction, useThing } from "@earendil-works/a-pi-roam/v1/web";
+import type { BACKGROUND_CONTEXT, IdOf, ThingId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { type Action, type Held, type Result, useAction, useThing } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import {
 	type ReactNode,

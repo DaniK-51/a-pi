@@ -1,7 +1,7 @@
 // Tests of `read` on images with each image processor (Photon, pi-images): what it sends as it is, converts, shrinks
 // or re-encodes to fit the model's limits, and what it reports.
 
-import { createCodingTools } from "@earendil-works/a-pi-durable/tools";
+import { createCodingTools } from "@danik-51/a-pi-durable/tools";
 import { beforeAll, describe, expect, it } from "vitest";
 import { DEFAULT_IMAGE_LIMITS, type ImageProcessor, toBase64 } from "../src/tools/image-processor.ts";
 import type { createReadTool } from "../src/tools/read.ts";

@@ -5,7 +5,7 @@
 // switched off now), so a call the model emitted before the harness dropped a tool is refused; a call already running
 // finishes. No context tools thing held (a quiet place): no tools.
 
-import { type Context, defineFacet, forbidden, until, withTicks } from "@earendil-works/a-pi-roam/v1";
+import { type Context, defineFacet, forbidden, until, withTicks } from "@danik-51/a-pi-roam/v1";
 import {
 	againAll,
 	againWhen,
@@ -14,7 +14,7 @@ import {
 	managedPart,
 	thingHarness,
 	thingTools,
-} from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
 import { CONTEXT_TOOLS_DECLARATION } from "./agent-tools.ts";
 import { CONTEXT_SWITCHES, type ContextTool, type ContextToolsId, ContextToolsKind } from "./contract.ts";
 import { handoffTool } from "./handoff.ts";

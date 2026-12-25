@@ -3,8 +3,8 @@
 // withholds Edit; each store write sets the switches given and hands the lock check what it changes. A switch's file
 // form is its stored one (a boolean), so nothing is converted.
 
-import type { Ctx, PiRoamPrincipal, Schema, ThingId } from "@earendil-works/a-pi-roam/v1";
-import type { Applied, FieldValues, PolicyHooks } from "@earendil-works/a-pi-roam/v1/server";
+import type { Ctx, PiRoamPrincipal, Schema, ThingId } from "@danik-51/a-pi-roam/v1";
+import type { Applied, FieldValues, PolicyHooks } from "@danik-51/a-pi-roam/v1/server";
 
 /** A switch a store write changes: what it held and what it is set to (`checkLocks`' change). */
 export type SwitchChange = { readonly field: string; readonly from: boolean; readonly to: boolean };

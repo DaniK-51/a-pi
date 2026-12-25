@@ -10,8 +10,8 @@ import {
 	type TaskId,
 	type TaskRecord,
 	type TaskRuntime,
-} from "@earendil-works/a-pi-durable";
-import type { JsonValue } from "@earendil-works/chord/json";
+} from "@danik-51/a-pi-durable";
+import type { JsonValue } from "@danik-51/chord/json";
 import { afterEach, describe, expect, it } from "vitest";
 import { SCHEDULER_INDEX_SIZES } from "../src/harness/harness.ts";
 import { ownedKey, ROOTS_KEY } from "../src/session/keys.ts";

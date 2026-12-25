@@ -9,7 +9,7 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/a-pi-schema";
+} from "@danik-51/a-pi-schema";
 import { ModelCostSchema } from "./model-schema.ts";
 import { openObject, stringLiteral, stringRecord } from "./schema-builders.ts";
 

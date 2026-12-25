@@ -12,17 +12,9 @@ import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { makeThing, ServerRuntime, Things, thingIdFor } from "@earendil-works/a-pi-roam/v1/server";
-import {
-	BROWSER_SKIP,
-	DESKTOP,
-	type PageWorld,
-	PHONE,
-	pageWorld,
-	SHOTS,
-	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { makeThing, ServerRuntime, Things, thingIdFor } from "@danik-51/a-pi-roam/v1/server";
+import { BROWSER_SKIP, DESKTOP, type PageWorld, PHONE, pageWorld, SHOTS, within } from "@danik-51/a-pi-roam/v1/testing";
 import { LOOKS, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { eventually } from "../../../test/until.ts";
 import { type McpServerId, McpServerKind, type McpTransport } from "../contract.ts";

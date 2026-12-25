@@ -1,8 +1,8 @@
 // The home plugin's web facet (target §21, "Home"): the home app, its texts, Home's look for other pages (the
 // components of `contract.web.ts`'s tokens), and the other plugins' parts of Home (`HomeParts`).
 
-import { collectedByKey, defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
-import { AppsIcon, appView, Components } from "@earendil-works/a-pi-roam/v1/web";
+import { collectedByKey, defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { AppsIcon, appView, Components } from "@danik-51/a-pi-roam/v1/web";
 import { HomeApp } from "./contract.ts";
 import { HomeParts } from "./contract.web.ts";
 import { HomeAppView } from "./home-app.tsx";

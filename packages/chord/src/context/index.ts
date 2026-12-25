@@ -1,4 +1,4 @@
-import { NOOP_TELEMETRY_CONTEXT, type SpanOptions, type TelemetrySpan } from "@earendil-works/a-pi-telemetry";
+import { NOOP_TELEMETRY_CONTEXT, type SpanOptions, type TelemetrySpan } from "@danik-51/a-pi-telemetry";
 
 /** Typed identity for one value carried by a {@link Context}. */
 export interface ContextKey<T> {

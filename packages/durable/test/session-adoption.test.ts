@@ -8,8 +8,8 @@ import {
 	MemoryStorage,
 	type Seq,
 	type StorageWrite,
-} from "@earendil-works/a-pi-durable";
-import type { Context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-durable";
+import type { Context } from "@danik-51/chord/context";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { FileError, Result } from "../src/env/index.ts";
 import { NodeExecutionEnv } from "../src/env/node.ts";

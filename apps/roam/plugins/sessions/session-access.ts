@@ -16,8 +16,8 @@ import {
 	type PiRoamPrincipal,
 	SessionId,
 	type Watchable,
-} from "@earendil-works/a-pi-roam/v1";
-import { callerKey, Gives, SessionAccess, WorkspaceKindOf } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey, Gives, SessionAccess, WorkspaceKindOf } from "@danik-51/a-pi-roam/v1/server";
 import { AgentKind, AgentThingId, SessionWorkspace } from "./contract.ts";
 import { sessionsPlugin } from "./plugin.ts";
 import { AgentStore } from "./store.ts";

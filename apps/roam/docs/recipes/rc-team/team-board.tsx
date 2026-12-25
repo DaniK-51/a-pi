@@ -2,8 +2,8 @@
 // board, if any), a new one by sheet, Invite and the team's Settings (a move through the view host: the face of the
 // place, Back returns); the grid's columns follow the pane's width (a container query).
 
-import { compareNames, type ThingListRow } from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { compareNames, type ThingListRow } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
 import {
 	ErrorLine,
 	SettingsIcon,
@@ -12,7 +12,7 @@ import {
 	useNarrowViewport,
 	useThings,
 	type WorkspaceViewProps,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { ButtonLink, IconButton, Stack, Text } from "@earendil-works/elanor-react";
 import { memo, useMemo } from "react";
 import { InviteButton } from "./invite-button.tsx";

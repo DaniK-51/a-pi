@@ -2,25 +2,16 @@
 // tools' turn: a code-mode script writing Eggs, then Eggs and Coffee, to the document, waiting at the gate between
 // them), the `walk__wait` tool, and `Walk`, through which the test sends to the main conversation.
 
-import {
-	allow,
-	constant,
-	defineFacet,
-	deny,
-	obj,
-	type PersonId,
-	type Provider,
-	until,
-} from "@earendil-works/a-pi-roam/v1";
-import type { DocumentId } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { allow, constant, defineFacet, deny, obj, type PersonId, type Provider, until } from "@danik-51/a-pi-roam/v1";
+import type { DocumentId } from "@danik-51/a-pi-roam/v1/markdown-documents";
 import {
 	chord,
 	defineExtension,
 	fauxAssistantMessage,
 	fauxProvider,
 	fauxToolCall,
-} from "@earendil-works/a-pi-roam/v1/worker";
-import { defineTool, HarnessPlugins, SessionHarness, thingHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker";
+import { defineTool, HarnessPlugins, SessionHarness, thingHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { Walk, WalkGate, WalkProvider } from "./contract.ts";
 
 /**

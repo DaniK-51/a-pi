@@ -4,7 +4,7 @@
 // slot, every thing, ring by ring outward from it (110 ms a ring), a thing not in effect arriving muted; then all
 // settled.
 
-import type { ThingId } from "@earendil-works/a-pi-roam/v1";
+import type { ThingId } from "@danik-51/a-pi-roam/v1";
 import type { CSSProperties, Ref } from "react";
 import styles from "./floor.module.css";
 import type { GlobalThing } from "./global-things.ts";

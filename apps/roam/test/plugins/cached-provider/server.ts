@@ -4,10 +4,10 @@
 // (`ModelDefinitions`).
 // roam-test: keeps state by thing (each provider's script; `src/api/v1/testing/kept-servers.ts`)
 
-import { constant, defineFacet, invalid, type ThingId } from "@earendil-works/a-pi-roam/v1";
-import { DEFAULT_PROMPT_CACHE, type ModelInfo, type ModelsRefreshedAt } from "@earendil-works/a-pi-roam/v1/providers";
-import { thingServer } from "@earendil-works/a-pi-roam/v1/server";
-import { ModelDefinitions, ModelRows, modelRows } from "@earendil-works/a-pi-roam/v1/server/providers";
+import { constant, defineFacet, invalid, type ThingId } from "@danik-51/a-pi-roam/v1";
+import { DEFAULT_PROMPT_CACHE, type ModelInfo, type ModelsRefreshedAt } from "@danik-51/a-pi-roam/v1/providers";
+import { thingServer } from "@danik-51/a-pi-roam/v1/server";
+import { ModelDefinitions, ModelRows, modelRows } from "@danik-51/a-pi-roam/v1/server/providers";
 import { SCRIPT_ENV } from "../../../src/api/v1/testing/faux-model-provider/contract.ts";
 import { CACHED_MODELS, CACHED_PROVIDER, CachedProvider } from "./contract.ts";
 import { cachedProviderPlugin } from "./plugin.ts";

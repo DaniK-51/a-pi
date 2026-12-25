@@ -31,18 +31,18 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
-import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { Machine, plainFetch } from "@earendil-works/a-pi-roam/v1/environments";
-import type { ConversationKey, Location } from "@earendil-works/a-pi-roam/v1/harness";
-import { ids, ROOT_CONVERSATION } from "@earendil-works/a-pi-roam/v1/testing";
+import { type Context, BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { Machine, plainFetch } from "@danik-51/a-pi-roam/v1/environments";
+import type { ConversationKey, Location } from "@danik-51/a-pi-roam/v1/harness";
+import { ids, ROOT_CONVERSATION } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	Connection,
 	connectionFetch,
 	type ExecutionEnv,
 	NodeExecutionEnv,
 	piEnvDaemons,
-} from "@earendil-works/a-pi-roam/v1/worker";
-import type { OpenHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker";
+import type { OpenHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { alive as processAlive } from "../../../test/program.ts";
 import { type ThisDevicePrograms, thisDevicePrograms } from "../../../test/this-device.ts";
 import { collected, eventually } from "../../../test/until.ts";

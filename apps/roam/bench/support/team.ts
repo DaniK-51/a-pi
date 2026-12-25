@@ -2,7 +2,7 @@
 // projects of 20 sessions each, and 50 teammates put into the first three projects. Written through the things
 // store as server code.
 
-import type { Context, KindName, Reference, Source, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import type { Context, KindName, Reference, Source, WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import type { ThingsStore } from "../../src/things/contract.server.ts";
 import { TestArea } from "../../test/things/kinds.ts";
 

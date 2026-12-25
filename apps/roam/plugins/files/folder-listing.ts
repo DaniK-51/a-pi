@@ -28,14 +28,10 @@ import {
 	type Watchable,
 	WorkspaceId,
 	type Writable,
-} from "@earendil-works/a-pi-roam/v1";
-import { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import { Things } from "@earendil-works/a-pi-roam/v1/server";
-import {
-	MachineConnections,
-	type MachineHost,
-	type MachineKeep,
-} from "@earendil-works/a-pi-roam/v1/server/environments";
+} from "@danik-51/a-pi-roam/v1";
+import { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { Things } from "@danik-51/a-pi-roam/v1/server";
+import { MachineConnections, type MachineHost, type MachineKeep } from "@danik-51/a-pi-roam/v1/server/environments";
 import { uploadsFolderOn } from "./attachments.ts";
 import { foldersNow, inFolders, outsideFolders, PlaceFoldersOf, reachablePath } from "./contract.server.ts";
 import {

@@ -10,8 +10,8 @@ import {
 	type PersonId,
 	type PiRoamPrincipal,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { owner, person } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { owner, person } from "@danik-51/a-pi-roam/v1/testing";
 import { SignIns } from "../contract.server.ts";
 import { PeopleSignIns } from "../contract.ts";
 import { signInWorld } from "./support.ts";

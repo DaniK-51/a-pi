@@ -6,9 +6,9 @@ import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 
 const NAME = "roam-test-config-probe.json";
 

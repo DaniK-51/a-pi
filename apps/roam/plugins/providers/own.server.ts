@@ -26,9 +26,9 @@ import {
 	union,
 	unknown,
 	WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { AttemptId, FlowName } from "@earendil-works/a-pi-roam/v1/auth";
-import { KeptDeclaration } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { AttemptId, FlowName } from "@danik-51/a-pi-roam/v1/auth";
+import { KeptDeclaration } from "@danik-51/a-pi-roam/v1/server";
 import { AccountCatalog } from "./catalog-models.ts";
 import {
 	ConfigRevision,

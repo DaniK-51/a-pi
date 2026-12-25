@@ -21,7 +21,7 @@ import {
 	Server,
 	str,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 
 const testNames = plugin("test");
 

@@ -8,10 +8,10 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import type { PluginName, PluginPath } from "@earendil-works/a-pi-roam/v1";
-import { callerKey } from "@earendil-works/a-pi-roam/v1/server";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import type { PagePosition } from "@earendil-works/chord/surfaces";
+import type { PluginName, PluginPath } from "@danik-51/a-pi-roam/v1";
+import { callerKey } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import type { PagePosition } from "@danik-51/chord/surfaces";
 import type { PageErrorReport, PageFrame } from "../src/page-errors.ts";
 import { KEPT_PER_PLUGIN, PageErrorsStore, REPORTS_PER_MINUTE, type Reporter } from "../src/page-errors-store.ts";
 

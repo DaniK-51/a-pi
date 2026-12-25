@@ -2,8 +2,8 @@
 // (`CarryProbe.set`): exported before the restore is staged, and applied on the restored Pi after the restart, where the
 // test reads it (`CarryProbe.applied`).
 
-import { contribute, defineFacet, method, nul, obj, str, union } from "@earendil-works/a-pi-roam/v1";
-import { RestoreCarryOvers, restoreCarryOver } from "@earendil-works/a-pi-roam/v1/server/backup";
+import { contribute, defineFacet, method, nul, obj, str, union } from "@danik-51/a-pi-roam/v1";
+import { RestoreCarryOvers, restoreCarryOver } from "@danik-51/a-pi-roam/v1/server/backup";
 import { CarryProbe } from "./contract.ts";
 import { backupProbePlugin } from "./plugin.ts";
 

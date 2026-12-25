@@ -3,12 +3,7 @@
 // none of whose models is usable is a failure. github.com/DaniK-51/a-pi serves the newest catalog published for a minimum version at or
 // below `?pi-version=`: the coding agent's protocol (`scripts/model-catalog-protocol.ts`).
 
-import {
-	type AnyModel,
-	formatUserAgent,
-	type ModelsStoreEntry,
-	PI_AI_VERSION,
-} from "@earendil-works/a-pi-roam/v1/server";
+import { type AnyModel, formatUserAgent, type ModelsStoreEntry, PI_AI_VERSION } from "@danik-51/a-pi-roam/v1/server";
 import { CATALOG_MODEL_TYPES, usableModels } from "./catalog-models.ts";
 import type { ProviderTypeId } from "./contract.ts";
 

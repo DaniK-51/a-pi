@@ -3,9 +3,9 @@
 // entry stands once the thing does. A thing deleted by hand isn't made again; the machine stays enrolled at Radius
 // (removing it there is `RadiusMachines.remove`).
 
-import type { FacetHost, PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
-import { thingServer } from "@earendil-works/a-pi-roam/v1/server";
-import { machineGone, machineStatus } from "@earendil-works/a-pi-roam/v1/server/environments";
+import type { FacetHost, PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
+import { thingServer } from "@danik-51/a-pi-roam/v1/server";
+import { machineGone, machineStatus } from "@danik-51/a-pi-roam/v1/server/environments";
 import { RadiusMachine } from "./contract.ts";
 import { RadiusChannels } from "./machine-channels.ts";
 import { RadiusStore } from "./store.ts";

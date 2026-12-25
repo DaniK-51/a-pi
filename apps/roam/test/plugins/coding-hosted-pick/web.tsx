@@ -2,8 +2,8 @@
 // as a view with pages does at its start. Hosted in the coding app's main area, it must not move the address while the
 // settings sheet owns it. `data-` hooks.
 
-import { defineFacet, plugin } from "@earendil-works/a-pi-roam/v1";
-import { type WorkspaceViewProps, workspaceView } from "@earendil-works/a-pi-roam/v1/web";
+import { defineFacet, plugin } from "@danik-51/a-pi-roam/v1";
+import { type WorkspaceViewProps, workspaceView } from "@danik-51/a-pi-roam/v1/web";
 import { useEffect } from "react";
 
 const hostedPick = plugin("roam-test-hosted-pick");

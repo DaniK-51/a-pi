@@ -1,7 +1,7 @@
 // How a location's look stands, as the prompt plugin's location lists give it: one value with what was found in it, so
 // no holder ever sees a look that found something without its contents.
 
-import { lit, obj, type Schema, union } from "@earendil-works/a-pi-roam/v1";
+import { lit, obj, type Schema, union } from "@danik-51/a-pi-roam/v1";
 
 /** A look's outcome: before the first look, the machine can't be reached now, or what it found (`F`). */
 export type Looked<F extends { readonly kind: "found" }> =

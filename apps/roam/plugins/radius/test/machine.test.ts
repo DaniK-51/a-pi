@@ -23,10 +23,10 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { Connection, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { MachineConnections, reachMachine } from "@earendil-works/a-pi-roam/v1/server/environments";
-import { ids, person, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { Connection, Things } from "@danik-51/a-pi-roam/v1/server";
+import { MachineConnections, reachMachine } from "@danik-51/a-pi-roam/v1/server/environments";
+import { ids, person, within } from "@danik-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { RadiusMachine, type RadiusMachineId, type RadiusMachineRow } from "../contract.ts";
 import { RadiusChannels } from "../machine-channels.ts";

@@ -1,10 +1,10 @@
 // What a component test's failures look like (`test/component-tests.test.ts` runs this file and reads what it prints).
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { MyPreferences } from "@earendil-works/a-pi-roam/v1/preferences";
-import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { Theme } from "@earendil-works/a-pi-roam/v1/web/chrome";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { MyPreferences } from "@danik-51/a-pi-roam/v1/preferences";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { Theme } from "@danik-51/a-pi-roam/v1/web/chrome";
 import { waitFor } from "@testing-library/dom";
 
 function Greeting() {

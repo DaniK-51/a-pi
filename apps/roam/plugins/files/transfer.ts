@@ -14,10 +14,10 @@ import {
 	segmentsPath,
 	WorkspaceId,
 	withAbortSignal,
-} from "@earendil-works/a-pi-roam/v1";
-import { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import { abortWhenLost, type HttpResponse, type Things } from "@earendil-works/a-pi-roam/v1/server";
-import type { MachineHost, MachineKeep } from "@earendil-works/a-pi-roam/v1/server/environments";
+} from "@danik-51/a-pi-roam/v1";
+import { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { abortWhenLost, type HttpResponse, type Things } from "@danik-51/a-pi-roam/v1/server";
+import type { MachineHost, MachineKeep } from "@danik-51/a-pi-roam/v1/server/environments";
 import { sameFolders } from "./contract.server.ts";
 import { FilePath, Files, type FilesReach } from "./contract.ts";
 import { reached } from "./places.ts";

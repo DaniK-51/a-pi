@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { describe, it } from "node:test";
-import { compile, type JsonSchema } from "@earendil-works/a-pi-schema";
+import { compile, type JsonSchema } from "@danik-51/a-pi-schema";
 import { renderSchemas } from "../scripts/generate-schemas.ts";
 import { readManifest } from "../src/plugin-manifest.ts";
 

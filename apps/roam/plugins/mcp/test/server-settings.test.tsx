@@ -11,11 +11,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { KeptFrom, PluginName, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { RadiusAccount } from "@earendil-works/a-pi-roam/v1/radius";
-import { PHONE } from "@earendil-works/a-pi-roam/v1/testing";
-import type { ComponentPage, ComponentPageOptions } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { useThing } from "@earendil-works/a-pi-roam/v1/web";
+import type { KeptFrom, PluginName, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { RadiusAccount } from "@danik-51/a-pi-roam/v1/radius";
+import { PHONE } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage, ComponentPageOptions } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useThing } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { homeFolder } from "../../../test/component-world.node.ts";
 import { ownerCalls } from "../../../test/owner-calls.node.ts";

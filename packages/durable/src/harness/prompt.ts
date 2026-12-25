@@ -1,11 +1,11 @@
-import type { Message, SystemMessage, Tool } from "@earendil-works/a-pi-ai";
+import type { Message, SystemMessage, Tool } from "@danik-51/a-pi-ai";
 import {
 	getCurrentTools,
 	getToolStateChanges,
 	type ToolStateChanges,
 	toToolDeclaration,
-} from "@earendil-works/a-pi-ai/utils/transcript";
-import type { Context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-ai/utils/transcript";
+import type { Context } from "@danik-51/chord/context";
 import { SystemEntry } from "../entries.ts";
 import type { ContextEdit, TypedEntryDraft } from "../types.ts";
 import type { ContextView, PromptInput, PromptSection, ToolRegistration } from "./types.ts";

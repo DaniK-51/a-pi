@@ -4,7 +4,7 @@
 // after ⋯'s is gone), but for a control opening a popup of its own, anchored to it. ⋯ closes too when nothing is left
 // folded, and when the viewport crosses the phone's width (its form's component goes, and with it its sheet or popup).
 
-import { MoreHorizIcon, SheetFrame, useMessages, usePopup, useSheet } from "@earendil-works/a-pi-roam/v1/web";
+import { MoreHorizIcon, SheetFrame, useMessages, usePopup, useSheet } from "@danik-51/a-pi-roam/v1/web";
 import { IconButton, Popover } from "@earendil-works/elanor-react";
 import { type MouseEvent, useEffect } from "react";
 import { messages } from "./messages.ts";

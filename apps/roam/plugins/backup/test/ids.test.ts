@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type Brand, BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import type { DocumentId } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { type Brand, BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import type { DocumentId } from "@danik-51/a-pi-roam/v1/markdown-documents";
 import type { BackupTargetId } from "../contract.ts";
 import type { MachineReach } from "../folder.ts";
 import type { CopyId, DeviceId, UploadId } from "../own.ts";

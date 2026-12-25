@@ -31,8 +31,8 @@ import {
 	defineFacet,
 	type ThingId,
 	ThingsList,
-} from "@earendil-works/a-pi-roam/v1";
-import { Machine, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+} from "@danik-51/a-pi-roam/v1";
+import { Machine, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
 import {
 	builtInPlugin,
 	ids,
@@ -43,15 +43,11 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@earendil-works/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, ROOT_CONVERSATION_ID } from "@earendil-works/a-pi-roam/v1/worker";
-import type { OpenHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
-import { type HeldThing, interfaceSlot } from "@earendil-works/a-pi-roam/v1/worker/harness";
-import {
-	type MentionExpanderEntry,
-	MentionExpanders,
-	SlashRewrites,
-} from "@earendil-works/a-pi-roam/v1/worker/mentions";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, ROOT_CONVERSATION_ID } from "@danik-51/a-pi-roam/v1/worker";
+import type { OpenHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
+import { type HeldThing, interfaceSlot } from "@danik-51/a-pi-roam/v1/worker/harness";
+import { type MentionExpanderEntry, MentionExpanders, SlashRewrites } from "@danik-51/a-pi-roam/v1/worker/mentions";
 import {
 	FAUX,
 	type HarnessWorld,

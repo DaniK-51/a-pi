@@ -18,7 +18,7 @@
  *   /thinking-label          Reset to the default label
  */
 
-import type { ExtensionAPI, ExtensionContext } from "@earendil-works/a-pi-coding-agent";
+import type { ExtensionAPI, ExtensionContext } from "@danik-51/a-pi-coding-agent";
 
 const DEFAULT_LABEL = "Pondering...";
 

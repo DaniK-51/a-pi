@@ -8,10 +8,10 @@ import { registerHooks } from "node:module";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type ThingId, until, withTicks } from "@earendil-works/a-pi-roam/v1";
-import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
-import { Secrets } from "@earendil-works/a-pi-roam/v1/server/secrets";
-import { type TestServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type ThingId, until, withTicks } from "@danik-51/a-pi-roam/v1";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { Secrets } from "@danik-51/a-pi-roam/v1/server/secrets";
+import { type TestServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { RadiusAccount } from "../contract.ts";
 import { RadiusModelsOffered } from "../radius-models.ts";
 import { accessUntil, type RadiusWorld, radiusWorld } from "./radius-world.ts";
@@ -20,7 +20,7 @@ import { accessUntil, type RadiusWorld, radiusWorld } from "./radius-world.ts";
 const made = globalThis as { radiusProvidersMade?: number };
 registerHooks({
 	resolve(specifier, hookContext, next) {
-		if (specifier !== "@earendil-works/a-pi-ai/providers/radius" || hookContext.parentURL?.startsWith("data:"))
+		if (specifier !== "@danik-51/a-pi-ai/providers/radius" || hookContext.parentURL?.startsWith("data:"))
 			return next(specifier, hookContext);
 		const real = JSON.stringify(next(specifier, hookContext).url);
 		const source = `import { radiusProvider as real } from ${real};

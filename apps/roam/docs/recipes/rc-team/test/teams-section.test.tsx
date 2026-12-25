@@ -1,12 +1,12 @@
 // The team plugin's group in the coding rail (`coding.tsx`, `TEAMS_SECTION`) in a page of a real browser, over a level
 // source the test answers: the root's level refused says so (the host's words, else the base's `NotAvailable`), and failed
 // says its words, never an empty group that looks like no teams. Run with
-// `node --import @earendil-works/a-pi-roam/v1/testing/register --test ./test/teams-section.test.tsx`.
+// `node --import @danik-51/a-pi-roam/v1/testing/register --test ./test/teams-section.test.tsx`.
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import type { HeldLevel, LevelAnswer, LevelSource, RailModel } from "@earendil-works/a-pi-roam/v1/web/coding";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import type { HeldLevel, LevelAnswer, LevelSource, RailModel } from "@danik-51/a-pi-roam/v1/web/coding";
 import { waitFor } from "@testing-library/dom";
 import { TEAMS_SECTION } from "../coding.tsx";
 

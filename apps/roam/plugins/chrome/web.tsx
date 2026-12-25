@@ -2,7 +2,7 @@
 // owner's Plugins app and the person's own modal route. Its page holds (`Me`, Pi, the owner's `pi.control.plugins`,
 // the appearance) are held from the page's start for its life.
 
-import { defineFacet, PI_WORKSPACE, Translations } from "@earendil-works/a-pi-roam/v1";
+import { defineFacet, PI_WORKSPACE, Translations } from "@danik-51/a-pi-roam/v1";
 import {
 	appView,
 	Components,
@@ -13,9 +13,9 @@ import {
 	ShapesIcon,
 	useMe,
 	useWorkspace,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { modalRouteView, PageRoot } from "@earendil-works/a-pi-roam/v1/web/kit";
-import { preferenceView } from "@earendil-works/a-pi-roam/v1/web/preferences";
+} from "@danik-51/a-pi-roam/v1/web";
+import { modalRouteView, PageRoot } from "@danik-51/a-pi-roam/v1/web/kit";
+import { preferenceView } from "@danik-51/a-pi-roam/v1/web/preferences";
 import { AppTilesPart } from "./app-tiles.tsx";
 import { ChromeCommandsHold, chromeCommands } from "./commands.tsx";
 import {

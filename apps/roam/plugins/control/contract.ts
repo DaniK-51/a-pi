@@ -1,4 +1,4 @@
-// The control plugin's contract (`@earendil-works/a-pi-roam/v1/control`): the owner's live view of plugins and Apply.
+// The control plugin's contract (`@danik-51/a-pi-roam/v1/control`): the owner's live view of plugins and Apply.
 // Data, and the one pass/fail rule of a rollout and a source change every surface shares (the page, the command, the
 // agents' tools): each plugin's state and the chip's status are worked out on the server by the one rule (refused and
 // shadowed folders first; failed wins over changed; a failure counts only while it is a running host's current one).
@@ -49,8 +49,8 @@ import {
 	UnshownWhy,
 	UpdateCheck,
 	union,
-} from "@earendil-works/a-pi-roam/v1";
-import { toolSwitches } from "@earendil-works/a-pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { toolSwitches } from "@danik-51/a-pi-roam/v1/harness";
 import { controlPlugin } from "./plugin.ts";
 
 // The plugin's message catalog, for translations (`translations`).

@@ -6,15 +6,15 @@ import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { BACKGROUND_CONTEXT as context, type FollowAttach } from "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, type FollowAttach } from "@danik-51/a-pi-roam/v1";
 import {
 	type PluginSources,
 	ServerRuntime,
 	type SourcesListing,
 	type Staged,
 	type StageResult,
-} from "@earendil-works/a-pi-roam/v1/server";
-import { type TestServer, testServer } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/server";
+import { type TestServer, testServer } from "@danik-51/a-pi-roam/v1/testing";
 import { onlyBuiltIns } from "../support.ts";
 
 /** How long a fixture's git command may take: a local repository answers at once. */
@@ -47,8 +47,7 @@ export async function write(dir: string, files: Readonly<Record<string, string>>
 export function plugin(name: string, version = "1.0.0"): Record<string, string> {
 	return {
 		"plugin.json": JSON.stringify({ name, version, title: name, description: `The ${name} plugin.` }),
-		"server.ts":
-			'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
+		"server.ts": 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
 	};
 }
 

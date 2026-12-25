@@ -1,4 +1,4 @@
-import { defineTelemetrySchema } from "@earendil-works/a-pi-telemetry";
+import { defineTelemetrySchema } from "@danik-51/a-pi-telemetry";
 
 const entry = {
 	description: "A transcript entry was committed; content remains in the transcript.",

@@ -1,4 +1,4 @@
-import { fauxAssistantMessage } from "@earendil-works/a-pi-ai";
+import { fauxAssistantMessage } from "@danik-51/a-pi-ai";
 import {
 	defineExtension,
 	defineTask,
@@ -7,7 +7,7 @@ import {
 	hook,
 	MemoryStorage,
 	UserEntry,
-} from "@earendil-works/a-pi-durable";
+} from "@danik-51/a-pi-durable";
 import { describe, expect, it } from "vitest";
 import { allEntries, chatSetup, openChat } from "./chat-support.ts";
 import { context } from "./session-support.ts";

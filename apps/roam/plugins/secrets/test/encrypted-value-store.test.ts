@@ -17,9 +17,9 @@ import {
 	Server,
 	sqliteBackend,
 	type ThingId,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import { NodeSqliteDatabase, openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+} from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { NodeSqliteDatabase, openNodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 import { pages, recorded } from "../../../test/things/plans.ts";
 import { EncryptedValueStore, serveEncryptedValueStore } from "../encrypted-value-store.ts";
 import { messages } from "../messages.ts";

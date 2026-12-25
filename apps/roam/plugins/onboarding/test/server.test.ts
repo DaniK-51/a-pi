@@ -13,9 +13,9 @@ import {
 	type PiRoamPrincipal,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { Things } from "@earendil-works/a-pi-roam/v1/server";
-import { owner, person, type TestServer, testServer, thingsStore } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { Things } from "@danik-51/a-pi-roam/v1/server";
+import { owner, person, type TestServer, testServer, thingsStore } from "@danik-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { Onboarding, type TrackProgress } from "../contract.ts";
 

@@ -13,10 +13,10 @@ import {
 	type Reference,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { Machine, type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { Machine, type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { ids, within } from "@danik-51/a-pi-roam/v1/testing";
 import { SessionFolders } from "../place-folders.ts";
 import { type SessionsServer, sessionsServer, withMachines } from "./sessions.ts";
 

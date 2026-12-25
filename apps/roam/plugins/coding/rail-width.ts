@@ -1,8 +1,8 @@
 // The desktop sidebar's width as the person drags its border, kept per person on this device in a stored page slot.
 // Set once a drag ends, not at every move; none kept: the sidebar's own default (its stylesheet's).
 
-import { nullable, num } from "@earendil-works/a-pi-roam/v1";
-import { usePageSlot } from "@earendil-works/a-pi-roam/v1/web";
+import { nullable, num } from "@danik-51/a-pi-roam/v1";
+import { usePageSlot } from "@danik-51/a-pi-roam/v1/web";
 import { type KeyboardEvent, type PointerEvent, useLayoutEffect, useState } from "react";
 import { codingWeb } from "./web-plugin.ts";
 

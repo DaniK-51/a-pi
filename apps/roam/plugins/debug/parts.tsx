@@ -1,7 +1,7 @@
 // The Session Info pane's building blocks, shared by its sections: a titled block, a figure, a list of key and value
 // pairs, a fold that opens to its content, and raw text or JSON with a Copy button.
 
-import { ChevronRightIcon, ExpandMoreIcon, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { ChevronRightIcon, ExpandMoreIcon, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { Collapsible, CopyButton } from "@earendil-works/elanor-react";
 import { type ReactNode, useState } from "react";
 import styles from "./info.module.css";

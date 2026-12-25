@@ -1,5 +1,5 @@
-import type { Api, Model } from "@earendil-works/a-pi-ai";
-import { setKeybindings } from "@earendil-works/a-pi-tui";
+import type { Api, Model } from "@danik-51/a-pi-ai";
+import { setKeybindings } from "@danik-51/a-pi-tui";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { KeybindingsManager } from "../../../src/core/keybindings.ts";
 import { ScopedModelsSelectorComponent } from "../../../src/modes/interactive/components/scoped-models-selector.ts";

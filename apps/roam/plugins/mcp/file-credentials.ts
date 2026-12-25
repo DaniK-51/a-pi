@@ -39,9 +39,9 @@ import {
 	str,
 	uuidv7,
 	WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { AttemptId } from "@earendil-works/a-pi-roam/v1/auth";
-import { Machine, MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+} from "@danik-51/a-pi-roam/v1";
+import { AttemptId } from "@danik-51/a-pi-roam/v1/auth";
+import { Machine, MachineId } from "@danik-51/a-pi-roam/v1/environments";
 import {
 	callerOfPrincipal,
 	createMcpAuthProvider,
@@ -51,10 +51,10 @@ import {
 	mcpNamespace,
 	parseWwwAuthenticate,
 	Things,
-} from "@earendil-works/a-pi-roam/v1/server";
-import { saveSignInCredential } from "@earendil-works/a-pi-roam/v1/server/auth";
-import { MachineConnections, machineAvailable, machineFetch } from "@earendil-works/a-pi-roam/v1/server/environments";
-import { Secrets } from "@earendil-works/a-pi-roam/v1/server/secrets";
+} from "@danik-51/a-pi-roam/v1/server";
+import { saveSignInCredential } from "@danik-51/a-pi-roam/v1/server/auth";
+import { MachineConnections, machineAvailable, machineFetch } from "@danik-51/a-pi-roam/v1/server/environments";
+import { Secrets } from "@danik-51/a-pi-roam/v1/server/secrets";
 import { McpServerKey, McpUrl } from "./contract.ts";
 import { type FileCredential, PI_CLIENT, SecretOAuthStore, targetKey } from "./credential.ts";
 import { FileToken, McpFileAuth, SIGN_IN } from "./file-auth.ts";

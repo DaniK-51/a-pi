@@ -6,9 +6,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
-import { createModels } from "@earendil-works/a-pi-ai";
-import { registerStorageConformance } from "@earendil-works/a-pi-durable/testing";
-import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
+import { createModels } from "@danik-51/a-pi-ai";
+import { registerStorageConformance } from "@danik-51/a-pi-durable/testing";
+import { InMemoryTelemetryContext } from "@danik-51/a-pi-telemetry";
 import {
 	applyBatch,
 	type ChordStore,
@@ -27,12 +27,12 @@ import {
 	StoreOwnerTables,
 	sqliteBackend,
 	str,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import { BACKGROUND_CONTEXT, withTelemetry } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { SqliteValue } from "@earendil-works/chord/sqlite";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+} from "@danik-51/chord";
+import type { Context } from "@danik-51/chord/context";
+import { BACKGROUND_CONTEXT, withTelemetry } from "@danik-51/chord/context";
+import type { JsonValue } from "@danik-51/chord/json";
+import type { SqliteValue } from "@danik-51/chord/sqlite";
+import { openNodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 import { describe, expect, it } from "vitest";
 import { COUNTS_COMPILES, compileCounting } from "../../chord/test/sqlite/helpers.ts";
 import { StorageRequestError } from "../src/errors.ts";

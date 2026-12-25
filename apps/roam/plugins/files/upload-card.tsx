@@ -1,6 +1,6 @@
 // One upload as a file card (`FileCard`, Max's spec) under the folder it goes to.
 
-import { CloseIcon, RefreshIcon, UploadFileIcon, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { CloseIcon, RefreshIcon, UploadFileIcon, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { Button, FileCard, IconButton, Meter } from "@earendil-works/elanor-react";
 import { messages } from "./messages.ts";
 import styles from "./upload-card.module.css";

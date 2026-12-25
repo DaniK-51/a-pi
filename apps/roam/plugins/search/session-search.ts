@@ -15,8 +15,8 @@ import {
 	type Reference,
 	type SessionId,
 	type ThingId,
-} from "@earendil-works/a-pi-roam/v1";
-import { SessionAccess } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { SessionAccess } from "@danik-51/a-pi-roam/v1/server";
 import { type SearchHit, type SearchPlace, type SearchQuery, SessionSearch } from "./contract.ts";
 import { SearchIndex } from "./own.server.ts";
 

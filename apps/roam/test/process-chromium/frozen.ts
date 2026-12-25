@@ -6,7 +6,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { it } from "node:test";
-import { Browser } from "@earendil-works/a-pi-roam/v1/testing";
+import { Browser } from "@danik-51/a-pi-roam/v1/testing";
 
 /**
  * The pid of the browser process of the Chromium on `profile`, as Chromium says it over its browser socket (the one

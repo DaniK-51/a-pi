@@ -16,9 +16,9 @@ import {
 	type PiRoamPrincipal,
 	reportError,
 	str,
-} from "@earendil-works/a-pi-roam/v1";
-import { RolePersons } from "@earendil-works/a-pi-roam/v1/server";
-import { SignInFlow, SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
+} from "@danik-51/a-pi-roam/v1";
+import { RolePersons } from "@danik-51/a-pi-roam/v1/server";
+import { SignInFlow, SignIns } from "@danik-51/a-pi-roam/v1/server/sign-in";
 import type { AccessSet } from "./access-report.ts";
 import { radiusPlugin } from "./plugin.ts";
 import { ADMISSION_PROVIDER } from "./remote-identities.ts";

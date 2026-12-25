@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DESKTOP, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
+import { DESKTOP, PHONE } from "@danik-51/a-pi-roam/v1/testing";
 import { waitFor } from "@testing-library/dom";
 import { LINK_BASE } from "../../../test/plugins/framing-host/link-base.ts";
 import { chromePage, here } from "./chrome-world.tsx";

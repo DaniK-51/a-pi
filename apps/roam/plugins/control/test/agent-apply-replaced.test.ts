@@ -11,8 +11,8 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/a-pi-roam/v1";
-import { WorkerRunners } from "@earendil-works/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, until } from "@danik-51/a-pi-roam/v1";
+import { WorkerRunners } from "@danik-51/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	TEST_MODEL_PROVIDER,
@@ -21,8 +21,8 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@danik-51/a-pi-roam/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { ControlPlugins } from "../contract.ts";
 

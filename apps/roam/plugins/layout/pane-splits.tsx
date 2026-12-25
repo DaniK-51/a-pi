@@ -29,14 +29,14 @@
 // the number or titles of the tabs. One observer follows the root and top groups; the row tells of its own changes
 // (TitleRow.watch). A pane's body takes the row's height away, so a nested layout never reserves it.
 
-import { createPortal, useMessages } from "@earendil-works/a-pi-roam/v1/web";
-import { type RowSpan, type TitleRow, useTitleRow, widestFree } from "@earendil-works/a-pi-roam/v1/web/chrome";
+import { createPortal, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { type RowSpan, type TitleRow, useTitleRow, widestFree } from "@danik-51/a-pi-roam/v1/web/chrome";
 import {
 	CommandScopeProvider,
 	type ElementCommandScope,
 	useDefaultCommandScope,
 	useKeyedCommandScopes,
-} from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web/kit";
 import { Chip } from "@earendil-works/elanor-react";
 import {
 	Fragment,

@@ -38,14 +38,14 @@ import {
 	useNarrowViewport,
 	useRegistry,
 	type ViewRoute,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import {
 	CommandScopeProvider,
 	type ModalRouteProps,
 	useModalRouteHref,
 	useOverlayCommandScope,
-} from "@earendil-works/a-pi-roam/v1/web/kit";
-import { type PreferenceSection, PreferenceSections } from "@earendil-works/a-pi-roam/v1/web/preferences";
+} from "@danik-51/a-pi-roam/v1/web/kit";
+import { type PreferenceSection, PreferenceSections } from "@danik-51/a-pi-roam/v1/web/preferences";
 import { Button, Drawer, Heading, IconButton, Modal, SideNavigation } from "@earendil-works/elanor-react";
 import {
 	type ComponentType,

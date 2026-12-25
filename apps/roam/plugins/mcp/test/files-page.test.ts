@@ -25,11 +25,11 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { Project } from "@earendil-works/a-pi-roam/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { OneThing, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { SessionStart, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { SessionStart, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -42,7 +42,7 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { address } from "../../../test/coding-area.ts";
 import { press } from "../../../test/page-tools.ts";
 import { BY } from "../../../test/things/kind-server.ts";

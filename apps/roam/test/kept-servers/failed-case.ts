@@ -3,8 +3,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { DESKTOP, type OpenedPage, openPage, owner } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { DESKTOP, type OpenedPage, openPage, owner } from "@danik-51/a-pi-roam/v1/testing";
 
 let page: OpenedPage | undefined;
 

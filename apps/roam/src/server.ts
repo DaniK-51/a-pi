@@ -7,7 +7,7 @@ import { chmod, lstat, mkdir, readdir, readFile, realpath, stat } from "node:fs/
 import { createRequire } from "node:module";
 import { homedir, hostname, userInfo } from "node:os";
 import { dirname, extname, join } from "node:path";
-import * as v1 from "@earendil-works/a-pi-roam/v1";
+import * as v1 from "@danik-51/a-pi-roam/v1";
 import {
 	type EpochMs,
 	epochNow,
@@ -22,8 +22,8 @@ import {
 	type ServerBase,
 	Session,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import * as v1server from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import * as v1server from "@danik-51/a-pi-roam/v1/server";
 import {
 	LinkOpened,
 	type LinkOpenedHook,
@@ -38,9 +38,9 @@ import {
 	WorkerRunners,
 	type WorkerRunnerWrap,
 	WorkerRunnerWraps,
-} from "@earendil-works/a-pi-roam/v1/server";
-import * as v1worker from "@earendil-works/a-pi-roam/v1/worker";
-import type { TelemetryContext } from "@earendil-works/a-pi-telemetry";
+} from "@danik-51/a-pi-roam/v1/server";
+import * as v1worker from "@danik-51/a-pi-roam/v1/worker";
+import type { TelemetryContext } from "@danik-51/a-pi-telemetry";
 import {
 	type Address,
 	type AdmitSelf,
@@ -57,14 +57,14 @@ import {
 	type RegistryTable,
 	type RegistryValue,
 	type Watchable,
-} from "@earendil-works/chord";
+} from "@danik-51/chord";
 import {
 	awaitWithContext,
 	BACKGROUND_CONTEXT,
 	type Context,
 	withCancel,
 	withoutAbortSignal,
-} from "@earendil-works/chord/context";
+} from "@danik-51/chord/context";
 import {
 	createHttp,
 	Http,
@@ -73,8 +73,8 @@ import {
 	type HttpRequest,
 	type HttpResponse,
 	type ListenAddress,
-} from "@earendil-works/chord/http";
-import type { JsonValue } from "@earendil-works/chord/json";
+} from "@danik-51/chord/http";
+import type { JsonValue } from "@danik-51/chord/json";
 import {
 	type AppApi,
 	CodeCache,
@@ -87,8 +87,8 @@ import {
 	type PluginsError,
 	type PluginsState,
 	type RolloutStep,
-} from "@earendil-works/chord/plugins";
-import { type BuildMemo, type PageAssets, pageScripts, WEB_PREFIX, webSurface } from "@earendil-works/chord/surfaces";
+} from "@danik-51/chord/plugins";
+import { type BuildMemo, type PageAssets, pageScripts, WEB_PREFIX, webSurface } from "@danik-51/chord/surfaces";
 import { acceptInstalls } from "./accepted-installs.ts";
 import { mintedFolder } from "./api/v1/shared/ids.ts";
 import {
@@ -242,7 +242,7 @@ export type ServerOptions = {
 	 */
 	readonly hostExports?: HostExports;
 	/**
-	 * The API plugins build against (`PLUGIN_API` unless given): where `@earendil-works/a-pi-roam/v1/<plugin>` contracts
+	 * The API plugins build against (`PLUGIN_API` unless given): where `@danik-51/a-pi-roam/v1/<plugin>` contracts
 	 * come from. A test server whose built-in plugins are a copy gives one whose contracts are the copy's.
 	 */
 	readonly api?: AppApi;
@@ -1138,13 +1138,13 @@ async function answer(request: unknown, answering: Answering, context: Context):
 }
 
 /** The API's modules the server evaluates its plugins' server facets with: this process's instances, by specifier. */
-export const SERVER_MODULES = { "@earendil-works/a-pi-roam/v1": v1, "@earendil-works/a-pi-roam/v1/server": v1server };
+export const SERVER_MODULES = { "@danik-51/a-pi-roam/v1": v1, "@danik-51/a-pi-roam/v1/server": v1server };
 
 /**
  * The Node host packages whose names the server's plugin builds read from the module itself: the server's and the
  * workers'.
  */
-const NAMED_MODULES = { ...SERVER_MODULES, "@earendil-works/a-pi-roam/v1/worker": v1worker };
+const NAMED_MODULES = { ...SERVER_MODULES, "@danik-51/a-pi-roam/v1/worker": v1worker };
 
 /**
  * Whether a page's token still signs it in (asked before it reconnects; the desktop apps ask it too, those released

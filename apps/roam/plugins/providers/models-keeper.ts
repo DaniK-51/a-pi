@@ -14,7 +14,7 @@ import {
 	type JsonValue,
 	type PiRoamPrincipal,
 	type ThingId,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type ConfigGeneration,
 	KeptDeclarations,
@@ -23,7 +23,7 @@ import {
 	type LayerEntry,
 	type LayerValue,
 	Things,
-} from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import { type CheckKind, checkConfig } from "./check-config.ts";
 import { ModelProviderTypes } from "./contract.server.ts";
 import {

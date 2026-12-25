@@ -2,7 +2,7 @@
 // however it ends (also an opening cancelled by Back or ignored while another sheet was opening), so
 // `{adding && <AddThing ... onClose={() => setAdding(false)} />}` is Back-correct as written.
 
-import { type Sheet, useSheet } from "@earendil-works/a-pi-roam/v1/web";
+import { type Sheet, useSheet } from "@danik-51/a-pi-roam/v1/web";
 import { useEffect, useInsertionEffect, useMemo, useRef } from "react";
 
 /** The dialog's sheet: open from its mount; `onClose` once its sheet ended (closed, cancelled, or never opened). */

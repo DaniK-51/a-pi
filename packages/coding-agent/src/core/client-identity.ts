@@ -1,5 +1,5 @@
-import { type ClientIdentity, PI_ATTRIBUTION } from "@earendil-works/a-pi-ai";
-import type { GoogleAiUltraClient } from "@earendil-works/a-pi-ai/providers/google-ai-ultra";
+import { type ClientIdentity, PI_ATTRIBUTION } from "@danik-51/a-pi-ai";
+import type { GoogleAiUltraClient } from "@danik-51/a-pi-ai/providers/google-ai-ultra";
 import { VERSION } from "../config.ts";
 
 /**

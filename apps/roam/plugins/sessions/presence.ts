@@ -13,7 +13,7 @@ import {
 	type Presence,
 	SessionId,
 	sortedSplices,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { FIRST_HERE, PresentPerson, SessionHere, SessionPresence } from "./contract.ts";
 import { sessionsPlugin } from "./plugin.ts";
 import { admitLetIn } from "./session-access.ts";

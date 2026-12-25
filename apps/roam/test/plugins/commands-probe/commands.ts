@@ -9,9 +9,9 @@
 // synchronous throw), delete (Backspace, a plain key) and send
 // (Enter, a widget's own key through `useKeyMatch`, which Anna moves to `mod+enter`). Data and types only.
 
-import { obj, str } from "@earendil-works/a-pi-roam/v1";
-import type { Command } from "@earendil-works/a-pi-roam/v1/web";
-import type { KeyRulesValue } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { obj, str } from "@danik-51/a-pi-roam/v1";
+import type { Command } from "@danik-51/a-pi-roam/v1/web";
+import type { KeyRulesValue } from "@danik-51/a-pi-roam/v1/web/kit";
 import { commandsProbePlugin } from "./plugin.ts";
 
 /** The probe's texts: one title for all, no test reads them. */

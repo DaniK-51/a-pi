@@ -8,13 +8,8 @@
 import assert from "node:assert/strict";
 import { dirname } from "node:path";
 import { afterEach, describe, it } from "node:test";
-import {
-	type Ctx,
-	BACKGROUND_CONTEXT as context,
-	type PiRoamPrincipal,
-	type Reference,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids, owner as machineOwner, refused } from "@earendil-works/a-pi-roam/v1/testing";
+import { type Ctx, BACKGROUND_CONTEXT as context, type PiRoamPrincipal, type Reference } from "@danik-51/a-pi-roam/v1";
+import { ids, owner as machineOwner, refused } from "@danik-51/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { VaultRecovery } from "../contract.ts";
 import { EncryptedValueStore } from "../encrypted-value-store.ts";

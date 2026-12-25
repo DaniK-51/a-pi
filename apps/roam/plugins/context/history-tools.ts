@@ -16,9 +16,9 @@ import {
 	type PiRoamPrincipal,
 	str,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
-import { conversationKey } from "@earendil-works/a-pi-roam/v1/harness";
-import { HistoryEntryId, SearchHistory } from "@earendil-works/a-pi-roam/v1/search";
+} from "@danik-51/a-pi-roam/v1";
+import { conversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { HistoryEntryId, SearchHistory } from "@danik-51/a-pi-roam/v1/search";
 import {
 	CODEMODE_TOOL_NAME,
 	type ConversationId,
@@ -26,8 +26,8 @@ import {
 	type EntryId,
 	section,
 	type Tx,
-} from "@earendil-works/a-pi-roam/v1/worker";
-import { type CodeModeTool, defineTool } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker";
+import { type CodeModeTool, defineTool } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { excerptAuthor, excerptPage, HistoryExcerpt, linePrefix } from "./history-excerpts.ts";
 import { ReadParameters, rangeCursor, readEntries } from "./history-read.ts";
 import { READ_TOOL, SEARCH_TOOL } from "./own.ts";

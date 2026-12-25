@@ -5,7 +5,7 @@
 // streaming call's words are components of their own. The braille comet starting a running line is a stand-in until
 // the design's own sign of a working agent.
 
-import type { EpochMs, SessionId, TableItem } from "@earendil-works/a-pi-roam/v1";
+import type { EpochMs, SessionId, TableItem } from "@danik-51/a-pi-roam/v1";
 import {
 	type AssistantMessage,
 	BuildIcon,
@@ -14,7 +14,7 @@ import {
 	useMessages,
 	useMessageText,
 	useRegistry,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { Ticker } from "@earendil-works/elanor-react";
 import {
 	memo,

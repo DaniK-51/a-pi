@@ -11,14 +11,14 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type SessionId, sessionOf, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
-import { WidgetKind } from "@earendil-works/a-pi-roam/v1/html-widgets";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { ROOT_CONVERSATION } from "@earendil-works/a-pi-roam/v1/testing";
-import { componentOf, Invite, useThings } from "@earendil-works/a-pi-roam/v1/web";
-import { SessionHere } from "@earendil-works/a-pi-roam/v1/web/coding";
-import { ThingSquare, type ThingSquareProps } from "@earendil-works/a-pi-roam/v1/web/home";
+import { type SessionId, sessionOf, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { WidgetKind } from "@danik-51/a-pi-roam/v1/html-widgets";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { ROOT_CONVERSATION } from "@danik-51/a-pi-roam/v1/testing";
+import { componentOf, Invite, useThings } from "@danik-51/a-pi-roam/v1/web";
+import { SessionHere } from "@danik-51/a-pi-roam/v1/web/coding";
+import { ThingSquare, type ThingSquareProps } from "@danik-51/a-pi-roam/v1/web/home";
 import {
 	AttachDrop,
 	SessionComposer,
@@ -26,7 +26,7 @@ import {
 	type SessionComposerProps,
 	Transcript,
 	TranscriptDock,
-} from "@earendil-works/a-pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { type ReactNode, useImperativeHandle } from "react";
 import { radiusSignedIn } from "../../../test/radius-case.node.ts";

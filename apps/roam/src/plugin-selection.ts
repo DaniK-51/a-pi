@@ -18,9 +18,9 @@ import {
 	type PluginVerdict,
 	shadowedInStack,
 	type UnshownWhy,
-} from "@earendil-works/a-pi-roam/v1";
-import type { Context } from "@earendil-works/chord/context";
-import type { Discovery, Plugin } from "@earendil-works/chord/plugins";
+} from "@danik-51/a-pi-roam/v1";
+import type { Context } from "@danik-51/chord/context";
+import type { Discovery, Plugin } from "@danik-51/chord/plugins";
 import { type PluginLocation, pluginLocation, readPluginFile, statPluginFile } from "./plugin-files.ts";
 import {
 	type MakerName,

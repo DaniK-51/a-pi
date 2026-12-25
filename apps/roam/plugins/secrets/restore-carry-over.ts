@@ -20,9 +20,9 @@ import {
 	str,
 	ThingId,
 	union,
-} from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime, Things, uuidv7 } from "@earendil-works/a-pi-roam/v1/server";
-import { RestoreCarryOvers, restoreCarryOver } from "@earendil-works/a-pi-roam/v1/server/backup";
+} from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime, Things, uuidv7 } from "@danik-51/a-pi-roam/v1/server";
+import { RestoreCarryOvers, restoreCarryOver } from "@danik-51/a-pi-roam/v1/server/backup";
 import { FileVaultKind } from "./contract.ts";
 import { EncryptedValueStore } from "./encrypted-value-store.ts";
 import { fileVaultOf } from "./file-vault.ts";

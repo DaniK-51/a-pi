@@ -5,8 +5,8 @@
 // key. `KeyField` is the field a new key is recorded in; `recordingKeyDown` is its press handling, which the search by
 // key shares.
 
-import { parseKey } from "@earendil-works/a-pi-roam/v1";
-import { InputRow, RowList, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { parseKey } from "@danik-51/a-pi-roam/v1";
+import { InputRow, RowList, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import type { KeyboardEvent } from "react";
 import { KeyCaps } from "./key-caps.tsx";
 import styles from "./keys-editor.module.css";

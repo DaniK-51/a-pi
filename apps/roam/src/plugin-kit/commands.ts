@@ -13,8 +13,8 @@ import {
 	isChordError,
 	type JsonValue,
 	NewPluginArgs,
-} from "@earendil-works/a-pi-roam/v1";
-import type { Context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-roam/v1";
+import type { Context } from "@danik-51/chord/context";
 import type { PiDirs } from "../files.ts";
 import type { Reply, ServerAnswer, ServerRequest } from "../local-socket.ts";
 import type { PluginPolicy } from "../plugin-policy.ts";
@@ -186,7 +186,7 @@ async function releaseSource(release: string, pi: NewCommandPi): Promise<PiRoamS
 		readonly dependencies?: Readonly<Record<string, unknown>>;
 		readonly overrides?: Readonly<Record<string, unknown>>;
 	};
-	const spec = manifest.dependencies?.["@earendil-works/a-pi-roam"];
+	const spec = manifest.dependencies?.["@danik-51/a-pi-roam"];
 	const overrides = Object.entries(manifest.overrides ?? {});
 	if (typeof spec !== "string" || overrides.some(([, override]) => typeof override !== "string"))
 		throw new Error(`a-pi-roam: ${path} is no local release's install: npm run release:roam:local -- --out <folder>`);

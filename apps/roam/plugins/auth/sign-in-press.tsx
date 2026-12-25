@@ -10,7 +10,7 @@
 // comes the card's waiting state says it waits; its Cancel ends it. Under the steps the form's "Doesn't work?" where
 // the flow leaves a way out (the address the browser ended on, pasted; the choice's other ways), unfolding in place.
 
-import { ErrorLine, RowList, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { ErrorLine, RowList, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { type KeyboardEvent, useLayoutEffect, useRef, useState } from "react";
 import { attemptNeeds } from "./attempt-needs.ts";
 import { AttemptSteps } from "./attempt-steps.tsx";

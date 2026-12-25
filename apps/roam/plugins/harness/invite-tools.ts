@@ -36,9 +36,9 @@ import {
 	union,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
-import { chord } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import { chord } from "@danik-51/a-pi-roam/v1/worker";
 import { unlessNotGiven } from "./get-thing.ts";
 import { answered, defineTool } from "./harness-part.ts";
 import { INVITE_TOOL, PREVIEW_INVITE_TOOL, REVOKE_INVITE_TOOL } from "./invite-cards.ts";

@@ -1,5 +1,5 @@
-import type { AssistantMessage } from "@earendil-works/a-pi-ai";
-import type { ExtensionAPI } from "@earendil-works/a-pi-coding-agent";
+import type { AssistantMessage } from "@danik-51/a-pi-ai";
+import type { ExtensionAPI } from "@danik-51/a-pi-coding-agent";
 
 function isAssistantMessage(message: unknown): message is AssistantMessage {
 	if (!message || typeof message !== "object") return false;

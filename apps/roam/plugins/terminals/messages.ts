@@ -1,6 +1,6 @@
 // The terminals plugin's texts people read: its pane's, a machine's kept terminals in Settings, the server's refusals.
 
-import { formatNumber } from "@earendil-works/a-pi-roam/v1";
+import { formatNumber } from "@danik-51/a-pi-roam/v1";
 import { terminalsPlugin } from "./plugin.ts";
 
 /** The terminals plugin's texts, by key. */

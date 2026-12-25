@@ -29,15 +29,15 @@ import {
 	type Watchable,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { callerKey, Gives } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey, Gives } from "@danik-51/a-pi-roam/v1/server";
 import {
 	type HarnessPart,
 	type HeldThing,
 	type SessionObjects,
 	ThingHarnessParts,
-} from "@earendil-works/a-pi-roam/v1/worker/harness";
-import type { TestedPlugin } from "@earendil-works/chord/plugins";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
+import type { TestedPlugin } from "@danik-51/chord/plugins";
 import type { PagePerson } from "./open-page.ts";
 import { Place } from "./places/contract.ts";
 import placesServer from "./places/server.ts";

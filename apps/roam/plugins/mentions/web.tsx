@@ -4,8 +4,8 @@
 // things layer's file as `/v1` doesn't export it (the same for every collected registry; exporting it is Mario's to
 // decide).
 
-import { collectedByKey, defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
-import { composerPart } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { collectedByKey, defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { composerPart } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { type MentionTypeEntry, MentionTypes } from "./contract.web.ts";
 import { messages } from "./messages.ts";
 import { partyPage } from "./party-web.tsx";

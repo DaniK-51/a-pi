@@ -446,11 +446,11 @@ request and label are made of, for a request, a staging and each `pi.json` gener
 can't be looked at, for any reason, keeps its written path and is refused by the staging with the reason, never
 failing the start, the file's follow or a request), versions (`versions.ts`, semver in the base, which facets can't import), and the
 inert preview (`staging.ts`, `stage`): a source's target resolved (npm's newest version within the want whose
-`@earendil-works/a-pi-roam` peer range admits this A-Pi's version; a git ref exactly, through `git ls-remote` with full ref
+`@danik-51/a-pi-roam` peer range admits this A-Pi's version; a git ref exactly, through `git ls-remote` with full ref
 names) and fetched into an owned copy under `<data>/plugin-copies/<id>/` (`.a-pi-roam-copy` written first, Chord's
 `fetchPlugin` writes `package/`, `copy.json` last), walked before anything reads it (regular files and folders only, at
 most 100,000 entries and 256 MiB), then discovered under its final link name and read: each plugin's manifest and maker
-as the selection reads them, each package's `@earendil-works/a-pi-roam` peer range and dependencies (no host package, at any
+as the selection reads them, each package's `@danik-51/a-pi-roam` peer range and dependencies (no host package, at any
 install top either), no `.npmrc` at an install top; no text the preview shows from the package (a manifest's fields, a
 warning) holds a control character. Nothing of the package runs and no
 dependency is installed. npm runs as `[node, npm-cli.js]` from Node's own distribution beside `process.execPath`; git
@@ -562,7 +562,7 @@ is marked so the next start serves the earlier copy. The Plugins page's source p
 
 | Entry point | For | Holds (target-api §2 lists every name) |
 | --- | --- | --- |
-| `@earendil-works/a-pi-roam/v1` | every facet; browser-safe | `plugin` (every name a plugin declares, target §2 "Names"), Chord's root less its definers of names, a-pi-schema's root, context helpers, `defineFacet`, `Server`, `Session`, `contribute`, `until`, `checkValue`, `withTicks`, `reportError`, the base's addresses (`SIGN_OUT_PATH`, `INVITE_PATH`); the things layer's shared names (kinds, interfaces, workspaces, roles and ticks, marks, selections, the lists and objects it serves) |
+| `@danik-51/a-pi-roam/v1` | every facet; browser-safe | `plugin` (every name a plugin declares, target §2 "Names"), Chord's root less its definers of names, a-pi-schema's root, context helpers, `defineFacet`, `Server`, `Session`, `contribute`, `until`, `checkValue`, `withTicks`, `reportError`, the base's addresses (`SIGN_OUT_PATH`, `INVITE_PATH`); the things layer's shared names (kinds, interfaces, workspaces, roles and ticks, marks, selections, the lists and objects it serves) |
 | `/v1/server` | server facets | Chord's HTTP surface, `ServerRuntime`, `WorkerRunners`, `WorkerRunnerWraps`, `WorkerRefusals`, `LinkOpened`, `PageHeadScripts`, `ServerCommands`, `SessionAccess`, the base's plugin state (read only), control messages, `processLock`, token helpers, `piEnvDaemons` and a-pi-env's client, a-pi-mcp's client, Durable's and a-pi-ai's roots; the things layer's server side (`thingServer`, `Things`, `People`, `ThingRecords`, `ThingCleanups`, `PersonsRemoved`, ...) |
 | `/v1/worker` | worker facets | `WorkerRuntime`, `WorkerBusy`, Durable's and a-pi-ai's roots with Durable's worker surface, `piEnvDaemons` and a-pi-env's client, `chord`, `hold`, `admitBySessionAccess` |
 | `/v1/web` | web facets | Chord's React bindings, `PageConnection`, component tokens, `namedContext`, the route, the link base (`LinkBase`, `useLinkHref`), sheets, popups, icons, the things layer's page side (`thingPage`, `appView`, the view host, its row components and hooks) |
@@ -596,7 +596,7 @@ is marked so the next start serves the earlier copy. The Plugins page's source p
   `test/`'s helpers, which import no plugin's file), `test/host-packages.test.ts` the host packages.
 - **Not exported:** `withoutAbortSignal` (work that outlives its caller runs under its object's own context, as
   `self.onLive`'s) and `pluginFile`, which Chord binds to each plugin's folder through the facet's loader, so no `/v1`
-  module can pass it on: a facet imports it from `@earendil-works/chord/plugins` itself, the one Chord import a facet
+  module can pass it on: a facet imports it from `@danik-51/chord/plugins` itself, the one Chord import a facet
   has (plugins.md §1; awaiting approval); no `terminal` facet kind.
 
 ## The test harness
@@ -657,7 +657,7 @@ Test what a plugin contributes to the base at the lowest tier that runs it: a co
 
 ```ts
 // wrong: plugins/x/worker.ts
-import { hashToken } from "@earendil-works/a-pi-roam/v1/server";
+import { hashToken } from "@danik-51/a-pi-roam/v1/server";
 // right: /v1 and /v1/worker only; the server does it behind a contract
 ```
 

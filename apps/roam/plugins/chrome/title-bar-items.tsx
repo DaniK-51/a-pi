@@ -6,8 +6,8 @@
 // view fills the bar, and only while a bar is drawn: inside a hosted view an item or a title renders nothing, so a pane
 // never puts anything into the bar.
 
-import { createPortal } from "@earendil-works/a-pi-roam/v1/web";
-import { useCommandScopeMark, useHostedView } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { createPortal } from "@danik-51/a-pi-roam/v1/web";
+import { useCommandScopeMark, useHostedView } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Heading } from "@earendil-works/elanor-react";
 import { type ReactNode, useId, useLayoutEffect, useRef, useState } from "react";
 import styles from "./title-bar.module.css";

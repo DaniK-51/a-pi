@@ -3,9 +3,9 @@ import {
 	NOOP_TELEMETRY_CONTEXT,
 	type TelemetryContext,
 	type TelemetrySpan,
-} from "@earendil-works/a-pi-telemetry";
-import { type Context, withTelemetry } from "@earendil-works/chord/context";
-import { copyJson, type JsonRepresentation } from "@earendil-works/chord/json";
+} from "@danik-51/a-pi-telemetry";
+import { type Context, withTelemetry } from "@danik-51/chord/context";
+import { copyJson, type JsonRepresentation } from "@danik-51/chord/json";
 import { ConversationBusy, ConversationIdle, ReadAfterWrite } from "../errors.ts";
 import type { ObservedCommit, SessionImpl } from "../session/session.ts";
 import { isSettled } from "../signals.ts";

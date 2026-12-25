@@ -11,7 +11,7 @@ import {
 	isChordError,
 	type PiRoamPrincipal,
 	type PluginFailure,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { failedPlugins } from "../failure-lines.ts";
 import { PagePlugins } from "../page-plugins.ts";
 

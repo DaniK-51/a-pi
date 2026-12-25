@@ -36,9 +36,9 @@ import {
 	touchedWithin,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { serveMarks, serveSelections } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { serveMarks, serveSelections } from "@danik-51/a-pi-roam/v1/server";
+import { ids, within } from "@danik-51/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { asWorkspace } from "../../src/things/contract.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

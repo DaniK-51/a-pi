@@ -3,9 +3,9 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/a-pi-roam/v1";
-import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
-import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE, SHOTS, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@danik-51/a-pi-roam/v1";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE, SHOTS, within } from "@danik-51/a-pi-roam/v1/testing";
 import { piSettings, press } from "../../../test/page-tools.ts";
 import { PublicAddressKind } from "../contract.ts";
 

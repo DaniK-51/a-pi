@@ -10,17 +10,9 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/a-pi-roam/v1";
-import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
-import {
-	BROWSER_SKIP,
-	DESKTOP,
-	ids,
-	type PageWorld,
-	pageWorld,
-	SHOTS,
-	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@danik-51/a-pi-roam/v1";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { BROWSER_SKIP, DESKTOP, ids, type PageWorld, pageWorld, SHOTS, within } from "@danik-51/a-pi-roam/v1/testing";
 import { LOOKS, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { eventually } from "../../../test/until.ts";
 import { AgentsFilesStore } from "../agents-files-store.ts";

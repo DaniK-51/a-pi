@@ -16,10 +16,10 @@ import {
 	type Model,
 	type Reference,
 	type SessionId,
-} from "@earendil-works/a-pi-roam/v1";
-import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
-import { ids, modelProviderCases } from "@earendil-works/a-pi-roam/v1/testing";
-import { createModels } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1";
+import { flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import { ids, modelProviderCases } from "@danik-51/a-pi-roam/v1/testing";
+import { createModels } from "@danik-51/a-pi-roam/v1/worker";
 import { CompatibleStreams, compatibleProvider } from "../compatible-requests.ts";
 import {
 	COMPATIBLE_APIS,

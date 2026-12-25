@@ -11,7 +11,7 @@ import {
 	type RequestType,
 	type SessionId,
 	SessionRequestWrites,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { ROOT_CONVERSATION } from "./test-ids.ts";
 
 /**

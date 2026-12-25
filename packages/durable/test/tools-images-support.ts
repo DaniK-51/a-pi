@@ -4,9 +4,9 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Model } from "@earendil-works/a-pi-ai";
-import type { ToolDiagnostic, ToolExecutionApi, ToolExecutionResult } from "@earendil-works/a-pi-durable";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import type { Model } from "@danik-51/a-pi-ai";
+import type { ToolDiagnostic, ToolExecutionApi, ToolExecutionResult } from "@danik-51/a-pi-durable";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
 import { expect } from "vitest";
 import { afterEachFile, beforeEachFile } from "../../../vitest.support-hooks.ts";
 import { NodeExecutionEnv } from "../src/env/node.ts";

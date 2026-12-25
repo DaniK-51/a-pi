@@ -155,9 +155,9 @@ retry or an apply; a stopped session stays stopped until a retry, an apply inclu
 
 ## Plugins
 
-A plugin imports A-Pi Roam only through its API: the base's entry points `@earendil-works/a-pi-roam/v1` (every host kind),
+A plugin imports A-Pi Roam only through its API: the base's entry points `@danik-51/a-pi-roam/v1` (every host kind),
 `/v1/server`, `/v1/worker`, `/v1/web` (with `/v1/web/kit` beside it for the base's component implementations), and the
-built-in plugins' contracts, `@earendil-works/a-pi-roam/v1/<plugin>` and
+built-in plugins' contracts, `@danik-51/a-pi-roam/v1/<plugin>` and
 `/v1/<facet>/<plugin>` (`package.json`'s `exports` patterns onto `plugins/<plugin>/contract*.ts`), each bundled into
 its importer as a copy, so an edit of one is a reload; a web facet also the page's host packages, at A-Pi Roam's versions
 (`docs/plugins.md`); its

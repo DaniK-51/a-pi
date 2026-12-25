@@ -15,8 +15,8 @@ import {
 	str,
 	ThinkingLevelMapSchema,
 	unknown,
-} from "@earendil-works/a-pi-roam/v1";
-import type { AnyModel, ModelType } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import type { AnyModel, ModelType } from "@danik-51/a-pi-roam/v1/server";
 
 /** The model types this a-pi-ai reads: github.com/DaniK-51/a-pi answers the typed catalog for them, the chat-only one without. */
 export const CATALOG_MODEL_TYPES: readonly ModelType[] = ["chat", "image", "classifier"];

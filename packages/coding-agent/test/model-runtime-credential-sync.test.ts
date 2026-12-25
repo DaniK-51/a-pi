@@ -1,4 +1,4 @@
-import type { ApiKeyCredential, Credential, CredentialStore, Model, Provider } from "@earendil-works/a-pi-ai";
+import type { ApiKeyCredential, Credential, CredentialStore, Model, Provider } from "@danik-51/a-pi-ai";
 import { describe, expect, it, vi } from "vitest";
 import { AuthStorage } from "../src/core/auth-storage.ts";
 import { CredentialSynchronizationError, ModelRuntime } from "../src/core/model-runtime.ts";

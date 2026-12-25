@@ -15,9 +15,9 @@ import {
 	plugin,
 	Server,
 	str,
-} from "@earendil-works/a-pi-roam/v1";
-import { callerKey } from "@earendil-works/a-pi-roam/v1/server";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 
 const testNames = plugin("test");
 

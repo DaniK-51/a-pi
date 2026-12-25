@@ -8,8 +8,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ControlPlugins } from "@earendil-works/a-pi-roam/v1/control";
-import { DESKTOP, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
+import { ControlPlugins } from "@danik-51/a-pi-roam/v1/control";
+import { DESKTOP, PHONE } from "@danik-51/a-pi-roam/v1/testing";
 import { waitFor } from "@testing-library/dom";
 import { at, codingPage } from "../../../test/coding-page.tsx";
 import { absent, gone, here, present } from "../../../test/world-page.tsx";

@@ -9,8 +9,8 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, SIGN_IN_STORAGE } from "@earendil-works/a-pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, ids, openPage, owner } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, SIGN_IN_STORAGE } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, ids, openPage, owner } from "@danik-51/a-pi-roam/v1/testing";
 import { pluginFile } from "../../../test/support.ts";
 import {
 	chromePage,

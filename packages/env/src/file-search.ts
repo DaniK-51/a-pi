@@ -10,8 +10,8 @@ import {
 	type FileSearchResult,
 	ok,
 	type Result,
-} from "@earendil-works/a-pi-durable/env";
-import type { Context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-durable/env";
+import type { Context } from "@danik-51/chord/context";
 import type { Connection } from "./connection.ts";
 import { abortResult, toFileError } from "./errors.ts";
 

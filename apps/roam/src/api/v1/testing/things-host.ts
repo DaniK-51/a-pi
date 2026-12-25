@@ -23,10 +23,10 @@ import {
 	type PluginFacet,
 	Server,
 	sqliteBackend,
-} from "@earendil-works/a-pi-roam/v1";
-import { callerKey, createHttp, type ServerConfig, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { InMemoryTelemetryContext, NOOP_TELEMETRY_CONTEXT } from "@earendil-works/a-pi-telemetry";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey, createHttp, type ServerConfig, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { InMemoryTelemetryContext, NOOP_TELEMETRY_CONTEXT } from "@danik-51/a-pi-telemetry";
+import { openNodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 import { type ConfigReader, openConfig } from "../../../config/config-reader.ts";
 import { configPlaces } from "../../../config/places.ts";
 import thingsServer from "../../../things/server.ts";

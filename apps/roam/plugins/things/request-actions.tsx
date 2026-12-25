@@ -13,7 +13,7 @@ import {
 	type Static,
 	ThingKindsView,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	ErrorLine,
 	InputRow,
@@ -27,8 +27,8 @@ import {
 	useNames,
 	useRegistry,
 	useRolePlaces,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { SignInResume } from "@earendil-works/a-pi-roam/v1/web/auth";
+} from "@danik-51/a-pi-roam/v1/web";
+import { SignInResume } from "@danik-51/a-pi-roam/v1/web/auth";
 import {
 	type AskElevation,
 	type AskRole,
@@ -38,7 +38,7 @@ import {
 	ThingPages,
 	type ThingRequestAnswer,
 	type ThingRequestForm,
-} from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web/kit";
 import { Button, Notice, Stack, Text } from "@earendil-works/elanor-react";
 import { type ReactNode, useState } from "react";
 import type { Offer } from "./add-offers.ts";

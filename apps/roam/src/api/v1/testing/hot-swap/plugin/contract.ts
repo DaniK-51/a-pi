@@ -1,7 +1,7 @@
 // The hot-swap probe plugin's contract (`hotSwapProbe`, `../probe.ts`): a session worker's generation tokens and heap,
 // read through the server. Holding it starts the session's worker.
 
-import { arr, bool, int, method, obj, Session, SessionId, str } from "@earendil-works/a-pi-roam/v1";
+import { arr, bool, int, method, obj, Session, SessionId, str } from "@danik-51/a-pi-roam/v1";
 import { hotSwapPlugin } from "./plugin.ts";
 
 /** A generation token's state, as `../generations.ts` `TokenState` reads it. */

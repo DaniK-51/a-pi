@@ -31,17 +31,17 @@ import {
 	str,
 	union,
 	unknown,
-} from "@earendil-works/a-pi-roam/v1";
-import { ModelId, ProviderId, TypedModelType, TypedProviderRows } from "@earendil-works/a-pi-roam/v1/providers";
+} from "@danik-51/a-pi-roam/v1";
+import { ModelId, ProviderId, TypedModelType, TypedProviderRows } from "@danik-51/a-pi-roam/v1/providers";
 import type {
 	ExecutionEnv,
 	ImageContent,
 	ImagesOutputContent,
 	ToolOutcome,
 	Usage,
-} from "@earendil-works/a-pi-roam/v1/worker";
-import { answered, type CodeModeTool, defineTool } from "@earendil-works/a-pi-roam/v1/worker/harness";
-import type { TypedModelAccess } from "@earendil-works/a-pi-roam/v1/worker/providers";
+} from "@danik-51/a-pi-roam/v1/worker";
+import { answered, type CodeModeTool, defineTool } from "@danik-51/a-pi-roam/v1/worker/harness";
+import type { TypedModelAccess } from "@danik-51/a-pi-roam/v1/worker/providers";
 import { ModelToolsKind } from "./contract.ts";
 import { savedImages } from "./image-files.ts";
 import { modelToolsPlugin } from "./plugin.ts";

@@ -17,7 +17,7 @@ import {
 	type ThingOrWorkspaceId,
 	unknown,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { thingsPlugin } from "./plugin.ts";
 
 /** A mark's fallback: a flag, a number or a text (what a row has when no value is stored). */

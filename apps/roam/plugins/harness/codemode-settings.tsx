@@ -2,7 +2,7 @@
 // (`manage`) and a script's default output budget. A flip or a pick changes only its own field in its value's
 // transaction, so another person's change meanwhile stays. One column, desktop and phone alike.
 
-import type { ThingId } from "@earendil-works/a-pi-roam/v1";
+import type { ThingId } from "@danik-51/a-pi-roam/v1";
 import {
 	CheckRow,
 	ErrorLine,
@@ -16,7 +16,7 @@ import {
 	useMessages,
 	useOverriddenStart,
 	useWatch,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { Stack } from "@earendil-works/elanor-react";
 import { useState } from "react";
 import { CodemodeKind, FIRST_CODEMODE } from "./codemode-kind.ts";

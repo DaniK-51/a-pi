@@ -11,8 +11,8 @@ import {
 	SessionFailed,
 	type StorageWrite,
 	type TaskId,
-} from "@earendil-works/a-pi-durable";
-import type { Context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-durable";
+import type { Context } from "@danik-51/chord/context";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { idFromNumber } from "../src/ids.ts";
 import { CachedStorage } from "../src/session/cached-storage.ts";

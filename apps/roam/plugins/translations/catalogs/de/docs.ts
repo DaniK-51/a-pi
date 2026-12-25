@@ -1,7 +1,7 @@
 // German catalog for pi.docs.
 
-import type { MessagesOf, Translation } from "@earendil-works/a-pi-roam/v1";
-import type { messages } from "@earendil-works/a-pi-roam/v1/docs";
+import type { MessagesOf, Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/docs";
 
 export const catalog = {
 	namespace: "pi.docs",

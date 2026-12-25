@@ -10,10 +10,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { Attention, Host, PiRoamPrincipal, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { Components, componentOf } from "@earendil-works/a-pi-roam/v1/web";
+import type { Attention, Host, PiRoamPrincipal, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { Components, componentOf } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { Children, Sessions } from "../../../test/plugins/session-marks-probe/web.tsx";
 import { BY, type Tree, worldPage } from "../../../test/world-page.tsx";

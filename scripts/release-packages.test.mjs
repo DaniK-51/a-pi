@@ -32,6 +32,6 @@ test("the repository's publish list holds no app, Pi Roam included", () => {
 	const root = new URL("../packages", import.meta.url).pathname;
 	const names = getPublicWorkspacePackages(root).map((pkg) => pkg.name);
 	assert.ok(names.length > 0);
-	assert.ok(!names.includes("@earendil-works/a-pi-roam"), names.join(", "));
+	assert.ok(!names.includes("@danik-51/a-pi-roam"), names.join(", "));
 	assert.ok(getPublicWorkspacePackages(root).every((pkg) => !pkg.directory.includes("/apps/")));
 });

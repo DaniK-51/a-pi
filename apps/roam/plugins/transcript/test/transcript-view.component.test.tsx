@@ -20,10 +20,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, Request, sessionOf } from "@earendil-works/a-pi-roam/v1";
-import { AgentConversation, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { ids, PHONE, ROOT_CONVERSATION } from "@earendil-works/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { BACKGROUND_CONTEXT as context, Request, sessionOf } from "@danik-51/a-pi-roam/v1";
+import { AgentConversation, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { ids, PHONE, ROOT_CONVERSATION } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { heldProbe } from "../../../test/held-probe.ts";
 import answerFootReplaced from "../../../test/plugins/transcript-answer-foot-replaced/web.tsx";

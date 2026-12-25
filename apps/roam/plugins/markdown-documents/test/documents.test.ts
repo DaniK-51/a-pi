@@ -14,10 +14,10 @@ import {
 	SIGN_IN_STORAGE,
 	sessionOf,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { makeThing, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
-import { BROWSER_SKIP, Browser, DESKTOP, ids, Place, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { makeThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import { SignIns } from "@danik-51/a-pi-roam/v1/server/sign-in";
+import { BROWSER_SKIP, Browser, DESKTOP, ids, Place, within } from "@danik-51/a-pi-roam/v1/testing";
 import { closeChecked, type HooksWorld, hooksWorld } from "../../../test/hooks-world.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";

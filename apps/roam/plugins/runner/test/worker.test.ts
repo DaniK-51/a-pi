@@ -13,8 +13,8 @@ import {
 	type PiRoamPrincipal,
 	plugin,
 	str,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids, type TestedPlugin, testPlugin } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ids, type TestedPlugin, testPlugin } from "@danik-51/a-pi-roam/v1/testing";
 
 const testNames = plugin("test");
 

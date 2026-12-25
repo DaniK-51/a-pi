@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
 import { openPrivateStore } from "../../src/files.ts";
 import { checkStore } from "../../src/migrate/check-store.ts";
 import { convertStore, Refusal } from "../../src/migrate/convert-store.ts";

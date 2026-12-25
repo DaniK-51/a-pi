@@ -10,8 +10,8 @@ import {
 	forbidden,
 	type MessageData,
 	type PiRoamPrincipal,
-} from "@earendil-works/a-pi-roam/v1";
-import { type Applied, thingServer } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { type Applied, thingServer } from "@danik-51/a-pi-roam/v1/server";
 import type { AccountSwitch } from "./account-lock.ts";
 import { RadiusAccountSignIn } from "./account-sign-in.ts";
 import { RadiusAccount } from "./contract.ts";

@@ -5,13 +5,13 @@
 // would work at); its sends are kept for the case to read and answer.
 
 import assert from "node:assert/strict";
-import type { FolderPath, SessionId } from "@earendil-works/a-pi-roam/v1";
-import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import type { Location } from "@earendil-works/a-pi-roam/v1/harness";
-import type { SendPart } from "@earendil-works/a-pi-roam/v1/sessions";
-import type { Viewport } from "@earendil-works/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { Composer, type HandOver, type SendHow } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import type { FolderPath, SessionId } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import type { Location } from "@danik-51/a-pi-roam/v1/harness";
+import type { SendPart } from "@danik-51/a-pi-roam/v1/sessions";
+import type { Viewport } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { Composer, type HandOver, type SendHow } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { field, mentionsPage } from "../../../test/mentions-page.tsx";
 import { Files } from "../contract.ts";

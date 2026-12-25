@@ -3,7 +3,7 @@
 // Everything not asked about goes to the server unchanged. Never a second implementation of a server object: a refusal
 // and a wait are all it can do.
 
-import type { Contract, Host, PiRoamPrincipal, Reference } from "@earendil-works/a-pi-roam/v1";
+import type { Contract, Host, PiRoamPrincipal, Reference } from "@danik-51/a-pi-roam/v1";
 
 /** A call the page made. */
 export type PageCall = {

@@ -10,7 +10,7 @@ import {
 	defineFacet,
 	type PiRoamPrincipal,
 	type PluginFacet,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { SignInFlow, SignInProviders } from "../contract.server.ts";
 import { request, type SignInWorld, signInWorld } from "./support.ts";
 

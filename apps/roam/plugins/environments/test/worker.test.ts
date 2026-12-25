@@ -34,8 +34,8 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
 import {
 	ids,
 	type KindServer,
@@ -43,7 +43,7 @@ import {
 	type TestedPlugin,
 	testPlugin,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import {
 	type ConversationId,
 	type ExecutionEnv,
@@ -51,7 +51,7 @@ import {
 	NodeExecutionEnv,
 	piEnvDaemons,
 	RemoteExecutionEnv,
-} from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import {
 	type HarnessLocation,
 	type HarnessPart,
@@ -61,7 +61,7 @@ import {
 	SessionHarness,
 	type SessionObjects,
 	ThingHarnessParts,
-} from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
 import { serveHarnessParts } from "../../../test/harness-parts.ts";
 import { talked } from "../../../test/program.ts";
 import { BOX_ENVS, BOXES, type BoxEnv, boxEnvs, TestBox } from "../../../test/test-machine.ts";

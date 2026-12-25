@@ -20,8 +20,8 @@ import {
 	type PluginRow,
 	type PluginSourceKey,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { ControlPlugins } from "@earendil-works/a-pi-roam/v1/control";
+} from "@danik-51/a-pi-roam/v1";
+import { ControlPlugins } from "@danik-51/a-pi-roam/v1/control";
 import {
 	type OwedState,
 	type PluginListAnswer,
@@ -29,10 +29,10 @@ import {
 	ServerCommands,
 	ServerRuntime,
 	type SourcePublished,
-} from "@earendil-works/a-pi-roam/v1/server";
-import { ids, owner, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
-import { type Context, withCancel } from "@earendil-works/chord/context";
-import type { AppliedChanges, Built, BuiltFacet, Plugin, RolloutHost } from "@earendil-works/chord/plugins";
+} from "@danik-51/a-pi-roam/v1/server";
+import { ids, owner, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
+import { type Context, withCancel } from "@danik-51/chord/context";
+import type { AppliedChanges, Built, BuiltFacet, Plugin, RolloutHost } from "@danik-51/chord/plugins";
 import { FACET_CACHE } from "../src/api/v1/testing/facet-cache.ts";
 import type { AppliedFolder, AppliedIdentity } from "../src/applied-plugins.ts";
 import type { AppliedRollout } from "../src/applying.ts";
@@ -547,7 +547,7 @@ describe("what a source change owes", () => {
 });
 
 /** The published plugin's server facet, which loads. */
-const FACET = 'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\n\nexport default defineFacet(() => {});\n';
+const FACET = 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\n\nexport default defineFacet(() => {});\n';
 
 describe("a switch", () => {
 	/** Polls, running on the server and in workers, on by default. */
@@ -807,8 +807,8 @@ describe("switches on Pi Roam's server", () => {
 		);
 		await writeFile(
 			join(dir, "server.ts"),
-			`import { contribute, defineFacet, plugin } from "@earendil-works/a-pi-roam/v1";
-import { ServerCommands } from "@earendil-works/a-pi-roam/v1/server";
+			`import { contribute, defineFacet, plugin } from "@danik-51/a-pi-roam/v1";
+import { ServerCommands } from "@danik-51/a-pi-roam/v1/server";
 
 export default defineFacet((host) => {
 	contribute(host, plugin("acme.polls").id("ping"), (self) => {
@@ -972,8 +972,8 @@ export default defineFacet((host) => {
 			"one",
 			"acme.y",
 			"server.ts",
-			`import { contribute, defineFacet, plugin } from "@earendil-works/a-pi-roam/v1";
-import { ServerCommands } from "@earendil-works/a-pi-roam/v1/server";
+			`import { contribute, defineFacet, plugin } from "@danik-51/a-pi-roam/v1";
+import { ServerCommands } from "@danik-51/a-pi-roam/v1/server";
 
 export default defineFacet((host) => {
 	contribute(host, plugin("acme.y").id("ping"), (self) => {
@@ -1269,8 +1269,8 @@ export default defineFacet((host) => {
 
 /** A server facet of plugin `name` serving the command `command`. */
 function pinging(name: string, command: string): string {
-	return `import { contribute, defineFacet, plugin } from "@earendil-works/a-pi-roam/v1";
-import { ServerCommands } from "@earendil-works/a-pi-roam/v1/server";
+	return `import { contribute, defineFacet, plugin } from "@danik-51/a-pi-roam/v1";
+import { ServerCommands } from "@danik-51/a-pi-roam/v1/server";
 
 export default defineFacet((host) => {
 	contribute(host, plugin("${name}").id("ping"), (self) => {
@@ -1328,7 +1328,7 @@ function failWorkersOnce(
 }
 
 /** A facet that builds and does nothing. */
-const GOOD = 'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const GOOD = 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** The plugin the switch fixtures turn on and off. */
 const X = "acme.x";

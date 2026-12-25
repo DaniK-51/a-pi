@@ -1,9 +1,9 @@
 /// <reference lib="dom" />
 
-import { registerStorageConformance } from "@earendil-works/a-pi-durable/testing";
-import type { Context } from "@earendil-works/chord/context";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
+import { registerStorageConformance } from "@danik-51/a-pi-durable/testing";
+import type { Context } from "@danik-51/chord/context";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
+import type { JsonValue } from "@danik-51/chord/json";
 import { IDBKeyRange as FakeIDBKeyRange, IDBObjectStore as FakeIDBObjectStore, IDBFactory } from "fake-indexeddb";
 import { describe, expect, it, vi } from "vitest";
 import { idFromNumber } from "../src/ids.ts";

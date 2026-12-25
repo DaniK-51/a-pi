@@ -1,7 +1,7 @@
 // The gauge plugin on a session's worker: the manual meter registered (no tools of its own), so the holding can hold
 // it through the interface.
-import { defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { thingHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { thingHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { ManualMeter } from "./contract.ts";
 
 export default defineFacet((_host, self) => {

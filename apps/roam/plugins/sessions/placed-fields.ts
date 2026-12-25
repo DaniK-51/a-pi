@@ -2,7 +2,7 @@
 // kept; a location choice's folder placed the same way, a scratch choice kept (its folder is made at each make). Shared
 // by the server and the worker.
 
-import type { Location, LocationInput } from "@earendil-works/a-pi-roam/v1/harness";
+import type { Location, LocationInput } from "@danik-51/a-pi-roam/v1/harness";
 import type { LocationChoiceInputOrNull, LocationChoiceOrNull } from "./contract.ts";
 
 /** `fields` with their location placed by `place`; one left out or cleared (`null`) as it is. */

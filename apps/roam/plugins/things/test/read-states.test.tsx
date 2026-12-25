@@ -7,12 +7,12 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { InviteAgents, type LinkRow, PartyInherited, partyKey } from "@earendil-works/a-pi-roam/v1";
-import { Project } from "@earendil-works/a-pi-roam/v1/coding";
-import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
-import { ids, Place } from "@earendil-works/a-pi-roam/v1/testing";
-import { useHeld } from "@earendil-works/a-pi-roam/v1/web";
-import { useInviteLink, useInviteLinks, usePersonRoles } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { InviteAgents, type LinkRow, PartyInherited, partyKey } from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import { ids, Place } from "@danik-51/a-pi-roam/v1/testing";
+import { useHeld } from "@danik-51/a-pi-roam/v1/web";
+import { useInviteLink, useInviteLinks, usePersonRoles } from "@danik-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { homeFolder } from "../../../test/component-world.node.ts";

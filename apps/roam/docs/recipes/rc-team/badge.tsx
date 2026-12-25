@@ -1,7 +1,7 @@
 // A badge view of persons, beside the things plugin's own person page: their row as Share shows it (where the host
 // placed them), and their own details (only they and the owners see those).
 
-import { PersonDetails, type PersonViewProps } from "@earendil-works/a-pi-roam/v1/web";
+import { PersonDetails, type PersonViewProps } from "@danik-51/a-pi-roam/v1/web";
 import { Heading, Stack } from "@earendil-works/elanor-react";
 
 /** A person's badge: their name where the reader sees them, and their details for themself and the owners. */

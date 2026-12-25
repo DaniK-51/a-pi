@@ -1,4 +1,4 @@
-import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
+import { InMemoryTelemetryContext } from "@danik-51/a-pi-telemetry";
 import { describe, expect, it } from "vitest";
 import { BACKGROUND_CONTEXT as context } from "../../src/context/index.ts";
 import {

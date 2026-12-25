@@ -10,9 +10,9 @@ import {
 	type TextAnchor,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { caseServer, owner } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { caseServer, owner } from "@danik-51/a-pi-roam/v1/testing";
 import { type LogState, stateOfSnapshot } from "../src/things/text-log.ts";
 import { deleteOf, type Mutation } from "../src/things/text-mutations.ts";
 

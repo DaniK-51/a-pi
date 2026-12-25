@@ -2,8 +2,8 @@
 // draws the bubble and whose it is, this draws each comment: its file and lines, the lines' text as the person saw them,
 // and what they say.
 
-import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
-import type { EntryRendererProps } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { useMessages } from "@danik-51/a-pi-roam/v1/web";
+import type { EntryRendererProps } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { Markdown } from "@earendil-works/elanor-markdown/react";
 import { Text } from "@earendil-works/elanor-react";
 import { dedented, useLinesText } from "./comments.tsx";

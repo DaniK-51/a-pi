@@ -4,8 +4,8 @@
 // counts as not connected to Radius. A test loading it leaves the radius plugin out (`leaveOut: ["radius"]`), so it
 // serves the registry in the plugin's place.
 
-import { contribute, defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { RadiusAccess } from "@earendil-works/a-pi-roam/v1/server/radius";
+import { contribute, defineFacet } from "@danik-51/a-pi-roam/v1";
+import { RadiusAccess } from "@danik-51/a-pi-roam/v1/server/radius";
 import { radiusAccessPlugin } from "./plugin.ts";
 
 export default defineFacet((host) => {

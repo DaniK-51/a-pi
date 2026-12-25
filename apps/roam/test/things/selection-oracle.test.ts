@@ -29,8 +29,8 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { within } from "@danik-51/a-pi-roam/v1/testing";
 import { PolicySnapshots, ThingMarks } from "../../src/things/contract.server.ts";
 import { partyKey } from "../../src/things/contract.ts";
 import { type PolicyNow, policyNow } from "../../src/things/policy.ts";

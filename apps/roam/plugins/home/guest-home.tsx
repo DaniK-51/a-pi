@@ -5,8 +5,8 @@
 // app finds the reader's places: the coding app's rail shows the path down to them). With no role anywhere, a line says
 // nothing is shared with them instead.
 
-import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
-import { AppTiles } from "@earendil-works/a-pi-roam/v1/web/chrome";
+import { useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { AppTiles } from "@danik-51/a-pi-roam/v1/web/chrome";
 import { Text } from "@earendil-works/elanor-react";
 import { Greeting } from "./greeting.tsx";
 import styles from "./guest-home.module.css";

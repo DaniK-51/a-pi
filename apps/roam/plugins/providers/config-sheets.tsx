@@ -4,7 +4,7 @@
 // kept provider's: its file's; a part shown read only): the values shown, nothing to change, no JSON editor. A file's
 // header values never reach the page (`set`); an owner's show the variables they read, never their text.
 
-import type { Context, MessageData } from "@earendil-works/a-pi-roam/v1";
+import type { Context, MessageData } from "@danik-51/a-pi-roam/v1";
 import {
 	CodeIcon,
 	ConfirmPopover,
@@ -25,7 +25,7 @@ import {
 	useMessageText,
 	useSheet,
 	ValueRow,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { Button, Collapsible, Field, Form, Stack, Text, TextArea } from "@earendil-works/elanor-react";
 import { type ReactNode, useMemo, useState } from "react";
 import { isHttpAddress, schemaProblem } from "./check-config.ts";

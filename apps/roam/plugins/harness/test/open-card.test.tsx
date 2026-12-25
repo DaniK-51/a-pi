@@ -8,13 +8,13 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { sessionOf, type ThingId, ThingPlace, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { Project } from "@earendil-works/a-pi-roam/v1/coding";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import type { ToolCall } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { sessionOf, type ThingId, ThingPlace, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import type { ToolCall } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { homeFolder } from "../../../test/component-world.node.ts";
 import { refuseLocateAt } from "../../../test/refused-locate.ts";
 import { present, worldPage } from "../../../test/world-page.tsx";

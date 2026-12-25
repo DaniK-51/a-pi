@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { mkdir, realpath, rm, writeFile } from "node:fs/promises";
 import { devNull } from "node:os";
 import { dirname, join } from "node:path";
-import { caseServer, ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { caseServer, ids } from "@danik-51/a-pi-roam/v1/testing";
 
 /** A write by repository path: the text, a line count or a removal. */
 export type Files = Readonly<Record<string, string | number | null>>;

@@ -6,7 +6,7 @@
 // refusal shows under the field, which keeps what was typed; Escape takes the edit back and stops there, so the next
 // Escape closes the modal route.
 
-import { NAME_MAX, type Person, thingsMessages } from "@earendil-works/a-pi-roam/v1";
+import { NAME_MAX, type Person, thingsMessages } from "@danik-51/a-pi-roam/v1";
 import {
 	ErrorLine,
 	type Held,
@@ -17,8 +17,8 @@ import {
 	usePerson,
 	useRegistry,
 	ValueRow,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { ProfileRows } from "@earendil-works/a-pi-roam/v1/web/preferences";
+} from "@danik-51/a-pi-roam/v1/web";
+import { ProfileRows } from "@danik-51/a-pi-roam/v1/web/preferences";
 import { Input } from "@earendil-works/elanor-react";
 import { type KeyboardEvent, useId, useMemo, useState } from "react";
 import styles from "./me-sections.module.css";

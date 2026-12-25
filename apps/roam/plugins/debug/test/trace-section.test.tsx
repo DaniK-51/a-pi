@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import type { Debug } from "../loads.ts";
 import { TraceSection } from "../trace-section.tsx";
 import { stepsOf } from "./steps.node.ts";

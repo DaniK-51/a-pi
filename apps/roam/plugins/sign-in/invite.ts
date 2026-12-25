@@ -20,8 +20,8 @@ import {
 	type SignInId,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { Http, type HttpRequest, type HttpResponse, People, type Spent } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { Http, type HttpRequest, type HttpResponse, People, type Spent } from "@danik-51/a-pi-roam/v1/server";
 import { asRequested, baseRoutes } from "./base-routes.ts";
 import { browserLabel } from "./browser-label.ts";
 import {

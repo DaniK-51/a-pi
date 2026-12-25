@@ -19,10 +19,10 @@ import {
 	type NativeObserver,
 	type RegistryValue,
 	unknown,
-} from "@earendil-works/a-pi-roam/v1";
-import { within } from "@earendil-works/a-pi-roam/v1/testing";
-import { awaitWithContext, withAbortSignal } from "@earendil-works/chord/context";
-import { FileWatcher } from "@earendil-works/chord/files";
+} from "@danik-51/a-pi-roam/v1";
+import { within } from "@danik-51/a-pi-roam/v1/testing";
+import { awaitWithContext, withAbortSignal } from "@danik-51/chord/context";
+import { FileWatcher } from "@danik-51/chord/files";
 import type { PluginPath } from "../../src/api/v1/shared/ids.ts";
 import {
 	ATTACH_DECLARED,

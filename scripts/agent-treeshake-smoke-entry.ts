@@ -1,6 +1,6 @@
-import { Agent } from "@earendil-works/a-pi-agent-core";
-import { createModels } from "@earendil-works/a-pi-ai";
-import { anthropicProvider } from "@earendil-works/a-pi-ai/providers/anthropic";
+import { Agent } from "@danik-51/a-pi-agent-core";
+import { createModels } from "@danik-51/a-pi-ai";
+import { anthropicProvider } from "@danik-51/a-pi-ai/providers/anthropic";
 
 const models = createModels();
 models.setProvider(anthropicProvider());

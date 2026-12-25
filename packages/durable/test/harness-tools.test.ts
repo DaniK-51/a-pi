@@ -10,7 +10,7 @@ import {
 	type Models,
 	type SystemMessage,
 	type ToolResultMessage,
-} from "@earendil-works/a-pi-ai";
+} from "@danik-51/a-pi-ai";
 import {
 	AgentDoc,
 	type Conversation,
@@ -29,9 +29,9 @@ import {
 	type ToolRegistration,
 	ToolResultEntry,
 	ToolTask,
-} from "@earendil-works/a-pi-durable";
-import { obj, opt, str } from "@earendil-works/a-pi-schema";
-import type { JsonValue } from "@earendil-works/chord/json";
+} from "@danik-51/a-pi-durable";
+import { obj, opt, str } from "@danik-51/a-pi-schema";
+import type { JsonValue } from "@danik-51/chord/json";
 import { describe, expect, it } from "vitest";
 import { NodeExecutionEnv } from "../src/env/node.ts";
 import { createBashTool, createEditTool, createReadTool } from "../src/tools/index.ts";

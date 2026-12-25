@@ -6,13 +6,13 @@
 // counted only when it holds exactly the record's artifact.
 
 // `/v1` first: the base's modules import it, and it re-exports the things layer's (import order).
-import "@earendil-works/a-pi-roam/v1";
+import "@danik-51/a-pi-roam/v1";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
-import type { Artifact, PluginSourceKey } from "@earendil-works/a-pi-roam/v1";
+import type { Artifact, PluginSourceKey } from "@danik-51/a-pi-roam/v1";
 import { NO_PLUGIN_POLICY, type PluginPolicy } from "../../src/plugin-policy.ts";
 import { COPY_MARK, copyPackage, writeCopyRecord } from "../../src/plugin-sources/disk.ts";
 import {

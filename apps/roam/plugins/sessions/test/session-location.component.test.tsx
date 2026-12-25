@@ -18,14 +18,14 @@ import {
 	type SessionId,
 	sessionOf,
 	Translations,
-} from "@earendil-works/a-pi-roam/v1";
-import { Machine, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { Files } from "@earendil-works/a-pi-roam/v1/files";
-import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
-import { AgentKind, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { DESKTOP, ids, ROOT_CONVERSATION as main, PHONE, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { componentOf } from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1";
+import { Machine, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { Files } from "@danik-51/a-pi-roam/v1/files";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { AgentKind, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { DESKTOP, ids, ROOT_CONVERSATION as main, PHONE, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { componentOf } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { written } from "../../../test/coding-page.tsx";

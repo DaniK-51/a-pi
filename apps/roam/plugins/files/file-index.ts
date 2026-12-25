@@ -15,10 +15,10 @@
 // and above them: the daemon ranks folders only by a name's start, so a loose match (`pdv` for `pi/dev`) shows as the
 // folder holding the files it matched.
 
-import { awaitWithContext, BACKGROUND_CONTEXT, type Context } from "@earendil-works/a-pi-roam/v1";
-import { rankLabel } from "@earendil-works/a-pi-roam/v1/mentions";
-import type { ExecutionEnv, FileError, Result } from "@earendil-works/a-pi-roam/v1/server";
-import type { MachineHost } from "@earendil-works/a-pi-roam/v1/server/environments";
+import { awaitWithContext, BACKGROUND_CONTEXT, type Context } from "@danik-51/a-pi-roam/v1";
+import { rankLabel } from "@danik-51/a-pi-roam/v1/mentions";
+import type { ExecutionEnv, FileError, Result } from "@danik-51/a-pi-roam/v1/server";
+import type { MachineHost } from "@danik-51/a-pi-roam/v1/server/environments";
 import type { FilesFound } from "./contract.ts";
 import { dotted } from "./dotted.ts";
 import { must } from "./places.ts";

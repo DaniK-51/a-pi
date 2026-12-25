@@ -11,8 +11,8 @@ import {
 	query,
 	str,
 	WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+} from "@danik-51/a-pi-roam/v1";
+import { MachineId } from "@danik-51/a-pi-roam/v1/environments";
 import { deskPlugin } from "./plugin.ts";
 
 /** Every desk's folder, its named query and its write. */

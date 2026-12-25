@@ -1,4 +1,4 @@
-import { type Context, createAssistantMessageEventStream } from "@earendil-works/a-pi-ai";
+import { type Context, createAssistantMessageEventStream } from "@danik-51/a-pi-ai";
 import { afterEach, describe, expect, it } from "vitest";
 import type { SessionEntry } from "../../../src/core/session-manager.ts";
 import { assistantMsg, userMsg } from "../../utilities.ts";

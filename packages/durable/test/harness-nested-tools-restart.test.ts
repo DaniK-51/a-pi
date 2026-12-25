@@ -7,7 +7,7 @@ import {
 	fauxText,
 	fauxToolCall,
 	type ToolResultMessage,
-} from "@earendil-works/a-pi-ai";
+} from "@danik-51/a-pi-ai";
 import {
 	defineExtension,
 	defineTask,
@@ -20,9 +20,9 @@ import {
 	ToolResultEntry,
 	ToolTask,
 	type ToolTaskInput,
-} from "@earendil-works/a-pi-durable";
-import { obj, opt, str } from "@earendil-works/a-pi-schema";
-import type { Context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-durable";
+import { obj, opt, str } from "@danik-51/a-pi-schema";
+import type { Context } from "@danik-51/chord/context";
 import { afterEach, describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { allEntries, type ChatSetup, chatSetup, openChat } from "./chat-support.ts";

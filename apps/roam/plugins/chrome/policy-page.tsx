@@ -13,7 +13,7 @@ import {
 	PolicyReportView,
 	type PolicyValues,
 	PolicyValuesView,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	LockIcon,
 	RowHeading,
@@ -25,7 +25,7 @@ import {
 	useMessages,
 	useMessageText,
 	ValueRow,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { Heading, Text } from "@earendil-works/elanor-react";
 import { type ChromeWords, messages } from "./messages.ts";
 import styles from "./plugins-page.module.css";

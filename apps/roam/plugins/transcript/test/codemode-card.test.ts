@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
 import {
 	ids,
 	TEST_MODEL_PROVIDER,
@@ -12,14 +12,9 @@ import {
 	type TestServer,
 	testHarness,
 	testServer,
-} from "@earendil-works/a-pi-roam/v1/testing";
-import type { EntryRecord } from "@earendil-works/a-pi-roam/v1/web";
-import {
-	fauxAssistantMessage,
-	fauxText,
-	fauxToolCall,
-	ROOT_CONVERSATION_ID,
-} from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/testing";
+import type { EntryRecord } from "@danik-51/a-pi-roam/v1/web";
+import { fauxAssistantMessage, fauxText, fauxToolCall, ROOT_CONVERSATION_ID } from "@danik-51/a-pi-roam/v1/worker";
 import { toolCallOf } from "../cards.ts";
 import { codemodeWords, scriptOutput } from "../codemode-card.ts";
 import type { CardCall, ToolCall } from "../contract.web.ts";

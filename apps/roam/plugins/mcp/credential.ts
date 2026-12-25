@@ -2,15 +2,15 @@
 // The state is read once; a refresh's rotated tokens are written back under the same token. A file server's credential
 // also names what it signed in for (`FileCredential`). Server code of this plugin only.
 
-import type { Context, Reference, ThingId, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import type { Context, Reference, ThingId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
 import {
 	type McpClientMetadataDocuments,
 	type McpOAuthServerStore,
 	type McpOAuthState,
 	mcpNamespace,
-} from "@earendil-works/a-pi-roam/v1/server";
-import { type Secrets, withSecret } from "@earendil-works/a-pi-roam/v1/server/secrets";
+} from "@danik-51/a-pi-roam/v1/server";
+import { type Secrets, withSecret } from "@danik-51/a-pi-roam/v1/server/secrets";
 import type { McpServerKey } from "./contract.ts";
 import { serverKey } from "./own.ts";
 

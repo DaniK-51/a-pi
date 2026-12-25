@@ -8,8 +8,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, openPage, owner } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, openPage, owner } from "@danik-51/a-pi-roam/v1/testing";
 import { IDLE } from "./page-tools.ts";
 
 const CODE_PROBE = fileURLToPath(new URL("plugins/code-probe/", import.meta.url));

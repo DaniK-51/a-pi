@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, PHONE, SHOTS } from "@earendil-works/a-pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, PHONE, SHOTS } from "@danik-51/a-pi-roam/v1/testing";
 import { address, settledArea } from "../../../test/coding-area.ts";
 import { filesWorld, lists, noErrors, piece, showing } from "./files-world.ts";
 

@@ -13,8 +13,8 @@
 // it through its place's Move and opens it. An archived workspace is "Not available" to its reader, so the page lists
 // them all, wherever the menu opened.
 
-import { type ArchivedRow, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { rankLabel } from "@earendil-works/a-pi-roam/v1/mentions";
+import { type ArchivedRow, PI_WORKSPACE, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { rankLabel } from "@danik-51/a-pi-roam/v1/mentions";
 import {
 	ArchiveIcon,
 	ConfirmSheet,
@@ -32,8 +32,8 @@ import {
 	useNames,
 	usePageSlot,
 	useWorkspace,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { CommandGroup, CommandItem, useCommandMenuQuery } from "@earendil-works/a-pi-roam/v1/web/commands";
+} from "@danik-51/a-pi-roam/v1/web";
+import { CommandGroup, CommandItem, useCommandMenuQuery } from "@danik-51/a-pi-roam/v1/web/commands";
 import type { PlacePageProps } from "./contract.web.ts";
 import { messages } from "./messages.ts";
 

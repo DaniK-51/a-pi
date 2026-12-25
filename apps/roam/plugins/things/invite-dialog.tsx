@@ -23,8 +23,8 @@ import {
 	type ThingId,
 	type ThingListRow,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
+} from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
 import {
 	GroupIcon,
 	InputRow,
@@ -42,8 +42,8 @@ import {
 	useThings,
 	useWorkspace,
 	ValueRow,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { useDialog, usePicker } from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { useDialog, usePicker } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Button, CopyButton, Input, Stack, Text } from "@earendil-works/elanor-react";
 import { useMemo, useState } from "react";
 import { PublicAddressPartsAt, SharePartsAt } from "./contract.web.ts";

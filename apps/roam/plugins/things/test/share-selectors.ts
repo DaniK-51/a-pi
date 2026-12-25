@@ -1,6 +1,6 @@
 // Selectors of Share's rows and of a workspace's Settings face, for page and component tests: data only.
 
-import type { PersonId } from "@earendil-works/a-pi-roam/v1";
+import type { PersonId } from "@danik-51/a-pi-roam/v1";
 
 /** A person's party. */
 export const person = (id: PersonId) => ({ kind: "person", person: id }) as const;

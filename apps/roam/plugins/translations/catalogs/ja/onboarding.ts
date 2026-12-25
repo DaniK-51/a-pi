@@ -1,7 +1,7 @@
 // Japanese catalog for pi.onboarding.
 
-import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/a-pi-roam/v1";
-import type { messages } from "@earendil-works/a-pi-roam/v1/onboarding";
+import { formatNumber, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/onboarding";
 
 export const catalog = {
 	namespace: "pi.onboarding",

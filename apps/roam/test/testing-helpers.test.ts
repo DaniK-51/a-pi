@@ -9,15 +9,9 @@ import { mkdir, mkdtemp, readdir, realpath, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import {
-	builtInPlugin,
-	kindServer,
-	pluginFacet,
-	thingsStore,
-	workerScripts,
-} from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, defineFacet } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { builtInPlugin, kindServer, pluginFacet, thingsStore, workerScripts } from "@danik-51/a-pi-roam/v1/testing";
 import { ThingsStore } from "../src/things/contract.server.ts";
 import { manifestOf } from "./support.ts";
 import { world } from "./things/world.ts";
@@ -43,7 +37,7 @@ it("pluginFacet names and builds a plugin as its root does: a scoped repository'
 		await mkdir(join(suite, "polls"), { recursive: true });
 		await mkdir(join(suite, "stats"));
 		await writeFile(join(suite, "package.json"), JSON.stringify({ chord: { plugins: ["polls", "stats"] } }));
-		await writeFile(join(suite, "shared.ts"), `export { defineFacet } from "@earendil-works/a-pi-roam/v1";\n`);
+		await writeFile(join(suite, "shared.ts"), `export { defineFacet } from "@danik-51/a-pi-roam/v1";\n`);
 		for (const name of ["polls", "stats"])
 			await writeFile(join(suite, name, "plugin.json"), manifestOf(`acme.${name}`));
 		await writeFile(
@@ -52,7 +46,7 @@ it("pluginFacet names and builds a plugin as its root does: a scoped repository'
 		);
 		await writeFile(
 			join(suite, "stats/worker.ts"),
-			`import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n`,
+			`import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n`,
 		);
 		const production = await workerScripts(root, context);
 		assert.deepEqual(

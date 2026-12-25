@@ -23,7 +23,7 @@ import { cp, mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import type { ApplyAnswer } from "@earendil-works/a-pi-roam/v1/server";
+import type { ApplyAnswer } from "@danik-51/a-pi-roam/v1/server";
 import { COMMAND } from "../src/install.ts";
 import { askServer, type Reply, type ServerAnswer } from "../src/local-socket.ts";
 import { childrenOf, PROBE } from "../test/support.ts";
@@ -45,7 +45,7 @@ const { release } = parseArgs({ options: { release: { type: "string" } } }).valu
 const ROAM =
 	release === undefined
 		? COMMAND
-		: [join(release, "install", "node_modules", "@earendil-works", "a-pi-roam", "dist", "a-pi-roam.js")];
+		: [join(release, "install", "node_modules", "@danik-51", "a-pi-roam", "dist", "a-pi-roam.js")];
 console.log(
 	`Pi Roam from ${release === undefined ? "source" : `the release in ${release}`}, Node ${process.versions.node}`,
 );

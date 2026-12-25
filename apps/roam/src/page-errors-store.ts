@@ -25,8 +25,8 @@ import {
 	type PluginName,
 	type PluginPath,
 	type ReloadReport,
-} from "@earendil-works/a-pi-roam/v1";
-import type { PagePosition } from "@earendil-works/chord/surfaces";
+} from "@danik-51/a-pi-roam/v1";
+import type { PagePosition } from "@danik-51/chord/surfaces";
 import { FollowedValue } from "./followed-value.ts";
 import type { PageErrorReport, PageErrorsReport, PageFrame } from "./page-errors.ts";
 

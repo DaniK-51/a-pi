@@ -2,7 +2,7 @@
 // A principal is who someone is, never what they may do: that (being the owner among it) is data of apps and plugins,
 // read live by admissions. The API's modules ship this file.
 
-import { lit, obj, opt, type Static, str, union } from "@earendil-works/chord";
+import { lit, obj, opt, type Static, str, union } from "@danik-51/chord";
 import { type CallerKey, PersonId, SessionId, SignInId } from "./api/v1/shared/ids.ts";
 
 /**
@@ -20,7 +20,7 @@ export const PiRoamPrincipal = union([
 export type PiRoamPrincipal = Static<typeof PiRoamPrincipal>;
 
 /** Pi Roam's API: its package and its versions (newest first). */
-export const API = { name: "@earendil-works/a-pi-roam", versions: ["v1"] } as const;
+export const API = { name: "@danik-51/a-pi-roam", versions: ["v1"] } as const;
 
 /**
  * The facet kinds a plugin may have: one file per kind (`server.ts`, `worker.ts`, `web.tsx`), each with its host
@@ -36,14 +36,14 @@ export const API = { name: "@earendil-works/a-pi-roam", versions: ["v1"] } as co
  * base change.
  */
 export const KINDS = {
-	server: { platform: "node", hostPackages: ["@earendil-works/a-pi-roam/v1", "@earendil-works/a-pi-roam/v1/server"] },
-	worker: { platform: "node", hostPackages: ["@earendil-works/a-pi-roam/v1", "@earendil-works/a-pi-roam/v1/worker"] },
+	server: { platform: "node", hostPackages: ["@danik-51/a-pi-roam/v1", "@danik-51/a-pi-roam/v1/server"] },
+	worker: { platform: "node", hostPackages: ["@danik-51/a-pi-roam/v1", "@danik-51/a-pi-roam/v1/worker"] },
 	web: {
 		platform: "browser",
 		hostPackages: [
-			"@earendil-works/a-pi-roam/v1",
-			"@earendil-works/a-pi-roam/v1/web",
-			"@earendil-works/a-pi-roam/v1/web/kit",
+			"@danik-51/a-pi-roam/v1",
+			"@danik-51/a-pi-roam/v1/web",
+			"@danik-51/a-pi-roam/v1/web/kit",
 			"react",
 			"react/jsx-runtime",
 			"react-dom",

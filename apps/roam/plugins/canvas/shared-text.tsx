@@ -2,8 +2,8 @@
 // item's id) in the base's editor over the item, everyone's typing merged live and their cursors shown, a reader's
 // read only; the caret goes to the others as the person's cursor (`caret.ts`). Escape or a press on the board closes it; what was typed is already the text's (and its row's).
 
-import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { TextEditor, useCollabText, useHeld, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { TextEditor, useCollabText, useHeld, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { useEffect, useMemo, useRef } from "react";
 import styles from "./board.module.css";
 import type { Camera } from "./camera.ts";

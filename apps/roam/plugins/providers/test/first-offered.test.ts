@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ModelId, ModelInfo, ProviderId, ProviderRows } from "@earendil-works/a-pi-roam/v1/providers";
+import type { ModelId, ModelInfo, ProviderId, ProviderRows } from "@danik-51/a-pi-roam/v1/providers";
 import { firstOffered } from "../first-offered.ts";
 
 /** One model, named after its id. */

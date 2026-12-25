@@ -3,7 +3,7 @@
 // The row stays one line, as tall as its buttons: on a desktop the `line` gives way before the title; the title block
 // gives way first (truncated), every button keeps its size.
 
-import type { TitleRowProps } from "@earendil-works/a-pi-roam/v1/web/kit";
+import type { TitleRowProps } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Heading } from "@earendil-works/elanor-react";
 import styles from "./title-row.module.css";
 

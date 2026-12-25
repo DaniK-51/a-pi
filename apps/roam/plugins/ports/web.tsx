@@ -2,9 +2,9 @@
 // agents' tools' switches); made, their make form takes the switches. The plugin's texts are given so the ticks are
 // labelled in words.
 
-import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
-import { SettingsEthernetIcon, thingPage } from "@earendil-works/a-pi-roam/v1/web";
-import { toolCard } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { SettingsEthernetIcon, thingPage } from "@danik-51/a-pi-roam/v1/web";
+import { toolCard } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { PortsKind } from "./contract.ts";
 import { ForwardsSettings } from "./forwards-settings.tsx";
 import { messages } from "./messages.ts";

@@ -1,7 +1,7 @@
 // The languages this plugin offers, each with its catalogs and its titles and descriptions of the built-in plugins.
 
-import type { Translation } from "@earendil-works/a-pi-roam/v1";
-import type { PluginTextsEntry } from "@earendil-works/a-pi-roam/v1/web";
+import type { Translation } from "@danik-51/a-pi-roam/v1";
+import type { PluginTextsEntry } from "@danik-51/a-pi-roam/v1/web";
 import { german } from "./catalogs/de.ts";
 import { spanish } from "./catalogs/es.ts";
 import { french } from "./catalogs/fr.ts";

@@ -15,8 +15,8 @@
 // does: the stop runs in a context of its own, which neither the caller's cancellation nor a deadline reaches (an abort
 // answers once the run is idle, which a slow hook can delay for long), until it is done or the harness closes.
 
-import type { ImageContent, TextContent } from "@earendil-works/a-pi-ai";
-import type { Observation, Observer } from "@earendil-works/a-pi-durable";
+import type { ImageContent, TextContent } from "@danik-51/a-pi-ai";
+import type { Observation, Observer } from "@danik-51/a-pi-durable";
 import {
 	awaitWithContext,
 	BACKGROUND_CONTEXT,
@@ -25,7 +25,7 @@ import {
 	type JsonValue,
 	type PersonId,
 	reportError,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type ConversationKey,
 	conversationId,
@@ -34,7 +34,7 @@ import {
 	inputMentions,
 	type SentMention,
 	saidParts,
-} from "@earendil-works/a-pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1/harness";
 import {
 	type ConversationId,
 	defineDoc,
@@ -42,8 +42,8 @@ import {
 	LiveDoc,
 	type SubmissionId,
 	type TaskId,
-} from "@earendil-works/a-pi-roam/v1/worker";
-import type { OpenHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker";
+import type { OpenHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { messages } from "./messages.ts";
 import { sessionsPlugin } from "./plugin.ts";
 

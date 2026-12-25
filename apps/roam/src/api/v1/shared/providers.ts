@@ -4,10 +4,10 @@
 // a-pi-ai's OAuth flows and Bedrock's request code load late too, by literal imports registered here: without them a-pi-ai
 // loads them by a path next to its own module, which a release's bundle (its chunks) does not have.
 
-import type { OAuthCredential, Provider } from "@earendil-works/a-pi-ai";
-import { registerLazyBedrockProvider } from "@earendil-works/a-pi-ai/lazy-bedrock-provider";
-import { registerLazyOAuthFlows } from "@earendil-works/a-pi-ai/lazy-oauth";
-import type { GoogleAiUltraClient } from "@earendil-works/a-pi-ai/providers/google-ai-ultra";
+import type { OAuthCredential, Provider } from "@danik-51/a-pi-ai";
+import { registerLazyBedrockProvider } from "@danik-51/a-pi-ai/lazy-bedrock-provider";
+import { registerLazyOAuthFlows } from "@danik-51/a-pi-ai/lazy-oauth";
+import type { GoogleAiUltraClient } from "@danik-51/a-pi-ai/providers/google-ai-ultra";
 
 registerLazyOAuthFlows();
 registerLazyBedrockProvider();
@@ -107,77 +107,70 @@ const GOOGLE_AI_ULTRA_CLIENT: GoogleAiUltraClient = {
 
 /** Each built-in provider's module, by provider id (the module's name), and its factory. */
 const BUILT_IN: Readonly<Record<string, () => Promise<Provider>>> = {
-	"amazon-bedrock": async () =>
-		(await import("@earendil-works/a-pi-ai/providers/amazon-bedrock")).amazonBedrockProvider(),
-	"ant-ling": async () => (await import("@earendil-works/a-pi-ai/providers/ant-ling")).antLingProvider(),
+	"amazon-bedrock": async () => (await import("@danik-51/a-pi-ai/providers/amazon-bedrock")).amazonBedrockProvider(),
+	"ant-ling": async () => (await import("@danik-51/a-pi-ai/providers/ant-ling")).antLingProvider(),
 	// Tools keep their names under a Claude subscription too: renamed to Claude Code's (`read` as `Read`), the model
 	// names them so where Pi Roam compares names exactly, e.g. a subagent's tool allowlist.
 	anthropic: async () =>
-		(await import("@earendil-works/a-pi-ai/providers/anthropic")).anthropicProvider({ claudeCodeToolNames: false }),
-	azure: async () => (await import("@earendil-works/a-pi-ai/providers/azure")).azureProvider(),
-	baseten: async () => (await import("@earendil-works/a-pi-ai/providers/baseten")).basetenProvider(),
-	cerebras: async () => (await import("@earendil-works/a-pi-ai/providers/cerebras")).cerebrasProvider(),
+		(await import("@danik-51/a-pi-ai/providers/anthropic")).anthropicProvider({ claudeCodeToolNames: false }),
+	azure: async () => (await import("@danik-51/a-pi-ai/providers/azure")).azureProvider(),
+	baseten: async () => (await import("@danik-51/a-pi-ai/providers/baseten")).basetenProvider(),
+	cerebras: async () => (await import("@danik-51/a-pi-ai/providers/cerebras")).cerebrasProvider(),
 	"cloudflare-ai-gateway": async () =>
-		(await import("@earendil-works/a-pi-ai/providers/cloudflare-ai-gateway")).cloudflareAIGatewayProvider(),
+		(await import("@danik-51/a-pi-ai/providers/cloudflare-ai-gateway")).cloudflareAIGatewayProvider(),
 	"cloudflare-workers-ai": async () =>
-		(await import("@earendil-works/a-pi-ai/providers/cloudflare-workers-ai")).cloudflareWorkersAIProvider(),
-	deepseek: async () => (await import("@earendil-works/a-pi-ai/providers/deepseek")).deepseekProvider(),
-	fireworks: async () => (await import("@earendil-works/a-pi-ai/providers/fireworks")).fireworksProvider(),
-	"github-copilot": async () =>
-		(await import("@earendil-works/a-pi-ai/providers/github-copilot")).githubCopilotProvider(),
-	google: async () => (await import("@earendil-works/a-pi-ai/providers/google")).googleProvider(),
+		(await import("@danik-51/a-pi-ai/providers/cloudflare-workers-ai")).cloudflareWorkersAIProvider(),
+	deepseek: async () => (await import("@danik-51/a-pi-ai/providers/deepseek")).deepseekProvider(),
+	fireworks: async () => (await import("@danik-51/a-pi-ai/providers/fireworks")).fireworksProvider(),
+	"github-copilot": async () => (await import("@danik-51/a-pi-ai/providers/github-copilot")).githubCopilotProvider(),
+	google: async () => (await import("@danik-51/a-pi-ai/providers/google")).googleProvider(),
 	// Not one of a-pi-ai's `builtinProviders()`: the app passes its Google client.
 	"google-ai-ultra": async () =>
-		(await import("@earendil-works/a-pi-ai/providers/google-ai-ultra")).googleAiUltraProvider(GOOGLE_AI_ULTRA_CLIENT),
-	"google-vertex": async () =>
-		(await import("@earendil-works/a-pi-ai/providers/google-vertex")).googleVertexProvider(),
-	groq: async () => (await import("@earendil-works/a-pi-ai/providers/groq")).groqProvider(),
-	huggingface: async () => (await import("@earendil-works/a-pi-ai/providers/huggingface")).huggingfaceProvider(),
-	"kimi-coding": async () => (await import("@earendil-works/a-pi-ai/providers/kimi-coding")).kimiCodingProvider(),
-	meta: async () => (await import("@earendil-works/a-pi-ai/providers/meta")).metaProvider(),
-	minimax: async () => (await import("@earendil-works/a-pi-ai/providers/minimax")).minimaxProvider(),
-	"minimax-cn": async () => (await import("@earendil-works/a-pi-ai/providers/minimax-cn")).minimaxCnProvider(),
-	mistral: async () => (await import("@earendil-works/a-pi-ai/providers/mistral")).mistralProvider(),
-	moonshotai: async () => (await import("@earendil-works/a-pi-ai/providers/moonshotai")).moonshotaiProvider(),
-	"moonshotai-cn": async () =>
-		(await import("@earendil-works/a-pi-ai/providers/moonshotai-cn")).moonshotaiCnProvider(),
-	nvidia: async () => (await import("@earendil-works/a-pi-ai/providers/nvidia")).nvidiaProvider(),
-	openai: async () => (await import("@earendil-works/a-pi-ai/providers/openai")).openaiProvider(),
-	"openai-codex": async () => (await import("@earendil-works/a-pi-ai/providers/openai-codex")).openaiCodexProvider(),
-	opencode: async () => (await import("@earendil-works/a-pi-ai/providers/opencode")).opencodeProvider(),
-	"opencode-go": async () => (await import("@earendil-works/a-pi-ai/providers/opencode-go")).opencodeGoProvider(),
-	openrouter: async () => (await import("@earendil-works/a-pi-ai/providers/openrouter")).openrouterProvider(),
-	"qwen-token-plan": async () =>
-		(await import("@earendil-works/a-pi-ai/providers/qwen-token-plan")).qwenTokenPlanProvider(),
+		(await import("@danik-51/a-pi-ai/providers/google-ai-ultra")).googleAiUltraProvider(GOOGLE_AI_ULTRA_CLIENT),
+	"google-vertex": async () => (await import("@danik-51/a-pi-ai/providers/google-vertex")).googleVertexProvider(),
+	groq: async () => (await import("@danik-51/a-pi-ai/providers/groq")).groqProvider(),
+	huggingface: async () => (await import("@danik-51/a-pi-ai/providers/huggingface")).huggingfaceProvider(),
+	"kimi-coding": async () => (await import("@danik-51/a-pi-ai/providers/kimi-coding")).kimiCodingProvider(),
+	meta: async () => (await import("@danik-51/a-pi-ai/providers/meta")).metaProvider(),
+	minimax: async () => (await import("@danik-51/a-pi-ai/providers/minimax")).minimaxProvider(),
+	"minimax-cn": async () => (await import("@danik-51/a-pi-ai/providers/minimax-cn")).minimaxCnProvider(),
+	mistral: async () => (await import("@danik-51/a-pi-ai/providers/mistral")).mistralProvider(),
+	moonshotai: async () => (await import("@danik-51/a-pi-ai/providers/moonshotai")).moonshotaiProvider(),
+	"moonshotai-cn": async () => (await import("@danik-51/a-pi-ai/providers/moonshotai-cn")).moonshotaiCnProvider(),
+	nvidia: async () => (await import("@danik-51/a-pi-ai/providers/nvidia")).nvidiaProvider(),
+	openai: async () => (await import("@danik-51/a-pi-ai/providers/openai")).openaiProvider(),
+	"openai-codex": async () => (await import("@danik-51/a-pi-ai/providers/openai-codex")).openaiCodexProvider(),
+	opencode: async () => (await import("@danik-51/a-pi-ai/providers/opencode")).opencodeProvider(),
+	"opencode-go": async () => (await import("@danik-51/a-pi-ai/providers/opencode-go")).opencodeGoProvider(),
+	openrouter: async () => (await import("@danik-51/a-pi-ai/providers/openrouter")).openrouterProvider(),
+	"qwen-token-plan": async () => (await import("@danik-51/a-pi-ai/providers/qwen-token-plan")).qwenTokenPlanProvider(),
 	"qwen-token-plan-cn": async () =>
-		(await import("@earendil-works/a-pi-ai/providers/qwen-token-plan-cn")).qwenTokenPlanCnProvider(),
+		(await import("@danik-51/a-pi-ai/providers/qwen-token-plan-cn")).qwenTokenPlanCnProvider(),
 	"qwen-token-plan-individual": async () =>
-		(await import("@earendil-works/a-pi-ai/providers/qwen-token-plan-individual")).qwenTokenPlanIndividualProvider(),
+		(await import("@danik-51/a-pi-ai/providers/qwen-token-plan-individual")).qwenTokenPlanIndividualProvider(),
 	"qwen-token-plan-individual-cn": async () =>
-		(
-			await import("@earendil-works/a-pi-ai/providers/qwen-token-plan-individual-cn")
-		).qwenTokenPlanIndividualCnProvider(),
+		(await import("@danik-51/a-pi-ai/providers/qwen-token-plan-individual-cn")).qwenTokenPlanIndividualCnProvider(),
 	// The gateway this Pi uses (`radiusGateway`): the same one the Radius plugin connects through. Its sign-ins name
 	// Pi Roam, so Radius sends a new account straight back here instead of offering it a membership first.
 	radius: async () =>
 		withDefaultIssuer(
-			(await import("@earendil-works/a-pi-ai/providers/radius")).radiusProvider({
+			(await import("@danik-51/a-pi-ai/providers/radius")).radiusProvider({
 				gateway: radiusGateway(),
 				product: "a-pi-roam",
 			}),
 		),
-	together: async () => (await import("@earendil-works/a-pi-ai/providers/together")).togetherProvider(),
-	typesafe: async () => (await import("@earendil-works/a-pi-ai/providers/typesafe")).typesafeProvider(),
+	together: async () => (await import("@danik-51/a-pi-ai/providers/together")).togetherProvider(),
+	typesafe: async () => (await import("@danik-51/a-pi-ai/providers/typesafe")).typesafeProvider(),
 	"vercel-ai-gateway": async () =>
-		(await import("@earendil-works/a-pi-ai/providers/vercel-ai-gateway")).vercelAIGatewayProvider(),
-	xai: async () => (await import("@earendil-works/a-pi-ai/providers/xai")).xaiProvider(),
-	xiaomi: async () => (await import("@earendil-works/a-pi-ai/providers/xiaomi")).xiaomiProvider(),
+		(await import("@danik-51/a-pi-ai/providers/vercel-ai-gateway")).vercelAIGatewayProvider(),
+	xai: async () => (await import("@danik-51/a-pi-ai/providers/xai")).xaiProvider(),
+	xiaomi: async () => (await import("@danik-51/a-pi-ai/providers/xiaomi")).xiaomiProvider(),
 	"xiaomi-token-plan-ams": async () =>
-		(await import("@earendil-works/a-pi-ai/providers/xiaomi-token-plan-ams")).xiaomiTokenPlanAmsProvider(),
+		(await import("@danik-51/a-pi-ai/providers/xiaomi-token-plan-ams")).xiaomiTokenPlanAmsProvider(),
 	"xiaomi-token-plan-cn": async () =>
-		(await import("@earendil-works/a-pi-ai/providers/xiaomi-token-plan-cn")).xiaomiTokenPlanCnProvider(),
+		(await import("@danik-51/a-pi-ai/providers/xiaomi-token-plan-cn")).xiaomiTokenPlanCnProvider(),
 	"xiaomi-token-plan-sgp": async () =>
-		(await import("@earendil-works/a-pi-ai/providers/xiaomi-token-plan-sgp")).xiaomiTokenPlanSgpProvider(),
-	zai: async () => (await import("@earendil-works/a-pi-ai/providers/zai")).zaiProvider(),
-	"zai-coding-cn": async () => (await import("@earendil-works/a-pi-ai/providers/zai-coding-cn")).zaiCodingCnProvider(),
+		(await import("@danik-51/a-pi-ai/providers/xiaomi-token-plan-sgp")).xiaomiTokenPlanSgpProvider(),
+	zai: async () => (await import("@danik-51/a-pi-ai/providers/zai")).zaiProvider(),
+	"zai-coding-cn": async () => (await import("@danik-51/a-pi-ai/providers/zai-coding-cn")).zaiCodingCnProvider(),
 };

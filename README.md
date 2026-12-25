@@ -5,7 +5,7 @@
 </p>
 <p align="center">
   <a href="https://discord.com/invite/3cU7Bz4UPx"><img alt="Discord" src="https://img.shields.io/badge/discord-community-5865F2?style=flat-square&logo=discord&logoColor=white" /></a>
-  <a href="https://www.npmjs.com/package/@earendil-works/a-pi-coding-agent"><img alt="npm" src="https://img.shields.io/npm/v/@earendil-works/a-pi-coding-agent?style=flat-square" /></a>
+  <a href="https://www.npmjs.com/package/@danik-51/a-pi-coding-agent"><img alt="npm" src="https://img.shields.io/npm/v/@danik-51/a-pi-coding-agent?style=flat-square" /></a>
 </p>
 
 > New issues and PRs from new contributors are auto-closed by default. Maintainers review auto-closed issues daily. See [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -37,7 +37,7 @@ powershell -c "irm https://github.com/DaniK-51/a-pi/install.ps1 | iex"
 The installer pins all dependencies and updates A-Pi with `a-pi update`. Alternatively, install directly with npm, which does not pin transitive dependencies:
 
 ```bash
-npm install -g --ignore-scripts @earendil-works/a-pi-coding-agent
+npm install -g --ignore-scripts @danik-51/a-pi-coding-agent
 ```
 
 A-Pi requires Node.js 22.19 or newer. The macOS, Linux, and Windows installers can install it if needed. A-Pi does not require dependency lifecycle scripts for a normal npm installation.
@@ -75,13 +75,13 @@ This monorepo contains the A-Pi CLI and its supporting libraries.
 
 | Package | Description |
 |---------|-------------|
-| **[@earendil-works/chord](packages/chord)** | Object runtime for apps across processes: contracts, documents, a store, links, plugins with hot reload, HTTP, workers, web and terminal clients |
-| **[@earendil-works/a-pi-telemetry](packages/telemetry)** | Vendor-neutral telemetry contracts, reference adapter, conformance tests, and typed schemas |
-| **[@earendil-works/a-pi-ai](packages/ai)** | Unified multi-provider LLM API (OpenAI, Anthropic, Google, etc.) |
-| **[@earendil-works/a-pi-durable](packages/durable)** | Durable conversation, task, and document runtime |
-| **[@earendil-works/a-pi-agent-core](packages/agent)** | Agent runtime with tool calling and state management |
-| **[@earendil-works/a-pi-coding-agent](packages/coding-agent)** | Interactive coding agent CLI |
-| **[@earendil-works/a-pi-tui](packages/tui)** | Terminal UI library with differential rendering |
+| **[@danik-51/chord](packages/chord)** | Object runtime for apps across processes: contracts, documents, a store, links, plugins with hot reload, HTTP, workers, web and terminal clients |
+| **[@danik-51/a-pi-telemetry](packages/telemetry)** | Vendor-neutral telemetry contracts, reference adapter, conformance tests, and typed schemas |
+| **[@danik-51/a-pi-ai](packages/ai)** | Unified multi-provider LLM API (OpenAI, Anthropic, Google, etc.) |
+| **[@danik-51/a-pi-durable](packages/durable)** | Durable conversation, task, and document runtime |
+| **[@danik-51/a-pi-agent-core](packages/agent)** | Agent runtime with tool calling and state management |
+| **[@danik-51/a-pi-coding-agent](packages/coding-agent)** | Interactive coding agent CLI |
+| **[@danik-51/a-pi-tui](packages/tui)** | Terminal UI library with differential rendering |
 
 For Slack/chat automation and workflows see [DaniK-51/a-pi-chat](https://github.com/DaniK-51/a-pi-chat).
 
@@ -128,8 +128,8 @@ its A-Pi dependencies from the same artifact set. npm is the default:
 node scripts/use-local-packages.mjs \
   --manifest .artifacts/a-pi-packages/manifest.json \
   --consumer ../my-project \
-  --package @earendil-works/a-pi-durable \
-  --package @earendil-works/a-pi-agent-core
+  --package @danik-51/a-pi-durable \
+  --package @danik-51/a-pi-agent-core
 cd ../my-project
 npm install --ignore-scripts
 ```
@@ -140,7 +140,7 @@ For a pnpm project, point `--consumer` at the workspace root:
 node scripts/use-local-packages.mjs \
   --manifest .artifacts/a-pi-packages/manifest.json \
   --consumer ../my-project \
-  --package @earendil-works/a-pi-agent-core \
+  --package @danik-51/a-pi-agent-core \
   --package-manager pnpm
 cd ../my-project
 pnpm install --ignore-scripts
@@ -201,7 +201,7 @@ MIT
 
 ### Forks and the Google AI Ultra plan sign-in
 
-a-pi's Google AI Ultra plan sign-in uses a Google OAuth client that Google approved for a-pi only (`PI_GOOGLE_AI_ULTRA_CLIENT` in [`packages/coding-agent/src/core/client-identity.ts`](packages/coding-agent/src/core/client-identity.ts)). Forks and other apps built on a-pi's packages must register their own Google OAuth client and replace a-pi's. `@earendil-works/a-pi-ai` ships no client; see "OAuth Providers" in [`packages/ai/README.md`](packages/ai/README.md#oauth-providers).
+a-pi's Google AI Ultra plan sign-in uses a Google OAuth client that Google approved for a-pi only (`PI_GOOGLE_AI_ULTRA_CLIENT` in [`packages/coding-agent/src/core/client-identity.ts`](packages/coding-agent/src/core/client-identity.ts)). Forks and other apps built on a-pi's packages must register their own Google OAuth client and replace a-pi's. `@danik-51/a-pi-ai` ships no client; see "OAuth Providers" in [`packages/ai/README.md`](packages/ai/README.md#oauth-providers).
 
 <p align="center">
   <a href="https://github.com/DaniK-51/a-pi">github.com/DaniK-51/a-pi</a> domain graciously donated by

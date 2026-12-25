@@ -8,8 +8,8 @@
 // again on other words. A deletion only the person's own pending edits made is shown but not kept: the owner may
 // refuse those edits, and the words come back.
 
-import type { TextAnchor } from "@earendil-works/a-pi-roam/v1";
-import type { SlotHandle } from "@earendil-works/a-pi-roam/v1/web";
+import type { TextAnchor } from "@danik-51/a-pi-roam/v1";
+import type { SlotHandle } from "@danik-51/a-pi-roam/v1/web";
 import { useEffect, useMemo } from "react";
 import type { DraftComment, DraftComments } from "./comment-drafts.ts";
 import type { OpenText, Shown } from "./live-text.ts";

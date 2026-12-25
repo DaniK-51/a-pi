@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, idOf, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { PublicAddressKind } from "@earendil-works/a-pi-roam/v1/public-address";
-import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { BACKGROUND_CONTEXT as context, idOf, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { PublicAddressKind } from "@danik-51/a-pi-roam/v1/public-address";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { RelayAddress } from "../../../test/plugins/relay-address/contract.ts";
 import { useGlobalThings } from "../global-things.ts";

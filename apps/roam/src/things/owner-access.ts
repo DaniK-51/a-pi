@@ -10,8 +10,8 @@ import {
 	type FacetHost,
 	type PiRoamPrincipal,
 	type Watchable,
-} from "@earendil-works/a-pi-roam/v1";
-import { callerKey } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey } from "@danik-51/a-pi-roam/v1/server";
 import { callerOfKey } from "./callers.ts";
 import { OwnerAccess, ThingsStore } from "./contract.server.ts";
 

@@ -8,7 +8,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT, withCancel } from "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT, withCancel } from "@danik-51/a-pi-roam/v1";
 import { CommandFailed, nodeNpm, runCommand, shown } from "../../src/plugin-sources/commands.ts";
 
 /** Runs a Node script within `timeoutMs` and `maxBytes`. */

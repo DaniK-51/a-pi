@@ -1,7 +1,7 @@
 // French catalog for pi.things.page.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/a-pi-roam/v1";
-import type { messages as page } from "@earendil-works/a-pi-roam/v1/things";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages as page } from "@danik-51/a-pi-roam/v1/things";
 
 const UNTIL: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };
 const SHORT_TIME: Intl.DateTimeFormatOptions = { timeStyle: "short" };

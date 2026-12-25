@@ -41,22 +41,22 @@
  * meanwhile in the order they ended. A script with `timeout_ms` parks beside a deadline task (`deadline.ts`).
  */
 
-import type { TextContent } from "@earendil-works/a-pi-ai";
-import { toCodemodeIdentifier } from "@earendil-works/a-pi-codemode/declarations";
-import { DISCOVERY_GLOBALS, type DiscoveryGlobal, discover } from "@earendil-works/a-pi-codemode/discovery";
-import { pendingNamespaceOf } from "@earendil-works/a-pi-codemode/names";
+import type { TextContent } from "@danik-51/a-pi-ai";
+import { toCodemodeIdentifier } from "@danik-51/a-pi-codemode/declarations";
+import { DISCOVERY_GLOBALS, type DiscoveryGlobal, discover } from "@danik-51/a-pi-codemode/discovery";
+import { pendingNamespaceOf } from "@danik-51/a-pi-codemode/names";
 import type {
 	CodemodeHostCall,
 	CodemodeOutcome,
 	CodemodeResult,
 	CodemodeRun,
 	CodemodeSandboxBase,
-} from "@earendil-works/a-pi-codemode/portable";
-import { CODEMODE_SOURCE_GRAMMAR, parseCodemodeSource } from "@earendil-works/a-pi-codemode/source";
-import { obj, type Static, str } from "@earendil-works/a-pi-schema";
-import type { Context } from "@earendil-works/chord/context";
-import { ownedSlice } from "@earendil-works/chord/delta";
-import { copyJson, type JsonValue } from "@earendil-works/chord/json";
+} from "@danik-51/a-pi-codemode/portable";
+import { CODEMODE_SOURCE_GRAMMAR, parseCodemodeSource } from "@danik-51/a-pi-codemode/source";
+import { obj, type Static, str } from "@danik-51/a-pi-schema";
+import type { Context } from "@danik-51/chord/context";
+import { ownedSlice } from "@danik-51/chord/delta";
+import { copyJson, type JsonValue } from "@danik-51/chord/json";
 import { defineDoc } from "../documents.ts";
 import type { ExecutionEnv } from "../env/index.ts";
 import { errorMessage } from "../errors.ts";

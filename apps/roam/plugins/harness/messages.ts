@@ -1,7 +1,7 @@
 // The harness plugin's texts people see: the refusals a person or an agent can cause on a session's worker, the
 // agents' tool cards, the agent tools' heading and code mode's Settings.
 
-import { formatNumber } from "@earendil-works/a-pi-roam/v1";
+import { formatNumber } from "@danik-51/a-pi-roam/v1";
 import { harnessPlugin } from "./plugin.ts";
 
 /** The harness plugin's texts, by key. */

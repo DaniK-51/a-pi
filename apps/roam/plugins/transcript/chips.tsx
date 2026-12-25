@@ -3,12 +3,12 @@
 // Backspace selects a paste, a quote or an upload first, as each is costly to lose. The callbacks are module-level:
 // the prompt renders every chip again when one changes identity.
 
-import { arr, type JsonValue, lit, obj, type Static, str, union } from "@earendil-works/a-pi-roam/v1";
-import type { SentMention } from "@earendil-works/a-pi-roam/v1/harness";
-import { type MentionPart, type MentionWhere, PartyMention } from "@earendil-works/a-pi-roam/v1/mentions";
-import type { SendPart } from "@earendil-works/a-pi-roam/v1/sessions";
-import { DescriptionIcon, UploadFileIcon, useMessages } from "@earendil-works/a-pi-roam/v1/web";
-import { MentionChip, type MentionParts } from "@earendil-works/a-pi-roam/v1/web/mentions";
+import { arr, type JsonValue, lit, obj, type Static, str, union } from "@danik-51/a-pi-roam/v1";
+import type { SentMention } from "@danik-51/a-pi-roam/v1/harness";
+import { type MentionPart, type MentionWhere, PartyMention } from "@danik-51/a-pi-roam/v1/mentions";
+import type { SendPart } from "@danik-51/a-pi-roam/v1/sessions";
+import { DescriptionIcon, UploadFileIcon, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { MentionChip, type MentionParts } from "@danik-51/a-pi-roam/v1/web/mentions";
 import { Chip, Composer, type ComposerValue } from "@earendil-works/elanor-react";
 import { createContext, type ReactNode, use, useSyncExternalStore } from "react";
 import styles from "./composer.module.css";

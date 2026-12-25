@@ -1,8 +1,8 @@
 // The agents' hide tools' names and cards (target §18, "Tool cards"): a thing from above hidden or shown again at a
 // place, things from above shown or hidden there by default. Browser-safe.
 
-import { agentTool, Workspace } from "@earendil-works/a-pi-roam/v1";
-import type { ToolCard } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { agentTool, Workspace } from "@danik-51/a-pi-roam/v1";
+import type { ToolCard } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { argument } from "./card-args.ts";
 import { messages } from "./messages.ts";
 

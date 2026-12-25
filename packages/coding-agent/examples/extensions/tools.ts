@@ -9,9 +9,9 @@
  * 2. Use /tools to open the tool selector
  */
 
-import type { ExtensionAPI, ExtensionContext, ToolInfo } from "@earendil-works/a-pi-coding-agent";
-import { getSettingsListTheme } from "@earendil-works/a-pi-coding-agent";
-import { Container, type SettingItem, SettingsList } from "@earendil-works/a-pi-tui";
+import type { ExtensionAPI, ExtensionContext, ToolInfo } from "@danik-51/a-pi-coding-agent";
+import { getSettingsListTheme } from "@danik-51/a-pi-coding-agent";
+import { Container, type SettingItem, SettingsList } from "@danik-51/a-pi-tui";
 
 // State persisted to session
 interface ToolsState {

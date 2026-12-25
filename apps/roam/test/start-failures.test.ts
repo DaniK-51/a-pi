@@ -12,9 +12,9 @@ import assert from "node:assert/strict";
 import { cp, mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, testServer } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { ids, testServer } from "@danik-51/a-pi-roam/v1/testing";
 import { omittedNames } from "../src/api/v1/testing/test-server.ts";
 import { PLUGINS } from "../src/install.ts";
 import { askServer } from "../src/local-socket.ts";
@@ -52,7 +52,7 @@ describe("an optional plugin that fails", () => {
 		["at its evaluation, throwing a value that can't be shown", "throw Object.create(null);\nexport default {};\n"],
 		[
 			"at its setup",
-			'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => { throw new Error("broken at setup"); });\n',
+			'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => { throw new Error("broken at setup"); });\n',
 		],
 	] as const) {
 		it(`is reported and the server listens: ${at}`, async (t) => {
@@ -103,7 +103,7 @@ describe("what stops a start", () => {
 		await plugin(
 			dir,
 			"test.required-probe",
-			'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => { throw new Error("broken at setup"); });\n',
+			'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => { throw new Error("broken at setup"); });\n',
 		);
 		const error = await rejection(
 			testServer({ plugins: [dir], leaveOut: LEAVE_OUT, bases: "installed" }, context),

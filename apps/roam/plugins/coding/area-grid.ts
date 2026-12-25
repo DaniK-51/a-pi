@@ -17,7 +17,7 @@
 // stored tree, views whose entry the registry lacks included), what a close leaves and where the focus goes back to
 // (`closeViews`), what the address's focused view makes of the grid (`withFocused`).
 
-import type { ThingId } from "@earendil-works/a-pi-roam/v1";
+import type { ThingId } from "@danik-51/a-pi-roam/v1";
 import {
 	activatePane,
 	applyPaneEdit,
@@ -38,8 +38,8 @@ import {
 	paneTree,
 	parsePaneTree,
 	splitPane,
-} from "@earendil-works/a-pi-roam/v1/web/layout";
-import type { SidePlacement, SideTabs } from "@earendil-works/a-pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web/layout";
+import type { SidePlacement, SideTabs } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { codingWeb } from "./web-plugin.ts";
 
 /**

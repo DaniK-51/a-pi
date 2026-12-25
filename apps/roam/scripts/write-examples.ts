@@ -9,7 +9,7 @@ import { mkdir, rm } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
 import { ROOT, version } from "../src/install.ts";
 import { scaffoldPlugin } from "../src/plugin-kit/scaffold.ts";
 import { HELLO } from "../src/plugin-kit/templates.ts";

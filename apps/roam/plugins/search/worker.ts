@@ -14,8 +14,8 @@ import {
 	type RegistryValue,
 	reportError,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
-import { conversationKey, INPUT_ENTRY, saidParts } from "@earendil-works/a-pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { conversationKey, INPUT_ENTRY, saidParts } from "@danik-51/a-pi-roam/v1/harness";
 import {
 	type ConversationId,
 	type ConversationRecord,
@@ -25,13 +25,13 @@ import {
 	type Harness,
 	WorkerBusy,
 	WorkerRuntime,
-} from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import {
 	type KnownSettings,
 	type OpenHarness,
 	SessionHarness,
 	SessionSettings,
-} from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
 import { BATCH_SIZE, type Bookmark, type FeedBatch, SearchFeed } from "./own.ts";
 import { searchPlugin } from "./plugin.ts";
 

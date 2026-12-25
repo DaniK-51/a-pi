@@ -25,12 +25,12 @@ import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promi
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setImmediate as nextTurn } from "node:timers/promises";
-import { type PersonId, sessionOf, switchedOff, until, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { Project } from "@earendil-works/a-pi-roam/v1/coding";
-import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { OneThing, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import type { Context } from "@earendil-works/chord/context";
+import { type PersonId, sessionOf, switchedOff, until, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import type { Context } from "@danik-51/chord/context";
 import { ROOT } from "../../../../install.ts";
 import { DESKTOP, type Viewport } from "../browser.ts";
 import { FAUX_MODELS } from "../faux-model-provider/contract.ts";

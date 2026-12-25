@@ -1,21 +1,21 @@
-import type { Models } from "@earendil-works/a-pi-ai";
-import { cleanupSessionResources } from "@earendil-works/a-pi-ai/session-resources";
+import type { Models } from "@danik-51/a-pi-ai";
+import { cleanupSessionResources } from "@danik-51/a-pi-ai/session-resources";
 import {
 	type ClientIdentity,
 	mergeClientIdentity,
 	PI_ATTRIBUTION,
 	withClientIdentity,
-} from "@earendil-works/a-pi-ai/utils/identity";
+} from "@danik-51/a-pi-ai/utils/identity";
 import {
 	createTypedMetrics,
 	NOOP_TELEMETRY_CONTEXT,
 	NOOP_TELEMETRY_METRICS,
 	type SpanAttributes,
 	type TelemetryContext,
-} from "@earendil-works/a-pi-telemetry";
-import type { Context } from "@earendil-works/chord/context";
-import { withAbortSignal, withoutAbortSignal } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
+} from "@danik-51/a-pi-telemetry";
+import type { Context } from "@danik-51/chord/context";
+import { withAbortSignal, withoutAbortSignal } from "@danik-51/chord/context";
+import type { JsonValue } from "@danik-51/chord/json";
 import { ResetEntry } from "../entries.ts";
 import type { ExecutionEnv } from "../env/index.ts";
 import { contained, SessionImpl } from "../session/session.ts";

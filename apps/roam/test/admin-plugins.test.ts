@@ -33,9 +33,9 @@ import assert from "node:assert/strict";
 import { chmod, mkdir, readlink, rename, rm, symlink, unlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PluginName, type PluginsPolicy } from "@earendil-works/a-pi-roam/v1";
-import { type ListedState, ServerRuntime, type SourcesListing } from "@earendil-works/a-pi-roam/v1/server";
-import { type TestServer, testServer } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PluginName, type PluginsPolicy } from "@danik-51/a-pi-roam/v1";
+import { type ListedState, ServerRuntime, type SourcesListing } from "@danik-51/a-pi-roam/v1/server";
+import { type TestServer, testServer } from "@danik-51/a-pi-roam/v1/testing";
 import { ConfigReader, ConfigRefused } from "../src/config/config-reader.ts";
 import { sourceDirs, UntrustedFolder } from "../src/files.ts";
 import { PolicyRefused } from "../src/plugin-policy.ts";
@@ -56,8 +56,7 @@ import { onlyBuiltIns } from "./support.ts";
 import { eventually } from "./until.ts";
 
 /** A facet that does nothing, for any host. */
-const EMPTY_FACET =
-	'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const EMPTY_FACET = 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** A plugin folder `dir` named `name`, requiring `requires`, whose server facet does nothing. */
 async function plugin(dir: string, name: string, requires: readonly string[] = []): Promise<void> {
@@ -481,7 +480,7 @@ describe("the admin's installed sources", () => {
 				fails === "load"
 					? {
 							"server.ts":
-								'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => { throw new Error("boom"); });\n',
+								'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => { throw new Error("boom"); });\n',
 						}
 					: sourcePlugin("acme.other", "2.0.0"),
 			);
@@ -529,7 +528,7 @@ describe("the admin's installed sources", () => {
 		// The next commit's server facet fails while the flag is set (a transient failure).
 		await repository.commit({
 			"server.ts":
-				'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => { if (process.env.PI_ROAM_TEST_TRANSIENT === "1") throw new Error("transient"); });\n',
+				'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => { if (process.env.PI_ROAM_TEST_TRANSIENT === "1") throw new Error("transient"); });\n',
 		});
 		const sources = (await runtimeOf(first)).plugins.sources;
 		const next = staged(await sources.stage(view!.request, undefined, context));
@@ -574,7 +573,7 @@ describe("the admin's installed sources", () => {
 		await repository.commit({
 			...sourcePlugin("acme.unmarked", "2.0.0"),
 			"server.ts":
-				'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => { if (process.env.PI_ROAM_TEST_TRANSIENT === "1") throw new Error("transient"); });\n',
+				'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => { if (process.env.PI_ROAM_TEST_TRANSIENT === "1") throw new Error("transient"); });\n',
 		});
 		const sources = (await runtimeOf(first)).plugins.sources;
 		const next = staged(await sources.stage(view!.request, undefined, context));
@@ -666,7 +665,7 @@ describe("the admin's installed sources", () => {
 		// The next commit's server facet throws as it loads.
 		await repository.commit({
 			"server.ts":
-				'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => { throw new Error("boom"); });\n',
+				'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => { throw new Error("boom"); });\n',
 		});
 		await policy(at.admin, { sources: [`${repository.source}@${repository.head()}`] });
 		await assert.rejects(first.restart(context));
@@ -701,7 +700,7 @@ describe("the admin's installed sources", () => {
 		await first.stop(context);
 		await repository.commit({
 			"server.ts":
-				'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => { throw new Error("boom"); });\n',
+				'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => { throw new Error("boom"); });\n',
 		});
 		await policy(at.admin, { sources: [repository.source] });
 		await assert.rejects(started(t, at));
@@ -726,7 +725,7 @@ describe("the admin's installed sources", () => {
 		// The next commit's server facet fails while the flag is set (a transient failure).
 		await repository.commit({
 			"server.ts":
-				'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => { if (process.env.PI_ROAM_TEST_FLAKY === "1") throw new Error("flaky"); });\n',
+				'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => { if (process.env.PI_ROAM_TEST_FLAKY === "1") throw new Error("flaky"); });\n',
 		});
 		process.env.PI_ROAM_TEST_FLAKY = "1";
 		atEnd(t, () => delete process.env.PI_ROAM_TEST_FLAKY);
@@ -764,10 +763,10 @@ describe("the admin's installed sources", () => {
 		const at = await pi(t);
 		const one = await caseFolder(t, "a-pi-roam-acme-one-");
 		await plugin(one, "acme.one");
-		// A repository that depends on `@earendil-works/a-pi-roam` itself: the staging refuses it.
+		// A repository that depends on `@danik-51/a-pi-roam` itself: the staging refuses it.
 		await writeFile(
 			join(one, "package.json"),
-			JSON.stringify({ name: "acme-one", version: "1.0.0", dependencies: { "@earendil-works/a-pi-roam": "1.0.0" } }),
+			JSON.stringify({ name: "acme-one", version: "1.0.0", dependencies: { "@danik-51/a-pi-roam": "1.0.0" } }),
 		);
 		await policy(at.admin, { sources: [one] });
 		const error = await started(t, at).then(

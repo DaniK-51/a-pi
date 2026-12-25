@@ -4,10 +4,10 @@
 // switches it: someone joining or leaving changes nothing, so a person who was talking to Pi keeps doing so when a
 // second one joins, and whoever joins starts in chat mode.
 
-import { type GroupId, lit, nul, type PersonId, type SessionId, ShareList, union } from "@earendil-works/a-pi-roam/v1";
-import { AgentKind, FIRST_HERE, SessionPresence } from "@earendil-works/a-pi-roam/v1/sessions";
-import { slotOf, useHeld, useHeldEach, useHost, usePageSlot, useThings } from "@earendil-works/a-pi-roam/v1/web";
-import type { NotReady } from "@earendil-works/a-pi-roam/v1/web/sessions";
+import { type GroupId, lit, nul, type PersonId, type SessionId, ShareList, union } from "@danik-51/a-pi-roam/v1";
+import { AgentKind, FIRST_HERE, SessionPresence } from "@danik-51/a-pi-roam/v1/sessions";
+import { slotOf, useHeld, useHeldEach, useHost, usePageSlot, useThings } from "@danik-51/a-pi-roam/v1/web";
+import type { NotReady } from "@danik-51/a-pi-roam/v1/web/sessions";
 import { createContext, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ChatMember, NO_GROUP } from "./chat-member.ts";
 import type { ComposerChat } from "./contract.web.ts";

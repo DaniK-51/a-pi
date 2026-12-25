@@ -7,7 +7,7 @@ import {
 	fauxAssistantMessage,
 	fauxText,
 	fauxToolCall,
-} from "@earendil-works/a-pi-ai";
+} from "@danik-51/a-pi-ai";
 import {
 	type Conversation,
 	ConversationBusy,
@@ -24,10 +24,10 @@ import {
 	type SubmissionId,
 	type Tx,
 	UserEntry,
-} from "@earendil-works/a-pi-durable";
-import { obj } from "@earendil-works/a-pi-schema";
-import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
-import { withTelemetry } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-durable";
+import { obj } from "@danik-51/a-pi-schema";
+import { InMemoryTelemetryContext } from "@danik-51/a-pi-telemetry";
+import { withTelemetry } from "@danik-51/chord/context";
 import { describe, expect, it } from "vitest";
 import { type ChatSetup, chatSetup, openChat, unanswered, waitFor } from "./chat-support.ts";
 import { addTask, addTool } from "./harness-support.ts";

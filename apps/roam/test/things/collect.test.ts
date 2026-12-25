@@ -14,9 +14,9 @@ import {
 	obj,
 	type PiRoamPrincipal,
 	plugin,
-} from "@earendil-works/a-pi-roam/v1";
-import { workspaceServer } from "@earendil-works/a-pi-roam/v1/server";
-import { ThingHarnessParts, thingHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { workspaceServer } from "@danik-51/a-pi-roam/v1/server";
+import { ThingHarnessParts, thingHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { HARNESS_PARTS } from "../harness-parts.ts";
 import { collected } from "../until.ts";
 import { Board, Defaults } from "./kinds.ts";

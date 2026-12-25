@@ -9,10 +9,10 @@ import {
 	type Reference,
 	type TableItem,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { Machine, type MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import type { Things } from "@earendil-works/a-pi-roam/v1/server";
-import { checkMachine } from "@earendil-works/a-pi-roam/v1/server/environments";
+} from "@danik-51/a-pi-roam/v1";
+import { Machine, type MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import type { Things } from "@danik-51/a-pi-roam/v1/server";
+import { checkMachine } from "@danik-51/a-pi-roam/v1/server/environments";
 import type { ForwardCarrier } from "./contract.server.ts";
 import { messages } from "./messages.ts";
 

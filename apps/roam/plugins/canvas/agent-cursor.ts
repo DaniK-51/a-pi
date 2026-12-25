@@ -15,7 +15,7 @@ import {
 	until,
 	uuidv7,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { type BoardId, type BoardKind, BoardViewer, type NewItem, type TabId } from "./contract.ts";
 import { regionOf } from "./raster.ts";
 

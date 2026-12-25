@@ -10,7 +10,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { startTransition, useLayoutEffect, useMemo, useRef } from "react";
 import { flushSync } from "react-dom";

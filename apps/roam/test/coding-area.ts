@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
-import { BACKGROUND_CONTEXT as context, type ThingId, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import type { OpenedPage, Viewport } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type ThingId, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import type { OpenedPage, Viewport } from "@danik-51/a-pi-roam/v1/testing";
 import { type CodingWorld, codingWorld } from "./coding-world.ts";
 import { type HistoryMove, historyMoves, pathTo, recordHistory } from "./page-tools.ts";
 import { TranscriptAnswer } from "./plugins/transcript-answer/contract.ts";
@@ -24,9 +24,9 @@ export const OTHER = "roam-test-coding-side.other";
 export const GONE = "gone-side.pane";
 
 /** A side entry, as the owner's single-file plugin a case writes and removes (titled with a built-in's text). */
-export const GONE_PLUGIN = `import { defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { DescriptionIcon, plugin } from "@earendil-works/a-pi-roam/v1/web";
-import { SessionParts, sidePart } from "@earendil-works/a-pi-roam/v1/web/transcript";
+export const GONE_PLUGIN = `import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { DescriptionIcon, plugin } from "@danik-51/a-pi-roam/v1/web";
+import { SessionParts, sidePart } from "@danik-51/a-pi-roam/v1/web/transcript";
 const GONE = plugin("gone-side").sidePart<undefined>("pane");
 export default defineFacet((_host, self) => {
 	self.contribute(SessionParts, [

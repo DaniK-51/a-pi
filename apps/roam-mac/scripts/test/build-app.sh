@@ -12,7 +12,7 @@ tree() {
 	mkdir -p "$scratch/repo/apps/roam-mac/scripts" "$scratch/repo/apps/roam-mac/Config" "$scratch/repo/apps/roam"
 	cp scripts/build-app.sh scripts/variant.sh "$scratch/repo/apps/roam-mac/scripts/"
 	cp Config/App.xcconfig "$scratch/repo/apps/roam-mac/Config/"
-	echo "{ \"name\": \"@earendil-works/a-pi-roam\", \"version\": \"${1:-1.10.0}\" }" \
+	echo "{ \"name\": \"@danik-51/a-pi-roam\", \"version\": \"${1:-1.10.0}\" }" \
 		>"$scratch/repo/apps/roam/package.json"
 }
 

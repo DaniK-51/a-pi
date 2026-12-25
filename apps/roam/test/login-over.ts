@@ -2,7 +2,7 @@
 // for the Radius plugin's tests, which reach no file of the base.
 
 import { setTimeout as delay } from "node:timers/promises";
-import type { JsonValue } from "@earendil-works/a-pi-roam/v1";
+import type { JsonValue } from "@danik-51/a-pi-roam/v1";
 import { type LoginPi, radiusSignIn } from "../src/login-command.ts";
 
 /**

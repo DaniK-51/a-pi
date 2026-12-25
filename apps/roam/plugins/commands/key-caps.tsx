@@ -7,9 +7,9 @@
 // the shortcut and each key, where Elanor sets the type. `FirstKeyCaps` draws a command's first key in effect (the
 // command menu's rows, its button's tooltip).
 
-import type { KeyStep, KeySteps } from "@earendil-works/a-pi-roam/v1";
-import { useRegistry } from "@earendil-works/a-pi-roam/v1/web";
-import { appleDevice, bindingsOf, Commands, KeyRules, stepParts } from "@earendil-works/a-pi-roam/v1/web/kit";
+import type { KeyStep, KeySteps } from "@danik-51/a-pi-roam/v1";
+import { useRegistry } from "@danik-51/a-pi-roam/v1/web";
+import { appleDevice, bindingsOf, Commands, KeyRules, stepParts } from "@danik-51/a-pi-roam/v1/web/kit";
 import { KeyboardKey, KeyboardShortcut } from "@earendil-works/elanor-react";
 import { Fragment } from "react";
 import styles from "./key-caps.module.css";

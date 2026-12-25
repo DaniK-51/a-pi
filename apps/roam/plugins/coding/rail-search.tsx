@@ -1,7 +1,7 @@
 // The rail's Search button opens the command menu, with the same contributions as the keyboard shortcut.
 
-import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
-import { CommandMenuButton } from "@earendil-works/a-pi-roam/v1/web/commands";
+import { useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { CommandMenuButton } from "@danik-51/a-pi-roam/v1/web/commands";
 import { useContext } from "react";
 import { RailDisplay } from "./app-frame.tsx";
 import { messages } from "./messages.ts";

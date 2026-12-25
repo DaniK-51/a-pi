@@ -16,7 +16,7 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { SshHostId } from "./contract.ts";
 import { sshPlugin } from "./plugin.ts";
 

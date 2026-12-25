@@ -90,5 +90,5 @@ server:     the kind's method decides by the rules above, on reads taken at the 
 
 ## For plugins
 
-- **`setSessionInbox(session, inbox, ctx)`** (`@earendil-works/a-pi-roam/v1/server/agent-to-agent`): server code that made a
+- **`setSessionInbox(session, inbox, ctx)`** (`@danik-51/a-pi-roam/v1/server/agent-to-agent`): server code that made a
   session sets its inbox right after the make (a bot's channel, a game lab), as trusted code.

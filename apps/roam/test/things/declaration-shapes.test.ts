@@ -19,8 +19,8 @@ import {
 	type ThingId,
 	type Workspace,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { thingHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { thingHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 
 const codingPlugin = plugin("pi.coding");
 

@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { collected } from "../../../test/until.ts";
 import { NO_CONFIG, type ProviderId } from "../contract.ts";
 import type { EffectiveSetup } from "../own.server.ts";

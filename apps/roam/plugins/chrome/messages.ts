@@ -1,6 +1,6 @@
 // The chrome's texts: everything that reaches the page is a message.
 
-import { formatNumber, formatTime, type MessagesOf, type Translator } from "@earendil-works/a-pi-roam/v1";
+import { formatNumber, formatTime, type MessagesOf, type Translator } from "@danik-51/a-pi-roam/v1";
 import { chromePlugin } from "./plugin.ts";
 
 /**

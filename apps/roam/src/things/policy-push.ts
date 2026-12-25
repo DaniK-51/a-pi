@@ -42,9 +42,9 @@ import {
 	until,
 	uuidv7,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { withAbortSignal, withoutAbortSignal } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { withAbortSignal, withoutAbortSignal } from "@danik-51/chord/context";
 import type { ConfigLayer } from "../api/v1/shared/config-layer.ts";
 import { pointerOf } from "../config/display.ts";
 import { type KindHook, KindHooks, type RegisteredKind, ThingKinds, ThingsStore } from "./contract.server.ts";

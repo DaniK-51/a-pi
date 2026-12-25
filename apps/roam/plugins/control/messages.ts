@@ -1,6 +1,6 @@
 // The control plugin's texts: what a refused agent reads, and its tools' cards in a transcript.
 
-import { formatNumber } from "@earendil-works/a-pi-roam/v1";
+import { formatNumber } from "@danik-51/a-pi-roam/v1";
 import { controlPlugin } from "./plugin.ts";
 
 /** The control plugin's texts, by key. */

@@ -11,7 +11,7 @@ import { chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import "@earendil-works/a-pi-roam/v1";
+import "@danik-51/a-pi-roam/v1";
 import { MasterBackgrounded, masterArguments, startMaster } from "../master.ts";
 import { problemOf } from "../problems.ts";
 

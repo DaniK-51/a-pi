@@ -17,8 +17,8 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { ThingKinds } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { ThingKinds } from "@danik-51/a-pi-roam/v1/server";
 import {
 	ids,
 	type KindServer,
@@ -26,7 +26,7 @@ import {
 	owner as machineOwner,
 	refused,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { BY, valueHooksOf } from "../../../test/things/kind-server.ts";
 import { world } from "../../../test/things/world.ts";
 import { eventually } from "../../../test/until.ts";

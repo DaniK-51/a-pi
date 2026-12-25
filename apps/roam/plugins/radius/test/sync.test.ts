@@ -30,9 +30,9 @@ import {
 	Workspace,
 	withAbortSignal,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { makeThing, ServerCommands, Things, thingIdFor } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, owner as machineOwner, person, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { makeThing, ServerCommands, Things, thingIdFor } from "@danik-51/a-pi-roam/v1/server";
+import { ids, owner as machineOwner, person, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { signInRadius } from "../../../test/radius-stand-in.ts";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { kindE2E } from "../../../test/things/kind-e2e.ts";

@@ -28,8 +28,8 @@ import {
 	str,
 	until,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
-import { AttemptId } from "@earendil-works/a-pi-roam/v1/auth";
+} from "@danik-51/a-pi-roam/v1";
+import { AttemptId } from "@danik-51/a-pi-roam/v1/auth";
 import {
 	type PolicySlice,
 	policySlice,
@@ -38,9 +38,9 @@ import {
 	sameSlice,
 	ThingBlocks,
 	ThingKinds,
-} from "@earendil-works/a-pi-roam/v1/server";
-import { saveSignInCredential } from "@earendil-works/a-pi-roam/v1/server/auth";
-import { Secrets } from "@earendil-works/a-pi-roam/v1/server/secrets";
+} from "@danik-51/a-pi-roam/v1/server";
+import { saveSignInCredential } from "@danik-51/a-pi-roam/v1/server/auth";
+import { Secrets } from "@danik-51/a-pi-roam/v1/server/secrets";
 import { type McpSignInSource, McpSignInSources } from "./contract.server.ts";
 import { McpAlias, McpServerId, McpServerKind, McpTransport } from "./contract.ts";
 import type { McpCredential } from "./credential.ts";

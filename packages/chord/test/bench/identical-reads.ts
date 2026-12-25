@@ -13,7 +13,7 @@
 // CI):
 //   node --conditions=source --expose-gc test/bench/identical-reads.ts <read> <where> <load> <n> [writes]
 import { performance } from "node:perf_hooks";
-import type { TelemetrySpan } from "@earendil-works/a-pi-telemetry";
+import type { TelemetrySpan } from "@danik-51/a-pi-telemetry";
 import { BACKGROUND_CONTEXT, withTelemetry } from "../../src/context/index.ts";
 import {
 	arr,

@@ -2,8 +2,8 @@
 // and closed, a role picked, its row's words.
 
 import assert from "node:assert/strict";
-import type { PersonId } from "@earendil-works/a-pi-roam/v1";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import type { PersonId } from "@danik-51/a-pi-roam/v1";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { sheetOf } from "./share-selectors.ts";
 import { gone, present } from "./things-page.tsx";

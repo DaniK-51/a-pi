@@ -13,8 +13,8 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+} from "@danik-51/a-pi-roam/v1";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { signedIn } from "../../../test/things/people.node.ts";
 import type { Tree } from "../../../test/world-page.tsx";

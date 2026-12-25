@@ -5,7 +5,7 @@
 </p>
 <p align="center">
   <a href="https://discord.com/invite/3cU7Bz4UPx"><img alt="Discord" src="https://img.shields.io/badge/discord-community-5865F2?style=flat-square&logo=discord&logoColor=white" /></a>
-  <a href="https://www.npmjs.com/package/@earendil-works/a-pi-coding-agent"><img alt="npm" src="https://img.shields.io/npm/v/@earendil-works/a-pi-coding-agent?style=flat-square&logo=npm&logoColor=white" /></a>
+  <a href="https://www.npmjs.com/package/@danik-51/a-pi-coding-agent"><img alt="npm" src="https://img.shields.io/npm/v/@danik-51/a-pi-coding-agent?style=flat-square&logo=npm&logoColor=white" /></a>
 </p>
 
 > New issues and PRs from new contributors are closed automatically. Maintainers review closed submissions daily. See [CONTRIBUTING.md](https://github.com/DaniK-51/a-pi/blob/main/CONTRIBUTING.md).
@@ -37,7 +37,7 @@ powershell -c "irm https://github.com/DaniK-51/a-pi/install.ps1 | iex"
 The installer pins all dependencies and updates A-Pi with `a-pi update`. Alternatively, install directly with npm, which does not pin transitive dependencies:
 
 ```bash
-npm install -g --ignore-scripts @earendil-works/a-pi-coding-agent
+npm install -g --ignore-scripts @danik-51/a-pi-coding-agent
 ```
 
 A-Pi requires Node.js 22.19 or newer. The macOS, Linux, and Windows installers can install it if needed. A-Pi does not require dependency lifecycle scripts for a normal npm installation.
@@ -96,4 +96,4 @@ MIT
 
 ### Forks and the Google AI Ultra plan sign-in
 
-a-pi's Google AI Ultra plan sign-in uses a Google OAuth client that Google approved for a-pi only (`PI_GOOGLE_AI_ULTRA_CLIENT` in [`packages/coding-agent/src/core/client-identity.ts`](https://github.com/DaniK-51/a-pi/blob/main/packages/coding-agent/src/core/client-identity.ts)). Forks and other apps built on a-pi's packages must register their own Google OAuth client and replace a-pi's. `@earendil-works/a-pi-ai` ships no client; see [OAuth Providers](https://github.com/DaniK-51/a-pi/blob/main/packages/ai/README.md#oauth-providers) in its README.
+a-pi's Google AI Ultra plan sign-in uses a Google OAuth client that Google approved for a-pi only (`PI_GOOGLE_AI_ULTRA_CLIENT` in [`packages/coding-agent/src/core/client-identity.ts`](https://github.com/DaniK-51/a-pi/blob/main/packages/coding-agent/src/core/client-identity.ts)). Forks and other apps built on a-pi's packages must register their own Google OAuth client and replace a-pi's. `@danik-51/a-pi-ai` ships no client; see [OAuth Providers](https://github.com/DaniK-51/a-pi/blob/main/packages/ai/README.md#oauth-providers) in its README.

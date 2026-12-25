@@ -11,10 +11,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type GroupId } from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
-import { BROWSER_SKIP, ids, pageWorld } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type GroupId } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { SignIns } from "@danik-51/a-pi-roam/v1/server/sign-in";
+import { BROWSER_SKIP, ids, pageWorld } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	EVERY_ROLE,
 	gatedFrames,

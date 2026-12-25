@@ -2,8 +2,8 @@
 // after the test app's `roam-test-app.global` by plugin (its folder `test-app` sorts before `test-home`), so home's first
 // global app is the test app's and the install's default can name this one.
 
-import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
-import { appView, FolderIcon } from "@earendil-works/a-pi-roam/v1/web";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { appView, FolderIcon } from "@danik-51/a-pi-roam/v1/web";
 import { testHomePlugin } from "./plugin.ts";
 
 /** The second global app's title, a catalog of its own, so a page that renders it (the switcher) reports nothing. */

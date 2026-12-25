@@ -38,10 +38,10 @@ import {
 	type WorkspaceId,
 	type WorkspaceKind,
 	type WorkspacePath,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+} from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { InMemoryTelemetryContext } from "@danik-51/a-pi-telemetry";
+import { openNodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 import { ArchiveWrites } from "../../src/things/archive.ts";
 import { archivedRows } from "../../src/things/archived-lists.ts";
 import { type Caches, openCaches } from "../../src/things/caches.ts";

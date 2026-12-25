@@ -3,8 +3,8 @@
 // either marks both in blue); once one landed, what was added and that everything below inherits it. Each line has a
 // swatch: the slot's, a thing's, or the provider's mark. The caption is a polite live region, so each change is read.
 
-import type { KindName, ThingId } from "@earendil-works/a-pi-roam/v1";
-import { Sentence, sentenceParts, slot, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import type { KindName, ThingId } from "@danik-51/a-pi-roam/v1";
+import { Sentence, sentenceParts, slot, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import type { ReactNode, Ref } from "react";
 import styles from "./caption.module.css";
 import type { GlobalThing } from "./global-things.ts";

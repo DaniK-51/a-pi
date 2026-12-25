@@ -2,14 +2,8 @@
 // listed app, in plugin order. Each entry links to the shown target in that app, whatever Opens with says on the path.
 // It reads page-wide holds (the `Apps` registry): opening a list of them fetches nothing.
 
-import {
-	homePath,
-	type RegisteredApp,
-	type RegisteredApps,
-	useLinkHref,
-	useLinks,
-} from "@earendil-works/a-pi-roam/v1/web";
-import type { PageShown } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { homePath, type RegisteredApp, type RegisteredApps, useLinkHref, useLinks } from "@danik-51/a-pi-roam/v1/web";
+import type { PageShown } from "@danik-51/a-pi-roam/v1/web/kit";
 import { useMemo } from "react";
 
 /** One entry: an app and `href`, its link's (under the host's link base). */

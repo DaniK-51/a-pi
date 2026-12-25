@@ -16,7 +16,7 @@ import {
 	BACKGROUND_CONTEXT as context,
 	type PluginName,
 	type PluginSourceKey,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { ADMIN_HINTS, AdminPluginsSection } from "../src/config/pi-config.ts";
 import type { AdminPlaces } from "../src/config/places.ts";
 import {

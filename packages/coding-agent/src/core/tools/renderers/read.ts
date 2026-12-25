@@ -7,8 +7,8 @@
  */
 
 import { basename, dirname, isAbsolute, relative, resolve as resolvePath, sep } from "node:path";
-import type { ImageContent, TextContent } from "@earendil-works/a-pi-ai";
-import { Text } from "@earendil-works/a-pi-tui";
+import type { ImageContent, TextContent } from "@danik-51/a-pi-ai";
+import { Text } from "@danik-51/a-pi-tui";
 import { getReadmePath } from "../../../config.ts";
 import { keyHint, keyText } from "../../../modes/interactive/components/keybinding-hints.ts";
 import { getLanguageFromPath, highlightCode, type Theme } from "../../../modes/interactive/theme/theme.ts";

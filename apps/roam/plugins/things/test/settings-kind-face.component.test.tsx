@@ -10,7 +10,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
 import { waitFor } from "@testing-library/dom";
 import { CardKind, TagKind } from "../../../test/plugins/chrome-kinds/contract.ts";
 import chromeKinds from "../../../test/plugins/chrome-kinds/web.tsx";

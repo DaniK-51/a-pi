@@ -46,10 +46,10 @@ export default defineConfig({
 	resolve: {
 		conditions: ["source"],
 		alias: [
-			{ find: /^@earendil-works\/a-pi-durable$/, replacement: source("../src/index.ts") },
-			{ find: /^@earendil-works\/a-pi-durable\/testing$/, replacement: source("../src/testing/index.ts") },
+			{ find: /^@danik-51\/a-pi-durable$/, replacement: source("../src/index.ts") },
+			{ find: /^@danik-51\/a-pi-durable\/testing$/, replacement: source("../src/testing/index.ts") },
 			{
-				find: /^@earendil-works\/a-pi-durable\/storage\/sqlite\/cloudflare$/,
+				find: /^@danik-51\/a-pi-durable\/storage\/sqlite\/cloudflare$/,
 				replacement: source("../src/storage/sqlite/cloudflare.ts"),
 			},
 		],

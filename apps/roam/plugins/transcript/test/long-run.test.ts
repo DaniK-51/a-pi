@@ -12,9 +12,9 @@ import {
 	type Reference,
 	type SessionId,
 	sessionOf,
-} from "@earendil-works/a-pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { BROWSER_SKIP, ids, type PageWorld, PHONE, pageWorld } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { BROWSER_SKIP, ids, type PageWorld, PHONE, pageWorld } from "@danik-51/a-pi-roam/v1/testing";
 import { TranscriptProbe } from "../../../test/plugins/transcript-probe/contract.ts";
 import { frames } from "../../../test/transcript-page.ts";
 

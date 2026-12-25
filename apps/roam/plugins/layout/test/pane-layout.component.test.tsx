@@ -11,8 +11,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { DESKTOP, PHONE, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import {
 	groupOf,
 	type PaneGroupId,
@@ -20,7 +20,7 @@ import {
 	PaneLayout,
 	paneTree,
 	splitPane,
-} from "@earendil-works/a-pi-roam/v1/web/layout";
+} from "@danik-51/a-pi-roam/v1/web/layout";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import layoutBandReplaced from "../../../test/plugins/layout-band-replaced/web.tsx";

@@ -17,7 +17,7 @@ import {
 	useSheet,
 	useWatch,
 	ValueRow,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { Button } from "@earendil-works/elanor-react";
 import { memo, useRef, useState } from "react";
 import type { Managed } from "./account-settings.tsx";

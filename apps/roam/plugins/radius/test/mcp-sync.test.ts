@@ -27,11 +27,11 @@ import {
 	type ThingId,
 	until,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { type McpServerId, McpServerKind } from "@earendil-works/a-pi-roam/v1/mcp";
-import { LockedKeeps, thingIdFor } from "@earendil-works/a-pi-roam/v1/server";
-import { McpSignInSources } from "@earendil-works/a-pi-roam/v1/server/mcp";
-import { ids, person, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { type McpServerId, McpServerKind } from "@danik-51/a-pi-roam/v1/mcp";
+import { LockedKeeps, thingIdFor } from "@danik-51/a-pi-roam/v1/server";
+import { McpSignInSources } from "@danik-51/a-pi-roam/v1/server/mcp";
+import { ids, person, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { heldClosedOn, lockedOn } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
 import { RadiusAccess } from "../contract.server.ts";

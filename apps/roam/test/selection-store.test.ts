@@ -22,11 +22,11 @@ import {
 	plugin,
 	Server,
 	str,
-} from "@earendil-works/a-pi-roam/v1";
-import { completeStaged, stagedDir } from "@earendil-works/a-pi-roam/v1/server";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import { createHost, type Host, type HostError, type TableDefinition } from "@earendil-works/chord";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-roam/v1";
+import { completeStaged, stagedDir } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { createHost, type Host, type HostError, type TableDefinition } from "@danik-51/chord";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
 import type { PluginSourceKey } from "../src/api/v1/shared/plugin-state.ts";
 import { callerKey, SERVER } from "../src/app.ts";
 import { openPrivateStore, takeStaged } from "../src/files.ts";

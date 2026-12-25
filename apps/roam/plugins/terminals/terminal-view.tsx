@@ -5,7 +5,7 @@
 // nothing), and pans over the program's screen where it is larger than the pane; a person with Use sees it scaled down
 // (`terminal-session.ts`).
 
-import type { ConnectionState } from "@earendil-works/a-pi-roam/v1";
+import type { ConnectionState } from "@danik-51/a-pi-roam/v1";
 import {
 	CommandScope,
 	ErrorLine,
@@ -15,7 +15,7 @@ import {
 	useCommandTakes,
 	useErrorText,
 	useMessages,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { Text } from "@earendil-works/elanor-react";
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PasteInTerminal } from "./commands.ts";

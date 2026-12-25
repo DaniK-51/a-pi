@@ -12,8 +12,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE, thingsStore } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE, thingsStore } from "@danik-51/a-pi-roam/v1/testing";
 import { setTitlebarArea, titlebarAreas, token } from "../../../test/titlebar-area.ts";
 import { eventually } from "../../../test/until.ts";
 import {

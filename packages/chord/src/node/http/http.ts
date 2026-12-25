@@ -9,7 +9,7 @@
 
 import type { IncomingMessage } from "node:http";
 import type { Duplex } from "node:stream";
-import type { TelemetryCarrier, TelemetryContext } from "@earendil-works/a-pi-telemetry";
+import type { TelemetryCarrier, TelemetryContext } from "@danik-51/a-pi-telemetry";
 import {
 	awaitWithContext,
 	type Context,

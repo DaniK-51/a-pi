@@ -10,8 +10,8 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, mock } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { NodeExecutionEnv } from "@earendil-works/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { NodeExecutionEnv } from "@danik-51/a-pi-roam/v1/server";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { MAX_PAUSE_MS, PausedOutbox } from "../pause.ts";
 

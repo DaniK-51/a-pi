@@ -26,7 +26,7 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	KeptDeclarations,
 	NodeExecutionEnv,
@@ -34,8 +34,8 @@ import {
 	ThingBlocks,
 	Things,
 	thingIdFor,
-} from "@earendil-works/a-pi-roam/v1/server";
-import { type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/server";
+import { type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { McpConnection } from "../connection.ts";
 import { type McpServerId, McpServerKind } from "../contract.ts";

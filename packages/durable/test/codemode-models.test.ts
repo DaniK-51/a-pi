@@ -9,10 +9,10 @@ import {
 	fauxText,
 	fauxToolCall,
 	type MutableModels,
-} from "@earendil-works/a-pi-ai";
-import { CodemodeSandbox } from "@earendil-works/a-pi-codemode";
-import { MemoryStorage, ToolResultEntry, UsageDoc } from "@earendil-works/a-pi-durable";
-import type { Context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-ai";
+import { CodemodeSandbox } from "@danik-51/a-pi-codemode";
+import { MemoryStorage, ToolResultEntry, UsageDoc } from "@danik-51/a-pi-durable";
+import type { Context } from "@danik-51/chord/context";
 import { describe, expect, it } from "vitest";
 import { createCodemodeExtension } from "../src/codemode/codemode.ts";
 import type { ExecutionEnv } from "../src/env/index.ts";

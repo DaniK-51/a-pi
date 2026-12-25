@@ -3,9 +3,9 @@
 // would only sign the page in anew. On a failure the page stays signed in and Sign out stays offered: trying again is a
 // click.
 
-import { type Context, isChordError, PluginError } from "@earendil-works/a-pi-roam/v1";
-import { useRegistry } from "@earendil-works/a-pi-roam/v1/web";
-import { signOut } from "@earendil-works/a-pi-roam/v1/web/sign-in";
+import { type Context, isChordError, PluginError } from "@danik-51/a-pi-roam/v1";
+import { useRegistry } from "@danik-51/a-pi-roam/v1/web";
+import { signOut } from "@danik-51/a-pi-roam/v1/web/sign-in";
 import { HostKeepsSignIn } from "./contract.web.ts";
 import { messages } from "./messages.ts";
 import { chromePlugin } from "./plugin.ts";

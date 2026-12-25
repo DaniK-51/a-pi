@@ -23,9 +23,9 @@ import {
 	str,
 	ThingId,
 	union,
-} from "@earendil-works/a-pi-roam/v1";
-import { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
 import { ConversationInfo, ConversationSetting, LocationOrNull, ModelChoiceOrNull, RunState } from "./contract.ts";
 import { sessionsPlugin } from "./plugin.ts";
 

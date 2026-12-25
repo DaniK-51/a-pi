@@ -4,7 +4,7 @@
 // Case and accents are folded first; a query holding a `/` (a path) matches only labels holding one. Lengths are UTF-16
 // code units on both sides. Pure, on every host: a server's search ranks with it.
 
-import { foldName, type JsonValue, wordsOf } from "@earendil-works/a-pi-roam/v1";
+import { foldName, type JsonValue, wordsOf } from "@danik-51/a-pi-roam/v1";
 import type { SourceItem } from "./contract.web.ts";
 
 /** A label or query prepared once for repeated comparisons. */

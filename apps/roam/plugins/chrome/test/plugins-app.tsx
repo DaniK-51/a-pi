@@ -1,15 +1,11 @@
 // The owner's Plugins app in a page of its own on the real server, drawn at its address as the page root draws it, for its
 // component tests: registered from its source, as the chrome registers it, with German titles of acme's plugins.
 
-import type { PluginName, PluginPath } from "@earendil-works/a-pi-roam/v1";
-import { defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { ControlPlugins } from "@earendil-works/a-pi-roam/v1/control";
-import {
-	type ComponentPage,
-	type ComponentPageOptions,
-	componentPage,
-} from "@earendil-works/a-pi-roam/v1/testing/component";
-import { appView, PageView, PluginTexts, ShapesIcon, usePageView } from "@earendil-works/a-pi-roam/v1/web";
+import type { PluginName, PluginPath } from "@danik-51/a-pi-roam/v1";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { ControlPlugins } from "@danik-51/a-pi-roam/v1/control";
+import { type ComponentPage, type ComponentPageOptions, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { appView, PageView, PluginTexts, ShapesIcon, usePageView } from "@danik-51/a-pi-roam/v1/web";
 import { PluginsApp } from "../contract.web.ts";
 import { messages } from "../messages.ts";
 import { PluginsAppView } from "../plugins-page.tsx";

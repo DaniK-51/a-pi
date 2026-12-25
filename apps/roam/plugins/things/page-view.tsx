@@ -7,14 +7,8 @@
 // component: a move inside it doesn't blank or rebuild it. It renders again only when its props change, not at each
 // change of the frame's own (its bar, a sheet).
 
-import { Settings, useHostedRoute } from "@earendil-works/a-pi-roam/v1/web";
-import {
-	NamedCommandScope,
-	PageCurrent,
-	type PageShown,
-	targetKey,
-	usePageStep,
-} from "@earendil-works/a-pi-roam/v1/web/kit";
+import { Settings, useHostedRoute } from "@danik-51/a-pi-roam/v1/web";
+import { NamedCommandScope, PageCurrent, type PageShown, targetKey, usePageStep } from "@danik-51/a-pi-roam/v1/web/kit";
 import { useMemo } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import { HostedShown } from "./hosted-view.tsx";

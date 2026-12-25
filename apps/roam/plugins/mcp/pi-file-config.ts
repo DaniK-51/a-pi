@@ -5,8 +5,8 @@
 // stdio folder that isn't a full path. `timeout` and `protocol` are kept, reported as not applied. Reasons never quote a
 // value (`file-entries.ts`). Pure: placement on This device is `pi-file.ts`'s.
 
-import { checkValue, isFullPath, type JsonValue } from "@earendil-works/a-pi-roam/v1";
-import { validateMcpServerConfig } from "@earendil-works/a-pi-roam/v1/server";
+import { checkValue, isFullPath, type JsonValue } from "@danik-51/a-pi-roam/v1";
+import { validateMcpServerConfig } from "@danik-51/a-pi-roam/v1/server";
 import { McpServerInput } from "./contract.ts";
 import { ADDRESS_CREDENTIALS, carriesCredentials, hasVariable, isObject, UNEXPANDED } from "./file-entries.ts";
 

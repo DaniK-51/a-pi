@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP } from "@earendil-works/a-pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP } from "@danik-51/a-pi-roam/v1/testing";
 import { chromePage } from "./chrome-page.ts";
 import { drawn, MAIN, PLUGINS, tall } from "./tall-page.ts";
 

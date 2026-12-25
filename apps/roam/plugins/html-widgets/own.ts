@@ -1,6 +1,6 @@
 // The HTML widgets plugin's own names, which its facets share: not its public API, so no other plugin imports them.
 
-import type { JsonValue, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import type { JsonValue, WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import type { ErrorReport, FrameAnswer, FrameSeen, WidgetId, WidgetState } from "./contract.ts";
 import { htmlWidgetsPlugin } from "./plugin.ts";
 

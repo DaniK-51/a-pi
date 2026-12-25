@@ -10,9 +10,9 @@ import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime, thingIdFor } from "@earendil-works/a-pi-roam/v1/server";
-import { BROWSER_SKIP, DESKTOP, PHONE, pageWorld } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime, thingIdFor } from "@danik-51/a-pi-roam/v1/server";
+import { BROWSER_SKIP, DESKTOP, PHONE, pageWorld } from "@danik-51/a-pi-roam/v1/testing";
 import { press } from "../../../test/page-tools.ts";
 import { builtInModelProviders } from "../contract.ts";
 

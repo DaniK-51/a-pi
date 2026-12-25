@@ -122,8 +122,8 @@ time with `PI_ROAM_LOCAL_PI_ENV=1`, which sends everything through it.
 `a-pi-roam plugin new` writes them:
 
 ```sh
-node --import @earendil-works/a-pi-roam/v1/testing/register --test --test-timeout=120000 "test/*.test.ts"
-node --import @earendil-works/a-pi-roam/v1/testing/register --test --test-force-exit "test/*.test.tsx"
+node --import @danik-51/a-pi-roam/v1/testing/register --test --test-timeout=120000 "test/*.test.ts"
+node --import @danik-51/a-pi-roam/v1/testing/register --test --test-force-exit "test/*.test.tsx"
 ```
 
 The register runs a `.test.tsx` in a page, and strips the types of another plugin's contract installed from npm (plugins
@@ -248,7 +248,7 @@ real Restart checks the checkout's build, and refuses one older than the sources
 **Ids and keys** come from their owner: `ids`, a key function (`partyKey({ kind: "person", person })`), a constant
 (`NO_TIME`). A text written by hand passes where the code never writes it. A test plugin's code can't use `/v1/testing`:
 it takes ids from its address or a command, with one cast and its reason. A test of the things layer's own modules
-imports `@earendil-works/a-pi-roam/v1` first: the modules import it too, and it has to load before them.
+imports `@danik-51/a-pi-roam/v1` first: the modules import it too, and it has to load before them.
 
 ## The rules
 
@@ -302,7 +302,7 @@ against the case's own real server.
 
 ```tsx
 import { it } from "node:test";
-import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { CounterKind, CounterView } from "../contract.ts";
 
 it("counts", async () => {

@@ -2,10 +2,10 @@
 // Team (who may use This device there) or a Viewer (who may only watch), with terminals the owner opened. A test file
 // using it names its servers: `// roam-test: server plugins/terminals/test/terminals.server.ts`.
 
-import { type FolderPath, idOf, type SessionId, sessionOf, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { type MachineAccess, type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import type { ComponentPage, ComponentPageOptions } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { type FolderPath, idOf, type SessionId, sessionOf, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { type MachineAccess, type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import type { ComponentPage, ComponentPageOptions } from "@danik-51/a-pi-roam/v1/testing/component";
 import { homeFolder } from "../../../test/component-world.node.ts";
 import { type Tree, worldPage } from "../../../test/world-page.tsx";
 import type { TerminalId } from "../contract.ts";

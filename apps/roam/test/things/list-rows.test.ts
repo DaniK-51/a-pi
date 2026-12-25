@@ -25,8 +25,8 @@ import {
 	type ThingListRow,
 	viewer,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { WORKSPACE_KIND } from "../../src/things/contract.ts";
 import { type ListReads, managedList, type ThingsFilter, thingsList } from "../../src/things/list-rows.ts";
 import { locatedOf } from "../../src/things/located.ts";

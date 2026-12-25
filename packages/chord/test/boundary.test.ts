@@ -10,7 +10,7 @@ const IMPORT_SPECIFIER = /(?:import|export)\s+(?:type\s+)?(?:[^;]*?\sfrom\s*)?["
 describe("package boundary", () => {
 	// The allowed Pi packages are leaves without dependencies: a-pi-telemetry for Context.telemetry, a-pi-schema for schemas
 	// (decision "A schema package beneath a-pi-ai and Chord").
-	const ALLOWED = new Set(["@earendil-works/a-pi-telemetry", "@earendil-works/a-pi-schema"]);
+	const ALLOWED = new Set(["@danik-51/a-pi-telemetry", "@danik-51/a-pi-schema"]);
 
 	test("does not depend on Pi packages other than a-pi-telemetry and a-pi-schema, or on files outside Chord", async () => {
 		const manifest = JSON.parse(await readFile(resolve(packageDirectory, "package.json"), "utf8")) as {
@@ -18,7 +18,7 @@ describe("package boundary", () => {
 		};
 		expect(
 			Object.keys(manifest.dependencies ?? {}).filter(
-				(name) => name.startsWith("@earendil-works/a-pi-") && !ALLOWED.has(name),
+				(name) => name.startsWith("@danik-51/a-pi-") && !ALLOWED.has(name),
 			),
 		).toEqual([]);
 
@@ -30,8 +30,7 @@ describe("package boundary", () => {
 			for (const match of source.matchAll(IMPORT_SPECIFIER)) {
 				const specifier = match[1]!;
 				const pkg = specifier.split("/").slice(0, 2).join("/");
-				if (specifier.startsWith("@earendil-works/a-pi-") && !ALLOWED.has(pkg))
-					violations.push(`${path}: ${specifier}`);
+				if (specifier.startsWith("@danik-51/a-pi-") && !ALLOWED.has(pkg)) violations.push(`${path}: ${specifier}`);
 				if (specifier.startsWith(".") && !resolve(dirname(file), specifier).startsWith(`${sourceDirectory}/`)) {
 					violations.push(`${path}: ${specifier}`);
 				}

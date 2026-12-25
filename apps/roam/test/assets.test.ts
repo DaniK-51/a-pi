@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, INVITE_PATH } from "@earendil-works/a-pi-roam/v1";
-import { type TestServer, testServer } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, INVITE_PATH } from "@danik-51/a-pi-roam/v1";
+import { type TestServer, testServer } from "@danik-51/a-pi-roam/v1/testing";
 
 describe("the page's fonts and tokens", () => {
 	let t: TestServer;

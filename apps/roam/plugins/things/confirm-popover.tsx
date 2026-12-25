@@ -9,9 +9,9 @@
 // row away or the owner moved the focus on (to the next row's act): then the focus is the owner's. The return skips
 // the trigger's own Base UI focus handlers, so its tooltip stays closed. Tab and hover still open it.
 
-import { type Context, withAbortSignal } from "@earendil-works/a-pi-roam/v1";
-import { Popover, type Popup, useAction, useMessages, usePopup } from "@earendil-works/a-pi-roam/v1/web";
-import type { ConfirmPopoverProps } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { type Context, withAbortSignal } from "@danik-51/a-pi-roam/v1";
+import { Popover, type Popup, useAction, useMessages, usePopup } from "@danik-51/a-pi-roam/v1/web";
+import type { ConfirmPopoverProps } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Button } from "@earendil-works/elanor-react";
 import { type ReactNode, type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./confirm-popover.module.css";

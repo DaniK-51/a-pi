@@ -8,12 +8,12 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type FollowObserver, type ThingId, until } from "@earendil-works/a-pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import type { MachineForwards, Opened } from "@earendil-works/a-pi-roam/v1/ports";
-import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
-import { type ForwardCarrier, ForwardCarriers } from "@earendil-works/a-pi-roam/v1/server/ports";
-import { ids, refused, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type FollowObserver, type ThingId, until } from "@danik-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import type { MachineForwards, Opened } from "@danik-51/a-pi-roam/v1/ports";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { type ForwardCarrier, ForwardCarriers } from "@danik-51/a-pi-roam/v1/server/ports";
+import { ids, refused, within } from "@danik-51/a-pi-roam/v1/testing";
 import { MAX_FORWARDS } from "../device-forwards.ts";
 import { forwardOrigin, named } from "./fake-relay.ts";
 import { type RemoteWorld, remoteWorld } from "./remote-world.ts";

@@ -2,16 +2,9 @@
 // A settled script's call names its file by the path its tool's summary kept. An edit's changes are Durable's diff once
 // done, else the replacements asked for, read as Durable reads them.
 
-import { lastName, type MessageData } from "@earendil-works/a-pi-roam/v1";
-import { codeLanguage } from "@earendil-works/a-pi-roam/v1/web";
-import type {
-	CallStatus,
-	CardCall,
-	Label,
-	StepCode,
-	ToolCall,
-	ToolCard,
-} from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { lastName, type MessageData } from "@danik-51/a-pi-roam/v1";
+import { codeLanguage } from "@danik-51/a-pi-roam/v1/web";
+import type { CallStatus, CardCall, Label, StepCode, ToolCall, ToolCard } from "@danik-51/a-pi-roam/v1/web/transcript";
 import type { DiffForm } from "./diff-lines.tsx";
 import { messages } from "./messages.ts";
 

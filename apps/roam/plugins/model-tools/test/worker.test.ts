@@ -13,10 +13,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type ThingId, until } from "@earendil-works/a-pi-roam/v1";
-import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import type { Location } from "@earendil-works/a-pi-roam/v1/harness";
-import { envPathsOn, makeThing, OneThing, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, type ThingId, until } from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import type { Location } from "@danik-51/a-pi-roam/v1/harness";
+import { envPathsOn, makeThing, OneThing, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	ids,
 	owner as machineOwner,
@@ -26,8 +26,8 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@danik-51/a-pi-roam/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { type ModelToolsId, ModelToolsKind } from "../contract.ts";
 import { ModelToolsStore } from "../server.ts";

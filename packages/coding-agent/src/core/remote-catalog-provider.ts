@@ -6,7 +6,7 @@ import {
 	type ModelType,
 	type Provider,
 	type RefreshModelsContext,
-} from "@earendil-works/a-pi-ai";
+} from "@danik-51/a-pi-ai";
 import { VERSION } from "../config.ts";
 import { fetchWithRetry } from "../utils/management-http.ts";
 import { getPiUserAgent } from "../utils/pi-user-agent.ts";

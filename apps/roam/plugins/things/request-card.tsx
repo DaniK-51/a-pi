@@ -7,7 +7,7 @@ import {
 	type RequestView,
 	type Static,
 	type Translator,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type ChoiceFormProps,
 	type RequestCard,
@@ -20,8 +20,8 @@ import {
 	useRequest,
 	useSheet,
 	useWorkspace,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { AskElevation, AskRole, ElevationAnswer } from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { AskElevation, AskRole, ElevationAnswer } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Button, Card, Chip, Heading, Notice, Stack, Text } from "@earendil-works/elanor-react";
 import { type ComponentProps, type ReactNode, useLayoutEffect, useRef } from "react";
 import { page, RUNG_WORD } from "./page-messages.ts";

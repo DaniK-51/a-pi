@@ -2,7 +2,7 @@
 
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { caseServer } from "@earendil-works/a-pi-roam/v1/testing";
+import { caseServer } from "@danik-51/a-pi-roam/v1/testing";
 
 /** Writes `text` as the Pi's own `pi.json` (its config folder is its data folder on a test server); answers its path. */
 export async function piJson(text: string): Promise<string> {

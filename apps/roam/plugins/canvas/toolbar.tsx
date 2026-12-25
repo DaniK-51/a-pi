@@ -12,7 +12,7 @@ import {
 	UndoIcon,
 	useCommandKeys,
 	useMessages,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { Button, IconButton } from "@earendil-works/elanor-react";
 import type { ReactNode } from "react";
 import styles from "./board.module.css";

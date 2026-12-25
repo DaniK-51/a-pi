@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { PageView, usePageView } from "@earendil-works/a-pi-roam/v1/web";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { PageView, usePageView } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { TestApp } from "../plugins/test-app/contract.ts";
 import testApp from "../plugins/test-app/web.tsx";

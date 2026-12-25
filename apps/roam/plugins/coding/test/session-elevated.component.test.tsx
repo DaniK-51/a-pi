@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { epochNow, epochPlus, NO_TIME, SessionElevations } from "@earendil-works/a-pi-roam/v1";
-import { DESKTOP, ids, PHONE, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { epochNow, epochPlus, NO_TIME, SessionElevations } from "@danik-51/a-pi-roam/v1";
+import { DESKTOP, ids, PHONE, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { applying } from "../../../test/applying.ts";
 import { at, codingPage } from "../../../test/coding-page.tsx";

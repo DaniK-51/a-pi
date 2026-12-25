@@ -4,7 +4,7 @@
 
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { caseServer } from "@earendil-works/a-pi-roam/v1/testing";
+import { caseServer } from "@danik-51/a-pi-roam/v1/testing";
 
 /** The Pi's file (its config folder is its data folder on a test server). */
 const piKeysFile = () => join(caseServer().dataDir, "keybindings.json");

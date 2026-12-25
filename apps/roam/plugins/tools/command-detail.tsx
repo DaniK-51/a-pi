@@ -2,9 +2,9 @@
 // The output shows as the command wrote it (empty lines and trailing spaces kept), the files it names at a line linked
 // to them (`FileLinks`: `src/app.ts:12:5` opens the file at line 12).
 
-import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
-import { FileLinks } from "@earendil-works/a-pi-roam/v1/web/files";
-import type { ToolCall } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { FileLinks } from "@danik-51/a-pi-roam/v1/web/files";
+import type { ToolCall } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { Text } from "@earendil-works/elanor-react";
 import styles from "./code-block.module.css";
 import { CodeBlock } from "./code-block.tsx";

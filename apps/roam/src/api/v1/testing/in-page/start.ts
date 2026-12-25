@@ -6,8 +6,8 @@ installRenderHook();
 
 try {
 	// The API before any module of the base, as the page's entry loads them (the base's modules import one another).
-	await import("@earendil-works/a-pi-roam/v1");
-	await import("@earendil-works/a-pi-roam/v1/web");
+	await import("@danik-51/a-pi-roam/v1");
+	await import("@danik-51/a-pi-roam/v1/web");
 	await import("../../../../web/web-modules.ts");
 	const { leftBehind, loadFile, runCase, stuck } = await import("./page-tests.ts");
 	Object.assign(globalThis, { __piTests: { leftBehind, loadFile, runCase, stuck } });

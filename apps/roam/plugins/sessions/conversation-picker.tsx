@@ -4,8 +4,8 @@
 // nothing to choose then. A conversation shown that left the list (a subagent archived) stays its item, by its key, so
 // the pane still says what it shows.
 
-import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
-import { useMessages, usePopup } from "@earendil-works/a-pi-roam/v1/web";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { useMessages, usePopup } from "@danik-51/a-pi-roam/v1/web";
 import { Dropdown } from "@earendil-works/elanor-react";
 import { useMemo } from "react";
 import type { ConversationPickerProps } from "./contract.web.ts";

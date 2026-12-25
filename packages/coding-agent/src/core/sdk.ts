@@ -1,7 +1,7 @@
 import { join } from "node:path";
-import { Agent, type AgentMessage, setDefaultStreamFn, type ThinkingLevel } from "@earendil-works/a-pi-agent-core";
-import type { ModelsSimpleStreamOptions } from "@earendil-works/a-pi-ai";
-import { clampThinkingLevel, type Message, type Model, streamSimple } from "@earendil-works/a-pi-ai/compat";
+import { Agent, type AgentMessage, setDefaultStreamFn, type ThinkingLevel } from "@danik-51/a-pi-agent-core";
+import type { ModelsSimpleStreamOptions } from "@danik-51/a-pi-ai";
+import { clampThinkingLevel, type Message, type Model, streamSimple } from "@danik-51/a-pi-ai/compat";
 import { getAgentDir } from "../config.ts";
 import { resolvePath } from "../utils/paths.ts";
 import { AgentSession, markRuntimeStreamFunction } from "./agent-session.ts";
@@ -163,7 +163,7 @@ function getDefaultAgentDir(): string {
  * const { session } = await createAgentSession();
  *
  * // With explicit model
- * import { getModel } from '@earendil-works/a-pi-ai';
+ * import { getModel } from '@danik-51/a-pi-ai';
  * const { session } = await createAgentSession({
  *   model: getModel('anthropic', 'claude-opus-4-5'),
  *   thinkingLevel: 'high',

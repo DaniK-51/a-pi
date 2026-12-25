@@ -9,9 +9,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { IdOf, ThingId, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { ThingPart, useThing } from "@earendil-works/a-pi-roam/v1/web";
+import type { IdOf, ThingId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { ThingPart, useThing } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { ownerCalls } from "../../../test/owner-calls.node.ts";
 import { BY, present, worldPage } from "../../../test/world-page.tsx";

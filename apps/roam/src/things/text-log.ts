@@ -3,7 +3,7 @@
 // wire, never the text) and reads the whole state once (`TextSnapshot`, `textOpen`) when it joins or falls behind the
 // window. Rows travel as tuples, their first element the tag. A fold (the ids made anew, `text-fold.ts`) is a row too.
 
-import { arr, int, lit, obj, type Static, str, tuple, union } from "@earendil-works/a-pi-roam/v1";
+import { arr, int, lit, obj, type Static, str, tuple, union } from "@danik-51/a-pi-roam/v1";
 import { type CompactSavedIdList, IdList } from "articulated";
 import { folded } from "./text-fold.ts";
 import { applyMutation, Mutation, type TextChange, type TextState, textOf } from "./text-mutations.ts";

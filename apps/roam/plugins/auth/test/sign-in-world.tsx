@@ -3,8 +3,8 @@
 // and the steps of a login in the browser. A file on it names the plugin (`// roam-test: plugins`).
 
 import { afterEach, beforeEach } from "node:test";
-import type { Viewport } from "@earendil-works/a-pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import type { Viewport } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import type { ScriptedStep, SignInScript } from "../../../test/plugins/scripted-sign-in/contract.ts";
 import { attemptOf, signInDoes } from "../../../test/scripted-sign-in.node.ts";

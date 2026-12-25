@@ -5,7 +5,7 @@
 // crash's, an abort's), so the row never reopens between two writes; a settle of a mark that is no longer the row's
 // is dropped.
 
-import { invalid, type KindName, type TableItem, type ThingId, type Tx, uuidv7 } from "@earendil-works/a-pi-roam/v1";
+import { invalid, type KindName, type TableItem, type ThingId, type Tx, uuidv7 } from "@danik-51/a-pi-roam/v1";
 import type { Caches, ThingLine } from "./caches.ts";
 import type { RegisteredKind } from "./contract.server.ts";
 import type { Current } from "./hooks.ts";

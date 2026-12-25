@@ -10,7 +10,7 @@ import {
 	SessionElevations,
 	type SessionId,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	ActionRow,
 	BoltIcon,
@@ -26,7 +26,7 @@ import {
 	usePopup,
 	useSheet,
 	ValueRow,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { Button } from "@earendil-works/elanor-react";
 import { useMemo } from "react";
 import styles from "./coding.module.css";

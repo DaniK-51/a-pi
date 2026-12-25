@@ -1,7 +1,7 @@
 // The redirect probe's flow name and methods (test code), which its facets and the tests share.
 
-import type { AuthRedirectAccepts } from "@earendil-works/a-pi-roam/v1";
-import type { FlowName } from "@earendil-works/a-pi-roam/v1/auth";
+import type { AuthRedirectAccepts } from "@danik-51/a-pi-roam/v1";
+import type { FlowName } from "@danik-51/a-pi-roam/v1/auth";
 
 /** The probe's flow: made here (test code), not a kind's. */
 export const PROBE_FLOW = "roam-test-redirect-probe.flow" as FlowName;

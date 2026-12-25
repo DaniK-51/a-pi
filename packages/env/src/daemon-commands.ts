@@ -13,8 +13,8 @@ import {
 	type ShellExecResult,
 	type ShellOutputInfo,
 	type ShellOutputSkip,
-} from "@earendil-works/a-pi-durable/env";
-import type { Context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-durable/env";
+import type { Context } from "@danik-51/chord/context";
 import { type Connection, RemoteError } from "./connection.ts";
 import { LocalExecutionEnv, type LocalExecutionEnvOptions } from "./list-files.ts";
 

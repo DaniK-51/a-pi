@@ -2,7 +2,7 @@
 // saying where messages go. A press keeps the focus in the text (the composer's controls do), so a phone's keyboard
 // stays up; on a touch screen there is no tooltip to hover, and the field's placeholder says the mode too.
 
-import { ForumIcon, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { ForumIcon, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { IconButton, Tooltip } from "@earendil-works/elanor-react";
 import styles from "./composer.module.css";
 import { keepFocusOnControls } from "./composer-buttons.tsx";

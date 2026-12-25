@@ -1,4 +1,4 @@
-// The version control plugin's API for backends (`@earendil-works/a-pi-roam/v1/server/vcs`): what a backend plugin contributes
+// The version control plugin's API for backends (`@danik-51/a-pi-roam/v1/server/vcs`): what a backend plugin contributes
 // to `VcsBackends` so reviews read its repositories. A backend knows one system (git, jj, Sapling) and nothing of
 // reviews: it answers a folder's repository, its stack, a range's files and a file's patch, each read anew on the
 // machine through its execution environment. It runs the system's own program there, never a shell.
@@ -10,8 +10,8 @@ import {
 	type FolderPath,
 	type Registry,
 	type TableItem,
-} from "@earendil-works/a-pi-roam/v1";
-import type { ExecutionEnv } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import type { ExecutionEnv } from "@danik-51/a-pi-roam/v1/server";
 import type { ChangedFiles, FilePatch, Stack, VcsRange } from "./contract.ts";
 import { vcsPlugin } from "./plugin.ts";
 

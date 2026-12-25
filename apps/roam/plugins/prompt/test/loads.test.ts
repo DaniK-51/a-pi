@@ -21,22 +21,12 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import {
-	awaitWithContext,
-	type Context,
-	BACKGROUND_CONTEXT as context,
-	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
-import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
-import {
-	type ConversationKey,
-	conversationId,
-	conversationKey,
-	type Location,
-} from "@earendil-works/a-pi-roam/v1/harness";
-import { ids, ROOT_CONVERSATION, within } from "@earendil-works/a-pi-roam/v1/testing";
-import { type ExecutionEnv, NodeExecutionEnv } from "@earendil-works/a-pi-roam/v1/worker";
-import type { HeldThing, OpenHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { awaitWithContext, type Context, BACKGROUND_CONTEXT as context, withCancel } from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
+import { type ConversationKey, conversationId, conversationKey, type Location } from "@danik-51/a-pi-roam/v1/harness";
+import { ids, ROOT_CONVERSATION, within } from "@danik-51/a-pi-roam/v1/testing";
+import { type ExecutionEnv, NodeExecutionEnv } from "@danik-51/a-pi-roam/v1/worker";
+import type { HeldThing, OpenHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { collected, eventually } from "../../../test/until.ts";
 import type { AgentsFilesKind, AgentsFilesSwitches } from "../contract.ts";
 import { AgentsLoads } from "../loads.ts";

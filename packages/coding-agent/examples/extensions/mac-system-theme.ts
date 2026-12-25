@@ -7,7 +7,7 @@
 
 import { exec } from "node:child_process";
 import { promisify } from "node:util";
-import type { ExtensionAPI } from "@earendil-works/a-pi-coding-agent";
+import type { ExtensionAPI } from "@danik-51/a-pi-coding-agent";
 
 const execAsync = promisify(exec);
 

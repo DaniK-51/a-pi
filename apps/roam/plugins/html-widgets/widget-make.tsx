@@ -1,7 +1,7 @@
 // The widget kind's make form: a person makes a widget from HTML they paste (an agent makes one with its make tool).
 // Ready once the field holds anything; the size is the store's to check (2 MiB of UTF-8).
 
-import { type MakeProps, useMakeState, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { type MakeProps, useMakeState, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { TextArea } from "@earendil-works/elanor-react";
 import { useState } from "react";
 import { messages } from "./messages.ts";

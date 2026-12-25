@@ -4,8 +4,8 @@
 // before. Its calls' files are read as the transcript reads its answers' paths (a path reader of its own), so a step's
 // file and a picture's open the file as a chip does.
 
-import type { SessionId } from "@earendil-works/a-pi-roam/v1";
-import type { AgentConversation } from "@earendil-works/a-pi-roam/v1/sessions";
+import type { SessionId } from "@danik-51/a-pi-roam/v1";
+import type { AgentConversation } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	type AssistantMessage,
 	type EntryRecord,
@@ -14,8 +14,8 @@ import {
 	useAction,
 	useMessages,
 	useRegistry,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { usePreference } from "@earendil-works/a-pi-roam/v1/web/preferences";
+} from "@danik-51/a-pi-roam/v1/web";
+import { usePreference } from "@danik-51/a-pi-roam/v1/web/preferences";
 import { Button, ImageViewer, Text } from "@earendil-works/elanor-react";
 import {
 	memo,

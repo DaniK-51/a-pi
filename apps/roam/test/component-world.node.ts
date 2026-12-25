@@ -2,14 +2,9 @@
 
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import {
-	BACKGROUND_CONTEXT as context,
-	type PersonId,
-	type SessionId,
-	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, type PersonId, type SessionId, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
 
-import { type TestServer, testModelProvider } from "@earendil-works/a-pi-roam/v1/testing";
+import { type TestServer, testModelProvider } from "@danik-51/a-pi-roam/v1/testing";
 import { caseServer, policyFolder } from "../src/api/v1/testing/in-page/case-server.ts";
 import { homeFolder as folderOf } from "./home-folder.ts";
 import { asAgents } from "./sessions-server.ts";

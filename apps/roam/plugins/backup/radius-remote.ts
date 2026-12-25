@@ -3,14 +3,14 @@
 // UUIDs) and the `device` argument is not sent. Radius's answers are wire input: each is checked before use, never
 // cast.
 
-import type { Context, JsonObject } from "@earendil-works/a-pi-roam/v1";
+import type { Context, JsonObject } from "@danik-51/a-pi-roam/v1";
 import {
 	type PutBatchResult,
 	type RemoteListing,
 	type SessionSyncStore,
 	SYNC_PROTOCOL,
 	type SyncBody,
-} from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 
 /** What a Radius sync request needs: the gateway's origin, the server id slots are stamped with, and a bearer. */
 export type RadiusSyncAccess = { readonly gateway: string; readonly serverId: string; readonly token: string };

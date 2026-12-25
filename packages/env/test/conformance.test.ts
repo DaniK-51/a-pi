@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { registerEnvConformance } from "@earendil-works/a-pi-durable/testing";
+import { registerEnvConformance } from "@danik-51/a-pi-durable/testing";
 import { afterAll, describe, expect, it } from "vitest";
 import { Connection } from "../src/connection.ts";
 import { DaemonCommandsExecutionEnv } from "../src/daemon-commands.ts";

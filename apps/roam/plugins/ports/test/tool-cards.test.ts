@@ -9,10 +9,10 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type ThingId } from "@earendil-works/a-pi-roam/v1";
-import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import { ForwardCarriers } from "@earendil-works/a-pi-roam/v1/server/ports";
-import { BROWSER_SKIP, ids, PHONE, SHOTS } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type ThingId } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { ForwardCarriers } from "@danik-51/a-pi-roam/v1/server/ports";
+import { BROWSER_SKIP, ids, PHONE, SHOTS } from "@danik-51/a-pi-roam/v1/testing";
 import { codingWorld } from "../../../test/coding-world.ts";
 import { Box, type TestCarrier } from "../../../test/plugins/ports-carrier/contract.ts";
 import { TranscriptAnswer } from "../../../test/plugins/transcript-answer/contract.ts";

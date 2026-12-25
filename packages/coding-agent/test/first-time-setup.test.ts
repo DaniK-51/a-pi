@@ -1,4 +1,4 @@
-import { setKeybindings } from "@earendil-works/a-pi-tui";
+import { setKeybindings } from "@danik-51/a-pi-tui";
 import { mkdtempSync, rmSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";

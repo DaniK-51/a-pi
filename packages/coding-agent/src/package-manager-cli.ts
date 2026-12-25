@@ -10,8 +10,8 @@ import {
 	writeFileSync,
 } from "node:fs";
 import { delimiter, dirname, join, resolve } from "node:path";
-import { ModelsError } from "@earendil-works/a-pi-ai";
-import { Markdown, type MarkdownTheme } from "@earendil-works/a-pi-tui";
+import { ModelsError } from "@danik-51/a-pi-ai";
+import { Markdown, type MarkdownTheme } from "@danik-51/a-pi-tui";
 import chalk from "chalk";
 import lockfile from "proper-lockfile";
 import { selectConfig } from "./cli/config-selector.ts";

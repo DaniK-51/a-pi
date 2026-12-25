@@ -12,9 +12,9 @@ import { syncBuiltinESMExports } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, testServer } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, withCancel } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { ids, testServer } from "@danik-51/a-pi-roam/v1/testing";
 import { ObservedPlugins } from "../src/observed-plugins.ts";
 import { PluginSelection } from "../src/plugin-selection.ts";
 import { onlyBuiltIns } from "./support.ts";
@@ -25,7 +25,7 @@ async function workerPlugin(dir: string, name: string): Promise<void> {
 	await writeFile(join(dir, "plugin.json"), JSON.stringify({ name, title: "X", description: "X", version: "1.0.0" }));
 	await writeFile(
 		join(dir, "worker.ts"),
-		`import { defineFacet, plugin } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => { plugin("${name}"); });\n`,
+		`import { defineFacet, plugin } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => { plugin("${name}"); });\n`,
 	);
 }
 
@@ -36,7 +36,7 @@ async function serverPlugin(root: string, folder: string, name: string): Promise
 	await writeFile(join(dir, "plugin.json"), JSON.stringify({ name, version: "1.0.0", title: name, description: "x" }));
 	await writeFile(
 		join(dir, "server.ts"),
-		`import { defineFacet, plugin } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => { plugin("${name}"); });\n`,
+		`import { defineFacet, plugin } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => { plugin("${name}"); });\n`,
 	);
 	return dir;
 }
@@ -66,7 +66,7 @@ describe("the plugins' judgement on a server", () => {
 				);
 				await writeFile(
 					join(dir, "server.ts"),
-					`import { defineFacet, plugin } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => { plugin("${name}"); });\n`,
+					`import { defineFacet, plugin } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => { plugin("${name}"); });\n`,
 				);
 			};
 			const applied = () =>

@@ -1,7 +1,7 @@
 // The server-local index contract. Raw candidates are never served to a person or a worker.
 
-import { arr, int, method, obj, QUERY_MAX, SessionId, type Static, str } from "@earendil-works/a-pi-roam/v1";
-import { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
+import { arr, int, method, obj, QUERY_MAX, SessionId, type Static, str } from "@danik-51/a-pi-roam/v1";
+import { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
 import { HistoryMatches, HistoryQueryFields, MatchFields } from "./contract.ts";
 import { AvailableBookmark, BatchFields, TrimFields } from "./own.ts";
 import { searchPlugin } from "./plugin.ts";

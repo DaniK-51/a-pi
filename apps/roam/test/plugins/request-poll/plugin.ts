@@ -1,5 +1,5 @@
 // Names for the request poll fixture.
 
-import { plugin } from "@earendil-works/a-pi-roam/v1";
+import { plugin } from "@danik-51/a-pi-roam/v1";
 
 export const requestPollPlugin = plugin("roam-test-request-poll");

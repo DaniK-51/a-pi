@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import "@earendil-works/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import "@danik-51/a-pi-roam/v1";
 import { atPath } from "../../src/api/v1/web/route.ts";
 import { arrivalAt } from "../../src/things/destination.ts";
 

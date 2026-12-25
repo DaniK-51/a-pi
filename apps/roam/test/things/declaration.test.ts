@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type MessageData, plugin, type TickInfo } from "@earendil-works/a-pi-roam/v1";
+import { type MessageData, plugin, type TickInfo } from "@danik-51/a-pi-roam/v1";
 import type { TickFor } from "../../src/things/contract.ts";
 import { checkTicks } from "../../src/things/declaration.ts";
 

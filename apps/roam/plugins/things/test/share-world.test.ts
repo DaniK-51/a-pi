@@ -8,10 +8,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { PersonId } from "@earendil-works/a-pi-roam/v1";
-import { partyKey } from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { BROWSER_SKIP, DESKTOP, ids, PHONE, pageWorld } from "@earendil-works/a-pi-roam/v1/testing";
+import type { PersonId } from "@danik-51/a-pi-roam/v1";
+import { partyKey } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { BROWSER_SKIP, DESKTOP, ids, PHONE, pageWorld } from "@danik-51/a-pi-roam/v1/testing";
 import { press, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { closeParty, holder, openParty, person, reads, rowOf, sheetOf, why } from "./share-page.ts";
 

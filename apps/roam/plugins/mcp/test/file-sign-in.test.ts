@@ -23,13 +23,13 @@ import {
 	type PluginFacet,
 	until,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import type { Attempt } from "@earendil-works/a-pi-roam/v1/auth";
-import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import { FileVaultKind } from "@earendil-works/a-pi-roam/v1/secrets";
-import { mcpNamespace, OneThing, ServerRuntime, ThingRecords } from "@earendil-works/a-pi-roam/v1/server";
-import { CredentialSignIns } from "@earendil-works/a-pi-roam/v1/server/auth";
-import { Secrets } from "@earendil-works/a-pi-roam/v1/server/secrets";
+} from "@danik-51/a-pi-roam/v1";
+import type { Attempt } from "@danik-51/a-pi-roam/v1/auth";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { FileVaultKind } from "@danik-51/a-pi-roam/v1/secrets";
+import { mcpNamespace, OneThing, ServerRuntime, ThingRecords } from "@danik-51/a-pi-roam/v1/server";
+import { CredentialSignIns } from "@danik-51/a-pi-roam/v1/server/auth";
+import { Secrets } from "@danik-51/a-pi-roam/v1/server/secrets";
 import {
 	builtInPlugin,
 	ids,
@@ -39,7 +39,7 @@ import {
 	serveConfigFiles,
 	standInConfig,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { BoxConnects, connectedBoxes, TestBox } from "../../../test/test-machine.ts";
 import type { Person } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";

@@ -7,15 +7,15 @@
 // and the act's context is aborted, so code after the call (a navigation) checks `ctx.abortSignal` and does nothing
 // off-screen. The sheet gone with its owner (the act removed the thing its owner showed) aborts nothing.
 
-import { thingsMessages as messages, NAME_MAX, withAbortSignal } from "@earendil-works/a-pi-roam/v1";
-import { CloseIcon, useAction, useMessages, useNarrowViewport } from "@earendil-works/a-pi-roam/v1/web";
+import { thingsMessages as messages, NAME_MAX, withAbortSignal } from "@danik-51/a-pi-roam/v1";
+import { CloseIcon, useAction, useMessages, useNarrowViewport } from "@danik-51/a-pi-roam/v1/web";
 import {
 	CommandScopeProvider,
 	type ConfirmSheetProps,
 	type RowSheetProps,
 	useDialog,
 	useOverlayCommandScope,
-} from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web/kit";
 import { Button, Drawer, IconButton, Modal } from "@earendil-works/elanor-react";
 import {
 	type ComponentProps,

@@ -1,13 +1,9 @@
 import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { Agent } from "@earendil-works/a-pi-agent-core";
-import {
-	type AssistantMessage,
-	createAssistantMessageEventStream,
-	fauxAssistantMessage,
-} from "@earendil-works/a-pi-ai";
-import { getModel, streamSimple } from "@earendil-works/a-pi-ai/compat";
+import { Agent } from "@danik-51/a-pi-agent-core";
+import { type AssistantMessage, createAssistantMessageEventStream, fauxAssistantMessage } from "@danik-51/a-pi-ai";
+import { getModel, streamSimple } from "@danik-51/a-pi-ai/compat";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AgentSession } from "../src/core/agent-session.ts";
 import { AuthStorage } from "../src/core/auth-storage.ts";

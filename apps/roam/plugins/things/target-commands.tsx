@@ -18,8 +18,8 @@
 // other busy): a refused clipboard write or invite is said in the base's failure notice, as nothing here draws the
 // menu's closed page. No default keys.
 
-import { type FacetSelf, PI_WORKSPACE, RUNGS, type Rung } from "@earendil-works/a-pi-roam/v1";
-import { rankLabel } from "@earendil-works/a-pi-roam/v1/mentions";
+import { type FacetSelf, PI_WORKSPACE, RUNGS, type Rung } from "@danik-51/a-pi-roam/v1";
+import { rankLabel } from "@danik-51/a-pi-roam/v1/mentions";
 import {
 	type Command,
 	type CommandResult,
@@ -35,8 +35,8 @@ import {
 	useMessages,
 	usePublicHref,
 	useWorkspace,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { CommandGroup, CommandItem, useCommandMenuQuery } from "@earendil-works/a-pi-roam/v1/web/commands";
+} from "@danik-51/a-pi-roam/v1/web";
+import { CommandGroup, CommandItem, useCommandMenuQuery } from "@danik-51/a-pi-roam/v1/web/commands";
 import { useState } from "react";
 import { LINK_VALID_MS, linkUses } from "./invite-dialog.tsx";
 import { page, RUNG_WORD } from "./page-messages.ts";

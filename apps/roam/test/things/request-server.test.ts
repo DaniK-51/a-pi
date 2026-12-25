@@ -12,9 +12,9 @@ import {
 	plugin,
 	type RequestType,
 	str,
-} from "@earendil-works/a-pi-roam/v1";
-import { serveRequestTypes } from "@earendil-works/a-pi-roam/v1/server";
-import { pluginFacet } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { serveRequestTypes } from "@danik-51/a-pi-roam/v1/server";
+import { pluginFacet } from "@danik-51/a-pi-roam/v1/testing";
 import { type ThingsHost, thingsHost } from "../../src/api/v1/testing/things-host.ts";
 import { RequestTypes } from "../../src/things/request-server.ts";
 import { eventually } from "../until.ts";

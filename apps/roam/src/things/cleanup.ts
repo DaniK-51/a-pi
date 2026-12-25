@@ -22,7 +22,7 @@ import {
 	type ThingId,
 	type Tx,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type CleanupSource,
 	INVITE_KEY_PREFIX,

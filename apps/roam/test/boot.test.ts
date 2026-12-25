@@ -20,9 +20,9 @@ import {
 	TOKEN_PROTOCOL,
 	webSocketLink,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { LINK_PROTOCOL } from "../src/app.ts";
 import { COMMAND } from "../src/install.ts";
 import { exchange, serverSocket } from "../src/local-socket.ts";

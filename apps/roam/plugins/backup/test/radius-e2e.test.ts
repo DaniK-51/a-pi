@@ -25,16 +25,10 @@ import {
 	sessionOf,
 	type WithTicks,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { makeWorkspace, NodeExecutionEnv, ServerRuntime, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import {
-	ids,
-	owner as machineOwner,
-	type TestServer,
-	testServer,
-	thingsStore,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { makeWorkspace, NodeExecutionEnv, ServerRuntime, Things } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { ids, owner as machineOwner, type TestServer, testServer, thingsStore } from "@danik-51/a-pi-roam/v1/testing";
 import { BackupProbe } from "../../../test/plugins/backup-probe/contract.ts";
 import { eventually } from "../../../test/until.ts";
 import { BackupKind } from "../contract.ts";

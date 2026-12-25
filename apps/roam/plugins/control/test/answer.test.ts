@@ -9,8 +9,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ApplyRecord, ChangeAnswer, PluginSourceKey, SourceOutcome } from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import type { ApplyRecord, ChangeAnswer, PluginSourceKey, SourceOutcome } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { applyAnswer, restartedText, sourceAnswer, sourceRowLines } from "../answer.ts";
 import {
 	type InstallAnswer,

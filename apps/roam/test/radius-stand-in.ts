@@ -13,11 +13,11 @@
 
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
-import { type Context, type Host, type PiRoamPrincipal, until } from "@earendil-works/a-pi-roam/v1";
-import { FileVaultKind } from "@earendil-works/a-pi-roam/v1/secrets";
-import { OneThing, ServerCommands } from "@earendil-works/a-pi-roam/v1/server";
-import { RadiusAccess, type RadiusAccessValue } from "@earendil-works/a-pi-roam/v1/server/radius";
-import { within } from "@earendil-works/a-pi-roam/v1/testing";
+import { type Context, type Host, type PiRoamPrincipal, until } from "@danik-51/a-pi-roam/v1";
+import { FileVaultKind } from "@danik-51/a-pi-roam/v1/secrets";
+import { OneThing, ServerCommands } from "@danik-51/a-pi-roam/v1/server";
+import { RadiusAccess, type RadiusAccessValue } from "@danik-51/a-pi-roam/v1/server/radius";
+import { within } from "@danik-51/a-pi-roam/v1/testing";
 import { ORGANIZATION, ORGANIZATION_NAME, PRINCIPAL, USER } from "./radius-names.ts";
 
 export { ORGANIZATION, ORGANIZATION_NAME, PRINCIPAL, USER };

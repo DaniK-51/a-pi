@@ -3,10 +3,10 @@
 // stable whatever else runs. One namespace serves that name at every location; a call goes to the server at the calling
 // conversation's location now: another location's server never answers for it.
 
-import { forbidden } from "@earendil-works/a-pi-roam/v1";
-import { conversationKey, type Location } from "@earendil-works/a-pi-roam/v1/harness";
-import type { ToolNamespace } from "@earendil-works/a-pi-roam/v1/worker";
-import type { HarnessTool } from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { forbidden } from "@danik-51/a-pi-roam/v1";
+import { conversationKey, type Location } from "@danik-51/a-pi-roam/v1/harness";
+import type { ToolNamespace } from "@danik-51/a-pi-roam/v1/worker";
+import type { HarnessTool } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { answerOf, hashedPart, isObject, namePart, namespaceOf, toolShape } from "./code-mode-tools.ts";
 import type { FileServerRun } from "./file-server.ts";
 import type { FileServers, PlacedRun } from "./file-servers.ts";

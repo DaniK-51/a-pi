@@ -9,10 +9,10 @@ import {
 	type PiRoamPrincipal,
 	type ThingId,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { ThingRecords } from "@earendil-works/a-pi-roam/v1/server";
-import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@earendil-works/a-pi-roam/v1/server/secrets";
-import { builtInPlugin, ids, pluginFacet, refused, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ThingRecords } from "@danik-51/a-pi-roam/v1/server";
+import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@danik-51/a-pi-roam/v1/server/secrets";
+import { builtInPlugin, ids, pluginFacet, refused, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { Badge, Board } from "../../../test/things/kinds.ts";
 import { type VaultWorld, vaultRoot, vaultWorld } from "../../../test/vault-world.ts";

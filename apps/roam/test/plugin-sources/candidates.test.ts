@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { PluginManifest, PluginName } from "@earendil-works/a-pi-roam/v1";
-import type { Plugin } from "@earendil-works/chord/plugins";
+import type { PluginManifest, PluginName } from "@danik-51/a-pi-roam/v1";
+import type { Plugin } from "@danik-51/chord/plugins";
 import type { CandidateRead, FolderVerdict } from "../../src/plugin-selection.ts";
 import { judgeCandidates, type RequiredCheck } from "../../src/plugin-sources/candidates.ts";
 import type { StagedPlugin } from "../../src/plugin-sources/staging.ts";

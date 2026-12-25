@@ -2,8 +2,8 @@
 // terminals are real, on This device's daemon, their shell a plain `sh` without startup files, so nothing is in front of
 // it when a case closes one. A terminal outlives its server: those a case leaves are closed once it is done.
 
-import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { Connection } from "@earendil-works/a-pi-roam/v1/server";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { Connection } from "@danik-51/a-pi-roam/v1/server";
 import type { ComponentServer } from "../../../test/component-server.ts";
 import { closeTerminalTest } from "./kept-terminals.ts";
 

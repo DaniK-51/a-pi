@@ -19,10 +19,10 @@ import {
 	partyKey,
 	Workspace,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { PublicAddressParts } from "@earendil-works/a-pi-roam/v1/web/things";
+} from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { PublicAddressParts } from "@danik-51/a-pi-roam/v1/web/things";
 import { waitFor } from "@testing-library/dom";
 import { RELAY_BASE, RelayAddress } from "../../../test/plugins/relay-address/contract.ts";
 import { forgetSecret } from "../../../test/things/people.node.ts";

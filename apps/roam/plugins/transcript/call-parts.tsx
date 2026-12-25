@@ -1,7 +1,7 @@
 // A call's opened step on the steps view's timeline (target §18, "Tool cards"), for the run's and a script's calls.
 
-import type { MessageData } from "@earendil-works/a-pi-roam/v1";
-import { useMessages, useMessageText } from "@earendil-works/a-pi-roam/v1/web";
+import type { MessageData } from "@danik-51/a-pi-roam/v1";
+import { useMessages, useMessageText } from "@danik-51/a-pi-roam/v1/web";
 import { Text } from "@earendil-works/elanor-react";
 import { type ReactNode, use } from "react";
 import { KnownMentionsContext } from "./answer-chips.tsx";

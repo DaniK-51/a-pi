@@ -1,7 +1,7 @@
 // How an MCP server's tools look in code mode on a session's worker, for server things and `mcp.json` servers alike.
 
 import { createHash } from "node:crypto";
-import type { JsonValue } from "@earendil-works/a-pi-roam/v1";
+import type { JsonValue } from "@danik-51/a-pi-roam/v1";
 import {
 	type CallToolResult,
 	createMcpResultSchema,
@@ -9,7 +9,7 @@ import {
 	normalizeMcpInputSchema,
 	type ToolNamespace,
 	toMcpModelContent,
-} from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import type { McpTool } from "./contract.ts";
 
 /**

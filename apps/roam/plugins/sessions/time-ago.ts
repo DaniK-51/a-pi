@@ -2,8 +2,8 @@
 // a minute, else its largest whole unit. One minute clock keeps every shown time current; its timer runs only while
 // one is shown.
 
-import { type EpochMs, NO_TIME } from "@earendil-works/a-pi-roam/v1";
-import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { type EpochMs, NO_TIME } from "@danik-51/a-pi-roam/v1";
+import { useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { createElement, type HTMLAttributes, useSyncExternalStore } from "react";
 import { messages } from "./messages.ts";
 

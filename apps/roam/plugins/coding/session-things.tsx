@@ -8,7 +8,7 @@
 // a row opens (a Settings face) goes to the host around the list (`useLinks().open`). Settings' Here stays the place to
 // manage them.
 
-import type { ManagedRow, SessionId } from "@earendil-works/a-pi-roam/v1";
+import type { ManagedRow, SessionId } from "@danik-51/a-pi-roam/v1";
 import {
 	ErrorLine,
 	ExpandMoreIcon,
@@ -24,8 +24,8 @@ import {
 	useSheet,
 	type ViewHost,
 	ViewHostProvider,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { useSessionSide } from "@earendil-works/a-pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web";
+import { useSessionSide } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { Button } from "@earendil-works/elanor-react";
 import { useMemo } from "react";
 import styles from "./coding.module.css";

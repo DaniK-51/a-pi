@@ -28,7 +28,7 @@ import {
 	type Model,
 	reportError,
 	withAbortSignal,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type AnyModel,
 	createModels,
@@ -36,7 +36,7 @@ import {
 	type ModelsStoreEntry,
 	personalizeOpenRouterCatalog,
 	radiusGateway,
-} from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import { type AccountCatalog, usableModels } from "./catalog-models.ts";
 import { CheckSchedule } from "./check-schedule.ts";
 import type { ProviderId, ProviderTypeId, RequestAuth } from "./contract.ts";

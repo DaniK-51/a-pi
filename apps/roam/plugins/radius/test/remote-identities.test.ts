@@ -31,10 +31,10 @@ import {
 	until,
 	type WebSocketLike,
 	webSocketLink,
-} from "@earendil-works/a-pi-roam/v1";
-import { SignInFlow, SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
-import { MySignIns } from "@earendil-works/a-pi-roam/v1/sign-in";
-import { ids, owner as machineOwner, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { SignInFlow, SignIns } from "@danik-51/a-pi-roam/v1/server/sign-in";
+import { MySignIns } from "@danik-51/a-pi-roam/v1/sign-in";
+import { ids, owner as machineOwner, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { ORGANIZATION } from "../../../test/radius-stand-in.ts";
 import { eventually } from "../../../test/until.ts";
 import { messages } from "../messages.ts";

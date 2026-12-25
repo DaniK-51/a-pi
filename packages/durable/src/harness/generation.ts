@@ -7,13 +7,13 @@ import type {
 	ModelThinkingLevel,
 	SimpleStreamOptions,
 	ToolCall,
-} from "@earendil-works/a-pi-ai";
-import { isContextOverflow } from "@earendil-works/a-pi-ai/utils/overflow";
-import { isRetryableAssistantError, retryDelayMs } from "@earendil-works/a-pi-ai/utils/retry";
-import { getCurrentTools } from "@earendil-works/a-pi-ai/utils/transcript";
-import type { Context } from "@earendil-works/chord/context";
-import type { Draft } from "@earendil-works/chord/delta";
-import { copyJson, type JsonValue } from "@earendil-works/chord/json";
+} from "@danik-51/a-pi-ai";
+import { isContextOverflow } from "@danik-51/a-pi-ai/utils/overflow";
+import { isRetryableAssistantError, retryDelayMs } from "@danik-51/a-pi-ai/utils/retry";
+import { getCurrentTools } from "@danik-51/a-pi-ai/utils/transcript";
+import type { Context } from "@danik-51/chord/context";
+import type { Draft } from "@danik-51/chord/delta";
+import { copyJson, type JsonValue } from "@danik-51/chord/json";
 import { AssistantEntry, ResetEntry, SystemEntry, UserEntry } from "../entries.ts";
 import type { ExecutionEnv } from "../env/index.ts";
 import type { TaskCreationOptions } from "../session/transaction.ts";

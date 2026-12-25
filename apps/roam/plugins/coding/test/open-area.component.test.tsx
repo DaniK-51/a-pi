@@ -11,9 +11,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type ThingId } from "@earendil-works/a-pi-roam/v1";
-import { ShownThings } from "@earendil-works/a-pi-roam/v1/harness";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type ThingId } from "@danik-51/a-pi-roam/v1";
+import { ShownThings } from "@danik-51/a-pi-roam/v1/harness";
+import { DESKTOP, PHONE, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
 import { waitFor } from "@testing-library/dom";
 import { at, codingPage, written } from "../../../test/coding-page.tsx";
 import { CardKind } from "../../../test/plugins/chrome-kinds/contract.ts";

@@ -12,11 +12,11 @@ import {
 	type SessionId,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { Machine, type MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import { ModelProvider } from "@earendil-works/a-pi-roam/v1/providers";
-import type { Subtree } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, Place, ROOT_CONVERSATION } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { Machine, type MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { ModelProvider } from "@danik-51/a-pi-roam/v1/providers";
+import type { Subtree } from "@danik-51/a-pi-roam/v1/server";
+import { ids, Place, ROOT_CONVERSATION } from "@danik-51/a-pi-roam/v1/testing";
 import { TestBox } from "../../../test/test-machine.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { AgentKind, type AgentThingId, type SessionDefaults, SessionDefaultsKind } from "../contract.ts";

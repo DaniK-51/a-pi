@@ -1,4 +1,4 @@
-import type { AgentMessage, AgentTool } from "@earendil-works/a-pi-agent-core";
+import type { AgentMessage, AgentTool } from "@danik-51/a-pi-agent-core";
 import {
 	type AssistantMessage,
 	createAssistantMessageEventStream,
@@ -9,7 +9,7 @@ import {
 	type Model,
 	type SimpleStreamOptions,
 	type TranscriptContext,
-} from "@earendil-works/a-pi-ai";
+} from "@danik-51/a-pi-ai";
 import { Type } from "typebox";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { estimateTokens } from "../../src/core/compaction/index.ts";

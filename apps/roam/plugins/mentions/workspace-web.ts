@@ -15,15 +15,8 @@ import {
 	PI_WORKSPACE,
 	type RolePlaceRow,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import {
-	FolderIcon,
-	type Names,
-	useErrorText,
-	useKindIcon,
-	useNames,
-	useRolePlaces,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1";
+import { FolderIcon, type Names, useErrorText, useKindIcon, useNames, useRolePlaces } from "@danik-51/a-pi-roam/v1/web";
 import { type ComponentType, createElement, useEffect, useMemo } from "react";
 import { WorkspaceMention, type WorkspaceSubject } from "./contract.ts";
 import { mentionType, type SourceItem, type SourceProps } from "./contract.web.ts";

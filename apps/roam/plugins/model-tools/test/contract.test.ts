@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { memberNames, ticksOf } from "@earendil-works/a-pi-roam/v1";
+import { memberNames, ticksOf } from "@danik-51/a-pi-roam/v1";
 import { ModelToolsKind } from "../contract.ts";
 
 describe("the model tools kind", () => {

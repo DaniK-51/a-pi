@@ -1,4 +1,4 @@
-import type { AssistantMessage } from "@earendil-works/a-pi-ai";
+import type { AssistantMessage } from "@danik-51/a-pi-ai";
 import { describe, expect, it } from "vitest";
 import {
 	collectCacheMisses,

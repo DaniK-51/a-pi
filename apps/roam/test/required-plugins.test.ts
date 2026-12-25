@@ -13,9 +13,9 @@ import { existsSync, globSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { join, resolve, sep } from "node:path";
 import { describe, it } from "node:test";
-import type { PluginManifest, PluginName, PluginVerdict, RequiredWhy } from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import type { DiscoveryProblem, Plugin } from "@earendil-works/chord/plugins";
+import type { PluginManifest, PluginName, PluginVerdict, RequiredWhy } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import type { DiscoveryProblem, Plugin } from "@danik-51/chord/plugins";
 import { build } from "esbuild";
 import type { ConfigSource } from "../src/api/v1/shared/config-layer.ts";
 import { PLUGINS } from "../src/install.ts";
@@ -488,7 +488,7 @@ describe("the derived set", () => {
 			if (from === undefined) continue;
 			const source = manifests.get(from)!;
 			for (const { path } of input.imports) {
-				const to = /^@earendil-works\/a-pi-roam\/v1\/(?:(?:server|worker|web)\/)?([\w-]+)$/.exec(path)?.[1];
+				const to = /^@danik-51\/a-pi-roam\/v1\/(?:(?:server|worker|web)\/)?([\w-]+)$/.exec(path)?.[1];
 				const target = to === undefined || to === from ? undefined : manifests.get(to);
 				if (target === undefined || source.requires?.includes(target.name)) continue;
 				const pair = `${source.name} -> ${target.name}`;

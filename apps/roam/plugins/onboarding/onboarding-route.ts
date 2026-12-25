@@ -3,8 +3,8 @@
 // and a step (`/-/coding/places`). `parse` is a trust boundary: anything may be typed into an address, so an unknown
 // track or step is `undefined` and the host falls back to the app's own address, no track given.
 
-import { checkValue } from "@earendil-works/a-pi-roam/v1";
-import type { RouteShape } from "@earendil-works/a-pi-roam/v1/web";
+import { checkValue } from "@danik-51/a-pi-roam/v1";
+import type { RouteShape } from "@danik-51/a-pi-roam/v1/web";
 import { TourStep, Track } from "./steps.ts";
 
 /** Where the tour is (see the file's head). */

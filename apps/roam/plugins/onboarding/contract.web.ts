@@ -1,4 +1,4 @@
-// The onboarding plugin's page contract (`@earendil-works/a-pi-roam/v1/web/onboarding`): Show me around, the one look every
+// The onboarding plugin's page contract (`@danik-51/a-pi-roam/v1/web/onboarding`): Show me around, the one look every
 // entry to the tour has (Home's returning welcome, the chips under a new session's composer), as a component token, so
 // another plugin's page places it through `useComponent` and nothing shows without this plugin.
 

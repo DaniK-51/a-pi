@@ -1,14 +1,7 @@
 // A majority-vote request declared and contributed through the public plugin API.
 
-import {
-	defineFacet,
-	majority,
-	obj,
-	type RequestDeclaration,
-	type RequestType,
-	str,
-} from "@earendil-works/a-pi-roam/v1";
-import { serveRequestTypes } from "@earendil-works/a-pi-roam/v1/server";
+import { defineFacet, majority, obj, type RequestDeclaration, type RequestType, str } from "@danik-51/a-pi-roam/v1";
+import { serveRequestTypes } from "@danik-51/a-pi-roam/v1/server";
 import { requestPollPlugin } from "./plugin.ts";
 
 const input = obj({ question: str() });

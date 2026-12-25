@@ -9,17 +9,17 @@
 // that brought its thing in (`open`), back or forward. The floor gets a ring on `places` until Global is its card (the
 // reference lit Global's label).
 
-import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { AgentsFilesKind, SkillsKind } from "@earendil-works/a-pi-roam/v1/prompt";
-import { CodingToolsKind } from "@earendil-works/a-pi-roam/v1/tools";
-import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { AgentsFilesKind, SkillsKind } from "@danik-51/a-pi-roam/v1/prompt";
+import { CodingToolsKind } from "@danik-51/a-pi-roam/v1/tools";
+import { useMessages } from "@danik-51/a-pi-roam/v1/web";
 import {
 	type GlobalThing,
 	ProviderSquare,
 	SlotSquare,
 	type SquareSize,
 	ThingSquare,
-} from "@earendil-works/a-pi-roam/v1/web/home";
+} from "@danik-51/a-pi-roam/v1/web/home";
 import { type ReactNode, useEffect, useMemo } from "react";
 import { isPlaced, type Landing, useGlobalStage } from "./global-stage.tsx";
 import { messages } from "./messages.ts";

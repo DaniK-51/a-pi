@@ -22,8 +22,8 @@ import {
 	type Context,
 	thingsMessages,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	ArchiveIcon,
 	DeleteIcon,
@@ -39,8 +39,8 @@ import {
 	useNarrowViewport,
 	useWorkspace,
 	VisibilityOffIcon,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { TimeAgo } from "@earendil-works/a-pi-roam/v1/web/sessions";
+} from "@danik-51/a-pi-roam/v1/web";
+import { TimeAgo } from "@danik-51/a-pi-roam/v1/web/sessions";
 import { Button, IconButton, SideNavigation, Text } from "@earendil-works/elanor-react";
 import {
 	type ComponentType,

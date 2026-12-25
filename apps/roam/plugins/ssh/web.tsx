@@ -1,7 +1,7 @@
 // The ssh plugin's web facet: the SSH host's look, its Make step and Settings part, and the plugin's texts.
 
-import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
-import { ComputerIcon, thingPage } from "@earendil-works/a-pi-roam/v1/web";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { ComputerIcon, thingPage } from "@danik-51/a-pi-roam/v1/web";
 import { SshHost } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { SshHostMake } from "./ssh-host-make.tsx";

@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, it, mock } from "node:test";
-import { BACKGROUND_CONTEXT as context, type Reference } from "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, type Reference } from "@danik-51/a-pi-roam/v1";
 import { NO_CONFIG, type ProviderId } from "../contract.ts";
 import { ModelProviderStore } from "../own.server.ts";
 import { keyWorld } from "./key-world.ts";

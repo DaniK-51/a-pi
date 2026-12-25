@@ -23,11 +23,11 @@ import {
 	type PiRoamPrincipal,
 	type PluginFacet,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { FileVaultKind } from "@earendil-works/a-pi-roam/v1/secrets";
-import { callerKey, Gives, OneThing, ServerRuntime, ThingRecords, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { type RestoreCarryOver, RestoreCarryOvers } from "@earendil-works/a-pi-roam/v1/server/backup";
-import { Secrets } from "@earendil-works/a-pi-roam/v1/server/secrets";
+} from "@danik-51/a-pi-roam/v1";
+import { FileVaultKind } from "@danik-51/a-pi-roam/v1/secrets";
+import { callerKey, Gives, OneThing, ServerRuntime, ThingRecords, Things } from "@danik-51/a-pi-roam/v1/server";
+import { type RestoreCarryOver, RestoreCarryOvers } from "@danik-51/a-pi-roam/v1/server/backup";
+import { Secrets } from "@danik-51/a-pi-roam/v1/server/secrets";
 import {
 	builtInPlugin,
 	ids,
@@ -37,7 +37,7 @@ import {
 	pluginFacet,
 	standInConfig,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { type CarriedSignIn, hostKeyAlias, SshAccess } from "../access.ts";
 import { type SignInChoice, type SshAddress, SshHost, type SshHostId } from "../contract.ts";
 import { SshDraft } from "../own.ts";

@@ -10,8 +10,8 @@ import {
 	deny,
 	type Facet,
 	type PiRoamPrincipal,
-} from "@earendil-works/a-pi-roam/v1";
-import { callerKey, callerOfPrincipal, OwnerAccess } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey, callerOfPrincipal, OwnerAccess } from "@danik-51/a-pi-roam/v1/server";
 import { PageErrors } from "./page-errors.ts";
 import type { PageErrorsStore } from "./page-errors-store.ts";
 

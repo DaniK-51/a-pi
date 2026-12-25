@@ -2,7 +2,7 @@
 // Shown to anyone who sees the row, so it holds nothing a tick guards. Held in memory for every row of its kind: the
 // kind keeps it small (no bound is enforced; the store checks strict JSON and the schema).
 
-import { type KindName, type Schema, type Static, schemaFingerprint } from "@earendil-works/a-pi-roam/v1";
+import { type KindName, type Schema, type Static, schemaFingerprint } from "@danik-51/a-pi-roam/v1";
 
 /** The keys of object type `T` whose values are numbers or texts (optional or not): what a list may sort by. */
 export type SummaryField<T> = {

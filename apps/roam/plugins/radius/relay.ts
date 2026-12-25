@@ -12,7 +12,7 @@ import { createServer, type Server, type Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import type { Transport, TransportEvents } from "@earendil-works/a-pi-roam/v1/server";
+import type { Transport, TransportEvents } from "@danik-51/a-pi-roam/v1/server";
 import type { RadiusMachineId } from "./contract.ts";
 import { messages } from "./messages.ts";
 import type { RadiusTarget } from "./own.ts";

@@ -21,15 +21,15 @@ import {
 	type WorkspaceId,
 	withAbortSignal,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids, refused, toolNames, within } from "@earendil-works/a-pi-roam/v1/testing";
-import { createCodingTools, NodeExecutionEnv } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1";
+import { ids, refused, toolNames, within } from "@danik-51/a-pi-roam/v1/testing";
+import { createCodingTools, NodeExecutionEnv } from "@danik-51/a-pi-roam/v1/worker";
 import {
 	type HarnessPart,
 	type HarnessTool,
 	type HeldThing,
 	ThingHarnessParts,
-} from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
 import { type CodingToolsId, CodingToolsKind } from "../contract.ts";
 import { seeded, stored, switchOff, type ToolsWorld, toolsWorld } from "./tools-world.ts";
 

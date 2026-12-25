@@ -27,19 +27,19 @@ import {
 	until,
 	type WithTicks,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+} from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
 import {
 	FileSystemSyncRemote,
 	makeWorkspace,
 	NodeExecutionEnv,
 	ServerRuntime,
 	Things,
-} from "@earendil-works/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { ids, owner as machineOwner, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { FileSyncStateStore, pullSession } from "@earendil-works/chord/sync";
+} from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { ids, owner as machineOwner, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
+import { openNodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
+import { FileSyncStateStore, pullSession } from "@danik-51/chord/sync";
 import { BackupProbe } from "../../../test/plugins/backup-probe/contract.ts";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { kindE2E, restarted } from "../../../test/things/kind-e2e.ts";

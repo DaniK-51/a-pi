@@ -20,9 +20,9 @@ import {
 	isChordError,
 	type PiRoamPrincipal,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { owner, person, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { owner, person, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { KEYS_REPORTER } from "../own.server.ts";
 import { type KeysLayerStatus, PiKeys, PiKeysFile, type StoredChanges } from "../own.ts";

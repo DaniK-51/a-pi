@@ -3,7 +3,7 @@
 // needs. `test/plugin-kit.test.ts` keeps them equal to those files.
 
 /**
- * The repository's dev dependencies beside `@earendil-works/a-pi-roam`: its formatter and linter, compiler, Node's types,
+ * The repository's dev dependencies beside `@danik-51/a-pi-roam`: its formatter and linter, compiler, Node's types,
  * and what the page tests find their elements with.
  */
 export const TOOL_PINS = {

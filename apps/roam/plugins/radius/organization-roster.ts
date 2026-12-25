@@ -1,6 +1,6 @@
 // Reads Radius's organization roster, validating people and group membership independently at the API boundary.
 
-import { arr, type Context, lit, obj, opt, type Schema, type Static, str } from "@earendil-works/a-pi-roam/v1";
+import { arr, type Context, lit, obj, opt, type Schema, type Static, str } from "@danik-51/a-pi-roam/v1";
 import type { RadiusAccessValue } from "./contract.server.ts";
 import { checked, open, radiusRequest } from "./radius-api.ts";
 

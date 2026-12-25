@@ -3,8 +3,8 @@
 
 import { it } from "node:test";
 // `/v1` first: it re-exports the things plugin's shared modules, which import it in turn (target §2).
-import "@earendil-works/a-pi-roam/v1";
-import { messages as page } from "@earendil-works/a-pi-roam/v1/things";
+import "@danik-51/a-pi-roam/v1";
+import { messages as page } from "@danik-51/a-pi-roam/v1/things";
 import { checkCatalog } from "./catalog.ts";
 
 it("has a text for every key, and a second catalog renders in its place", () => {

@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type PluginName } from "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, type PluginName } from "@danik-51/a-pi-roam/v1";
 import { build } from "esbuild";
 import { type CheckFinding, checkPluginRepository } from "../src/plugin-kit/check.ts";
 import { scaffoldPlugin } from "../src/plugin-kit/scaffold.ts";
@@ -31,15 +31,15 @@ function plugin(name = "acme.polls", title = "Polls"): Record<string, string> {
 			license: "MIT",
 			type: "module",
 			exports: { "./contract": "./contract.ts" },
-			peerDependencies: { "@earendil-works/a-pi-roam": "^1.12.0" },
-			devDependencies: { "@earendil-works/a-pi-roam": "1.12.0" },
+			peerDependencies: { "@danik-51/a-pi-roam": "^1.12.0" },
+			devDependencies: { "@danik-51/a-pi-roam": "1.12.0" },
 		}),
 		"plugin.json": JSON.stringify({ name, version: "1.0.0", title, description: "Polls and votes." }),
-		"plugin.ts": `import { plugin } from "@earendil-works/a-pi-roam/v1";\nexport const pollsPlugin = plugin("${name}");\n`,
+		"plugin.ts": `import { plugin } from "@danik-51/a-pi-roam/v1";\nexport const pollsPlugin = plugin("${name}");\n`,
 		"contract.ts": "export {};\n",
 		"server.ts": "export default {};\n",
 		"README.md": `# ${title}\n\nPolls and votes.\n`,
-		"tsconfig.json": '{ "extends": "@earendil-works/a-pi-roam/tsconfig.plugin.json" }\n',
+		"tsconfig.json": '{ "extends": "@danik-51/a-pi-roam/tsconfig.plugin.json" }\n',
 	};
 }
 
@@ -87,24 +87,24 @@ describe("a-pi-roam plugin check", () => {
 		assert.deepEqual(await check(t, plugin()), []);
 	});
 
-	it("package.json: type, the @earendil-works/a-pi-roam peer, the dependencies, the dev dependency, the version", async (t) => {
+	it("package.json: type, the @danik-51/a-pi-roam peer, the dependencies, the dev dependency, the version", async (t) => {
 		const cases: [Record<string, string>, RegExp][] = [
 			[withPackage(plugin(), (pkg) => delete pkg.type), /^error package\.json: "type": "module" is missing/],
 			[
 				withPackage(plugin(), (pkg) => delete pkg.peerDependencies),
-				/^error package\.json: peerDependencies needs "@earendil-works\/a-pi-roam": "\^1\.12\.0"/,
+				/^error package\.json: peerDependencies needs "@danik-51\/a-pi-roam": "\^1\.12\.0"/,
 			],
 			[
 				withPackage(plugin(), (pkg) => {
-					pkg.peerDependencies = { "@earendil-works/a-pi-roam": "^2.0.0" };
+					pkg.peerDependencies = { "@danik-51/a-pi-roam": "^2.0.0" };
 				}),
-				/^error package\.json: the @earendil-works\/a-pi-roam peer range \^2\.0\.0 doesn't admit Pi Roam 1\.12\.0/,
+				/^error package\.json: the @danik-51\/a-pi-roam peer range \^2\.0\.0 doesn't admit Pi Roam 1\.12\.0/,
 			],
 			[
 				withPackage(plugin(), (pkg) => {
-					pkg.peerDependencies = { "@earendil-works/a-pi-roam": "not a range" };
+					pkg.peerDependencies = { "@danik-51/a-pi-roam": "not a range" };
 				}),
-				/^error package\.json: the @earendil-works\/a-pi-roam peer range "not a range" can't be read/,
+				/^error package\.json: the @danik-51\/a-pi-roam peer range "not a range" can't be read/,
 			],
 			[
 				withPackage(plugin(), (pkg) => {
@@ -114,13 +114,13 @@ describe("a-pi-roam plugin check", () => {
 			],
 			[
 				withPackage(plugin(), (pkg) => {
-					pkg.dependencies = { "@earendil-works/a-pi-roam": "1.12.0" };
+					pkg.dependencies = { "@danik-51/a-pi-roam": "1.12.0" };
 				}),
-				/^error package\.json: @earendil-works\/a-pi-roam in dependencies is the Pi's, never installed by a plugin/,
+				/^error package\.json: @danik-51\/a-pi-roam in dependencies is the Pi's, never installed by a plugin/,
 			],
 			[
 				withPackage(plugin(), (pkg) => delete pkg.devDependencies),
-				/^warning package\.json: devDependencies has no @earendil-works\/a-pi-roam/,
+				/^warning package\.json: devDependencies has no @danik-51\/a-pi-roam/,
 			],
 			[
 				withPackage(plugin(), (pkg) => {
@@ -265,7 +265,7 @@ describe("a-pi-roam plugin check", () => {
 			await check(t, {
 				...plugin(),
 				"plugin.ts":
-					'import { plugin } from "@earendil-works/a-pi-roam/v1";\nexport const pollsPlugin = plugin("acme.other");\n',
+					'import { plugin } from "@danik-51/a-pi-roam/v1";\nexport const pollsPlugin = plugin("acme.other");\n',
 			}),
 			['error plugin.ts: plugin("acme.other") names another plugin than plugin.json\'s acme.polls: make them one'],
 		);
@@ -274,7 +274,7 @@ describe("a-pi-roam plugin check", () => {
 			await check(t, {
 				...plugin(),
 				"plugin.ts":
-					'import { plugin } from "@earendil-works/a-pi-roam/v1";\n// was plugin("acme.old")\nexport const pollsPlugin =\n\tplugin(\n\t\t"acme.polls",\n\t);\n',
+					'import { plugin } from "@danik-51/a-pi-roam/v1";\n// was plugin("acme.old")\nexport const pollsPlugin =\n\tplugin(\n\t\t"acme.polls",\n\t);\n',
 			}),
 			[],
 		);
@@ -395,7 +395,7 @@ describe("a-pi-roam plugin check", () => {
 		]);
 		assert.deepEqual(await check(t, { ...plugin(), "CHANGELOG.md": "## [1.0.0]\n\n- First.\n" }), []);
 		assert.deepEqual(await check(t, { ...plugin(), "tsconfig.json": "{}" }), [
-			"warning tsconfig.json: extend \"@earendil-works/a-pi-roam/tsconfig.plugin.json\": Pi Roam's compiler options, which other plugins' contracts are checked with",
+			"warning tsconfig.json: extend \"@danik-51/a-pi-roam/tsconfig.plugin.json\": Pi Roam's compiler options, which other plugins' contracts are checked with",
 		]);
 	});
 
@@ -435,7 +435,7 @@ describe("a-pi-roam plugin check", () => {
 		const { "package.json": __, ...bare } = plugin();
 		assert.ok(
 			(await check(t, bare)).includes(
-				'error .: no package.json at or above the plugin: add one ("type": "module", @earendil-works/a-pi-roam as a peer)',
+				'error .: no package.json at or above the plugin: add one ("type": "module", @danik-51/a-pi-roam as a peer)',
 			),
 		);
 	});

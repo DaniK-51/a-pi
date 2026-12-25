@@ -2,8 +2,8 @@
  * Snake game extension - play snake with /snake command
  */
 
-import type { ExtensionAPI } from "@earendil-works/a-pi-coding-agent";
-import { matchesKey, visibleWidth } from "@earendil-works/a-pi-tui";
+import type { ExtensionAPI } from "@danik-51/a-pi-coding-agent";
+import { matchesKey, visibleWidth } from "@danik-51/a-pi-tui";
 
 const GAME_WIDTH = 40;
 const GAME_HEIGHT = 15;

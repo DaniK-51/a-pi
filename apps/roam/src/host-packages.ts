@@ -5,7 +5,7 @@
 import { KINDS } from "./app.ts";
 
 /** Pi Roam's own package: always the host's, whatever the host packages given. */
-const ROAM = "@earendil-works/a-pi-roam";
+const ROAM = "@danik-51/a-pi-roam";
 
 /** The host packages by package name (`@base-ui/react/button` is `@base-ui/react`), Pi Roam itself among them. */
 export const HOST_PACKAGES: ReadonlySet<string> = new Set([

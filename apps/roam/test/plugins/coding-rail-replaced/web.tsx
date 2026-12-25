@@ -2,9 +2,9 @@
 // `replaces`, so it wins whatever its place in plugin order, with nothing reported. It draws the rail's root and the
 // sections over the model it is given (the rows through `RailRowView`, as the built-in Places would).
 
-import { defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { Components, componentOf } from "@earendil-works/a-pi-roam/v1/web";
-import { type RailModel, RailView } from "@earendil-works/a-pi-roam/v1/web/coding";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { Components, componentOf } from "@danik-51/a-pi-roam/v1/web";
+import { type RailModel, RailView } from "@danik-51/a-pi-roam/v1/web/coding";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [componentOf(RailView, MyRail, { replaces: true })]);

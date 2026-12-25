@@ -1,4 +1,4 @@
-// The ports plugin's contract (`@earendil-works/a-pi-roam/v1/ports`): port forwards, a program listening on a machine's port
+// The ports plugin's contract (`@danik-51/a-pi-roam/v1/ports`): port forwards, a program listening on a machine's port
 // (a dev server on 5173) reached at an address of its own through whatever carries the machine's forwards (a relay).
 // The plugin knows no carrier: a forward's id and addresses are its carrier's. Data only: every facet imports it.
 
@@ -27,9 +27,9 @@ import {
 	union,
 	viewer,
 	WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import { AgentTools, ConversationKey, MANAGE } from "@earendil-works/a-pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { AgentTools, ConversationKey, MANAGE } from "@danik-51/a-pi-roam/v1/harness";
 import { messages } from "./messages.ts";
 import { portsPlugin } from "./plugin.ts";
 

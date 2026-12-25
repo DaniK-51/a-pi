@@ -1,6 +1,6 @@
 // The maker of the late-address-flow plugin's names (test code): each is `roam-late-address-flow.<short>`.
 
-import { plugin } from "@earendil-works/a-pi-roam/v1";
+import { plugin } from "@danik-51/a-pi-roam/v1";
 
 /** The maker of the plugin's names. */
 export const lateAddressPlugin = plugin("roam-late-address-flow");

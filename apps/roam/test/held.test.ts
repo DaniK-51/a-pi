@@ -38,9 +38,9 @@ import {
 	str,
 	until,
 	whileFollowed,
-} from "@earendil-works/a-pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, ids, openPage, within } from "@earendil-works/a-pi-roam/v1/testing";
-import { type ReloadState, reloadState } from "@earendil-works/chord";
+} from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, ids, openPage, within } from "@danik-51/a-pi-roam/v1/testing";
+import { type ReloadState, reloadState } from "@danik-51/chord";
 import { HELD_LINGER_CAP, HeldStore, heldStoreOf, type Reloads, type Taken } from "../src/api/v1/web/held-store.ts";
 import { collected, eventually } from "./until.ts";
 

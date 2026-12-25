@@ -1,9 +1,9 @@
 // What the component tests of the Pi's remote access do in the test process: how the relay (`relay-fixture.ts`) takes the
 // Pi's connect, and the Pi's name of this device.
 
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { caseServer } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { caseServer } from "@danik-51/a-pi-roam/v1/testing";
 import { signInRadius } from "../../../test/radius-stand-in.ts";
 import { relayFixture } from "./relay-fixture.ts";
 

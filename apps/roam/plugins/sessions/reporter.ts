@@ -37,14 +37,9 @@ import {
 	reportError,
 	untilAborted,
 	type Writable,
-} from "@earendil-works/a-pi-roam/v1";
-import {
-	type ConversationKey,
-	conversationId,
-	INPUT_ENTRY,
-	type ModelChoice,
-} from "@earendil-works/a-pi-roam/v1/harness";
-import type { ModelId, ProviderId } from "@earendil-works/a-pi-roam/v1/providers";
+} from "@danik-51/a-pi-roam/v1";
+import { type ConversationKey, conversationId, INPUT_ENTRY, type ModelChoice } from "@danik-51/a-pi-roam/v1/harness";
+import type { ModelId, ProviderId } from "@danik-51/a-pi-roam/v1/providers";
 import {
 	type ConversationView,
 	LiveDoc,
@@ -52,13 +47,13 @@ import {
 	type Message,
 	type WatchCall,
 	WorkerRuntime,
-} from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import {
 	type OpenHarness,
 	SessionHarness,
 	SessionSettings,
 	type SessionSettings as Settings,
-} from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
 import type { ConversationInfo, LocationOrNull, ModelChoiceOrNull, RunState, Spend } from "./contract.ts";
 import { MAIN_NAME, OwnAgent, type Report } from "./own.ts";
 import { sessionsPlugin } from "./plugin.ts";

@@ -1,10 +1,10 @@
 // Driving the scripted sign-in (`test/plugins/scripted-sign-in`) from a component test: what its starts do, and what the
 // attempt started last does next. The test file names the plugin (`// roam-test: plugins`).
 
-import { BACKGROUND_CONTEXT as context, type PersonId, type ThingId } from "@earendil-works/a-pi-roam/v1";
-import type { Attempt, AttemptId } from "@earendil-works/a-pi-roam/v1/auth";
-import { CredentialSignIns } from "@earendil-works/a-pi-roam/v1/server/auth";
-import { caseServer } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PersonId, type ThingId } from "@danik-51/a-pi-roam/v1";
+import type { Attempt, AttemptId } from "@danik-51/a-pi-roam/v1/auth";
+import { CredentialSignIns } from "@danik-51/a-pi-roam/v1/server/auth";
+import { caseServer } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	SCRIPTED_FLOW,
 	type ScriptedNotice,

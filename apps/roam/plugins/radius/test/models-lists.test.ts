@@ -27,10 +27,10 @@ import {
 	str,
 	union,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { type AnyModel, callerKey, openNodeSqliteDatabase } from "@earendil-works/a-pi-roam/v1/server";
-import { AccountCatalog } from "@earendil-works/a-pi-roam/v1/server/providers";
-import { TEST_PLACES, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { type AnyModel, callerKey, openNodeSqliteDatabase } from "@danik-51/a-pi-roam/v1/server";
+import { AccountCatalog } from "@danik-51/a-pi-roam/v1/server/providers";
+import { TEST_PLACES, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { signInRadius } from "../../../test/radius-stand-in.ts";
 import { eventually } from "../../../test/until.ts";
 import { RadiusAccountSignIn } from "../account-sign-in.ts";

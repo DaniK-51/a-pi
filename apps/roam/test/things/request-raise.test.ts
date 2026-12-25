@@ -17,9 +17,9 @@ import {
 	type Role,
 	type Rung,
 	str,
-} from "@earendil-works/a-pi-roam/v1";
-import { People, raiseAsServer, serveRequestTypes, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, thingsStore } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { People, raiseAsServer, serveRequestTypes, Things } from "@danik-51/a-pi-roam/v1/server";
+import { ids, thingsStore } from "@danik-51/a-pi-roam/v1/testing";
 import { TestArea } from "./kinds.ts";
 import { type World, world } from "./world.ts";
 

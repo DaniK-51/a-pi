@@ -3,10 +3,10 @@
 
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { BACKGROUND_CONTEXT as context, type GroupId, type PersonId } from "@earendil-works/a-pi-roam/v1";
-import { People } from "@earendil-works/a-pi-roam/v1/server";
-import { SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type GroupId, type PersonId } from "@danik-51/a-pi-roam/v1";
+import { People } from "@danik-51/a-pi-roam/v1/server";
+import { SignIns } from "@danik-51/a-pi-roam/v1/server/sign-in";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { caseServer } from "../../src/api/v1/testing/in-page/case-server.ts";
 
 /** Signs `person`, named `name`, in once more, as the browser `label`. */

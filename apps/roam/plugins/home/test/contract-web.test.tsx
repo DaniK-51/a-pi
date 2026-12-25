@@ -9,10 +9,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it, type TestContext } from "node:test";
-import type { KindName, ThingId } from "@earendil-works/a-pi-roam/v1";
-import { RadiusModels } from "@earendil-works/a-pi-roam/v1/radius";
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { AddIcon, SettingsIcon, useComponent } from "@earendil-works/a-pi-roam/v1/web";
+import type { KindName, ThingId } from "@danik-51/a-pi-roam/v1";
+import { RadiusModels } from "@danik-51/a-pi-roam/v1/radius";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { AddIcon, SettingsIcon, useComponent } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { type ReactNode, useEffect } from "react";
 import {

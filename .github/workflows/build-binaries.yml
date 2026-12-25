@@ -301,7 +301,7 @@ jobs:
             exit 1
           fi
 
-  # The a-pi-env daemon for every remote system @earendil-works/a-pi-env supports; the npm package ships them all.
+  # The a-pi-env daemon for every remote system @danik-51/a-pi-env supports; the npm package ships them all.
   # Built once for the whole run, from the release's commit: a-pi-roam-release takes the same artifacts (`daemons-built`).
   env-daemons:
     needs: a-pi-roam-commit

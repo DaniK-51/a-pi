@@ -12,9 +12,9 @@ import {
 	type PluginOrigin,
 	type PluginSourceKey,
 	uuidv7,
-} from "@earendil-works/a-pi-roam/v1";
-import { type Context, withAbortSignal } from "@earendil-works/chord/context";
-import { FetchRefused, fetchPlugin, type Plugin } from "@earendil-works/chord/plugins";
+} from "@danik-51/a-pi-roam/v1";
+import { type Context, withAbortSignal } from "@danik-51/chord/context";
+import { FetchRefused, fetchPlugin, type Plugin } from "@danik-51/chord/plugins";
 import { hostDependencyIn } from "../host-packages.ts";
 import { readPluginFile } from "../plugin-files.ts";
 import { pluginTsName, readManifest, reservedName } from "../plugin-manifest.ts";
@@ -92,7 +92,7 @@ export type StagingContext = {
 	readonly version: string;
 	/** The app's facet kinds. */
 	readonly kinds: readonly string[];
-	/** The packages a plugin's dependencies must not name: `@earendil-works/a-pi-roam` and the hosts' packages. */
+	/** The packages a plugin's dependencies must not name: `@danik-51/a-pi-roam` and the hosts' packages. */
 	readonly hostPackages: ReadonlySet<string>;
 	/** The copies folder (`<data>/plugin-copies`). */
 	readonly copies: string;
@@ -651,7 +651,7 @@ async function refuseNpmrc(tops: ReadonlySet<string>): Promise<void> {
 }
 
 /**
- * Refuses a package (`fields`, its `package.json`: a trust boundary) naming `@earendil-works/a-pi-roam` or a host package
+ * Refuses a package (`fields`, its `package.json`: a trust boundary) naming `@danik-51/a-pi-roam` or a host package
  * as a dependency.
  */
 function hostDependency(fields: Record<string, unknown>, name: string, at: Staging): void {

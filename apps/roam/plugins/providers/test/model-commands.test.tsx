@@ -9,11 +9,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, plugin, Translations } from "@earendil-works/a-pi-roam/v1";
-import { type ModelChoice, THINKING_LEVELS } from "@earendil-works/a-pi-roam/v1/harness";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { type Command, CommandScope, command, useCommand } from "@earendil-works/a-pi-roam/v1/web";
+import { defineFacet, plugin, Translations } from "@danik-51/a-pi-roam/v1";
+import { type ModelChoice, THINKING_LEVELS } from "@danik-51/a-pi-roam/v1/harness";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { type Command, CommandScope, command, useCommand } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { menuClosed, pickRow as pick, menuRows as rows } from "../../../test/command-menu.ts";
 import { onPlatform } from "../../../test/platform.ts";

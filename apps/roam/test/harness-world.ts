@@ -16,8 +16,8 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Extension } from "@earendil-works/a-pi-durable";
-import { createNodePiImages } from "@earendil-works/a-pi-durable/images/pi-images/node";
+import type { Extension } from "@danik-51/a-pi-durable";
+import { createNodePiImages } from "@danik-51/a-pi-durable/images/pi-images/node";
 import {
 	type ChordStore,
 	type Context,
@@ -40,18 +40,18 @@ import {
 	until,
 	Workspace,
 	type Writable,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	CodemodeKind,
 	DEFAULT_MAX_OUTPUT_TOKENS,
 	type InputAuthor,
 	PlacesToolsKind,
-} from "@earendil-works/a-pi-roam/v1/harness";
-import { ModelProvider } from "@earendil-works/a-pi-roam/v1/providers";
-import { callerKey } from "@earendil-works/a-pi-roam/v1/server";
-import { AgentKind } from "@earendil-works/a-pi-roam/v1/sessions";
-import { builtInPlugin, ids, placesTools, pluginFacet } from "@earendil-works/a-pi-roam/v1/testing";
-import { fauxProvider, WorkerBusy, WorkerRuntime } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/harness";
+import { ModelProvider } from "@danik-51/a-pi-roam/v1/providers";
+import { callerKey } from "@danik-51/a-pi-roam/v1/server";
+import { AgentKind } from "@danik-51/a-pi-roam/v1/sessions";
+import { builtInPlugin, ids, placesTools, pluginFacet } from "@danik-51/a-pi-roam/v1/testing";
+import { fauxProvider, WorkerBusy, WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";
 import {
 	type ExactPart,
 	type HarnessPart,
@@ -65,9 +65,9 @@ import {
 	type SessionObjects,
 	SessionSettings,
 	thingHarness,
-} from "@earendil-works/a-pi-roam/v1/worker/harness";
-import type { TelemetryContext } from "@earendil-works/a-pi-telemetry";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
+import type { TelemetryContext } from "@danik-51/a-pi-telemetry";
+import { openNodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 import { workerRuntime } from "../src/worker.ts";
 import { agentThingOf, type SessionsServer, sessionsServer } from "./sessions-server.ts";
 

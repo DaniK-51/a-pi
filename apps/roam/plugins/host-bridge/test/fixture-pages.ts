@@ -6,7 +6,7 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { Browser } from "@earendil-works/a-pi-roam/v1/testing";
+import { Browser } from "@danik-51/a-pi-roam/v1/testing";
 
 /** The fixture's folder. */
 export const FIXTURE = fileURLToPath(new URL("../spec/fixture/", import.meta.url));

@@ -6,8 +6,8 @@
 // the refresh token, which stays on the server. Plugin-internal: the worker's file servers (`file-server.ts`) and the
 // server (`file-credentials.ts`) use it.
 
-import { lit, method, obj, Server, SessionId, type Static, str, union } from "@earendil-works/a-pi-roam/v1";
-import { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import { lit, method, obj, Server, SessionId, type Static, str, union } from "@danik-51/a-pi-roam/v1";
+import { MachineId } from "@danik-51/a-pi-roam/v1/environments";
 import { McpAlias, McpUrl } from "./contract.ts";
 import { McpFilesId } from "./files-kind.ts";
 import { mcpPlugin } from "./plugin.ts";

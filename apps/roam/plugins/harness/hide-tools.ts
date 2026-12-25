@@ -4,8 +4,8 @@
 // agents don't hide what comes down to it), checked again in the write's commit, as Disable here and Inherit things
 // on the page.
 
-import { agentTool, bool, described, obj, ThingId, Workspace, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { chord } from "@earendil-works/a-pi-roam/v1/worker";
+import { agentTool, bool, described, obj, ThingId, Workspace, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { chord } from "@danik-51/a-pi-roam/v1/worker";
 import { answered, defineTool } from "./harness-part.ts";
 import { HIDE_TOOL, SHOW_THINGS_TOOL } from "./hide-cards.ts";
 import { PlaceArg, placeWith } from "./place-with.ts";

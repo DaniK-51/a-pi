@@ -13,7 +13,7 @@ import {
 	useNarrowViewport,
 	usePopup,
 	ViewAgendaIcon,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { IconButton } from "@earendil-works/elanor-react";
 import { useState } from "react";
 import type { PaneTabMenuProps } from "./contract.web.ts";

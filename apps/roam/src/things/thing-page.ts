@@ -15,7 +15,7 @@ import type {
 	ThingId,
 	ViewId,
 	WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type Held,
 	type Hold,
@@ -24,7 +24,7 @@ import {
 	useHeld,
 	useRegistry,
 	type ViewRoute,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { type ComponentType, createElement, useCallback } from "react";
 import { NO_READ } from "../api/v1/web/access.ts";
 import { useNamedHeld } from "../api/v1/web/held.ts";

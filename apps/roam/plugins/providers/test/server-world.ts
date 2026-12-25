@@ -24,24 +24,11 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import {
-	type Attempt,
-	type AttemptId,
-	CredentialSignIn,
-	type FlowName,
-	flowOf,
-} from "@earendil-works/a-pi-roam/v1/auth";
-import { CredentialFlows, CredentialSignIns } from "@earendil-works/a-pi-roam/v1/server/auth";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import {
-	builtInPlugin,
-	ids,
-	pluginFacet,
-	type TestThings,
-	thingsStore,
-	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { type Attempt, type AttemptId, CredentialSignIn, type FlowName, flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import { CredentialFlows, CredentialSignIns } from "@danik-51/a-pi-roam/v1/server/auth";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { builtInPlugin, ids, pluginFacet, type TestThings, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { agentThingOf } from "../../../test/sessions-server.ts";
 import { BY, editorIn } from "../../../test/things/kind-server.ts";
 import { Board } from "../../../test/things/kinds.ts";

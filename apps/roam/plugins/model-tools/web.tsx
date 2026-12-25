@@ -1,8 +1,8 @@
 // The model tools plugin's web facet: the kind's look, Settings part and make step, and its tools' cards.
 
-import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
-import { AutoAwesomeIcon, thingPage } from "@earendil-works/a-pi-roam/v1/web";
-import { toolCard } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { AutoAwesomeIcon, thingPage } from "@danik-51/a-pi-roam/v1/web";
+import { toolCard } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { ModelToolsKind } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { MODEL_CARDS } from "./model-cards.ts";

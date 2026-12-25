@@ -3,7 +3,7 @@
 // kind once per list value, so a keystroke walks only the kind's own things. A thing from above or from a place a chip
 // added names that workspace in its hint, so two documents named alike are told apart. A refused list is nothing found.
 
-import type { FacetSelf, MessageData, ThingKind, ThingListRow, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import type { FacetSelf, MessageData, ThingKind, ThingListRow, WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import {
 	type Target,
 	useErrorText,
@@ -12,7 +12,7 @@ import {
 	useMessageText,
 	useNames,
 	useThings,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { type ComponentType, useEffect, useMemo } from "react";
 import { type ThingSubject, thingMentionType } from "./contract.ts";
 import type { SourceItem, SourceProps } from "./contract.web.ts";

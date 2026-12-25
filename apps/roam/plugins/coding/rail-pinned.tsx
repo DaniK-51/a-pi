@@ -7,8 +7,8 @@
 // whatever a section draws. The list is the app's, held for the app's life: the rail stays mounted (a phone's drawer
 // keeps it while closed), and its screen is the app's, not the history entry's, so a move in the app opens no new list.
 
-import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { ErrorLine, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { ErrorLine, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { SideNavigation } from "@earendil-works/elanor-react";
 import { memo, useId, useMemo } from "react";
 import { type RailRow, RailRowView } from "./contract.web.ts";

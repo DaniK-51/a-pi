@@ -11,9 +11,9 @@ import { writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { after, afterEach, before, beforeEach, describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId, until } from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime, type WorkerRunner, WorkerRunners } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, refused, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type SessionId, until } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime, type WorkerRunner, WorkerRunners } from "@danik-51/a-pi-roam/v1/server";
+import { ids, refused, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { askServer } from "../src/local-socket.ts";
 import { Probe } from "./plugins/probe/contract.ts";
 import {
@@ -242,10 +242,10 @@ describe("applying to a session worker", () => {
 function wrapPlugin(pid: number): string {
 	return `import {
 	defineFacet,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	WorkerRunnerWraps,
-} from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 export default defineFacet((_host, self) =>
 	self.contribute(WorkerRunnerWraps, (inner) => ({
 		start: (address, ctx) => inner.start(address, ctx),

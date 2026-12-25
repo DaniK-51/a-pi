@@ -13,8 +13,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ControlPlugins } from "@earendil-works/a-pi-roam/v1/control";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { ControlPlugins } from "@danik-51/a-pi-roam/v1/control";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { back, gone, here, present } from "../../../test/world-page.tsx";
 import { callsOf, LIST, pluginNamed, pluginsApp, viewAt } from "./plugins-app.tsx";

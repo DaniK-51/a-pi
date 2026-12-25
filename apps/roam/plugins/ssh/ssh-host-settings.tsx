@@ -3,7 +3,7 @@
 // first passes the host-key check. Trust selects the keys; Save writes the connection and any replacement sign-in.
 // Of tests that overlap, only the one started last shows.
 
-import type { Context } from "@earendil-works/a-pi-roam/v1";
+import type { Context } from "@danik-51/a-pi-roam/v1";
 import {
 	type Access,
 	ErrorLine,
@@ -16,8 +16,8 @@ import {
 	useMessageText,
 	useThing,
 	useWatch,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { MachineSettingsExtras } from "@earendil-works/a-pi-roam/v1/web/environments";
+} from "@danik-51/a-pi-roam/v1/web";
+import { MachineSettingsExtras } from "@danik-51/a-pi-roam/v1/web/environments";
 import { Button, Form, Stack, Text } from "@earendil-works/elanor-react";
 import { type RefObject, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { type AddressDraft, AddressFields, addressOf } from "./address-fields.tsx";

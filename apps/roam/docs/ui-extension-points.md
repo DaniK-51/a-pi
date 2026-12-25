@@ -23,9 +23,9 @@ built-in view to hand them to (`BuiltIn`: `TitleBarView`, `CodingScreenTitle`, `
 (`AnswerFoot`).
 
 ```tsx
-import { defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { Components, componentOf } from "@earendil-works/a-pi-roam/v1/web";
-import { RailFootView } from "@earendil-works/a-pi-roam/v1/web/coding";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { Components, componentOf } from "@danik-51/a-pi-roam/v1/web";
+import { RailFootView } from "@danik-51/a-pi-roam/v1/web/coding";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [componentOf(RailFootView, MyFoot, { replaces: true })]);
@@ -174,12 +174,12 @@ Rules: target-api §18 ("Tool cards", the transcript's extension points, `Sessio
 swipe. Test plugin: `test/plugins/coding-phone-bar`.
 
 ```tsx
-import { defineFacet, type SessionId } from "@earendil-works/a-pi-roam/v1";
-import { Components, componentOf, useWorkspace } from "@earendil-works/a-pi-roam/v1/web";
-import { TitleBarTitle, TitleBarView, type TitleBarViewProps } from "@earendil-works/a-pi-roam/v1/web/chrome";
-import { CodingScreenTitle, type CodingScreenTitleProps, RailOpenItem } from "@earendil-works/a-pi-roam/v1/web/coding";
-import { useMachines } from "@earendil-works/a-pi-roam/v1/web/environments";
-import { useConversationLocation } from "@earendil-works/a-pi-roam/v1/web/sessions";
+import { defineFacet, type SessionId } from "@danik-51/a-pi-roam/v1";
+import { Components, componentOf, useWorkspace } from "@danik-51/a-pi-roam/v1/web";
+import { TitleBarTitle, TitleBarView, type TitleBarViewProps } from "@danik-51/a-pi-roam/v1/web/chrome";
+import { CodingScreenTitle, type CodingScreenTitleProps, RailOpenItem } from "@danik-51/a-pi-roam/v1/web/coding";
+import { useMachines } from "@danik-51/a-pi-roam/v1/web/environments";
+import { useConversationLocation } from "@danik-51/a-pi-roam/v1/web/sessions";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [
@@ -225,10 +225,10 @@ a `TitleBarView` replacement puts that item at the bar's end in the account's pl
 returns to Chat, so no strip is needed to get back.
 
 ```tsx
-import { defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { Components, componentOf, SheetFrame, useSheet } from "@earendil-works/a-pi-roam/v1/web";
-import { TitleBarItem, TitleBarView, type TitleBarViewProps } from "@earendil-works/a-pi-roam/v1/web/chrome";
-import { type SessionTabs, SessionStripView } from "@earendil-works/a-pi-roam/v1/web/coding";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { Components, componentOf, SheetFrame, useSheet } from "@danik-51/a-pi-roam/v1/web";
+import { TitleBarItem, TitleBarView, type TitleBarViewProps } from "@danik-51/a-pi-roam/v1/web/chrome";
+import { type SessionTabs, SessionStripView } from "@danik-51/a-pi-roam/v1/web/coding";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [

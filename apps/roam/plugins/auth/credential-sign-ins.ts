@@ -28,8 +28,8 @@ import {
 	untilAborted,
 	uuidv7,
 	type Watchable,
-} from "@earendil-works/a-pi-roam/v1";
-import { ModelsError } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { ModelsError } from "@danik-51/a-pi-roam/v1/server";
 import {
 	known,
 	noteOf,

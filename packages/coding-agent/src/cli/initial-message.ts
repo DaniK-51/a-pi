@@ -1,4 +1,4 @@
-import type { ImageContent } from "@earendil-works/a-pi-ai";
+import type { ImageContent } from "@danik-51/a-pi-ai";
 import type { Args } from "./args.ts";
 
 export interface InitialMessageInput {

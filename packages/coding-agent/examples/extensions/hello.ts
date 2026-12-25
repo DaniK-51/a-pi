@@ -2,8 +2,8 @@
  * Hello Tool - Minimal custom tool example
  */
 
-import { Type } from "@earendil-works/a-pi-ai";
-import { defineTool, type ExtensionAPI } from "@earendil-works/a-pi-coding-agent";
+import { Type } from "@danik-51/a-pi-ai";
+import { defineTool, type ExtensionAPI } from "@danik-51/a-pi-coding-agent";
 
 const helloTool = defineTool({
 	name: "hello",

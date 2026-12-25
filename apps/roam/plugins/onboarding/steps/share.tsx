@@ -11,9 +11,9 @@
 // else, Radius it knows does. So with Radius not signed in (or its plugin off) the tip has no sharing at all: Next alone,
 // going on at once, and the chip opens nothing more than its own sheet.
 
-import { sessionOf, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { Invite, Popover, useMessages } from "@earendil-works/a-pi-roam/v1/web";
-import { SessionHere } from "@earendil-works/a-pi-roam/v1/web/coding";
+import { sessionOf, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { Invite, Popover, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { SessionHere } from "@danik-51/a-pi-roam/v1/web/coding";
 import { Button } from "@earendil-works/elanor-react";
 import { useRef, useState } from "react";
 import { messages } from "../messages.ts";

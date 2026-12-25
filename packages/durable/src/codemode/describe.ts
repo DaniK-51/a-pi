@@ -6,14 +6,14 @@
  * selected extension's namespace is listed whether or not it has tools yet, so the section stays the same when an
  * extension's deferred tools come and go (an MCP server connecting); the tool's description never changes.
  */
-import type { CodemodeJsonSchema } from "@earendil-works/a-pi-codemode";
-import { renderToolSample } from "@earendil-works/a-pi-codemode/declarations";
+import type { CodemodeJsonSchema } from "@danik-51/a-pi-codemode";
+import { renderToolSample } from "@danik-51/a-pi-codemode/declarations";
 import {
 	CODEMODE_DESCRIPTION,
 	type DiscoveryCatalog,
 	offeredToolsLine,
 	codemodeSection as renderCodemodeSection,
-} from "@earendil-works/a-pi-codemode/discovery";
+} from "@danik-51/a-pi-codemode/discovery";
 import { declaredNamespaces } from "../harness/namespaces.ts";
 import type { Agent, Extension, ToolNamespace, ToolRegistration } from "../harness/types.ts";
 import { CODEMODE_INTERNAL_PREFIX, MODELS_DESCRIPTION } from "./models.ts";

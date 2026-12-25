@@ -12,10 +12,10 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type FolderPath, withAbortSignal } from "@earendil-works/a-pi-roam/v1";
-import { rankLabel } from "@earendil-works/a-pi-roam/v1/mentions";
-import { type ExecutionEnv, FileError, NodeExecutionEnv } from "@earendil-works/a-pi-roam/v1/server";
-import type { MachineHost } from "@earendil-works/a-pi-roam/v1/server/environments";
+import { BACKGROUND_CONTEXT as context, type FolderPath, withAbortSignal } from "@danik-51/a-pi-roam/v1";
+import { rankLabel } from "@danik-51/a-pi-roam/v1/mentions";
+import { type ExecutionEnv, FileError, NodeExecutionEnv } from "@danik-51/a-pi-roam/v1/server";
+import type { MachineHost } from "@danik-51/a-pi-roam/v1/server/environments";
 import { SEARCH_BOUNDS, SEARCH_MAX, searchFiles } from "../search.ts";
 
 let dir: string;

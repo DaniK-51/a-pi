@@ -11,7 +11,7 @@ import {
 	type ThingSettingsProps,
 	useHeld,
 	useMessages,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { Stack } from "@earendil-works/elanor-react";
 import { memo } from "react";
 import { SkillsKind, type SkillsSwitches } from "./contract.ts";

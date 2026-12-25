@@ -4,9 +4,9 @@
 // config and switch. Code mode lists the namespace in every request in one line; how to use it comes on demand
 // (`api("pi__docs__tools")`).
 
-import { contribute, defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { defineExtension } from "@earendil-works/a-pi-roam/v1/worker";
-import { HarnessPlugins, HeldThings, switchedTools, switchesTools } from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { contribute, defineFacet } from "@danik-51/a-pi-roam/v1";
+import { defineExtension } from "@danik-51/a-pi-roam/v1/worker";
+import { HarnessPlugins, HeldThings, switchedTools, switchesTools } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { DOCS_SWITCHES, DocsToolsKind } from "./contract.ts";
 import { DOCS_DESCRIPTION, DOCS_INSTRUCTIONS, docsTools } from "./docs-tools.ts";
 import { identitySection } from "./identity-section.ts";

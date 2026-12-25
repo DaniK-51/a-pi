@@ -29,7 +29,7 @@ import {
 	type WorkspaceKind,
 	type WorkspaceKindView,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { unlessNotGiven } from "./get-thing.ts";
 import { ROLE_FIX } from "./role-fix.ts";
 

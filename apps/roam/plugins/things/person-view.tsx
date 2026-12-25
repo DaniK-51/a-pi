@@ -4,7 +4,7 @@
 // account's rows (`AccountRows`: Profile, Preferences) and their sign-ins open the chrome's modal route of the
 // person's own at that section, over this page.
 
-import type { GroupId, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import type { GroupId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import {
 	KeyIcon,
 	PersonDetails,
@@ -16,9 +16,9 @@ import {
 	useMessages,
 	useNames,
 	ValueRow,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { MeModalRoute, meRoute } from "@earendil-works/a-pi-roam/v1/web/chrome";
-import { PersonName, useModalRouteHref } from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { MeModalRoute, meRoute } from "@danik-51/a-pi-roam/v1/web/chrome";
+import { PersonName, useModalRouteHref } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Heading } from "@earendil-works/elanor-react";
 import type { ReactNode } from "react";
 import { AccountRows } from "./account-rows.tsx";

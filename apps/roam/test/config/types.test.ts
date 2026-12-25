@@ -3,7 +3,7 @@
 // and a token read back from `ConfigFiles` that can't pass as a typed definition.
 
 import { describe, it } from "node:test";
-import { contribute, defineFacet, obj, opt, str } from "@earendil-works/a-pi-roam/v1";
+import { contribute, defineFacet, obj, opt, str } from "@danik-51/a-pi-roam/v1";
 import {
 	type ConfigFileDef,
 	ConfigFiles,
@@ -11,7 +11,7 @@ import {
 	configFile,
 	defineConfigFile,
 	shownValue,
-} from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 
 const KeysFile = defineConfigFile({
 	name: "acme.keys.json",

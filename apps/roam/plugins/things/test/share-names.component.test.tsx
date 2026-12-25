@@ -7,10 +7,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { partyKey, sessionOf } from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { DESKTOP, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
+import { partyKey, sessionOf } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { DESKTOP, PHONE } from "@danik-51/a-pi-roam/v1/testing";
 import { KitKind, Operator } from "../../../test/plugins/agent-kit/contract.ts";
 import agentKitWeb from "../../../test/plugins/agent-kit/web.tsx";
 import { sheetOf } from "./share-selectors.ts";

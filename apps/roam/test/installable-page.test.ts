@@ -10,8 +10,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { BROWSER_SKIP, type OpenedPage, openPage, owner, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, type OpenedPage, openPage, owner, PHONE } from "@danik-51/a-pi-roam/v1/testing";
 import { piSettings } from "./page-tools.ts";
 
 /**

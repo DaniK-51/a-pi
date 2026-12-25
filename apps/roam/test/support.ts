@@ -29,10 +29,10 @@ import {
 	Session,
 	SessionId,
 	str,
-} from "@earendil-works/a-pi-roam/v1";
-import { callerKey } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, type ServerError, type TestServerOptions } from "@earendil-works/a-pi-roam/v1/testing";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey } from "@danik-51/a-pi-roam/v1/server";
+import { ids, type ServerError, type TestServerOptions } from "@danik-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
 import { startOf as liveStart } from "../scripts/test-temp.ts";
 import { FACET_CACHE } from "../src/api/v1/testing/facet-cache.ts";
 import { HOST_EXPORTS } from "../src/api/v1/testing/host-exports.ts";
@@ -407,7 +407,7 @@ export function constantPlugin(name: string, value: string): string {
 	Session,
 	SessionId,
 	str,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 const Constant = plugin(${JSON.stringify(name)}).remote(${JSON.stringify(name)}, {
 	version: 1,
 	params: { session: SessionId },
@@ -422,8 +422,8 @@ export default defineFacet((host) => {
 
 /** The plugin `name` of the user's root, which contributes `source` as a head script run `when` it says. */
 export function scriptPlugin(name: string, source: string, when: "always" | "signedOut" = "signedOut"): string {
-	return `import { contribute, defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { PageHeadScripts } from "@earendil-works/a-pi-roam/v1/server";
+	return `import { contribute, defineFacet } from "@danik-51/a-pi-roam/v1";
+import { PageHeadScripts } from "@danik-51/a-pi-roam/v1/server";
 export default defineFacet((host) => {
 	contribute(host, "${name}.script", (self) => self.contribute(PageHeadScripts, { source: ${JSON.stringify(source)}, when: ${JSON.stringify(when)} }));
 });

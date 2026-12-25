@@ -25,9 +25,9 @@ import {
 	type WithTicks,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { OneThing, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
 import {
 	builtInPlugin,
 	ids,
@@ -36,7 +36,7 @@ import {
 	testPlugin,
 	thingsStore,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { agentThingOf } from "../../../test/sessions-server.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { type BackupId, BackupKind, type ChosenTarget, type TargetChoice } from "../contract.ts";

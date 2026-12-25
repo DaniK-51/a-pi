@@ -5,7 +5,7 @@
 // kilobytes), so the byte bound keeps a few large erases from filling the device's storage. An item someone erased
 // meanwhile is skipped by every change.
 
-import { arr, lit, nullable, obj, type Static, union } from "@earendil-works/a-pi-roam/v1";
+import { arr, lit, nullable, obj, type Static, union } from "@danik-51/a-pi-roam/v1";
 import { ItemChange, type ItemId, NewItem } from "./contract.ts";
 import { canvasWeb } from "./web-plugin.ts";
 

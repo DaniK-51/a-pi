@@ -19,7 +19,7 @@ import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
 import {
 	BROWSER_SKIP,
 	Browser,
@@ -29,7 +29,7 @@ import {
 	openPage,
 	PHONE,
 	SHOTS,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { eventually } from "./until.ts";
 
 const PROBE = "test/plugins/page-probe";

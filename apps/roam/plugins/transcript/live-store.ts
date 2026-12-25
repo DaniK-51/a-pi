@@ -4,7 +4,7 @@
 // once per frame, however fast the values come: a token re-renders the streaming answer alone, a slot's output its card
 // alone.
 
-import type { LiveState } from "@earendil-works/a-pi-roam/v1/web";
+import type { LiveState } from "@danik-51/a-pi-roam/v1/web";
 
 /** A tool slot as `pi.live` publishes it, as far as cards read it. */
 export type LiveSlot = NonNullable<LiveState["tools"]>[number];

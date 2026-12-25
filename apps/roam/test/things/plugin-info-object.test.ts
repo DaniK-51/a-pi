@@ -20,9 +20,9 @@ import {
 	type PluginSwitch,
 	type PluginVerdict,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { type DiscoveryRows, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, standInConfig } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { type DiscoveryRows, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { ids, standInConfig } from "@danik-51/a-pi-roam/v1/testing";
 import { FollowedValue } from "../../src/followed-value.ts";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { type World, world } from "./world.ts";

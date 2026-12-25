@@ -6,15 +6,15 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import type { EntryRecord } from "@earendil-works/a-pi-durable";
-import { BACKGROUND_CONTEXT as context, obj, plugin, untilAborted } from "@earendil-works/a-pi-roam/v1";
+import type { EntryRecord } from "@danik-51/a-pi-durable";
+import { BACKGROUND_CONTEXT as context, obj, plugin, untilAborted } from "@danik-51/a-pi-roam/v1";
 import {
 	fauxAssistantMessage,
 	fauxText,
 	fauxToolCall,
 	type SubmissionId,
 	section,
-} from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import { INPUT_ENTRY } from "../contract.ts";
 import type { OpenHarness } from "../contract.worker.ts";
 import { defineTool } from "../harness-part.ts";

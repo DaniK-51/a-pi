@@ -7,11 +7,11 @@
 // The slow source's searches wait for the test: `window.probeSearches[query].answer(labels)` (or `.refuse(why)`, a
 // refusal); `aborted` says whether its context was cancelled.
 
-import { defineFacet, invalid, Translations } from "@earendil-works/a-pi-roam/v1";
-import { rankLabel } from "@earendil-works/a-pi-roam/v1/mentions";
-import { DescriptionIcon, SearchIcon } from "@earendil-works/a-pi-roam/v1/web";
-import { mentionType, type SourceProps, useMentionSearch } from "@earendil-works/a-pi-roam/v1/web/mentions";
-import { composerPart, type TextSourceProps } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { defineFacet, invalid, Translations } from "@danik-51/a-pi-roam/v1";
+import { rankLabel } from "@danik-51/a-pi-roam/v1/mentions";
+import { DescriptionIcon, SearchIcon } from "@danik-51/a-pi-roam/v1/web";
+import { mentionType, type SourceProps, useMentionSearch } from "@danik-51/a-pi-roam/v1/web/mentions";
+import { composerPart, type TextSourceProps } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { useCallback, useEffect } from "react";
 import { mentionProbePlugin, messages, PlanMention, SlowMention } from "./contract.ts";
 

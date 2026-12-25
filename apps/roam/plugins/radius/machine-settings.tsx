@@ -3,7 +3,7 @@
 // is never shown where the part is read only.
 // One column, desktop and phone alike.
 
-import type { Context } from "@earendil-works/a-pi-roam/v1";
+import type { Context } from "@danik-51/a-pi-roam/v1";
 import {
 	ActionRow,
 	ConfirmSheet,
@@ -18,8 +18,8 @@ import {
 	useMessages,
 	useWatch,
 	ValueRow,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { MachineSettingsExtras } from "@earendil-works/a-pi-roam/v1/web/environments";
+} from "@danik-51/a-pi-roam/v1/web";
+import { MachineSettingsExtras } from "@danik-51/a-pi-roam/v1/web/environments";
 import { CopyButton, InlineCode, Text } from "@earendil-works/elanor-react";
 import { useState } from "react";
 import type { Listing, RadiusMachine, RadiusMachineRow } from "./contract.ts";

@@ -5,9 +5,9 @@
 // `overlap` of the component that asked for it (`useAction`; they may be out together, none waits): the model has no
 // context of its own.
 
-import type { EntryId } from "@earendil-works/a-pi-durable";
-import { type Context, isChordError, reportError, withAbortSignal } from "@earendil-works/a-pi-roam/v1";
-import type { EntriesPage, EntriesQuery, ImageRef } from "@earendil-works/a-pi-roam/v1/sessions";
+import type { EntryId } from "@danik-51/a-pi-durable";
+import { type Context, isChordError, reportError, withAbortSignal } from "@danik-51/a-pi-roam/v1";
+import type { EntriesPage, EntriesQuery, ImageRef } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	type Action,
 	ConversationTranscript,
@@ -15,7 +15,7 @@ import {
 	type EntryLoader,
 	type EntryRecord,
 	type TranscriptItem,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import type { UsageLedger } from "./conversation-figures.ts";
 import { LiveStore, type Schedule } from "./live-store.ts";
 import type { Gap } from "./rows.ts";

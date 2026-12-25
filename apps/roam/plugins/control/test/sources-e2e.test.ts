@@ -9,9 +9,9 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { after, afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type JsonValue } from "@earendil-works/a-pi-roam/v1";
-import { ServerCommands } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, owner, type TestServer, testServer } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type JsonValue } from "@danik-51/a-pi-roam/v1";
+import { ServerCommands } from "@danik-51/a-pi-roam/v1/server";
+import { ids, owner, type TestServer, testServer } from "@danik-51/a-pi-roam/v1/testing";
 import { folders, gitRepository, plugin } from "../../../test/plugin-sources/sources-server.ts";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { ControlPlugins } from "../contract.ts";
@@ -20,8 +20,7 @@ const { temp, clean } = folders();
 after(clean);
 
 /** A server facet that builds. */
-const SERVER_OK =
-	'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const SERVER_OK = 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 let server: TestServer | undefined;
 /** The folder source of `z.base`, installed before each case. */

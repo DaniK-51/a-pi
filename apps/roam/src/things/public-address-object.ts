@@ -1,6 +1,6 @@
 // The public addresses (`PublicAddresses`: a relay's, then a host name's) and the page's view of them (`PublicBase`).
 
-import { type FacetHost, keyedEntries, type PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
+import { type FacetHost, keyedEntries, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
 import { type PublicAddress, PublicAddresses } from "./contract.server.ts";
 import { PublicBase } from "./public-base.ts";
 

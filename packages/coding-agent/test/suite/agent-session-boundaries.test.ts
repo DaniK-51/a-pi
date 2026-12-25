@@ -1,5 +1,5 @@
-import type { AgentTool } from "@earendil-works/a-pi-agent-core";
-import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/a-pi-ai";
+import type { AgentTool } from "@danik-51/a-pi-agent-core";
+import { fauxAssistantMessage, fauxToolCall } from "@danik-51/a-pi-ai";
 import { Type } from "typebox";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createHarness, getMessageText, type Harness } from "./harness.ts";

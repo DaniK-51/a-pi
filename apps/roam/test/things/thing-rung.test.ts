@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { admin, editor, participant, type Role, viewer } from "@earendil-works/a-pi-roam/v1";
+import { admin, editor, participant, type Role, viewer } from "@danik-51/a-pi-roam/v1";
 import {
 	type CallerParties,
 	type RoleRowView,

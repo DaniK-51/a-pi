@@ -6,17 +6,8 @@
 import type { Stats } from "node:fs";
 import { lstat, readdir, readFile, readlink, rename, rm, stat, symlink, unlink, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import {
-	Artifact,
-	bool,
-	checkValue,
-	obj,
-	oneOf,
-	PluginSourceKey,
-	type Static,
-	str,
-} from "@earendil-works/a-pi-roam/v1";
-import type { Context } from "@earendil-works/chord/context";
+import { Artifact, bool, checkValue, obj, oneOf, PluginSourceKey, type Static, str } from "@danik-51/a-pi-roam/v1";
+import type { Context } from "@danik-51/chord/context";
 import { sameArtifact } from "./records.ts";
 import { reservedSourceName } from "./source.ts";
 

@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { renderToolOutputType } from "@earendil-works/a-pi-codemode/declarations";
+import { renderToolOutputType } from "@danik-51/a-pi-codemode/declarations";
 import {
 	createMcpResultSchema,
 	createMcpToolName,
@@ -12,8 +12,8 @@ import {
 	McpAuthRequiredError,
 	McpHttpError,
 	McpSessionExpiredError,
-} from "@earendil-works/a-pi-mcp";
-import { createInMemoryTransportPair, type InMemoryTransport } from "@earendil-works/a-pi-mcp/testing";
+} from "@danik-51/a-pi-mcp";
+import { createInMemoryTransportPair, type InMemoryTransport } from "@danik-51/a-pi-mcp/testing";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { InMemoryAuthStorageBackend } from "../src/core/auth-storage.ts";
 import {

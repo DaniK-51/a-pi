@@ -5,7 +5,7 @@
 // layer; it names every value field for a kind whose lock withholds ticks (a whole-switch lock: ticks can't be
 // withheld per field), else the fields the files set (all of them for a lock with no value). Pure.
 
-import { checkValue, type JsonValue } from "@earendil-works/a-pi-roam/v1";
+import { checkValue, type JsonValue } from "@danik-51/a-pi-roam/v1";
 import { CONFIG_LAYERS, type ConfigLayer } from "../api/v1/shared/config-layer.ts";
 import { pointerOf } from "../config/display.ts";
 import type { KindFacts } from "./kind-facts.ts";

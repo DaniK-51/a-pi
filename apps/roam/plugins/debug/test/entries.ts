@@ -1,7 +1,7 @@
 // Durable entries as a session stores them, for the debug plugin's tests: an input, model responses with tool calls,
 // tool results (one a script's, with the calls it made), a prompt change and a compaction.
 
-import type { AssistantMessage, EntryRecord, JsonObject, Message } from "@earendil-works/a-pi-roam/v1/worker";
+import type { AssistantMessage, EntryRecord, JsonObject, Message } from "@danik-51/a-pi-roam/v1/worker";
 
 /** A model response's usage: `input` fresh, `cacheRead` from the cache, `output` out, at a cost of `cost`. */
 export function usage(input: number, cacheRead: number, output: number, cost: number): AssistantMessage["usage"] {

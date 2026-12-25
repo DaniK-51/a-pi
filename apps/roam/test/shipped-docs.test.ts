@@ -15,7 +15,7 @@ import { join, normalize } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
 import { ROOT } from "../src/install.ts";
 import { PLUGIN_TEXT_MAX } from "../src/plugin-files.ts";
 import { readShippedDoc, SHIPPED_DOCS, statShippedDoc } from "../src/shipped-docs.ts";

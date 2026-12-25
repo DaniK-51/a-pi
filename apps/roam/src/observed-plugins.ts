@@ -40,9 +40,9 @@ import {
 	type ProblemRow,
 	type ReloadReport,
 	type Watchable,
-} from "@earendil-works/a-pi-roam/v1";
-import type { DiscoveryRows } from "@earendil-works/a-pi-roam/v1/server";
-import type { Context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-roam/v1";
+import type { DiscoveryRows } from "@danik-51/a-pi-roam/v1/server";
+import type { Context } from "@danik-51/chord/context";
 import type {
 	AcceptInstall,
 	AppliedChanges,
@@ -57,8 +57,8 @@ import type {
 	PluginsState,
 	RolloutResult,
 	RolloutStep,
-} from "@earendil-works/chord/plugins";
-import type { WatchHandle } from "@earendil-works/chord/watch";
+} from "@danik-51/chord/plugins";
+import type { WatchHandle } from "@danik-51/chord/watch";
 import { restartOnly } from "./accepted-installs.ts";
 import { type AppliedIdentity, AppliedPlugins, type NameOf } from "./applied-plugins.ts";
 import { BaseCodeChanges } from "./base-code-changes.ts";

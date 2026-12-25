@@ -23,7 +23,7 @@ import {
 	ThinkingLevelMapSchema,
 	unknown,
 	unsafe,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 
 /** models.json as the config file reader checks it: `providers` required, each entry checked by its owner. */
 export const ModelsFileRoot = obj({ providers: map(unknown()) });

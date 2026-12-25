@@ -13,10 +13,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { type Ctx, BACKGROUND_CONTEXT as context, type PiRoamPrincipal, until } from "@earendil-works/a-pi-roam/v1";
-import { Machines } from "@earendil-works/a-pi-roam/v1/environments";
-import { type ExecutionEnv, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { MachineConnections, reachMachine } from "@earendil-works/a-pi-roam/v1/server/environments";
+import { type Ctx, BACKGROUND_CONTEXT as context, type PiRoamPrincipal, until } from "@danik-51/a-pi-roam/v1";
+import { Machines } from "@danik-51/a-pi-roam/v1/environments";
+import { type ExecutionEnv, Things } from "@danik-51/a-pi-roam/v1/server";
+import { MachineConnections, reachMachine } from "@danik-51/a-pi-roam/v1/server/environments";
 import {
 	ids,
 	owner as machineOwner,
@@ -26,9 +26,9 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
-import { withChordHost } from "@earendil-works/a-pi-roam/v1/worker";
-import { MachineEnvs } from "@earendil-works/a-pi-roam/v1/worker/environments";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { withChordHost } from "@danik-51/a-pi-roam/v1/worker";
+import { MachineEnvs } from "@danik-51/a-pi-roam/v1/worker/environments";
 import { talked } from "../../../test/program.ts";
 import { signInRadius } from "../../../test/radius-stand-in.ts";
 import { eventually } from "../../../test/until.ts";

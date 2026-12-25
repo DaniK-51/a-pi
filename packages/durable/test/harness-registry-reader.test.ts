@@ -1,4 +1,4 @@
-import { createModels } from "@earendil-works/a-pi-ai/models";
+import { createModels } from "@danik-51/a-pi-ai/models";
 import {
 	arr,
 	createHost,
@@ -10,8 +10,8 @@ import {
 	type Native,
 	type RegistryTable,
 	str,
-} from "@earendil-works/chord";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+} from "@danik-51/chord";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/chord/context";
 import { describe, expect, it } from "vitest";
 import {
 	createRegistry,

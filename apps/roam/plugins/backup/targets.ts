@@ -12,8 +12,8 @@ import {
 	type Schema,
 	type SessionId,
 	type TableItem,
-} from "@earendil-works/a-pi-roam/v1";
-import type { SessionSyncStore } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import type { SessionSyncStore } from "@danik-51/a-pi-roam/v1/server";
 import type { TargetChoice } from "./contract.ts";
 import { messages } from "./messages.ts";
 import type { DeviceId } from "./own.ts";

@@ -15,15 +15,10 @@ import type {
 	ThingId,
 	ViewId,
 	WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { compareNames, Pi, sessionOf } from "@earendil-works/a-pi-roam/v1";
-import {
-	type MentionPart,
-	mentionPart,
-	thingMentionType,
-	WorkspaceMention,
-} from "@earendil-works/a-pi-roam/v1/mentions";
-import { SessionMention, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { compareNames, Pi, sessionOf } from "@danik-51/a-pi-roam/v1";
+import { type MentionPart, mentionPart, thingMentionType, WorkspaceMention } from "@danik-51/a-pi-roam/v1/mentions";
+import { SessionMention, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	type Destination,
 	type GroupedRows,
@@ -38,7 +33,7 @@ import {
 	type RegisteredApps,
 	type Target,
 	type WholeHold,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import type { ComponentType } from "react";
 import { codingRoute } from "./app-route.ts";
 import type { CodingRailRow, CodingRailSection, RailAction, RailRow, RowPresence } from "./contract.web.ts";

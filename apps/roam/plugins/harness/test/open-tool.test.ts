@@ -13,9 +13,9 @@ import {
 	sessionOf,
 	uuidv7,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { makeThing, makeWorkspace, Things } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { makeThing, makeWorkspace, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	ids,
 	owner as machineOwner,
@@ -29,8 +29,8 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall, withChordHost } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall, withChordHost } from "@danik-51/a-pi-roam/v1/worker";
 import { OPEN_TOOL } from "../open-shown.ts";
 import { Shows } from "../shown-things.ts";
 import { thingsExtension } from "./world.ts";

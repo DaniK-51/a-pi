@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { EntryRecord } from "@earendil-works/a-pi-roam/v1/web";
+import type { EntryRecord } from "@danik-51/a-pi-roam/v1/web";
 import { openedTexts, Reveals } from "../reveals.ts";
 import { answerKey, type Row, thoughtId } from "../rows.ts";
 

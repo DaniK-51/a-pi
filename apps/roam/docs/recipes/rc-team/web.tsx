@@ -2,7 +2,7 @@
 // piece, a badge view of persons, an overview on every workspace, a sessions view on Pi and a documents view on teams, the
 // teams' home app and its tile on Home, a chip in coding sessions' headers and its parts of the coding app's rail (`coding.tsx`), the message of the
 // day with its Settings part (`motd-settings.tsx`); its texts.
-import { defineFacet, Pi, Translations } from "@earendil-works/a-pi-roam/v1";
+import { defineFacet, Pi, Translations } from "@danik-51/a-pi-roam/v1";
 import {
 	appView,
 	GroupIcon,
@@ -11,10 +11,10 @@ import {
 	thingPage,
 	workspacePage,
 	workspaceView,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { CodingRailActions, CodingRailRows, CodingRailSections } from "@earendil-works/a-pi-roam/v1/web/coding";
-import { homePart } from "@earendil-works/a-pi-roam/v1/web/home";
-import { SessionParts } from "@earendil-works/a-pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web";
+import { CodingRailActions, CodingRailRows, CodingRailSections } from "@danik-51/a-pi-roam/v1/web/coding";
+import { homePart } from "@danik-51/a-pi-roam/v1/web/home";
+import { SessionParts } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { Badge } from "./badge.tsx";
 import { OPEN_BOARD, TEAM_ROWS, TEAMS_SECTION } from "./coding.tsx";
 import {

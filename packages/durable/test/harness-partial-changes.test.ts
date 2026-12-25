@@ -3,9 +3,9 @@ import {
 	type AssistantMessageEvent,
 	type ToolCall,
 	ToolCallArgumentsStream,
-} from "@earendil-works/a-pi-ai";
-import { type Op, track } from "@earendil-works/chord/delta";
-import { copyJson } from "@earendil-works/chord/json";
+} from "@danik-51/a-pi-ai";
+import { type Op, track } from "@danik-51/chord/delta";
+import { copyJson } from "@danik-51/chord/json";
 import { describe, expect, it } from "vitest";
 import type { LiveState } from "../src/harness/live.ts";
 import { PartialChanges, type PartialMessage } from "../src/harness/partial-changes.ts";

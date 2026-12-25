@@ -8,12 +8,12 @@
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { hostname, tmpdir, userInfo } from "node:os";
 import { join } from "node:path";
-import { createNodePiImages } from "@earendil-works/a-pi-durable/images/pi-images/node";
-import { BACKGROUND_CONTEXT, type PiRoamPrincipal, Server, Session } from "@earendil-works/a-pi-roam/v1";
-import type { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { callerKey } from "@earendil-works/a-pi-roam/v1/server";
-import { builtInPlugin, ids, pluginFacet } from "@earendil-works/a-pi-roam/v1/testing";
-import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
+import { createNodePiImages } from "@danik-51/a-pi-durable/images/pi-images/node";
+import { BACKGROUND_CONTEXT, type PiRoamPrincipal, Server, Session } from "@danik-51/a-pi-roam/v1";
+import type { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { callerKey } from "@danik-51/a-pi-roam/v1/server";
+import { builtInPlugin, ids, pluginFacet } from "@danik-51/a-pi-roam/v1/testing";
+import { InMemoryTelemetryContext } from "@danik-51/a-pi-telemetry";
 import {
 	type Address,
 	type ChordStore,
@@ -25,10 +25,10 @@ import {
 	memoryLinkPair,
 	openStore,
 	sqliteBackend,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import { createHttp, type HttpError } from "@earendil-works/chord/http";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+} from "@danik-51/chord";
+import type { Context } from "@danik-51/chord/context";
+import { createHttp, type HttpError } from "@danik-51/chord/http";
+import { openNodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 import { SERVER, workerPrincipal } from "../src/app.ts";
 import { openConfig } from "../src/config/config-reader.ts";
 import { configPlaces, NO_ADMIN } from "../src/config/places.ts";

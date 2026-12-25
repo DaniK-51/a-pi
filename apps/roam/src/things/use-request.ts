@@ -7,8 +7,8 @@ import {
 	isChordError,
 	type JsonValue,
 	type PersonId,
-} from "@earendil-works/a-pi-roam/v1";
-import { PageConnection, useAction, useHeld, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1";
+import { PageConnection, useAction, useHeld, useRegistry } from "@danik-51/a-pi-roam/v1/web";
 import { createElement, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { accessOf } from "./inbox-revision.ts";
 import { Me } from "./me.ts";

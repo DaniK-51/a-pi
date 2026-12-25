@@ -2,7 +2,7 @@
 // with a fixed badge whose page words its fixed things' line, a bare one made with a fixed badge whose page words
 // none (the things layer's generic line), and helpers seeded in Pi that only agents are let in on.
 
-import { obj } from "@earendil-works/a-pi-roam/v1";
+import { obj } from "@danik-51/a-pi-roam/v1";
 import { fixedProbePlugin } from "./plugin.ts";
 
 /** A message of the fixtures. */

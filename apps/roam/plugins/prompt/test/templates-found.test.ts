@@ -9,8 +9,8 @@ import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { FileError, NodeExecutionEnv } from "@earendil-works/a-pi-roam/v1/server";
+import { type Context, BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { FileError, NodeExecutionEnv } from "@danik-51/a-pi-roam/v1/server";
 import type { Where } from "../machine-paths.ts";
 import { foundTemplates } from "../templates-found.ts";
 

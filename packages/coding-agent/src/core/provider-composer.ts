@@ -27,9 +27,9 @@ import {
 	type SimpleStreamOptions,
 	type StreamOptions,
 	type TranscriptContext,
-} from "@earendil-works/a-pi-ai";
-import { getApiProvider, getClassifierApiProvider, getImagesApiProvider } from "@earendil-works/a-pi-ai/compat";
-import { classifierErrorResult, imageErrorResult } from "@earendil-works/a-pi-ai/utils/model-operations";
+} from "@danik-51/a-pi-ai";
+import { getApiProvider, getClassifierApiProvider, getImagesApiProvider } from "@danik-51/a-pi-ai/compat";
+import { classifierErrorResult, imageErrorResult } from "@danik-51/a-pi-ai/utils/model-operations";
 import type {
 	ModelConfig,
 	ModelsJsonClassifierModelOverride,

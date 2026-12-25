@@ -1,6 +1,6 @@
 // The box machine's page facet (test code): its catalog, so a page that draws a box's ticks names Edit.
 
-import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
 import { boxMachinePlugin } from "./plugin.ts";
 
 /** The fixture's texts. */

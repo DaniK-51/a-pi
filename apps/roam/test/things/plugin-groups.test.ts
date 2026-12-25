@@ -9,8 +9,8 @@ import {
 	type PluginFacet,
 	type Source,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ids, within } from "@danik-51/a-pi-roam/v1/testing";
 import { PluginGroupSources, ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";
 import { world } from "./world.ts";

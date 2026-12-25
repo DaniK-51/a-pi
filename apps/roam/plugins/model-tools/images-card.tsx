@@ -3,9 +3,9 @@
 // conversation, as an answer's path does) and "Generated". The images are its subject's (a settled script's call keeps
 // only that), else its answer's (the call's output: `Generated` as JSON, its images' data left out).
 
-import { type JsonValue, lastName } from "@earendil-works/a-pi-roam/v1";
-import { ImageIcon, useMessages } from "@earendil-works/a-pi-roam/v1/web";
-import { type ItemCall, PathChip } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { type JsonValue, lastName } from "@danik-51/a-pi-roam/v1";
+import { ImageIcon, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { type ItemCall, PathChip } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { FileCard, Stack } from "@earendil-works/elanor-react";
 import styles from "./images-card.module.css";
 import { messages } from "./messages.ts";

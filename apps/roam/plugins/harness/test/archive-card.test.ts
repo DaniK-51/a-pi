@@ -3,8 +3,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { MessageData, SessionId } from "@earendil-works/a-pi-roam/v1";
-import type { CardCall, ToolCard } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import type { MessageData, SessionId } from "@danik-51/a-pi-roam/v1";
+import type { CardCall, ToolCard } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { ARCHIVE_CARD, ARCHIVE_TOOL, RESTORE_CARD, RESTORE_TOOL } from "../archive-card.ts";
 
 /** A done call of tool `name`. */

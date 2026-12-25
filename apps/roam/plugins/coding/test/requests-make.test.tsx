@@ -8,13 +8,13 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type KindName, NAME_MAX, Request, type RequestId } from "@earendil-works/a-pi-roam/v1";
-import { type AttemptId, CredentialSignIn, flowOf } from "@earendil-works/a-pi-roam/v1/auth";
-import { WidgetKind } from "@earendil-works/a-pi-roam/v1/html-widgets";
-import { builtInKindOf, COMPATIBLE_APIS, CompatibleKind } from "@earendil-works/a-pi-roam/v1/providers";
-import { PHONE } from "@earendil-works/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { ThingRequestForm } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { type KindName, NAME_MAX, Request, type RequestId } from "@danik-51/a-pi-roam/v1";
+import { type AttemptId, CredentialSignIn, flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import { WidgetKind } from "@danik-51/a-pi-roam/v1/html-widgets";
+import { builtInKindOf, COMPATIBLE_APIS, CompatibleKind } from "@danik-51/a-pi-roam/v1/providers";
+import { PHONE } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { ThingRequestForm } from "@danik-51/a-pi-roam/v1/web/kit";
 import { fireEvent, waitFor, within } from "@testing-library/dom";
 import type { CodingTree } from "../../../test/coding-page.tsx";
 import { CardKind, Shape } from "../../../test/plugins/chrome-kinds/contract.ts";

@@ -77,8 +77,8 @@ part_of() {
 		part = "app"
 		if (index($1, "Contents/Frameworks/Sparkle.framework/") == 1) part = "sparkle"
 		else if (index($1, runtime "node/") == 1) part = "node"
-		else if (index($1, modules "@earendil-works/a-pi-env/bin/") == 1) part = "daemons"
-		else if (index($1, modules "@earendil-works/") == 1) part = "earendil"
+		else if (index($1, modules "@danik-51/a-pi-env/bin/") == 1) part = "daemons"
+		else if (index($1, modules "@danik-51/") == 1) part = "earendil"
 		else if (index($1, modules) == 1) part = "third-party"
 		else if (index($1, runtime) == 1) part = "runtime"
 		files[part]++; bytes[part] += $2; total += $2; count++

@@ -7,8 +7,8 @@ import {
 	STORAGE_WRITE_BENCHMARKS,
 	seedStorageBenchmark,
 	seedStorageWriteBenchmark,
-} from "@earendil-works/a-pi-durable/testing";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-durable/testing";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import { afterAll, bench, describe } from "vitest";
 import { openNodeJsonlStorage } from "../src/storage/jsonl/node.ts";
 import { MemoryStorage } from "../src/storage/memory.ts";

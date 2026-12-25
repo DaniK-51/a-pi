@@ -9,16 +9,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type ThingId, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import type { InputAuthor } from "@earendil-works/a-pi-roam/v1/harness";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import {
-	BROWSER_SKIP,
-	DESKTOP,
-	owner as machineOwner,
-	PHONE,
-	type Viewport,
-} from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type ThingId, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { InputAuthor } from "@danik-51/a-pi-roam/v1/harness";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { BROWSER_SKIP, DESKTOP, owner as machineOwner, PHONE, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
 import { address, thingPane } from "../../../test/coding-area.ts";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { press } from "../../../test/page-tools.ts";

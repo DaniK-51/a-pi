@@ -12,7 +12,7 @@
 // (`changelogSince`; with no such heading the whole CHANGELOG, saying earlier versions aren't marked), the boundary the
 // source's record keeps per plugin.
 
-import { changelogSince, type PluginName, type PluginText, shownVersion } from "@earendil-works/a-pi-roam/v1";
+import { changelogSince, type PluginName, type PluginText, shownVersion } from "@danik-51/a-pi-roam/v1";
 import {
 	type ControlPlugins,
 	outcomeUnsettled,
@@ -20,7 +20,7 @@ import {
 	type SourceRow,
 	type SourceState,
 	type SourcesChanged,
-} from "@earendil-works/a-pi-roam/v1/control";
+} from "@danik-51/a-pi-roam/v1/control";
 import {
 	ConfirmSheet,
 	ErrorLine,
@@ -34,8 +34,8 @@ import {
 	useMessages,
 	usePageSlot,
 	ValueRow,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { usePluginInfo } from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { usePluginInfo } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Markdown } from "@earendil-works/elanor-markdown/react";
 import { Button, Stack, Text } from "@earendil-works/elanor-react";
 import { useMemo, useState } from "react";

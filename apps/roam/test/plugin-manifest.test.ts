@@ -9,8 +9,8 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { MANIFEST_BOUNDS, type PluginName, plugin } from "@earendil-works/a-pi-roam/v1";
-import * as web from "@earendil-works/a-pi-roam/v1/web";
+import { MANIFEST_BOUNDS, type PluginName, plugin } from "@danik-51/a-pi-roam/v1";
+import * as web from "@danik-51/a-pi-roam/v1/web";
 import { pluginNameProblem } from "../src/api/v1/shared/plugin.ts";
 import { PLUGIN_ICONS, pluginTsName, quoted, readManifest, reservedName } from "../src/plugin-manifest.ts";
 
@@ -221,7 +221,7 @@ describe("pluginTsName", () => {
 		const text = `// The maker of the Markdown documents plugin's names (target §2, "Names"): each is
 // \`pi.markdown-documents.<short>\`.
 
-import { plugin } from "@earendil-works/a-pi-roam/v1";
+import { plugin } from "@danik-51/a-pi-roam/v1";
 
 /** The maker of the plugin's names. */
 export const markdownDocumentsPlugin = plugin("pi.markdown-documents");
@@ -272,7 +272,7 @@ export const markdownDocumentsPlugin = plugin("pi.markdown-documents");
 		assert.equal(pluginTsName(computed).kind, "declined");
 		assert.equal(
 			pluginTsName(
-				'import { plugin } from "@earendil-works/a-pi-roam/v1"; // export const old = plugin("pi.markdown-documents");\nexport const p = plugin(name);',
+				'import { plugin } from "@danik-51/a-pi-roam/v1"; // export const old = plugin("pi.markdown-documents");\nexport const p = plugin(name);',
 			).kind,
 			"declined",
 		);

@@ -4,8 +4,8 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createModels } from "@earendil-works/a-pi-ai/models";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+import { createModels } from "@danik-51/a-pi-ai/models";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import { createRegistry, defineExtension, defineTask, Harness } from "../../src/index.ts";
 import { openNodeSqliteStorage } from "../../src/storage/sqlite/node.ts";
 

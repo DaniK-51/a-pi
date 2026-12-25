@@ -1,4 +1,4 @@
-import type { CredentialStore } from "@earendil-works/a-pi-ai";
+import type { CredentialStore } from "@danik-51/a-pi-ai";
 import { ModelRegistry } from "../src/core/model-registry.ts";
 import { ModelRuntime } from "../src/core/model-runtime.ts";
 import { InMemoryCodingAgentModelsStore } from "../src/core/models-store.ts";

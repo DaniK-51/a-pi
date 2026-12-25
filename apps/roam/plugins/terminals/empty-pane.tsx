@@ -2,14 +2,7 @@
 // over what the pane says, with New terminal where the person may use the session's machine and, when they may use
 // another machine, "On another machine…". Where New opens is the footer's (`OpensFooter`), as a terminal's place is.
 
-import {
-	AddIcon,
-	Menu,
-	TerminalIcon,
-	useMessages,
-	useNarrowViewport,
-	usePopup,
-} from "@earendil-works/a-pi-roam/v1/web";
+import { AddIcon, Menu, TerminalIcon, useMessages, useNarrowViewport, usePopup } from "@danik-51/a-pi-roam/v1/web";
 import { Button, EmptyState } from "@earendil-works/elanor-react";
 import { messages } from "./messages.ts";
 import { MachineItems, openHere } from "./new-terminal.tsx";

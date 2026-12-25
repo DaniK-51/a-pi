@@ -5,7 +5,7 @@
 // so only the link sets them.
 
 import { randomBytes, timingSafeEqual } from "node:crypto";
-import type { HttpRelay, HttpRequest } from "@earendil-works/a-pi-roam/v1/server";
+import type { HttpRelay, HttpRequest } from "@danik-51/a-pi-roam/v1/server";
 import type { RequestHead } from "./remote-protocol.ts";
 
 /** The relay's name: Chord's provenance of the requests it verified (`{ kind: "relayed", relay }`). */

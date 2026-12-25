@@ -4,8 +4,8 @@
 
 import { readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { testServer } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { testServer } from "@danik-51/a-pi-roam/v1/testing";
 import { onlyBuiltIns, PROBE } from "./support.ts";
 
 const server = await testServer({ plugins: [PROBE], leaveOut: onlyBuiltIns("runner") }, context);

@@ -4,8 +4,8 @@
 // thing on the server; each section loads what it shows, again whenever Durable's live task graph settles after a
 // change, so a running agent's trace grows as it works.
 
-import type { SessionId } from "@earendil-works/a-pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
+import type { SessionId } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
 import {
 	ErrorLine,
 	NotAvailable,
@@ -14,9 +14,9 @@ import {
 	useMessages,
 	usePopup,
 	type ViewRoute,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { useSessionAgent } from "@earendil-works/a-pi-roam/v1/web/sessions";
-import type { SidePartProps } from "@earendil-works/a-pi-roam/v1/web/transcript";
+} from "@danik-51/a-pi-roam/v1/web";
+import { useSessionAgent } from "@danik-51/a-pi-roam/v1/web/sessions";
+import type { SidePartProps } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { Dropdown, IconButton, Tabs, Text } from "@earendil-works/elanor-react";
 import { useState } from "react";
 import { ContextSection } from "./context-section.tsx";

@@ -17,9 +17,9 @@
 // upload the code before still runs keeps its progress shown. Each file's name is in its state, so code that never had
 // the file names it without reading the draft.
 
-import type { Host, PersonId } from "@earendil-works/a-pi-roam/v1";
-import { type SlotHandle, slotOf, useHost } from "@earendil-works/a-pi-roam/v1/web";
-import type { MentionChip } from "@earendil-works/a-pi-roam/v1/web/mentions";
+import type { Host, PersonId } from "@danik-51/a-pi-roam/v1";
+import { type SlotHandle, slotOf, useHost } from "@danik-51/a-pi-roam/v1/web";
+import type { MentionChip } from "@danik-51/a-pi-roam/v1/web/mentions";
 import { isUpload, type Message, type MessageChip, type UploadChip } from "./chips.tsx";
 import type { Attach, AttachReport, UploadFailure } from "./contract.web.ts";
 import type { DraftStore } from "./draft.ts";

@@ -25,9 +25,9 @@ import {
 	type TranslationIndex,
 	Translations,
 	translationsFacet,
-} from "@earendil-works/a-pi-roam/v1";
-import { BROWSER_SKIP } from "@earendil-works/a-pi-roam/v1/testing";
-import { messageOf } from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP } from "@danik-51/a-pi-roam/v1/testing";
+import { messageOf } from "@danik-51/a-pi-roam/v1/web";
 import { messageText } from "../../src/things/texts.ts";
 
 import { closeChecked, type HooksWorld, hooksWorld, takeMessageReports } from "../hooks-world.ts";

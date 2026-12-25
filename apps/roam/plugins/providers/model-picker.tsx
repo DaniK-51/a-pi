@@ -4,8 +4,8 @@
 // ("Personal Radius" and "Radius" apart, though both are Radius). A ghost trigger has no ▾ (Max's Composer spec,
 // its footer's pickers): its fill under the pointer says it is a control.
 
-import { map, num, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import type { ModelChoice, ThinkingLevel } from "@earendil-works/a-pi-roam/v1/harness";
+import { map, num, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { ModelChoice, ThinkingLevel } from "@danik-51/a-pi-roam/v1/harness";
 import {
 	AddThing,
 	CheckIcon,
@@ -18,7 +18,7 @@ import {
 	usePopup,
 	ValueRow,
 	WarningIcon,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import {
 	Button,
 	Dropdown,

@@ -1,10 +1,10 @@
 // What the rail's component tests share (`rail-view.component.test.tsx`, `rail-rename.test.tsx`, `rail-pinned.test.tsx`): the
 // phone's drawer opened, a level's own items in order, and the path in the coding app at one of its pieces.
 
-import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { CodingApp } from "@earendil-works/a-pi-roam/v1/coding";
-import type { Viewport } from "@earendil-works/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { CodingApp } from "@danik-51/a-pi-roam/v1/coding";
+import type { Viewport } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { present } from "../../../test/world-page.tsx";
 
 /** On a phone, opens the rail's drawer with ☰ (a desktop's rail shows already). */

@@ -1,6 +1,6 @@
 // The late address (test code): the scripted sign-in waits for it, so a case sees an attempt that has no address yet.
 
-import { method, Server } from "@earendil-works/a-pi-roam/v1";
+import { method, Server } from "@danik-51/a-pi-roam/v1";
 import { lateAddressPlugin } from "./plugin.ts";
 
 /** The provider's sign-in page, the attempt's address once told. */

@@ -1,7 +1,7 @@
 // A path as crumbs, each a tap going there (the folder and file pickers, the Files pane).
 
-import { pathBelow, pathOf, pathParts } from "@earendil-works/a-pi-roam/v1";
-import { ChevronRightIcon, FolderOpenIcon, Menu, useMessages, usePopup } from "@earendil-works/a-pi-roam/v1/web";
+import { pathBelow, pathOf, pathParts } from "@danik-51/a-pi-roam/v1";
+import { ChevronRightIcon, FolderOpenIcon, Menu, useMessages, usePopup } from "@danik-51/a-pi-roam/v1/web";
 import { Button, IconButton } from "@earendil-works/elanor-react";
 import styles from "./crumbs.module.css";
 import { messages } from "./messages.ts";

@@ -32,9 +32,9 @@ import {
 	str,
 	until,
 	withAbortSignal,
-} from "@earendil-works/a-pi-roam/v1";
-import { raiseAsServer, SessionDeliveries, serveRequestTypes, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, refused, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { raiseAsServer, SessionDeliveries, serveRequestTypes, Things } from "@danik-51/a-pi-roam/v1/server";
+import { ids, refused, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { RequestStore } from "../../src/things/request-store.ts";
 import { eventually } from "../until.ts";
 import { TestArea, TestSession } from "./kinds.ts";

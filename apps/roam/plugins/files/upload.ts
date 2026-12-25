@@ -22,14 +22,10 @@ import {
 	type Reference,
 	reportError,
 	uuidv7,
-} from "@earendil-works/a-pi-roam/v1";
-import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import { Http, type HttpRequest, type HttpResponse, Things } from "@earendil-works/a-pi-roam/v1/server";
-import {
-	MachineConnections,
-	type MachineHost,
-	type MachineKeep,
-} from "@earendil-works/a-pi-roam/v1/server/environments";
+} from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { Http, type HttpRequest, type HttpResponse, Things } from "@danik-51/a-pi-roam/v1/server";
+import { MachineConnections, type MachineHost, type MachineKeep } from "@danik-51/a-pi-roam/v1/server/environments";
 import { AttachSlots } from "./attach-slots.ts";
 import { FILES_UPLOAD_MAX } from "./contract.ts";
 import { FileChanges } from "./folder-listing.ts";

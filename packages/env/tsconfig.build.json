@@ -3,8 +3,8 @@
 	"compilerOptions": {
 		"outDir": "./dist",
 		"paths": {
-			"@earendil-works/chord/context": ["../chord/dist/context/index.d.ts"],
-			"@earendil-works/a-pi-durable/env": ["../durable/dist/env/index.d.ts"]
+			"@danik-51/chord/context": ["../chord/dist/context/index.d.ts"],
+			"@danik-51/a-pi-durable/env": ["../durable/dist/env/index.d.ts"]
 		},
 		"rootDir": "./src"
 	},

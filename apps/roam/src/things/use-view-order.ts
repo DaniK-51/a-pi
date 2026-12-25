@@ -1,16 +1,8 @@
 // The view order on the page (target §21): the hooks gathering what decides which view a target opens in.
 // Every input is followed live, so a view registered or gone, an Opens with changed or a revoke re-decides at once.
 
-import type {
-	Contract,
-	KindName,
-	MessageData,
-	TableItem,
-	ThingId,
-	ViewId,
-	WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { type Read, type Target, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
+import type { Contract, KindName, MessageData, TableItem, ThingId, ViewId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { type Read, type Target, useRegistry } from "@danik-51/a-pi-roam/v1/web";
 import { useCallback, useMemo } from "react";
 import { NO_READ } from "../api/v1/web/access.ts";
 import { LOADING, UNAVAILABLE } from "../api/v1/web/held.ts";

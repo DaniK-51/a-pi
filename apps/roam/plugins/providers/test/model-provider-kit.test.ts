@@ -3,8 +3,8 @@
 // key; one with a live catalog (a stand-in for github.com/DaniK-51/a-pi), one without (the server fetches none); and a configured one,
 // whose request names its model and the revision of its definition (`request`).
 
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { modelProviderCases } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { modelProviderCases } from "@danik-51/a-pi-roam/v1/testing";
 import { builtInModelProviders } from "../contract.ts";
 import { ModelProviderAccount, ModelProviderStore } from "../own.server.ts";
 import { catalogStandIn } from "./catalog-stand-in.ts";

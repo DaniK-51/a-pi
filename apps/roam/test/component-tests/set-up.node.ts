@@ -1,6 +1,6 @@
 // What the servers' set-ups left, read in the test process (`set-up-kept.tsx`, `set-up-alone.tsx`).
-import { BACKGROUND_CONTEXT as context, type PluginsPolicy } from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, type PluginsPolicy } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
 import { caseServer } from "../../src/api/v1/testing/in-page/case-server.ts";
 import { ends } from "./set-up.ts";
 

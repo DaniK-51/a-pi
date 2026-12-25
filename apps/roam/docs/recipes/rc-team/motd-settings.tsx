@@ -2,7 +2,7 @@
 // face, where the kind's thing shows). What the person typed is written when the field loses the focus and stays shown
 // until the server took it; a refusal says why below it.
 
-import { ErrorLine, type ThingSettingsProps, useAction, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { ErrorLine, type ThingSettingsProps, useAction, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { Input, Stack, Text } from "@earendil-works/elanor-react";
 import { useState } from "react";
 import type { MotdKind } from "./contract.ts";

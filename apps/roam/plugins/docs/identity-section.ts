@@ -4,9 +4,9 @@
 // those, so it adds no system entry at a request otherwise and keeps the provider's prompt cache. Kept short: every
 // request carries it, and the docs carry the rest.
 
-import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { CODEMODE_TOOL_NAME, PI_ROAM_CODE, type PiRoamCode, section } from "@earendil-works/a-pi-roam/v1/worker";
-import { type Holding, shownText } from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { CODEMODE_TOOL_NAME, PI_ROAM_CODE, type PiRoamCode, section } from "@danik-51/a-pi-roam/v1/worker";
+import { type Holding, shownText } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { DOCS_READ, DOCS_TOOLS } from "./tool-names.ts";
 
 /** What the model is told it is (English: prompts are never translated), without the docs. */

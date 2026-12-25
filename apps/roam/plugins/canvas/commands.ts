@@ -2,7 +2,7 @@
 // default keys, which a person may change. Declared once here and registered by the web facet; the board view
 // implements them while it is shown (`useCommand`), so the keys do nothing on any other screen.
 
-import type { Command } from "@earendil-works/a-pi-roam/v1/web";
+import type { Command } from "@danik-51/a-pi-roam/v1/web";
 import { messages } from "./messages.ts";
 import { canvasPlugin } from "./plugin.ts";
 

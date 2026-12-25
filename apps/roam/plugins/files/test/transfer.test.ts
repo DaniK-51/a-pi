@@ -13,11 +13,11 @@ import {
 	type PiRoamPrincipal,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { OneThing, Things } from "@earendil-works/a-pi-roam/v1/server";
-import type { MachineKeep } from "@earendil-works/a-pi-roam/v1/server/environments";
-import { person, type TestServer, testServer, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { OneThing, Things } from "@danik-51/a-pi-roam/v1/server";
+import type { MachineKeep } from "@danik-51/a-pi-roam/v1/server/environments";
+import { person, type TestServer, testServer, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { downloadPath, pagePath, uploadPath } from "../own.ts";
 import { filesRoute } from "../spot.ts";

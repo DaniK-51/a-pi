@@ -2,9 +2,9 @@
 // makes to it from there or from the Radius thing (`setDevice`, `replaceDevice`): each wakes the sync once the agent
 // changed, so the listing marks This device's row at once (and the sync deletes a Radius machine made of it before).
 
-import type { Ctx, FacetHost, PiRoamPrincipal, Reference } from "@earendil-works/a-pi-roam/v1";
-import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { admitOwner, OneThing } from "@earendil-works/a-pi-roam/v1/server";
+import type { Ctx, FacetHost, PiRoamPrincipal, Reference } from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { admitOwner, OneThing } from "@danik-51/a-pi-roam/v1/server";
 import { RadiusDeviceAgent } from "./device-agent.ts";
 import { RadiusThisDevice } from "./own.ts";
 import { RadiusSync } from "./sync.ts";

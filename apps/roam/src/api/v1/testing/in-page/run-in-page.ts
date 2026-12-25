@@ -195,7 +195,7 @@ function alone(error: Error, file: string, { titles }: CasePlace): Error {
 	const pattern = quoted(`${titles.join(" ").replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&")}$`);
 	const command =
 		process.env.PI_ROAM_TEST_JOB === undefined
-			? `node --import @earendil-works/a-pi-roam/v1/testing/register --test --test-name-pattern=${pattern} ${path}`
+			? `node --import @danik-51/a-pi-roam/v1/testing/register --test --test-name-pattern=${pattern} ${path}`
 			: `npm test -- ${path} --name ${pattern}`;
 	// The command not last: Node prints an error's properties right behind its stack.
 	error.stack = `${error.stack}\n    alone: ${command}\n    ${path}: ${titles.join(" > ")}`;

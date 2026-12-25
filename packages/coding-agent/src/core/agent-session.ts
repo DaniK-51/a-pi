@@ -31,8 +31,8 @@ import {
 	runToolCall,
 	type StreamFn,
 	type ThinkingLevel,
-} from "@earendil-works/a-pi-agent-core";
-import { contentText, getCurrentSystemMessage, getCurrentTools, retryDelayMs } from "@earendil-works/a-pi-ai";
+} from "@danik-51/a-pi-agent-core";
+import { contentText, getCurrentSystemMessage, getCurrentTools, retryDelayMs } from "@danik-51/a-pi-ai";
 import type {
 	AssistantMessage,
 	AuthResult,
@@ -44,7 +44,7 @@ import type {
 	ToolResultMessage,
 	Usage,
 	UserMessage,
-} from "@earendil-works/a-pi-ai/compat";
+} from "@danik-51/a-pi-ai/compat";
 import {
 	clampThinkingLevel,
 	cleanupSessionResources,
@@ -56,7 +56,7 @@ import {
 	type RetryCallbacks,
 	resetApiProviders,
 	streamSimple,
-} from "@earendil-works/a-pi-ai/compat";
+} from "@danik-51/a-pi-ai/compat";
 import { getThemeByName, theme } from "../modes/interactive/theme/theme.ts";
 import { stripFrontmatter } from "../utils/frontmatter.ts";
 import { processImage } from "../utils/image-process.ts";

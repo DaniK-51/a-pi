@@ -12,10 +12,10 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PluginManifest, type PluginRow } from "@earendil-works/a-pi-roam/v1";
-import { ServerCommands, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, testServer } from "@earendil-works/a-pi-roam/v1/testing";
-import type { Discovery } from "@earendil-works/chord/plugins";
+import { BACKGROUND_CONTEXT as context, type PluginManifest, type PluginRow } from "@danik-51/a-pi-roam/v1";
+import { ServerCommands, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { ids, testServer } from "@danik-51/a-pi-roam/v1/testing";
+import type { Discovery } from "@danik-51/chord/plugins";
 import type { ConfigSource } from "../src/api/v1/shared/config-layer.ts";
 import { CaptureMoved, withCaptured } from "../src/captured-identity.ts";
 import type { SelectionSnapshot } from "../src/plugin-selection.ts";
@@ -374,8 +374,8 @@ async function plugin(root: string, folder: string, name: string, on: "on" | "of
 	);
 	await writeFile(
 		join(dir, "server.ts"),
-		`import { contribute, defineFacet, plugin } from "@earendil-works/a-pi-roam/v1";
-import { ServerCommands } from "@earendil-works/a-pi-roam/v1/server";
+		`import { contribute, defineFacet, plugin } from "@danik-51/a-pi-roam/v1";
+import { ServerCommands } from "@danik-51/a-pi-roam/v1/server";
 
 export default defineFacet((host) => {
 	contribute(host, plugin("${name}").id("${folder}-ping"), (self) => {

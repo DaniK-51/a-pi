@@ -1,4 +1,4 @@
-// The version control plugin's contract (`@earendil-works/a-pi-roam/v1/vcs`): a repository's stack of revisions, ranges of it,
+// The version control plugin's contract (`@danik-51/a-pi-roam/v1/vcs`): a repository's stack of revisions, ranges of it,
 // changed files and patches as every backend answers them, a session's review comments, and `Vcs { session }`, the
 // object people and the session's agents reach them through. Data only: every facet imports it.
 //
@@ -27,9 +27,9 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/a-pi-roam/v1";
-import { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import { LocationInput, toolSwitches } from "@earendil-works/a-pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { LocationInput, toolSwitches } from "@danik-51/a-pi-roam/v1/harness";
 import { vcsPlugin } from "./plugin.ts";
 
 // The plugin's message catalog, for translations.

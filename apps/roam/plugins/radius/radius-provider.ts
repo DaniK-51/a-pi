@@ -1,8 +1,8 @@
 // a-pi-ai's Radius provider on the server, at the gateway this Pi uses: one made now (`loadRadius`), and one for an
 // object's life (`radiusProviderLoader`), which the Pi's credential builds once instead of at every bearer read.
 
-import type { Provider } from "@earendil-works/a-pi-roam/v1";
-import { loadProvider } from "@earendil-works/a-pi-roam/v1/server";
+import type { Provider } from "@danik-51/a-pi-roam/v1";
+import { loadProvider } from "@danik-51/a-pi-roam/v1/server";
 import { RADIUS_PROVIDER } from "./own.ts";
 
 /** A new a-pi-ai Radius provider at the gateway this Pi uses; throws when a-pi-ai has none or the gateway is wrong. */

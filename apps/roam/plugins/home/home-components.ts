@@ -1,7 +1,7 @@
 // Home's look for other pages: the components drawing `contract.web.ts`'s tokens, which the web facet contributes (and
 // its tests give their pages).
 
-import { componentOf } from "@earendil-works/a-pi-roam/v1/web";
+import { componentOf } from "@danik-51/a-pi-roam/v1/web";
 import { Act } from "./act.tsx";
 import { Mini } from "./act-mini.tsx";
 import { BuildingLogo } from "./building-logo.tsx";

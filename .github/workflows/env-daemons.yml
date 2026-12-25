@@ -1,6 +1,6 @@
 name: a-pi-env daemons
 
-# Builds the a-pi-env daemon for every remote system @earendil-works/a-pi-env supports, on native runners, as artifacts
+# Builds the a-pi-env daemon for every remote system @danik-51/a-pi-env supports, on native runners, as artifacts
 # named a-pi-env-<platform>-<arch>. Build Binaries calls this before publishing npm packages; the Environments workflow
 # calls it to test the release builds on every change; the Mac app's workflows call it with `stamp` for the daemons the
 # app and dl's pieces ship (apps/roam/docs/install.md), whose version then names the build:

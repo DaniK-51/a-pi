@@ -15,10 +15,10 @@ import {
 	sessionOf,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import type { ExpandedMention } from "@earendil-works/a-pi-roam/v1/harness";
-import type { MentionTypeName } from "@earendil-works/a-pi-roam/v1/mentions";
-import { makeThing, makeWorkspace, Things } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import type { ExpandedMention } from "@danik-51/a-pi-roam/v1/harness";
+import type { MentionTypeName } from "@danik-51/a-pi-roam/v1/mentions";
+import { makeThing, makeWorkspace, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	Place,
@@ -31,9 +31,9 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@earendil-works/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/a-pi-roam/v1/worker";
-import { Expansion } from "@earendil-works/a-pi-roam/v1/worker/mentions";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@danik-51/a-pi-roam/v1/worker";
+import { Expansion } from "@danik-51/a-pi-roam/v1/worker/mentions";
 import { type DocumentId, DocumentKind } from "../contract.ts";
 
 /** The Markdown documents plugin's folder: its worker facet is the session's. */

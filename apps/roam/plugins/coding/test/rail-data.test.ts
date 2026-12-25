@@ -8,10 +8,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, epochNow, epochPlus, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { setRowFacts, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { ROOT_MAIN, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { BROWSER_SKIP, DESKTOP, ids, PHONE, Place } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, epochNow, epochPlus, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { setRowFacts, Things } from "@danik-51/a-pi-roam/v1/server";
+import { ROOT_MAIN, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { BROWSER_SKIP, DESKTOP, ids, PHONE, Place } from "@danik-51/a-pi-roam/v1/testing";
 import { codingWorld } from "../../../test/coding-world.ts";
 import { homeFolder } from "../../../test/home-folder.ts";
 import {

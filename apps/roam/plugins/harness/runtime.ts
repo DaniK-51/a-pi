@@ -32,7 +32,7 @@ import {
 	until,
 	withAbortSignal,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type Conversation,
 	createFitImagesExtension,
@@ -47,7 +47,7 @@ import {
 	WorkerBusy,
 	WorkerRuntime,
 	withChordHost,
-} from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import { AgentParts, type Owners, type Plugins, type Tables } from "./agent-parts.ts";
 import { sessionCodemode, workerSandbox } from "./codemode.ts";
 import { type CodemodeChoice, codemodeIn } from "./codemode-choice.ts";

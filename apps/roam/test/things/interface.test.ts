@@ -25,7 +25,7 @@ import {
 	tickMapping,
 	ticksOf,
 	whileFollowed,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { type defineInterface, historyOf, plainMembers, sameIdentity } from "../../src/things/interface.ts";
 import { kindAccepts } from "../../src/things/interface-accepts.ts";
 

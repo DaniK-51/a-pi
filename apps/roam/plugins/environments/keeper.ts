@@ -40,7 +40,7 @@ import {
 	untilAborted,
 	type Writable,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	bindsServer,
 	type FileError,
@@ -50,7 +50,7 @@ import {
 	ServerRuntime,
 	ThingBlocks,
 	Things,
-} from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import {
 	type MachineConnection,
 	MachineConnections,

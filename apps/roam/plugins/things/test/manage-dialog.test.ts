@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, PHONE, pageWorld } from "@earendil-works/a-pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, PHONE, pageWorld } from "@danik-51/a-pi-roam/v1/testing";
 import { HOLD_TRAVERSALS, TRACK_TRAVERSALS, TRAVERSALS_SETTLED } from "../../../test/held-traversals.ts";
 
 import { onPages, THINGS_PROBE } from "../../../test/page-tools.ts";

@@ -21,8 +21,8 @@ import {
 	type PluginFacet,
 	until,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { type ConfigReport, type ConfigState, ServerRuntime, thingIdFor } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { type ConfigReport, type ConfigState, ServerRuntime, thingIdFor } from "@danik-51/a-pi-roam/v1/server";
 import {
 	builtInPlugin,
 	type KindServer,
@@ -31,7 +31,7 @@ import {
 	serveConfigFiles,
 	standInConfig,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { McpServerKind, type McpStatus } from "../contract.ts";
 import { McpFile } from "../own.server.ts";

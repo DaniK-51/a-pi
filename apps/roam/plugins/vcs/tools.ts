@@ -14,10 +14,10 @@ import {
 	opt,
 	type SessionId,
 	str,
-} from "@earendil-works/a-pi-roam/v1";
-import type { Location } from "@earendil-works/a-pi-roam/v1/harness";
-import { type ConversationId, chord } from "@earendil-works/a-pi-roam/v1/worker";
-import { answered, type CodeModeTool, defineTool } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1";
+import type { Location } from "@danik-51/a-pi-roam/v1/harness";
+import { type ConversationId, chord } from "@danik-51/a-pi-roam/v1/worker";
+import { answered, type CodeModeTool, defineTool } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { type Comment, CommentBody, CommentId, RepoPath, ReviewToolsKind, Side, Vcs } from "./contract.ts";
 
 /** Where a conversation works now (`OpenHarness.location`); none when it works nowhere. */

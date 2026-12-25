@@ -43,7 +43,7 @@ import {
 	untilAborted,
 	type Writable,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	blockMessage,
 	type McpTransport as ClientTransport,
@@ -68,8 +68,8 @@ import {
 	StreamableHttpTransport,
 	ThingBlocks,
 	type ThingRuns,
-} from "@earendil-works/a-pi-roam/v1/server";
-import { Secrets } from "@earendil-works/a-pi-roam/v1/server/secrets";
+} from "@danik-51/a-pi-roam/v1/server";
+import { Secrets } from "@danik-51/a-pi-roam/v1/server/secrets";
 import { type McpSignInSource, McpSignInSources } from "./contract.server.ts";
 import { McpServerId, McpServerKind, McpStatus, McpTool, McpToolCall } from "./contract.ts";
 import { PI_CLIENT, SecretOAuthStore } from "./credential.ts";

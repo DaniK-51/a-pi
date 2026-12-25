@@ -10,7 +10,7 @@ import {
 	fauxText,
 	fauxToolCall,
 	type Message,
-} from "@earendil-works/a-pi-ai";
+} from "@danik-51/a-pi-ai";
 import {
 	AssistantEntry,
 	type Conversation,
@@ -24,10 +24,10 @@ import {
 	type SettledSubmissionRecord,
 	type Storage,
 	UserEntry,
-} from "@earendil-works/a-pi-durable";
-import { obj } from "@earendil-works/a-pi-schema";
-import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
-import { withTelemetry } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-durable";
+import { obj } from "@danik-51/a-pi-schema";
+import { InMemoryTelemetryContext } from "@danik-51/a-pi-telemetry";
+import { withTelemetry } from "@danik-51/chord/context";
 import { afterEach, describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { allEntries, type ChatSetup, chatSetup, openChat, textOf, unanswered, waitFor } from "./chat-support.ts";

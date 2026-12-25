@@ -1,4 +1,4 @@
-// The helpers of a plugin's tests (`@earendil-works/a-pi-roam/v1/testing`). `testPlugin`: a tested facet gets the base's facet
+// The helpers of a plugin's tests (`@danik-51/a-pi-roam/v1/testing`). `testPlugin`: a tested facet gets the base's facet
 // as its real host has it, and a directory of its own: a new temporary one per test (two tests of one session share
 // nothing), removed at its close. `testServer`: the plugins under test load beside the built-in ones (one that is
 // missing or fails fails the start, a relative one is the working directory's); without the chrome it serves the page's
@@ -27,10 +27,10 @@ import {
 	type PiRoamPrincipal,
 	str,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { ServerCommands, ServerRuntime, ThingKinds } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, testPlugin, testServer, within, workerScripts } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { ServerCommands, ServerRuntime, ThingKinds } from "@danik-51/a-pi-roam/v1/server";
+import { ids, testPlugin, testServer, within, workerScripts } from "@danik-51/a-pi-roam/v1/testing";
 import { INSTALLED_BASES } from "../src/base-code.ts";
 import { exchange, serverSocket } from "../src/local-socket.ts";
 import { Probe } from "./plugins/probe/contract.ts";
@@ -51,16 +51,16 @@ const PLUGIN = {
 		description: "Its worker's directory.",
 	}),
 	"server.ts": [
-		'import { constant, defineFacet, plugin, str } from "@earendil-works/a-pi-roam/v1";',
-		'import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";',
+		'import { constant, defineFacet, plugin, str } from "@danik-51/a-pi-roam/v1";',
+		'import { ServerRuntime } from "@danik-51/a-pi-roam/v1/server";',
 		'const Dir = plugin("dir").local("dir", { version: 1, params: {}, members: { dir: str() } });',
 		"export default defineFacet((host) =>",
 		"	host.serve(Dir, (_params, self) => ({ dir: constant(self.registry(ServerRuntime).value.dataDir) })),",
 		");",
 	].join("\n"),
 	"worker.ts": [
-		'import { constant, defineFacet, plugin, str } from "@earendil-works/a-pi-roam/v1";',
-		'import { WorkerRuntime } from "@earendil-works/a-pi-roam/v1/worker";',
+		'import { constant, defineFacet, plugin, str } from "@danik-51/a-pi-roam/v1";',
+		'import { WorkerRuntime } from "@danik-51/a-pi-roam/v1/worker";',
 		'const Dir = plugin("dir").local("dir", { version: 1, params: {}, members: { dir: str() } });',
 		"export default defineFacet((host) =>",
 		"	host.serve(Dir, (_params, self) => ({ dir: constant(self.registry(WorkerRuntime).value.dir) })),",
@@ -289,7 +289,7 @@ describe("testServer", () => {
 			await cp("plugins", copy, { recursive: true, filter: (path) => !path.endsWith(`${sep}test`) });
 			const t = await testServer({ builtIn: copy }, context);
 			try {
-				// providers' server facet imports `@earendil-works/a-pi-roam/v1/server/auth`: the copy's, not the checkout's.
+				// providers' server facet imports `@danik-51/a-pi-roam/v1/server/auth`: the copy's, not the checkout's.
 				await appendFile(join(copy, "auth", "contract.server.ts"), "\n// edited in the copy\n");
 				await until(t.plugins, (state) => state.dirty.includes("providers"), within("providers marked", context));
 				assert.ok(t.plugins.value.dirty.includes("auth"));

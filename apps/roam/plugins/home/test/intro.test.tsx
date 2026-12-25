@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/a-pi-roam/v1";
-import { SessionModels } from "@earendil-works/a-pi-roam/v1/providers";
-import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import type { AppProps } from "@earendil-works/a-pi-roam/v1/web";
+import { BACKGROUND_CONTEXT as context, until } from "@danik-51/a-pi-roam/v1";
+import { SessionModels } from "@danik-51/a-pi-roam/v1/providers";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import type { AppProps } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { modelProvider } from "../../../test/component-world.node.ts";
 import { HomeAppView } from "../home-app.tsx";

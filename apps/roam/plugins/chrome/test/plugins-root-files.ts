@@ -1,8 +1,7 @@
 // What the files of the plugin root (`plugins-root.ts`) hold, apart from it so that a page's test may write more like them.
 
 /** A server facet that builds and does nothing. */
-export const SERVER =
-	'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
+export const SERVER = 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** `folder`'s manifest: acme's plugin of that name, `more` over it. */
 export const manifest = (folder: string, more: object = {}) =>

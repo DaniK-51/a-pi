@@ -6,9 +6,9 @@
 // `attach` part (`attach.tsx`: a file from the browser uploaded to the session's uploads folder), and the plugin's
 // texts.
 
-import { collectedByKey, defineFacet, lastName, Translations } from "@earendil-works/a-pi-roam/v1";
-import { Components, componentOf, DescriptionIcon, FolderIcon } from "@earendil-works/a-pi-roam/v1/web";
-import { SessionParts, sidePart } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { collectedByKey, defineFacet, lastName, Translations } from "@danik-51/a-pi-roam/v1";
+import { Components, componentOf, DescriptionIcon, FolderIcon } from "@danik-51/a-pi-roam/v1/web";
+import { SessionParts, sidePart } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { attachPart } from "./attach.tsx";
 import { type FileType, FileTypes, fileTypes } from "./contract.ts";
 import {

@@ -1,7 +1,7 @@
 // The things plugin's place registries of parts (`PublicAddressParts`, `ShareParts`): one compose and one drawer for
 // both. Written without JSX: the contract's modules are plain TypeScript.
 
-import { type ComposeContext, collectedByKey, type RegistryTable } from "@earendil-works/a-pi-roam/v1";
+import { type ComposeContext, collectedByKey, type RegistryTable } from "@danik-51/a-pi-roam/v1";
 import { type ComponentType, createElement, Fragment, type ReactElement } from "react";
 
 /**

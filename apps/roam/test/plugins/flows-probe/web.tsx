@@ -1,6 +1,6 @@
 // The flows probe's web facet (test code): its texts, so the page names its methods.
 
-import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 
 export default defineFacet((_host, self) => {

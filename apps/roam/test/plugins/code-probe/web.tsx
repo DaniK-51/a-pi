@@ -5,15 +5,9 @@
 // as `CodeText`, short and in one line past Shiki's length limit). Test code: plain elements where Elanor's would add
 // nothing to what is tested.
 
-import { defineFacet } from "@earendil-works/a-pi-roam/v1";
-import {
-	CodeLines,
-	CodeText,
-	type ShownLines,
-	useCodeColors,
-	useWarmCodeColors,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { PageRoot } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { CodeLines, CodeText, type ShownLines, useCodeColors, useWarmCodeColors } from "@danik-51/a-pi-roam/v1/web";
+import { PageRoot } from "@danik-51/a-pi-roam/v1/web/kit";
 import { useState } from "react";
 
 export default defineFacet((_host, self) => {

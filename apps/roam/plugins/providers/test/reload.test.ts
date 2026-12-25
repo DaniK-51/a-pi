@@ -11,12 +11,12 @@ import {
 	type Provider,
 	until,
 	withAbortSignal,
-} from "@earendil-works/a-pi-roam/v1";
-import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
-import { CredentialFlows, CredentialSignIns } from "@earendil-works/a-pi-roam/v1/server/auth";
-import { Secrets, withSecret } from "@earendil-works/a-pi-roam/v1/server/secrets";
-import { refused, within } from "@earendil-works/a-pi-roam/v1/testing";
-import { fauxProvider } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1";
+import { flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import { CredentialFlows, CredentialSignIns } from "@danik-51/a-pi-roam/v1/server/auth";
+import { Secrets, withSecret } from "@danik-51/a-pi-roam/v1/server/secrets";
+import { refused, within } from "@danik-51/a-pi-roam/v1/testing";
+import { fauxProvider } from "@danik-51/a-pi-roam/v1/worker";
 import { builtInModelProviders, SessionModels } from "../contract.ts";
 import { ModelProviderStore } from "../own.server.ts";
 import { own } from "./own-ids.ts";

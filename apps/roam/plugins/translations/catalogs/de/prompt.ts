@@ -1,7 +1,7 @@
 // German catalog for pi.prompt.
 
-import type { MessagesOf, Translation } from "@earendil-works/a-pi-roam/v1";
-import type { messages } from "@earendil-works/a-pi-roam/v1/prompt";
+import type { MessagesOf, Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/prompt";
 
 export const catalog = {
 	namespace: "pi.prompt",

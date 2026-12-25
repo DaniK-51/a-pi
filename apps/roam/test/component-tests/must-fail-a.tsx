@@ -3,11 +3,11 @@
 // and cases of the same titles.
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { MyPreferences } from "@earendil-works/a-pi-roam/v1/preferences";
-import { closePage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { useWorkspace } from "@earendil-works/a-pi-roam/v1/web";
-import { Theme } from "@earendil-works/a-pi-roam/v1/web/chrome";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { MyPreferences } from "@danik-51/a-pi-roam/v1/preferences";
+import { closePage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useWorkspace } from "@danik-51/a-pi-roam/v1/web";
+import { Theme } from "@danik-51/a-pi-roam/v1/web/chrome";
 import { waitFor } from "@testing-library/dom";
 import { late } from "./late.node.ts";
 

@@ -25,7 +25,7 @@ Install Termux from [GitHub or F-Droid](https://github.com/termux/termux-app#ins
 3. Install A-Pi:
 
    ```bash
-   npm install -g --ignore-scripts @earendil-works/a-pi-coding-agent
+   npm install -g --ignore-scripts @danik-51/a-pi-coding-agent
    ```
 
 4. Verify the installation:

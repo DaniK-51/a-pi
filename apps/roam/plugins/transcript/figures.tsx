@@ -7,9 +7,9 @@
 // without its figure and hides the cache hit rate, so the model picker beside them keeps room: the context's popover
 // then shows the cache's detail below its own.
 
-import type { SessionId } from "@earendil-works/a-pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
-import { SessionSpend, type Spend } from "@earendil-works/a-pi-roam/v1/sessions";
+import type { SessionId } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { SessionSpend, type Spend } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	ErrorLine,
 	type Hold,
@@ -18,7 +18,7 @@ import {
 	useHeld,
 	useMessages,
 	usePopup,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { Meter, Skeleton } from "@earendil-works/elanor-react";
 import { type ReactNode, type RefObject, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {

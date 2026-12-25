@@ -5,15 +5,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import type {
-	Connection,
-	openProcess,
-	RemoteExecutionEnv,
-	SshConnectOptions,
-} from "@earendil-works/a-pi-roam/v1/worker";
-import type { MachineProcess } from "@earendil-works/a-pi-roam/v1/worker/environments";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import type { Connection, openProcess, RemoteExecutionEnv, SshConnectOptions } from "@danik-51/a-pi-roam/v1/worker";
+import type { MachineProcess } from "@danik-51/a-pi-roam/v1/worker/environments";
 import { SshHost } from "../contract.ts";
 import { type HostConnecting, HostConnections } from "../host-connections.ts";
 import type { SshTarget } from "../own.ts";

@@ -8,9 +8,9 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf } from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime, type WorkerRunner, WorkerRunners } from "@earendil-works/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime, type WorkerRunner, WorkerRunners } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	callAnswer,
 	callsAnswer,
@@ -21,7 +21,7 @@ import {
 	testModelProvider,
 	testServer,
 	thingsStore,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { Mailbox, WorkerSleepProbe } from "./plugins/worker-sleep/contract.ts";
 import { asAgents } from "./sessions-server.ts";
 import { alive, onlyBuiltIns } from "./support.ts";

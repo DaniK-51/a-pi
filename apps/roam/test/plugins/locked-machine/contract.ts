@@ -2,8 +2,8 @@
 // and implementing `pi.environments.machine`, whose lock withholds Use and Read, an owner's too. See, a tick of its own,
 // stays, so a person still sees the machine: the only way an owner sees one they may not use.
 
-import { obj } from "@earendil-works/a-pi-roam/v1";
-import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
+import { obj } from "@danik-51/a-pi-roam/v1";
+import { Machine } from "@danik-51/a-pi-roam/v1/environments";
 import { lockedMachinePlugin } from "./plugin.ts";
 
 /** The machine. */

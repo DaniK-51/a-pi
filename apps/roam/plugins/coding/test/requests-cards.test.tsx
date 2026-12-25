@@ -18,11 +18,11 @@ import {
 	Question,
 	Request,
 	type SessionId,
-} from "@earendil-works/a-pi-roam/v1";
-import { PHONE } from "@earendil-works/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { PageConnection, requestForm } from "@earendil-works/a-pi-roam/v1/web";
-import { AskElevation } from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1";
+import { PHONE } from "@danik-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { PageConnection, requestForm } from "@danik-51/a-pi-roam/v1/web";
+import { AskElevation } from "@danik-51/a-pi-roam/v1/web/kit";
 import { fireEvent, waitFor, within } from "@testing-library/dom";
 import { type CodingTree, written } from "../../../test/coding-page.tsx";
 import { asAgent } from "../../../test/component-world.node.ts";

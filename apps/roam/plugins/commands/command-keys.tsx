@@ -11,7 +11,7 @@
 // into their `remove`. A key added with args the layers below have under the same text replaces theirs (it goes into
 // `remove` too). One write at a time per command.
 
-import { type Context, parseKey } from "@earendil-works/a-pi-roam/v1";
+import { type Context, parseKey } from "@danik-51/a-pi-roam/v1";
 import {
 	AddIcon,
 	CloseIcon,
@@ -20,8 +20,8 @@ import {
 	ExpandMoreIcon,
 	useAction,
 	useMessages,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { type KeyLayer, keyLabel } from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { type KeyLayer, keyLabel } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Button, IconButton } from "@earendil-works/elanor-react";
 import { useState } from "react";
 import type { EditorRow, RowKey } from "./editor-rows.ts";

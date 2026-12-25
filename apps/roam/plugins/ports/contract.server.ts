@@ -1,9 +1,9 @@
-// The ports plugin's contract for server code (`@earendil-works/a-pi-roam/v1/server/ports`): the forward carriers, by machine
+// The ports plugin's contract for server code (`@danik-51/a-pi-roam/v1/server/ports`): the forward carriers, by machine
 // kind. One forward per port per machine: opening a port already forwarded changes the name or `public` given and keeps
 // how it was opened. A machine kind without a carrier (an SSH host) can't forward.
 
-import type { Context, FollowAttachment, FollowObserver, KindName, TableItem } from "@earendil-works/a-pi-roam/v1";
-import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import type { Context, FollowAttachment, FollowObserver, KindName, TableItem } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
 import type { Forward, ForwardId, MachineForwards, Opened } from "./contract.ts";
 import { portsPlugin } from "./plugin.ts";
 

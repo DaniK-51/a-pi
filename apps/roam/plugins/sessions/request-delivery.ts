@@ -14,8 +14,8 @@ import {
 	type SessionRequestDelivery,
 	type SessionRequestDeliveryResult,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { type ConversationKey, conversationId, conversationKey } from "@earendil-works/a-pi-roam/v1/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { type ConversationKey, conversationId, conversationKey } from "@danik-51/a-pi-roam/v1/harness";
 import {
 	type Conversation,
 	type ConversationId,
@@ -27,8 +27,8 @@ import {
 	type SubmissionRecord,
 	type TaskId,
 	type WatchEnd,
-} from "@earendil-works/a-pi-roam/v1/worker";
-import { type OpenHarness, SessionHarness, SessionSettings } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker";
+import { type OpenHarness, SessionHarness, SessionSettings } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { RequestDeliveries } from "./own.ts";
 import { StopsDoc } from "./stop.ts";
 

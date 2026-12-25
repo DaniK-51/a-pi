@@ -16,10 +16,10 @@ import {
 	type Reference,
 	type RegistryValue,
 	type Writable,
-} from "@earendil-works/a-pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
-import type { ConversationView, LiveState, WatchCall } from "@earendil-works/a-pi-roam/v1/worker";
-import type { OpenHarness, SessionSettings } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import type { ConversationView, LiveState, WatchCall } from "@danik-51/a-pi-roam/v1/worker";
+import type { OpenHarness, SessionSettings } from "@danik-51/a-pi-roam/v1/worker/harness";
 import type { Spend } from "../contract.ts";
 import type { OwnAgent, Report } from "../own.ts";
 import { Reporter } from "../reporter.ts";

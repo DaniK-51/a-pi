@@ -2,7 +2,7 @@
 // Never listed, sorted or searched, so a document, not a table. It checks no caller (the things layer admits). Server
 // only.
 
-import { type FacetHost, keyed, method, obj, type PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
+import { type FacetHost, keyed, method, obj, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
 import { InstructionsId, InstructionsText } from "./contract.ts";
 import { promptPlugin } from "./plugin.ts";
 

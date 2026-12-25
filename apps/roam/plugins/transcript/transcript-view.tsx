@@ -3,16 +3,10 @@
 // rows come or go. It writes no read mark. Mounted, it warms the page's code colors, so a step opened later colors on
 // its first paint.
 
-import type { EntryId } from "@earendil-works/a-pi-durable";
-import {
-	type Context,
-	reportError,
-	type SessionId,
-	type TableItem,
-	withAbortSignal,
-} from "@earendil-works/a-pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
-import type { AgentConversation } from "@earendil-works/a-pi-roam/v1/sessions";
+import type { EntryId } from "@danik-51/a-pi-durable";
+import { type Context, reportError, type SessionId, type TableItem, withAbortSignal } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import type { AgentConversation } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	ErrorLine,
 	type Held,
@@ -21,8 +15,8 @@ import {
 	useRegistry,
 	useScreenId,
 	useWarmCodeColors,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { usePreference } from "@earendil-works/a-pi-roam/v1/web/preferences";
+} from "@danik-51/a-pi-roam/v1/web";
+import { usePreference } from "@danik-51/a-pi-roam/v1/web/preferences";
 import { Button, ImageViewer, Message, Prose, SkeletonText, Text } from "@earendil-works/elanor-react";
 import {
 	Fragment,

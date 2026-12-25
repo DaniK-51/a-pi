@@ -15,10 +15,10 @@ import {
 	sessionOf,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { WidgetKind } from "@earendil-works/a-pi-roam/v1/html-widgets";
-import { raiseAsServer, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { WidgetKind } from "@danik-51/a-pi-roam/v1/html-widgets";
+import { raiseAsServer, Things } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	type Browser,
@@ -33,8 +33,8 @@ import {
 	SHOTS,
 	TEST_PLACES,
 	thingsStore,
-} from "@earendil-works/a-pi-roam/v1/testing";
-import { AskElevation, ThingRequest } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { AskElevation, ThingRequest } from "@danik-51/a-pi-roam/v1/worker";
 import { historyMoves, pathTo, recordHistory } from "../../../test/page-tools.ts";
 import { Review } from "../../../test/plugins/request-raise-probe/contract.ts";
 import { eventually } from "../../../test/until.ts";

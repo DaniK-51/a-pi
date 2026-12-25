@@ -10,8 +10,8 @@ import { type AddressInfo, connect } from "node:net";
 import { describe, it } from "node:test";
 import { createServer } from "node:tls";
 import { fileURLToPath } from "node:url";
-import { SIGN_IN_STORAGE } from "@earendil-works/a-pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, pageWorld } from "@earendil-works/a-pi-roam/v1/testing";
+import { SIGN_IN_STORAGE } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, pageWorld } from "@danik-51/a-pi-roam/v1/testing";
 import { THINGS_PROBE } from "../../../test/page-tools.ts";
 import { holder, makeLink, openInvite } from "./share-page.ts";
 

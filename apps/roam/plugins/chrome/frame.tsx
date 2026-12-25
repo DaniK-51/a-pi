@@ -21,7 +21,7 @@ import {
 	usePageCommands,
 	usePageView,
 	useRegistry,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import {
 	CommandScopeProvider,
 	PageHolds,
@@ -29,7 +29,7 @@ import {
 	useDrawnPage,
 	useMainCommandScope,
 	useRoute,
-} from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web/kit";
 import { ButtonLink, EmptyState, Layout } from "@earendil-works/elanor-react";
 import { type RefObject, useCallback, useLayoutEffect, useRef, useState } from "react";
 import { ChromeChoice } from "./chrome-choice.ts";

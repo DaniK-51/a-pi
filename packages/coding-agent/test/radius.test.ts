@@ -1,13 +1,13 @@
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { InMemoryModelsStore } from "@earendil-works/a-pi-ai";
-import * as providers from "@earendil-works/a-pi-ai/providers/all";
+import { InMemoryModelsStore } from "@danik-51/a-pi-ai";
+import * as providers from "@danik-51/a-pi-ai/providers/all";
 import {
 	DEFAULT_RADIUS_GATEWAY,
 	getRadiusAllModelsFromConfig,
 	getRadiusModelsFromConfig,
-} from "@earendil-works/a-pi-ai/providers/radius-config";
+} from "@danik-51/a-pi-ai/providers/radius-config";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthStorage } from "../src/core/auth-storage.ts";
 import { ModelRuntime } from "../src/core/model-runtime.ts";

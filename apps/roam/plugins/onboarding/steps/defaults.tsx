@@ -3,13 +3,13 @@
 // rows alone (`DefaultsModelRows`) and its Next waits for a pick there (the shell's gate), so a model is chosen before
 // the tour goes on.
 
-import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import type { ModelChoice } from "@earendil-works/a-pi-roam/v1/harness";
-import type { ProviderRows } from "@earendil-works/a-pi-roam/v1/providers";
-import { SessionDefaultsKind } from "@earendil-works/a-pi-roam/v1/sessions";
-import { ErrorLine, RowList, useAction, useMessages, ValueRow } from "@earendil-works/a-pi-roam/v1/web";
-import { ModelPicker, useSessionModels } from "@earendil-works/a-pi-roam/v1/web/providers";
-import { LocationPicker } from "@earendil-works/a-pi-roam/v1/web/sessions";
+import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { ModelChoice } from "@danik-51/a-pi-roam/v1/harness";
+import type { ProviderRows } from "@danik-51/a-pi-roam/v1/providers";
+import { SessionDefaultsKind } from "@danik-51/a-pi-roam/v1/sessions";
+import { ErrorLine, RowList, useAction, useMessages, ValueRow } from "@danik-51/a-pi-roam/v1/web";
+import { ModelPicker, useSessionModels } from "@danik-51/a-pi-roam/v1/web/providers";
+import { LocationPicker } from "@danik-51/a-pi-roam/v1/web/sessions";
 import type { ReactNode } from "react";
 import { messages } from "../messages.ts";
 import type { StepProps } from "../step-props.ts";

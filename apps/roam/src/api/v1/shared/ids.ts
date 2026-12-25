@@ -2,7 +2,7 @@
 // plain schema. Each brand's values are made in one place (named on each), with its one cast; everything read back
 // comes typed through these schemas. The base declares them, as its principals and the page's address hold them.
 
-import { type Brand, int, str } from "@earendil-works/chord";
+import { type Brand, int, str } from "@danik-51/chord";
 import { checkValue } from "./check-value.ts";
 import { FULL_PATH_PATTERN, normalPath, PLACED_PATH_PATTERN } from "./full-paths.ts";
 

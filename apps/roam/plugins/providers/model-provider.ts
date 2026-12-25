@@ -24,9 +24,9 @@ import {
 	PluginError,
 	type Self,
 	type Watchable,
-} from "@earendil-works/a-pi-roam/v1";
-import { type AttemptId, type FlowName, flowOf } from "@earendil-works/a-pi-roam/v1/auth";
-import { OwnerAccess, thingServer } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { type AttemptId, type FlowName, flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import { OwnerAccess, thingServer } from "@danik-51/a-pi-roam/v1/server";
 import { schemaProblem } from "./check-config.ts";
 import { parseConfigValue, variablesOf } from "./config-value.ts";
 import type { ModelProviderType } from "./contract.server.ts";

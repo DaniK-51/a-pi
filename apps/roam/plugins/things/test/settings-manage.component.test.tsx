@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { partyKey } from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { partyKey } from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
 import testApp from "../../../test/plugins/test-app/web.tsx";
 import { FACE, sheetOf } from "./share-selectors.ts";
 import { present, thingsPage } from "./things-page.tsx";

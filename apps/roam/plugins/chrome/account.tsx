@@ -2,8 +2,8 @@
 // the page shown, where their profile, preferences, sign-ins and Sign out are. One link at both widths, at the end of
 // the bar of every app, named by the person's name and what it opens.
 
-import { PersonIcon, useMe, useMessages } from "@earendil-works/a-pi-roam/v1/web";
-import { useModalRouteHref } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { PersonIcon, useMe, useMessages } from "@danik-51/a-pi-roam/v1/web";
+import { useModalRouteHref } from "@danik-51/a-pi-roam/v1/web/kit";
 import { ButtonLink } from "@earendil-works/elanor-react";
 import { useMemo } from "react";
 import styles from "./account.module.css";

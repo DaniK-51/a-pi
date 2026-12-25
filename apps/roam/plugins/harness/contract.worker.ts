@@ -1,4 +1,4 @@
-// The harness plugin's contract for worker facets (`@earendil-works/a-pi-roam/v1/worker/harness`, target §6, §19).
+// The harness plugin's contract for worker facets (`@danik-51/a-pi-roam/v1/worker/harness`, target §6, §19).
 // `HeldThings` and `SessionSettings` are the sessions plugin's to publish and the harness's to apply (Chord §25: an
 // optional dependency is a registry its dependent owns).
 
@@ -10,8 +10,8 @@ import type {
 	Harness,
 	SubmissionId,
 	ToolExecutionApi,
-} from "@earendil-works/a-pi-durable";
-import type { ExecutionEnv } from "@earendil-works/a-pi-durable/env";
+} from "@danik-51/a-pi-durable";
+import type { ExecutionEnv } from "@danik-51/a-pi-durable/env";
 import type {
 	Context,
 	EpochMs,
@@ -20,8 +20,8 @@ import type {
 	TableItem,
 	Watchable,
 	Workspace,
-} from "@earendil-works/a-pi-roam/v1";
-import type { AgentKind } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import type { AgentKind } from "@danik-51/a-pi-roam/v1/sessions";
 import type {
 	ChatDigest,
 	ConversationKey,

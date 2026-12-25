@@ -31,7 +31,7 @@
 // above then throw the reader up by their height, still near the top, so the next ones follow at once, to the
 // conversation's start within a second. There rows above are drawn at rest only, further ahead.
 
-import { ArrowDownwardIcon } from "@earendil-works/a-pi-roam/v1/web";
+import { ArrowDownwardIcon } from "@danik-51/a-pi-roam/v1/web";
 import { IconButton } from "@earendil-works/elanor-react";
 import { memo, type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";

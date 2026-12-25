@@ -17,12 +17,12 @@ import {
 	type Reference,
 	type ThingId,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { FileSystemSyncRemote, NodeExecutionEnv, OneThing, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { RestoreCarryOvers } from "@earendil-works/a-pi-roam/v1/server/backup";
-import { owner, type TestServer, testServer, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
-import { encodeSnapshot } from "@earendil-works/chord/sync";
+} from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { FileSystemSyncRemote, NodeExecutionEnv, OneThing, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { RestoreCarryOvers } from "@danik-51/a-pi-roam/v1/server/backup";
+import { owner, type TestServer, testServer, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
+import { encodeSnapshot } from "@danik-51/chord/sync";
 import { restoreServerStore } from "../../../test/server-restore.ts";
 import { type Sealed, Secrets, withSecret } from "../contract.server.ts";
 import { FileVaultKind, VaultRecovery } from "../contract.ts";

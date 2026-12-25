@@ -15,9 +15,9 @@ import {
 	sessionOf,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import type { ComponentPage, ComponentPageOptions } from "@earendil-works/a-pi-roam/v1/testing/component";
+} from "@danik-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import type { ComponentPage, ComponentPageOptions } from "@danik-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { CardKind } from "./plugins/mention-kind/contract.ts";
 import mentionKind from "./plugins/mention-kind/web.tsx";

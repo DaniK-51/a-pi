@@ -1,7 +1,7 @@
 // The host bridge's own names, which its page facet's objects share: not its public API (it has no contract), so no
 // other plugin contributes to them.
 
-import type { Ctx, PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
+import type { Ctx, PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
 import type { OfferedFile } from "./file-drag.ts";
 import { hostBridgePlugin } from "./plugin.ts";
 

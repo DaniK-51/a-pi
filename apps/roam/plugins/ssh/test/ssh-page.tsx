@@ -1,7 +1,7 @@
 // The ssh plugin's component tests' page: Team's Editor (or Viewer), with the plugin's page facet and what its parts need,
 // over the server's own drafts and hosts.
 
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { type Tree, worldPage } from "../../../test/world-page.tsx";
 
 /** Where nothing listens: a connection there is refused at once. */

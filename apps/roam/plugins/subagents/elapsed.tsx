@@ -2,8 +2,8 @@
 // shown count, its timer running only while one is shown; each count writes its text into its element, so a tick
 // renders nothing.
 
-import type { EpochMs } from "@earendil-works/a-pi-roam/v1";
-import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import type { EpochMs } from "@danik-51/a-pi-roam/v1";
+import { useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { useLayoutEffect, useRef } from "react";
 import { messages } from "./messages.ts";
 

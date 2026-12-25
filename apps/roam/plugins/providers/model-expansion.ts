@@ -13,13 +13,13 @@ import {
 	until,
 	withCancel,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	type Availability,
 	type ExpandAt,
 	type MentionTypeWorker,
 	mentionExpander,
-} from "@earendil-works/a-pi-roam/v1/worker/mentions";
+} from "@danik-51/a-pi-roam/v1/worker/mentions";
 import { SessionModels } from "./contract.ts";
 import { ModelMention, type ModelSubject, ThinkingMention, type ThinkingSubject } from "./model-mention.ts";
 import { ModelProviderModels, NOT_OFFERED } from "./own.ts";

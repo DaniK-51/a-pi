@@ -1,4 +1,4 @@
-import { Text } from "@earendil-works/a-pi-tui";
+import { Text } from "@danik-51/a-pi-tui";
 
 /**
  * Text whose content applies theme colors. Plain `Text` keeps the colors its string was built with, so

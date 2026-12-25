@@ -3,7 +3,7 @@
 // while it runs, failed, or without an `Item`, the call's line as the steps view shows it (`CallLine`), opening its step.
 // It re-renders at the frames that change its own slot.
 
-import { useRegistry } from "@earendil-works/a-pi-roam/v1/web";
+import { useRegistry } from "@danik-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import { toolCallOf } from "../cards.ts";
 import { ToolCards } from "../contract.web.ts";

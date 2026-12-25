@@ -40,7 +40,7 @@ import {
 	str,
 	union,
 	untilAborted,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	acceptHostKey,
 	callerKey,
@@ -49,13 +49,8 @@ import {
 	type SshTarget as PiEnvTarget,
 	piEnvDaemons,
 	ServerRuntime,
-} from "@earendil-works/a-pi-roam/v1/server";
-import {
-	MAX_SECRET_VALUE_BYTES,
-	Secrets,
-	valueUnavailable,
-	withSecret,
-} from "@earendil-works/a-pi-roam/v1/server/secrets";
+} from "@danik-51/a-pi-roam/v1/server";
+import { MAX_SECRET_VALUE_BYTES, Secrets, valueUnavailable, withSecret } from "@danik-51/a-pi-roam/v1/server/secrets";
 import { Agent, agentPaths } from "./agent.ts";
 import { SecretHandle, SignInChoice, SshAddress, SshHostId, SshHostKeys } from "./contract.ts";
 import { fingerprintOf } from "./fingerprint.ts";

@@ -12,9 +12,9 @@ import {
 	type PiRoamPrincipal,
 	type Watchable,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { callerOfPrincipal, givesTo } from "@earendil-works/a-pi-roam/v1/server";
-import { machineAvailable } from "@earendil-works/a-pi-roam/v1/server/environments";
+} from "@danik-51/a-pi-roam/v1";
+import { callerOfPrincipal, givesTo } from "@danik-51/a-pi-roam/v1/server";
+import { machineAvailable } from "@danik-51/a-pi-roam/v1/server/environments";
 import { SshAccess } from "./access.ts";
 import { SshHost, type SshHostId } from "./contract.ts";
 import { messages } from "./messages.ts";

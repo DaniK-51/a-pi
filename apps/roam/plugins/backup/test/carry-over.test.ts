@@ -40,8 +40,8 @@ import {
 	unknown,
 	until,
 	untilAborted,
-} from "@earendil-works/a-pi-roam/v1";
-import { FileVaultKind } from "@earendil-works/a-pi-roam/v1/secrets";
+} from "@danik-51/a-pi-roam/v1";
+import { FileVaultKind } from "@danik-51/a-pi-roam/v1/secrets";
 import {
 	FileSyncStateStore,
 	FileSystemSyncRemote,
@@ -50,9 +50,9 @@ import {
 	ServerRuntime,
 	stagedDir,
 	uploadSession,
-} from "@earendil-works/a-pi-roam/v1/server";
-import { MAX_SECRET_VALUE_BYTES, Secrets } from "@earendil-works/a-pi-roam/v1/server/secrets";
-import { builtInPlugin, pluginFacet, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/server";
+import { MAX_SECRET_VALUE_BYTES, Secrets } from "@danik-51/a-pi-roam/v1/server/secrets";
+import { builtInPlugin, pluginFacet, type TestServer, testServer, within } from "@danik-51/a-pi-roam/v1/testing";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { eventually } from "../../../test/until.ts";
 import { applyCarryOver, carryOversByName, exportCarryOver, refreshCarryOver, stageCarryOver } from "../carry-over.ts";

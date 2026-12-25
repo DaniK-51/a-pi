@@ -15,8 +15,8 @@ import {
 	NewPluginArgs,
 	type PiRoamPrincipal,
 	type Reference,
-} from "@earendil-works/a-pi-roam/v1";
-import { ServerCommands, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { ServerCommands, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
 import type { NewPluginAnswer } from "./agent-contract.ts";
 import { sourceAnswer } from "./answer.ts";
 import { controlPlugin } from "./plugin.ts";

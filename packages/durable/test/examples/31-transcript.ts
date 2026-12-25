@@ -4,8 +4,8 @@
 // Run from packages/durable:
 //   node --conditions=source --experimental-strip-types test/examples/31-transcript.ts
 
-import { createModels } from "@earendil-works/a-pi-ai/models";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+import { createModels } from "@danik-51/a-pi-ai/models";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import {
 	ConversationTranscript,
 	createRegistry,

@@ -1,7 +1,7 @@
 // What the things tools' cards read of a call's arguments (target §18, "Tool cards"): the whole arguments a model gave
 // (a trust boundary: any JSON), none of a settled script's cut text. Browser-safe.
 
-import type { CardCall } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import type { CardCall } from "@danik-51/a-pi-roam/v1/web/transcript";
 
 /** Argument `name` of a call's whole arguments; a cut text gives none. */
 export function argument(call: CardCall, name: string): unknown {

@@ -1,4 +1,4 @@
-// The harness plugin's page contract (`@earendil-works/a-pi-roam/v1/web/harness`): what an agent tools kind's Settings part
+// The harness plugin's page contract (`@danik-51/a-pi-roam/v1/web/harness`): what an agent tools kind's Settings part
 // draws its values with, and a tool switches kind's page.
 
 export { LimitRow, type LimitRowProps } from "./limit-row.tsx";

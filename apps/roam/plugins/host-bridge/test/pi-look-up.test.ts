@@ -18,9 +18,9 @@ import {
 	type JsonValue,
 	type PiRoamPrincipal,
 	type PluginFacet,
-} from "@earendil-works/a-pi-roam/v1";
-import { type PiLookUp, PiRelays, ServerCommands } from "@earendil-works/a-pi-roam/v1/server";
-import { ids, type TestedPlugin, testPlugin } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { type PiLookUp, PiRelays, ServerCommands } from "@danik-51/a-pi-roam/v1/server";
+import { ids, type TestedPlugin, testPlugin } from "@danik-51/a-pi-roam/v1/testing";
 
 /** The plugin's folder. */
 const ROOT = fileURLToPath(new URL("../", import.meta.url));

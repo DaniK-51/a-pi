@@ -31,8 +31,8 @@ import { lstat, mkdtemp, readdir, readFile, realpath, rm, symlink, writeFile } f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, PHONE, SHOTS } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, PHONE, SHOTS } from "@danik-51/a-pi-roam/v1/testing";
 import { address, moved, settledArea } from "../../../test/coding-area.ts";
 import {
 	addView,

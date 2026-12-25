@@ -42,9 +42,9 @@ import {
 	type Tx,
 	uuidv7,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { type ConfigState, checkValue, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { withoutAbortSignal } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-roam/v1";
+import { type ConfigState, checkValue, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { withoutAbortSignal } from "@danik-51/chord/context";
 import {
 	type AdminPiConfig,
 	type PiConfig,

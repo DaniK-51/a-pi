@@ -5,7 +5,7 @@
  * Requires: npm install in this directory
  */
 
-import type { ExtensionAPI } from "@earendil-works/a-pi-coding-agent";
+import type { ExtensionAPI } from "@danik-51/a-pi-coding-agent";
 import ms from "ms";
 import { Type } from "typebox";
 

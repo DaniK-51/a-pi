@@ -9,8 +9,8 @@
 
 import { cp, mkdtemp, readdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { basename, join, relative, sep } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
-import { discoverPlugins } from "@earendil-works/chord/plugins";
+import type { Context } from "@danik-51/chord/context";
+import { discoverPlugins } from "@danik-51/chord/plugins";
 import { KINDS } from "../../../../app.ts";
 import { ROOT } from "../../../../install.ts";
 

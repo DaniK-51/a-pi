@@ -7,7 +7,7 @@
  * Usage: /emit [event-name] [data] - emit an event on the bus
  */
 
-import type { ExtensionAPI, ExtensionContext } from "@earendil-works/a-pi-coding-agent";
+import type { ExtensionAPI, ExtensionContext } from "@danik-51/a-pi-coding-agent";
 
 export default function (pi: ExtensionAPI) {
 	// Store ctx for use in event handler

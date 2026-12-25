@@ -1,8 +1,8 @@
 // "Not available": what a host shows for a target or view this reader may not open, or that is gone (target §21).
 // It names nothing: no name, kind or icon of the target reaches the page.
 
-import { thingsMessages as messages } from "@earendil-works/a-pi-roam/v1";
-import { LockIcon, useMessageText } from "@earendil-works/a-pi-roam/v1/web";
+import { thingsMessages as messages } from "@danik-51/a-pi-roam/v1";
+import { LockIcon, useMessageText } from "@danik-51/a-pi-roam/v1/web";
 import { EmptyState } from "@earendil-works/elanor-react";
 
 /** The neutral "Not available" state, with its lock. */

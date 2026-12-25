@@ -1,6 +1,6 @@
 // A prompt template file read as pi reads it (`loadTemplateFromFile`). The template's name is its file's.
 
-import { COMPACT_COMMAND } from "@earendil-works/a-pi-roam/v1/sessions";
+import { COMPACT_COMMAND } from "@danik-51/a-pi-roam/v1/sessions";
 import { frontmatterOf, nonEmpty } from "./frontmatter.ts";
 
 /**

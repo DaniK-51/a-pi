@@ -54,10 +54,10 @@ import {
 	type Watchable,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { makeThing, makeWorkspace, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { FIRST_DEFAULTS, SessionDefaultsKind } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { makeThing, makeWorkspace, Things } from "@danik-51/a-pi-roam/v1/server";
+import { FIRST_DEFAULTS, SessionDefaultsKind } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
@@ -70,7 +70,7 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import {
 	type Agent,
 	CODEMODE_TOOL_NAME,
@@ -78,7 +78,7 @@ import {
 	fauxText,
 	fauxToolCall,
 	withChordHost,
-} from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/worker";
 import { workerBase } from "../../../test/things/worker-base.ts";
 import {
 	byPath,

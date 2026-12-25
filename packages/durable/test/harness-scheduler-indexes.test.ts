@@ -10,7 +10,7 @@ import {
 	type Storage,
 	type TaskId,
 	type TaskRuntime,
-} from "@earendil-works/a-pi-durable";
+} from "@danik-51/a-pi-durable";
 import { afterEach, describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { context } from "./session-support.ts";

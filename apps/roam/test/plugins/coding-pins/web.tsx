@@ -4,10 +4,10 @@
 // stays mounted for the app's life (a phone's drawer keeps it while closed), so a drawer reopened sends nothing; it
 // tells `window.rootSessionsHeld` the count it holds. Its header action sits between Search and Inbox.
 
-import { type ChildRow, defineFacet, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { FolderIcon, useWorkspace } from "@earendil-works/a-pi-roam/v1/web";
-import { CodingRailSections, type RailModel, type RailRow, RailRowView } from "@earendil-works/a-pi-roam/v1/web/coding";
+import { type ChildRow, defineFacet, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { FolderIcon, useWorkspace } from "@danik-51/a-pi-roam/v1/web";
+import { CodingRailSections, type RailModel, type RailRow, RailRowView } from "@danik-51/a-pi-roam/v1/web/coding";
 import { IconButton } from "@earendil-works/elanor-react";
 import { useEffect } from "react";
 

@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { Caller } from "@earendil-works/a-pi-roam/v1";
-import { ids, refused } from "@earendil-works/a-pi-roam/v1/testing";
+import type { Caller } from "@danik-51/a-pi-roam/v1";
+import { ids, refused } from "@danik-51/a-pi-roam/v1/testing";
 import { checkMachine, machineAccess, machineAvailable, machineTick } from "../contract.server.ts";
 
 const LEO: Caller = { kind: "person", person: ids.person("leo") };

@@ -2,8 +2,8 @@
 // per tool, then Agents pick their own tools (`manage`). A flip switches only its switch (`switchTool`), so another
 // person's flip meanwhile stays. One column, desktop and phone alike.
 
-import type { ThingId } from "@earendil-works/a-pi-roam/v1";
-import { MANAGE } from "@earendil-works/a-pi-roam/v1/harness";
+import type { ThingId } from "@danik-51/a-pi-roam/v1";
+import { MANAGE } from "@danik-51/a-pi-roam/v1/harness";
 import {
 	type Action,
 	CheckRow,
@@ -19,8 +19,8 @@ import {
 	useMessages,
 	useOverriddenStart,
 	useWatch,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { ManageRow } from "@earendil-works/a-pi-roam/v1/web/harness";
+} from "@danik-51/a-pi-roam/v1/web";
+import { ManageRow } from "@danik-51/a-pi-roam/v1/web/harness";
 import { Stack } from "@earendil-works/elanor-react";
 import { Fragment, useState } from "react";
 import { MODEL_TOOLS, type ModelSwitch, type ModelTool, ModelToolsKind } from "./contract.ts";

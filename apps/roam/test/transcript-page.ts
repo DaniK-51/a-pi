@@ -5,7 +5,7 @@
 // turn and the rows drawn, and the reader's moves the page tests and the transcript bench (`bench/transcript.ts`) share: leaving the end, loading the
 // whole conversation; each phase bounded, so a failed precondition throws instead of looping.
 
-import type { Browser } from "@earendil-works/a-pi-roam/v1/testing";
+import type { Browser } from "@danik-51/a-pi-roam/v1/testing";
 import { pending } from "../src/api/v1/testing/waits.ts";
 
 /**

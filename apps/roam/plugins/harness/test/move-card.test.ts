@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { MessageData, SessionId } from "@earendil-works/a-pi-roam/v1";
-import type { CardCall } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import type { MessageData, SessionId } from "@danik-51/a-pi-roam/v1";
+import type { CardCall } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { MOVE_CARD, MOVE_TOOL } from "../move-card.ts";
 
 const call = (args: CardCall["args"]): CardCall => ({

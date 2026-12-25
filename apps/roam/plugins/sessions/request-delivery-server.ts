@@ -1,13 +1,7 @@
 // The Things delivery job reaches a session's worker as the server, after the Things transaction has committed.
 
-import {
-	type Context,
-	contribute,
-	type FacetHost,
-	type PiRoamPrincipal,
-	type SessionId,
-} from "@earendil-works/a-pi-roam/v1";
-import { ServerRuntime, SessionDeliveries, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { type Context, contribute, type FacetHost, type PiRoamPrincipal, type SessionId } from "@danik-51/a-pi-roam/v1";
+import { ServerRuntime, SessionDeliveries, Things } from "@danik-51/a-pi-roam/v1/server";
 import { RequestDeliveries } from "./own.ts";
 import { sessionsPlugin } from "./plugin.ts";
 

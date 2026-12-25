@@ -11,14 +11,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, invalid } from "@earendil-works/a-pi-roam/v1";
-import { PublicAddressKind } from "@earendil-works/a-pi-roam/v1/public-address";
-import {
-	type ComponentPage,
-	type ComponentPageOptions,
-	componentPage,
-} from "@earendil-works/a-pi-roam/v1/testing/component";
-import { PublicAddressParts } from "@earendil-works/a-pi-roam/v1/web/things";
+import { defineFacet, invalid } from "@danik-51/a-pi-roam/v1";
+import { PublicAddressKind } from "@danik-51/a-pi-roam/v1/public-address";
+import { type ComponentPage, type ComponentPageOptions, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { PublicAddressParts } from "@danik-51/a-pi-roam/v1/web/things";
 import { waitFor } from "@testing-library/dom";
 import { ownerCalls } from "../../../test/owner-calls.node.ts";
 import { present } from "../../../test/world-page.tsx";

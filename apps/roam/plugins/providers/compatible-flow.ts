@@ -2,9 +2,9 @@
 // a sign-in again adopts it. No a-pi-ai provider takes part: a compatible endpoint's key is used as it is (a local server
 // takes any key, as pi's dummy one).
 
-import type { JsonValue } from "@earendil-works/a-pi-roam/v1";
-import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
-import type { CredentialFlow } from "@earendil-works/a-pi-roam/v1/server/auth";
+import type { JsonValue } from "@danik-51/a-pi-roam/v1";
+import { flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import type { CredentialFlow } from "@danik-51/a-pi-roam/v1/server/auth";
 import { CompatibleKind } from "./contract.ts";
 import { messages } from "./messages.ts";
 

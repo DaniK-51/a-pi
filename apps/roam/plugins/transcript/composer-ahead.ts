@@ -3,11 +3,11 @@
 // the feed's Send is known, a round trip later), a rail row's press. The conversation's choice and the models offered
 // both live on the server: asking starts no worker (the field's `Mentions`, on the worker, waits for the feed).
 
-import type { SessionId } from "@earendil-works/a-pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
-import { ConversationChoice } from "@earendil-works/a-pi-roam/v1/sessions";
-import type { PreHold } from "@earendil-works/a-pi-roam/v1/web";
-import { preHoldSessionModels } from "@earendil-works/a-pi-roam/v1/web/providers";
+import type { SessionId } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { ConversationChoice } from "@danik-51/a-pi-roam/v1/sessions";
+import type { PreHold } from "@danik-51/a-pi-roam/v1/web";
+import { preHoldSessionModels } from "@danik-51/a-pi-roam/v1/web/providers";
 
 /** Holds ahead what the composer of `session`'s `conversation` reads first: its choice, the models offered. */
 export function preHoldSessionComposer(preHold: PreHold, session: SessionId, conversation: ConversationKey): void {

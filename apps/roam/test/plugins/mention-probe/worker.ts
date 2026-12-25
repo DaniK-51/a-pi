@@ -1,8 +1,8 @@
 // The mention probe on a session's worker: plans read as `plan <id>`, the secret one unavailable; a slow find read
 // as its id.
 
-import { defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { mentionExpander } from "@earendil-works/a-pi-roam/v1/worker/mentions";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { mentionExpander } from "@danik-51/a-pi-roam/v1/worker/mentions";
 import { PlanMention, SlowMention } from "./contract.ts";
 
 export default defineFacet((_host, self) => {

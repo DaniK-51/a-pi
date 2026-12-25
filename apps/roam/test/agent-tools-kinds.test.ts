@@ -4,16 +4,16 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ContextToolsKind } from "@earendil-works/a-pi-roam/v1/context";
-import { PluginToolsKind } from "@earendil-works/a-pi-roam/v1/control";
-import { DocsToolsKind } from "@earendil-works/a-pi-roam/v1/docs";
-import { AgentTools, CodemodeKind, PlacesToolsKind } from "@earendil-works/a-pi-roam/v1/harness";
-import { ModelToolsKind } from "@earendil-works/a-pi-roam/v1/model-tools";
-import { PortsKind } from "@earendil-works/a-pi-roam/v1/ports";
-import { SubagentToolsKind } from "@earendil-works/a-pi-roam/v1/subagents";
-import { TerminalToolsKind } from "@earendil-works/a-pi-roam/v1/terminals";
-import { CodingToolsKind } from "@earendil-works/a-pi-roam/v1/tools";
-import { ReviewToolsKind } from "@earendil-works/a-pi-roam/v1/vcs";
+import { ContextToolsKind } from "@danik-51/a-pi-roam/v1/context";
+import { PluginToolsKind } from "@danik-51/a-pi-roam/v1/control";
+import { DocsToolsKind } from "@danik-51/a-pi-roam/v1/docs";
+import { AgentTools, CodemodeKind, PlacesToolsKind } from "@danik-51/a-pi-roam/v1/harness";
+import { ModelToolsKind } from "@danik-51/a-pi-roam/v1/model-tools";
+import { PortsKind } from "@danik-51/a-pi-roam/v1/ports";
+import { SubagentToolsKind } from "@danik-51/a-pi-roam/v1/subagents";
+import { TerminalToolsKind } from "@danik-51/a-pi-roam/v1/terminals";
+import { CodingToolsKind } from "@danik-51/a-pi-roam/v1/tools";
+import { ReviewToolsKind } from "@danik-51/a-pi-roam/v1/vcs";
 
 /** Every kind giving the agents a set of tools. */
 const KINDS = [

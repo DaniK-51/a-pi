@@ -34,16 +34,16 @@ import {
 	until,
 	uuidv7,
 	withAbortSignal,
-} from "@earendil-works/a-pi-roam/v1";
-import { type Attempt, AttemptId, type SignInWay } from "@earendil-works/a-pi-roam/v1/auth";
-import { OneThing, radiusGateway, ServerRuntime, Things } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { type Attempt, AttemptId, type SignInWay } from "@danik-51/a-pi-roam/v1/auth";
+import { OneThing, radiusGateway, ServerRuntime, Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	type CredentialInteraction,
 	CredentialSignIns,
 	saveSignInCredential,
-} from "@earendil-works/a-pi-roam/v1/server/auth";
-import { piAiFlow } from "@earendil-works/a-pi-roam/v1/server/providers";
-import { Secrets } from "@earendil-works/a-pi-roam/v1/server/secrets";
+} from "@danik-51/a-pi-roam/v1/server/auth";
+import { piAiFlow } from "@danik-51/a-pi-roam/v1/server/providers";
+import { Secrets } from "@danik-51/a-pi-roam/v1/server/secrets";
 import {
 	CommandAttempt,
 	type CommandFinished,

@@ -7,12 +7,12 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet, type Provider, until } from "@earendil-works/a-pi-roam/v1";
-import type { Failure, FlowName } from "@earendil-works/a-pi-roam/v1/auth";
-import { loadProvider } from "@earendil-works/a-pi-roam/v1/server";
-import { type CredentialFlow, CredentialFlows } from "@earendil-works/a-pi-roam/v1/server/auth";
-import { within } from "@earendil-works/a-pi-roam/v1/testing";
-import { fauxProvider } from "@earendil-works/a-pi-roam/v1/worker";
+import { BACKGROUND_CONTEXT as context, defineFacet, type Provider, until } from "@danik-51/a-pi-roam/v1";
+import type { Failure, FlowName } from "@danik-51/a-pi-roam/v1/auth";
+import { loadProvider } from "@danik-51/a-pi-roam/v1/server";
+import { type CredentialFlow, CredentialFlows } from "@danik-51/a-pi-roam/v1/server/auth";
+import { within } from "@danik-51/a-pi-roam/v1/testing";
+import { fauxProvider } from "@danik-51/a-pi-roam/v1/worker";
 import { labelsOf, piAiFlow } from "../credential-flows.ts";
 import { own } from "./own-ids.ts";
 import { type ProvidersServer, providersServer } from "./server-world.ts";

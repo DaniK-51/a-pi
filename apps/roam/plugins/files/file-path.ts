@@ -12,10 +12,10 @@
 // failure, a lost link) rejects, so a passing failure never reads as a miss. Each ask goes through the reader's
 // `useAction` `overlap` (its latest). The transcript keeps what each path's chip shows (`path-mentions.ts`).
 
-import { type Context, checkValue, isFullPath, pathParts, type Reference } from "@earendil-works/a-pi-roam/v1";
-import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import type { Action } from "@earendil-works/a-pi-roam/v1/web";
-import type { PathCheck, PathReading } from "@earendil-works/a-pi-roam/v1/web/mentions";
+import { type Context, checkValue, isFullPath, pathParts, type Reference } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import type { Action } from "@danik-51/a-pi-roam/v1/web";
+import type { PathCheck, PathReading } from "@danik-51/a-pi-roam/v1/web/mentions";
 import type { FileEntry, Files } from "./contract.ts";
 import { FileSubject } from "./file-mention.ts";
 import { filePath, folderLabel } from "./file-open.ts";

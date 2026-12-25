@@ -1,4 +1,4 @@
-import type { TerminalColors, TUI } from "@earendil-works/a-pi-tui";
+import type { TerminalColors, TUI } from "@danik-51/a-pi-tui";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SettingsManager } from "../src/core/settings-manager.ts";
 import {

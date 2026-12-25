@@ -26,7 +26,7 @@ import {
 	sessionOf,
 	str,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	createModels,
 	Http,
@@ -35,8 +35,8 @@ import {
 	ServerCommands,
 	ServerRuntime,
 	Things,
-} from "@earendil-works/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import { Probe, ProbeAgents } from "./contract.ts";
 import { bedrockPayload, oauthAsks } from "./late-loads.ts";
 import { probePlugin } from "./plugin.ts";

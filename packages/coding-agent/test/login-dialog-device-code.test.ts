@@ -1,4 +1,4 @@
-import { setKeybindings, type TUI } from "@earendil-works/a-pi-tui";
+import { setKeybindings, type TUI } from "@danik-51/a-pi-tui";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { KeybindingsManager } from "../src/core/keybindings.ts";
 import { LoginDialogComponent } from "../src/modes/interactive/components/login-dialog.ts";

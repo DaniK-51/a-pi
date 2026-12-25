@@ -20,9 +20,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, sessionOf, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import type { ModelChoice } from "@earendil-works/a-pi-roam/v1/harness";
-import { SessionDefaultsKind } from "@earendil-works/a-pi-roam/v1/sessions";
+import { BACKGROUND_CONTEXT as context, sessionOf, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { ModelChoice } from "@danik-51/a-pi-roam/v1/harness";
+import { SessionDefaultsKind } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	type Browser,
@@ -31,7 +31,7 @@ import {
 	PHONE,
 	Place,
 	testModelProvider,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { gatedFrames, gateFrames, heldFrames, pathTo, recordFrames, releaseFrames } from "../../../test/page-tools.ts";
 import { BY } from "../../../test/things/kind-server.ts";

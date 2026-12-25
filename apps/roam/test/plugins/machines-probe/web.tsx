@@ -2,9 +2,9 @@
 // what `useMachines` answers for workspace `?w=`, as JSON on `[data-machines]` (`none` while it answers nothing); its
 // box kind (`contract.ts`, `server.ts`) gives the machines more names.
 
-import { defineFacet, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { useMachines } from "@earendil-works/a-pi-roam/v1/web/environments";
-import { PageRoot } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { defineFacet, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { useMachines } from "@danik-51/a-pi-roam/v1/web/environments";
+import { PageRoot } from "@danik-51/a-pi-roam/v1/web/kit";
 
 export default defineFacet((_host, self) => {
 	self.contribute(PageRoot, MachinesProbe);

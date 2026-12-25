@@ -1,7 +1,7 @@
 // A chip in every session's header (`SessionParts`, slot `header`: the coding app shows it after the gear).
 
-import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
-import type { SessionPartProps } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { useMessages } from "@danik-51/a-pi-roam/v1/web";
+import type { SessionPartProps } from "@danik-51/a-pi-roam/v1/web/transcript";
 import { Text } from "@earendil-works/elanor-react";
 import { messages } from "./messages.ts";
 

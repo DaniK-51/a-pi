@@ -14,10 +14,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import type { JsonValue, SessionId } from "@earendil-works/a-pi-roam/v1";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
-import { useRegistry } from "@earendil-works/a-pi-roam/v1/web";
-import { MentionTypes, type PathRead, type PathReading } from "@earendil-works/a-pi-roam/v1/web/mentions";
+import type { JsonValue, SessionId } from "@danik-51/a-pi-roam/v1";
+import { DESKTOP, PHONE, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
+import { useRegistry } from "@danik-51/a-pi-roam/v1/web";
+import { MentionTypes, type PathRead, type PathReading } from "@danik-51/a-pi-roam/v1/web/mentions";
 import { waitFor } from "@testing-library/dom";
 import { useMemo } from "react";
 import { Files } from "../contract.ts";

@@ -11,7 +11,7 @@ import {
 	useMessages,
 	useSheet,
 	ValueRow,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { CopyButton, Stack, Text } from "@earendil-works/elanor-react";
 import { useEffect, useState } from "react";
 import { VaultRecovery } from "./contract.ts";

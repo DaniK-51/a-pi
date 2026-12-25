@@ -20,8 +20,8 @@ import {
 	query,
 	type Static,
 	str,
-} from "@earendil-works/a-pi-roam/v1";
-import { ForwardId, ForwardName, Opened, Port } from "@earendil-works/a-pi-roam/v1/ports";
+} from "@danik-51/a-pi-roam/v1";
+import { ForwardId, ForwardName, Opened, Port } from "@danik-51/a-pi-roam/v1/ports";
 import { messages } from "./messages.ts";
 import { radiusPlugin } from "./plugin.ts";
 

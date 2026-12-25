@@ -1,7 +1,7 @@
 // A second plugin's session parts: a header item (shown after the first plugin's).
 
-import { defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { SessionParts } from "@earendil-works/a-pi-roam/v1/web/transcript";
+import { defineFacet } from "@danik-51/a-pi-roam/v1";
+import { SessionParts } from "@danik-51/a-pi-roam/v1/web/transcript";
 
 export default defineFacet((_host, self) => {
 	self.contribute(SessionParts, [

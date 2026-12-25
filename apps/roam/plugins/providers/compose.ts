@@ -5,7 +5,7 @@
 // keyed reads of indexes kept as models are upserted, never a scan per model. A model the configuration doesn't touch
 // keeps its object. Configured headers are never in a definition: a custom model has none, as in pi.
 
-import type { Api, MessageData, Model } from "@earendil-works/a-pi-roam/v1";
+import type { Api, MessageData, Model } from "@danik-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import type { FileModelValue, FileOverrideValue } from "./models-file-schema.ts";
 

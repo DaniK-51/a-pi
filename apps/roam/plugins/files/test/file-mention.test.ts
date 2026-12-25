@@ -9,14 +9,14 @@ import { mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
-import { Machine, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import { INPUT_ENTRY, inputMentions } from "@earendil-works/a-pi-roam/v1/harness";
-import type { MentionTypeName } from "@earendil-works/a-pi-roam/v1/mentions";
-import { builtInPlugin, ids, pluginFacet, ROOT_CONVERSATION } from "@earendil-works/a-pi-roam/v1/testing";
-import { type EntryRecord, fauxAssistantMessage } from "@earendil-works/a-pi-roam/v1/worker";
-import { type HeldThing, interfaceSlot } from "@earendil-works/a-pi-roam/v1/worker/harness";
-import { Expansion } from "@earendil-works/a-pi-roam/v1/worker/mentions";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
+import { Machine, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import { INPUT_ENTRY, inputMentions } from "@danik-51/a-pi-roam/v1/harness";
+import type { MentionTypeName } from "@danik-51/a-pi-roam/v1/mentions";
+import { builtInPlugin, ids, pluginFacet, ROOT_CONVERSATION } from "@danik-51/a-pi-roam/v1/testing";
+import { type EntryRecord, fauxAssistantMessage } from "@danik-51/a-pi-roam/v1/worker";
+import { type HeldThing, interfaceSlot } from "@danik-51/a-pi-roam/v1/worker/harness";
+import { Expansion } from "@danik-51/a-pi-roam/v1/worker/mentions";
 import {
 	FAUX,
 	type HarnessWorld,

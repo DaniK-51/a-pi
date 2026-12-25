@@ -35,11 +35,11 @@ import {
 	pathBelow,
 	type WorkspaceId,
 	withAbortSignal,
-} from "@earendil-works/a-pi-roam/v1";
-import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import { Files, type FilesReach } from "@earendil-works/a-pi-roam/v1/files";
-import type { Location } from "@earendil-works/a-pi-roam/v1/harness";
-import { rankLabel } from "@earendil-works/a-pi-roam/v1/mentions";
+} from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { Files, type FilesReach } from "@danik-51/a-pi-roam/v1/files";
+import type { Location } from "@danik-51/a-pi-roam/v1/harness";
+import { rankLabel } from "@danik-51/a-pi-roam/v1/mentions";
 import {
 	AddIcon,
 	CheckIcon,
@@ -54,15 +54,15 @@ import {
 	useAction,
 	useHeld,
 	useMessages,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import {
 	CommandGroup,
 	CommandItem,
 	useCommandMenuChip,
 	useCommandMenuInput,
 	useCommandMenuQuery,
-} from "@earendil-works/a-pi-roam/v1/web/commands";
-import { useMachines } from "@earendil-works/a-pi-roam/v1/web/environments";
+} from "@danik-51/a-pi-roam/v1/web/commands";
+import { useMachines } from "@danik-51/a-pi-roam/v1/web/environments";
 import { useLayoutEffect, useMemo, useState } from "react";
 import type { LocationChoice, LocationChoiceOrNull } from "./contract.ts";
 import type { LocationPreset } from "./contract.web.ts";

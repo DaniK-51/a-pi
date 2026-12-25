@@ -9,7 +9,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP } from "@earendil-works/a-pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP } from "@danik-51/a-pi-roam/v1/testing";
 import { WITHHOLD_TRAVERSALS } from "../../../test/held-traversals.ts";
 import { at, chromePage, meOver } from "./chrome-page.ts";
 import { drawn, go, LISTENING, LOOKS, MAIN, PLUGINS, position, scroll, settingsOf, tall } from "./tall-page.ts";

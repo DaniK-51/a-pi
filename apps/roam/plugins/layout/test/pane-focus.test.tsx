@@ -10,8 +10,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { DESKTOP } from "@earendil-works/a-pi-roam/v1/testing";
-import { type ComponentPage, closePage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { DESKTOP } from "@danik-51/a-pi-roam/v1/testing";
+import { type ComponentPage, closePage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import {
 	applyPaneEdit,
 	type PaneFocus,
@@ -19,7 +19,7 @@ import {
 	PaneLayout,
 	type PaneNode,
 	parsePaneTree,
-} from "@earendil-works/a-pi-roam/v1/web/layout";
+} from "@danik-51/a-pi-roam/v1/web/layout";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 

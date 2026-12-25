@@ -1,5 +1,5 @@
 {
-	"name": "@earendil-works/a-pi-coding-agent",
+	"name": "@danik-51/a-pi-coding-agent",
 	"version": "1.11.0",
 	"description": "Coding agent CLI with read, bash, edit, write tools and session management",
 	"type": "module",
@@ -41,12 +41,12 @@
 		"prepublishOnly": "npm run clean && npm run build"
 	},
 	"dependencies": {
-		"@earendil-works/a-pi-agent-core": "1.11.0",
-		"@earendil-works/a-pi-ai": "1.11.0",
-		"@earendil-works/a-pi-codemode": "1.11.0",
-		"@earendil-works/a-pi-mcp": "1.11.0",
-		"@earendil-works/a-pi-schema": "1.11.0",
-		"@earendil-works/a-pi-tui": "1.11.0",
+		"@danik-51/a-pi-agent-core": "1.11.0",
+		"@danik-51/a-pi-ai": "1.11.0",
+		"@danik-51/a-pi-codemode": "1.11.0",
+		"@danik-51/a-pi-mcp": "1.11.0",
+		"@danik-51/a-pi-schema": "1.11.0",
+		"@danik-51/a-pi-tui": "1.11.0",
 		"@silvia-odwyer/photon-node": "0.3.4",
 		"brace-expansion": "5.0.12",
 		"chalk": "6.0.0",

@@ -2,8 +2,8 @@
 // Run from packages/durable:
 //   node --conditions=source --experimental-strip-types test/examples/07-harness-conversations.ts
 
-import { createModels } from "@earendil-works/a-pi-ai/models";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+import { createModels } from "@danik-51/a-pi-ai/models";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import { createRegistry, defineEntry, Harness, MemoryStorage } from "../../src/index.ts";
 
 const context = BACKGROUND_CONTEXT;

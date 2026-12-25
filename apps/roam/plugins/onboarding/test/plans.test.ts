@@ -10,9 +10,9 @@ import {
 	type PiRoamPrincipal,
 	Server,
 	sqliteBackend,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import { NodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+} from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { NodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 import { assertPlans, recorded } from "../../../test/things/plans.ts";
 import { RUNTIME, THINGS } from "../../../test/things/world.ts";
 import onboardingServer from "../server.ts";

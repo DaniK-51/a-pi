@@ -1,4 +1,4 @@
-import type { Static } from "@earendil-works/a-pi-schema";
+import type { Static } from "@danik-51/a-pi-schema";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import {
 	AnthropicMessagesCompatSchema,

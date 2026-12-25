@@ -13,13 +13,13 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT, type Ctx, type PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
-import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import type { LocationInput } from "@earendil-works/a-pi-roam/v1/harness";
-import { ids, ROOT_CONVERSATION } from "@earendil-works/a-pi-roam/v1/testing";
-import { NodeExecutionEnv } from "@earendil-works/a-pi-roam/v1/worker";
-import type { SessionObjects } from "@earendil-works/a-pi-roam/v1/worker/harness";
-import type { Budget, ExpandAt, Expanded } from "@earendil-works/a-pi-roam/v1/worker/mentions";
+import { BACKGROUND_CONTEXT, type Ctx, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
+import type { MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import type { LocationInput } from "@danik-51/a-pi-roam/v1/harness";
+import { ids, ROOT_CONVERSATION } from "@danik-51/a-pi-roam/v1/testing";
+import { NodeExecutionEnv } from "@danik-51/a-pi-roam/v1/worker";
+import type { SessionObjects } from "@danik-51/a-pi-roam/v1/worker/harness";
+import type { Budget, ExpandAt, Expanded } from "@danik-51/a-pi-roam/v1/worker/mentions";
 import { ELSEWHERE, FILE_EXPANDER, FOLDER_NAMES, NO_MACHINE, NO_WORK } from "../file-expansion.ts";
 
 /** The expander's call scope: only its context is read (the environment's calls). */

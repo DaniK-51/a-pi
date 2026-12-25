@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, PHONE } from "@danik-51/a-pi-roam/v1/testing";
 import { TestFilledApp } from "../../../test/plugins/test-app/contract.ts";
 import { chromePage } from "./chrome-page.ts";
 

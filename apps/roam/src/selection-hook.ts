@@ -26,9 +26,9 @@ import {
 	type PluginSwitch,
 	type PluginVerdict,
 	type RequiredWhy,
-} from "@earendil-works/a-pi-roam/v1";
-import { type Context, createContextKey } from "@earendil-works/chord/context";
-import type { Discovery, PluginChoice } from "@earendil-works/chord/plugins";
+} from "@danik-51/a-pi-roam/v1";
+import { type Context, createContextKey } from "@danik-51/chord/context";
+import type { Discovery, PluginChoice } from "@danik-51/chord/plugins";
 import { CaptureMoved, capturedIn, changedIdentity, targetWords } from "./captured-identity.ts";
 import { unread } from "./observed-plugins.ts";
 import { type PluginSelection, type SelectionSnapshot, shadowedByChord } from "./plugin-selection.ts";

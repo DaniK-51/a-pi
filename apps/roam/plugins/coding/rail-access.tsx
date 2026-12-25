@@ -6,8 +6,8 @@
 // says how many. Nobody online is shown here: who is in a session is its chip's (`session-here.tsx`). Invite links are
 // Share's alone.
 
-import type { RowAccess } from "@earendil-works/a-pi-roam/v1";
-import { BoltIcon, GroupIcon, LockIcon, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import type { RowAccess } from "@danik-51/a-pi-roam/v1";
+import { BoltIcon, GroupIcon, LockIcon, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { Tooltip } from "@earendil-works/elanor-react";
 import { messages } from "./messages.ts";
 import styles from "./rail.module.css";

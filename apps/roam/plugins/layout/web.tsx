@@ -3,8 +3,8 @@
 // layout in place; the tree it shows is its host's (kept in the host's own page slot), so its arrangement stays across
 // the reload.
 
-import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
-import { Components, componentOf } from "@earendil-works/a-pi-roam/v1/web";
+import { defineFacet, Translations } from "@danik-51/a-pi-roam/v1";
+import { Components, componentOf } from "@danik-51/a-pi-roam/v1/web";
 import { PaneLayout, PaneTab, PaneTabBar, PaneTabMenu } from "./contract.web.ts";
 import { messages } from "./messages.ts";
 import { paneCommands } from "./pane-commands.tsx";

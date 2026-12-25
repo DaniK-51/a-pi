@@ -16,7 +16,7 @@ import { manifest, SERVER } from "./plugins-root-files.ts";
 
 /** Polls' page facet, which names what a case's page errors are found by (`pageErrors`). */
 const WEB = [
-	'import { defineFacet } from "@earendil-works/a-pi-roam/v1";',
+	'import { defineFacet } from "@danik-51/a-pi-roam/v1";',
 	"function List(words) {",
 	'	return [words, "polls first place"];',
 	"}",

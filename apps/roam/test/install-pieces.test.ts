@@ -253,10 +253,10 @@ async function nodeModules(dir: string): Promise<string> {
 	const modules = join(dir, "node_modules");
 	const files: Record<string, string> = {
 		".package-lock.json": "{}",
-		"@earendil-works/a-pi-roam/package.json": "{}",
-		"@earendil-works/a-pi-roam/dist/a-pi-roam.js": "#!/usr/bin/env node\n",
-		"@earendil-works/a-pi-env/package.json": "{}",
-		"@earendil-works/a-pi-env/bin/a-pi-env-linux-x64/a-pi-env": "\x7fELF",
+		"@danik-51/a-pi-roam/package.json": "{}",
+		"@danik-51/a-pi-roam/dist/a-pi-roam.js": "#!/usr/bin/env node\n",
+		"@danik-51/a-pi-env/package.json": "{}",
+		"@danik-51/a-pi-env/bin/a-pi-env-linux-x64/a-pi-env": "\x7fELF",
 		"@esbuild/darwin-arm64/bin/esbuild": "\xcf\xfa\xed\xfe",
 		"@esbuild/darwin-arm64/package.json": "{}",
 		"esbuild/package.json": "{}",
@@ -277,7 +277,7 @@ describe("the Pi Roam piece", () => {
 	it("the launcher neither sets LD_LIBRARY_PATH nor changes an inherited one", async (t) => {
 		const dir = await tempDir(t);
 		const launcher = join(dir, "bin", "a-pi-roam");
-		const dist = join(dir, "node_modules/@earendil-works/a-pi-roam/dist");
+		const dist = join(dir, "node_modules/@danik-51/a-pi-roam/dist");
 		await mkdir(join(dir, "bin"));
 		await copyFile(new URL("../scripts/a-pi-roam-launcher.sh", import.meta.url), launcher);
 		await mkdir(join(dir, "node/bin"), { recursive: true });
@@ -319,20 +319,20 @@ describe("the Pi Roam piece", () => {
 			"bin/",
 			`bin/a-pi-roam 755 ${join(dir, "launcher")}`,
 			"node_modules/",
-			"node_modules/@earendil-works/",
-			"node_modules/@earendil-works/a-pi-env/",
-			`node_modules/@earendil-works/a-pi-env/package.json 644 ${join(modules, "@earendil-works/a-pi-env/package.json")}`,
-			"node_modules/@earendil-works/a-pi-roam/",
-			"node_modules/@earendil-works/a-pi-roam/dist/",
-			`node_modules/@earendil-works/a-pi-roam/dist/a-pi-roam.js 755 ${join(modules, "@earendil-works/a-pi-roam/dist/a-pi-roam.js")}`,
-			`node_modules/@earendil-works/a-pi-roam/package.json 644 ${join(modules, "@earendil-works/a-pi-roam/package.json")}`,
+			"node_modules/@danik-51/",
+			"node_modules/@danik-51/a-pi-env/",
+			`node_modules/@danik-51/a-pi-env/package.json 644 ${join(modules, "@danik-51/a-pi-env/package.json")}`,
+			"node_modules/@danik-51/a-pi-roam/",
+			"node_modules/@danik-51/a-pi-roam/dist/",
+			`node_modules/@danik-51/a-pi-roam/dist/a-pi-roam.js 755 ${join(modules, "@danik-51/a-pi-roam/dist/a-pi-roam.js")}`,
+			`node_modules/@danik-51/a-pi-roam/package.json 644 ${join(modules, "@danik-51/a-pi-roam/package.json")}`,
 			"node_modules/esbuild/",
 			"node_modules/esbuild/node_modules/",
 			`node_modules/esbuild/package.json 644 ${join(modules, "esbuild/package.json")}`,
 			"node_modules/marked/",
 			"node_modules/marked/bin/",
 			`node_modules/marked/bin/marked.js 755 ${join(modules, "marked/bin/marked.js")}`,
-			"node_modules/@earendil-works/a-pi-env/bin -> ../../../a-pi-env",
+			"node_modules/@danik-51/a-pi-env/bin -> ../../../a-pi-env",
 			"node_modules/@esbuild/",
 			...esbuildEntries,
 		]);

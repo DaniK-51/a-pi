@@ -26,8 +26,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { openNodeSqliteStorage } from "@earendil-works/a-pi-durable/storage/sqlite/node";
-import { type Context, BACKGROUND_CONTEXT as context, obj, str, untilAborted } from "@earendil-works/a-pi-roam/v1";
+import { openNodeSqliteStorage } from "@danik-51/a-pi-durable/storage/sqlite/node";
+import { type Context, BACKGROUND_CONTEXT as context, obj, str, untilAborted } from "@danik-51/a-pi-roam/v1";
 import {
 	createModels,
 	createRegistry,
@@ -37,8 +37,8 @@ import {
 	fauxText,
 	fauxToolCall,
 	Harness,
-} from "@earendil-works/a-pi-roam/v1/worker";
-import { defineTool } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker";
+import { defineTool } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { sessionCodemode, workerSandbox } from "../plugins/harness/codemode.ts";
 import { COMMAND } from "../src/install.ts";
 import { benchCommand, Fleet } from "./support/fleet.ts";
@@ -51,7 +51,7 @@ const { release } = parseArgs({ options: { release: { type: "string" } } }).valu
 const ROAM =
 	release === undefined
 		? COMMAND
-		: [join(release, "install", "node_modules", "@earendil-works", "a-pi-roam", "dist", "a-pi-roam.js")];
+		: [join(release, "install", "node_modules", "@danik-51", "a-pi-roam", "dist", "a-pi-roam.js")];
 /** The checkout's head commit, and whether its tree differs from it: the run's numbers are that commit's only if clean. */
 const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" }).trim();
 const head = `${git("rev-parse", "--short", "HEAD")} (${git("status", "--porcelain").length === 0 ? "clean" : "modified"})`;

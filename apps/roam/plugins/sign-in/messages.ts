@@ -1,7 +1,7 @@
 // The sign-in plugin's texts people see: the providers' titles, a sign-in link's page, a relay's sign-in page, End
 // sign-ins' refusals and "Sign in another device".
 
-import { formatTime } from "@earendil-works/a-pi-roam/v1";
+import { formatTime } from "@danik-51/a-pi-roam/v1";
 import { signInPlugin } from "./plugin.ts";
 
 /** When a device link stops working: its hour and minute. */

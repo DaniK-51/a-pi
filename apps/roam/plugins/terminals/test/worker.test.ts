@@ -17,10 +17,10 @@ import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { awaitWithContext, BACKGROUND_CONTEXT as context, until, uuidv7 } from "@earendil-works/a-pi-roam/v1";
-import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import type { Location } from "@earendil-works/a-pi-roam/v1/harness";
-import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
+import { awaitWithContext, BACKGROUND_CONTEXT as context, until, uuidv7 } from "@danik-51/a-pi-roam/v1";
+import { ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import type { Location } from "@danik-51/a-pi-roam/v1/harness";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
 import {
 	ids,
 	owner as machineOwner,
@@ -31,9 +31,9 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/a-pi-roam/v1/worker";
-import { Shows } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@danik-51/a-pi-roam/v1/worker";
+import { Shows } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { liveHost, RunningTerminalsRegistry } from "../host.ts";
 import { TerminalTools, type ToolRead } from "../own.ts";

@@ -1,4 +1,4 @@
-import { Container } from "@earendil-works/a-pi-tui";
+import { Container } from "@danik-51/a-pi-tui";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import type { AgentSessionRuntimeDiagnostic } from "../../../src/core/agent-session-services.ts";
 import { InteractiveMode } from "../../../src/modes/interactive/interactive-mode.ts";

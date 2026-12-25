@@ -10,7 +10,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it, mock } from "node:test";
-import { Harness, MemoryStorage } from "@earendil-works/a-pi-durable";
+import { Harness, MemoryStorage } from "@danik-51/a-pi-durable";
 import {
 	agentTool,
 	BACKGROUND_CONTEXT as context,
@@ -18,8 +18,8 @@ import {
 	type TableItem,
 	untilAborted,
 	withCancel,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import {
 	createModels,
 	createRegistry,
@@ -30,8 +30,8 @@ import {
 	hook,
 	type Registry,
 	ToolTask,
-} from "@earendil-works/a-pi-roam/v1/worker";
-import { obj } from "@earendil-works/a-pi-schema";
+} from "@danik-51/a-pi-roam/v1/worker";
+import { obj } from "@danik-51/a-pi-schema";
 import { collected } from "../../../test/until.ts";
 import {
 	AgentParts,

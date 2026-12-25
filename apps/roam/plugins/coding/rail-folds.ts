@@ -6,16 +6,9 @@
 // A session the start screen just made opens every level of its path, also one the person folded: they asked for it
 // there, and a folded project would hide the session they now look at.
 
-import {
-	bool,
-	type Host,
-	nullable,
-	type PathRow,
-	type Principal,
-	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { slotOf, usePageSlot } from "@earendil-works/a-pi-roam/v1/web";
+import { bool, type Host, nullable, type PathRow, type Principal, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { slotOf, usePageSlot } from "@danik-51/a-pi-roam/v1/web";
 import type { Opening } from "./rail-model.ts";
 import { codingWeb } from "./web-plugin.ts";
 

@@ -1,7 +1,7 @@
 // Where Pi Roam's code is on this machine (`src/a-pi-roam-code.ts`): in this checkout, `apps/roam` with its plugins and
 // API as source, and Chord's, Durable's and a-pi-ai's type declarations through the workspace links to their packages'
-// own folders, Chord's docs beside them; in an installed build's layout (`@earendil-works/a-pi-roam` and its dependencies
-// side by side in one `node_modules`), each package found as Node finds it from `@earendil-works/a-pi-roam`'s folder, its
+// own folders, Chord's docs beside them; in an installed build's layout (`@danik-51/a-pi-roam` and its dependencies
+// side by side in one `node_modules`), each package found as Node finds it from `@danik-51/a-pi-roam`'s folder, its
 // types' folder its manifest's.
 
 import assert from "node:assert/strict";
@@ -38,12 +38,9 @@ describe("Pi Roam's code", () => {
 
 		before(async () => {
 			install = realpathSync(await mkdtemp(join(tmpdir(), "a-pi-roam-code-")));
-			const scope = join(install, "node_modules", "@earendil-works");
+			const scope = join(install, "node_modules", "@danik-51");
 			await mkdir(join(scope, "a-pi-roam"), { recursive: true });
-			await writeFile(
-				join(scope, "a-pi-roam", "package.json"),
-				JSON.stringify({ name: "@earendil-works/a-pi-roam" }),
-			);
+			await writeFile(join(scope, "a-pi-roam", "package.json"), JSON.stringify({ name: "@danik-51/a-pi-roam" }));
 			for (const [name, types] of [
 				["chord", "./dist/index.d.ts"],
 				["a-pi-durable", "./dist/index.d.ts"],
@@ -53,15 +50,15 @@ describe("Pi Roam's code", () => {
 				const exports = { ".": { types, import: "./dist/index.js" } };
 				await writeFile(
 					join(scope, name, "package.json"),
-					JSON.stringify({ name: `@earendil-works/${name}`, type: "module", types, exports }),
+					JSON.stringify({ name: `@danik-51/${name}`, type: "module", types, exports }),
 				);
 			}
 		});
 
 		after(() => rm(install, { recursive: true, force: true }));
 
-		it("finds each package beside @earendil-works/a-pi-roam in its `node_modules`, its types where its manifest names them", () => {
-			const scope = join(install, "node_modules", "@earendil-works");
+		it("finds each package beside @danik-51/a-pi-roam in its `node_modules`, its types where its manifest names them", () => {
+			const scope = join(install, "node_modules", "@danik-51");
 			const roamDir = join(scope, "a-pi-roam");
 			assert.deepEqual(piRoamCodeAt(roamDir), {
 				root: roamDir,

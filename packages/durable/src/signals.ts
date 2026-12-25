@@ -12,8 +12,8 @@ import {
 	union,
 	unsafe,
 	type Validator,
-} from "@earendil-works/a-pi-schema";
-import { isJsonValue, type JsonValue } from "@earendil-works/chord/json";
+} from "@danik-51/a-pi-schema";
+import { isJsonValue, type JsonValue } from "@danik-51/chord/json";
 import type { SettledSubmissionRecord } from "./harness/types.ts";
 import type { SubmissionRecord, TaskRecord, TaskState, WakeReason } from "./types.ts";
 

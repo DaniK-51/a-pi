@@ -2,7 +2,7 @@
 // roam-test: server test/component-tests/set-up-once.ts
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import "@earendil-works/a-pi-roam/v1/testing/component";
+import "@danik-51/a-pi-roam/v1/testing/component";
 import { seen } from "./set-up.node.ts";
 
 for (const which of ["first", "second"])

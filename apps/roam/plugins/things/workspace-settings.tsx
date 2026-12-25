@@ -13,7 +13,7 @@ import {
 	type ThingId,
 	ThingKindsView,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	ActionRow,
 	AddIcon,
@@ -50,7 +50,7 @@ import {
 	useWorkspace,
 	ValueRow,
 	VisibilityOffIcon,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import {
 	type KindGroup,
 	type RowData,
@@ -58,7 +58,7 @@ import {
 	type WorkspaceFaceShown,
 	WorkspacePages,
 	workspaceFaceOf,
-} from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web/kit";
 import { Button } from "@earendil-works/elanor-react";
 import { type ComponentProps, memo, type ReactNode, useMemo, useState } from "react";
 import { AccountRows } from "./account-rows.tsx";

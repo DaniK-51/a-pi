@@ -18,9 +18,9 @@ import {
 	str,
 	union,
 	unknown,
-} from "@earendil-works/a-pi-roam/v1";
-import { chord } from "@earendil-works/a-pi-roam/v1/worker";
-import { defineTool, getThingWith } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { chord } from "@danik-51/a-pi-roam/v1/worker";
+import { defineTool, getThingWith } from "@danik-51/a-pi-roam/v1/worker/harness";
 import {
 	ConnectionPatch,
 	HeaderName,

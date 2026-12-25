@@ -2,13 +2,13 @@
 // and a make that answers after its sheet closed acts on no later opening; Invite makes one link per press and says why one
 // was refused; a team row's line holds nothing; the "may write" switch is changeable only where its own row gives Write; the
 // message of the day writes a text typed back to it while the write before is out.
-// Run with `node --conditions=source --import @earendil-works/a-pi-roam/v1/testing/register --test ./test/team-page.test.tsx`.
+// Run with `node --conditions=source --import @danik-51/a-pi-roam/v1/testing/register --test ./test/team-page.test.tsx`.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type ShareRow, Workspace, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import { useThing } from "@earendil-works/a-pi-roam/v1/web";
+import { type ShareRow, Workspace, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import { useThing } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { TEAM_ROWS } from "../coding.tsx";
 import { type MotdId, MotdKind, Team } from "../contract.ts";

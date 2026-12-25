@@ -3,13 +3,9 @@
 // and other frames fill the available height.
 // Each dismissal calls `onClose`, the owner's `sheet.close()`.
 
-import { thingsMessages as messages } from "@earendil-works/a-pi-roam/v1";
-import { CloseIcon, useMessageText, useNarrowViewport } from "@earendil-works/a-pi-roam/v1/web";
-import {
-	CommandScopeProvider,
-	type SheetFrameProps,
-	useOverlayCommandScope,
-} from "@earendil-works/a-pi-roam/v1/web/kit";
+import { thingsMessages as messages } from "@danik-51/a-pi-roam/v1";
+import { CloseIcon, useMessageText, useNarrowViewport } from "@danik-51/a-pi-roam/v1/web";
+import { CommandScopeProvider, type SheetFrameProps, useOverlayCommandScope } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Button, Drawer, Heading, IconButton, Modal, Stack } from "@earendil-works/elanor-react";
 import {
 	type ComponentProps,

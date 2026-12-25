@@ -6,8 +6,8 @@
 // such an address: `AttachSlots`).
 
 import { randomBytes } from "node:crypto";
-import type { Context, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import type { MachineHost } from "@earendil-works/a-pi-roam/v1/server/environments";
+import type { Context, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { MachineHost } from "@danik-51/a-pi-roam/v1/server/environments";
 import { joined, must, placedIn } from "./places.ts";
 
 /** Where `name`, attached in `workspace`, lands on `at`: the uploads folder made, the file's full path in it. */

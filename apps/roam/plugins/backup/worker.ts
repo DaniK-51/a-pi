@@ -6,8 +6,8 @@
 //
 // An upload in flight and a state report on its way to the server keep the worker alive (`WorkerBusy`).
 
-import { BACKGROUND_CONTEXT, contribute, defineFacet } from "@earendil-works/a-pi-roam/v1";
-import { drawnInput, INPUT_ENTRY } from "@earendil-works/a-pi-roam/v1/harness";
+import { BACKGROUND_CONTEXT, contribute, defineFacet } from "@danik-51/a-pi-roam/v1";
+import { drawnInput, INPUT_ENTRY } from "@danik-51/a-pi-roam/v1/harness";
 import {
 	FileSyncStateStore,
 	FlushScheduler,
@@ -16,8 +16,8 @@ import {
 	uploadSession,
 	WorkerBusy,
 	WorkerRuntime,
-} from "@earendil-works/a-pi-roam/v1/worker";
-import { SessionHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker";
+import { SessionHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { ChunkedRemote } from "./chunked-remote.ts";
 import { SessionBackup } from "./own.ts";
 import { backupPlugin } from "./plugin.ts";

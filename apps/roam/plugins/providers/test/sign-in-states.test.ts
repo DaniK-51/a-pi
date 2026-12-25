@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, type PageWorld, pageWorld } from "@earendil-works/a-pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, type PageWorld, pageWorld } from "@danik-51/a-pi-roam/v1/testing";
 
 const KIND = "pi.providers.github-copilot";
 

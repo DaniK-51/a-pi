@@ -2,7 +2,7 @@
 // In memory for the document's life: a reload, another tab and a cold link know none of it, so an address naming
 // another path than its target's stays Not available, never rewritten.
 
-import type { Target } from "@earendil-works/a-pi-roam/v1/web";
+import type { Target } from "@danik-51/a-pi-roam/v1/web";
 import { targetKey } from "./target-key.ts";
 
 /** The paths each target was shown at, by target (`targetKey`), each path its ids joined by `/`. */

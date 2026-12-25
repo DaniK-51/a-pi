@@ -18,11 +18,11 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import { Project } from "@earendil-works/a-pi-roam/v1/coding";
-import { INPUT_ENTRY, inputMentions } from "@earendil-works/a-pi-roam/v1/harness";
-import { makeWorkspace, Things } from "@earendil-works/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { Project } from "@danik-51/a-pi-roam/v1/coding";
+import { INPUT_ENTRY, inputMentions } from "@danik-51/a-pi-roam/v1/harness";
+import { makeWorkspace, Things } from "@danik-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner,
@@ -32,8 +32,8 @@ import {
 	type TestServer,
 	testHarness,
 	testServer,
-} from "@earendil-works/a-pi-roam/v1/testing";
-import { type EntryRecord, fauxAssistantMessage } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { type EntryRecord, fauxAssistantMessage } from "@danik-51/a-pi-roam/v1/worker";
 import { Mentions, WorkspaceMention } from "../contract.ts";
 import { Expansion } from "../contract.worker.ts";
 

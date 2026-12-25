@@ -2,9 +2,9 @@
 // Run from packages/durable (needs OPENAI_API_KEY):
 //   node --conditions=source --experimental-strip-types test/examples/15-real-model.ts
 
-import { createModels } from "@earendil-works/a-pi-ai/models";
-import { openaiProvider } from "@earendil-works/a-pi-ai/providers/openai";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+import { createModels } from "@danik-51/a-pi-ai/models";
+import { openaiProvider } from "@danik-51/a-pi-ai/providers/openai";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import {
 	AssistantEntry,
 	createRegistry,

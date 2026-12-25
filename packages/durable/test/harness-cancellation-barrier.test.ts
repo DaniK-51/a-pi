@@ -6,8 +6,8 @@ import {
 	type Seq,
 	type StorageWrite,
 	type TaskId,
-} from "@earendil-works/a-pi-durable";
-import type { Context } from "@earendil-works/chord/context";
+} from "@danik-51/a-pi-durable";
+import type { Context } from "@danik-51/chord/context";
 import { describe, expect, it } from "vitest";
 import { commitWrites } from "../src/testing/commit-writes.ts";
 import { context, flush } from "./session-support.ts";

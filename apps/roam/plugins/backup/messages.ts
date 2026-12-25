@@ -1,6 +1,6 @@
 // The backup plugin's texts people see.
 
-import { formatNumber, formatTime, type MessageData } from "@earendil-works/a-pi-roam/v1";
+import { formatNumber, formatTime, type MessageData } from "@danik-51/a-pi-roam/v1";
 import { backupPlugin } from "./plugin.ts";
 
 /** How a time shows (a state's start, a backup's last one): one options object, so one formatter per language. */

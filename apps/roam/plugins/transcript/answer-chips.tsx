@@ -2,8 +2,8 @@
 // A path's chip draws from its form alone and asks its machine only when pressed (`PathChip`). Outside a transcript (a
 // row drawn alone) an answer's words stay as written.
 
-import { isFullPath } from "@earendil-works/a-pi-roam/v1";
-import type { MentionWhere } from "@earendil-works/a-pi-roam/v1/mentions";
+import { isFullPath } from "@danik-51/a-pi-roam/v1";
+import type { MentionWhere } from "@danik-51/a-pi-roam/v1/mentions";
 import { InlineCode } from "@earendil-works/elanor-react";
 import { createContext, type ReactNode, use, useMemo } from "react";
 import { codeMention, foldersNear, type Known, type KnownLabels, type Run } from "./answer-mentions.ts";

@@ -1,7 +1,7 @@
 // Tests of schema snapshots: the vocabulary and closed arguments, checked at a snapshot's first read; the app's schema
 // itself (never copied) and its normal form; bytes leaves; one snapshot per schema object.
 
-import { compile } from "@earendil-works/a-pi-schema";
+import { compile } from "@danik-51/a-pi-schema";
 import { describe, expect, it } from "vitest";
 import { arr, bytes, int, map, obj, opt, str, union } from "../../src/contracts/schema.ts";
 import { snapshotArguments, snapshotSchema } from "../../src/contracts/snapshot.ts";

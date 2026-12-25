@@ -12,14 +12,14 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type Api, type Model, PluginError } from "@earendil-works/a-pi-roam/v1";
+import { type Api, type Model, PluginError } from "@danik-51/a-pi-roam/v1";
 import {
 	createModels,
 	fauxAssistantMessage,
 	fauxProvider,
 	type SimpleStreamOptions,
-} from "@earendil-works/a-pi-roam/v1/worker";
-import type { InterfaceHeld } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker";
+import type { InterfaceHeld } from "@danik-51/a-pi-roam/v1/worker/harness";
 import type { SentRequest } from "../cache-warming.ts";
 import { CompatibleStreams, compatibleProvider } from "../compatible-requests.ts";
 import { COMPATIBLE_APIS, type ModelProvider, type PromptCache } from "../contract.ts";

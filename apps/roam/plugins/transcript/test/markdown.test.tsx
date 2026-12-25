@@ -8,7 +8,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
 import { waitFor } from "@testing-library/dom";
 import { BASE_EVENT, LINK_BASE } from "../../../test/plugins/framing-host/link-base.ts";
 import framingHost from "../../../test/plugins/framing-host/web.tsx";

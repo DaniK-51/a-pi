@@ -76,5 +76,5 @@ can use. A closed forward shows **Closed** without links.
 
 ## More
 `a-pi:plugins` (the `override` kind: Override here and Disable here), `a-pi:harness` ("Tools on a kind (acting)"). The
-carriers' registry is `ForwardCarriers` (`@earendil-works/a-pi-roam/v1/server/ports`). Related plugins: `pi.radius` (the
+carriers' registry is `ForwardCarriers` (`@danik-51/a-pi-roam/v1/server/ports`). Related plugins: `pi.radius` (the
 carriers, remote access), `pi.environments` (machines and the machine rule).

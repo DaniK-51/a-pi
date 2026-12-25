@@ -1,7 +1,7 @@
 // Traditional Chinese catalog for pi.backup.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/a-pi-roam/v1";
-import type { messages } from "@earendil-works/a-pi-roam/v1/backup";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/backup";
 import { spaced } from "./spacing.ts";
 
 /** How a time shows (a state's start, a backup's last one): one options object, so one formatter per language. */

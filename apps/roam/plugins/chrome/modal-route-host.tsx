@@ -7,9 +7,9 @@
 // nothing of that page. When it closes and the focus was left on nothing (the control that opened it gone, as a menu's
 // item is), the main area takes it, as at an arrival.
 
-import { thingsMessages } from "@earendil-works/a-pi-roam/v1";
-import { SheetFrame, useHostedRoute, useMessages, useMessageText } from "@earendil-works/a-pi-roam/v1/web";
-import { closeModalRoute, type ModalRouteShown, useModalRouteView } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { thingsMessages } from "@danik-51/a-pi-roam/v1";
+import { SheetFrame, useHostedRoute, useMessages, useMessageText } from "@danik-51/a-pi-roam/v1/web";
+import { closeModalRoute, type ModalRouteShown, useModalRouteView } from "@danik-51/a-pi-roam/v1/web/kit";
 import { memo, type ReactNode, type RefObject, useLayoutEffect, useRef } from "react";
 import { focusMain } from "./entry-scroll.ts";
 import { messages } from "./messages.ts";

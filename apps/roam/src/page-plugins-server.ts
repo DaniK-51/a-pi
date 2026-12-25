@@ -2,8 +2,8 @@
 // load there goes into the page's entry of the running hosts' failures (`PluginFailures.pageFailed`), and each failure
 // new there (or with other lines) is told once to the server's log, however many pages report it.
 
-import { defineFacet, type Facet, type FailedPlugin, type PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
-import { admitOwner } from "@earendil-works/a-pi-roam/v1/server";
+import { defineFacet, type Facet, type FailedPlugin, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
+import { admitOwner } from "@danik-51/a-pi-roam/v1/server";
 import { PagePlugins } from "./page-plugins.ts";
 import type { PluginFailures } from "./plugin-failures.ts";
 

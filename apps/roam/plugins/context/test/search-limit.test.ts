@@ -1,9 +1,9 @@
 // A phone's search limit in the real Settings part: no second sheet, a checked default and a stored pick.
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/a-pi-roam/v1";
-import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
-import { BROWSER_SKIP, PHONE, pageWorld, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@danik-51/a-pi-roam/v1";
+import { OneThing } from "@danik-51/a-pi-roam/v1/server";
+import { BROWSER_SKIP, PHONE, pageWorld, within } from "@danik-51/a-pi-roam/v1/testing";
 import { THINGS_PROBE } from "../../../test/page-tools.ts";
 import { ContextToolsKind } from "../contract.ts";
 

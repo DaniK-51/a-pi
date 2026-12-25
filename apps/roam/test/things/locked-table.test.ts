@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { admin, bool, editor, method, obj, plugin, RUNGS, type Rung, viewer } from "@earendil-works/a-pi-roam/v1";
-import { CodingToolsKind } from "@earendil-works/a-pi-roam/v1/tools";
+import { admin, bool, editor, method, obj, plugin, RUNGS, type Rung, viewer } from "@danik-51/a-pi-roam/v1";
+import { CodingToolsKind } from "@danik-51/a-pi-roam/v1/tools";
 import { recordedTicksOf } from "../../src/things/kind-forms.ts";
 import { checkWithholds, lockedTable } from "../../src/things/locked-table.ts";
 import { type RungTable, rungTableOf, ticksAt } from "../../src/things/rung-table.ts";

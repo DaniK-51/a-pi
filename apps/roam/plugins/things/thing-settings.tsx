@@ -14,7 +14,7 @@ import {
 	type PathRow,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	ActionRow,
 	AddThing,
@@ -39,8 +39,8 @@ import {
 	useRegistry,
 	useWatch,
 	useWorkspace,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { type ThingFaceShown, ThingPages, useThingFaces } from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { type ThingFaceShown, ThingPages, useThingFaces } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Button } from "@earendil-works/elanor-react";
 import { type ComponentProps, type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ThingSettingsPane } from "./contract.web.ts";

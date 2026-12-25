@@ -1,8 +1,8 @@
 // An act is a panel beside the map on desktop. On phones Elanor owns the modal surface, Pi's sheet owns Back.
 // A stand-alone act opens on mount. Home can change acts inside one opening (Models → Session defaults → Models).
 
-import { ExpandLessIcon, ExpandMoreIcon, useMessages, useNarrowViewport } from "@earendil-works/a-pi-roam/v1/web";
-import { CommandScopeProvider, useDialog, useOverlayCommandScope } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { ExpandLessIcon, ExpandMoreIcon, useMessages, useNarrowViewport } from "@danik-51/a-pi-roam/v1/web";
+import { CommandScopeProvider, useDialog, useOverlayCommandScope } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Drawer, IconButton } from "@earendil-works/elanor-react";
 import { Fragment, type ReactElement, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import styles from "./act.module.css";

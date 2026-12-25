@@ -5,7 +5,7 @@
 // before then, so one is never reached, its token never sent, where a Settings server replaces it. Plugin-internal: the
 // worker's file servers (`file-servers.ts`) and the server (`settings-keys.ts`) use it.
 
-import { arr, nul, obj, Server, SessionId, union } from "@earendil-works/a-pi-roam/v1";
+import { arr, nul, obj, Server, SessionId, union } from "@danik-51/a-pi-roam/v1";
 import { McpServerKey } from "./contract.ts";
 import { mcpPlugin } from "./plugin.ts";
 

@@ -1,4 +1,4 @@
-// The environments plugin's contract for server code (`@earendil-works/a-pi-roam/v1/server/environments`, target §7, §14).
+// The environments plugin's contract for server code (`@danik-51/a-pi-roam/v1/server/environments`, target §7, §14).
 // The machine rule is the one place that says who may use a machine: a person needs Use, an agent Work, the server
 // (trusted code) always may. The caller's answer lists every tick the given ones give, so a person let in only by a
 // kind's own tick (an SSH host's Edit) sees the machine but may not use it.
@@ -27,7 +27,7 @@ import {
 	type Watchable,
 	type WorkspaceId,
 	withAbortSignal,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import type {
 	AttachTerminalOptions,
 	ExecutionEnv,
@@ -35,7 +35,7 @@ import type {
 	RemoteTerminal,
 	TerminalOptions,
 	Things,
-} from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1/server";
 import { accessOfTicks } from "./access.ts";
 import { Machine, type MachineAccess, type MachineFetch, type MachineId, type MachineStatus } from "./contract.ts";
 import { messages } from "./messages.ts";

@@ -5,8 +5,8 @@
 // `invite-sheet.test.ts`. Skipped without `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
-import { BROWSER_SKIP, DESKTOP, ids, PHONE, pageWorld } from "@earendil-works/a-pi-roam/v1/testing";
+import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
+import { BROWSER_SKIP, DESKTOP, ids, PHONE, pageWorld } from "@danik-51/a-pi-roam/v1/testing";
 import { holder, openInvite, pick } from "./share-page.ts";
 
 for (const [form, viewport] of [

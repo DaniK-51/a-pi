@@ -42,7 +42,7 @@ import {
 	type ViewId,
 	WorkspaceId,
 	whileFollowed,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import { ATTENTION, OpensWith, Party, RowSummary, THINGS_PLUGIN, WORKSPACE_KIND } from "./contract.ts";
 import { reachesOf } from "./interface.ts";
 import { type KindInfo, kindOf, type Make, type MakeDeclaration, makeOf } from "./kind.ts";

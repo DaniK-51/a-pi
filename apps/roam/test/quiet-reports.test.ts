@@ -20,8 +20,8 @@ import {
 	type PluginName,
 	Server,
 	type Writable,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { callerKey } from "../src/app.ts";
 import { QuietReports } from "../src/web/quiet-reports.ts";
 import { eventually } from "./until.ts";

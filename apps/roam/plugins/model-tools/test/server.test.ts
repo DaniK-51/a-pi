@@ -5,8 +5,8 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, withTicks } from "@earendil-works/a-pi-roam/v1";
-import { ids, refused } from "@earendil-works/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, withTicks } from "@danik-51/a-pi-roam/v1";
+import { ids, refused } from "@danik-51/a-pi-roam/v1/testing";
 import { kindServerOn } from "../../../test/things/kind-server.ts";
 import { type ModelSwitch, type ModelToolsId, ModelToolsKind } from "../contract.ts";
 import modelToolsServer, { ModelToolsStore } from "../server.ts";

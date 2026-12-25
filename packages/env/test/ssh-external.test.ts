@@ -1,9 +1,9 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { getOrThrow } from "@earendil-works/a-pi-durable/env";
-import { registerEnvConformance } from "@earendil-works/a-pi-durable/testing";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+import { getOrThrow } from "@danik-51/a-pi-durable/env";
+import { registerEnvConformance } from "@danik-51/a-pi-durable/testing";
+import { BACKGROUND_CONTEXT } from "@danik-51/chord/context";
 import { afterAll, describe, expect, it } from "vitest";
 import { type Connection, nodePlatform } from "../src/connection.ts";
 import { RemoteExecutionEnv } from "../src/remote-env.ts";

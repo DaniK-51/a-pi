@@ -35,8 +35,8 @@ import {
 	type Tx,
 	uuidv7,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import type { JsonValue } from "@earendil-works/chord/json";
+} from "@danik-51/a-pi-roam/v1";
+import type { JsonValue } from "@danik-51/chord/json";
 import type { Asks } from "./access-rules.ts";
 import { type Checks, shareCheck } from "./checks.ts";
 import type { RegisteredKind } from "./contract.server.ts";

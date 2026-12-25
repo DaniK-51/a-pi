@@ -23,9 +23,9 @@ import {
 	type Watchable,
 	type WorkspaceId,
 	withAbortSignal,
-} from "@earendil-works/a-pi-roam/v1";
-import { callerKey, SessionAccess } from "@earendil-works/a-pi-roam/v1/server";
-import { SAID_MAX, SessionControl, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey, SessionAccess } from "@danik-51/a-pi-roam/v1/server";
+import { SAID_MAX, SessionControl, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 import {
 	DocumentComments,
 	type DocumentCommentsData,

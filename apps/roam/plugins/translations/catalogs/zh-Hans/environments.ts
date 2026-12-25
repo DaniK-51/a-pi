@@ -1,7 +1,7 @@
 // Simplified Chinese catalog for pi.environments.
 
-import type { MessagesOf, Translation } from "@earendil-works/a-pi-roam/v1";
-import type { messages } from "@earendil-works/a-pi-roam/v1/environments";
+import type { MessagesOf, Translation } from "@danik-51/a-pi-roam/v1";
+import type { messages } from "@danik-51/a-pi-roam/v1/environments";
 
 export const catalog = {
 	namespace: "pi.environments",

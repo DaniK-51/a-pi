@@ -8,7 +8,7 @@
 // never the document's length. Mutations travel as tuples, their first element the tag (no field names on the wire).
 
 import { ChangeSet, Text } from "@codemirror/state";
-import { int, lit, nullable, type Schema, str, tuple, union } from "@earendil-works/a-pi-roam/v1";
+import { int, lit, nullable, type Schema, str, tuple, union } from "@danik-51/a-pi-roam/v1";
 import { type ElementId, IdList } from "articulated";
 
 /** A bunch id: `<client>.<k>` in base 36, the client's number from the text's owner (short on the wire). */

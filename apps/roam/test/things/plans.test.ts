@@ -28,10 +28,10 @@ import {
 	sqliteBackend,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { People, thingServer } from "@earendil-works/a-pi-roam/v1/server";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
-import { NodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+} from "@danik-51/a-pi-roam/v1";
+import { People, thingServer } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
+import { NodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { AskElevation } from "../../src/things/request-elevation.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

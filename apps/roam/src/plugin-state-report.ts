@@ -5,7 +5,7 @@
 // position in force; one asking what those hold applies; a name no plugin has is kept, waiting for one; every other
 // entry is applied. Value-free: an entry's text names the plugin, never another value.
 
-import { bool, type PluginName } from "@earendil-works/a-pi-roam/v1";
+import { bool, type PluginName } from "@danik-51/a-pi-roam/v1";
 import { pluginNameProblem } from "./api/v1/shared/plugin.ts";
 import type { PluginSwitch } from "./api/v1/shared/plugin-state.ts";
 import type { ConfigEntryReport, ConfigReport, ConfigState } from "./config/config-file.ts";

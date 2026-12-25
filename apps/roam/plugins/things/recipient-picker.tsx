@@ -1,7 +1,7 @@
 // Share's three recipient tabs and the workspace drill-down for session agents. Under People's results, Invite by link
 // (the search's words as the link's name); under Groups', New group, where the caller offers one.
 
-import { compareNames, foldName, PI_WORKSPACE, type PickerRow, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { compareNames, foldName, PI_WORKSPACE, type PickerRow, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import {
 	ActionRow,
 	FolderIcon,
@@ -14,8 +14,8 @@ import {
 	useNames,
 	useRolePlaces,
 	ValueRow,
-} from "@earendil-works/a-pi-roam/v1/web";
-import { useAgentsPicker } from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web";
+import { useAgentsPicker } from "@danik-51/a-pi-roam/v1/web/kit";
 import { Stack, Tabs } from "@earendil-works/elanor-react";
 import { Fragment, type ReactNode, useMemo } from "react";
 import { useDebounced } from "./debounced.ts";

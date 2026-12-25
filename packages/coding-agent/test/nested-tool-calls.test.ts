@@ -1,5 +1,5 @@
-import type { AgentTool, AgentToolCall } from "@earendil-works/a-pi-agent-core";
-import type { Usage } from "@earendil-works/a-pi-ai";
+import type { AgentTool, AgentToolCall } from "@danik-51/a-pi-agent-core";
+import type { Usage } from "@danik-51/a-pi-ai";
 import { Type } from "typebox";
 import { describe, expect, it } from "vitest";
 import {

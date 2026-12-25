@@ -1,4 +1,4 @@
-// Files' contract for server code (`@earendil-works/a-pi-roam/v1/server/files`): what a person reaches on a machine at a place.
+// Files' contract for server code (`@danik-51/a-pi-roam/v1/server/files`): what a person reaches on a machine at a place.
 // A person with Use on the machine there reaches all of it; one with Read only the place's folders and the place's
 // uploads folder (`<machine uploads>/<workspace>`), every path checked after following its links. Which folders a
 // place has is its kind's plugin's to say: each contributes a source to `PlaceFolders` (sessions: where the main
@@ -23,16 +23,16 @@ import {
 	type Watchable,
 	WorkspaceId,
 	whileFollowed,
-} from "@earendil-works/a-pi-roam/v1";
-import { Machine, MachineId } from "@earendil-works/a-pi-roam/v1/environments";
-import { givesTo, type Things } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { Machine, MachineId } from "@danik-51/a-pi-roam/v1/environments";
+import { givesTo, type Things } from "@danik-51/a-pi-roam/v1/server";
 import {
 	type MachineDenial,
 	type MachineHost,
 	machineAccess,
 	machineAnswer,
 	machineDenial,
-} from "@earendil-works/a-pi-roam/v1/server/environments";
+} from "@danik-51/a-pi-roam/v1/server/environments";
 import { uploadsFolderOn } from "./attachments.ts";
 import { messages } from "./messages.ts";
 import { must, nearestEntry } from "./places.ts";

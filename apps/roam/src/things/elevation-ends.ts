@@ -2,14 +2,7 @@
 // (`ElevationEnds`), written in the commit that deleted the elevations, each placed in its agents' session by the
 // request deliveries' job (`request-delivery.ts`) and deleted once placed or found to have no place.
 
-import {
-	agentTool,
-	query,
-	type SessionRequestDelivery,
-	type Tx,
-	uuidv7,
-	Workspace,
-} from "@earendil-works/a-pi-roam/v1";
+import { agentTool, query, type SessionRequestDelivery, type Tx, uuidv7, Workspace } from "@danik-51/a-pi-roam/v1";
 import type { StoredElevation } from "./elevations.ts";
 import type { ListReads } from "./list-rows.ts";
 import type { ElevationEnding } from "./request-contract.ts";

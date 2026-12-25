@@ -4,10 +4,10 @@
 // a-pi-ai's providers are declared from the built-in list and each loaded at its first use (a sign-in, a request's auth,
 // an account read): the server holds only the providers of its model providers.
 
-import { defineFacet, type Provider } from "@earendil-works/a-pi-roam/v1";
-import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
-import { ConfigFiles, loadProvider, thingInterface } from "@earendil-works/a-pi-roam/v1/server";
-import { CredentialFlows } from "@earendil-works/a-pi-roam/v1/server/auth";
+import { defineFacet, type Provider } from "@danik-51/a-pi-roam/v1";
+import { flowOf } from "@danik-51/a-pi-roam/v1/auth";
+import { ConfigFiles, loadProvider, thingInterface } from "@danik-51/a-pi-roam/v1/server";
+import { CredentialFlows } from "@danik-51/a-pi-roam/v1/server/auth";
 import { compatibleFlow } from "./compatible-flow.ts";
 import {
 	type ModelDefinitionSource,

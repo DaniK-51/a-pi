@@ -19,11 +19,11 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { ModelProvider } from "@earendil-works/a-pi-roam/v1/providers";
-import type { Requirement } from "@earendil-works/a-pi-roam/v1/server";
-import { modelOfferedCheck } from "@earendil-works/a-pi-roam/v1/server/sessions";
-import { builtInPlugin, ids, pluginFacet, testModelProvider } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ModelProvider } from "@danik-51/a-pi-roam/v1/providers";
+import type { Requirement } from "@danik-51/a-pi-roam/v1/server";
+import { modelOfferedCheck } from "@danik-51/a-pi-roam/v1/server/sessions";
+import { builtInPlugin, ids, pluginFacet, testModelProvider } from "@danik-51/a-pi-roam/v1/testing";
 import { ThingsStore, WorkspaceKinds } from "../../src/things/contract.server.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";
 import { sessionsServer, withModels } from "../sessions-server.ts";

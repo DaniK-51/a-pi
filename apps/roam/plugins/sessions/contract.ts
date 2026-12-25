@@ -1,7 +1,7 @@
-// The sessions plugin's contract (`@earendil-works/a-pi-roam/v1/sessions`, target §9, §20): the agent thing and session kind.
+// The sessions plugin's contract (`@danik-51/a-pi-roam/v1/sessions`, target §9, §20): the agent thing and session kind.
 // The objects between a session's worker and the server and a person's recent folders are the plugin's own (`own.ts`).
 
-import type { EntryId } from "@earendil-works/a-pi-durable";
+import type { EntryId } from "@danik-51/a-pi-durable";
 import {
 	admin,
 	arr,
@@ -35,8 +35,8 @@ import {
 	ViewId,
 	viewer,
 	whileFollowed,
-} from "@earendil-works/a-pi-roam/v1";
-import { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+} from "@danik-51/a-pi-roam/v1";
+import { MachineId } from "@danik-51/a-pi-roam/v1/environments";
 import {
 	ConversationKey,
 	InputAuthor,
@@ -45,8 +45,8 @@ import {
 	ModelChoice,
 	SentMention,
 	ToolsAllowlist,
-} from "@earendil-works/a-pi-roam/v1/harness";
-import { defineMentionType, MentionPart, type MentionTypeName } from "@earendil-works/a-pi-roam/v1/mentions";
+} from "@danik-51/a-pi-roam/v1/harness";
+import { defineMentionType, MentionPart, type MentionTypeName } from "@danik-51/a-pi-roam/v1/mentions";
 import { messages } from "./messages.ts";
 import { sessionsPlugin } from "./plugin.ts";
 

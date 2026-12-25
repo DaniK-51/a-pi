@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { admin, type Caller, editor, type Party, participant, type Role, viewer } from "@earendil-works/a-pi-roam/v1";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { admin, type Caller, editor, type Party, participant, type Role, viewer } from "@danik-51/a-pi-roam/v1";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { managedByKey, sourceKey } from "../../src/things/contract.ts";
 import {
 	type CallerParties,

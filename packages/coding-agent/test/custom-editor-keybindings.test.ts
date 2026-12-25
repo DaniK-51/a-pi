@@ -1,4 +1,4 @@
-import { setKeybindings, TuiMainScreen } from "@earendil-works/a-pi-tui";
+import { setKeybindings, TuiMainScreen } from "@danik-51/a-pi-tui";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { defaultEditorTheme } from "../../tui/test/test-themes.ts";
 import { VirtualTerminal } from "../../tui/test/virtual-terminal.ts";

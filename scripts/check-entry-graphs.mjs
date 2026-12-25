@@ -19,15 +19,15 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** Workspace package name -> its source root, so cross-package imports are followed. */
 const WORKSPACE = {
-	"@earendil-works/chord": "packages/chord/src",
-	"@earendil-works/a-pi-ai": "packages/ai/src",
-	"@earendil-works/a-pi-durable": "packages/durable/src",
-	"@earendil-works/a-pi-agent-core": "packages/agent/src",
-	"@earendil-works/a-pi-codemode": "packages/codemode/src",
-	"@earendil-works/a-pi-telemetry": "packages/telemetry/src",
-	"@earendil-works/a-pi-mcp": "packages/mcp/src",
-	"@earendil-works/a-pi-schema": "packages/schema/src",
-	"@earendil-works/a-pi-tui": "packages/tui/src",
+	"@danik-51/chord": "packages/chord/src",
+	"@danik-51/a-pi-ai": "packages/ai/src",
+	"@danik-51/a-pi-durable": "packages/durable/src",
+	"@danik-51/a-pi-agent-core": "packages/agent/src",
+	"@danik-51/a-pi-codemode": "packages/codemode/src",
+	"@danik-51/a-pi-telemetry": "packages/telemetry/src",
+	"@danik-51/a-pi-mcp": "packages/mcp/src",
+	"@danik-51/a-pi-schema": "packages/schema/src",
+	"@danik-51/a-pi-tui": "packages/tui/src",
 };
 
 /**

@@ -8,8 +8,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { Static, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
-import type { RequestFormProps } from "@earendil-works/a-pi-roam/v1/web";
+import type { Static, WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import type { RequestFormProps } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { present, worldPage } from "../../../test/world-page.tsx";
 import { type McpServerId, McpServerKind, type McpTransport } from "../contract.ts";

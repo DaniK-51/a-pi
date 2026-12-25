@@ -7,9 +7,9 @@ import * as BaseUiCollapsible from "@base-ui/react/collapsible";
 import * as BaseUiContextMenu from "@base-ui/react/context-menu";
 import * as BaseUiPopover from "@base-ui/react/popover";
 import * as BaseUiTooltip from "@base-ui/react/tooltip";
-import * as v1 from "@earendil-works/a-pi-roam/v1";
-import * as v1web from "@earendil-works/a-pi-roam/v1/web";
-import * as v1webKit from "@earendil-works/a-pi-roam/v1/web/kit";
+import * as v1 from "@danik-51/a-pi-roam/v1";
+import * as v1web from "@danik-51/a-pi-roam/v1/web";
+import * as v1webKit from "@danik-51/a-pi-roam/v1/web/kit";
 import * as ElanorMarkdownCore from "@earendil-works/elanor-markdown/core";
 import * as ElanorMarkdown from "@earendil-works/elanor-markdown/react";
 import * as Elanor from "@earendil-works/elanor-react";
@@ -22,9 +22,9 @@ import type { KINDS } from "../app.ts";
 
 /** Exactly the web kind's host packages (`KINDS.web`): one missing or one more fails the type check. */
 export const WEB_MODULES = {
-	"@earendil-works/a-pi-roam/v1": v1,
-	"@earendil-works/a-pi-roam/v1/web": v1web,
-	"@earendil-works/a-pi-roam/v1/web/kit": v1webKit,
+	"@danik-51/a-pi-roam/v1": v1,
+	"@danik-51/a-pi-roam/v1/web": v1web,
+	"@danik-51/a-pi-roam/v1/web/kit": v1webKit,
 	react: React,
 	"react/jsx-runtime": jsx,
 	"react-dom": ReactDom,

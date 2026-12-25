@@ -29,8 +29,8 @@ import {
 	uuidv7,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids, refused, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ids, refused, within } from "@danik-51/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import type { InviteId } from "../../src/things/people.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

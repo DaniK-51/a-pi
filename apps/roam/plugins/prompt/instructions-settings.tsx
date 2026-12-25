@@ -15,7 +15,7 @@ import {
 	useMessages,
 	useSheet,
 	useWatch,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { Button, Field, Stack, Text, TextArea } from "@earendil-works/elanor-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { InstructionsId, InstructionsKind } from "./contract.ts";

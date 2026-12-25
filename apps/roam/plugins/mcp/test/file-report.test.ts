@@ -23,7 +23,7 @@ import {
 	type Reference,
 	Server,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	ids,
 	TEST_MODEL_PROVIDER,
@@ -32,9 +32,9 @@ import {
 	testHarness,
 	testPlugin,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
-import { MachineProcesses } from "@earendil-works/a-pi-roam/v1/worker/environments";
-import { HeldThings, SessionHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/testing";
+import { MachineProcesses } from "@danik-51/a-pi-roam/v1/worker/environments";
+import { HeldThings, SessionHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { type KindE2E, kindE2E, restarted } from "../../../test/things/kind-e2e.ts";
 import { eventually } from "../../../test/until.ts";
 import { FileStatus, McpFileReport, McpFileStatus } from "../file-status.ts";

@@ -39,15 +39,10 @@ import {
 	Workspace,
 	WorkspaceId,
 	withTicks,
-} from "@earendil-works/a-pi-roam/v1";
-import {
-	type ConversationKey,
-	conversationKey,
-	type ModelChoice,
-	ThinkingLevel,
-} from "@earendil-works/a-pi-roam/v1/harness";
-import { type ModelId, ModelProvider, type ProviderId } from "@earendil-works/a-pi-roam/v1/providers";
-import { chord, type ToolExecutionApi } from "@earendil-works/a-pi-roam/v1/worker";
+} from "@danik-51/a-pi-roam/v1";
+import { type ConversationKey, conversationKey, type ModelChoice, ThinkingLevel } from "@danik-51/a-pi-roam/v1/harness";
+import { type ModelId, ModelProvider, type ProviderId } from "@danik-51/a-pi-roam/v1/providers";
+import { chord, type ToolExecutionApi } from "@danik-51/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -60,7 +55,7 @@ import {
 	topLevel,
 	WORKSPACE_FROM,
 	type SessionSettings as WorkerSettings,
-} from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1/worker/harness";
 import { archiveOwnTool } from "./archive-own.ts";
 import {
 	AgentKind,

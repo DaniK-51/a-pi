@@ -23,8 +23,8 @@ import {
 	type StoreSelf,
 	str,
 	union,
-} from "@earendil-works/a-pi-roam/v1";
-import { type PluginSources, ServerCommands, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { type PluginSources, ServerCommands, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
 import { sourceAnswer, sourceRowLines } from "./answer.ts";
 import { type InstallAnswer, SOURCE_TEXT, type SourceRow, type SourcesChanged } from "./contract.ts";
 import { controlPlugin } from "./plugin.ts";

@@ -31,8 +31,8 @@ import {
 	str,
 	union,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { OneThing, ServerCommands, Things } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import { OneThing, ServerCommands, Things } from "@danik-51/a-pi-roam/v1/server";
 import { RadiusAccountSignIn } from "./account-sign-in.ts";
 import type { CommandAttempt, CommandSignInState, CommandStart } from "./command-sign-in.ts";
 import { RadiusAccess } from "./contract.server.ts";

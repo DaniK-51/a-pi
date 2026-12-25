@@ -3,7 +3,7 @@
 // closed and asks for its contents when it opens (`files` with `folder`), drawn the same way inside it. A file's row
 // shows how it changed, its comments and its lines, and picks it: the pane shows its diff (`onPick`).
 
-import { ChevronRightIcon, ErrorLine, ExpandMoreIcon, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { ChevronRightIcon, ErrorLine, ExpandMoreIcon, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { Text, Tooltip } from "@earendil-works/elanor-react";
 import { type CSSProperties, memo, useMemo, useState } from "react";
 import type { Thread } from "./anchors.ts";

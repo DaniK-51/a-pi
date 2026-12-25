@@ -4,15 +4,15 @@
 import { mkdir, mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";
 import {
 	FileSyncStateStore,
 	FileSystemSyncRemote,
 	NodeExecutionEnv,
 	Things,
 	uploadSession,
-} from "@earendil-works/a-pi-roam/v1/server";
-import { caseServer } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/server";
+import { caseServer } from "@danik-51/a-pi-roam/v1/testing";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { BackupKind, type PiBackup } from "../contract.ts";
 import { messages } from "../messages.ts";

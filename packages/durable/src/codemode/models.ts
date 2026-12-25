@@ -16,10 +16,10 @@ import type {
 	ModelType,
 	ModelTypeMap,
 	Usage,
-} from "@earendil-works/a-pi-ai";
-import { obj, unknown } from "@earendil-works/a-pi-schema";
-import type { Context } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
+} from "@danik-51/a-pi-ai";
+import { obj, unknown } from "@danik-51/a-pi-schema";
+import type { Context } from "@danik-51/chord/context";
+import type { JsonValue } from "@danik-51/chord/json";
 import { defineTool } from "../harness/define.ts";
 import type { ToolRegistration } from "../harness/types.ts";
 

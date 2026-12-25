@@ -19,8 +19,8 @@ import {
 	type Reference,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { ids, type KindServer, kindServer, refused, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { ids, type KindServer, kindServer, refused, within } from "@danik-51/a-pi-roam/v1/testing";
 import { type BoardId, BoardKind, BoardViewer, type Rect, type TabId } from "../contract.ts";
 import canvasServer from "../server.ts";
 

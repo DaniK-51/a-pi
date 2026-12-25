@@ -3,8 +3,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import "@earendil-works/a-pi-roam/v1";
-import type { RemotePlatform, SshConnectOptions } from "@earendil-works/a-pi-roam/v1/worker";
+import "@danik-51/a-pi-roam/v1";
+import type { RemotePlatform, SshConnectOptions } from "@danik-51/a-pi-roam/v1/worker";
 import type { SshTarget } from "../own.ts";
 import { connectTo } from "../ssh-connection.ts";
 

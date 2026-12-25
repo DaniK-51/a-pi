@@ -14,10 +14,10 @@ import {
 	type PiRoamPrincipal,
 	type PluginFacet,
 	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { FileVaultKind } from "@earendil-works/a-pi-roam/v1/secrets";
-import { OneThing, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
-import { serveConfigFiles, standInConfig, within } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { FileVaultKind } from "@danik-51/a-pi-roam/v1/secrets";
+import { OneThing, ServerRuntime } from "@danik-51/a-pi-roam/v1/server";
+import { serveConfigFiles, standInConfig, within } from "@danik-51/a-pi-roam/v1/testing";
 import { type World, world } from "./things/world.ts";
 
 /** A vault world: its test host, the folder it lives in (its data directory inside), its stop and its close. */

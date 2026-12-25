@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import type { SessionId } from "@earendil-works/a-pi-roam/v1";
-import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
-import type { ViewRoute } from "@earendil-works/a-pi-roam/v1/web";
+import type { SessionId } from "@danik-51/a-pi-roam/v1";
+import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
+import type { ViewRoute } from "@danik-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useMemo, useState } from "react";
 import { absent, present } from "../../../test/world-page.tsx";

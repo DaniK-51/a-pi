@@ -2,7 +2,7 @@
 // document), and the text it shows, followed through the session's followers whether or not the editor is mounted
 // (the rendered view, the comments' places).
 
-import type { CollabText } from "@earendil-works/a-pi-roam/v1/web";
+import type { CollabText } from "@danik-51/a-pi-roam/v1/web";
 import { useEffect, useState } from "react";
 
 /** The document's text, open (`useCollabText`'s answer once it is). */

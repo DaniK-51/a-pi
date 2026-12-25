@@ -8,11 +8,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf } from "@earendil-works/a-pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
-import { AgentConversation, AgentKind, SessionSpend, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { useHeld, type ViewRoute } from "@earendil-works/a-pi-roam/v1/web";
-import { useSessionAgent } from "@earendil-works/a-pi-roam/v1/web/sessions";
+import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { AgentConversation, AgentKind, SessionSpend, SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { useHeld, type ViewRoute } from "@danik-51/a-pi-roam/v1/web";
+import { useSessionAgent } from "@danik-51/a-pi-roam/v1/web/sessions";
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { RefusedWorker } from "../../../test/plugins/transcript-probe/contract.ts";
 import { worldPage } from "../../../test/world-page.tsx";

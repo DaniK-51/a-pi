@@ -34,15 +34,15 @@ import {
 	epochNow,
 	type FailedPlugin,
 	type PluginPath,
-} from "@earendil-works/a-pi-roam/v1";
-import type { ApplyResult } from "@earendil-works/a-pi-roam/v1/server";
+} from "@danik-51/a-pi-roam/v1";
+import type { ApplyResult } from "@danik-51/a-pi-roam/v1/server";
 import {
 	type Context,
 	withAbortSignal,
 	withCancel,
 	withContextValue,
 	withoutAbortSignal,
-} from "@earendil-works/chord/context";
+} from "@danik-51/chord/context";
 import {
 	type AppliedChanges,
 	type Built,
@@ -50,7 +50,7 @@ import {
 	type PluginScript,
 	type RolloutHost,
 	type RolloutStep,
-} from "@earendil-works/chord/plugins";
+} from "@danik-51/chord/plugins";
 import type { InstallsLeft } from "./accepted-installs.ts";
 import type { ApplyRecords } from "./apply-records.ts";
 import type { Bases } from "./base-code.ts";

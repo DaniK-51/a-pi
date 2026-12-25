@@ -9,7 +9,7 @@ import {
 	Question,
 	type RequestId,
 	Translations,
-} from "@earendil-works/a-pi-roam/v1";
+} from "@danik-51/a-pi-roam/v1";
 import {
 	ActionRow,
 	AddThing,
@@ -56,7 +56,7 @@ import {
 	TitleRow,
 	useHeld,
 	ValueRow,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import {
 	AskElevation,
 	AskRole,
@@ -64,7 +64,7 @@ import {
 	PersonName,
 	ThingRequestAnswer,
 	ThingRequestForm,
-} from "@earendil-works/a-pi-roam/v1/web/kit";
+} from "@danik-51/a-pi-roam/v1/web/kit";
 import { type ComponentProps, useState } from "react";
 import { AddThing as AddThingView } from "./add-thing.tsx";
 import { AppCannotShowView } from "./app-cannot-show.tsx";

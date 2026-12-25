@@ -3,8 +3,8 @@
 // (`loadProvider`'s module); a release's bundle without them answers a module not found. The server and a worker run
 // the same checks with their own `loadProvider` and `createModels`.
 
-import type { Provider } from "@earendil-works/a-pi-roam/v1";
-import type { createModels } from "@earendil-works/a-pi-roam/v1/worker";
+import type { Provider } from "@danik-51/a-pi-roam/v1";
+import type { createModels } from "@danik-51/a-pi-roam/v1/worker";
 import { ASKED, PAYLOAD_MADE } from "./contract.ts";
 
 /**

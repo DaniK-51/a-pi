@@ -2,10 +2,10 @@
 // does). A row reads one live slice, or one part of one, and re-renders only when that changes; a settled call's status
 // is its result's, following nothing live.
 
-import type { Context, SessionId } from "@earendil-works/a-pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
-import type { AgentConversation } from "@earendil-works/a-pi-roam/v1/sessions";
-import type { Held } from "@earendil-works/a-pi-roam/v1/web";
+import type { Context, SessionId } from "@danik-51/a-pi-roam/v1";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import type { AgentConversation } from "@danik-51/a-pi-roam/v1/sessions";
+import type { Held } from "@danik-51/a-pi-roam/v1/web";
 import type { ImageViewerHandle } from "@earendil-works/elanor-react";
 import { createContext, useCallback, useContext, useMemo, useSyncExternalStore } from "react";
 import { callStatus } from "./cards.ts";

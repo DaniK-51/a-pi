@@ -1,7 +1,7 @@
 // How the pane names and marks a terminal wherever it lists one (the desktop's list, a phone's switcher).
 // A title is kept once seen, so an ended terminal keeps the name it had while it ran.
 
-import { StopCircleIcon, TerminalIcon, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { StopCircleIcon, TerminalIcon, useMessages } from "@danik-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import type { TerminalId } from "./contract.ts";
 import { messages } from "./messages.ts";

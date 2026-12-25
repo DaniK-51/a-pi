@@ -16,9 +16,9 @@ import {
 	type PiRoamPrincipal,
 	Server,
 	sqliteBackend,
-} from "@earendil-works/a-pi-roam/v1";
-import { callerKey, openNodeSqliteDatabase } from "@earendil-works/a-pi-roam/v1/server";
-import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1";
+import { callerKey, openNodeSqliteDatabase } from "@danik-51/a-pi-roam/v1/server";
+import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { RUNTIME, THINGS } from "../../../test/things/world.ts";
 import { McpServerKind } from "../contract.ts";
 import { mcpPlugin } from "../plugin.ts";

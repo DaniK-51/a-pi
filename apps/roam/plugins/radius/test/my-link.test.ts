@@ -5,13 +5,8 @@
 // caller who is no person refused. One server for the file: every case makes people of its own.
 
 import { after, before, describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	type PersonId,
-	type PiRoamPrincipal,
-	until,
-} from "@earendil-works/a-pi-roam/v1";
-import { SignInFlow } from "@earendil-works/a-pi-roam/v1/server/sign-in";
+import { BACKGROUND_CONTEXT as context, type PersonId, type PiRoamPrincipal, until } from "@danik-51/a-pi-roam/v1";
+import { SignInFlow } from "@danik-51/a-pi-roam/v1/server/sign-in";
 import {
 	owner as machineOwner,
 	person,
@@ -19,7 +14,7 @@ import {
 	type TestServer,
 	testServer,
 	within,
-} from "@earendil-works/a-pi-roam/v1/testing";
+} from "@danik-51/a-pi-roam/v1/testing";
 import { MyRadiusLink, type RadiusLink } from "../own.ts";
 import { ADMISSION_PROVIDER, RemoteOwnerSignIn, rosterProvider } from "../remote-identities.ts";
 

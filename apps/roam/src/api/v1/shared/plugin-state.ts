@@ -1,7 +1,7 @@
 // The base's plugin state as data (target §21), which the control plugin shows to the owner.
 // The base keeps it (`ServerRuntime.plugins`); server code only reads it.
 
-import { arr, type Brand, bool, int, lit, nul, obj, oneOf, opt, type Static, str, union } from "@earendil-works/chord";
+import { arr, type Brand, bool, int, lit, nul, obj, oneOf, opt, type Static, str, union } from "@danik-51/chord";
 import { ConfigSource } from "./config-layer.ts";
 import { EpochMs, PluginName, PluginPath, SessionId } from "./ids.ts";
 import { PluginManifest, PluginOrigin } from "./plugin-manifest.ts";

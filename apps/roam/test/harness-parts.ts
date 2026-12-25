@@ -9,8 +9,8 @@ import {
 	type FacetHost,
 	type PiRoamPrincipal,
 	type PluginFacet,
-} from "@earendil-works/a-pi-roam/v1";
-import { InterfaceHarnessParts, KindTools, ThingHarnessParts } from "@earendil-works/a-pi-roam/v1/worker/harness";
+} from "@danik-51/a-pi-roam/v1";
+import { InterfaceHarnessParts, KindTools, ThingHarnessParts } from "@danik-51/a-pi-roam/v1/worker/harness";
 
 /** Serves the parts' and the kind tools' registries on `host`. */
 export function serveHarnessParts(host: FacetHost<PiRoamPrincipal>): void {

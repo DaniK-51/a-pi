@@ -8,7 +8,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT, type PluginSourceKey } from "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT, type PluginSourceKey } from "@danik-51/a-pi-roam/v1";
 import {
 	folderKind,
 	parseSource,

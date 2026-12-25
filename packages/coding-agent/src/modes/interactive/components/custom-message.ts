@@ -1,6 +1,6 @@
-import type { TextContent } from "@earendil-works/a-pi-ai";
-import type { Component } from "@earendil-works/a-pi-tui";
-import { Box, Container, Markdown, type MarkdownTheme, Spacer, Text } from "@earendil-works/a-pi-tui";
+import type { TextContent } from "@danik-51/a-pi-ai";
+import type { Component } from "@danik-51/a-pi-tui";
+import { Box, Container, Markdown, type MarkdownTheme, Spacer, Text } from "@danik-51/a-pi-tui";
 import type { MarkdownTransformer, MessageRenderer } from "../../../core/extensions/types.ts";
 import type { CustomMessage } from "../../../core/messages.ts";
 import { getMarkdownTheme, theme } from "../theme/theme.ts";

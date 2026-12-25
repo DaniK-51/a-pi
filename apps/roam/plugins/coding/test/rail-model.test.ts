@@ -18,14 +18,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	type KindName,
-	type ThingId,
-	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { WorkspaceMention } from "@earendil-works/a-pi-roam/v1/mentions";
-import { SessionMention } from "@earendil-works/a-pi-roam/v1/sessions";
+import { BACKGROUND_CONTEXT as context, type KindName, type ThingId, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { WorkspaceMention } from "@danik-51/a-pi-roam/v1/mentions";
+import { SessionMention } from "@danik-51/a-pi-roam/v1/sessions";
 import { collected } from "../../../test/until.ts";
 import type { RailRow } from "../contract.web.ts";
 import {

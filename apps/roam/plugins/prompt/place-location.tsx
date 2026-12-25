@@ -3,18 +3,12 @@
 // its home isn't theirs to look at. `PlaceList` shows only under the thing in effect at the place as the reader sees
 // it; under another thing, one line says a nearer one applies.
 
-import {
-	type SessionId,
-	sessionOf,
-	type ThingId,
-	type ThingListRow,
-	type WorkspaceId,
-} from "@earendil-works/a-pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
-import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
-import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
-import { inEffectOf, useErrorText, useLocate, useThings } from "@earendil-works/a-pi-roam/v1/web";
-import { useConversationLocation, useNearestDefaults } from "@earendil-works/a-pi-roam/v1/web/sessions";
+import { type SessionId, sessionOf, type ThingId, type ThingListRow, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@danik-51/a-pi-roam/v1/environments";
+import type { ConversationKey } from "@danik-51/a-pi-roam/v1/harness";
+import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
+import { inEffectOf, useErrorText, useLocate, useThings } from "@danik-51/a-pi-roam/v1/web";
+import { useConversationLocation, useNearestDefaults } from "@danik-51/a-pi-roam/v1/web/sessions";
 import { type ComponentType, type ReactNode, useMemo } from "react";
 import type { AgentsFilesKind, SkillsKind, TemplatesKind } from "./contract.ts";
 import { HOME_FOLDER } from "./listed-location.ts";

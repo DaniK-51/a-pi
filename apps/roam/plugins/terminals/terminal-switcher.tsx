@@ -9,7 +9,7 @@ import {
 	SmartToyIcon,
 	useMessages,
 	usePopup,
-} from "@earendil-works/a-pi-roam/v1/web";
+} from "@danik-51/a-pi-roam/v1/web";
 import { Menu, ProjectSwitcher } from "@earendil-works/elanor-react";
 import { memo } from "react";
 import { useLocationWords } from "./location-words.ts";

@@ -14,7 +14,7 @@ import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promi
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BROWSER_SKIP, Browser, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
+import { BROWSER_SKIP, Browser, type Viewport } from "@danik-51/a-pi-roam/v1/testing";
 import { type CopiedApp, copyApp } from "../../../test/copied.ts";
 import { askServer } from "../../../test/local-socket.ts";
 import { supervisedPi } from "../../../test/supervised.ts";
@@ -70,7 +70,7 @@ after(async () => {
 
 /** A plugin of the owner's own, and a server facet that does nothing. */
 const NOTE = JSON.stringify({ name: "acme.note", version: "1.0.0", title: "Note", description: "Notes" });
-const NOTHING = 'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const NOTHING = 'import { defineFacet } from "@danik-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** Cases on the copy, one after another: each edits its base and puts it back. */
 let cases = 0;
