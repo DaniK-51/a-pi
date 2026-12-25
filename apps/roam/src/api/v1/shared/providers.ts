@@ -18,7 +18,7 @@ export async function loadProvider(id: string): Promise<Provider | undefined> {
 }
 
 /** a-pi-ai's default Radius gateway (`DEFAULT_RADIUS_GATEWAY`). */
-const DEFAULT_RADIUS_GATEWAY = "https://radius.github.com/DaniK-51/a-pi";
+const DEFAULT_RADIUS_GATEWAY = "https://radius.pi.dev";
 
 /** The host names that are this machine. */
 const LOOPBACK = new Set(["127.0.0.1", "localhost", "[::1]"]);

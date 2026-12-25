@@ -24,7 +24,7 @@ import { MyRadiusLink, type RadiusLink } from "../own.ts";
 import { ADMISSION_PROVIDER, RemoteOwnerSignIn, rosterProvider } from "../remote-identities.ts";
 
 /** Radius's own gateway and the settings of an account at its shell. */
-const GATEWAY = "https://radius.github.com/DaniK-51/a-pi";
+const GATEWAY = "https://radius.pi.dev";
 const ACCOUNT = "https://radius.earendil.com/account";
 
 let t: TestServer;

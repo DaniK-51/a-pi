@@ -116,10 +116,8 @@ describe("client identity", () => {
 		const userAgent = (baseUrl: string, identity?: ClientIdentity) =>
 			getIdentityHeaders(target("custom", baseUrl), { userAgent: "short", ...identity })["User-Agent"];
 		expect(userAgent("https://pi.dev/api")).toBe("pi a-pi-ai");
-		expect(userAgent("https://radius.github.com/DaniK-51/a-pi/v1", { client: "a-pi-coding-agent" })).toBe(
-			"pi a-pi-coding-agent",
-		);
-		expect(userAgent("https://radius.github.com/DaniK-51/a-pi/v1", { client: "" })).toBe("pi");
+		expect(userAgent("https://radius.pi.dev/v1", { client: "a-pi-coding-agent" })).toBe("pi a-pi-coding-agent");
+		expect(userAgent("https://radius.pi.dev/v1", { client: "" })).toBe("pi");
 		expect(userAgent("https://openrouter.ai/api/v1", { client: "a-pi-coding-agent" })).toBe("pi");
 		expect(userAgent("https://notgithub.com/DaniK-51/a-pi/v1", { client: "a-pi-coding-agent" })).toBe("pi");
 		expect(userAgent("https://github.com/DaniK-51/a-pi.example.com/v1", { client: "a-pi-coding-agent" })).toBe("pi");
@@ -218,7 +216,7 @@ describe("client identity in requests", () => {
 
 	it("merges request identity over the Models and wrapper identities", async () => {
 		// The provider id selects OpenRouter attribution; the github.com/DaniK-51/a-pi host shows the client token.
-		const model = completionsModel("openrouter", "https://radius.github.com/DaniK-51/a-pi/v1");
+		const model = completionsModel("openrouter", "https://radius.pi.dev/v1");
 		const attribution = (name: string) => ({ name, url: "https://acme.example" });
 		const models = createModels({ identity: { attribution: attribution("models"), userAgent: "short" } });
 		models.setProvider(

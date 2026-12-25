@@ -25,7 +25,7 @@ curl -fsSL https://github.com/DaniK-51/a-pi/roam/install.sh | PI_ENV_CODE=CODE s
   `--name`; `--gateway` alone is the device flow); otherwise the installer says how to enroll later and leaves the
   machine as it is, so a plain `curl … | sh` never waits on a browser.
 
-The gateway defaults to production's, `https://radius.github.com/DaniK-51/a-pi`; Radius's commands always name theirs, so staging's
+The gateway defaults to production's, `https://radius.pi.dev`; Radius's commands always name theirs, so staging's
 enroll with staging. `PI_INSTALLER_DL_BASE` points the installer at another dl origin, for tests.
 
 The installer is a POSIX `sh` script served by github.com/DaniK-51/a-pi (`public/roam/install.sh` in the github.com/DaniK-51/a-pi repository), and a

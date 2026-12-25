@@ -9,7 +9,7 @@ import { radiusGateway } from "@earendil-works/a-pi-roam/v1/server";
 import { shellOf } from "../gateway.ts";
 
 /** Radius's own gateway. */
-const DEFAULT_GATEWAY = "https://radius.github.com/DaniK-51/a-pi";
+const DEFAULT_GATEWAY = "https://radius.pi.dev";
 
 afterEach(() => {
 	delete process.env.PI_ROAM_RADIUS_GATEWAY;

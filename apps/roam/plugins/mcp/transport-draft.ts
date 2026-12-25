@@ -54,7 +54,7 @@ export function checkedTransport(draft: TransportDraft): Checked {
 
 /**
  * The name `transport` suggests (what tool names start with: `mcp__<name>__<tool>`): the address's host's first word
- * (`mcp.`, `www.` and `api.` left out: `radius` for `radius.github.com/DaniK-51/a-pi`, `acme` for `mcp.acme.dev`; an IP address or a
+ * (`mcp.`, `www.` and `api.` left out: `radius` for `radius.pi.dev`, `acme` for `mcp.acme.dev`; an IP address or a
  * one-word host whole); the last part of the command's first argument that is no option (the package or script a
  * runner starts), else the program's own name.
  */

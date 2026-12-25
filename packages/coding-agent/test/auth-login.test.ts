@@ -461,7 +461,7 @@ describe("pi auth login", () => {
 			expect(await run(["radius"], modelRuntime, terminal, undefined, agentDir)).toBe(0);
 			expect(JSON.parse(readFileSync(mcpPath, "utf8")).mcpServers).toEqual({
 				...servers,
-				"radius-mcp-3": { url: "https://radius.github.com/DaniK-51/a-pi/mcp", auth: { provider: "radius" } },
+				"radius-mcp-3": { url: "https://radius.pi.dev/mcp", auth: { provider: "radius" } },
 			});
 			expect(terminal.lines).toContain(`Added MCP server "radius-mcp-3" in ${mcpPath} using the Login Test login.`);
 		} finally {

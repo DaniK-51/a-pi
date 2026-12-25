@@ -8,7 +8,7 @@
 //
 // Run by hand, against an account whose backups keep its test sessions (their server stores stay):
 //   PI_ROAM_RADIUS_E2E_KEY_FILE=<a file holding an API key with the `personal` scope> \
-//   PI_ROAM_RADIUS_E2E_ORGANIZATION=<its organization's id> [PI_ROAM_RADIUS_E2E_GATEWAY=https://radius.github.com/DaniK-51/a-pi] \
+//   PI_ROAM_RADIUS_E2E_ORGANIZATION=<its organization's id> [PI_ROAM_RADIUS_E2E_GATEWAY=https://radius.pi.dev] \
 //   node --conditions=source --disable-warning=ExperimentalWarning --test plugins/backup/test/radius-e2e.test.ts
 // Skipped without the two variables.
 
@@ -45,7 +45,7 @@ import { oneOf } from "./backup-world.ts";
 
 const KEY_FILE = process.env.PI_ROAM_RADIUS_E2E_KEY_FILE;
 const ORGANIZATION = process.env.PI_ROAM_RADIUS_E2E_ORGANIZATION;
-const GATEWAY = process.env.PI_ROAM_RADIUS_E2E_GATEWAY ?? "https://radius.github.com/DaniK-51/a-pi";
+const GATEWAY = process.env.PI_ROAM_RADIUS_E2E_GATEWAY ?? "https://radius.pi.dev";
 
 /** The probe plugin: a session worker's writer. */
 const PROBE = fileURLToPath(new URL("../../../test/plugins/backup-probe/", import.meta.url));

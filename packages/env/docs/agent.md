@@ -72,7 +72,7 @@ or stay in `~/.a-pi/env` on a machine enrolled there ("Files" below).
 - `paths` prints the data and state directories and the Tools folder (where a deployment over SSH puts a-pi-env on this
   machine), one `name  path` line each, or with `--json` `{data, state, tools}`. It changes nothing.
 
-The gateway defaults to `https://radius.github.com/DaniK-51/a-pi`; `http://` gateways (then `ws://`) are for local development and tests
+The gateway defaults to `https://radius.pi.dev`; `http://` gateways (then `ws://`) are for local development and tests
 and only accepted for loopback hosts (`localhost`, 127.0.0.0/8, `[::1]`): `install`, `enroll` and `agent` refuse any
 other, since bearer tokens and sessions would cross the network in plain text.
 

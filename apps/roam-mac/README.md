@@ -321,7 +321,7 @@ app or command started it, whatever build it runs from; a stop from either app (
 it for both, and the other's windows wait for it as for any A-Pi that went away. Each app keeps its own user defaults
 (its bundle id's): which Pis it switched on, its windows, its menu bar item.
 
-**For testers of the earlier dev app** (`A-Pi Roam.app` with the bundle id `com.earendil.github.com/DaniK-51/a-pi`, updating from
+**For testers of the earlier dev app** (`A-Pi Roam.app` with the bundle id `com.earendil.pi.dev`, updating from
 `https://dl.earendil.com/a-pi-mac-dev/nightly`): it gets no update to either variant, as Sparkle updates an app only
 from its own feed to its own bundle id. Install A-Pi Roam Dev fresh from its channel's DMG, then move the old app to the
 Trash. Its Pis are the new apps' Pis too (`~/Library/Application Support/A-Pi/pis`, their config in `~/.config/a-pi`):
