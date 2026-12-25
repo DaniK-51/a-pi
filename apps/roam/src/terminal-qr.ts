@@ -1,4 +1,4 @@
-// A text as a QR code in a terminal, for a phone to scan (`pi-roam login`): two modules a character, one above the
+// A text as a QR code in a terminal, for a phone to scan (`a-pi-roam login`): two modules a character, one above the
 // other in a half block, in black on white from the 256-color palette's fixed part, as a theme remaps the first 16 and
 // scanners read a dark code on a light ground.
 

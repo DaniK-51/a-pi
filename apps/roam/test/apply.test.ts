@@ -1,4 +1,4 @@
-// An apply after an edit of Pi Roam's own code: each case launches the copy (`copied.ts`) as a fresh `pi-roam server`
+// An apply after an edit of Pi Roam's own code: each case launches the copy (`copied.ts`) as a fresh `a-pi-roam server`
 // for its first apply. It edits the copy as an owner editing Pi Roam does and asks the server to apply over its data
 // directory's socket. Only the held worker case needs the probe (`probe.start`). A base file's edit answers "restart
 // needed" with the file (the workers' base, the page's, the server's own code with its start script; a file `/v1`
@@ -6,7 +6,7 @@
 // server file is "base not compared" with its error until it is fixed; a plugin's edit applies live with no restart; a
 // restart takes the edit, after which it is no longer named. A page-base edit before the first apply is no change while
 // no page request built the page's base (that apply builds it from the edit), and a change once a page was served. The
-// answer's lines are what `pi-roam apply` prints.
+// answer's lines are what `a-pi-roam apply` prints.
 // roam-test: heavy (launches a copy of Pi Roam or applies with builds: a few at once, scripts/test-plan.ts)
 
 import assert from "node:assert/strict";
@@ -14,7 +14,7 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import type { ApplyAnswer } from "@earendil-works/pi-roam/v1/server";
+import type { ApplyAnswer } from "@dani-k-51/a-pi-roam/v1/server";
 import { inOneDirectory } from "../src/files.ts";
 import { askServer, type ServerStatus } from "../src/local-socket.ts";
 import { type CopiedApp, copyApp } from "./copied.ts";
@@ -51,7 +51,7 @@ async function launched(t: { after(fn: () => Promise<void>): void }, probe?: "pr
 	// The plugins Pi can't run without, and those the probe's session needs.
 	const plugins = probe ? [...REQUIRED_BUILT_INS, "sessions", "harness", "mentions"] : [...REQUIRED_BUILT_INS];
 	await writeFile(file("plugins/package.json"), JSON.stringify({ type: "module", chord: { plugins } }));
-	const dataDir = join(tmpdir(), `pi-roam-apply-${process.pid}-${++cases}`);
+	const dataDir = join(tmpdir(), `a-pi-roam-apply-${process.pid}-${++cases}`);
 	if (probe) {
 		await mkdir(join(dataDir, "plugins"), { recursive: true, mode: 0o700 });
 		await cp(PROBE, join(dataDir, "plugins", "probe"), { recursive: true });
@@ -65,7 +65,7 @@ async function launched(t: { after(fn: () => Promise<void>): void }, probe?: "pr
 	return server;
 }
 
-/** The server's answer to the command `apply`, as `pi-roam apply` gets it. */
+/** The server's answer to the command `apply`, as `a-pi-roam apply` gets it. */
 async function apply(server: Launched): Promise<ApplyAnswer> {
 	const reply = await askServer(server.dataDir, { kind: "command", name: "apply" }, ASK_MS);
 	assert.ok(reply.kind === "answered" && reply.answer.kind === "answer", JSON.stringify(reply));
@@ -73,7 +73,7 @@ async function apply(server: Launched): Promise<ApplyAnswer> {
 	return reply.answer.value as ApplyAnswer;
 }
 
-/** The pids of the server's session workers (`pi-roam status`). */
+/** The pids of the server's session workers (`a-pi-roam status`). */
 async function workers(server: Launched): Promise<readonly number[]> {
 	const reply = await askServer(server.dataDir, { kind: "status" }, ASK_MS);
 	assert.ok(reply.kind === "answered", JSON.stringify(reply));
@@ -123,7 +123,7 @@ describe("an apply after an edit of Pi Roam's own code", () => {
 		assert.deepEqual(answer.comparison, { kind: "compared" });
 		assert.ok(
 			answer.lines.includes(
-				`restart needed: ${file("src/worker.ts")} (pi-roam restart applies it once the checkout is installed and built)`,
+				`restart needed: ${file("src/worker.ts")} (a-pi-roam restart applies it once the checkout is installed and built)`,
 			),
 			answer.lines.join("\n"),
 		);

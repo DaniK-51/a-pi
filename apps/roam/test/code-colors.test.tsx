@@ -9,8 +9,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { type CodeColors, CodeLines, CodeText, type ShownLines, useCodeColors } from "@earendil-works/pi-roam/v1/web";
+import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { type CodeColors, CodeLines, CodeText, type ShownLines, useCodeColors } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { type CodeTokenizer, CodeTokenizerContext, type Tokenize } from "../src/api/v1/web/code-colors.ts";
@@ -488,7 +488,7 @@ describe("useCodeColors' tokenizing", () => {
 			for (const error of page.errors)
 				assert.match(
 					String(error),
-					/pi-roam web: the code colors could not load: Error: the grammar's chunk failed/,
+					/a-pi-roam web: the code colors could not load: Error: the grammar's chunk failed/,
 				);
 			assert.deepEqual(
 				answers.map((each) => each.lines.length),

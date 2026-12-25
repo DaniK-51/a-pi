@@ -2,7 +2,7 @@
 // `sandbox=""` gives it an origin of its own, no scripts, forms or popups; the route's CSP shows only its inline styles
 // and `data:` pictures and fonts (a page's files beside it don't load). The page CSP's `frame-src 'self'` lets it show.
 
-import type { Context } from "@earendil-works/pi-roam/v1";
+import type { Context } from "@dani-k-51/a-pi-roam/v1";
 import type { FileViewer, FileViewerProps, ViewedFile } from "./contract.web.ts";
 import { PAGE_EXTENSIONS } from "./file-type.ts";
 import styles from "./files.module.css";

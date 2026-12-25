@@ -1,19 +1,19 @@
 // The figures' derivation from a conversation's committed state (`conversation-figures.ts`, pure): nothing said is
-// all empty; the context is the newest measured request plus estimates of what came after it (pi-ai's 3.5 characters a
+// all empty; the context is the newest measured request plus estimates of what came after it (a-pi-ai's 3.5 characters a
 // token), an answer Durable leaves out of the context measures nothing, a head marker (a compaction) ends the walk with
 // its own messages and the entries it keeps estimated, an earlier page or a gap before a measure leaves it unknown, a mention's
 // expansion the feed emptied counts as what it held; the newest request is found across a compaction and its usage
 // gives the cache hit rate; the ledger's buckets sum to the conversation's prompts; the session's conversations sum to
 // what it spent, its newest answer the newest of theirs, and the agents list main first, then the costliest. The page's copies of
-// Durable's and pi-ai's measures give the originals' numbers for the same transcripts (Durable's `estimateContext`, which
+// Durable's and a-pi-ai's measures give the originals' numbers for the same transcripts (Durable's `estimateContext`, which
 // Durable does not export, read once for each and pinned here).
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import type { Spend } from "@earendil-works/pi-roam/v1/sessions";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import type { EntryRecord, TranscriptItem } from "@earendil-works/pi-roam/v1/web";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { Spend } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { EntryRecord, TranscriptItem } from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	byCost,
 	type ConversationSpend,
@@ -192,7 +192,7 @@ describe("what the conversation spent", () => {
 	});
 });
 
-describe("the copies of Durable's and pi-ai's measures", () => {
+describe("the copies of Durable's and a-pi-ai's measures", () => {
 	/**
 	 * Transcripts of every kind the copies count, each built from entry 1 on, with what Durable's `estimateContext`
 	 * answers for its context view (`readContext`'s selection: the newest head marker, then the entries from its head on

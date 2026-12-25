@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, ids } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, ids } from "@dani-k-51/a-pi-roam/v1/testing";
 
 import { paging } from "../../../test/test-app-page.ts";
 

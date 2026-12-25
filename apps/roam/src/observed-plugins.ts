@@ -21,7 +21,7 @@
 // that comparison. Their `restart` (installs only a restart loads: `restartOnly`) is judged on the installed discovery,
 // again after each call that installed another. Marks that equal those shown are not published again.
 
-import type { Context } from "@earendil-works/chord/context";
+import type { Context } from "@dani-k-51/chord/context";
 import type {
 	AcceptInstall,
 	AppliedChanges,
@@ -36,8 +36,8 @@ import type {
 	PluginsState,
 	RolloutResult,
 	RolloutStep,
-} from "@earendil-works/chord/plugins";
-import type { WatchHandle } from "@earendil-works/chord/watch";
+} from "@dani-k-51/chord/plugins";
+import type { WatchHandle } from "@dani-k-51/chord/watch";
 import {
 	BACKGROUND_CONTEXT,
 	type ConfigSource,
@@ -57,8 +57,8 @@ import {
 	type ProblemRow,
 	type ReloadReport,
 	type Watchable,
-} from "@earendil-works/pi-roam/v1";
-import type { DiscoveryRows } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { DiscoveryRows } from "@dani-k-51/a-pi-roam/v1/server";
 import { restartOnly } from "./accepted-installs.ts";
 import { type AppliedIdentity, AppliedPlugins, type NameOf } from "./applied-plugins.ts";
 import { BaseCodeChanges } from "./base-code-changes.ts";
@@ -230,7 +230,7 @@ export class ObservedPlugins implements Plugins {
 	}
 
 	/**
-	 * The current set of `kind` (the first use's discovery refused: "pi-roam: the plugins could not be read: …"): the
+	 * The current set of `kind` (the first use's discovery refused: "a-pi-roam: the plugins could not be read: …"): the
 	 * set's first use is `kind`'s baseline of what runs (the server's at the start, before anything loads), named by its
 	 * discovery's judgement (the file's head). A caller takes a kind's set through here while the kind has no baseline.
 	 */
@@ -449,7 +449,7 @@ export class ObservedPlugins implements Plugins {
 /** The plugins' files could not be read: what the selection's hook refuses a discovery with (a start fails with it). */
 export function unread(error: unknown): Error {
 	const why = error instanceof Error ? error.message : String(error);
-	return new Error(`pi-roam: the plugins could not be read: ${why}`, { cause: error });
+	return new Error(`a-pi-roam: the plugins could not be read: ${why}`, { cause: error });
 }
 
 /** The name each folder of `snapshot` claims, for the applied record: by its root and real path, looked up in one map. */

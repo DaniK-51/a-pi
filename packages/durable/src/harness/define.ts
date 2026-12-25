@@ -1,4 +1,4 @@
-import type { JsonValue } from "@earendil-works/chord/json";
+import type { JsonValue } from "@dani-k-51/chord/json";
 import type { Task } from "../types.ts";
 import type {
 	AnyTask,

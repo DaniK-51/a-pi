@@ -19,9 +19,9 @@ import {
 	type Reference,
 	reportError,
 	SessionId,
-} from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { setRowFacts, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { setRowFacts, Things } from "@dani-k-51/a-pi-roam/v1/server";
 import { type RunState, type SessionSummary, SessionWorkspace } from "./contract.ts";
 import { pages } from "./pages.ts";
 import { sessionsPlugin } from "./plugin.ts";

@@ -9,11 +9,11 @@
 // tool calls. A digest is marked heard only after its input was submitted: a send that fails passes nothing on, and two
 // sends at once may both carry the same chat (said twice, never lost).
 
-import { type Context, checkValue, forbidden, type JsonValue, type SessionId } from "@earendil-works/pi-roam/v1";
-import type { ChatDigest, PlacedMention } from "@earendil-works/pi-roam/v1/harness";
-import { PartyMention, type PartySubject } from "@earendil-works/pi-roam/v1/mentions";
-import { type Conversation, defineDoc } from "@earendil-works/pi-roam/v1/worker";
-import type { OpenHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+import { type Context, checkValue, forbidden, type JsonValue, type SessionId } from "@dani-k-51/a-pi-roam/v1";
+import type { ChatDigest, PlacedMention } from "@dani-k-51/a-pi-roam/v1/harness";
+import { PartyMention, type PartySubject } from "@dani-k-51/a-pi-roam/v1/mentions";
+import { type Conversation, defineDoc } from "@dani-k-51/a-pi-roam/v1/worker";
+import type { OpenHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { type ChatData, ChatEntry, type ChatMention } from "./contract.ts";
 import { sessionsPlugin } from "./plugin.ts";
 

@@ -1,6 +1,6 @@
-import type { Context } from "@earendil-works/chord/context";
-import { withAbortSignal, withCancel } from "@earendil-works/chord/context";
-import { createModels } from "@earendil-works/pi-ai";
+import type { Context } from "@dani-k-51/chord/context";
+import { withAbortSignal, withCancel } from "@dani-k-51/chord/context";
+import { createModels } from "@dani-k-51/a-pi-ai";
 import {
 	type CommitPublication,
 	type Conversation,
@@ -17,9 +17,9 @@ import {
 	type StorageWrite,
 	type TaskId,
 	type TaskRuntime,
-} from "@earendil-works/pi-durable";
-import { obj } from "@earendil-works/pi-schema";
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+} from "@dani-k-51/a-pi-durable";
+import { obj } from "@dani-k-51/a-pi-schema";
+import { InMemoryTelemetryContext } from "@dani-k-51/a-pi-telemetry";
 import { describe, expect, it } from "vitest";
 import type { SessionImpl } from "../src/session/session.ts";
 import { addHooks, addTask, addTool, user } from "./harness-support.ts";

@@ -1,6 +1,6 @@
 // The tools plugin's texts people see.
 
-import { formatNumber } from "@earendil-works/pi-roam/v1";
+import { formatNumber } from "@dani-k-51/a-pi-roam/v1";
 import { toolsPlugin } from "./plugin.ts";
 
 /** The tools plugin's texts, by key. */

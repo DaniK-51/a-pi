@@ -1,7 +1,7 @@
 // This Pi's `mcp.json` entries checked (`pi-file-config.ts`): each row of what an entry may hold (an HTTP server, a
 // stdio one with a full folder, `enabled: false` whatever else the entry holds, `timeout` and `protocol` kept but not
 // applied, `description` ignored) and every refusal (headers, OAuth settings, environment variables, an address with
-// credentials, a variable, a relative folder, a bad `enabled`, a name longer than a key, what pi-mcp or the kind's
+// credentials, a variable, a relative folder, a bad `enabled`, a name longer than a key, what a-pi-mcp or the kind's
 // input refuses), one bad entry keeping the rest; no reason quotes a value.
 
 import assert from "node:assert/strict";

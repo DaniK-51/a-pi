@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { useSessionAgent } from "@earendil-works/pi-roam/v1/web/sessions";
+import { BACKGROUND_CONTEXT as context, type SessionId } from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { useSessionAgent } from "@dani-k-51/a-pi-roam/v1/web/sessions";
 import { waitFor } from "@testing-library/dom";
 import { written } from "../../../test/coding-page.tsx";
 import { asAgent } from "../../../test/component-world.node.ts";

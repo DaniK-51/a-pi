@@ -20,7 +20,7 @@
 // `sandbox` CSP, under which a worker would have no caches.
 
 // Pi Roam's own caches, beside any other app of the origin.
-const PREFIX = "pi-roam-app-";
+const PREFIX = "a-pi-roam-app-";
 // The caches Pi Roam kept under its development name, which only activate drops (`keepPage` drops its own prefix's).
 const OLD_PREFIX = "p4-app-";
 const SHELL = `${PREFIX}shell`;

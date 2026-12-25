@@ -10,7 +10,7 @@ import {
 	type SimpleStreamOptions,
 	type TranscriptContext,
 	type UserMessage,
-} from "@earendil-works/pi-ai";
+} from "@dani-k-51/a-pi-ai";
 import {
 	AgentDoc,
 	type CompactionPolicy,
@@ -35,8 +35,8 @@ import {
 	type SubmissionId,
 	type TaskId,
 	UsageDoc,
-} from "@earendil-works/pi-durable";
-import { obj } from "@earendil-works/pi-schema";
+} from "@dani-k-51/a-pi-durable";
+import { obj } from "@dani-k-51/a-pi-schema";
 import { afterEach, describe, expect, it } from "vitest";
 import { selectCut, serializeConversation } from "../src/harness/compaction.ts";
 import { orderToolResults } from "../src/harness/context.ts";
@@ -64,7 +64,7 @@ afterEach(async () => {
 });
 
 async function sqlitePath(): Promise<string> {
-	const directory = await mkdtemp(join(tmpdir(), "pi-durable-compaction-"));
+	const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-compaction-"));
 	directories.add(directory);
 	return join(directory, "session.sqlite");
 }

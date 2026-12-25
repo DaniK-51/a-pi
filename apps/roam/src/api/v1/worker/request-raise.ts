@@ -1,10 +1,10 @@
 // Typed request raises from an executing harness tool or a tool hook, using Durable's invocation rather than model
 // arguments; and the signal a `notice: false` request's settlement wakes the raising task with (a gate's parked call).
 
-import { forbidden, obj, opt, type Static } from "@earendil-works/chord";
-import { type Context, createContextKey, withContextValue } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import { defineSignal, type ToolExecutionApi } from "@earendil-works/pi-durable";
+import { forbidden, obj, opt, type Static } from "@dani-k-51/chord";
+import { type Context, createContextKey, withContextValue } from "@dani-k-51/chord/context";
+import type { JsonValue } from "@dani-k-51/chord/json";
+import { defineSignal, type ToolExecutionApi } from "@dani-k-51/a-pi-durable";
 import {
 	RequestValue,
 	type SessionRequestReceipt,

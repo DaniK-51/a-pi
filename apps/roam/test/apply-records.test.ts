@@ -8,8 +8,8 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { type ApplyRecord, BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { type ApplyRecord, BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { ApplyRecords } from "../src/apply-records.ts";
 import { recording } from "./observer.ts";
 
@@ -17,7 +17,7 @@ let dataDir: string;
 let reported: unknown[];
 
 beforeEach(async () => {
-	dataDir = await mkdtemp(join(tmpdir(), "pi-roam-apply-records-"));
+	dataDir = await mkdtemp(join(tmpdir(), "a-pi-roam-apply-records-"));
 	await mkdir(join(dataDir, "server"));
 	reported = [];
 });

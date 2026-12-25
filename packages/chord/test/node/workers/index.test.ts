@@ -1,4 +1,4 @@
-// Tests of the workers entry point (`@earendil-works/chord/workers`): importing it loads no esbuild, so a forked worker
+// Tests of the workers entry point (`@dani-k-51/chord/workers`): importing it loads no esbuild, so a forked worker
 // that takes its lock from it does not pay for one; the crossing of reports and errors it exports survives the IPC
 // channel's serialization.
 

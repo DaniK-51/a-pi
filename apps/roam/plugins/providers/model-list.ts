@@ -23,7 +23,7 @@ export type ListedModel = {
 
 /**
  * One model provider's models as the picker lists them, by name, headed by its name as people know it
- * (`providerLabel`), with its names' folded words (its own and its pi-ai provider's).
+ * (`providerLabel`), with its names' folded words (its own and its a-pi-ai provider's).
  */
 export type ModelGroup = {
 	readonly provider: ProviderId;

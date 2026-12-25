@@ -23,14 +23,14 @@ import {
 	type RegistryTable,
 	type RegistryValue,
 	type Watchable,
-} from "@earendil-works/chord";
+} from "@dani-k-51/chord";
 import {
 	awaitWithContext,
 	BACKGROUND_CONTEXT,
 	type Context,
 	withCancel,
 	withoutAbortSignal,
-} from "@earendil-works/chord/context";
+} from "@dani-k-51/chord/context";
 import {
 	createHttp,
 	Http,
@@ -39,8 +39,8 @@ import {
 	type HttpRequest,
 	type HttpResponse,
 	type ListenAddress,
-} from "@earendil-works/chord/http";
-import type { JsonValue } from "@earendil-works/chord/json";
+} from "@dani-k-51/chord/http";
+import type { JsonValue } from "@dani-k-51/chord/json";
 import {
 	type AppApi,
 	CodeCache,
@@ -53,9 +53,9 @@ import {
 	type PluginsError,
 	type PluginsState,
 	type RolloutStep,
-} from "@earendil-works/chord/plugins";
-import { type BuildMemo, type PageAssets, pageScripts, WEB_PREFIX, webSurface } from "@earendil-works/chord/surfaces";
-import * as v1 from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/chord/plugins";
+import { type BuildMemo, type PageAssets, pageScripts, WEB_PREFIX, webSurface } from "@dani-k-51/chord/surfaces";
+import * as v1 from "@dani-k-51/a-pi-roam/v1";
 import {
 	type EpochMs,
 	epochNow,
@@ -70,8 +70,8 @@ import {
 	type ServerBase,
 	Session,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import * as v1server from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import * as v1server from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	LinkOpened,
 	type LinkOpenedHook,
@@ -86,9 +86,9 @@ import {
 	WorkerRunners,
 	type WorkerRunnerWrap,
 	WorkerRunnerWraps,
-} from "@earendil-works/pi-roam/v1/server";
-import * as v1worker from "@earendil-works/pi-roam/v1/worker";
-import type { TelemetryContext } from "@earendil-works/pi-telemetry";
+} from "@dani-k-51/a-pi-roam/v1/server";
+import * as v1worker from "@dani-k-51/a-pi-roam/v1/worker";
+import type { TelemetryContext } from "@dani-k-51/a-pi-telemetry";
 import { acceptInstalls } from "./accepted-installs.ts";
 import { mintedFolder } from "./api/v1/shared/ids.ts";
 import {
@@ -189,7 +189,7 @@ export type ServerOptions = {
 	readonly omitted?: ReadonlySet<PluginName>;
 	/**
 	 * What an apply compares of the bases (`base-code.ts`): a checkout's records, with `bootstrap` the server's start
-	 * script (`bin.ts` for `pi-roam server`, `SERVER_MODULE` for a server in a test's process); none in a release.
+	 * script (`bin.ts` for `a-pi-roam server`, `SERVER_MODULE` for a server in a test's process); none in a release.
 	 */
 	readonly bases: { readonly kind: "recorded"; readonly bootstrap: string } | { readonly kind: "installed" };
 	/**
@@ -242,7 +242,7 @@ export type ServerOptions = {
 	 */
 	readonly hostExports?: HostExports;
 	/**
-	 * The API plugins build against (`PLUGIN_API` unless given): where `@earendil-works/pi-roam/v1/<plugin>` contracts
+	 * The API plugins build against (`PLUGIN_API` unless given): where `@dani-k-51/a-pi-roam/v1/<plugin>` contracts
 	 * come from. A test server whose built-in plugins are a copy gives one whose contracts are the copy's.
 	 */
 	readonly api?: AppApi;
@@ -353,10 +353,10 @@ export async function startServer(options: ServerOptions, context: Context): Pro
 		// On Windows any local user may hold the pipe's name (`local-pipe.ts`): the person reads which name it is.
 		const pipe =
 			process.platform === "win32" ? `, or another process holds ${channelName(serverSocket(dataDir))}` : "";
-		throw new Error(`pi-roam: another server runs on ${dataDir}${pipe}`);
+		throw new Error(`a-pi-roam: another server runs on ${dataDir}${pipe}`);
 	}
 	const { socket } = taken;
-	// What the start does now, for the status (`pi-roam start` prints each new one): value-free, a step that may take
+	// What the start does now, for the status (`a-pi-roam start` prints each new one): value-free, a step that may take
 	// long.
 	const startStep = (step: string): void => {
 		answering.status = { kind: "starting", step };
@@ -598,7 +598,7 @@ export async function startServer(options: ServerOptions, context: Context): Pro
 		nameOf = (path) => plugins.rows().byPath(path)?.manifest?.name;
 		// The server's own work after the start (the page's build, the bases' scans): it ends at the close.
 		const own = withCancel(withoutAbortSignal(context));
-		closers.push(() => own.cancel(new Error("pi-roam: the server closed")));
+		closers.push(() => own.cancel(new Error("a-pi-roam: the server closed")));
 		// The page's base bundle is built at the first page request or apply, whichever comes first.
 		const web = webSurface<PiRoamPrincipal>(
 			{
@@ -806,7 +806,7 @@ export async function startServer(options: ServerOptions, context: Context): Pro
 		];
 		startStep("building and reading the plugins");
 		// The server's set is built and its discovery judged before anything loads: every host-lifetime object reads the
-		// judged rows from its activation on. A first judgement that failed fails the start ("pi-roam: the plugins could
+		// judged rows from its activation on. A first judgement that failed fails the start ("a-pi-roam: the plugins could
 		// not be read: …"). A first judgement or load that fails with the device policy's provisional copies linked marks
 		// them failed to load: the next start serves their earlier copies (design step 9).
 		const loaded = await (async () => {
@@ -875,7 +875,7 @@ export async function startServer(options: ServerOptions, context: Context): Pro
 			void changes.config(fileTurn, own.context).catch((error: unknown) => {
 				// The server's close ends a turn still queued: nothing to say then.
 				if (own.context.abortSignal?.aborted !== true)
-					reportError("pi-roam: pi.json's plugins", error, own.context);
+					reportError("a-pi-roam: pi.json's plugins", error, own.context);
 			});
 		const piFile = await reader.attach(PiConfigFile)({ advance: queueFileTurn, end: () => {} }, own.context);
 		closers.push(() => piFile?.detach());
@@ -948,10 +948,10 @@ const HTTP_CLOSE_MS = 3_000;
  */
 async function homeFolder(path: string): Promise<FolderPath> {
 	const real = await realpath(path);
-	if (!(await stat(real)).isDirectory()) throw new Error(`pi-roam: the home ${path} is no folder`);
+	if (!(await stat(real)).isDirectory()) throw new Error(`a-pi-roam: the home ${path} is no folder`);
 	// This device's own realpath: the machine's spelling, minted as every placed folder is.
 	const home = mintedFolder(real);
-	if (!home.ok) throw new Error(`pi-roam: the home ${path} can't be a folder of a location: ${home.why}`);
+	if (!home.ok) throw new Error(`a-pi-roam: the home ${path} can't be a folder of a location: ${home.why}`);
 	return home.value;
 }
 
@@ -1002,7 +1002,7 @@ export type UsedRunner = {
 	now(context: Context): Promise<WorkerRunner | undefined>;
 	/**
 	 * The composed runner now, else the last one composed: a runner withdrawn by a reload of its plugin still stops its
-	 * workers, and the status names them (`pi-roam stop` kills them when the server does not stop).
+	 * workers, and the status names them (`a-pi-roam stop` kills them when the server does not stop).
 	 */
 	last(context: Context): Promise<WorkerRunner | undefined>;
 	/** The composed runner now, or once a runner is contributed; `context`'s abort rejects. */
@@ -1078,7 +1078,7 @@ async function closeAll(closers: readonly ((context: Context) => Promise<void> |
 			failed.push(error);
 		}
 	}
-	if (failed.length > 0) throw new AggregateError(failed, "pi-roam: the server's close failed");
+	if (failed.length > 0) throw new AggregateError(failed, "a-pi-roam: the server's close failed");
 }
 
 /**
@@ -1115,7 +1115,7 @@ async function answer(request: unknown, answering: Answering, context: Context):
 		readonly name?: unknown;
 		readonly args?: JsonValue;
 	};
-	// Asked at each status: `pi-roam stop` kills the workers by the pids it gets right before.
+	// Asked at each status: `a-pi-roam stop` kills the workers by the pids it gets right before.
 	const status = async (): Promise<ServerStatus> => {
 		const own = { pid: process.pid, workers: (await answering.runner?.last(context))?.pids() ?? [] };
 		return answering.status.kind === "starting"
@@ -1138,13 +1138,13 @@ async function answer(request: unknown, answering: Answering, context: Context):
 }
 
 /** The API's modules the server evaluates its plugins' server facets with: this process's instances, by specifier. */
-export const SERVER_MODULES = { "@earendil-works/pi-roam/v1": v1, "@earendil-works/pi-roam/v1/server": v1server };
+export const SERVER_MODULES = { "@dani-k-51/a-pi-roam/v1": v1, "@dani-k-51/a-pi-roam/v1/server": v1server };
 
 /**
  * The Node host packages whose names the server's plugin builds read from the module itself: the server's and the
  * workers'.
  */
-const NAMED_MODULES = { ...SERVER_MODULES, "@earendil-works/pi-roam/v1/worker": v1worker };
+const NAMED_MODULES = { ...SERVER_MODULES, "@dani-k-51/a-pi-roam/v1/worker": v1worker };
 
 /**
  * Whether a page's token still signs it in (asked before it reconnects; the desktop apps ask it too, those released
@@ -1260,7 +1260,7 @@ function isolated<T>(plugin: PluginPath, run: () => T): T | undefined {
 	try {
 		return run();
 	} catch (error) {
-		reportError(`pi-roam: ${plugin}'s link hook`, error, BACKGROUND_CONTEXT);
+		reportError(`a-pi-roam: ${plugin}'s link hook`, error, BACKGROUND_CONTEXT);
 		return undefined;
 	}
 }
@@ -1389,7 +1389,7 @@ export async function pageAssets(): Promise<ReadonlyMap<string, PageAsset>> {
 		assets.set(path, asset);
 		assets.set(`${INVITE_PATH}${path.slice(1)}`, asset);
 	};
-	const elanor = dirname(require.resolve("@earendil-works/elanor-fonts/niphra-sans.css"));
+	const elanor = dirname(require.resolve("@dani-k-51/elanor-fonts/niphra-sans.css"));
 	const files = ["niphra-sans.css", "niphra-serif.css", "niphra-mono.css"];
 	for (const directory of ["files", "licenses"]) {
 		for (const file of await readdir(join(elanor, directory))) {
@@ -1397,7 +1397,7 @@ export async function pageAssets(): Promise<ReadonlyMap<string, PageAsset>> {
 		}
 	}
 	for (const file of files) await serve(`/fonts/elanor/${file}`, join(elanor, file));
-	await serve("/tokens.css", require.resolve("@earendil-works/design-tokens/pi.css"), MIME_TYPES[".css"]);
+	await serve("/tokens.css", require.resolve("@dani-k-51/design-tokens/pi.css"), MIME_TYPES[".css"]);
 	return assets;
 }
 

@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { DEFAULT_MAX_OUTPUT_TOKENS } from "@earendil-works/pi-roam/v1/harness";
-import { fauxAssistantMessage, fauxText, ROOT_CONVERSATION_ID } from "@earendil-works/pi-roam/v1/worker";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { DEFAULT_MAX_OUTPUT_TOKENS } from "@dani-k-51/a-pi-roam/v1/harness";
+import { fauxAssistantMessage, fauxText, ROOT_CONVERSATION_ID } from "@dani-k-51/a-pi-roam/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { codemodeIn } from "../codemode-choice.ts";
 import type { OpenHarness } from "../contract.worker.ts";

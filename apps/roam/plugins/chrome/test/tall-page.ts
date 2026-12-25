@@ -3,7 +3,7 @@
 // (drawn in the main area, its address never corrected), the steps through the page's history, the main area's position
 // and the rows a view draws, a Back with steps run in the page as the view is drawn (`backTo`), and the page's focus.
 
-import { type Browser, DESKTOP, type OpenedPage, PHONE, type Viewport } from "@earendil-works/pi-roam/v1/testing";
+import { type Browser, DESKTOP, type OpenedPage, PHONE, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
 import { at, chromePage, pathTo } from "./chrome-page.ts";
 
 /** The frame's main area. */

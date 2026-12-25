@@ -11,7 +11,7 @@ configuration, and how `models.json` keeps providers from a file.
   plugin's and others' (the Radius plugin's `pi.radius.models`). A model provider shows its login (provider, how it
   signed in, whether it must sign in again), its account's models, when they were last refreshed, and its prompt cache
   settings.
-- **One kind per pi-ai built-in provider, and one for the Google AI Ultra plan** (`pi.providers.<id>`:
+- **One kind per a-pi-ai built-in provider, and one for the Google AI Ultra plan** (`pi.providers.<id>`:
   `pi.providers.anthropic`, `pi.providers.openai`, `pi.providers.google-ai-ultra`, ...):
   made by a person at Editor of the place by signing in, with the sign-in methods the provider offers (OAuth, an API
   key, a device code). Agents can't make one: they ask a person. The maker is its Admin.
@@ -32,13 +32,13 @@ configuration, and how `models.json` keeps providers from a file.
   (`provider`), its name there (`name`) and `providerName`, and its models (`model`, `name`, `reasoning`,
   `thinkingLevels` it runs at, `contextWindow`, `cost` per million tokens). `query` filters by provider and model name,
   each word a prefix. Image and classifier models are never here (the model tools plugin's `models` lists them).
-- `config({ provider, model? })`: a provider's configuration, pi's `models.json` entry less its key: its connection
+- `config({ provider, model? })`: a provider's configuration, a-pi's `models.json` entry less its key: its connection
   (`baseUrl`, `api`, `compat`, `authHeader`), headers (a plain one's value; an owner's variable or command, never its
   text), custom models, per-model overrides and `revision`; with `model`, that model's effective and catalog values.
   Configure (Admin) on the provider.
 - `configure({ provider, change })`: one change, answered as committed: `{ kind: "connection", patch }` (`null` clears
   a field; a new address or API needs a person to sign in again), `{ kind: "header", name, value }` (a plain value,
-  `null` removes it), `{ kind: "model", model, definition }` (a custom model, pi's model entry; `null` removes it) or
+  `null` removes it), `{ kind: "model", model, definition }` (a custom model, a-pi's model entry; `null` removes it) or
   `{ kind: "override", model, patch }` (`null` removes a field). Configure (Admin).
 
 `config` and `configure` work on this plugin's kinds only. Agents never set a key or a key value and never sign in. A
@@ -57,7 +57,7 @@ await tools.pi__sessions__session__configure({ model: { provider, model: models[
   key; a device code for some). For a built-in provider, choose **Sign in**. For an API key, enter it and
   choose **Continue**. Once you see **Signed in**, check the name and choose **Make** to add the provider.
   Where no model provider reaches a new session yet, the start screen and Home ask to
-  sign in first ("No model yet. An owner of this Pi signs in to a provider." for anyone who may not make one).
+  sign in first ("No model yet. An owner of this A-Pi signs in to a provider." for anyone who may not make one).
 - **A model provider's Settings:** its status ("Signed in · subscription", "Signed in · API key", Sign in again),
   "Models" with its count and a sheet of them, "Models last refreshed" with "Refresh models" under it, and its **Prompt cache**: "Cache
   retention" (Short or Long, with the lifetimes its models give each) and "Keep cache warm". With Configure: its
@@ -91,30 +91,30 @@ await tools.pi__sessions__session__configure({ model: { provider, model: models[
 - **A route change clears the key:** a new address or API drops the stored credential, so it never goes to another
   destination; a person signs in again for the address they see.
 - **Keys never leave the server:** keys and header values are resolved on the server for each request and go only to
-  the session's worker as that request's auth, in memory; `pi-roam config`, Settings, the reports and the agents see
+  the session's worker as that request's auth, in memory; `a-pi-roam config`, Settings, the reports and the agents see
   only that a key or a header is set. Credentials are kept in Secrets.
-- **Models' catalogs:** a built-in provider's models are pi-ai's shipped list, with pi.dev's newer catalog of the
+- **Models' catalogs:** a built-in provider's models are a-pi-ai's shipped list, with github.com/DaniK-51/a-pi's newer catalog of the
   provider over them, checked every 4 hours while held and at a Refresh; an OpenRouter or Radius login lists its own
   account's models. A compatible endpoint has no catalog.
 - **Prompt cache:** `retention` is the tier the agents' requests ask for (`short` by default); "Keep cache warm" (on by
   default) has a session's worker send a conversation's last request again with a one-token cap before its cache entry
-  expires, while pi-ai's policy says that pays off, for at most an hour after the request (half an hour once the run
+  expires, while a-pi-ai's policy says that pays off, for at most an hour after the request (half an hour once the run
   settled).
-- **Image and classifier models:** a provider's image and classifier models (pi-ai's model types beside chat) are
+- **Image and classifier models:** a provider's image and classifier models (a-pi-ai's model types beside chat) are
   listed apart from its chat models: never in a picker or the agents' `models` list. Its catalog's are its account's,
   uncut, with its connection's `baseUrl`; `models.json` shapes chat models only. A typed model whose id a chat model of
   the provider has is left out. Other plugins' tools reach them through `TypedModels` on a session's worker (the model
   tools plugin's `classify` and `generate_images`), with the provider's credential, as a chat request.
-- **A restore** carries the logins of the model providers at Global over to the restored Pi, signing in the matching
+- **A restore** carries the logins of the model providers at Global over to the restored A-Pi, signing in the matching
   provider (same provider and address) or making one; a working provider with another key, and a kept one, are never
   replaced.
 
 ## Configuration
 
-**models.json.** A Pi reads pi's `models.json` from its own config folder (`~/.config/pi/server/<name>/models.json`; a
-`--dir <path>` Pi: `<path>/models.json`), never from the config family folder `~/.config/pi/`: providers and their keys
-are the server's. The device policy's (`/etc/pi/models.json` and its `models.d/`) is read before it; an entry there
-wins over the Pi's of the same name. The file is read live, with comments.
+**models.json.** A A-Pi reads a-pi's `models.json` from its own config folder (`~/.config/a-pi/server/<name>/models.json`; a
+`--dir <path>` A-Pi: `<path>/models.json`), never from the config family folder `~/.config/a-pi/`: providers and their keys
+are the server's. The device policy's (`/etc/a-pi/models.json` and its `models.d/`) is read before it; an entry there
+wins over the A-Pi's of the same name. The file is read live, with comments.
 
 ```jsonc
 {
@@ -127,10 +127,10 @@ wins over the Pi's of the same name. The file is read live, with comments.
 }
 ```
 
-- **One provider per entry, of its own.** An entry named as one of pi-ai's providers (`anthropic`) is a model provider
-  of that kind, any other (`ollama`) a compatible endpoint. Unlike pi, an entry that only adjusts a built-in provider
+- **One provider per entry, of its own.** An entry named as one of a-pi-ai's providers (`anthropic`) is a model provider
+  of that kind, any other (`ollama`) a compatible endpoint. Unlike a-pi, an entry that only adjusts a built-in provider
   (`"anthropic": { "modelOverrides": … }`) makes a provider of its own; a person's own Anthropic login is unchanged.
-  The provider is in Pi, made by the machine's owner; people may rename it, nobody removes it: edit the file.
+  The provider is in A-Pi, made by the machine's owner; people may rename it, nobody removes it: edit the file.
 - **Read only in Settings.** Its address, headers, models and overrides are the file's; Sign in stays while the
   entry declares no key, and so do the prompt cache settings.
 - **Keys.** `"apiKey"` is a literal, `"$NAME"` / `"${NAME}"` (a variable of the login shell) or `"!command"` (its
@@ -140,27 +140,27 @@ wins over the Pi's of the same name. The file is read live, with comments.
   read it. A provider's header values take the same forms; a model's headers take plain values only (a secret header
   belongs on the provider). On Windows a command's own descendants may outlive its deadline.
 - **Shown nowhere.** Keys and header values are resolved on the server for each request and go only to the session's
-  worker as that request's auth, in memory; `pi-roam config`, Settings, the reports and the agents see only that an
+  worker as that request's auth, in memory; `a-pi-roam config`, Settings, the reports and the agents see only that an
   entry or a header is set.
 - **In the app** an owner may give a provider's key or a header the same `"$NAME"` / `"!command"` forms ("Key" in its
   Settings); a provider whose key or a header is one takes configuration changes from owners only.
-- `pi-roam config check` reports each entry: kept, refused with why, or held while a layer can't be read.
+- `a-pi-roam config check` reports each entry: kept, refused with why, or held while a layer can't be read.
 
-**Device policy** (`/etc/pi/pi.json`) may restrict who makes model providers, per kind or for the interface:
+**Device policy** (`/etc/a-pi/pi.json`) may restrict who makes model providers, per kind or for the interface:
 
 ```jsonc
 "kinds": { "pi.providers.model-provider": { "make": "none" }, "pi.providers.radius": { "make": "kind" } }
 ```
 
-**`PI_ROAM_MODEL_CATALOG`** names where the server fetches live model catalogs (pi.dev otherwise; `https:` or a loopback
+**`PI_ROAM_MODEL_CATALOG`** names where the server fetches live model catalogs (github.com/DaniK-51/a-pi otherwise; `https:` or a loopback
 `http:`); a bad value is reported and turns them off instead of stopping the server. The fetched catalogs are saved in
 the server's cache folder (`models/<provider>.json`).
 
 ## More
-The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
 
-`pi:target-api` (by section: "The interfaces and their kinds: model providers, models.json" holds the model provider
+`a-pi:target-api` (by section: "The interfaces and their kinds: model providers, models.json" holds the model provider
 interface, its kinds, `models.json` and the compatible endpoint; "Selections" the model picker and session models;
-"Mentions" model mentions), `pi:sessions` (a session's model), `pi:harness`. Related: `pi.model-tools` (image and
+"Mentions" model mentions), `a-pi:sessions` (a session's model), `a-pi:harness`. Related: `pi.model-tools` (image and
 classifier models), `pi.radius` (Radius's models), `pi.secrets` (where credentials are kept), `pi.sessions` (session
 defaults).

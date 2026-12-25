@@ -10,11 +10,11 @@ import {
 	type FacetHost,
 	KindName,
 	type PiRoamPrincipal,
-} from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { callerOfPrincipal, type ExecutionEnv } from "@earendil-works/pi-roam/v1/server";
-import { MachineConnections } from "@earendil-works/pi-roam/v1/server/environments";
-import { inFolders } from "@earendil-works/pi-roam/v1/server/files";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { callerOfPrincipal, type ExecutionEnv } from "@dani-k-51/a-pi-roam/v1/server";
+import { MachineConnections } from "@dani-k-51/a-pi-roam/v1/server/environments";
+import { inFolders } from "@dani-k-51/a-pi-roam/v1/server/files";
 import { foundFiles, type Where, watchTargets } from "./agents-files-found.ts";
 import { AgentsFilesList, FoundFiles } from "./agents-files-list.ts";
 import { ListedFolder, ListedMachine, ListedPlace } from "./listed-location.ts";

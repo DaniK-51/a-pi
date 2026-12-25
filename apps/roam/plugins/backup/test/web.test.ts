@@ -18,9 +18,9 @@ import {
 	sessionOf,
 	type ThingId,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	BROWSER_SKIP,
 	ids,
@@ -31,7 +31,7 @@ import {
 	SHOTS,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { browseTo, LOOKS, piSettings, press, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { BackupKind } from "../contract.ts";

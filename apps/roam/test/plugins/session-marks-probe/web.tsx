@@ -3,10 +3,10 @@
 // with its name and its status mark, as a sidebar draws them: `SessionMark`'s token per row. Test code: plain
 // elements.
 
-import { defineFacet, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { useSelection, useWorkspace } from "@earendil-works/pi-roam/v1/web";
-import { PageRoot, useRoute } from "@earendil-works/pi-roam/v1/web/kit";
-import { markOf, reasonOf, SessionMark } from "@earendil-works/pi-roam/v1/web/sessions";
+import { defineFacet, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { useSelection, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
+import { PageRoot, useRoute } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { markOf, reasonOf, SessionMark } from "@dani-k-51/a-pi-roam/v1/web/sessions";
 import { AllSessions } from "./views.ts";
 
 export default defineFacet((_host, self) => {

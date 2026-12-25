@@ -18,11 +18,11 @@ import {
 	until,
 	uuidv7,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import type { ConversationKey, ModelChoice } from "@earendil-works/pi-roam/v1/harness";
-import type { ProviderId } from "@earendil-works/pi-roam/v1/providers";
-import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
-import { AgentConversation, AgentKind, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey, ModelChoice } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { ProviderId } from "@dani-k-51/a-pi-roam/v1/providers";
+import { makeWorkspace, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { AgentConversation, AgentKind, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	callAnswer,
 	ids,
@@ -34,8 +34,8 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import type { ConversationView, EntryRecord, LiveState } from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ConversationView, EntryRecord, LiveState } from "@dani-k-51/a-pi-roam/v1/web";
 
 let t: TestServer;
 let owner: PagePerson;
@@ -218,7 +218,7 @@ describe("a subagent's model", () => {
 		);
 	});
 
-	// https://github.com/earendil-works/pi/issues/13510
+	// https://github.com/DaniK-51/pi/issues/13510
 	it("left out is main's at the spawn, kept once main runs on another and the worker restarted", async () => {
 		// The subagent makes the spawn's call too (its script is main's), refused.
 		const { session, other } = await sessionWith(

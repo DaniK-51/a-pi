@@ -32,7 +32,7 @@ import {
 	until,
 	withAbortSignal,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	type Conversation,
 	createFitImagesExtension,
@@ -47,7 +47,7 @@ import {
 	WorkerBusy,
 	WorkerRuntime,
 	withChordHost,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/worker";
 import { AgentParts, type Owners, type Plugins, type Tables } from "./agent-parts.ts";
 import { sessionCodemode, workerSandbox } from "./codemode.ts";
 import { type CodemodeChoice, codemodeIn } from "./codemode-choice.ts";
@@ -275,7 +275,7 @@ export function harnessRuntime(self: StoreSelf<PiRoamPrincipal>): void {
 			if (context.abortSignal?.aborted === true) throw error;
 			if (over()) return;
 			const why = bound.abortSignal?.aborted === true ? `not ready in ${READY_MS} ms` : "failed";
-			reportError(`pi-roam harness: ${runtime.value.session}: ${waiting} ${why}`, error, BACKGROUND_CONTEXT);
+			reportError(`a-pi-roam harness: ${runtime.value.session}: ${waiting} ${why}`, error, BACKGROUND_CONTEXT);
 		} finally {
 			clearTimeout(timer);
 			cancel();
@@ -481,9 +481,9 @@ async function open(runtime: WorkerRuntime, sources: Sources, opening: Context):
 			{
 				models: () => parts.models,
 				// Every model request through the harness (runs, compaction, hooks, tools, the prompt cache refreshes that
-				// replay a request's options) ends its `User-Agent` in `pi-roam`. The attribution is pi's on purpose (Durable's
+				// replay a request's options) ends its `User-Agent` in `a-pi-roam`. The attribution is pi's on purpose (Durable's
 				// default, `PI_ATTRIBUTION`): OpenRouter counts Roam's requests in pi's app and keeps that app's title.
-				identity: { client: "pi-roam" },
+				identity: { client: "a-pi-roam" },
 				registry,
 				// The base selection is the harness's: every installed extension but the conversations' own replies, and
 				// code mode only while it is on.
@@ -498,7 +498,7 @@ async function open(runtime: WorkerRuntime, sources: Sources, opening: Context):
 				},
 				conversationCreated: settings.created,
 				onWake: sources.woken,
-				onReport: (report) => reportError(`pi-roam harness: ${runtime.session}`, report, BACKGROUND_CONTEXT),
+				onReport: (report) => reportError(`a-pi-roam harness: ${runtime.session}`, report, BACKGROUND_CONTEXT),
 			},
 			context,
 		);

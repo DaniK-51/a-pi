@@ -1,5 +1,5 @@
 // The Radius machine's forward carrier (`machine-forwards.ts`) on Pi Roam's real server connected to a stand-in Radius
-// (`radius-world.ts`) whose machine runs a scripted pi-env agent (`pi-env-agent.ts`): a port opened on the machine is
+// (`radius-world.ts`) whose machine runs a scripted a-pi-env agent (`a-pi-env-agent.ts`): a port opened on the machine is
 // the agent's forward, tagged as this Pi's with how it was opened, at the agent's addresses; one forward per port
 // (opening it again changes it and keeps its opener); a forward this Pi didn't open (by hand, another Pi's) shows with
 // no opener; making one public and closing it reach the agent and every follower, told only what changed (an answer
@@ -8,14 +8,14 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type FollowObserver } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import type { ForwardId, MachineForwards, Opened } from "@earendil-works/pi-roam/v1/ports";
-import { type ForwardCarrier, ForwardCarriers } from "@earendil-works/pi-roam/v1/server/ports";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type FollowObserver } from "@dani-k-51/a-pi-roam/v1";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import type { ForwardId, MachineForwards, Opened } from "@dani-k-51/a-pi-roam/v1/ports";
+import { type ForwardCarrier, ForwardCarriers } from "@dani-k-51/a-pi-roam/v1/server/ports";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { RadiusMachine } from "../contract.ts";
 import { named } from "./fake-relay.ts";
-import { type ScriptedAgent, scriptedAgent } from "./pi-env-agent.ts";
+import { type ScriptedAgent, scriptedAgent } from "./a-pi-env-agent.ts";
 import { type RadiusWorld, radiusWorld } from "./radius-world.ts";
 
 let w: RadiusWorld;

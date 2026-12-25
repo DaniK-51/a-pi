@@ -1,6 +1,6 @@
 // The desk plugin's contract: the desk, a place kind, and a note on a machine as a person reads it from a desk.
-import { editor, method, obj, oneOf, Server, str, TypedPath, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { MachineId } from "@earendil-works/pi-roam/v1/environments";
+import { editor, method, obj, oneOf, Server, str, TypedPath, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
 import { deskPlugin } from "./plugin.ts";
 
 /** A desk: a place whose folder (on one machine) its people with Read on the machine reach. */

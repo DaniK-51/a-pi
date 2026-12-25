@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { partyKey } from "@earendil-works/pi-roam/v1";
+import { partyKey } from "@dani-k-51/a-pi-roam/v1";
 import { sheetOf } from "./share-selectors.ts";
 import { absent, gone, present, thingsPage } from "./things-page.tsx";
 

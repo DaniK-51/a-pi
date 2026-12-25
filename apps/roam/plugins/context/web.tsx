@@ -1,9 +1,9 @@
 // The context plugin's web facet: the context tools' Settings part and make step, and the tools' steps in the
 // transcript.
 
-import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { HistoryIcon, thingPage } from "@earendil-works/pi-roam/v1/web";
-import { toolCard } from "@earendil-works/pi-roam/v1/web/transcript";
+import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
+import { HistoryIcon, thingPage } from "@dani-k-51/a-pi-roam/v1/web";
+import { toolCard } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { ContextToolsKind } from "./contract.ts";
 import { HANDOFF_CARD } from "./handoff-card.ts";
 import { messages } from "./messages.ts";

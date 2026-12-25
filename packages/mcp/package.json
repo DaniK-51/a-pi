@@ -1,5 +1,5 @@
 {
-	"name": "@earendil-works/pi-mcp",
+	"name": "@dani-k-51/a-pi-mcp",
 	"version": "1.11.0",
 	"description": "Standalone Model Context Protocol client for pi and other applications",
 	"type": "module",
@@ -49,14 +49,14 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/earendil-works/pi.git",
+		"url": "git+https://github.com/DaniK-51/pi.git",
 		"directory": "packages/mcp"
 	},
 	"engines": {
 		"node": ">=22.19.0"
 	},
 	"dependencies": {
-		"@earendil-works/pi-schema": "1.11.0",
+		"@dani-k-51/a-pi-schema": "1.11.0",
 		"cross-spawn": "7.1.2"
 	},
 	"devDependencies": {

@@ -1,7 +1,7 @@
-import { type Context, withoutAbortSignal } from "@earendil-works/chord/context";
-import { applyImmutable, type NonEmptyPath, type Op, type Path } from "@earendil-works/chord/delta";
-import type { JsonValue } from "@earendil-works/chord/json";
-import { Watch, type WatchCall, type WatchEnd, type WatchHandle } from "@earendil-works/chord/watch";
+import { type Context, withoutAbortSignal } from "@dani-k-51/chord/context";
+import { applyImmutable, type NonEmptyPath, type Op, type Path } from "@dani-k-51/chord/delta";
+import type { JsonValue } from "@dani-k-51/chord/json";
+import { Watch, type WatchCall, type WatchEnd, type WatchHandle } from "@dani-k-51/chord/watch";
 import { idFromNumber } from "../ids.ts";
 import {
 	closeEndOf,

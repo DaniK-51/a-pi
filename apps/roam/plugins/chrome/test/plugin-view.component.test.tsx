@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ControlPlugins } from "@earendil-works/pi-roam/v1/control";
-import { DESKTOP, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { ControlPlugins } from "@dani-k-51/a-pi-roam/v1/control";
+import { DESKTOP, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { back, gone, here, present } from "../../../test/world-page.tsx";
 import { callsOf, folderOf, LIST, pluginNamed, pluginsApp, viewAt } from "./plugins-app.tsx";

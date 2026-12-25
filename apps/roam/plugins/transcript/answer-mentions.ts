@@ -3,10 +3,10 @@
 // themselves (and the mentions prompt section asks for), never guessing: a label after `@` only by that exact label,
 // a path only in a code span, by its form alone (`pathOf`): drawing one asks no machine.
 
-import { fileUrlPath, isFullPath, lastName, type PersonId } from "@earendil-works/pi-roam/v1";
-import { inputMentions } from "@earendil-works/pi-roam/v1/harness";
-import { type MentionTypeName, PartyMention } from "@earendil-works/pi-roam/v1/mentions";
-import type { TranscriptItem } from "@earendil-works/pi-roam/v1/web";
+import { fileUrlPath, isFullPath, lastName, type PersonId } from "@dani-k-51/a-pi-roam/v1";
+import { inputMentions } from "@dani-k-51/a-pi-roam/v1/harness";
+import { type MentionTypeName, PartyMention } from "@dani-k-51/a-pi-roam/v1/mentions";
+import type { TranscriptItem } from "@dani-k-51/a-pi-roam/v1/web";
 
 /** A mention an answer may name by its label: its type, what it names, and the label. */
 export type Known = { readonly type: MentionTypeName; readonly subject: unknown; readonly label: string };

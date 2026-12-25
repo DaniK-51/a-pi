@@ -1,7 +1,7 @@
 // The reset build's refusal of a data directory from before Pi Roam's reset to version 1 (ERNDL-1192), read in SQL
 // on the closed server store before the start opens any store: such a store records Chord's store schema 3 with
 // tables in its catalog. Opening it would give it the reset's schema marker (entry 4) and leave a store neither build
-// opens, so the start stops and says to run `pi-roam migrate`.
+// opens, so the start stops and says to run `a-pi-roam migrate`.
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -31,7 +31,7 @@ export function refusePreResetData(dataDir: string): void {
 	}
 	if (preReset) {
 		throw new Error(
-			`pi-roam: ${dataDir} holds a Pi's data from before Pi Roam's first release: convert it first with pi-roam migrate (it keeps the data as it was beside it)`,
+			`a-pi-roam: ${dataDir} holds a Pi's data from before Pi Roam's first release: convert it first with a-pi-roam migrate (it keeps the data as it was beside it)`,
 		);
 	}
 }

@@ -3,8 +3,8 @@
 // rule; `shareOrder` is exported through `/v1/web`. Who Private would stop and what Use inherited brings back are the
 // World's answers (`PrivatePreview`, `PartyInherited`).
 
-import type { PersonId, ShareRow } from "@earendil-works/pi-roam/v1";
-import { compareNames, RUNGS } from "@earendil-works/pi-roam/v1";
+import type { PersonId, ShareRow } from "@dani-k-51/a-pi-roam/v1";
+import { compareNames, RUNGS } from "@dani-k-51/a-pi-roam/v1";
 
 /**
  * Share's order: owners first, then by role (Admin, Editor, Participant, Viewer), within a role named parties by name

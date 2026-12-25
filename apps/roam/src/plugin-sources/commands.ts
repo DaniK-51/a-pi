@@ -6,8 +6,8 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
-import { OutputBuffer } from "@earendil-works/chord/output";
+import type { Context } from "@dani-k-51/chord/context";
+import { OutputBuffer } from "@dani-k-51/chord/output";
 
 /** A command's failure: why, in Pi Roam's words; and the end of what it printed, for the log. */
 export class CommandFailed extends Error {

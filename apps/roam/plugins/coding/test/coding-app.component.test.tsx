@@ -16,10 +16,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { idOf, type ThingId, Workspace } from "@earendil-works/pi-roam/v1";
-import { SessionDefaultsKind } from "@earendil-works/pi-roam/v1/sessions";
-import { DESKTOP, ids, PHONE, type Viewport } from "@earendil-works/pi-roam/v1/testing";
-import { navigate } from "@earendil-works/pi-roam/v1/web";
+import { idOf, type ThingId, Workspace } from "@dani-k-51/a-pi-roam/v1";
+import { SessionDefaultsKind } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { DESKTOP, ids, PHONE, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
+import { navigate } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { at, type CodingTree, codingPage } from "../../../test/coding-page.tsx";
 import { modelProvider } from "../../../test/component-world.node.ts";

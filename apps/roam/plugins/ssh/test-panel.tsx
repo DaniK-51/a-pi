@@ -10,9 +10,9 @@ import {
 	Notice,
 	Stack,
 	Text,
-} from "@earendil-works/elanor-react";
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { useHeld, useMessages, useMessageText } from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/elanor-react";
+import type { WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { useHeld, useMessages, useMessageText } from "@dani-k-51/a-pi-roam/v1/web";
 import { messages } from "./messages.ts";
 import { type DraftOf, type PresentedRow, type ShownRun, SshDraft, type StepFacts, type StepRow } from "./own.ts";
 import styles from "./test-panel.module.css";

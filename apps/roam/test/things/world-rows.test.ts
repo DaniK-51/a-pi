@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type FollowObserver, type ThingListRow } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type FollowObserver, type ThingListRow } from "@dani-k-51/a-pi-roam/v1";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { ThingRowOrder } from "../../src/things/lists.ts";
 import { type RowKey, RowsSource } from "../../src/things/world-rows.ts";
 import { seeded } from "./seeded.ts";

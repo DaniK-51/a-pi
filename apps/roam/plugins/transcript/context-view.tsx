@@ -2,11 +2,11 @@
 // conversation, shared with it), so opening it from its marker asks the worker for nothing. Only an entry no model holds
 // (a tab restored after a reload, an entry further back than the loaded pages) reads just that entry.
 
-import { imageLinks, Markdown } from "@earendil-works/elanor-markdown/react";
-import { Button, Text } from "@earendil-works/elanor-react";
-import type { SessionId } from "@earendil-works/pi-roam/v1";
-import { conversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { AgentConversation } from "@earendil-works/pi-roam/v1/sessions";
+import { imageLinks, Markdown } from "@dani-k-51/elanor-markdown/react";
+import { Button, Text } from "@dani-k-51/elanor-react";
+import type { SessionId } from "@dani-k-51/a-pi-roam/v1";
+import { conversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { AgentConversation } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	type Access,
 	type EntryRecord,
@@ -15,7 +15,7 @@ import {
 	useAction,
 	useHeld,
 	useMessages,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { createContext, use, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore } from "react";
 import prose from "./answer-markdown.module.css";
 import { InColumn } from "./column.tsx";

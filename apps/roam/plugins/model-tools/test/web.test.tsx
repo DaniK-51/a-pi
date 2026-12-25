@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { AddThing, ThingPart } from "@earendil-works/pi-roam/v1/web";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { AddThing, ThingPart } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { worldPage } from "../../../test/world-page.tsx";
 import { type ModelSwitch, ModelToolsKind } from "../contract.ts";

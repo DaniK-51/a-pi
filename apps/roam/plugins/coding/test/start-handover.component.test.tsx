@@ -9,10 +9,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { invalid } from "@earendil-works/pi-roam/v1";
-import { AgentConversation } from "@earendil-works/pi-roam/v1/sessions";
-import { DESKTOP } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { invalid } from "@dani-k-51/a-pi-roam/v1";
+import { AgentConversation } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { DESKTOP } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { at, codingPage } from "../../../test/coding-page.tsx";
 import { modelProvider } from "../../../test/component-world.node.ts";

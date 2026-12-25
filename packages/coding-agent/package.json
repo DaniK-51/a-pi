@@ -1,5 +1,5 @@
 {
-	"name": "@earendil-works/pi-coding-agent",
+	"name": "@dani-k-51/a-pi-coding-agent",
 	"version": "1.11.0",
 	"description": "Coding agent CLI with read, bash, edit, write tools and session management",
 	"type": "module",
@@ -7,7 +7,7 @@
 		"configDir": ".pi"
 	},
 	"bin": {
-		"pi": "dist/bundle/cli.js"
+		"a-pi": "dist/bundle/cli.js"
 	},
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
@@ -41,12 +41,12 @@
 		"prepublishOnly": "npm run clean && npm run build"
 	},
 	"dependencies": {
-		"@earendil-works/pi-agent-core": "1.11.0",
-		"@earendil-works/pi-ai": "1.11.0",
-		"@earendil-works/pi-codemode": "1.11.0",
-		"@earendil-works/pi-mcp": "1.11.0",
-		"@earendil-works/pi-schema": "1.11.0",
-		"@earendil-works/pi-tui": "1.11.0",
+		"@dani-k-51/a-pi-agent-core": "1.11.0",
+		"@dani-k-51/a-pi-ai": "1.11.0",
+		"@dani-k-51/a-pi-codemode": "1.11.0",
+		"@dani-k-51/a-pi-mcp": "1.11.0",
+		"@dani-k-51/a-pi-schema": "1.11.0",
+		"@dani-k-51/a-pi-tui": "1.11.0",
 		"@silvia-odwyer/photon-node": "0.3.4",
 		"brace-expansion": "5.0.12",
 		"chalk": "6.0.0",
@@ -89,7 +89,7 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/earendil-works/pi.git",
+		"url": "git+https://github.com/DaniK-51/pi.git",
 		"directory": "packages/coding-agent"
 	},
 	"engines": {

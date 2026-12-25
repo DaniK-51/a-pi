@@ -1,5 +1,5 @@
 // The prompt cache tiers of a model provider's models on the server (`ModelProviderPromptCache`): read from each listed
-// model's pi-ai definition (`model.promptCache`), as the thing's kind gives it (`ModelDefinitions`), so any kind's
+// model's a-pi-ai definition (`model.promptCache`), as the thing's kind gives it (`ModelDefinitions`), so any kind's
 // Settings part shows the prompt cache rows exactly where its models have tiers, and Pi Roam names no provider for it.
 // Read again at each change of the models, of their refresh time (a catalog refresh may change only their tiers) and
 // of the kinds' definitions, none published while a read is under way; a definition that can't be read leaves the
@@ -16,8 +16,8 @@ import {
 	type Reference,
 	reportError,
 	type TableItem,
-} from "@earendil-works/pi-roam/v1";
-import { Things } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Things } from "@dani-k-51/a-pi-roam/v1/server";
 import { type ModelDefinitionSource, ModelDefinitions } from "./contract.server.ts";
 import {
 	type ModelInfo,
@@ -97,7 +97,7 @@ async function tiersOf(
 		const source = kind === null ? undefined : definitions.get(kind)?.value;
 		if (source === undefined) return NO_TIERS;
 		const found = await Promise.all(listed.map(({ model }) => source.definition(provider, model, ctx)));
-		// A kind's definitions are pi-ai's `Model` as JSON (`modelDefinition`); a model no longer offered has none.
+		// A kind's definitions are a-pi-ai's `Model` as JSON (`modelDefinition`); a model no longer offered has none.
 		return tiersIn(found as (Pick<Model<Api>, "promptCache"> | undefined)[]);
 	} catch (error) {
 		reportError(`providers: reading the prompt cache tiers of ${provider}`, error, ctx);

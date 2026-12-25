@@ -16,11 +16,11 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { Machines } from "@earendil-works/pi-roam/v1/environments";
-import type { ModelChoice } from "@earendil-works/pi-roam/v1/harness";
-import { type LocationChoiceOrNull, SessionDefaultsKind, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { inEffectAt } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Machines } from "@dani-k-51/a-pi-roam/v1/environments";
+import type { ModelChoice } from "@dani-k-51/a-pi-roam/v1/harness";
+import { type LocationChoiceOrNull, SessionDefaultsKind, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { inEffectAt } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { WorkspaceMention } from "./contract.ts";
 import { type Availability, type Expanded, mentionExpander } from "./contract.worker.ts";
 

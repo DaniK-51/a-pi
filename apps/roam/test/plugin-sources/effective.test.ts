@@ -6,13 +6,13 @@
 // counted only when it holds exactly the record's artifact.
 
 // `/v1` first: the base's modules import it, and it re-exports the things layer's (import order).
-import "@earendil-works/pi-roam/v1";
+import "@dani-k-51/a-pi-roam/v1";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
-import type { Artifact, PluginSourceKey } from "@earendil-works/pi-roam/v1";
+import type { Artifact, PluginSourceKey } from "@dani-k-51/a-pi-roam/v1";
 import { NO_PLUGIN_POLICY, type PluginPolicy } from "../../src/plugin-policy.ts";
 import { COPY_MARK, copyPackage, writeCopyRecord } from "../../src/plugin-sources/disk.ts";
 import {
@@ -284,7 +284,7 @@ describe("planStart: pending intents before the links", () => {
 
 	/** A copies folder holding a complete copy of each artifact by id. */
 	async function copies(held: Readonly<Record<string, Artifact>> = {}): Promise<string> {
-		const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-plan-")));
+		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-plan-")));
 		made.push(dir);
 		for (const [id, artifact] of Object.entries(held)) {
 			await mkdir(copyPackage(dir, id), { recursive: true });

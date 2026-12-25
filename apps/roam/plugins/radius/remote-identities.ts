@@ -7,8 +7,8 @@
 // plugin serves the route Radius's shell opens (`/_pi-roam/sign-in/radius/`; the shell still asks at the base's old
 // prefix, `/_p4/sign-in/radius/`, served too) and holds sign-ins to these identities.
 
-import type { Ctx } from "@earendil-works/pi-roam/v1";
-import type { RelayedIdentity, RelayedIdentitySource, SignInProvider } from "@earendil-works/pi-roam/v1/server/sign-in";
+import type { Ctx } from "@dani-k-51/a-pi-roam/v1";
+import type { RelayedIdentity, RelayedIdentitySource, SignInProvider } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
 import { DEFAULT_GATEWAY } from "./gateway.ts";
 import { messages } from "./messages.ts";
 import { RADIUS_SIGN_IN_PROVIDER, radiusPlugin } from "./plugin.ts";

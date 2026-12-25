@@ -3,9 +3,9 @@
 // here, once per compose (not by each page's render), and left out. Triggers are compared with Elanor's defaults
 // filled in (`word-start`, no spaces).
 
-import type { ComposerSuggestionTrigger } from "@earendil-works/elanor-react";
-import type { RegistryConflict, RegistryTable, TableItem } from "@earendil-works/pi-roam/v1";
-import { collectedByKey } from "@earendil-works/pi-roam/v1";
+import type { ComposerSuggestionTrigger } from "@dani-k-51/elanor-react";
+import type { RegistryConflict, RegistryTable, TableItem } from "@dani-k-51/a-pi-roam/v1";
+import { collectedByKey } from "@dani-k-51/a-pi-roam/v1";
 import type { ComposerPart } from "./contract.web.ts";
 
 /** A suggestions entry of `ComposerParts`. */

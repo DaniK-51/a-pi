@@ -28,7 +28,7 @@ calling conversation works on (a conversation working on no machine is refused) 
 
 A forward is `{ forward, port, name, public, opened, url, publicUrl }`: `url` opens it for the owner signed in (`null`
 while not known yet), `publicUrl` for anyone (only while public); `opened` says whether a person or a session's agents
-opened it (`null`: not this Pi). Open and close are safe to run again after a restart: a rerun answers the first run's.
+opened it (`null`: not this A-Pi). Open and close are safe to run again after a restart: a rerun answers the first run's.
 
 ```ts
 const forward = await tools.pi__ports__forwards__open({ port: 5173, name: "Shop preview" });
@@ -45,7 +45,7 @@ can use. A closed forward shows **Closed** without links.
 
 ## For people
 - **Global Settings → Agent tools → Port forwards** lists each supported machine, its forwards (name, port, who
-  opened it, Public) and why it can't forward now. If the Pi needs a Radius sign-in or Remote access is off,
+  opened it, Public) and why it can't forward now. If the A-Pi needs a Radius sign-in or Remote access is off,
   readers with access to Global's Radius connection can open its Settings directly. Expand a failure for details.
 - Under a machine, **Forward a port** submits the port, optional name and **Anyone with the link** checkbox together.
   Open an existing forward to open or copy its links, change access immediately or close it.
@@ -66,15 +66,15 @@ can use. A closed forward shows **Closed** without links.
 - To keep agents from forwarding, switch the tools off, take the agents' Use away on the port forwards thing, or
   Disable here: "nobody here and below sees port forwards, and agents here and below get no port forward tools".
 - One forward per port per machine; reopening a port keeps how it was first opened.
-- This device forwards only while the Pi is signed in to Radius and remote access is on (Global → Radius connection); otherwise
+- This device forwards only while the A-Pi is signed in to Radius and remote access is on (Global → Radius connection); otherwise
   its forwards are still listed, closed or made private, but none opens. While remote access is off, an owner turns it
   on right there (Radius's offer, `RemoteAccessOffer`); anyone else, and everyone while signed out, gets the link to
-  Global → Radius connection. This Pi's own port is never forwarded, and
+  Global → Radius connection. This A-Pi's own port is never forwarded, and
   This device holds at most 50 forwards.
 - A forward's id is its carrier's (lowercase letters and digits, at most 24: Radius puts it in a DNS label). A public
   address needs no sign-in; the private one only lets the owner in.
 
 ## More
-`pi:plugins` (the `override` kind: Override here and Disable here), `pi:harness` ("Tools on a kind (acting)"). The
-carriers' registry is `ForwardCarriers` (`@earendil-works/pi-roam/v1/server/ports`). Related plugins: `pi.radius` (the
+`a-pi:plugins` (the `override` kind: Override here and Disable here), `a-pi:harness` ("Tools on a kind (acting)"). The
+carriers' registry is `ForwardCarriers` (`@dani-k-51/a-pi-roam/v1/server/ports`). Related plugins: `pi.radius` (the
 carriers, remote access), `pi.environments` (machines and the machine rule).

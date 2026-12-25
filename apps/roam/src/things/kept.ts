@@ -8,7 +8,7 @@
 // file's `current`): the make's first commit, the live step's layer write, the removal. A write decided from an older
 // state commits nothing (`staleConfig`).
 
-import { type ConfigLayer, invalid, isChordError, type ThingId } from "@earendil-works/pi-roam/v1";
+import { type ConfigLayer, invalid, isChordError, type ThingId } from "@dani-k-51/a-pi-roam/v1";
 import type { KeptFrom } from "./contract.ts";
 import { messages, refusalKey } from "./messages.ts";
 import { NOT_KEPT } from "./tables.ts";

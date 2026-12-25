@@ -1,15 +1,15 @@
 // Messages as the person reads them on the page: everything that reaches the UI is a message.
 // A failed call's message is read off its error as a trust boundary: it came over a link.
 
-import { useSettled } from "@earendil-works/chord/react";
+import { useSettled } from "@dani-k-51/chord/react";
 import {
 	hostLanguage,
 	type Language,
 	type MessageData,
 	renderMessage,
 	thingsMessages,
-} from "@earendil-works/pi-roam/v1";
-import { useHost } from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1";
+import { useHost } from "@dani-k-51/a-pi-roam/v1/web";
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 
 /**

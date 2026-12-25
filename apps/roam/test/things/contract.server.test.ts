@@ -21,9 +21,9 @@ import {
 	until,
 	WorkspaceId,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { abortWhenLost, givesTo } from "@earendil-works/pi-roam/v1/server";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { abortWhenLost, givesTo } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { callerOfKey } from "../../src/things/callers.ts";
 import { Answer, abortWhen, ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

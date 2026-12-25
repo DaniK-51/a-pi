@@ -13,8 +13,8 @@ import {
 	type PiRoamPrincipal,
 	type PluginRow,
 	type Watchable,
-} from "@earendil-works/pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
 import { excludedNames } from "../excluded-names.ts";
 import { manifestFields, OffPlugins, PluginInfo, type PluginInfoRow } from "./plugin-info.ts";
 

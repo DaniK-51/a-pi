@@ -8,7 +8,7 @@ import type {
 	Schema,
 	SessionId,
 	TableItem,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import type { ComponentType, ReactNode } from "react";
 import { defineComponent } from "../api/v1/web/component-tokens.ts";
 import { collect } from "./collect.ts";

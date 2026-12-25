@@ -2,8 +2,8 @@
 // (`plugins/public-address/test/server.test.ts`), or the one a test's environment gives, its port with it
 // (`plugins/things/test/invite-host.test.ts`).
 
-import { contribute, defineFacet } from "@earendil-works/pi-roam/v1";
-import { Http } from "@earendil-works/pi-roam/v1/server";
+import { contribute, defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { Http } from "@dani-k-51/a-pi-roam/v1/server";
 
 export default defineFacet((host) => {
 	contribute(host, "roam-test-other-host.hosts", (self) => {

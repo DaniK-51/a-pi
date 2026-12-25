@@ -1,8 +1,8 @@
 // The mention kind probe on the page: cards in the composer's "Things here", with their kind's title.
 
-import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { DescriptionIcon } from "@earendil-works/pi-roam/v1/web";
-import { thingMention } from "@earendil-works/pi-roam/v1/web/mentions";
+import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
+import { DescriptionIcon } from "@dani-k-51/a-pi-roam/v1/web";
+import { thingMention } from "@dani-k-51/a-pi-roam/v1/web/mentions";
 import { CardKind, messages } from "./contract.ts";
 
 export default defineFacet((_host, self) => {

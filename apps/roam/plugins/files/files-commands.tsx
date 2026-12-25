@@ -6,10 +6,10 @@
 // known, or is a machine's home (a folder only the machine knows), the pane opens at its own start, which is the same
 // place. No search of files or view of changes: the pane has neither yet, and finding a file is the composer's `@`.
 
-import type { FacetSelf } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { type Command, command, FolderIcon, useCommand } from "@earendil-works/pi-roam/v1/web";
-import type { SideCommandsProps } from "@earendil-works/pi-roam/v1/web/transcript";
+import type { FacetSelf } from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { type Command, command, FolderIcon, useCommand } from "@dani-k-51/a-pi-roam/v1/web";
+import type { SideCommandsProps } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { messages } from "./messages.ts";
 import { filesPlugin } from "./plugin.ts";
 import type { FilesView } from "./spot.ts";

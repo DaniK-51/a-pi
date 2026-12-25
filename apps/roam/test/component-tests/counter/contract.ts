@@ -1,6 +1,6 @@
 // The counter kind (`acme.counter.counter`): a number. Read sees it; Write adds one and includes Read. An Editor of a
 // place may make one there. Data only: every facet imports it.
-import { editor, int, method, participant, viewer } from "@earendil-works/pi-roam/v1";
+import { editor, int, method, participant, viewer } from "@dani-k-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { counterPlugin } from "./plugin.ts";
 

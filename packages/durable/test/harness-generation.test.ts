@@ -6,7 +6,7 @@ import {
 	PI_ATTRIBUTION,
 	type SimpleStreamOptions,
 	type SystemMessage,
-} from "@earendil-works/pi-ai";
+} from "@dani-k-51/a-pi-ai";
 import {
 	AssistantEntry,
 	type Conversation,
@@ -24,7 +24,7 @@ import {
 	type TaskId,
 	UserEntry,
 	wrapSection,
-} from "@earendil-works/pi-durable";
+} from "@dani-k-51/a-pi-durable";
 import { describe, expect, it } from "vitest";
 import { resolveSettings } from "../src/harness/agent.ts";
 import type { SessionImpl } from "../src/session/session.ts";
@@ -451,8 +451,8 @@ describe("generation", () => {
 			await harness.close(context);
 		}
 		expect(seen).toEqual([
-			{ attribution: PI_ATTRIBUTION, client: "pi-durable" },
-			{ attribution: acme, client: "pi-durable", userAgent: "short" },
+			{ attribution: PI_ATTRIBUTION, client: "a-pi-durable" },
+			{ attribution: acme, client: "a-pi-durable", userAgent: "short" },
 		]);
 	});
 

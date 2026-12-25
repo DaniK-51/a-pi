@@ -1,5 +1,5 @@
 // The code-mode bench on the server (see `contract.ts`): commands over the data directory's socket for a launched
-// `pi-roam server`: `cmbench.start` starts the worker of a new session (held by the server until it closes) and answers
+// `a-pi-roam server`: `cmbench.start` starts the worker of a new session (held by the server until it closes) and answers
 // once its harness resumed, with its session and pid; `cmbench.first` has every held worker run its first script,
 // which calls a tool, answering each one's times to that call and to settled; `cmbench.script` has every held worker
 // run one short script, failing when one failed; `cmbench.spin-1`, `cmbench.spin-3`, `cmbench.wait-1` and
@@ -19,9 +19,9 @@ import {
 	type Source,
 	sessionOf,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { makeWorkspace, ServerCommands, ServerRuntime, Things } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { makeWorkspace, ServerCommands, ServerRuntime, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import { CmBench } from "./contract.ts";
 import { cmbenchPlugin } from "./plugin.ts";
 

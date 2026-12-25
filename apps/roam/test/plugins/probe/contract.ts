@@ -2,10 +2,10 @@
 // serves as `SessionAccess` (`ProbeAgents`), which the route to session workers holds before it admits a caller (the
 // sessions plugin serves `SessionAccess` in a Pi; a test loads the agents probe in its place).
 
-import { arr, bool, CallerKey, method, num, obj, queries, Session, SessionId, str } from "@earendil-works/pi-roam/v1";
+import { arr, bool, CallerKey, method, num, obj, queries, Session, SessionId, str } from "@dani-k-51/a-pi-roam/v1";
 import { probePlugin } from "./plugin.ts";
 
-/** What pi-ai's late loads answer on a host (`late-loads.ts`). */
+/** What a-pi-ai's late loads answer on a host (`late-loads.ts`). */
 const LateLoads = obj({ oauth: str(), bedrock: str() });
 
 /** The probe on a session's worker, for whoever the route let reach that worker. */
@@ -39,7 +39,7 @@ export const Probe = probePlugin.remote("probe", {
 		collectsAfterImage: method(obj({}), obj({ width: num(), height: num(), collected: bool() })),
 		/**
 		 * Runs `code` as a code-mode script in a worker thread started from the worker's `WorkerRuntime.codemode` (the
-		 * release's shipped entry), its VM on the QuickJS wasm pi-codemode finds from the bundle; answers whether it
+		 * release's shipped entry), its VM on the QuickJS wasm a-pi-codemode finds from the bundle; answers whether it
 		 * completed and its value or error, as text.
 		 */
 		script: method(obj({ code: str() }), obj({ ok: bool(), text: str() })),
@@ -49,7 +49,7 @@ export const Probe = probePlugin.remote("probe", {
 		 * its script threads (`WorkerRuntime.codemode`), decoded.
 		 */
 		compileCache: method(obj({}), obj({ worker: str(), command: str(), scripts: str() })),
-		/** pi-ai's late loads on the worker (`late-loads.ts`): Anthropic's OAuth flow's first question, Bedrock's payload. */
+		/** a-pi-ai's late loads on the worker (`late-loads.ts`): Anthropic's OAuth flow's first question, Bedrock's payload. */
 		lateLoads: method(obj({}), LateLoads),
 	},
 });

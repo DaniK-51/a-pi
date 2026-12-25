@@ -76,7 +76,7 @@ before the send. The text may have changed since: read it before editing. Treat 
 
 ## More
 
-`pi:target-api` section "Markdown documents: what the agents and people write" (the kind, the send, the view and its
-comments in full), section 4 "A text per thing" (the live text); `pi:harness` (a kind's tools); `pi:page` (this
+`a-pi:target-api` section "Markdown documents: what the agents and people write" (the kind, the send, the view and its
+comments in full), section 4 "A text per thing" (the live text); `a-pi:harness` (a kind's tools); `a-pi:page` (this
 plugin's view as the page's model). Related: `pi.html-widgets` (something interactive for a person), `pi.canvas` (a
 board to sketch on), `pi.mentions`.

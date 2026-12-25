@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import type { AttemptId } from "@earendil-works/pi-roam/v1/auth";
-import { CredentialSignIns } from "@earendil-works/pi-roam/v1/server/auth";
-import { BROWSER_SKIP, DESKTOP, type PageWorld, PHONE, pageWorld } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import type { AttemptId } from "@dani-k-51/a-pi-roam/v1/auth";
+import { CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
+import { BROWSER_SKIP, DESKTOP, type PageWorld, PHONE, pageWorld } from "@dani-k-51/a-pi-roam/v1/testing";
 import { LOGIN_FLOW, PROBE_CODE } from "../../../test/plugins/redirect-probe/own.ts";
 import { loginForm, PROBE, press } from "./form-page.ts";
 

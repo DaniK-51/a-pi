@@ -2,18 +2,18 @@
 
 Search over what was said in the sessions: people find messages across every session they may read, and a session's
 worker searches its own conversations' earlier messages for the context tools (`pi.context`). Both read one index of
-committed user and assistant text, kept beside the Pi's data.
+committed user and assistant text, kept beside the A-Pi's data.
 
 ## What it adds
 
 - **Search messages…** (`pi.search.messages`) in Cmd+K. The command accepts the current query and opens a page
   of results. It is available across apps when a plugin supplies `TranscriptEntryLink` (`/v1/web/transcript`)
   to open the exact entry. Without a provider, the command stays hidden and history search still works.
-- **Session search** (`SessionSearch`, `@earendil-works/pi-roam/v1/search`) finds message text across the sessions a
+- **Session search** (`SessionSearch`, `@dani-k-51/a-pi-roam/v1/search`) finds message text across the sessions a
   person may read. Only the command's results page queries it. No session worker needs to open.
-- **History search** (`SearchHistory`, `@earendil-works/pi-roam/v1/search`): a session's worker's search of one of its
+- **History search** (`SearchHistory`, `@dani-k-51/a-pi-roam/v1/search`): a session's worker's search of one of its
   own conversations, which the context tools' `search` (`pi.context`) answers from.
-- **The index** (`server/search.sqlite` in the Pi's data folder): committed user and assistant text, written by each
+- **The index** (`server/search.sqlite` in the A-Pi's data folder): committed user and assistant text, written by each
   session's worker while it is open and read only by this plugin's server code.
 
 ## For agents
@@ -47,10 +47,10 @@ A message result names its session and the session's place, and opens the transc
 
 - The index is derived data in `server/search.sqlite`, outside Radius backups. A plugin apply can reopen or upgrade
   a compatible index; a missing or incompatible one needs a server restart.
-- A Pi without this plugin doesn't clean up its index. Before installing it again, if sessions may have been removed
+- A A-Pi without this plugin doesn't clean up its index. Before installing it again, if sessions may have been removed
   for good in the meantime, stop the server and delete `server/search.sqlite` and its SQLite sidecar files.
 
 ## More
 
-`pi:sessions` ("Searching transcripts", "The search index"); related plugins: `pi.context` (the agents' history
+`a-pi:sessions` ("Searching transcripts", "The search index"); related plugins: `pi.context` (the agents' history
 tools), `pi.commands` (the command menu), `pi.transcript` (entry link contract), `pi.sessions`.

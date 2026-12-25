@@ -2,7 +2,7 @@
 // way another device could still reach this Pi through its plugin (a relay's address, an offer to set one up), drawn
 // by `order`. A part draws nothing for a reader who can't use or act on it.
 
-import { useRegistry } from "@earendil-works/pi-roam/v1/web";
+import { useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
 import { composePlaceParts, type PlacePart, placePartsAt } from "./place-parts.ts";
 import { thingsPlugin } from "./plugin.ts";
 

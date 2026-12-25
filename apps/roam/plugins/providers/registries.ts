@@ -2,7 +2,7 @@
 // `ModelProviderCode` on a session's worker): each contribution's entries by key, the first by plugin name keeping a
 // key, a second reported.
 
-import type { ComposeContext, RegistryTable, TableItem } from "@earendil-works/pi-roam/v1";
+import type { ComposeContext, RegistryTable, TableItem } from "@dani-k-51/a-pi-roam/v1";
 
 /**
  * A registry's value: every contribution's entries by key (`keyOf`), in table order (by plugin name); a key taken

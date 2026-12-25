@@ -1,7 +1,7 @@
 // Japanese catalog for pi.providers.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/providers";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/providers";
 
 /** How `refreshedAt` shows the time. */
 const REFRESHED: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };
@@ -133,7 +133,7 @@ export const catalog = {
 		keptField: (file: string) => `このPiの${file}で設定されています。変更するにはファイルを編集してください。`,
 		keyInFile: (file: string) => `キーは${file}で設定されています。ここでのサインインは不要です。`,
 		keeperWaiting: "現在プロバイダーを読み込めません。元の状態のまま保持しています。",
-		keptPending: "models.jsonの項目は現在有効ではありません。`pi-roam config check`で確認してください。",
+		keptPending: "models.jsonの項目は現在有効ではありません。`a-pi-roam config check`で確認してください。",
 		configNoLongerFits: "構成が現在の形式に合わなくなりました。JSONとして編集してください。",
 		connection: "接続",
 		advanced: "詳細設定",

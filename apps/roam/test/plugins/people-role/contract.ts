@@ -1,7 +1,7 @@
 // A plugin role people hold (test code, `plugins/things/test/share-writes.test.tsx`): the desk, whose one tick,
 // Moderate, is for Admins and for Moderators, so Share offers Moderator on a person's and a group's row.
 
-import { obj } from "@earendil-works/pi-roam/v1";
+import { obj } from "@dani-k-51/a-pi-roam/v1";
 import { peopleRolePlugin } from "./plugin.ts";
 
 const label = (key: string) => ({ namespace: peopleRolePlugin.name, key, params: [] });

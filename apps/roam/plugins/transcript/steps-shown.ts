@@ -3,10 +3,10 @@
 // away when it stops, also when a plugin reload unmounts it. A line re-renders only when its look changes; a line
 // outside an area is never marked (it opens no view).
 
-import type { SessionId } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { slotOf, useHost } from "@earendil-works/pi-roam/v1/web";
-import { usePaneShown } from "@earendil-works/pi-roam/v1/web/layout";
+import type { SessionId } from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { slotOf, useHost } from "@dani-k-51/a-pi-roam/v1/web";
+import { usePaneShown } from "@dani-k-51/a-pi-roam/v1/web/layout";
 import { useEffect, useId, useSyncExternalStore } from "react";
 import { useSessionSide } from "./contract.web.ts";
 import { transcriptWeb } from "./web-plugin.ts";

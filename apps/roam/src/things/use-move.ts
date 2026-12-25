@@ -9,8 +9,8 @@ import {
 	type PiRoamPrincipal,
 	type WorkspaceId,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import { type Owned, useAction, useHeld, useHost, useRegistry } from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type Owned, useAction, useHeld, useHost, useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
 import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { NO_READ } from "../api/v1/web/access.ts";
 import type { Moving } from "./contract.web.ts";

@@ -29,10 +29,10 @@ import {
 	type WorkspaceId,
 	withAbortSignal,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { type ConversationKey, conversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { makeWorkspace, ServerRuntime, SessionDeliveries, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type ConversationKey, conversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { makeWorkspace, ServerRuntime, SessionDeliveries, Things } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	callAnswer,
 	ids,
@@ -45,7 +45,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import {
 	AskElevation,
 	type Conversation,
@@ -60,8 +60,8 @@ import {
 	MemoryStorage,
 	type SubmissionRecord,
 	ThingRequest,
-} from "@earendil-works/pi-roam/v1/worker";
-import { HarnessSettings } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker";
+import { HarnessSettings } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { FAUX, harnessWorld, holdingOf, ModelProviderKind, PROVIDER, SETTINGS } from "../../../test/harness-world.ts";
 import { memoryConversations } from "../../../test/memory-conversations.ts";
 import { agentThingOf } from "../../../test/sessions-server.ts";

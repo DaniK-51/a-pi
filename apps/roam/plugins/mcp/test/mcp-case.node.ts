@@ -15,11 +15,11 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import type { AttemptId } from "@earendil-works/pi-roam/v1/auth";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { CredentialSignIns } from "@earendil-works/pi-roam/v1/server/auth";
-import { caseServer, owner, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { AttemptId } from "@dani-k-51/a-pi-roam/v1/auth";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import { CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
+import { caseServer, owner, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { type McpServerId, McpServerKind } from "../contract.ts";
 import { type FileStatus, McpFileReport } from "../file-status.ts";
 import { type McpFilesId, McpFilesKind } from "../files-kind.ts";

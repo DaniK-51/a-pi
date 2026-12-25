@@ -60,12 +60,12 @@ test_a_release_without_the_channel_fails() {
 
 test_a_release_of_another_channel_fails() {
 	expect_failure "the app's feed is not PI_FEED_URL" \
-		release https://dl.earendil.com/pi-roam-mac-dev/stable/appcast.xml "$key" true
+		release https://dl.earendil.com/a-pi-roam-mac-dev/stable/appcast.xml "$key" true
 }
 
 test_a_release_whose_feed_is_not_https_with_a_host_fails() {
 	local url
-	for url in http://dl.earendil.com/pi-roam-mac-dev/nightly/appcast.xml https://:443/appcast.xml; do
+	for url in http://dl.earendil.com/a-pi-roam-mac-dev/nightly/appcast.xml https://:443/appcast.xml; do
 		rm -rf "$scratch/Pi Roam Dev.app"
 		expect_failure "PI_FEED_URL is no https URL with a host" release "$url" "$key" true
 	done
@@ -106,7 +106,7 @@ test_a_release_with_another_key_fails() {
 }
 
 # Signs the fixture app with a payload of scripts/pins/payload-code.txt's files, each a small program of its
-# architecture, and a pi-env daemon of Linux, by a copy of the scripts whose pins name that Node, after `$@` changed it
+# architecture, and a a-pi-env daemon of Linux, by a copy of the scripts whose pins name that Node, after `$@` changed it
 # (run in the app's folder).
 sign_payload() {
 	local runtime="$scratch/Pi Roam Dev.app/Contents/Resources/runtime" tree="$scratch/tree" path architecture
@@ -117,8 +117,8 @@ sign_payload() {
 		mkdir -p "$(dirname "$runtime/$path")"
 		cc -arch "$architecture" -o "$runtime/$path" "$scratch/main.c"
 	done < <(grep -v -e '^#' -e '^$' scripts/pins/payload-code.txt)
-	mkdir -p "$runtime/pi-roam/node_modules/@earendil-works/pi-env/bin/pi-env-linux-x64"
-	printf '\177ELF\2\1\1' >"$runtime/pi-roam/node_modules/@earendil-works/pi-env/bin/pi-env-linux-x64/pi-env"
+	mkdir -p "$runtime/a-pi-roam/node_modules/@dani-k-51/a-pi-env/bin/a-pi-env-linux-x64"
+	printf '\177ELF\2\1\1' >"$runtime/a-pi-roam/node_modules/@dani-k-51/a-pi-env/bin/a-pi-env-linux-x64/a-pi-env"
 	mkdir -p "$tree/App"
 	cp -R scripts Config "$tree/"
 	cp App/Info.plist App/Pi.entitlements "$tree/App/"
@@ -149,9 +149,9 @@ test_a_daemon_of_another_system_outside_pi_envs_bin_fails() {
 }
 
 test_a_listed_file_of_another_architecture_fails() {
-	expect_failure "pi-roam/node_modules/@esbuild/darwin-arm64/bin/esbuild is no Mach-O file of arm64" \
+	expect_failure "a-pi-roam/node_modules/@esbuild/darwin-arm64/bin/esbuild is no Mach-O file of arm64" \
 		sign_payload bash -c "echo 'int main(void) { return 0; }' | cc -arch x86_64 -x c - \
-			-o Contents/Resources/runtime/pi-roam/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+			-o Contents/Resources/runtime/a-pi-roam/node_modules/@esbuild/darwin-arm64/bin/esbuild"
 }
 
 test_a_node_other_than_the_pinned_one_fails() {
@@ -163,5 +163,5 @@ test_a_node_other_than_the_pinned_one_fails() {
 }
 
 test_an_app_of_the_other_variant_fails() {
-	PI_VARIANT=public expect_failure "the app's bundle id is not com.earendil.pi-roam" sign_payload true
+	PI_VARIANT=public expect_failure "the app's bundle id is not com.earendil.a-pi-roam" sign_payload true
 }

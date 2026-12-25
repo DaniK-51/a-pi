@@ -1,7 +1,7 @@
 // What the agents' `open` tool leaves for the page (target §6, §18): its installed name and its call's `details`.
 // Browser-safe.
 
-import { agentTool, type JsonObject, type JsonValue, type ThingId, Workspace } from "@earendil-works/pi-roam/v1";
+import { agentTool, type JsonObject, type JsonValue, type ThingId, Workspace } from "@dani-k-51/a-pi-roam/v1";
 
 /** The `open` tool's installed name (`pi__things__workspace__open`), the name its calls carry. */
 export const OPEN_TOOL = agentTool(Workspace.name, "open");

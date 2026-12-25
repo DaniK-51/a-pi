@@ -8,8 +8,8 @@ import {
 	type SessionId,
 	sessionOf,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	type AppProps,
 	ErrorLine,
@@ -23,8 +23,8 @@ import {
 	useSheet,
 	useWorkspace,
 	type ViewRoute,
-} from "@earendil-works/pi-roam/v1/web";
-import { useViewOrder, type ViewPick } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { useViewOrder, type ViewPick } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { AppFrame, BelowTitleRow, Inset } from "./app-frame.tsx";
 import { type CodingRoute, INBOX, MAIN } from "./app-route.ts";

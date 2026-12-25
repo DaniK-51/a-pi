@@ -21,9 +21,9 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import type { BACKGROUND_CONTEXT, IdOf, ThingId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { type Action, type Held, type Result, useAction, useThing } from "@earendil-works/pi-roam/v1/web";
+import type { BACKGROUND_CONTEXT, IdOf, ThingId, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { type Action, type Held, type Result, useAction, useThing } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import {
 	type ReactNode,
@@ -216,7 +216,7 @@ describe("useAction in a page", () => {
 		assert.equal(warnings().length, 1, "one busy report for the visit");
 		assert.match(
 			String(warnings()[0]),
-			/pi-roam: ring \(.*\baction\.test\b.*:\d+:\d+\): run answered busy: a call of this visit was still out\. A call meant to overlap uses action\.overlap\./,
+			/a-pi-roam: ring \(.*\baction\.test\b.*:\d+:\d+\): run answered busy: a call of this visit was still out\. A call meant to overlap uses action\.overlap\./,
 			"the busy run reported where it was called",
 		);
 		first.resolve();

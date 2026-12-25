@@ -81,7 +81,7 @@ env conformance suite and `test/differential.test.ts` check each rule below.
   (`SIGKILL`; 1 on Windows).
 - A process killed by a signal reports `128 + signal`.
 - Spill: once the output crosses `spill.afterBytes` or `spill.afterLines` (counted over raw chunks in arrival order, as
-  Node counts), the complete raw output goes to `pi-output-<uuid>.log` in a fresh `tmp-` directory.
+  Node counts), the complete raw output goes to `a-pi-output-<uuid>.log` in a fresh `tmp-` directory.
 
 ## Watching
 

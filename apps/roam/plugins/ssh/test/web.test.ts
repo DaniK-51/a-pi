@@ -16,9 +16,9 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir, userInfo } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { makeThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { Secrets, withSecret } from "@earendil-works/pi-roam/v1/server/secrets";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { makeThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { Secrets, withSecret } from "@dani-k-51/a-pi-roam/v1/server/secrets";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -27,7 +27,7 @@ import {
 	PHONE,
 	pageWorld,
 	SHOTS,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { LOOKS, recordFrames, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { eventually } from "../../../test/until.ts";
 import { SshAccess } from "../access.ts";
@@ -112,7 +112,7 @@ describe("making an SSH host", { skip: BROWSER_SKIP === false ? SSHD_SKIP : BROW
 		const look = viewport.phone ? "phone" : "desktop";
 		it(`tests the connection live, trusts the new key, and makes the host named user@host (${look})`, async () => {
 			const sshd = await startSshd();
-			const dir = await mkdtemp(join(tmpdir(), "pi-roam-ssh-web-"));
+			const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-ssh-web-"));
 			const w = await pageWorld({ plugins: [THINGS_PROBE], viewport });
 			try {
 				execFileSync("ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-f", join(dir, "key")]);

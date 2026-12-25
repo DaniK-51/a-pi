@@ -22,9 +22,9 @@ import {
 	until,
 	type ViewId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { makeThing, makeWorkspace, OneThing, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { makeThing, makeWorkspace, OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	ids,
 	owner as machineOwner,
@@ -38,8 +38,8 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-roam/v1/worker";
 import { FIRST_DEFAULTS, type SessionDefaults, SessionDefaultsKind } from "../contract.ts";
 
 /** The environments plugin's folder: its worker facet gives the agents This device's environment. */
@@ -55,7 +55,7 @@ let pi: WorkspaceId;
 let by: { readonly kind: "person"; readonly person: Awaited<ReturnType<typeof machineOwner>>["person"] };
 
 before(async () => {
-	folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-sessions-tools-")));
+	folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-sessions-tools-")));
 	await mkdir(join(folder, "work"));
 	t = await testServer({ plugins: [TEST_PLACES, TEST_MODEL_PROVIDER] }, context);
 	by = { kind: "person", person: (await machineOwner(t, context)).person };

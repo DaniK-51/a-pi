@@ -24,9 +24,9 @@ import {
 	str,
 	until,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import { ServerRuntime, type SessionSyncStore } from "@earendil-works/pi-roam/v1/server";
-import { ids, refused, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ServerRuntime, type SessionSyncStore } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, refused, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { CatchUp } from "../catch-up.ts";
 import { BackupKind, type BackupState, type BackupStatus, type BackupTargetId, type Counts } from "../contract.ts";
 import { messages, stoppedMessage } from "../messages.ts";

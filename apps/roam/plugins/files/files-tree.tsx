@@ -14,10 +14,10 @@
 // renders its card alone (`UploadStates`), not the tree. A failed listing is a row saying why; a tap on it reads the
 // folder again (`refresh`).
 
-import { FileTree, IconButton, type IconButtonDensity, Text } from "@earendil-works/elanor-react";
-import { appendedPath, pathBelow, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { mentionPart } from "@earendil-works/pi-roam/v1/mentions";
+import { FileTree, IconButton, type IconButtonDensity, Text } from "@dani-k-51/elanor-react";
+import { appendedPath, pathBelow, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import { mentionPart } from "@dani-k-51/a-pi-roam/v1/mentions";
 import {
 	FolderIcon,
 	LinkIcon,
@@ -27,8 +27,8 @@ import {
 	useAction,
 	useMessages,
 	usePopup,
-} from "@earendil-works/pi-roam/v1/web";
-import { dragMentions } from "@earendil-works/pi-roam/v1/web/mentions";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { dragMentions } from "@dani-k-51/a-pi-roam/v1/web/mentions";
 import { createContext, type DragEvent, type ReactNode, use, useCallback, useMemo, useState } from "react";
 import type { FileEntry } from "./contract.ts";
 import { FileMention } from "./file-mention.ts";

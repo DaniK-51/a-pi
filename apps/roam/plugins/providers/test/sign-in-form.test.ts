@@ -4,21 +4,21 @@
 // as rows, no Sign in press, each row starting its own (OAuth: its choice answered with its default, then the provider's
 // address as a link opening a new tab, never navigating the page); the API key's row ends that attempt; the key is masked with a show
 // toggle; Make uses the finished attempt; its Settings part shows its provider, "Signed in", its models and, for
-// its maker (Manage), Sign in again; pi-ai's texts in the person's words (`pi-ai-texts.ts`: Anthropic's other way under
+// its maker (Manage), Sign in again; a-pi-ai's texts in the person's words (`a-pi-ai-texts.ts`: Anthropic's other way under
 // "Doesn't work?" and its way of signing in asked plainly, a code from an older sign-in said with what to do, Try again going on
 // with the way the person picked and Sign in another way asking again); Try again asking again after a way the provider
 // doesn't offer, and after an attempt this page made no choice in; Anthropic's browser login on this loopback page
-// (pi-ai listening on the server's loopback): the browser's return finishes it by itself, and the address pasted under
+// (a-pi-ai listening on the server's loopback): the browser's return finishes it by itself, and the address pasted under
 // "Doesn't work?", whole or as `code#state`, does too (the page that can't come back: `auth/test/sign-in-form.component.test.tsx`).
 // Skipped without `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/pi-roam/v1";
-import { flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { builtInModelProviders } from "@earendil-works/pi-roam/v1/providers";
-import { CredentialSignIns } from "@earendil-works/pi-roam/v1/server/auth";
-import { BROWSER_SKIP, type PageWorld, pageWorld, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@dani-k-51/a-pi-roam/v1";
+import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
+import { builtInModelProviders } from "@dani-k-51/a-pi-roam/v1/providers";
+import { CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
+import { BROWSER_SKIP, type PageWorld, pageWorld, within } from "@dani-k-51/a-pi-roam/v1/testing";
 
 import { LOOKS, THINGS_PROBE } from "../../../test/page-tools.ts";
 
@@ -304,20 +304,20 @@ async function otherWay(w: PageWorld, from: "add" | "settings", option: string):
 	return said;
 }
 
-describe("pi-ai's sign-in texts in the person's words", { skip: BROWSER_SKIP }, () => {
+describe("a-pi-ai's sign-in texts in the person's words", { skip: BROWSER_SKIP }, () => {
 	for (const look of LOOKS) {
 		it(`asks Anthropic's way of signing in plainly, says a code from an older sign-in, Try again goes on where it was, another way asks again (${look.viewport.width}px, ${look.colorScheme})`, async () => {
 			const w = await pageWorld({ plugins: [THINGS_PROBE], ...look });
 			const b = w.page.browser;
 			try {
 				await makeStep(w, "anthropic", KIND);
-				// pi-ai's own choice ("Select Anthropic login method:", "Browser login (default)", "Copy code login
+				// a-pi-ai's own choice ("Select Anthropic login method:", "Browser login (default)", "Copy code login
 				// (headless)"): its default answered at once, its other way under "Doesn't work?" in plain words.
 				const form = `[data-providers-sign-in="${KIND}"]`;
 				assert.equal(await otherWay(w, "add", "copy_code"), "Paste a code instead");
 				await w.shows(`[data-providers-prompt="manual_code"]`);
 				assert.doesNotMatch(await b.text(form), /Select Anthropic login method|headless/);
-				// The question says it all under the step: pi-ai's note repeating it is left out, so is its `code#state`.
+				// The question says it all under the step: a-pi-ai's note repeating it is left out, so is its `code#state`.
 				const question = "Sign in there, then paste the code Anthropic shows.";
 				assert.doesNotMatch(await b.text(form), /copy the code/);
 				assert.match(await b.text(`[data-providers-question="manual_code"]`), new RegExp(question));
@@ -327,7 +327,7 @@ describe("pi-ai's sign-in texts in the person's words", { skip: BROWSER_SKIP }, 
 					),
 					[question, ""],
 				);
-				// A code whose state is not this sign-in's: pi-ai's "OAuth state mismatch", said with what to do.
+				// A code whose state is not this sign-in's: a-pi-ai's "OAuth state mismatch", said with what to do.
 				await b.type("[data-providers-prompt]", "abc#not-this-sign-in");
 				await b.click("[data-providers-submit]");
 				await w.shows(`[data-providers-retry="same"]`);
@@ -336,7 +336,7 @@ describe("pi-ai's sign-in texts in the person's words", { skip: BROWSER_SKIP }, 
 					"That code is from an earlier attempt to sign in. Try again, then paste the new code.",
 				);
 				assert.equal(await b.evaluate(`document.querySelector("[data-providers-detail]")`), null);
-				// Try again answers pi-ai's choice as the person did: straight to the new address and the code's question.
+				// Try again answers a-pi-ai's choice as the person did: straight to the new address and the code's question.
 				await b.click(`[data-providers-retry="same"]`);
 				await w.shows(`[data-providers-attempt="working"] [data-providers-prompt="manual_code"]`);
 				await w.shows(`[data-providers-attempt="working"] [data-providers-open]`);
@@ -457,7 +457,7 @@ function anthropicTokens(): { readonly codes: string[]; restore(): void } {
 	globalThis.fetch = async (input: string | URL | Request, init?: RequestInit) => {
 		const url = new URL(input instanceof Request ? input.url : input);
 		if (url.href === "https://platform.claude.com/v1/oauth/token") {
-			// pi-ai's exchange: a JSON body.
+			// a-pi-ai's exchange: a JSON body.
 			codes.push((JSON.parse(String(init?.body)) as { readonly code: string }).code);
 			return Response.json({ access_token: "at", refresh_token: "rt", expires_in: 3600 });
 		}
@@ -519,7 +519,7 @@ describe("Anthropic's browser login on a loopback page", { skip: BROWSER_SKIP },
 
 	for (const look of [LOOKS[0]!, LOOKS[2]!]) {
 		const width = look.viewport.width;
-		it(`finishes by the browser's return to pi-ai's loopback listener, then waits for Make (${width}px)`, async () => {
+		it(`finishes by the browser's return to a-pi-ai's loopback listener, then waits for Make (${width}px)`, async () => {
 			const tokens = anthropicTokens();
 			const w = await pageWorld({ plugins: [THINGS_PROBE], ...look });
 			const b = w.page.browser;

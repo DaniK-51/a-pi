@@ -34,8 +34,8 @@ import {
 	type ThingId,
 	type Tx,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import type { WorkspaceLine } from "../../src/things/caches.ts";
 import { managedByKey, partyKey, sourceKey } from "../../src/things/contract.ts";
 import { type Condition, SelectionRowOrder, type ViewSpec } from "../../src/things/selection-spec.ts";

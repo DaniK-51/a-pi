@@ -9,7 +9,7 @@ import {
 	BACKGROUND_CONTEXT as context,
 	isChordError,
 	type PiRoamPrincipal,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { ChunkedRemote } from "../chunked-remote.ts";
 import { CHUNK_BYTES } from "../own.ts";
 

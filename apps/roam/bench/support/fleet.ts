@@ -1,5 +1,5 @@
 // A fleet of session workers for the benches that read workers' memory (`bench/harness.ts`, `bench/codemode.ts`): one
-// launched `pi-roam server` with a bench plugin in its user root, a number of session workers started through the
+// launched `a-pi-roam server` with a bench plugin in its user root, a number of session workers started through the
 // plugin's `<plugin>.start` command, each worker's USS sampled every 250 ms from when all started until the run ends,
 // read settled by the memory test's rule (`memory.ts`), and the plugin's commands run over the data directory's socket.
 

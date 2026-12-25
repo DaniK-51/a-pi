@@ -1,6 +1,6 @@
 // Code mode's numbers (ERNDL-1252), every number a metric of the result format (`support/result.ts`), in two parts.
-// - Session workers of a launched `pi-roam server` (this checkout's source, or the release with `--release <dir>`),
-//   with the bench plugin (`plugins/cmbench/`: pi-ai's faux model running the scripts the bench sends and checking
+// - Session workers of a launched `a-pi-roam server` (this checkout's source, or the release with `--release <dir>`),
+//   with the bench plugin (`plugins/cmbench/`: a-pi-ai's faux model running the scripts the bench sends and checking
 //   their results, a tool that parks until stopped, one that marks a call): idle with code mode installed and unused;
 //   each worker's first script (it compiles the wasm and starts the first thread), send to its first call and send to
 //   settled; later scripts, send to settled (a failed script fails the bench, it is never timed); settled after 1, 10,
@@ -26,8 +26,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { openNodeSqliteStorage } from "@earendil-works/pi-durable/storage/sqlite/node";
-import { type Context, BACKGROUND_CONTEXT as context, obj, str, untilAborted } from "@earendil-works/pi-roam/v1";
+import { openNodeSqliteStorage } from "@dani-k-51/a-pi-durable/storage/sqlite/node";
+import { type Context, BACKGROUND_CONTEXT as context, obj, str, untilAborted } from "@dani-k-51/a-pi-roam/v1";
 import {
 	createModels,
 	createRegistry,
@@ -37,8 +37,8 @@ import {
 	fauxText,
 	fauxToolCall,
 	Harness,
-} from "@earendil-works/pi-roam/v1/worker";
-import { defineTool } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker";
+import { defineTool } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { sessionCodemode, workerSandbox } from "../plugins/harness/codemode.ts";
 import { COMMAND } from "../src/install.ts";
 import { benchCommand, Fleet } from "./support/fleet.ts";
@@ -47,11 +47,11 @@ import { benchResults, failOverBudget } from "./support/result.ts";
 
 const { release } = parseArgs({ options: { release: { type: "string" } } }).values;
 
-/** Node's arguments that run `pi-roam`: the release installed in `--release`, else this checkout's source. */
+/** Node's arguments that run `a-pi-roam`: the release installed in `--release`, else this checkout's source. */
 const ROAM =
 	release === undefined
 		? COMMAND
-		: [join(release, "install", "node_modules", "@earendil-works", "pi-roam", "dist", "pi-roam.js")];
+		: [join(release, "install", "node_modules", "@DaniK-51", "a-pi-roam", "dist", "a-pi-roam.js")];
 /** The checkout's head commit, and whether its tree differs from it: the run's numbers are that commit's only if clean. */
 const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" }).trim();
 const head = `${git("rev-parse", "--short", "HEAD")} (${git("status", "--porcelain").length === 0 ? "clean" : "modified"})`;
@@ -77,7 +77,7 @@ const AFTER = [10, 50, 100] as const;
 
 /** The worker rows on one fleet of `WORKERS` workers. */
 async function workers(): Promise<void> {
-	const root = await mkdtemp(join(tmpdir(), "pi-roam-bench-codemode-"));
+	const root = await mkdtemp(join(tmpdir(), "a-pi-roam-bench-codemode-"));
 	try {
 		const fleet = await Fleet.start(ROAM, join(root, "fleet"), CMBENCH, process.env, WORKERS);
 		await fleet.run(async () => {
@@ -143,7 +143,7 @@ async function workers(): Promise<void> {
 async function replays(calls: number): Promise<number[]> {
 	const times: number[] = [];
 	for (let i = 0; i < REPLAYS; i++) {
-		const root = await mkdtemp(join(tmpdir(), "pi-roam-bench-replay-"));
+		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-bench-replay-"));
 		try {
 			times.push(await replay(join(root, "durable.sqlite"), calls));
 		} finally {

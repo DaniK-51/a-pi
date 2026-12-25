@@ -7,9 +7,9 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
-import { createPiImages } from "@earendil-works/pi-durable/images/pi-images";
-import { createNodePiImages } from "@earendil-works/pi-durable/images/pi-images/node";
-import { compileImages } from "@earendil-works/pi-images";
+import { createPiImages } from "@dani-k-51/a-pi-durable/images/pi-images";
+import { createNodePiImages } from "@dani-k-51/a-pi-durable/images/pi-images/node";
+import { compileImages } from "@dani-k-51/a-pi-images";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { createNodePhotonImages } from "../src/images/node.ts";
 import { threadedImages } from "../src/images/thread.ts";
@@ -21,7 +21,7 @@ let module: WebAssembly.Module;
 beforeAll(async () => {
 	initPhoton();
 	module = await compileImages(
-		await readFile(createRequire(import.meta.url).resolve("@earendil-works/pi-images/pi-images.wasm")),
+		await readFile(createRequire(import.meta.url).resolve("@dani-k-51/a-pi-images/pi-images.wasm")),
 	);
 });
 
@@ -109,9 +109,9 @@ describe("one instance per burst", () => {
 		// A process that prepared an image with an hour's idleMs exits at once.
 		const script = `
 			import { readFileSync } from "node:fs";
-			import { compileImages } from "@earendil-works/pi-images";
-			import { createPiImages } from "@earendil-works/pi-durable/images/pi-images";
-			const wasm = readFileSync(${JSON.stringify(createRequire(import.meta.url).resolve("@earendil-works/pi-images/pi-images.wasm"))});
+			import { compileImages } from "@dani-k-51/a-pi-images";
+			import { createPiImages } from "@dani-k-51/a-pi-durable/images/pi-images";
+			const wasm = readFileSync(${JSON.stringify(createRequire(import.meta.url).resolve("@dani-k-51/a-pi-images/pi-images.wasm"))});
 			const images = createPiImages(compileImages(wasm), { idleMs: 3_600_000 });
 			const gif = Uint8Array.from(Buffer.from("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", "base64"));
 			console.log((await images.prepare(gif, "image/gif", { maxWidth: 10, maxHeight: 10, maxBytes: 1000 }))?.mimeType);

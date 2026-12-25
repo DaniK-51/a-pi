@@ -1,7 +1,7 @@
 // The tabs' ⋯, shared by a desktop group, the phone chips and a session's phone strip. List tabs in strip
 // order, including the ones in sight. The close actions are the same ones as a right-click on the shown tab.
 
-import { IconButton } from "@earendil-works/elanor-react";
+import { IconButton } from "@dani-k-51/elanor-react";
 import {
 	ActionRow,
 	ChoiceRow,
@@ -14,7 +14,7 @@ import {
 	useNarrowViewport,
 	usePopup,
 	ViewAgendaIcon,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { useState } from "react";
 import type { PaneTabMenuProps } from "./contract.web.ts";
 import { messages } from "./messages.ts";

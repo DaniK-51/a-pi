@@ -1,4 +1,4 @@
-// `pi-roam migrate` (ERNDL-1192): a stopped Pi's data directory from the last build before Pi Roam's reset to version
+// `a-pi-roam migrate` (ERNDL-1192): a stopped Pi's data directory from the last build before Pi Roam's reset to version
 // 1 converted for the reset release. The directory itself is never edited: its copy beside it (`<data>.migrating`, its
 // stores copied through SQLite's backup, the cache left where it is) is converted store by store (`convert-store.ts`),
 // each store given the reset's Chord store schema by Chord itself and checked (`check-store.ts`); then the directory
@@ -9,7 +9,7 @@
 import { copyFile, lstat, readdir, readlink, rename, rm, symlink } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { backup, DatabaseSync } from "node:sqlite";
-import { BACKGROUND_CONTEXT, type Context } from "@earendil-works/chord/context";
+import { BACKGROUND_CONTEXT, type Context } from "@dani-k-51/chord/context";
 import { openPrivateStore, privateDirectory, stagedDir, writePrivate } from "../files.ts";
 import { askServer } from "../local-socket.ts";
 import { checkStore } from "./check-store.ts";
@@ -97,7 +97,7 @@ async function refuseUnmigratable(dataDir: string): Promise<void> {
 		throw new Refusal([`${dataDir} holds no Pi's data (no server/store.sqlite)`]);
 	}
 	const reply = await askServer(dataDir, { kind: "status" }, ASK_MS);
-	if (reply.kind !== "none") throw new Refusal([`a server holds ${dataDir}: stop it first (pi-roam stop)`]);
+	if (reply.kind !== "none") throw new Refusal([`a server holds ${dataDir}: stop it first (a-pi-roam stop)`]);
 	if (await exists(stagedDir(dataDir))) {
 		throw new Refusal([
 			`${dataDir} holds data staged by a restore: start the pre-reset build once to take it, or remove ${stagedDir(dataDir)}`,

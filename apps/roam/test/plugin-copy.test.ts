@@ -15,13 +15,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type PluginRow, until } from "@earendil-works/pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { ids, type TestServer, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PluginRow, until } from "@dani-k-51/a-pi-roam/v1";
+import { ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, type TestServer, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { manifestOf, onlyBuiltIns, written } from "./support.ts";
 
 /** A server facet that loads. */
-const FACET = 'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const FACET = 'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** The built-in copied: a server-only plugin of a few files. */
 const BUILT_IN = fileURLToPath(new URL("../plugins/shell-env/", import.meta.url));
@@ -103,7 +103,7 @@ describe("a tested root", () => {
 	let scratch: string;
 
 	before(async () => {
-		scratch = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-plugin-copy-")));
+		scratch = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-plugin-copy-")));
 	});
 
 	after(() => rm(scratch, { recursive: true, force: true }));
@@ -124,7 +124,7 @@ describe("the owner's two plugin folders", () => {
 	let scratch: string;
 
 	before(async () => {
-		scratch = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-plugin-copy-")));
+		scratch = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-plugin-copy-")));
 	});
 
 	after(() => rm(scratch, { recursive: true, force: true }));

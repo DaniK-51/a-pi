@@ -4,9 +4,9 @@
 // With Configure it is the folder picker: a pick applies from the agent's next request or tool call, also in a run under
 // way. Without Configure a press opens it read only.
 
-import type { SessionId } from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import type { ConversationKey, Location } from "@earendil-works/pi-roam/v1/harness";
+import type { SessionId } from "@dani-k-51/a-pi-roam/v1";
+import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import type { ConversationKey, Location } from "@dani-k-51/a-pi-roam/v1/harness";
 import {
 	ComputerIcon,
 	ErrorLine,
@@ -19,8 +19,8 @@ import {
 	useMessages,
 	useThings,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
-import { useMachines } from "@earendil-works/pi-roam/v1/web/environments";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { useMachines } from "@dani-k-51/a-pi-roam/v1/web/environments";
 import { type ComponentProps, memo, useMemo } from "react";
 import { LocationPicker, type SessionLocation } from "./contract.web.ts";
 import { useConversationLocation } from "./conversation-location.ts";

@@ -1,11 +1,11 @@
-// The transcript plugin's contract for web facets (`@earendil-works/pi-roam/v1/web/transcript`, target §18, §19).
+// The transcript plugin's contract for web facets (`@dani-k-51/a-pi-roam/v1/web/transcript`, target §18, §19).
 // Each page component has its own token, so an app swaps each alone. An entry renderer's data is typed by Durable's
 // `defineEntry`, never checked. One entry per entry kind, tool name and part: the first by plugin name wins, a second
 // is reported. Tokens, types and registrations only (and the few lines by which `sidePart` hosts an entry): each
 // importing plugin bundles a copy, its contexts shared through `namedContext`.
 
-import type { ComposerSuggestionTrigger } from "@earendil-works/elanor-react";
-import type { EntryId } from "@earendil-works/pi-durable";
+import type { ComposerSuggestionTrigger } from "@dani-k-51/elanor-react";
+import type { EntryId } from "@dani-k-51/a-pi-durable";
 import type {
 	Context,
 	Entry,
@@ -18,16 +18,16 @@ import type {
 	TableItem,
 	ThingId,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { collect } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey, Location } from "@earendil-works/pi-roam/v1/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import { collect } from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey, Location } from "@dani-k-51/a-pi-roam/v1/harness";
 import type {
 	MentionAvailability,
 	MentionScope,
 	MentionTypeName,
 	MentionWhere,
-} from "@earendil-works/pi-roam/v1/mentions";
-import type { ImageReference, SendPart, SendTo, WhenBusy } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1/mentions";
+import type { ImageReference, SendPart, SendTo, WhenBusy } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	type EntryRecord,
 	namedContext,
@@ -36,8 +36,8 @@ import {
 	type SidePartToken,
 	useHostedRoute,
 	type ViewRoute,
-} from "@earendil-works/pi-roam/v1/web";
-import type { Found, MentionChip } from "@earendil-works/pi-roam/v1/web/mentions";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import type { Found, MentionChip } from "@dani-k-51/a-pi-roam/v1/web/mentions";
 import { type ComponentType, createElement, type ReactNode, type Ref, type RefObject, useContext } from "react";
 import { transcriptPlugin } from "./plugin.ts";
 import { transcriptWeb } from "./web-plugin.ts";
@@ -578,7 +578,7 @@ export type NestedCall = CardCall & {
 
 /** A model's tool call as its card gets it. */
 export type ToolCall = CardCall & {
-	/** The model's tool call id (pi-ai's). */
+	/** The model's tool call id (a-pi-ai's). */
 	readonly toolCall: string;
 	/** Its slot sleeps: a hook's `sleep`, a durable wait. */
 	readonly parked?: true;

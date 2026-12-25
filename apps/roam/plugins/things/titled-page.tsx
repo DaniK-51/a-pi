@@ -1,6 +1,6 @@
 // Settings and pages of rows share a column and header. Only Settings can offer rename and a status line.
 
-import { Text } from "@earendil-works/elanor-react";
+import { Text } from "@dani-k-51/elanor-react";
 import { type ComponentProps, type ComponentType, type ReactNode, useContext } from "react";
 import type { TitledPage } from "./contract.web.ts";
 import { SettingsDrawerHeading } from "./sheet-frame.tsx";

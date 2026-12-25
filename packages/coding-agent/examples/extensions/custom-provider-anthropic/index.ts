@@ -45,8 +45,8 @@ import {
 	ToolCallArgumentsStream,
 	type ToolResultMessage,
 	type TranscriptContext,
-} from "@earendil-works/pi-ai";
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+} from "@dani-k-51/a-pi-ai";
+import type { ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
 
 // =============================================================================
 // OAuth implementation adapted for the legacy extension compatibility interface.

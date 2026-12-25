@@ -1,9 +1,9 @@
-// The pi-images processor on the installed `@earendil-works/pi-images`' WebAssembly, for the Node entry and its worker
+// The pi-images processor on the installed `@dani-k-51/a-pi-images`' WebAssembly, for the Node entry and its worker
 // thread: nothing of the library loads before the first image; then its wasm is read and compiled, and the compiled
 // module is kept for the next bursts.
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { compileImages } from "@earendil-works/pi-images";
+import { compileImages } from "@dani-k-51/a-pi-images";
 import type { ImageProcessor } from "../../tools/image-processor.ts";
 import { type InstanceLifetime, PiImages } from "./processor.ts";
 
@@ -16,7 +16,7 @@ export function installedPiImages(lifetime: InstanceLifetime, onDropped?: () => 
 	return {
 		prepare(bytes, mimeType, limits) {
 			if (images === undefined) {
-				const path = createRequire(import.meta.url).resolve("@earendil-works/pi-images/pi-images.wasm");
+				const path = createRequire(import.meta.url).resolve("@dani-k-51/a-pi-images/pi-images.wasm");
 				images = new PiImages(
 					readFile(path).then((wasm) => compileImages(wasm)),
 					lifetime,

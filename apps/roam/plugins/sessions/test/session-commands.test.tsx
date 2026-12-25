@@ -13,11 +13,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, plugin, sessionOf, Translations, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { StoredChanges } from "@earendil-works/pi-roam/v1/commands";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { type Command, CommandScope, command, useCommand } from "@earendil-works/pi-roam/v1/web";
+import { defineFacet, plugin, sessionOf, Translations, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { StoredChanges } from "@dani-k-51/a-pi-roam/v1/commands";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { type Command, CommandScope, command, useCommand } from "@dani-k-51/a-pi-roam/v1/web";
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { menuClosed, menuRows, openMenu, pickRow } from "../../../test/command-menu.ts";
 import { piKeys } from "../../../test/pi-keys.node.ts";

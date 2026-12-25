@@ -4,7 +4,7 @@
 // declarations or the key rules ends the step: the keys it may complete come from bindings no longer in effect. Written with
 // `createElement`: `/v1/web` loads as plain modules. Browser only.
 
-import { useMessages, useRegistry } from "@earendil-works/chord/react";
+import { useMessages, useRegistry } from "@dani-k-51/chord/react";
 import { createElement, type ReactNode, useEffect, useSyncExternalStore } from "react";
 import { Commands, type DeclaredCommands, KeyRules, type KeyRulesValue } from "./commands.ts";
 import type { IndexedKey } from "./key-bindings.ts";

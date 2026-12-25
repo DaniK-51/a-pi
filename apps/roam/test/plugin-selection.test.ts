@@ -11,9 +11,9 @@ import { syncBuiltinESMExports } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import type { Discovery, Plugin } from "@earendil-works/chord/plugins";
-import type { PluginName, PluginOrigin } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/chord/context";
+import type { Discovery, Plugin } from "@dani-k-51/chord/plugins";
+import type { PluginName, PluginOrigin } from "@dani-k-51/a-pi-roam/v1";
 import { readManifest } from "../src/plugin-manifest.ts";
 import {
 	type CandidateRead,
@@ -267,7 +267,7 @@ describe("PluginSelection", () => {
 	let scratch: string;
 
 	before(async () => {
-		scratch = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-selection-")));
+		scratch = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-selection-")));
 	});
 
 	after(async () => {

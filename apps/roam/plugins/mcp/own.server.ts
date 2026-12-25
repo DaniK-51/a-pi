@@ -14,10 +14,10 @@ import {
 	type PiRoamPrincipal,
 	unknown,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { type ConfigDisplay, defineConfigFile, OneThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { machineAnswer, machineAvailable, placedLocation } from "@earendil-works/pi-roam/v1/server/environments";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { type ConfigDisplay, defineConfigFile, OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { machineAnswer, machineAvailable, placedLocation } from "@dani-k-51/a-pi-roam/v1/server/environments";
 import type { McpTransport, McpTransportInput } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { mcpPlugin } from "./plugin.ts";
@@ -30,7 +30,7 @@ import { mcpPlugin } from "./plugin.ts";
 export const McpFileSchema = obj({ mcpServers: opt(map(unknown())) });
 
 /**
- * What `pi-roam config`, the agents' tool and reports may show: each server's name, as present. Whether it is on, and
+ * What `a-pi-roam config`, the agents' tool and reports may show: each server's name, as present. Whether it is on, and
  * why an entry was refused, reach output only through the keeper's value-free report.
  */
 const MCP_DISPLAY: ConfigDisplay = { "/mcpServers/*": "present" };

@@ -174,7 +174,7 @@ describe("what is kept", () => {
 		serving("v1", names);
 		await opened("/");
 		assert.deepEqual(
-			keptIn(sw, "pi-roam-app-bundle-v1"),
+			keptIn(sw, "a-pi-roam-app-bundle-v1"),
 			["/_chord/web/base.v1.css", "/_chord/web/base.v1.js", "/_chord/web/plugins.pv1.js"],
 			"the page's files kept in its version's cache",
 		);
@@ -196,7 +196,7 @@ describe("the web surface's files", () => {
 		const missed = sw.fetch(subresource("/_chord/web/plugin/notes.abc.js"));
 		assert.equal(await (await missed.answer!).text(), "notes");
 		await missed.done;
-		assert.ok(keptIn(sw, "pi-roam-app-bundle-v1")?.includes("/_chord/web/plugin/notes.abc.js"), "the miss is kept");
+		assert.ok(keptIn(sw, "a-pi-roam-app-bundle-v1")?.includes("/_chord/web/plugin/notes.abc.js"), "the miss is kept");
 		sw.fail("/_chord/web/plugin/notes.abc.js");
 		assert.equal(await (await sw.fetch(subresource("/_chord/web/plugin/notes.abc.js")).answer!).text(), "notes");
 		assert.equal(
@@ -211,17 +211,17 @@ describe("the web surface's files", () => {
 			serving(version);
 			await opened("/");
 		}
-		const bundles = (await sw.caches.keys()).filter((name) => name.startsWith("pi-roam-app-bundle-"));
+		const bundles = (await sw.caches.keys()).filter((name) => name.startsWith("a-pi-roam-app-bundle-"));
 		assert.deepEqual(
 			bundles,
-			["pi-roam-app-bundle-v2", "pi-roam-app-bundle-v3"],
+			["a-pi-roam-app-bundle-v2", "a-pi-roam-app-bundle-v3"],
 			"the newest two versions' caches stay",
 		);
 		serving("v2");
 		await opened("/");
 		assert.deepEqual(
-			(await sw.caches.keys()).filter((name) => name.startsWith("pi-roam-app-bundle-")),
-			["pi-roam-app-bundle-v2", "pi-roam-app-bundle-v3"],
+			(await sw.caches.keys()).filter((name) => name.startsWith("a-pi-roam-app-bundle-")),
+			["a-pi-roam-app-bundle-v2", "a-pi-roam-app-bundle-v3"],
 			"an older version back keeps its cache and the newest other",
 		);
 	});
@@ -253,7 +253,7 @@ describe("the page's own stylesheets and fonts (Pi Roam only)", () => {
 	it("a failed write of the copy changes no answer", async () => {
 		sw.answer("/tokens.css", file(":root { --ink: blue }", "text/css"));
 		await sw.fetch(subresource("/tokens.css", "style")).done;
-		(await sw.caches.open("pi-roam-app-shell")).put = async () => {
+		(await sw.caches.open("a-pi-roam-app-shell")).put = async () => {
 			throw new DOMException("storage quota exceeded", "QuotaExceededError");
 		};
 		sw.answer("/tokens.css", file(":root { --ink: green }", "text/css"));
@@ -272,7 +272,7 @@ describe("install and activate", () => {
 		await sw.install();
 		assert.match((await sw.shell()) ?? "", /base\.v1\.js/, "the page kept at the install");
 		assert.ok(
-			keptIn(sw, "pi-roam-app-bundle-v1")?.includes("/_chord/web/base.v1.js"),
+			keptIn(sw, "a-pi-roam-app-bundle-v1")?.includes("/_chord/web/base.v1.js"),
 			"the page's files kept at the install",
 		);
 	});
@@ -378,7 +378,7 @@ describe("install and activate", () => {
 		await sw.activate();
 		assert.deepEqual(
 			(await sw.caches.keys()).sort(),
-			["another-app", "pi-roam-app-bundle-v1", "pi-roam-app-shell"],
+			["another-app", "a-pi-roam-app-bundle-v1", "a-pi-roam-app-shell"],
 			"the old caches gone, the current ones and another app's kept",
 		);
 	});

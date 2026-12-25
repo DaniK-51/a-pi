@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { devicePolicy } from "../../../test/component-world.node.ts";
 import { back, gone, present } from "../../../test/world-page.tsx";

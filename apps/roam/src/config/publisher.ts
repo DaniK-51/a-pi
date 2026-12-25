@@ -7,10 +7,10 @@
 // followers, ended when it closes (a winner change, a withdrawn declaration, the server's close).
 
 import { sep } from "node:path";
-import type { FollowAttachment, FollowObserver } from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { WatchEnd } from "@earendil-works/chord/watch";
+import type { FollowAttachment, FollowObserver } from "@dani-k-51/chord";
+import type { Context } from "@dani-k-51/chord/context";
+import type { JsonValue } from "@dani-k-51/chord/json";
+import type { WatchEnd } from "@dani-k-51/chord/watch";
 import type { ConfigLayer, ConfigProblem, ConfigSource } from "../api/v1/shared/config-layer.ts";
 import { FollowedValue } from "../followed-value.ts";
 import type {

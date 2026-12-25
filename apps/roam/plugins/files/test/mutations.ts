@@ -280,9 +280,9 @@ const MUTATIONS: readonly Mutation[] = [
 	{
 		rule: "an upload's temp name fits whatever the target's name",
 		file: `${F}/upload.ts`,
-		find: ".pi-roam-upload-",
+		find: ".a-pi-roam-upload-",
 		// The temp file named after the target, as it once was (`$` apart: the source's template literal).
-		replace: ".$" + "{target.path.slice(target.folder.length + 1)}.pi-roam-upload-",
+		replace: ".$" + "{target.path.slice(target.folder.length + 1)}.a-pi-roam-upload-",
 		tests: UPLOAD,
 		fails: "a 255-byte name is taken",
 	},

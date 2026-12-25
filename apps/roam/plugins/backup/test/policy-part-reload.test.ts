@@ -11,8 +11,8 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, openPage, owner } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, openPage, owner } from "@dani-k-51/a-pi-roam/v1/testing";
 import { applyMarked, piSettings, press } from "../../../test/page-tools.ts";
 import { lockedOn } from "../../../test/things/kind-server.ts";
 import { BackupKind } from "../contract.ts";
@@ -20,7 +20,7 @@ import { oneOf } from "./backup-world.ts";
 
 describe("backup's lock line, across a reload of the backup page facet", { skip: BROWSER_SKIP }, () => {
 	it("is drawn by the new code once an edit of its component is applied (desktop)", async () => {
-		const dir = await mkdtemp(join(tmpdir(), "pi-roam-backup-copy-"));
+		const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-backup-copy-"));
 		const copy = join(dir, "backup");
 		await cp(fileURLToPath(new URL("../", import.meta.url)), copy, {
 			recursive: true,

@@ -45,7 +45,7 @@ start. Its `making` resolves the input and names the agent thing as its **fixed 
   server, while its name is still the stand-in, then clears it. A name someone chose stays.
 - **Where it starts** (`start-location.ts`): an asked choice if the maker may use its machine (else refused); else a
   usable preset; else a scratch folder on This device; else nowhere. A **scratch folder** is a new empty folder made at
-  the make, before its commit, through the keeper (`machineScratch`): `<scratch root>/<session id>`, the root Pi's data
+  the make, before its commit, through the keeper (`machineScratch`): `<scratch root>/<session id>`, the root A-Pi's data
   family folder's `scratch` on the machine, beside its uploads folder (`scratchRootOf`). A connect or a make of the
   folder that fails refuses the make. Nothing else is made on disk, and nothing removes a scratch folder (a refused
   make, the session's removal, a fork: a forked or duplicated session works in the same one). A's input says
@@ -312,7 +312,7 @@ references, mentions' expansions emptied), `entries(query)` (earlier pages, at m
 `pi.inbox`, through Durable's abort of a queued submission: `withdrawn`, or `gone` when the run already took it from the
 queue), `returned` (followed state: the caller's queued messages Stops withdrew, live, from the conversation's
 `ReturnsDoc`) and `take({ item })` (each taken back once), `abort()` (Stop), `compact({ instructions? })` (Configure:
-Durable's manual compaction, started once the harness is ready and answered once it ended, as pi's `/compact`: refused
+Durable's manual compaction, started once the harness is ready and answered once it ended, as a-pi's `/compact`: refused
 "Nothing to compact yet" when there was nothing to cut, and with the error when its summary failed (else the
 transcript's marker would just go); one asked by hand at a time per conversation (a second meanwhile refused "A
 compaction is already running"); the summary placed at once when idle, else at the run's next step;
@@ -320,7 +320,7 @@ compaction is already running"); the summary placed at once when idle, else at t
 `compactions`, `compaction-cancel.ts`: a background or hand-asked one aborted alone (`abortTask`; the run goes on, a
 waiting `compact` answers as for any aborted one), a blocking one, which its run waits for and which aborted alone would
 fail the run, by stopping the conversation as Stop does (the run "Stopped", a hand-asked compaction with it); one no
-longer listed is left as it ended; an automatic one cancelled may start again at the run's next step, as in pi). One
+longer listed is left as it ended; an automatic one cancelled may start again at the run's next step, as in a-pi). One
 local object per conversation follows Durable's view and its `ReturnsDoc` once, however many people read them. A page's
 holder built against another version of its contract gets `contract_mismatch` and reloads.
 
@@ -352,7 +352,7 @@ final; the files, people and things it names drawn as their chips, target-api §
 HTML drawn, `githubTags`, a picture a link to it, `imageLinks`); a run of the
 agent's work between two texts, its tool calls and every answer's thinking, is one `activity` row, the run's line on Elanor's
 `Ticker` (`rows/activity-row.tsx`, Max's [Ticker](https://radius.earendil.com/artifact/01m8rx7vrqfsrsr1tawmy7khx1)
-spec): while the agent works each step rolls in as it happens, a braille comet (pi's terminal loader, the `WorkingMark` token, `rows/working-mark.tsx`) starting the line in
+spec): while the agent works each step rolls in as it happens, a braille comet (a-pi's terminal loader, the `WorkingMark` token, `rows/working-mark.tsx`) starting the line in
 the place of the steps' icons (a stand-in for the design's sign of a working agent), the newest in the present tense from its card
 (`running`, else `describe`; `call-words.tsx`), the newest thought below the line (`Ticker.Detail`); once over, a
 summary from the cards' `summary` ("Thought" for a run of only thinking, "used web_fetch 3 times" for a tool without a
@@ -507,7 +507,7 @@ left to keep them by.
   `/v1/web/transcript`): the session screens once they know the main conversation, a session row's press in the coding
   rail.
   For a reader with Configure on the feed, a send whose said text is `/compact [instructions]` compacts the context
-  instead (`compact-command.ts`; pi's built-in command: never a message, and a prompt template named `compact` is left
+  instead (`compact-command.ts`; a-pi's built-in command: never a message, and a prompt template named `compact` is left
   out, `COMPACT_COMMAND`); the `/` list offers it as a command (`compact-completion.tsx`), and the command menu's
   Compact context… (`menu-commands.tsx`) asks for the instructions as its query. A refusal ("Nothing to compact yet")
   is said above the field: a `/compact` send's as any refused send's, the menu's as a refused model pick's. Without Configure the text goes to the
@@ -533,7 +533,7 @@ left to keep them by.
   Elanor `Popover` with the figure in detail (a bar of its parts, a row per part). The context's and the cache's are
   derived on the page from committed state only (`conversation-figures.ts`), so they render once per commit, never per
   token: the context's size as Durable's `estimateContext` measures it (the newest answer's `usage` after the newest
-  compaction, plus pi-ai's estimate of what came after it, counted on the page, a mention's emptied expansion as the
+  compaction, plus a-pi-ai's estimate of what came after it, counted on the page, a mention's emptied expansion as the
   size it held; "–" while that answer is further back than the loaded entries: the size waits for the reader's earlier
   pages, never counts the loaded part as all of it), the cache split from the newest answer's `usage` (also across a
   compaction), the conversation's rate from its ledger `docs["pi.usage"]` (Durable's `UsageState`), summed once per
@@ -702,7 +702,7 @@ above the composer.
 
 ### Chat mode
 
-With more than one person in a session, people talk to each other in its transcript and Pi acts only when asked
+With more than one person in a session, people talk to each other in its transcript and A-Pi acts only when asked
 ([ERNDL-952 Chat mode](https://linear.app/earendil/issue/ERNDL-952)). Whom a message goes to is the sender's own
 choice, not the session's: two people may be in different modes at once.
 
@@ -710,23 +710,23 @@ choice, not the session's: two people may be in different modes at once.
   another person has Send on the session's agent thing. An offline participant counts; a viewer, an agent or an empty
   group does not. `ChatMember` checks the actual grants of the people listed in Share and of group members,
   starting with one per group and checking further only where needed. Without another sender the switch and alternate
-  send actions disappear and sends go to Pi. Sharing again restores the person's choice. If that choice is chat,
+  send actions disappear and sends go to A-Pi. Sharing again restores the person's choice. If that choice is chat,
   the field stays editable while access loads, but Send and its shortcuts wait for a known recipient. Nothing is
   queued: the person presses Send once the check finishes.
 - **The choice** (`transcript/chat-mode.tsx`): per person, session and device, a stored page slot. It is decided once,
   the first time the person's composer shows the session's main conversation: on when someone else is here then
   (`SessionPresence`, waiting until it counts the reader), off when they are alone. From then on only the person
-  switches it: Anna talking to Pi alone stays in direct mode when Ben joins, and Ben starts in chat mode. A subagent's
+  switches it: Anna talking to A-Pi alone stays in direct mode when Ben joins, and Ben starts in chat mode. A subagent's
   composer has none.
 - **The composer**: a switch right after Attach (pressed while on), Mod+Shift+Enter (`pi.transcript.chat-mode`) in the
-  field; while on, the field says "Message the people here… @Pi asks Pi". Send and Enter go as the mode says; Send
-  other (Mod+Enter, `pi.transcript.send-other`) and Send's menu ("Send to Pi", "Send to people") the other way. The
+  field; while on, the field says "Message the people here… @A-Pi asks A-Pi". Send and Enter go as the mode says; Send
+  other (Mod+Enter, `pi.transcript.send-other`) and Send's menu ("Send to A-Pi", "Send to people") the other way. The
   composer's `send(parts, how, ctx)` gets `how: SendHow`, `{ whenBusy, to }`.
 - **The send** (`AgentConversation.submit`'s `to`, `SendTo`; left out: `agent`): `people` writes a chat message, a
   `ChatEntry` (`pi.sessions.chat`, data `ChatData`: the person, the said text, the mentions at their places as sent,
   `sentAt`) as a display-only Durable write, so it shows at once, also while the agent works, and starts no run; a
   retry of its request id writes nothing again. A chat message mentioning the session's own agent (the party type's
-  `{ kind: "agent", session }`, `@Pi`) goes to the agent instead.
+  `{ kind: "agent", session }`, `@A-Pi`) goes to the agent instead.
 - **What the agent hears** (`sessions/chat.ts`): every person's input to the agent, in either mode, carries the chat it
   hasn't heard yet, a `<chat>` block of a line per message by name (`digestText`), placed by the harness right after
   the sender block (`OpenHarness.submit`'s `chat`, `ChatDigest`; the entry's `chat: { messages }`, read with

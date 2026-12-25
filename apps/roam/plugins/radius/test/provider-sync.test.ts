@@ -17,13 +17,13 @@ import {
 	sourceKey,
 	until,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { builtInKindOf } from "@earendil-works/pi-roam/v1/providers";
-import { thingIdFor } from "@earendil-works/pi-roam/v1/server";
-import { CredentialSignIns } from "@earendil-works/pi-roam/v1/server/auth";
-import { ModelDefinitions } from "@earendil-works/pi-roam/v1/server/providers";
-import { ids, person, refused, type TestServer, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
+import { builtInKindOf } from "@dani-k-51/a-pi-roam/v1/providers";
+import { thingIdFor } from "@dani-k-51/a-pi-roam/v1/server";
+import { CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
+import { ModelDefinitions } from "@dani-k-51/a-pi-roam/v1/server/providers";
+import { ids, person, refused, type TestServer, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { heldClosedOn, lockedOn } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
@@ -36,7 +36,7 @@ import { RadiusModelsOffered } from "../radius-models.ts";
 import { BEARER } from "./radius.ts";
 import { accessUntil, RADIUS_BUILT_INS, type RadiusWorld, radiusWorld } from "./radius-world.ts";
 
-/** pi-ai's Radius model provider kind (the providers plugin's): a Radius login, with a sign-in of its own. */
+/** a-pi-ai's Radius model provider kind (the providers plugin's): a Radius login, with a sign-in of its own. */
 const RadiusLogin = builtInKindOf(RADIUS_PROVIDER)!;
 
 // Each case gets its own Pi: the sign-in and the models it keeps are shared by the whole server.
@@ -246,7 +246,7 @@ describe("Radius's models in Pi", () => {
 describe("Radius's models under device policy", () => {
 	let admin: string;
 	beforeEach(async () => {
-		admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-radius-admin-")));
+		admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-radius-admin-")));
 		w = await radiusWorld({ leaveOut, admin: { folder: admin } });
 		thing = thingIdFor(w.pi, RadiusModels, MODELS_KEY);
 	});
@@ -310,11 +310,11 @@ describe("Radius's models with a gateway this Pi can't use", () => {
 		await w?.close();
 	});
 
-	it("say Global → Radius needs a sign-in and list no models, never loading pi-ai's provider", async (t) => {
+	it("say Global → Radius needs a sign-in and list no models, never loading a-pi-ai's provider", async (t) => {
 		await w.signIn();
 		await waitForModels();
 		process.env.PI_ROAM_RADIUS_GATEWAY = "not-a-url";
-		// A read of pi-ai's provider here fails (the gateway): it would be reported on stderr.
+		// A read of a-pi-ai's provider here fails (the gateway): it would be reported on stderr.
 		const reported = t.mock.method(console, "error");
 		next = await w.t.restart(context);
 		const offered = next.host.hold(RadiusModelsOffered, {}, context);

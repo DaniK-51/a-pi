@@ -7,9 +7,9 @@
 // at the icon size, so the add sheet, the make sheet, the provider's page and Global's lists show it; every built-in
 // type but `radius` has a logo, and `radius` keeps the model providers' brain icon there while the Radius plugin is off.
 
-import type { KindName } from "@earendil-works/pi-roam/v1";
-import { NeurologyIcon, useComponent, useKindIcon } from "@earendil-works/pi-roam/v1/web";
-import { RadiusMark } from "@earendil-works/pi-roam/v1/web/radius";
+import type { KindName } from "@dani-k-51/a-pi-roam/v1";
+import { NeurologyIcon, useComponent, useKindIcon } from "@dani-k-51/a-pi-roam/v1/web";
+import { RadiusMark } from "@dani-k-51/a-pi-roam/v1/web/radius";
 import type { ComponentType, CSSProperties } from "react";
 import { builtInKindOf, builtInModelProviders, CompatibleKind } from "./contract.ts";
 import type { ProviderMarkProps } from "./contract.web.ts";
@@ -125,7 +125,7 @@ export function providerIcon(providerType: string): ComponentType {
 	return Icon;
 }
 
-/** pi-ai's built-in Radius provider type, whose mark is the Radius plugin's `RadiusMark`. */
+/** a-pi-ai's built-in Radius provider type, whose mark is the Radius plugin's `RadiusMark`. */
 const RADIUS = "radius";
 
 /** The built-in `radius` type's kind. */

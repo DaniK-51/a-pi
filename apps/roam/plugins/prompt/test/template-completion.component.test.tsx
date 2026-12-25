@@ -10,8 +10,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { DESKTOP, PHONE, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { field, write as type } from "../../../test/mentions-page.tsx";
 import { TemplatesKind } from "../contract.ts";

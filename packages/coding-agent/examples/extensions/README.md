@@ -1,15 +1,15 @@
 # Extension Examples
 
-Example extensions for pi-coding-agent.
+Example extensions for a-pi-coding-agent.
 
 ## Usage
 
 ```bash
 # Load an extension with --extension flag
-pi --extension examples/extensions/permission-gate.ts
+a-pi --extension examples/extensions/permission-gate.ts
 
 # Or copy to extensions directory for auto-discovery
-cp permission-gate.ts ~/.pi/agent/extensions/
+cp permission-gate.ts ~/.a-pi/agent/extensions/
 ```
 
 ## Examples
@@ -25,7 +25,7 @@ cp permission-gate.ts ~/.pi/agent/extensions/
 | `dirty-repo-guard.ts` | Prevents session changes with uncommitted git changes |
 | `gondolin/` | Route built-in tools and `!` commands into a Gondolin micro-VM |
 
-For isolation setup and limitations, see [Run Pi in an isolated environment](../../docs/containerization.md).
+For isolation setup and limitations, see [Run A-Pi in an isolated environment](../../docs/containerization.md).
 
 ### Custom Tools
 
@@ -100,7 +100,7 @@ For isolation setup and limitations, see [Run Pi in an isolated environment](../
 
 | Extension | Description |
 |-----------|-------------|
-| `mac-system-theme.ts` | Syncs pi theme with macOS dark/light mode |
+| `mac-system-theme.ts` | Syncs a-pi theme with macOS dark/light mode |
 
 ### Resources
 
@@ -129,7 +129,7 @@ For isolation setup and limitations, see [Run Pi in an isolated environment](../
 | Extension | Description |
 |-----------|-------------|
 | `custom-provider-anthropic/` | Custom Anthropic provider with OAuth support and custom streaming implementation |
-| `custom-provider-gitlab-duo/` | GitLab Duo provider using pi-ai's built-in Anthropic/OpenAI streaming via proxy |
+| `custom-provider-gitlab-duo/` | GitLab Duo provider using a-pi-ai's built-in Anthropic/OpenAI streaming via proxy |
 | `jev-router.ts` | Virtual model via `registerVirtualModel` that plans on Codex Sol or Terra (picked by the Jev classifier) and switches to Luna after the first edit |
 
 ### External Dependencies
@@ -144,10 +144,10 @@ For isolation setup and limitations, see [Run Pi in an isolated environment](../
 See [docs/extensions.md](../../docs/extensions.md) for full documentation.
 
 ```typescript
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
 import { Type } from "typebox";
 
-export default function (pi: ExtensionAPI) {
+export default function (a-pi: ExtensionAPI) {
   // Subscribe to lifecycle events
   pi.on("tool_call", async (event, ctx) => {
     if (event.toolName === "bash" && event.input.command?.includes("rm -rf")) {
@@ -186,7 +186,7 @@ export default function (pi: ExtensionAPI) {
 
 **Use StringEnum for string parameters** (required for Google API compatibility):
 ```typescript
-import { StringEnum } from "@earendil-works/pi-ai";
+import { StringEnum } from "@dani-k-51/a-pi-ai";
 
 // Good
 action: StringEnum(["list", "add"] as const)

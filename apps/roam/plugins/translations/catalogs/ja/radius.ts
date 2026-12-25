@@ -1,7 +1,7 @@
 // Japanese catalog for pi.radius.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/radius";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/radius";
 
 const MOMENT: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };
 
@@ -92,7 +92,7 @@ export const catalog = {
 		addToPi: "Piに追加",
 		addMachine: "マシンを追加",
 		addHint:
-			"追加したいマシンで、次のいずれかのコマンドを実行してください。マシンをRadiusに接続するRadiusエージェント（pi-env）がインストールされます。その後、マシンはここの一覧に表示され、スイッチがオンの間は自動でPiにも表示されます。",
+			"追加したいマシンで、次のいずれかのコマンドを実行してください。マシンをRadiusに接続するRadiusエージェント（a-pi-env）がインストールされます。その後、マシンはここの一覧に表示され、スイッチがオンの間は自動でPiにも表示されます。",
 		asking: "Radiusにコードを要求しています…",
 		expires: (at: string) => `このコードは${formatTime(at, MOMENT)}まで、1回だけ使えます。`,
 		shell: "macOSとLinux",
@@ -117,12 +117,12 @@ export const catalog = {
 		thisDevice: "このデバイス",
 		deviceSwitch: "このデバイスをRadiusに追加",
 		deviceHint:
-			"このデバイスにRadiusエージェント（pi-env）をインストールして、Radius上の自分のマシンとして登録し、ほかのPiから接続できるようにします。オフにするとRadiusから削除されます。",
+			"このデバイスにRadiusエージェント（a-pi-env）をインストールして、Radius上の自分のマシンとして登録し、ほかのPiから接続できるようにします。オフにするとRadiusから削除されます。",
 		deviceSignedOut:
 			"このデバイスをRadiusに追加するには、「グローバル → Radius接続」でこのPiをRadiusにサインインしてください。",
 		deviceStopped: "停止中",
 		deviceByHand: "手動でインストール済み",
-		deviceVersion: (version: string) => `pi-env ${version}`,
+		deviceVersion: (version: string) => `a-pi-env ${version}`,
 		deviceOther: (gateway: string) =>
 			`このデバイスのRadiusエージェントは、別のRadiusアカウントまたは別のRadius（${gateway}）に接続されています。このPiのアカウントを使うには置き換えてください。`,
 		deviceOtherNamed: (name: string, gateway: string) =>
@@ -139,7 +139,7 @@ export const catalog = {
 		deviceRevoked:
 			"このデバイスはRadius側で削除されました。手動でインストールされたエージェントはそのまま残っています。デバイスを再び追加するにはこのスイッチをオンにしてください。または、エージェントをアンインストールしてください。",
 		deviceUninstall: "このデバイスからエージェントをアンインストール",
-		deviceFailed: "このデバイスのRadiusエージェント（pi-env）を使えませんでした。原因は詳細を参照してください。",
+		deviceFailed: "このデバイスのRadiusエージェント（a-pi-env）を使えませんでした。原因は詳細を参照してください。",
 		deviceChanged:
 			"表示している間に、このデバイスのRadiusエージェントが変更されました。状態をもう一度確認してから、再度お試しください。",
 		ownerOnlyDevice: "このデバイスをRadiusに追加したり、Radiusから削除したりできるのは、このPiのオーナーだけです。",
@@ -183,6 +183,6 @@ export const catalog = {
 		ownPort: (port: number) => `ポート${port}はこのPi自身のポートです。転送されることはありません。`,
 		forwardsFailed: "マシンのポート転送に接続できませんでした。原因は詳細を参照してください。",
 		machineNoForwards:
-			"このマシンのRadiusエージェント（pi-env）は古いため、ポートを転送できません。マシン上で更新してください。",
+			"このマシンのRadiusエージェント（a-pi-env）は古いため、ポートを転送できません。マシン上で更新してください。",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

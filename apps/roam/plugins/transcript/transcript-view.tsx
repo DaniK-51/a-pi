@@ -3,11 +3,11 @@
 // rows come or go. It writes no read mark. Mounted, it warms the page's code colors, so a step opened later colors on
 // its first paint.
 
-import { Button, ImageViewer, Message, Prose, SkeletonText, Text } from "@earendil-works/elanor-react";
-import type { EntryId } from "@earendil-works/pi-durable";
-import { type Context, reportError, type SessionId, type TableItem, withAbortSignal } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import type { AgentConversation } from "@earendil-works/pi-roam/v1/sessions";
+import { Button, ImageViewer, Message, Prose, SkeletonText, Text } from "@dani-k-51/elanor-react";
+import type { EntryId } from "@dani-k-51/a-pi-durable";
+import { type Context, reportError, type SessionId, type TableItem, withAbortSignal } from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { AgentConversation } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	ErrorLine,
 	type Held,
@@ -16,8 +16,8 @@ import {
 	useRegistry,
 	useScreenId,
 	useWarmCodeColors,
-} from "@earendil-works/pi-roam/v1/web";
-import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { usePreference } from "@dani-k-51/a-pi-roam/v1/web/preferences";
 import {
 	Fragment,
 	useCallback,

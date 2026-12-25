@@ -11,9 +11,9 @@ import {
 	isChordError,
 	type PageError,
 	type PiRoamPrincipal,
-} from "@earendil-works/pi-roam/v1";
-import { type PageErrorsView, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { ids, owner, person, type TestServer, testServer, thingsStore } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type PageErrorsView, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, owner, person, type TestServer, testServer, thingsStore } from "@dani-k-51/a-pi-roam/v1/testing";
 import { PageErrors, type PageErrorsReport } from "../src/page-errors.ts";
 import { recording } from "./observer.ts";
 import { onlyBuiltIns } from "./support.ts";

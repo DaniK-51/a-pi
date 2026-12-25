@@ -3,7 +3,7 @@
 // lines whose ref is one asked: its patterns match tails). One reader for the staging's resolution and the update
 // checks.
 
-import type { Context } from "@earendil-works/chord/context";
+import type { Context } from "@dani-k-51/chord/context";
 import { CommandFailed, METADATA_MS, runCommand } from "./commands.ts";
 import type { NpmWant } from "./source.ts";
 import { type NpmOffers, npmOffers, npmViewWant } from "./versions.ts";

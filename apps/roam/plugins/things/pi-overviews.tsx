@@ -13,8 +13,8 @@ import {
 	type PiLinkRow,
 	type PiPersonRow,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import type { PersonSignIns } from "@earendil-works/pi-roam/v1/sign-in";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { PersonSignIns } from "@dani-k-51/a-pi-roam/v1/sign-in";
 import {
 	GroupIcon,
 	LinkIcon,
@@ -28,14 +28,14 @@ import {
 	useMessages,
 	useWorkspace,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	useAllGroups,
 	useAllInviteLinks,
 	useAllPeople,
 	useDialog,
 	usePlaceAt,
-} from "@earendil-works/pi-roam/v1/web/kit";
+} from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { useMemo, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import { GoneCloses, LinkRowView, LinkSheet } from "./link-rows.tsx";

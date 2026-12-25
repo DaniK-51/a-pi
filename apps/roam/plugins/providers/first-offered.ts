@@ -1,7 +1,7 @@
 // The model a new session uses while Session defaults name none (`firstOffered`, in the providers' page contract):
 // the coding app's start composer, Home's Session defaults and the onboarding tour show it.
 
-import type { ModelChoice } from "@earendil-works/pi-roam/v1/harness";
+import type { ModelChoice } from "@dani-k-51/a-pi-roam/v1/harness";
 import type { ProviderRows } from "./contract.ts";
 
 /**

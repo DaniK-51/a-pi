@@ -14,14 +14,14 @@ import {
 	type PiRoamPrincipal,
 	type ThingId,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import type { FieldInput } from "@earendil-works/pi-roam/v1/server";
-import { within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { FieldInput } from "@dani-k-51/a-pi-roam/v1/server";
+import { within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { messageKey } from "../../src/api/v1/testing/kind-server.ts";
 import { KindHooks, PolicySnapshots } from "../../src/things/contract.server.ts";
 
 /** A person's principal. */
-export type { PagePerson as Person } from "@earendil-works/pi-roam/v1/testing";
+export type { PagePerson as Person } from "@dani-k-51/a-pi-roam/v1/testing";
 export { BY, editorIn, kindServerOn, workerObjects } from "../../src/api/v1/testing/kind-server.ts";
 
 /** A refusal's message key (`forbidden` only), else what failed: for a case naming its rule's assertion. */

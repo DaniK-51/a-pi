@@ -9,10 +9,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { Party } from "@earendil-works/pi-roam/v1";
-import { BACKGROUND_CONTEXT as context, partyKey } from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { BROWSER_SKIP, ids, owner as machineOwner, PHONE, Place, pageWorld } from "@earendil-works/pi-roam/v1/testing";
+import type { Party } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, partyKey } from "@dani-k-51/a-pi-roam/v1";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { BROWSER_SKIP, ids, owner as machineOwner, PHONE, Place, pageWorld } from "@dani-k-51/a-pi-roam/v1/testing";
 import { press, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { choose, fits, holder, openParty, person, pick, reads, rowOf, rows, sheetOf, why } from "./share-page.ts";
 

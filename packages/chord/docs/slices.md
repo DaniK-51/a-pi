@@ -189,7 +189,7 @@ slice spec's section citations are for orientation, not a reading limit (owner, 
   instead of a flag, kept from the comparisons (no sweep for a follower), one array shared with `changedBase`'s answer
   until a comparison changes it (`node/plugins/watcher.ts`); tests in `test/node/plugins/watcher.test.ts` (the
   describe "the marks name the changed base files, kept from comparisons"); example 86 shows a follower.
-- **Chord's shared code** (upstream pi): `src/watch.ts` (`Watch`, `NativeWatch`, `WatchHandle`, `WatchEnd`,
+- **Chord's shared code** (upstream a-pi): `src/watch.ts` (`Watch`, `NativeWatch`, `WatchHandle`, `WatchEnd`,
   `NativeWatchable`), Delta (`track`, `diffRevisions`, `applyImmutable`, encoders, `PendingOps`, `appendText`),
   context, JSON, output, SQLite drivers.
 - **Lists over an ordered source and `bool` index columns** (built 2026-11-30, ERNDL-1317, D231, D232): the ordered
@@ -379,7 +379,7 @@ slice spec's section citations are for orientation, not a reading limit (owner, 
   again and shipped to workers. Tests in `test/node/plugins/runtime.test.ts`, `plugins.test.ts` (the describe "plugins
   whose files move, and removed plugins") and `test/node/workers/runs.test.ts`.
 - **A build memo for test harnesses** (built 2026-12-08, no slice of its own; ERNDL-1586): `BuildMemo`
-  (`node/surfaces/build-memo.ts`, exported from `@earendil-works/chord/surfaces` with `BuildMemoOptions`) keeps a base
+  (`node/surfaces/build-memo.ts`, exported from `@dani-k-51/chord/surfaces` with `BuildMemoOptions`) keeps a base
   bundle for the life of the process by its request (entry, platform, prefix, conditions, tsconfig), for entries under
   its `under`, checking nothing before a reuse: the harness's contract is that those directories do not change
   meanwhile. One build per request at a time; a failed build is never kept; a joiner's wait is bounded by its own
@@ -419,7 +419,7 @@ slice spec's section citations are for orientation, not a reading limit (owner, 
   `DiscoveryProblem.entry` and `claim`, `pathOwners`), shadowed plugins as path owners in the component and the
   watcher, a winner change dropping the name's builds, what is installed kept per physical plugin
   (`package-records.ts`). Tests in `test/node/plugins/discover.test.ts`, `plugins.test.ts`, `watcher.test.ts`,
-  `package-records.test.ts` (each a describe naming ERNDL-1839); decision "Roots in a stack: a Pi's own plugins over
+  `package-records.test.ts` (each a describe naming ERNDL-1839); decision "Roots in a stack: a A-Pi's own plugins over
   the shared ones".
 - **A selection of plugins** (built 2026-12-15, no slice of its own; ERNDL-1839): `PluginsOptions.select`, `chooseAmong`
   and `PluginsDiscovery` (`excluded`, `choices`) in `node/plugins/discover.ts` and `plugins.ts`, requiredness per
@@ -632,7 +632,7 @@ deleted (the slice's spec and code are the record). Moved here from `carry-over.
 - **The park deadline's per-type override** is not built: a parked call waits the reference's `readyTimeout`. Build
   it only if a real case needs it. (Slice 3b spec.)
 - No CBOR; revisit only if benchmarks show encoding as a bottleneck (slice 3a's and 4a's do not). (L2 decisions.)
-- **The Durable conversation view's size on re-hold** is a known cost until pi #11327 (windowed view) lands. (Slice 4.)
+- **The Durable conversation view's size on re-hold** is a known cost until a-pi #11327 (windowed view) lands. (Slice 4.)
 
 ### Any slice (memory of held objects and hot paths; from the hold-memory pass, 2026-11-25, and the hot-path pass, 2026-11-26)
 
@@ -854,7 +854,7 @@ Left by the first part itself:
 ### When v2 goes upstream
 
 - `mapShared` lives in `src/state/derive.ts` and moves into Delta. (L2 decisions.)
-- `withLinkedAbortSignal` lives in `src/host/ctx.ts` and moves next to `withAbortSignal` in `src/context` (pi
+- `withLinkedAbortSignal` lives in `src/host/ctx.ts` and moves next to `withAbortSignal` in `src/context` (a-pi
   first): a call's context linked to long-lived abort signals until the call settles, instead of `AbortSignal.any`,
   which keeps cleanup entries per call while its sources live before Node 24.16.0 (nodejs/node#62367). (Slice 4a.)
 

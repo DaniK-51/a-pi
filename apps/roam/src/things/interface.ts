@@ -22,7 +22,7 @@ import {
 	type TickName,
 	tickMapping,
 	ticksOf,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import type { Remote, ThingRemoteContract, ThingRemoteInput } from "../api/v1/shared/plugin.ts";
 import { NO_KIND, THING_PARAMS, ThingAdmission, type TickFor } from "./contract.ts";
 import {

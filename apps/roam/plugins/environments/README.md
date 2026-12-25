@@ -17,16 +17,16 @@ Read (watching), an agent Work.
   - Use (`use`, people, Editor, read at the place the machine is opened through: `here`): hands-on: start sessions
     there, open and type in terminals, every file, uploads; includes See. Through a place below the machine's own (a
     project, a session), it follows the role at that place, uncapped: a project's Editor uses This device through the
-    project without a role at Pi; someone invited to one session as Participant sees it and watches, and doesn't use it.
+    project without a role at A-Pi; someone invited to one session as Participant sees it and watches, and doesn't use it.
   - Work here (`work`, agents, Viewer): the session's agents run commands there.
-- **This device** (kind `pi.environments.this-device`): the machine Pi's server runs on, one per Pi, at Global, named
+- **This device** (kind `pi.environments.this-device`): the machine A-Pi's server runs on, one per A-Pi, at Global, named
   "This device". The plugin makes it (again, if it is deleted); nobody else makes one. It has no ticks of its own. It
   may also be one of the owner's machines at Radius, through the computer's own Radius agent (`pi.radius`: "Add this
-  device to Radius" on its Settings): other Pis then reach it as a Radius machine, while this Pi keeps it as This
+  device to Radius" on its Settings): other Pis then reach it as a Radius machine, while this A-Pi keeps it as This
   device.
 - **The machine rule**: the one check every plugin asks before a machine is used (a session's location, a scratch
   folder, Files, terminals, port forwards): a person needs Use on the machine at the place, a session's agents Work,
-  Pi's server always may (`checkMachine`, `/v1/server/environments`). Its refusals read "This machine is not available
+  A-Pi's server always may (`checkMachine`, `/v1/server/environments`). Its refusals read "This machine is not available
   here.", "You may not use this machine here." and "Agents may not work on this machine here." What a caller may do
   there, as one value: `machineAccess(caller, answer)`: `"use"` (Use, an agent's Work, the server), `"read"` (a person
   with See alone: watching), `"none"`.
@@ -65,7 +65,7 @@ await tools.pi__sessions__session__configure({ location: { machine: box.thing, f
 
 - **Settings → Things** of a place lists its machines under the heading "Machines". This device is at Global; an SSH
   host is added with New (the add sheet groups machine kinds under "Machines", `pi.ssh`); Radius machines come from
-  the Pi's Radius sign-in (`pi.radius`).
+  the A-Pi's Radius sign-in (`pi.radius`).
 - **Share** of a place, or a role on a machine, decides who uses it: Editor at the place gives people Use (the role at
   that place, even for a machine from above), Viewer and Participant give See (they watch), any role gives a
   session's agents Work. To keep agents off a machine, take their role away there, or disable the machine at a place
@@ -85,21 +85,21 @@ await tools.pi__sessions__session__configure({ location: { machine: box.thing, f
 - A machine the device policy blocks is never connected to. Device policy may restrict machines as a whole (an entry
   for the interface binds every machine kind) or a kind that lets it (SSH hosts); This device is never restricted.
 - Each machine has an uploads folder, one folder per session below it (files a message attaches, images the agents
-  make), and a scratch root beside it for the scratch folders new sessions may start in, both in Pi's data folder on
-  that machine (`~/.local/share/pi/uploads/<session>` on Linux; pi-env's `packages/env/docs/paths.md` for the others).
+  make), and a scratch root beside it for the scratch folders new sessions may start in, both in A-Pi's data folder on
+  that machine (`~/.local/share/a-pi/uploads/<session>` on Linux; a-pi-env's `packages/env/docs/paths.md` for the others).
 
 ## Configuration
 
-- `PI_ROAM_LOCAL_PI_ENV=1`: This device runs wholly through pi-env's daemon, as remote machines do (for tests). Without
+- `PI_ROAM_LOCAL_PI_ENV=1`: This device runs wholly through a-pi-env's daemon, as remote machines do (for tests). Without
   a daemon the server refuses to start. Without the flag This device runs on Node, using the daemon only to list files
   where one is found.
-- `PI_ROAM_PI_ENV_DAEMONS`: a folder laid out as pi-env's `bin/`, the only place the daemons are found when set
-  (`pi:testing`).
+- `PI_ROAM_PI_ENV_DAEMONS`: a folder laid out as a-pi-env's `bin/`, the only place the daemons are found when set
+  (`a-pi:testing`).
 
 ## More
-The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
 
-`pi:target-api` ("7. Interfaces: one contract, many kinds", "Interface-wide consumers"), `pi:harness` ("Models and
-environments", "Prompt sections"), `pi:sessions` ("The session workspace", "Models and locations"), `pi:pi-roam`
+`a-pi:target-api` ("7. Interfaces: one contract, many kinds", "Interface-wide consumers"), `a-pi:harness` ("Models and
+environments", "Prompt sections"), `a-pi:sessions` ("The session workspace", "Models and locations"), `a-pi:a-pi-roam`
 ("Sessions and agents"). Related plugins: `pi.ssh`, `pi.radius` (the other machine kinds), `pi.sessions`, `pi.tools`,
 `pi.terminals`, `pi.files`, `pi.ports`, `pi.home`.

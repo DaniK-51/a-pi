@@ -14,8 +14,8 @@ import assert from "node:assert/strict";
 import { rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP } from "@dani-k-51/a-pi-roam/v1/testing";
 import { address, noErrors } from "../../../test/coding-area.ts";
 import { codingWorld } from "../../../test/coding-world.ts";
 import { PAINTED_AND_IDLE } from "../../../test/page-tools.ts";
@@ -26,8 +26,8 @@ import { pluginFile } from "../../../test/support.ts";
  * The `attach` part, generation `GEN`: each upload fails, its generation and file recorded in `window.attachTries`. It
  * reports in `EFFECT`; with `LOADING`, `loading` first and how it attaches once the page dispatches `swap-attach-ready`.
  */
-const SWAP_ATTACH = `import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { composerPart } from "@earendil-works/pi-roam/v1/web/transcript";
+const SWAP_ATTACH = `import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { composerPart } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { useEffect, useLayoutEffect } from "react";
 function Attacher({ report }: { readonly report: (report: unknown) => void }) {
 	EFFECT(() => {

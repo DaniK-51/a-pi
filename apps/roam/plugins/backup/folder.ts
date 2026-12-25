@@ -18,10 +18,10 @@ import {
 	type SessionId,
 	type Static,
 	str,
-} from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { type FileError, FileSystemSyncRemote, placedFolder, Things } from "@earendil-works/pi-roam/v1/server";
-import { MachineConnections, type MachineHost, reachMachine } from "@earendil-works/pi-roam/v1/server/environments";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import { type FileError, FileSystemSyncRemote, placedFolder, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { MachineConnections, type MachineHost, reachMachine } from "@dani-k-51/a-pi-roam/v1/server/environments";
 import { BackupDevice } from "./device.ts";
 import { messages } from "./messages.ts";
 import type { DeviceId } from "./own.ts";

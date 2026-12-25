@@ -5,8 +5,8 @@
 
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { type ApplyRecord, ApplyRecord as ApplyRecordSchema } from "@earendil-works/pi-roam/v1";
-import { checkValue } from "@earendil-works/pi-roam/v1/server";
+import { type ApplyRecord, ApplyRecord as ApplyRecordSchema } from "@dani-k-51/a-pi-roam/v1";
+import { checkValue } from "@dani-k-51/a-pi-roam/v1/server";
 import { FollowedValue } from "./followed-value.ts";
 
 /** The records of the applies on a Pi: the last one, followed, and its file. */
@@ -84,7 +84,7 @@ async function readRecord(file: string, report: (error: unknown) => void): Promi
 		const value: unknown = JSON.parse(text);
 		const wrong = checkValue(ApplyRecordSchema, value);
 		if (wrong === undefined) return value as ApplyRecord;
-		report(new Error(`pi-roam: ${file} is no apply record: ${wrong}`));
+		report(new Error(`a-pi-roam: ${file} is no apply record: ${wrong}`));
 	} catch (error) {
 		report(error);
 	}

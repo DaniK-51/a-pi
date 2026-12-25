@@ -12,13 +12,13 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { sessionOf, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage, ComponentPageOptions } from "@earendil-works/pi-roam/v1/testing/component";
-import { type MakeState, useLocate, useThing } from "@earendil-works/pi-roam/v1/web";
+import { sessionOf, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { Project } from "@dani-k-51/a-pi-roam/v1/coding";
+import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ComponentPage, ComponentPageOptions } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { type MakeState, useLocate, useThing } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useLayoutEffect } from "react";
 import { homeFolder } from "../../../test/component-world.node.ts";

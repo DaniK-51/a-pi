@@ -10,7 +10,7 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { HostProvider } from "@earendil-works/chord/react";
+import { HostProvider } from "@dani-k-51/chord/react";
 import {
 	allow,
 	constant,
@@ -25,11 +25,11 @@ import {
 	TargetNames,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { ids, Place } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { type TargetNamesAnswer, useTargetNames } from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { ids, Place } from "@dani-k-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { type TargetNamesAnswer, useTargetNames } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { Suspense, startTransition, use, useLayoutEffect } from "react";
 import { heldStoreOf, paramsKey } from "../src/api/v1/web/held-store.ts";

@@ -1,4 +1,4 @@
-// Pi Roam's API v1 for server facets (`@earendil-works/pi-roam/v1/server`): the base's names for server code.
+// Pi Roam's API v1 for server facets (`@dani-k-51/a-pi-roam/v1/server`): the base's names for server code.
 // It re-exports the packages it pins, one instance per server. Its things layer side: target §3-§15.
 
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
@@ -12,11 +12,11 @@ import {
 	type LoadReport,
 	type ReloadReport,
 	type RouteHandle,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import type { HttpRequest, ListenAddress } from "@earendil-works/chord/http";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { PluginScript, RolloutHost, RolloutResult } from "@earendil-works/chord/plugins";
+} from "@dani-k-51/chord";
+import type { Context } from "@dani-k-51/chord/context";
+import type { HttpRequest, ListenAddress } from "@dani-k-51/chord/http";
+import type { JsonValue } from "@dani-k-51/chord/json";
+import type { PluginScript, RolloutHost, RolloutResult } from "@dani-k-51/chord/plugins";
 import type { PiRoamPrincipal } from "../../app.ts";
 import type { AppliedFolder, AppliedIdentity } from "../../applied-plugins.ts";
 import type { ServerConfig } from "../../config/config-file.ts";
@@ -49,18 +49,18 @@ import type {
 // level, so a module whose first import is this one finds `/v1` loaded.
 import "./index.ts";
 
-// Chord's `uuidv7`, `/v1`'s: it takes the place of pi-ai's (its root is re-exported whole below), so every `/v1*` entry
-// gives the same function, one generator for the ids Pi Roam and its plugins mint (pi-ai and Durable keep their own).
-export { uuidv7 } from "@earendil-works/chord";
+// Chord's `uuidv7`, `/v1`'s: it takes the place of a-pi-ai's (its root is re-exported whole below), so every `/v1*` entry
+// gives the same function, one generator for the ids Pi Roam and its plugins mint (a-pi-ai and Durable keep their own).
+export { uuidv7 } from "@dani-k-51/chord";
 // Chord Delta's ops, for a store that takes changes as ops from a page or a model (the HTML widgets' state), checked at
 // the boundary (`assertDeltaOp`); the store applies them through its document's draft.
-export { assertValidOp as assertDeltaOp, type Op as DeltaOp } from "@earendil-works/chord/delta";
-export * from "@earendil-works/chord/http";
+export { assertValidOp as assertDeltaOp, type Op as DeltaOp } from "@dani-k-51/chord/delta";
+export * from "@dani-k-51/chord/http";
 // Whether a value is strict JSON (finite numbers, plain objects and arrays, no cycles): stored by a JSON column as is.
-export { isJsonValue } from "@earendil-works/chord/json";
-export type { PluginScript, RolloutHost, RolloutResult, RolloutStep } from "@earendil-works/chord/plugins";
+export { isJsonValue } from "@dani-k-51/chord/json";
+export type { PluginScript, RolloutHost, RolloutResult, RolloutStep } from "@dani-k-51/chord/plugins";
 // SQLite opened for a store file of this machine: the backup's restore writes a new Pi's stores before it starts.
-export { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+export { openNodeSqliteDatabase } from "@dani-k-51/chord/sqlite/node";
 // Chord's sync layer, for the backup plugin's server facet: targets, the relay, the upload of the server's own store,
 // and the restore.
 export {
@@ -79,33 +79,33 @@ export {
 	type SyncFileSystem,
 	type UploadResult,
 	uploadSession,
-} from "@earendil-works/chord/sync";
+} from "@dani-k-51/chord/sync";
 export {
 	/**
 	 * Takes the lock of a name (a session's), owned by the kernel for the holder's life; waits while another holds it.
 	 */
 	processLock,
-} from "@earendil-works/chord/workers";
-// Durable's and pi-ai's roots whole, tied to the versions Pi Roam pins.
-export * from "@earendil-works/pi-ai";
-// When pi-ai's built-in model data was generated, read from its manifest alone (no provider loaded): a remote catalog
+} from "@dani-k-51/chord/workers";
+// Durable's and a-pi-ai's roots whole, tied to the versions Pi Roam pins.
+export * from "@dani-k-51/a-pi-ai";
+// When a-pi-ai's built-in model data was generated, read from its manifest alone (no provider loaded): a remote catalog
 // is used only when it is newer.
-export { getBuiltinModelDataGeneratedAt } from "@earendil-works/pi-ai/providers/model-data-generated-at";
+export { getBuiltinModelDataGeneratedAt } from "@dani-k-51/a-pi-ai/providers/model-data-generated-at";
 // OpenRouter's per-key model list over a catalog, without loading the provider or its model data: a login's own catalog
 // (the providers plugin's account catalogs).
-export { personalizeOpenRouterCatalog } from "@earendil-works/pi-ai/providers/openrouter-user-models";
-// The page a browser lands on after an OAuth redirect, as pi-ai's own sign-ins show it: Auth's callback and every other
+export { personalizeOpenRouterCatalog } from "@dani-k-51/a-pi-ai/providers/openrouter-user-models";
+// The page a browser lands on after an OAuth redirect, as a-pi-ai's own sign-ins show it: Auth's callback and every other
 // return a plugin serves look the same.
-export { OAUTH_PAGE_STYLE, type OAuthPageOptions, oauthPageHtml } from "@earendil-works/pi-ai/utils/oauth-page";
-export * from "@earendil-works/pi-durable";
+export { OAUTH_PAGE_STYLE, type OAuthPageOptions, oauthPageHtml } from "@dani-k-51/a-pi-ai/utils/oauth-page";
+export * from "@dani-k-51/a-pi-durable";
 // Durable's environments, for server code that works with a machine's files (a machine's host, the backup's folder
 // target and its data directory).
-export { type ExecutionEnv, FileError, type Result } from "@earendil-works/pi-durable/env";
-export { NodeExecutionEnv } from "@earendil-works/pi-durable/env/node";
-// pi-env's client, for machine kinds' connections (This device through its daemon, remote machines: an SSH host's
+export { type ExecutionEnv, FileError, type Result } from "@dani-k-51/a-pi-durable/env";
+export { NodeExecutionEnv } from "@dani-k-51/a-pi-durable/env/node";
+// a-pi-env's client, for machine kinds' connections (This device through its daemon, remote machines: an SSH host's
 // connection and its host-key trust, a Radius machine's relayed channel as a `Transport`), programs started there with
 // plain pipes (`openProcess`), their kept terminals (`keptTerminals`, below) and the HTTP requests sent from them
-// (`connectionFetch`, a machine host's `fetch`: `pi-env http` on its connection), and where a machine's uploads go
+// (`connectionFetch`, a machine host's `fetch`: `a-pi-env http` on its connection), and where a machine's uploads go
 // (`envPathsOn` for This device, `remoteUploadsDir` from a daemon's `hello`); the daemons it starts are found by
 // `piEnvDaemons` (exported below).
 export {
@@ -137,8 +137,8 @@ export {
 	type TerminalOptions,
 	type Transport,
 	type TransportEvents,
-} from "@earendil-works/pi-env";
-// pi-mcp's client, for the MCP servers Pi's server connects to (the mcp plugin): over HTTP or as a program on This
+} from "@dani-k-51/a-pi-env";
+// a-pi-mcp's client, for the MCP servers Pi's server connects to (the mcp plugin): over HTTP or as a program on This
 // device, with the errors a failed connect tells apart and the revision whose tool changes need a subscription; and a
 // server's namespace as pi names it, which a server's key (its sign-in's) starts with; the check of one entry of pi's
 // `mcpServers` shape (this Pi's `mcp.json`).
@@ -157,8 +157,8 @@ export {
 	StdioTransport,
 	StreamableHttpTransport,
 	validateMcpServerConfig,
-} from "@earendil-works/pi-mcp";
-// pi-mcp's OAuth, for the MCP servers that sign in (the mcp plugin): the sign-in's two halves with the loopback address
+} from "@dani-k-51/a-pi-mcp";
+// a-pi-mcp's OAuth, for the MCP servers that sign in (the mcp plugin): the sign-in's two halves with the loopback address
 // the browser returns to, a server's challenge, the errors a sign-in tells apart, and the auth provider a connection
 // sends and refreshes the stored tokens with.
 export {
@@ -176,7 +176,7 @@ export {
 	parseWwwAuthenticate,
 	startMcpSignIn,
 	waitForLoopbackSignIn,
-} from "@earendil-works/pi-mcp/oauth";
+} from "@dani-k-51/a-pi-mcp/oauth";
 // Marked, the Markdown reader the page's Markdown is built on, for server code reading Markdown's blocks as the page
 // does (the docs plugin's headings): a parser of its own (`new Marked()`) and its token shapes.
 export { Marked, type Tokens } from "marked";
@@ -211,9 +211,9 @@ export { completeStaged, type FailedStart, stagedDir, unmarkStaged } from "../..
 export { placedFolder } from "../../placed-folder.ts";
 // The plugins' rows as server code looks them up (`ServerRuntime.plugins.rows()`), and which folder each kind runs.
 export type { AppliedFolder, AppliedIdentity, NameScope, PageErrorsView, PluginRows };
-// Where Pi Roam's code is on this machine (the built-in plugins, the API, Chord's, Durable's and pi-ai's types), for
+// Where Pi Roam's code is on this machine (the built-in plugins, the API, Chord's, Durable's and a-pi-ai's types), for
 // the docs plugin.
-export { PI_ROAM_CODE, type PiRoamCode } from "../../pi-roam-code.ts";
+export { PI_ROAM_CODE, type PiRoamCode } from "../../a-pi-roam-code.ts";
 // The one reader of a plugin's own files (its README, CHANGELOG and `docs/` topics), at a location `rows()` gives.
 export {
 	type FileStat,
@@ -380,7 +380,7 @@ export { SessionAccess } from "./shared/session-access.ts";
 export type ServerRuntime = {
 	/**
 	 * The config files (target §28): `pi.json`'s state, a declared file's state and follow by its definition, the fence
-	 * and reports by its name, reconciliation, `check` and the reports `pi-roam config` shows.
+	 * and reports by its name, reconciliation, `check` and the reports `a-pi-roam config` shows.
 	 */
 	readonly config: ServerConfig;
 	/** The Pi's data directory (a real path, private): its stores, sign-ins and sockets. */
@@ -390,7 +390,7 @@ export type ServerRuntime = {
 	/** The Pi's cache directory (a real path, private): what can be made again, such as Node's compile cache. */
 	readonly cacheDir: string;
 	/**
-	 * Where the server fetches live model catalogs (an origin: pi.dev unless `PI_ROAM_MODEL_CATALOG` names another);
+	 * Where the server fetches live model catalogs (an origin: github.com/DaniK-51/a-pi unless `PI_ROAM_MODEL_CATALOG` names another);
 	 * `null`: it fetches none (a test's server, or a bad `PI_ROAM_MODEL_CATALOG`), its models the shipped ones and the
 	 * saved catalogs.
 	 */
@@ -487,15 +487,15 @@ export type ServerRuntime = {
 	 */
 	runner(context: Context): Promise<WorkerRunner | undefined>;
 	/**
-	 * Whether a supervisor runs the server (`pi-roam start`): only then does `restart()` start it again; a foreground
-	 * server (`pi-roam server`) only stops. The owner's Plugins page offers Restart only while it is true.
+	 * Whether a supervisor runs the server (`a-pi-roam start`): only then does `restart()` start it again; a foreground
+	 * server (`a-pi-roam server`) only stops. The owner's Plugins page offers Restart only while it is true.
 	 */
 	readonly supervised: boolean;
 	/** Stops the server, as `SIGTERM` does (the control plugin's command `stop`). */
 	stop(): void;
 	/**
 	 * Stops the server and has its supervisor start it again at once; that start takes the data staged to replace the
-	 * Pi's (`stagedDir`, `completeStaged`: a restore's). A server without a supervisor (`pi-roam server`) only stops.
+	 * Pi's (`stagedDir`, `completeStaged`: a restore's). A server without a supervisor (`a-pi-roam server`) only stops.
 	 * Code restarting for a base change asks `startCheck` first.
 	 */
 	restart(): void;
@@ -513,10 +513,10 @@ export type ServerRuntime = {
 	 * served at once. `log` has why.
 	 */
 	readonly failedStarts: readonly FailedStart[];
-	/** The background server's log file: its output and its supervisor's lines (`pi-roam paths`' `log`). */
+	/** The background server's log file: its output and its supervisor's lines (`a-pi-roam paths`' `log`). */
 	readonly log: string;
 	/**
-	 * Writes a plugin repository on the server's machine against the Pi Roam that runs (`pi-roam plugin new`'s
+	 * Writes a plugin repository on the server's machine against the Pi Roam that runs (`a-pi-roam plugin new`'s
 	 * scaffold, the control plugin's `plugin-new` and the agents' `new`): its folder new, outside every plugin root of
 	 * every Pi of this machine (`~/…` read in `home`), its name no plugin's of this Pi. Refused (`invalid`) as the
 	 * scaffold refuses, all or nothing; answers the folder's real path and the files written.
@@ -559,7 +559,7 @@ export type PluginsView = {
 	readonly owed: FollowAttach<OwedState>;
 	/**
 	 * Each listed plugin's switch as the committed switches and the Pi's `pi.json` set it now, whatever is owed or
-	 * delivered (`SwitchProjection`): what the Plugins page, `pi-roam plugin list` and the agents' list show, published
+	 * delivered (`SwitchProjection`): what the Plugins page, `a-pi-roam plugin list` and the agents' list show, published
 	 * at each commit (also one that rolls nothing out) and each installed discovery.
 	 */
 	readonly projection: FollowAttach<SwitchProjection>;
@@ -578,7 +578,7 @@ export type PluginsView = {
 /**
  * An apply's result: the rollout as Chord gave it (each host's report, the errors), the base files changed since the
  * start (`restartNeeded`, sorted: the page's, the workers' and the server's base; a restart applies them), whether
- * every base was compared, and the apply's record (`ControlPlugins`' `lastApply`, what `pi-roam apply` prints).
+ * every base was compared, and the apply's record (`ControlPlugins`' `lastApply`, what `a-pi-roam apply` prints).
  */
 export type ApplyResult = RolloutResult & {
 	readonly restartNeeded: readonly string[];
@@ -698,7 +698,7 @@ export type WorkerRunner = {
 	state(): Readonly<Record<SessionId, WorkerState>>;
 	/**
 	 * The process ids of every worker process it started that has not exited yet (starting, running, stopping, one that
-	 * said it leaves), also while it closes: what `pi-roam stop` kills when the server does not stop.
+	 * said it leaves), also while it closes: what `a-pi-roam stop` kills when the server does not stop.
 	 */
 	pids(): readonly number[];
 	/**
@@ -740,7 +740,7 @@ export type WorkerRunnerWrap = (inner: WorkerRunner) => WorkerRunner;
 
 /**
  * The wraps of the one runner, in plugin order: the first wraps the runner, the next wraps that. The route, the
- * status's pids (`pi-roam stop`) and the apply's workers step use the composed runner.
+ * status's pids (`a-pi-roam stop`) and the apply's workers step use the composed runner.
  */
 export const WorkerRunnerWraps = defineRegistry<WorkerRunnerWrap, readonly WorkerRunnerWrap[]>(
 	"pi.worker-runner-wraps",
@@ -787,7 +787,7 @@ export type PageHeadScript = { readonly source: string; readonly when: "always" 
 export const PageHeadScripts = defineRegistry<PageHeadScript, string>("pi.page-head-scripts", { version: 1 });
 
 /**
- * A command the owner's `pi-roam` runs on the server over the data directory's socket (`server.sock`: the control
+ * A command the owner's `a-pi-roam` runs on the server over the data directory's socket (`server.sock`: the control
  * plugin's `stop` and `apply`, the sign-in plugin's `owner-link`). Only the owner's OS user can reach that socket (the
  * directory is private; POSIX only): a command runs for the owner, without a sign-in, for every process of that user
  * (an agent's tools included). `args` are what the command line passed, as JSON (wire input: a command checks them);
@@ -804,19 +804,19 @@ export const ServerCommands = defineRegistry<ServerCommand, ReadonlyMap<string, 
 });
 
 /**
- * The control plugin's answer to the command `apply`: the apply's record and the lines `pi-roam apply` prints as they
+ * The control plugin's answer to the command `apply`: the apply's record and the lines `a-pi-roam apply` prints as they
  * are. JSON as it crosses the data directory's socket.
  */
 export type ApplyAnswer = ApplyRecord & { lines: string[] };
 
 /**
- * The control plugin's answer to the command `plugin-switch` (`pi-roam plugin on|off`): what it prints, a line each,
+ * The control plugin's answer to the command `plugin-switch` (`a-pi-roam plugin on|off`): what it prints, a line each,
  * and whether the switch was delivered (`ok`; refused or owed: exit 1). JSON as it crosses the socket.
  */
 export type SwitchAnswer = { readonly ok: boolean; readonly lines: string[] };
 
 /**
- * One plugin as `pi-roam plugin list` lists it (and the agents' `list` tool): its name, title and description, where it
+ * One plugin as `a-pi-roam plugin list` lists it (and the agents' `list` tool): its name, title and description, where it
  * comes from, its switch (`null`: refused or shadowed), its state on the Plugins page (its kind), the plugins it
  * requires and those of them that are off.
  */

@@ -1,7 +1,7 @@
 // Simplified Chinese catalog for pi.vcs.
 
-import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/vcs";
+import { formatNumber, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/vcs";
 
 const SHORT: Intl.NumberFormatOptions = {
 	maximumFractionDigits: 1,

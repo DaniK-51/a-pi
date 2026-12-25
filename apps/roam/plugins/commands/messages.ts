@@ -1,6 +1,6 @@
 // The commands plugin's texts people see: its own commands' titles, the command menu's and the keys editor's texts.
 
-import { formatTime } from "@earendil-works/pi-roam/v1";
+import { formatTime } from "@dani-k-51/a-pi-roam/v1";
 import { commandsPlugin } from "./plugin.ts";
 
 const RESULT_FORMATS = {

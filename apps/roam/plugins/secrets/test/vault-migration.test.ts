@@ -13,10 +13,10 @@ import {
 	type Reference,
 	type ThingId,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { OneThing, ThingRecords } from "@earendil-works/pi-roam/v1/server";
-import { ids, owner as machineOwner } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { OneThing, ThingRecords } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, owner as machineOwner } from "@dani-k-51/a-pi-roam/v1/testing";
 import { RecordWrites } from "../../../test/things/faults.ts";
 import { eventually } from "../../../test/until.ts";
 import { Secrets, withSecret } from "../contract.server.ts";

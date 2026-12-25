@@ -4,9 +4,9 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { binaryCodec, BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { conversationKey, INPUT_ENTRY, type InputAuthor, inputDraft } from "@earendil-works/pi-roam/v1/harness";
-import { SearchHistory } from "@earendil-works/pi-roam/v1/search";
+import { binaryCodec, BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { conversationKey, INPUT_ENTRY, type InputAuthor, inputDraft } from "@dani-k-51/a-pi-roam/v1/harness";
+import { SearchHistory } from "@dani-k-51/a-pi-roam/v1/search";
 import {
 	ids,
 	TEST_MODEL_PROVIDER,
@@ -14,8 +14,8 @@ import {
 	type TestServer,
 	testHarness,
 	testServer,
-} from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxToolCall, type Message } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxToolCall, type Message } from "@dani-k-51/a-pi-roam/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { READ_TOOL, SEARCH_TOOL } from "../own.ts";
 

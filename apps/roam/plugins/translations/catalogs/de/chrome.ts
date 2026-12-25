@@ -1,7 +1,7 @@
 // German catalog for pi.chrome.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/web/chrome";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/web/chrome";
 
 const USED: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
 const DAY: Intl.DateTimeFormatOptions = { dateStyle: "medium" };
@@ -92,9 +92,9 @@ export const catalog = {
 		policyChanged: (fields: readonly string[], origins: readonly string[]) =>
 			`Geräterichtlinie geändert: ${LIST.format(fields)} (${LIST.format(origins)})`,
 		policyInvalid: "Die Geräterichtlinie hat ein Problem. Der nächste Start wird verweigert, bis es behoben ist:",
-		policyCheck: "Mehr dazu zeigt pi-roam config check.",
+		policyCheck: "Mehr dazu zeigt a-pi-roam config check.",
 		ownFolderOff: (origin: string) =>
-			`Deine Plugin-Ordner (pi-roam paths: plugins) werden nicht geladen: von der Geräterichtlinie festgelegt (${origin})`,
+			`Deine Plugin-Ordner (a-pi-roam paths: plugins) werden nicht geladen: von der Geräterichtlinie festgelegt (${origin})`,
 		problems: "Nicht geladene Plugins",
 		lastApply: (seq: number) => `Letztes Anwenden Nr. ${seq}`,
 		lastApplyLabel: "Zuletzt angewendet",

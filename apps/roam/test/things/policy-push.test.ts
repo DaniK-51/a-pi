@@ -58,7 +58,7 @@ import {
 	until,
 	viewer,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	type Applied,
 	type Converted,
@@ -69,8 +69,8 @@ import {
 	policySnapshot,
 	ServerRuntime,
 	thingServer,
-} from "@earendil-works/pi-roam/v1/server";
-import { type PagePerson, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/server";
+import { type PagePerson, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { editorIn } from "../../src/api/v1/testing/kind-server.ts";
 import { PolicySnapshots, ThingsStore } from "../../src/things/contract.server.ts";
 import { FilePolicy } from "../../src/things/file-policy.ts";
@@ -348,7 +348,7 @@ async function reported(field: string, state: string): Promise<void> {
  */
 async function freshPi(t: TestContext, kinds: object, layer: "pi" | "admin" = "pi"): Promise<() => void> {
 	await w.close(context);
-	const configDir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-config-")));
+	const configDir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-config-")));
 	t.after(() => rm(configDir, { recursive: true, force: true }));
 	await writeFile(join(layer === "pi" ? configDir : admin, "pi.json"), JSON.stringify({ kinds }), { mode: 0o600 });
 	const making = Promise.withResolvers<void>();
@@ -391,7 +391,7 @@ beforeEach(async () => {
 	hooks = {};
 	conversions = 0;
 	reads = 0;
-	admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-admin-")));
+	admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-admin-")));
 	w = await world(context, [LIGHTS], { admin: { folder: admin } });
 	store = await w.host.get(Store, {}, context);
 	snapshot = await w.host.registry(PolicySnapshots, context);

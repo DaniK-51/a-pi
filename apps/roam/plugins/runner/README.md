@@ -1,6 +1,6 @@
 # Session runner
 
-Runs each session's worker, the process its agents live in, as a process of its own on the machine Pi's server runs
+Runs each session's worker, the process its agents live in, as a process of its own on the machine A-Pi's server runs
 on: started when the session is first used, stopped once it has been idle a while, started again after a lost link.
 Nothing here for agents or people to call; this doc says when a session's worker runs and why it may stop.
 
@@ -18,8 +18,8 @@ Nothing here for agents or people to call; this doc says when a session's worker
 - A start not ready within 60 seconds is killed and fails.
 - A crash of a worker fails the session; it recovers by itself after a backoff (1 second, doubling with each failure
   within the hour, up to 10 minutes), or at once on a retry or a plugin apply. A stop suspends it until a retry.
-- When Pi's code on disk changed since the server started (an update without a restart), a new worker can't speak with
-  it: it exits at once, and the session says that Pi needs a restart. Sessions already running go on.
+- When A-Pi's code on disk changed since the server started (an update without a restart), a new worker can't speak with
+  it: it exits at once, and the session says that A-Pi needs a restart. Sessions already running go on.
 - A lost link is no crash: when either side's heartbeat closes the link (the worker or the server stalled), the worker
   gets 5 seconds to exit, then is killed, and the session's next use forks a new one. A second lost link within a
   minute of that recovery fails the session ("lost its link ... again within 60 s of the last"), which recovers after
@@ -32,5 +32,5 @@ Nothing here for agents or people to call; this doc says when a session's worker
 
 ## More
 
-`pi:target-api` ("Plugins": the base's required plugins, `pi.runner` among them), `pi:sessions` ("Reaching the
+`a-pi:target-api` ("Plugins": the base's required plugins, `pi.runner` among them), `a-pi:sessions` ("Reaching the
 worker"). Related plugins: `pi.sessions` (the session workspace), `pi.control` (applies, the Plugins page).

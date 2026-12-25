@@ -6,7 +6,7 @@
 // title, every key's caps side by side at the end; a tap opens the command's sheet with its keys (`CommandKeys`
 // again). A person's entry naming a command no plugin declares has Reset in place of keys.
 
-import { Button, Grid } from "@earendil-works/elanor-react";
+import { Button, Grid } from "@dani-k-51/elanor-react";
 import {
 	ErrorLine,
 	RowHeading,
@@ -17,7 +17,7 @@ import {
 	useMessages,
 	ValueRow,
 	WarningIcon,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { memo, useId, useState } from "react";
 import { CommandKeys, type KeysWrite } from "./command-keys.tsx";
 import type { EditorGroup, EditorRow } from "./editor-rows.ts";

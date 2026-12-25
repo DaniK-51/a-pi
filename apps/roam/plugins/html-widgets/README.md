@@ -12,7 +12,7 @@ widget can do, the agents' tools and who may do what.
   `make` tool (the agents get no role of their own on it: their role at its place decides), a person (Admin of what
   they make) from **+ New** by pasting the HTML.
 - **The frame**: each version runs in a sandboxed frame served from its own route (`/x/pi.html-widgets/frame`), an
-  opaque origin: no access to the Pi, its sign-in, its storage or its data.
+  opaque origin: no access to the A-Pi, its sign-in, its storage or its data.
 - **State** (`pi.state` in the widget's script): one JSON object per widget, at most 1 MiB, kept on the server across
   its versions, shared live between everyone who has it open and the agents; gone with the widget.
 - **Presence** (`pi.presence`): who has the widget open now, each with a live value their frame set; never saved.
@@ -93,7 +93,7 @@ In the widget's script:
 | Read the source | `source` | Viewer, agents only | a version's HTML as text |
 | Write | `write` | Participant | Read, and write versions, see the open frames, run code in one |
 
-- People get a widget's HTML only as the sandboxed frame runs it: HTML put into the Pi's page would run with the
+- People get a widget's HTML only as the sandboxed frame runs it: HTML put into the A-Pi's page would run with the
   person's sign-in, which is what the sandbox keeps a widget from. Without Source, a mentioned widget's HTML is not
   given to the agents.
 - Whoever may write a widget runs code in every frame of it anyway, so `run` needs Write alone.
@@ -103,11 +103,11 @@ In the widget's script:
   clears them.
 - A send by a person without Send on the session's agents, or from a widget in no session, is refused; a retried send
   is taken once; a Stop keeps it queued for the next run.
-- Live Pi data, files or machines, or more than one JSON object, are a plugin's kind with a view of its own, not a
+- Live A-Pi data, files or machines, or more than one JSON object, are a plugin's kind with a view of its own, not a
   widget.
 
 ## More
 
-`pi:target-api` section "HTML widgets: what the agents make for a person" (state, presence, open frames, `run`,
-`pi.send` and errors in full); `pi:harness` (a kind's tools). Related: `pi.markdown-documents` (text a person keeps),
+`a-pi:target-api` section "HTML widgets: what the agents make for a person" (state, presence, open frames, `run`,
+`pi.send` and errors in full); `a-pi:harness` (a kind's tools). Related: `pi.markdown-documents` (text a person keeps),
 `pi.canvas` (a board to sketch on), `pi.mentions`.

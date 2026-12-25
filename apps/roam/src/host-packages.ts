@@ -1,11 +1,11 @@
 // The packages the hosts give a plugin (Pi Roam's entry points, React, Elanor, ...), by package name, and the one rule
 // about them in a plugin's `package.json`: none may be a dependency (the host's copy is the one its code must use). The
-// sources' install refuses a package breaking it; `pi-roam plugin check` reports it.
+// sources' install refuses a package breaking it; `a-pi-roam plugin check` reports it.
 
 import { KINDS } from "./app.ts";
 
 /** Pi Roam's own package: always the host's, whatever the host packages given. */
-const ROAM = "@earendil-works/pi-roam";
+const ROAM = "@dani-k-51/a-pi-roam";
 
 /** The host packages by package name (`@base-ui/react/button` is `@base-ui/react`), Pi Roam itself among them. */
 export const HOST_PACKAGES: ReadonlySet<string> = new Set([

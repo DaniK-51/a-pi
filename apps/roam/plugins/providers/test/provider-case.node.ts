@@ -9,11 +9,11 @@ import {
 	type KindName,
 	type PersonId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { type AttemptId, flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { makeThing, ServerRuntime, Things, thingIdFor } from "@earendil-works/pi-roam/v1/server";
-import { CredentialSignIns } from "@earendil-works/pi-roam/v1/server/auth";
-import { caseServer } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type AttemptId, flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
+import { makeThing, ServerRuntime, Things, thingIdFor } from "@dani-k-51/a-pi-roam/v1/server";
+import { CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
+import { caseServer } from "@dani-k-51/a-pi-roam/v1/testing";
 import {
 	builtInModelProviders,
 	CompatibleKind,
@@ -160,7 +160,7 @@ export async function storedUnchecked(provider: ProviderId, connection: object):
 	if (changes !== 1) throw new Error(`${provider} has no stored configuration`);
 }
 
-/** Has pi.dev answer every provider's live catalog with models of these names, or fail (`catalog-service.ts`). */
+/** Has github.com/DaniK-51/a-pi answer every provider's live catalog with models of these names, or fail (`catalog-service.ts`). */
 export async function liveCatalogs(models: readonly string[] | "down"): Promise<void> {
 	const stand = await catalogs();
 	const headers = { "last-modified": "Tue, 01 Dec 2099 12:00:00 GMT", etag: '"one"' };

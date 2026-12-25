@@ -3,8 +3,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { epochOf, type FolderPath } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
+import { epochOf, type FolderPath } from "@dani-k-51/a-pi-roam/v1";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
 import { placeThreads, threadsOf } from "../anchors.ts";
 import type { Comment, CommentId } from "../contract.ts";
 import { parsePatch } from "../patch.ts";

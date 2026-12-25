@@ -9,9 +9,9 @@
 // cases. Skipped without `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PersonId, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { SignInFlow, SignIns } from "@earendil-works/pi-roam/v1/server/sign-in";
+import { BACKGROUND_CONTEXT as context, type PersonId, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { SignInFlow, SignIns } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
 import {
 	BROWSER_SKIP,
 	ids,
@@ -20,7 +20,7 @@ import {
 	pageWorld,
 	SHOTS,
 	type Viewport,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 
 import { press, THINGS_PROBE } from "../../../test/page-tools.ts";
 

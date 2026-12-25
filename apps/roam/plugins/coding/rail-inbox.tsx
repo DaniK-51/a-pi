@@ -2,7 +2,7 @@
 // inbox opens it as they do, handled by the app's frame (`InboxCommand`) while the reader is a person and the Inbox
 // isn't shown already.
 
-import type { FacetSelf } from "@earendil-works/pi-roam/v1";
+import type { FacetSelf } from "@dani-k-51/a-pi-roam/v1";
 import {
 	type Command,
 	command,
@@ -10,8 +10,8 @@ import {
 	namedContext,
 	useCommand,
 	useMessages,
-} from "@earendil-works/pi-roam/v1/web";
-import { usePhoneNavigation } from "@earendil-works/pi-roam/v1/web/chrome";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { usePhoneNavigation } from "@dani-k-51/a-pi-roam/v1/web/chrome";
 import { type ReactNode, useContext, useMemo } from "react";
 import shell from "./coding.module.css";
 import { messages } from "./messages.ts";

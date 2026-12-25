@@ -15,9 +15,9 @@ import {
 	type PluginFacet,
 	plugin,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { navigate, type RouteShape, useLinks } from "@earendil-works/pi-roam/v1/web";
-import { type ModalRouteProps, modalRouteView } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@dani-k-51/a-pi-roam/v1";
+import { navigate, type RouteShape, useLinks } from "@dani-k-51/a-pi-roam/v1/web";
+import { type ModalRouteProps, modalRouteView } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { useEffect } from "react";
 import { gone, present } from "../../../test/world-page.tsx";

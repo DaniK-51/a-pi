@@ -22,11 +22,11 @@ import {
 	until,
 	type WithTicks,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { type ConversationKey, conversationKey, type Location, switchOf } from "@earendil-works/pi-roam/v1/harness";
-import type { ToolExecutionApi } from "@earendil-works/pi-roam/v1/worker";
-import { defineTool, type HarnessTool, type HeldThing } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import { type ConversationKey, conversationKey, type Location, switchOf } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { ToolExecutionApi } from "@dani-k-51/a-pi-roam/v1/worker";
+import { defineTool, type HarnessTool, type HeldThing } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { Forward, ForwardName, MachineForwards, Port, type PortsKind } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { portsPlugin } from "./plugin.ts";

@@ -1,4 +1,4 @@
-// `pi-roam migrate` over a data directory (`src/migrate/migrate.ts`, ERNDL-1192): the directory itself never edited
+// `a-pi-roam migrate` over a data directory (`src/migrate/migrate.ts`, ERNDL-1192): the directory itself never edited
 // (a converted, checked copy takes its place, the old one kept beside it, the cache moved over, the backup's upload
 // heads left out); a dry run changes nothing and leaves no copy; a refusal changes nothing; a swap cut off is finished
 // by the next run; and the reset build's start refuses a pre-reset directory (`pre-reset-check.ts`).
@@ -105,7 +105,7 @@ describe("changing nothing", () => {
 
 describe("the reset build's start", () => {
 	it("refuses a pre-reset directory before opening anything, and starts on a converted one", async () => {
-		assert.throws(() => refusePreResetData(data), /convert it first with pi-roam migrate/);
+		assert.throws(() => refusePreResetData(data), /convert it first with a-pi-roam migrate/);
 		await migrateDataDir(data, { dryRun: false, now: NOW });
 		refusePreResetData(data);
 		refusePreResetData(join(root, "none"));

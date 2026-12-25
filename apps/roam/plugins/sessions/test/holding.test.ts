@@ -24,16 +24,16 @@ import {
 	type SessionId,
 	str,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { thingInterface, thingServer } from "@earendil-works/pi-roam/v1/server";
-import { within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { thingInterface, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { within } from "@dani-k-51/a-pi-roam/v1/testing";
 import {
 	HeldThings,
 	type Holding,
 	interfaceSlot,
 	thingHarness,
 	thingTools,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { type HarnessWorld, harnessWorld } from "../../../test/harness-world.ts";
 import { DEVICES, Local } from "../../../test/things/devices.ts";
 import { BY } from "../../../test/things/kind-server.ts";

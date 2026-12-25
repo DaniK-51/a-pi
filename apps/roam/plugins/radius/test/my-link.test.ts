@@ -5,8 +5,8 @@
 // caller who is no person refused. One server for the file: every case makes people of its own.
 
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PersonId, type PiRoamPrincipal, until } from "@earendil-works/pi-roam/v1";
-import { SignInFlow } from "@earendil-works/pi-roam/v1/server/sign-in";
+import { BACKGROUND_CONTEXT as context, type PersonId, type PiRoamPrincipal, until } from "@dani-k-51/a-pi-roam/v1";
+import { SignInFlow } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
 import {
 	owner as machineOwner,
 	person,
@@ -14,12 +14,12 @@ import {
 	type TestServer,
 	testServer,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { MyRadiusLink, type RadiusLink } from "../own.ts";
 import { ADMISSION_PROVIDER, RemoteOwnerSignIn, rosterProvider } from "../remote-identities.ts";
 
 /** Radius's own gateway and the settings of an account at its shell. */
-const GATEWAY = "https://radius.pi.dev";
+const GATEWAY = "https://radius.github.com/DaniK-51/a-pi";
 const ACCOUNT = "https://radius.earendil.com/account";
 
 let t: TestServer;

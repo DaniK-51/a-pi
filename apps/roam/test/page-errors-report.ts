@@ -3,8 +3,8 @@
 // as a person's page, and a frame in a plugin's published web script, at the first place its text holds a needle, so
 // the server maps it to the plugin's file as it maps a browser's frame.
 
-import { BACKGROUND_CONTEXT, type Context, type PluginPath, until, WebScripts } from "@earendil-works/pi-roam/v1";
-import { type PagePerson, type TestServer, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT, type Context, type PluginPath, until, WebScripts } from "@dani-k-51/a-pi-roam/v1";
+import { type PagePerson, type TestServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { PageErrors, type PageFrame } from "../src/page-errors.ts";
 
 /** An error to report: its message and frames (the innermost first). */

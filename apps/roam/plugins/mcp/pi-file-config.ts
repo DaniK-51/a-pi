@@ -5,8 +5,8 @@
 // stdio folder that isn't a full path. `timeout` and `protocol` are kept, reported as not applied. Reasons never quote a
 // value (`file-entries.ts`). Pure: placement on This device is `pi-file.ts`'s.
 
-import { checkValue, isFullPath, type JsonValue } from "@earendil-works/pi-roam/v1";
-import { validateMcpServerConfig } from "@earendil-works/pi-roam/v1/server";
+import { checkValue, isFullPath, type JsonValue } from "@dani-k-51/a-pi-roam/v1";
+import { validateMcpServerConfig } from "@dani-k-51/a-pi-roam/v1/server";
 import { McpServerInput } from "./contract.ts";
 import { ADDRESS_CREDENTIALS, carriesCredentials, hasVariable, isObject, UNEXPANDED } from "./file-entries.ts";
 
@@ -73,7 +73,7 @@ type Checked =
 	| { readonly kind: "transport"; readonly transport: McpServerInput["transport"] }
 	| { readonly kind: "refused"; readonly reason: string };
 
-/** The transport of an entry pi-mcp checked: its address, or its program with a folder that is a full path. */
+/** The transport of an entry a-pi-mcp checked: its address, or its program with a folder that is a full path. */
 function transportOf(result: Exclude<ReturnType<typeof validateMcpServerConfig>, { kind: "invalid" }>): Checked {
 	if (result.kind === "http") {
 		const { url } = result.config;

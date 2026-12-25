@@ -1,5 +1,5 @@
-// The copied colour maths (`color-space.ts`) against its origin, pi-tui's `oklab.ts` and `colors.ts`. Pins: OKHSL to
-// sRGB, sRGB to OKHSL and OKLCH, and OKLCH to sRGB with gamut mapping give what pi-tui's `okhslColor`,
+// The copied colour maths (`color-space.ts`) against its origin, a-pi-tui's `oklab.ts` and `colors.ts`. Pins: OKHSL to
+// sRGB, sRGB to OKHSL and OKLCH, and OKLCH to sRGB with gamut mapping give what a-pi-tui's `okhslColor`,
 // `colorToOkhsl`, `colorToOklch` and `colorToRgb(oklchColor(…))` gave for the same inputs (values computed by them;
 // a change there is mirrored in the copy and here).
 
@@ -11,7 +11,7 @@ const close = (actual: number, expected: number) =>
 	assert.ok(Math.abs(actual - expected) < 1e-5, `${actual} ≉ ${expected}`);
 
 describe("the copied colour maths", () => {
-	it("turns OKHSL into the sRGB pi-tui's okhslColor gives", () => {
+	it("turns OKHSL into the sRGB a-pi-tui's okhslColor gives", () => {
 		const pins: [[number, number, number], [number, number, number]][] = [
 			[
 				[20, 0.92, 0.5],
@@ -41,7 +41,7 @@ describe("the copied colour maths", () => {
 		for (const [[h, s, l], [r, g, b]] of pins) assert.deepEqual(okhslToRgb(h, s, l), { r, g, b });
 	});
 
-	it("turns sRGB into the OKHSL and OKLCH pi-tui's colorToOkhsl and colorToOklch give", () => {
+	it("turns sRGB into the OKHSL and OKLCH a-pi-tui's colorToOkhsl and colorToOklch give", () => {
 		const pins: [[number, number, number], [number, number, number], [number, number, number]][] = [
 			[
 				[234, 230, 227],
@@ -80,7 +80,7 @@ describe("the copied colour maths", () => {
 		}
 	});
 
-	it("maps OKLCH outside the gamut to the sRGB pi-tui's colorToRgb gives", () => {
+	it("maps OKLCH outside the gamut to the sRGB a-pi-tui's colorToRgb gives", () => {
 		assert.deepEqual(oklchToRgb({ l: 1, c: 0.3, h: 150 }), { r: 255, g: 255, b: 255 });
 		assert.deepEqual(oklchToRgb({ l: 0.7, c: 0.4, h: 30 }), { r: 255, g: 101, b: 81 });
 		assert.deepEqual(oklchToRgb({ l: 0.5, c: 0.1, h: 250 }), { r: 50, g: 102, b: 154 });

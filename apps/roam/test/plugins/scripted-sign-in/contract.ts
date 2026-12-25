@@ -2,14 +2,14 @@
 // case says, step by step, so that a page meets each state a provider's flow may bring about. The case drives it from
 // the test process (`test/scripted-sign-in.node.ts`).
 
-import { arr, lit, method, obj, opt, plugin, type Static, str, union } from "@earendil-works/pi-roam/v1";
-import type { FlowName } from "@earendil-works/pi-roam/v1/auth";
+import { arr, lit, method, obj, opt, plugin, type Static, str, union } from "@dani-k-51/a-pi-roam/v1";
+import type { FlowName } from "@dani-k-51/a-pi-roam/v1/auth";
 
 const scripted = plugin("roam-test-scripted-sign-in");
 
 /**
  * The flow: made here (test code), not a kind's. It signs in by `oauth`, in the browser, and by `key` and `code`, both
- * labelled "Paste a code instead". Its failures are pi-ai's.
+ * labelled "Paste a code instead". Its failures are a-pi-ai's.
  */
 export const SCRIPTED_FLOW = "roam-test-scripted-sign-in.login" as FlowName;
 

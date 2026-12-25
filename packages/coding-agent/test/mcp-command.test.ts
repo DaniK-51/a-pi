@@ -21,7 +21,7 @@ describe("pi mcp", () => {
 		dir?: string,
 		providerToken?: (provider: string) => Promise<string | undefined>,
 	) {
-		const agentDir = dir ?? mkdtempSync(join(tmpdir(), "pi-mcp-command-"));
+		const agentDir = dir ?? mkdtempSync(join(tmpdir(), "a-pi-mcp-command-"));
 		if (!dir) dirs.push(agentDir);
 		if (servers) writeFileSync(join(agentDir, "mcp.json"), JSON.stringify({ mcpServers: servers }));
 		const output: string[] = [];

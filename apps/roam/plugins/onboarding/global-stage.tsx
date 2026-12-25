@@ -7,10 +7,10 @@
 // provider connected in the tour lands there. The card and the box are sibling trees of the shell, and an element is no
 // page slot's value, so the shell wraps its frame in this provider and both read it (`useGlobalStage`).
 
-import type { ThingId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { useComponent } from "@earendil-works/pi-roam/v1/web";
-import { type GlobalThings, GlobalThingsOf } from "@earendil-works/pi-roam/v1/web/home";
-import { useNearestDefaults } from "@earendil-works/pi-roam/v1/web/sessions";
+import type { ThingId, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { useComponent } from "@dani-k-51/a-pi-roam/v1/web";
+import { type GlobalThings, GlobalThingsOf } from "@dani-k-51/a-pi-roam/v1/web/home";
+import { useNearestDefaults } from "@dani-k-51/a-pi-roam/v1/web/sessions";
 import {
 	createContext,
 	type Dispatch,

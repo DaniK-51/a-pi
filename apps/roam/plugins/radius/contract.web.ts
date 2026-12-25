@@ -1,10 +1,10 @@
-// The Radius plugin's web contract (`@earendil-works/pi-roam/v1/web/radius`, target §18): the components it offers others, as
+// The Radius plugin's web contract (`@dani-k-51/a-pi-roam/v1/web/radius`, target §18): the components it offers others, as
 // tokens (its symbol, its sign-in, its offer of remote access); their implementations come with the plugin's web facet
 // (`Components`).
 
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { plugin } from "@earendil-works/pi-roam/v1/web";
-import type { SignInPressState } from "@earendil-works/pi-roam/v1/web/auth";
+import type { WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { plugin } from "@dani-k-51/a-pi-roam/v1/web";
+import type { SignInPressState } from "@dani-k-51/a-pi-roam/v1/web/auth";
 import type { ReactNode } from "react";
 
 /** The plugin's names on the page: its component tokens. */
@@ -13,7 +13,7 @@ const radiusWeb = plugin("pi.radius");
 /**
  * Radius's symbol (`radius-symbol.tsx`), decorative (its name stands beside it), in the page's four logo tokens, at the
  * place's `--provider-mark-size`, else the icon size: the brand only this plugin supplies, which the providers' marks
- * draw for pi-ai's built-in provider type `radius` (absent with this plugin off: they draw its letter or the brain
+ * draw for a-pi-ai's built-in provider type `radius` (absent with this plugin off: they draw its letter or the brain
  * icon instead).
  */
 export const RadiusMark = radiusWeb.component<Record<never, never>>("mark");

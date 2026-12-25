@@ -1,11 +1,11 @@
-// The providers plugin's page contract (`@earendil-works/pi-roam/v1/web/providers`, target §14, §18).
+// The providers plugin's page contract (`@dani-k-51/a-pi-roam/v1/web/providers`, target §14, §18).
 // Its tokens' components are the web facet's, so a live apply changes them on every open page. `useSessionModels`
 // holds each provider's `ModelProviderModels` once for the page, shared across sessions and components, and answers a
 // hold's states, so a reader says a refusal or a failure instead of waiting for good. `firstOffered` is the one rule for
 // the model a new session uses while Session defaults name none.
 
-import type { Context, KindName, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { ModelChoice } from "@earendil-works/pi-roam/v1/harness";
+import type { Context, KindName, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { ModelChoice } from "@dani-k-51/a-pi-roam/v1/harness";
 import {
 	type CommandResult,
 	type PreHold,
@@ -14,7 +14,7 @@ import {
 	useHeld,
 	useHeldEach,
 	useMessages,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { type Ref as ReactRef, useMemo, useState } from "react";
 import {
 	type ListedProvider,
@@ -213,8 +213,8 @@ export type PromptCacheSettingsProps = {
 
 /**
  * A model provider's prompt cache settings in its Settings part (`ModelProvider`'s `promptCache`), shown only while
- * its models have prompt cache tiers (pi-ai's `model.promptCache`, as the server reads them from the provider's
- * definitions): a heading, then "Cache retention  Short (5 minutes) ›" (pi-ai's tiers, each with the lifetimes its
+ * its models have prompt cache tiers (a-pi-ai's `model.promptCache`, as the server reads them from the provider's
+ * definitions): a heading, then "Cache retention  Short (5 minutes) ›" (a-pi-ai's tiers, each with the lifetimes its
  * models give it) and the "Keep cache warm" switch, each changed at once; the refusal under them. Any model provider
  * kind's Settings part renders it.
  */

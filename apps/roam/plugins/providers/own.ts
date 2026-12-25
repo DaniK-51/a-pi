@@ -16,7 +16,7 @@ import {
 	union,
 	unknown,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	type BuiltInModelProvider,
 	builtInKindOf,
@@ -87,7 +87,7 @@ export const WorkerDefinitions = providersPlugin.remote("worker-definitions", {
 });
 
 /**
- * The pi-ai provider type whose accounts a model provider of kind `kind` has, for this plugin's own kinds (a built-in
+ * The a-pi-ai provider type whose accounts a model provider of kind `kind` has, for this plugin's own kinds (a built-in
  * kind's provider, `COMPATIBLE_TYPE` for a compatible endpoint); `undefined` for another plugin's kind.
  */
 export function accountTypeOf(kind: KindName): ProviderTypeId | undefined {
@@ -95,7 +95,7 @@ export function accountTypeOf(kind: KindName): ProviderTypeId | undefined {
 	const prefix = `${providersPlugin.name}.`;
 	if (!kind.startsWith(prefix)) return undefined;
 	const found = builtInKindOf(kind.slice(prefix.length));
-	// A built-in kind is named after its pi-ai provider's id.
+	// A built-in kind is named after its a-pi-ai provider's id.
 	return found?.name === kind ? (kind.slice(prefix.length) as ProviderTypeId) : undefined;
 }
 

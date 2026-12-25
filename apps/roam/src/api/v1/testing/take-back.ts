@@ -2,7 +2,7 @@
 // and each it changed set back by the writes production uses, so what follows a removal follows here too (the kinds'
 // hooks, the sessions' workers, the caches). It tries what it knows; `ServerRows` proves the outcome.
 
-import type { Context } from "@earendil-works/chord/context";
+import type { Context } from "@dani-k-51/chord/context";
 import type {
 	GroupId,
 	PersonId,
@@ -12,10 +12,10 @@ import type {
 	ThingOrWorkspaceId,
 	ViewId,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { withTicks } from "@earendil-works/pi-roam/v1";
-import { SignIns } from "@earendil-works/pi-roam/v1/server/sign-in";
-import { type SessionDefaultsId, SessionDefaultsKind } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { withTicks } from "@dani-k-51/a-pi-roam/v1";
+import { SignIns } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
+import { type SessionDefaultsId, SessionDefaultsKind } from "@dani-k-51/a-pi-roam/v1/sessions";
 import { ThingMarks, ThingsStore } from "../../../things/contract.server.ts";
 import type { Item, Party, Source } from "../../../things/contract.ts";
 import type { Role } from "../../../things/rungs.ts";

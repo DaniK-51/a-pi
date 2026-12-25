@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, withCancel } from "@dani-k-51/a-pi-roam/v1";
 import { collected } from "../../../test/until.ts";
 import { KeyedLine } from "../keyed-line.ts";
 

@@ -2,8 +2,8 @@
 // Types only, but a folder goes through the placed spelling's mint: no machine asked, so a test folder is placed only
 // where the test made it real, `realpath` first.
 
-import type { Brand, Contract } from "@earendil-works/chord";
-import type { EntryId } from "@earendil-works/pi-durable";
+import type { Brand, Contract } from "@dani-k-51/chord";
+import type { EntryId } from "@dani-k-51/a-pi-durable";
 import type {
 	EpochMs,
 	FolderPath,
@@ -17,9 +17,9 @@ import type {
 	SignInId,
 	ThingId,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import type { ModelId } from "@earendil-works/pi-roam/v1/providers";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { ModelId } from "@dani-k-51/a-pi-roam/v1/providers";
 import { mintedFolder } from "../shared/ids.ts";
 
 /** Full folder path `path` minted as a placed folder is (`mintedFolder`: joined, `FolderPath`'s schema checked). */
@@ -64,7 +64,7 @@ export const ids = {
 	conversation: (key: string) => key as ConversationKey,
 	/** A transcript entry's id (Durable's `EntryId`). */
 	entry: (id: number) => id as EntryId,
-	/** A model's id within its model provider (pi-ai's `Model.id`). */
+	/** A model's id within its model provider (a-pi-ai's `Model.id`). */
 	model: (id: string) => id as ModelId,
 	/** A plugin's name as it declares it (a test plugin's, a fixture's). */
 	plugin: (name: string) => name as PluginName,

@@ -24,7 +24,7 @@ import {
 	type PersonId,
 	type Source,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -33,7 +33,7 @@ import {
 	openPage,
 	PHONE,
 	thingsStore,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { TRACK_TRAVERSALS, TRAVERSALS_SETTLED } from "../../../test/held-traversals.ts";
 import {
 	at,

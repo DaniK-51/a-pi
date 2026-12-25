@@ -1,4 +1,4 @@
-// A machine's kept terminals (`KeptTerminals`): pi-env's kept terminal calls bound to one pi-env connection.
+// A machine's kept terminals (`KeptTerminals`): a-pi-env's kept terminal calls bound to one a-pi-env connection.
 
 import {
 	attachTerminal,
@@ -6,7 +6,7 @@ import {
 	closeTerminal,
 	listTerminals,
 	openTerminal,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1/server";
 import type { KeptTerminals } from "./contract.server.ts";
 
 /** The kept terminals of the machine behind `connection`. */

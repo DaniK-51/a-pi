@@ -12,13 +12,13 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { CodingApp } from "@earendil-works/pi-roam/v1/coding";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { componentOf, homePath, PageView, usePageView } from "@earendil-works/pi-roam/v1/web";
-import { TitleBarItem } from "@earendil-works/pi-roam/v1/web/chrome";
-import { BuildingLogo, type BuildingLogoProps, Hero, type HeroProps } from "@earendil-works/pi-roam/v1/web/home";
-import { AttachDrop, TranscriptDock } from "@earendil-works/pi-roam/v1/web/transcript";
+import { BACKGROUND_CONTEXT as context, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { CodingApp } from "@dani-k-51/a-pi-roam/v1/coding";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { componentOf, homePath, PageView, usePageView } from "@dani-k-51/a-pi-roam/v1/web";
+import { TitleBarItem } from "@dani-k-51/a-pi-roam/v1/web/chrome";
+import { BuildingLogo, type BuildingLogoProps, Hero, type HeroProps } from "@dani-k-51/a-pi-roam/v1/web/home";
+import { AttachDrop, TranscriptDock } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { type ReactNode, useEffect } from "react";
 import { present } from "../../../test/world-page.tsx";

@@ -15,12 +15,12 @@ import {
 	type PluginFacet,
 	type TableItem,
 	untilAborted,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	ShellEnv,
 	type ShellVariableFollower,
 	ShellVariableFollowers,
-} from "@earendil-works/pi-roam/v1/server/shell-env";
+} from "@dani-k-51/a-pi-roam/v1/server/shell-env";
 
 /** The stand-in: its facet, what is set, what each follower follows, and `set`, a change of the shell's variables. */
 export type ShellStandIn = {

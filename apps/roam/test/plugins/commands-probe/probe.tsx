@@ -20,14 +20,14 @@ import {
 	usePageCommands,
 	usePopup,
 	useSheet,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	CommandScopeProvider,
 	type KeyDecision,
 	type KeyRulesValue,
 	NamedCommandScope,
 	useMainCommandScope,
-} from "@earendil-works/pi-roam/v1/web/kit";
+} from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { type ReactNode, useState } from "react";
 import {
 	Bigger,

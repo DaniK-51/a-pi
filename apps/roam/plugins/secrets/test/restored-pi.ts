@@ -11,18 +11,18 @@ import { existsSync } from "node:fs";
 import { copyFile, mkdir, mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { encodeSnapshot } from "@earendil-works/chord/sync";
+import { encodeSnapshot } from "@dani-k-51/chord/sync";
 import {
 	BACKGROUND_CONTEXT as context,
 	type JsonValue,
 	type Reference,
 	type ThingId,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { FileSystemSyncRemote, NodeExecutionEnv, OneThing, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { RestoreCarryOvers } from "@earendil-works/pi-roam/v1/server/backup";
-import { owner, type TestServer, testServer, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { FileSystemSyncRemote, NodeExecutionEnv, OneThing, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+import { RestoreCarryOvers } from "@dani-k-51/a-pi-roam/v1/server/backup";
+import { owner, type TestServer, testServer, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { restoreServerStore } from "../../../test/server-restore.ts";
 import { type Sealed, Secrets, withSecret } from "../contract.server.ts";
 import { FileVaultKind, VaultRecovery } from "../contract.ts";
@@ -90,7 +90,7 @@ export type RestoreOptions = {
  */
 export async function backUp({ midMigration = false }: { readonly midMigration?: boolean } = {}): Promise<Backup> {
 	// Leave room for the servers' Unix sockets on macOS.
-	const root = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-c-")));
+	const root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-c-")));
 	let oldPi: TestServer | undefined;
 	try {
 		const folder = join(root, "backup");

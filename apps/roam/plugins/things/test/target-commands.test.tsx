@@ -12,11 +12,11 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, PublicBase, Workspace, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { HostedView } from "@earendil-works/pi-roam/v1/web";
-import { CommandScopeProvider, useMainCommandScope } from "@earendil-works/pi-roam/v1/web/kit";
-import { TargetCommands } from "@earendil-works/pi-roam/v1/web/things";
+import { BACKGROUND_CONTEXT as context, PublicBase, Workspace, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { HostedView } from "@dani-k-51/a-pi-roam/v1/web";
+import { CommandScopeProvider, useMainCommandScope } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { TargetCommands } from "@dani-k-51/a-pi-roam/v1/web/things";
 import { waitFor } from "@testing-library/dom";
 import type { ReactNode } from "react";
 import { menuClosed, menuRows, openMenu, pickRow } from "../../../test/command-menu.ts";

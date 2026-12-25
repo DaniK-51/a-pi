@@ -11,7 +11,7 @@ import {
 	type SystemMessage,
 	type ToolResultMessage,
 	type UserMessage,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/worker";
 import type { NestedCall, Step, StepMessage, Usage } from "./own.ts";
 
 /** How many characters of a message's text a step keeps as its preview. */
@@ -105,7 +105,7 @@ function resultOf(message: ToolResultMessage): StepMessage {
 	};
 }
 
-/** The calls a tool recorded in pi-ai's `nestedCalls`. */
+/** The calls a tool recorded in a-pi-ai's `nestedCalls`. */
 function recordedCalls(recorded: NestedToolCalls): NestedCall[] {
 	return recorded.calls.map((call) => ({
 		name: call.name,
@@ -160,7 +160,7 @@ function systemOf(message: SystemMessage): StepMessage {
 	};
 }
 
-/** The fields of pi-ai's usage the view shows, its cost summed. */
+/** The fields of a-pi-ai's usage the view shows, its cost summed. */
 function usageOf(usage: AssistantMessage["usage"]): Usage {
 	return {
 		input: usage.input,

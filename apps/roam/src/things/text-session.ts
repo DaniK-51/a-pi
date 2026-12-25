@@ -21,7 +21,7 @@ import {
 	type NativeWatchable,
 	type RefState,
 	type Watchable,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import type { AnchorRange, TextAnchor } from "./text-anchor.ts";
 import { TextClient } from "./text-client.ts";
@@ -573,7 +573,7 @@ async function within(work: Promise<unknown>, ms: number): Promise<boolean> {
 
 /** What a flush of an ended session hears: its edits were not sent. */
 function notSent() {
-	return new Error("pi-roam: the shared text's session ended with edits not sent");
+	return new Error("a-pi-roam: the shared text's session ended with edits not sent");
 }
 
 /** The refusal a reopen reports when it gave up batches nobody could say were taken. */

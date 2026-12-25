@@ -29,8 +29,8 @@ import {
 	type PathRow,
 	type SessionId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	AddIcon,
 	AddThing,
@@ -52,8 +52,8 @@ import {
 	useWatch,
 	useWorkspace,
 	type ViewRoute,
-} from "@earendil-works/pi-roam/v1/web";
-import { PlaceDefaultsCommands, PlacePage, usePlaceActs } from "@earendil-works/pi-roam/v1/web/sessions";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { PlaceDefaultsCommands, PlacePage, usePlaceActs } from "@dani-k-51/a-pi-roam/v1/web/sessions";
 import { useState } from "react";
 import { type CodingRoute, SETTINGS } from "./app-route.ts";
 import { Project } from "./contract.ts";

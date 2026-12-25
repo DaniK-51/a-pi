@@ -23,16 +23,16 @@ import {
 	sortedSplices,
 	type Watchable,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Machine, MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { callerKey, callerOfPrincipal, givesTo, type KeptTerminal, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Machine, MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import { callerKey, callerOfPrincipal, givesTo, type KeptTerminal, Things } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	type KeptTerminals,
 	MachineConnections,
 	type MachineKeep,
 	machineDenial,
 	reachMachine,
-} from "@earendil-works/pi-roam/v1/server/environments";
+} from "@dani-k-51/a-pi-roam/v1/server/environments";
 import {
 	codeOf,
 	killRefused,

@@ -16,8 +16,8 @@ import {
 	type PiRoamPrincipal,
 	type Static,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import type { MachineFetch } from "@earendil-works/pi-roam/v1/environments";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { MachineFetch } from "@dani-k-51/a-pi-roam/v1/environments";
 import {
 	type Block,
 	completeMcpSignIn,
@@ -32,15 +32,15 @@ import {
 	ThingBlocks,
 	Things,
 	waitForLoopbackSignIn,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	type CredentialFlow,
 	type CredentialInteraction,
 	OAUTH_CALLBACK_PATH,
 	type OAuthReturnHandler,
 	returnPageHtml,
-} from "@earendil-works/pi-roam/v1/server/auth";
-import { type MachineKeep, machineFetch } from "@earendil-works/pi-roam/v1/server/environments";
+} from "@dani-k-51/a-pi-roam/v1/server/auth";
+import { type MachineKeep, machineFetch } from "@dani-k-51/a-pi-roam/v1/server/environments";
 import { type Challenge, McpConnection } from "./connection.ts";
 import { type McpServerId, McpServerKind } from "./contract.ts";
 import { type FileCredential, type FileTarget, type McpCredential, PI_CLIENT, targetKey } from "./credential.ts";
@@ -102,7 +102,7 @@ export function mcpSignInFlow(returns: () => OAuthReturnHandler | undefined): Cr
 					throw failureOf(error, https !== undefined);
 				});
 				const credential: McpCredential = { url, state };
-				// pi-mcp's state is JSON (its stores write it as files).
+				// a-pi-mcp's state is JSON (its stores write it as files).
 				return credential as unknown as JsonValue;
 			} finally {
 				await watch.stop();
@@ -155,7 +155,7 @@ export function mcpFilesSignInFlow(
 				},
 			);
 			const credential: FileCredential = { target, state };
-			// pi-mcp's state is JSON (its stores write it as files); the target is the files kind's JSON.
+			// a-pi-mcp's state is JSON (its stores write it as files); the target is the files kind's JSON.
 			return credential as unknown as JsonValue;
 		},
 	};
@@ -182,7 +182,7 @@ function secure(url: URL): boolean {
 	return url.protocol === "https:" || isLoopback(url);
 }
 
-/** A challenge as pi-mcp takes it. */
+/** A challenge as a-pi-mcp takes it. */
 function challengeOf(challenge: Challenge): OAuthChallenge {
 	const { resourceMetadataUrl, scope, error } = challenge;
 	return {
@@ -192,7 +192,7 @@ function challengeOf(challenge: Challenge): OAuthChallenge {
 	};
 }
 
-/** A kept challenge as pi-mcp takes it (`""`: none). */
+/** A kept challenge as a-pi-mcp takes it (`""`: none). */
 function keptChallengeOf({ resourceMetadataUrl, scope, error }: Static<typeof KeptChallenge>): OAuthChallenge {
 	return {
 		...(resourceMetadataUrl === "" || !URL.canParse(resourceMetadataUrl)

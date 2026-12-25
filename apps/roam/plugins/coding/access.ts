@@ -4,8 +4,8 @@
 // `ownAccess`), which the rail's mark reads: rows set at the place itself (Share's `from` null; access from above shows
 // on the place that gives it), owners, agents and the reader left out.
 
-import type { PersonId, RowAccess, ShareRow, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { usePeople, useWorkspace } from "@earendil-works/pi-roam/v1/web";
+import type { PersonId, RowAccess, ShareRow, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { usePeople, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 
 /** What the hook reads of the place's workspace. */

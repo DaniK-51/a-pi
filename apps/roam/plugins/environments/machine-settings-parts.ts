@@ -1,8 +1,8 @@
 // What other plugins add to every machine's Settings part (target §7): a registry of parts, drawn in plugin order.
 // A part holds what it shows itself and draws nothing for a person its own objects don't admit.
 
-import { type ComposeContext, collectedByKey, type RegistryTable, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { useRegistry } from "@earendil-works/pi-roam/v1/web";
+import { type ComposeContext, collectedByKey, type RegistryTable, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
 import { type ComponentType, createElement, Fragment } from "react";
 import type { MachineId } from "./contract.ts";
 import { environmentsPlugin } from "./plugin.ts";

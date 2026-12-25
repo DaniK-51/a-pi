@@ -1,7 +1,7 @@
 // French catalog for pi.backup.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/backup";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/backup";
 
 /** How a time shows (a state's start, a backup's last one): one options object, so one formatter per language. */
 const WHEN: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };
@@ -125,6 +125,6 @@ export const catalog = {
 		restoreElsewhere: "Les modifications faites ailleurs pendant la restauration ne sont pas conservées.",
 		restoreCancel: "Annuler",
 		notSupervised:
-			"Rien ne redémarrerait ce Pi après la restauration : il s’exécute au premier plan (pi-roam server). Démarrez-le avec pi-roam start, puis lancez la restauration.",
+			"Rien ne redémarrerait ce Pi après la restauration : il s’exécute au premier plan (a-pi-roam server). Démarrez-le avec a-pi-roam start, puis lancez la restauration.",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

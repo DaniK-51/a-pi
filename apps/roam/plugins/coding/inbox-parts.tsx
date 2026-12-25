@@ -1,9 +1,9 @@
 // Requester and place labels, feedback and timestamps shared by the Inbox views.
 
-import { EmptyState, Heading, IconButton, SearchDialog, Stack, Strong, Text } from "@earendil-works/elanor-react";
-import type { EntryId } from "@earendil-works/pi-durable";
-import { checkValue, type EpochMs, type RequestView } from "@earendil-works/pi-roam/v1";
-import { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
+import { EmptyState, Heading, IconButton, SearchDialog, Stack, Strong, Text } from "@dani-k-51/elanor-react";
+import type { EntryId } from "@dani-k-51/a-pi-durable";
+import { checkValue, type EpochMs, type RequestView } from "@dani-k-51/a-pi-roam/v1";
+import { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
 import {
 	ActionRow,
 	ErrorLine,
@@ -14,10 +14,10 @@ import {
 	RowList,
 	TaskAltIcon,
 	useMessages,
-} from "@earendil-works/pi-roam/v1/web";
-import { PersonInitial } from "@earendil-works/pi-roam/v1/web/chrome";
-import { usePlaceAt } from "@earendil-works/pi-roam/v1/web/kit";
-import { TimeAgo } from "@earendil-works/pi-roam/v1/web/sessions";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { PersonInitial } from "@dani-k-51/a-pi-roam/v1/web/chrome";
+import { usePlaceAt } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { TimeAgo } from "@dani-k-51/a-pi-roam/v1/web/sessions";
 import { type ComponentType, type ReactNode, useCallback, useState } from "react";
 import styles from "./inbox.module.css";
 import { messages } from "./messages.ts";

@@ -27,9 +27,9 @@ import {
 	type Reference,
 	until,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { fauxProvider, mergeHeaders } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1";
+import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
+import { fauxProvider, mergeHeaders } from "@dani-k-51/a-pi-roam/v1/worker";
 import { alive, publishPid, startedPid } from "../../../test/program.ts";
 import { eventually } from "../../../test/until.ts";
 import type { ConfigRevision, ProviderId } from "../contract.ts";
@@ -112,7 +112,7 @@ let folder: string;
 
 beforeEach(async () => {
 	shell = shellStandIn();
-	folder = await mkdtemp(join(tmpdir(), "pi-roam-store-configuration-"));
+	folder = await mkdtemp(join(tmpdir(), "a-pi-roam-store-configuration-"));
 	s = await providersServer(
 		Object.values(KINDS).map(({ Kind, provider }) => ({ flow: flowOf(Kind), provider })),
 		[

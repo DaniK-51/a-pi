@@ -19,11 +19,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId, until, withTicks } from "@earendil-works/pi-roam/v1";
-import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import { AgentConversation, AgentKind, ConversationChoice } from "@earendil-works/pi-roam/v1/sessions";
-import { ids, PHONE, ROOT_CONVERSATION } from "@earendil-works/pi-roam/v1/testing";
-import { Menu, navigate, useHeld, useMe } from "@earendil-works/pi-roam/v1/web";
+import { BACKGROUND_CONTEXT as context, type SessionId, until, withTicks } from "@dani-k-51/a-pi-roam/v1";
+import { ModelProvider } from "@dani-k-51/a-pi-roam/v1/providers";
+import { AgentConversation, AgentKind, ConversationChoice } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { ids, PHONE, ROOT_CONVERSATION } from "@dani-k-51/a-pi-roam/v1/testing";
+import { Menu, navigate, useHeld, useMe } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useRef } from "react";
 import { asAgent } from "../../../test/component-world.node.ts";

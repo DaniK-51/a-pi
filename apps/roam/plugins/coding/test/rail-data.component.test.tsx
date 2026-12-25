@@ -8,7 +8,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ManagedThingsList, Workspace } from "@earendil-works/pi-roam/v1";
+import { ManagedThingsList, Workspace } from "@dani-k-51/a-pi-roam/v1";
 import { waitFor } from "@testing-library/dom";
 import { at, type CodingTree, codingPage } from "../../../test/coding-page.tsx";
 import { present } from "../../../test/world-page.tsx";

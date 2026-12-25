@@ -1,8 +1,8 @@
 // What the secrets plugin's component tests do in the test process: the recovery key as the server tells its owner, and a
 // vault change stopped on its way, as a Pi stopped in it leaves one.
 
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { caseServer, owner } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { caseServer, owner } from "@dani-k-51/a-pi-roam/v1/testing";
 import { FileVaultKind, VaultRecovery } from "../contract.ts";
 import { VaultMigration } from "../vault-migration.ts";
 

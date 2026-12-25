@@ -2,7 +2,7 @@
 // carries them in `RegisteredKind.policy`), so a reader never assembles them. Declaration policy the types can't
 // express is thrown here, at registration.
 
-import type { KindName, Schema } from "@earendil-works/pi-roam/v1";
+import type { KindName, Schema } from "@dani-k-51/a-pi-roam/v1";
 import type { KindInfo } from "./kind.ts";
 import { checkWithholds } from "./locked-table.ts";
 

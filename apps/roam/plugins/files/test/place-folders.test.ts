@@ -13,11 +13,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type Reference, until, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { PlaceFoldersOf } from "@earendil-works/pi-roam/v1/server/files";
-import { ids, person, type TestServer, testServer, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type Reference, until, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
+import { PlaceFoldersOf } from "@dani-k-51/a-pi-roam/v1/server/files";
+import { ids, person, type TestServer, testServer, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { Control, type Mode } from "../../../test/plugins/place-source/contract.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
@@ -82,7 +82,7 @@ async function folderIs(ref: Reference<typeof PlaceFoldersOf>, expected: readonl
 
 describe("a place's folders", () => {
 	it("reach a person with Read at once from a source contributed after they were refused", async (t) => {
-		const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-place-")));
+		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-place-")));
 		t.after(() => rm(dir, { recursive: true, force: true }));
 		await writeFile(join(dir, "a.txt"), "hello");
 		const pi = await server.host.root(async (ctx) => (await thingsStore(server.host, ctx)).pi, context);

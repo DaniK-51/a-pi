@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it, mock } from "node:test";
-import { BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, withCancel } from "@dani-k-51/a-pi-roam/v1";
 import { CheckSchedule } from "../check-schedule.ts";
 
 /** A schedule running a check that counts itself and makes the next one never due, until `stop`. */

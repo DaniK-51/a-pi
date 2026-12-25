@@ -20,8 +20,8 @@ import {
 	type PluginsPolicy,
 	type RunningHost,
 	switchedOff,
-} from "@earendil-works/pi-roam/v1";
-import type { AppliedIdentity, OwedState, SwitchProjection } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { AppliedIdentity, OwedState, SwitchProjection } from "@dani-k-51/a-pi-roam/v1/server";
 import type {
 	ApplyChange,
 	ApplyWhy,
@@ -153,7 +153,7 @@ const ON_PENDING: PluginEntryState = { kind: "on_pending" };
 
 /**
  * The requirements of `row` that don't run with it, in its manifest's order: switched off, or held by no chosen plugin
- * (`switchOfHolder` answers `undefined`: missing). The one rule for the page's count, `details` and `pi-roam plugin
+ * (`switchOfHolder` answers `undefined`: missing). The one rule for the page's count, `details` and `a-pi-roam plugin
  * list`.
  */
 export function needsOf(

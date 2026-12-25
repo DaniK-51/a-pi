@@ -1,5 +1,5 @@
 // The harness bench on the server (see `contract.ts`): commands over the data directory's socket for a launched
-// `pi-roam server`: `hbench.start` starts the worker of a new session (held by the server until it closes) and answers
+// `a-pi-roam server`: `hbench.start` starts the worker of a new session (held by the server until it closes) and answers
 // once its harness resumed, with its session and pid; `hbench.answer` has every held worker stream one answer at once;
 // `hbench.burst` has every held worker take 20 turns, two in three with a tool call; `hbench.make-images` has every
 // held worker make the images' PNGs; `hbench.image` and `hbench.large-image` have every held worker prepare its
@@ -18,9 +18,9 @@ import {
 	type Source,
 	sessionOf,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { makeWorkspace, ServerCommands, ServerRuntime, Things } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { makeWorkspace, ServerCommands, ServerRuntime, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import { HBench } from "./contract.ts";
 import { hbenchPlugin } from "./plugin.ts";
 

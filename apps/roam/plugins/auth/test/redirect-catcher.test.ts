@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import type { AuthRedirectAccepts } from "@earendil-works/pi-roam/v1";
+import type { AuthRedirectAccepts } from "@dani-k-51/a-pi-roam/v1";
 import { OAUTH_CALLBACK_PATH } from "../contract.server.ts";
 import { OAuthReturns } from "../oauth-returns.ts";
 import { redirectCatcher } from "../redirect-catcher.ts";

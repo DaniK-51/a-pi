@@ -9,7 +9,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, ids, PHONE, pageWorld } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP, ids, PHONE, pageWorld } from "@dani-k-51/a-pi-roam/v1/testing";
 import { gatedFrames, gateFrames, heldFrames, releaseFrames, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { closeSheet, memberSheet, withKids } from "./group-page.ts";
 

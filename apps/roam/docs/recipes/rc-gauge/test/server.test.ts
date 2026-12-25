@@ -11,9 +11,9 @@ import {
 	plugin,
 	ticksOf,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { thingServer } from "@earendil-works/pi-roam/v1/server";
-import { ids, type KindServer, kindServer, refused, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, type KindServer, kindServer, refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { GaugeAlarm } from "../alarm.ts";
 import { ManualMeter, Meter, type MeterId } from "../contract.ts";
 import { gaugePlugin } from "../plugin.ts";

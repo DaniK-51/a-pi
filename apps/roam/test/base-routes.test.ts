@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { HttpRoute } from "@earendil-works/pi-roam/v1/server";
+import type { HttpRoute } from "@dani-k-51/a-pi-roam/v1/server";
 import { baseRoutes } from "../src/base-routes.ts";
 
 describe("baseRoutes", () => {

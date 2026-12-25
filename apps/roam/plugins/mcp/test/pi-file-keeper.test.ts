@@ -21,8 +21,8 @@ import {
 	type PluginFacet,
 	until,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { type ConfigReport, type ConfigState, ServerRuntime, thingIdFor } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type ConfigReport, type ConfigState, ServerRuntime, thingIdFor } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	builtInPlugin,
 	type KindServer,
@@ -31,7 +31,7 @@ import {
 	serveConfigFiles,
 	standInConfig,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { McpServerKind, type McpStatus } from "../contract.ts";
 import { McpFile } from "../own.server.ts";
@@ -86,7 +86,7 @@ let home: FolderPath;
 let http: HttpMcp;
 
 beforeEach(async () => {
-	dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-mcp-keeper-")));
+	dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-mcp-keeper-")));
 	home = dir as FolderPath;
 	FILE.state = undefined;
 	FILE.observers.clear();

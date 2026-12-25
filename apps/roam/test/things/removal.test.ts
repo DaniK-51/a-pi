@@ -16,9 +16,9 @@ import {
 	type Source,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Gives, thingServer } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Gives, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { KindHooks, ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";
 import { TreeWrites } from "../../src/things/tree.ts";

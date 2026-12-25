@@ -1,4 +1,4 @@
-// The Pi Roam intro (`RoamIntro`): what a new Pi's first run opens with, played on Home itself. pi.dev's block logo
+// The Pi Roam intro (`RoamIntro`): what a new Pi's first run opens with, played on Home itself. github.com/DaniK-51/a-pi's block logo
 // assembles at the size and place it always had (`intro-blocks.ts`); once the symbol has its colors it glides and
 // shrinks onto the hero's symbol cells (`hero.tsx`), where the hero's own symbol takes over, "ROAM" appears a letter at
 // a time as the hero's own wordmark, and Home's entrance follows. Nothing fades out and nothing is drawn twice: the

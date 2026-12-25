@@ -1,5 +1,5 @@
-import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/pi-ai";
-import type { ToolResultMessage } from "@earendil-works/pi-ai/compat";
+import { fauxAssistantMessage, fauxToolCall } from "@dani-k-51/a-pi-ai";
+import type { ToolResultMessage } from "@dani-k-51/a-pi-ai/compat";
 import { Type } from "typebox";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { assistantMsg, userMsg } from "../../utilities.ts";
@@ -13,7 +13,7 @@ function deferred(): { promise: Promise<void>; resolve: () => void } {
 	return { promise, resolve };
 }
 
-// Regression for https://github.com/earendil-works/pi/issues/9221.
+// Regression for https://github.com/DaniK-51/pi/issues/9221.
 describe("reload during an active session operation", () => {
 	let harness: Harness | undefined;
 

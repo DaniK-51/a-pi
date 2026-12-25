@@ -25,9 +25,9 @@ import {
 	until,
 	viewer,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Things, thingServer } from "@earendil-works/pi-roam/v1/server";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Things, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";
 import { eventually } from "../until.ts";
@@ -104,7 +104,7 @@ const make = (host: string, more: { readonly prepared?: { readonly url: string }
 	store.make({ kind: Server.name, name: host, workspace: pi, input: { host }, by: BY, ...more }, context);
 
 beforeEach(async () => {
-	admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-admin-")));
+	admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-admin-")));
 	w = await world(context, [SERVER], { admin: { folder: admin } });
 	store = await w.host.get(ThingsStore, {}, context);
 	things = await w.host.get(Things, {}, context);

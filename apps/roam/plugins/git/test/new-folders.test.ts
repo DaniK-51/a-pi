@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type ChangedFile, NEW_FOLDER_FILES } from "@earendil-works/pi-roam/v1/vcs";
+import { type ChangedFile, NEW_FOLDER_FILES } from "@dani-k-51/a-pi-roam/v1/vcs";
 import { grouped, innermostOf, newFolderCandidates, underAny } from "../new-folders.ts";
 
 /** `count` added files in folder `folder`. */

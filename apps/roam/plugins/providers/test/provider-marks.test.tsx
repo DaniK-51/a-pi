@@ -8,10 +8,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { KindName } from "@earendil-works/pi-roam/v1";
-import { RadiusModels } from "@earendil-works/pi-roam/v1/radius";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { componentOf, NeurologyIcon, useComponent } from "@earendil-works/pi-roam/v1/web";
+import type { KindName } from "@dani-k-51/a-pi-roam/v1";
+import { RadiusModels } from "@dani-k-51/a-pi-roam/v1/radius";
+import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { componentOf, NeurologyIcon, useComponent } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { BUILT_IN_PROVIDERS, builtInKindOf, CompatibleKind } from "../contract.ts";
 import { ProviderMark, type ProviderMarkProps } from "../contract.web.ts";

@@ -1,12 +1,12 @@
 // What a failed sign-in, request or channel says to a person: a `PluginError` carrying the problem in plain words with
 // what to do, Radius's own words as details; it crosses a link as is. The server's log gets Radius's words about a
-// machine with the bearer redacted, and of what pi-ai's Radius flow threw only its kind. A check of Radius's models
+// machine with the bearer redacted, and of what a-pi-ai's Radius flow threw only its kind. A check of Radius's models
 // (`gateway-models.ts`) shows the gateway's answer with the bearer redacted, in the log and in a refused Refresh, unlike
 // the flow's errors.
 
-import { type MessageData, PluginError, type Problem } from "@earendil-works/pi-roam/v1";
-import { ModelsError } from "@earendil-works/pi-roam/v1/server";
-import { redactedAnswer } from "@earendil-works/pi-roam/v1/server/providers";
+import { type MessageData, PluginError, type Problem } from "@dani-k-51/a-pi-roam/v1";
+import { ModelsError } from "@dani-k-51/a-pi-roam/v1/server";
+import { redactedAnswer } from "@dani-k-51/a-pi-roam/v1/server/providers";
 import { radiusPlugin } from "./plugin.ts";
 
 /** The code of the plugin's errors. */
@@ -19,7 +19,7 @@ export const SIGNED_OUT_FIX =
 /** What remote access off says to an agent or a log, with the fix. */
 export const REMOTE_OFF_FIX = "Remote access is off. An owner turns it on under Global → Radius connection.";
 
-/** An error saying `message`, with `details` (what Radius or pi-env said; `""`: none). */
+/** An error saying `message`, with `details` (what Radius or a-pi-env said; `""`: none). */
 export function radiusError(message: MessageData, details: string): PluginError {
 	const problem: Problem = { message, details };
 	return new PluginError(
@@ -50,7 +50,7 @@ export function redacted(text: string, bearer: string): string {
 	);
 }
 
-/** pi-ai's `ModelsError` codes: fixed texts, the only part of a thrown value that is shown or logged. */
+/** a-pi-ai's `ModelsError` codes: fixed texts, the only part of a thrown value that is shown or logged. */
 const CODES: ReadonlySet<unknown> = new Set([
 	"model_source",
 	"model_validation",
@@ -61,7 +61,7 @@ const CODES: ReadonlySet<unknown> = new Set([
 ]);
 
 /**
- * A thrown value as it may be shown and logged: pi-ai's `ModelsError` by its code, anything else as an error. pi-ai's
+ * A thrown value as it may be shown and logged: a-pi-ai's `ModelsError` by its code, anything else as an error. a-pi-ai's
  * flow errors carry what the gateway answered (its `error_description`, a whole body), and its fields may throw.
  */
 export function nameOf(error: unknown): string {

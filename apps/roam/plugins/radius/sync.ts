@@ -4,7 +4,7 @@
 // made, going or deleted by hand (made again only when an owner adds it back).
 //
 // A machine's thing is keyed by its Radius server id, so one made again has the same id and sessions working on it
-// keep their location. This device's own pi-env agent (`device-agent.ts`), read at each pass after the listing, is
+// keep their location. This device's own a-pi-env agent (`device-agent.ts`), read at each pass after the listing, is
 // never a Radius machine: This device is in Pi already. Its row says so, and a thing made of it before (before the
 // agent was known, or by an earlier Pi) goes as a machine gone from Radius does; sessions on it are left as they are.
 // The sync is on until an owner turns it off; not connected, with it off, or while a lock on the account is being
@@ -34,8 +34,8 @@ import {
 	type Watchable,
 	type Writable,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import { effectsOpen, makeThing, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { effectsOpen, makeThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
 import { accountLock } from "./account-lock.ts";
 import { RadiusAccess, type RadiusAccessValue } from "./contract.server.ts";
 import {

@@ -8,7 +8,7 @@
 // a stdio folder is placed once, the make committing what the keeper placed; a file that can't be read holds its
 // servers; a policy change cancels a placement under way; an entry device policy refused is made once
 // the policy for MCP servers relaxes, with no edit of the file; under device policy an edit of another entry leaves a
-// server's connection and sign-in as they are (nothing marked, no new connect); what `pi-roam config` shows of a refused entry quotes
+// server's connection and sign-in as they are (nothing marked, no new connect); what `a-pi-roam config` shows of a refused entry quotes
 // none of its values.
 
 import assert from "node:assert/strict";
@@ -26,7 +26,7 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	KeptDeclarations,
 	NodeExecutionEnv,
@@ -34,8 +34,8 @@ import {
 	ThingBlocks,
 	Things,
 	thingIdFor,
-} from "@earendil-works/pi-roam/v1/server";
-import { type TestServer, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/server";
+import { type TestServer, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { McpConnection } from "../connection.ts";
 import { type McpServerId, McpServerKind } from "../contract.ts";
@@ -48,7 +48,7 @@ let admin: string;
 let pi: WorkspaceId;
 
 beforeEach(async () => {
-	admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-mcp-admin-")));
+	admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-mcp-admin-")));
 	server = await testServer({ admin: { folder: admin } }, context);
 	pi = await (await server.host.get(Things, {}, context)).pi({}, context);
 });
@@ -71,7 +71,7 @@ async function write(servers: Readonly<Record<string, JsonValue>>, where: "pi" |
 /** Removes the administrator's mcp.json. */
 const dropAdmin = () => rm(join(admin, "mcp.json"), { force: true });
 
-/** `pi-roam config check`: waits until the keeper reported the newest state; mcp.json's report. */
+/** `a-pi-roam config check`: waits until the keeper reported the newest state; mcp.json's report. */
 async function checked() {
 	const { config } = (await server.host.registry(ServerRuntime, context)).value;
 	const check = await config.check(within("the keeper's report", context));
@@ -408,11 +408,11 @@ describe("this Pi's mcp.json", () => {
 		assert.doesNotMatch(
 			JSON.stringify(await config.reports(context)),
 			/m4rk/,
-			"no value in what pi-roam config shows",
+			"no value in what a-pi-roam config shows",
 		);
 	});
 
-	it("shows no value through `pi-roam config`'s text and --json: each name present, the keeper's records value-free", async () => {
+	it("shows no value through `a-pi-roam config`'s text and --json: each name present, the keeper's records value-free", async () => {
 		const folder = join(server.home, "m4rk-folder");
 		await mkdir(folder, { recursive: true });
 		await write({
@@ -434,7 +434,7 @@ describe("this Pi's mcp.json", () => {
 		);
 		const { config } = (await server.host.registry(ServerRuntime, context)).value;
 		const check = await config.check(within("the check", context));
-		// What `pi-roam config` prints: its text, and its --json (`{ v: 1, files, checked, pending }`).
+		// What `a-pi-roam config` prints: its text, and its --json (`{ v: 1, files, checked, pending }`).
 		const text = configReportLines(check.files).join("\n");
 		const json = JSON.stringify({ v: 1, files: check.files, checked: check.checked, pending: [] });
 		for (const shown of [text, json]) assert.doesNotMatch(shown, /m4rk/);

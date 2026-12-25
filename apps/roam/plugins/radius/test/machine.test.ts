@@ -5,7 +5,7 @@
 // live as a list (an unchanged row kept, a changed one new; why the listing failed, when it did) and removes one; the
 // Radius thing enrolls one for an owner (a code with the install commands). Radius's answers are wire input; signed
 // out, or with a bearer Radius refuses, a request says so in plain words. `RadiusTargets` admits only a session's agent
-// with Work there. With a pi-env daemon: withdrawn Work, a deleted machine and a sign-out close the open channels and
+// with Work there. With a a-pi-env daemon: withdrawn Work, a deleted machine and a sign-out close the open channels and
 // refuse the next.
 
 import assert from "node:assert/strict";
@@ -23,10 +23,10 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { Connection, Things } from "@earendil-works/pi-roam/v1/server";
-import { MachineConnections, reachMachine } from "@earendil-works/pi-roam/v1/server/environments";
-import { ids, person, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Connection, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { MachineConnections, reachMachine } from "@dani-k-51/a-pi-roam/v1/server/environments";
+import { ids, person, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { RadiusMachine, type RadiusMachineId, type RadiusMachineRow } from "../contract.ts";
 import { RadiusChannels } from "../machine-channels.ts";
@@ -228,10 +228,10 @@ function targetOf(session: SessionId, workspace: WorkspaceId, box: RadiusMachine
 	);
 }
 
-/** The pi-env connections a case opened through the relay, closed after it. */
+/** The a-pi-env connections a case opened through the relay, closed after it. */
 const opened: Connection[] = [];
 
-/** A new pi-env connection through the relay at `target`. */
+/** A new a-pi-env connection through the relay at `target`. */
 function through(target: RadiusTarget): Connection {
 	const connection = new Connection({ transport: (token, events) => relayed(target, token, events) });
 	opened.push(connection);

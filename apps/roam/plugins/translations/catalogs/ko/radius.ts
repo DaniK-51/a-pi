@@ -1,7 +1,7 @@
 // Korean catalog for pi.radius.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/radius";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/radius";
 
 const MOMENT: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };
 
@@ -84,7 +84,7 @@ export const catalog = {
 		addToPi: "Pi에 추가",
 		addMachine: "머신 추가",
 		addHint:
-			"추가할 머신에서 다음 명령 중 하나를 실행하세요. 머신을 Radius에 연결하는 Radius 에이전트(pi-env)가 설치됩니다. 그러면 머신이 여기 내 머신 목록에 표시되고, 스위치가 켜져 있는 동안에는 Pi에도 자동으로 표시됩니다.",
+			"추가할 머신에서 다음 명령 중 하나를 실행하세요. 머신을 Radius에 연결하는 Radius 에이전트(a-pi-env)가 설치됩니다. 그러면 머신이 여기 내 머신 목록에 표시되고, 스위치가 켜져 있는 동안에는 Pi에도 자동으로 표시됩니다.",
 		asking: "Radius에서 코드를 받는 중…",
 		expires: (at: string) => `이 코드는 ${formatTime(at, MOMENT)}까지 한 번만 사용할 수 있습니다.`,
 		shell: "macOS 및 Linux",
@@ -109,11 +109,11 @@ export const catalog = {
 		thisDevice: "이 기기",
 		deviceSwitch: "이 기기를 Radius에 추가",
 		deviceHint:
-			"이 기기에 Radius 에이전트(pi-env)를 설치해 Radius의 내 머신으로 만들고, 다른 Pi에서 연결할 수 있게 합니다. 끄면 Radius에서 제거됩니다.",
+			"이 기기에 Radius 에이전트(a-pi-env)를 설치해 Radius의 내 머신으로 만들고, 다른 Pi에서 연결할 수 있게 합니다. 끄면 Radius에서 제거됩니다.",
 		deviceSignedOut: "이 기기를 Radius에 추가하려면 전역 → Radius 연결에서 이 Pi를 Radius에 로그인하세요.",
 		deviceStopped: "실행 중 아님",
 		deviceByHand: "직접 설치됨",
-		deviceVersion: (version: string) => `pi-env ${version}`,
+		deviceVersion: (version: string) => `a-pi-env ${version}`,
 		deviceOther: (gateway: string) =>
 			`이 기기의 Radius 에이전트는 다른 Radius 계정 또는 다른 Radius(${gateway})에 연결되어 있습니다. 이 Pi의 계정을 사용하려면 교체하세요.`,
 		deviceOtherNamed: (name: string, gateway: string) =>
@@ -131,14 +131,14 @@ export const catalog = {
 			"이 기기는 Radius에서 제거되었습니다. 직접 설치한 에이전트는 그대로 남아 있습니다. 기기를 다시 추가하려면 이 스위치를 켜고, 아니면 에이전트 설치를 제거하세요.",
 		deviceUninstall: "이 기기에서 에이전트 설치 제거",
 		deviceFailed:
-			"이 기기의 Radius 에이전트(pi-env)를 사용하지 못했습니다. 무엇이 잘못되었는지는 세부 정보에 있습니다.",
+			"이 기기의 Radius 에이전트(a-pi-env)를 사용하지 못했습니다. 무엇이 잘못되었는지는 세부 정보에 있습니다.",
 		deviceChanged: "그사이 이 기기의 Radius 에이전트가 바뀌었습니다. 다시 확인한 뒤 한 번 더 시도하세요.",
 		ownerOnlyDevice: "이 Pi의 소유자만 이 기기를 Radius에 추가하거나 Radius에서 제거할 수 있습니다.",
 		signedInAgain: "그사이 이 Pi가 Radius에 다시 로그인했습니다. 다시 시도하세요.",
 		notAgent: "이 머신에서 작업하는 세션의 에이전트만 이 머신에 연결할 수 있습니다.",
 		staleTarget: "이 머신 연결은 더 이상 유효하지 않습니다. 머신을 다시 요청하세요.",
 		machineOffline:
-			"머신이 Radius에 연결되어 있지 않습니다. 머신이 꺼져 있거나 절전 상태이거나, pi-env 에이전트가 실행 중이 아닙니다. 머신을 켠 뒤 다시 시도하세요.",
+			"머신이 Radius에 연결되어 있지 않습니다. 머신이 꺼져 있거나 절전 상태이거나, a-pi-env 에이전트가 실행 중이 아닙니다. 머신을 켠 뒤 다시 시도하세요.",
 		machineRemoved: "머신이 Radius에서 제거되었습니다. 다시 등록하거나 Pi에서 삭제하세요.",
 		connectFailed: "Radius를 통해 머신에 연결하지 못했습니다. 무엇이 잘못되었는지는 세부 정보에 있습니다.",
 		remote: "원격 액세스",
@@ -173,6 +173,6 @@ export const catalog = {
 		ownPort: (port: number) => `포트 ${port}은(는) 이 Pi가 직접 사용하는 포트이므로 포워딩되지 않습니다.`,
 		forwardsFailed: "머신의 포트 포워딩에 연결하지 못했습니다. 무엇이 잘못되었는지는 세부 정보에 있습니다.",
 		machineNoForwards:
-			"이 머신의 Radius 에이전트(pi-env)는 포트를 포워딩하기에 너무 오래되었습니다. 머신에서 업데이트하세요.",
+			"이 머신의 Radius 에이전트(a-pi-env)는 포트를 포워딩하기에 너무 오래되었습니다. 머신에서 업데이트하세요.",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

@@ -8,8 +8,8 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { createModels } from "@earendil-works/pi-ai/models";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/chord/context";
+import { createModels } from "@dani-k-51/a-pi-ai/models";
 import {
 	type ConversationId,
 	createRegistry,
@@ -40,7 +40,7 @@ const Work = defineTask<null, { phase: "work" }, null>({
 });
 
 async function run(conversations: number, documentRetentionMs: number) {
-	const directory = mkdtempSync(join(tmpdir(), "pi-durable-doc-cache-bench-"));
+	const directory = mkdtempSync(join(tmpdir(), "a-pi-durable-doc-cache-bench-"));
 	try {
 		const storage = await openNodeSqliteStorage(join(directory, "session.sqlite"));
 		const registry = createRegistry();

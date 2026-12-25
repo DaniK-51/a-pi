@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 // `/v1` first: the things layer's modules import it, and it re-exports them (`messages.ts`, import order).
-import "@earendil-works/pi-roam/v1";
+import "@dani-k-51/a-pi-roam/v1";
 import { compilePolicy, type KindPolicy } from "../../src/things/policy-compile.ts";
 import { collected } from "../until.ts";
 import {

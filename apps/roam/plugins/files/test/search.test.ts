@@ -12,16 +12,16 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type FolderPath, withAbortSignal } from "@earendil-works/pi-roam/v1";
-import { rankLabel } from "@earendil-works/pi-roam/v1/mentions";
-import { type ExecutionEnv, FileError, NodeExecutionEnv } from "@earendil-works/pi-roam/v1/server";
-import type { MachineHost } from "@earendil-works/pi-roam/v1/server/environments";
+import { BACKGROUND_CONTEXT as context, type FolderPath, withAbortSignal } from "@dani-k-51/a-pi-roam/v1";
+import { rankLabel } from "@dani-k-51/a-pi-roam/v1/mentions";
+import { type ExecutionEnv, FileError, NodeExecutionEnv } from "@dani-k-51/a-pi-roam/v1/server";
+import type { MachineHost } from "@dani-k-51/a-pi-roam/v1/server/environments";
 import { SEARCH_BOUNDS, SEARCH_MAX, searchFiles } from "../search.ts";
 
 let dir: string;
 
 beforeEach(async () => {
-	dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-files-search-")));
+	dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-files-search-")));
 });
 
 afterEach(async () => {

@@ -14,9 +14,9 @@ import { mkdir, mkdtemp, realpath, rename, rm, symlink, writeFile } from "node:f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { awaitWithContext, type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { FileWatcher } from "@earendil-works/chord/files";
-import { within } from "@earendil-works/pi-roam/v1/testing";
+import { awaitWithContext, type Context, BACKGROUND_CONTEXT as context } from "@dani-k-51/chord/context";
+import { FileWatcher } from "@dani-k-51/chord/files";
+import { within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { CONFIG_FILE, type ConfigState } from "../../src/config/config-file.ts";
 import { openConfig } from "../../src/config/config-reader.ts";
 import { observe } from "../../src/config/observation.ts";
@@ -30,7 +30,7 @@ const FILE = PiConfigFile[CONFIG_FILE];
 
 /** A case's folders (the Pi's config, a device policy folder, ownership unchecked) and a watch plan on a watcher. */
 async function planned(t: TestContext) {
-	const root = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-watch-plan-")));
+	const root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-watch-plan-")));
 	t.after(() => rm(root, { recursive: true, force: true }));
 	const admin = join(root, "etc");
 	await mkdir(join(root, "config"));
@@ -125,7 +125,7 @@ function looked(...walks: readonly Walked[]) {
 describe("a live reader's watches", () => {
 	/** A reader on a case's folders (a config folder, a device policy folder, one outside both), closed after it. */
 	async function live(t: TestContext) {
-		const root = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-watch-live-")));
+		const root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-watch-live-")));
 		t.after(() => rm(root, { recursive: true, force: true }));
 		const [config, admin, outside] = [join(root, "config"), join(root, "etc"), join(root, "elsewhere")];
 		for (const folder of [config, admin, outside]) await mkdir(folder);

@@ -3,8 +3,8 @@
 // and the steps of a login in the browser. A file on it names the plugin (`// roam-test: plugins`).
 
 import { afterEach, beforeEach } from "node:test";
-import type { Viewport } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import type { Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import type { ScriptedStep, SignInScript } from "../../../test/plugins/scripted-sign-in/contract.ts";
 import { attemptOf, signInDoes } from "../../../test/scripted-sign-in.node.ts";
@@ -22,7 +22,7 @@ export const FAR = "https://pi.example.test/callback";
 
 /**
  * What a login in the browser that comes back to `back` does: shows the provider's address, then asks for the address
- * the browser ended on (pi-ai's own words).
+ * the browser ended on (a-pi-ai's own words).
  */
 export const waitsOn = (back: string): ScriptedStep[] => [
 	{ does: "opens", url: `https://claude.ai/oauth/authorize?redirect_uri=${encodeURIComponent(back)}` },

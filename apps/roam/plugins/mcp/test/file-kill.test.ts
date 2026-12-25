@@ -1,6 +1,6 @@
 // A session worker killed hard (SIGKILL: no code of its own runs, as at a crash or out of memory) leaves none of the
 // servers of `mcp.json` files it started, in both of This device's modes: on Node (`PI_ROAM_PI_ENV_DAEMONS` on a folder
-// without a daemon: the environments plugin's watchdog kills their groups) and through pi-env's daemon
+// without a daemon: the environments plugin's watchdog kills their groups) and through a-pi-env's daemon
 // (`PI_ROAM_LOCAL_PI_ENV=1`: the daemon kills them when its connection drops). The server is the fake one with
 // `--lingering`: it ignores its input's end and SIGTERM and has a child of its own. A stand-in worker (`files-host.ts`)
 // runs it until the case kills the worker; then no process of the server's survives, and a worker started after it
@@ -15,7 +15,7 @@ import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { piEnvDaemons } from "@earendil-works/pi-roam/v1/worker";
+import { piEnvDaemons } from "@dani-k-51/a-pi-roam/v1/worker";
 import { alive as processAlive } from "../../../test/program.ts";
 import { eventually } from "../../../test/until.ts";
 
@@ -29,7 +29,7 @@ let pids: string;
 let hosts: ChildProcess[];
 
 beforeEach(async () => {
-	folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-mcp-kill-")));
+	folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-mcp-kill-")));
 	pids = join(folder, "pids");
 	await mkdir(pids);
 	await mkdir(join(folder, "work"));
@@ -84,7 +84,7 @@ async function alive(): Promise<number[]> {
 
 describe("a worker killed hard", { skip: process.platform === "win32" }, () => {
 	for (const mode of ["node", "daemon"] as const) {
-		const skip = mode === "daemon" && piEnvDaemons().local === undefined ? "no pi-env daemon" : false;
+		const skip = mode === "daemon" && piEnvDaemons().local === undefined ? "no a-pi-env daemon" : false;
 		it(`leaves no process of its servers, and the next worker runs one server (${mode})`, { skip }, async () => {
 			const first = await worker(mode);
 			const before = await eventually(alive, (now) => now.length === 2);

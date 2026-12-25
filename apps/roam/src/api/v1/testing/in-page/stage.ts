@@ -10,9 +10,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { inspect } from "node:util";
-import { BACKGROUND_CONTEXT as context, contribute, defineFacet } from "@earendil-works/pi-roam/v1";
-import { Http } from "@earendil-works/pi-roam/v1/server";
-import { SignIns } from "@earendil-works/pi-roam/v1/server/sign-in";
+import { BACKGROUND_CONTEXT as context, contribute, defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { Http } from "@dani-k-51/a-pi-roam/v1/server";
+import { SignIns } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
 import { Baseline } from "../baseline.ts";
 import { Browser, DESKTOP, type PageSession, pageSession, type Viewport } from "../browser.ts";
 import { owner } from "../identities.ts";
@@ -115,7 +115,7 @@ export class Stage {
 		const document = { html: "" };
 		const closers: (() => unknown)[] = page === undefined ? [] : [() => closed(page)];
 		try {
-			const admin = await mkdtemp(join(tmpdir(), "pi-roam-policy-"));
+			const admin = await mkdtemp(join(tmpdir(), "a-pi-roam-policy-"));
 			closers.push(() => rm(admin, { recursive: true, force: true }));
 			const setup = await setupOf(named);
 			closers.push(() => setup.close());

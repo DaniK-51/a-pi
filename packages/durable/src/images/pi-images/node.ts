@@ -1,5 +1,5 @@
-// `@earendil-works/pi-durable/images/pi-images/node`: `createPiImages()` for Node and Bun, with the library's
-// WebAssembly read from the installed `@earendil-works/pi-images`, on the calling thread or in a worker thread.
+// `@dani-k-51/a-pi-durable/images/pi-images/node`: `createPiImages()` for Node and Bun, with the library's
+// WebAssembly read from the installed `@dani-k-51/a-pi-images`, on the calling thread or in a worker thread.
 import type { ImageProcessor } from "../../tools/image-processor.ts";
 import { threadedImages } from "../thread.ts";
 import { installedPiImages } from "./installed.ts";

@@ -3,9 +3,9 @@
 // (comma-separated; none: every method), the finished attempt's id shown (`[data-probe-done]`); for any other probe an
 // empty page (`[data-probe-blank]`), signed in.
 
-import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { SignInForm } from "@earendil-works/pi-roam/v1/web/auth";
-import { PageRoot } from "@earendil-works/pi-roam/v1/web/kit";
+import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
+import { SignInForm } from "@dani-k-51/a-pi-roam/v1/web/auth";
+import { PageRoot } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { useState } from "react";
 import { messages } from "./messages.ts";
 import { LOGIN_FLOW, PROBE_FLOW } from "./own.ts";

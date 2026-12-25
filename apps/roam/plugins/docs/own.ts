@@ -17,8 +17,8 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/pi-roam/v1";
-import { PluginEntryState } from "@earendil-works/pi-roam/v1/control";
+} from "@dani-k-51/a-pi-roam/v1";
+import { PluginEntryState } from "@dani-k-51/a-pi-roam/v1/control";
 import { docsPlugin } from "./plugin.ts";
 
 /** A doc's id: a plugin's name (its README), `<name>:<topic>` (a file of its `docs/`), or `pi:<topic>` (the base's). */
@@ -74,7 +74,7 @@ export type PluginDocs = Static<typeof PluginDocs>;
 /**
  * Where Pi Roam's code is on the server's machine (`PI_ROAM_CODE`, `/v1/server`), each a folder's full path: Pi Roam's
  * package folder, the built-in plugins and the API (`src/api`, `src/web`) as source, the type declarations of Chord,
- * Durable and pi-ai, and Chord's docs.
+ * Durable and a-pi-ai, and Chord's docs.
  */
 export const CodeRoot = obj({
 	root: str(),

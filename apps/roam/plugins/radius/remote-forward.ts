@@ -1,5 +1,5 @@
 // Where the host link sends a channel naming one of this device's forwards: the forward's port on `localhost`.
-// Never Pi Roam's own port, and as pi-env's forward proxy does on a Radius machine, so a program behaves the same
+// Never Pi Roam's own port, and as a-pi-env's forward proxy does on a Radius machine, so a program behaves the same
 // behind either.
 //
 // Who: the owner on any forward (403 when the request's `Origin` is a page that must not use the owner's access),
@@ -48,7 +48,7 @@ export type ForwardRoute =
 	  }
 	| { readonly kind: "answer"; readonly status: 403 | 404 | 503; readonly text: string };
 
-/** The most channels of each kind visitors of this device's public forwards have open at once (pi-env's limits). */
+/** The most channels of each kind visitors of this device's public forwards have open at once (a-pi-env's limits). */
 export const VISITORS = { ws: 8, http: 32 } as const;
 
 /** What an unknown forward answers. */

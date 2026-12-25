@@ -7,9 +7,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type Brand, checkValue } from "@earendil-works/pi-roam/v1";
-import { ids, ROOT_CONVERSATION } from "@earendil-works/pi-roam/v1/testing";
-import { type ConversationId, ROOT_CONVERSATION_ID } from "@earendil-works/pi-roam/v1/worker";
+import { type Brand, checkValue } from "@dani-k-51/a-pi-roam/v1";
+import { ids, ROOT_CONVERSATION } from "@dani-k-51/a-pi-roam/v1/testing";
+import { type ConversationId, ROOT_CONVERSATION_ID } from "@dani-k-51/a-pi-roam/v1/worker";
 import {
 	ConversationKey,
 	conversationKey,

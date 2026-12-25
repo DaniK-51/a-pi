@@ -24,8 +24,8 @@
 // shell's) is decided as one told by `currententrychange`; two visits of one page are two screens, each put back where
 // it was.
 
-import { useScreenId } from "@earendil-works/pi-roam/v1/web";
-import { pageOf } from "@earendil-works/pi-roam/v1/web/kit";
+import { useScreenId } from "@dani-k-51/a-pi-roam/v1/web";
+import { pageOf } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { type RefObject, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { EntryPositions, tabStorage } from "./entry-positions.ts";
 import { REACHED, restore, type Waiting } from "./restore.ts";

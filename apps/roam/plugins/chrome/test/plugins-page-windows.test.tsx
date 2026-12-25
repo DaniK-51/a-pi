@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ControlPlugins } from "@earendil-works/pi-roam/v1/control";
-import { navigate } from "@earendil-works/pi-roam/v1/web";
+import { ControlPlugins } from "@dani-k-51/a-pi-roam/v1/control";
+import { navigate } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { gone, present } from "../../../test/world-page.tsx";
 import { callsOf, LIST, pluginNamed, pluginsApp, viewAt } from "./plugins-app.tsx";

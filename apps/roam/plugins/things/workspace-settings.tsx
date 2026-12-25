@@ -4,7 +4,7 @@
 // face's own state, never stored or in the address. A reader inert here (only on the path to where they are present)
 // sees nothing.
 
-import { Button } from "@earendil-works/elanor-react";
+import { Button } from "@dani-k-51/elanor-react";
 import {
 	compareNames,
 	type KindName,
@@ -14,7 +14,7 @@ import {
 	type ThingId,
 	ThingKindsView,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	ActionRow,
 	AddIcon,
@@ -51,7 +51,7 @@ import {
 	useWorkspace,
 	ValueRow,
 	VisibilityOffIcon,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	type KindGroup,
 	type RowData,
@@ -59,7 +59,7 @@ import {
 	type WorkspaceFaceShown,
 	WorkspacePages,
 	workspaceFaceOf,
-} from "@earendil-works/pi-roam/v1/web/kit";
+} from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { type ComponentProps, memo, type ReactNode, useMemo, useState } from "react";
 import { AccountRows } from "./account-rows.tsx";
 import type { WorkspaceSettingsPane } from "./contract.web.ts";

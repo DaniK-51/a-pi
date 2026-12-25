@@ -44,18 +44,18 @@ import {
 	type SignInId,
 	Translations,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { MySignIns } from "@earendil-works/pi-roam/v1/sign-in";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { type OnPiece, SettingsIcon, ValueRow } from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1";
+import { MySignIns } from "@dani-k-51/a-pi-roam/v1/sign-in";
+import { DESKTOP, PHONE, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { type OnPiece, SettingsIcon, ValueRow } from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	type PreferenceControlProps,
 	type PreferenceSectionProps,
 	preferenceSection,
 	preferenceView,
 	profileRow,
-} from "@earendil-works/pi-roam/v1/web/preferences";
+} from "@dani-k-51/a-pi-roam/v1/web/preferences";
 import { waitFor } from "@testing-library/dom";
 import { BY, present, worldPage } from "../../../test/world-page.tsx";
 import { CHROME, HOST_KEEPS, here, meOver, Root } from "./chrome-world.tsx";

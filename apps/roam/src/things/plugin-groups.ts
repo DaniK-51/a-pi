@@ -14,7 +14,7 @@ import {
 	type Static,
 	type ThingOrWorkspaceId,
 	type Tx,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import type { GroupLine, Reads } from "./caches.ts";
 import type { Cleanup } from "./cleanup.ts";
 import type { PluginGroupSnapshot, PluginGroupSource, PluginRosterScope } from "./contract.server.ts";

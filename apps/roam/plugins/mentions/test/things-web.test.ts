@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ThingListRow } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import type { ThingListRow } from "@dani-k-51/a-pi-roam/v1";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { collected } from "../../../test/until.ts";
 import { rowsOfKind } from "../things-web.ts";
 

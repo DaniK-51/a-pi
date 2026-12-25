@@ -15,9 +15,9 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { OneThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { ids, type KindServer, kindServer, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, type KindServer, kindServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { valueHooksOf } from "../../../test/things/kind-server.ts";
 import { world } from "../../../test/things/world.ts";
 import { eventually } from "../../../test/until.ts";

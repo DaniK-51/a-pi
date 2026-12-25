@@ -3,8 +3,8 @@
 // output streams and goes as it ends (or that waits), through the session's open harness as Durable would
 // (`writes.ts`).
 
-import { type Context, defineFacet, type ThingId, until } from "@earendil-works/pi-roam/v1";
-import { SessionHarness, Shows } from "@earendil-works/pi-roam/v1/worker/harness";
+import { type Context, defineFacet, type ThingId, until } from "@dani-k-51/a-pi-roam/v1";
+import { SessionHarness, Shows } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { ADMIT, TranscriptAnswer } from "./contract.ts";
 import { answerWrites } from "./writes.ts";
 

@@ -2,7 +2,7 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bool, int, obj, plugin, str } from "@earendil-works/pi-roam/v1";
+import { bool, int, obj, plugin, str } from "@dani-k-51/a-pi-roam/v1";
 import { custom, first, majority } from "../../src/things/request-rules.ts";
 import { defineRequest } from "../../src/things/request-type.ts";
 

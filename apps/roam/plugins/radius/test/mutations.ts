@@ -2,7 +2,7 @@
 // in and turning models on or off are an owner's; a deletion of a kept thing refused leaves the switch on, one that
 // didn't finish is tried again (refused by a lock come in meanwhile: made again, the owner told why, a pass nobody
 // waits for reporting nothing), one a restriction refused is made once it lifts, and version 1's provider over the
-// sign-in (made, or its make interrupted) goes for Radius's models; a start keeps only the selected credential's secret, pi-ai's Radius provider is made once per
+// sign-in (made, or its make interrupted) goes for Radius's models; a start keeps only the selected credential's secret, a-pi-ai's Radius provider is made once per
 // object, and Radius's models are checked by nothing while the Pi must sign in again. Only OAuth signs the Pi in, and a
 // second hand-over of one finished sign-in waits for the first. A
 // refresh for another principal or organization asks for a sign-in again, an old access's tokens are refused, and a
@@ -29,7 +29,7 @@
 // access, visitors hold at most so many channels and theirs end once the forward is private, a redirect to the
 // program's address points at the forward, and the device forwards only while remote access is on. A Radius machine's
 // forwards: only this Pi's tag makes a forward its, opening a port forwarded already changes that forward, an agent
-// without the feature can't forward. The channel, revocation and end-to-end cases need a pi-env daemon
+// without the feature can't forward. The channel, revocation and end-to-end cases need a a-pi-env daemon
 // (`PI_ROAM_PI_ENV_DAEMONS` in a copy, which has no cargo build).
 // Run by hand, not by `npm test`:
 //   node --conditions=source --disable-warning=ExperimentalWarning plugins/radius/test/mutations.ts
@@ -194,7 +194,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "only the selected one stays",
 	},
 	{
-		rule: "pi-ai's Radius provider is made once per object",
+		rule: "a-pi-ai's Radius provider is made once per object",
 		file: `${R}/credential.ts`,
 		find: "return authorizeStored(storedOf(row), await radius(), credentialRow(), ctx);",
 		replace: "return authorizeStored(storedOf(row), await radiusProviderLoader()(), credentialRow(), ctx);",

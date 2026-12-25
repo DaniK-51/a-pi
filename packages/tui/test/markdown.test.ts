@@ -1141,7 +1141,7 @@ Inline \(A_{sf}\)`,
 			);
 		});
 
-		// Regression test for https://github.com/earendil-works/pi/issues/11483
+		// Regression test for https://github.com/DaniK-51/pi/issues/11483
 		it("falls back to raw source when display math is wider than the content width", () => {
 			const source = [
 				"\\[",
@@ -1164,7 +1164,7 @@ Inline \(A_{sf}\)`,
 			assert.ok(narrow.every((line) => line.length <= 30));
 		});
 
-		// Regression tests for https://github.com/earendil-works/pi/issues/11159
+		// Regression tests for https://github.com/DaniK-51/pi/issues/11159
 		describe("unclosed display math before tables (#11159)", () => {
 			const table = ["| A | B |", "|---|---|", "| 1 | 2 |"];
 			const renderedTable = ["┌───┬───┐", "│ A │ B │", "├───┼───┤", "│ 1 │ 2 │", "└───┴───┘"];
@@ -1566,7 +1566,7 @@ again, hello world`,
 	});
 
 	describe("Deeply nested blockquotes", () => {
-		// Regression test for https://github.com/earendil-works/pi/issues/11272
+		// Regression test for https://github.com/DaniK-51/pi/issues/11272
 		it("should render quotes nested deeper than the width allows without exploding", () => {
 			const markdown = new Markdown(`${">".repeat(60)}x`, 1, 0, defaultMarkdownTheme);
 			const lines = markdown.render(80);
@@ -1613,7 +1613,7 @@ bar`,
 			assert.ok(!barLine?.includes("\x1b[35m"), `bar line should NOT have magenta color: ${barLine}`);
 		});
 
-		// Regression test for https://github.com/earendil-works/pi/issues/12663
+		// Regression test for https://github.com/DaniK-51/pi/issues/12663
 		it("should not apply the default message color to HTML and LaTeX blocks inside blockquotes", () => {
 			const markdown = new Markdown(
 				"> <div>html</div>\n\n> $$\n> latex\n> $$",
@@ -2089,12 +2089,12 @@ bar`,
 		it("should print link targets next to clickable links when showLinkUrls is set", () => {
 			setCapabilities({ images: null, trueColor: false, hyperlinks: true });
 			const theme = { ...defaultMarkdownTheme, showLinkUrls: true };
-			const output = new Markdown("[Pi](https://pi.dev/) https://example.com", 0, 0, theme).render(80).join("");
+			const output = new Markdown("[Pi](https://github.com/DaniK-51/a-pi/) https://example.com", 0, 0, theme).render(80).join("");
 
-			assert.ok(output.includes("\x1b]8;;https://pi.dev/\x1b\\"));
+			assert.ok(output.includes("\x1b]8;;https://github.com/DaniK-51/a-pi/\x1b\\"));
 			assert.strictEqual(
 				stripAnsi(output.replace(/\x1b\]8;;[^\x1b]*\x1b\\/g, "")).trimEnd(),
-				"Pi (https://pi.dev/) https://example.com",
+				"Pi (https://github.com/DaniK-51/a-pi/) https://example.com",
 			);
 		});
 
@@ -2152,7 +2152,7 @@ bar`,
 	});
 
 	describe("HTML comments", () => {
-		// Regression tests for https://github.com/earendil-works/pi/issues/11710
+		// Regression tests for https://github.com/DaniK-51/pi/issues/11710
 		function renderPlain(text: string): string[] {
 			return new Markdown(text, 0, 0, defaultMarkdownTheme).render(60).map((line) => stripAnsi(line).trimEnd());
 		}

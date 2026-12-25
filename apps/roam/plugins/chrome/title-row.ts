@@ -6,7 +6,7 @@
 // phone, an app under a bar of the chrome's own, a failed view), through a named context, so every plugin's copy of the
 // chrome's contract reads the one the frame provides.
 
-import { namedContext } from "@earendil-works/pi-roam/v1/web";
+import { namedContext } from "@dani-k-51/a-pi-roam/v1/web";
 import { useContext, useLayoutEffect } from "react";
 import { chromePlugin } from "./plugin.ts";
 

@@ -12,7 +12,7 @@ import {
 	type TaskGraphNode,
 	type TaskId,
 	type ToolSlot,
-} from "@earendil-works/pi-durable";
+} from "@dani-k-51/a-pi-durable";
 import { context, documentChanges, followCommits } from "./session-support.ts";
 
 /**

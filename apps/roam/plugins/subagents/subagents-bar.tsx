@@ -10,13 +10,13 @@
 // in a host with no opener. It reads A's subagents alone, so the main conversation's activity renders none of it. All of it is A's, read on the server: the summary never wakes the
 // session's worker.
 
-import { Chip } from "@earendil-works/elanor-react";
-import type { SessionId } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import type { SubagentRow } from "@earendil-works/pi-roam/v1/sessions";
-import { Popover, useMessages, usePopup } from "@earendil-works/pi-roam/v1/web";
-import { useSessionAgent } from "@earendil-works/pi-roam/v1/web/sessions";
-import { type OpenConversation, useOpenConversation, WorkingMark } from "@earendil-works/pi-roam/v1/web/transcript";
+import { Chip } from "@dani-k-51/elanor-react";
+import type { SessionId } from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { SubagentRow } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { Popover, useMessages, usePopup } from "@dani-k-51/a-pi-roam/v1/web";
+import { useSessionAgent } from "@dani-k-51/a-pi-roam/v1/web/sessions";
+import { type OpenConversation, useOpenConversation, WorkingMark } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AgentList } from "./agent-list.tsx";
 import { type Group, groupOf } from "./agents.ts";

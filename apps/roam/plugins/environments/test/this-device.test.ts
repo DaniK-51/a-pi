@@ -16,7 +16,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, until } from "@dani-k-51/a-pi-roam/v1";
 import {
 	type ExecutionEnv,
 	LocalExecutionEnv,
@@ -25,8 +25,8 @@ import {
 	piEnvDaemons,
 	RemoteExecutionEnv,
 	Things,
-} from "@earendil-works/pi-roam/v1/server";
-import { ids, type KindServer, kindServer, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, type KindServer, kindServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { deviceRuntime } from "../../../test/device-runtime.ts";
 import { closeTerminalScope } from "../../../test/kept-terminals.ts";
 import { eventually } from "../../../test/until.ts";
@@ -52,7 +52,7 @@ let n: KindServer<typeof ThisDevice> | undefined;
 let dir: string;
 
 beforeEach(async () => {
-	dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-this-device-")));
+	dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-this-device-")));
 });
 
 afterEach(async () => {
@@ -70,7 +70,7 @@ function daemon(): string {
 	const found = piEnvDaemons().local;
 	assert.ok(
 		found !== undefined,
-		"no pi-env daemon: set PI_ROAM_PI_ENV_DAEMONS, or run `npm run build:daemon` in packages/env",
+		"no a-pi-env daemon: set PI_ROAM_PI_ENV_DAEMONS, or run `npm run build:daemon` in packages/env",
 	);
 	return found;
 }
@@ -244,7 +244,7 @@ describe("This device's status", () => {
 			const real = daemon();
 			const { platform, arch } = process;
 			const named = join(dir, "daemons");
-			const script = join(named, `pi-env-${platform === "win32" ? "windows" : platform}-${arch}`, "pi-env");
+			const script = join(named, `a-pi-env-${platform === "win32" ? "windows" : platform}-${arch}`, "a-pi-env");
 			await mkdir(join(script, ".."), { recursive: true });
 			await writeFile(script, "#!/bin/sh\nexit 3\n");
 			await chmod(script, 0o755);
@@ -273,7 +273,7 @@ describe("a start that needs a daemon and has none", () => {
 			() => undefined,
 			(error: unknown) => error,
 		);
-		assert.match(messagesOf(refused), /PI_ROAM_LOCAL_PI_ENV=1 needs a pi-env daemon/, "the server doesn't start");
+		assert.match(messagesOf(refused), /PI_ROAM_LOCAL_PI_ENV=1 needs a a-pi-env daemon/, "the server doesn't start");
 	});
 
 	it(
@@ -286,7 +286,7 @@ describe("a start that needs a daemon and has none", () => {
 				() => undefined,
 				(error: unknown) => error,
 			);
-			assert.match(messagesOf(refused), /on Windows needs a pi-env daemon/, "the server doesn't start");
+			assert.match(messagesOf(refused), /on Windows needs a a-pi-env daemon/, "the server doesn't start");
 		},
 	);
 });

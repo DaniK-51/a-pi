@@ -15,18 +15,18 @@
 		// compiler could then leave out what only the API imports (the Mac app's nightly 48894461203). The same subpaths
 		// as package.json's `exports` (test/build-release.test.ts checks it).
 		"paths": {
-			"@earendil-works/pi-roam/v1": ["./src/api/v1/index.ts"],
-			"@earendil-works/pi-roam/v1/server": ["./src/api/v1/server.ts"],
-			"@earendil-works/pi-roam/v1/worker": ["./src/api/v1/worker.ts"],
-			"@earendil-works/pi-roam/v1/web": ["./src/api/v1/web.ts"],
-			"@earendil-works/pi-roam/v1/web/kit": ["./src/api/v1/web-kit.ts"],
-			"@earendil-works/pi-roam/v1/testing": ["./src/api/v1/testing.ts"],
-			"@earendil-works/pi-roam/v1/testing/component": ["./src/api/v1/testing-component.ts"],
-			"@earendil-works/pi-roam/v1/testing/register": ["./src/api/v1/testing-register.ts"],
-			"@earendil-works/pi-roam/v1/server/*": ["./plugins/*/contract.server.ts"],
-			"@earendil-works/pi-roam/v1/worker/*": ["./plugins/*/contract.worker.ts"],
-			"@earendil-works/pi-roam/v1/web/*": ["./plugins/*/contract.web.ts"],
-			"@earendil-works/pi-roam/v1/*": ["./plugins/*/contract.ts"]
+			"@dani-k-51/a-pi-roam/v1": ["./src/api/v1/index.ts"],
+			"@dani-k-51/a-pi-roam/v1/server": ["./src/api/v1/server.ts"],
+			"@dani-k-51/a-pi-roam/v1/worker": ["./src/api/v1/worker.ts"],
+			"@dani-k-51/a-pi-roam/v1/web": ["./src/api/v1/web.ts"],
+			"@dani-k-51/a-pi-roam/v1/web/kit": ["./src/api/v1/web-kit.ts"],
+			"@dani-k-51/a-pi-roam/v1/testing": ["./src/api/v1/testing.ts"],
+			"@dani-k-51/a-pi-roam/v1/testing/component": ["./src/api/v1/testing-component.ts"],
+			"@dani-k-51/a-pi-roam/v1/testing/register": ["./src/api/v1/testing-register.ts"],
+			"@dani-k-51/a-pi-roam/v1/server/*": ["./plugins/*/contract.server.ts"],
+			"@dani-k-51/a-pi-roam/v1/worker/*": ["./plugins/*/contract.worker.ts"],
+			"@dani-k-51/a-pi-roam/v1/web/*": ["./plugins/*/contract.web.ts"],
+			"@dani-k-51/a-pi-roam/v1/*": ["./plugins/*/contract.ts"]
 		}
 	},
 	"include": [

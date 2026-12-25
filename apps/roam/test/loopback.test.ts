@@ -2,7 +2,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { isLoopback } from "@earendil-works/pi-roam/v1";
+import { isLoopback } from "@dani-k-51/a-pi-roam/v1";
 
 describe("a loopback address", () => {
 	it("is localhost, any of 127.0.0.0/8 and ::1, nothing else", () => {

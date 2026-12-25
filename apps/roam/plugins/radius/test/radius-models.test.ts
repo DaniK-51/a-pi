@@ -1,5 +1,5 @@
 // Radius's models in Pi (`radius-models.ts`) as the gateway lists them, on the real server against the stand-in
-// Radius (a gateway other than Radius's own, where pi-ai ships no Radius models): the list `/v1/config` answers for
+// Radius (a gateway other than Radius's own, where a-pi-ai ships no Radius models): the list `/v1/config` answers for
 // the sign-in is offered after sign-in, its summaries and definitions with the gateway's base URL, and when it was
 // fetched, its image and classifier models apart from the rows (`ModelDefinitions`' `typed`), each defined; a Refresh shows a model the organization turned on and drops one it turned off; a failed Refresh answers
 // its error and keeps the list; a model Pi Roam can't use or an id listed again is left out of the list saved and
@@ -20,10 +20,10 @@ import {
 	type Reference,
 	until,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { thingIdFor } from "@earendil-works/pi-roam/v1/server";
-import { ModelDefinitions } from "@earendil-works/pi-roam/v1/server/providers";
-import { ids, type TestServer, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { thingIdFor } from "@dani-k-51/a-pi-roam/v1/server";
+import { ModelDefinitions } from "@dani-k-51/a-pi-roam/v1/server/providers";
+import { ids, type TestServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { signInRadius } from "../../../test/radius-stand-in.ts";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { deadlines, eventually } from "../../../test/until.ts";
@@ -362,7 +362,7 @@ describe("another sign-in", () => {
 			const asked = w.radius.configs();
 			await signInRadius(w.t.host, ctx);
 			await until(ref.info, ({ status }) => status === "signedIn", within("signed in again", ctx));
-			// The new sign-in's check waits at the gateway: its list is pi-ai's shipped one, none off Radius's gateway.
+			// The new sign-in's check waits at the gateway: its list is a-pi-ai's shipped one, none off Radius's gateway.
 			await eventuallyAsked(asked);
 			assert.deepEqual(idsOf(ref), [], "nothing of the old sign-in");
 			assert.equal(ref.modelsRefreshedAt.value.kind, "never");

@@ -2,7 +2,7 @@
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { createLanguage } from "@earendil-works/pi-roam/v1";
+import { createLanguage } from "@dani-k-51/a-pi-roam/v1";
 import { checkCatalog } from "../../../test/things/catalog.ts";
 import { messages, treeLineCount } from "../messages.ts";
 

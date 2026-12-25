@@ -1,7 +1,7 @@
 // The harness plugin's tests' world: the shared harness world (`test/harness-world.ts`) on this plugin's own worker
 // facet, loaded as a module of its files (a case may reach into them).
 
-import type { Context, PiRoamPrincipal, PluginFacet } from "@earendil-works/pi-roam/v1";
+import type { Context, PiRoamPrincipal, PluginFacet } from "@dani-k-51/a-pi-roam/v1";
 import { type HarnessWorld, harnessWorld as shared, type WorldOptions } from "../../../test/harness-world.ts";
 import harnessWorker from "../worker.ts";
 

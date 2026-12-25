@@ -17,8 +17,8 @@ import {
 	Workspace,
 	WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { chord } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1";
+import { chord } from "@dani-k-51/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -28,8 +28,8 @@ import {
 	type SessionObjects,
 	thingTools,
 	WORKSPACE_FROM,
-} from "@earendil-works/pi-roam/v1/worker/harness";
-import { type Budget, thingMention } from "@earendil-works/pi-roam/v1/worker/mentions";
+} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+import { type Budget, thingMention } from "@dani-k-51/a-pi-roam/v1/worker/mentions";
 import { DocumentEdits, DocumentId, DocumentKind, DocumentMarkdown } from "./contract.ts";
 
 /**

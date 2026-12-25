@@ -9,7 +9,7 @@ the subagent tools, and people the subagents' bar, list and tabs to watch and wr
 - **Subagents** (thing kind `pi.subagents.tools`, a configuration): a switch (`enabled`, on until switched) and its
   Use tick ("Start and message subagents", agents only, Viewer), which gives the agents the subagent tools while the
   switch is on; and Agents pick their own tools (`manage`, kept in `disabled`, the switches off besides `enabled`):
-  off, the agents don't get the kind's own tools below. Pi has one, seeded at Global, so every session has the tools
+  off, the agents don't get the kind's own tools below. A-Pi has one, seeded at Global, so every session has the tools
   unless it is switched off, a place disables it, or a place overrides it with its own (Override here, switched its
   own way).
 - **The subagents themselves** live on the session's agent thing (`pi.sessions.agent`, the sessions plugin's): each a
@@ -67,7 +67,7 @@ The Subagents things themselves: `pi__subagents__tools__config({ thing })` answe
 `__make({ workspace?, enabled?, disabled? })` (answers `{ thing, applies }`; a make takes the switches in effect
 there for those it leaves out) need Admin for agents, so a session's own agents can't switch their subagents back on. They can still delete an override
 living in their own session (they are its Editors): to keep a session's subagents off, switch off or disable the
-Subagents thing at a place above it, or lock Pi's in `pi.json`. While `manage` is off where the Subagents thing is in
+Subagents thing at a place above it, or lock A-Pi's in `pi.json`. While `manage` is off where the Subagents thing is in
 effect, the agents don't get these three tools, and a call of one is refused.
 
 ## For people
@@ -88,7 +88,7 @@ effect, the agents don't get these three tools, and a call of one is refused.
 
 ## Configuration
 
-Pi's Subagents thing takes its switch (`enabled`) from `pi.json`; with `"lock": true` it is fixed everywhere (nobody
+A-Pi's Subagents thing takes its switch (`enabled`) from `pi.json`; with `"lock": true` it is fixed everywhere (nobody
 switches it, nor `manage`, which keeps the value it had; no place hides or overrides it):
 
 ```jsonc
@@ -113,7 +113,7 @@ switches it, nor `manage`, which keeps the value it had; no place hides or overr
   sent still arrive, and pending deliveries resume after a restart. A script's call after the switch is refused.
 
 ## More
-The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
 
-`pi:target-api` ("Subagents" in "9. Sessions and the agent thing"), `pi:sessions` ("Subagents on A"). Related plugins:
+`a-pi:target-api` ("Subagents" in "9. Sessions and the agent thing"), `a-pi:sessions` ("Subagents on A"). Related plugins:
 `pi.sessions` (the agent thing holding them), `pi.transcript` (their transcripts and composers), `pi.harness`.

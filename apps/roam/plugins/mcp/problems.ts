@@ -1,9 +1,9 @@
 // What a failed MCP connection says to a person: plain words, with the error's own words as the details. A request sent
-// from another machine (pi-env's `http` mode) fails with pi-env's error and Node's codes, told apart the same way. Pi's
-// server and a session's worker both read failures here, each handing over pi-mcp's error classes from its own API
+// from another machine (a-pi-env's `http` mode) fails with a-pi-env's error and Node's codes, told apart the same way. Pi's
+// server and a session's worker both read failures here, each handing over a-pi-mcp's error classes from its own API
 // (`McpErrors`): this module imports only types of either.
 
-import type { MessageData, Problem } from "@earendil-works/pi-roam/v1";
+import type { MessageData, Problem } from "@dani-k-51/a-pi-roam/v1";
 import type {
 	McpConnectionClosedError,
 	McpError,
@@ -11,11 +11,11 @@ import type {
 	McpInitializeRejectedError,
 	McpSessionExpiredError,
 	McpTimeoutError,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/worker";
 import type { McpTransport } from "./contract.ts";
 import { messages } from "./messages.ts";
 
-/** pi-mcp's error classes a failure is told apart by, as the caller's API gives them (`/v1/server`, `/v1/worker`). */
+/** a-pi-mcp's error classes a failure is told apart by, as the caller's API gives them (`/v1/server`, `/v1/worker`). */
 export type McpErrors = {
 	readonly McpConnectionClosedError: typeof McpConnectionClosedError;
 	readonly McpError: typeof McpError;
@@ -60,7 +60,7 @@ function messageOf(error: unknown, kind: McpTransport["kind"], errors: McpErrors
 	if (error instanceof McpConnectionClosedError) return messages.message(kind === "stdio" ? "exited" : "closed");
 	const code = codeOf(error) ?? codeOf(causeOf(error));
 	if (code === "ENOENT" || code === "EACCES") return messages.message("noProgram");
-	// pi-env's daemon on the machine can't start `pi-env http`: an older one.
+	// a-pi-env's daemon on the machine can't start `a-pi-env http`: an older one.
 	if (code === "not_supported") return messages.message("machineHttpUnsupported");
 	if (code !== undefined && UNREACHABLE.has(code)) return messages.message("unreachable");
 	// `fetch` refuses an address it can't reach with a bare "fetch failed", its reason in the cause.
@@ -69,7 +69,7 @@ function messageOf(error: unknown, kind: McpTransport["kind"], errors: McpErrors
 }
 
 /**
- * The codes of an address that can't be reached: Node's, which pi-env's `http` mode answers too (its `RemoteError`'s
+ * The codes of an address that can't be reached: Node's, which a-pi-env's `http` mode answers too (its `RemoteError`'s
  * `code`, a request sent from another machine), `EPROTO` its TLS failure or an answer that is no HTTP.
  */
 const UNREACHABLE = new Set([

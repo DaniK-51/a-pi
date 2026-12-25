@@ -2,11 +2,11 @@
 // report from the server (`McpFileStatus`) without starting or keeping a worker. Refused entries expand in place.
 // Each server owns its sheet so the sheet closes when the server stops.
 
-import { Heading, Notice, Stack, Text } from "@earendil-works/elanor-react";
-import { type Context, type SessionId, sessionOf, type ThingId, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { AttemptId } from "@earendil-works/pi-roam/v1/auth";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import { Heading, Notice, Stack, Text } from "@dani-k-51/elanor-react";
+import { type Context, type SessionId, sessionOf, type ThingId, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { AttemptId } from "@dani-k-51/a-pi-roam/v1/auth";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	type Access,
 	ActionRow,
@@ -31,7 +31,7 @@ import {
 	useOverriddenStart,
 	useWatch,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { memo, useCallback, useMemo, useState } from "react";
 import type { McpServerKey, McpStatus } from "./contract.ts";
 import { McpFileStatus, type PlaceStatus } from "./file-status.ts";

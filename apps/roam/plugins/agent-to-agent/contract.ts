@@ -6,7 +6,7 @@
 // (`caller`, never input) and acts on the other session as the server (`SessionControl`). One switch per tool and
 // `manage` for the kind's own tools. Making one, switching it (Edit), hiding or showing it at a place (Disable here,
 // Enable here), moving and removing it set a network: Admin, for people and agents alike (`placeAtLeast`). Data only
-// (`@earendil-works/pi-roam/v1/agent-to-agent`): every facet imports it.
+// (`@dani-k-51/a-pi-roam/v1/agent-to-agent`): every facet imports it.
 
 import {
 	admin,
@@ -24,9 +24,9 @@ import {
 	str,
 	union,
 	viewer,
-} from "@earendil-works/pi-roam/v1";
-import { AgentTools, switchSchemas } from "@earendil-works/pi-roam/v1/harness";
-import { ANSWER_ENTRIES_MAX, ControlAnswer, SAID_MAX } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { AgentTools, switchSchemas } from "@dani-k-51/a-pi-roam/v1/harness";
+import { ANSWER_ENTRIES_MAX, ControlAnswer, SAID_MAX } from "@dani-k-51/a-pi-roam/v1/sessions";
 import { messages } from "./messages.ts";
 import { agentToAgentPlugin } from "./plugin.ts";
 

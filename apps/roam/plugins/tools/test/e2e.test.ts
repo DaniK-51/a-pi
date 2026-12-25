@@ -20,13 +20,13 @@ import {
 	defineFacet,
 	type JsonObject,
 	type Writable,
-} from "@earendil-works/pi-roam/v1";
-import { Machine, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { CodemodeKind, DEFAULT_MAX_OUTPUT_TOKENS } from "@earendil-works/pi-roam/v1/harness";
-import { builtInPlugin, ids, pluginFacet } from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall, ROOT_CONVERSATION_ID } from "@earendil-works/pi-roam/v1/worker";
-import type { OpenHarness } from "@earendil-works/pi-roam/v1/worker/harness";
-import { type HeldThing, interfaceSlot } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Machine, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { CodemodeKind, DEFAULT_MAX_OUTPUT_TOKENS } from "@dani-k-51/a-pi-roam/v1/harness";
+import { builtInPlugin, ids, pluginFacet } from "@dani-k-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall, ROOT_CONVERSATION_ID } from "@dani-k-51/a-pi-roam/v1/worker";
+import type { OpenHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+import { type HeldThing, interfaceSlot } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import {
 	FAUX,
 	type HarnessWorld,
@@ -146,7 +146,7 @@ afterEach(async () => {
 
 /** A world holding Pi's coding tools (`switches[0]`, every tool on), working in a fresh folder on This device. */
 async function codingWorld(): Promise<{ world: HarnessWorld; harness: OpenHarness; folder: string }> {
-	folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-tools-e2e-")));
+	folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-tools-e2e-")));
 	world = await harnessWorld(context, {
 		settings: { ...SETTINGS, location: { machine: DEVICE, folder: ids.folder(folder) } },
 		facets: [

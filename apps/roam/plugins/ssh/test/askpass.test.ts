@@ -8,14 +8,14 @@ import { mkdir, mkdtemp, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import "@earendil-works/pi-roam/v1";
+import "@dani-k-51/a-pi-roam/v1";
 import { AskpassBroker, type AskpassEnv } from "../askpass.ts";
 
 let dir: string;
 let broker: AskpassBroker;
 
 before(async () => {
-	dir = await mkdtemp(join(tmpdir(), "pi-roam-ssh-askpass-"));
+	dir = await mkdtemp(join(tmpdir(), "a-pi-roam-ssh-askpass-"));
 	broker = await AskpassBroker.start(dir);
 });
 

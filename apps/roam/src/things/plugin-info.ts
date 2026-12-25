@@ -1,7 +1,7 @@
 // What every signed-in person may see of the plugins (target §21, "Plugins"): one plugin's manifest by its name, and
 // the names of the plugins that are off. Data only: every host imports it.
 
-import { arr, nul, obj, PluginName, Server, type Static, str, union } from "@earendil-works/pi-roam/v1";
+import { arr, nul, obj, PluginName, Server, type Static, str, union } from "@dani-k-51/a-pi-roam/v1";
 // From its module: `/v1`'s index evaluates this file before its own export of the manifest's schemas.
 import { type PluginManifest, PluginOrigin } from "../api/v1/shared/plugin-manifest.ts";
 import { thingsPlugin } from "./plugin.ts";

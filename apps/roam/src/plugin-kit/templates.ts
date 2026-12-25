@@ -1,9 +1,9 @@
-// The files `pi-roam plugin new` writes (writing-plugins.md, step 1): the counter recipe (`docs/recipes/rc-counter`,
+// The files `a-pi-roam plugin new` writes (writing-plugins.md, step 1): the counter recipe (`docs/recipes/rc-counter`,
 // read from the running Pi Roam's files) renamed for the new plugin, so the starter is the recipe CI type-checks and
 // tests, beside what is written here: the manifest, the maker, the messages, `package.json`, the README, the CHANGELOG
 // and the config files. Pure: the scaffold reads the recipe and writes the result.
 
-import type { PluginName } from "@earendil-works/pi-roam/v1";
+import type { PluginName } from "@dani-k-51/a-pi-roam/v1";
 import { NODE_ENGINE, TOOL_PINS } from "./pins.ts";
 
 /** The new plugin as its files name it: its manifest name, title and description, all checked before. */
@@ -24,7 +24,7 @@ export type PiRoamSource =
 	  };
 
 /**
- * The example plugin's names (`examples/hello`, `npm run examples:write`): what `pi-roam plugin new` writes for them.
+ * The example plugin's names (`examples/hello`, `npm run examples:write`): what `a-pi-roam plugin new` writes for them.
  */
 export const HELLO = {
 	// A literal that is a plugin name.
@@ -62,7 +62,7 @@ export function repositoryFiles(
 		[".gitignore", "node_modules/\n"],
 		["CHANGELOG.md", "## [0.1.0]\n\n### Added\n\n- First version.\n"],
 		["README.md", readme(names)],
-		["biome.json", '{ "root": true, "extends": ["@earendil-works/pi-roam/biome.plugin.json"] }\n'],
+		["biome.json", '{ "root": true, "extends": ["@dani-k-51/a-pi-roam/biome.plugin.json"] }\n'],
 		["messages.ts", messages(maker)],
 		["package.json", packageJson(names, roam)],
 		["plugin.json", manifest(names)],
@@ -126,7 +126,7 @@ function readme({ title, description }: NewPluginNames): string {
 /** `plugin.json`: the manifest, its version the package's. */
 function manifest({ name, title, description }: NewPluginNames): string {
 	const fields = {
-		$schema: "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+		$schema: "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-plugin.schema.json",
 		name,
 		version: "0.1.0",
 		title,
@@ -141,7 +141,7 @@ function pluginTs(name: string, maker: string): string {
 		"// The maker of the plugin's names: each is `<name>.<short>` (writing-plugins.md, step 1). A module of its own that",
 		"// imports nothing of the plugin's, so every file declaring a name imports it without a cycle.",
 		"",
-		'import { plugin } from "@earendil-works/pi-roam/v1";',
+		'import { plugin } from "@dani-k-51/a-pi-roam/v1";',
 		"",
 		"// The maker of the plugin's names.",
 		`export const ${maker} = plugin(${JSON.stringify(name)});`,
@@ -184,31 +184,31 @@ function messages(maker: string): string {
 
 /** `tsconfig.json`: Pi Roam's tsconfig base, over the repository's flat files and its tests. */
 const TSCONFIG = `{
-	"extends": "@earendil-works/pi-roam/tsconfig.plugin.json",
+	"extends": "@dani-k-51/a-pi-roam/tsconfig.plugin.json",
 	"include": ["*.ts", "*.tsx", "test/**/*"]
 }
 `;
 
-/** The scripts: format, check (tsc, Biome, `pi-roam plugin check`), the server tests and the page tests. */
+/** The scripts: format, check (tsc, Biome, `a-pi-roam plugin check`), the server tests and the page tests. */
 const SCRIPTS = {
 	format: "biome check --write .",
-	check: "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
-	test: 'node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 "test/*.test.ts"',
+	check: "tsc -p . && biome check --error-on-warnings . && a-pi-roam plugin check .",
+	test: 'node --disable-warning=ExperimentalWarning --import @dani-k-51/a-pi-roam/v1/testing/register --test --test-timeout=120000 "test/*.test.ts"',
 	"test:page":
-		'node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 --test-force-exit "test/*.test.tsx"',
+		'node --disable-warning=ExperimentalWarning --import @dani-k-51/a-pi-roam/v1/testing/register --test --test-timeout=120000 --test-force-exit "test/*.test.tsx"',
 };
 
 /**
  * The npm keyword (and GitHub topic) that marks a package as a Pi Roam plugin: npm's search finds every one by
- * `keywords:pi-roam-plugin`, GitHub's by `topic:pi-roam-plugin`. Its own, never the coding agent's `pi-package`: that
+ * `keywords:a-pi-roam-plugin`, GitHub's by `topic:a-pi-roam-plugin`. Its own, never the coding agent's `pi-package`: that
  * gallery would offer a Roam plugin to the coding agent, which can't load it.
  */
-export const PI_ROAM_KEYWORD = "pi-roam-plugin";
+export const PI_ROAM_KEYWORD = "a-pi-roam-plugin";
 
 /**
  * `package.json`: the plugin's name with `.` as `-` (the author scopes it before publishing), the manifest's
  * description, the keyword npm finds it by and a license (MIT, the author's to change), its contract exported,
- * `@earendil-works/pi-roam` a peer (`^` its version: `/v1` changes only by a `/v2`) and an exact dev dependency (a
+ * `@dani-k-51/a-pi-roam` a peer (`^` its version: `/v1` changes only by a `/v2`) and an exact dev dependency (a
  * release's tarball with its workspace packages as `overrides`), the tools Pi Roam is checked with. No `repository`:
  * the new folder has no remote yet (step 8 of writing-plugins.md says to add it).
  */
@@ -222,8 +222,8 @@ function packageJson({ name, description }: NewPluginNames, roam: PiRoamSource):
 		type: "module",
 		exports: { "./contract": "./contract.ts" },
 		engines: { node: NODE_ENGINE },
-		peerDependencies: { "@earendil-works/pi-roam": `^${roam.version}` },
-		devDependencies: { "@earendil-works/pi-roam": roam.kind === "release" ? roam.spec : roam.version, ...TOOL_PINS },
+		peerDependencies: { "@dani-k-51/a-pi-roam": `^${roam.version}` },
+		devDependencies: { "@dani-k-51/a-pi-roam": roam.kind === "release" ? roam.spec : roam.version, ...TOOL_PINS },
 		...(roam.kind === "release" ? { overrides: roam.overrides } : {}),
 		scripts: SCRIPTS,
 	};

@@ -10,14 +10,14 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { sshArguments } from "@earendil-works/pi-env";
-import { isChordError } from "@earendil-works/pi-roam/v1";
+import { sshArguments } from "@dani-k-51/a-pi-env";
+import { isChordError } from "@dani-k-51/a-pi-roam/v1";
 import { writeRoute } from "../route.ts";
 
 let dir: string;
 
 beforeEach(async () => {
-	dir = await mkdtemp(join(tmpdir(), "pi-roam-ssh-route-"));
+	dir = await mkdtemp(join(tmpdir(), "a-pi-roam-ssh-route-"));
 });
 
 afterEach(() => rm(dir, { recursive: true, force: true }));
@@ -60,7 +60,7 @@ describe("a host's route", () => {
 				user: "anna",
 				configFile: route,
 				knownHostsFile: join(dir, "known_hosts"),
-				hostKeyAlias: "pi-roam-ssh-box",
+				hostKeyAlias: "a-pi-roam-ssh-box",
 				identityFile: join(dir, "box.pub"),
 				identityAgent: join(dir, "agent.sock"),
 			}),
@@ -103,7 +103,7 @@ describe("a host's route", () => {
 				host: "box",
 				configFile: route,
 				knownHostsFile: join(dir, "known_hosts"),
-				hostKeyAlias: "pi-roam-ssh-box",
+				hostKeyAlias: "a-pi-roam-ssh-box",
 				controlPath: join(dir, "m"),
 			}),
 		);

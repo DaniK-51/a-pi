@@ -8,7 +8,7 @@
 //
 // Run by hand, against an account whose backups keep its test sessions (their server stores stay):
 //   PI_ROAM_RADIUS_E2E_KEY_FILE=<a file holding an API key with the `personal` scope> \
-//   PI_ROAM_RADIUS_E2E_ORGANIZATION=<its organization's id> [PI_ROAM_RADIUS_E2E_GATEWAY=https://radius.pi.dev] \
+//   PI_ROAM_RADIUS_E2E_ORGANIZATION=<its organization's id> [PI_ROAM_RADIUS_E2E_GATEWAY=https://radius.github.com/DaniK-51/a-pi] \
 //   node --conditions=source --disable-warning=ExperimentalWarning --test plugins/backup/test/radius-e2e.test.ts
 // Skipped without the two variables.
 
@@ -25,16 +25,16 @@ import {
 	sessionOf,
 	type WithTicks,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { makeWorkspace, NodeExecutionEnv, ServerRuntime, Things } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { makeWorkspace, NodeExecutionEnv, ServerRuntime, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
 	type TestServer,
 	testServer,
 	thingsStore,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { BackupProbe } from "../../../test/plugins/backup-probe/contract.ts";
 import { eventually } from "../../../test/until.ts";
 import { BackupKind } from "../contract.ts";
@@ -45,7 +45,7 @@ import { oneOf } from "./backup-world.ts";
 
 const KEY_FILE = process.env.PI_ROAM_RADIUS_E2E_KEY_FILE;
 const ORGANIZATION = process.env.PI_ROAM_RADIUS_E2E_ORGANIZATION;
-const GATEWAY = process.env.PI_ROAM_RADIUS_E2E_GATEWAY ?? "https://radius.pi.dev";
+const GATEWAY = process.env.PI_ROAM_RADIUS_E2E_GATEWAY ?? "https://radius.github.com/DaniK-51/a-pi";
 
 /** The probe plugin: a session worker's writer. */
 const PROBE = fileURLToPath(new URL("../../../test/plugins/backup-probe/", import.meta.url));
@@ -110,7 +110,7 @@ describe("the Radius target", { skip: KEY_FILE === undefined || ORGANIZATION ===
 	it("backs up to the account, and a new Pi restored from it goes on in the same history", async () => {
 		const token = (await readFile(KEY_FILE!, "utf8")).trim();
 		process.env.PI_ROAM_TEST_RADIUS_ACCESS = JSON.stringify({ gateway: GATEWAY, organization: ORGANIZATION, token });
-		const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-radius-e2e-")));
+		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-radius-e2e-")));
 		// Workers stay up past their first flush (the test server's 300 ms would stop them first).
 		const first = await testServer({ plugins: [PROBE, RADIUS_ACCESS], leaveOut: LEAVE_OUT, idleMs: 30_000 }, context);
 		let second: TestServer | undefined;

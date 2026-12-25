@@ -1,7 +1,7 @@
 // Stored references select a live card. The asking tools themselves have only call summaries. A settlement told to the
 // agent is drawn as the input it is: the answer of the person who settled it, read live.
 
-import { Card, Stack, Text } from "@earendil-works/elanor-react";
+import { Card, Stack, Text } from "@dani-k-51/elanor-react";
 import {
 	agentTool,
 	checkValue,
@@ -18,7 +18,7 @@ import {
 	str,
 	type Translator,
 	Workspace,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	type EntryRecord,
 	ReplyIcon,
@@ -26,8 +26,8 @@ import {
 	type RequestSettlement,
 	useMessages,
 	useRequest,
-} from "@earendil-works/pi-roam/v1/web";
-import { AskElevation, AskRole } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { AskElevation, AskRole } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { type ReactNode, use } from "react";
 import { sentAtOf } from "./content.ts";
 import { type EntryRendererProps, entryRenderer, toolCard } from "./contract.web.ts";

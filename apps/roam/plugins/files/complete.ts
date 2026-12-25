@@ -13,9 +13,9 @@ import {
 	checkValue,
 	resolvedPath,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { rankLabel } from "@earendil-works/pi-roam/v1/mentions";
-import type { MachineHost } from "@earendil-works/pi-roam/v1/server/environments";
+} from "@dani-k-51/a-pi-roam/v1";
+import { rankLabel } from "@dani-k-51/a-pi-roam/v1/mentions";
+import type { MachineHost } from "@dani-k-51/a-pi-roam/v1/server/environments";
 import type { FilesCompleted } from "./contract.ts";
 import { dotted } from "./dotted.ts";
 import { PlacedFilePath } from "./file-mention.ts";

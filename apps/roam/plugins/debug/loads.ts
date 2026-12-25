@@ -2,9 +2,9 @@
 // again whenever the pane's tick moves (Durable's task graph changed, which every generation, tool call and compaction
 // does, or the person pressed Refresh), keeping what it showed while the next answer loads.
 
-import type { Context } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { type Access, useAction } from "@earendil-works/pi-roam/v1/web";
+import type { Context } from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { type Access, useAction } from "@dani-k-51/a-pi-roam/v1/web";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { type ConversationDetail, type SessionDebug, STEPS_PAGE_MAX, type StepsPage } from "./own.ts";
 

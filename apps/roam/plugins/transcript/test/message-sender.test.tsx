@@ -3,9 +3,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { Message } from "@earendil-works/elanor-react";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { Message } from "@dani-k-51/elanor-react";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { OpenConversationProvider } from "../contract.web.ts";
 import { MessageSenderLine } from "../message-sender.tsx";

@@ -21,10 +21,10 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import type { ModelChoice } from "@earendil-works/pi-roam/v1/harness";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { ModelChoice } from "@dani-k-51/a-pi-roam/v1/harness";
+import { makeWorkspace, OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
@@ -37,8 +37,8 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-roam/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { type MessagesId, MessagesKind } from "../contract.ts";
 import { RECEIVER_TEXT } from "../receiver.ts";

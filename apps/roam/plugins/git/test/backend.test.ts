@@ -8,9 +8,9 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type FolderPath } from "@earendil-works/pi-roam/v1";
-import { NodeExecutionEnv } from "@earendil-works/pi-roam/v1/server";
-import { NEW_FOLDER_FILES } from "@earendil-works/pi-roam/v1/vcs";
+import { BACKGROUND_CONTEXT as context, type FolderPath } from "@dani-k-51/a-pi-roam/v1";
+import { NodeExecutionEnv } from "@dani-k-51/a-pi-roam/v1/server";
+import { NEW_FOLDER_FILES } from "@dani-k-51/a-pi-roam/v1/vcs";
 import { GIT_BACKEND, WORKING } from "../backend.ts";
 
 /** Runs git in `cwd` with a fixed author, so the test needs no configuration of the machine's. */
@@ -36,8 +36,8 @@ describe("the git backend", () => {
 
 	before(async () => {
 		// Placed as the backend places it: the temporary folder through its links (macOS's /var is /private/var).
-		const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-git-")));
-		outside = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-not-git-")));
+		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-git-")));
+		outside = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-not-git-")));
 		root = dir as FolderPath;
 		git(dir, "init", "-q", "-b", "main");
 		await writeFile(join(dir, "a.txt"), "one\ntwo\nthree\n");
@@ -118,7 +118,7 @@ describe("the git backend", () => {
 	});
 
 	it("lists a new folder of many files as one entry, its files on asking for the folder", async () => {
-		const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-git-folders-")));
+		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-git-folders-")));
 		try {
 			git(dir, "init", "-q", "-b", "main");
 			await mkdir(join(dir, "src"));

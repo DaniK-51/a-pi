@@ -10,14 +10,14 @@ const CONTROLS = "test/hot-swap-controls.test.ts";
 
 /** A small Pi Roam: the files' sources by path. */
 const SOURCES: Readonly<Record<string, string>> = {
-	"plugins/markdown-documents/test/view.test.ts": 'import { openPage } from "@earendil-works/pi-roam/v1/testing";',
+	"plugins/markdown-documents/test/view.test.ts": 'import { openPage } from "@dani-k-51/a-pi-roam/v1/testing";',
 	"plugins/things/test/list.test.ts":
-		'import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";\nimport { at } from "../../../test/page-tools.ts";',
+		'import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";\nimport { at } from "../../../test/page-tools.ts";',
 	"plugins/chrome/test/menu.test.ts": 'import { helper } from "./helper.ts";',
 	"plugins/chrome/test/helper.ts":
-		'import { Frame } from "@earendil-works/pi-roam/v1/web/layout";\nimport "../../../test/menu.ts";',
+		'import { Frame } from "@dani-k-51/a-pi-roam/v1/web/layout";\nimport "../../../test/menu.ts";',
 	"test/menu.ts": 'export const page = "test/plugins/menu-probe";',
-	"test/plugins/menu-probe/web.tsx": 'import "../shared.ts";\nimport "@earendil-works/pi-roam/v1/transcript";',
+	"test/plugins/menu-probe/web.tsx": 'import "../shared.ts";\nimport "@dani-k-51/a-pi-roam/v1/transcript";',
 	"plugins/files/test/drop.test.ts": 'import { until } from "../../../test/until.ts";',
 	"test/page-tools.ts":
 		'import { thing } from "../plugins/things/contract.ts";\nimport { x } from "../src/api/v1/index.ts";',

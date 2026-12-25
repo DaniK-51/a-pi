@@ -2,8 +2,8 @@
 
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { type SessionId, sessionOf } from "@earendil-works/pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import { type SessionId, sessionOf } from "@dani-k-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	DESKTOP,
 	ids,
@@ -12,7 +12,7 @@ import {
 	pageWorld,
 	TEST_MODEL_PROVIDER,
 	type Viewport,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { CardKind } from "./plugins/mention-kind/contract.ts";
 import { BY } from "./things/kind-server.ts";
 

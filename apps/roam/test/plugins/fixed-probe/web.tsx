@@ -1,8 +1,8 @@
 // The fixed things' page fixtures on the page: the crew's look with its fixed things' line, the bare workspace's
 // without one, the helpers' look (configuration), and the fixtures' texts.
 
-import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { FolderIcon, SmartToyIcon, thingPage, workspacePage } from "@earendil-works/pi-roam/v1/web";
+import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
+import { FolderIcon, SmartToyIcon, thingPage, workspacePage } from "@dani-k-51/a-pi-roam/v1/web";
 import { Bare, Crew, HelpersKind, label } from "./contract.ts";
 import { fixedProbePlugin } from "./plugin.ts";
 

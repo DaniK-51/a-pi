@@ -1,8 +1,8 @@
-// Failures as `ControlPlugins`, `pi-roam apply` and the server's log show them: Chord's messages as Chord formats them,
+// Failures as `ControlPlugins`, `a-pi-roam apply` and the server's log show them: Chord's messages as Chord formats them,
 // one line each. No coordinates are parsed out and none are invented. A thrown value comes from plugin code (a trust
 // boundary): one that can't be shown is named by its type, so printing a failure never fails what reports it.
 
-import { type FailedPlugin, isChordError, type PluginFailure, type PluginPath } from "@earendil-works/pi-roam/v1";
+import { type FailedPlugin, isChordError, type PluginFailure, type PluginPath } from "@dani-k-51/a-pi-roam/v1";
 
 /**
  * `error` as printable lines: a Chord error by its code and message, any other error by its message, anything else as

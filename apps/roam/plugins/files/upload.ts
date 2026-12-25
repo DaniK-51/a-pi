@@ -22,10 +22,10 @@ import {
 	type Reference,
 	reportError,
 	uuidv7,
-} from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { Http, type HttpRequest, type HttpResponse, Things } from "@earendil-works/pi-roam/v1/server";
-import { MachineConnections, type MachineHost, type MachineKeep } from "@earendil-works/pi-roam/v1/server/environments";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import { Http, type HttpRequest, type HttpResponse, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { MachineConnections, type MachineHost, type MachineKeep } from "@dani-k-51/a-pi-roam/v1/server/environments";
 import { AttachSlots } from "./attach-slots.ts";
 import { FILES_UPLOAD_MAX } from "./contract.ts";
 import { FileChanges } from "./folder-listing.ts";
@@ -137,7 +137,7 @@ export async function land(
 	working: Context,
 ): Promise<void> {
 	// A fixed length, whatever the target's name: any name up to the machine's longest fits.
-	const temp = joined(target.folder, `.pi-roam-upload-${uuidv7()}`);
+	const temp = joined(target.folder, `.a-pi-roam-upload-${uuidv7()}`);
 	try {
 		must(await at.env.writeFile(temp, new Uint8Array(), working));
 		for await (const chunk of body) {

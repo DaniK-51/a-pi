@@ -1,6 +1,6 @@
 // The providers plugin on a session's worker (target §6, §7).
 // The interface has one part over every held model provider whatever its kind, a provider only for one held with Use;
-// pi-ai's built-in provider is loaded at the first request.
+// a-pi-ai's built-in provider is loaded at the first request.
 // Prompt cache warming (`cache-warming.ts`) is the part's Durable hooks (`beforeRequest`, `afterResponse`,
 // `beforeCompact`), and each held provider asks it whether a refresh may still be dispatched; a conversation being
 // warmed keeps the worker alive, and its run ends at once when its provider stops warming or loses Use, or the harness
@@ -16,15 +16,15 @@ import {
 	type Provider,
 	reportError,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { createModels, loadProvider, WorkerBusy } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1";
+import { createModels, loadProvider, WorkerBusy } from "@dani-k-51/a-pi-roam/v1/worker";
 import {
 	type InterfaceHeld,
 	lazyKindHarness,
 	SessionHarness,
 	SessionSettings,
 	thingHarness,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { CacheWarming } from "./cache-warming.ts";
 import { CompatibleStreams, compatibleProvider } from "./compatible-requests.ts";
 import { builtInKindOf, CompatibleKind, ModelProvider, type ProviderId, type ProviderTypeId } from "./contract.ts";
@@ -139,9 +139,9 @@ export default defineFacet((host, self) => {
 	});
 });
 
-/** pi-ai's built-in provider `providerType`, loaded (the kinds are declared from pi-ai's list: it has one). */
+/** a-pi-ai's built-in provider `providerType`, loaded (the kinds are declared from a-pi-ai's list: it has one). */
 async function builtIn(providerType: ProviderTypeId): Promise<Provider> {
 	const provider = await loadProvider(providerType);
-	if (provider === undefined) throw new Error(`providers: pi-ai has no provider ${providerType}`);
+	if (provider === undefined) throw new Error(`providers: a-pi-ai has no provider ${providerType}`);
 	return provider;
 }

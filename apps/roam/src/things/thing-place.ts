@@ -6,7 +6,7 @@
 //
 // Import order: `/v1` is the entry (see `contract.ts`).
 
-import { KindName, lit, nul, obj, Server, type Static, ThingId, union, WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { KindName, lit, nul, obj, Server, type Static, ThingId, union, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
 import { thingsPlugin } from "./plugin.ts";
 // The rung schema from its file: `/v1` re-exports this module, a value read at load needs its source.
 import { Rung } from "./rungs.ts";

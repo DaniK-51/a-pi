@@ -7,9 +7,9 @@ import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { CodeCache, createPluginRuntime } from "@earendil-works/chord/plugins";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { testServer } from "@earendil-works/pi-roam/v1/testing";
+import { CodeCache, createPluginRuntime } from "@dani-k-51/chord/plugins";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { testServer } from "@dani-k-51/a-pi-roam/v1/testing";
 import { manifestOf, onlyBuiltIns } from "./support.ts";
 import { eventually } from "./until.ts";
 

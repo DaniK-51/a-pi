@@ -7,11 +7,11 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf, until } from "@earendil-works/pi-roam/v1";
-import { THINKING_LEVELS } from "@earendil-works/pi-roam/v1/harness";
-import { SessionModels } from "@earendil-works/pi-roam/v1/providers";
-import { makeThing, makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf, until } from "@dani-k-51/a-pi-roam/v1";
+import { THINKING_LEVELS } from "@dani-k-51/a-pi-roam/v1/harness";
+import { SessionModels } from "@dani-k-51/a-pi-roam/v1/providers";
+import { makeThing, makeWorkspace, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	callAnswer,
 	owner,
@@ -19,7 +19,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import {
 	CACHED_MODEL,
 	CACHED_MODELS,

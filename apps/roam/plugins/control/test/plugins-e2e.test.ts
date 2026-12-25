@@ -26,7 +26,7 @@ import {
 	type Reference,
 	type RunningHost,
 	until,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	type ApplyAnswer,
 	ServerCommands,
@@ -34,8 +34,8 @@ import {
 	type WorkerIncarnation,
 	type WorkerPluginsReport,
 	WorkerRunners,
-} from "@earendil-works/pi-roam/v1/server";
-import { ids, owner as machineOwner, type TestServer, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, owner as machineOwner, type TestServer, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { recording } from "../../../test/observer.ts";
 import { Probe } from "../../../test/plugins/probe/contract.ts";
 import { AGENTS_PROBE, letIn, manifestOf, onlyBuiltIns, PROBE, pageHtml } from "../../../test/support.ts";
@@ -66,7 +66,7 @@ afterEach(async () => {
  * the harness on the worker. Only plugins change: the bases need no recording.
  */
 async function serverWith(files: Readonly<Record<string, string>>, edited: readonly string[] = []) {
-	const dataDir = await mkdtemp(join(tmpdir(), "pi-roam-control-e2e-"));
+	const dataDir = await mkdtemp(join(tmpdir(), "a-pi-roam-control-e2e-"));
 	const copies = join(dataDir, "copies");
 	for (const name of edited)
 		await cp(join(BUILT_IN, name), join(copies, name), {
@@ -132,11 +132,11 @@ function failuresWhen(
 }
 
 /** A single-file plugin's facet that builds and sets up nothing. */
-const WEB_OK = 'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const WEB_OK = 'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** A server facet whose setup throws. */
 const SETUP_THROWS =
-	'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => { throw new Error("setup threw"); });\n';
+	'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => { throw new Error("setup threw"); });\n';
 
 /**
  * Writes `text` over `file` in the user root, waits until `plugin` is dirty, applies through the owner's view and
@@ -246,7 +246,7 @@ describe("pi.control.plugins end to end", () => {
 			);
 			assert.deepEqual(rowState(view, "broken"), { kind: "failed", changedSince: true });
 
-			// The command `pi-roam apply` runs: the same path, its answer the record with its lines.
+			// The command `a-pi-roam apply` runs: the same path, its answer the record with its lines.
 			const command = (await t.host.registry(ServerCommands, context)).value.get("apply")!;
 			const { lines: printed, ...record } = (await command.run(context)) as ApplyAnswer;
 			assert.equal(record.seq, seq + 1);
@@ -473,7 +473,7 @@ describe("pi.control.plugins end to end", () => {
 				[ids.session("s1"), ids.session("s2")].map((session) => client.get(Probe, { session }, context)),
 			);
 			// Revision A sets up on s1's process only.
-			const revisionA = `import { defineFacet } from "@earendil-works/pi-roam/v1";
+			const revisionA = `import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
 export default defineFacet(() => {
 	if (process.pid !== ${first!.pid.value}) throw new Error("resource unavailable");
 });
@@ -573,7 +573,7 @@ export default defineFacet(() => {
 				return actual;
 			};
 			// The old processes set the new facet up; a new one refuses it.
-			const declines = `import { defineFacet } from "@earendil-works/pi-roam/v1";
+			const declines = `import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
 export default defineFacet(() => {
 	if (!${JSON.stringify(pids)}.includes(process.pid)) throw new Error("new process declines");
 });
@@ -785,7 +785,7 @@ describe("each host's reports are complete", () => {
 // twice (the server's and the page's steps).
 describe("what the owner's failures publish", () => {
 	/** A worker facet whose setup throws, naming its process. */
-	const REFUSES = `import { defineFacet } from "@earendil-works/pi-roam/v1";
+	const REFUSES = `import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
 export default defineFacet(() => {
 	throw new Error(\`refused by \${process.pid}\`);
 });

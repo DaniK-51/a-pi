@@ -16,11 +16,11 @@ import type { Server } from "node:net";
 import { basename, dirname, join } from "node:path";
 
 /**
- * The pipe of the channel whose socket path is `path`: `\\.\pipe\pi-roam-<32 hex digits of the path's SHA-256>`.
+ * The pipe of the channel whose socket path is `path`: `\\.\pipe\a-pi-roam-<32 hex digits of the path's SHA-256>`.
  * Windows paths name a file whatever their letters' case, so the path is hashed in lower case.
  */
 export function pipeOf(path: string): string {
-	return `\\\\.\\pipe\\pi-roam-${createHash("sha256").update(path.toLowerCase()).digest("hex").slice(0, 32)}`;
+	return `\\\\.\\pipe\\a-pi-roam-${createHash("sha256").update(path.toLowerCase()).digest("hex").slice(0, 32)}`;
 }
 
 /**
@@ -96,7 +96,7 @@ export function isNonce(line: string): boolean {
 
 /** The holder's proof for `nonce`: HMAC-SHA256 under `key` of a label and the nonce, hex. */
 export function proofOf(key: string, nonce: string): string {
-	return createHmac("sha256", key).update("pi-roam-channel-v1\0").update(nonce).digest("hex");
+	return createHmac("sha256", key).update("a-pi-roam-channel-v1\0").update(nonce).digest("hex");
 }
 
 /** Whether `line` is the proof for `nonce` under `key`, compared in constant time (a trust boundary: the holder's line). */

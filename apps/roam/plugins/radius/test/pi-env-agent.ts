@@ -1,5 +1,5 @@
-// A scripted `pi-env agent` for the Radius machines' forward cases (`machine-forwards.test.ts`), served by the stand-in
-// Radius (`radius.ts`) in place of a real daemon on a machine's channel: pi-env's wire protocol (`packages/env/docs/
+// A scripted `a-pi-env agent` for the Radius machines' forward cases (`machine-forwards.test.ts`), served by the stand-in
+// Radius (`radius.ts`) in place of a real daemon on a machine's channel: a-pi-env's wire protocol (`packages/env/docs/
 // protocol.md`: the sync line, then frames) with `hello` (its `features` naming `forwards` unless a case says the agent
 // is older) and the forward operations as the agent answers them (`agent.md`, "Forwards": `forwards`, `forwardSet` by
 // id or else by port and an equal tag, `forwardRemove` by id or tag), over the machine's own list, which outlives a

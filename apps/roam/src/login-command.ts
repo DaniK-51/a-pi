@@ -1,9 +1,9 @@
-// `pi-roam login [--radius | --link]`: how a person gets into a Pi from its machine's terminal, run as often as they
+// `a-pi-roam login [--radius | --link]`: how a person gets into a Pi from its machine's terminal, run as often as they
 // like. Two ways, asked for on a terminal: signing the Pi in to Radius with remote access on, which opens it from any
 // browser, or a fresh owner link, which works on this machine alone. A Pi signed in already asks whether to keep that
 // account, which says the Pi's address, or to sign in again; without a terminal it keeps it. Either way through Radius
-// shows a QR code on a terminal: the Pi's address, or the sign-in to approve. `pi-roam restore` signs in to Radius
-// through the same steps, without remote access. `pi-roam logout` signs the Pi out of Radius; browsers signed in to the
+// shows a QR code on a terminal: the Pi's address, or the sign-in to approve. `a-pi-roam restore` signs in to Radius
+// through the same steps, without remote access. `a-pi-roam logout` signs the Pi out of Radius; browsers signed in to the
 // Pi itself stay so.
 //
 // It only talks to the running server, by the plugins' commands (`radius-*`, `owner-link`), so it works wherever the
@@ -14,7 +14,7 @@
 // in while a new sign-in waits, and also when that one fails or another takes its place.
 
 import { randomUUID } from "node:crypto";
-import type { JsonValue } from "@earendil-works/pi-roam/v1";
+import type { JsonValue } from "@dani-k-51/a-pi-roam/v1";
 import { terminalQr } from "./terminal-qr.ts";
 
 /** How to get into the Pi: through Radius, or by a link on this machine. */
@@ -76,7 +76,7 @@ export async function logoutCommand(pi: LoginPi): Promise<void> {
 async function stepFor(way: "radius" | undefined, account: Account | undefined, pi: LoginPi): Promise<Step> {
 	if (account === undefined) {
 		if (way === "radius") throw noRadius();
-		if (pi.choose === undefined) throw new Error("pi-roam: not interactive: add --link (opens on this machine)");
+		if (pi.choose === undefined) throw new Error("a-pi-roam: not interactive: add --link (opens on this machine)");
 		return "link";
 	}
 	const link: Choice = ["link", "A link for this machine: works once, for 10 minutes"];
@@ -90,7 +90,7 @@ async function stepFor(way: "radius" | undefined, account: Account | undefined, 
 	}
 	if (way === "radius") return "signIn";
 	if (pi.choose === undefined)
-		throw new Error("pi-roam: not interactive: add --radius (open it from any browser) or --link (on this machine)");
+		throw new Error("a-pi-roam: not interactive: add --radius (open it from any browser) or --link (on this machine)");
 	return ask("How do you want to open this Pi?", pi.choose, [
 		["signIn", "Sign in with Radius: open it from any browser"],
 		link,
@@ -116,7 +116,7 @@ async function ask(
 /** Prints a fresh owner link. */
 async function sayLink(pi: LoginPi): Promise<void> {
 	const link = await pi.run("owner-link");
-	if (typeof link !== "string") throw new Error("pi-roam: this Pi makes no sign-in links: its sign-in plugin is off");
+	if (typeof link !== "string") throw new Error("a-pi-roam: this Pi makes no sign-in links: its sign-in plugin is off");
 	pi.say(`Open ${link}`);
 	if (pi.publicHost !== undefined) pi.say(throughProxy(link, pi.publicHost));
 	pi.say(`It works once, for 10 minutes. \`${again(pi)}\` makes a new one.`);
@@ -162,7 +162,7 @@ async function online({ account: first, signedIn }: SignedIn, pi: LoginPi): Prom
 	}
 	const why = account.remote.reason === null ? "" : `: ${account.remote.reason}`;
 	throw new Error(
-		`pi-roam: signed in to Radius as ${nameOf(signedIn)}, but this Pi isn't online there yet${why}\nIt keeps trying. \`${again(pi)}\` says how it stands; \`${again(pi)} --link\` opens it on this machine.`,
+		`a-pi-roam: signed in to Radius as ${nameOf(signedIn)}, but this Pi isn't online there yet${why}\nIt keeps trying. \`${again(pi)}\` says how it stands; \`${again(pi)} --link\` opens it on this machine.`,
 	);
 }
 
@@ -213,12 +213,12 @@ export async function radiusSignIn(remote: boolean, pi: LoginPi): Promise<Signed
 		const { attempt } = account;
 		if (attempt?.id !== id)
 			throw new Error(
-				`pi-roam: this sign-in ended before it was approved: another one or a sign-out took its place, or the Pi restarted. Try again.`,
+				`a-pi-roam: this sign-in ended before it was approved: another one or a sign-out took its place, or the Pi restarted. Try again.`,
 			);
 		if (attempt.outcome === "done") return signedInOf(account);
 		if (attempt.outcome === "failed")
 			throw new Error(
-				`pi-roam: the Radius sign-in did not finish: ${attempt.reason ?? "it was denied, or Radius couldn't be reached."} Try again.`,
+				`a-pi-roam: the Radius sign-in did not finish: ${attempt.reason ?? "it was denied, or Radius couldn't be reached."} Try again.`,
 			);
 		pi.say("That code ran out. Here is a new one:");
 		last = id;
@@ -298,7 +298,7 @@ function asAccount(answer: unknown, pi: LoginPi): Account {
 	if (answer === undefined) throw noRadius();
 	if ((answer as Partial<Account>).attempt === undefined)
 		throw new Error(
-			`pi-roam: the running Pi is older than this command: \`pi-roam restart${pi.which}\`, then try again`,
+			`a-pi-roam: the running Pi is older than this command: \`a-pi-roam restart${pi.which}\`, then try again`,
 		);
 	return answer as Account;
 }
@@ -310,23 +310,23 @@ function nameOf({ user, organization }: SignedIn["signedIn"]): string {
 
 /** The command that comes back here, for this Pi. */
 function again(pi: LoginPi): string {
-	return `pi-roam login${pi.which}`;
+	return `a-pi-roam login${pi.which}`;
 }
 
 /** The failure of a Pi whose Radius plugin is off. */
 function noRadius(): Error {
-	return new Error("pi-roam: this Pi has no Radius sign-in: its Radius plugin is off");
+	return new Error("a-pi-roam: this Pi has no Radius sign-in: its Radius plugin is off");
 }
 
 /** The failure of an account that is no longer the one the person chose. */
 function changed(): Error {
-	return new Error("pi-roam: the Pi's Radius account changed meanwhile: try again");
+	return new Error("a-pi-roam: the Pi's Radius account changed meanwhile: try again");
 }
 
 /** The failure of a sign-in that stands with remote access off, for `why` when it is known (a lock, say). */
 function remoteOff(signedIn: SignedIn["signedIn"], why: string | null, pi: LoginPi): Error {
-	const because = why === null ? "" : `: ${why.replace(/^pi-roam: /, "")}`;
+	const because = why === null ? "" : `: ${why.replace(/^a-pi-roam: /, "")}`;
 	return new Error(
-		`pi-roam: signed in to Radius as ${nameOf(signedIn)}, but remote access is off${because}\n\`${again(pi)} --link\` opens the Pi on this machine.`,
+		`a-pi-roam: signed in to Radius as ${nameOf(signedIn)}, but remote access is off${because}\n\`${again(pi)} --link\` opens the Pi on this machine.`,
 	);
 }

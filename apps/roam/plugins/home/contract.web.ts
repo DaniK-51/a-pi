@@ -1,9 +1,9 @@
-// The home plugin's page contract (`@earendil-works/pi-roam/v1/web/home`): Home's look for other plugins' pages (the tour),
+// The home plugin's page contract (`@dani-k-51/a-pi-roam/v1/web/home`): Home's look for other plugins' pages (the tour),
 // so they draw Global's things, the act, the lockup (still or building), the provider choice and the mark's flight as
 // Home does instead of copying them; and what other plugins add to Home (`HomeParts`), so Home names none of them.
 // Components are tokens, drawn by Home's web facet (one identity on the page, a live apply changes them everywhere);
 // besides them only types and the parts' registry, no code of Home's to copy.
-import { collect, type FacetSelf, type TableItem } from "@earendil-works/pi-roam/v1";
+import { collect, type FacetSelf, type TableItem } from "@dani-k-51/a-pi-roam/v1";
 import type { ComponentType } from "react";
 import type { ActProps } from "./act.tsx";
 import type { MiniProps } from "./act-mini.tsx";

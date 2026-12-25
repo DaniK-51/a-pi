@@ -14,8 +14,8 @@ import {
 	type SessionId,
 	type Static,
 	str,
-} from "@earendil-works/pi-roam/v1";
-import { RadiusAccess, type RadiusAccessValue } from "@earendil-works/pi-roam/v1/server/radius";
+} from "@dani-k-51/a-pi-roam/v1";
+import { RadiusAccess, type RadiusAccessValue } from "@dani-k-51/a-pi-roam/v1/server/radius";
 import { BackupDevice } from "./device.ts";
 import { messages } from "./messages.ts";
 import type { DeviceId } from "./own.ts";

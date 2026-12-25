@@ -17,7 +17,7 @@ goes.
 - **Errors and refusals:** `You may not read that meter.` → `이 미터를 읽을 권한이 없습니다.`
 - **Punctuation and spacing:** Western punctuation, Korean word spacing; quotes `'…'` for names and titles; ellipsis
   `…`. No full stop on labels; sentences end with `.`.
-- **Kept as is:** product and protocol names and code: Pi, Pi Roam, Radius, MCP, SSH, Git, GitHub, npm, Node,
+- **Kept as is:** product and protocol names and code: A-Pi, A-Pi Roam, Radius, MCP, SSH, Git, GitHub, npm, Node,
   AGENTS.md, JSON, URL, HTTP, API, OAuth; file names, commands, keys, anything in backticks; keyboard keys.
 - **Placeholders:** every `${…}` of the English stays, its expression unchanged; move it where Korean word order needs
   it. A sentence is one message with its values as parameters (a card's verb takes its object: `Opened by ${person}` →
@@ -44,7 +44,7 @@ goes.
 
 | English | Korean | Notes |
 | --- | --- | --- |
-| Pi | Pi | never translated |
+| A-Pi | A-Pi | never translated |
 | Global (the top place) | 전역 | |
 | workspace; place (a workspace or Global) | 워크스페이스; 위치 | |
 | location (a machine and a folder) | 작업 위치 | |
@@ -99,7 +99,7 @@ goes.
 | task (Durable) | 태스크 | 작업 is work |
 | Work (the tick on a machine) | 여기서 작업 | |
 | SSH: passphrase, private / public key, fingerprint | 패스프레이즈, 개인 키 / 공개 키, 지문 | |
-| a folder on a machine ("~/code/pi at build-box") | `${machine}의 ${folder}` | machine first |
+| a folder on a machine ("~/code/a-pi at build-box") | `${machine}의 ${folder}` | machine first |
 | places below (a workspace's) | 하위 위치 | |
 | remote access (the Radius feature) | 원격 액세스 | a right is 접근 권한 (`3 with access` → `3명 접근 가능`) |
 | sign-in (a signed-in browser or device); Sign-ins; Other sign-ins | 로그인; 로그인; 다른 로그인 | |
@@ -119,7 +119,7 @@ goes.
 | OK / Failed (an outcome) | 성공 / 실패 | |
 | one-time, one-use (link) | 일회용 | |
 | Turn X on or off (a label) | X 켜고 끄기 | |
-| base (Pi Roam's core); plugin source | 기반; 소스 | |
+| base (A-Pi Roam's core); plugin source | 기반; 소스 | |
 | uses (of an invite link) | N회 사용 | 번 stays for times |
 | someone (unknown author) | 알 수 없는 사용자 | |
 | Focus the pane …; roster group | … 창으로 포커스 이동; 동기화된 그룹 | |
@@ -133,7 +133,7 @@ goes.
 | counter for places | 곳 | `위치 3곳` |
 | revoke (invite links too) | 철회 | |
 | inbox (a session's: who may message it) | 메시지 수신 설정 | its setting's label `다른 세션의 메시지`; 받은 편지함 is only the requests' Inbox |
-| Docs (the docs kind and plugin) | Pi Roam 문서 | 문서 alone is a Markdown document |
+| Docs (the docs kind and plugin) | A-Pi Roam 문서 | 문서 alone is a Markdown document |
 | until taken back (an elevation) | 회수할 때까지 | |
 | Last used … | 마지막 사용: … | |
 | N times (a done card's count) | `구성 읽기 ${n}번 완료` | the count after the action, never `구성 ${n}번 읽기` (reads as "item No. n") |

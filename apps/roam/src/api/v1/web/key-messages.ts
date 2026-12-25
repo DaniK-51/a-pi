@@ -1,7 +1,7 @@
 // The base's own texts about keys (everything that reaches the page is a message): the hint a pending first step of a
 // two-step key shows.
 
-import { defineMessages } from "@earendil-works/chord";
+import { defineMessages } from "@dani-k-51/chord";
 
 /** The keys' messages, by key. */
 export const keyMessages = defineMessages("pi.keys", {

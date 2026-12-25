@@ -5,13 +5,13 @@
 // its id and mode, and mentions' expansions (up to 200 KB per input) go as empty blocks that keep their place
 // (`saidParts` reads by position) and say what they held, so the page's context estimate counts what the model got.
 
-import { invalid, type JsonValue, mapShared } from "@earendil-works/pi-roam/v1";
-import { inputMentions } from "@earendil-works/pi-roam/v1/harness";
-import type { ConversationView, EntryRecord } from "@earendil-works/pi-roam/v1/worker";
+import { invalid, type JsonValue, mapShared } from "@dani-k-51/a-pi-roam/v1";
+import { inputMentions } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { ConversationView, EntryRecord } from "@dani-k-51/a-pi-roam/v1/worker";
 import type { ImageRef, ImageReference } from "./contract.ts";
 import { imageSize } from "./image-size.ts";
 
-/** An image part as pi-ai stores it. */
+/** An image part as a-pi-ai stores it. */
 type ImagePart = { readonly type: "image"; readonly data: string; readonly mimeType: string };
 
 /** A message's content as entries and inputs hold it: a text, or parts. */

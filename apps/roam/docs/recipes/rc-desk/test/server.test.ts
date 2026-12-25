@@ -12,10 +12,10 @@ import {
 	type PiRoamPrincipal,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { makeWorkspace, OneThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { ids, person, refused, type TestServer, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { makeWorkspace, OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, person, refused, type TestServer, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { Desk, Note } from "../contract.ts";
 import { DeskStore } from "../store.ts";
 

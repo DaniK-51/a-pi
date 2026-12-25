@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -21,7 +21,7 @@ import {
 	PHONE,
 	person,
 	thingsStore,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { recordFrames, sentHolds } from "../../../test/page-tools.ts";
 import { hrefIs } from "../../../test/plugins/framing-host/href-is.ts";
 import { LINK_BASE } from "../../../test/plugins/framing-host/link-base.ts";
@@ -31,7 +31,7 @@ import { eventually } from "../../../test/until.ts";
 import { statusNames } from "./chrome-page.ts";
 
 /** A web facet that builds. */
-const WEB_OK = 'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const WEB_OK = 'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 const CHIP = `document.querySelector("[data-plugins-chip]")`;
 

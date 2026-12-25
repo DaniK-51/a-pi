@@ -2,7 +2,7 @@
 // beside it. A waiter that is cancelled leaves the line at once, nothing of it kept, however long the work before it
 // takes; a key's entry goes once its line is empty, so the lines held are those with work asked now.
 
-import type { Context } from "@earendil-works/pi-roam/v1";
+import type { Context } from "@dani-k-51/a-pi-roam/v1";
 
 /** A work waiting for its turn: started once it comes. */
 type Waiter = { readonly start: () => void };

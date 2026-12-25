@@ -2,8 +2,8 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/pi-roam/v1";
-import { type KindServer, kindServer, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@dani-k-51/a-pi-roam/v1";
+import { type KindServer, kindServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { CounterKind } from "../contract.ts";
 import { counterPlugin } from "../plugin.ts";
 import counterServer from "../server.ts";

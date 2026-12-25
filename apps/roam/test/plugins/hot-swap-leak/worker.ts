@@ -1,6 +1,6 @@
 // The leak control's worker facet (`web.tsx`): a closure of its generation in a process-wide array.
 
-import { defineFacet } from "@earendil-works/pi-roam/v1";
+import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
 
 export default defineFacet(() => {
 	const kept = globalThis as { hotSwapLeak?: (() => void)[] };

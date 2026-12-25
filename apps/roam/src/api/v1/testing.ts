@@ -1,8 +1,8 @@
-// Pi Roam's API v1 for plugin tests (`@earendil-works/pi-roam/v1/testing`).
+// Pi Roam's API v1 for plugin tests (`@dani-k-51/a-pi-roam/v1/testing`).
 // A built-in and a third-party plugin test the same way, in the plugin's own `test/` folder: no plugin test imports
 // the base or another plugin's files.
 
-export type { TestedPlugin } from "@earendil-works/chord/plugins";
+export type { TestedPlugin } from "@dani-k-51/chord/plugins";
 // The agents' places and things tools as a worker makes them for its session, for a test world assembling a harness.
 export { placesTools } from "../../../plugins/harness/agent-tools.ts";
 export type { ServerError } from "../../server.ts";

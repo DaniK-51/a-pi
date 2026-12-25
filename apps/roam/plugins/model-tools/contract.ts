@@ -8,8 +8,8 @@
 //
 // Agents switch them only at Admin: it changes what agents may do. Data only: every facet imports it.
 
-import { admin, arr, bool, editor, type IdOf, method, obj, oneOf, str, viewer } from "@earendil-works/pi-roam/v1";
-import { AgentTools, MANAGE } from "@earendil-works/pi-roam/v1/harness";
+import { admin, arr, bool, editor, type IdOf, method, obj, oneOf, str, viewer } from "@dani-k-51/a-pi-roam/v1";
+import { AgentTools, MANAGE } from "@dani-k-51/a-pi-roam/v1/harness";
 import { messages } from "./messages.ts";
 import { modelToolsPlugin } from "./plugin.ts";
 

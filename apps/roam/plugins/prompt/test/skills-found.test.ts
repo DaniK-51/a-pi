@@ -11,8 +11,8 @@ import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { FileError, NodeExecutionEnv } from "@earendil-works/pi-roam/v1/server";
+import { type Context, BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { FileError, NodeExecutionEnv } from "@dani-k-51/a-pi-roam/v1/server";
 import type { Where } from "../machine-paths.ts";
 import { coversSkills, foundSkills, skillsWatchTargets } from "../skills-found.ts";
 import type { FoundSkills } from "../skills-list.ts";
@@ -52,7 +52,7 @@ class OrderedEnv extends NodeExecutionEnv {
 let folder: string;
 
 beforeEach(async () => {
-	folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-skills-found-")));
+	folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-skills-found-")));
 	await mkdir(join(folder, "home"));
 	await mkdir(join(folder, "repo/.git"), { recursive: true });
 	await mkdir(join(folder, "repo/app"));
@@ -235,7 +235,7 @@ describe("what a watch of the skills must cover", () => {
 		);
 	});
 
-	// https://github.com/earendil-works/pi/issues/13542
+	// https://github.com/DaniK-51/pi/issues/13542
 	it("asks for no new watchers when the machine answers for the same links in another order", async () => {
 		const skills = join(folder, "repo/app/.pi/skills");
 		const [a, b] = [

@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { NodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+import { NodeSqliteDatabase } from "@dani-k-51/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT as context,
 	createHost,
@@ -13,9 +13,9 @@ import {
 	Server,
 	type Source,
 	sqliteBackend,
-} from "@earendil-works/pi-roam/v1";
-import { makeThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { ids, thingsStore } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { makeThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, thingsStore } from "@dani-k-51/a-pi-roam/v1/testing";
 import { assertPlans, first, pages, recorded } from "../../../test/things/plans.ts";
 import { RUNTIME, THINGS } from "../../../test/things/world.ts";
 import { WidgetKind } from "../contract.ts";

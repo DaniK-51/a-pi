@@ -11,9 +11,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId, until, Workspace } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey, InputAuthor } from "@earendil-works/pi-roam/v1/harness";
-import { ReadAt } from "@earendil-works/pi-roam/v1/sessions";
+import { BACKGROUND_CONTEXT as context, type SessionId, until, Workspace } from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey, InputAuthor } from "@dani-k-51/a-pi-roam/v1/harness";
+import { ReadAt } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	callAnswer,
@@ -26,7 +26,7 @@ import {
 	testModelProvider,
 	type Viewport,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { TranscriptAnswer } from "../../../test/plugins/transcript-answer/contract.ts";
 import { asAgents } from "../../../test/sessions-server.ts";

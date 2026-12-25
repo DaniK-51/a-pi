@@ -12,12 +12,12 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { AgentConversation, SessionPresence, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { PHONE, ROOT_CONVERSATION } from "@earendil-works/pi-roam/v1/testing";
-import { componentOf, useHeld, useWorkspace, type ViewRoute } from "@earendil-works/pi-roam/v1/web";
-import { useSessionAgent } from "@earendil-works/pi-roam/v1/web/sessions";
+import { BACKGROUND_CONTEXT as context, type SessionId, sessionOf, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { AgentConversation, SessionPresence, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { PHONE, ROOT_CONVERSATION } from "@dani-k-51/a-pi-roam/v1/testing";
+import { componentOf, useHeld, useWorkspace, type ViewRoute } from "@dani-k-51/a-pi-roam/v1/web";
+import { useSessionAgent } from "@dani-k-51/a-pi-roam/v1/web/sessions";
 import { waitFor } from "@testing-library/dom";
 import type { ReactNode } from "react";
 import { written } from "../../../test/coding-page.tsx";

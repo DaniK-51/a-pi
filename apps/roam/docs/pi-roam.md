@@ -1,21 +1,21 @@
-# Pi Roam
+# A-Pi Roam
 
-What Pi and Pi Roam are and how they fit together: a Pi, its places and things, roles, sessions and their agents,
-apps, and plugins. Start here for any question about Pi or Pi Roam itself.
+What A-Pi and A-Pi Roam are and how they fit together: a A-Pi, its places and things, roles, sessions and their agents,
+apps, and plugins. Start here for any question about A-Pi or A-Pi Roam itself.
 
-Pi Roam is an experimental agentic operating system and platform by Earendil Inc. Each person runs their own Pi, a
+A-Pi Roam is an experimental agentic operating system and platform by Earendil Inc. Each person runs their own A-Pi, a
 server on their own machine, which people and agents use together from a browser, on desktop and phone.
 
-Pi is two names in one: the agent (people call the agents in their sessions Pi), and each person's installation of
-Pi Roam (their Pi). Pi Roam is the product and platform.
+A-Pi is two names in one: the agent (people call the agents in their sessions A-Pi), and each person's installation of
+A-Pi Roam (their A-Pi). A-Pi Roam is the product and platform.
 
-## A Pi
+## A A-Pi
 
-- A Pi is one installation. Its server runs on its owner's machine, called This device, and keeps its data there.
-- Owners have every power on the Pi and install its plugins. Other people join through an invite and sign in;
+- A A-Pi is one installation. Its server runs on its owner's machine, called This device, and keeps its data there.
+- Owners have every power on the A-Pi and install its plugins. Other people join through an invite and sign in;
   people can be put in groups.
 - Beyond a small base, everything is a plugin: apps, kinds of things, the agents' tools and prompt, machines, model
-  providers. Built-in plugins come with Pi Roam; owners add their own.
+  providers. Built-in plugins come with A-Pi Roam; owners add their own.
 
 ## Places and things
 
@@ -45,8 +45,8 @@ Pi Roam (their Pi). Pi Roam is the product and platform.
 - Their prompt carries the instructions, AGENTS.md files and skills in effect at the session. Most tools sit behind
   code mode: `api("<namespace>")` describes a namespace's tools; `pi__things__workspace__things` and `__workspaces`
   find things and places.
-- The agents' own files on a machine: `~/.config/pi/AGENTS.md`, `~/.config/pi/mcp.json`, `~/.config/pi/skills/` and
-  `~/.config/pi/prompts/` for every folder, and `AGENTS.md`, `.pi/mcp.json`, `.pi/skills/` and `.pi/prompts/` in a
+- The agents' own files on a machine: `~/.config/a-pi/AGENTS.md`, `~/.config/a-pi/mcp.json`, `~/.config/a-pi/skills/` and
+  `~/.config/a-pi/prompts/` for every folder, and `AGENTS.md`, `.a-pi/mcp.json`, `.a-pi/skills/` and `.a-pi/prompts/` in a
   project's folder.
 - People talk to the agents in the session's composer, name things, files and people with `@`, and watch files and
   terminals in panes beside the chat.
@@ -59,22 +59,22 @@ Pi Roam (their Pi). Pi Roam is the product and platform.
 ## Plugins
 
 - A plugin is a folder with a `plugin.json` (its name, title, description) and its code. The shipped plugins come
-  with Pi Roam; their names start with `pi.`, reserved for them. Others come from sources the owner adds
-  (an npm package, a git repository, a folder: `pi-roam plugin install <source>`, or Add plugin on the Plugins page) and
-  from the owner's plugin folders on This device: the Pi's own
-  `~/.config/pi/server/<name>/plugins/` and the family folder's `~/.config/pi/plugins/`, which every Pi of the machine
-  loads (one folder per plugin). Of two plugins with one name there, the Pi's own wins.
+  with A-Pi Roam; their names start with `pi.`, reserved for them. Others come from sources the owner adds
+  (an npm package, a git repository, a folder: `a-pi-roam plugin install <source>`, or Add plugin on the Plugins page) and
+  from the owner's plugin folders on This device: the A-Pi's own
+  `~/.config/a-pi/server/<name>/plugins/` and the family folder's `~/.config/a-pi/plugins/`, which every A-Pi of the machine
+  loads (one folder per plugin). Of two plugins with one name there, the A-Pi's own wins.
 - With Work on This device, agents can edit plugins and load the changes with `pi__control__plugins__apply`. A new
   plugin is made with `pi__control__plugins__new`; the built-in
-  `pi.markdown-documents` is a model to read; `pi:writing-plugins` is the path from nothing to a shared plugin, `pi:plugins` and
-  `pi:recipes` the guides it sends you to.
+  `pi.markdown-documents` is a model to read; `a-pi:writing-plugins` is the path from nothing to a shared plugin, `a-pi:plugins` and
+  `a-pi:recipes` the guides it sends you to.
 - Every plugin may document itself in `README.md` and `docs/<topic>.md`; `pi__docs__tools__list` lists them, with each plugin's
   title, description and state, and `pi__docs__tools__read` reads one. Read a plugin's docs before using or changing it.
 
 ## Reading these docs
 
-- Pi Roam's own docs are `pi:<topic>`; a plugin's README is its name (`pi.markdown-documents`), its other docs `<name>:<topic>`.
-- A link between Pi Roam's docs (`[plugins.md](plugins.md)`) names the doc `pi:plugins`; links into `recipes/` name
+- A-Pi Roam's own docs are `a-pi:<topic>`; a plugin's README is its name (`pi.markdown-documents`), its other docs `<name>:<topic>`.
+- A link between A-Pi Roam's docs (`[plugins.md](plugins.md)`) names the doc `a-pi:plugins`; links into `recipes/` name
   the recipes' files, shipped beside the docs. Links to the repository's other docs are web addresses.
-- `pi:target-api`, `pi:things` and `pi:sessions` are references, read by section:
+- `a-pi:target-api`, `a-pi:things` and `a-pi:sessions` are references, read by section:
   `pi__docs__tools__read({ doc, outline: true })` lists the headings with their keys, `pi__docs__tools__read({ doc, section })` reads one.

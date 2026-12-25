@@ -1,5 +1,5 @@
-import type { Context } from "@earendil-works/chord/context";
-import type { AssistantMessage, Message, ToolCall, ToolResultMessage } from "@earendil-works/pi-ai";
+import type { Context } from "@dani-k-51/chord/context";
+import type { AssistantMessage, Message, ToolCall, ToolResultMessage } from "@dani-k-51/a-pi-ai";
 import { SystemEntry } from "../entries.ts";
 import { idFromNumber } from "../ids.ts";
 import type { SessionImpl } from "../session/session.ts";

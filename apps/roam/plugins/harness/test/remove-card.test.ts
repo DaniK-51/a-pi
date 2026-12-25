@@ -3,8 +3,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { MessageData, SessionId } from "@earendil-works/pi-roam/v1";
-import type { CardCall } from "@earendil-works/pi-roam/v1/web/transcript";
+import type { MessageData, SessionId } from "@dani-k-51/a-pi-roam/v1";
+import type { CardCall } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { REMOVE_CARD, REMOVE_TOOL } from "../remove-card.ts";
 
 const call = (args: CardCall["args"]): CardCall => ({

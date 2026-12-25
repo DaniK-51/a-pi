@@ -5,8 +5,8 @@
 import { createHash } from "node:crypto";
 import { readFileSync, realpathSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
-import { type BaseBundle, BuildMemo } from "@earendil-works/chord/surfaces";
+import type { Context } from "@dani-k-51/chord/context";
+import { type BaseBundle, BuildMemo } from "@dani-k-51/chord/surfaces";
 import { version as esbuildVersion } from "esbuild";
 import { ROOT, WEB_ENTRY } from "../../../install.ts";
 import { keep, readKept } from "./run-cache.ts";

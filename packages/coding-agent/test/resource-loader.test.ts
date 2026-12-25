@@ -45,7 +45,7 @@ describe("DefaultResourceLoader", () => {
 			mkdirSync(extensionsDir, { recursive: true });
 			writeFileSync(
 				join(cwd, "package.json"),
-				JSON.stringify({ dependencies: { "@earendil-works/pi-coding-agent": "1.0.0" } }),
+				JSON.stringify({ dependencies: { "@dani-k-51/a-pi-coding-agent": "1.0.0" } }),
 			);
 			writeFileSync(join(extensionsDir, "project-extension.ts"), "export default function() {}");
 
@@ -63,7 +63,7 @@ describe("DefaultResourceLoader", () => {
 			mkdirSync(extensionsDir, { recursive: true });
 			writeFileSync(
 				join(packageRoot, "package.json"),
-				JSON.stringify({ dependencies: { "@earendil-works/pi-coding-agent": "1.0.0" } }),
+				JSON.stringify({ dependencies: { "@dani-k-51/a-pi-coding-agent": "1.0.0" } }),
 			);
 			writeFileSync(join(extensionsDir, "package-extension.ts"), "export default function() {}");
 
@@ -79,7 +79,7 @@ describe("DefaultResourceLoader", () => {
 				{
 					path: join(packageRoot, "package.json"),
 					warning:
-						'Host-provided extension packages must be declared in peerDependencies with a "*" range, not dependencies: @earendil-works/pi-coding-agent. Installed copies can bypass the extension loader and create duplicate runtime modules.',
+						'Host-provided extension packages must be declared in peerDependencies with a "*" range, not dependencies: @dani-k-51/a-pi-coding-agent. Installed copies can bypass the extension loader and create duplicate runtime modules.',
 				},
 			]);
 		});
@@ -1019,7 +1019,7 @@ Content`,
 			writeFileSync(
 				join(ext1Dir, "index.ts"),
 				`
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
 import { Type } from "typebox";
 export default function(pi: ExtensionAPI) {
   pi.registerTool({
@@ -1034,7 +1034,7 @@ export default function(pi: ExtensionAPI) {
 			writeFileSync(
 				join(ext2Dir, "index.ts"),
 				`
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
 import { Type } from "typebox";
 export default function(pi: ExtensionAPI) {
   pi.registerTool({
@@ -1061,7 +1061,7 @@ export default function(pi: ExtensionAPI) {
 			writeFileSync(
 				join(globalExtDir, "global.ts"),
 				`
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
 import { Type } from "typebox";
 export default function(pi: ExtensionAPI) {
   pi.registerTool({
@@ -1080,7 +1080,7 @@ export default function(pi: ExtensionAPI) {
 			writeFileSync(
 				explicitExtPath,
 				`
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
 import { Type } from "typebox";
 export default function(pi: ExtensionAPI) {
   pi.registerTool({
@@ -1129,7 +1129,7 @@ export default function(pi: ExtensionAPI) {
 			writeFileSync(
 				join(globalExtDir, "other-mcp.ts"),
 				`
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
 export default function(pi: ExtensionAPI) {
   pi.registerCommand("mcp", { description: "other mcp", handler: async () => {} });
 }`,
@@ -1290,7 +1290,7 @@ export default function(pi: ExtensionAPI) {
 	});
 
 	describe("loadProjectContextFiles - same file through different paths", () => {
-		// https://github.com/earendil-works/pi/issues/12534
+		// https://github.com/DaniK-51/pi/issues/12534
 		it("should load the global context once when the agent dir is a symlink to an ancestor", () => {
 			const sharedDir = join(tempDir, "shared");
 			const projectDir = join(sharedDir, "project");
@@ -1304,7 +1304,7 @@ export default function(pi: ExtensionAPI) {
 			expect(files.map((f) => f.path)).toEqual([join(linkedAgentDir, "AGENTS.md")]);
 		});
 
-		// https://github.com/earendil-works/pi/issues/8116
+		// https://github.com/DaniK-51/pi/issues/8116
 		it("should load an ancestor context once when it symlinks to the global file", () => {
 			writeFileSync(join(agentDir, "AGENTS.md"), "global instructions");
 			symlinkSync(join(agentDir, "AGENTS.md"), join(cwd, "AGENTS.md"));
@@ -1314,7 +1314,7 @@ export default function(pi: ExtensionAPI) {
 			expect(files.map((f) => f.path)).toEqual([join(agentDir, "AGENTS.md")]);
 		});
 
-		// https://github.com/earendil-works/pi/issues/13004
+		// https://github.com/DaniK-51/pi/issues/13004
 		it.runIf(process.platform === "win32")(
 			"should load the global context once when the agent dir differs from disk only in casing",
 			() => {
@@ -1377,7 +1377,7 @@ export default function(pi: ExtensionAPI) {
 			expect(files.map((f) => f.content)).toEqual(["worktree instructions"]);
 		});
 
-		// https://github.com/earendil-works/pi/issues/10681
+		// https://github.com/DaniK-51/pi/issues/10681
 		it("should load the worktree's context once when it symlinks to the main repo's file", () => {
 			const { main, worktree, worktreeSrc } = setupNestedWorktree();
 			writeFileSync(join(main, "AGENTS.md"), "main repo instructions");

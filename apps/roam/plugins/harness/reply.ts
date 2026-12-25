@@ -13,7 +13,7 @@ import {
 	GenerationTask,
 	hook,
 	hookTask,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/worker";
 import type { ConversationKey } from "./contract.ts";
 import { defineTool } from "./harness-part.ts";
 import { harnessPlugin } from "./plugin.ts";

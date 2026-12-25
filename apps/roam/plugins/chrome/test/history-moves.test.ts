@@ -16,7 +16,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, type OpenedPage, PHONE } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, type OpenedPage, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
 import type { HistoryMove } from "../../../test/page-tools.ts";
 import { at, chromePage, historyMoves, holdFrames, meOver, pathTo, recordHistory } from "./chrome-page.ts";
 

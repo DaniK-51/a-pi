@@ -5,8 +5,8 @@
 // may come to match a plugin). Compiles run one at a time: a generation that came meanwhile is judged next, and one
 // overtaken before its compile ended publishes nothing.
 
-import type { Context } from "@earendil-works/chord/context";
-import { type FollowObserver, type PluginsPolicy, reportError } from "@earendil-works/pi-roam/v1";
+import type { Context } from "@dani-k-51/chord/context";
+import { type FollowObserver, type PluginsPolicy, reportError } from "@dani-k-51/a-pi-roam/v1";
 import { configSourceText } from "./api/v1/shared/config-layer.ts";
 import type { ServerConfig } from "./config/config-file.ts";
 import { PiConfigFile, shownPiPointer } from "./config/pi-config.ts";
@@ -124,7 +124,7 @@ export class PluginsPolicyView {
 				this.#report(state, change);
 			}
 		} catch (error) {
-			reportError("pi-roam: the device policy's pending change", error, context);
+			reportError("a-pi-roam: the device policy's pending change", error, context);
 		} finally {
 			this.#judging?.resolve();
 			this.#judging = undefined;
@@ -155,7 +155,7 @@ function shownChange(change: PluginPolicyChange): PluginsPolicy["change"] {
 		case "changed":
 			return { kind: "changed", fields: [...change.fields], origins: [...change.origins] };
 		case "invalid":
-			// Each problem's place cut back as `pi-roam config` shows it: the pointer kept inside names what an owner may
+			// Each problem's place cut back as `a-pi-roam config` shows it: the pointer kept inside names what an owner may
 			// not see.
 			return {
 				kind: "invalid",

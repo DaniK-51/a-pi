@@ -2,10 +2,10 @@
 // A refused connection makes an offline machine through the keeper; neither connector keeps any state.
 // roam-test: keeps no state
 
-import { appendedPath, contribute, defineFacet, type FolderPath } from "@earendil-works/pi-roam/v1";
-import { plainFetch } from "@earendil-works/pi-roam/v1/environments";
-import { NodeExecutionEnv, ServerRuntime, thingServer } from "@earendil-works/pi-roam/v1/server";
-import { MachineHosts, machineGone, machineStatus } from "@earendil-works/pi-roam/v1/server/environments";
+import { appendedPath, contribute, defineFacet, type FolderPath } from "@dani-k-51/a-pi-roam/v1";
+import { plainFetch } from "@dani-k-51/a-pi-roam/v1/environments";
+import { NodeExecutionEnv, ServerRuntime, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { MachineHosts, machineGone, machineStatus } from "@dani-k-51/a-pi-roam/v1/server/environments";
 import { FolderBox, OfflineBox } from "./contract.ts";
 import { folderBoxPlugin } from "./plugin.ts";
 

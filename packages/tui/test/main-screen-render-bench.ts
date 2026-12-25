@@ -140,7 +140,7 @@ async function runScenario(
 
 async function main(): Promise<void> {
 	const terminal = new NullTerminal();
-	const tui = new TuiMainScreen(terminal, false, "/tmp/pi-tui-bench");
+	const tui = new TuiMainScreen(terminal, false, "/tmp/a-pi-tui-bench");
 	const transcript = buildTranscript();
 	const streaming = new Text("", 1, 0);
 	const status = new Text("", 1, 0);

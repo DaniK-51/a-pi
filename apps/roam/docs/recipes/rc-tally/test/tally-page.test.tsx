@@ -1,12 +1,12 @@
 // The tally's page parts in a page of a real browser on a real Pi: the goal's field follows the goal another person sets
 // once nothing typed is unsent, writes nothing on a focus and blur alone, and writes a value typed back to the goal while
 // the write before is out; the seen mark's hook hands back a refused write's words. Run with
-// `node --conditions=source --import @earendil-works/pi-roam/v1/testing/register --test ./test/tally-page.test.tsx`.
+// `node --conditions=source --import @dani-k-51/a-pi-roam/v1/testing/register --test ./test/tally-page.test.tsx`.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type WorkspaceId, withTicks } from "@earendil-works/pi-roam/v1";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { useThing } from "@earendil-works/pi-roam/v1/web";
+import { BACKGROUND_CONTEXT as context, type WorkspaceId, withTicks } from "@dani-k-51/a-pi-roam/v1";
+import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { useThing } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import type { TallyId } from "../contract.ts";
 import { TallyKind } from "../contract.ts";

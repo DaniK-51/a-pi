@@ -1,18 +1,18 @@
 // A model provider's Settings face: its own sign-in, its models' count following its models list, why they can't be
 // listed while so, and a Sign in again in place whose finished attempt `signInAgain` refuses says why under it; when its models were refreshed and Refresh, with Manage, for a provider with a live catalog (none for one
-// without), a refused Refresh saying why; its prompt cache settings, pi-ai's tiers named with the lifetimes the
+// without), a refused Refresh saying why; its prompt cache settings, a-pi-ai's tiers named with the lifetimes the
 // provider's models give them (`ModelProviderPromptCache`), changed at once with Manage, unchangeable without, and
 // none while its models have no prompt cache tiers, whatever its kind. On real
-// providers a person made (`provider-case.node.ts`), pi.dev and the Radius gateway a stand-in's (`catalog-service.ts`).
+// providers a person made (`provider-case.node.ts`), github.com/DaniK-51/a-pi and the Radius gateway a stand-in's (`catalog-service.ts`).
 // roam-test: server plugins/providers/test/catalog-service.ts
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { PluginError, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { AttemptId } from "@earendil-works/pi-roam/v1/auth";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { componentOf, ThingPart } from "@earendil-works/pi-roam/v1/web";
-import { SignInForm, type SignInFormProps } from "@earendil-works/pi-roam/v1/web/auth";
+import { PluginError, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { AttemptId } from "@dani-k-51/a-pi-roam/v1/auth";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { componentOf, ThingPart } from "@dani-k-51/a-pi-roam/v1/web";
+import { SignInForm, type SignInFormProps } from "@dani-k-51/a-pi-roam/v1/web/auth";
 import { waitFor } from "@testing-library/dom";
 import { present, worldPage } from "../../../test/world-page.tsx";
 import { builtInKindOf, CompatibleKind, type ProviderId } from "../contract.ts";
@@ -154,7 +154,7 @@ describe("a provider the Pi's models.json keeps", () => {
 			assert.match(document.querySelector("[data-providers-models-open]")?.textContent ?? "", /[1-9]/),
 		);
 		await modelsJson({ anthropic: { ...good.anthropic, baseUrl: 5 } }, "anthropic");
-		await page.screen.findByText("Its entry in models.json isn't in force now: see `pi-roam config check`.");
+		await page.screen.findByText("Its entry in models.json isn't in force now: see `a-pi-roam config check`.");
 		assert.ok(page.screen.queryByRole("button", { name: "Details" }) === null, "no details: there are none");
 	});
 });

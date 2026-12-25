@@ -24,7 +24,7 @@ import {
 	type Session,
 	type SessionId,
 	TellingLink,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	type FromWorker,
 	type PluginScript,
@@ -41,7 +41,7 @@ import {
 	type WorkerIncarnation,
 	workerControl,
 	workerMessage,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1/server";
 
 /**
  * What the runner reads of the server's runtime (read at each use): where workers keep what they keep and how they
@@ -393,7 +393,7 @@ export class WorkerProcess {
 					report: uncrossedReport(message.report),
 				});
 				if (message.report.failed.length > 0) {
-					reportError(`pi-roam runner: ${this.#session}: plugins failed`, message.report.failed, this.#context);
+					reportError(`a-pi-roam runner: ${this.#session}: plugins failed`, message.report.failed, this.#context);
 				}
 				return;
 			case "closed":

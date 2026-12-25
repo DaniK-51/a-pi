@@ -5,7 +5,7 @@
 // (`undo.ts`), kept on the device. Two fingers, the wheel, Space or the middle button pan, a pinch or Ctrl/⌘ and the
 // wheel zoom; the camera is kept per person and board (`camera.ts`), fitted to the board once when there is none.
 
-import { uuidv7 } from "@earendil-works/pi-roam/v1";
+import { uuidv7 } from "@dani-k-51/a-pi-roam/v1";
 import {
 	type Access,
 	ConfirmSheet,
@@ -15,7 +15,7 @@ import {
 	useCommand,
 	useMessages,
 	usePageSlot,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import styles from "./board.module.css";
 import { BoardCamera, type Camera, fitted, ZOOM_MAX, ZOOM_MIN, zoomedAt } from "./camera.ts";

@@ -25,12 +25,12 @@ import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promi
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setImmediate as nextTurn } from "node:timers/promises";
-import type { Context } from "@earendil-works/chord/context";
-import { type PersonId, sessionOf, switchedOff, until, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import type { Context } from "@dani-k-51/chord/context";
+import { type PersonId, sessionOf, switchedOff, until, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { Project } from "@dani-k-51/a-pi-roam/v1/coding";
+import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { OneThing, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import { ROOT } from "../../../../install.ts";
 import { DESKTOP, type Viewport } from "../browser.ts";
 import { FAUX_MODELS } from "../faux-model-provider/contract.ts";
@@ -196,11 +196,11 @@ async function prepare(
 	// Snapshots go to `out`, else to a folder of the run's own.
 	const out = options.out;
 	if (out !== undefined) await mkdir(out, { recursive: true });
-	const snapshots = out ?? (await mkdtemp(join(temp, "pi-roam-hot-swap-snapshots-")));
+	const snapshots = out ?? (await mkdtemp(join(temp, "a-pi-roam-hot-swap-snapshots-")));
 	if (out === undefined) ends.push(() => removeTree(snapshots));
 	const builtIn = options.builtIns === "marked" ? await copyBuiltIns(temp) : undefined;
 	if (builtIn !== undefined) ends.push(() => removeTree(builtIn));
-	const pluginsRoot = await mkdtemp(join(temp, "pi-roam-hot-swap-plugins-"));
+	const pluginsRoot = await mkdtemp(join(temp, "a-pi-roam-hot-swap-plugins-"));
 	ends.push(() => removeTree(pluginsRoot));
 	const copies = await copyPlugins(options.plugins ?? [], pluginsRoot);
 	const discovered: Discovered[] = [await discover(pluginsRoot, kinds, context)];
@@ -210,7 +210,7 @@ async function prepare(
 	if (removed.plugins.length > 0 && files.every((file) => removed.plugins.includes(file.plugin))) {
 		throw new Error("hotSwapProbe: remove takes every marked plugin: no apply is left to check the removal by");
 	}
-	const folder = await realpath(await mkdtemp(join(temp, "pi-roam-hot-swap-folder-")));
+	const folder = await realpath(await mkdtemp(join(temp, "a-pi-roam-hot-swap-folder-")));
 	ends.push(() => removeTree(folder));
 	const groups =
 		options.lane === "alone"

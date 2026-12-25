@@ -2,7 +2,7 @@
 // screens and pickers open without a fetch.
 // Their hooks are tracked by no read tracker: a hold reads what later readers need, never what it renders.
 
-import type { FacetHost, FacetSelf, PiRoamPrincipal, PluginPath } from "@earendil-works/pi-roam/v1";
+import type { FacetHost, FacetSelf, PiRoamPrincipal, PluginPath } from "@dani-k-51/a-pi-roam/v1";
 import type { ComponentType } from "react";
 import { untracked } from "../api/v1/web/read-tracker.ts";
 import { collect } from "./collect.ts";

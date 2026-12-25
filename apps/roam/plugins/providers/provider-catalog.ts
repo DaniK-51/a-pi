@@ -1,8 +1,8 @@
-// One pi-ai provider's models on the server (`ProviderCatalog`), shared by every account of it: its chat models, and
-// apart its image and classifier models (pi-ai's model types beside chat; no summary, no picker shows them).
-// pi-ai's shipped models are merged with pi.dev's catalog, saved in the server's cache directory. The object goes live
+// One a-pi-ai provider's models on the server (`ProviderCatalog`), shared by every account of it: its chat models, and
+// apart its image and classifier models (a-pi-ai's model types beside chat; no summary, no picker shows them).
+// a-pi-ai's shipped models are merged with github.com/DaniK-51/a-pi's catalog, saved in the server's cache directory. The object goes live
 // only once it read the saved catalog, so no holder reads the shipped models while a saved catalog would change them;
-// a provider whose module won't load is told as data, its next registry entry tried again. Radius has no pi.dev
+// a provider whose module won't load is told as data, its next registry entry tried again. Radius has no github.com/DaniK-51/a-pi
 // catalog (its gateway lists its models). Catalogs are checked only while the server fetches them
 // (`ServerRuntime.modelCatalogOrigin`; `null` in tests: the shipped models and the saved file, nothing refreshed).
 //
@@ -11,9 +11,9 @@
 // check keeps the file and the time shown; the next comes after a quarter of an hour while there is no catalog at all,
 // else after the usual four hours. A person's Refresh checks at once, one check at a time with the schedule's.
 //
-// pi.dev's catalog is used only when it is newer than the shipped models (its `Last-Modified` after the built-in data's
-// generation, read from pi-ai's manifest alone): a catalog saved before an update that shipped newer data never
-// overrides it. An absent catalog is saved as an empty one published when pi.dev said so.
+// github.com/DaniK-51/a-pi's catalog is used only when it is newer than the shipped models (its `Last-Modified` after the built-in data's
+// generation, read from a-pi-ai's manifest alone): a catalog saved before an update that shipped newer data never
+// overrides it. An absent catalog is saved as an empty one published when github.com/DaniK-51/a-pi said so.
 
 import { join } from "node:path";
 import {
@@ -29,7 +29,7 @@ import {
 	PluginError,
 	reportError,
 	type Writable,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	type AnyModel,
 	getBuiltinModelDataGeneratedAt,
@@ -37,7 +37,7 @@ import {
 	type ModelsStoreEntry,
 	type ModelTypeMap,
 	ServerRuntime,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1/server";
 import { CatalogCache } from "./catalog-cache.ts";
 import { CheckSchedule } from "./check-schedule.ts";
 import { type ModelProviderType, ModelProviderTypes } from "./contract.server.ts";
@@ -58,7 +58,7 @@ type Loaded =
 /** A listed catalog's model with its summary. */
 type Listed = { readonly model: Model<Api>; readonly info: ModelInfo };
 
-/** What a check came to: done (the file holds pi.dev's answer), or failed and why (a fixed text naming no address). */
+/** What a check came to: done (the file holds github.com/DaniK-51/a-pi's answer), or failed and why (a fixed text naming no address). */
 type CheckOutcome = { readonly kind: "done" } | { readonly kind: "failed"; readonly reason: string };
 
 /** Serves `ProviderCatalog` on `host`. */
@@ -77,7 +77,7 @@ export function serveProviderCatalog(host: FacetHost<PiRoamPrincipal>): void {
 			if (types.value.get(providerType)?.value === type) shipped.set(now);
 			return { value: now.kind, detach: () => {} };
 		});
-		// pi.dev's models of the provider as checked last (none until a catalog newer than the shipped models is).
+		// github.com/DaniK-51/a-pi's models of the provider as checked last (none until a catalog newer than the shipped models is).
 		const remote = self.writable<RemoteModels>(NO_REMOTE);
 		const { modelCatalogOrigin: origin, cacheDir } = runtime.value;
 		const refreshedAt = self.writable<ModelsRefreshedAt>(NO_CATALOG);
@@ -95,7 +95,7 @@ export function serveProviderCatalog(host: FacetHost<PiRoamPrincipal>): void {
 			models: self.derive([loaded, shipped, remote], ([kind, now, models]) => {
 				if (kind !== now.kind || now.kind === "none") return NO_MODELS_LISTED;
 				if (now.kind === "failed") return now.models;
-				// pi-ai's models are kept as given (read only): an account makes a plain definition only of a model its cut
+				// a-pi-ai's models are kept as given (read only): an account makes a plain definition only of a model its cut
 				// has (`model-provider-account.ts`). They are JSON data; TypeScript can't tell.
 				const listed = now.shipped.merged(models.models) as unknown as { model: JsonValue; info: ModelInfo }[];
 				const typed = now.shipped.mergedTyped(models.typed) as unknown as JsonValue[];
@@ -115,7 +115,7 @@ export function serveProviderCatalog(host: FacetHost<PiRoamPrincipal>): void {
 }
 
 /**
- * The models of pi-ai's provider `providerType` as its live catalog lists them now (none while it lists none): what an
+ * The models of a-pi-ai's provider `providerType` as its live catalog lists them now (none while it lists none): what an
  * account's cut is made from at a sign-in and a token's rotation.
  */
 export async function catalogModelsOf(
@@ -123,11 +123,11 @@ export async function catalogModelsOf(
 	ctx: Ctx<PiRoamPrincipal>,
 ): Promise<readonly Model<Api>[]> {
 	const { value } = (await ctx.get(ProviderCatalog, { providerType })).models;
-	// The catalog's models are pi-ai's `Model`s (`unknown` in its schema: this file puts them there).
+	// The catalog's models are a-pi-ai's `Model`s (`unknown` in its schema: this file puts them there).
 	return value.kind === "listed" ? value.models.map(({ model }) => model as Model<Api>) : NO_MODELS;
 }
 
-/** Whether pi.dev keeps a catalog of `providerType`: the built-in providers but Radius (its gateway lists them). */
+/** Whether github.com/DaniK-51/a-pi keeps a catalog of `providerType`: the built-in providers but Radius (its gateway lists them). */
 function hasPiDevCatalog(providerType: ProviderTypeId): boolean {
 	return providerType !== "radius" && BUILT_IN_PROVIDERS.some((provider) => provider.providerType === providerType);
 }
@@ -140,7 +140,7 @@ function noCatalog(providerType: ProviderTypeId): Error {
 }
 
 /**
- * Where a provider's pi.dev catalog comes from (`origin`: `null` while the server fetches no catalog) and is saved.
+ * Where a provider's github.com/DaniK-51/a-pi catalog comes from (`origin`: `null` while the server fetches no catalog) and is saved.
  */
 type CatalogSource = {
 	readonly providerType: ProviderTypeId;
@@ -149,7 +149,7 @@ type CatalogSource = {
 };
 
 /**
- * pi.dev's chat models and typed models in use, and which catalog the models are: its `Last-Modified`, or the shipped
+ * github.com/DaniK-51/a-pi's chat models and typed models in use, and which catalog the models are: its `Last-Modified`, or the shipped
  * models' generation time while none is in use (so an update of the shipped models is another catalog too).
  */
 type RemoteModels = {
@@ -158,7 +158,7 @@ type RemoteModels = {
 	readonly catalogAt: number;
 };
 
-/** What a check changes of its object: the models from pi.dev, and when they were last refreshed. */
+/** What a check changes of its object: the models from github.com/DaniK-51/a-pi, and when they were last refreshed. */
 type CatalogLive = {
 	readonly remote: Writable<RemoteModels>;
 	readonly refreshedAt: Writable<ModelsRefreshedAt>;
@@ -170,11 +170,11 @@ export const CATALOG_REFRESH_MS = 4 * 60 * 60 * 1000;
 /** How soon a check that failed is tried again while there is no catalog at all. */
 export const CATALOG_RETRY_MS = 15 * 60 * 1000;
 
-/** A check that saved pi.dev's answer. */
+/** A check that saved github.com/DaniK-51/a-pi's answer. */
 const DONE: CheckOutcome = { kind: "done" };
 
 /**
- * One provider's pi.dev catalog for its object (see the file's head): the saved one, read when the object activates;
+ * One provider's github.com/DaniK-51/a-pi catalog for its object (see the file's head): the saved one, read when the object activates;
  * while the server fetches catalogs, its checks on schedule while the object is live, and a check now (a Refresh),
  * which runs after one under way.
  */
@@ -217,7 +217,7 @@ class PiDevCatalog {
 	}
 
 	/**
-	 * Checks pi.dev now, after a check under way, which it then asks again (with its ETag: cheap); what it came to.
+	 * Checks github.com/DaniK-51/a-pi now, after a check under way, which it then asks again (with its ETag: cheap); what it came to.
 	 * Refused while the server fetches no catalog; an abort throws.
 	 */
 	async check(signal: AbortSignal): Promise<CheckOutcome> {
@@ -238,7 +238,7 @@ class PiDevCatalog {
 		switch (fetched.kind) {
 			case "catalog":
 			case "absent":
-				// At once, also when the file can't be written: pi.dev's answer is the newest there is.
+				// At once, also when the file can't be written: github.com/DaniK-51/a-pi's answer is the newest there is.
 				this.#live.remote.set(remoteModels(this.#source.providerType, fetched.entry));
 				return this.#save(fetched.entry);
 			case "unchanged":
@@ -250,9 +250,9 @@ class PiDevCatalog {
 		}
 	}
 
-	/** Saves `entry`, pi.dev's answer; the time shown moves once the file holds it. */
+	/** Saves `entry`, github.com/DaniK-51/a-pi's answer; the time shown moves once the file holds it. */
 	async #save(entry: ModelsStoreEntry): Promise<CheckOutcome> {
-		// The next fetch revalidates what pi.dev answered, saved or not: its 304 then saves it.
+		// The next fetch revalidates what github.com/DaniK-51/a-pi answered, saved or not: its 304 then saves it.
 		this.#saved = entry;
 		try {
 			await this.#cache.write(this.#source.providerType, entry);
@@ -296,7 +296,7 @@ function refreshedOf(entry: ModelsStoreEntry | undefined): ModelsRefreshedAt {
 	return entry?.checkedAt === undefined ? NOT_YET : { kind: "refreshed", at: epochOf(entry.checkedAt) };
 }
 
-/** When the shipped models were generated (0 when the manifest doesn't say: every catalog pi.dev published is newer). */
+/** When the shipped models were generated (0 when the manifest doesn't say: every catalog github.com/DaniK-51/a-pi published is newer). */
 const SHIPPED_AT = getBuiltinModelDataGeneratedAt() ?? 0;
 
 /**
@@ -319,10 +319,10 @@ function isTyped(model: AnyModel): model is TypedModel {
 	return isModelType(model, "image") || isModelType(model, "classifier");
 }
 
-/** An image or classifier model of pi-ai's. */
+/** An image or classifier model of a-pi-ai's. */
 type TypedModel = ModelTypeMap["image" | "classifier"];
 
-/** No pi.dev catalog in use: the shipped models alone. Never changed. */
+/** No github.com/DaniK-51/a-pi catalog in use: the shipped models alone. Never changed. */
 const NO_REMOTE: RemoteModels = { models: [], typed: [], catalogAt: SHIPPED_AT };
 
 /** No entry for the provider (yet). */

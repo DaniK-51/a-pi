@@ -23,11 +23,11 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Project } from "@dani-k-51/a-pi-roam/v1/coding";
+import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	owner,
 	person,
@@ -36,7 +36,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { BY, type Person } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
 import { type Comment, Vcs } from "../contract.ts";
@@ -55,7 +55,7 @@ type World = {
 let w: World;
 
 beforeEach(async () => {
-	const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-vcs-")));
+	const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-vcs-")));
 	repository(dir);
 	const server = await testServer({}, context);
 	const made = await server.host.root(async (ctx) => {
@@ -159,7 +159,7 @@ describe("the repository", () => {
 	});
 
 	it("answers none for a folder outside any repository", async () => {
-		const outside = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-vcs-none-")));
+		const outside = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-vcs-none-")));
 		try {
 			await writeFile(join(outside, "x"), "");
 			const read = await as(w.owner, (review, ctx) =>
@@ -175,7 +175,7 @@ describe("the repository", () => {
 describe("a session's participant", () => {
 	it("reads and comments on the session's repository, and is refused one outside its folders", async () => {
 		const ben = await person(w.server, { name: "Ben", in: [w.session], role: "participant" }, context);
-		const elsewhere = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-vcs-elsewhere-")));
+		const elsewhere = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-vcs-elsewhere-")));
 		try {
 			repository(elsewhere);
 			await as(ben, async (review, ctx) => {

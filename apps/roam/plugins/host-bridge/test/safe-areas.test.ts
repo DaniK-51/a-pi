@@ -1,13 +1,13 @@
 // The host's values as the page's CSS properties (`safe-areas.ts`) in Chromium (only when asked: `PI_ROAM_BROWSER_TESTS=1`
 // with `CHROMIUM_BIN`), in an app (`app-page.ts`), at the phone's and the desktop's size, light and dark. Screenshots
-// go to `SHOTS` (`/v1/testing`: `PI_ROAM_SHOTS`, else `/tmp/pi-roam-shots/`).
+// go to `SHOTS` (`/v1/testing`: `PI_ROAM_SHOTS`, else `/tmp/a-pi-roam-shots/`).
 
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, type Browser, DESKTOP, PHONE, SHOTS } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { BROWSER_SKIP, type Browser, DESKTOP, PHONE, SHOTS } from "@dani-k-51/a-pi-roam/v1/testing";
 import type { Values } from "../spec/schemas.ts";
 import { AppPage, areas, change, expected } from "./app-page.ts";
 import { BUILDS, type TestPi, testPi } from "./test-pi.ts";

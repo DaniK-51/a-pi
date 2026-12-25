@@ -28,7 +28,7 @@ const RUN_MS = 60_000;
  * exit code and its log. `script` sees `ONCE`, a path in the case's folder, to tell its first start from the next.
  */
 async function supervised(t: TestContext, script: string, prepare?: (data: string) => Promise<void>) {
-	const root = await mkdtemp(join(tmpdir(), "pi-roam-supervisor-"));
+	const root = await mkdtemp(join(tmpdir(), "a-pi-roam-supervisor-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
 	const data = join(root, "data");
 	await mkdir(data, { mode: 0o700 });
@@ -67,7 +67,7 @@ describe("the supervisor", () => {
 	});
 
 	it("starts a restart's helper with the environment and folder asked, and answers `invalid`, running on, when it can't", async (t) => {
-		const root = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-supervisor-")));
+		const root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-supervisor-")));
 		t.after(() => rm(root, { recursive: true, force: true }));
 		const data = join(root, "data");
 		await mkdir(data, { mode: 0o700 });
@@ -106,7 +106,7 @@ describe("the supervisor", () => {
 			skip: process.platform === "win32",
 		},
 		async (t) => {
-			const root = await mkdtemp(join(tmpdir(), "pi-roam-supervisor-"));
+			const root = await mkdtemp(join(tmpdir(), "a-pi-roam-supervisor-"));
 			t.after(() => rm(root, { recursive: true, force: true }));
 			const [data, closed] = [join(root, "data"), join(root, "closed")];
 			await mkdir(data, { mode: 0o700 });

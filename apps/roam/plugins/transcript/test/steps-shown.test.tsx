@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { memo, type ReactNode, useMemo } from "react";
 import { type SessionSide, SessionSideProvider } from "../contract.web.ts";

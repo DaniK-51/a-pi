@@ -17,9 +17,9 @@ import {
 	pathBelow,
 	pathParts,
 	resolvedPath,
-} from "@earendil-works/pi-roam/v1";
-import type { MentionScope, MentionWhere } from "@earendil-works/pi-roam/v1/mentions";
-import type { OpenAt } from "@earendil-works/pi-roam/v1/web/mentions";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { MentionScope, MentionWhere } from "@dani-k-51/a-pi-roam/v1/mentions";
+import type { OpenAt } from "@dani-k-51/a-pi-roam/v1/web/mentions";
 import { FilePane, FilesPane } from "./contract.web.ts";
 import type { FileSubject } from "./file-mention.ts";
 

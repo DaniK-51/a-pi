@@ -11,8 +11,8 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/pi-roam/v1";
-import { WorkerRunners } from "@earendil-works/pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, until } from "@dani-k-51/a-pi-roam/v1";
+import { WorkerRunners } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	TEST_MODEL_PROVIDER,
@@ -21,8 +21,8 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-roam/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { ControlPlugins } from "../contract.ts";
 
@@ -35,7 +35,7 @@ let t: TestServer;
 let h: TestHarness;
 
 before(async () => {
-	dataDir = await mkdtemp(join(tmpdir(), "pi-roam-control-replaced-"));
+	dataDir = await mkdtemp(join(tmpdir(), "a-pi-roam-control-replaced-"));
 	// A copy of the control plugin, edited below, in the built-in one's place; the others load from the checkout.
 	control = join(dataDir, "control");
 	await cp(join(BUILT_IN, "control"), control, { recursive: true, filter: (path) => basename(path) !== "test" });

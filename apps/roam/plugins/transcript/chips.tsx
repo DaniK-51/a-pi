@@ -3,13 +3,13 @@
 // Backspace selects a paste, a quote or an upload first, as each is costly to lose. The callbacks are module-level:
 // the prompt renders every chip again when one changes identity.
 
-import { Chip, Composer, type ComposerValue } from "@earendil-works/elanor-react";
-import { arr, type JsonValue, lit, obj, type Static, str, union } from "@earendil-works/pi-roam/v1";
-import type { SentMention } from "@earendil-works/pi-roam/v1/harness";
-import { type MentionPart, type MentionWhere, PartyMention } from "@earendil-works/pi-roam/v1/mentions";
-import type { SendPart } from "@earendil-works/pi-roam/v1/sessions";
-import { DescriptionIcon, UploadFileIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { MentionChip, type MentionParts } from "@earendil-works/pi-roam/v1/web/mentions";
+import { Chip, Composer, type ComposerValue } from "@dani-k-51/elanor-react";
+import { arr, type JsonValue, lit, obj, type Static, str, union } from "@dani-k-51/a-pi-roam/v1";
+import type { SentMention } from "@dani-k-51/a-pi-roam/v1/harness";
+import { type MentionPart, type MentionWhere, PartyMention } from "@dani-k-51/a-pi-roam/v1/mentions";
+import type { SendPart } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { DescriptionIcon, UploadFileIcon, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import { MentionChip, type MentionParts } from "@dani-k-51/a-pi-roam/v1/web/mentions";
 import { createContext, type ReactNode, use, useSyncExternalStore } from "react";
 import styles from "./composer.module.css";
 import type { Quote } from "./contract.web.ts";

@@ -29,9 +29,9 @@ import {
 	sessionOf,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { serveSelections } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { serveSelections } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { WORLD_ROLE_WALKS } from "../../src/things/access-rules.ts";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_KIND } from "../../src/things/contract.ts";
@@ -123,7 +123,7 @@ async function start(more: readonly PluginFacet<PiRoamPrincipal>[] = []): Promis
 }
 
 beforeEach(async () => {
-	admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-admin-")));
+	admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-admin-")));
 	resetLamp();
 	await start();
 });

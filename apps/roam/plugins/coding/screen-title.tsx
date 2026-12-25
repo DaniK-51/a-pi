@@ -6,9 +6,9 @@
 // held while the rail shows. Settings faces, the start screen and the Plugins page name themselves in their content.
 // What the title shows is the `CodingScreenTitle` token's (the built-in here, or a plugin's replacement).
 
-import { Pi, type SessionId } from "@earendil-works/pi-roam/v1";
-import { GroupIcon, PersonIcon, type Target, useKindIcon, useLocate, useNames } from "@earendil-works/pi-roam/v1/web";
-import { TitleBarTitle } from "@earendil-works/pi-roam/v1/web/chrome";
+import { Pi, type SessionId } from "@dani-k-51/a-pi-roam/v1";
+import { GroupIcon, PersonIcon, type Target, useKindIcon, useLocate, useNames } from "@dani-k-51/a-pi-roam/v1/web";
+import { TitleBarTitle } from "@dani-k-51/a-pi-roam/v1/web/chrome";
 import { type ComponentType, useContext, useMemo } from "react";
 import { RailHidden } from "./app-frame.tsx";
 import styles from "./coding.module.css";

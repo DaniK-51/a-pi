@@ -3,8 +3,8 @@
 // transcript, outside its rows: a run's line leaving the list keeps its sheet. A wide page opens the steps view
 // in the area (`StepsPane`, `SummaryPane`, `NotePane`).
 
-import type { SessionId } from "@earendil-works/pi-roam/v1";
-import { SheetFrame, useMessages, useNarrowViewport, useSheet } from "@earendil-works/pi-roam/v1/web";
+import type { SessionId } from "@dani-k-51/a-pi-roam/v1";
+import { SheetFrame, useMessages, useNarrowViewport, useSheet } from "@dani-k-51/a-pi-roam/v1/web";
 import { createContext, type ReactNode, useCallback, useContext, useState } from "react";
 import { type ContextSpot, NotePane, SummaryPane } from "./context-route.ts";
 import contextStyles from "./context-view.module.css";

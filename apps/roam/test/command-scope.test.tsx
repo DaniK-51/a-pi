@@ -18,7 +18,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import {
 	type Command,
 	CommandScope,
@@ -29,7 +29,7 @@ import {
 	useCommand,
 	usePageCommands,
 	usePopup,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	CommandScopeMark,
 	CommandScopeProvider,
@@ -39,7 +39,7 @@ import {
 	useDefaultCommandScope,
 	useKeyedCommandScopes,
 	useMainCommandScope,
-} from "@earendil-works/pi-roam/v1/web/kit";
+} from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { type ReactNode, useLayoutEffect, useState } from "react";
 import { scopesOf } from "../src/api/v1/web/scope-walk.ts";

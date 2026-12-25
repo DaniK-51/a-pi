@@ -10,10 +10,10 @@ import {
 	TypedPath,
 	Workspace,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { ModelChoiceOrNull } from "@earendil-works/pi-roam/v1/sessions";
-import { chord } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import { ModelChoiceOrNull } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { chord } from "@dani-k-51/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -22,7 +22,7 @@ import {
 	type SessionObjects,
 	WORKSPACE_FROM,
 	workspaceTools,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { Project } from "./contract.ts";
 
 export default defineFacet((_host, self) => {

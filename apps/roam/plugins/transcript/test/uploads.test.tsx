@@ -13,9 +13,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { Host } from "@earendil-works/pi-roam/v1";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { plugin, type SlotValue, slotOf, useHost } from "@earendil-works/pi-roam/v1/web";
+import type { Host } from "@dani-k-51/a-pi-roam/v1";
+import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { plugin, type SlotValue, slotOf, useHost } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import type { Message, UploadChip } from "../chips.tsx";
 import type { Attach, AttachReport } from "../contract.web.ts";

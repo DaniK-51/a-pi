@@ -8,8 +8,8 @@
 // step is read from what it shipped itself: Chord leaves out of a later step a build a newer one superseded, and such a
 // plugin keeps its facet (it isn't removed: `ship` removes a kind only from a plugin declaring no facet of it).
 
-import type { AppliedChanges, Built, Plugin, RolloutHost } from "@earendil-works/chord/plugins";
-import type { PluginPath } from "@earendil-works/pi-roam/v1";
+import type { AppliedChanges, Built, Plugin, RolloutHost } from "@dani-k-51/chord/plugins";
+import type { PluginPath } from "@dani-k-51/a-pi-roam/v1";
 
 /** What a rollout delivered, per Chord name and facet kind. */
 export type Delivery = {

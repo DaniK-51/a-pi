@@ -29,8 +29,8 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { chord } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1";
+import { chord } from "@dani-k-51/a-pi-roam/v1/worker";
 import { unlessNotGiven } from "./get-thing.ts";
 import {
 	ADD_MEMBER_TOOL,

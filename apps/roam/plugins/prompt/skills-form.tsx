@@ -2,7 +2,7 @@
 // The skills listed under the switches are held as the person: the machine rule decides. One column, desktop and phone
 // alike.
 
-import { Stack } from "@earendil-works/elanor-react";
+import { Stack } from "@dani-k-51/elanor-react";
 import {
 	type MakeProps,
 	RowHeading,
@@ -12,7 +12,7 @@ import {
 	type ThingSettingsProps,
 	useHeld,
 	useMessages,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { memo } from "react";
 import { SkillsKind, type SkillsSwitches } from "./contract.ts";
 import { messages } from "./messages.ts";

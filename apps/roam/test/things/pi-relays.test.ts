@@ -19,9 +19,9 @@ import {
 	type PiRoamPrincipal,
 	type PluginFacet,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import { type PiLookUp, PiRelays } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type PiLookUp, PiRelays } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { type World, world } from "./world.ts";
 
 /** The Pi id the cases look up. */

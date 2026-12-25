@@ -4,8 +4,8 @@
 // holder of Edit (people at Editor of the session); read only for anyone else present there. Nothing at a place. A
 // refusal or a failure of what it reads is said where the row would be.
 
-import { type SessionId, sessionOf } from "@earendil-works/pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import { type SessionId, sessionOf } from "@dani-k-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	ErrorLine,
 	PickRow,
@@ -15,7 +15,7 @@ import {
 	useHeld,
 	useMessages,
 	useWorkspace,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import type { Inbox } from "./contract.ts";
 import { HoldState } from "./hold-state.tsx";
 import { messages } from "./messages.ts";

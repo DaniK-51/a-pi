@@ -8,9 +8,9 @@ import {
 	type PersonId,
 	type PiRoamPrincipal,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { admitOwner, makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { admitOwner, makeWorkspace, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import { Onboarding } from "./contract.ts";
 import type { Track } from "./steps.ts";
 import { OnboardingStore, serveStore } from "./store.ts";

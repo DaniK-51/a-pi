@@ -14,12 +14,12 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type FolderPath, idOf, type SessionId, TargetNames, Workspace } from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { RadiusAccount } from "@earendil-works/pi-roam/v1/radius";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { componentOf, useThing } from "@earendil-works/pi-roam/v1/web";
-import { LocationPicker, type LocationPickerProps } from "@earendil-works/pi-roam/v1/web/sessions";
+import { type FolderPath, idOf, type SessionId, TargetNames, Workspace } from "@dani-k-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { RadiusAccount } from "@dani-k-51/a-pi-roam/v1/radius";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { componentOf, useThing } from "@dani-k-51/a-pi-roam/v1/web";
+import { LocationPicker, type LocationPickerProps } from "@dani-k-51/a-pi-roam/v1/web/sessions";
 import { waitFor } from "@testing-library/dom";
 import { devicePolicy, homeFolder } from "../../../test/component-world.node.ts";
 import { radiusSignedIn } from "../../../test/radius-case.node.ts";

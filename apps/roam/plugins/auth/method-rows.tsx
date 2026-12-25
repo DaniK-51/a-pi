@@ -1,7 +1,7 @@
 // The methods of a flow as action rows, each starting its own: the sign-in form's row press shows them under its
 // Sign in row, the sign-in press inside the caller's card. Each label is the server's (the flow's method label).
 
-import { ActionRow, useMessageText } from "@earendil-works/pi-roam/v1/web";
+import { ActionRow, useMessageText } from "@dani-k-51/a-pi-roam/v1/web";
 import type { OfferedMethod } from "./sign-in-attempt.ts";
 
 /**

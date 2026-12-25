@@ -5,7 +5,7 @@
 //
 // Import order: `/v1` is the entry (see `contract.ts`).
 
-import { obj, Server, str, WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { obj, Server, str, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
 import { thingsPlugin } from "./plugin.ts";
 
 /**

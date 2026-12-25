@@ -2,7 +2,7 @@ import type { OAuthCredential } from "../auth/types.ts";
 import type { ClassifierModel, ImageModel, Model, ThinkingLevelMap } from "../types.ts";
 import { ownedSlice } from "../utils/text.ts";
 
-export const DEFAULT_RADIUS_GATEWAY = "https://radius.pi.dev";
+export const DEFAULT_RADIUS_GATEWAY = "https://radius.github.com/DaniK-51/a-pi";
 
 export type RadiusGatewayModel = {
 	id: string;
@@ -42,7 +42,7 @@ export type RadiusGatewayConfig = {
 export type RadiusOAuthCredential = OAuthCredential & {
 	gatewayConfig?: RadiusGatewayConfig;
 	/**
-	 * Origin of the gateway that issued the tokens, e.g. `https://radius.pi.dev`. Absent in credentials from before
+	 * Origin of the gateway that issued the tokens, e.g. `https://radius.github.com/DaniK-51/a-pi`. Absent in credentials from before
 	 * it was recorded.
 	 */
 	gateway?: string;

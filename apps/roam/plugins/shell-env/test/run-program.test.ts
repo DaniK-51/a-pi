@@ -25,7 +25,7 @@ describe("a program run", { skip: process.platform === "win32" }, () => {
 	let options: ProgramOptions;
 
 	beforeEach(async () => {
-		home = await mkdtemp(join(tmpdir(), "pi-roam-run-program-"));
+		home = await mkdtemp(join(tmpdir(), "a-pi-roam-run-program-"));
 		options = { env: { PATH: process.env.PATH }, cwd: home, timeoutMs: 5_000, maxBytes: 1024, texts: TEXTS };
 	});
 

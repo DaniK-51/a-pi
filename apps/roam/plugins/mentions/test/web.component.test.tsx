@@ -21,11 +21,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { PersonId } from "@earendil-works/pi-roam/v1";
-import type { SendPart } from "@earendil-works/pi-roam/v1/sessions";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { Composer, type ComposerProps } from "@earendil-works/pi-roam/v1/web/transcript";
+import type { PersonId } from "@dani-k-51/a-pi-roam/v1";
+import type { SendPart } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { DESKTOP, PHONE, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { Composer, type ComposerProps } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { field, mentionsPage, pick, write as type } from "../../../test/mentions-page.tsx";

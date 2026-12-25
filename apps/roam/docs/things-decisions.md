@@ -9,7 +9,7 @@ are not in the repo.
 
 The items are records of their time and keep its names: the app was p3 until p4 was built from its base ([ERNDL-1295 p4
 skeleton: apps/roam from p3's base](https://linear.app/earendil/issue/ERNDL-1295), 2026-11-30), so they say `p3`,
-`@earendil-works/p3/v1`, `P3Principal`, `p3.*` tokens and `apps/p3/...` paths where p4's names
+`@dani-k-51/p3/v1`, `P3Principal`, `p3.*` tokens and `apps/p3/...` paths where p4's names
 ([`names.md`](names.md), [`target-api.md`](target-api.md)) now apply. Read an item by its number, never the file whole.
 
 # Decisions and directions of 2026-11-24 (with Mario, Armin in the morning)
@@ -102,7 +102,7 @@ not yet agreed; OPEN = undecided. Supersedes the overnight story ((scratch notes
 
 23. DECIDED: whoever brings a thing into a workspace accepts that everyone there may use it as its kind's first rows
     allow; only whoever has Set up edits ticks; "only for me" = link it into a workspace only you are in.
-24. DECIDED: Files and Terminals are their own things (one each in Pi); a machine keeps Work here (agents) and Manage.
+24. DECIDED: Files and Terminals are their own things (one each in A-Pi); a machine keeps Work here (agents) and Manage.
     Location is per conversation ({ machine, folder }), moved with the agents' `pi__sessions__session__configure` (its `location`; was `pi__sessions__agent__move`) (checked: machine visible here,
     Work here) or by a person with Manage. Panes open from a workspace action bar (a registry kinds contribute to) at
     the conversation's location. One terminal, many viewers, each with their own handle.
@@ -126,12 +126,12 @@ not yet agreed; OPEN = undecided. Supersedes the overnight story ((scratch notes
 ## From #area-services (2026-11-24 22:31 to 2026-11-25 00:53, Discord; Mario, Armin, Christian, Petr)
 
 30. LEAN (Mario): **in 95% of cases nobody opens the Who may sheet.** People switch off what comes from above in
-    their workspace and are done; a workspace shared with members of the Pi is a one-time setup where everyone
+    their workspace and are done; a workspace shared with members of the A-Pi is a one-time setup where everyone
     brings what they want to bring. The tick grid is for fine-grained control, above all sharing with outsiders (a
     share's settings). Build it, then cut complexity as we use it: the 99% easy and footgun-proof, the 1% possible
     with full controls, which an agent can help with. Fits decision 29 (switches first; ticks start as first rows).
 31. PROPOSED (Mario): **the setup agent** (first called the familiar), a chief-of-staff agent. The owner's setup agent is one long-running session in
-    Pi with every right to make workspaces and things and change access: you say what you want, it does it. A
+    A-Pi with every right to make workspaces and things and change access: you say what you want, it does it. A
     workspace can have its own setup agent (Family's, for every member of Family), whose rights cover that workspace and
     everything below. In the model it needs no new mechanism: it is a session workspace whose named agent row
     (`agent:<session>`, "Things", parties) has Add things, Invite people and Set up on the workspace it serves.
@@ -229,12 +229,12 @@ Recorded as relayed by that session; to be folded into the docs. All PROPOSED un
     the pending outbox), persisted in the store's metadata; the backup kind's worker part calls it when the thing's
     presence in the session changes. Replaces p3's backup marker file (7cf1443c1, Cristina's; change with her). OPEN:
     two backup things reaching one session (both targets, or the closest wins); the server's own store (backed up by the
-    thing in Pi). BUILT (ERNDL-1269, 2026-12-03) narrower: the Pi is backed up whole or not at all (no per-session
-    choice), so the backup is the one thing of its kind in Pi (`backup.backup`, `one`, its Manage tick the owner's
+    thing in A-Pi). BUILT (ERNDL-1269, 2026-12-03) narrower: the A-Pi is backed up whole or not at all (no per-session
+    choice), so the backup is the one thing of its kind in A-Pi (`backup.backup`, `one`, its Manage tick the owner's
     unless given), its state and methods the owner's overview and choices and its Settings part embeddable anywhere; it
     reaches no session workspace. `store.setOutbox` is built as proposed; a session's worker turns its outbox on once
-    the Pi is backed up, never off (off would drop the commits it recorded). A backup folder is one Pi's alone (Mario):
-    it is on a machine's own disk, and a Pi restored on a new machine backs up to its own, so the folder target writes
+    the A-Pi is backed up, never off (off would drop the commits it recorded). A backup folder is one A-Pi's alone (Mario):
+    it is on a machine's own disk, and a A-Pi restored on a new machine backs up to its own, so the folder target writes
     as the only writer.
 
 ## Workspace views (Mario, 2026-11-26 night)
@@ -274,7 +274,7 @@ Recorded as relayed by that session; to be folded into the docs. All PROPOSED un
     prototype's `Access` inside the things plugin's store object; round 5 on main checks the numbers.
 
 63. PROPOSED (Mario asked, 2026-11-26; decide with M3): **global things**: a thing linked in no workspace, its
-    grants written at itself (as M2 point 5 does for a workspace's own grants, and as Pi, linked nowhere, needs
+    grants written at itself (as M2 point 5 does for a workspace's own grants, and as A-Pi, linked nowhere, needs
     anyway); admission for it reads only those grants, no availability and no presence (being named is enough).
     Candidates: a person's **preferences** (`people.preferences`, one per person, made with the person by its
     plugin, the person every tick; theme, language, pins, read marks, pane layout as its settings; `/me` shows it
@@ -284,7 +284,7 @@ Recorded as relayed by that session; to be folded into the docs. All PROPOSED un
     and would move into the thing's settings.
     LEAN (Mario, same evening): a person's preferences are no thing: they are only theirs, apply everywhere and
     flow down no tree (a "me" thing that is not the root of the person's workspaces would inherit nothing, which is
-    ugly); they stay the person's own data (as built). Global things remain a candidate for groups (M3) and Pi.
+    ugly); they stay the person's own data (as built). Global things remain a candidate for groups (M3) and A-Pi.
     Mario's general lean: what unifies is good.
 
 ## A view's own navigator (Mario, 2026-11-26)
@@ -292,7 +292,7 @@ Recorded as relayed by that session; to be folded into the docs. All PROPOSED un
 64. DECIDED (Mario): a view **may** draw its own navigator. A view that takes the whole page (`area: "page"`,
     PROPOSED name) may draw anything there, its own navigation included (the family view's tiles for the children).
     The chrome guarantees only the corner button: the way back to the usual navigator, plus the gear for the
-    Settings view; no view can hide that button. A different navigator for the whole Pi is still a plugin that
+    Settings view; no view can hide that button. A different navigator for the whole A-Pi is still a plugin that
     provides the navigator slot. Settles the second OPEN point of 59 ("replace the navigator or only hide it").
 
 65. DECIDED (Mario, 2026-11-26): **everything that reaches the UI is a message** (`defineMessages`, messages as data
@@ -591,17 +591,17 @@ problem and recommendation.
      machines (this device first, SSH later) and providers (logins; built-in providers, compatible endpoints).
 118. DECIDED (main session, Mario: "you do you", 2026-11-26 evening): **models**. (a) A server object
      `SessionModels { session }`, admitted by the session's answer: computed once per session from the logins the
-     session's agent may Use, each login's catalog (shipped + newer from pi.dev, cut to the account) and the nearest
-     model settings things; members `models` (slim, per login group, for the picker) and `catalog` (pi-ai's full
+     session's agent may Use, each login's catalog (shipped + newer from github.com/DaniK-51/a-pi, cut to the account) and the nearest
+     model settings things; members `models` (slim, per login group, for the picker) and `catalog` (a-pi-ai's full
      definitions, a flag only the session's worker gets). The worker builds its registry from `catalog` and holds
      logins only for `authorize`; the login kind no longer gives `catalog`. Per-login arrays keep identity while that
      login is unchanged. (b) A **model settings** kind (overrides: name, cost, context window, output limit, thinking
      levels, input limits, hidden) layered on all logins, stacking nearest-wins per field, Configure-able by agents;
-     logins keep only the endpoint (baseUrl, headers, api, key). (c) The **pi.dev catalog** refreshed on the server
-     per provider type (withRemoteCatalog moved from coding-agent into pi-ai; p3 sends the bundled pi-ai version).
+     logins keep only the endpoint (baseUrl, headers, api, key). (c) The **github.com/DaniK-51/a-pi catalog** refreshed on the server
+     per provider type (withRemoteCatalog moved from coding-agent into a-pi-ai; p3 sends the bundled a-pi-ai version).
      (d) Until the secret kind (open item 40) is decided, agents may Configure model settings, not endpoints.
-119. DECIDED (Mario, 2026-11-26 night): the pi.dev catalog code is **copied** into p3's providers plugin (the
-     built-in provider type), not moved into pi-ai. The provider type decides when it refreshes (its own loop); p3
+119. DECIDED (Mario, 2026-11-26 night): the github.com/DaniK-51/a-pi catalog code is **copied** into p3's providers plugin (the
+     built-in provider type), not moved into a-pi-ai. The provider type decides when it refreshes (its own loop); p3
      gives it storage and network access; every registered type runs its loop. Logins build their models from the
      stored entry (pure overlay), never from a closure.
 120. DECIDED (main session, 2026-11-26 night, on the kind pattern (scratch notes, not kept) reversible):
@@ -680,7 +680,7 @@ problem and recommendation.
      item 1); the harness core keeps no kind-specific code; a test plugin from another root proves a third party can
      write its own subagent tool.
 133. DECIDED (Mario, 2026-11-27 ~09:50 CET: "this device pty, implement it"; the recommended pair): this device's
-     terminals run on the pi-env daemon (packages/env, prebuilt binaries, own process, the SSH type's path later) and
+     terminals run on the a-pi-env daemon (packages/env, prebuilt binaries, own process, the SSH type's path later) and
      the page draws them with libghostty-vt (WebAssembly) as p2 does (Mario, 09:55 CET: "ghostty like in p2", replacing
      xterm.js), lazy-loaded with the terminal. No headless emulator on the server in front of
      forwarding; PTY output off the main thread; binary WS per viewer (RESULTS-env-latency.md).
@@ -901,7 +901,7 @@ problem and recommendation.
        item 178; `useTargetNames` over the authors' sessions since ERNDL-1789).
      - **Reference items:** what no tutorial chapter teaches is marked *(reference)* in the doc's tables, nothing else
        changes.
-     - **Still open, linked:** a remote machine's worker part ([ERNDL-731 pi-env and devices](https://linear.app/earendil/issue/ERNDL-731)),
+     - **Still open, linked:** a remote machine's worker part ([ERNDL-731 a-pi-env and devices](https://linear.app/earendil/issue/ERNDL-731)),
        family-wide view props (`FamilyMemberViewProps`, a design note for
        [ERNDL-1254 Workspace views and the View menu](https://linear.app/earendil/issue/ERNDL-1254)), the coding tools'
        gate rule ([ERNDL-1281 Approvals: gates before a tool runs](https://linear.app/earendil/issue/ERNDL-1281)),
@@ -947,7 +947,7 @@ problem and recommendation.
        of Coding's model doesn't reach existing projects (as target §8 and §20 already say).
      - **(d) AffrescoUI's ideas** (generated `<kind>_<method>` tools, tool results as state diffs) are not part of this
        rework; parked under
-       [ERNDL-1175 Map every Pi next feature onto the target API](https://linear.app/earendil/issue/ERNDL-1175).
+       [ERNDL-1175 Map every A-Pi next feature onto the target API](https://linear.app/earendil/issue/ERNDL-1175).
 
 ## Kinds as Chord contracts (Mario and the main session, 2026-11-29)
 
@@ -1014,9 +1014,9 @@ problem and recommendation.
      launcher), and Super Admin itself by 232 (removed). DECIDED (Mario, 2026-11-29 and 30, his
      answers on the design; the designer's answers to the design's questions taken for him; the issues approved by three
      reviewers; the main session's on the archived lists):
-     - **No launcher; Super Admin is home and Pi's view** (Mario: "don't think we need the launcher, just the super
+     - **No launcher; Super Admin is home and A-Pi's view** (Mario: "don't think we need the launcher, just the super
        admin view. full tree on the left, whatever is selected on the right, itself a panel grid"): `/` shows the base's
-       home view (`homeView`, Super Admin) over the person's topmost workspaces, for everyone; `things.pi` names the
+       home view (`homeView`, Super Admin) over the person's topmost workspaces, for everyone; `things.a-pi` names the
        family-wide `things.admin` as its own view. Super Admin's right side is a pane grid of tabs, one per target,
        closed only by hand; it is also the developer's view (the owner's Plugins node, tab and chip over
        `control.plugins`, Mario).
@@ -1043,7 +1043,7 @@ problem and recommendation.
        optional `expect` and its `removed`/`deleted` answer, `onlyHere` (Mario), `fixed` on every thing row,
        `useWorkspacePeople` (the reviewers), `useLocate`, the lists' `archived` filter without counts and one tagged
        `archived` shape (the main session; the archived property itself is [ERNDL-1246 p4: The workspace family and its
-       members things.pi, things.plain, sessions.session](https://linear.app/earendil/issue/ERNDL-1246)'s item). A
+       members things.a-pi, things.plain, sessions.session](https://linear.app/earendil/issue/ERNDL-1246)'s item). A
        Super Admin tab is keyed by its target, its face and pieces its state. No counts anywhere a reader could learn of
        what they may not open; a denied target's name never reaches the DOM.
      - **Start in applies only to a page load at `/`** (the reviewers); the remembered choice and Start in are built
@@ -1303,7 +1303,7 @@ problem and recommendation.
        prepared, and again in the commit; for every caller, the commit checks the kind's hooks and the family member's
        registration are the ones the make started with (a reload, uninstall or reinstall of their plugin refuses it;
        another plugin's reload doesn't: compared by the contributions), the parent and every workspace above it stand,
-       and the tree's structural rules (a leaf holds no workspaces, `madeIn`, `things.pi` never made, one `stacking:
+       and the tree's structural rules (a leaf holds no workspaces, `madeIn`, `things.a-pi` never made, one `stacking:
        "nearest"` thing per workspace). `makers` and Make ticks bind wire callers only; the structural rules bind server
        code too.
      - **Cleanup after `making`:** a throw or a refused commit runs the `deleted` of the parts whose `making` started
@@ -1483,8 +1483,8 @@ problem and recommendation.
      piece. On a phone a View sheet asked for closes when the page's view changes in place (a home view uninstalled
      while it shows), open or still opening: what it offered was that view's. Rejected: one home view plus Start in;
      leaving home addresses unpinned (a copied piece would reach another reader's view, which parses it as its own); the
-     default as a column on every workspace line (used on Pi's only, and people not present in Pi never hold its
-     `Workspace`); setting it in Pi's Settings or on `/me` (home's View menu is where home views are chosen); closing
+     default as a column on every workspace line (used on A-Pi's only, and people not present in A-Pi never hold its
+     `Workspace`); setting it in A-Pi's Settings or on `/me` (home's View menu is where home views are chosen); closing
      only a View sheet left empty (whether a view fills its This tab is known only a commit or more after it shows: a
      newly mounted component token renders nothing until its registry read answers).
 
@@ -1806,9 +1806,9 @@ builds it.
 203. DECIDED (the main session and Mario, reversible; built with [ERNDL-1260 p4: providers
      reimplemented](https://linear.app/earendil/issue/ERNDL-1260)): **how a model provider signs in, which models
      reach a session, and how the worker gets them.**
-     - **An interface, one kind per pi-ai built-in provider** (`providers.model-provider`, `providers.<id>`): the
-       built-in list is a constant of ids and names pinned to pi-ai by a test, so the page and the worker declare the
-       kinds without loading pi-ai's providers; a kind adds no members or ticks of its own.
+     - **An interface, one kind per a-pi-ai built-in provider** (`providers.model-provider`, `providers.<id>`): the
+       built-in list is a constant of ids and names pinned to a-pi-ai by a test, so the page and the worker declare the
+       kinds without loading a-pi-ai's providers; a kind adds no members or ticks of its own.
      - **A provider loaded at its first use, on the server too:** the list also holds each provider's sign-in method
        labels, so the flows are listed without a provider; a provider is loaded (`loadProvider`, `/v1/server` as on the
        worker) at a sign-in, a request's auth or its account's models, once per load of the plugin; an account goes live
@@ -1854,7 +1854,7 @@ builds it.
      - **This device has no tick of its own:** the interface `environments.machine` gives people Use and the agents
        Work, both giving no member, with Everyone's Use and the Agents' Work as default ticks and nothing for a share's
        guests (126); This device implements it with no data and no tick of its own, `makers: "plugin"`, its `one`
-       thing made in Pi (fixed there since 212; made again when its last link goes until then), so the owner gets Use
+       thing made in A-Pi (fixed there since 212; made again when its last link goes until then), so the owner gets Use
        by the owner route. Rejected: an Edit tick on This device (nothing to edit).
      - **The machine rule asks Use of a person, not any answer** (`machineTick`, `machineAvailable`, `checkMachine`):
        a person let in only by a kind's own tick (an SSH host's Edit) sees the machine and edits it, but may not start
@@ -1907,8 +1907,8 @@ builds it.
        their way through, `ChildRow`s, whole and live, followed only while watched: watching it is expanding the node,
        and which nodes are open is page state), and `info` becomes tagged by `present`, a present one with its row's
        facts (amended by 269: the facts are `activity`, apart from `info`). `useChildren`, `useRoots`, `ChildrenList`
-       and `RootsList` go: the caller's topmost places are Pi's children, `useWorkspace()` holding Pi (`""` on the wire,
-       whatever Pi's id: Chord's params take no optional field). Rejected: a tree object with a toggle, a per-node hook.
+       and `RootsList` go: the caller's topmost places are A-Pi's children, `useWorkspace()` holding A-Pi (`""` on the wire,
+       whatever A-Pi's id: Chord's params take no optional field). Rejected: a tree object with a toggle, a per-node hook.
      - **Small lists come whole:** a workspace's things, its management listing, its linkable things, its people, the
        people and groups picker and a level are each one Chord list read whole over the World's ordered source, one
        object per question and caller, no screen id, no window; the page sorts and filters them (`compareNames`,
@@ -1919,7 +1919,7 @@ builds it.
        Chord's own order keeps them so (201).
      - **One row shape:** every row has its `id` and `name`; where it comes from or sits is a workspace id the page
        names through its own hold (`FromLabel { from }`); `Origin` goes.
-     - **Inert ancestors (Mario's answer (a)):** a workspace on a path from Pi to where the reader is present, where
+     - **Inert ancestors (Mario's answer (a)):** a workspace on a path from A-Pi to where the reader is present, where
        they aren't, is held inert: `info` without facts, `children` toward their presence, no `makes`, no method; the
        names of the workspaces on a reader's own paths show everywhere (crumbs, inert levels, a thing's "from"), agents'
        session names keep hiding. Agents' paths are their sessions'. The World keeps each reader's paths, O(memberships
@@ -1941,15 +1941,15 @@ builds it.
        whole main area for a path and a focus; `root: Coding` anchors it to a workspace kind, without it it is global
        (Super Admin). Which kind roots which app is the page's data: `app` leaves `defineWorkspace`, `info.app` goes,
        and with them the app registry the base read (`AppRegistry`, `shows`, `Pane`, the `open` segment).
-     - **The address** names the full path of workspace ids from Pi: `/w/<pi>/<…>/<ws>[/t/<thing>][/settings][/-/
+     - **The address** names the full path of workspace ids from A-Pi: `/w/<a-pi>/<…>/<ws>[/t/<thing>][/settings][/-/
        <piece>]` with `?app=` or `?view=`; the piece follows a `-` segment (Mario: "a"), home is `/[-/<piece>]`. A path
        that isn't the target's real path for the reader is not available: no rewriting, no old links (Mario: "no old
        link support, no backward compat"); code holding only ids resolves the path when it navigates.
      - **What draws:** `?app=` ?? `?view=` (which means no app) ?? the path's nearest anchored app ?? the target's view
        by the order (its inherited step gone everywhere); a Super Admin tab never applies an app. Home is an app with no
        focus (Mario: yes): `?app=`, the install's default app (`DefaultApp`), the first global app.
-     - **What an app gets:** `{ root, path, focus, route }`, its path rows `{ id, kind, name, present }` from Pi.
-     - **Names on a reader's own path are shown** (Mario: yes, amending 96): the workspaces on the path from Pi to one
+     - **What an app gets:** `{ root, path, focus, route }`, its path rows `{ id, kind, name, present }` from A-Pi.
+     - **Names on a reader's own path are shown** (Mario: yes, amending 96): the workspaces on the path from A-Pi to one
        the reader is present in are named in `Locate`'s path, the breadcrumb and an app's path rows, inert ones too; a
        thing's "from …" names a workspace on the reader's own paths too (206); an agent's name for a
        session the reader isn't in keeps hiding.
@@ -1962,18 +1962,18 @@ builds it.
      Rejected: the inherited app (a second order step, a registry the base read, canonicalized app links: a third of
      the page host for one app); an app named by the workspace kind (the server read page data); rewriting stale or
      id-only addresses (old-link support Mario ruled out).
-     207 addendum (Mario, 2026-12-03): the switcher lists Pi itself first, right under Home, for a reader present at Pi
-     (an owner, anyone put in there), a link to Pi's own address naming no app or view (the page host resolves what
-     draws there), the same on the phone's places sheet; a reader present only below gets none. Why: on a fresh Pi, with
-     no app to reach yet, the switcher offered an owner only Home and no way to Pi. Rejected: a "Workspaces" group with
-     Pi's children (the switcher lists apps).
+     207 addendum (Mario, 2026-12-03): the switcher lists A-Pi itself first, right under Home, for a reader present at A-Pi
+     (an owner, anyone put in there), a link to A-Pi's own address naming no app or view (the page host resolves what
+     draws there), the same on the phone's places sheet; a reader present only below gets none. Why: on a fresh A-Pi, with
+     no app to reach yet, the switcher offered an owner only Home and no way to A-Pi. Rejected: a "Workspaces" group with
+     A-Pi's children (the switcher lists apps).
      207 addendum ([ERNDL-1507](https://linear.app/earendil/issue/ERNDL-1507), Mario, 2026-12-03): an anchored app
      reaching exactly one workspace of its root kind is one entry under Apps, named by the app, opening that workspace;
      with two or more it keeps its group, an entry per workspace by name. Apps lists those on the current path first,
-     then the global apps, then the rest. Why: a fresh Pi's coding app read twice, a group "Coding" holding "Coding".
+     then the global apps, then the rest. Why: a fresh A-Pi's coding app read twice, a group "Coding" holding "Coding".
      Rejected: always grouping by app and naming the places only when there are several (one-entry groups stay). And
-     the Pi entry above becomes "Pi settings" at the menu's bottom, beside "Use as home for everyone", opening Pi's
-     Settings face: right under Home, "Pi" read as a second home; the Settings face is what the name says.
+     the A-Pi entry above becomes "A-Pi settings" at the menu's bottom, beside "Use as home for everyone", opening A-Pi's
+     Settings face: right under Home, "A-Pi" read as a second home; the Settings face is what the name says.
 
 ## The people pages (ERNDL-1273, 2026-12-03)
 
@@ -2123,23 +2123,23 @@ builds it.
        Nothing in the mark is interactive (a row may be one button with the mark inside); a failure's reason is its
        accessible name and a tooltip on hover, so a phone reads it in the session itself.
 
-## A kind's one thing is fixed in Pi (ERNDL-1269, 2026-12-03)
+## A kind's one thing is fixed in A-Pi (ERNDL-1269, 2026-12-03)
 
-212. DECIDED (Mario, on backup's shape: option (b), the kind with its one thing in Pi; amends 204's "made again when
-     its last link goes"): **every kind's `one` thing is a fixed thing of Pi.** The things layer makes it in Pi when its
+212. DECIDED (Mario, on backup's shape: option (b), the kind with its one thing in A-Pi; amends 204's "made again when
+     its last link goes"): **every kind's `one` thing is a fixed thing of A-Pi.** The things layer makes it in A-Pi when its
      kind is registered while none of its plugin's exists, with the row's `fixed` mark (section 8's fixed things): no
      caller, server code included, removes, deletes, moves or links it elsewhere (`fixedStays`, `fixedHereOnly`), and
      the page shows its lock and no Remove or Delete. The re-seed after a delete goes: nothing deletes it. So a kind
-     that is the Pi's own setting (the backup, Pi's session Defaults, This device, the file vault) has its ticks say who
+     that is the A-Pi's own setting (the backup, A-Pi's session Defaults, This device, the file vault) has its ticks say who
      may use or edit it, and invites no grant, link or move that makes no sense for it. Rejected: the backup as
      owner-only objects without a thing (an app's settings screen could not embed it as a thing's Settings part), and a
      `one` thing made again after a delete (a deleted Defaults or vault came back empty, its links and ticks lost).
 
 ## One fixed file vault for the MVP (ERNDL-1282, 2026-12-03)
 
-213. DECIDED (Mario, 2026-12-03): **the MVP has one fixed `secrets.file` vault in Pi.** Supersedes 158's
+213. DECIDED (Mario, 2026-12-03): **the MVP has one fixed `secrets.file` vault in A-Pi.** Supersedes 158's
      nearest-vault direction, 160's selection of a vault when a secret is put, and 161's removable-vault lifecycle.
-     `FileVaultKind` keeps its one declaration, so the things layer creates its one thing fixed in Pi under 212: nobody,
+     `FileVaultKind` keeps its one declaration, so the things layer creates its one thing fixed in A-Pi under 212: nobody,
      server code included, removes, deletes, moves or links it elsewhere. Every secret uses that vault; the MVP has no
      nearest-vault choice, per-workspace or per-person vault, override, reservation against vault removal, or
      "vault in use" refusal.
@@ -2233,15 +2233,15 @@ builds it.
      - **Coding's fixed coding tools and subagents come with their kinds**: a fixed thing whose kind isn't registered
        refuses the make, so each entry lands with its kind's item; the coding tools are the tools plugin's
        (ERNDL-1268), the subagents come with ERNDL-1266.
-     - **A Pi comes with a Coding** (Mario): the coding plugin's server makes one in Pi once, as the plugin (Coding's
+     - **A A-Pi comes with a Coding** (Mario): the coding plugin's server makes one in A-Pi once, as the plugin (Coding's
        default ticks), when its starter pass finds no record of having decided and no Coding anywhere, live or archived,
        not removed (one below a removed workspace counts as removed: `Things.hasWorkspaceOfKind`, the kind's lines by
-       its index and their ancestors by key); the record is written in every case, so a Pi that has a Coding gets none,
+       its index and their ancestors by key); the record is written in every case, so a A-Pi that has a Coding gets none,
        and a Coding removed or archived once the record is written never comes back. A failed record write after the
        make makes no second while that Coding stands, archived or not; one removed before the next pass leaves no Coding
        and no record, so it is made again. Rejected: ERNDL-1408's starter things (they ride a workspace's own make, and
-       Pi is never made); a kind's `one` (made again whenever deleted); "no workspace below Pi" as the test of a fresh
-       Pi (it would depend on what other plugins made first); a receipt of the make that outlives a removal (machinery
+       A-Pi is never made); a kind's `one` (made again whenever deleted); "no workspace below A-Pi" as the test of a fresh
+       A-Pi (it would depend on what other plugins made first); a receipt of the make that outlives a removal (machinery
        for a removal racing the record's write).
      - **The page keeps the app it showed while the next address loads**, and an app's target that turns unreadable at
        the address the app drew it at (target, path, app and piece) stays in the app, which shows it unavailable itself:
@@ -2281,11 +2281,11 @@ builds it.
      - **Home is the home plugin's launcher:** a built-in plugin `home` registers the global app `home.app`, which
        draws every app the reader can reach as tiles (the chrome's `AppTiles`: the app switcher's own groups, so the
        same apps, order and links, new apps showing up by themselves), with a first-login card above them while no model
-       provider reaches a new session in Pi (an owner signs in there; anyone else present in Pi reads that the owner
-       does) and a card on why a Pi connects to Radius (copy only for now). Super Admin (`admin.app`, ERNDL-1274) is
+       provider reaches a new session in A-Pi (an owner signs in there; anyone else present in A-Pi reads that the owner
+       does) and a card on why a A-Pi connects to Radius (copy only for now). Super Admin (`admin.app`, ERNDL-1274) is
        one of the tiles and draws at home by `/?app=admin.app` or an owner's "Use as home for everyone"; ERNDL-1274's
        "no launcher" is superseded with 175's.
-     - **A fresh Pi's default is the home app:** the things layer's `Things.offerDefaultApp({ app })` (server code)
+     - **A fresh A-Pi's default is the home app:** the things layer's `Things.offerDefaultApp({ app })` (server code)
        sets the install's default in one write only while none is set; the home plugin calls it at its start. A default
        once set never goes back to none, so an owner's choice is never replaced and the conditional write is the record
        (no store of the plugin's own). Rejected: a record table as the coding starter keeps (nothing for it to add).
@@ -2293,7 +2293,7 @@ builds it.
        install's default, else the first global app), whose entry would open Home's own address; on a workspace it
        stays, opening that workspace with the app (another screen: Super Admin's tree starting there). The tiles follow
        it, and leave out the app drawing the page.
-     - **The card reads Pi's providers list, never the catalogs:** `NewSessionModels` at Pi, complete and listing none;
+     - **The card reads A-Pi's providers list, never the catalogs:** `NewSessionModels` at A-Pi, complete and listing none;
        the picker's hooks, which follow every provider's models, are not for a yes-or-no question.
      - **The tiles are the chrome's component** (`AppTiles { page }`, `/v1/web`), not the switcher's module imported by
        another plugin: the switcher's reach is page state of the chrome's bundle, which a second copy wouldn't see.
@@ -2335,12 +2335,12 @@ builds it.
      session on the plan of [ERNDL-1524 Members see who the owners are: the owners in People
      lists](https://linear.app/earendil/issue/ERNDL-1524)):
      **every people list shows every owner, marked.** An owner is no party (target §3: their access is a route of its
-     own), so no member row named them and a member could not read who owns the Pi: `Person` is the person's and the
+     own), so no member row named them and a member could not read who owns the A-Pi: `Person` is the person's and the
      owners' only.
      - **A field, not a party kind:** `PartyRow.owner`, true on a person row whose person has the owner flag. An owner
        also put in somewhere stays one row per key; a party kind would be a party no grant can name.
-     - **From Pi, never hidden, for every reader:** the owner route is Pi-wide, so the row comes from Pi (`from: null`
-       in Pi's own list) whatever member rows or switches name them, and a guest, who sees no other member, sees the
+     - **From A-Pi, never hidden, for every reader:** the owner route is A-Pi-wide, so the row comes from A-Pi (`from: null`
+       in A-Pi's own list) whatever member rows or switches name them, and a guest, who sees no other member, sees the
        owners too. The page offers no Take out or switch on it; an owner's own member row is no longer taken out from
        Who is here (it gives nothing while they are an owner).
      - **Cost:** the owners come from the persons cache's owner index (a few), added after the present keys; an owner
@@ -2415,13 +2415,13 @@ builds it.
        and has no marks: a `marked`/`unread` condition reads every mark at its fallback. Rejected: a one-shot server
        query of a spec (two APIs for one question).
      - **Params named for what they are:** `SelectionList { screen, selection, workspace }` (version 2); `PI_WORKSPACE`
-       names Pi for every holder; `screen` never names the viewer, which is always the hold's principal.
+       names A-Pi for every holder; `screen` never names the viewer, which is always the hold's principal.
      - **A time window instead of the screen's `since`:** `touchedWithin(ms, field?)` (`{ op: "within" }`) passes a row
        while its field is after `now - ms`; the World takes it out when the window ends. Time only turns a window
        false, so only a held row needs a re-check, at the earliest end of the windows it passes: one indexed heap and
        one timer per World, entries only for views with a window, nothing stored; the World takes its clock (`now`,
        `setTimer`). `since` and `touchedSince` go (nothing used them). Rejected: keeping both.
-     - **`SessionIndex` goes:** the backup registers `LiveSessions` (every session line in Pi, id order) and its
+     - **`SessionIndex` goes:** the backup registers `LiveSessions` (every session line in A-Pi, id order) and its
        catch-up walks it as the server a page at a time, holding the list for the run; the list keeps the rows it
        paged through until the run ends (bounded by the live sessions, about 0.5 KiB a row; Chord has no window that
        starts after a key). A report's session is checked with `Things.archivedOf`.
@@ -2496,7 +2496,7 @@ builds it.
        became `access-denied`, `item-missing`, `key-missing`, `vault-failed`); the author makes it unique. The npm
        `name` plays no role (a scoped `@acme/…` one included), and no `package.json` field names a plugin. The built-ins
        are `plugin("pi.<plugin>")` (`pi.notes`, `pi.things`, `pi.sign-in`); the base keeps `pi.<short>`; no plugin is
-       named `pi`.
+       named `a-pi`.
      - **No registration check** (Mario: "entirely unnecessary"): 223's `foreignName` rule goes. Clashes surface where
        they do harm: Chord's "served twice" for a served name, a registry's duplicate report (the first by plugin
        wins) for an entry.
@@ -2545,7 +2545,7 @@ builds it.
        left. A thing that goes away keeps its last text there until the harness gives the part again without it.
      - **The page:** a Settings part only (the text; a text area with Save for Edit), no views.
      - **Starter things (205):** every project comes with an empty "Project rules", `fixed: false`, made in the
-       project's own make commit: people rename, move or delete it as any thing. Coding comes with none: a fresh Pi
+       project's own make commit: people rename, move or delete it as any thing. Coding comes with none: a fresh A-Pi
        has no empty instructions; people make instructions above a project in Settings.
 
 ## Tool names with `__` (2026-12-07)
@@ -2567,13 +2567,13 @@ builds it.
      session's location reach the agent's prompt through a thing from above with three switches.** Builds 14's
      "AGENTS.md from the location".
      - **A thing, not always on (14):** `pi.prompt.agents-files` ("AGENTS.md files", `AgentsFilesKind`), the prompt
-       plugin's (`plugins/prompt`). The plugin's `one`, fixed in Pi (Mario: hidden or overridden in nested workspaces);
-       not removable: off is a switch, or the agents' Read unticked, in Pi or below.
+       plugin's (`plugins/prompt`). The plugin's `one`, fixed in A-Pi (Mario: hidden or overridden in nested workspaces);
+       not removable: off is a switch, or the agents' Read unticked, in A-Pi or below.
      - **Three switches, one thing** (Mario: "use global agents.md on the server machine, use global agents.md on
        remote machine, use cwd agents.md"; Armin preferred separate pieces; David chose the switches): `serverGlobal`,
        `machineGlobal`, `workingFolder`, all on by default. A turn is saved at once (`set` of some switches, the others
        staying).
-     - **Overriding:** stacking `nearest`, as the coding tools: a nearer thing replaces Pi's for its subtree; `makers:
+     - **Overriding:** stacking `nearest`, as the coding tools: a nearer thing replaces A-Pi's for its subtree; `makers:
        "people"` for those. "Override here" opens the make step prefilled from the nearest one above (all on where none
        applies).
      - **Ticks:** Read for people and agents (people see the switches, agents get the files), Edit for people (Read and
@@ -2581,20 +2581,20 @@ builds it.
      - **Two global files** (Armin and Mario): the server's, read by the worker on its own machine; the hands', read
        through the request's environment (`absolutePath("~…")` resolves on that machine). The hands' file is read only
        when the hands are another machine: on This device it is the server's file, and `serverGlobal` alone decides.
-     - **Global files at `~/.pi/p4/AGENTS.md`, temporary:** no tool shares a global location (`~/.codex`,
-       `~/.config/opencode`, `~/.pi/agent`, ...), so p4 has its own. To move when p4 moves to XDG
+     - **Global files at `~/.a-pi/p4/AGENTS.md`, temporary:** no tool shares a global location (`~/.codex`,
+       `~/.config/opencode`, `~/.a-pi/agent`, ...), so p4 has its own. To move when p4 moves to XDG
        ([ERNDL-1538](https://linear.app/earendil/issue/ERNDL-1538)), to what that issue decides.
-     - **The walk and the names:** from `/` down to the working folder, as pi; in each folder `AGENTS.override.md`, else
-       `AGENTS.md` (the override is Codex's and pi's, not the AGENTS.md spec's); no `CLAUDE.md`. A name that can't be
+     - **The walk and the names:** from `/` down to the working folder, as a-pi; in each folder `AGENTS.override.md`, else
+       `AGENTS.md` (the override is Codex's and a-pi's, not the AGENTS.md spec's); no `CLAUDE.md`. A name that can't be
        read gives way to the next; an empty file gives its folder nothing; a byte-order mark is dropped; a folder
        reached twice on one machine is read once.
-     - **Format:** pi's `project_context` exactly: the line "Project-specific instructions and guidelines:", then each
-       file as `<project_instructions path="…">…</project_instructions>` (`path` not escaped, as pi), globals first,
+     - **Format:** a-pi's `project_context` exactly: the line "Project-specific instructions and guidelines:", then each
+       file as `<project_instructions path="…">…</project_instructions>` (`path` not escaped, as a-pi), globals first,
        nearest last; nothing said about precedence. No size limits, as pi.
      - **Subagents:** the same rule from their own folder, once subagents exist
        ([ERNDL-1266](https://linear.app/earendil/issue/ERNDL-1266)).
      - **Read at every request, to revisit:** an edited file reaches the next request, but over remote hands every
-       request reads one file per folder level up to `/`; pi loads once per session (and on `/reload`).
+       request reads one file per folder level up to `/`; a-pi loads once per session (and on `/reload`).
 
 ## Roles and making (ERNDL-1503, 2026-12-06)
 
@@ -2610,7 +2610,7 @@ builds it.
        (`plugin().role`) are extras on a row, read only by kinds that name them in a tick's `atLeast`.
      - **Rows** sit at a place (hold there and below) or on a thing (that thing only; its place an inert crumb).
        Presence is having a role. **Private** on a place stops rows from above; an Admin row from above still passes.
-     - **Rows the system writes:** `(Pi, owner, Admin)` with the owner flag (locked: the flag stays for Super Admin and
+     - **Rows the system writes:** `(A-Pi, owner, Admin)` with the owner flag (locked: the flag stays for Super Admin and
        the control plugin), `(W or T, maker, Admin)` for a maker, `(S, agent:S, Editor)` when session S is made.
      - **Who wins:** a party's own row decides over group rows farther up; a nearer group row can raise them, never
        lower them below their own row; a group's None ends that group there and below; a person's None removes them
@@ -2682,14 +2682,14 @@ builds it.
        workspaces; 225's default ticks for instructions and its people-only Edit (instructions now: Read for all at
        Viewer, Edit and make at `{ people: editor, agents: admin }`, one per place: `onePerPlace`, item 229; any number
        per place since 268); 227's makers, default ticks and people-only Edit for AGENTS.md files (now: Read for all at
-       Viewer, Edit and Override here at `{ people: editor, agents: admin }`, the plugin's one seeded in Pi,
+       Viewer, Edit and Override here at `{ people: editor, agents: admin }`, the plugin's one seeded in A-Pi,
        `override`).
      - **Left standing, read with roles:** 146's "a member no tick gives is there for everyone let in" (let in: a rung
        that gives at least one tick on the thing); 162's workspace-managed group usable only in its subtree, its
        members changed by Share holders of the managing workspace; 173's internal ticks; 182's sources; 186's and
        220's redemption (redeem, then sign in; the inviter's note; the newcomer names themself), a redemption now
        writing a role row; 219's outcome: every people list shows every owner, now through the owner's locked Admin
-       row at Pi (an Admin row passes Private), so an owner is a party with a row; 96's hidden names.
+       row at A-Pi (an Admin row passes Private), so an owner is a party with a row; 96's hidden names.
      - **No migrations** (Mario, 2026-12-06: "too big of a change"): the access tables change in place; the landing
        deploys with fresh data.
 
@@ -2704,15 +2704,15 @@ builds it.
      - **What may exist where** (Mario's names): `seed: { name, input }` (was `one`), `override: boolean` (was
        `stacking: "nearest"`, 75; one of it can't be hidden by itself (superseded by 235), a quiet place hides it with
        the rest); `onePerPlace: boolean` (Mario, 2026-12-07: a place holds at most one, every one on the path applying,
-       Pi's first and the nearest last, hideable and hidden by a quiet place as any additive kind; `override` implies
+       A-Pi's first and the nearest last, hideable and hidden by a quiet place as any additive kind; `override` implies
        it; a second make or a move into a place with one is refused, "This place already has one: edit it"; superseded
        by 268: dropped, instructions any number per place); `linkable` (was `workspaces`) went with linking (Mario,
        2026-12-06); `fixed` and `leaf` stay; `madeIn` goes (a kind can't know every place it fits); no `needs` (a kind
        looks for what it needs and fails gracefully without it).
      - **Recipes stay:** an app's workspace kind is a make form in the app's terms plus `making`. No Coding workspace
        kind (Mario, 2026-12-07, replacing "Coding stays" and the Coding of 195, 211 and 216): coding tools are seeded in
-       Pi (`seed`, `override`), so bash is opt-out by place (a quiet place, or Override here with bash off); the coding
-       app is a global app and Pi opens with it: the coding plugin's starter pass sets Pi's Opens with once, while it
+       A-Pi (`seed`, `override`), so bash is opt-out by place (a quiet place, or Override here with bash off); the coding
+       app is a global app and A-Pi opens with it: the coding plugin's starter pass sets A-Pi's Opens with once, while it
        is `null`, and records it, so an owner's later choice is kept. A place opening with another app leaves the
        coding app from its rail; one opening with a view is drawn by that view in the app's main area. A kind owns
        its view (the project screen is the project kind's view, `ProjectView`); apps read things, not kinds.
@@ -2798,9 +2798,9 @@ builds it.
        itself opens with (its entry names `?app=`); a crumb never does. A move is a crumb, `openTarget` or an app's own
        links (`AppProps.choice` tells the app how the address names it); it names its app, one push, every href its
        real destination. A target the page shows that moves keeps its `?app=` or `?pick=`. Rejected: every app keeping
-       itself on every move (from Board at a board place, the crumb to Pi would show "Board can't show Pi"); every app
+       itself on every move (from Board at a board place, the crumb to A-Pi would show "Board can't show A-Pi"); every app
        following Opens with on every move (a picked Super Admin left for the coding app at every crumb on a default
-       Pi); counting only the rows below the app's root (a picked app's answer depended on where it was picked);
+       A-Pi); counting only the rows below the app's root (a picked app's answer depended on where it was picked);
        telling a pick by the app's root alone (no root: picked), the build's first take: a move to a place opening
        with the picked app gave it a root, and the next move handed it over though nobody picked another; dropping
        `?app=` for the page to write the pick back (a push and a replace, hrefs not the destination).
@@ -2824,11 +2824,11 @@ builds it.
      **the Super Admin plugin is removed.** `plugins/admin`, its app token `AdminApp` (`/v1`), its tests and bench, and
      the page helpers only it used (`AccountTreeIcon`, `useLongPress`, `/v1/web`) go. Nothing in the UI led to it any
      more (no switcher entry, tile, Opens with or account menu item). The owner's Plugins page is the chrome's
-     `PluginsPage`, which the coding app hosts (`~plugins`) and the Plugins chip and Pi's Settings open (since the
+     `PluginsPage`, which the coding app hosts (`~plugins`) and the Plugins chip and A-Pi's Settings open (since the
      chrome's own unlisted Plugins app, `pi.chrome.plugins`, ERNDL-1838). Kept as
      extension points for other apps: the layout plugin's pane grid (`PaneLayout`, `useStoredGrid`, the tree helpers,
      `startPaneDrag`), `HostedView` and `ViewHostProvider`, `useWorkspaceDrag` and `useMoveDrop` (since gone, ERNDL-1789), `appView`'s
-     `listed: false`, and the owner flag on Pi's owner row (the control plugin's admission). Stored data: none on the
+     `listed: false`, and the owner flag on A-Pi's owner row (the control plugin's admission). Stored data: none on the
      server (the plugin had no server facet or table); its grids in the browser (`useStoredGrid` records under its
      name) stay, evicted least recently used first when storage runs short; an install default naming its app is passed over (home draws
      the first listed app).
@@ -2837,10 +2837,10 @@ builds it.
 
 ## Owners see and remove every person (ERNDL-1607, 2026-12-08)
 
-233. DECIDED (Mario, 2026-12-08: "when i revoke an invite in the pi settings the users aren't offered to be removed";
-     "i also don't see all users in the pi settings?"; the revoke rule "3 decided"): **the owners' All people, and
+233. DECIDED (Mario, 2026-12-08: "when i revoke an invite in the a-pi settings the users aren't offered to be removed";
+     "i also don't see all users in the a-pi settings?"; the revoke rule "3 decided"): **the owners' All people, and
      their acts on a person, are `AllPeople`'s** (target §10). `AllPeople {}` lists every person with their roles by
-     live place and their groups (owners only, one of the World's Pi-wide lists); the sign-in plugin's
+     live place and their groups (owners only, one of the World's A-Pi-wide lists); the sign-in plugin's
      `PeopleSignIns {}` counts each person's sign-ins, joined on the page. `removePerson({ person })` removes them in one
      commit (row, role rows, memberships, marks, the links they made), and the plugins' steps for removed persons end
      their sign-ins after it (`PersonsRemoved`); the sign-in plugin's `PeopleSignIns.endSignIns({ person })` ends them
@@ -2897,9 +2897,9 @@ builds it.
      §6, §8, §11, §14, §18, §20; supersedes 228's and 229's "one of an `override` kind can't be hidden by itself" and the
      `overrideNotHidden` refusal): **hiding a thing of an `override` kind from above at a place hides every one of its
      kind from above there and below.**
-     - **Problem:** a place's row sheet offered Hide here on Pi's AGENTS.md files and the server refused ("This can't
+     - **Problem:** a place's row sheet offered Hide here on A-Pi's AGENTS.md files and the server refused ("This can't
        be hidden: make your own here instead"), because hiding the nearest would have brought back one further up: with
-       a project's and Pi's, hiding the project's made Pi's apply.
+       a project's and A-Pi's, hiding the project's made A-Pi's apply.
      - **Options:** (a) no Hide here on an override kind (Open and Override here only); (b) Hide here allowed, meaning
        none of the kind from above applies there and below: the place is quiet for that kind, as a quiet place is for
        everything; (c) fall back to the next one above (Mario: no).
@@ -2973,9 +2973,9 @@ builds it.
 
 ## CLAUDE.md where no AGENTS.md is (ERNDL-1629, 2026-12-09)
 
-238. DECIDED (David, ERNDL-1629; amends 227's names): **a folder's file is the first of pi's five names;
+238. DECIDED (David, ERNDL-1629; amends 227's names): **a folder's file is the first of a-pi's five names;
      `CLAUDE.md` where no `AGENTS.md` is.** In the global folder and in every folder of the walk alike, the first that
-     reads of `AGENTS.override.md`, `AGENTS.md`, `AGENTS.MD`, `CLAUDE.md`, `CLAUDE.MD`, as pi's
+     reads of `AGENTS.override.md`, `AGENTS.md`, `AGENTS.MD`, `CLAUDE.md`, `CLAUDE.MD`, as a-pi's
      `loadContextFileFromDir` takes them. Why: a project with only a `CLAUDE.md` gets its instructions in p4 as in pi.
      The loads watch every one of the names, so a `CLAUDE.md` created or edited reaches the next request.
 
@@ -2990,8 +2990,8 @@ builds it.
 ## No plain workspace kind (2026-12-09)
 
 240. DECIDED (Mario, 2026-12-09: "we should remove the plain workspace"; supersedes 229's starter things on the make
-     request): **the things layer declares no workspace kind but Pi.** `pi.things.plain` goes with its make form, its
-     agents' make tool and its recommendations; `/v1` no longer exports `Plain`. Pi, projects and sessions are the
+     request): **the things layer declares no workspace kind but A-Pi.** `pi.things.plain` goes with its make form, its
+     agents' make tool and its recommendations; `/v1` no longer exports `Plain`. A-Pi, projects and sessions are the
      built-in workspace kinds; a plugin that wants a place to hold things declares its own workspace kind (target §8).
      - **No starter things on a make request:** `makeWorkspace` takes no `things` and `StarterThing` goes (its one user
        was the plain workspace's "Start with"); what a workspace starts with is its kind's `making`'s (195, 205). The
@@ -2999,7 +2999,7 @@ builds it.
      - **Workspaces of a removed kind stay:** no migration; they are answered as a workspace kind no plugin registers
        (readable with everything in them, no new workspaces below, not moved; target §8), as an uninstalled thing
        kind's things are (184).
-     - **The backup's "new Pi"** is one with no session anywhere: a workspace of another kind leaves it new.
+     - **The backup's "new A-Pi"** is one with no session anywhere: a workspace of another kind leaves it new.
      - **Tests** use the test kinds instead: tests on an in-process host the area (`test.area`,
        `test/things/kinds.ts`), tests on a real server the places test plugin (`/v1/testing`'s `Place`, its
        plugin `TEST_PLACES`, with a make form and a make tool).
@@ -3054,7 +3054,7 @@ builds it.
      gives a heading section (`project_context`, "Project-specific instructions and guidelines:", or the one line "No
      AGENTS.md files apply here.") and one untagged section per file the worker's loads know at any place. A file read
      on This device (the server's machine) is keyed by its plain path; one read on another machine by `<machine
-     name>:<path>` (`gpu:/Users/david/.pi/p4/AGENTS.md`), the name people gave the machine, as the agents hold it (a
+     name>:<path>` (`gpu:/Users/david/.a-pi/p4/AGENTS.md`), the name people gave the machine, as the agents hold it (a
      rename changes the keys: accepted). A request renders the sections of its conversation's files and leaves the
      others out. Why path keys: with numbered keys a file inserted in a middle folder shifted every later file into
      another section, re-sending them all; keyed by path, an edit or a new file sends only that file's section, and
@@ -3066,7 +3066,7 @@ builds it.
 
 246. DECIDED (David, ERNDL-1629): **no "none" lines in the prompt; a load reads again as soon as a watcher reports.**
      With no AGENTS.md file for a conversation the heading section `project_context` is left out, and with no
-     instructions text left `workspace_instructions` is too: nothing is sent, as pi does. The one-line "none" texts
+     instructions text left `workspace_instructions` is too: nothing is sent, as a-pi does. The one-line "none" texts
      kept those sections present because a section that came back out of order made Durable re-send the whole prompt;
      since Durable appends a section that comes back, that reason is gone. The page keeps its own line ("No AGENTS.md
      files apply here." in the Settings list). A load reads again in the background at each watcher report (every
@@ -3098,10 +3098,10 @@ builds it.
 ## The plugin API: contracts as entry points, the things layer in the base (ERNDL-1704, 2026-12-10)
 
 248. DECIDED (Mario, ERNDL-1704): **a plugin's public API is its contract files; built-ins and third-party plugins use
-     the same API, with no internal tier.** `@earendil-works/pi-roam/v1`, `/v1/server`, `/v1/worker`, `/v1/web` and
+     the same API, with no internal tier.** `@dani-k-51/a-pi-roam/v1`, `/v1/server`, `/v1/worker`, `/v1/web` and
      `/v1/testing` export the base's own names and the package roots p4 pins (Chord's root less its raw definers,
-     Durable's, pi-ai's and pi-schema's whole), one instance per process. A built-in plugin's `contract.ts` and
-     `contract.<facet>.ts` are `@earendil-works/pi-roam/v1/<plugin>` and `/v1/<facet>/<plugin>`, through four `exports`
+     Durable's, a-pi-ai's and a-pi-schema's whole), one instance per process. A built-in plugin's `contract.ts` and
+     `contract.<facet>.ts` are `@dani-k-51/a-pi-roam/v1/<plugin>` and `/v1/<facet>/<plugin>`, through four `exports`
      patterns in `apps/roam/package.json`; nothing is generated. A plugin importing another's contract gets it bundled as
      a tracked copy (Chord's build resolves an API subpath that is no host package through the patterns), so an edit of
      a built-in's contract is a reload of its importers, never a restart. What must be one object across copies is
@@ -3133,7 +3133,7 @@ builds it.
      for an owner's step until its plugin contributes it. The things layer knows nothing of what a record holds; the
      secrets plugin is its first owner (target §15). Replaces the things store's secret records.
 252. DECIDED (the main session on Mario's behalf, ERNDL-1704): **`PersonsRemoved`**: every plugin's step for persons
-     removed from the Pi, run by the things store's job after the commit that removed them (stored name
+     removed from the A-Pi, run by the things store's job after the commit that removed them (stored name
      `pi.things.sign-out` kept), the job waiting until some plugin contributed one. Kept apart from `ThingCleanups`: no
      stored row names whose step a removed person needs, and it runs after the commit, not inside a thing's
      retirement. End sign-ins is the sign-in plugin's act: `PeopleSignIns.endSignIns({ person })` (owners only,
@@ -3162,12 +3162,12 @@ builds it.
      the AGENTS.md files do: a kind with switches, found on the session's machine by the server, listed in the prompt,
      read with `read`, named with `@`.**
      - **The kind:** `pi.prompt.skills` (`SkillsKind`, in the prompt plugin's contract, `/v1/prompt`, beside
-       `AgentsFilesKind`), an `override` kind seeded in Pi, as AGENTS.md files: two switches, user skills and project
+       `AgentsFilesKind`), an `override` kind seeded in A-Pi, as AGENTS.md files: two switches, user skills and project
        skills, each on by default. It replaces the planned kind with one `folder` per thing.
-     - **From the session's machine only** (Mario, 2026-12-07: skills come from the env): `~/.pi/p4/skills` and
-       `~/.agents/skills` there; the working folder's `.pi/skills` and `.agents/skills` from it up to the git root. pi's
-       own `~/.pi/agent/skills`, other agents' folders, settings' paths and packages are not read, and no trust is
-       asked. pi's discovery and frontmatter rules; project skills win a name, as in pi, but only among those the
+     - **From the session's machine only** (Mario, 2026-12-07: skills come from the env): `~/.a-pi/p4/skills` and
+       `~/.agents/skills` there; the working folder's `.a-pi/skills` and `.agents/skills` from it up to the git root. a-pi's
+       own `~/.a-pi/agent/skills`, other agents' folders, settings' paths and packages are not read, and no trust is
+       asked. a-pi's discovery and frontmatter rules; project skills win a name, as in a-pi, but only among those the
        switches turn on: the server lists every skill either switch could give, several of one name too, and whoever
        holds the list (the page's `@` and Settings, the worker's section and mention) applies the switches first, then
        keeps the first of each name (`offered.ts`). Picked on the server before the switches, a project skill switched
@@ -3179,9 +3179,9 @@ builds it.
        the section from it; the composer's `@` holds it at the place it starts at, the start screen's too; Settings
        lists it at every place. The server reads each `SKILL.md`'s frontmatter (name and description need it); the
        plugins have no YAML library, so `skill-file.ts` reads the part of YAML skill files use.
-     - **The read tool for now:** the section is pi's own text with the read tool, the agent reading a skill's file
+     - **The read tool for now:** the section is a-pi's own text with the read tool, the agent reading a skill's file
        itself; no tool of its own (Mario may ask for one later). A skill mention (`pi.prompt.skill`, subject `{ name }`)
-       expands on the worker to pi's skill block, read through the conversation's tools' environment: the skill of
+       expands on the worker to a-pi's skill block, read through the conversation's tools' environment: the skill of
        its name the skills thing the agents hold offers, so a mention names the file `@` offered; a skill kept from
        the model's list (`disable-model-invocation`) is offered by `@` too.
      - **Simple over rare cases:** ignore files are not read, and a skill reached twice through a link counts twice (the
@@ -3193,10 +3193,10 @@ builds it.
 258. DECIDED (David, ERNDL-1717): **prompt templates are found as skills are, but only a person uses them: a kind with
      switches, found on the session's machine by the server, picked with `/` at a message's start, filled in at the
      send; never in the agents' prompt.**
-     - **The kind:** `pi.prompt.templates` (`TemplatesKind`, `/v1/prompt`), an `override` kind seeded in Pi ("Prompt
+     - **The kind:** `pi.prompt.templates` (`TemplatesKind`, `/v1/prompt`), an `override` kind seeded in A-Pi ("Prompt
        templates"), two switches (user, project), each on by default; its store and server are the skills' own code
        (`switches-store.ts`: one store per kind, both kinds served by the same function).
-     - **From the session's machine only:** `~/.pi/p4/prompts` and the working folder's `.pi/prompts`; pi's rules
+     - **From the session's machine only:** `~/.a-pi/p4/prompts` and the working folder's `.a-pi/prompts`; a-pi's rules
        (direct `.md` children, the file's name, `description` else the first line, `argument-hint`); project templates
        win a name among those the switches turn on, settled by the holder after the switches, as for skills (257).
        Other agents' command folders are not read.
@@ -3205,10 +3205,10 @@ builds it.
      - **At the send (option 1):** a text starting with `/` at its first character goes through the mentions plugin's
        slash rewrite (`SlashRewrites`), given by the prompt plugin: the templates thing in effect and its switches
        decide, the location's `TemplatesList` is held for that send only (no list is held while no template is sent),
-       the file read through the conversation's environment and filled in with pi's argument rules, replacing the
+       the file read through the conversation's environment and filled in with a-pi's argument rules, replacing the
        whole text. The rewrite lives with the mentions because it moves them: a chip in the arguments lands where its
-       argument first lands, or in the line of unused arguments after the text (kept, where pi drops them), so it is
-       stored once and expanded as usual. Not found, no machine, no Work or an unreadable file: sent as typed, as pi;
+       argument first lands, or in the line of unused arguments after the text (kept, where a-pi drops them), so it is
+       stored once and expanded as usual. Not found, no machine, no Work or an unreadable file: sent as typed, as a-pi;
        a refusal would only repeat what the menu showed.
      - **No chip on the page** (decided with the UI team, 2026-12-11): a plain-text completion of the composer's parts at
        `/` with `position: "start"` (`template-completion.tsx`), so a `/` inside a sentence is never a template; a pick
@@ -3235,9 +3235,9 @@ builds it.
        between Here and the From groups it turns off; the invite sheet offers no thing whose kind's face shows no Share.
      - **Accepted for now (Mario's open question 1):** with Share gone from a login or a machine, a None row on it ("keep
        one person or one session's agents off it") has no UI there. If it is needed, a small "Keep someone off" row for
-       Admins, not the whole Share section. Backup is handed on through Admin at Pi (question 3).
+       Admins, not the whole Share section. Backup is handed on through Admin at A-Pi (question 3).
      - **With it:** a Settings face has one way up ("‹ <place> Settings": a thing's to the place it is seen from, a
-       place's to its parent, none at Pi; one step, not the removed breadcrumb, ERNDL-1592); a model mention's chip
+       place's to its parent, none at A-Pi; one step, not the removed breadcrumb, ERNDL-1592); a model mention's chip
        opens its provider's Settings face at the composer's place; the coding rail groups a level's things as a place's
        Settings face does (`groupRows`, one pure rule in `/v1/web`), a group of several a line like a place's with its
        fold.
@@ -3255,7 +3255,7 @@ builds it.
        `Group.info` is the group's row read live, starting from the row the first admission read and keeping the last
        row read until a removal's denial lands (never an invented name or manager); the admission's decisions are made
        at its first allow and kept, so a rename admits nobody again. A rename is a label, as a person's: the World
-       patches keyed lists and Locate; open invite-link and Pi-wide lists are recomputed as on other label changes; no
+       patches keyed lists and Locate; open invite-link and A-Pi-wide lists are recomputed as on other label changes; no
        group view is asked (only a group made or gone changes presence). Rejected: a second tick for rename and removal
        (always granted with `change`).
      - **Removal on `Workspace`** (`removeGroup({ group })`, Share, beside `makeGroup`): Share there (any workspace
@@ -3289,7 +3289,7 @@ builds it.
      - **The problem:** `Locate` placed a group only by a role row of its own on the path, so a group with none (made
        without one, its last role taken away, the place it had it in deleted) was "Not available" to everyone, its
        manager included, for every kind of manager.
-     - **The home:** a workspace-managed group's managing workspace; Pi for one the people, a sign-in provider or a
+     - **The home:** a workspace-managed group's managing workspace; A-Pi for one the people, a sign-in provider or a
        plugin manage. There, with no people row for the caller (none of its own on the path, a None row, or the caller
        not present), `Locate` answers `placement: "group"` with the group's info (`{ group, name, managedBy }`, as
        `Group` has it), the path's rows inert where the caller isn't present. Anywhere else, and with a people row, the
@@ -3305,10 +3305,10 @@ builds it.
        places them from there. A list of every place a group has a role is not built: [ERNDL-1728 Group page: Used in
        lists every place the group has a role](https://linear.app/earendil/issue/ERNDL-1728).
      - **A member's own groups open it** (review round 1; Mario, "(a) is fine"): `Person.groups`' rows carry the
-       group's `home` (its managing workspace, else Pi's id), and the person page's and `/me`'s group rows open the
-       group there. A member present nowhere can't hold Pi's `Workspace`, and `Locate` gives the empty workspace id no
-       home, so Pi's id comes with the row, read by the server. Rejected: opening only workspace-managed groups from the
-       list (a member present nowhere stuck for the rest); a page-wide Pi id object (broader than this needs).
+       group's `home` (its managing workspace, else A-Pi's id), and the person page's and `/me`'s group rows open the
+       group there. A member present nowhere can't hold A-Pi's `Workspace`, and `Locate` gives the empty workspace id no
+       home, so A-Pi's id comes with the row, read by the server. Rejected: opening only workspace-managed groups from the
+       list (a member present nowhere stuck for the rest); a page-wide A-Pi id object (broader than this needs).
      - **Share's `opens`** of a group row uses the same home predicate as `Locate` (`groupAtHome`), so Share offers
        a group's page wherever `Locate` opens it.
      - **Nothing stored changes:** `Locate`'s answer gains the placement; the contracts move (`Locate` 3, `Person` 2,
@@ -3412,7 +3412,7 @@ builds it.
      React](https://linear.app/earendil/issue/ERNDL-1744)): **a link names its target by its ids alone; the page resolves
      it on arrival.** Supersedes 262's "No reads at render" and "Names" bullets; 262's rule (`appOfLink`) stays, applied
      on arrival.
-     - **The problem:** a target's address needs its whole path from Pi, which a caller knowing only the target's ids
+     - **The problem:** a target's address needs its whole path from A-Pi, which a caller knowing only the target's ids
        doesn't have. So a target known by id alone was a button, not a link (`useOpenAppLink`, a `Locate` at the
        click): no Copy link, no new tab, no middle click. A list's links needed the caller to assemble the path and the
        place's Opens with (`useAppLinks`, `AppLinkTo`), which a caller without it guessed (the hub recipe passed
@@ -3475,7 +3475,7 @@ builds it.
 
 267. DECIDED (Mario, 2026-12-13: "we might want to be able to make more people owners" → "yes, file, have it build";
      the main session on the plan of [ERNDL-1787 Owners: make more people owners of a
-     Pi](https://linear.app/earendil/issue/ERNDL-1787)): **an owner makes another person an owner, and removes one;
+     A-Pi](https://linear.app/earendil/issue/ERNDL-1787)): **an owner makes another person an owner, and removes one;
      the machine's owner stays one.** target-api §10, §11 and §18 state the API; this records why.
      - **Still no role:** the owner flag stays "who this machine belongs to", now possibly several people, per person
        (`persons.owner`). Rejected: an owners tick reach (it would add a role kind to ticks). Every reader of the flag
@@ -3485,19 +3485,19 @@ builds it.
      - **Where:** `AllPeople.setOwner({ person, owner })`, beside `removePerson`, on the object only owners hold, checked
        at the write's turn. Rejected: `Person` (its owner holders get no tick; it is the person's own object).
      - **The row with the flag:** being present everywhere and passing every Private place comes from the owner's
-       Admin row at Pi, not the flag (the rules read rows only). So the row is written with the flag and removed with
+       Admin row at A-Pi, not the flag (the rules read rows only). So the row is written with the flag and removed with
        it in one commit; their other rows stay. Rejected: keeping the row on removal (a former owner would still pass
        every Private place, and a row saying the owner flag set it would stand on a non-owner). Share and `Locate` show
-       an owner by that row (`from` Pi, set by the system as an owner), whatever nearer Admin row of theirs (a maker's,
+       an owner by that row (`from` A-Pi, set by the system as an owner), whatever nearer Admin row of theirs (a maker's,
        a group's) gives the same rung; the rows stay as stored, so one taken off as owner shows that nearer row again.
      - **The machine's owner stays an owner** (`machineOwnerStays`), so the owner link always signs in an owner; since
-       no owner is removed from the Pi, this one refusal is also the last-owner rule. The machine's owner's id is read
+       no owner is removed from the A-Pi, this one refusal is also the last-owner rule. The machine's owner's id is read
        from the owner mark once when the store opens: the mark never changes after the first start, so this is no
        cache of the flag, which is read from the persons rows each time. All people's rows say who it is
        (`machineOwner`), so the page offers no act that always fails.
      - **The page:** Make owner and Remove as owner on All people's person sheet, a person's page and Share's person
        sheet, for owners, on other people's rows only (an owner steps down through another owner; the server doesn't
-       refuse it), each through its question saying what it grants or takes. Messages saying "the owner of this Pi" say
+       refuse it), each through its question saying what it grants or takes. Messages saying "the owner of this A-Pi" say
        "an owner".
      - **Wire versions:** `AllPeople` 3, `ThingsStore` 14, the local `PiPersonRows` 2. Nothing stored changed shape.
 
@@ -3510,7 +3510,7 @@ builds it.
      - **Problem:** instructions were one per place (`onePerPlace`), so a set of rules at a project was one text, and a
        session below couldn't keep only some of them.
      - **Taken (Mario):** `onePerPlace` dropped (the kind field, its catalog flag, its Settings rule set
-       `onePerPlaceStateOf`): every instructions thing from Pi down reaches a session's agents, the nearest place last,
+       `onePerPlaceStateOf`): every instructions thing from A-Pi down reaches a session's agents, the nearest place last,
        but one hidden at a place on the way (Disable here, the Hide every additive thing has), which is left out there
        and below while its siblings elsewhere keep it. The one-here rule stays for `override` kinds alone, one message
        for the offer and the commit (`oneHere`). `appliesBelow` renamed `appliesOnlyBelow`, one name for the field and
@@ -3554,22 +3554,22 @@ builds it.
      Things kept from files](https://linear.app/earendil/issue/ERNDL-1841); target §4 "Kept things", §8, §14, §18):
      **a thing a plugin keeps in step with a config file is a kept thing: a keyed thing marked with its keeper, layer
      and file from its first commit.**
-     - **Problem:** a file (the Pi's `mcp.json`, the admin's) declares things: people and agents mustn't delete or move
+     - **Problem:** a file (the A-Pi's `mcp.json`, the admin's) declares things: people and agents mustn't delete or move
        them (the file would bring them back, or a delete would quietly drop an admin's server), but they share, rename
        and sign in to them. `fixed` doesn't fit: it is never removed, also not by server code, and a file's entry goes.
      - **Options:** `fixed` with a server-only exception; a new `kept` make option beside `fixed`; marking a live thing
        kept later (`setKept`).
-     - **Taken:** `kept` (`KeptClaim`: keeper, layer, file and the file's generation), only on a server make in Pi with
+     - **Taken:** `kept` (`KeptClaim`: keeper, layer, file and the file's generation), only on a server make in A-Pi with
        a key and not fixed. Kept from birth, never marked later: a kept make whose id is a live thing nobody keeps (or
-       another keeper's, or one moved out of Pi) refuses (`keptOtherwise`), so a check of `kept` before a write can't
-       race a marking. It lives only in Pi; nobody moves it; people and agents never remove it (`keptStays`); server
+       another keeper's, or one moved out of A-Pi) refuses (`keptOtherwise`), so a check of `kept` before a write can't
+       race a marking. It lives only in A-Pi; nobody moves it; people and agents never remove it (`keptStays`); server
        code does (`Things.remove`'s `kept`, its keeper by convention: the store can't tell plugins' server code apart).
        The words: a *keyed* thing is any thing made with a key (what "kept" meant before), a *kept* thing one kept from
        a file.
      - **Fenced writes:** every write a keeper decides from a state of its file commits only while that state's
        generation is the file's current one (`staleConfig`): the make's first commit (and before `making`, after its
        pending job's commit, so a stale state prepares nothing), the live step's layer write, the removal (one write in
-       Pi whose check finds the row still its keeper's from that file, a row gone meanwhile included, `keptChanged`).
+       A-Pi whose check finds the row still its keeper's from that file, a row gone meanwhile included, `keptChanged`).
        A write queued before a newer state commits nothing.
      - **The layer is display:** `keptLayer` is written in the first commit and then only by a kept make's live step
        when it differs (unchanged writes nothing, no sequence). Authority is never judged by it (policy reads the
@@ -3598,7 +3598,7 @@ builds it.
      Policy: restrictions](https://linear.app/earendil/issue/ERNDL-1845); target §4 "Device policy: a kind an admin may
      restrict"): **an admin's `make`, `allow` and `deny` bind in the things layer; a blocked thing gives no answer.**
      - **Problem:** every kind's `make` was its plugin's, every thing answered by its roles, server code held whatever
-       had a row, and a connection ran whatever its document said: an admin couldn't keep a Pi off an MCP server or a
+       had a row, and a connection ran whatever its document said: an admin couldn't keep a A-Pi off an MCP server or a
        model provider.
      - **Options for a blocked thing:** (a) listed with no ticks, (b) hidden from lists, (c) no answer at all, a
        manager's bare row with the reason and Delete. **Taken: (c)**: every reader that treats an answer as leave to act
@@ -3651,7 +3651,7 @@ builds it.
        file's `["bash", "write"]`): every locked field frozen from the request until the pusher binds its converted
        value; verified by a read, never inferred from a record or an earlier state. A whole-switch lock (a kind whose
        lock withholds ticks) freezes every field, also those the file doesn't set.
-     - **A lock that can't apply:** the Pi's own is released (the person's file, their problem to fix); device policy's
+     - **A lock that can't apply:** the A-Pi's own is released (the person's file, their problem to fix); device policy's
        or the organization's holds the seed closed (failing open would break the admin's intent). The deadline (a
        minute from the request, the client's wait) belongs to the request, not to a wait, so a hanging push can't keep
        a gate.

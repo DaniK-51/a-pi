@@ -14,7 +14,7 @@
 // a connect carries it, a rename while online is sent at once without a reconnect, one Radius refused is logged and
 // goes with the next connect; `radius-status` names the one an owner gave, none while the device's stands. The commands'
 // sign-in turns remote access on when asked to, once approved and not before, shown as under way until it is on; a lock
-// that keeps it off leaves the sign-in standing. `pi-roam login`'s own steps run over the plugin: a sign-in that another
+// that keeps it off leaves the sign-in standing. `a-pi-roam login`'s own steps run over the plugin: a sign-in that another
 // one or a sign-out replaced, or that was denied, never reads as the account from before.
 
 import assert from "node:assert/strict";
@@ -32,10 +32,10 @@ import {
 	until,
 	Workspace,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { RolePersons, ServerCommands, Things } from "@earendil-works/pi-roam/v1/server";
-import { SignInFlow } from "@earendil-works/pi-roam/v1/server/sign-in";
-import { ids, owner, person, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { RolePersons, ServerCommands, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { SignInFlow } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
+import { ids, owner, person, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { signInOver } from "../../../test/login-over.ts";
 import { ORGANIZATION, signInRadius, USER_CODE } from "../../../test/radius-stand-in.ts";
 import { onlyBuiltIns } from "../../../test/support.ts";
@@ -109,7 +109,7 @@ describe("the registration's switch", () => {
 describe("the registration's switch under device policy", () => {
 	let admin: string;
 	beforeEach(async () => {
-		admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-radius-admin-")));
+		admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-radius-admin-")));
 		w = await remoteWorld({ leaveOut, admin: { folder: admin } });
 	});
 	afterEach(async () => {
@@ -226,7 +226,7 @@ describe("remote access through the commands", () => {
 	});
 });
 
-describe("pi-roam login over the plugin", () => {
+describe("a-pi-roam login over the plugin", () => {
 	eachCase();
 
 	/** A sign-in again as the command does it, `during` run while it waits for an approval that doesn't come. */

@@ -4,9 +4,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type ExpandedMention, INPUT_ENTRY, inputDraft } from "@earendil-works/pi-roam/v1/harness";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import type { EntryRecord } from "@earendil-works/pi-roam/v1/web";
+import { type ExpandedMention, INPUT_ENTRY, inputDraft } from "@dani-k-51/a-pi-roam/v1/harness";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { EntryRecord } from "@dani-k-51/a-pi-roam/v1/web";
 import type { MentionTypeName } from "../contract.ts";
 import { sentValue } from "../sent-value.ts";
 

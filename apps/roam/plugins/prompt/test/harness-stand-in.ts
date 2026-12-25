@@ -1,8 +1,8 @@
 // The open harness as the prompt plugin's loads and skills lists read it (where the conversations work, the environment
 // at a location), for their tests.
 
-import type { ConversationKey, Location } from "@earendil-works/pi-roam/v1/harness";
-import type { OpenHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+import type { ConversationKey, Location } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { OpenHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 
 /** Where each conversation works. */
 export type Locations = Readonly<Record<ConversationKey, Location>>;

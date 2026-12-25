@@ -1,4 +1,4 @@
-import type { Api, Model, ProviderResponse } from "@earendil-works/pi-ai";
+import type { Api, Model, ProviderResponse } from "@dani-k-51/a-pi-ai";
 import type { AgentSession } from "./agent-session.ts";
 import { getRadiusCreditPool, handleRadiusBillingResponse } from "./radius.ts";
 

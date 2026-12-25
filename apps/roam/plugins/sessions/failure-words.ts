@@ -2,8 +2,8 @@
 // limited"), else its reason's in the reader's language, never the reason's code ("model_error"). A session's mark has
 // the reason alone (`reasonOf`: a row's summary holds no detail), a subagent's row both.
 
-import type { RunFailureReason } from "@earendil-works/pi-durable";
-import { useMessages } from "@earendil-works/pi-roam/v1/web";
+import type { RunFailureReason } from "@dani-k-51/a-pi-durable";
+import { useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 import { messages } from "./messages.ts";
 
 /** A run's failure as its reporter gives it: Durable's reason, and the text that came with it, if any. */

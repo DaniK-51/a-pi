@@ -11,10 +11,10 @@
 // title bar names the session (`SessionTitle`). Only the app's own screen sets `extendIntoTitleBar`.
 // In native windows the grid always starts below the bar.
 
-import { Notice, Skeleton } from "@earendil-works/elanor-react";
-import { Me, type SessionId } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { AgentConversation, SessionPresence } from "@earendil-works/pi-roam/v1/sessions";
+import { Notice, Skeleton } from "@dani-k-51/elanor-react";
+import { Me, type SessionId } from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { AgentConversation, SessionPresence } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	ErrorLine,
 	NotAvailable,
@@ -28,21 +28,21 @@ import {
 	useRegistry,
 	useWorkspace,
 	type ViewRoute,
-} from "@earendil-works/pi-roam/v1/web";
-import { useRoute } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { useRoute } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import {
 	MainConversationOf,
 	type MainConversationTold,
 	NOT_TOLD,
 	SessionPlaceCommands,
-} from "@earendil-works/pi-roam/v1/web/sessions";
+} from "@dani-k-51/a-pi-roam/v1/web/sessions";
 import {
 	ConversationCommands,
 	SubagentAddress,
 	SubagentPane,
 	SubagentsBar,
-} from "@earendil-works/pi-roam/v1/web/subagents";
-import { TargetCommands } from "@earendil-works/pi-roam/v1/web/things";
+} from "@dani-k-51/a-pi-roam/v1/web/subagents";
+import { TargetCommands } from "@dani-k-51/a-pi-roam/v1/web/things";
 import {
 	AttachDrop,
 	type OpenConversation,
@@ -57,7 +57,7 @@ import {
 	Transcript,
 	TranscriptDock,
 	useMarkRead,
-} from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import {
 	createContext,
 	memo,

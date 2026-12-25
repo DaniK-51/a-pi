@@ -23,8 +23,8 @@ import type {
 	ThingId,
 	ViewId,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { type OnPiece, plugin, type Target, useHost } from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type OnPiece, plugin, type Target, useHost } from "@dani-k-51/a-pi-roam/v1/web";
 import { type ComponentType, type ReactElement, type ReactNode, useCallback } from "react";
 import { type MakeFields, makeThrough } from "./held-make.ts";
 import type { AnyKind, ThingKind } from "./kind.ts";

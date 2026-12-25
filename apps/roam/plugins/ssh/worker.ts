@@ -3,7 +3,7 @@
 // session's agent has Work there; the server prepares the host's trusted keys and its key in Pi's agent), then runs on
 // the worker's own connection to the host, which the entry's object owns and closes at its end.
 
-import { contribute, defineFacet } from "@earendil-works/pi-roam/v1";
+import { contribute, defineFacet } from "@dani-k-51/a-pi-roam/v1";
 import {
 	chord,
 	connectionFetch,
@@ -12,9 +12,9 @@ import {
 	RemoteExecutionEnv,
 	remoteUploadsDir,
 	sshConnection,
-} from "@earendil-works/pi-roam/v1/worker";
-import { MachineEnvs } from "@earendil-works/pi-roam/v1/worker/environments";
-import { thingHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker";
+import { MachineEnvs } from "@dani-k-51/a-pi-roam/v1/worker/environments";
+import { thingHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { SshHost, type SshHostId } from "./contract.ts";
 import { HostConnections } from "./host-connections.ts";
 import { SshTargets } from "./own.ts";

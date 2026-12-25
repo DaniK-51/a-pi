@@ -1,5 +1,5 @@
 // Signals: typed JSON values delivered to a live task from outside, kept in its memos until a wake uses them.
-import { isJsonValue, type JsonValue } from "@earendil-works/chord/json";
+import { isJsonValue, type JsonValue } from "@dani-k-51/chord/json";
 import {
 	compile,
 	int,
@@ -12,7 +12,7 @@ import {
 	union,
 	unsafe,
 	type Validator,
-} from "@earendil-works/pi-schema";
+} from "@dani-k-51/a-pi-schema";
 import type { SettledSubmissionRecord } from "./harness/types.ts";
 import type { SubmissionRecord, TaskRecord, TaskState, WakeReason } from "./types.ts";
 
@@ -33,7 +33,7 @@ export type SignalDefinition<S extends object> = {
 	readonly name: string;
 	/** Positive integer version of the value shape. */
 	readonly version: number;
-	/** A pi-schema schema of a JSON value; the value type is `Static<S>`. */
+	/** A a-pi-schema schema of a JSON value; the value type is `Static<S>`. */
 	readonly schema: S;
 	/** A value stored by an older version, to the current shape. */
 	readonly migrate?: (value: JsonValue, fromVersion: number) => Static<S>;
@@ -120,7 +120,7 @@ const SCHEMA_MAP_KEYWORDS = [
 	"definitions",
 ] as const;
 
-/** A non-JSON type a schema accepts anywhere (pi-schema's `bytes`, `bigint`, TypeBox's `undefined`), if any. */
+/** A non-JSON type a schema accepts anywhere (a-pi-schema's `bytes`, `bigint`, TypeBox's `undefined`), if any. */
 function nonJsonType(schema: unknown): string | undefined {
 	if (typeof schema !== "object" || schema === null) return undefined;
 	const node = schema as Readonly<Record<string, unknown>>;

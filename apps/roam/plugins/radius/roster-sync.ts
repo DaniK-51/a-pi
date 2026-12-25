@@ -11,14 +11,14 @@ import {
 	until,
 	type Writable,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	People,
 	type PluginGroupSource,
 	PluginGroupSources,
 	type PluginRosterScope,
-} from "@earendil-works/pi-roam/v1/server";
-import { SignInFlow } from "@earendil-works/pi-roam/v1/server/sign-in";
+} from "@dani-k-51/a-pi-roam/v1/server";
+import { SignInFlow } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
 import { RadiusAccess, type RadiusAccessValue } from "./contract.server.ts";
 import { RosterReadError, readGroups, readRoster } from "./organization-roster.ts";
 import { radiusPlugin } from "./plugin.ts";

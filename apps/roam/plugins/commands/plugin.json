@@ -1,5 +1,5 @@
 {
-	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"$schema": "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-plugin.schema.json",
 	"name": "pi.commands",
 	"title": "Commands and keys",
 	"description": "Commands, the command palette and keyboard shortcuts, with an editor for a person's keys.",

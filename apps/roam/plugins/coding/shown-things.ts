@@ -4,11 +4,11 @@
 // frame shows (a subagent's too). An event: only the pages showing the session then; a page opening it later has the
 // call's card.
 
-import type { SessionId } from "@earendil-works/pi-roam/v1";
-import { ShownThings } from "@earendil-works/pi-roam/v1/harness";
-import type { SidePartToken } from "@earendil-works/pi-roam/v1/web";
-import { useEvents, useHeld } from "@earendil-works/pi-roam/v1/web";
-import type { SessionSide } from "@earendil-works/pi-roam/v1/web/transcript";
+import type { SessionId } from "@dani-k-51/a-pi-roam/v1";
+import { ShownThings } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { SidePartToken } from "@dani-k-51/a-pi-roam/v1/web";
+import { useEvents, useHeld } from "@dani-k-51/a-pi-roam/v1/web";
+import type { SessionSide } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 
 /** A hold reading no state member: `ShownThings` has an event only. */
 const NO_READ = [] as const;

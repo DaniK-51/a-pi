@@ -10,8 +10,8 @@
 // opened since. The menus are the ones its `RailRowView` was given, never the app frame's: a view over a fixture has
 // its menus too.
 
-import { IconButton, type MenuPopupProps, Text } from "@earendil-works/elanor-react";
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { IconButton, type MenuPopupProps, Text } from "@dani-k-51/elanor-react";
+import type { WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
 import {
 	ActionRow,
 	AddIcon,
@@ -38,7 +38,7 @@ import {
 	usePopup,
 	VisibilityIcon,
 	VisibilityOffIcon,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	type AnchorHTMLAttributes,
 	type ComponentType,

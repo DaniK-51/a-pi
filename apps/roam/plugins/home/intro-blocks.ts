@@ -1,5 +1,5 @@
-// The Pi Roam intro's drawing (`intro.tsx` plays it): pi.dev's block logo built from the corners into the Pi symbol, on
-// pi.dev's board, with its pieces, timing, palette and bevels; then the symbol in the brand's colors, which the intro
+// The Pi Roam intro's drawing (`intro.tsx` plays it): github.com/DaniK-51/a-pi's block logo built from the corners into the Pi symbol, on
+// github.com/DaniK-51/a-pi's board, with its pieces, timing, palette and bevels; then the symbol in the brand's colors, which the intro
 // carries onto the hero's own symbol. "ROAM" is Marcellus's outlines as path data (no font), the hero's wordmark.
 // Pure drawing: a frame is cells, painted on a 2D canvas context. Its smooth version (the onboarding's building logo,
 // `building-logo.tsx`) plays the same as a function of time, blocks at fractional cells gliding instead of stepping a
@@ -151,7 +151,7 @@ export function stageOf(width: number, height: number): Stage {
 export const SYMBOL_CELLS: Cells = word();
 
 /**
- * The assembly, pi.dev's frames as they always played (about 2.2 seconds): the pieces from the corners, the bottom row
+ * The assembly, github.com/DaniK-51/a-pi's frames as they always played (about 2.2 seconds): the pieces from the corners, the bottom row
  * flashing and clearing, the rest dropping in ink, then the symbol in its colors.
  */
 export function assembly(): Assembly {
@@ -165,7 +165,7 @@ export function assembly(): Assembly {
 	const settled = new Map<string, BlockColor>();
 	still(new Map(), 28);
 	PIECES.forEach((piece, index) => {
-		// pi.dev's timing: a flight lasts its base time plus a little per cell of distance past six, at most 392 ms.
+		// github.com/DaniK-51/a-pi's timing: a flight lasts its base time plus a little per cell of distance past six, at most 392 ms.
 		const distance = Math.max(Math.abs(piece.to[0] - piece.from[0]), Math.abs(piece.to[1] - piece.from[1]));
 		const ms = Math.min(392, (FLIGHT_MS[index] ?? 91) + Math.max(0, distance - 6) * 8);
 		const count = Math.max(Math.round(ms / frameMs), 7);
@@ -399,7 +399,7 @@ type Box = { readonly left: number; readonly top: number; readonly width: number
 type Sides = { readonly top: boolean; readonly right: boolean; readonly bottom: boolean; readonly left: boolean };
 
 /**
- * One block as pi.dev draws it: its face, lighter above and darker below, and bevelled edges, fainter where it meets a
+ * One block as github.com/DaniK-51/a-pi draws it: its face, lighter above and darker below, and bevelled edges, fainter where it meets a
  * block of its own color. The flash, the word's color and the symbol's are flat.
  */
 function paintBlock(ctx: CanvasRenderingContext2D, box: Box, color: BlockColor, palette: Palette, same: Sides) {

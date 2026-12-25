@@ -31,10 +31,10 @@ import {
 	sessionOf,
 	until,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import type { ModelChoice } from "@earendil-works/pi-roam/v1/harness";
-import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import { AgentConversation, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { ModelChoice } from "@dani-k-51/a-pi-roam/v1/harness";
+import { ModelProvider } from "@dani-k-51/a-pi-roam/v1/providers";
+import { AgentConversation, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -46,8 +46,8 @@ import {
 	TEST_MODEL_PROVIDER,
 	testModelProvider,
 	type Viewport,
-} from "@earendil-works/pi-roam/v1/testing";
-import type { ConversationView } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ConversationView } from "@dani-k-51/a-pi-roam/v1/worker";
 import { gatedFrames, gateFrames, releaseFrames } from "../../../test/page-tools.ts";
 import { ProbeProvider, TranscriptProbe } from "../../../test/plugins/transcript-probe/contract.ts";
 import { agentThingOf, asAgents } from "../../../test/sessions-server.ts";

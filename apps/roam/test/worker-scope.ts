@@ -236,7 +236,7 @@ export function workerScope(): WorkerScope {
 			return claimed;
 		},
 		fetch: (request) => dispatch("fetch", { request }),
-		shell: async () => (await caches.named.get("pi-roam-app-shell")?.match("/"))?.text(),
+		shell: async () => (await caches.named.get("a-pi-roam-app-shell")?.match("/"))?.text(),
 	};
 }
 

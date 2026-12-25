@@ -1,5 +1,5 @@
 // No test works in the real home: each fixture that starts a server gives This device a home of its own (`testServer`,
-// `testPlugin`, `starting`, the sessions' and environments' worlds; a launched `pi-roam` gets `homeEnv`'s `HOME`). The
+// `testPlugin`, `starting`, the sessions' and environments' worlds; a launched `a-pi-roam` gets `homeEnv`'s `HOME`). The
 // files using them run in a child whose `HOME` (on Windows `USERPROFILE`) is an empty folder, with `LOCALAPPDATA` below
 // it, and whose `XDG_*` variables name folders in another empty folder; both are still empty after.
 // roam-test: heavy (launches a copy of Pi Roam or applies with builds: a few at once, scripts/test-plan.ts)
@@ -19,7 +19,7 @@ const APP = fileURLToPath(new URL("..", import.meta.url));
 
 /**
  * A file per fixture: sessions made (`testServer`, the sessions' world), a machine's folders listed (`testPlugin`, the
- * environments' world), a launched `pi-roam` writing into its home (`launch`, `homeEnv`); `starting`'s home is
+ * environments' world), a launched `a-pi-roam` writing into its home (`launch`, `homeEnv`); `starting`'s home is
  * `test/server-home.test.ts`'s own case.
  */
 const FILES = [
@@ -33,8 +33,8 @@ const FILES = [
 const BUILDS = { timeout: 600_000 };
 
 it("leaves an empty HOME empty: the fixtures' sessions and listings work in homes of their own", BUILDS, async (t) => {
-	const home = await mkdtemp(join(tmpdir(), "pi-roam-empty-home-"));
-	const xdg = await mkdtemp(join(tmpdir(), "pi-roam-empty-xdg-"));
+	const home = await mkdtemp(join(tmpdir(), "a-pi-roam-empty-home-"));
+	const xdg = await mkdtemp(join(tmpdir(), "a-pi-roam-empty-xdg-"));
 	t.after(() => rm(home, { recursive: true, force: true }));
 	t.after(() => rm(xdg, { recursive: true, force: true }));
 	const variables = Object.fromEntries(Object.values(XDG_VARIABLES).map((name) => [name, join(xdg, name)]));

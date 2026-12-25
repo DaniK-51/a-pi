@@ -1,9 +1,9 @@
-// The redirect catcher Auth gives a running flow (pi-ai's `AuthInteraction.catchRedirect`), on Pi's callback route.
+// The redirect catcher Auth gives a running flow (a-pi-ai's `AuthInteraction.catchRedirect`), on Pi's callback route.
 // It catches only for a flow that sends a `state` (returns are routed by it), and only an address the provider accepts:
 // `loopback` on a loopback page with a port, `any` there or on https, `exact` never (it is the flow's own). Otherwise
 // it answers undefined and the flow listens itself.
 
-import type { AuthRedirect, AuthRedirectAccepts, AuthRedirectRequest } from "@earendil-works/pi-roam/v1";
+import type { AuthRedirect, AuthRedirectAccepts, AuthRedirectRequest } from "@dani-k-51/a-pi-roam/v1";
 import { isLoopback } from "./browser-return.ts";
 import { OAUTH_CALLBACK_PATH, type OAuthReturnHandler } from "./contract.server.ts";
 

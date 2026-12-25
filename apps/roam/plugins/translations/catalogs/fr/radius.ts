@@ -1,7 +1,7 @@
 // French catalog for pi.radius.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/radius";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/radius";
 
 const MOMENT: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };
 
@@ -90,7 +90,7 @@ export const catalog = {
 		addToPi: "Ajouter à Pi",
 		addMachine: "Ajouter une machine",
 		addHint:
-			"Exécutez l’une de ces commandes sur la machine à ajouter. Elle installe l’agent Radius (pi-env), qui connecte la machine à Radius. La machine apparaît ensuite ici parmi vos machines, et d’elle-même dans Pi tant que l’option est activée.",
+			"Exécutez l’une de ces commandes sur la machine à ajouter. Elle installe l’agent Radius (a-pi-env), qui connecte la machine à Radius. La machine apparaît ensuite ici parmi vos machines, et d’elle-même dans Pi tant que l’option est activée.",
 		asking: "Demande d’un code à Radius…",
 		expires: (at: string) => `Le code ne fonctionne qu’une fois, jusqu’au ${formatTime(at, MOMENT)}.`,
 		shell: "macOS et Linux",
@@ -115,11 +115,11 @@ export const catalog = {
 		thisDevice: "Cet appareil",
 		deviceSwitch: "Ajouter cet appareil à Radius",
 		deviceHint:
-			"Installe l’agent Radius (pi-env) sur cet appareil, pour qu’il fasse partie de vos machines dans Radius et que vos autres Pi puissent l’atteindre. Désactiver cette option le retire de Radius.",
+			"Installe l’agent Radius (a-pi-env) sur cet appareil, pour qu’il fasse partie de vos machines dans Radius et que vos autres Pi puissent l’atteindre. Désactiver cette option le retire de Radius.",
 		deviceSignedOut: "Connectez ce Pi à Radius dans Global → Connexion Radius pour ajouter cet appareil à Radius.",
 		deviceStopped: "Arrêté",
 		deviceByHand: "Installé manuellement",
-		deviceVersion: (version: string) => `pi-env ${version}`,
+		deviceVersion: (version: string) => `a-pi-env ${version}`,
 		deviceOther: (gateway: string) =>
 			`L’agent Radius de cet appareil est connecté à un autre compte Radius ou à un autre Radius (${gateway}). Remplacez-le pour utiliser le compte de ce Pi.`,
 		deviceOtherNamed: (name: string, gateway: string) =>
@@ -137,14 +137,14 @@ export const catalog = {
 			"Cet appareil a été retiré dans Radius. Son agent, installé manuellement, reste tel quel. Activez cette option pour ajouter de nouveau l’appareil, ou désinstallez l’agent.",
 		deviceUninstall: "Désinstaller l’agent de cet appareil",
 		deviceFailed:
-			"Impossible d’utiliser l’agent Radius (pi-env) de cet appareil. Les détails indiquent ce qui s’est mal passé.",
+			"Impossible d’utiliser l’agent Radius (a-pi-env) de cet appareil. Les détails indiquent ce qui s’est mal passé.",
 		deviceChanged: "L’agent Radius de cet appareil a changé entre-temps. Vérifiez-le de nouveau, puis réessayez.",
 		ownerOnlyDevice: "Seul un propriétaire de ce Pi peut ajouter cet appareil à Radius ou l’en retirer.",
 		signedInAgain: "Ce Pi s’est reconnecté à Radius entre-temps. Réessayez.",
 		notAgent: "Seul l’agent d’une session qui travaille sur cette machine peut s’y connecter.",
 		staleTarget: "Cette connexion à la machine n’est plus valide. Demandez de nouveau la machine.",
 		machineOffline:
-			"La machine n’est pas connectée à Radius. Elle est éteinte ou en veille, ou son agent pi-env ne s’exécute pas. Démarrez-la, puis réessayez.",
+			"La machine n’est pas connectée à Radius. Elle est éteinte ou en veille, ou son agent a-pi-env ne s’exécute pas. Démarrez-la, puis réessayez.",
 		machineRemoved: "La machine a été retirée de Radius. Inscrivez-la de nouveau, ou supprimez-la dans Pi.",
 		connectFailed:
 			"Impossible de se connecter à la machine via Radius. Les détails indiquent ce qui s’est mal passé.",
@@ -182,6 +182,6 @@ export const catalog = {
 		forwardsFailed:
 			"Impossible d’atteindre les redirections de port de la machine. Les détails indiquent ce qui s’est mal passé.",
 		machineNoForwards:
-			"L’agent Radius (pi-env) de cette machine est trop ancien pour rediriger des ports. Mettez-le à jour sur la machine.",
+			"L’agent Radius (a-pi-env) de cette machine est trop ancien pour rediriger des ports. Mettez-le à jour sur la machine.",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

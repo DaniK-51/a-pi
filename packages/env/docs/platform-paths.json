@@ -1,5 +1,5 @@
 {
-	"about": "Where Pi's tools keep their files, per platform (paths.md in this folder). Pi Roam's tests (apps/roam/test/files.test.ts) and pi-env's check their code against these cases.",
+	"about": "Where Pi's tools keep their files, per platform (paths.md in this folder). Pi Roam's tests (apps/roam/test/files.test.ts) and a-pi-env's check their code against these cases.",
 	"cases": [
 		{
 			"name": "macOS: Apple's folders, no variable read",
@@ -53,7 +53,7 @@
 			}
 		},
 		{
-			"name": "Linux: absolute XDG variables move a Pi's kinds; pi-env follows none",
+			"name": "Linux: absolute XDG variables move a Pi's kinds; a-pi-env follows none",
 			"platform": "linux",
 			"home": "/home/ada",
 			"env": {

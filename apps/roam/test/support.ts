@@ -4,7 +4,7 @@
 // a test person, letting a principal in on a session (`letIn`), a worker plugin serving one value (`constantPlugin`), a single-file
 // server plugin contributing a script of a page with no sign-in (`scriptPlugin`) and the page's HTML (`pageHtml`), a
 // server starting in the test's process with the server's own facets (`starting`) and a facet holding its start
-// (`held`), and for launched processes (the command's and the release's tests, the bench) a foreground `pi-roam server`
+// (`held`), and for launched processes (the command's and the release's tests, the bench) a foreground `a-pi-roam server`
 // (`launch`, `launchPi`), a process's children (`childrenOf`), whether a process lives (`alive`) and when it started
 // (`startOf`, to kill only that one), a temporary home short enough for a Pi's sockets (`temporaryHome`) with an
 // environment for it (`homeEnv`, `envWithHome`, `withoutXdg`), the short link of a Pi's long socket paths removed
@@ -19,7 +19,7 @@ import { networkInterfaces, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import type { TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/chord/context";
 import {
 	type Context,
 	contribute,
@@ -30,9 +30,9 @@ import {
 	Session,
 	SessionId,
 	str,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey } from "@earendil-works/pi-roam/v1/server";
-import { ids, type ServerError, type TestServerOptions } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { callerKey } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, type ServerError, type TestServerOptions } from "@dani-k-51/a-pi-roam/v1/testing";
 import { startOf as liveStart } from "../scripts/test-temp.ts";
 import { FACET_CACHE } from "../src/api/v1/testing/facet-cache.ts";
 import { HOST_EXPORTS } from "../src/api/v1/testing/host-exports.ts";
@@ -94,7 +94,7 @@ export async function written(path: string, text: string): Promise<void> {
 }
 
 /**
- * This process's environment with the home `home` and no `XDG_VARIABLES`, for `pi-roam` launched on a temporary home:
+ * This process's environment with the home `home` and no `XDG_VARIABLES`, for `a-pi-roam` launched on a temporary home:
  * the machine's own XDG directories are never touched. On Windows the home is `USERPROFILE` (Node's `homedir()`), and a
  * Pi's folders other than its config are `LOCALAPPDATA`'s: it is dropped, so the folders are the home's own, as
  * `piDirsIn` has them (else a case would list, and stop, the person's own Pis). Windows reads a variable's name in any
@@ -244,7 +244,7 @@ export function runningProcess(pid: number): boolean {
 	return process.platform === "win32" ? alive(pid) : liveStart(pid) !== undefined;
 }
 
-/** A `pi-roam server` launched in the foreground: its pid and port, once it printed them. */
+/** A `a-pi-roam server` launched in the foreground: its pid and port, once it printed them. */
 export type Launched = {
 	readonly pid: number;
 	readonly port: number;
@@ -260,18 +260,18 @@ export type Launched = {
 
 /**
  * This process's environment with `HOME` a new folder of case `t`'s own (removed after it) and no `XDG_VARIABLES`, for a
- * launched `pi-roam`: its This device's home (`os.homedir()` reads `HOME`), and the machine's own XDG directories never
+ * launched `a-pi-roam`: its This device's home (`os.homedir()` reads `HOME`), and the machine's own XDG directories never
  * touched. One per case: a restart in the case passes the same.
  */
 export async function homeEnv(t: { after(fn: () => Promise<void>): void }): Promise<NodeJS.ProcessEnv> {
-	const home = await temporaryHome("pi-roam-home-");
+	const home = await temporaryHome("a-pi-roam-home-");
 	t.after(() => rm(home, { recursive: true, force: true }));
 	return envWithHome(home);
 }
 
 /**
- * Launches `pi-roam server` on `dataDir` (`--dir`) on a free port, `command` being Node's arguments that run `pi-roam`
- * (a checkout's `COMMAND`, or an installed release's `pi-roam.js`), with `env` (`homeEnv`'s: its `HOME` the case's own,
+ * Launches `a-pi-roam server` on `dataDir` (`--dir`) on a free port, `command` being Node's arguments that run `a-pi-roam`
+ * (a checkout's `COMMAND`, or an installed release's `a-pi-roam.js`), with `env` (`homeEnv`'s: its `HOME` the case's own,
  * so the server's This device never works in the real home); resolves once it printed its port. `stderr` gets its
  * standard error (this process's by default).
  */
@@ -285,7 +285,7 @@ export async function launch(
 }
 
 /**
- * Launches `pi-roam server` as `launch` does, on the Pi named `name` (`--pi`) of the home in `env`, whose data
+ * Launches `a-pi-roam server` as `launch` does, on the Pi named `name` (`--pi`) of the home in `env`, whose data
  * directory is `dataDir`.
  */
 export function launchPi(
@@ -298,7 +298,7 @@ export function launchPi(
 }
 
 /**
- * Launches `pi-roam server` with the options `pi` that name the Pi whose data directory is `dataDir` (see `launch`).
+ * Launches `a-pi-roam server` with the options `pi` that name the Pi whose data directory is `dataDir` (see `launch`).
  */
 async function launchWith(
 	command: readonly string[],
@@ -321,7 +321,7 @@ async function launchWith(
 			const found = /port (\d+)(?:\.|\n)/.exec(out);
 			if (found !== null) resolve(Number(found[1]));
 		});
-		child.once("exit", (code) => reject(new Error(`pi-roam server exited with ${code}`)));
+		child.once("exit", (code) => reject(new Error(`a-pi-roam server exited with ${code}`)));
 	});
 	// Node signals a child only until it reaped its exit.
 	return {
@@ -345,7 +345,7 @@ async function stop(child: ChildProcess): Promise<void> {
 
 /**
  * When process `pid` started (its start time in `/proc/<pid>/stat`), which a later process given the same pid does not
- * share; `undefined` when it is gone or the system has no `/proc` (a cleanup then leaves it to `pi-roam stop`).
+ * share; `undefined` when it is gone or the system has no `/proc` (a cleanup then leaves it to `a-pi-roam stop`).
  */
 export async function startOf(pid: number): Promise<string | undefined> {
 	const stat = await readFile(`/proc/${pid}/stat`, "utf8").catch(() => undefined);
@@ -407,7 +407,7 @@ export function constantPlugin(name: string, value: string): string {
 	Session,
 	SessionId,
 	str,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 const Constant = plugin(${JSON.stringify(name)}).remote(${JSON.stringify(name)}, {
 	version: 1,
 	params: { session: SessionId },
@@ -422,8 +422,8 @@ export default defineFacet((host) => {
 
 /** The plugin `name` of the user's root, which contributes `source` as a head script run `when` it says. */
 export function scriptPlugin(name: string, source: string, when: "always" | "signedOut" = "signedOut"): string {
-	return `import { contribute, defineFacet } from "@earendil-works/pi-roam/v1";
-import { PageHeadScripts } from "@earendil-works/pi-roam/v1/server";
+	return `import { contribute, defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { PageHeadScripts } from "@dani-k-51/a-pi-roam/v1/server";
 export default defineFacet((host) => {
 	contribute(host, "${name}.script", (self) => self.contribute(PageHeadScripts, { source: ${JSON.stringify(source)}, when: ${JSON.stringify(when)} }));
 });
@@ -481,9 +481,9 @@ export async function starting(
 	port = 0,
 	options: Pick<TestServerOptions, "leaveOut" | "bases"> & Pick<ServerOptions, "host" | "publicHosts"> = {},
 ) {
-	const dataDir = await mkdtemp(join(tmpdir(), "pi-roam-server-"));
+	const dataDir = await mkdtemp(join(tmpdir(), "a-pi-roam-server-"));
 	// This device's home, a folder of the case's own: nothing the server does reaches the real home.
-	const home = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-server-home-")));
+	const home = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-server-home-")));
 	await compiledCodeApart(dataDir);
 	const root = join(dataDir, "plugins");
 	await mkdir(root, { recursive: true });
@@ -514,7 +514,7 @@ export async function starting(
 			onStop: (end) => void ends.push(end),
 			supervised: false,
 			failedStarts: [],
-			// No case reaches pi.dev.
+			// No case reaches github.com/DaniK-51/a-pi.
 			modelCatalogOrigin: null,
 			onError: (error) => void errors.push(error),
 		},

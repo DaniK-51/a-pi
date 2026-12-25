@@ -24,10 +24,10 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { type Attempt, type AttemptId, CredentialSignIn, type FlowName, flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { CredentialFlows, CredentialSignIns } from "@earendil-works/pi-roam/v1/server/auth";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type Attempt, type AttemptId, CredentialSignIn, type FlowName, flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
+import { CredentialFlows, CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	builtInPlugin,
 	ids,
@@ -35,7 +35,7 @@ import {
 	type TestThings,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { agentThingOf } from "../../../test/sessions-server.ts";
 import { BY, editorIn } from "../../../test/things/kind-server.ts";
 import { Board } from "../../../test/things/kinds.ts";
@@ -98,7 +98,7 @@ export type ProvidersServer = {
 	/** Opens the same stores and file vault on a fresh server host. */
 	restart(): Promise<ProvidersServer>;
 	close(): Promise<void>;
-	/** The server's cache directory (pi.dev's catalogs are saved in its `models` folder). */
+	/** The server's cache directory (github.com/DaniK-51/a-pi's catalogs are saved in its `models` folder). */
 	readonly cacheDir: string;
 };
 
@@ -114,7 +114,7 @@ export async function providersServer(
 	more: readonly PluginFacet<PiRoamPrincipal>[] = [],
 	options: ProvidersServerOptions = {},
 ): Promise<ProvidersServer> {
-	const root = await vaultRoot("pi-roam-providers");
+	const root = await vaultRoot("a-pi-roam-providers");
 	return startProvidersServer(root, providers, more, options);
 }
 
@@ -284,7 +284,7 @@ function testFacet(providers: readonly TestProvider[]) {
 }
 
 /**
- * The labels of pi-ai provider `provider`'s sign-in methods, as the built-in list (`kinds.ts`) states them: OAuth's
+ * The labels of a-pi-ai provider `provider`'s sign-in methods, as the built-in list (`kinds.ts`) states them: OAuth's
  * login label (else its name), the API key's name when the key has a login.
  */
 export function signInLabels(provider: Provider): SignInLabels {
@@ -295,7 +295,7 @@ export function signInLabels(provider: Provider): SignInLabels {
 	};
 }
 
-/** Answers every prompt of a pi-ai login with `answer` (for flows run outside an attempt). */
+/** Answers every prompt of a a-pi-ai login with `answer` (for flows run outside an attempt). */
 export function answering(answer: string) {
 	return async (_prompt: AuthPrompt) => answer;
 }

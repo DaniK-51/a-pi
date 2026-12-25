@@ -15,10 +15,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type ManagedRow, Workspace, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { HereRows, RowList, Settings, useManagedThings } from "@earendil-works/pi-roam/v1/web";
+import { type ManagedRow, Workspace, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { HereRows, RowList, Settings, useManagedThings } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { heldProbe } from "../../../test/held-probe.ts";
 import { TagKind } from "../../../test/plugins/chrome-kinds/contract.ts";

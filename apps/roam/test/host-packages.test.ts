@@ -17,9 +17,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { buildFacet, discoverPlugins } from "@earendil-works/chord/plugins";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, ids, openPage } from "@earendil-works/pi-roam/v1/testing";
+import { buildFacet, discoverPlugins } from "@dani-k-51/chord/plugins";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, ids, openPage } from "@dani-k-51/a-pi-roam/v1/testing";
 import { API, KINDS } from "../src/app.ts";
 import { PLUGIN_API } from "../src/install.ts";
 import { eventually } from "./until.ts";
@@ -38,12 +38,12 @@ const IMPORTED = [
 	"@base-ui/react/context-menu",
 	"@base-ui/react/popover",
 	"@base-ui/react/tooltip",
-	"@earendil-works/elanor-markdown/core",
-	"@earendil-works/elanor-markdown/react",
-	"@earendil-works/elanor-react",
-	"@earendil-works/pi-roam/v1",
-	"@earendil-works/pi-roam/v1/web",
-	"@earendil-works/pi-roam/v1/web/kit",
+	"@dani-k-51/elanor-markdown/core",
+	"@dani-k-51/elanor-markdown/react",
+	"@dani-k-51/elanor-react",
+	"@dani-k-51/a-pi-roam/v1",
+	"@dani-k-51/a-pi-roam/v1/web",
+	"@dani-k-51/a-pi-roam/v1/web/kit",
 	"marked",
 	"react-dom",
 	"react-dom/client",
@@ -53,7 +53,7 @@ const IMPORTED = [
 describe("the page's host packages", () => {
 	it("Base UI resolves from Pi Roam to Elanor's own copy: one instance on the page", () => {
 		const roamPackage = new URL("../package.json", import.meta.url);
-		const elanor = pathToFileURL(packageOf("@earendil-works/elanor-react", roamPackage));
+		const elanor = pathToFileURL(packageOf("@dani-k-51/elanor-react", roamPackage));
 		assert.equal(packageOf("@base-ui/react", roamPackage), packageOf("@base-ui/react", elanor));
 	});
 
@@ -77,10 +77,10 @@ describe("the page's host packages", () => {
 	});
 
 	it("the page kit is the page's: a server or worker facet importing it is refused, as `/v1/web` is", async (t) => {
-		const root = await mkdtemp(join(tmpdir(), "pi-roam-kit-"));
+		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-kit-"));
 		t.after(() => rm(root, { recursive: true, force: true }));
 		await mkdir(join(root, "kit-reader"));
-		const reads = 'import { PageRoot } from "@earendil-works/pi-roam/v1/web/kit";\nexport default PageRoot;\n';
+		const reads = 'import { PageRoot } from "@dani-k-51/a-pi-roam/v1/web/kit";\nexport default PageRoot;\n';
 		for (const kind of ["server", "worker"] as const) await writeFile(join(root, "kit-reader", `${kind}.ts`), reads);
 		const { plugins } = await discoverPlugins(
 			[{ path: root, required: true }],

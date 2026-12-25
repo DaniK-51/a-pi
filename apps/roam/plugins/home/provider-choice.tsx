@@ -12,10 +12,10 @@
 // card without the Radius plugin's thing); signed in with Radius's models off, its press opens Radius's Settings
 // instead. `onSignedIn` hands the flight its source, the card's mark.
 
-import type { IdOf, KindName, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { type AttemptId, flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { BUILT_IN_PROVIDERS, builtInKindOf, ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import { RadiusAccount, RadiusModels } from "@earendil-works/pi-roam/v1/radius";
+import type { IdOf, KindName, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { type AttemptId, flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
+import { BUILT_IN_PROVIDERS, builtInKindOf, ModelProvider } from "@dani-k-51/a-pi-roam/v1/providers";
+import { RadiusAccount, RadiusModels } from "@dani-k-51/a-pi-roam/v1/radius";
 import {
 	AddThing,
 	CheckIcon,
@@ -30,14 +30,14 @@ import {
 	useMakeIn,
 	useMessages,
 	useThing,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	SignInPress,
 	type SignInPressProps,
 	type SignInPressState,
 	SignInResume,
-} from "@earendil-works/pi-roam/v1/web/auth";
-import { RadiusSignIn } from "@earendil-works/pi-roam/v1/web/radius";
+} from "@dani-k-51/a-pi-roam/v1/web/auth";
+import { RadiusSignIn } from "@dani-k-51/a-pi-roam/v1/web/radius";
 import {
 	type ComponentType,
 	createContext,
@@ -57,7 +57,7 @@ import styles from "./provider-choice.module.css";
 import { Mark } from "./provider-mark.tsx";
 import rows from "./value-rows.module.css";
 
-/** The common providers shown as rows, by pi-ai's id. */
+/** The common providers shown as rows, by a-pi-ai's id. */
 const COMMON = ["anthropic", "openai", "github-copilot", "google"] as const;
 
 /** A sign-in finished: where its mark sits (the flight's source), none for a row (its mark appears in place). */
@@ -280,7 +280,7 @@ function BuiltInCard({
 
 /**
  * Making built-in provider `providerType` in Pi from a finished sign-in, then handing on (`run`, with the mark the
- * flight starts from); its flow and name. None for a type pi-ai doesn't list.
+ * flight starts from); its flow and name. None for a type a-pi-ai doesn't list.
  */
 function useMade(pi: WorkspaceId, providerType: string, onSignedIn: (signedIn: SignedIn) => void) {
 	const makeIn = useMakeIn();

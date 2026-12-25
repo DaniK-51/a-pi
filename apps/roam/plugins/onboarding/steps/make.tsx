@@ -2,8 +2,8 @@
 // tip on the composer's Share (`TourShare`) goes on. A thing the agent opens (`open`: what it made) shows beside the
 // session, under the box (`SessionWidget`), as the coding app shows it beside the conversation.
 
-import type { ThingId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { HostedView } from "@earendil-works/pi-roam/v1/web";
+import type { ThingId, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { HostedView } from "@dani-k-51/a-pi-roam/v1/web";
 import { useState } from "react";
 import type { StepProps } from "../step-props.ts";
 import styles from "./session-steps.module.css";

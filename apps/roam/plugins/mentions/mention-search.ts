@@ -5,8 +5,8 @@
 // the page paints (nothing found yet): what the one before found is stale in the list from the render that changed
 // what it searches (another `search`: a conversation working in another folder), never offered for a frame more.
 
-import { type Context, isChordError, type JsonValue, reportError, withAbortSignal } from "@earendil-works/pi-roam/v1";
-import { useAction } from "@earendil-works/pi-roam/v1/web";
+import { type Context, isChordError, type JsonValue, reportError, withAbortSignal } from "@dani-k-51/a-pi-roam/v1";
+import { useAction } from "@dani-k-51/a-pi-roam/v1/web";
 import { useLayoutEffect } from "react";
 import type { SourceItem, SourceProps } from "./contract.web.ts";
 

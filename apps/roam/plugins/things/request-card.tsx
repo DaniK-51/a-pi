@@ -1,6 +1,6 @@
 // The same live request and form in an entry and its full answering sheet.
 
-import { Button, Card, Chip, Heading, Notice, Stack, Text } from "@earendil-works/elanor-react";
+import { Button, Card, Chip, Heading, Notice, Stack, Text } from "@dani-k-51/elanor-react";
 import {
 	checkValue,
 	type MessagesOf,
@@ -8,7 +8,7 @@ import {
 	type RequestView,
 	type Static,
 	type Translator,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	type ChoiceFormProps,
 	type RequestCard,
@@ -21,8 +21,8 @@ import {
 	useRequest,
 	useSheet,
 	useWorkspace,
-} from "@earendil-works/pi-roam/v1/web";
-import { AskElevation, AskRole, ElevationAnswer } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { AskElevation, AskRole, ElevationAnswer } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { type ComponentProps, type ReactNode, useLayoutEffect, useRef } from "react";
 import { page, RUNG_WORD } from "./page-messages.ts";
 import styles from "./request-card.module.css";

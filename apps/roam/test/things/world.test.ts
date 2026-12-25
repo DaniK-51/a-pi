@@ -48,9 +48,9 @@ import {
 	ticksOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Gives, OneThing, serveSelections } from "@earendil-works/pi-roam/v1/server";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Gives, OneThing, serveSelections } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { PolicySnapshots, ThingsStore } from "../../src/things/contract.server.ts";
 import { type CleanupSource, managedByKey, NO_KIND, partyKey, sourceKey } from "../../src/things/contract.ts";
 import { EVERY_THING, hereOf, thingAt } from "../../src/things/list-rows.ts";
@@ -544,7 +544,7 @@ function locksOf(now: PolicyNow): ReadonlyMap<string, KindLock> {
  */
 async function runLocked(t: TestContext, seed: number, writes: number): Promise<void> {
 	resetLamp();
-	const admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-admin-")));
+	const admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-admin-")));
 	const w = await world(context, [LAMP], { admin: { folder: admin }, recording: "none" });
 	t.after(async () => {
 		await w.close(context);
@@ -1610,7 +1610,7 @@ describe("a lock, as the World follows it", () => {
 	/** A test host with the lamp's plugin `lamp` (its kind, or none yet) and a real config reader. */
 	async function locking(t: TestContext, lamp: typeof LAMP) {
 		resetLamp();
-		const admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-admin-")));
+		const admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-admin-")));
 		const w = await world(context, [lamp], { admin: { folder: admin } });
 		t.after(async () => {
 			await w.close(context);

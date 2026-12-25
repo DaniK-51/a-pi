@@ -1,8 +1,8 @@
 // The model's handoff: a fresh context in its own conversation without losing the transcript. Direct and the model's
 // alone (`callers: ["model"]`): a script never starts one.
 
-import { checkValue, obj, type Static, str } from "@earendil-works/pi-roam/v1";
-import { defineTool } from "@earendil-works/pi-roam/v1/worker/harness";
+import { checkValue, obj, type Static, str } from "@dani-k-51/a-pi-roam/v1";
+import { defineTool } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { HANDOFF_TOOL } from "./own.ts";
 
 const HandoffArgs = obj({ text: str({ min: 1, max: 100_000, pattern: "\\S" }) });

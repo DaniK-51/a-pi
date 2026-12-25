@@ -1,5 +1,5 @@
-// A stand-in for pi.dev's model catalogs (`/api/models/providers/<id>`) on a loopback port, whose `origin` a test hands
-// its server as the catalogs' origin (`ServerRuntime.modelCatalogOrigin`): no test reaches pi.dev. It answers 404 (no
+// A stand-in for github.com/DaniK-51/a-pi's model catalogs (`/api/models/providers/<id>`) on a loopback port, whose `origin` a test hands
+// its server as the catalogs' origin (`ServerRuntime.modelCatalogOrigin`): no test reaches github.com/DaniK-51/a-pi. It answers 404 (no
 // catalog) until a case sets `answer`, and records each request it got.
 
 import { createServer, type IncomingHttpHeaders } from "node:http";

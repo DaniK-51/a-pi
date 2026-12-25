@@ -7,9 +7,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { LinkRow, PersonId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { useInviteLinks } from "@earendil-works/pi-roam/v1/web/kit";
+import type { LinkRow, PersonId, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { useInviteLinks } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import type { ReactNode } from "react";
 import { LinkRows, LinkRowView, LinkSheet } from "../link-rows.tsx";

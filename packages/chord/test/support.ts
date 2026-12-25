@@ -4,7 +4,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
-import { InMemoryTelemetryContext, type TelemetryContext } from "@earendil-works/pi-telemetry";
+import { InMemoryTelemetryContext, type TelemetryContext } from "@dani-k-51/a-pi-telemetry";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, onTestFinished, vi } from "vitest";
 import { BACKGROUND_CONTEXT, type Context, withCancel, withTelemetry } from "../src/context/index.ts";
 import {

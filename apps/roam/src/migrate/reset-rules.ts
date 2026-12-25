@@ -1,4 +1,4 @@
-// What Pi Roam's reset to version 1 (ERNDL-1192) changed besides the version numbers, as `pi-roam migrate` applies it:
+// What Pi Roam's reset to version 1 (ERNDL-1192) changed besides the version numbers, as `a-pi-roam migrate` applies it:
 // the renamed and dropped tables, the data steps the reset build no longer runs at its stores' open, the sign-in
 // providers' sources becoming plugins' named sources, and the requests whose older input needs no migration. Every
 // other difference between the pre-reset and the reset manifests is refused by the converter: a step for it belongs

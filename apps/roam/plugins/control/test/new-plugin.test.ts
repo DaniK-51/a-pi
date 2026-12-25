@@ -8,9 +8,9 @@ import assert from "node:assert/strict";
 import { mkdir, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type FolderPath, type NewPluginArgs } from "@earendil-works/pi-roam/v1";
-import { ServerCommands, type ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { testServer } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type FolderPath, type NewPluginArgs } from "@dani-k-51/a-pi-roam/v1";
+import { ServerCommands, type ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+import { testServer } from "@dani-k-51/a-pi-roam/v1/testing";
 import { atEnd, caseFolder, compiledCodeApart } from "../../../test/case-end.ts";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import type { InstallAnswer } from "../contract.ts";
@@ -55,7 +55,7 @@ async function made(answer: () => Promise<InstallAnswer>) {
 			return answer();
 		},
 	} as never;
-	const result = await makeAndInstall(REQUEST, runtime, sources, "pi-roam restart", context);
+	const result = await makeAndInstall(REQUEST, runtime, sources, "a-pi-roam restart", context);
 	return { result, makes, added };
 }
 
@@ -102,11 +102,11 @@ describe("makeAndInstall", () => {
 
 describe("plugin-new under ownFolder: false", () => {
 	it("refuses a target in each owner root and the sources root though inactive, and keeps a made folder its install refuses", async (t) => {
-		const dataDir = join(await caseFolder(t, "pi-roam-new-pi-"), "data");
+		const dataDir = join(await caseFolder(t, "a-pi-roam-new-pi-"), "data");
 		await mkdir(join(dataDir, "plugins"), { recursive: true, mode: 0o700 });
 		await compiledCodeApart(dataDir);
-		const shared = await caseFolder(t, "pi-roam-new-shared-");
-		const admin = await caseFolder(t, "pi-roam-new-etc-");
+		const shared = await caseFolder(t, "a-pi-roam-new-shared-");
+		const admin = await caseFolder(t, "a-pi-roam-new-etc-");
 		await writeFile(join(admin, "pi.json"), JSON.stringify({ plugins: { ownFolder: false } }));
 		const server = await testServer(
 			{
@@ -136,7 +136,7 @@ describe("plugin-new under ownFolder: false", () => {
 			assert.match(String(refused), /is in or holds the plugin root/, root);
 			assert.ok(!(await readdir(root)).includes("inside"), root);
 		}
-		const code = await caseFolder(t, "pi-roam-new-code-");
+		const code = await caseFolder(t, "a-pi-roam-new-code-");
 		const answer = await ask(join(code, "polls"), "acme.polls");
 		assert.ok(typeof answer === "object", String(answer));
 		assert.deepEqual([answer.folder, answer.install.kind, answer.failed], [join(code, "polls"), "refused", true]);

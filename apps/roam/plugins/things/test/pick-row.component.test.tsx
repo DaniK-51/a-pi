@@ -2,9 +2,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { DESKTOP, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { PickRow, RowList } from "@earendil-works/pi-roam/v1/web";
+import { DESKTOP, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { PickRow, RowList } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 
 let page: ComponentPage | undefined;

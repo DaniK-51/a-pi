@@ -18,8 +18,8 @@ import {
 	type PersonId,
 	PolicyValuesView,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { makeThing, OneThing, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { makeThing, OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	ids,
 	owner as machineOwner,
@@ -30,7 +30,7 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { type CodingSwitch, type CodingTool, type CodingToolsId, CodingToolsKind } from "../contract.ts";
 import { CodingToolsStore } from "../server.ts";
@@ -50,7 +50,7 @@ let piTools: CodingToolsId;
 let by: { readonly kind: "person"; readonly person: PersonId };
 
 before(async () => {
-	root = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-ana-")));
+	root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-ana-")));
 	// The Pi's own config folder is its data folder in a test server: the file is there before its first start.
 	const dataDir = join(root, "data");
 	await mkdir(dataDir, { mode: 0o700 });

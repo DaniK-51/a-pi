@@ -19,10 +19,10 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import type { ExpandedMention } from "@earendil-works/pi-roam/v1/harness";
-import type { MentionTypeName } from "@earendil-works/pi-roam/v1/mentions";
-import { makeThing, makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { ExpandedMention } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { MentionTypeName } from "@dani-k-51/a-pi-roam/v1/mentions";
+import { makeThing, makeWorkspace, Things } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	Place,
@@ -36,9 +36,9 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-roam/v1/worker";
-import { Expansion } from "@earendil-works/pi-roam/v1/worker/mentions";
+} from "@dani-k-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-roam/v1/worker";
+import { Expansion } from "@dani-k-51/a-pi-roam/v1/worker/mentions";
 import { type BoardId, BoardKind, BoardViewer, type Motion, type TabId } from "../contract.ts";
 
 /** The canvas plugin's folder: its worker facet is the session's. */

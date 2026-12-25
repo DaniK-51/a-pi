@@ -12,8 +12,8 @@
 import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PageError, until } from "@earendil-works/pi-roam/v1";
-import { type PageErrorsView, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, type PageError, until } from "@dani-k-51/a-pi-roam/v1";
+import { type PageErrorsView, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -23,7 +23,7 @@ import {
 	owner,
 	person,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { recording } from "./observer.ts";
 import { pluginFile } from "./support.ts";
 import { eventually } from "./until.ts";
@@ -38,8 +38,8 @@ const RENDER_LINE = 23;
 function probeSource(version: number): string {
 	return [
 		`const VERSION = "${version}";`,
-		'import { defineFacet, reportError } from "@earendil-works/pi-roam/v1";',
-		'import { pageHold } from "@earendil-works/pi-roam/v1/web";',
+		'import { defineFacet, reportError } from "@dani-k-51/a-pi-roam/v1";',
+		'import { pageHold } from "@dani-k-51/a-pi-roam/v1/web";',
 		'import { useEffect, useState } from "react";',
 		"",
 		"function ProbeHold() {",

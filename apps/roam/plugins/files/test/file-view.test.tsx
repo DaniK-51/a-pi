@@ -8,11 +8,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { defineFacet, type EpochMs } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { slotOf } from "@earendil-works/pi-roam/v1/web";
-import { type SessionSide, SessionSideProvider } from "@earendil-works/pi-roam/v1/web/transcript";
+import { defineFacet, type EpochMs } from "@dani-k-51/a-pi-roam/v1";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { slotOf } from "@dani-k-51/a-pi-roam/v1/web";
+import { type SessionSide, SessionSideProvider } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { useEffect } from "react";
 import { AskedLines } from "../asked-line.ts";

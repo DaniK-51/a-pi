@@ -1,5 +1,5 @@
-// The providers plugin's contract for server code (`@earendil-works/pi-roam/v1/server/providers`).
-// A pi-ai credential a plugin stores in Secrets is refreshed under its row's lease, as the built-in kinds keep theirs.
+// The providers plugin's contract for server code (`@dani-k-51/a-pi-roam/v1/server/providers`).
+// A a-pi-ai credential a plugin stores in Secrets is refreshed under its row's lease, as the built-in kinds keep theirs.
 
 import type {
 	Api,
@@ -15,8 +15,8 @@ import type {
 	Reference,
 	TableItem,
 	ThingId,
-} from "@earendil-works/pi-roam/v1";
-import type { Secrets } from "@earendil-works/pi-roam/v1/server/secrets";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { Secrets } from "@dani-k-51/a-pi-roam/v1/server/secrets";
 import type { ModelId, ProviderId, ProviderTypeId, SignInMethod, TypedModelInfo } from "./contract.ts";
 import { providersPlugin } from "./plugin.ts";
 import type { CredentialChange } from "./stored-credential.ts";
@@ -31,7 +31,7 @@ export { setPromptCache } from "./prompt-cache.ts";
 export { authorizeStored, CredentialChange, redactedAnswer, settleStored } from "./stored-credential.ts";
 
 /**
- * A pi-ai credential stored in Secrets under thing `thing` at `token`, as the owner's row selecting it has it: how it
+ * A a-pi-ai credential stored in Secrets under thing `thing` at `token`, as the owner's row selecting it has it: how it
  * signs in, when it last needed a sign-in (0: it works), and which server host holds its refresh lease (`""`: none).
  */
 export type StoredCredential = {
@@ -69,7 +69,7 @@ export type CredentialRow = {
 };
 
 /**
- * A pi-ai provider the built-in kinds sign in, refresh and list models with: its id (`providerType`), its name, and
+ * A a-pi-ai provider the built-in kinds sign in, refresh and list models with: its id (`providerType`), its name, and
  * loading it (its module imported at the first call, the same provider answered after it), so the server holds only the
  * providers in use.
  */
@@ -79,7 +79,7 @@ export type ModelProviderType = {
 	load(): Promise<Provider>;
 };
 
-/** pi-ai's providers the built-in kinds use, by provider id (the first by plugin name wins). */
+/** a-pi-ai's providers the built-in kinds use, by provider id (the first by plugin name wins). */
 export const ModelProviderTypes = providersPlugin.registry<
 	readonly ModelProviderType[],
 	ReadonlyMap<ProviderTypeId, TableItem<ModelProviderType>>
@@ -87,7 +87,7 @@ export const ModelProviderTypes = providersPlugin.registry<
 
 /**
  * Where a model provider kind's models are defined: its kind's name, and model `model` of its thing `provider` as
- * pi-ai's definition (plain JSON), as the thing's account has it now (`undefined`: it has no such model).
+ * a-pi-ai's definition (plain JSON), as the thing's account has it now (`undefined`: it has no such model).
  * `SessionModels` answers a session's worker from it, for every kind implementing the interface (a built-in kind's
  * entry reads its account; a test kind's or a third party's its own data).
  */

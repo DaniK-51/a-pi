@@ -14,7 +14,7 @@ how the work goes.
   a no-break space (`\u00a0`) before `:` and inside `« … »`, written as those characters, never a plain space.
 - **Quotes:** `« … »` (`Supprimer « ${name} » ?`). Ellipsis: `…`. Apostrophe: `’`.
 - **Gender:** prefer neutral wording for people (`la personne`, `qui`); no inclusive dots (`utilisateur·rice`).
-- **Kept as is:** product and protocol names and code: Pi, Pi Roam, Radius, MCP, SSH, Git, GitHub, npm, Node,
+- **Kept as is:** product and protocol names and code: A-Pi, A-Pi Roam, Radius, MCP, SSH, Git, GitHub, npm, Node,
   AGENTS.md, JSON, URL, HTTP, API, OAuth; file names, commands, anything in backticks; keyboard keys.
 - **Placeholders:** every `${…}` of the English stays, its expression unchanged; move it where French word order needs
   it. A sentence is one message with its values as parameters (a card's verb takes its object: `Opened by ${person}` →
@@ -35,14 +35,14 @@ how the work goes.
   n’ont aucun outil de …`.
 - **States vs outcomes:** a lasting state reads `en échec` / `En échec` (a plugin, a group of subagents), an outcome
   or a status label `Échec`; a state adjective agrees with what it describes (`Prête` for a machine, `Prêt` for a
-  Pi or a host, `Résolue` for a request, `Résolu` for a comment, `Appliquées` for plugin changes); a group heading
+  A-Pi or a host, `Résolue` for a request, `Résolu` for a comment, `Appliquées` for plugin changes); a group heading
   takes the plural (`Terminés`).
 
 ## Glossary
 
 | English | French | Notes |
 | --- | --- | --- |
-| Pi | Pi (le Pi) | never translated |
+| A-Pi | A-Pi (le A-Pi) | never translated |
 | Global (the top place) | Global | |
 | workspace; place (a workspace or Global) | espace de travail; emplacement | |
 | location (a machine and a folder) | lieu de travail | |
@@ -95,7 +95,7 @@ how the work goes.
 | request states | Résolue, Refusée, Expirée, Retirée, Fermée | feminine, as demande |
 | handoff; compact | passation; compacter | |
 | thinking level | niveau de réflexion | |
-| upload | importer, import | a file from the browser into Pi (`Import de ${name}`, never `importation`) |
+| upload | importer, import | a file from the browser into A-Pi (`Import de ${name}`, never `importation`) |
 | upload (to a backup target) | envoi, envoyer | `L’envoi a échoué.` |
 | sign in over SSH | s’authentifier | connexion is the connection there |
 | cards under way | a noun, no `…` (`Activation de ${plugin}`) | see Style, Cards |
@@ -131,8 +131,8 @@ how the work goes.
 | Try signing in again (after a failed attempt) | Réessayez de vous connecter. | `Reconnectez-vous` only where a sign-in ended or must be made again |
 | Showed / Shown (cards) | affiché (`Élément affiché`, `Contenu affiché`) | as Showing: `Affichage`; never montré |
 | ${title} didn't work (a command) | « ${title} » n’a pas fonctionné | a command's title is an infinitive phrase |
-| Pi on a machine (the installed software) | la version de Pi sur la machine | `Mettez-la à jour`; le Pi stays the installation |
-| Backed up (a backup state) | À jour | the same key for sessions and for the Pi |
+| A-Pi on a machine (the installed software) | la version de A-Pi sur la machine | `Mettez-la à jour`; le A-Pi stays the installation |
+| Backed up (a backup state) | À jour | the same key for sessions and for the A-Pi |
 | Detached (Git) | HEAD détachée | |
 | config syntax (`<kind>:<key>`) | kept as written | |
 | register | cela, never ça | `Cela ne fonctionne pas ?` |

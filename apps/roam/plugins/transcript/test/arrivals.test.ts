@@ -6,8 +6,8 @@
 // top-level call ends with its result entry (its details), not before; only the tools asked for are followed.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { SessionId } from "@earendil-works/pi-roam/v1";
-import type { EntryRecord, TranscriptItem } from "@earendil-works/pi-roam/v1/web";
+import type { SessionId } from "@dani-k-51/a-pi-roam/v1";
+import type { EntryRecord, TranscriptItem } from "@dani-k-51/a-pi-roam/v1/web";
 import { Arrivals } from "../arrivals.ts";
 import type { ArrivedCall } from "../contract.web.ts";
 import type { LiveNestedSlot, LiveSlot } from "../live-store.ts";

@@ -10,8 +10,8 @@
 // its field. No Clear: the screen is the program's, kept by the server, and a page-side clear would come back with the
 // next attach.
 
-import type { FacetSelf } from "@earendil-works/pi-roam/v1";
-import { AddIcon, type Command, command, TerminalIcon } from "@earendil-works/pi-roam/v1/web";
+import type { FacetSelf } from "@dani-k-51/a-pi-roam/v1";
+import { AddIcon, type Command, command, TerminalIcon } from "@dani-k-51/a-pi-roam/v1/web";
 import { messages } from "./messages.ts";
 import { terminalsPlugin } from "./plugin.ts";
 

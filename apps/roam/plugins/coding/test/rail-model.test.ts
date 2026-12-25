@@ -23,9 +23,9 @@ import {
 	type KindName,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { WorkspaceMention } from "@earendil-works/pi-roam/v1/mentions";
-import { SessionMention } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { WorkspaceMention } from "@dani-k-51/a-pi-roam/v1/mentions";
+import { SessionMention } from "@dani-k-51/a-pi-roam/v1/sessions";
 import { collected } from "../../../test/until.ts";
 import type { RailRow } from "../contract.web.ts";
 import {

@@ -65,8 +65,8 @@ Each catalog file is typed by its English catalog:
 
 ```ts
 // German catalog for pi.sessions.
-import type { MessagesOf, Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/sessions";
+import type { MessagesOf, Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/sessions";
 
 export const catalog = {
 	namespace: "pi.sessions",
@@ -84,5 +84,5 @@ and its catalog file's name); `test/catalogs.test.ts` holds each language to it:
 `messages.ts` listed.
 
 ## More
-`pi:target-api` §16 ("Preferences", Language); `pi:plugins` §5 ("Messages, refusals, routes") for a plugin's texts
+`a-pi:target-api` §16 ("Preferences", Language); `a-pi:plugins` §5 ("Messages, refusals, routes") for a plugin's texts
 and their translations. Related plugins: `pi.chrome` (the Language preference).

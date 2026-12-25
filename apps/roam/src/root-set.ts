@@ -3,9 +3,9 @@
 // source, an owner's plugin folder, a test's own root).
 
 import { realpath } from "node:fs/promises";
-import type { Context } from "@earendil-works/chord/context";
-import type { Discovery, DiscoveryProblem, Plugin } from "@earendil-works/chord/plugins";
-import type { ConfigSource, PluginOrigin, PluginSourceKey, SourceLayer } from "@earendil-works/pi-roam/v1";
+import type { Context } from "@dani-k-51/chord/context";
+import type { Discovery, DiscoveryProblem, Plugin } from "@dani-k-51/chord/plugins";
+import type { ConfigSource, PluginOrigin, PluginSourceKey, SourceLayer } from "@dani-k-51/a-pi-roam/v1";
 import { UntrustedFolder } from "./files.ts";
 import type { PluginPolicy } from "./plugin-policy.ts";
 import type { OwnerLayer } from "./plugin-selection.ts";
@@ -101,7 +101,7 @@ export type RootSet = {
 /** A discovery listed under a root that moved before its judgement: refused, to be listed again. */
 export class RootMoved extends Error {
 	constructor(root: string) {
-		super(`pi-roam: the plugin root at ${root} moved while its plugins were listed: apply again`);
+		super(`a-pi-roam: the plugin root at ${root} moved while its plugins were listed: apply again`);
 		this.name = "RootMoved";
 	}
 }
@@ -171,7 +171,7 @@ export function rootSetOf(input: RootSetInput): RootSet {
 	});
 	const kindOf = (root: string): RootKind => {
 		const kind = kinds.get(root);
-		if (kind === undefined) throw new Error(`pi-roam: ${root} is no plugin root of this start: restart the Pi`);
+		if (kind === undefined) throw new Error(`a-pi-roam: ${root} is no plugin root of this start: restart the Pi`);
 		return kind;
 	};
 	const linked = (link: string): PluginSource => {

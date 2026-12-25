@@ -1,4 +1,4 @@
-# Suspendable work in pi-durable
+# Suspendable work in a-pi-durable
 
 Status: draft, fifth revision, 2026-11-09. Nothing here is built. It extends
 `packages/durable/docs/spec.md` (cited as "spec §n") and records the
@@ -118,11 +118,11 @@ way to read a signal.
 
 ### 2.3 Example
 
-Examples build schemas with `@earendil-works/pi-schema` (`obj`, `str`, `bool`,
+Examples build schemas with `@dani-k-51/a-pi-schema` (`obj`, `str`, `bool`,
 `oneOf`), as Durable's tools do.
 
 ```ts
-import { obj, str } from "@earendil-works/pi-schema";
+import { obj, str } from "@dani-k-51/a-pi-schema";
 
 const HOUR = 60 * 60 * 1000;
 const Answer = defineSignal({ name: "app.answer", version: 1, schema: obj({ text: str() }) });
@@ -225,7 +225,7 @@ function defineSignal<S extends object>(definition: {
   /** Unique like a task or document kind; must not contain "/". */
   readonly name: string;
   readonly version: number;
-  /** A pi-schema schema of a JSON value; the value type is Static<S>. */
+  /** A a-pi-schema schema of a JSON value; the value type is Static<S>. */
   readonly schema: S;
   /** A value stored by an older version, to the current shape. */
   readonly migrate?: (value: JsonValue, fromVersion: number) => Static<S>;
@@ -243,7 +243,7 @@ type SignalKey<T> = { readonly signal: string; readonly key: string; readonly "~
 ```
 
 Keys are non-empty strings. Signal values are JSON: a schema that admits
-non-JSON values (pi-schema's `bigint()`, `bytes()`) is rejected by
+non-JSON values (a-pi-schema's `bigint()`, `bytes()`) is rejected by
 `defineSignal`, and a delivery that is not JSON returns `invalid`. Values are
 read with `readSignal()` (section 3.3), which migrates a value stored by an
 older version with `migrate` and checks it against the schema; a missing
@@ -297,7 +297,7 @@ A key's state lives in the task's memos under the reserved prefix
 holding `{ version, value }`, `{ expired: true }`, and, once a wake used it,
 `consumed: true`. Memos already have the needed lifetime (spec §5.2): kept
 through checkpoints, reconciliation, handover, and migration, dropped with the
-terminal or `completing` state. The `pi.` memo prefix is reserved for pi
+terminal or `completing` state. The `pi.` memo prefix is reserved for a-pi
 core; hooks already prefix their memo names (spec §7.2).
 
 Within one transaction, every write to a task record (a signal, the expiry and
@@ -384,7 +384,7 @@ runs again by `execute()` being called again with the same arguments and
 `invalid_park`).
 
 ```ts
-import { obj, oneOf, str } from "@earendil-works/pi-schema";
+import { obj, oneOf, str } from "@dani-k-51/a-pi-schema";
 
 const HOUR = 60 * 60 * 1000;
 
@@ -579,7 +579,7 @@ without an explicit key, and an unkeyed `createTask()`, throw when `api.wake`
 is set.
 
 ```ts
-import { obj, str } from "@earendil-works/pi-schema";
+import { obj, str } from "@dani-k-51/a-pi-schema";
 
 type ResearchCheckpoint = { done: TaskId[] };
 const ResearchParameters = obj({ x: str(), y: str() });
@@ -633,7 +633,7 @@ not fail the settling commit. A submission that settles before the tool sleeps
 is an early signal, and the sleep wakes at once.
 
 ```ts
-import { obj, str } from "@earendil-works/pi-schema";
+import { obj, str } from "@dani-k-51/a-pi-schema";
 
 // The answer entry's text, read from the settled record's answer entry.
 declare function answerText(api: ToolExecutionApi, settled: SettledSubmissionRecord, context: Context): Promise<string>;
@@ -716,7 +716,7 @@ whole pass ends without a block or sleep; once intent is committed,
 sleep; a violation ends the call with `invalid_park`.
 
 ```ts
-import { bool, obj } from "@earendil-works/pi-schema";
+import { bool, obj } from "@dani-k-51/a-pi-schema";
 
 const Approval = defineSignal({ name: "approvals.decision", version: 1, schema: obj({ allow: bool() }) });
 const DAY = 24 * 60 * 60 * 1000;
@@ -958,7 +958,7 @@ Decided (owner, 2026-11-09): an `afterTools` task can end the run with
 `terminate` ends; `RunEndTask`/`runEndTask` (released in 1.5.0) are renamed
 `HookTask`/`hookTask`, a task spawned by a hook; `run.yield` stays in `pi.live`; gating a model
 request (`beforeRequest` sleeping) is deferred; code mode parking its VM is
-separate work, earendil-works/pi#11981. (Built since: code mode parks on its scripts' parked calls, spec §7.6 "Parking".)
+separate work, DaniK-51/a-pi#11981. (Built since: code mode parks on its scripts' parked calls, spec §7.6 "Parking".)
 
 ## 13. Examples
 
@@ -1012,7 +1012,7 @@ claude-opus-5-5 against spec.md and the code. Fixed here:
   instead of sleeping" was not implementable (commit, then wake at once);
   `HookApi` had no `now()`; the rejected-park `cancel` ran in an aborted
   context; recovery dropped carried details; old key-map members lacked
-  `kind`; pi-schema admits non-JSON values; the self-signal throw conflicted
+  `kind`; a-pi-schema admits non-JSON values; the self-signal throw conflicted
   with `notify` (dropped, writes compose); the subagent example replaced the
   parent's selection with host defaults; a removed tool's wake left owned work
   unsupervised (now `failed`); `read()` failures; aborting a parked call whose
@@ -1021,7 +1021,7 @@ claude-opus-5-5 against spec.md and the code. Fixed here:
   result.
 - `defineSignal` could not infer its value type, sleeps were typed with records
   while examples passed tokens, and `is()` could not migrate an immutable wake
-  (all three): `defineSignal<S extends object>` over a pi-schema schema, `SignalKey` is the JSON record,
+  (all three): `defineSignal<S extends object>` over a a-pi-schema schema, `SignalKey` is the JSON record,
   `readSignal()` is the one way to read a value (owner, after the review: the
   wake names the key only, no `token.read()`).
 - `HookApi` lacked `readSignal`, and gates could not tell expired from not yet

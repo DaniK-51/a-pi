@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { Message } from "@earendil-works/pi-roam/v1/worker";
+import type { Message } from "@dani-k-51/a-pi-roam/v1/worker";
 import { promptInEffect } from "../conversation-detail.ts";
 import { entry } from "./entries.ts";
 

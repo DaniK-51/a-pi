@@ -1,6 +1,6 @@
 // Traditional Chinese catalog for pi.things.
 
-import type { MessagesOf, thingsMessages as messages, Translation } from "@earendil-works/pi-roam/v1";
+import type { MessagesOf, thingsMessages as messages, Translation } from "@dani-k-51/a-pi-roam/v1";
 import { afterHan, spaced } from "./spacing.ts";
 
 export const catalog = {

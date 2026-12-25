@@ -7,9 +7,9 @@
 // working nowhere, or a person who may only watch, gets no New terminal). Both open the pane as a person's open: the
 // address and the DOM's focus.
 
-import { useAction, useCommand, useHeld } from "@earendil-works/pi-roam/v1/web";
-import { useMachines } from "@earendil-works/pi-roam/v1/web/environments";
-import type { SideCommandsProps } from "@earendil-works/pi-roam/v1/web/transcript";
+import { useAction, useCommand, useHeld } from "@dani-k-51/a-pi-roam/v1/web";
+import { useMachines } from "@dani-k-51/a-pi-roam/v1/web/environments";
+import type { SideCommandsProps } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { NewTerminal, OpenTerminal } from "./commands.ts";
 import type { TerminalId } from "./contract.ts";
 import { Terminals } from "./own.ts";

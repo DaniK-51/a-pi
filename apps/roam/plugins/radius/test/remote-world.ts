@@ -18,15 +18,15 @@ import {
 	until,
 	type WithTicks,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { OneThing, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	type TestServer,
 	type TestServerOptions,
 	testServer,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { signInRadius } from "../../../test/radius-stand-in.ts";
 import type { RadiusAccessValue } from "../contract.server.ts";
 import { RadiusAccount, type RemoteStatus } from "../contract.ts";
@@ -46,8 +46,8 @@ export const OLD_SIGN_IN_ROUTE = "/_p4/sign-in/radius/";
  * prefix, which a joiner reaches); the socket `/_test/echo` echoes, `bye` closes. All public: they show what the
  * link passes on.
  */
-const ECHO_PLUGIN = `import { contribute, defineFacet } from "@earendil-works/pi-roam/v1";
-import { Http } from "@earendil-works/pi-roam/v1/server";
+const ECHO_PLUGIN = `import { contribute, defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { Http } from "@dani-k-51/a-pi-roam/v1/server";
 export default defineFacet((host) => {
 	contribute(host, "relay-echo", (self) => {
 		self.contribute(Http, {
@@ -126,7 +126,7 @@ export async function remoteWorld(options: Pick<TestServerOptions, "leaveOut" | 
 	const relay = await startRelay();
 	process.env.PI_ROAM_RADIUS_GATEWAY = relay.gateway;
 	process.env.PI_ROAM_RADIUS_SHELL = SHELL;
-	const root = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-radius-remote-")));
+	const root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-radius-remote-")));
 	const echo = join(root, "relay-echo");
 	await mkdir(echo);
 	await writeFile(join(echo, "package.json"), JSON.stringify({ name: "relay-echo", private: true, type: "module" }));

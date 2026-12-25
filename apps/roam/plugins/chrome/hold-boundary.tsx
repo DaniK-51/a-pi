@@ -1,7 +1,7 @@
 // The boundary around one page hold (`pageHold`): a hold that throws renders nothing more and is reported, and the
 // frame and every other hold go on; new code for it (an apply's new component) tries it again.
 
-import { reportError } from "@earendil-works/pi-roam/v1";
+import { reportError } from "@dani-k-51/a-pi-roam/v1";
 import { Component, type ComponentType, type ReactNode } from "react";
 
 type HoldProps = { readonly plugin: string; readonly Hold: ComponentType };

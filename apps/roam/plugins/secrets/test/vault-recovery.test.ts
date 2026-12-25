@@ -13,8 +13,8 @@ import {
 	BACKGROUND_CONTEXT as context,
 	type PiRoamPrincipal,
 	type Reference,
-} from "@earendil-works/pi-roam/v1";
-import { ids, owner as machineOwner, refused } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ids, owner as machineOwner, refused } from "@dani-k-51/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { VaultRecovery } from "../contract.ts";
 import { EncryptedValueStore } from "../encrypted-value-store.ts";

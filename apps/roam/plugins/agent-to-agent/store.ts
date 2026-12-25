@@ -16,7 +16,7 @@ import {
 	query,
 	SessionId,
 	str,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import type { Inbox } from "./contract.ts";
 import { A2AStore } from "./own.server.ts";
 import { agentToAgentPlugin } from "./plugin.ts";

@@ -300,7 +300,7 @@ Options:
 		return 1;
 	}
 
-	const workDir = mkdtempSync(join(tmpdir(), "pi-mcp-conformance-"));
+	const workDir = mkdtempSync(join(tmpdir(), "a-pi-mcp-conformance-"));
 	try {
 		// The upstream runner splits --command on spaces, so use a launcher path without any.
 		const launcher = join(workDir, "pi-client");

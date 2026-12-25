@@ -20,12 +20,12 @@ import {
 	Server,
 	type Writable,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import type { Location } from "@earendil-works/pi-roam/v1/harness";
-import { ids, ROOT_CONVERSATION } from "@earendil-works/pi-roam/v1/testing";
-import { withChordHost } from "@earendil-works/pi-roam/v1/worker";
-import type { OpenHarness, SessionObjects } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import type { Location } from "@dani-k-51/a-pi-roam/v1/harness";
+import { ids, ROOT_CONVERSATION } from "@dani-k-51/a-pi-roam/v1/testing";
+import { withChordHost } from "@dani-k-51/a-pi-roam/v1/worker";
+import type { OpenHarness, SessionObjects } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { eventually } from "../../../test/until.ts";
 import { ListedFolder } from "../listed-location.ts";
 import { LINGER_MS } from "../location-lists.ts";

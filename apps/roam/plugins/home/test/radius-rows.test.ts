@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -17,7 +17,7 @@ import {
 	PHONE,
 	SHOTS,
 	thingsStore,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { type StandInRadius, signInRadius, startOAuthRadius } from "../../../test/radius-stand-in.ts";
 import { starterOpensWith } from "../../../test/starter-coding.ts";
 

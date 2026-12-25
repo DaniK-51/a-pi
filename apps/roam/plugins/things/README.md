@@ -2,14 +2,14 @@
 
 The pages people use to run their workspaces and things: each place's and thing's Settings, Share (who has which
 role, invite links, Private), the add sheet ("+ New"), Move, the person and group pages, and the owners' overviews of
-everyone in the Pi. The workspaces, things, roles and their rules are the base's things layer; this plugin draws them
+everyone in the A-Pi. The workspaces, things, roles and their rules are the base's things layer; this plugin draws them
 and the forms people answer an agent's requests with.
 
 ## What it adds
 
 - **Settings faces** (`Settings`): one screen per place or thing, every control applying at once. A place's: You (at
   Global: your Profile and Preferences), its Things (here and inherited, grouped by kind), + New here, Inherit things,
-  Disabled here, This Pi (at Global, for owners), Share, and Manage (Opens with, Move…, Archive, Delete… where the app
+  Disabled here, This A-Pi (at Global, for owners), Share, and Manage (Opens with, Move…, Archive, Delete… where the app
   offers them). A thing's: its name, its kind's own settings, Share and Manage.
 - **Share** (`Share`, also in a sheet: `ManageDialog`): People with access, each with their role and where it is set,
   Add access, invite links, the open links, Private.
@@ -18,7 +18,7 @@ and the forms people answer an agent's requests with.
   things), with configuration kinds in a fold; a make form with its Private choice.
 - **The move sheet** (`MoveDialog`): moves a workspace or a thing to another place.
 - **The person page** (view `pi.things.person`) and **the group page** (view `pi.things.group`).
-- **This Pi's overviews** (owners, on Global's Settings): All people, All groups, All invite links.
+- **This A-Pi's overviews** (owners, on Global's Settings): All people, All groups, All invite links.
 - **Commands on a shown target** (`TargetCommands`): Copy link, Share…, Copy invite link….
 - **Request forms** for Question, Give role and Make, and the shared cards and sheets for plugin requests.
   The transcript card shows the waiting label. A sheet opened from that card repeats the request icon and title
@@ -48,7 +48,7 @@ or withdraw requests. The same roles decide for them as for people on these page
 - **Share**: from Settings, a row's ⋯ Share…, or the command menu's Share…. Press a party to change their Role (the
   four rungs or Use inherited; a plugin's roles as checks under it), read why they have it (the row that decides it
   and who set it), or remove them (Remove from here; Not here for a role from above). An owner also gets Make owner
-  and, on a person who is no owner, Remove from this Pi. Add access gives a person, a group or a session's agents a
+  and, on a person who is no owner, Remove from this A-Pi. Add access gives a person, a group or a session's agents a
   role (Participant to begin with); someone it doesn't find is invited by link, and a group it doesn't find is made
   there. Private stops roles from above at this place.
 - **Share by link**: Create link (or Copy invite link… in the command menu, unlimited uses, valid a day) makes a link
@@ -64,8 +64,8 @@ or withdraw requests. The same roles decide for them as for people on these page
   settings and sign-ins. A group's page lists its members (Add member where you manage it), where it is used, and the
   invite links joining it. New group, under Add access's Groups, makes a group managed by this place, with a role
   here.
-- **This Pi** (owners): All people (each person's roles by place, groups, sign-ins; Make owner or Remove as owner, End
-  sign-ins, Remove from this Pi), All groups, All invite links.
+- **This A-Pi** (owners): All people (each person's roles by place, groups, sign-ins; Make owner or Remove as owner, End
+  sign-ins, Remove from this A-Pi), All groups, All invite links.
 
 ## Rules
 
@@ -82,15 +82,15 @@ or withdraw requests. The same roles decide for them as for people on these page
 - A fixed thing is part of its workspace and can't be removed or moved. A thing kept from a config file shows where
   it is set and is changed by editing that file. A thing device policy holds back shows why to whoever manages it.
 - An invite link is redeemed by its secret's hash; the secret is kept too, so Share holders can copy an open link
-  again (one made before that can't be). A one-use link suggests its name to the newcomer. On a Pi with no address others reach, a
-  link works only on this device; the sheet says so and shows the ways plugins add to reach the Pi (turning on
+  again (one made before that can't be). A one-use link suggests its name to the newcomer. On a A-Pi with no address others reach, a
+  link works only on this device; the sheet says so and shows the ways plugins add to reach the A-Pi (turning on
   Radius's remote access, adding a host name).
 - The owners' overviews and a person's management are owners' only; the machine's owner always stays an owner.
 
 ## More
-The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
 
-`pi:things`, `pi:target-api` ("10. People: persons, groups, invites", "11. Roles: who may", "A place's Settings",
-"13. Requests and the Inbox"), `pi:apps` ("Settings screens"), `pi:names` (the words); related plugins: `pi.harness`
+`a-pi:things`, `a-pi:target-api` ("10. People: persons, groups, invites", "11. Roles: who may", "A place's Settings",
+"13. Requests and the Inbox"), `a-pi:apps` ("Settings screens"), `a-pi:names` (the words); related plugins: `pi.harness`
 (the agents' workspace tools), `pi.chrome` (your settings), `pi.coding`, `pi.sign-in`, `pi.radius` (a public address
 and rosters).

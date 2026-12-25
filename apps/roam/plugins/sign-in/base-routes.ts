@@ -4,7 +4,7 @@
 // rename post there. A page asked under the old prefix names its addresses there (`asRequested`). The base serves its
 // own routes so too (`src/base-routes.ts`): `/v1` names neither prefix, so each keeps them.
 
-import type { HttpRoute, HttpRouteOptions } from "@earendil-works/pi-roam/v1/server";
+import type { HttpRoute, HttpRouteOptions } from "@dani-k-51/a-pi-roam/v1/server";
 
 /** Routes as a plugin contributes them to `Http`: by `"<METHOD> <path>"`. */
 type Routes = Readonly<Record<string, HttpRoute | HttpRouteOptions>>;

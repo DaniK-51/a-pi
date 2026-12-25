@@ -14,7 +14,7 @@ import {
 	type MentionAvailability,
 	type MentionTypeName,
 	PartyMention,
-} from "@earendil-works/pi-roam/v1/mentions";
+} from "@dani-k-51/a-pi-roam/v1/mentions";
 import { actionOverlap } from "../../../test/action-overlap.ts";
 import type { Message } from "../chips.tsx";
 import { CHECK_PAUSE_MS, mentionMarks } from "../mention-marks.ts";

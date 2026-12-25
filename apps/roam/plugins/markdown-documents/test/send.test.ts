@@ -23,10 +23,10 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { drawnInput } from "@earendil-works/pi-roam/v1/harness";
-import { makeThing, makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
-import { AgentConversation, AgentKind, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { drawnInput } from "@dani-k-51/a-pi-roam/v1/harness";
+import { makeThing, makeWorkspace, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { AgentConversation, AgentKind, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
@@ -39,8 +39,8 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import type { ConversationView, EntryRecord } from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ConversationView, EntryRecord } from "@dani-k-51/a-pi-roam/v1/web";
 import { type CompactSavedIdList, IdList } from "articulated";
 import { DocumentComments, type DocumentCommentsData, type DocumentId, DocumentKind, QUOTE_MAX } from "../contract.ts";
 

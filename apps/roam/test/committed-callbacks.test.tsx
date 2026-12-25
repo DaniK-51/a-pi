@@ -7,11 +7,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { PathRow, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { navigate, type RouteShape, type Sheet, useHostedRoute, type ViewRoute } from "@earendil-works/pi-roam/v1/web";
-import { useDialog, usePageStep } from "@earendil-works/pi-roam/v1/web/kit";
+import type { PathRow, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { navigate, type RouteShape, type Sheet, useHostedRoute, type ViewRoute } from "@dani-k-51/a-pi-roam/v1/web";
+import { useDialog, usePageStep } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { startTransition, use, useEffect, useLayoutEffect, useState } from "react";
 

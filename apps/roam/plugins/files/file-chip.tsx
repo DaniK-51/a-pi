@@ -6,11 +6,11 @@
 // person gave it ("Upload › crash.log"), its path read aloud after them, and its said text, `@<label>`, unseen (the
 // browser's own copy, `mention-copy.ts`).
 
-import { Chip } from "@earendil-works/elanor-react";
-import { lastName, pathParts } from "@earendil-works/pi-roam/v1";
-import { DescriptionIcon, FolderIcon, UploadFileIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { useMachines } from "@earendil-works/pi-roam/v1/web/environments";
-import type { ChipProps } from "@earendil-works/pi-roam/v1/web/mentions";
+import { Chip } from "@dani-k-51/elanor-react";
+import { lastName, pathParts } from "@dani-k-51/a-pi-roam/v1";
+import { DescriptionIcon, FolderIcon, UploadFileIcon, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import { useMachines } from "@dani-k-51/a-pi-roam/v1/web/environments";
+import type { ChipProps } from "@dani-k-51/a-pi-roam/v1/web/mentions";
 import styles from "./file-chip.module.css";
 import { FileMention, type FileSubject } from "./file-mention.ts";
 import { messages } from "./messages.ts";
@@ -80,7 +80,7 @@ function landedIn(path: string, label: string): boolean {
 	if (label.endsWith("/")) return false;
 	// A subject's path is full (its schema, checked before a chip is drawn): it always comes apart.
 	const names = pathParts(path)!.names;
-	// The uploads folder's last names (pi-env's `EnvPaths.uploads`): `Pi/uploads` on macOS and Windows, `pi/uploads`
+	// The uploads folder's last names (a-pi-env's `EnvPaths.uploads`): `Pi/uploads` on macOS and Windows, `pi/uploads`
 	// elsewhere.
 	const at = names.length - 4;
 	return at >= 0 && (names[at] === "Pi" || names[at] === "pi") && names[at + 1] === "uploads";

@@ -1,8 +1,8 @@
 // The agents' `archive` and `restore` tools' names, their calls' details and their cards (target §18, "Tool cards").
 // Browser-safe. The name, read before the write, is in the call's details: a script's settled call doesn't keep it.
 
-import { agentTool, Workspace } from "@earendil-works/pi-roam/v1";
-import type { ToolCard } from "@earendil-works/pi-roam/v1/web/transcript";
+import { agentTool, Workspace } from "@dani-k-51/a-pi-roam/v1";
+import type { ToolCard } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { messages } from "./messages.ts";
 
 /** The `archive` tool's installed name (`pi__things__workspace__archive`), the name its calls carry. */

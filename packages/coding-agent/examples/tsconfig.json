@@ -1,70 +1,70 @@
 // Type-checks the example extensions against the modules extensions see at run time (core/extensions/virtual-modules.ts):
-// "@earendil-works/pi-ai" is the extension view, which adds TypeBox's Type, Static and TSchema to the compat entry (the
-// view imports "@earendil-works/pi-ai/compat", so that path stays the package's own).
+// "@dani-k-51/a-pi-ai" is the extension view, which adds TypeBox's Type, Static and TSchema to the compat entry (the
+// view imports "@dani-k-51/a-pi-ai/compat", so that path stays the package's own).
 // The other paths repeat the root tsconfig.json; keep them in sync.
 // Also the test that imports the subagent example: it type-checks only against the extension view.
 {
 	"extends": "../../../tsconfig.json",
 	"compilerOptions": {
 		"paths": {
-			"@earendil-works/chord": [
+			"@dani-k-51/chord": [
 				"../../../packages/chord/src/index.ts"
 			],
-			"@earendil-works/chord/context": [
+			"@dani-k-51/chord/context": [
 				"../../../packages/chord/src/context/index.ts"
 			],
-			"@earendil-works/chord/delta": [
+			"@dani-k-51/chord/delta": [
 				"../../../packages/chord/src/delta/index.ts"
 			],
-			"@earendil-works/chord/json": [
+			"@dani-k-51/chord/json": [
 				"../../../packages/chord/src/json.ts"
 			],
-			"@earendil-works/chord/watch": [
+			"@dani-k-51/chord/watch": [
 				"../../../packages/chord/src/watch.ts"
 			],
-			"@earendil-works/chord/output": [
+			"@dani-k-51/chord/output": [
 				"../../../packages/chord/src/output.ts"
 			],
-			"@earendil-works/chord/sqlite": [
+			"@dani-k-51/chord/sqlite": [
 				"../../../packages/chord/src/sqlite/index.ts"
 			],
-			"@earendil-works/chord/sqlite/node": [
+			"@dani-k-51/chord/sqlite/node": [
 				"../../../packages/chord/src/sqlite/node.ts"
 			],
-			"@earendil-works/chord/sqlite/cloudflare": [
+			"@dani-k-51/chord/sqlite/cloudflare": [
 				"../../../packages/chord/src/sqlite/cloudflare.ts"
 			],
-			"@earendil-works/chord/telemetry-sqlite": [
+			"@dani-k-51/chord/telemetry-sqlite": [
 				"../../../packages/chord/src/telemetry-sqlite/index.ts"
 			],
-			"@earendil-works/chord/http": [
+			"@dani-k-51/chord/http": [
 				"../../../packages/chord/src/node/http/index.ts"
 			],
-			"@earendil-works/chord/workers": [
+			"@dani-k-51/chord/workers": [
 				"../../../packages/chord/src/node/workers/index.ts"
 			],
-			"@earendil-works/chord/plugins": [
+			"@dani-k-51/chord/plugins": [
 				"../../../packages/chord/src/node/plugins/index.ts"
 			],
-			"@earendil-works/chord/plugins/runtime": [
+			"@dani-k-51/chord/plugins/runtime": [
 				"../../../packages/chord/src/node/plugins/runtime.ts"
 			],
-			"@earendil-works/chord/web": [
+			"@dani-k-51/chord/web": [
 				"../../../packages/chord/src/web/index.ts"
 			],
-			"@earendil-works/chord/surfaces": [
+			"@dani-k-51/chord/surfaces": [
 				"../../../packages/chord/src/node/surfaces/index.ts"
 			],
-			"@earendil-works/chord/react": [
+			"@dani-k-51/chord/react": [
 				"../../../packages/chord/src/react/index.ts"
 			],
-			"@earendil-works/chord/tui": [
+			"@dani-k-51/chord/tui": [
 				"../../../packages/chord/src/tui/index.ts"
 			],
-			"@earendil-works/chord/tui/launcher": [
+			"@dani-k-51/chord/tui/launcher": [
 				"../../../packages/chord/src/node/tui/index.ts"
 			],
-			"@earendil-works/chord/sync": [
+			"@dani-k-51/chord/sync": [
 				"../../../packages/chord/src/sync/index.ts"
 			],
 			"@test/contracts/*": [
@@ -85,113 +85,113 @@
 			"@example/shared/*": [
 				"../../chord/test/examples/38-watch-and-rollout/plugins/contracts/*.ts"
 			],
-			"@earendil-works/pi-telemetry": [
+			"@dani-k-51/a-pi-telemetry": [
 				"../../../packages/telemetry/src/index.ts"
 			],
-			"@earendil-works/pi-telemetry/testing": [
+			"@dani-k-51/a-pi-telemetry/testing": [
 				"../../../packages/telemetry/src/testing/index.ts"
 			],
-			"@earendil-works/pi-telemetry/render": [
+			"@dani-k-51/a-pi-telemetry/render": [
 				"../../../packages/telemetry/src/render.ts"
 			],
-			"@earendil-works/pi-codemode": [
+			"@dani-k-51/a-pi-codemode": [
 				"../../../packages/codemode/src/index.ts"
 			],
-			"@earendil-works/pi-codemode/cloudflare": [
+			"@dani-k-51/a-pi-codemode/cloudflare": [
 				"../../../packages/codemode/src/cloudflare.ts"
 			],
-			"@earendil-works/pi-codemode/declarations": [
+			"@dani-k-51/a-pi-codemode/declarations": [
 				"../../../packages/codemode/src/declarations.ts"
 			],
-			"@earendil-works/pi-codemode/names": [
+			"@dani-k-51/a-pi-codemode/names": [
 				"../../../packages/codemode/src/names.ts"
 			],
-			"@earendil-works/pi-codemode/discovery": [
+			"@dani-k-51/a-pi-codemode/discovery": [
 				"../../../packages/codemode/src/discovery.ts"
 			],
-			"@earendil-works/pi-codemode/portable": [
+			"@dani-k-51/a-pi-codemode/portable": [
 				"../../../packages/codemode/src/portable.ts"
 			],
-			"@earendil-works/pi-codemode/source": [
+			"@dani-k-51/a-pi-codemode/source": [
 				"../../../packages/codemode/src/source.ts"
 			],
-			"@earendil-works/pi-codemode/worker": [
+			"@dani-k-51/a-pi-codemode/worker": [
 				"../../../packages/codemode/src/runtime/worker.ts"
 			],
-			"@earendil-works/pi-schema": [
+			"@dani-k-51/a-pi-schema": [
 				"../../../packages/schema/src/index.ts"
 			],
-			"@earendil-works/pi-schema/formats": [
+			"@dani-k-51/a-pi-schema/formats": [
 				"../../../packages/schema/src/formats/index.ts"
 			],
-			"@earendil-works/pi-mcp": [
+			"@dani-k-51/a-pi-mcp": [
 				"../../../packages/mcp/src/index.ts"
 			],
-			"@earendil-works/pi-mcp/config-schema": [
+			"@dani-k-51/a-pi-mcp/config-schema": [
 				"../../../packages/mcp/src/config-schema.ts"
 			],
-			"@earendil-works/pi-mcp/oauth": [
+			"@dani-k-51/a-pi-mcp/oauth": [
 				"../../../packages/mcp/src/oauth/index.ts"
 			],
-			"@earendil-works/pi-mcp/testing": [
+			"@dani-k-51/a-pi-mcp/testing": [
 				"../../../packages/mcp/src/testing/index.ts"
 			],
-			"@earendil-works/pi-ai": [
-				"../../../packages/coding-agent/src/core/extensions/pi-ai-extension-view.ts"
+			"@dani-k-51/a-pi-ai": [
+				"../../../packages/coding-agent/src/core/extensions/a-pi-ai-extension-view.ts"
 			],
-			"@earendil-works/pi-ai/oauth": [
+			"@dani-k-51/a-pi-ai/oauth": [
 				"../../../packages/ai/src/oauth.ts"
 			],
-			"@earendil-works/pi-ai/*": [
+			"@dani-k-51/a-pi-ai/*": [
 				"../../../packages/ai/src/*.ts",
 				"../../../packages/ai/src/providers/*.ts"
 			],
-			"@earendil-works/pi-ai/dist/*": [
+			"@dani-k-51/a-pi-ai/dist/*": [
 				"../../../packages/ai/src/*"
 			],
-			"@earendil-works/pi-durable": [
+			"@dani-k-51/a-pi-durable": [
 				"../../../packages/durable/src/index.ts"
 			],
-			"@earendil-works/pi-durable/testing": [
+			"@dani-k-51/a-pi-durable/testing": [
 				"../../../packages/durable/src/testing/index.ts"
 			],
-			"@earendil-works/pi-durable/*": [
+			"@dani-k-51/a-pi-durable/*": [
 				"../../../packages/durable/src/*.ts",
 				"../../../packages/durable/src/*/index.ts",
 				"../../../packages/durable/src/*"
 			],
-			"@earendil-works/pi-env": [
+			"@dani-k-51/a-pi-env": [
 				"../../../packages/env/src/index.ts"
 			],
-			"@earendil-works/pi-agent-core": [
+			"@dani-k-51/a-pi-agent-core": [
 				"../../../packages/agent/src/index.ts"
 			],
-			"@earendil-works/pi-coding-agent": [
+			"@dani-k-51/a-pi-coding-agent": [
 				"../../../packages/coding-agent/src/index.ts"
 			],
-			"@earendil-works/pi-coding-agent/hooks": [
+			"@dani-k-51/a-pi-coding-agent/hooks": [
 				"../../../packages/coding-agent/src/core/hooks/index.ts"
 			],
-			"@earendil-works/pi-coding-agent/*": [
+			"@dani-k-51/a-pi-coding-agent/*": [
 				"../../../packages/coding-agent/src/*"
 			],
 			"typebox": [
 				"../../../node_modules/typebox"
 			],
-			"@earendil-works/pi-tui": [
+			"@dani-k-51/a-pi-tui": [
 				"../../../packages/tui/src/index.ts"
 			],
-			"@earendil-works/pi-tui/*": [
+			"@dani-k-51/a-pi-tui/*": [
 				"../../../packages/tui/src/*"
 			],
-			"@earendil-works/pi-agent-old": [
+			"@dani-k-51/a-pi-agent-old": [
 				"../../../packages/agent-old/src/index.ts"
 			],
-			"@earendil-works/pi-agent-old/*": [
+			"@dani-k-51/a-pi-agent-old/*": [
 				"../../../packages/agent-old/src/*"
 			],
-			"@mariozechner/pi-ai": [
-				"../../../packages/coding-agent/src/core/extensions/pi-ai-extension-view.ts"
+			"@mariozechner/a-pi-ai": [
+				"../../../packages/coding-agent/src/core/extensions/a-pi-ai-extension-view.ts"
 			]
 		}
 	},

@@ -92,7 +92,7 @@ export const messages = sshPlugin.messages({
 		signInRefused: (methods: string) =>
 			`Signing in to the host failed: check the user and the password or key. The host offers: ${methods}.`,
 		noDaemon: (system: string) =>
-			`Pi can't run on this host's system (${system}): this Pi has no pi-env daemon for it.`,
+			`Pi can't run on this host's system (${system}): this Pi has no a-pi-env daemon for it.`,
 		noAgent:
 			"ssh-agent isn't available on this machine, and a key needs it: install OpenSSH's ssh-agent, or sign in with a password.",
 		connectFailed: "Couldn't connect to the host: the details say what ssh reported.",

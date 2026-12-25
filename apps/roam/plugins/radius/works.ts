@@ -1,9 +1,9 @@
 // The machine rule for a Radius machine's agents: whether a caller's answers in a workspace give them Work on a Radius
 // machine. What `RadiusTargets` admits by, and what the server's channels follow for each agent's ticket.
 
-import type { Caller } from "@earendil-works/pi-roam/v1";
-import type { givesTo } from "@earendil-works/pi-roam/v1/server";
-import { machineAvailable } from "@earendil-works/pi-roam/v1/server/environments";
+import type { Caller } from "@dani-k-51/a-pi-roam/v1";
+import type { givesTo } from "@dani-k-51/a-pi-roam/v1/server";
+import { machineAvailable } from "@dani-k-51/a-pi-roam/v1/server/environments";
 import { RadiusMachine } from "./contract.ts";
 
 /** Whether `answers` (a caller's, by thing) make `machine` a Radius machine `caller` may work on. */

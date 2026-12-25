@@ -27,8 +27,8 @@ import {
 	type Tx,
 	uuidv7,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { hashToken, matchesHash, newToken } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { hashToken, matchesHash, newToken } from "@dani-k-51/a-pi-roam/v1/server";
 import type { Asks } from "./access-rules.ts";
 import type { Reads } from "./caches.ts";
 import { callerOf } from "./callers.ts";

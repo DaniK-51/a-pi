@@ -9,7 +9,7 @@
 // The data is read only at the drop or the paste, a trust boundary (`ownData`): checked against its schema, each
 // subject later against its type where it is used, as a draft's chips are.
 
-import { arr, checkValue, obj, type Schema, str, union, WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { arr, checkValue, obj, type Schema, str, union, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
 import { MENTIONS_MAX, MentionPart, type MentionTypeName } from "./contract.ts";
 
 /** A drag's mentions: those it carries, and the workspace it started in (where a mention's bytes are read). */

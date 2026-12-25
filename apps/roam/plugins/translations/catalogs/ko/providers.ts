@@ -1,7 +1,7 @@
 // Korean catalog for pi.providers.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/providers";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/providers";
 
 /** How `refreshedAt` shows the time. */
 const REFRESHED: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };
@@ -137,7 +137,7 @@ export const catalog = {
 		keptField: (file: string) => `이 Pi의 ${file}에 설정되어 있습니다. 바꾸려면 파일을 편집하세요.`,
 		keyInFile: (file: string) => `키가 ${file}에 설정되어 있습니다. 여기서는 로그인하지 않습니다.`,
 		keeperWaiting: "지금은 제공자를 불러올 수 없어 이전 상태로 유지합니다.",
-		keptPending: "models.json의 해당 정의는 지금 적용되지 않습니다. `pi-roam config check`를 확인하세요.",
+		keptPending: "models.json의 해당 정의는 지금 적용되지 않습니다. `a-pi-roam config check`를 확인하세요.",
 		configNoLongerFits: "구성이 더 이상 맞지 않습니다. JSON으로 편집하세요.",
 		connection: "연결",
 		advanced: "고급",

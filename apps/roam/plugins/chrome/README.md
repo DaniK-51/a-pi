@@ -38,22 +38,22 @@ also gives the page its theme, language and text size.
   all settings. Elsewhere, choose the account at the end of the title bar:
   - **Profile**: your name (rename yourself in place where you may), your role and your groups.
   - **Preferences**: Theme (System, Light, Dark) under Appearance, Language (the browser's, or an installed
-    translation) under Language and region, and other plugins' rows. An owner also sets Start app under This Pi: the
+    translation) under Language and region, and other plugins' rows. An owner also sets Start app under This A-Pi: the
     app everyone lands on by default.
   - **Sign in another device**: a one-time link for you, made as it opens, with Copy and a QR code (the sign-in
-    plugin's); **Make a new link** replaces it. On a Pi with no host name the other ways come first (its page in
+    plugin's); **Make a new link** replaces it. On a A-Pi with no host name the other ways come first (its page in
     Radius, adding a host name), and a link for another browser on this device is made only on a press.
   - **Sign-ins**: every browser and device signed in as you, when each was last used; Sign out of any of them.
   - **Sign out** of this browser. Not offered in the desktop apps or the Radius shell, which keep the page signed in.
 - **Switch app**: the command menu's Switch app… or the corner button's menu moves the place shown into another app.
 - **Text size**: Bigger text, Smaller text and Actual text size scale the page as a zoom does, kept per device.
-- **Plugins** (owners): open them from the title bar's status link, This Pi → Plugins in Pi's Settings, the command menu or the
+- **Plugins** (owners): open them from the title bar's status link, This A-Pi → Plugins in A-Pi's Settings, the command menu or the
   corner button. The link with a left chevron names the page above: Home, Plugins or the plugin itself.
   - The link shows the first that applies: plugins failed, Device policy has a problem, Restart needed, plugins changed,
     plugin updates. On a desktop it shows the status icon and label. On a phone it shows the icon and, for changes or
     updates, a count (9+ above nine). The accessible name always gives the full status, including the exact count.
   - The top is Apply's and Restart's: Apply delivers pending changes; Restart (only where a supervisor runs the server,
-    `pi-roam start`) restarts it after base files or device policy changed. "What changed" and "Restart needed" open
+    `a-pi-roam start`) restarts it after base files or device policy changed. "What changed" and "Restart needed" open
     one sheet listing each plugin an Apply would take and why (files changed, dependencies to install, turning on or
     off, new version installed), and the base files or device policy change a restart loads.
   - Add and update (Add plugin, the update checks, Update all) comes before the groups: Yours (your folders and what
@@ -64,8 +64,8 @@ also gives the page its theme, language and text size.
   - Add plugin: an npm package (`npm:…`), a git repository (`git:…` or a URL) or a folder on the server's machine;
     Look up previews it without running anything, then Install, turning on what it requires.
   - Check for updates, and Check automatically.
-- **Policy** (owners, This Pi → Policy): what the config files' `kinds` entries do, read only: per layer (device
-  policy, then this Pi's `pi.json`) the file, its problems, each entry's values and locks and how they apply, and its
+- **Policy** (owners, This A-Pi → Policy): what the config files' `kinds` entries do, read only: per layer (device
+  policy, then this A-Pi's `pi.json`) the file, its problems, each entry's values and locks and how they apply, and its
   restrictions.
 
 ## Rules
@@ -74,18 +74,18 @@ also gives the page its theme, language and text size.
 - A plugin's switch can be locked: required by another plugin, by the device policy, or always on.
 - Removing a plugin source stops its plugins and keeps their data; a source listed in `pi.json` or by device policy is
   removed by editing that file.
-- An installed plugin's server code runs on the server's machine with access to all of this Pi's data (Add plugin
+- An installed plugin's server code runs on the server's machine with access to all of this A-Pi's data (Add plugin
   says so before Install).
 - The theme this browser saw last is kept on the device, so a page draws it before its connection answers; the saved
   preference replaces it. The text size is kept per device too.
-- If the chrome fails to load, the page shows a notice instead: `pi-roam status` and the server's log say what failed;
-  fix it, `pi-roam apply`, reload.
+- If the chrome fails to load, the page shows a notice instead: `a-pi-roam status` and the server's log say what failed;
+  fix it, `a-pi-roam apply`, reload.
 - Planned for the title bar:
   [ERNDL-1749 p4 title bar: follow-ups and open points](https://linear.app/earendil/issue/ERNDL-1749).
 
 ## Configuration
 
-In this Pi's `pi.json`, under `plugins`:
+In this A-Pi's `pi.json`, under `plugins`:
 
 - `sources`: plugin sources to install (a relative folder is read from the file's folder); shown as "Listed in
   pi.json" on the Plugins page.
@@ -95,8 +95,8 @@ In this Pi's `pi.json`, under `plugins`:
 The device policy may require, deny or restrict plugins and sources; the Plugins page names it where it does.
 
 ## More
-The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
 
-`pi:target-api` ("The chrome", "Plugins", "Plugin sources", "Modal routes", "16. Preferences"), `pi:apps` ("Switching
-apps", "The chrome around an app"), `pi:page` ("Modal routes"); related plugins: `pi.control` (plugins, apply,
+`a-pi:target-api` ("The chrome", "Plugins", "Plugin sources", "Modal routes", "16. Preferences"), `a-pi:apps` ("Switching
+apps", "The chrome around an app"), `a-pi:page` ("Modal routes"); related plugins: `pi.control` (plugins, apply,
 restart, and its agent tools), `pi.preferences`, `pi.home`, `pi.commands`, `pi.sign-in`.

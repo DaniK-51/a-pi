@@ -9,9 +9,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { PHONE } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { KitKind } from "../../../test/plugins/agent-kit/contract.ts";
 import agentKit from "../../../test/plugins/agent-kit/web.tsx";

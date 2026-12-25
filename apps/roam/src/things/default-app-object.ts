@@ -12,8 +12,8 @@ import {
 	type PiRoamPrincipal,
 	type TickName,
 	type Watchable,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { callerKey } from "@dani-k-51/a-pi-roam/v1/server";
 import { OwnerAccess, ThingsStore } from "./contract.server.ts";
 import { DefaultApp } from "./default-app.ts";
 

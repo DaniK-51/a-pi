@@ -5,8 +5,8 @@
 
 import { connect } from "node:net";
 import { join } from "node:path";
-import { contribute, defineFacet, plugin } from "@earendil-works/pi-roam/v1";
-import { WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";
+import { contribute, defineFacet, plugin } from "@dani-k-51/a-pi-roam/v1";
+import { WorkerRuntime } from "@dani-k-51/a-pi-roam/v1/worker";
 
 /** The maker of the fixture's names. */
 const runnerTestGatedPlugin = plugin("roam-runner-test-gated");

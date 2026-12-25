@@ -1,11 +1,11 @@
-// A pi-env connection's byte stream through the server's relay, for the server's own connections and a worker's alike.
+// A a-pi-env connection's byte stream through the server's relay, for the server's own connections and a worker's alike.
 // Imports only Node and types, so both facets use it.
 
 import { connect } from "node:net";
-import type { Transport, TransportEvents } from "@earendil-works/pi-roam/v1/worker";
+import type { Transport, TransportEvents } from "@dani-k-51/a-pi-roam/v1/worker";
 import type { RadiusTarget } from "./own.ts";
 
-/** A byte stream to the machine through the relay at `target`, for the pi-env session `token`. */
+/** A byte stream to the machine through the relay at `target`, for the a-pi-env session `token`. */
 export function relayed(target: RadiusTarget, token: string, events: TransportEvents): Promise<Transport> {
 	return new Promise((resolve, reject) => {
 		const socket = connect(target.socket);

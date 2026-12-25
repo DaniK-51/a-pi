@@ -1,9 +1,9 @@
 // `FromLabel` (target §18): where something comes from ("set here", "from Coding", "inherited" while that loads).
 // The workspace above is on the reader's own path: they are present or inert there, so its name is theirs to see.
 
-import { Text } from "@earendil-works/elanor-react";
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { useMessages, useNames, useTargetNames } from "@earendil-works/pi-roam/v1/web";
+import { Text } from "@dani-k-51/elanor-react";
+import type { WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { useMessages, useNames, useTargetNames } from "@dani-k-51/a-pi-roam/v1/web";
 import { type ReactNode, useCallback } from "react";
 import { page } from "./page-messages.ts";
 import styles from "./page-parts.module.css";

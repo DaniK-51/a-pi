@@ -1,8 +1,8 @@
-// `pi-roam login`'s sign-in to Radius (`src/login-command.ts`) over a test server's commands, as the terminal does it:
+// `a-pi-roam login`'s sign-in to Radius (`src/login-command.ts`) over a test server's commands, as the terminal does it:
 // for the Radius plugin's tests, which reach no file of the base.
 
 import { setTimeout as delay } from "node:timers/promises";
-import type { JsonValue } from "@earendil-works/pi-roam/v1";
+import type { JsonValue } from "@dani-k-51/a-pi-roam/v1";
 import { type LoginPi, radiusSignIn } from "../src/login-command.ts";
 
 /**

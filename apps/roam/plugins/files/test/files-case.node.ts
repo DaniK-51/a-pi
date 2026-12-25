@@ -3,7 +3,7 @@
 
 import { mkdir, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { caseServer } from "@earendil-works/pi-roam/v1/testing";
+import { caseServer } from "@dani-k-51/a-pi-roam/v1/testing";
 
 /** What stands at a path: a file and its text, a folder, or a link to another path below the home folder. */
 export type Node =

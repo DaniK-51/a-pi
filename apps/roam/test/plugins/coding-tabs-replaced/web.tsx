@@ -5,11 +5,11 @@
 // entries the "+" offers (open), all from the area's tabs (`SessionTabs`); a pick moves while the sheet is open, so the
 // move takes the sheet's entry.
 
-import { Drawer } from "@earendil-works/elanor-react";
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { Components, componentOf, useNarrowViewport, useSheet } from "@earendil-works/pi-roam/v1/web";
-import { TitleBarItem } from "@earendil-works/pi-roam/v1/web/chrome";
-import { SessionStripView, type SessionTabs, useDrawerSwipe } from "@earendil-works/pi-roam/v1/web/coding";
+import { Drawer } from "@dani-k-51/elanor-react";
+import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { Components, componentOf, useNarrowViewport, useSheet } from "@dani-k-51/a-pi-roam/v1/web";
+import { TitleBarItem } from "@dani-k-51/a-pi-roam/v1/web/chrome";
+import { SessionStripView, type SessionTabs, useDrawerSwipe } from "@dani-k-51/a-pi-roam/v1/web/coding";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [componentOf(SessionStripView, MyTabs, { replaces: true })]);

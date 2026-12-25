@@ -1,9 +1,9 @@
-// A problem on the page: its plain words in a notice, and Radius's or pi-env's own words behind Details with a copy
+// A problem on the page: its plain words in a notice, and Radius's or a-pi-env's own words behind Details with a copy
 // button, never the main message.
 
-import { CodeSnippet, Collapsible, CopyButton, Notice, Stack } from "@earendil-works/elanor-react";
-import type { Problem } from "@earendil-works/pi-roam/v1";
-import { useMessages, useMessageText } from "@earendil-works/pi-roam/v1/web";
+import { CodeSnippet, Collapsible, CopyButton, Notice, Stack } from "@dani-k-51/elanor-react";
+import type { Problem } from "@dani-k-51/a-pi-roam/v1";
+import { useMessages, useMessageText } from "@dani-k-51/a-pi-roam/v1/web";
 import { messages } from "./messages.ts";
 import styles from "./problem-notice.module.css";
 

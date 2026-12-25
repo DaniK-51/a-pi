@@ -16,9 +16,9 @@
 // Each command's ⋯ offers "Change keys…" to open Keyboard shortcuts on that command (`openKeysFor`).
 
 import { Autocomplete } from "@base-ui/react/autocomplete";
-import { Chip, Drawer, IconButton, SearchDialog, Stack, Text } from "@earendil-works/elanor-react";
-import { checkValue, type MessageData, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { rankLabel } from "@earendil-works/pi-roam/v1/mentions";
+import { Chip, Drawer, IconButton, SearchDialog, Stack, Text } from "@dani-k-51/elanor-react";
+import { checkValue, type MessageData, PI_WORKSPACE, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { rankLabel } from "@dani-k-51/a-pi-roam/v1/mentions";
 import {
 	type Command,
 	ErrorLine,
@@ -31,7 +31,7 @@ import {
 	useNarrowViewport,
 	useRegistry,
 	useWorkspace,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	CommandScopeProvider,
 	Commands,
@@ -41,7 +41,7 @@ import {
 	useCommandsVersion,
 	useOverlayCommandScope,
 	useRoute,
-} from "@earendil-works/pi-roam/v1/web/kit";
+} from "@dani-k-51/a-pi-roam/v1/web/kit";
 import {
 	createContext,
 	Fragment,

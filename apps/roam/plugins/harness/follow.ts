@@ -8,7 +8,7 @@ import {
 	type NativeWatchable,
 	reportError,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 
 /** Tells `changed` of each value of `source` and of its watch's end, until the answered stop or `context`'s end. */
 export function follow<T>(source: NativeWatchable<T>, changed: (value: T) => void, context: Context): () => void {
@@ -31,7 +31,7 @@ export function follow<T>(source: NativeWatchable<T>, changed: (value: T) => voi
 			}
 		},
 		(error: unknown) => {
-			if (!stopped()) reportError("pi-roam harness: a follow", error, BACKGROUND_CONTEXT);
+			if (!stopped()) reportError("a-pi-roam harness: a follow", error, BACKGROUND_CONTEXT);
 		},
 	);
 	return () => cancel("the follow stopped");

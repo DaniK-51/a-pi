@@ -3,8 +3,8 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { JsonValue } from "@earendil-works/chord/json";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-ai";
+import type { JsonValue } from "@dani-k-51/chord/json";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-ai";
 import {
 	type AfterToolsDecision,
 	defineExtension,
@@ -18,8 +18,8 @@ import {
 	MemoryStorage,
 	type TaskId,
 	type YieldDecision,
-} from "@earendil-works/pi-durable";
-import { obj } from "@earendil-works/pi-schema";
+} from "@dani-k-51/a-pi-durable";
+import { obj } from "@dani-k-51/a-pi-schema";
 import { afterEach, describe, expect, it } from "vitest";
 import { settleSchedulerOutcome } from "../src/harness/live.ts";
 import type { Transaction } from "../src/session/transaction.ts";
@@ -37,7 +37,7 @@ afterEach(async () => {
 });
 
 async function sqlitePath(): Promise<string> {
-	const directory = await mkdtemp(join(tmpdir(), "pi-durable-hook-tasks-"));
+	const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-hook-tasks-"));
 	directories.add(directory);
 	return join(directory, "session.sqlite");
 }

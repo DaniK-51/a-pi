@@ -16,9 +16,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, until } from "@dani-k-51/a-pi-roam/v1";
+import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	TEST_MODEL_PROVIDER,
 	type TestHarness,
@@ -27,9 +27,9 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall, PI_ROAM_CODE } from "@earendil-works/pi-roam/v1/worker";
-import { HeldThings, type Holding } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall, PI_ROAM_CODE } from "@dani-k-51/a-pi-roam/v1/worker";
+import { HeldThings, type Holding } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { harnessBuiltIns } from "../../../test/support.ts";
 import { PART_CHARS } from "../doc-text.ts";
 import { DOCS_INSTRUCTIONS } from "../docs-tools.ts";
@@ -57,7 +57,7 @@ let h: TestHarness;
 const HEADINGS = 5000;
 
 before(async () => {
-	root = await mkdtemp(join(tmpdir(), "pi-roam-docs-worker-"));
+	root = await mkdtemp(join(tmpdir(), "a-pi-roam-docs-worker-"));
 	const plugin = join(root, "docs-outline");
 	await mkdir(join(plugin, "docs"), { recursive: true });
 	await writeFile(
@@ -66,7 +66,7 @@ before(async () => {
 	);
 	await writeFile(
 		join(plugin, "server.ts"),
-		'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n',
+		'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
 	);
 	const headings = Array.from({ length: HEADINGS }, (_, index) => `## Heading number ${index + 1}\n\nText.\n`);
 	await writeFile(join(plugin, "docs", "headings.md"), `# Headings\n\n${headings.join("\n")}`);
@@ -158,19 +158,19 @@ describe("the agents' identity and docs", () => {
 
 	it("explains the namespace on demand, its instructions within code mode's 400 characters", async () => {
 		assert.ok(DOCS_INSTRUCTIONS.length <= 400, `${DOCS_INSTRUCTIONS.length} characters`);
-		assert.ok((await script('return api("pi__docs__tools");')).includes("start: pi:pi-roam"));
+		assert.ok((await script('return api("pi__docs__tools");')).includes("start: pi:a-pi-roam"));
 	});
 
 	it("lists the docs and reads Pi Roam's overview, with no family folder on the machine", async () => {
 		assert.equal(existsSync(join(root, "no-config")), false, "no family folder");
 		const read = await returned<{ listed: string[]; title: string; text: string }>(
 			"const listed = await tools.pi__docs__tools__list({});\n" +
-				"const read = await tools.pi__docs__tools__read({ doc: 'pi:pi-roam' });\n" +
+				"const read = await tools.pi__docs__tools__read({ doc: 'pi:a-pi-roam' });\n" +
 				"return { listed: listed.base.map((d) => d.doc), title: read.title, text: read.text };",
 		);
-		assert.deepEqual(read.listed.slice(0, 3), ["pi:pi-roam", "pi:writing-plugins", "pi:plugins"]);
+		assert.deepEqual(read.listed.slice(0, 3), ["pi:a-pi-roam", "pi:writing-plugins", "pi:plugins"]);
 		assert.equal(read.title, "Pi Roam");
-		assert.equal(read.text, await doc("pi-roam"));
+		assert.equal(read.text, await doc("a-pi-roam"));
 	});
 
 	it("reads an outline, then a section by its key", async () => {

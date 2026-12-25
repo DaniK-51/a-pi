@@ -1,4 +1,4 @@
-// Pre-reset stores for `pi-roam migrate`'s tests (ERNDL-1192): a Chord store file made by Chord itself and marked
+// Pre-reset stores for `a-pi-roam migrate`'s tests (ERNDL-1192): a Chord store file made by Chord itself and marked
 // with the pre-reset store schema (entries 1 to 3 made the same tables entry 4 keeps), then given tables, rows and
 // documents in SQL exactly as the pre-reset build recorded them: each table at its pre-reset manifest entry (or one a
 // case gives), its rows with their `$v` and json cells' versions.
@@ -7,7 +7,7 @@ import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/chord/context";
 import { openPrivateStore } from "../../src/files.ts";
 import type { TableEntry } from "../../src/migrate/manifest.ts";
 import { PRERESET } from "../../src/migrate/prereset.ts";

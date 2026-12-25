@@ -1,14 +1,14 @@
-// This device's agent through the daemon's command line (`agent-cli.ts`), on a stand-in daemon (`pi-env-stand-in.ts`):
+// This device's agent through the daemon's command line (`agent-cli.ts`), on a stand-in daemon (`a-pi-env-stand-in.ts`):
 // `status` is read and checked; an enrolling install hands the code on stdin only, with the gateway, the name and the
 // Pi's `managedBy`, and answers its notes; an upgrade is `install` alone; each way to uninstall passes its flags; a
-// command that fails rejects with pi-env's own words; an answer that isn't JSON of the expected shape is a problem;
+// command that fails rejects with a-pi-env's own words; an answer that isn't JSON of the expected shape is a problem;
 // `--version` gives the version alone.
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, PluginError } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, PluginError } from "@dani-k-51/a-pi-roam/v1";
 import { agentCli } from "../agent-cli.ts";
-import { daemonOf, NOT_ENROLLED, type PiEnvStandIn, piEnvStandIn } from "./pi-env-stand-in.ts";
+import { daemonOf, NOT_ENROLLED, type PiEnvStandIn, piEnvStandIn } from "./a-pi-env-stand-in.ts";
 
 const SKIP = process.platform === "win32" ? "the stand-in daemon is a POSIX script" : false;
 
@@ -48,14 +48,14 @@ describe("the agent's command line", { skip: SKIP }, () => {
 				"--gateway",
 				"https://radius.example",
 				"--managed-by",
-				"pi-roam",
+				"a-pi-roam",
 				"--name",
 				"studio",
 			],
 			stdin: "code-7",
 		});
 		const status = await cli.status(context);
-		assert.equal(status.managedBy, "pi-roam");
+		assert.equal(status.managedBy, "a-pi-roam");
 		assert.equal(status.serverId, "00000000-0000-4000-8000-000000000001");
 	});
 
@@ -78,11 +78,11 @@ describe("the agent's command line", { skip: SKIP }, () => {
 		);
 	});
 
-	it("rejects a failed command with pi-env's own words", async () => {
+	it("rejects a failed command with a-pi-env's own words", async () => {
 		await standIn.set({ ...(await standIn.state()), unregisterFails: true });
 		await assert.rejects(agentCli(daemonOf(standIn)).uninstall("unregister", context), (error: unknown) => {
 			assert.ok(error instanceof PluginError);
-			assert.match(error.message, /deviceFailed: pi-env uninstall ended \(1\): .*could not unregister/);
+			assert.match(error.message, /deviceFailed: a-pi-env uninstall ended \(1\): .*could not unregister/);
 			return true;
 		});
 	});

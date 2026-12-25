@@ -1,8 +1,8 @@
 // A page with Deploy fix's subagents for the list, summary and commands: the session worker reports their activity.
 
-import { BACKGROUND_CONTEXT as context, sessionOf } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import { BACKGROUND_CONTEXT as context, sessionOf } from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import { written } from "../../../test/coding-page.tsx";
 import { asAgent } from "../../../test/component-world.node.ts";
 import { worldPage } from "../../../test/world-page.tsx";

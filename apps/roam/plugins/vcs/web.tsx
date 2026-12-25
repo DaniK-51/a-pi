@@ -1,10 +1,10 @@
 // The version control plugin's web facet: the Changes pane as a side entry of a session view (`SessionParts`), a
 // person's sent review comments in the transcript, and the plugin's texts.
 
-import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { CallSplitIcon, CheckRow } from "@earendil-works/pi-roam/v1/web";
-import { switchesPage } from "@earendil-works/pi-roam/v1/web/harness";
-import { entryRenderer, SessionParts, sidePart } from "@earendil-works/pi-roam/v1/web/transcript";
+import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
+import { CallSplitIcon, CheckRow } from "@dani-k-51/a-pi-roam/v1/web";
+import { switchesPage } from "@dani-k-51/a-pi-roam/v1/web/harness";
+import { entryRenderer, SessionParts, sidePart } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { ChangesPane } from "./changes-pane.tsx";
 import { changesRoute } from "./changes-route.ts";
 import { REVIEW_SWITCHES, ReviewComments, ReviewToolsKind } from "./contract.ts";

@@ -1,10 +1,10 @@
-// pi-ai's login texts in the person's words, as the server says them (`pi-ai-texts.ts`), site by site (`pi-ai-sites.ts`):
-// each text pi-ai makes becomes its message key (a note that only repeats the step above left out), a failure said for
+// a-pi-ai's login texts in the person's words, as the server says them (`a-pi-ai-texts.ts`), site by site (`a-pi-ai-sites.ts`):
+// each text a-pi-ai makes becomes its message key (a note that only repeats the step above left out), a failure said for
 // what its flow asked to paste (a code alone only in Anthropic's copy-code sign-in); a failure's text leaves the server
 // only as far as its entry matches it (no server's body: a token endpoint's never reaches a page); Try again repeats the
-// person's way only after a failure that way may survive; texts no table lists are another flow's, sent as said. Pinned to pi-ai's
+// person's way only after a failure that way may survive; texts no table lists are another flow's, sent as said. Pinned to a-pi-ai's
 // source both ways: every site's whole expression is found in its file and its text fits that expression's literal,
-// every table entry is made by a site, and every failure pi-ai's OAuth flows throw is a site or named as one no
+// every table entry is made by a site, and every failure a-pi-ai's OAuth flows throw is a site or named as one no
 // sign-in reaches, so a changed or new text fails here instead of reaching the page raw. Copilot's device flow runs
 // for real, on stubbed answers from GitHub.
 
@@ -12,8 +12,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import type { AuthEvent, AuthPrompt } from "@earendil-works/pi-roam/v1";
-import { loadProvider } from "@earendil-works/pi-roam/v1/server";
+import type { AuthEvent, AuthPrompt } from "@dani-k-51/a-pi-roam/v1";
+import { loadProvider } from "@dani-k-51/a-pi-roam/v1/server";
 import type { Said } from "../contract.ts";
 import {
 	FAILURES,
@@ -29,13 +29,13 @@ import {
 	publicText,
 	QUESTIONS,
 	questionOf,
-} from "../pi-ai-texts.ts";
-import { DYNAMIC, FLOW_FILES, OUTSIDE_TEXTS, SITES, type Site, UNREACHED } from "./pi-ai-sites.ts";
+} from "../a-pi-ai-texts.ts";
+import { DYNAMIC, FLOW_FILES, OUTSIDE_TEXTS, SITES, type Site, UNREACHED } from "./a-pi-ai-sites.ts";
 
 /** What a server answered, in the sites' texts: it must never leave the server. */
 const SECRET = "tok-SECRET";
 
-/** pi-ai's source, by file under `packages/ai/src/`. */
+/** a-pi-ai's source, by file under `packages/ai/src/`. */
 const SOURCE = fileURLToPath(new URL("../../../../../packages/ai/src/", import.meta.url));
 const SOURCES: ReadonlyMap<string, string> = new Map(
 	[
@@ -69,7 +69,7 @@ function keyOf(kind: Site["kind"], text: string, pasted: Pasted): string | undef
 	}
 }
 
-describe("pi-ai's texts, site by site", () => {
+describe("a-pi-ai's texts, site by site", () => {
 	for (const site of SITES) {
 		it(`say ${site.file}'s "${site.said}" as ${site.key}`, () => {
 			assert.equal(keyOf(site.kind, site.said, site.pasted ?? "address"), site.key);
@@ -77,7 +77,7 @@ describe("pi-ai's texts, site by site", () => {
 	}
 
 	for (const text of OUTSIDE_TEXTS) {
-		it(`say "${text.said}", from outside pi-ai's source, as ${text.key}`, () => {
+		it(`say "${text.said}", from outside a-pi-ai's source, as ${text.key}`, () => {
 			assert.equal(keyOf(text.kind, text.said, "address"), text.key);
 		});
 	}
@@ -95,7 +95,7 @@ describe("pi-ai's texts, site by site", () => {
 		);
 	});
 
-	it("leave out pi-ai's technical placeholders, keep an example the person reads", () => {
+	it("leave out a-pi-ai's technical placeholders, keep an example the person reads", () => {
 		assert.equal(placeholderOf("Paste the code Anthropic shows after you sign in:", "code#state"), undefined);
 		assert.equal(
 			placeholderOf(
@@ -173,7 +173,7 @@ describe("a failure's text leaving the server", () => {
 	});
 });
 
-describe("a pi-ai failure no rule takes, as it leaves the server", () => {
+describe("a a-pi-ai failure no rule takes, as it leaves the server", () => {
 	it("is general words with at most the status it held, never its text (Astra)", () => {
 		for (const [said, sent] of [
 			[`418 I'm a teapot ${SECRET}`, "HTTP 418"],
@@ -290,7 +290,7 @@ function unpinned(sources: ReadonlyMap<string, string>): string[] {
 	).map((site) => `${site.file}: ${site.said}`);
 }
 
-describe("the sites, pinned to pi-ai's source", () => {
+describe("the sites, pinned to a-pi-ai's source", () => {
 	it("find every site's whole expression in its file", () => {
 		assert.deepEqual(unpinned(SOURCES), []);
 	});
@@ -307,7 +307,7 @@ describe("the sites, pinned to pi-ai's source", () => {
 			'message: "Select Anthropic login method:"',
 			'message: "Select Anthropic login method: choose one"',
 		);
-		// biome-ignore lint/suspicious/noTemplateCurlyInString: pi-ai's source, quoted.
+		// biome-ignore lint/suspicious/noTemplateCurlyInString: a-pi-ai's source, quoted.
 		edit("auth/oauth/radius.ts", "`Sign in to ${options.name}:`", "`Sign in to ${options.name}?`");
 		assert.deepEqual(unpinned(changed), [
 			"auth/oauth/anthropic.ts: Select Anthropic login method:",
@@ -337,7 +337,7 @@ describe("the sites, pinned to pi-ai's source", () => {
 		assert.deepEqual(unmade.map(String), []);
 	});
 
-	it("take every failure pi-ai's OAuth flows throw: a site of it, or named as one no sign-in reaches", () => {
+	it("take every failure a-pi-ai's OAuth flows throw: a site of it, or named as one no sign-in reaches", () => {
 		assert.deepEqual(untaken(SOURCES), []);
 	});
 

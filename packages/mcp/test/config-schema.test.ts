@@ -1,4 +1,4 @@
-import { compile } from "@earendil-works/pi-schema";
+import { compile } from "@dani-k-51/a-pi-schema";
 import { describe, expect, it } from "vitest";
 import { validateMcpServerConfig } from "../src/config.ts";
 import { McpHttpServerSchema, McpStdioServerSchema } from "../src/config-schema.ts";

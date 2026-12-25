@@ -1,13 +1,13 @@
 // Radius's models for the Pi's current sign-in (`GatewayModels`, one per `RadiusModelsOffered` object): the list the
-// gateway's `/v1/config` gives the sign-in's organization, refreshed by pi-ai's Radius provider (its `refreshModels`)
+// gateway's `/v1/config` gives the sign-in's organization, refreshed by a-pi-ai's Radius provider (its `refreshModels`)
 // through a private `Models` whose `ModelsStore` is the sign-in's row (`models-lists.ts`) and whose credential is the
-// sign-in's fresh bearer (`RadiusAccountSignIn.token`, handed to pi-ai as an API key: the bearer's rotation stays this
-// plugin's). Until the sign-in has a list, pi-ai's shipped Radius list (none off Radius's own gateway). A check shows
-// the list as saved (`SignInList.catalog`: the gateway's models Pi Roam can use), never pi-ai's copy of the gateway's
-// answer, which keeps the models the save left out; a restore shows what pi-ai restored, which is the saved list (or
+// sign-in's fresh bearer (`RadiusAccountSignIn.token`, handed to a-pi-ai as an API key: the bearer's rotation stays this
+// plugin's). Until the sign-in has a list, a-pi-ai's shipped Radius list (none off Radius's own gateway). A check shows
+// the list as saved (`SignInList.catalog`: the gateway's models Pi Roam can use), never a-pi-ai's copy of the gateway's
+// answer, which keeps the models the save left out; a restore shows what a-pi-ai restored, which is the saved list (or
 // its shipped one, for a list of another gateway).
 //
-// Each run (a restore of the saved list, a check of the gateway) gets a pi-ai Radius provider of its own: pi-ai's
+// Each run (a restore of the saved list, a check of the gateway) gets a a-pi-ai Radius provider of its own: a-pi-ai's
 // provider keeps the last list it published in memory and replaces it only when it restores a saved one or fetched one,
 // so a provider shared across sign-ins would show a new sign-in without a saved list the previous one's models.
 //
@@ -35,16 +35,16 @@ import {
 	type Model,
 	reportError,
 	type Writable,
-} from "@earendil-works/pi-roam/v1";
-import type { ModelCatalog, ModelInfo, ModelsRefreshedAt, TypedModelInfo } from "@earendil-works/pi-roam/v1/providers";
-import { type AnyModel, createModels, isModelType, type ModelTypeMap } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { ModelCatalog, ModelInfo, ModelsRefreshedAt, TypedModelInfo } from "@dani-k-51/a-pi-roam/v1/providers";
+import { type AnyModel, createModels, isModelType, type ModelTypeMap } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	type AccountCatalog,
 	CheckSchedule,
 	modelDefinition,
 	modelInfo,
 	typedModelInfo,
-} from "@earendil-works/pi-roam/v1/server/providers";
+} from "@dani-k-51/a-pi-roam/v1/server/providers";
 import { messages } from "./messages.ts";
 import { type ModelsLists, SignInList } from "./models-lists.ts";
 import { RADIUS_PROVIDER } from "./own.ts";
@@ -54,8 +54,8 @@ import { loadRadius } from "./radius-provider.ts";
 
 /**
  * What the object shows for the sign-in it follows: nothing (no sign-in, or its list not restored yet), its list (the
- * gateway's, or pi-ai's shipped one until it has one: the chat models' summaries, the image and classifier models'
- * apart, and every one's definition as plain JSON by id) with when it was refreshed, or why pi-ai's Radius provider
+ * gateway's, or a-pi-ai's shipped one until it has one: the chat models' summaries, the image and classifier models'
+ * apart, and every one's definition as plain JSON by id) with when it was refreshed, or why a-pi-ai's Radius provider
  * couldn't be read.
  */
 export type Listing =
@@ -190,9 +190,9 @@ export class GatewayModels {
 				return this.#failed(redacted(text, bearer));
 			}
 			if (stopped.aborted) return SUPERSEDED;
-			// pi-ai tells its own abort as an aborted refresh: here only the deadline can have done it.
+			// a-pi-ai tells its own abort as an aborted refresh: here only the deadline can have done it.
 			if (published === undefined) return this.#failed(`the check didn't finish in ${GATEWAY_MS / 1000} s`);
-			// What was saved, not pi-ai's copy (see the file's head).
+			// What was saved, not a-pi-ai's copy (see the file's head).
 			this.#listing.set(listed(signIn, savedModels(list.catalog), list.catalog));
 			this.#schedule.dueIn(MODELS_REFRESH_MS);
 			return DONE;
@@ -205,7 +205,7 @@ export class GatewayModels {
 		return { kind: "failed", reason };
 	}
 
-	/** Restores sign-in `signIn`'s saved list (pi-ai's shipped one without), unless `signal` ends first. */
+	/** Restores sign-in `signIn`'s saved list (a-pi-ai's shipped one without), unless `signal` ends first. */
 	async #restore(signIn: string, signal: AbortSignal, context: Context): Promise<void> {
 		const list = new SignInList(this.#lists, signIn, context);
 		try {
@@ -235,14 +235,14 @@ export function savedDueAt(catalog: AccountCatalog | undefined): number {
 	return catalog === undefined || catalog.checkedAt === 0 ? 0 : catalog.checkedAt + MODELS_REFRESH_MS;
 }
 
-/** A run of pi-ai's refresh: the saved list only (no request), or the gateway's with the sign-in's bearer. */
+/** A run of a-pi-ai's refresh: the saved list only (no request), or the gateway's with the sign-in's bearer. */
 type Run = { readonly kind: "saved" } | { readonly kind: "gateway"; readonly bearer: string };
 
 /** A run restoring the saved list. */
 const SAVED: Run = { kind: "saved" };
 
 /**
- * The models of every type a fresh pi-ai Radius provider lists after `run` over `list` (see the file's head);
+ * The models of every type a fresh a-pi-ai Radius provider lists after `run` over `list` (see the file's head);
  * `undefined` when `signal` ended it first. Throws when the provider can't be made, or the gateway's list can't be
  * fetched or saved.
  */
@@ -262,7 +262,7 @@ async function refreshed(list: SignInList, run: Run, signal: AbortSignal): Promi
 	return provider.getAllModels?.() ?? provider.getModels();
 }
 
-/** pi-ai's credentials for `run`: the bearer as an API key for the gateway, none for the saved list. */
+/** a-pi-ai's credentials for `run`: the bearer as an API key for the gateway, none for the saved list. */
 function credentialsOf(run: Run): CredentialStore {
 	const credential = run.kind === "gateway" ? ({ type: "api_key", key: run.bearer } as const) : undefined;
 	return {
@@ -283,7 +283,7 @@ const NO_AMBIENT: AuthContext = { env: async () => undefined, fileExists: async 
 /** The models of a saved `catalog` (none without one). */
 function savedModels(catalog: AccountCatalog | undefined): readonly AnyModel[] {
 	if (catalog === undefined) return NO_MODELS;
-	// pi-ai's models, checked as they were saved (`SignInList.write`); `unknown` in the stored schema.
+	// a-pi-ai's models, checked as they were saved (`SignInList.write`); `unknown` in the stored schema.
 	return catalog.models as readonly AnyModel[];
 }
 

@@ -15,7 +15,7 @@ import {
 	type Static,
 	str,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { ListedFolder, ListedMachine, LookWithin } from "./listed-location.ts";
 import { lookedOf } from "./looked.ts";
 import { promptPlugin } from "./plugin.ts";

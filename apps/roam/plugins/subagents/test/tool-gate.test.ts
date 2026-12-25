@@ -15,10 +15,10 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
-import { answered, type CodeModeTool, defineTool } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { answered, type CodeModeTool, defineTool } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { kindServerOn } from "../../../test/things/kind-server.ts";
 import { type SubagentToolsId, SubagentToolsKind } from "../contract.ts";
 import { subagentTool } from "../names.ts";

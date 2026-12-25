@@ -35,8 +35,8 @@ export const BROWSER_SKIP: string | false =
 /** How many times slower each page's CPU runs (`npm test -- <file> --slow-pages 6`): 1, as it is, unless asked. */
 const SLOWDOWN = Number(process.env.PI_ROAM_PAGE_SLOWDOWN ?? 1);
 
-/** Where screenshots go: `PI_ROAM_SHOTS`, else `/tmp/pi-roam-shots/`. */
-export const SHOTS = process.env.PI_ROAM_SHOTS ?? "/tmp/pi-roam-shots/";
+/** Where screenshots go: `PI_ROAM_SHOTS`, else `/tmp/a-pi-roam-shots/`. */
+export const SHOTS = process.env.PI_ROAM_SHOTS ?? "/tmp/a-pi-roam-shots/";
 
 /** A viewport: a phone (390x844, touch) or a desktop (1280x900). */
 export type Viewport = { readonly width: number; readonly height: number; readonly phone: boolean };
@@ -765,7 +765,7 @@ class DevTools {
  * The test process's Chromium: one process for every page of the process, each page in a browser context of its own.
  * Under the test runner it lives until the file's tests end (the driver's root `after` hook below closes it); outside
  * the runner until its last page closed, so a script that closed its pages exits. A process that dies without either (a
- * SIGKILL) leaves its profile (`pi-roam-browser-*`) in the temporary directory: no hook of its own runs then, and
+ * SIGKILL) leaves its profile (`a-pi-roam-browser-*`) in the temporary directory: no hook of its own runs then, and
  * `CHROMIUM_BIN`'s watchdog stops Chromium itself.
  */
 class Chromium {
@@ -792,7 +792,7 @@ class Chromium {
 	/** Starts Chromium (`CHROMIUM`) on a profile of its own and attaches to the browser. */
 	static async start(): Promise<Chromium> {
 		if (CHROMIUM === undefined) throw new Error(`Browser: ${NO_CHROMIUM}`);
-		const profile = await mkdtemp(join(tmpdir(), "pi-roam-browser-"));
+		const profile = await mkdtemp(join(tmpdir(), "a-pi-roam-browser-"));
 		// The file's tests may have ended while the profile was made: no process starts that nothing would close.
 		if (fileEnd.signal.aborted) {
 			await rm(profile, { recursive: true, force: true });

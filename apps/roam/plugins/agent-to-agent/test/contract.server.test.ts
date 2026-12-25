@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, type SessionId } from "@dani-k-51/a-pi-roam/v1";
 import { setSessionInbox } from "../contract.server.ts";
 import { type A2AWorld, a2aWorld } from "./a2a-world.ts";
 

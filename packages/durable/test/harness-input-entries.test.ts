@@ -10,7 +10,7 @@ import {
 	fauxText,
 	fauxToolCall,
 	type Context as ModelContext,
-} from "@earendil-works/pi-ai";
+} from "@dani-k-51/a-pi-ai";
 import {
 	type Conversation,
 	ConversationBusy,
@@ -22,8 +22,8 @@ import {
 	type LiveState,
 	MemoryStorage,
 	type SubmissionDraft,
-} from "@earendil-works/pi-durable";
-import { obj } from "@earendil-works/pi-schema";
+} from "@dani-k-51/a-pi-durable";
+import { obj } from "@dani-k-51/a-pi-schema";
 import { describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { allEntries, type ChatSetup, chatSetup, openChat, textOf, waitFor } from "./chat-support.ts";
@@ -458,7 +458,7 @@ describe("data-only writes", () => {
 	});
 
 	it("keeps a queued input's entry across reopen and places it as that entry", async () => {
-		const directory = await mkdtemp(join(tmpdir(), "pi-durable-input-entries-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-input-entries-"));
 		const path = join(directory, "session.sqlite");
 		try {
 			const setup = chatSetup();

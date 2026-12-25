@@ -40,7 +40,7 @@ afterEach(async () => {
 	await Promise.all(connections.splice(0).map((connection) => connection.close()));
 });
 
-function newPlace(folder = mkdtempSync(windows ? join(tmpdir(), "pi-env-kept-") : "/tmp/pi-env-kept-")): Place {
+function newPlace(folder = mkdtempSync(windows ? join(tmpdir(), "a-pi-env-kept-") : "/tmp/a-pi-env-kept-")): Place {
 	const place = { tmpdir: folder, scopes: new Set<string>() };
 	places.push(place);
 	return place;
@@ -56,9 +56,9 @@ function connectTo(place: Place): Connection {
 	return connection;
 }
 
-/** The runtime folder of `place`'s daemons, `pi-env-<user>` (a uid on Unix, a hash of the SID on Windows). */
+/** The runtime folder of `place`'s daemons, `a-pi-env-<user>` (a uid on Unix, a hash of the SID on Windows). */
 function runtimeFolder(place: Place): string {
-	const name = readdirSync(place.tmpdir).find((entry) => entry.startsWith("pi-env-"));
+	const name = readdirSync(place.tmpdir).find((entry) => entry.startsWith("a-pi-env-"));
 	if (name === undefined) throw new Error(`no runtime folder in ${place.tmpdir}`);
 	return join(place.tmpdir, name);
 }
@@ -384,7 +384,7 @@ describe("kept terminals", () => {
 		"live in the per-user temporary folder on macOS when TMPDIR is too long for their socket paths",
 		async () => {
 			// A Nix shell's TMPDIR, long enough that the holders' socket paths below it would not fit in 103 bytes.
-			const long = () => newPlace(mkdtempSync(`/tmp/pi-env-kept-${"x".repeat(50)}-`));
+			const long = () => newPlace(mkdtempSync(`/tmp/a-pi-env-kept-${"x".repeat(50)}-`));
 			const place = long();
 			const scope = `long-${Date.now()}`;
 			const output = collector();
@@ -395,7 +395,7 @@ describe("kept terminals", () => {
 			await output.waitFor("ready");
 			expect(readdirSync(place.tmpdir)).toEqual([]);
 			const userTemp = execFileSync("/usr/bin/getconf", ["DARWIN_USER_TEMP_DIR"], { encoding: "utf8" }).trim();
-			const folder = join(userTemp, `pi-env-${process.getuid!()}`);
+			const folder = join(userTemp, `a-pi-env-${process.getuid!()}`);
 			const sockets = readdirSync(folder).filter((scopeFolder) =>
 				existsSync(join(folder, scopeFolder, `${terminal.kept}.sock`)),
 			);
@@ -480,7 +480,7 @@ describe("kept terminals", () => {
 		"refuses a runtime folder others may enter, and socket paths that are too long",
 		async () => {
 			const place = newPlace();
-			mkdirSync(join(place.tmpdir, `pi-env-${process.getuid!()}`), { mode: 0o755 });
+			mkdirSync(join(place.tmpdir, `a-pi-env-${process.getuid!()}`), { mode: 0o755 });
 			const connection = connectTo(place);
 			await expect(listTerminals(connection, "s")).rejects.toMatchObject({ code: "EACCES" });
 			await expect(
@@ -494,7 +494,7 @@ describe("kept terminals", () => {
 
 			// macOS goes to its per-user temporary folder instead (the case above).
 			if (process.platform === "darwin") return;
-			const long = newPlace(mkdtempSync("/tmp/pi-env-kept-"));
+			const long = newPlace(mkdtempSync("/tmp/a-pi-env-kept-"));
 			const deep = join(long.tmpdir, "d".repeat(100));
 			mkdirSync(deep);
 			const far = connectTo({ tmpdir: deep, scopes: new Set() });

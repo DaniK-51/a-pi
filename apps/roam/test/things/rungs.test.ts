@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { admin, editor, participant, plugin, RUNGS, type Rung, reaches, viewer } from "@earendil-works/pi-roam/v1";
+import { admin, editor, participant, plugin, RUNGS, type Rung, reaches, viewer } from "@dani-k-51/a-pi-roam/v1";
 import {
 	type AtLeast,
 	mergedRoles,

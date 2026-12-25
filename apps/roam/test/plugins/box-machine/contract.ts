@@ -4,8 +4,8 @@
 // to the mover). Not `machines-probe`'s `roam-test-machines-probe.box`: that plugin brings a page root, which can't sit
 // beside the move probe's. Its page facet contributes the catalog naming Edit (a page naming the box's ticks draws it).
 
-import { obj } from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
+import { obj } from "@dani-k-51/a-pi-roam/v1";
+import { Machine } from "@dani-k-51/a-pi-roam/v1/environments";
 import { boxMachinePlugin } from "./plugin.ts";
 
 const label = (key: string) => ({ namespace: boxMachinePlugin.name, key, params: [] });

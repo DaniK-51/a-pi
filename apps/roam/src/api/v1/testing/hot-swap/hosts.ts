@@ -5,8 +5,8 @@
 import { setImmediate as nextTurn } from "node:timers/promises";
 import { setFlagsFromString, writeHeapSnapshot } from "node:v8";
 import { runInNewContext } from "node:vm";
-import type { Context } from "@earendil-works/chord/context";
-import type { SessionId, Watchable } from "@earendil-works/pi-roam/v1";
+import type { Context } from "@dani-k-51/chord/context";
+import type { SessionId, Watchable } from "@dani-k-51/a-pi-roam/v1";
 import type { OpenedPage } from "../open-page.ts";
 import type { DevToolsHeap } from "./devtools-heap.ts";
 import { type FacetKind, type TokenState, tokenStates, tokensExpression } from "./generations.ts";

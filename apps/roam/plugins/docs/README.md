@@ -1,18 +1,18 @@
 # Docs
 
-Tells every agent what Pi and Pi Roam are, and lets it read Pi Roam's docs and every plugin's on demand. This doc says
+Tells every agent what A-Pi and A-Pi Roam are, and lets it read A-Pi Roam's docs and every plugin's on demand. This doc says
 which docs there are, how they are named, and how an agent lists and reads them (whole, by section, in parts, or as an
 outline).
 
 ## What it adds
 
 - **The `identity` section**: one short section in every request of every conversation: what the agent is, where it
-  runs, and that the docs answer questions about Pi Roam (start with `pi:pi-roam`); while the agents hold Work on This
-  device, also where Pi Roam's code is on this machine (the built-in plugins and the API as source, the `.d.ts` of
-  Chord, Durable and pi-ai, Chord's docs). Its text changes only with those, so the provider's prompt cache keeps it.
+  runs, and that the docs answer questions about A-Pi Roam (start with `a-pi:a-pi-roam`); while the agents hold Work on This
+  device, also where A-Pi Roam's code is on this machine (the built-in plugins and the API as source, the `.d.ts` of
+  Chord, Durable and a-pi-ai, Chord's docs). Its text changes only with those, so the provider's prompt cache keeps it.
   The rest costs nothing until it is read.
 - **The docs tools** (namespace `pi__docs__tools`, behind code mode): given through the docs tools thing in effect (`pi.docs.tools`,
-  one of the agent tools, seeded in Pi), one switch per tool and `manage` (the kind's own tools). Code mode lists the namespace in one line; `api("pi__docs__tools")`
+  one of the agent tools, seeded in A-Pi), one switch per tool and `manage` (the kind's own tools). Code mode lists the namespace in one line; `api("pi__docs__tools")`
   explains it.
 - **The docs object** (`pi.docs.docs`, on the server): what the tools read, for sessions' agents only.
 
@@ -20,10 +20,10 @@ outline).
 
 `pi__docs__tools`:
 
-- `pi__docs__tools__list({ prefix? })`: the docs with their titles, summaries and sizes: Pi Roam's own first, in their reading
+- `pi__docs__tools__list({ prefix? })`: the docs with their titles, summaries and sizes: A-Pi Roam's own first, in their reading
   order, then each plugin's (its title, description and state on the Plugins page, on or off, and its README and
   topics). `prefix` lists only the plugins whose name starts with it. Answers `{ base, plugins, root? }`: `root`
-  says where Pi Roam's code is, each a full path (`root` its package folder, `plugins`, `api` and `web` the source of
+  says where A-Pi Roam's code is, each a full path (`root` its package folder, `plugins`, `api` and `web` the source of
   the built-in plugins and the API, `chord`, `durable` and `ai` their type declarations, `chordDocs` Chord's docs).
 - `pi__docs__tools__read({ doc, section?, part?, outline?, page? })`: one doc whole, a section of it (a key from the outline,
   `h0` (the text before the first heading), `h1`, ..., or a heading's exact text), a part of either (`part`: the n-th of `parts` pieces of at most 30,000
@@ -32,9 +32,9 @@ outline).
 
 ```ts
 const listed = await tools.pi__docs__tools__list({ prefix: "pi.canvas" });
-const outline = await tools.pi__docs__tools__read({ doc: "pi:recipes", outline: true }); // { headings, page, pages }
-const { text } = await tools.pi__docs__tools__read({ doc: "pi:recipes", section: "h12" }); // a section by key or heading text
-const piece = await tools.pi__docs__tools__read({ doc: "pi:recipes", part: 1 }); // { text, part, parts, chars }
+const outline = await tools.pi__docs__tools__read({ doc: "a-pi:recipes", outline: true }); // { headings, page, pages }
+const { text } = await tools.pi__docs__tools__read({ doc: "a-pi:recipes", section: "h12" }); // a section by key or heading text
+const piece = await tools.pi__docs__tools__read({ doc: "a-pi:recipes", part: 1 }); // { text, part, parts, chars }
 return text;
 ```
 
@@ -45,8 +45,8 @@ While `manage` is on, the kind's own tools are there too: `make({ workspace?, di
 
 The doc ids:
 
-- `pi:<topic>`: Pi Roam's own, shipped with it: the overview `pi:pi-roam`, the plugin guides (`pi:writing-plugins`,
-  `pi:plugins`, `pi:recipes`) and the references. `pi:target-api`, `pi:things` and `pi:sessions` are read by section
+- `a-pi:<topic>`: A-Pi Roam's own, shipped with it: the overview `a-pi:a-pi-roam`, the plugin guides (`a-pi:writing-plugins`,
+  `a-pi:plugins`, `a-pi:recipes`) and the references. `a-pi:target-api`, `a-pi:things` and `a-pi:sessions` are read by section
   only: reading one without a `section` is refused (its outline lists the sections), and its title's section answers
   only its introduction.
 - A plugin's `README.md` is its name (`pi.markdown-documents`), each of its `docs/<topic>.md` is `<name>:<topic>`.
@@ -59,7 +59,7 @@ them, none inside code. A README row takes its plugin manifest's title and descr
 ## Rules
 
 - Any session's agents may read the docs; nobody else holds the docs object.
-- A file's path on This device, and where Pi Roam's code is, are listed only for a session whose agents hold Work
+- A file's path on This device, and where A-Pi Roam's code is, are listed only for a session whose agents hold Work
   there, asked at each call; the `identity` section names the code only while the worker's holding gives This device
   with Work. The folders are the server's own (`PI_ROAM_CODE`, `/v1/server` and `/v1/worker`): resolved once at its
   start from its package folder, each dependency as Node resolves it from there.
@@ -71,5 +71,5 @@ them, none inside code. A README row takes its plugin manifest's title and descr
 
 ## More
 
-`pi:target-api` section "Who the agent is, and the docs"; `pi:pi-roam` (where to start); `pi:names` (how docs and
+`a-pi:target-api` section "Who the agent is, and the docs"; `a-pi:a-pi-roam` (where to start); `a-pi:names` (how docs and
 plugins are named). Related: `pi.control` (the plugins' states the listing shows).

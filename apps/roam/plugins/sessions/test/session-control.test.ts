@@ -14,7 +14,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it, type TestContext } from "node:test";
-import type { EntryRecord } from "@earendil-works/pi-durable";
+import type { EntryRecord } from "@dani-k-51/a-pi-durable";
 import {
 	bool,
 	type Ctx,
@@ -25,15 +25,15 @@ import {
 	plugin,
 	type RequestId,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	conversationKey,
 	drawnInput,
 	INPUT_ENTRY,
 	type InputAuthor,
 	inputAuthor,
-} from "@earendil-works/pi-roam/v1/harness";
-import { ids, refused } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/harness";
+import { ids, refused } from "@dani-k-51/a-pi-roam/v1/testing";
 import {
 	defineExtension,
 	defineSignal,
@@ -46,8 +46,8 @@ import {
 	LiveDoc,
 	ROOT_CONVERSATION_ID,
 	ToolTask,
-} from "@earendil-works/pi-roam/v1/worker";
-import { defineTool, HarnessPlugins, type OpenHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker";
+import { defineTool, HarnessPlugins, type OpenHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import {
 	FAUX,
 	type HarnessWorld,

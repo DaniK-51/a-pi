@@ -22,10 +22,10 @@ import {
 	uuidv7,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { makeWorkspace, OneThing, ServerRuntime, Things } from "@earendil-works/pi-roam/v1/server";
-import { AgentConversation, AgentKind, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { makeWorkspace, OneThing, ServerRuntime, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { AgentConversation, AgentKind, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
@@ -36,9 +36,9 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import type { ConversationView, EntryRecord } from "@earendil-works/pi-roam/v1/web";
-import { PI_ROAM_CODE } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ConversationView, EntryRecord } from "@dani-k-51/a-pi-roam/v1/web";
+import { PI_ROAM_CODE } from "@dani-k-51/a-pi-roam/v1/worker";
 import { codeText, IDENTITY_TEXT } from "../identity-section.ts";
 
 let t: TestServer;

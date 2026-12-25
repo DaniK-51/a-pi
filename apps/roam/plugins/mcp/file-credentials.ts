@@ -12,10 +12,10 @@
 // that secret until the MCP files thing goes.
 //
 // Tokens for a worker: one OAuth store per sign-in (`SecretOAuthStore`, refreshes taking turns), and one auth provider
-// per machine asking (pi-mcp's `createMcpAuthProvider`), whose refreshes go through that machine's fetch
+// per machine asking (a-pi-mcp's `createMcpAuthProvider`), whose refreshes go through that machine's fetch
 // (`machineFetch`: the machine's host reached through the keeper at each request), before a token runs out and after a
 // 401 alike, so the refresh token never leaves the server. Those requests, the token requests among them, leave from
-// the location's machine (pi-env's `http` mode on a remote one): TLS ends there, so that machine handles the access and
+// the location's machine (a-pi-env's `http` mode on a remote one): TLS ends there, so that machine handles the access and
 // refresh tokens in transit. A sign-in keyed by a public address is shared by every machine a session reaches it from.
 // A provider no refresh renews answers that a person must sign in. Each sign-in's last challenge (a 401's
 // `WWW-Authenticate`) is kept for the next sign-in there (its resource metadata and scope), the last 64 per MCP files
@@ -39,9 +39,9 @@ import {
 	str,
 	uuidv7,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { AttemptId } from "@earendil-works/pi-roam/v1/auth";
-import { Machine, MachineId } from "@earendil-works/pi-roam/v1/environments";
+} from "@dani-k-51/a-pi-roam/v1";
+import { AttemptId } from "@dani-k-51/a-pi-roam/v1/auth";
+import { Machine, MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
 import {
 	callerOfPrincipal,
 	createMcpAuthProvider,
@@ -51,10 +51,10 @@ import {
 	mcpNamespace,
 	parseWwwAuthenticate,
 	Things,
-} from "@earendil-works/pi-roam/v1/server";
-import { saveSignInCredential } from "@earendil-works/pi-roam/v1/server/auth";
-import { MachineConnections, machineAvailable, machineFetch } from "@earendil-works/pi-roam/v1/server/environments";
-import { Secrets } from "@earendil-works/pi-roam/v1/server/secrets";
+} from "@dani-k-51/a-pi-roam/v1/server";
+import { saveSignInCredential } from "@dani-k-51/a-pi-roam/v1/server/auth";
+import { MachineConnections, machineAvailable, machineFetch } from "@dani-k-51/a-pi-roam/v1/server/environments";
+import { Secrets } from "@dani-k-51/a-pi-roam/v1/server/secrets";
 import { McpServerKey, McpUrl } from "./contract.ts";
 import { type FileCredential, PI_CLIENT, SecretOAuthStore, targetKey } from "./credential.ts";
 import { FileToken, McpFileAuth, SIGN_IN } from "./file-auth.ts";

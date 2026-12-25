@@ -1,13 +1,13 @@
 // The providers plugin on the server (target §7, §14, §15): the model provider interface's owner, its built-in kinds and
 // the compatible kind, the providers kept from models.json (`models-keeper.ts`), and the logins a restore carries over
 // (`restore-carry-over.ts`).
-// pi-ai's providers are declared from the built-in list and each loaded at its first use (a sign-in, a request's auth,
+// a-pi-ai's providers are declared from the built-in list and each loaded at its first use (a sign-in, a request's auth,
 // an account read): the server holds only the providers of its model providers.
 
-import { defineFacet, type Provider } from "@earendil-works/pi-roam/v1";
-import { flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { ConfigFiles, loadProvider, thingInterface } from "@earendil-works/pi-roam/v1/server";
-import { CredentialFlows } from "@earendil-works/pi-roam/v1/server/auth";
+import { defineFacet, type Provider } from "@dani-k-51/a-pi-roam/v1";
+import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
+import { ConfigFiles, loadProvider, thingInterface } from "@dani-k-51/a-pi-roam/v1/server";
+import { CredentialFlows } from "@dani-k-51/a-pi-roam/v1/server/auth";
 import { compatibleFlow } from "./compatible-flow.ts";
 import {
 	type ModelDefinitionSource,
@@ -55,7 +55,7 @@ export default defineFacet((host, self) => {
 	serveSessionModels(host);
 	serveModelsKeeper(host);
 	contributeCarryOver(host);
-	// The kinds are declared from `BUILT_IN_PROVIDERS` (pinned to pi-ai's providers by a test), each with its type,
+	// The kinds are declared from `BUILT_IN_PROVIDERS` (pinned to a-pi-ai's providers by a test), each with its type,
 	// loaded once per load of this facet at its first use.
 	const types: ModelProviderType[] = [];
 	const flows = [];
@@ -88,7 +88,7 @@ export default defineFacet((host, self) => {
 });
 
 /**
- * Loads pi-ai's built-in provider `providerType` at the first call, and answers the same provider after it; callers while it
+ * Loads a-pi-ai's built-in provider `providerType` at the first call, and answers the same provider after it; callers while it
  * loads share the load, and a failed load is forgotten, so the next call tries again (as the worker's request code).
  */
 function loaderOf(providerType: ProviderTypeId): () => Promise<Provider> {
@@ -105,9 +105,9 @@ function loaderOf(providerType: ProviderTypeId): () => Promise<Provider> {
 	};
 }
 
-/** pi-ai's built-in provider `providerType`, loaded (the kinds are declared from pi-ai's list: it has one). */
+/** a-pi-ai's built-in provider `providerType`, loaded (the kinds are declared from a-pi-ai's list: it has one). */
 async function builtIn(providerType: ProviderTypeId): Promise<Provider> {
 	const provider = await loadProvider(providerType);
-	if (provider === undefined) throw new Error(`providers: pi-ai has no provider ${providerType}`);
+	if (provider === undefined) throw new Error(`providers: a-pi-ai has no provider ${providerType}`);
 	return provider;
 }

@@ -14,14 +14,14 @@ import {
 	type SessionId,
 	sessionOf,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { CodingApp, Project } from "@earendil-works/pi-roam/v1/coding";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import type { ComponentPage, ComponentPageOptions } from "@earendil-works/pi-roam/v1/testing/component";
-import { componentOf, useRegistry } from "@earendil-works/pi-roam/v1/web";
-import { type ComponentEntry, PageRoot } from "@earendil-works/pi-roam/v1/web/kit";
-import { SubagentsBar } from "@earendil-works/pi-roam/v1/web/subagents";
-import { SessionComposer, Transcript } from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@dani-k-51/a-pi-roam/v1";
+import { CodingApp, Project } from "@dani-k-51/a-pi-roam/v1/coding";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import type { ComponentPage, ComponentPageOptions } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { componentOf, useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+import { type ComponentEntry, PageRoot } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { SubagentsBar } from "@dani-k-51/a-pi-roam/v1/web/subagents";
+import { SessionComposer, Transcript } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { homeFolder } from "./component-world.node.ts";
 import { TranscriptAnswer } from "./plugins/transcript-answer/contract.ts";
 import { type Tree, worldPage } from "./world-page.tsx";

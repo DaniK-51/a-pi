@@ -20,7 +20,7 @@ const HARNESS = join(PLUGINS, "harness");
  * Elanor and React (its cards and Settings parts), and its own files.
  */
 const ALLOWED =
-	/^(@earendil-works\/pi-roam\/v1(\/[a-z-]+){0,2}|@earendil-works\/pi-durable(\/env)?|@earendil-works\/elanor-react|react|\.\/[a-z-]+(\.worker|\.module)?\.(ts|tsx|css))$/;
+	/^(@DaniK-51\/a-pi-roam\/v1(\/[a-z-]+){0,2}|@DaniK-51\/a-pi-durable(\/env)?|@DaniK-51\/elanor-react|react|\.\/[a-z-]+(\.worker|\.module)?\.(ts|tsx|css))$/;
 
 /** The source files of `dir` (its `test/` folder left out), with their text. */
 async function sources(dir: string): Promise<{ path: string; text: string }[]> {

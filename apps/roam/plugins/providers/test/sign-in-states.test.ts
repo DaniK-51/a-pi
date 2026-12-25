@@ -3,11 +3,11 @@
 // press: a browser login's address with its pasted code under "Doesn't work?", a wrong code ending the attempt with the
 // flow's own words and Try again, the right one done; a device code (step 1, its address step 2) with its progress,
 // waiting; an API key's masked question. Nothing scrolls sideways at 360 px. A failure of the flow's own words
-// (`failures: "own"`) stays as it wrote it, also where pi-ai's table has the same words.
+// (`failures: "own"`) stays as it wrote it, also where a-pi-ai's table has the same words.
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, type PageWorld, pageWorld } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, type PageWorld, pageWorld } from "@dani-k-51/a-pi-roam/v1/testing";
 
 const KIND = "pi.providers.github-copilot";
 
@@ -96,7 +96,7 @@ describe("a sign-in's states", { skip: BROWSER_SKIP }, () => {
 });
 
 describe("a flow's own failure", { skip: BROWSER_SKIP }, () => {
-	it("keeps the flow's words even where pi-ai's table has the same ones, and Try again asks again (Astra)", async () => {
+	it("keeps the flow's words even where a-pi-ai's table has the same ones, and Try again asks again (Astra)", async () => {
 		const w = await pageWorld({
 			viewport: DESKTOP,
 			plugins: ["test/plugins/things-probe", "test/plugins/flows-probe"],
@@ -104,7 +104,7 @@ describe("a flow's own failure", { skip: BROWSER_SKIP }, () => {
 		const b = w.page.browser;
 		try {
 			await pickMethod(w, "browser");
-			// The probe's own "Login cancelled" (`failures: "own"`), pi-ai's "Login cancelled" word for word.
+			// The probe's own "Login cancelled" (`failures: "own"`), a-pi-ai's "Login cancelled" word for word.
 			await paste(w, "cancel");
 			await w.shows(`[data-providers-retry="choose"]`);
 			assert.equal(await b.text("[data-things-make-step] [data-error-line]"), "Login cancelled");

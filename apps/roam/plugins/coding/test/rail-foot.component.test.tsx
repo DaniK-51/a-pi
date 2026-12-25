@@ -10,12 +10,12 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { Sidebar } from "@earendil-works/elanor-react";
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { DESKTOP, PHONE, targetPath, type Viewport } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, closePage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { redirect, useSheet } from "@earendil-works/pi-roam/v1/web";
-import { useRoute } from "@earendil-works/pi-roam/v1/web/kit";
+import { Sidebar } from "@dani-k-51/elanor-react";
+import type { WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { DESKTOP, PHONE, targetPath, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
+import { type ComponentPage, closePage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { redirect, useSheet } from "@dani-k-51/a-pi-roam/v1/web";
+import { useRoute } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { homeFolder } from "../../../test/component-world.node.ts";

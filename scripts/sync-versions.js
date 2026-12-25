@@ -17,7 +17,7 @@ import { getPublicWorkspacePackages } from "./release-packages.mjs";
 const GENERATED_PACKAGE_SUFFIXES = [join("coding-agent", "install-lock")];
 
 // Apps published at the packages' lockstep version.
-const LOCKSTEP_APPS = new Set(["@earendil-works/pi-roam"]);
+const LOCKSTEP_APPS = new Set(["@dani-k-51/a-pi-roam"]);
 
 function readManifests(directories) {
 	return directories.map((directory) => {
@@ -67,7 +67,7 @@ for (const pkg of [...workspacePackages, ...appPackages]) {
 		}
 
 		for (const [dependencyName, currentSpecifier] of Object.entries(dependencies)) {
-			// Registry aliases such as `npm:@earendil-works/pi-ai@0.1.2` are never workspace-linked,
+			// Registry aliases such as `npm:@dani-k-51/a-pi-ai@0.1.2` are never workspace-linked,
 			// so lockstep bumping them would point at a version that is not published yet.
 			const newSpecifier = versionMap.get(dependencyName);
 			if (!newSpecifier || currentSpecifier === newSpecifier) {
@@ -86,7 +86,7 @@ for (const pkg of [...workspacePackages, ...appPackages]) {
 }
 
 // Pi Roam (apps/roam) is published with each release at the packages' version, by its own job (build-binaries.yml's
-// publish-pi-roam), so its version follows theirs; the other apps keep their own.
+// publish-a-pi-roam), so its version follows theirs; the other apps keep their own.
 const [lockstepVersion] = versions;
 for (const pkg of appPackages) {
 	if (!LOCKSTEP_APPS.has(pkg.data.name) || lockstepVersion === undefined || pkg.data.version === lockstepVersion) {
@@ -107,11 +107,11 @@ if (totalUpdates === 0) {
 	console.log(`\nUpdated ${totalUpdates} dependency version(s).`);
 }
 
-// pi-ai reports its version in the User-Agent without reading package.json, which browsers cannot do.
-const aiPackage = workspacePackages.find((pkg) => pkg.data.name === "@earendil-works/pi-ai");
+// a-pi-ai reports its version in the User-Agent without reading package.json, which browsers cannot do.
+const aiPackage = workspacePackages.find((pkg) => pkg.data.name === "@dani-k-51/a-pi-ai");
 const aiVersionPath = aiPackage && join(dirname(aiPackage.path), "src", "utils", "version.ts");
 if (aiVersionPath && existsSync(aiVersionPath)) {
-	const content = `// The @earendil-works/pi-ai package version. scripts/sync-versions.js keeps it in sync with package.json.\nexport const PI_AI_VERSION = ${JSON.stringify(aiPackage.data.version)};\n`;
+	const content = `// The @dani-k-51/a-pi-ai package version. scripts/sync-versions.js keeps it in sync with package.json.\nexport const PI_AI_VERSION = ${JSON.stringify(aiPackage.data.version)};\n`;
 	if (readFileSync(aiVersionPath, "utf8") !== content) {
 		writeFileSync(aiVersionPath, content);
 		console.log(`\nUpdated ${aiVersionPath} to ${aiPackage.data.version}.`);

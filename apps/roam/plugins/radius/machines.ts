@@ -1,8 +1,8 @@
 // The owner's machines at Radius for a machine's Settings (`RadiusMachines`, `admitOwner`): the sync's listing, live,
 // and removal. A removal wakes the sync, which lists at once, so a removed machine's thing goes.
 
-import type { FacetHost, PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
-import { admitOwner } from "@earendil-works/pi-roam/v1/server";
+import type { FacetHost, PiRoamPrincipal } from "@dani-k-51/a-pi-roam/v1";
+import { admitOwner } from "@dani-k-51/a-pi-roam/v1/server";
 import { RadiusMachines } from "./own.ts";
 import { RadiusApi } from "./radius-api.ts";
 import { RadiusSync } from "./sync.ts";

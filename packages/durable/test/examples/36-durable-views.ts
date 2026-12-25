@@ -16,10 +16,10 @@ import {
 	openStore,
 	sqliteBackend,
 	str,
-} from "@earendil-works/chord";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { createModels } from "@earendil-works/pi-ai";
+} from "@dani-k-51/chord";
+import { BACKGROUND_CONTEXT } from "@dani-k-51/chord/context";
+import { openNodeSqliteDatabase } from "@dani-k-51/chord/sqlite/node";
+import { createModels } from "@dani-k-51/a-pi-ai";
 import { createRegistry, Harness, ROOT_CONVERSATION_ID } from "../../src/index.ts";
 import { StoreStorage } from "../../src/storage/store/index.ts";
 

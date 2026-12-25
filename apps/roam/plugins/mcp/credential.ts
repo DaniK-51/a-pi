@@ -2,25 +2,25 @@
 // The state is read once; a refresh's rotated tokens are written back under the same token. A file server's credential
 // also names what it signed in for (`FileCredential`). Server code of this plugin only.
 
-import type { Context, Reference, ThingId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
+import type { Context, Reference, ThingId, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
 import {
 	type McpClientMetadataDocuments,
 	type McpOAuthServerStore,
 	type McpOAuthState,
 	mcpNamespace,
-} from "@earendil-works/pi-roam/v1/server";
-import { type Secrets, withSecret } from "@earendil-works/pi-roam/v1/server/secrets";
+} from "@dani-k-51/a-pi-roam/v1/server";
+import { type Secrets, withSecret } from "@dani-k-51/a-pi-roam/v1/server/secrets";
 import type { McpServerKey } from "./contract.ts";
 import { serverKey } from "./own.ts";
 
 /**
- * pi's Client ID Metadata Documents on pi.dev: they list the loopback redirect addresses
+ * pi's Client ID Metadata Documents on github.com/DaniK-51/a-pi: they list the loopback redirect addresses
  * `http://127.0.0.1/callback` and `http://localhost/callback` on any port, so a sign-in returning there may use them
  * where the authorization server takes them; elsewhere Pi registers itself (dynamic client registration).
  */
 const PI_DOCUMENTS: McpClientMetadataDocuments = {
-	baseUrl: "https://pi.dev/oauth",
+	baseUrl: "https://github.com/DaniK-51/a-pi/oauth",
 	listsRedirectUrl: (redirectUrl) => {
 		const url = new URL(redirectUrl);
 		return (
@@ -34,7 +34,7 @@ const PI_DOCUMENTS: McpClientMetadataDocuments = {
 /** How Pi names itself as an OAuth client, the same at a sign-in and at a refresh. */
 export const PI_CLIENT = { clientName: "Pi", clientMetadataDocuments: PI_DOCUMENTS } as const;
 
-/** A finished sign-in's credential: the address it signed in at and pi-mcp's OAuth state there. */
+/** A finished sign-in's credential: the address it signed in at and a-pi-mcp's OAuth state there. */
 export type McpCredential = { readonly url: string; readonly state: McpOAuthState };
 
 /**
@@ -53,7 +53,7 @@ export function targetKey({ alias, url, machine }: FileTarget): McpServerKey {
 	return serverKey(mcpNamespace(alias), url, machine);
 }
 
-/** A finished file server's sign-in: what it was for, and pi-mcp's OAuth state there. */
+/** A finished file server's sign-in: what it was for, and a-pi-mcp's OAuth state there. */
 export type FileCredential = { readonly target: FileTarget; readonly state: McpOAuthState };
 
 /** `state` as the bytes Secrets keeps (its JSON). */
@@ -82,13 +82,13 @@ export class SecretOAuthStore implements McpOAuthServerStore {
 		this.#context = context;
 	}
 
-	/** The state, a copy (pi-mcp may change what it loads). */
+	/** The state, a copy (a-pi-mcp may change what it loads). */
 	async load(): Promise<McpOAuthState> {
 		if (this.#state === undefined) {
 			const reading = withSecret(
 				this.#secrets,
 				{ thing: this.#thing, token: this.#token },
-				// Written by `encodeCredential` from pi-mcp's state: its JSON.
+				// Written by `encodeCredential` from a-pi-mcp's state: its JSON.
 				(bytes) => JSON.parse(new TextDecoder().decode(bytes)) as McpOAuthState,
 				this.#context,
 			);

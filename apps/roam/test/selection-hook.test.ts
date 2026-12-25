@@ -12,10 +12,10 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import type { Discovery } from "@earendil-works/chord/plugins";
-import { BACKGROUND_CONTEXT as context, type PluginManifest, type PluginRow } from "@earendil-works/pi-roam/v1";
-import { ServerCommands, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { ids, testServer } from "@earendil-works/pi-roam/v1/testing";
+import type { Discovery } from "@dani-k-51/chord/plugins";
+import { BACKGROUND_CONTEXT as context, type PluginManifest, type PluginRow } from "@dani-k-51/a-pi-roam/v1";
+import { ServerCommands, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, testServer } from "@dani-k-51/a-pi-roam/v1/testing";
 import type { ConfigSource } from "../src/api/v1/shared/config-layer.ts";
 import { CaptureMoved, withCaptured } from "../src/captured-identity.ts";
 import type { SelectionSnapshot } from "../src/plugin-selection.ts";
@@ -169,12 +169,12 @@ describe("which discovered plugins load", () => {
 
 	it("refuses a discovery that can't be judged: nothing for Chord to install", async () => {
 		const failing = {
-			judge: () => Promise.reject(new Error("pi-roam: out of descriptors")),
+			judge: () => Promise.reject(new Error("a-pi-roam: out of descriptors")),
 			adopt: () => {},
 		};
 		await assert.rejects(
 			new SelectionHook(failing, NO_INPUTS).select(FOUND, context),
-			/pi-roam: the plugins could not be read: pi-roam: out of descriptors/,
+			/a-pi-roam: the plugins could not be read: a-pi-roam: out of descriptors/,
 		);
 	});
 });
@@ -241,7 +241,7 @@ describe("which plugins load on Pi Roam's server", () => {
 	});
 
 	it("a plugin turned off never runs through a shadowed copy of its name", async (t) => {
-		const sharedRoot = await mkdtemp(join(tmpdir(), "pi-roam-shared-"));
+		const sharedRoot = await mkdtemp(join(tmpdir(), "a-pi-roam-shared-"));
 		t.after(() => rm(sharedRoot, { recursive: true, force: true }));
 		const server = await testServer(
 			{ plugins: [], leaveOut: onlyBuiltIns(), bases: "installed", sharedRoot },
@@ -262,7 +262,7 @@ describe("which plugins load on Pi Roam's server", () => {
 	});
 
 	it("lists the shared copy of a folder the Pi's own root has too, shadowed by the Pi's own row", async (t) => {
-		const sharedRoot = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-shared-")));
+		const sharedRoot = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-shared-")));
 		t.after(() => rm(sharedRoot, { recursive: true, force: true }));
 		const server = await testServer(
 			{ plugins: [], leaveOut: onlyBuiltIns(), bases: "installed", sharedRoot },
@@ -287,7 +287,7 @@ describe("which plugins load on Pi Roam's server", () => {
 	});
 
 	it("a name off in pi.json never runs through a shared copy, nor a duplicate added later", async (t) => {
-		const sharedRoot = await mkdtemp(join(tmpdir(), "pi-roam-shared-"));
+		const sharedRoot = await mkdtemp(join(tmpdir(), "a-pi-roam-shared-"));
 		t.after(() => rm(sharedRoot, { recursive: true, force: true }));
 		let server = await testServer({ plugins: [], leaveOut: onlyBuiltIns(), bases: "installed", sharedRoot }, context);
 		t.after(() => server.close(context));
@@ -374,8 +374,8 @@ async function plugin(root: string, folder: string, name: string, on: "on" | "of
 	);
 	await writeFile(
 		join(dir, "server.ts"),
-		`import { contribute, defineFacet, plugin } from "@earendil-works/pi-roam/v1";
-import { ServerCommands } from "@earendil-works/pi-roam/v1/server";
+		`import { contribute, defineFacet, plugin } from "@dani-k-51/a-pi-roam/v1";
+import { ServerCommands } from "@dani-k-51/a-pi-roam/v1/server";
 
 export default defineFacet((host) => {
 	contribute(host, plugin("${name}").id("${folder}-ping"), (self) => {

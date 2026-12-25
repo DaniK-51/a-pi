@@ -1,11 +1,11 @@
 // The probe on the server: the answers a test sets (`ProbeAgents`), which the agents probe
 // (`test/plugins/agents-probe`) serves as `SessionAccess` in the sessions plugin's place; `GET /_probe/principal`,
 // which answers who a request signed in as (401 for nobody: the route is not public); and commands over the data
-// directory's socket for a launched `pi-roam server`, which no test can sign in to: `probe.start` makes a new session
+// directory's socket for a launched `a-pi-roam server`, which no test can sign in to: `probe.start` makes a new session
 // in Pi as the server and starts its worker (held by the server until it closes), answering its session and pid (a real
 // session: the sessions plugin stops the worker of a session that is no workspace), `probe.image` has the last started
 // worker fit an image (`Probe.collectsAfterImage`), `probe.script` has it run a code-mode script (`Probe.script`),
-// `probe.late-loads` checks pi-ai's late loads here and on that worker (`late-loads.ts`), `probe.commit` commits one
+// `probe.late-loads` checks a-pi-ai's late loads here and on that worker (`late-loads.ts`), `probe.commit` commits one
 // row.
 // roam-test: keeps state (what it holds; `src/api/v1/testing/kept-servers.ts`)
 
@@ -26,7 +26,7 @@ import {
 	sessionOf,
 	str,
 	until,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	createModels,
 	Http,
@@ -35,8 +35,8 @@ import {
 	ServerCommands,
 	ServerRuntime,
 	Things,
-} from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import { Probe, ProbeAgents } from "./contract.ts";
 import { bedrockPayload, oauthAsks } from "./late-loads.ts";
 import { probePlugin } from "./plugin.ts";
@@ -133,7 +133,7 @@ export default defineFacet((host) => {
 	contribute(host, probePlugin.id("late-loads"), (self) => {
 		self.contribute(ServerCommands, {
 			name: "probe.late-loads",
-			// pi-ai's late loads here on the server and on the last started worker (`late-loads.ts`).
+			// a-pi-ai's late loads here on the server and on the last started worker (`late-loads.ts`).
 			run: async (ctx) => ({
 				server: {
 					oauth: await oauthAsks(await loadProvider("anthropic")),

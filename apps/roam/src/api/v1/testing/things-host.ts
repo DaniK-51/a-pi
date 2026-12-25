@@ -9,7 +9,7 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+import { openNodeSqliteDatabase } from "@dani-k-51/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT,
 	type ChordStore,
@@ -24,9 +24,9 @@ import {
 	type PluginFacet,
 	Server,
 	sqliteBackend,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey, createHttp, type ServerConfig, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { InMemoryTelemetryContext, NOOP_TELEMETRY_CONTEXT } from "@earendil-works/pi-telemetry";
+} from "@dani-k-51/a-pi-roam/v1";
+import { callerKey, createHttp, type ServerConfig, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+import { InMemoryTelemetryContext, NOOP_TELEMETRY_CONTEXT } from "@dani-k-51/a-pi-telemetry";
 import { type ConfigReader, openConfig } from "../../../config/config-reader.ts";
 import { configPlaces } from "../../../config/places.ts";
 import thingsServer from "../../../things/server.ts";
@@ -146,7 +146,7 @@ export async function thingsHost(
 	more: readonly PluginFacet<PiRoamPrincipal>[] = [],
 	{ at, recording = "recorded", without = [], reloadDrainTimeout, admin, configDir: given }: ThingsHostOptions = {},
 ): Promise<ThingsHost> {
-	const dir = await mkdtemp(join(tmpdir(), "pi-roam-things-"));
+	const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-things-"));
 	// A runtime `more` brings reads no config of this host's: no reader is opened for it.
 	const ownRuntime = more.some(({ name }) => name === RUNTIME.name);
 	const path = at ?? join(dir, "store.sqlite");

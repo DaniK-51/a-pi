@@ -1,23 +1,23 @@
-// pi-ai's login texts in the person's words, on the server, each said as one of Auth's messages (`Said`).
-// pi-ai keeps its English texts because the coding agent's terminal reads the same ones. A text no table lists is
+// a-pi-ai's login texts in the person's words, on the server, each said as one of Auth's messages (`Said`).
+// a-pi-ai keeps its English texts because the coding agent's terminal reads the same ones. A text no table lists is
 // another flow's own, written for the person, and goes as the flow said it; so does the Google AI Ultra plan's notice of
-// Google's Unpaid Services terms, which Google asks for at sign-in: its words stay pi-ai's.
+// Google's Unpaid Services terms, which Google asks for at sign-in: its words stay a-pi-ai's.
 //
-// A pi-ai failure's text may carry what a provider's server answered (a token endpoint's body): for a flow whose
-// failures are pi-ai's, only what `publicText` keeps reaches a page, the part its entry matches or, for a failure no
-// entry has, at most its HTTP status. Entries are pi-ai's texts whole or patterns anchored on pi-ai's own words (except
+// A a-pi-ai failure's text may carry what a provider's server answered (a token endpoint's body): for a flow whose
+// failures are a-pi-ai's, only what `publicText` keeps reaches a page, the part its entry matches or, for a failure no
+// entry has, at most its HTTP status. Entries are a-pi-ai's texts whole or patterns anchored on a-pi-ai's own words (except
 // Copilot's, which start with GitHub's status line, of which only the status is kept), whose match never runs past a
-// status or an OAuth error code into what a server sent after them; `test/pi-ai-sites.ts` pins each to the expression
-// in pi-ai's source that makes it, and every failure pi-ai's OAuth flows can make to an entry or a reason no attempt
+// status or an OAuth error code into what a server sent after them; `test/a-pi-ai-sites.ts` pins each to the expression
+// in a-pi-ai's source that makes it, and every failure a-pi-ai's OAuth flows can make to an entry or a reason no attempt
 // meets it.
 
 import type { Failure, Said, SaidKey } from "./contract.ts";
 
-/** A text of pi-ai's, whole, or a pattern of the texts it makes. */
+/** A text of a-pi-ai's, whole, or a pattern of the texts it makes. */
 type Text = string | RegExp;
 
 /**
- * A question's rule: pi-ai's texts and the message they become; `placeholder: "theirs"` keeps the flow's placeholder (an
+ * A question's rule: a-pi-ai's texts and the message they become; `placeholder: "theirs"` keeps the flow's placeholder (an
  * example the person reads), else its technical one (`code#state`, a loopback address) is left out.
  */
 export type QuestionRule = {
@@ -26,11 +26,11 @@ export type QuestionRule = {
 	readonly placeholder?: "theirs";
 };
 
-/** A choice's rule: pi-ai's texts and the message they become. */
+/** A choice's rule: a-pi-ai's texts and the message they become. */
 export type OptionRule = { readonly said: readonly Text[]; readonly as: SaidKey };
 
 /**
- * A note's rule: pi-ai's texts and the message they become, or `hidden` for a note that only repeats the step above it;
+ * A note's rule: a-pi-ai's texts and the message they become, or `hidden` for a note that only repeats the step above it;
  * `asks: "code"` for the note of a flow that asks for a code alone, not an address.
  */
 export type NoteRule = {
@@ -46,11 +46,11 @@ export type NoteRule = {
 export type Pasted = "code" | "address";
 
 /**
- * A failure's rule: pi-ai's texts and the message they become (another after a code alone was asked for); whether the
- * page shows pi-ai's text below the message (`shown`, for whoever looks into it); and what Try again does: `same`
+ * A failure's rule: a-pi-ai's texts and the message they become (another after a code alone was asked for); whether the
+ * page shows a-pi-ai's text below the message (`shown`, for whoever looks into it); and what Try again does: `same`
  * answers the flow's choice as the person did (the failure was a wrong paste or the moment's), `choose` asks again (the
- * way itself failed, or another way may work: they pick). What of pi-ai's text may leave the server is what its entry
- * matches: a whole text, or a pattern's match, which covers pi-ai's words and a status or an OAuth error code, never
+ * way itself failed, or another way may work: they pick). What of a-pi-ai's text may leave the server is what its entry
+ * matches: a whole text, or a pattern's match, which covers a-pi-ai's words and a status or an OAuth error code, never
  * what a server sent after them; each pattern matches its own match again, so the part the page gets maps the same.
  */
 export type FailureRule = {
@@ -62,7 +62,7 @@ export type FailureRule = {
 	readonly retry: "same" | "choose";
 };
 
-/** The questions pi-ai's flows ask (a prompt's message). */
+/** The questions a-pi-ai's flows ask (a prompt's message). */
 export const QUESTIONS: readonly QuestionRule[] = [
 	{
 		said: ["Select Anthropic login method:", "Select OpenAI Codex login method:", "Sign in to Radius:"],
@@ -89,7 +89,7 @@ export const QUESTIONS: readonly QuestionRule[] = [
 	},
 ];
 
-/** The choices of pi-ai's questions (an option's label). */
+/** The choices of a-pi-ai's questions (an option's label). */
 export const OPTIONS: readonly OptionRule[] = [
 	{
 		said: ["Browser login (default)", "Sign in with browser (recommended)"],
@@ -102,7 +102,7 @@ export const OPTIONS: readonly OptionRule[] = [
 	},
 ];
 
-/** What pi-ai's flows tell on the way (an address's instructions, progress). */
+/** What a-pi-ai's flows tell on the way (an address's instructions, progress). */
 export const NOTES: readonly NoteRule[] = [
 	// Under "Open <provider> to sign in": the question below says what to paste.
 	{
@@ -143,8 +143,8 @@ export const NOTES: readonly NoteRule[] = [
 ];
 
 /**
- * How pi-ai's flows fail (an error's message), first match wins: Copilot's denied and expired device codes before its
- * other device-flow failures. Each pattern starts at pi-ai's own words (but Copilot's, at GitHub's status line), so
+ * How a-pi-ai's flows fail (an error's message), first match wins: Copilot's denied and expired device codes before its
+ * other device-flow failures. Each pattern starts at a-pi-ai's own words (but Copilot's, at GitHub's status line), so
  * what a server answered (the tail) never decides the rule.
  */
 export const FAILURES: readonly FailureRule[] = [
@@ -296,7 +296,7 @@ export const FAILURES: readonly FailureRule[] = [
 	},
 	{
 		said: [
-			// The response pi-ai serializes after these words (a token endpoint's among them) stays on the server.
+			// The response a-pi-ai serializes after these words (a token endpoint's among them) stays on the server.
 			/^Invalid OpenAI Codex device code response(?=: |$)/,
 			/^Invalid OpenAI Codex device auth token response(?=: |$)/,
 			/^Invalid Kimi Code device authorization response(?=: |$)/,
@@ -333,14 +333,14 @@ export const FAILURES: readonly FailureRule[] = [
 		detail: "shown",
 		retry: "choose",
 	},
-	// Node's own text for a request that reached no server (pi-ai's fetch).
+	// Node's own text for a request that reached no server (a-pi-ai's fetch).
 	{
 		said: ["fetch failed"],
 		as: "unreachable",
 		detail: "shown",
 		retry: "choose",
 	},
-	// `publicText`'s for a pi-ai failure no rule takes, with the status it held.
+	// `publicText`'s for a a-pi-ai failure no rule takes, with the status it held.
 	{
 		said: [/^HTTP [1-5]\d\d$/],
 		as: "failedTo",
@@ -385,8 +385,8 @@ export function pastedOf(notes: readonly string[]): Pasted {
 }
 
 /**
- * pi-ai's failure `said` as the person reads it, after the person was asked to paste what `pasted` says: in their words,
- * pi-ai's text below it as `publicText` passes it where its rule shows it; one no rule takes as signing in to the
+ * a-pi-ai's failure `said` as the person reads it, after the person was asked to paste what `pasted` says: in their words,
+ * a-pi-ai's text below it as `publicText` passes it where its rule shows it; one no rule takes as signing in to the
  * provider failing, with at most the status it held.
  */
 export function piAiFailure(said: string, pasted: Pasted): Failure {
@@ -395,7 +395,7 @@ export function piAiFailure(said: string, pasted: Pasted): Failure {
 
 /**
  * Failure `said` (as `publicText` passes it) in the person's words, after the person was asked to paste what `pasted`
- * says (pi-ai's text below it as its entry matches it, where its rule shows it); `undefined` for a text no table lists.
+ * says (a-pi-ai's text below it as its entry matches it, where its rule shows it); `undefined` for a text no table lists.
  */
 export function failureOf(said: string, pasted: Pasted): Failure | undefined {
 	const found = failureEntryOf(said);
@@ -406,9 +406,9 @@ export function failureOf(said: string, pasted: Pasted): Failure | undefined {
 }
 
 /**
- * What of pi-ai's failure `said` may leave the server: a failure a rule takes, as its entry matches it (pi-ai's words
- * and at most a status or an OAuth error code); any other (a text of pi-ai's no rule has yet, a request's or a parser's
- * from below pi-ai) only the HTTP status it held (`HTTP 418`) or nothing, so the person reads that signing in failed and
+ * What of a-pi-ai's failure `said` may leave the server: a failure a rule takes, as its entry matches it (a-pi-ai's words
+ * and at most a status or an OAuth error code); any other (a text of a-pi-ai's no rule has yet, a request's or a parser's
+ * from below a-pi-ai) only the HTTP status it held (`HTTP 418`) or nothing, so the person reads that signing in failed and
  * what a provider's server answered never reaches a page.
  */
 export function publicText(said: string): string {
@@ -418,7 +418,7 @@ export function publicText(said: string): string {
 	return status === undefined ? "" : `HTTP ${status}`;
 }
 
-/** Where pi-ai's texts hold an HTTP status: first (Copilot's), `status=` or `status ` or `(HTTP …)` or `(…)` after it. */
+/** Where a-pi-ai's texts hold an HTTP status: first (Copilot's), `status=` or `status ` or `(HTTP …)` or `(…)` after it. */
 const STATUS = /(?:^|\bstatus[= ]|\(HTTP |\(status |\()([1-5]\d\d)\b/;
 
 /** The failure rule that has `said`, and the part of it its entry matches (a whole text, or a pattern's match). */

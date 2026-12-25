@@ -1,5 +1,5 @@
 {
-	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"$schema": "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-plugin.schema.json",
 	"name": "pi.git",
 	"title": "Git",
 	"description": "Git repositories for version control reviews: a branch's commits from where it left the default branch, the uncommitted changes, and their diffs.",

@@ -2,8 +2,8 @@
 // whether a task can run. The harness, not Durable, wakes due sleeps while the worker lives. The worker stays up while
 // either holds, and the reporter hands both to the server for its start pass.
 
-import { epochOf, type Writable } from "@earendil-works/pi-roam/v1";
-import type { Wake } from "@earendil-works/pi-roam/v1/worker";
+import { epochOf, type Writable } from "@dani-k-51/a-pi-roam/v1";
+import type { Wake } from "@dani-k-51/a-pi-roam/v1/worker";
 import type { Deadline } from "./contract.worker.ts";
 
 /** setTimeout's longest delay; a later deadline is armed again when this one fires. */

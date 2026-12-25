@@ -36,8 +36,8 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ids, type TestThings, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ids, type TestThings, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { WORLD_ROLE_WALKS } from "../../src/things/access-rules.ts";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { ElevationWrites } from "../../src/things/elevations.ts";

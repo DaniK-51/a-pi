@@ -11,16 +11,16 @@ import {
 	type PiRoamPrincipal,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import type { AttemptId } from "@earendil-works/pi-roam/v1/auth";
-import { THINKING_LEVELS } from "@earendil-works/pi-roam/v1/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { AttemptId } from "@dani-k-51/a-pi-roam/v1/auth";
+import { THINKING_LEVELS } from "@dani-k-51/a-pi-roam/v1/harness";
 import {
 	DEFAULT_PROMPT_CACHE,
 	type ModelId,
 	type ModelProvider,
 	type ProviderId,
-} from "@earendil-works/pi-roam/v1/providers";
-import { ModelRows } from "@earendil-works/pi-roam/v1/server/providers";
+} from "@dani-k-51/a-pi-roam/v1/providers";
+import { ModelRows } from "@dani-k-51/a-pi-roam/v1/server/providers";
 import { within } from "./waits.ts";
 
 /** A person, as the kit's cases hold the provider. */
@@ -51,7 +51,7 @@ export type ModelProviderUnderTest = {
 /** Defines the cases of `ModelProvider`'s contract for what `setup` makes, fresh for each case, under `name`. */
 export function modelProviderCases(name: string, setup: (t: TestContext) => Promise<ModelProviderUnderTest>): void {
 	describe(`${name}: a model provider's info, auth and sign-in`, () => {
-		it("shows everyone let in its info (its pi-ai provider, signed in, its models listed) and every model once, by name", async (t) => {
+		it("shows everyone let in its info (its a-pi-ai provider, signed in, its models listed) and every model once, by name", async (t) => {
 			const under = await setup(t);
 			const { info, list } = await holding(under, under.reader, async (ref) => {
 				const models = await ref.models.watch(context);

@@ -16,10 +16,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet, type ThingId, Translations } from "@earendil-works/pi-roam/v1";
-import { PHONE } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage, ComponentPageOptions } from "@earendil-works/pi-roam/v1/testing/component";
-import { DescriptionIcon, thingPage } from "@earendil-works/pi-roam/v1/web";
+import { BACKGROUND_CONTEXT as context, defineFacet, type ThingId, Translations } from "@dani-k-51/a-pi-roam/v1";
+import { PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ComponentPage, ComponentPageOptions } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { DescriptionIcon, thingPage } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { at, codingPage, written } from "../../../test/coding-page.tsx";

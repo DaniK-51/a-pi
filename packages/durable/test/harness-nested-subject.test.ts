@@ -15,7 +15,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setImmediate } from "node:timers/promises";
-import { type AssistantMessage, fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-ai";
+import { type AssistantMessage, fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-ai";
 import {
 	AssistantEntry,
 	defineExtension,
@@ -29,8 +29,8 @@ import {
 	type ToolRegistration,
 	ToolResultEntry,
 	ToolTask,
-} from "@earendil-works/pi-durable";
-import { obj, opt, str } from "@earendil-works/pi-schema";
+} from "@dani-k-51/a-pi-durable";
+import { obj, opt, str } from "@dani-k-51/a-pi-schema";
 import { afterEach, describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { type ChatSetup, chatSetup, openChat } from "./chat-support.ts";
@@ -102,7 +102,7 @@ afterEach(async () => {
 });
 
 async function sqlitePath(): Promise<string> {
-	const directory = await mkdtemp(join(tmpdir(), "pi-durable-nested-subject-"));
+	const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-nested-subject-"));
 	directories.add(directory);
 	return join(directory, "session.sqlite");
 }

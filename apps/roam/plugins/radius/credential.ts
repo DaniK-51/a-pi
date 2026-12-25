@@ -1,5 +1,5 @@
 // The Pi's own Radius credential (`RadiusCredential`): the Secrets token the Pi signed in to Radius with, and one
-// request's auth from it, refreshed through pi-ai under the row's lease as a model provider's is.
+// request's auth from it, refreshed through a-pi-ai under the row's lease as a model provider's is.
 // The sign-in serializes its choices and gives each a fresh `signIn` id: only that choice's authorization is answered.
 // As it opens, every secret of the Radius thing but the selected one goes (a replacement or an interrupted sign-in put
 // one); with none selected, the sign-in removes them all. Server code of this plugin only, after the owner's check;
@@ -27,17 +27,17 @@ import {
 	ThingId,
 	union,
 	unknown,
-} from "@earendil-works/pi-roam/v1";
-import { RequestAuth } from "@earendil-works/pi-roam/v1/providers";
-import { ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { RequestAuth } from "@dani-k-51/a-pi-roam/v1/providers";
+import { ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	authorizeStored,
 	CredentialChange,
 	type CredentialRow,
 	type StoredCredential,
 	settleStored,
-} from "@earendil-works/pi-roam/v1/server/providers";
-import { Secrets, valueUnavailable, withSecret } from "@earendil-works/pi-roam/v1/server/secrets";
+} from "@dani-k-51/a-pi-roam/v1/server/providers";
+import { Secrets, valueUnavailable, withSecret } from "@dani-k-51/a-pi-roam/v1/server/secrets";
 import { radiusPlugin } from "./plugin.ts";
 import { radiusProviderLoader } from "./radius-provider.ts";
 
@@ -57,7 +57,7 @@ export const RadiusCredential = radiusPlugin.local("credential", {
 		/** Changes the row while it selects `token`; whether it did (`authorizeStored`'s writes after a reload). */
 		settle: method(obj({ token: str(), change: CredentialChange }), bool()),
 		/**
-		 * Sign-in `signIn`'s pi-ai credential, plaintext, for a restore's carry-over (`restore-carry-over.ts`); `null`
+		 * Sign-in `signIn`'s a-pi-ai credential, plaintext, for a restore's carry-over (`restore-carry-over.ts`); `null`
 		 * once it is not current or its secret can't be read here (a restored Pi's, sealed with the old machine's key).
 		 */
 		credential: method(obj({ signIn: str({ min: 1 }) }), union([unknown(), nul()])),

@@ -11,10 +11,10 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { withAbortSignal } from "@earendil-works/chord/context";
-import { BACKGROUND_CONTEXT as context, map, unknown } from "@earendil-works/pi-roam/v1";
-import { defineConfigFile } from "@earendil-works/pi-roam/v1/server";
-import { within } from "@earendil-works/pi-roam/v1/testing";
+import { withAbortSignal } from "@dani-k-51/chord/context";
+import { BACKGROUND_CONTEXT as context, map, unknown } from "@dani-k-51/a-pi-roam/v1";
+import { defineConfigFile } from "@dani-k-51/a-pi-roam/v1/server";
+import { within } from "@dani-k-51/a-pi-roam/v1/testing";
 import type { PluginPath } from "../../src/api/v1/shared/ids.ts";
 import { ATTACH_DECLARED, CONFIG_FILE, type ConfigCheck } from "../../src/config/config-file.ts";
 import { type ConfigReader, openConfig } from "../../src/config/config-reader.ts";
@@ -27,7 +27,7 @@ import { recording } from "../observer.ts";
 
 /** A reader on a case's own folders (ownership unchecked), `pi.json` written `{}` first; closed after the case. */
 async function opened(t: TestContext, io: ConfigIo = NODE_IO): Promise<{ reader: ConfigReader; pi: string }> {
-	const root = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-config-check-")));
+	const root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-config-check-")));
 	t.after(() => rm(root, { recursive: true, force: true }));
 	await mkdir(join(root, "config"));
 	const pi = join(root, "config", "pi.json");

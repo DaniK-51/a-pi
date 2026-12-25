@@ -20,9 +20,9 @@ import {
 	type WithTicks,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { type AttemptId, flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { builtInKindOf } from "@earendil-works/pi-roam/v1/providers";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type AttemptId, flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
+import { builtInKindOf } from "@dani-k-51/a-pi-roam/v1/providers";
 import {
 	makeThing,
 	makeWorkspace,
@@ -30,9 +30,9 @@ import {
 	ServerCommands,
 	Things,
 	thingIdFor,
-} from "@earendil-works/pi-roam/v1/server";
-import { CredentialFlows, CredentialSignIns, OAUTH_CALLBACK_PATH } from "@earendil-works/pi-roam/v1/server/auth";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1/server";
+import { CredentialFlows, CredentialSignIns, OAUTH_CALLBACK_PATH } from "@dani-k-51/a-pi-roam/v1/server/auth";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	owner as machineOwner,
 	person,
@@ -41,7 +41,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import {
 	ORGANIZATION,
 	ORGANIZATION_NAME,
@@ -116,11 +116,11 @@ async function oneOf(kind: KindName, ctx: Ctx<PiRoamPrincipal>): Promise<ThingId
 	return until((await ctx.get(OneThing, { kind })).thing, (thing) => thing !== "", within(`the one ${kind}`, ctx));
 }
 
-/** pi-ai's Radius flow's way by device code, which the start answers its choice of way with. */
+/** a-pi-ai's Radius flow's way by device code, which the start answers its choice of way with. */
 const BY_DEVICE_CODE = { kind: "option", option: "device-code" } as const;
 
 /**
- * Finishes `flow` by device code (approved at once: the start answers pi-ai's choice of way, so nothing is asked), or
+ * Finishes `flow` by device code (approved at once: the start answers a-pi-ai's choice of way, so nothing is asked), or
  * by API key for a Radius login (its key asked and answered).
  */
 function finishedSignIn(method: "oauth" | "api_key", who: Person = owner, flow = LOGIN_FLOW): Promise<AttemptId> {
@@ -171,7 +171,7 @@ function saying(key: string) {
 	return (error: { details?: { message?: { key?: string } } }) => error.details?.message?.key === key;
 }
 
-/** pi-ai's Radius model provider kind: a Radius login, with a sign-in of its own. */
+/** a-pi-ai's Radius model provider kind: a Radius login, with a sign-in of its own. */
 const RadiusLogin = builtInKindOf("radius")!;
 
 describe("the Pi's Radius sign-in's flow and Manage", () => {
@@ -397,7 +397,7 @@ describe("the Pi's sign-in to Radius", () => {
 	it("refuses a finished sign-in issued by another gateway without sending it anything", async () => {
 		const other = await startOAuthRadius();
 		try {
-			// Pi pins the destination at startup. pi-ai reads the environment again at login and at adoption.
+			// Pi pins the destination at startup. a-pi-ai reads the environment again at login and at adoption.
 			for (const atAdoption of [radius.gateway, other.gateway]) {
 				process.env.PI_ROAM_RADIUS_GATEWAY = other.gateway;
 				const attempt = await finishedSignIn("oauth");

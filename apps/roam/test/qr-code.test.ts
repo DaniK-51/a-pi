@@ -60,8 +60,8 @@ describe("qrCode", () => {
 		}
 	});
 
-	it("draws a short link as pinned: the code macOS's QR reader decodes to https://pi.dev/", () => {
-		assert.deepEqual(picture(qrCode({ text: "https://pi.dev/" })), [
+	it("draws a short link as pinned: the code macOS's QR reader decodes to https://github.com/DaniK-51/a-pi/", () => {
+		assert.deepEqual(picture(qrCode({ text: "https://github.com/DaniK-51/a-pi/" })), [
 			"#######.#.##.###..#######",
 			"#.....#.##.#.#..#.#.....#",
 			"#.###.#..#.##...#.#.###.#",

@@ -11,9 +11,9 @@ import { mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import type { Context } from "@earendil-works/chord/context";
-import { discoverPlugins } from "@earendil-works/chord/plugins";
-import { BACKGROUND_CONTEXT as context, type PluginName, type PluginPath } from "@earendil-works/pi-roam/v1";
+import type { Context } from "@dani-k-51/chord/context";
+import { discoverPlugins } from "@dani-k-51/chord/plugins";
+import { BACKGROUND_CONTEXT as context, type PluginName, type PluginPath } from "@dani-k-51/a-pi-roam/v1";
 import type { AppliedIdentity } from "../src/applied-plugins.ts";
 import type { AppliedRollout } from "../src/applying.ts";
 import { CaptureMoved, capturedIn, changedIdentity, targetWords } from "../src/captured-identity.ts";
@@ -136,7 +136,7 @@ describe("Check again on real folders", () => {
 	let root: string;
 
 	before(async () => {
-		root = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-recheck-")));
+		root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-recheck-")));
 	});
 
 	after(() => rm(root, { recursive: true, force: true }));

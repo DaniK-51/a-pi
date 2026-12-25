@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
 import { identityOf, memberNameOf } from "../identity.ts";
 
 /** The scripted answer: a status and a JSON body. */

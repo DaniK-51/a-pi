@@ -7,9 +7,9 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type Reference, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, type Reference, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { makeWorkspace, Things } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	Place,
 	TEST_MODEL_PROVIDER,
@@ -18,9 +18,9 @@ import {
 	type TestServer,
 	testHarness,
 	testServer,
-} from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-roam/v1/worker";
-import { HeldThings } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-roam/v1/worker";
+import { HeldThings } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 
 /** The Markdown documents plugin's folder: its worker facet is the session's. */

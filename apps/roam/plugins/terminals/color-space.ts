@@ -1,7 +1,7 @@
 // Oklab, OKLCH and OKHSL to and from sRGB: the colour maths the terminal's palette (`terminal-palette.ts`) is built in.
 //
 // An intentional copy of `packages/tui/src/oklab.ts` and `packages/tui/src/colors.ts`, which stay the origin, without
-// pi-tui's `Color` union, which the page doesn't use, and its range checks, which guard pi-tui's public API. A change
+// a-pi-tui's `Color` union, which the page doesn't use, and its range checks, which guard a-pi-tui's public API. A change
 // there is mirrored here (`test/color-space.test.ts` pins values computed by the originals).
 //
 // Oklab and OKHSL are Björn Ottosson's color spaces; OKHSL's saturation is relative to the sRGB gamut at each hue and

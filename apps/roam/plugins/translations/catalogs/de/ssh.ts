@@ -1,7 +1,7 @@
 // German catalog for pi.ssh.
 
-import type { MessagesOf, Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/ssh";
+import type { MessagesOf, Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/ssh";
 
 export const catalog = {
 	namespace: "pi.ssh",
@@ -101,7 +101,7 @@ export const catalog = {
 		signInRefused: (methods: string) =>
 			`Die Anmeldung beim Host ist fehlgeschlagen: Prüfe den Benutzer und das Passwort oder den Schlüssel. Der Host bietet an: ${methods}.`,
 		noDaemon: (system: string) =>
-			`Pi kann auf dem System dieses Hosts (${system}) nicht laufen: Dieses Pi hat keinen passenden pi-env-Daemon.`,
+			`Pi kann auf dem System dieses Hosts (${system}) nicht laufen: Dieses Pi hat keinen passenden a-pi-env-Daemon.`,
 		noAgent:
 			"ssh-agent ist auf diesem Rechner nicht verfügbar, wird aber für einen Schlüssel benötigt: Installiere den ssh-agent von OpenSSH oder melde dich mit einem Passwort an.",
 		connectFailed: "Die Verbindung zum Host ist fehlgeschlagen: Die Details enthalten die Meldung von ssh.",

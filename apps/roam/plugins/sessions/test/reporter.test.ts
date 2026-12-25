@@ -16,10 +16,10 @@ import {
 	type Reference,
 	type RegistryValue,
 	type Writable,
-} from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import type { ConversationView, LiveState, WatchCall } from "@earendil-works/pi-roam/v1/worker";
-import type { OpenHarness, SessionSettings } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { ConversationView, LiveState, WatchCall } from "@dani-k-51/a-pi-roam/v1/worker";
+import type { OpenHarness, SessionSettings } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import type { Spend } from "../contract.ts";
 import type { OwnAgent, Report } from "../own.ts";
 import { Reporter } from "../reporter.ts";
@@ -286,7 +286,7 @@ describe("the reporter's observations", () => {
 	});
 });
 
-/** A usage bucket of pi-ai's shape costing `total` dollars: a tenth input, half output, the rest cache reads. */
+/** A usage bucket of a-pi-ai's shape costing `total` dollars: a tenth input, half output, the rest cache reads. */
 function usage(total: number) {
 	return { cost: { input: total / 10, output: total / 2, cacheRead: (total * 2) / 5, cacheWrite: 0, total } };
 }

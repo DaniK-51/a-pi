@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import type { McpTransport } from "../contract.ts";
 import { sameTransport } from "../own.ts";
 import { checkedTransport, draftOf, NO_DRAFT, nameOf } from "../transport-draft.ts";
@@ -60,7 +60,7 @@ describe("the fields' text", () => {
 describe("a new server's name", () => {
 	it("is the address's host, or the package or script a command starts, else the program", () => {
 		assert.equal(nameOf({ kind: "http", url: "https://mcp.acme.dev/mcp" }), "acme");
-		assert.equal(nameOf({ kind: "http", url: "https://radius.pi.dev/mcp" }), "radius");
+		assert.equal(nameOf({ kind: "http", url: "https://radius.github.com/DaniK-51/a-pi/mcp" }), "radius");
 		assert.equal(nameOf({ kind: "http", url: "https://acme.dev/mcp" }), "acme");
 		assert.equal(nameOf({ kind: "http", url: "http://localhost:8080/mcp" }), "localhost");
 		assert.equal(nameOf({ kind: "http", url: "http://127.0.0.1:8080/mcp" }), "127.0.0.1");

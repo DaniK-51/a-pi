@@ -139,14 +139,14 @@ describe("the component tests' jobs", () => {
 	const plugins = (file: string) => (Number(/p(\d)/.exec(file)![1]) % 2 === 0 ? "" : "test/plugins/other");
 
 	it("are of the files that import the component tests' API, whatever the quotes", () => {
-		const api = "@earendil-works/pi-roam/v1/testing/component";
+		const api = "@dani-k-51/a-pi-roam/v1/testing/component";
 		for (const line of [
 			`import { componentPage } from "${api}";`,
 			`import { componentPage } from '${api}'`,
 			`import "${api}";`,
 		])
 			assert.equal(importsPage(line), true, line);
-		assert.equal(importsPage('import { ids } from "@earendil-works/pi-roam/v1/testing";'), false);
+		assert.equal(importsPage('import { ids } from "@dani-k-51/a-pi-roam/v1/testing";'), false);
 	});
 
 	it("are of a file whose helper under a test folder opens the page, never of one whose subject would", async () => {
@@ -154,10 +154,10 @@ describe("the component tests' jobs", () => {
 		try {
 			await mkdir(join(folder, "test"));
 			const write = (name: string, source: string) => writeFile(join(folder, name), source);
-			await write("test/page.tsx", 'import "@earendil-works/pi-roam/v1/testing/component";');
+			await write("test/page.tsx", 'import "@dani-k-51/a-pi-roam/v1/testing/component";');
 			await write("test/again.ts", 'export * from "./page.tsx";\nimport "./by-helper.test.tsx";');
 			await write("test/by-helper.test.tsx", 'import { opened } from "./again.ts";');
-			await write("view.tsx", 'import "@earendil-works/pi-roam/v1/testing/component";');
+			await write("view.tsx", 'import "@dani-k-51/a-pi-roam/v1/testing/component";');
 			await write("test/plain.test.tsx", 'import "../view.tsx";\nimport "./gone.ts";');
 			await write("test/server.test.ts", 'import "./page.tsx";');
 			const found = (name: string) => isComponentTest(join(folder, "test", name));
@@ -362,10 +362,10 @@ describe("the run's facet build cache", () => {
 	}
 
 	/** The facet caches the runner made in `dir` and left. */
-	const madeIn = (dir: string): string[] => readdirSync(dir).filter((name) => name.startsWith("pi-roam-facet-cache-"));
+	const madeIn = (dir: string): string[] => readdirSync(dir).filter((name) => name.startsWith("a-pi-roam-facet-cache-"));
 
 	it("gives every job a folder of its own made for the run, removed when it ends; one the caller names is kept", () => {
-		const dir = mkdtempSync(join(tmpdir(), "pi-roam-test-plan-"));
+		const dir = mkdtempSync(join(tmpdir(), "a-pi-roam-test-plan-"));
 		try {
 			const run = runWith(dir, "pass", undefined);
 			assert.equal(run.code, 0);
@@ -385,7 +385,7 @@ describe("the run's facet build cache", () => {
 
 	for (const ending of ["file crash", "log error", "spawn error"] as const) {
 		it(`removes its own folder and keeps the caller's when a job fails: ${ending}`, () => {
-			const dir = mkdtempSync(join(tmpdir(), "pi-roam-test-plan-"));
+			const dir = mkdtempSync(join(tmpdir(), "a-pi-roam-test-plan-"));
 			try {
 				const own = runWith(dir, ending, undefined);
 				assert.equal(own.code, 1, own.output);
@@ -410,7 +410,7 @@ const ROAM = fileURLToPath(new URL("..", import.meta.url));
 
 describe("the runner's options", () => {
 	it("takes --name and --node-arg before or after a file", () => {
-		const dir = mkdtempSync(join(tmpdir(), "pi-roam-test-options-"));
+		const dir = mkdtempSync(join(tmpdir(), "a-pi-roam-test-options-"));
 		try {
 			const file = join(dir, "options.test.mjs");
 			writeFileSync(
@@ -444,7 +444,7 @@ describe("the runner's options", () => {
 
 describe("the runner's look at the installed packages", () => {
 	it("ends the run before anything runs when they differ from package-lock.json, saying so in one line", () => {
-		const root = realpathSync(mkdtempSync(join(tmpdir(), "pi-roam-test-installed-")));
+		const root = realpathSync(mkdtempSync(join(tmpdir(), "a-pi-roam-test-installed-")));
 		try {
 			// The runner in a checkout of its own, whose packages it can't load: the look comes first.
 			const roam = join(root, "apps", "roam");
@@ -484,7 +484,7 @@ describe("the runner's look at the installed packages", () => {
 
 describe("the runner's report", () => {
 	it("keeps every case and the last failure's stack even when an open interval needs force exit", () => {
-		const dir = mkdtempSync(join(tmpdir(), "pi-roam-test-report-"));
+		const dir = mkdtempSync(join(tmpdir(), "a-pi-roam-test-report-"));
 		try {
 			const file = join(dir, "report.test.mjs");
 			// More than a pipe can hold. The interval would keep the file alive past the job limit without force exit.

@@ -29,9 +29,9 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { setRowFacts, ThingKinds, Things, thingServer, workspaceServer } from "@earendil-works/pi-roam/v1/server";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { setRowFacts, ThingKinds, Things, thingServer, workspaceServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { ThingsStore, WorkspaceKinds } from "../../src/things/contract.server.ts";
 import { thingsPlugin } from "../../src/things/plugin.ts";
 import { RowFacts } from "../../src/things/row-facts.ts";

@@ -18,10 +18,10 @@ import {
 	type Reference,
 	resolvedPath,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { type FileError, placedFolder, type Result, type Things } from "@earendil-works/pi-roam/v1/server";
-import { type MachineHost, type MachineKeep, reachMachine } from "@earendil-works/pi-roam/v1/server/environments";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import { type FileError, placedFolder, type Result, type Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { type MachineHost, type MachineKeep, reachMachine } from "@dani-k-51/a-pi-roam/v1/server/environments";
 import type { ReadFailure } from "./contract.ts";
 import { messages } from "./messages.ts";
 

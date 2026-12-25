@@ -1,7 +1,7 @@
 // What each of Pi Roam's entry points exports at run time, pinned (docs/target-api.md §2): the base's own names, beside
 // the packages they re-export: `/v1` Chord's plugin surface less its definers of names (`plugin()` makes every name)
-// and pi-schema's root whole, `/v1/server` Chord's HTTP surface and Durable's and pi-ai's roots whole, `/v1/worker`
-// Durable's and pi-ai's roots whole, `/v1/web` Chord's React bindings; `/v1/web/kit` re-exports nothing. A built-in
+// and a-pi-schema's root whole, `/v1/server` Chord's HTTP surface and Durable's and a-pi-ai's roots whole, `/v1/worker`
+// Durable's and a-pi-ai's roots whole, `/v1/web` Chord's React bindings; `/v1/web/kit` re-exports nothing. A built-in
 // plugin's names are its contract subpaths', never an entry point's (`api-surface.test.ts`). A change that adds a name
 // to an entry point adds it here in the same change, so every promise the API makes is a deliberate one. Types leave no
 // trace at run time: a type an entry point exports is checked only by its importers (the type check of Pi Roam, its
@@ -13,18 +13,18 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import * as chord from "@earendil-works/chord";
-import * as http from "@earendil-works/chord/http";
-import * as react from "@earendil-works/chord/react";
-import * as ai from "@earendil-works/pi-ai";
-import * as durable from "@earendil-works/pi-durable";
-import * as v1 from "@earendil-works/pi-roam/v1";
-import * as server from "@earendil-works/pi-roam/v1/server";
-import * as testing from "@earendil-works/pi-roam/v1/testing";
-import * as web from "@earendil-works/pi-roam/v1/web";
-import * as kit from "@earendil-works/pi-roam/v1/web/kit";
-import * as worker from "@earendil-works/pi-roam/v1/worker";
-import * as schema from "@earendil-works/pi-schema";
+import * as chord from "@dani-k-51/chord";
+import * as http from "@dani-k-51/chord/http";
+import * as react from "@dani-k-51/chord/react";
+import * as ai from "@dani-k-51/a-pi-ai";
+import * as durable from "@dani-k-51/a-pi-durable";
+import * as v1 from "@dani-k-51/a-pi-roam/v1";
+import * as server from "@dani-k-51/a-pi-roam/v1/server";
+import * as testing from "@dani-k-51/a-pi-roam/v1/testing";
+import * as web from "@dani-k-51/a-pi-roam/v1/web";
+import * as kit from "@dani-k-51/a-pi-roam/v1/web/kit";
+import * as worker from "@dani-k-51/a-pi-roam/v1/worker";
+import * as schema from "@dani-k-51/a-pi-schema";
 import { parseAst } from "rolldown/parseAst";
 
 /** `module`'s exported names that none of `surfaces` exports, sorted. */
@@ -40,7 +40,7 @@ function missing(module: object, surface: object): string[] {
 }
 
 describe("the entry points", () => {
-	it("`/v1`: Chord's plugin surface less its definers of names, pi-schema's root, and Pi Roam's own names", () => {
+	it("`/v1`: Chord's plugin surface less its definers of names, a-pi-schema's root, and Pi Roam's own names", () => {
 		// A plugin names what it declares through `plugin()` (target §2, "Names"); the base declares its `pi.` names with
 		// Chord's definers directly. A hold's followed members are the base's to work out (`read`, `held.ts`). A page's
 		// reload state is the base's (hot swap): Chord's reader hooks and the base's held store settle by themselves.
@@ -369,7 +369,7 @@ describe("the entry points", () => {
 		]);
 	});
 
-	it("one uuidv7 in every /v1* entry that has one: Chord's, also where pi-ai's root is re-exported whole", () => {
+	it("one uuidv7 in every /v1* entry that has one: Chord's, also where a-pi-ai's root is re-exported whole", () => {
 		// Each entry's export by name, read off the module: the entries' types differ, most have none.
 		const minted = Object.entries({ v1, server, worker, web, testing })
 			.map(([name, entry]) => [name, Reflect.get(entry, "uuidv7")] as const)
@@ -382,7 +382,7 @@ describe("the entry points", () => {
 		assert.notEqual(ai.uuidv7, chord.uuidv7);
 	});
 
-	it("`/v1/server`: Chord's HTTP surface, Durable's and pi-ai's roots, and Pi Roam's own names", () => {
+	it("`/v1/server`: Chord's HTTP surface, Durable's and a-pi-ai's roots, and Pi Roam's own names", () => {
 		for (const surface of [http, ai, durable]) assert.deepEqual(missing(server, surface), []);
 		assert.deepEqual(own(server, http, ai, durable), [
 			"ConfigFiles",
@@ -562,7 +562,7 @@ describe("the entry points", () => {
 		]);
 	});
 
-	it("`/v1/worker`: Durable's and pi-ai's roots, and Pi Roam's own names", () => {
+	it("`/v1/worker`: Durable's and a-pi-ai's roots, and Pi Roam's own names", () => {
 		for (const surface of [ai, durable]) assert.deepEqual(missing(worker, surface), []);
 		assert.deepEqual(own(worker, ai, durable), [
 			"AskElevation",

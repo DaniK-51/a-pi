@@ -20,9 +20,9 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { ids, type KindServer, kindServer, refused, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, type KindServer, kindServer, refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { BOXES, TestBox } from "../../../test/test-machine.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { BOARD, Board } from "../../../test/things/kinds.ts";

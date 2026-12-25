@@ -31,14 +31,14 @@ import {
 	reportError,
 	Session,
 	type SessionId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import type {
 	PluginScript,
 	RolloutHost,
 	StartedWorker,
 	WorkerRunner,
 	WorkerState,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1/server";
 import { type RunnerRuntime, WorkerProcess } from "./worker-process.ts";
 
 /**
@@ -253,7 +253,7 @@ export class LocalRunner implements WorkerRunner {
 		const { session } = queue;
 		const runtime = this.#runtime();
 		const dir = this.#dirOf(session);
-		const lock = `pi-roam-session:${dir}`;
+		const lock = `a-pi-roam-session:${dir}`;
 		const scripts = await runtime.workerScripts(context);
 		// After the last wait, in the step that forks: a close that started meanwhile found no worker to stop.
 		if (this.#closing) throw closed();
@@ -299,7 +299,7 @@ export class LocalRunner implements WorkerRunner {
 			return;
 		}
 		this.#recovered(queue);
-		reportError(`pi-roam runner: ${queue.session}: worker`, `${lost}; its next start forks again`, context);
+		reportError(`a-pi-roam runner: ${queue.session}: worker`, `${lost}; its next start forks again`, context);
 	}
 
 	/**
@@ -309,7 +309,7 @@ export class LocalRunner implements WorkerRunner {
 	 */
 	#fail(queue: WorkerQueue, reason: string, context: Context): void {
 		queue.failed = reason;
-		reportError(`pi-roam runner: ${queue.session}: worker`, reason, context);
+		reportError(`a-pi-roam runner: ${queue.session}: worker`, reason, context);
 		if (this.#closing) return;
 		const now = performance.now();
 		const before = queue.failures;

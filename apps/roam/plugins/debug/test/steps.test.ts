@@ -44,7 +44,7 @@ describe("steps", () => {
 		);
 	});
 
-	it("keeps the nested calls a tool recorded in pi-ai's record, arguments left out when omitted", () => {
+	it("keeps the nested calls a tool recorded in a-pi-ai's record, arguments left out when omitted", () => {
 		const result = entry(10, "pi.tool-result", [
 			{
 				role: "toolResult",

@@ -2,8 +2,8 @@
 // (its thing still the nearest given, its reference live with Use, the switch on now), so a call a script made after
 // the harness dropped the tools is refused; a call already running finishes.
 
-import { type Context, forbidden, until, withTicks } from "@earendil-works/pi-roam/v1";
-import type { CodeModeTool, HeldThing } from "@earendil-works/pi-roam/v1/worker/harness";
+import { type Context, forbidden, until, withTicks } from "@dani-k-51/a-pi-roam/v1";
+import type { CodeModeTool, HeldThing } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import type { SubagentToolsId, SubagentToolsKind } from "./contract.ts";
 
 /** A subagent tools thing the agent holds. */

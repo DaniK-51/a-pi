@@ -3,7 +3,7 @@
 // as the steps view shows it (`CallLine`, opening the script's step). While the script runs it re-renders at the
 // frames that change its live nested slots.
 
-import { useRegistry } from "@earendil-works/pi-roam/v1/web";
+import { useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import { callStatus, liveNested, toolCallOf } from "../cards.ts";
 import { type NestedCall, ToolCards } from "../contract.web.ts";

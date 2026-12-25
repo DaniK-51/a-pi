@@ -22,14 +22,14 @@
 // generation's code; what the page shows comes back from page state, slots, the address and the held references.
 
 import "./page.css";
-import { reloadState } from "@earendil-works/chord";
-import { HostProvider, useHost } from "@earendil-works/chord/react";
-import { startPage } from "@earendil-works/chord/web";
-import * as ElanorMarkdown from "@earendil-works/elanor-markdown/react";
-import * as Elanor from "@earendil-works/elanor-react";
-import type { ConnectionState, Host, PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
-import { useRegistry } from "@earendil-works/pi-roam/v1/web";
-import { PageRoot } from "@earendil-works/pi-roam/v1/web/kit";
+import { reloadState } from "@dani-k-51/chord";
+import { HostProvider, useHost } from "@dani-k-51/chord/react";
+import { startPage } from "@dani-k-51/chord/web";
+import * as ElanorMarkdown from "@dani-k-51/elanor-markdown/react";
+import * as Elanor from "@dani-k-51/elanor-react";
+import type { ConnectionState, Host, PiRoamPrincipal } from "@dani-k-51/a-pi-roam/v1";
+import { useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+import { PageRoot } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import type { ReactNode } from "react";
 import * as ReactDomClient from "react-dom/client";
 import { setReportSink } from "../api/v1/shared/report-sink.ts";

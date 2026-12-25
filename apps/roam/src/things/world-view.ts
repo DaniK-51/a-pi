@@ -44,7 +44,7 @@ import {
 	type ThingId,
 	type ThingOrWorkspaceId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import type { Caches, PlaceLine, ThingLine, WorkspaceLine } from "./caches.ts";
 import type { Attention, RowSummary } from "./contract.ts";
 import { foldName } from "./fold.ts";

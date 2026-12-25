@@ -7,9 +7,9 @@ import {
 	type PiRoamPrincipal,
 	type PluginFacet,
 	type Reference,
-} from "@earendil-works/pi-roam/v1";
-import { ServerRuntime, WorkerRunners } from "@earendil-works/pi-roam/v1/server";
-import { standInConfig } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ServerRuntime, WorkerRunners } from "@dani-k-51/a-pi-roam/v1/server";
+import { standInConfig } from "@dani-k-51/a-pi-roam/v1/testing";
 import { type SessionsServer as Shared, sessionsServer as shared } from "../../../test/sessions-server.ts";
 import type { Recording } from "../../../test/things/world.ts";
 import sessionsFacet from "../server.ts";

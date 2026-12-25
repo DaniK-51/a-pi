@@ -2,10 +2,10 @@
 // as it changes, and the scheduler's inspection (each task's record, why one is blocked, the queued and placed
 // inputs), loaded again at each tick.
 
-import type { TaskGraph, TaskGraphNode } from "@earendil-works/pi-durable";
-import type { Context } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { useMessages } from "@earendil-works/pi-roam/v1/web";
+import type { TaskGraph, TaskGraphNode } from "@dani-k-51/a-pi-durable";
+import type { Context } from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 import { useCallback } from "react";
 import styles from "./info.module.css";
 import { type Debug, useLoad } from "./loads.ts";

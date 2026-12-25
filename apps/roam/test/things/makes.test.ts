@@ -22,7 +22,7 @@ import {
 	type Role,
 	type TableItem,
 	viewer,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import type { KindFacts } from "../../src/things/kind-facts.ts";
 import { catalogOf, makesOf, mayMakeKind, sameCatalog, sameMakes } from "../../src/things/makes.ts";
 import type { LockGate } from "../../src/things/policy.ts";

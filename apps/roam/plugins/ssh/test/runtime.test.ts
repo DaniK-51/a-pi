@@ -11,8 +11,8 @@ import { createServer } from "node:net";
 import { tmpdir, userInfo } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { isChordError } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { isChordError } from "@dani-k-51/a-pi-roam/v1";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { longTemp } from "../../../test/long-temp.ts";
 import { SshHost } from "../contract.ts";
 import { masterSocket } from "../master.ts";
@@ -29,7 +29,7 @@ let runtime: HostRuntime;
 before(async () => {
 	if (SSHD_SKIP !== false) return;
 	sshd = await startSshd({ passwords: true });
-	dir = await mkdtemp(join(tmpdir(), "pi-roam-ssh-runtime-"));
+	dir = await mkdtemp(join(tmpdir(), "a-pi-roam-ssh-runtime-"));
 	await mkdir(join(dir, "data"), { mode: 0o700 });
 	runtime = await HostRuntime.start(join(dir, "data"));
 });
@@ -46,8 +46,8 @@ async function target() {
 	const configFile = join(dir, "route");
 	await writeRoute(configFile, address, "password");
 	const knownHostsFile = join(dir, "known_hosts");
-	await writeFile(knownHostsFile, `pi-roam-ssh-runtime ${sshd.hostKey}\n`);
-	return { ...address, configFile, knownHostsFile, hostKeyAlias: "pi-roam-ssh-runtime" };
+	await writeFile(knownHostsFile, `a-pi-roam-ssh-runtime ${sshd.hostKey}\n`);
+	return { ...address, configFile, knownHostsFile, hostKeyAlias: "a-pi-roam-ssh-runtime" };
 }
 
 /** A wrong password's bytes. */
@@ -117,7 +117,7 @@ describe("the runtime's folder", { skip: process.platform === "win32" }, () => {
 
 describe("the runtime on Windows", { skip: process.platform !== "win32" }, () => {
 	it("refuses to start, for good, saying Pi Roam on Windows is in progress", async () => {
-		const data = await mkdtemp(join(tmpdir(), "pi-roam-ssh-windows-"));
+		const data = await mkdtemp(join(tmpdir(), "a-pi-roam-ssh-windows-"));
 		try {
 			await assert.rejects(HostRuntime.start(data), /Pi Roam on Windows is in progress \(ERNDL-1059\)/);
 		} finally {

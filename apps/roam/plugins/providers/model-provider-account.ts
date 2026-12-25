@@ -33,8 +33,8 @@ import {
 	type PiRoamPrincipal,
 	uuidv7,
 	type Watchable,
-} from "@earendil-works/pi-roam/v1";
-import { type AnyModel, isModelType, type ModelTypeMap } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type AnyModel, isModelType, type ModelTypeMap } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	catalogSourceOf,
 	OwnCatalog,
@@ -78,10 +78,10 @@ import { refreshFailed } from "./provider-catalog.ts";
 import { entryOf, fileKeyOf, sameRoute, setupConfig, setupRevision, setupRoute } from "./provider-config.ts";
 import { needsSignIn } from "./stored-credential.ts";
 
-/** A provider's listed catalog: each model (pi-ai's `Model`) with its summary. */
+/** A provider's listed catalog: each model (a-pi-ai's `Model`) with its summary. */
 type Listed = readonly { readonly model: Model<Api>; readonly info: ModelInfo }[];
 
-/** An image or classifier model of pi-ai's. */
+/** An image or classifier model of a-pi-ai's. */
 type TypedModel = ModelTypeMap["image" | "classifier"];
 
 /** Serves `ModelProviderAccount` on `host`. */
@@ -122,7 +122,7 @@ export function serveModelProviderAccount(host: FacetHost<PiRoamPrincipal>): voi
 			// A compatible endpoint has no catalog: its models are its configuration's alone.
 			if (providerType === COMPATIBLE_TYPE) return NO_CATALOG_CUT;
 			if (now.kind !== "listed") return undefined;
-			// The catalog's models are pi-ai's (`unknown` in its schema: `ProviderCatalog` puts them there).
+			// The catalog's models are a-pi-ai's (`unknown` in its schema: `ProviderCatalog` puts them there).
 			return { listed: now.models as Listed, has: hasOf(found.models), typed: now.typed as readonly TypedModel[] };
 		};
 		// Composed once per change of the cut or the setup, the same object for each member's derive of them (a composition
@@ -310,7 +310,7 @@ export function serveModelProviderAccount(host: FacetHost<PiRoamPrincipal>): voi
 
 		/**
 		 * A person's Refresh of the login's own catalog of `ownKind` through `fetching`: refused while it must sign in again;
-		 * OpenRouter's pi.dev catalog first, then the login's list whatever pi.dev answered. Both steps run under the
+		 * OpenRouter's github.com/DaniK-51/a-pi catalog first, then the login's list whatever github.com/DaniK-51/a-pi answered. Both steps run under the
 		 * account's life, never its caller's: a caller that leaves can't have the list made from the catalog before.
 		 */
 		function refreshOf(ownKind: OwnCatalogKind, fetching: OwnCatalog, keyNow: Watchable<KeyNow>) {
@@ -371,13 +371,13 @@ const NOT_YET: ModelsRefreshedAt = { kind: "never" };
 
 /** The chat models of a provider's catalog `now` (none while it lists none). */
 function modelsOf(now: ProviderCatalogModels): readonly Model<Api>[] {
-	// The catalog's models are pi-ai's `Model`s (`unknown` in its schema: `ProviderCatalog` puts them there).
+	// The catalog's models are a-pi-ai's `Model`s (`unknown` in its schema: `ProviderCatalog` puts them there).
 	return now.kind === "listed" ? now.models.map(({ model }) => model as Model<Api>) : [];
 }
 
 /** A saved catalog's cut: its chat models, each with its summary, and its typed models, in the saved order. */
 function savedCut(saved: AccountCatalog): Cut {
-	// pi-ai's models, checked with `usableModels` before they were saved; `unknown` in the stored schema.
+	// a-pi-ai's models, checked with `usableModels` before they were saved; `unknown` in the stored schema.
 	const models = saved.models as readonly AnyModel[];
 	return {
 		listed: models
@@ -407,7 +407,7 @@ type Cut = { readonly listed: Listed; readonly has: ReadonlySet<string> | null; 
 
 /**
  * An account's models composed (see the file's head): of its cut (`listed`, `has`) and the configuration revision they
- * were composed from (`revision`), and the result: the models (pi-ai's, by id), their
+ * were composed from (`revision`), and the result: the models (a-pi-ai's, by id), their
  * summaries, the cut's models by id (`base`: the catalog's values Settings shows as defaults), the custom models' ids,
  * the typed models (by id, and their summaries) and the list's revision (`defined`); or why they don't compose.
  */
@@ -451,7 +451,7 @@ const NO_COMPOSITION: Composition = {
 	},
 };
 
-/** Cut `cut` of pi-ai's provider `providerType` composed with model provider `provider`'s setup `setup` (see `Composition`). */
+/** Cut `cut` of a-pi-ai's provider `providerType` composed with model provider `provider`'s setup `setup` (see `Composition`). */
 function compose(
 	providerType: ProviderTypeId,
 	{ listed, has, typed }: Cut,
@@ -471,7 +471,7 @@ function compose(
 	let config: ModelsConfig | null = null;
 	if (stored !== undefined) {
 		const entry = entryOf(stored);
-		// A stored configuration that no longer fits pi's entry (a pi-ai release changed it) composes nothing.
+		// A stored configuration that no longer fits pi's entry (a a-pi-ai release changed it) composes nothing.
 		if (schemaProblem(entry) !== undefined) {
 			return { ...of, result: { kind: "failed", reason: messages.message("configNoLongerFits") } };
 		}
@@ -520,7 +520,7 @@ function revisionOf(model: AnyModel): string {
 /** `model`'s fields as Settings shows them (`ModelFields`). */
 function fieldsOf(model: Model<Api>): ModelFields {
 	const plainOf = (value: unknown) =>
-		// Records of pi-ai's model, plain JSON (`modelDefinition`).
+		// Records of a-pi-ai's model, plain JSON (`modelDefinition`).
 		value === undefined ? {} : (modelDefinition(value as Model<Api>) as Record<string, unknown>);
 	return {
 		name: model.name,
@@ -550,7 +550,7 @@ function definitionOf(model: AnyModel): JsonValue {
 }
 
 /**
- * The built-in kinds' model definitions (`ModelDefinitions`): model `model` of model provider `provider` (of pi-ai's
+ * The built-in kinds' model definitions (`ModelDefinitions`): model `model` of model provider `provider` (of a-pi-ai's
  * `providerType`) as its account has it now (`undefined`: its account has no such model).
  */
 export async function accountDefinition(
@@ -566,7 +566,7 @@ export async function accountDefinition(
 
 /**
  * The built-in kinds' image and classifier models (`ModelDefinitions`' `typed`): model provider `provider`'s (of
- * pi-ai's `providerType`) as its account has them now.
+ * a-pi-ai's `providerType`) as its account has them now.
  */
 export async function accountTyped(
 	providerType: ProviderTypeId,

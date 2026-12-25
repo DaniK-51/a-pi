@@ -8,8 +8,8 @@ import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { owner as machineOwner, type OpenedPage, openPage, type Viewport } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { owner as machineOwner, type OpenedPage, openPage, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
 
 /** The built-in plugins' folder. */
 const PLUGINS = fileURLToPath(new URL("../../", import.meta.url));
@@ -19,7 +19,7 @@ const PAGE = join("coding", "test", "fixture-page.tsx");
 
 /** A page of the coding fixtures' views at `viewport` (see the file's head); `close` removes the copy too. */
 export async function fixturePage(viewport: Viewport): Promise<OpenedPage> {
-	const dir = await mkdtemp(join(tmpdir(), "pi-roam-coding-fixtures-"));
+	const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-coding-fixtures-"));
 	const builtIn = join(dir, "built-in");
 	try {
 		await cp(PLUGINS, builtIn, { recursive: true, filter: (source) => kept(relative(PLUGINS, source)) });

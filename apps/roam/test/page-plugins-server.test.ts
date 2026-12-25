@@ -18,9 +18,9 @@ import {
 	type HostFailures,
 	isChordError,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { ids, owner, person, type TestServer, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, owner, person, type TestServer, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { PagePlugins } from "../src/page-plugins.ts";
 import { recording } from "./observer.ts";
 import { manifestOf, onlyBuiltIns, written } from "./support.ts";

@@ -13,7 +13,7 @@
 // An optimistic guess composes: `startTransition(async () => { guess(); await action.run(call); })` drops the guess
 // after the answering host's commits (Chord settles a call after its changes reached the page).
 
-import { useHost } from "@earendil-works/chord/react";
+import { useHost } from "@dani-k-51/chord/react";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useErrorText } from "../../../things/texts.ts";
 import { BACKGROUND_CONTEXT, type Context, reportWarning } from "../index.ts";
@@ -152,9 +152,9 @@ type Warned = { warned: boolean };
 function warnBusy(visit: Warned): void {
 	if (visit.warned) return;
 	visit.warned = true;
-	const site = siteOf(new Error("pi-roam: where run answered busy"), "a component");
+	const site = siteOf(new Error("a-pi-roam: where run answered busy"), "a component");
 	reportWarning(
-		`pi-roam: ${site}: run answered busy: a call of this visit was still out. A call meant to overlap uses action.overlap.`,
+		`a-pi-roam: ${site}: run answered busy: a call of this visit was still out. A call meant to overlap uses action.overlap.`,
 		BACKGROUND_CONTEXT,
 	);
 }

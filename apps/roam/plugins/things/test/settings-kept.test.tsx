@@ -7,9 +7,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ThingId } from "@earendil-works/pi-roam/v1";
-import { McpServerKind } from "@earendil-works/pi-roam/v1/mcp";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/pi-roam/v1/testing";
+import type { ThingId } from "@dani-k-51/a-pi-roam/v1";
+import { McpServerKind } from "@dani-k-51/a-pi-roam/v1/mcp";
+import { DESKTOP, PHONE, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
 import { waitFor } from "@testing-library/dom";
 import { devicePolicy } from "../../../test/component-world.node.ts";
 import { piFile } from "../../../test/things/config.node.ts";

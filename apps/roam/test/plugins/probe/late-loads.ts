@@ -1,10 +1,10 @@
-// What the probe checks of pi-ai's late loads on the host it runs on (test code): Anthropic's OAuth flow and Bedrock's
-// request code, which pi-ai loads at their first use, by the literal imports Pi Roam registers for them
+// What the probe checks of a-pi-ai's late loads on the host it runs on (test code): Anthropic's OAuth flow and Bedrock's
+// request code, which a-pi-ai loads at their first use, by the literal imports Pi Roam registers for them
 // (`loadProvider`'s module); a release's bundle without them answers a module not found. The server and a worker run
 // the same checks with their own `loadProvider` and `createModels`.
 
-import type { Provider } from "@earendil-works/pi-roam/v1";
-import type { createModels } from "@earendil-works/pi-roam/v1/worker";
+import type { Provider } from "@dani-k-51/a-pi-roam/v1";
+import type { createModels } from "@dani-k-51/a-pi-roam/v1/worker";
 import { ASKED, PAYLOAD_MADE } from "./contract.ts";
 
 /**
@@ -45,7 +45,7 @@ export async function bedrockPayload(
 	const model = models.getModels(bedrock.id)[0];
 	if (model === undefined) return "no Bedrock model";
 	// A bearer token, no proxy, and an end before the request is sent: no AWS account or network connection is needed
-	// (pi-ai's own Bedrock tests end a request at its payload too).
+	// (a-pi-ai's own Bedrock tests end a request at its payload too).
 	const message = await models.completeSimple(
 		model,
 		{ messages: [{ role: "user", content: "probe", timestamp: 0 }] },

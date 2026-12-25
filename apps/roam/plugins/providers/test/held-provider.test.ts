@@ -1,5 +1,5 @@
 // A held model provider's provider (`held-provider.ts`): a request runs on the request code with the model as the
-// provider holds it, pi-ai's provider id restored and the request's address kept (the per-credential endpoint pi-ai
+// provider holds it, a-pi-ai's provider id restored and the request's address kept (the per-credential endpoint a-pi-ai
 // laid over it from the thing's `authorize`: Copilot's proxy); a model the provider no longer holds is refused, never
 // sent; a request asks for the thing's prompt cache retention unless it asked for its own, and is told to `sent`. A
 // request of the providers plugin's own kinds is bound to its model's definition: authorized at dispatch with the model
@@ -12,14 +12,14 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type Api, type Model, PluginError } from "@earendil-works/pi-roam/v1";
+import { type Api, type Model, PluginError } from "@dani-k-51/a-pi-roam/v1";
 import {
 	createModels,
 	fauxAssistantMessage,
 	fauxProvider,
 	type SimpleStreamOptions,
-} from "@earendil-works/pi-roam/v1/worker";
-import type { InterfaceHeld } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker";
+import type { InterfaceHeld } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import type { SentRequest } from "../cache-warming.ts";
 import { CompatibleStreams, compatibleProvider } from "../compatible-requests.ts";
 import { COMPATIBLE_APIS, type ModelProvider, type PromptCache } from "../contract.ts";
@@ -47,7 +47,7 @@ const unheard = () => {};
 const HI = [{ role: "user" as const, content: "hi", timestamp: 0 }];
 
 describe("a held model provider's request", () => {
-	it("keeps the account's endpoint pi-ai resolved from the thing's auth (Astra)", async () => {
+	it("keeps the account's endpoint a-pi-ai resolved from the thing's auth (Astra)", async () => {
 		let seen: { baseUrl: string; provider: string } | undefined;
 		const code = {
 			...faux.provider,
@@ -272,7 +272,7 @@ describe("a bound request (the providers plugin's own kinds)", () => {
 	});
 });
 
-// #13464: what the picker shows is what goes out. pi-ai's request code doesn't clamp every level itself.
+// #13464: what the picker shows is what goes out. a-pi-ai's request code doesn't clamp every level itself.
 describe("a request's thinking level, as its payload says it", () => {
 	const common = {
 		provider: "P",
@@ -468,7 +468,7 @@ describe("an image or classifier call", () => {
 		questions: { ok: { type: "bool" as const, instructions: "Fine?", criteria: { true: "yes", false: "no" } } },
 	};
 
-	it("goes through another plugin's kind's request code under pi-ai's provider id, with its auth", async () => {
+	it("goes through another plugin's kind's request code under a-pi-ai's provider id, with its auth", async () => {
 		const { seen, code } = recording();
 		const provider = heldProvider(held({ apiKey: "k" }), {
 			...source(["draw", "judge"], undefined),

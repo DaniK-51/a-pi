@@ -1,6 +1,6 @@
 # Testing
 
-Pi Roam is a server, the page it serves to a browser, and one worker process per session, in which that session's agents
+A-Pi Roam is a server, the page it serves to a browser, and one worker process per session, in which that session's agents
 run. A plugin brings code for any of the three, its facets (`server.ts`, `web.tsx`, `worker.ts`), and may bring kinds:
 things people make, such as a document. A page or a worker that shows or uses a thing holds it: it keeps a live link to
 it, which answers its state, its changes and its calls. An apply loads changed plugins into everything that runs. A test
@@ -53,7 +53,7 @@ It fails when the rule is broken, and only then.
 - **A real gesture has steps of its own.** A button shown under the pointer needs a hover first, and the hover may
   itself load, show or move what you test. Assert again after it, then press.
 - **Test only states a server can be in.** A role that gives half its rights, or a row its place would never list,
-  proves nothing about Pi Roam. Make the state by the act that makes it for a person.
+  proves nothing about A-Pi Roam. Make the state by the act that makes it for a person.
 - **Assert the whole value**: the whole address, the whole list in its order. `includes` and "at least one" pass on
   wrong answers.
 - **Assert the cause, not only what is seen.** The same message can come back because a call failed or because it was
@@ -77,7 +77,7 @@ It fails when the rule is broken, and only then.
 - **Name the built-in plugins you need:** `leaveOut: onlyBuiltIns("files")` on a server, `builtIns: ["things"]` in a
   component's page. Every one is loaded otherwise: a server with a few starts in 65 ms, with all in 500.
 - **No server, worker or copy of a plugin of your own without the reason in the file's head.** A copied plugin is built
-  again for every server; Pi Roam's own are built once per run.
+  again for every server; A-Pi Roam's own are built once per run.
 - **Run a case at both widths, or for each role, only where its assertions differ.**
 - **Merge cases that differ by one more step on the same page.**
 - **Split a file that takes over about 100 seconds** (`// roam-test: parts <n>`): no run is faster than its longest
@@ -92,7 +92,7 @@ It fails when the rule is broken, and only then.
 Node 26.15.1 or newer. In a fresh worktree run `npm ci --ignore-scripts`, then once at the root
 `npm run hydrate:model-data` (generated model data the tests need) and `npm run build` (some tests load built packages).
 **On your machine run only the tests of what you change**, and a few fast ones before you land:
-[process.md](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/process.md) "Check" says which. The whole
+[process.md](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/process.md) "Check" says which. The whole
 suite runs on GitHub after each push to main; wait for it there ("Running the suite").
 
 In `apps/roam`:
@@ -103,7 +103,7 @@ In `apps/roam`:
 | `npm test -- <file> --name '<pattern>'` | only the cases whose name matches (a regular expression; repeatable) |
 | `npm test` | every test file; the full-page ones only with `PI_ROAM_BROWSER_TESTS=1` |
 | `npm run test:page` | the component tests (`*.test.tsx`) |
-| `npm run test:examples` | the tests of `examples/hello`, what `pi-roam plugin new` writes |
+| `npm run test:examples` | the tests of `examples/hello`, what `a-pi-roam plugin new` writes |
 | `npm run check` | Biome and TypeScript; run the root's, which includes it |
 | `npm run check:doc-imports` | the names the docs' code imports from `/v1…` exist |
 | `node --conditions=source --disable-warning=ExperimentalWarning plugins/<p>/test/mutations.ts --rule='<rule>'` | a mutation check (rule 12) |
@@ -112,18 +112,18 @@ In `apps/roam`:
 else the newest one Playwright downloaded. A wrapper named there exits only once its Chromium did. Without one they are
 skipped, and the run says so at its end.
 
-**This device.** Tests of files, terminals, commands and MCP run this machine's pi-env daemon. The runner puts it in
+**This device.** Tests of files, terminals, commands and MCP run this machine's a-pi-env daemon. The runner puts it in
 place where the checkout has none: it copies a kept build of the same sources, else cargo builds one
 (`npm run build:daemon` in `packages/env`). `PI_ROAM_PI_ENV_DAEMONS` names a folder with another build. On Linux and
 macOS This device does part of its work without the daemon, so a change to it or to Files runs their suites a second
 time with `PI_ROAM_LOCAL_PI_ENV=1`, which sends everything through it.
 
-**A plugin in its own repository** has Pi Roam as a dev dependency and no `npm test -- <files>` of ours. Its scripts, as
-`pi-roam plugin new` writes them:
+**A plugin in its own repository** has A-Pi Roam as a dev dependency and no `npm test -- <files>` of ours. Its scripts, as
+`a-pi-roam plugin new` writes them:
 
 ```sh
-node --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 "test/*.test.ts"
-node --import @earendil-works/pi-roam/v1/testing/register --test --test-force-exit "test/*.test.tsx"
+node --import @dani-k-51/a-pi-roam/v1/testing/register --test --test-timeout=120000 "test/*.test.ts"
+node --import @dani-k-51/a-pi-roam/v1/testing/register --test --test-force-exit "test/*.test.tsx"
 ```
 
 The register runs a `.test.tsx` in a page, and strips the types of another plugin's contract installed from npm (plugins
@@ -156,7 +156,7 @@ esbuild lists every folder above a file it bundles, and in a system's `/tmp` wit
 plugin's build takes seconds instead of milliseconds. The runner removes the folder at its end and ends every process
 the run started; a run killed hard is cleared by the next one's start (`scripts/test-temp.ts`).
 
-**Don't edit the checkout while a run goes on.** Builds of Pi Roam's own page and plugins are shared by the whole run. A
+**Don't edit the checkout while a run goes on.** Builds of A-Pi Roam's own page and plugins are shared by the whole run. A
 change under `plugins/` fails the jobs at once, naming the file; a change to the base is noticed only as a process ends.
 A test edits a copy, never the checkout.
 
@@ -170,11 +170,11 @@ A test edits a copy, never the checkout.
 | `// roam-test: service worker (<why>)` | the file's full pages have a service worker; without it they have none |
 | `// roam-test: keeps state (<what>)`, `keeps state by thing (<what>)`, `keeps no state` | in a test plugin's `server.ts`: whether its memory keeps what a case did ("Page tests keep their server") |
 | `// roam-test: parts <n>` | the file runs as `n` jobs; it makes its cases of `inThisPart(items)`, or takes `const it = inParts(each)` (`test/test-part.ts`) |
-| `// roam-test: heavy` | it launches copies of Pi Roam or applies with builds: only a few such files run at once |
+| `// roam-test: heavy` | it launches copies of A-Pi Roam or applies with builds: only a few such files run at once |
 
 **On GitHub** the whole suite runs for every push to main, over 32 machines, in 5 to 6 minutes
-(`.github/workflows/pi-roam-tests.yml`, a job of "CI"); not on pull requests. For a branch start it by hand:
-`gh workflow run pi-roam-tests.yml --ref <branch>`. When it is red, `gh run view <id> --log-failed` shows each failed
+(`.github/workflows/a-pi-roam-tests.yml`, a job of "CI"); not on pull requests. For a branch start it by hand:
+`gh workflow run a-pi-roam-tests.yml --ref <branch>`. When it is red, `gh run view <id> --log-failed` shows each failed
 job's log, and `gh run download <id> -p 'logs-*'` fetches all of them (kept for 3 days). A case that passes on your
 machine often fails there because the machine is slow: try `--slow-pages 6`. `scripts/github-timings.ts` rewrites
 `test/timings.github.json` when the machines' times drift apart.
@@ -198,9 +198,9 @@ What each helper sets up. Its options and what it answers are in its doc comment
 
 | Helper | From | What is real |
 | --- | --- | --- |
-| `testPlugin(root, { kind: "server" } \| { kind: "worker", session }, ctx)` | `/v1/testing` | one facet, built as a Pi builds it, beside the base's core; other plugins as `stubs` |
+| `testPlugin(root, { kind: "server" } \| { kind: "worker", session }, ctx)` | `/v1/testing` | one facet, built as a A-Pi builds it, beside the base's core; other plugins as `stubs` |
 | `kindServer(plugin, Kind, ctx, beside?)` | `/v1/testing` | a kind's server part beside the things layer (places, things, roles) on SQLite |
-| `testServer(options, ctx)` | `/v1/testing` | a whole Pi in the test's process, with real workers, `apply`, `restart` and clients |
+| `testServer(options, ctx)` | `/v1/testing` | a whole A-Pi in the test's process, with real workers, `apply`, `restart` and clients |
 | `testHarness(server, { plugins }, ctx)` | `/v1/testing` | a session's worker with a faux model the test drives (`respond`) and reads (`results`, `sections`) |
 | `componentPage(options)` | `/v1/testing/component` | a component in Chromium on a real server ("Component tests in a browser") |
 | `openPage(options, ctx)`, `pageWorld(options)` | `/v1/testing` | the app in Chromium, signed in; `pageWorld` adds the workspace Team, people by role, and `probe`, which draws one component of a test plugin |
@@ -248,7 +248,7 @@ real Restart checks the checkout's build, and refuses one older than the sources
 **Ids and keys** come from their owner: `ids`, a key function (`partyKey({ kind: "person", person })`), a constant
 (`NO_TIME`). A text written by hand passes where the code never writes it. A test plugin's code can't use `/v1/testing`:
 it takes ids from its address or a command, with one cast and its reason. A test of the things layer's own modules
-imports `@earendil-works/pi-roam/v1` first: the modules import it too, and it has to load before them.
+imports `@dani-k-51/a-pi-roam/v1` first: the modules import it too, and it has to load before them.
 
 ## The rules
 
@@ -264,7 +264,7 @@ What the tests of a plugin cover, and how. Other files cite these by number.
    it was in. A timed rule (a debounce, an idle stop) is paced by what the code did; the clock is only a lower bound.
    - Across slow work (an apply, a worker's start) hold the object and wait on its state: a client's `get` gives up
      after 60 s.
-   - A case that builds plugins or launches copies of Pi Roam, and needs over two minutes only under load, gets `BUILDS`
+   - A case that builds plugins or launches copies of A-Pi Roam, and needs over two minutes only under load, gets `BUILDS`
      (`{ timeout: 600_000 }`) with the times measured (`plugins/runner/test/runner-e2e.test.ts`).
    - **Slow cases:** one that waits out a real limit of the product (10 s until a harness is ready) ends its title in
      ` (slow)` and names the limit in a comment. It runs beside the others. One such case per limit; every other test
@@ -280,7 +280,7 @@ What the tests of a plugin cover, and how. Other files cite these by number.
 9. **Serial and loaded.** The suite passes with `--serial`, and with two runs at once.
 10. **No leaks.** A failed case still closes what it opened (`afterEach`, `finally`). A folder goes only after the
     server in it closed: `t.after` runs the earliest step first, so give a case's steps to `atEnd` (`test/case-end.ts`),
-    which runs the newest first; `caseFolder` there makes a folder with its removal, and a Pi of your own data directory
+    which runs the newest first; `caseFolder` there makes a folder with its removal, and a A-Pi of your own data directory
     gets `compiledCodeApart` (it writes compiled code even once closed). A terminal outlives its server: end the test's
     own with `closeTerminalTest` (`plugins/terminals/test/kept-terminals.ts`).
 11. **A reviewer's reproduction becomes a test.**
@@ -289,7 +289,7 @@ What the tests of a plugin cover, and how. Other files cite these by number.
     holds up a commit.
     - A `Mutation` in the plugin's `test/mutations.ts`: `rule`, `file`, `find` (exactly once in the file) and `replace`,
       the `tests` that have to fail, and `fails`, the words of the assertion meant, never the case's title: a passing
-      case prints that too. It runs in a copy of Pi Roam (`test/mutate.ts`).
+      case prints that too. It runs in a copy of A-Pi Roam (`test/mutate.ts`).
     - `caught` is right. `ELSEWHERE`: something failed, but not that assertion, which therefore passed on the broken
       rule. `SURVIVED`: the test doesn't prove the rule, or the changed line no longer decides anything: then the rule
       goes, or gets the line that does.
@@ -302,7 +302,7 @@ against the case's own real server.
 
 ```tsx
 import { it } from "node:test";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { CounterKind, CounterView } from "../contract.ts";
 
 it("counts", async () => {
@@ -317,14 +317,14 @@ it("counts", async () => {
 **Its name** is `<name>.test.tsx`, or `<name>.component.test.tsx` where a `<name>.test.ts` stands beside it: TypeScript
 takes `x.test.ts` and `x.test.tsx` for one module and would check only the first.
 
-**The world.** The server has Pi, a workspace Team below it, and the reader with the role `as` in Team (an Editor by
+**The world.** The server has A-Pi, a workspace Team below it, and the reader with the role `as` in Team (an Editor by
 default; `owner`; `outsider`, with no role anywhere). `page.make`, `page.things` (the things layer as server code) and
 `page.setRole` change it, also while the page shows. A built-in plugin's test makes its places, things and people before
 the page opens, with `worldPage(options, tree)`:
 
 ```tsx
-const { page, notes } = await worldPage({ as: "viewer" }, async ({ thing, place, role, pi }) => {
-	const other = await place("Other", pi);
+const { page, notes } = await worldPage({ as: "viewer" }, async ({ thing, place, role, a-pi }) => {
+	const other = await place("Other", a-pi);
 	await role(other, "editor");
 	return { notes: await thing(DocumentKind, "Notes", other) };
 });
@@ -368,7 +368,7 @@ Prefer a refusal the server gives by itself, and its own words, to `refuse`.
 - **A file that needs code only Node has can't be bundled** and fails under its own name: move that code into a
   `.node.ts`.
 - **A plugin outside the checkout** (yours, in a repository of its own) gets a new server for each case, about 1.2
-  CPU-seconds, if it has a server part: Pi Roam can't know what its memory keeps. `// roam-test: keeps no state` in its
+  CPU-seconds, if it has a server part: A-Pi Roam can't know what its memory keeps. `// roam-test: keeps no state` in its
   `server.ts` says that it keeps nothing.
 
 ### Page tests keep their server
@@ -442,8 +442,8 @@ afterEach(() => n.close());
 it("denies Leo once his None row on the document lands: live on the same hold", async () => {
 	const leo = await n.person("Leo");
 	const document = await documentIn();
-	await n.holding(leo, n.pi, document, async (ref, ctx) => {
-		await n.role(n.pi, document, { kind: "person", person: leo.person }, "none");
+	await n.holding(leo, n.a-pi, document, async (ref, ctx) => {
+		await n.role(n.a-pi, document, { kind: "person", person: leo.person }, "none");
 		await until(
 			ref.state,
 			(state) => state.kind === "failed" && state.cause.kind === "denied",
@@ -568,6 +568,6 @@ once it was told" passes with the rule broken: give the case an observer that ne
 
 ## Where to read next
 
-[performance.md](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/performance.md) has the benches, the
+[performance.md](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/performance.md) has the benches, the
 profiles and the 55 MiB a worker may use. `npm run check` only type-checks the benches; a change about cost runs its
 bench against main. The testing code itself is in `src/api/v1/testing.ts` and `src/api/v1/testing/`.

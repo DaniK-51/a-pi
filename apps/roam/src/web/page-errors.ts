@@ -20,7 +20,7 @@ import {
 	isChordError,
 	type PageErrorKind,
 	type PiRoamPrincipal,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	PAGE_COMPONENTS_MAX,
 	PAGE_FN_MAX,
@@ -233,7 +233,7 @@ export function sendOnHost(host: Promise<Host<PiRoamPrincipal>>): (report: PageE
 				.root(async (ctx) => (await ctx.get(PageErrors, {})).report(report, ctx), BACKGROUND_CONTEXT)
 				.catch((error: unknown) => {
 					if (isChordError(error, "forbidden")) return;
-					console.error("pi-roam: the page's errors did not reach the server:", error);
+					console.error("a-pi-roam: the page's errors did not reach the server:", error);
 				}),
 		);
 }

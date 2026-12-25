@@ -1,5 +1,5 @@
 // The Pi Roam intro's drawing (`intro-blocks.ts`): the assembly lasts about 2.2 seconds; each piece starts off the
-// logo, in a corner, clockwise from the bottom left, and lands where pi.dev's logo has it; the bottom row flashes and
+// logo, in a corner, clockwise from the bottom left, and lands where github.com/DaniK-51/a-pi's logo has it; the bottom row flashes and
 // clears into the word "Pi" in ink, which then takes the Pi symbol's colors on the symbol's cells; the stage is today's
 // place, as wide as the area allows up to 820 px and centred in the view's top 70 %. The smooth assembly (the building
 // logo's) starts empty, glides its pieces through fractional cells, and ends on the lockup centred on the board, "ROAM"

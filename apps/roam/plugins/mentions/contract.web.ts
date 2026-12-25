@@ -1,4 +1,4 @@
-// The mentions plugin's web contract (`@earendil-works/pi-roam/v1/web/mentions`): how the page finds, shows, opens mentions.
+// The mentions plugin's web contract (`@dani-k-51/a-pi-roam/v1/web/mentions`): how the page finds, shows, opens mentions.
 // A `Source` is a component rendered while a query is typed: it reports what it found per query, never returns it; the
 // list of their reports as the composer's `@` and the command menu's Go to show it (`useReportedList`).
 
@@ -22,10 +22,10 @@ import {
 	type TableItem,
 	union,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import type { SentMention } from "@earendil-works/pi-roam/v1/harness";
-import type { Destination, Target } from "@earendil-works/pi-roam/v1/web";
-import type { SessionSide } from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { SentMention } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { Destination, Target } from "@dani-k-51/a-pi-roam/v1/web";
+import type { SessionSide } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import type { ComponentType, ReactElement, ReactNode } from "react";
 import { LABEL_MAX, type MentionScope, type MentionType, MentionTypeName, type MentionWhere } from "./contract.ts";
 import { mentionsPlugin } from "./plugin.ts";

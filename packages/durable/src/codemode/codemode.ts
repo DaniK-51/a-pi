@@ -7,7 +7,7 @@
  *
  * waits for the last of 200 reads would lose the script and every read it made.
  *
- * Solution: deterministic replay (`CodemodeSandboxBase.start()` in pi-codemode). The VM only runs when the host hands
+ * Solution: deterministic replay (`CodemodeSandboxBase.start()` in a-pi-codemode). The VM only runs when the host hands
  * it a result; given the same start data, clock, seed, and results in the same order, it makes the same calls with
  * the same arguments. The tool is replay-safe: after a restart, `execute()` runs again, starts the script again from
  * the stored start data, and hands it the results it got before, in the order it got them, from a journal written
@@ -40,22 +40,22 @@
  * (`nested-status.ts`). A wake runs `execute()` again, which replays the script and delivers the calls that ended
  * meanwhile in the order they ended. A script with `timeout_ms` parks beside a deadline task (`deadline.ts`).
  */
-import type { Context } from "@earendil-works/chord/context";
-import { ownedSlice } from "@earendil-works/chord/delta";
-import { copyJson, type JsonValue } from "@earendil-works/chord/json";
-import type { TextContent } from "@earendil-works/pi-ai";
-import { toCodemodeIdentifier } from "@earendil-works/pi-codemode/declarations";
-import { DISCOVERY_GLOBALS, type DiscoveryGlobal, discover } from "@earendil-works/pi-codemode/discovery";
-import { pendingNamespaceOf } from "@earendil-works/pi-codemode/names";
+import type { Context } from "@dani-k-51/chord/context";
+import { ownedSlice } from "@dani-k-51/chord/delta";
+import { copyJson, type JsonValue } from "@dani-k-51/chord/json";
+import type { TextContent } from "@dani-k-51/a-pi-ai";
+import { toCodemodeIdentifier } from "@dani-k-51/a-pi-codemode/declarations";
+import { DISCOVERY_GLOBALS, type DiscoveryGlobal, discover } from "@dani-k-51/a-pi-codemode/discovery";
+import { pendingNamespaceOf } from "@dani-k-51/a-pi-codemode/names";
 import type {
 	CodemodeHostCall,
 	CodemodeOutcome,
 	CodemodeResult,
 	CodemodeRun,
 	CodemodeSandboxBase,
-} from "@earendil-works/pi-codemode/portable";
-import { CODEMODE_SOURCE_GRAMMAR, parseCodemodeSource } from "@earendil-works/pi-codemode/source";
-import { obj, type Static, str } from "@earendil-works/pi-schema";
+} from "@dani-k-51/a-pi-codemode/portable";
+import { CODEMODE_SOURCE_GRAMMAR, parseCodemodeSource } from "@dani-k-51/a-pi-codemode/source";
+import { obj, type Static, str } from "@dani-k-51/a-pi-schema";
 import { defineDoc } from "../documents.ts";
 import type { ExecutionEnv } from "../env/index.ts";
 import { errorMessage } from "../errors.ts";
@@ -261,7 +261,7 @@ export function createCodemodeTool(options: CodemodeToolOptions): ToolRegistrati
 		description: codemodeDescription(options.models !== false),
 		parameters: codemodeSchema,
 		outputLimits: OUTPUT_LIMITS,
-		// Capable models write the script as raw text instead of a JSON-escaped string; pi-ai applies it only for them.
+		// Capable models write the script as raw text instead of a JSON-escaped string; a-pi-ai applies it only for them.
 		constrainedSampling: { type: "grammar", variants: { openai_lark: CODEMODE_SOURCE_GRAMMAR } },
 		callers: ["model"],
 		replay: "safe",
@@ -857,7 +857,7 @@ class CodemodeCall {
 			this.context,
 		);
 		if (recorded !== undefined) return recorded;
-		const created = await env.createTempDir("pi-codemode-", this.context);
+		const created = await env.createTempDir("a-pi-codemode-", this.context);
 		if (!created.ok) throw new Error(created.error.message);
 		return this.api.commit(async (tx) => {
 			const run = await tx.doc(CodemodeRunDoc, this.api.taskId);

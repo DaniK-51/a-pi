@@ -26,7 +26,7 @@ import {
 	ThingId,
 	uuidv7,
 	type Watchable,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { IdList } from "articulated";
 import type { DocumentDefiner, Local } from "../api/v1/shared/plugin.ts";
 import { thingsPlugin } from "./plugin.ts";

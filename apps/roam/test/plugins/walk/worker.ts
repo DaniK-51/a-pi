@@ -11,16 +11,16 @@ import {
 	type PersonId,
 	type Provider,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import type { DocumentId } from "@earendil-works/pi-roam/v1/markdown-documents";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { DocumentId } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
 import {
 	chord,
 	defineExtension,
 	fauxAssistantMessage,
 	fauxProvider,
 	fauxToolCall,
-} from "@earendil-works/pi-roam/v1/worker";
-import { defineTool, HarnessPlugins, SessionHarness, thingHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker";
+import { defineTool, HarnessPlugins, SessionHarness, thingHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { Walk, WalkGate, WalkProvider } from "./contract.ts";
 
 /**

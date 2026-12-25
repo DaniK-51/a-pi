@@ -1,7 +1,7 @@
 // The documents view of a team: every document in it and in everything below it that the reader may open, the newest
 // first, a page at a time, each a link to it with the name of the place it is in.
-import { Button, ButtonLink, Stack, Text } from "@earendil-works/elanor-react";
-import type { SelectionRow, ThingId } from "@earendil-works/pi-roam/v1";
+import { Button, ButtonLink, Stack, Text } from "@dani-k-51/elanor-react";
+import type { SelectionRow, ThingId } from "@dani-k-51/a-pi-roam/v1";
 import {
 	ErrorLine,
 	useAction,
@@ -10,7 +10,7 @@ import {
 	useSelection,
 	useTargetNames,
 	type WorkspaceViewProps,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { memo } from "react";
 import { TeamDocuments } from "./contract.ts";
 import { messages } from "./messages.ts";

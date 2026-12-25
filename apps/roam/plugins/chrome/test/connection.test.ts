@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, PHONE } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
 import { chromePage, statusNames } from "./chrome-page.ts";
 
 const STATUS = `document.querySelector("[data-connection]")`;

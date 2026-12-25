@@ -53,7 +53,7 @@ an archive and 1,060 ms for Private, in the commit; a session holding none of it
 sessions by place 26 and 71 ms (25 and 65 before). A list not ordered by place never pays it. No shipped Selection
 orders by place.
 
-On a running Pi the server's and the workers' hosts are made with no telemetry adapter (`startServer` in
+On a running A-Pi the server's and the workers' hosts are made with no telemetry adapter (`startServer` in
 `src/server.ts`, `open` in `src/worker.ts`), so Chord's NOOP adapter records nothing there. Counters are read only where
 a test or a bench installs the in-memory adapter.
 
@@ -82,7 +82,7 @@ await results.write();
 - Default thresholds: `ms`, `ns` and `bytes` +10 %, `ops/s` -10 %, `MiB` +0.5, `bytes/op` +8, `count` any increase. A
   bench declares its own only with the same-commit spread that justifies it (`SERVER_USS_THRESHOLD`, 12 MiB: glibc's
   arena moves the server's USS by 5 to 10 MiB between runs of the same code; `bench/support/memory.ts`).
-- Time each phase at the boundary its name says, in the order a Pi meets them. Every start rebuilds the plugins: the
+- Time each phase at the boundary its name says, in the order a A-Pi meets them. Every start rebuilds the plugins: the
   first worker start or the first apply after a start pays the worker plugins' build, whichever comes first.
 
 **A change about cost, or a regression,** is measured with `bench:compare` (its head comment in
@@ -109,13 +109,13 @@ reads about twice as much, so only the release bench checks it (`WORKER_BUDGET_M
 - A package that adds to the worker states its measured cost in the commit that adds it. Code mode's cost is `bench/codemode.ts`'s rows.
 - What keeps the worker small: a bundle per process (a worker loads none of the server's code), providers loaded on
   first use (`loadProvider`), `WORKER_V8_FLAGS` (`src/install.ts`, `--liftoff-only` among them), images collected
-  after a burst (pi-images' `onDropped` in `open`, `src/worker.ts`).
+  after a burst (a-pi-images' `onDropped` in `open`, `src/worker.ts`).
 
 ## Profiling
 
 **CPU.** Run the process with `--cpu-prof --cpu-prof-dir=<dir>`; it writes a `.cpuprofile` on exit (open it in
 Chrome's DevTools, or sum self time per function and per package from its `nodes`, `samples` and `timeDeltas`). For a
-server's start, launch a copy of Pi Roam (`copyApp()` of `test/copied.ts` gives its `command`):
+server's start, launch a copy of A-Pi Roam (`copyApp()` of `test/copied.ts` gives its `command`):
 
 ```sh
 node --cpu-prof --cpu-prof-dir=/tmp/prof <copy.command…> server --dir <data dir> --port 0
@@ -163,12 +163,12 @@ one action, through `count(name)` of `kindServer`, `world` (`test/things/world.t
 // test/things/admission.test.ts
 	it("40 things held in one workspace by one caller: one attach, no live query", async () => {
 		const ada = await person("Ada");
-		await put(pi, { kind: "person", person: ada.person });
+		await put(a-pi, { kind: "person", person: ada.person });
 		const things: ThingId[] = [];
-		for (let i = 0; i < 40; i++) things.push(await board(pi));
+		for (let i = 0; i < 40; i++) things.push(await board(a-pi));
 		const [attaches, runs] = [w.count(thingsPlugin.id("world-attaches")), w.count("chord.query.runs")];
 		await as(ada, async (ctx) => {
-			for (const thing of things) await ctx.get(Board.contract, { workspace: pi, thing });
+			for (const thing of things) await ctx.get(Board.contract, { workspace: a-pi, thing });
 		});
 		assert.equal(w.count(thingsPlugin.id("world-attaches")) - attaches, 1);
 		assert.equal(w.count("chord.query.runs") - runs, 0);
@@ -274,13 +274,13 @@ unbundled sources: use `settled`, and a release for the budget.
 **The cold run in the median.** A first run builds, compiles and loads: report it apart (`{ cold: runs[0]! }`).
 
 **A build credited to the wrong phase.** The worker plugins are built by the first worker start or the first apply
-after a start, whichever comes first: time them in the order a Pi meets them.
+after a start, whichever comes first: time them in the order a A-Pi meets them.
 
 **Numbers from a loaded machine,** or a bench run beside tests or builds: they say nothing.
 
 ## Reference code
 
-- Benches: `bench/skeleton.ts` (phases in a Pi's order, both layouts, settled memory), `bench/support/result.ts`,
+- Benches: `bench/skeleton.ts` (phases in a A-Pi's order, both layouts, settled memory), `bench/support/result.ts`,
   `bench/support/memory.ts`, `bench/compare/`; a bench's quick test `bench/test/skeleton.test.ts`.
 - Counted work: `test/things/admission.test.ts` ("40 things held in one workspace by one caller"),
   `plugins/html-widgets/test/server.test.ts` ("is one run of the newest's query however many hold the widget").

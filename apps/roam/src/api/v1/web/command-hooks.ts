@@ -5,7 +5,7 @@
 // leaves such a press alone; `useCommandKeys` for a command's keys written on a button's tooltip. Each answers from the
 // bindings built once per change (`bindingsOf`), and keeps its identity while the command's keys stay. Browser only.
 
-import { useRegistry } from "@earendil-works/chord/react";
+import { useRegistry } from "@dani-k-51/chord/react";
 import { useCallback, useMemo } from "react";
 import { type Command, Commands, KeyRules } from "./commands.ts";
 import { type BoundKey, bindingsOf } from "./key-bindings.ts";

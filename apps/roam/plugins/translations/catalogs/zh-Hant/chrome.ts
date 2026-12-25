@@ -1,7 +1,7 @@
 // Traditional Chinese catalog for pi.chrome.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/web/chrome";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/web/chrome";
 import { afterHan, beforeHan, spaced } from "./spacing.ts";
 
 const USED: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
@@ -84,9 +84,9 @@ export const catalog = {
 		policyChanged: (fields: readonly string[], origins: readonly string[]) =>
 			`裝置原則已變更：${list(fields)}（${list(origins)}）`,
 		policyInvalid: "裝置原則有問題。修正之前，下次將無法啟動：",
-		policyCheck: "執行 pi-roam config check 可查看詳細資訊。",
+		policyCheck: "執行 a-pi-roam config check 可查看詳細資訊。",
 		ownFolderOff: (origin: string) =>
-			`您的外掛程式資料夾（pi-roam paths: plugins）未載入：由裝置原則設定（${origin}）`,
+			`您的外掛程式資料夾（a-pi-roam paths: plugins）未載入：由裝置原則設定（${origin}）`,
 		problems: "未載入的外掛程式",
 		lastApply: (seq: number) => `上次套用 #${seq}`,
 		lastApplyLabel: "上次套用",

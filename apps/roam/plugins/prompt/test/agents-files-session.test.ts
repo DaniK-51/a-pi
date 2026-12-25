@@ -11,11 +11,11 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, sep } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type KindName, until, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import { BACKGROUND_CONTEXT as context, type KindName, until, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { Project } from "@dani-k-51/a-pi-roam/v1/coding";
+import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -28,7 +28,7 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { address } from "../../../test/coding-area.ts";
 import { press } from "../../../test/page-tools.ts";
 import { BY } from "../../../test/things/kind-server.ts";
@@ -61,10 +61,10 @@ let homeBefore: string | undefined;
 
 /** The world at `viewport`, signed in as the owner. */
 async function filesWorld(viewport: Viewport): Promise<FilesWorld> {
-	const folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-agents-files-session-")));
+	const folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-agents-files-session-")));
 	// A short home (`/tmp`, not the system's long temporary folder): its global file's path is narrower than a desktop's
 	// row, as a real home's is, so a one-row list shows whether the row still takes the list's width.
-	const home = await mkdtemp("/tmp/pi-roam-home-");
+	const home = await mkdtemp("/tmp/a-pi-roam-home-");
 	homeBefore = process.env.HOME;
 	// The server's machine's global file is read with Node's `homedir()`, which reads `HOME` (the worker inherits it).
 	process.env.HOME = home;

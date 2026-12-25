@@ -9,9 +9,9 @@ import { tmpdir } from "node:os";
 import { join, sep } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { inspect } from "node:util";
-import { BACKGROUND_CONTEXT, type Context } from "@earendil-works/chord/context";
-import { type Host, type PiRoamPrincipal, until } from "@earendil-works/pi-roam/v1";
-import { OneThing, ThingKinds } from "@earendil-works/pi-roam/v1/server";
+import { BACKGROUND_CONTEXT, type Context } from "@dani-k-51/chord/context";
+import { type Host, type PiRoamPrincipal, until } from "@dani-k-51/a-pi-roam/v1";
+import { OneThing, ThingKinds } from "@dani-k-51/a-pi-roam/v1/server";
 import { ServerRows } from "./server-rows.ts";
 import { takeBack } from "./take-back.ts";
 import type { TestServer } from "./test-server.ts";
@@ -38,7 +38,7 @@ export class Baseline {
 	static async of(server: TestServer, context: Context): Promise<Baseline> {
 		await seeded(server.host, context);
 		await quiet(server.dataDir);
-		const copies = await mkdtemp(join(tmpdir(), "pi-roam-baseline-"));
+		const copies = await mkdtemp(join(tmpdir(), "a-pi-roam-baseline-"));
 		try {
 			const rows = await ServerRows.baseline(server.dataDir, copies);
 			return new Baseline(server, rows, new Set(await filesOf(server, rows.files)), copies);

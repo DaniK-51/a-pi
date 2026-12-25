@@ -1,21 +1,21 @@
-# Pi Roam: start here
+# A-Pi Roam: start here
 
-Pi Roam is one Pi per person: a server on the person's machine, one worker process per session, and everything else as
+A-Pi Roam is one A-Pi per person: a server on the person's machine, one worker process per session, and everything else as
 plugins, built on Chord (`packages/chord`: objects, admission, tables, lists, reload) and Durable (`packages/durable`:
 the agent's runtime). A plugin runs as facets on three hosts: the server (`server.ts`), a session's worker
-(`worker.ts`) and the page (`web.tsx`), and imports Pi Roam only through its API: the base's entry points and the
+(`worker.ts`) and the page (`web.tsx`), and imports A-Pi Roam only through its API: the base's entry points and the
 built-in plugins' contracts (`plugins.md` §1). A plugin is a folder of a repository, named by its `plugin.json` (its
 maker `plugin("<name>")` repeats the name; the built-ins `pi.<plugin>`); a repository is one plugin or the folders its
 `package.json` lists in `chord.plugins` (`plugins.md` §1, "Layouts"). The things layer
 (`src/things`, in the base) is the shared model: workspaces hold things of kinds; a grant gives a party a tick on a
 thing; the World answers who may do what and serves the lists. Pages are React on Elanor, for desktop and phone.
 
-"p4" was Pi Roam's development name; the command is `pi-roam`, the package `@earendil-works/pi-roam` (in
-`apps/roam`), its install pieces `pi-roam-<build>.tar.gz`, its variables `PI_ROAM_*`. "p4" stays only where it can't
+"p4" was A-Pi Roam's development name; the command is `a-pi-roam`, the package `@dani-k-51/a-pi-roam` (in
+`apps/roam`), its install pieces `a-pi-roam-<build>.tar.gz`, its variables `PI_ROAM_*`. "p4" stays only where it can't
 change yet (wire and stored values), in code names (`PiRoamPrincipal`), and in text this rename leaves as it is: decision
 logs, Linear titles, Chord's docs and CHANGELOGs.
 
-**How we work** ([process.md](process.md)): small commits on main, seen running first in a Pi served from your own
+**How we work** ([process.md](process.md)): small commits on main, seen running first in a A-Pi served from your own
 checkout whose agent edits it ([developing.md](developing.md)). Chord and Durable change only with Mario's yes, the API
 and names are his; the base, the things layer and the harness are reviewed before a push.
 
@@ -36,7 +36,7 @@ source's line ranges, its "Don't copy" what not to copy; header history (issue k
   about 32k, 63k with both.
 - **Recipes:** "I want the smallest plugin: a counter" (the whole of a kind with a view, to copy), "I want a kind
   with a state and a method", "I want to say who may do what: ticks and their rungs", "I want to say who may make one,
-  and what a make hands over", "I want to test my kind's server side"; a setting, one thing in Pi, events or a later
+  and what a make hands over", "I want to test my kind's server side"; a setting, one thing in A-Pi, events or a later
   change only when you need them. Its tests: `testing.md` "A kind's tests".
 - **target-api:** §3, §4, §24; §5 for its view, §14 for lists. Changing stored data: the next task.
 - **Source:** the model kind is Markdown documents (`pi.markdown-documents`, which took over notes):
@@ -126,9 +126,9 @@ source's line ranges, its "Don't copy" what not to copy; header history (issue k
   `app-route.ts`, `rail-model.ts`, `settings-route.tsx` (`apps.md` "Reference code").
 - **Skip:** `things.md`, `base.md`, `harness.md`; Durable.
 
-### A plugin in its own repository (outside Pi Roam's checkout, shared on npm)
+### A plugin in its own repository (outside A-Pi Roam's checkout, shared on npm)
 - **Docs:** `writing-plugins.md` (about 3.6k), then the row above for what the plugin does; core where it sends you.
-- **Recipes:** "I want the smallest plugin: a counter" (the starter `pi-roam plugin new` writes, renamed).
+- **Recipes:** "I want the smallest plugin: a counter" (the starter `a-pi-roam plugin new` writes, renamed).
 - **Source:** `docs/recipes/rc-counter/`; `config/` (the tsconfig and Biome bases); `src/api/v1/testing-register.ts`
   (the tests' hook); `examples/hello` (the scaffold's output, `npm run examples:write`).
 - **Skip:** `things.md`, `base.md`, `sessions.md`; Durable.
@@ -141,7 +141,7 @@ source's line ranges, its "Don't copy" what not to copy; header history (issue k
   against a real server, with a model".
 - **target-api:** only to look up a call: §8 "`makes` and `make`", §10, §11, §9.
 - **Source:** `makeThing`, `makeWorkspace`: `src/things/things-object.ts` (re-exported by
-  `/v1/server`); a once-per-Pi seed: `plugins/coding/starter.ts`; tests: `testServer` in `src/api/v1/testing.ts`.
+  `/v1/server`); a once-per-A-Pi seed: `plugins/coding/starter.ts`; tests: `testServer` in `src/api/v1/testing.ts`.
 - **Skip:** the rest of `plugins.md` and `testing.md`; `things.md`, `base.md`, `page.md`, `apps.md`; Durable.
 
 ### Understanding or debugging the things layer
@@ -178,12 +178,12 @@ The task's path above, `process.md` "Review", the diff and its commit messages; 
 | Doc | Tokens | What it holds |
 | --- | --- | --- |
 | `README.md` (to "Lookup"), `process.md`, `names.md` | 11k | the map; how we work; one name per thing |
-| `developing.md` | 3.2k | a Pi from your checkout that its own agent changes: setup, apply, restart, a broken base |
+| `developing.md` | 3.2k | a A-Pi from your checkout that its own agent changes: setup, apply, restart, a broken base |
 | `plugins.md` | 12k | plugins and kinds; the shared rules |
 | `data.md` | 4.9k | changing stored data: versions, migrations, the test that opens the old store |
 | `testing.md` | 14k | tests |
 | `performance.md` | 4.9k | benches, profiles, counters, the worker budget, cost rules |
-| `install.md` | 3.5k | installing Pi Roam from a terminal (planned): the pieces on dl, the manifest, the install folder |
+| `install.md` | 3.5k | installing A-Pi Roam from a terminal (planned): the pieces on dl, the manifest, the install folder |
 | `things.md` | 8.3k | the things layer |
 | `base.md` | 9.1k | server, workers, runner, command, apply, the API, the test harness |
 | `harness.md` | 12k | the agent's worker side |
@@ -195,15 +195,15 @@ The task's path above, `process.md` "Review", the diff and its commit messages; 
 | `writing-plugins.md` | 3.6k | a plugin in its own repository: make, check, test, configure, share |
 | `target-api.md` | 209k | the decided design, by section; "(ERNDL-…, planned)" marks the unbuilt |
 | `things-decisions.md` | 97k | why the things layer is as it is, by item number |
-| `radius-sharing.md` | 6.7k | sharing a Pi through Radius: links at its Radius address, Radius accounts, the access report |
-| `pi-roam.md` | 1.5k | what Pi and Pi Roam are, for agents in every Pi: the overview the docs tools start with |
+| `radius-sharing.md` | 6.7k | sharing a A-Pi through Radius: links at its Radius address, Radius accounts, the access report |
+| `a-pi-roam.md` | 1.5k | what A-Pi and A-Pi Roam are, for agents in every A-Pi: the overview the docs tools start with |
 
-**Docs agents read.** A Pi's agents read the shipped docs through the docs plugin's tools as `pi:<topic>` (the list is
-`SHIPPED_DOCS` in `src/shipped-docs.ts`): `pi-roam.md`, `writing-plugins.md`, `plugins.md`, `recipes.md` (with `recipes/`), `names.md`,
+**Docs agents read.** A A-Pi's agents read the shipped docs through the docs plugin's tools as `a-pi:<topic>` (the list is
+`SHIPPED_DOCS` in `src/shipped-docs.ts`): `a-pi-roam.md`, `writing-plugins.md`, `plugins.md`, `recipes.md` (with `recipes/`), `names.md`,
 `testing.md`, `data.md`, `harness.md`, `page.md`, `apps.md`, `ui-extension-points.md`, and by section `things.md`,
-`sessions.md`, `target-api.md`. They ship in Pi Roam's package and must stand alone: a link between them names another shipped doc
-(`[plugins.md](plugins.md)`, read as `pi:plugins`) or a recipe's file; a link to any other doc of this folder is its
-repository address (`https://github.com/earendil-works/pi/blob/main/apps/roam/docs/process.md`).
+`sessions.md`, `target-api.md`. They ship in A-Pi Roam's package and must stand alone: a link between them names another shipped doc
+(`[plugins.md](plugins.md)`, read as `a-pi:plugins`) or a recipe's file; a link to any other doc of this folder is its
+repository address (`https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/process.md`).
 `test/shipped-docs.test.ts` holds both on the packed files.
 
 ### The code

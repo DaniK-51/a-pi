@@ -3,7 +3,7 @@
 // rung table. Made once per table and held as long as the table is (a `WeakMap` by table). And the declaration
 // policy of `lock.withholds`, checked at registration: what it takes out leaves every set closed.
 
-import { memberNames, ticksOf } from "@earendil-works/pi-roam/v1";
+import { memberNames, ticksOf } from "@dani-k-51/a-pi-roam/v1";
 import type { KindInfo } from "./kind.ts";
 import { recordedTicksOf } from "./kind-forms.ts";
 import { type Audience, type RungTable, rungTableOf } from "./rung-table.ts";

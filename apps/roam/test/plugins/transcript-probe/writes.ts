@@ -5,7 +5,7 @@
 // answer's spend in any conversation). The probe's worker facet writes through the session's open harness; a server test's
 // conversations (`test/memory-conversations.ts`) through a Durable harness in memory. Test code: no plugin's files.
 
-import type { Harness } from "@earendil-works/pi-durable";
+import type { Harness } from "@dani-k-51/a-pi-durable";
 import {
 	AssistantEntry,
 	CompactionEntry,
@@ -17,10 +17,10 @@ import {
 	SystemEntry,
 	ToolResultEntry,
 	UserEntry,
-} from "@earendil-works/pi-roam/v1";
-import { conversationId, conversationKey, type InputAuthor, inputDraft } from "@earendil-works/pi-roam/v1/harness";
-import { ChatEntry } from "@earendil-works/pi-roam/v1/sessions";
-import { LiveDoc, ROOT_CONVERSATION_ID, recordUsage, type Tx } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1";
+import { conversationId, conversationKey, type InputAuthor, inputDraft } from "@dani-k-51/a-pi-roam/v1/harness";
+import { ChatEntry } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { LiveDoc, ROOT_CONVERSATION_ID, recordUsage, type Tx } from "@dani-k-51/a-pi-roam/v1/worker";
 import { ProbeNote, type TranscriptProbe } from "./contract.ts";
 
 /** The main conversation. */

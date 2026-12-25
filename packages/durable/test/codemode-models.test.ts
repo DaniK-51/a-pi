@@ -1,7 +1,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
+import type { Context } from "@dani-k-51/chord/context";
 import {
 	type AssistantImages,
 	type ClassifierResult,
@@ -10,9 +10,9 @@ import {
 	fauxText,
 	fauxToolCall,
 	type MutableModels,
-} from "@earendil-works/pi-ai";
-import { CodemodeSandbox } from "@earendil-works/pi-codemode";
-import { MemoryStorage, ToolResultEntry, UsageDoc } from "@earendil-works/pi-durable";
+} from "@dani-k-51/a-pi-ai";
+import { CodemodeSandbox } from "@dani-k-51/a-pi-codemode";
+import { MemoryStorage, ToolResultEntry, UsageDoc } from "@dani-k-51/a-pi-durable";
 import { describe, expect, it } from "vitest";
 import { createCodemodeExtension } from "../src/codemode/codemode.ts";
 import type { ExecutionEnv } from "../src/env/index.ts";
@@ -222,7 +222,7 @@ describe("code mode models.*", () => {
 	it("does not start a model call that waited for a slot after the script ended", async () => {
 		const chat = modelsChat();
 		chat.gate.open = deferred();
-		const directory = await mkdtemp(join(tmpdir(), "pi-codemode-models-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-codemode-models-"));
 		// The result spills to a file after the script ended and before the tool returns. Then the running
 		// calls finish and free their slots, which the two waiting calls would take.
 		class SlowTempFiles extends NodeExecutionEnv {

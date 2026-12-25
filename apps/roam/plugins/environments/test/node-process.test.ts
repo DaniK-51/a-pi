@@ -23,7 +23,7 @@ let dir: string;
 let programs: NodeProcesses;
 
 beforeEach(async () => {
-	dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-node-process-")));
+	dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-node-process-")));
 	programs = new NodeProcesses();
 });
 
@@ -161,12 +161,12 @@ describe("a worker killed hard", { skip: process.platform === "win32" }, () => {
 });
 
 describe("a program on Node on Windows", { skip: process.platform !== "win32" }, () => {
-	it("is refused: Windows needs pi-env's daemon to end what a program starts", async () => {
+	it("is refused: Windows needs a-pi-env's daemon to end what a program starts", async () => {
 		const programs = new NodeProcesses();
 		try {
 			await assert.rejects(
 				programs.start(dir, { argv: ["cmd.exe", "/c", "exit"], onStdout: () => {} }),
-				/needs pi-env's daemon on Windows/,
+				/needs a-pi-env's daemon on Windows/,
 				"a start on Windows is refused",
 			);
 		} finally {

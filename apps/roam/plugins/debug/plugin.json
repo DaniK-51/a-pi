@@ -1,5 +1,5 @@
 {
-	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"$schema": "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-plugin.schema.json",
 	"name": "pi.debug",
 	"title": "Session info",
 	"description": "Session Info: a debugging view into a session, its conversations, resolved prompt and tools, a trace of each run, its Durable tasks and documents, and where it is stored.",

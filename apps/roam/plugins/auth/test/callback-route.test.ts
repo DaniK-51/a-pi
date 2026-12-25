@@ -9,10 +9,10 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { type IncomingMessage, request } from "node:http";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PiRoamPrincipal, until } from "@earendil-works/pi-roam/v1";
-import { type Attempt, type AttemptId, CredentialSignIn } from "@earendil-works/pi-roam/v1/auth";
-import { CredentialSignIns, OAUTH_CALLBACK_PATH } from "@earendil-works/pi-roam/v1/server/auth";
-import { person, type TestServer, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PiRoamPrincipal, until } from "@dani-k-51/a-pi-roam/v1";
+import { type Attempt, type AttemptId, CredentialSignIn } from "@dani-k-51/a-pi-roam/v1/auth";
+import { CredentialSignIns, OAUTH_CALLBACK_PATH } from "@dani-k-51/a-pi-roam/v1/server/auth";
+import { person, type TestServer, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { PROBE_HOST as HTTPS_HOST, PROBE_FLOW } from "../../../test/plugins/redirect-probe/own.ts";
 
 const PROBE = new URL("../../../test/plugins/redirect-probe", import.meta.url).pathname;
@@ -141,7 +141,7 @@ describe("the callback", () => {
 			/<p>Pi received the reply\. You can close this tab and go back to Pi to finish signing in\.<\/p>/,
 		);
 		assert.doesNotMatch(answer.body, /the-code|<a |<script|<link|url\(|@import/);
-		// pi-ai's OAuth page with Pi's logo: one inline stylesheet (the system font, light and dark), and the CSP allows
+		// a-pi-ai's OAuth page with Pi's logo: one inline stylesheet (the system font, light and dark), and the CSP allows
 		// only it, by its hash.
 		assert.match(answer.body, /<div class="logo"><svg /);
 		const style = /<style>([\s\S]*)<\/style>/.exec(answer.body)?.[1] ?? "";

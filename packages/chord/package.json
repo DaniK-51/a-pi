@@ -1,5 +1,5 @@
 {
-	"name": "@earendil-works/chord",
+	"name": "@dani-k-51/chord",
 	"version": "1.11.0",
 	"description": "Object runtime for apps across processes: contracts, documents, a store, links, plugins with hot reload, HTTP, web and terminal clients",
 	"type": "module",
@@ -153,15 +153,15 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/earendil-works/pi.git",
+		"url": "git+https://github.com/DaniK-51/pi.git",
 		"directory": "packages/chord"
 	},
 	"engines": {
 		"node": ">=22.19.0"
 	},
 	"dependencies": {
-		"@earendil-works/pi-schema": "1.11.0",
-		"@earendil-works/pi-telemetry": "1.11.0"
+		"@dani-k-51/a-pi-schema": "1.11.0",
+		"@dani-k-51/a-pi-telemetry": "1.11.0"
 	},
 	"peerDependencies": {
 		"esbuild": "^0.28.2",

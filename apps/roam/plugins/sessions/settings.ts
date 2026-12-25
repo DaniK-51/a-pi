@@ -16,10 +16,10 @@ import {
 	until,
 	untilAborted,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";
-import { SessionSettings, type SessionSettings as Settings } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { WorkerRuntime } from "@dani-k-51/a-pi-roam/v1/worker";
+import { SessionSettings, type SessionSettings as Settings } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import type { ConversationSetting } from "./contract.ts";
 import { type FollowedSettings, OwnAgent } from "./own.ts";
 import { sessionsPlugin } from "./plugin.ts";

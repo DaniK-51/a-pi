@@ -3,11 +3,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { idOf, type ThingId, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { builtInKindOf, type ModelId, type ModelInfo } from "@earendil-works/pi-roam/v1/providers";
-import { SessionDefaultsKind } from "@earendil-works/pi-roam/v1/sessions";
-import { SettingsIcon } from "@earendil-works/pi-roam/v1/web";
-import { useSessionModels } from "@earendil-works/pi-roam/v1/web/providers";
+import { idOf, type ThingId, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { builtInKindOf, type ModelId, type ModelInfo } from "@dani-k-51/a-pi-roam/v1/providers";
+import { SessionDefaultsKind } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { SettingsIcon } from "@dani-k-51/a-pi-roam/v1/web";
+import { useSessionModels } from "@dani-k-51/a-pi-roam/v1/web/providers";
 import { waitFor } from "@testing-library/dom";
 import { apiKeyProvider } from "../../../test/api-key-provider.node.ts";
 import { ownerCalls } from "../../../test/owner-calls.node.ts";

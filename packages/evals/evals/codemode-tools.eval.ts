@@ -9,7 +9,7 @@ import {
 	createCodemodeExtension,
 	createToolSearchExtension,
 	type ToolDefinition,
-} from "@earendil-works/pi-coding-agent";
+} from "@dani-k-51/a-pi-coding-agent";
 import { describeEval, StructuredOutputJudge } from "vitest-evals";
 import { createPiCodingAgentHarness } from "../src/harness.ts";
 

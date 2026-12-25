@@ -4,9 +4,9 @@
 // id, without the things and sessions plugins. A test loads it in the sessions plugin's place (`leaveOut:
 // ["sessions"]`: one plugin serves `SessionAccess`).
 
-import { defineFacet, forbidden } from "@earendil-works/pi-roam/v1";
-import { SessionAccess } from "@earendil-works/pi-roam/v1/server";
-import type { AgentThingId } from "@earendil-works/pi-roam/v1/sessions";
+import { defineFacet, forbidden } from "@dani-k-51/a-pi-roam/v1";
+import { SessionAccess } from "@dani-k-51/a-pi-roam/v1/server";
+import type { AgentThingId } from "@dani-k-51/a-pi-roam/v1/sessions";
 import { ProbeAgents } from "../probe/contract.ts";
 
 export default defineFacet((host) => {

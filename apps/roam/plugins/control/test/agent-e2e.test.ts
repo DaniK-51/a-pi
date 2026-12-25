@@ -1,5 +1,5 @@
 // The agents' apply and restart end to end (`worker.ts`, `agent-plugins.ts`; target §6): a copy of Pi Roam
-// (`test/copied.ts`) started as `pi-roam start`, under its supervisor, with the test model provider in its user root
+// (`test/copied.ts`) started as `a-pi-roam start`, under its supervisor, with the test model provider in its user root
 // and the test's plugin (`test/plugins/agent-restart/`) making one in Pi whose first answer is a script. The owner
 // signs in in a browser through the owner link and starts a session on the coding app's start screen; the session's
 // worker (a process of the launched server's runner) runs the script. Apply: a worker facet written into the user root
@@ -15,7 +15,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BROWSER_SKIP, Browser, callAnswer, DESKTOP } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP, Browser, callAnswer, DESKTOP } from "@dani-k-51/a-pi-roam/v1/testing";
 import { type CopiedApp, copyApp } from "../../../test/copied.ts";
 import { askServer } from "../../../test/local-socket.ts";
 import { type SupervisedPi, supervisedPi } from "../../../test/supervised.ts";
@@ -41,10 +41,10 @@ const AFTER = "Back after the restart.";
 const AFTER_APPLY = "Applied it.";
 
 /** A plugin's worker facet that builds and sets up nothing. */
-const WORKER_OK = 'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const WORKER_OK = 'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
-/** Where the shots go: `PI_ROAM_SHOTS`, else `/tmp/pi-roam-shots/`. */
-const SHOTS = process.env.PI_ROAM_SHOTS ?? "/tmp/pi-roam-shots";
+/** Where the shots go: `PI_ROAM_SHOTS`, else `/tmp/a-pi-roam-shots/`. */
+const SHOTS = process.env.PI_ROAM_SHOTS ?? "/tmp/a-pi-roam-shots";
 
 /** Whether `selector` matches something on the page. */
 const present = (selector: string) => `document.querySelector(${JSON.stringify(selector)}) !== null`;
@@ -63,7 +63,7 @@ after(async () => {
 type Ran = { readonly pi: SupervisedPi; readonly before: number; readonly browser: Browser };
 
 /**
- * Starts the file's copy as `pi-roam start` (`supervisedPi`: its ordered teardown) on a data directory of the case's
+ * Starts the file's copy as `a-pi-roam start` (`supervisedPi`: its ordered teardown) on a data directory of the case's
  * own with the test model provider answering `script`; once it runs, writes `edits` into its user root (plugins the
  * turn applies); signs the owner in and starts a session on the coding app's start screen at Pi.
  */
@@ -73,7 +73,7 @@ async function startedTurn(
 	script: readonly string[],
 	edits: Readonly<Record<string, string>>,
 ): Promise<Ran> {
-	const dataDir = join(tmpdir(), `pi-roam-agent-${name}-${process.pid}`);
+	const dataDir = join(tmpdir(), `a-pi-roam-agent-${name}-${process.pid}`);
 	await mkdir(join(dataDir, "plugins"), { recursive: true, mode: 0o700 });
 	// The copy's own test model provider, one of its shipped plugins (it is named `pi.test-model-provider`, a name only
 	// Pi's own plugins take), and the test's plugin making one in Pi.
@@ -114,7 +114,7 @@ async function startedTurn(
 
 /**
  * Rejects once the server restarts a second time (a third server after `before`); once `settled` aborts it stops
- * polling and stays pending. Polls `pi-roam status` as `eventually` does.
+ * polling and stays pending. Polls `a-pi-roam status` as `eventually` does.
  */
 async function restartedAgain(pi: SupervisedPi, before: number, settled: AbortSignal): Promise<never> {
 	const servers = new Set([before]);

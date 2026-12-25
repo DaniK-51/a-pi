@@ -1,6 +1,6 @@
-import { awaitWithContext, type Context, withAbortSignal, withoutAbortSignal } from "@earendil-works/chord/context";
-import { type Draft, overlap, ownedSlice } from "@earendil-works/chord/delta";
-import { copyJson, type JsonRepresentation, type JsonValue } from "@earendil-works/chord/json";
+import { awaitWithContext, type Context, withAbortSignal, withoutAbortSignal } from "@dani-k-51/chord/context";
+import { type Draft, overlap, ownedSlice } from "@dani-k-51/chord/delta";
+import { copyJson, type JsonRepresentation, type JsonValue } from "@dani-k-51/chord/json";
 import {
 	boundOutput,
 	OutputBuffer,
@@ -8,12 +8,12 @@ import {
 	PROGRESS_BYTES_PER_SECOND,
 	Progress,
 	type ProgressClock,
-} from "@earendil-works/chord/output";
-import type { ImageContent, TextContent, ToolCall, ToolResultMessage } from "@earendil-works/pi-ai";
-import { validateToolArguments } from "@earendil-works/pi-ai/utils/validation";
-import { findToolNamed } from "@earendil-works/pi-codemode/names";
-import { compile, type Validator } from "@earendil-works/pi-schema";
-import { formats } from "@earendil-works/pi-schema/formats";
+} from "@dani-k-51/chord/output";
+import type { ImageContent, TextContent, ToolCall, ToolResultMessage } from "@dani-k-51/a-pi-ai";
+import { validateToolArguments } from "@dani-k-51/a-pi-ai/utils/validation";
+import { findToolNamed } from "@dani-k-51/a-pi-codemode/names";
+import { compile, type Validator } from "@dani-k-51/a-pi-schema";
+import { formats } from "@dani-k-51/a-pi-schema/formats";
 import { defineDocFamily } from "../documents.ts";
 import { AssistantEntry, ToolResultEntry } from "../entries.ts";
 import type { ExecutionEnv } from "../env/index.ts";

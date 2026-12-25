@@ -23,7 +23,7 @@ import {
 	type PiRoamPrincipal,
 	union,
 	until,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	effectsOpen,
 	FileSyncStateStore,
@@ -34,7 +34,7 @@ import {
 	type SessionSyncUploader,
 	type SyncBody,
 	uploadSession,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1/server";
 import { BackupKind, BackupStatus, type BackupTargetId } from "./contract.ts";
 import { BackupDevice } from "./device.ts";
 import { backupPlugin } from "./plugin.ts";

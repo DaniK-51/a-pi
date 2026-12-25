@@ -13,8 +13,8 @@ import {
 	INVITE_PATH,
 	SIGN_IN_STORAGE,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ServerCommands } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ServerCommands } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	BROWSER_SKIP,
 	Browser,
@@ -27,7 +27,7 @@ import {
 	type TestServer,
 	testServer,
 	thingsStore,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { SignIns } from "../contract.server.ts";
 import { signInOf } from "../contract.ts";
 
@@ -65,7 +65,7 @@ const drawn = (selector: string) =>
 	`document.querySelector(${JSON.stringify(selector)})` +
 	"?.checkVisibility({ visibilityProperty: true, opacityProperty: true }) === true";
 
-/** A fresh owner link, as `pi-roam owner-link` makes it. */
+/** A fresh owner link, as `a-pi-roam owner-link` makes it. */
 const ownerLink = async () =>
 	(await (await server.host.registry(ServerCommands, context)).value.get("owner-link")!.run(context)) as string;
 

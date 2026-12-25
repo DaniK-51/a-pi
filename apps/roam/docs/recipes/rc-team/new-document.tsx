@@ -1,8 +1,8 @@
 // "New document": a button that opens a sheet (Back closes it first) with the name, made with the workspace's Make; the
 // form lives in the open sheet, so each opening starts clean and a late answer acts on no later one.
-import { Button, Input, Stack } from "@earendil-works/elanor-react";
-import { mayMake, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
+import { Button, Input, Stack } from "@dani-k-51/elanor-react";
+import { mayMake, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
 import {
 	ErrorLine,
 	SheetFrame,
@@ -12,7 +12,7 @@ import {
 	useMessages,
 	useSheet,
 	useWorkspace,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { useEffect, useRef, useState } from "react";
 import { messages } from "./messages.ts";
 

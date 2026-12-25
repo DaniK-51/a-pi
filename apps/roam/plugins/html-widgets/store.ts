@@ -25,8 +25,8 @@ import {
 	query,
 	str,
 	type Tx,
-} from "@earendil-works/pi-roam/v1";
-import { assertDeltaOp, type DeltaOp } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { assertDeltaOp, type DeltaOp } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	ERRORS_MAX,
 	type ErrorReport,

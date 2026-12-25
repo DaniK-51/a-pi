@@ -6,8 +6,8 @@ import { mkdtemp, readdir, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/chord/context";
-import { type BaseBundle, WEB_PREFIX } from "@earendil-works/chord/surfaces";
+import { BACKGROUND_CONTEXT as context, withCancel } from "@dani-k-51/chord/context";
+import { type BaseBundle, WEB_PREFIX } from "@dani-k-51/chord/surfaces";
 import { PageBuildMemo } from "../src/api/v1/testing/page-build.ts";
 import { WEB_ENTRY } from "../src/install.ts";
 

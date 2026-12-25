@@ -19,7 +19,7 @@ describe("a socket folder", () => {
 	});
 
 	it("is in TMPDIR when its socket paths fit there, else on macOS in the per-user temporary folder", async () => {
-		const dir = await mkdtemp(join(tmpdir(), "pi-roam-ssh-socket-folder-"));
+		const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-ssh-socket-folder-"));
 		try {
 			process.env.TMPDIR = dir;
 			const fitting = 103 - Buffer.byteLength(join(dir, "f"));

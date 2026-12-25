@@ -1,6 +1,6 @@
 // This device's port forwards (`DeviceForwardsStore`): one row per forwarded port of the machine Pi Roam runs on.
 // Ids are lowercase letters and digits, as Radius puts them in a DNS label. One forward per port: opening a forwarded
-// port again changes the name or `public` given and keeps the rest. At most `MAX_FORWARDS`, as pi-env allows on a
+// port again changes the name or `public` given and keeps the rest. At most `MAX_FORWARDS`, as a-pi-env allows on a
 // machine. Server code of this plugin only; it checks no caller: the carrier (`device-carrier.ts`) decides who opens.
 
 import { randomInt } from "node:crypto";
@@ -20,8 +20,8 @@ import {
 	query,
 	type Static,
 	str,
-} from "@earendil-works/pi-roam/v1";
-import { ForwardId, ForwardName, Opened, Port } from "@earendil-works/pi-roam/v1/ports";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ForwardId, ForwardName, Opened, Port } from "@dani-k-51/a-pi-roam/v1/ports";
 import { messages } from "./messages.ts";
 import { radiusPlugin } from "./plugin.ts";
 
@@ -112,7 +112,7 @@ export function serveDeviceForwards(host: FacetHost<PiRoamPrincipal>): void {
 
 const ID_ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789";
 
-/** An id's length: 10 of 36 characters, as pi-env makes its own. */
+/** An id's length: 10 of 36 characters, as a-pi-env makes its own. */
 const ID_LENGTH = 10;
 
 /** A random forward id none of `taken` has. */

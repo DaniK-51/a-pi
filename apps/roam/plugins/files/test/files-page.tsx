@@ -10,11 +10,11 @@ import {
 	sessionOf,
 	Translations,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { AgentKind, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage, ComponentPageOptions } from "@earendil-works/pi-roam/v1/testing/component";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { AgentKind, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ComponentPage, ComponentPageOptions } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { ownerCalls } from "../../../test/owner-calls.node.ts";
 import { type Tree, worldPage } from "../../../test/world-page.tsx";
 import { messages } from "../messages.ts";

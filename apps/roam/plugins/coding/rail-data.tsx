@@ -12,7 +12,7 @@ import {
 	type SelectionRow,
 	type Workspace,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	Apps,
 	type Held,
@@ -34,9 +34,9 @@ import {
 	useSelection as useSelectionList,
 	useWatch,
 	useWorkspace,
-} from "@earendil-works/pi-roam/v1/web";
-import { ThingPages } from "@earendil-works/pi-roam/v1/web/kit";
-import { MentionTypes } from "@earendil-works/pi-roam/v1/web/mentions";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { ThingPages } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { MentionTypes } from "@dani-k-51/a-pi-roam/v1/web/mentions";
 import {
 	createContext,
 	type ReactNode,

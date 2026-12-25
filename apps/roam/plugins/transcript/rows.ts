@@ -3,12 +3,12 @@
 // frame, but a new array only when its rows come or go. A script's nested calls are keyed alike settled and live, so
 // the list keeps their place. Every row comes from the row cache: an unchanged row is the same object.
 
-import { githubTags, repairOpenEnd } from "@earendil-works/elanor-markdown/core";
-import type { EntryId } from "@earendil-works/pi-durable";
-import { type EpochMs, epochOf, type JsonObject } from "@earendil-works/pi-roam/v1";
-import { INPUT_ENTRY } from "@earendil-works/pi-roam/v1/harness";
-import { ChatEntry } from "@earendil-works/pi-roam/v1/sessions";
-import type { AssistantMessage, EntryRecord, TranscriptItem } from "@earendil-works/pi-roam/v1/web";
+import { githubTags, repairOpenEnd } from "@dani-k-51/elanor-markdown/core";
+import type { EntryId } from "@dani-k-51/a-pi-durable";
+import { type EpochMs, epochOf, type JsonObject } from "@dani-k-51/a-pi-roam/v1";
+import { INPUT_ENTRY } from "@dani-k-51/a-pi-roam/v1/harness";
+import { ChatEntry } from "@dani-k-51/a-pi-roam/v1/sessions";
+import type { AssistantMessage, EntryRecord, TranscriptItem } from "@dani-k-51/a-pi-roam/v1/web";
 import { isStandalone, listedArgs, listedCalls, type Standalone } from "./cards.ts";
 import { answerOf, contextText, entryTime } from "./content.ts";
 import type { NestedCall } from "./contract.web.ts";
@@ -17,7 +17,7 @@ import { type LiveSlices, showsQueuedInput } from "./live-store.ts";
 import type { RowCache } from "./row-cache.ts";
 
 /**
- * A tool call as rows carry it: its tool call id (pi-ai's), name and arguments, the answer that made it, and its result
+ * A tool call as rows carry it: its tool call id (a-pi-ai's), name and arguments, the answer that made it, and its result
  * once there. `kind` says where it came from: the answer that made it (`call`), or only its result, the call lying
  * outside the loaded entries (`result`: no arguments known, so it gets the generic card, never its tool's card).
  */

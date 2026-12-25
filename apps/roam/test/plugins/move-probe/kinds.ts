@@ -1,7 +1,7 @@
 // The move probe's workspace kinds (`move-dialog.test.ts`): a desk and a room, two containers of kinds of their own.
 // Registered by the probe's server facet.
 
-import { obj } from "@earendil-works/pi-roam/v1";
+import { obj } from "@dani-k-51/a-pi-roam/v1";
 import { moveProbePlugin } from "./plugin.ts";
 
 /** A container kind: a desk. */

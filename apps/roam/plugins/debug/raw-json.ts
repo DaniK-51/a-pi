@@ -47,7 +47,7 @@ function objectOf(value: object, seen: Set<object>): JsonLike {
 	}
 }
 
-/** Whether `record` is a model message's image block (pi-ai's `ImageContent`). */
+/** Whether `record` is a model message's image block (a-pi-ai's `ImageContent`). */
 function isImage(record: Record<string, unknown>): boolean {
 	return record.type === "image" && typeof record.mimeType === "string";
 }

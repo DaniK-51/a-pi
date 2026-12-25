@@ -13,10 +13,10 @@ import { syncBuiltinESMExports } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { CodeCache, FacetCache } from "@earendil-works/chord/plugins";
-import { BACKGROUND_CONTEXT as context, type PluginsPolicy, withAbortSignal } from "@earendil-works/pi-roam/v1";
-import { type PluginSources, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { testServer } from "@earendil-works/pi-roam/v1/testing";
+import { CodeCache, FacetCache } from "@dani-k-51/chord/plugins";
+import { BACKGROUND_CONTEXT as context, type PluginsPolicy, withAbortSignal } from "@dani-k-51/a-pi-roam/v1";
+import { type PluginSources, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+import { testServer } from "@dani-k-51/a-pi-roam/v1/testing";
 import { openConfig } from "../src/config/config-reader.ts";
 import { configPlaces, NO_ADMIN } from "../src/config/places.ts";
 import { inOneDirectory, piDirsOn } from "../src/files.ts";
@@ -35,14 +35,14 @@ import { eventually } from "./until.ts";
  * The compiled code of the servers over a case's own directory, in the run's temporary folder: a server writes it in the
  * background, also after its close, so it can't lie in a directory the case removes.
  */
-const CODE = new CodeCache(join(tmpdir(), "pi-roam-policy-code"));
+const CODE = new CodeCache(join(tmpdir(), "a-pi-roam-policy-code"));
 
 /** A facet that does nothing. */
-const FACET = 'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const FACET = 'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 describe("the device policy over plugins on a running server", () => {
 	it("loads the owner's roots without a device policy, and says what the device policy's edits would change", async (t) => {
-		const admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-admin-")));
+		const admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-admin-")));
 		t.after(() => rm(admin, { recursive: true, force: true }));
 		const server = await testServer(
 			{ admin: { folder: admin }, leaveOut: onlyBuiltIns(), bases: "installed" },
@@ -69,7 +69,7 @@ describe("the device policy over plugins on a running server", () => {
 			(change) => change?.kind === "invalid",
 		);
 		assert.equal(invalid?.kind === "invalid" && invalid.problems.every((text) => text.includes(admin)), true);
-		// Astra, W1 review: a problem's place reached the page past the file's display. It is cut back as `pi-roam
+		// Astra, W1 review: a problem's place reached the page past the file's display. It is cut back as `a-pi-roam
 		// config` shows it: an unknown key's name is no part of it.
 		await writeFile(join(admin, "pi.json"), '{ "not-for-display": 1 }');
 		const shown = `${join(admin, "pi.json")} /: unknown key`;
@@ -79,7 +79,7 @@ describe("the device policy over plugins on a running server", () => {
 		);
 		assert.doesNotMatch(JSON.stringify(policy.values.at(-1)), /not-for-display/);
 		const file = (await runtime.config.reports(context)).find(({ name }) => name === "pi.json");
-		assert.equal(file?.problems[0]?.at, "/", "where `pi-roam config` says it too");
+		assert.equal(file?.problems[0]?.at, "/", "where `a-pi-roam config` says it too");
 		// Opus, W1 review: a restart into a start that would refuse is refused, with the same problems.
 		await assert.rejects(
 			runtime.startCheck(withAbortSignal(AbortSignal.abort(new Error("the caller left")), context)),
@@ -143,7 +143,7 @@ describe("the owner's plugin roots on a running server", () => {
 
 	// Astra, W1 review: a plugin root the device policy leaves out was still checked, and refused the start.
 	it("neither checks nor makes an owner's root the device policy leaves out", async (t) => {
-		const own = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-no-roots-")));
+		const own = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-no-roots-")));
 		const root = join(own, "plugins");
 		await mkdir(root);
 		await chmod(root, 0o777);
@@ -528,7 +528,7 @@ describe("the owner's plugin roots on a running server", () => {
 
 	// Design §5: the named Pi's two owner roots, both left out by the device policy: neither listed nor made.
 	it("leaves both of a named Pi's owner roots out under ownFolder: false", async (t) => {
-		const own = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-named-")));
+		const own = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-named-")));
 		const dirs = named(own);
 		const [mine, family] = dirs.plugins;
 		await plugin(join(family!, "shared"), "acme.shared");
@@ -542,7 +542,7 @@ describe("the owner's plugin roots on a running server", () => {
 
 	// Design §5: a config folder the user can't write (one Nix made): its missing plugin root counts as empty.
 	it("takes a missing own root under a read-only config as empty, the family's loading", async (t) => {
-		const own = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-named-")));
+		const own = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-named-")));
 		t.after(() => chmod(named(own).config, 0o700).catch(() => {}));
 		const dirs = named(own);
 		const [mine, family] = dirs.plugins;
@@ -560,13 +560,13 @@ describe("the owner's plugin roots on a running server", () => {
 	// Astra, W1 review: discovery was given the root's target at the start, while Apply checked the root by its name: a
 	// root whose link was changed kept loading the old target.
 	it("discovers an owner's root at its link's target now, at each apply", async (t) => {
-		const own = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-owner-link-")));
+		const own = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-owner-link-")));
 		for (const name of ["old", "new"]) {
 			const dir = join(own, name, name);
 			await mkdir(dir, { recursive: true });
 			await writeFile(
 				join(dir, "server.ts"),
-				'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n',
+				'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
 			);
 			await writeFile(
 				join(dir, "plugin.json"),

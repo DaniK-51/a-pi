@@ -3,8 +3,8 @@
 // owner (Manage), a Viewer of Pi and the session's agents; a person let in nowhere is refused. Its models have no live
 // catalog: `modelsRefreshedAt` `none`, `refreshModels` refused.
 
-import { BACKGROUND_CONTEXT as context, sessionOf } from "@earendil-works/pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import { BACKGROUND_CONTEXT as context, sessionOf } from "@dani-k-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	modelProviderCases,
 	owner,
@@ -13,7 +13,7 @@ import {
 	testModelProvider,
 	testServer,
 	thingsStore,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { FauxModelProvider } from "./faux-model-provider.ts";
 
 modelProviderCases(FauxModelProvider.name, async (t) => {

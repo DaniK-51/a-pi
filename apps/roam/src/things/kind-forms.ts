@@ -12,7 +12,7 @@ import {
 	reportError,
 	type TableItem,
 	ticksOf,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { type KindInfo, tickFor } from "./kind.ts";
 import { sameReach } from "./rungs.ts";
 import type { SummaryForm } from "./summary.ts";

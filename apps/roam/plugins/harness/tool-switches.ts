@@ -16,7 +16,7 @@ import {
 	oneOf,
 	type ThingValueOptions,
 	viewer,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { AgentTools } from "./agent-tools-interface.ts";
 import { messages } from "./messages.ts";
 

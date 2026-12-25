@@ -1,9 +1,9 @@
 ---
 name: release
-description: Prepare, publish, verify, and recover pi releases. Use for release preparation, local release smoke tests, publishing, and failed release CI or announcements.
+description: Prepare, publish, verify, and recover a-pi releases. Use for release preparation, local release smoke tests, publishing, and failed release CI or announcements.
 ---
 
-# Releasing pi
+# Releasing a-pi
 
 Run repository commands from the repo root (two directories above this skill), unless instructed otherwise.
 
@@ -13,24 +13,24 @@ Run repository commands from the repo root (two directories above this skill), u
 
 2. **Local smoke test**: build an unpublished release and smoke test from outside the repo (so it can't resolve workspace files):
    ```bash
-   npm run release:local -- --out /tmp/pi-local-release --force
+   npm run release:local -- --out /tmp/a-pi-local-release --force
    cd /tmp
 
    # Node package install smoke tests
-   /tmp/pi-local-release/node/pi --help
-   /tmp/pi-local-release/node/pi --version
-   /tmp/pi-local-release/node/pi --list-models
-   /tmp/pi-local-release/node/pi -p "Say exactly: ok"
-   /tmp/pi-local-release/node/pi
+   /tmp/a-pi-local-release/node/a-pi --help
+   /tmp/a-pi-local-release/node/a-pi --version
+   /tmp/a-pi-local-release/node/a-pi --list-models
+   /tmp/a-pi-local-release/node/a-pi -p "Say exactly: ok"
+   /tmp/a-pi-local-release/node/a-pi
 
    # Bun binary smoke tests
-   /tmp/pi-local-release/bun/pi --help
-   /tmp/pi-local-release/bun/pi --version
-   /tmp/pi-local-release/bun/pi --list-models
-   /tmp/pi-local-release/bun/pi -p "Say exactly: ok"
-   /tmp/pi-local-release/bun/pi
+   /tmp/a-pi-local-release/bun/a-pi --help
+   /tmp/a-pi-local-release/bun/a-pi --version
+   /tmp/a-pi-local-release/bun/a-pi --list-models
+   /tmp/a-pi-local-release/bun/a-pi -p "Say exactly: ok"
+   /tmp/a-pi-local-release/bun/a-pi
    ```
-   Verify both Node and Bun startup, model/account listing, interactive startup, and at least one real prompt with the intended default provider. The bare commands `/tmp/pi-local-release/node/pi` and `/tmp/pi-local-release/bun/pi` start interactive mode; run each in tmux, submit a prompt, and wait for the model reply before considering the interactive smoke test passed. Failures are release blockers unless the user explicitly accepts the risk.
+   Verify both Node and Bun startup, model/account listing, interactive startup, and at least one real prompt with the intended default provider. The bare commands `/tmp/a-pi-local-release/node/a-pi` and `/tmp/a-pi-local-release/bun/a-pi` start interactive mode; run each in tmux, submit a prompt, and wait for the model reply before considering the interactive smoke test passed. Failures are release blockers unless the user explicitly accepts the risk.
 
    Load and follow [interactive-testing.md](interactive-testing.md) for the tmux workflow. Start each release binary from `/tmp`, not the repo root.
 
@@ -45,10 +45,10 @@ Run repository commands from the repo root (two directories above this skill), u
 
    The release script pins the newest published model catalog for Nix (`nix/model-catalog.json`) and builds the checkout with it as the Nix build does (it fails if that catalog predates main's model changes; publish one first), bumps all package versions, updates changelogs, regenerates release artifacts, runs `npm run check`, commits `Release vX.Y.Z`, tags `vX.Y.Z`, adds fresh `## [Unreleased]` changelog sections, commits `Add [Unreleased] section for next cycle`, then pushes `main` and the tag. Do not rerun the release script after a tag was pushed.
 
-4. **CI verifies and announces the npm release**: pushing the `vX.Y.Z` tag triggers `.github/workflows/build-binaries.yml`. The `publish-npm` job uses npm trusted publishing through GitHub Actions OIDC with environment `npm-publish`; no local `npm publish`, `npm whoami`, OTP, or WebAuthn flow is required. After publishing, `announce-pi-dev-release` verifies every public workspace package resolves at the exact release version and that its npm tarball is available, then writes the verified release marker to R2. `pi.dev/api/latest-version` reads that marker; it must never announce a release from npm before this job succeeds. Beside them, `pi-roam-release` runs Pi Roam's release test on the release commit and keeps the Pi Roam tarball it tested, and `publish-pi-roam` (after `publish-npm`) publishes that tarball as `@earendil-works/pi-roam@X.Y.Z` (Pi Roam's version follows the packages' through `scripts/sync-versions.js`; the bump also regenerates `apps/roam/examples/hello`, whose pins name it). A failed `publish-pi-roam` leaves pi's release as it is; rerun the job.
+4. **CI verifies and announces the npm release**: pushing the `vX.Y.Z` tag triggers `.github/workflows/build-binaries.yml`. The `publish-npm` job uses npm trusted publishing through GitHub Actions OIDC with environment `npm-publish`; no local `npm publish`, `npm whoami`, OTP, or WebAuthn flow is required. After publishing, `announce-a-pi-dev-release` verifies every public workspace package resolves at the exact release version and that its npm tarball is available, then writes the verified release marker to R2. `github.com/DaniK-51/a-pi/api/latest-version` reads that marker; it must never announce a release from npm before this job succeeds. Beside them, `a-pi-roam-release` runs A-Pi Roam's release test on the release commit and keeps the A-Pi Roam tarball it tested, and `publish-a-pi-roam` (after `publish-npm`) publishes that tarball as `@dani-k-51/a-pi-roam@X.Y.Z` (A-Pi Roam's version follows the packages' through `scripts/sync-versions.js`; the bump also regenerates `apps/roam/examples/hello`, whose pins name it). A failed `publish-a-pi-roam` leaves a-pi's release as it is; rerun the job.
 
-   The macOS app and Pi Roam's command-line install do not take pi-env from npm: their workflows build its daemons from the commit they ship (`env-daemons.yml` with `stamp`, version `<version>-build.<build>`), so nothing moves after a release.
+   The macOS app and A-Pi Roam's command-line install do not take a-pi-env from npm: their workflows build its daemons from the commit they ship (`env-daemons.yml` with `stamp`, version `<version>-build.<build>`), so nothing moves after a release.
 
-5. **CI builds the Nix release**: the tag push also triggers `.github/workflows/nix.yml`, which builds the tagged flake on Linux and macOS and then fast-forwards the `stable` branch to the release commit. `nix run github:earendil-works/pi/stable` runs the latest release. If the Nix build fails, `stable` stays on the previous release; the tag cannot be fixed, so fix `main` and ship the fix in the next release.
+5. **CI builds the Nix release**: the tag push also triggers `.github/workflows/nix.yml`, which builds the tagged flake on Linux and macOS and then fast-forwards the `stable` branch to the release commit. `nix run github:DaniK-51/a-pi/stable` runs the latest release. If the Nix build fails, `stable` stays on the previous release; the tag cannot be fixed, so fix `main` and ship the fix in the next release.
 
 6. **If CI publish or announcement fails**: inspect the failed job. The publish helper is idempotent and skips package versions already present on npm; the announcement job rechecks availability before updating the R2 marker. Rerun the failed job or workflow after fixing CI or transient npm issues. Do not rerun `npm run release:patch` or `npm run release:minor` for the same version.

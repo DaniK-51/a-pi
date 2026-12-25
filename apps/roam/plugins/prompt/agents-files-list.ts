@@ -2,7 +2,7 @@
 // Live, admitted by the machine rule (a person with Use on the machine at `workspace`). Every file each switch could
 // give is listed with its switch; the holder keeps those its switches turn on.
 
-import { arr, int, KindName, lit, obj, oneOf, Server, type Static, str, WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { arr, int, KindName, lit, obj, oneOf, Server, type Static, str, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
 import { ListedFolder, ListedMachine, LookWithin } from "./listed-location.ts";
 import { lookedOf } from "./looked.ts";
 import { promptPlugin } from "./plugin.ts";

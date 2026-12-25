@@ -1,7 +1,7 @@
 // Simplified Chinese catalog for pi.chrome.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/web/chrome";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/web/chrome";
 import { afterHan, beforeHan, spaced } from "./spacing.ts";
 
 const USED: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
@@ -81,8 +81,8 @@ export const catalog = {
 		policyChanged: (fields: readonly string[], origins: readonly string[]) =>
 			`设备策略已更改：${list(fields)}（${list(origins)}）`,
 		policyInvalid: "设备策略有问题。修复之前，下次启动将被拒绝：",
-		policyCheck: "运行 pi-roam config check 查看详情。",
-		ownFolderOff: (origin: string) => `你的插件文件夹（pi-roam paths: plugins）未加载：由设备策略设置（${origin}）`,
+		policyCheck: "运行 a-pi-roam config check 查看详情。",
+		ownFolderOff: (origin: string) => `你的插件文件夹（a-pi-roam paths: plugins）未加载：由设备策略设置（${origin}）`,
 		problems: "未加载的插件",
 		lastApply: (seq: number) => `上次应用 #${seq}`,
 		lastApplyLabel: "上次应用",

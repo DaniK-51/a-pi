@@ -17,9 +17,9 @@ import {
 	type PiRoamPrincipal,
 	plugin,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { Http, PublicAddresses } from "@earendil-works/pi-roam/v1/server";
-import { ids, owner, person, refused } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Http, PublicAddresses } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, owner, person, refused } from "@dani-k-51/a-pi-roam/v1/testing";
 import { SignIns } from "../contract.server.ts";
 import { MySignIns } from "../contract.ts";
 import { DeviceLinks, LINK_PATH } from "../device-link.ts";

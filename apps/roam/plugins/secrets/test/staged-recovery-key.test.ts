@@ -24,8 +24,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { after, before, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { testServer } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { testServer } from "@dani-k-51/a-pi-roam/v1/testing";
 import { fileVaultKeyPath } from "../file-vault.ts";
 import { secretsPlugin } from "../plugin.ts";
 import { STAGED_KEY_FILE } from "../staged-recovery-key.ts";
@@ -171,7 +171,7 @@ function damage(staged: string, change: (database: DatabaseSync, table: string) 
 }
 
 it("checks nothing for a staged Pi that keeps no secret", async () => {
-	const staged = await mkdtemp(join(tmpdir(), "pi-roam-staged-"));
+	const staged = await mkdtemp(join(tmpdir(), "a-pi-roam-staged-"));
 	const newPi = await testServer({}, context);
 	try {
 		await mkdir(join(staged, "server"));

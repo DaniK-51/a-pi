@@ -124,7 +124,7 @@ describe("a machine's mcp.json", () => {
 		assert.match(why.shared ?? "", /"shared" is refused/);
 	});
 
-	it("refuses entries pi-mcp refuses (a bad name, a bad field)", () => {
+	it("refuses entries a-pi-mcp refuses (a bad name, a bad field)", () => {
 		const config = parseMachineFile(file({ "bad name": { command: "a" }, odd: { command: "a", args: "x" } }));
 		assert.deepEqual(config.servers, []);
 		assert.equal(config.problems.length, 2);

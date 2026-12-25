@@ -1,4 +1,4 @@
-// The base's one apply path (target §2, §21): `pi-roam apply`, `ControlPlugins`' `apply()` and an agent's shell call
+// The base's one apply path (target §2, §21): `a-pi-roam apply`, `ControlPlugins`' `apply()` and an agent's shell call
 // it. The records follow rollout order: Chord rolls applies out in the order they are called, but an apply's answer may
 // still wait for its base files' comparison when the next one's rollout ends; an apply records once every apply called
 // before it recorded or ended without a record (one cancelled before its rollout passes on the wait it had), so a
@@ -12,12 +12,12 @@
 // The record outlives whoever asked: the requester's abort counts only until the rollout's first step starts (before
 // it, the apply builds nothing); from then on the rollout runs under the server's own context to its end and is
 // recorded, and `apply` answers once it settled (`PluginChanges` ends only a requester's wait). So a control object
-// restarted by the apply it asked for, or a `pi-roam apply` that hung up, leaves a whole rollout and its record.
+// restarted by the apply it asked for, or a `a-pi-roam apply` that hung up, leaves a whole rollout and its record.
 //
 // The server's and the page's steps report their hosts' complete failure lists by step, never by a host's name, which a
 // session may share; the apply path edits no other host's failures. The page's step publishes scripts and runs none:
 // what failed to load in the owner's pages (reported since, and not cleared by this step), taken when the step ends, is
-// added to its host's failures in the record, so `pi-roam apply` and the agents' tool say it. While the page's base
+// added to its host's failures in the record, so `a-pi-roam apply` and the agents' tool say it. While the page's base
 // build runs past its deadline (`Bases.pageLate`), the page's step fails its host without waiting, so no apply queues
 // behind it. While a file the page's base read has code a restart would load (`ObservedPlugins.changedBaseNow`, of the
 // files `Bases.pageRead` names), the page's step fails its host too, publishing nothing, its lines `PAGE_BASE_CHANGED`
@@ -31,7 +31,7 @@ import {
 	withCancel,
 	withContextValue,
 	withoutAbortSignal,
-} from "@earendil-works/chord/context";
+} from "@dani-k-51/chord/context";
 import {
 	type AppliedChanges,
 	type Built,
@@ -39,7 +39,7 @@ import {
 	type PluginScript,
 	type RolloutHost,
 	type RolloutStep,
-} from "@earendil-works/chord/plugins";
+} from "@dani-k-51/chord/plugins";
 import {
 	type AppliedHost,
 	type ApplyRecord,
@@ -49,8 +49,8 @@ import {
 	epochNow,
 	type FailedPlugin,
 	type PluginPath,
-} from "@earendil-works/pi-roam/v1";
-import type { ApplyResult } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { ApplyResult } from "@dani-k-51/a-pi-roam/v1/server";
 import type { InstallsLeft } from "./accepted-installs.ts";
 import type { ApplyRecords } from "./apply-records.ts";
 import type { Bases } from "./base-code.ts";

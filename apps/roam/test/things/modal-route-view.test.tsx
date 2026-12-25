@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { defineFacet, type PiRoamPrincipal, type PluginFacet, plugin } from "@earendil-works/pi-roam/v1";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { navigate, type OnPiece } from "@earendil-works/pi-roam/v1/web";
-import { modalRouteView, useModalRouteView } from "@earendil-works/pi-roam/v1/web/kit";
+import { defineFacet, type PiRoamPrincipal, type PluginFacet, plugin } from "@dani-k-51/a-pi-roam/v1";
+import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { navigate, type OnPiece } from "@dani-k-51/a-pi-roam/v1/web";
+import { modalRouteView, useModalRouteView } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { modalRoutePath } from "../../src/api/v1/web/route.ts";
 

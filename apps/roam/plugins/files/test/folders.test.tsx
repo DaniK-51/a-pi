@@ -5,12 +5,12 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { mentionPart } from "@earendil-works/pi-roam/v1/mentions";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { navigate } from "@earendil-works/pi-roam/v1/web";
-import { droppedMentions } from "@earendil-works/pi-roam/v1/web/mentions";
+import type { WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import { mentionPart } from "@dani-k-51/a-pi-roam/v1/mentions";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { navigate } from "@dani-k-51/a-pi-roam/v1/web";
+import { droppedMentions } from "@dani-k-51/a-pi-roam/v1/web/mentions";
 import { waitFor } from "@testing-library/dom";
 import { useEffect, useMemo, useState } from "react";
 import { FolderListing } from "../contract.ts";

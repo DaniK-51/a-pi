@@ -1,4 +1,4 @@
-// The git plugin's contract (`@earendil-works/pi-roam/v1/git`): its message catalog. Its backend is contributed to the
+// The git plugin's contract (`@dani-k-51/a-pi-roam/v1/git`): its message catalog. Its backend is contributed to the
 // version control plugin's `VcsBackends`; nothing else is its public API.
 
 // The plugin's message catalog, for translations (`translations`).

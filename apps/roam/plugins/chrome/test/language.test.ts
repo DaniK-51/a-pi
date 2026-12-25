@@ -12,8 +12,8 @@ import {
 	LocaleChoice,
 	type PersonId,
 	SIGN_IN_STORAGE,
-} from "@earendil-works/pi-roam/v1";
-import { SignIns } from "@earendil-works/pi-roam/v1/server/sign-in";
+} from "@dani-k-51/a-pi-roam/v1";
+import { SignIns } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
 import {
 	BROWSER_SKIP,
 	Browser,
@@ -24,7 +24,7 @@ import {
 	PHONE,
 	person,
 	type Viewport,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { meOver } from "../../../test/page-tools.ts";
 import { pluginFile } from "../../../test/support.ts";
 import { Language } from "../language-preference.ts";

@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { TableItem } from "@earendil-works/pi-roam/v1";
+import type { TableItem } from "@dani-k-51/a-pi-roam/v1";
 import type { FileViewer } from "../contract.web.ts";
 import { listedViewers, viewersOf } from "../viewer-pick.ts";
 

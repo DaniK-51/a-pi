@@ -1,7 +1,7 @@
 // One value of an agent tools kind's Settings (a read's line limit, a script's output budget): a `PickRow` over preset
 // values, the current one among them where it is none of them (an agent may set any value within the kind's bounds).
 
-import { PickRow } from "@earendil-works/pi-roam/v1/web";
+import { PickRow } from "@dani-k-51/a-pi-roam/v1/web";
 import type { ReactNode } from "react";
 
 /** What a `LimitRow` takes: its presets, its value and how a value reads; read only without `onPick`. */

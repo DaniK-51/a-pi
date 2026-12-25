@@ -1,9 +1,9 @@
 // The instructions kind's make form: the text to start with, from the instructions it overrides when the add sheet gives
 // one (Override here: a copy to edit, the one from above disabled here), else empty.
 
-import { Field, TextArea } from "@earendil-works/elanor-react";
-import type { ThingId } from "@earendil-works/pi-roam/v1";
-import { type MakeProps, useMakeState, useMessages, useOverriddenStart } from "@earendil-works/pi-roam/v1/web";
+import { Field, TextArea } from "@dani-k-51/elanor-react";
+import type { ThingId } from "@dani-k-51/a-pi-roam/v1";
+import { type MakeProps, useMakeState, useMessages, useOverriddenStart } from "@dani-k-51/a-pi-roam/v1/web";
 import { useState } from "react";
 import { InstructionsKind } from "./contract.ts";
 import styles from "./instructions.module.css";

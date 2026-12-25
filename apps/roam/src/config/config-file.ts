@@ -13,9 +13,9 @@ import {
 	type Schema,
 	type Self,
 	type Static,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
+} from "@dani-k-51/chord";
+import type { Context } from "@dani-k-51/chord/context";
+import type { JsonValue } from "@dani-k-51/chord/json";
 import { ServerRuntime } from "../api/v1/server.ts";
 import type { ConfigGeneration, ConfigLayer, ConfigProblem, ConfigSource } from "../api/v1/shared/config-layer.ts";
 
@@ -40,14 +40,14 @@ export type ConfigFileOptions<S extends Schema, A extends Schema> = {
 	/** What may be shown, by JSON pointer pattern; required: nothing else is ever shown. */
 	readonly display: ConfigDisplay;
 	/**
-	 * The reporters (`<plugin>Plugin.id(short)`) whose report for a generation `pi-roam config check` waits for; a
+	 * The reporters (`<plugin>Plugin.id(short)`) whose report for a generation `a-pi-roam config check` waits for; a
 	 * plugin's reporters report from a running server only.
 	 */
 	readonly reporters: readonly string[];
 };
 
 /**
- * A reporter of a file and who reports it: the base wherever the file is read (`pi-roam config check` with no server
+ * A reporter of a file and who reports it: the base wherever the file is read (`a-pi-roam config check` with no server
  * too), or only a running server (a plugin's object, the things store, the plugin sources), which an offline check
  * leaves unchecked.
  */

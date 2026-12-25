@@ -23,9 +23,9 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { Things } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import { type MessagesId, MessagesKind } from "./contract.ts";
 import { inboxNow } from "./inbox.ts";
 import type { Target } from "./rules.ts";

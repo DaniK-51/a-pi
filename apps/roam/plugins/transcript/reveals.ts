@@ -3,7 +3,7 @@
 // text's handle by its key, so a row drawn again (scrolled back, the streaming answer committed) goes on where its
 // reveal was. The turn is not over for the reader until its last letter shows (the list holds its end).
 
-import { TextReveal, type TextRevealFrom, type TextRevealHandle } from "@earendil-works/elanor-react";
+import { TextReveal, type TextRevealFrom, type TextRevealHandle } from "@dani-k-51/elanor-react";
 import type { LiveSlices } from "./live-store.ts";
 import { answerKey, type Row, stepId, thoughtId } from "./rows.ts";
 

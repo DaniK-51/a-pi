@@ -16,9 +16,9 @@ import {
 	type Reference,
 	SessionId,
 	type Static,
-} from "@earendil-works/pi-roam/v1";
-import { type MachineAccess, type MachineId, type MachineRow, Machines } from "@earendil-works/pi-roam/v1/environments";
-import { abortWhenLost, Http, type HttpRequest, type WebSocketHandle } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type MachineAccess, type MachineId, type MachineRow, Machines } from "@dani-k-51/a-pi-roam/v1/environments";
+import { abortWhenLost, Http, type HttpRequest, type WebSocketHandle } from "@dani-k-51/a-pi-roam/v1/server";
 import { TerminalId } from "./contract.ts";
 import { type RunningTerminals, RunningTerminalsRegistry } from "./host.ts";
 import { ATTACH_PATH, type TerminalAccess } from "./own.ts";

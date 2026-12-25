@@ -11,7 +11,7 @@ import {
 	type Static,
 	str,
 	unknown,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { ConfigLayer } from "../api/v1/shared/config-layer.ts";
 import { KeptFile } from "./contract.ts";
 

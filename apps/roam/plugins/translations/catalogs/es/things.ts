@@ -1,6 +1,6 @@
 // Spanish catalog for pi.things.
 
-import type { MessagesOf, thingsMessages as messages, Translation } from "@earendil-works/pi-roam/v1";
+import type { MessagesOf, thingsMessages as messages, Translation } from "@dani-k-51/a-pi-roam/v1";
 
 export const catalog = {
 	namespace: "pi.things",

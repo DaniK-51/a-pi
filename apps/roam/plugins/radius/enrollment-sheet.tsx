@@ -1,9 +1,9 @@
 // "Add a machine", the owner's sheet from the Radius thing's Settings: an enrollment code and the commands installing
-// pi-env's agent with it. A modal on a desktop, a drawer on a phone; Back closes it.
+// a-pi-env's agent with it. A modal on a desktop, a drawer on a phone; Back closes it.
 
-import { Button, CodeSnippet, CopyButton, Stack, Text } from "@earendil-works/elanor-react";
-import { ErrorLine, SheetFrame, useMessages, useNarrowViewport } from "@earendil-works/pi-roam/v1/web";
-import { SettingsDetailSheet } from "@earendil-works/pi-roam/v1/web/things";
+import { Button, CodeSnippet, CopyButton, Stack, Text } from "@dani-k-51/elanor-react";
+import { ErrorLine, SheetFrame, useMessages, useNarrowViewport } from "@dani-k-51/a-pi-roam/v1/web";
+import { SettingsDetailSheet } from "@dani-k-51/a-pi-roam/v1/web/things";
 import type { Enrollment } from "./contract.ts";
 import { messages } from "./messages.ts";
 

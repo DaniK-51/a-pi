@@ -37,7 +37,7 @@ export interface ConnectionFetch {
 }
 
 /**
- * A `fetch` from the connection's machine, as a client normally uses it: it opens `pi-env http` (`openHttp`) at the
+ * A `fetch` from the connection's machine, as a client normally uses it: it opens `a-pi-env http` (`openHttp`) at the
  * first request, and opens it again for the next request after the program ended or a request failed as lost (the
  * connection itself starts its daemon again as it does for every request). A request that failed is never sent again:
  * its outcome is the caller's to judge. `close()` ends the program.
@@ -99,7 +99,7 @@ function untilAborted<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
 }
 
 /**
- * Starts `pi-env http` on the connection's machine (the binary `hello` names as `exe`) through `openProcess`, as a
+ * Starts `a-pi-env http` on the connection's machine (the binary `hello` names as `exe`) through `openProcess`, as a
  * nested Connection over its stdio.
  *
  * Requests leave from that machine (docs/http.md), so servers only it reaches (its `localhost`, a VPN it is in) answer.
@@ -113,7 +113,7 @@ export async function openHttp(connection: Connection, options: OpenHttpOptions 
 	if (exe === undefined || !info.features?.includes("process")) {
 		throw new RemoteError({
 			code: "not_supported",
-			message: "The pi-env daemon cannot start pi-env http; update it",
+			message: "The a-pi-env daemon cannot start a-pi-env http; update it",
 		});
 	}
 	const ended = Promise.withResolvers<void>();
@@ -137,7 +137,7 @@ export async function openHttp(connection: Connection, options: OpenHttpOptions 
 				.catch(() => {})
 				.then(() => {
 					over = true;
-					events.end("pi-env http ended");
+					events.end("a-pi-env http ended");
 					ended.resolve();
 				});
 			return {
@@ -175,7 +175,7 @@ export async function openHttp(connection: Connection, options: OpenHttpOptions 
 
 /** The error of a request after the program ended: like a lost connection, so callers open it again. */
 function programEnded(): RemoteError {
-	return new RemoteError({ code: "unknown", message: "pi-env http ended", lost: true });
+	return new RemoteError({ code: "unknown", message: "a-pi-env http ended", lost: true });
 }
 
 /** `request` through the program, following redirects as `request.redirect` says. */

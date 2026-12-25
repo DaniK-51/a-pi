@@ -14,11 +14,11 @@ import {
 	type Reference,
 	sessionOf,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { Machine, type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { ids, refused, testModelProvider, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Machine, type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { ModelProvider } from "@dani-k-51/a-pi-roam/v1/providers";
+import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, refused, testModelProvider, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { kindHooks } from "../../../test/things/kind-hooks.ts";
 import { type Person, refusalKey } from "../../../test/things/kind-server.ts";
 import { AgentKind, SessionWorkspace } from "../contract.ts";

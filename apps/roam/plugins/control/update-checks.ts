@@ -9,8 +9,8 @@ import {
 	epochNow,
 	type PluginSourceKey,
 	type UpdateCheck,
-} from "@earendil-works/pi-roam/v1";
-import type { ListedSource } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { ListedSource } from "@dani-k-51/a-pi-roam/v1/server";
 import type { SourceUpdateRow } from "./sources-store.ts";
 
 /** How many sources are asked at once: N sources take at most ⌈N / 4⌉ checks' time (each bounded by the base). */

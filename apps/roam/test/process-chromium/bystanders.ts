@@ -6,7 +6,7 @@
 
 import { spawn } from "node:child_process";
 import { readFile } from "node:fs/promises";
-import { Browser } from "@earendil-works/pi-roam/v1/testing";
+import { Browser } from "@dani-k-51/a-pi-roam/v1/testing";
 
 const browser = await Browser.start();
 await browser.evaluate("1 + 1");

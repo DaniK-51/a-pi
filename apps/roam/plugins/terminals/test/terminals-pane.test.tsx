@@ -11,9 +11,9 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it, type TestContext } from "node:test";
-import { NO_TIME, type SessionId } from "@earendil-works/pi-roam/v1";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/pi-roam/v1/testing";
-import { useHeld, type ViewRoute } from "@earendil-works/pi-roam/v1/web";
+import { NO_TIME, type SessionId } from "@dani-k-51/a-pi-roam/v1";
+import { DESKTOP, PHONE, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
+import { useHeld, type ViewRoute } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useLayoutEffect } from "react";
 import { renderCommits } from "../../../test/render-commits.ts";

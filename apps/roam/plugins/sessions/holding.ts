@@ -32,8 +32,8 @@ import {
 	untilAborted,
 	Workspace,
 	type Writable,
-} from "@earendil-works/pi-roam/v1";
-import { WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1";
+import { WorkerRuntime } from "@dani-k-51/a-pi-roam/v1/worker";
 import {
 	type HeldThing,
 	HeldThings,
@@ -43,7 +43,7 @@ import {
 	interfaceSlot,
 	type ThingHarness,
 	ThingHarnessParts,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { AgentKind } from "./contract.ts";
 import { AgentThings, type GivenRow } from "./own.ts";
 import { sessionsPlugin } from "./plugin.ts";

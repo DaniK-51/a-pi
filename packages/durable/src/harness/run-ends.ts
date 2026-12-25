@@ -2,9 +2,9 @@
 // to the `onRunEnd` hooks of the extensions its conversation selected (spec §8.8). Nothing is stored for it: the call is
 // made by the process that published the commit, or by none.
 
-import { type Context, withAbortSignal, withoutAbortSignal } from "@earendil-works/chord/context";
-import { copyJson } from "@earendil-works/chord/json";
-import type { Models } from "@earendil-works/pi-ai";
+import { type Context, withAbortSignal, withoutAbortSignal } from "@dani-k-51/chord/context";
+import { copyJson } from "@dani-k-51/chord/json";
+import type { Models } from "@dani-k-51/a-pi-ai";
 import type { Transaction } from "../session/transaction.ts";
 import type {
 	ConversationId,

@@ -31,16 +31,16 @@ holds and opens in its area), `tool-allowlist.ts`
 (a subagent's tools allowlist as its Durable tools filter), `runtime.ts` (open, ready, resume, submit, end), `agent-parts.ts` and `installs.ts` (calling parts,
 installing them), `settings.ts` (choices into Durable), `codemode.ts`.
 
-A worker facet imports the harness's contract from `@earendil-works/pi-roam/v1/worker/harness` (bundled into the facet as a
+A worker facet imports the harness's contract from `@dani-k-51/a-pi-roam/v1/worker/harness` (bundled into the facet as a
 copy, like every built-in's contract): `thingTools`, `workspaceTools`, `thingHarness`, `defineTool` (Durable's, typed
-with Pi Roam's `direct?` and `scope?`), `answered`, `getThing`, `getThingWith`, `makeAsAgents`, `makeWorkspaceAsAgents`,
+with A-Pi Roam's `direct?` and `scope?`), `answered`, `getThing`, `getThingWith`, `makeAsAgents`, `makeWorkspaceAsAgents`,
 `inEffectAt`, `noPlace`, `ROLE_FIX`, `MAKER_NOTE`, `WORKSPACE_FROM`, `againWhen`, `againAll`, `switchedTools`,
 `switchesTools`, `managedPart`, `managedTools`, the types `SessionObjects`, `HeldThing` and `KindToolsDeclaration`. The
 agent tools' other pieces: `AgentTools`, `toolSwitches`, `switchesValue`, `switchOf`, `MANAGE`, `CodemodeKind`,
 `PlacesToolsKind` from `/v1/harness`; `serveToolSwitches` from `/v1/server/harness`; `switchesPage`, `ManageRow`,
-`LimitRow` from `/v1/web/harness`. From the base's `@earendil-works/pi-roam/v1/worker` (the worker loads one instance):
+`LimitRow` from `/v1/web/harness`. From the base's `@dani-k-51/a-pi-roam/v1/worker` (the worker loads one instance):
 `chord`, `hold`, and Durable's values (`hook`, `ToolTask`, `defineExtension`, `section`). Schemas (`obj`, `str`, `opt`,
-...), `agentTool`, `Workspace`, `WorkspaceId`, `withTicks` and `defineFacet` come from `@earendil-works/pi-roam/v1`.
+...), `agentTool`, `Workspace`, `WorkspaceId`, `withTicks` and `defineFacet` come from `@dani-k-51/a-pi-roam/v1`.
 
 ### Acting or shaping
 
@@ -62,15 +62,15 @@ agent tools' other pieces: `AgentTools`, `toolSwitches`, `switchesValue`, `switc
 
 ```ts
 // markdown-documents/worker.ts (shortened)
-import { agentTool, defineFacet, obj, str, Workspace } from "@earendil-works/pi-roam/v1";
-import { chord } from "@earendil-works/pi-roam/v1/worker";
+import { agentTool, defineFacet, obj, str, Workspace } from "@dani-k-51/a-pi-roam/v1";
+import { chord } from "@dani-k-51/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
 	getThingWith,
 	type SessionObjects,
 	thingTools,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { DocumentEdits, DocumentId, DocumentKind } from "./contract.ts";
 
 /** Where a document's id comes from, as the tools' descriptions say it. */
@@ -282,7 +282,7 @@ server: its `send` is `SessionHarness.submit` with the author the server code de
   `ToolRegistration.namespace`) is named under that namespace, an MCP server's or the one its part declares
   (`ownNamespace`: `pi__things__workspace`, `pi__control__plugins`, names kept from before a kind gave them, "Agent
   tools" below; no other part may name a tool in it, also while those are switched off), and the MCP server kind's
-  servers' tools are named as pi names them, `mcp__<server>__<tool>` in `mcp__<server>` (the kind's own tools are
+  servers' tools are named as a-pi names them, `mcp__<server>__<tool>` in `mcp__<server>` (the kind's own tools are
   `pi__mcp__server__<verb>`), as are those of the servers of `mcp.json` files the mcp plugin runs where the agents work
   (the things' first, names.md). A name that fails the
   harness's checks is left out and reported once while it is given so (given right in between, or not at all, and
@@ -387,9 +387,9 @@ starts with a sender block, and that a person's input may carry a `<chat>` block
 said to each other since the agent last heard, `OpenHarness.submit`'s `chat`; `sessions.md`, "Chat mode"). The mentions plugin's `mentions` section (an always-installed extension, `HarnessPlugins`)
 tells it how to read the `<mention>` blocks after an input's said text, and how to name a file, a person or a thing in
 its answers so the transcript draws its chip (target-api §18, "An answer's mentions"). The docs plugin's `identity`
-section (`plugins/docs/identity-section.ts`, also always installed) tells it what it is (Pi, the agent of Pi Roam, in
-its owner's Pi) and to read the docs before guessing about Pi Roam, about 110 tokens; while the agents hold Work on
-This device (the holding's This device, as published) also where Pi Roam's code is on this machine (`PI_ROAM_CODE`, the
+section (`plugins/docs/identity-section.ts`, also always installed) tells it what it is (A-Pi, the agent of A-Pi Roam, in
+its owner's A-Pi) and to read the docs before guessing about A-Pi Roam, about 110 tokens; while the agents hold Work on
+This device (the holding's This device, as published) also where A-Pi Roam's code is on this machine (`PI_ROAM_CODE`, the
 same folders in the server and the worker), about 140 to 200 tokens more, most of them the paths. Its text changes only
 with the docs tools' switch and that Work, so it is one system entry for the conversation, read from the provider's
 cache after. A key is unique in the part and `instructions` is reserved; a tagged section's key matches
@@ -439,10 +439,10 @@ slot's task id).
 
 Hooks and sections in every conversation come from an always-installed extension: `self.contribute(HarnessPlugins,
 [defineExtension({ name, hooks, sections })])`. By convention no tools there: a place couldn't switch them off, so
-Pi Roam's own tools come through an agent tools kind ("Agent tools" above); the harness still installs tools an
+A-Pi Roam's own tools come through an agent tools kind ("Agent tools" above); the harness still installs tools an
 always-installed extension gives (test plugins, `walk__wait`). `HarnessSettings` gives Durable's
 run settings (`retry`, `compaction`, ...): each top-level field has one owner, a second is reported. A field no plugin
-sets is Pi Roam's where it has one: `steeringMode` and `followUpMode` are `"all"` (queued steers join the run's next
+sets is A-Pi Roam's where it has one: `steeringMode` and `followUpMode` are `"all"` (queued steers join the run's next
 step together, queued follow-ups one next run: two subagents' reports are read in one turn), else Durable's default.
 
 ### Agent tools: every tool set switchable
@@ -451,7 +451,7 @@ Every set of tools a part gives the agents is given by a thing, so a place can s
 tools are installed always, an agent tools kind's own make/config/switch/configure among them, each gated by its
 switches where they apply). A kind that gives tools implements the agent tools interface (`AgentTools` from `/v1/harness`, no members):
 a place's Settings shows all of them under one heading, "Agent tools", as it shows model providers under theirs. Each
-is an `override` kind seeded in Pi: the nearest held with Use decides, a place overrides Pi's (Override here) or hides
+is an `override` kind seeded in A-Pi: the nearest held with Use decides, a place overrides A-Pi's (Override here) or hides
 it (none of its tools there), and a quiet place holds none.
 
 A plugin whose tools only switch on and off takes the harness's building blocks, one call per facet:
@@ -479,7 +479,7 @@ switchesPage(self, DocsToolsKind, {
 	title: messages.message("kindTitle"),
 	icon: DescriptionIcon,
 	makeRow: CheckRow,
-	note: messages.message("toolsNote"), // "Agents can look up documentation for Pi Roam and its plugins."
+	note: messages.message("toolsNote"), // "Agents can look up documentation for A-Pi Roam and its plugins."
 	hiddenLine: messages.message("toolsHidden"), // "Disabled here: agents here and below get no docs tools."
 	switches: DOCS_SWITCHES,
 	labels: { list: { label: messages.message("toolList") }, read: { label: messages.message("toolRead") } },
@@ -550,7 +550,7 @@ too.
 
 The harness installs Durable's code mode first, with `models: false` (models come only through the session's model
 providers) and no `tool_search`. Whether the agents get it is the nearest code mode thing's (`pi.harness.codemode`, one
-of the agent tools, seeded on in Pi): on while that thing switches it on and the agents hold it with Use; off (or none
+of the agent tools, seeded on in A-Pi): on while that thing switches it on and the agents hold it with Use; off (or none
 held, a quiet place) it is left out of Durable's base selection (`settings.ts` `selection`), so no conversation has it,
 a subagent whose allowlist names it neither, and every tool behind it is out of reach with it, the code mode kind's own
 tools included, from the next request (a script already running keeps them until it ends). Its `maxOutputTokens` is a script's output budget when
@@ -572,22 +572,22 @@ word errors so they say the fix (`invalid(...)`).
 ### Reading docs in Code Mode
 
 The docs plugin's namespace `pi__docs__tools` (one line in the `codemode` section; `api("pi__docs__tools")` gives its instructions) serves
-Pi Roam's own docs, `pi:<topic>` (the base's `SHIPPED_DOCS`: `pi:pi-roam` first, the plugin guides, the references),
+A-Pi Roam's own docs, `a-pi:<topic>` (the base's `SHIPPED_DOCS`: `a-pi:a-pi-roam` first, the plugin guides, the references),
 and every plugin's: its `README.md` by its name (`pi.markdown-documents`), its `docs/<topic>.md` as `<name>:<topic>`, for every plugin the last discovery
 chose, on or off. `tools.pi__docs__tools__list({ prefix? })` lists each doc's id, title, summary and size, and each plugin's
 title, description and Plugins page state (`prefix`: only plugins whose name starts with it). `tools.pi__docs__tools__read({ doc })` answers the
 text whole within the script; `section` (an outline key `h<n>` or a heading's exact text) only that section, to the next
 heading of its level; `part` the n-th of `parts` pieces of at most 30,000 characters, which joined are the decoded text exactly (a byte order mark is no text)
 (a script's answer is cut past 40,000 characters, so return a part or what you searched out, not a whole doc);
-`outline: true` the headings with their keys and sizes, by `page`. `pi:target-api`, `pi:things` and `pi:sessions` are
+`outline: true` the headings with their keys and sizes, by `page`. `a-pi:target-api`, `a-pi:things` and `a-pi:sessions` are
 read by section only, their title's key answering only their introduction. Paths of the files come only to a session
-whose agents hold Work on This device, and so does the list's `root`: where Pi Roam's code is (`{ root, plugins, api,
+whose agents hold Work on This device, and so does the list's `root`: where A-Pi Roam's code is (`{ root, plugins, api,
 web, chord, chordDocs, durable, ai }`, each a full path).
 
 ```ts
-const outline = await tools.pi__docs__tools__read({ doc: "pi:recipes", outline: true });
+const outline = await tools.pi__docs__tools__read({ doc: "a-pi:recipes", outline: true });
 const tool = outline.headings.find((h) => h.title === "I want an agent tool for my kind");
-return (await tools.pi__docs__tools__read({ doc: "pi:recipes", section: tool.key })).text;
+return (await tools.pi__docs__tools__read({ doc: "a-pi:recipes", section: tool.key })).text;
 ```
 
 ### Reading history in Code Mode
@@ -618,18 +618,18 @@ answer before This device's old daemon has exited. A request or tool looking up 
 new `MachineEnvs` entry with the call's context and checks that the machine is still live with Work before using it.
 A missing entry of another kind gives no environment without waiting: its plugin may not be installed.
 
-Every model request through the harness names Pi Roam: `runtime.ts` opens Durable with
-`identity: { client: "pi-roam" }` (pi-ai's
-`ClientIdentity`), so its `User-Agent` ends in `pi-roam`. The provider attribution is pi's on purpose (Durable's default,
+Every model request through the harness names A-Pi Roam: `runtime.ts` opens Durable with
+`identity: { client: "a-pi-roam" }` (a-pi-ai's
+`ClientIdentity`), so its `User-Agent` ends in `a-pi-roam`. The provider attribution is a-pi's on purpose (Durable's default,
 `PI_ATTRIBUTION`): OpenRouter groups apps by the origin of `HTTP-Referer` and takes the app's title from
-`X-OpenRouter-Title`, so Roam's requests count in pi's app and leave its name as it is. A secret's
+`X-OpenRouter-Title`, so Roam's requests count in a-pi's app and leave its name as it is. A secret's
 value never reaches the worker; a login gives it request auth, in memory, for model requests only. The providers
 plugin's own model providers compose their models with their configuration on the server (the account's
 composition, each composed model with a revision, each composition with a `defined` mark its `ModelProviderModels`
 carries, so the worker fetches the models in use again when a configuration changed one no row shows): the worker
 fetches every model's definition through one read (`WorkerDefinitions`, the session's own worker only: this plugin's
 kinds' tagged `bound` with their revisions, another plugin's kind's `plain`), keeps their
-catalog headers apart from the model pi-ai's `Models` sees, and binds each request at dispatch: `authorize({ model,
+catalog headers apart from the model a-pi-ai's `Models` sees, and binds each request at dispatch: `authorize({ model,
 revision })` on the agent's held reference (Use, the call counted, a restore refusing it), refused `stale` when the
 configuration moved, then once more with the newer definition within the request's one budget (a configuration that
 moved while the model's definition stayed the same, a new key, resolves once more with the configuration now). The request goes with
@@ -645,14 +645,14 @@ server by URL: its requests from the location's machine, its tokens asked of the
 never on the worker). A machine's uploads folder is named the same way: `MachineUploads`' `folder(env, ctx)` (the
 model tools write their images there). The trust this takes: every request of such a server, its sign-in's OAuth
 token requests and
-refreshes on the server included, leaves from the location's machine (pi-env's `http` mode on a remote one), so TLS
+refreshes on the server included, leaves from the location's machine (a-pi-env's `http` mode on a remote one), so TLS
 ends there and that machine handles the access and refresh tokens in transit; and a sign-in kept for a public address
 (`alias|url`) is shared by every machine the sessions reach it from (a loopback address's is the machine's own). A
 program running when its machine loses Work is not
 stopped by the starter: its starter decides. The mcp plugin's file servers (`plugins/mcp/file-servers.ts`) follow
 `HeldThings` and stop theirs once `OpenHarness.env` gives none at their location, and stop every program at the end
 of their object (a worker's restart or stop, a reload). A worker killed hard (SIGKILL, a crash, out of memory) runs
-none of that, and still leaves no program: through pi-env's daemon a program ends with the daemon's connection, on
+none of that, and still leaves no program: through a-pi-env's daemon a program ends with the daemon's connection, on
 Node without one a watchdog (a shell in a process group of its own, told each program's group over a pipe from the
 worker) kills every group still running once that pipe closes (`plugins/environments/node-process.ts`).
 
@@ -826,7 +826,7 @@ Paths under `apps/roam/plugins/`.
 - A gate a person answers (a request raised from the call, woken by `RequestSettled`): `docs/recipes/rc-approvals/worker.ts`.
 - A part with `env` and a prompt section: `environments/worker.ts` (`machinePart`, `whereSection`).
 - An always-installed extension whose tools call a server object for one call, one of them a replay-safe write that
-  outlives a restart: `control/worker.ts` (the agents' apply and restart, [developing.md](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/developing.md)).
+  outlives a restart: `control/worker.ts` (the agents' apply and restart, [developing.md](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/developing.md)).
 - A plugin's own request type raised from a kind's tool, with its form: `mcp/sign-in-request.ts` (`workerRaise`),
   `mcp/agent-tools.ts` (`ask_sign_in`, `raiseAsAgents`), `mcp/sign-in-form.tsx` (`requestForm`'s form).
 - Testing a part over real references: `environments/test/worker.test.ts` (`giving`); testing a kind's tools:

@@ -15,8 +15,8 @@ import {
 	SessionId,
 	sortedSplices,
 	type ThingId,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey, Gives } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { callerKey, Gives } from "@dani-k-51/a-pi-roam/v1/server";
 import { AgentThings, GivenRow } from "./own.ts";
 import { sessionsPlugin } from "./plugin.ts";
 

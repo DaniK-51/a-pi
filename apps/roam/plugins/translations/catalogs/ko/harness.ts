@@ -1,7 +1,7 @@
 // Korean catalog for pi.harness.
 
-import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/harness";
+import { formatNumber, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/harness";
 
 export const catalog = {
 	namespace: "pi.harness",

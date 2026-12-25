@@ -1,6 +1,6 @@
 // The built-in question request and its answer validation.
 
-import { invalid } from "@earendil-works/chord";
+import { invalid } from "@dani-k-51/chord";
 import { messages } from "./messages.ts";
 import { thingsPlugin } from "./plugin.ts";
 import { QuestionAnswer, QuestionInput } from "./request-contract.ts";

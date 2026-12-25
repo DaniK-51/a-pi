@@ -10,7 +10,7 @@
 import { readdirSync } from "node:fs";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BROWSER_SKIP } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP } from "@dani-k-51/a-pi-roam/v1/testing";
 import { builtInsCollected } from "./hot-swap-built-ins.ts";
 import { inThisPart } from "./test-part.ts";
 

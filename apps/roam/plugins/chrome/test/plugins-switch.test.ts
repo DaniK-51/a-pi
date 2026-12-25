@@ -9,9 +9,9 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { ServerCommands } from "@earendil-works/pi-roam/v1/server";
-import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE, type TestServer } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { ServerCommands } from "@dani-k-51/a-pi-roam/v1/server";
+import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE, type TestServer } from "@dani-k-51/a-pi-roam/v1/testing";
 
 /** The Plugins page: the chrome's Plugins app. */
 const PLUGINS_PAGE = "/?app=pi.chrome.plugins";
@@ -80,8 +80,8 @@ async function plugin(server: TestServer): Promise<void> {
 	);
 	await writeFile(
 		join(dir, "server.ts"),
-		`import { contribute, defineFacet, plugin } from "@earendil-works/pi-roam/v1";
-import { ServerCommands } from "@earendil-works/pi-roam/v1/server";
+		`import { contribute, defineFacet, plugin } from "@dani-k-51/a-pi-roam/v1";
+import { ServerCommands } from "@dani-k-51/a-pi-roam/v1/server";
 
 export default defineFacet((host) => {
 	contribute(host, plugin("acme.polls").id("ping"), (self) => {

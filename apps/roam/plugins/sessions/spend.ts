@@ -10,8 +10,8 @@ import {
 	type FacetHost,
 	type PiRoamPrincipal,
 	type Writable,
-} from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
 import {
 	admitBySessionAccess,
 	type ConversationId,
@@ -21,8 +21,8 @@ import {
 	UsageDoc,
 	type UsageState,
 	type WatchCall,
-} from "@earendil-works/pi-roam/v1/worker";
-import type { OpenHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker";
+import type { OpenHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { SessionSpend, type Spend } from "./contract.ts";
 import { sessionsPlugin } from "./plugin.ts";
 
@@ -45,7 +45,7 @@ export function serveSpend(host: FacetHost<PiRoamPrincipal>): void {
 /** One conversation's row of the session's spend. */
 type ConversationSpend = Spend["conversations"][number];
 
-/** Dollars spent, by kind (pi-ai's `Usage["cost"]`). */
+/** Dollars spent, by kind (a-pi-ai's `Usage["cost"]`). */
 type Costs = ConversationSpend["costs"];
 
 /** A conversation's newest answer that sent a prompt (`null`: none; `"unknown"`: not found in what was read back). */

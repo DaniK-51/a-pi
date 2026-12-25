@@ -1,4 +1,4 @@
-// The helpers of a plugin's tests (`@earendil-works/pi-roam/v1/testing`). `testPlugin`: a tested facet gets the base's facet
+// The helpers of a plugin's tests (`@dani-k-51/a-pi-roam/v1/testing`). `testPlugin`: a tested facet gets the base's facet
 // as its real host has it, and a directory of its own: a new temporary one per test (two tests of one session share
 // nothing), removed at its close. `testServer`: the plugins under test load beside the built-in ones (one that is
 // missing or fails fails the start, a relative one is the working directory's); without the chrome it serves the page's
@@ -27,10 +27,10 @@ import {
 	type PiRoamPrincipal,
 	str,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { ServerCommands, ServerRuntime, ThingKinds } from "@earendil-works/pi-roam/v1/server";
-import { ids, testPlugin, testServer, within, workerScripts } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { ServerCommands, ServerRuntime, ThingKinds } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, testPlugin, testServer, within, workerScripts } from "@dani-k-51/a-pi-roam/v1/testing";
 import { INSTALLED_BASES } from "../src/base-code.ts";
 import { exchange, serverSocket } from "../src/local-socket.ts";
 import { Probe } from "./plugins/probe/contract.ts";
@@ -51,16 +51,16 @@ const PLUGIN = {
 		description: "Its worker's directory.",
 	}),
 	"server.ts": [
-		'import { constant, defineFacet, plugin, str } from "@earendil-works/pi-roam/v1";',
-		'import { ServerRuntime } from "@earendil-works/pi-roam/v1/server";',
+		'import { constant, defineFacet, plugin, str } from "@dani-k-51/a-pi-roam/v1";',
+		'import { ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";',
 		'const Dir = plugin("dir").local("dir", { version: 1, params: {}, members: { dir: str() } });',
 		"export default defineFacet((host) =>",
 		"	host.serve(Dir, (_params, self) => ({ dir: constant(self.registry(ServerRuntime).value.dataDir) })),",
 		");",
 	].join("\n"),
 	"worker.ts": [
-		'import { constant, defineFacet, plugin, str } from "@earendil-works/pi-roam/v1";',
-		'import { WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";',
+		'import { constant, defineFacet, plugin, str } from "@dani-k-51/a-pi-roam/v1";',
+		'import { WorkerRuntime } from "@dani-k-51/a-pi-roam/v1/worker";',
 		'const Dir = plugin("dir").local("dir", { version: 1, params: {}, members: { dir: str() } });',
 		"export default defineFacet((host) =>",
 		"	host.serve(Dir, (_params, self) => ({ dir: constant(self.registry(WorkerRuntime).value.dir) })),",
@@ -68,7 +68,7 @@ const PLUGIN = {
 	].join("\n"),
 };
 
-const root = await mkdtemp(join(tmpdir(), "pi-roam-testing-"));
+const root = await mkdtemp(join(tmpdir(), "a-pi-roam-testing-"));
 after(() => rm(root, { recursive: true, force: true }));
 const plugin = join(root, "dir");
 await mkdir(plugin);
@@ -187,7 +187,7 @@ describe("testServer", () => {
 
 	// Astra, ERNDL-1844 carry-over must 4: the shipped chrome judged by its copy, not by how the test spelled its folder.
 	it("judges a shipped copy of the chrome by its manifest: through a link it serves the page's language alone, another plugin named chrome gets the stand-in", async () => {
-		const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-locale-")));
+		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-locale-")));
 		try {
 			// Built-in `folder` copied into a folder of its own, and a link named `link` beside it: both spellings.
 			const copyOf = async (folder: string, link: string) => {
@@ -239,7 +239,7 @@ describe("testServer", () => {
 		} finally {
 			await relativeRoot.close(context);
 		}
-		const copy = await mkdtemp(join(tmpdir(), "pi-roam-built-in-copy-"));
+		const copy = await mkdtemp(join(tmpdir(), "a-pi-roam-built-in-copy-"));
 		try {
 			await discoveryCopy(copy);
 			await mkdir(join(copy, "build-notes"));
@@ -254,7 +254,7 @@ describe("testServer", () => {
 	});
 
 	it("selects built-ins without links and leaves no links after a close or a refused leaveOut", async () => {
-		const temp = await mkdtemp(join(tmpdir(), "pi-roam-link-roots-"));
+		const temp = await mkdtemp(join(tmpdir(), "a-pi-roam-link-roots-"));
 		try {
 			const ended = await child("test/link-roots.ts", { TMPDIR: temp });
 			assert.equal(ended.code, 0, ended.stderr);
@@ -271,7 +271,7 @@ describe("testServer", () => {
 	});
 
 	it("discovers a builtIn copy again for each server: a plugin left out and removed since is refused", async () => {
-		const copy = await mkdtemp(join(tmpdir(), "pi-roam-builtin-copy-"));
+		const copy = await mkdtemp(join(tmpdir(), "a-pi-roam-builtin-copy-"));
 		try {
 			await discoveryCopy(copy);
 			const options = { builtIn: copy, leaveOut: ["chrome"] };
@@ -284,12 +284,12 @@ describe("testServer", () => {
 	});
 
 	it("builds a builtIn copy's plugins against the copy's own contracts: an edit of one marks the plugins importing it", async () => {
-		const copy = await mkdtemp(join(tmpdir(), "pi-roam-builtin-copy-"));
+		const copy = await mkdtemp(join(tmpdir(), "a-pi-roam-builtin-copy-"));
 		try {
 			await cp("plugins", copy, { recursive: true, filter: (path) => !path.endsWith(`${sep}test`) });
 			const t = await testServer({ builtIn: copy }, context);
 			try {
-				// providers' server facet imports `@earendil-works/pi-roam/v1/server/auth`: the copy's, not the checkout's.
+				// providers' server facet imports `@dani-k-51/a-pi-roam/v1/server/auth`: the copy's, not the checkout's.
 				await appendFile(join(copy, "auth", "contract.server.ts"), "\n// edited in the copy\n");
 				await until(t.plugins, (state) => state.dirty.includes("providers"), within("providers marked", context));
 				assert.ok(t.plugins.value.dirty.includes("auth"));
@@ -438,7 +438,7 @@ describe("testServer", () => {
 
 describe("workerScripts", () => {
 	it("builds a root's worker facets as a Pi does: each plugin's script, a failed build as it fails", async () => {
-		const root = await mkdtemp(join(tmpdir(), "pi-roam-worker-scripts-"));
+		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-worker-scripts-"));
 		after(() => rm(root, { recursive: true, force: true }));
 		await mkdir(join(root, "dir"));
 		for (const [name, text] of Object.entries(PLUGIN)) await writeFile(join(root, "dir", name), text);
@@ -457,7 +457,7 @@ describe("workerScripts", () => {
 
 	// Astra, final review of ERNDL-1838: a folder without a manifest was built here as a Pi never would.
 	it("judges its root as a test server's tested root: a folder the manifest's rules refuse rejects, naming it", async () => {
-		const root = await mkdtemp(join(tmpdir(), "pi-roam-worker-scripts-refused-"));
+		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-worker-scripts-refused-"));
 		after(() => rm(root, { recursive: true, force: true }));
 		await mkdir(join(root, "broken"));
 		await writeFile(join(root, "broken", "worker.ts"), "export default {};\n");
@@ -465,7 +465,7 @@ describe("workerScripts", () => {
 	});
 
 	it("rejects a root discovery refuses, naming the problem", async () => {
-		const root = join(tmpdir(), "pi-roam-worker-scripts-none");
+		const root = join(tmpdir(), "a-pi-roam-worker-scripts-none");
 		await assert.rejects(workerScripts(root, context), (error: Error) => error.message.includes(root));
 	});
 });

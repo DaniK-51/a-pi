@@ -14,10 +14,10 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { describe, it, mock, type TestContext } from "node:test";
 import { setImmediate as tick } from "node:timers/promises";
-import { createHost, type HostError, type Link, memoryLinkPair, openStore, sqliteBackend } from "@earendil-works/chord";
-import { type Context, BACKGROUND_CONTEXT as context, withAbortSignal } from "@earendil-works/chord/context";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { contribute, defineFacet, type PiRoamPrincipal, Session, until, WebScripts } from "@earendil-works/pi-roam/v1";
+import { createHost, type HostError, type Link, memoryLinkPair, openStore, sqliteBackend } from "@dani-k-51/chord";
+import { type Context, BACKGROUND_CONTEXT as context, withAbortSignal } from "@dani-k-51/chord/context";
+import { openNodeSqliteDatabase } from "@dani-k-51/chord/sqlite/node";
+import { contribute, defineFacet, type PiRoamPrincipal, Session, until, WebScripts } from "@dani-k-51/a-pi-roam/v1";
 import {
 	type HttpRequest,
 	LinkOpened,
@@ -28,8 +28,8 @@ import {
 	type WorkerRunner,
 	WorkerRunners,
 	WorkerRunnerWraps,
-} from "@earendil-works/pi-roam/v1/server";
-import { ids, type TestServerOptions, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, type TestServerOptions, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { PLUGINS } from "../src/install.ts";
 import { exchange, serverSocket } from "../src/local-socket.ts";
 import { type RunningServer, serverCoreFacet, startWorker, usedRunner } from "../src/server.ts";
@@ -103,8 +103,8 @@ describe("the base's registries", () => {
 		}
 		assert.deepEqual(seen, ["c opened", "a ended", "d ended"]);
 		assert.equal(reported.length, 2);
-		assert.match(reported[0]!, /pi-roam: b's link hook: Error: b's hook/);
-		assert.match(reported[1]!, /pi-roam: c's link hook: Error: c's disposer/);
+		assert.match(reported[0]!, /a-pi-roam: b's link hook: Error: b's hook/);
+		assert.match(reported[1]!, /a-pi-roam: c's link hook: Error: c's disposer/);
 	});
 
 	// Opus S3 and Fable S2, ERNDL-1295 review round 1: `disposerOf` is made apart from `linkOpened` so an open link's
@@ -158,7 +158,7 @@ async function server(
 
 /** A built-in root with just the runner, for a case that edits and replaces it. */
 async function runnerCopy(t: TestContext): Promise<string> {
-	const dir = await mkdtemp(join(tmpdir(), "pi-roam-builtin-"));
+	const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-builtin-"));
 	t.after(() => rm(dir, { recursive: true, force: true }));
 	await cp(join(PLUGINS, "runner"), join(dir, "runner"), {
 		recursive: true,
@@ -314,7 +314,7 @@ describe("the server", () => {
 	});
 
 	// Astra, review round 4 (open point b of round 3): a command while the plugins load answers `starting`, the answer
-	// `pi-roam stop` asks again on; only a stand-in pinned that side.
+	// `a-pi-roam stop` asks again on; only a stand-in pinned that side.
 	it("answers a command while its plugins load with `starting`, and runs it once they did", async (t) => {
 		const entered = Promise.withResolvers<void>();
 		const gate = Promise.withResolvers<void>();
@@ -349,7 +349,7 @@ describe("the server", () => {
 		const { errors } = await server(t, [], {
 			"broken/plugin.json": manifestOf("broken"),
 			"broken/server.ts":
-				'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => { throw new Error("broken setup"); });\n',
+				'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => { throw new Error("broken setup"); });\n',
 			"syntax/plugin.json": manifestOf("syntax"),
 			"syntax/server.ts": "export default ((\n",
 		});

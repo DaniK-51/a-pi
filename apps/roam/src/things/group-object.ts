@@ -15,8 +15,8 @@ import {
 	type Static,
 	type TickName,
 	type Watchable,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { callerKey } from "@dani-k-51/a-pi-roam/v1/server";
 import type { GroupAccess as Access } from "./access-rules.ts";
 import { callerOfKey, callerOfPrincipal, sourceOfPrincipal } from "./callers.ts";
 import { AccessHandles, attachToWorld, GroupAccess, type GroupRow, ThingsStore } from "./contract.server.ts";

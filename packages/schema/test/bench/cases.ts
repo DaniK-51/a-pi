@@ -235,7 +235,7 @@ export const cases: readonly Case[] = [
 		name: "MCP create_issue (pattern, anyOf, enum)",
 		schema: mcpIssue,
 		valid: {
-			owner: "earendil-works",
+			owner: "DaniK-51",
 			repo: "pi",
 			title: "Bug",
 			body: "...",

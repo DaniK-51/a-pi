@@ -4,7 +4,7 @@
 // name the hero wears under it (a thing step's; the provider's flies in as its mark, none). Words a step's
 // control reads from the Pi (a provider's name, the defaults' model) are the step view's.
 
-import type { MessagesOf } from "@earendil-works/pi-roam/v1";
+import type { MessagesOf } from "@dani-k-51/a-pi-roam/v1";
 import {
 	AppsIcon,
 	BuildIcon,
@@ -18,7 +18,7 @@ import {
 	SettingsIcon,
 	SmartToyIcon,
 	TerminalIcon,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import type { ComponentType } from "react";
 import type { messages } from "./messages.ts";
 import type { StepState, TourStep } from "./steps.ts";

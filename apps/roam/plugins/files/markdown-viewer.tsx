@@ -3,7 +3,7 @@
 // and mail addresses become links (Elanor's rule for text from anyone). A file past what `Files.read` answers as text
 // (too large, not UTF-8) says it can't be shown here.
 
-import { Markdown } from "@earendil-works/elanor-markdown/react";
+import { Markdown } from "@dani-k-51/elanor-markdown/react";
 import type { FileViewer, FileViewerProps } from "./contract.web.ts";
 import styles from "./files.module.css";
 import { messages } from "./messages.ts";

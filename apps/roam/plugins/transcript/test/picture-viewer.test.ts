@@ -7,8 +7,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type Reference, sessionOf } from "@earendil-works/pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import { BACKGROUND_CONTEXT as context, type Reference, sessionOf } from "@dani-k-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -17,7 +17,7 @@ import {
 	PHONE,
 	pageWorld,
 	type Viewport,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { gateFrames, releaseFrames } from "../../../test/page-tools.ts";
 import { TranscriptProbe } from "../../../test/plugins/transcript-probe/contract.ts";
 import { loadAll } from "../../../test/transcript-page.ts";

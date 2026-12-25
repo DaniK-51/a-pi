@@ -17,7 +17,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { invalid, thingsMessages } from "@earendil-works/pi-roam/v1";
+import { invalid, thingsMessages } from "@dani-k-51/a-pi-roam/v1";
 import { waitFor } from "@testing-library/dom";
 import { type Doc, folds, lineageOf, quoted, replaces, textOf, types } from "../../../test/document-text.node.ts";
 import { gone, present } from "../../../test/world-page.tsx";

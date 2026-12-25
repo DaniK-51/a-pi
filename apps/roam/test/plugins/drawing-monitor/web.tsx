@@ -4,9 +4,9 @@
 // many registrations of it the page has seen (`data-registrations`: a reload of its plugin makes a new one), counted
 // for the page's life, across the page mounted anew at each apply's end (this plugin is never applied in the tests).
 
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { Apps, pageHold, useRegistry } from "@earendil-works/pi-roam/v1/web";
-import { useDrawingApp } from "@earendil-works/pi-roam/v1/web/kit";
+import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { Apps, pageHold, useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+import { useDrawingApp } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { useLayoutEffect } from "react";
 
 export default defineFacet((_host, self) => {

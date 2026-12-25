@@ -17,7 +17,7 @@ import {
 	type MenuRootProps,
 	type PopoverPopupProps,
 	type PopoverRootProps,
-} from "@earendil-works/elanor-react";
+} from "@dani-k-51/elanor-react";
 import {
 	type ComponentType,
 	createContext,

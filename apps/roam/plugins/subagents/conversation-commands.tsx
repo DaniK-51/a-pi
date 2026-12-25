@@ -4,12 +4,12 @@
 // bar orders them, ranked by the query; a pick opens its tab through the host's `useOpenConversation`. It reads the
 // agent thing's own list of subagents not archived. No default keys.
 
-import type { FacetSelf, SessionId } from "@earendil-works/pi-roam/v1";
-import { rankLabel } from "@earendil-works/pi-roam/v1/mentions";
-import { type Command, command, ForumIcon, useCommand, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { CommandGroup, CommandItem, useCommandMenuQuery } from "@earendil-works/pi-roam/v1/web/commands";
-import { useSessionAgent } from "@earendil-works/pi-roam/v1/web/sessions";
-import { type OpenConversation, useOpenConversation } from "@earendil-works/pi-roam/v1/web/transcript";
+import type { FacetSelf, SessionId } from "@dani-k-51/a-pi-roam/v1";
+import { rankLabel } from "@dani-k-51/a-pi-roam/v1/mentions";
+import { type Command, command, ForumIcon, useCommand, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import { CommandGroup, CommandItem, useCommandMenuQuery } from "@dani-k-51/a-pi-roam/v1/web/commands";
+import { useSessionAgent } from "@dani-k-51/a-pi-roam/v1/web/sessions";
+import { type OpenConversation, useOpenConversation } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { byWork } from "./agents.ts";
 import type { ConversationCommandsProps } from "./contract.web.ts";
 import { messages } from "./messages.ts";

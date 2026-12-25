@@ -13,7 +13,7 @@ import {
 	type Self,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { selectBinding } from "./binding.ts";
 import { callerOfPrincipal, SERVER } from "./callers.ts";
 import { type RegisteredKind, ThingInterfaces, ThingKinds, Things, ThingsStore } from "./contract.server.ts";

@@ -10,7 +10,7 @@
 // one attempt, never an admin's, a failed or a pending one; the update checks ask only sources that follow something,
 // are admitted and run a copy, their results shown while they judged what is listed now; the schedule checks once at a
 // start; the app's switch persists across a close and an open of the store, and is refused while pi.json sets it; the
-// chip counts the updates; the `pi-roam plugin` commands check their arguments and answer a change's lines.
+// chip counts the updates; the `a-pi-roam plugin` commands check their arguments and answer a change's lines.
 // Each case its own world: every case drives the base's list.
 
 import assert from "node:assert/strict";
@@ -31,7 +31,7 @@ import {
 	type PluginsPolicy,
 	until,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	type AppliedIdentity,
 	type DiscoveryRows,
@@ -39,8 +39,8 @@ import {
 	ServerCommands,
 	ServerRuntime,
 	type SwitchProjection,
-} from "@earendil-works/pi-roam/v1/server";
-import { ids, owner as machineOwner, standInConfig, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, owner as machineOwner, standInConfig, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { FollowedValue } from "../../../test/followed.ts";
 import { type World, world } from "../../../test/things/world.ts";
 import { eventually } from "../../../test/until.ts";
@@ -628,7 +628,7 @@ describe("the update checks", () => {
 	});
 
 	it("their own runs switched off stay off after the store is closed and opened again", async () => {
-		const dir = await mkdtemp(join(tmpdir(), "pi-roam-sources-store-"));
+		const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-sources-store-"));
 		try {
 			const at = join(dir, "store.sqlite");
 			let held = await opened(at);
@@ -676,7 +676,7 @@ describe("the update checks", () => {
 	});
 });
 
-describe("the source commands (pi-roam plugin)", () => {
+describe("the source commands (a-pi-roam plugin)", () => {
 	/** Command `name` of the control plugin, run with `args` as the socket gives them. */
 	async function run(name: string, args?: JsonValue): Promise<unknown> {
 		const commands = await w.host.registry(ServerCommands, context);

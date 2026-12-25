@@ -2,7 +2,7 @@
 // so a terminal in Pi Roam and pi's TUI agree in hue and contrast.
 //
 // The ANSI output is Pi Roam's own. The generation's steps are an intentional copy, kept apart on purpose:
-// pi-coding-agent stays the origin. Copied from `packages/coding-agent/src/modes/interactive/theme/system-theme.ts`
+// a-pi-coding-agent stays the origin. Copied from `packages/coding-agent/src/modes/interactive/theme/system-theme.ts`
 // (`generateSystemThemeColors`' solve, relaxation, `limitPanel` and foreground choice; `terminalAppearance` as
 // `terminalScheme`; `anchored`, `sourceOf`, `withTextContrast`, `oklabLightness`): its tier "background only", as the
 // page has no palette to take hues from, at full saturation. A change there is mirrored here.

@@ -11,10 +11,10 @@ import {
 	type PiRoamPrincipal,
 	reportError,
 	untilAborted,
-} from "@earendil-works/pi-roam/v1";
-import type { Location } from "@earendil-works/pi-roam/v1/harness";
-import { WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";
-import { HeldThings, type Holding } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { Location } from "@dani-k-51/a-pi-roam/v1/harness";
+import { WorkerRuntime } from "@dani-k-51/a-pi-roam/v1/worker";
+import { HeldThings, type Holding } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import type { FileServer } from "./file-config.ts";
 import { type FileServers, fileKey, type PlaceState as ServersPlaceState } from "./file-servers.ts";
 import { type FileStatus, McpFileReport, type PlaceStatus } from "./file-status.ts";

@@ -1,6 +1,6 @@
 // Source rows for AGENTS.md files, skills and prompt templates, and the two project/user kinds' shared make form.
 
-import type { Context, ThingId } from "@earendil-works/pi-roam/v1";
+import type { Context, ThingId } from "@dani-k-51/a-pi-roam/v1";
 import {
 	CheckRow,
 	ErrorLine,
@@ -13,7 +13,7 @@ import {
 	useMakeState,
 	useMessages,
 	useOverriddenStart,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { useState } from "react";
 import type { SkillsKind, TemplatesKind } from "./contract.ts";
 import { messages } from "./messages.ts";

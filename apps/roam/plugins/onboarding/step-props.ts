@@ -2,7 +2,7 @@
 // gets (`StepProps`), what Global's box and the session's frames in it get (`MapProps`), and what the session embedded
 // in the card on a talking step gets (`ChatProps`). Step views never call the server: the shell's moves do. Types only.
 
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
+import type { WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
 import type { TrackProgress } from "./contract.ts";
 import type { StepState, TourStep } from "./steps.ts";
 import type { TourFacts } from "./tour-facts.ts";

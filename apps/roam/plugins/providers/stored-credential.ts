@@ -1,12 +1,12 @@
-// A pi-ai credential in Secrets selected by its owner's store row, and one request's auth from it (`authorizeStored`).
+// A a-pi-ai credential in Secrets selected by its owner's store row, and one request's auth from it (`authorizeStored`).
 // A change counts only while the row still selects the token it was made for. A provider may refuse its old refresh
 // token after rotating it, so a refresh runs under the row's lease (the server host's incarnation), which serializes
 // refreshes across the owner's reloads: a lease of a host that is gone holds nothing; one of the host still running is
 // waited for, never taken. A refresh writes the rotated credential at its leased token before it releases the lease,
 // through a reference that outlives the caller and the owner's object; its metadata and the release count only while
 // the row still selects that token. A credential that needed sign-in again is
-// refused at once for a while (`cooling`): pi-ai reports a refresh refusal and a network failure alike. Only the server
-// resolves credentials; nothing a provider threw is logged but pi-ai's error codes.
+// refused at once for a while (`cooling`): a-pi-ai reports a refresh refusal and a network failure alike. Only the server
+// resolves credentials; nothing a provider threw is logged but a-pi-ai's error codes.
 
 import {
 	type Api,
@@ -37,9 +37,9 @@ import {
 	str,
 	type ThingId,
 	union,
-} from "@earendil-works/pi-roam/v1";
-import { createModels, ModelsError } from "@earendil-works/pi-roam/v1/server";
-import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@earendil-works/pi-roam/v1/server/secrets";
+} from "@dani-k-51/a-pi-roam/v1";
+import { createModels, ModelsError } from "@dani-k-51/a-pi-roam/v1/server";
+import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@dani-k-51/a-pi-roam/v1/server/secrets";
 import type { CredentialRow, StoredCredential } from "./contract.server.ts";
 import { ModelId, type RequestAuth, SignInMethod } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -67,8 +67,8 @@ export const RELEASED = { holder: "" } as const;
 /**
  * One request's auth from `stored`, the credential its owner's row selects now: refreshed when it expired, under the
  * row's lease (`row`, the owner's writes). Throws `pi.providers.sign-in-again` while it needs a sign-in again (a
- * refresh refused, a credential unusable or refused by pi-ai, cooling), `pi.providers.auth-failed` for any other
- * failure (logged by pi-ai's error code only). The owner runs one at a time per credential. The caller waits within
+ * refresh refused, a credential unusable or refused by a-pi-ai, cooling), `pi.providers.auth-failed` for any other
+ * failure (logged by a-pi-ai's error code only). The owner runs one at a time per credential. The caller waits within
  * `signal` (the request's budget), never longer.
  */
 export async function authorizeStored(
@@ -87,14 +87,14 @@ export async function authorizeStored(
 	models.setProvider(pi);
 	let result: AuthResult | undefined;
 	try {
-		// The caller waits within `signal`; an OAuth rotation under way goes on and is saved without it (pi-ai's own rule).
+		// The caller waits within `signal`; an OAuth rotation under way goes on and is saved without it (a-pi-ai's own rule).
 		result = await models.getAuth(pi.id, signal === undefined ? undefined : { signal });
 	} catch (error) {
 		// The request's budget ended: its own refusal, no failure of the credential.
 		signal?.throwIfAborted();
 		reportError(`providers: ${stored.thing}: its request auth failed`, nameOf(error), ctx);
 		if (authorization.needsSignIn) throw needsSignIn(stored.thing);
-		// pi-ai's OAuth refusal outside a refresh (its `toAuth` refusing a credential, one of another Radius gateway,
+		// a-pi-ai's OAuth refusal outside a refresh (its `toAuth` refusing a credential, one of another Radius gateway,
 		// say) needs a sign-in again as a failed refresh does, while the row still selects that credential (a sign-in
 		// again meanwhile is not cooled).
 		if (isOAuthRefusal(error) && (await settleStored(row, stored.token, { failedAt: epochNow() }, ctx))) {
@@ -341,7 +341,7 @@ export async function modelsOf(
 	models: () => Promise<readonly Model<Api>[]>,
 ): Promise<ModelId[] | null> {
 	if (pi.filterModels === undefined) return null;
-	// pi-ai's model ids, each a model of this provider's: the ids are made here.
+	// a-pi-ai's model ids, each a model of this provider's: the ids are made here.
 	return pi.filterModels(await models(), credential).map(({ id }) => id as ModelId);
 }
 
@@ -363,7 +363,7 @@ async function rotatedModels(
 }
 
 /**
- * How long a credential needing sign-in is refused at once before one request tries again: pi-ai reports a refresh
+ * How long a credential needing sign-in is refused at once before one request tries again: a-pi-ai reports a refresh
  * refusal and a network failure alike.
  */
 const RETRY_AFTER_MS = 2 * 60_000;
@@ -373,7 +373,7 @@ function cooling(failedAt: EpochMs): boolean {
 	return failedAt > 0 && Date.now() - failedAt < RETRY_AFTER_MS;
 }
 
-/** Whether `error`, what pi-ai's `getAuth` threw, is its OAuth refusal (`ModelsError` code `oauth`). */
+/** Whether `error`, what a-pi-ai's `getAuth` threw, is its OAuth refusal (`ModelsError` code `oauth`). */
 function isOAuthRefusal(error: unknown): boolean {
 	try {
 		return error instanceof ModelsError && error.code === "oauth";
@@ -390,7 +390,7 @@ export function needsSignIn(thing: ThingId): PluginError {
 	});
 }
 
-/** pi-ai's `ModelsError` codes: fixed texts, the only part of a thrown value that is logged. */
+/** a-pi-ai's `ModelsError` codes: fixed texts, the only part of a thrown value that is logged. */
 const CODES: ReadonlySet<unknown> = new Set([
 	"model_source",
 	"model_validation",
@@ -401,7 +401,7 @@ const CODES: ReadonlySet<unknown> = new Set([
 ]);
 
 /**
- * A thrown value as the log may name it: pi-ai's `ModelsError` by its code, anything else as an error. A provider's
+ * A thrown value as the log may name it: a-pi-ai's `ModelsError` by its code, anything else as an error. A provider's
  * error (its name, its text) may carry what its server answered, access or refresh tokens among it, and its fields may
  * throw.
  */
@@ -417,7 +417,7 @@ export function nameOf(error: unknown): string {
 /**
  * A provider's answer `text` as a log or an error may show it: without `key` (the credential's secret sent with the
  * request; `""`: none, whole), and without the value of any `Bearer …` or `authorization` field it echoed, also one cut
- * off inside the secret (pi-ai truncates an answer's body). A bare key echoed elsewhere and cut off by that truncation
+ * off inside the secret (a-pi-ai truncates an answer's body). A bare key echoed elsewhere and cut off by that truncation
  * is not caught.
  */
 export function redactedAnswer(text: string, key: string): string {
@@ -426,7 +426,7 @@ export function redactedAnswer(text: string, key: string): string {
 		.replace(/(authorization"?\s*[:=]\s*"?)(?!Bearer \[redacted\])[^\s",}]+/gi, "$1[redacted]");
 }
 
-/** pi-ai's request auth as the contract carries it: absent fields left out. */
+/** a-pi-ai's request auth as the contract carries it: absent fields left out. */
 export function requestAuth({ auth, env, source }: AuthResult): RequestAuth {
 	return {
 		auth: {

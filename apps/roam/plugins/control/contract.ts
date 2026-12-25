@@ -1,4 +1,4 @@
-// The control plugin's contract (`@earendil-works/pi-roam/v1/control`): the owner's live view of plugins and Apply.
+// The control plugin's contract (`@dani-k-51/a-pi-roam/v1/control`): the owner's live view of plugins and Apply.
 // Data, and the one pass/fail rule of a rollout and a source change every surface shares (the page, the command, the
 // agents' tools): each plugin's state and the chip's status are worked out on the server by the one rule (refused and
 // shadowed folders first; failed wins over changed; a failure counts only while it is a running host's current one).
@@ -49,8 +49,8 @@ import {
 	UnshownWhy,
 	UpdateCheck,
 	union,
-} from "@earendil-works/pi-roam/v1";
-import { toolSwitches } from "@earendil-works/pi-roam/v1/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import { toolSwitches } from "@dani-k-51/a-pi-roam/v1/harness";
 import { controlPlugin } from "./plugin.ts";
 
 // The plugin's message catalog, for translations (`translations`).
@@ -112,7 +112,7 @@ export const PluginEntry = obj({
 	switch: union([nul(), PluginSwitch]),
 });
 
-/** A plugin's state's kind (see `PluginEntryState`): what a switch's answer and `pi-roam plugin list` say of it. */
+/** A plugin's state's kind (see `PluginEntryState`): what a switch's answer and `a-pi-roam plugin list` say of it. */
 export const PluginEntryStateKind = oneOf(
 	"refused",
 	"refused_running",
@@ -473,7 +473,7 @@ export const ControlPlugins = controlPlugin.remote("plugins", {
 		pageErrors: listOf(PageError),
 	},
 	methods: {
-		/** Builds the changed plugins and rolls them out, as `pi-roam apply` does: the record's number. */
+		/** Builds the changed plugins and rolls them out, as `a-pi-roam apply` does: the record's number. */
 		apply: method(obj({}), obj({ seq: int() })),
 		restart: method(obj({}), obj({})),
 		/** Loads the next window of `plugins`. */

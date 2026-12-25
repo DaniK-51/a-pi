@@ -3,7 +3,7 @@
  * execute.lazy.ts so the sandbox runtime only loads when a script runs.
  */
 
-import type { AgentTool, AgentToolCallOutcome, AgentToolResult } from "@earendil-works/pi-agent-core";
+import type { AgentTool, AgentToolCallOutcome, AgentToolResult } from "@dani-k-51/a-pi-agent-core";
 import type {
 	AnyModel,
 	ClassifierContext,
@@ -14,7 +14,7 @@ import type {
 	ModelTypeMap,
 	TextContent,
 	Usage,
-} from "@earendil-works/pi-ai";
+} from "@dani-k-51/a-pi-ai";
 import {
 	type CodemodeOutputItem,
 	type CodemodeResult,
@@ -25,14 +25,14 @@ import {
 	parseCodemodeSource,
 	pendingNamespaceOf,
 	renderToolSample,
-} from "@earendil-works/pi-codemode";
+} from "@dani-k-51/a-pi-codemode";
 import {
 	DISCOVERY_GLOBALS,
 	type DiscoveryCatalog,
 	type DiscoveryNamespace,
 	discover,
 	namedNamespaces,
-} from "@earendil-works/pi-codemode/discovery";
+} from "@dani-k-51/a-pi-codemode/discovery";
 import { getCodemodeWorkerSpecifier, getQuickJSWasmPath } from "../../config.ts";
 import type { ExtensionToolContext, PendingNamespace, ToolNamespace } from "../../core/extensions/types.ts";
 import type { SessionEntry } from "../../core/session-manager.ts";
@@ -434,7 +434,7 @@ function formatError(result: Extract<CodemodeResult, { ok: false }>, calls: read
 /** Write the full text output to a temp file, like bash does for truncated output. */
 async function spillOutput(text: string): Promise<{ path: string } | { error: string }> {
 	try {
-		return { path: await writeOutputFile("pi-codemode", ".txt", text) };
+		return { path: await writeOutputFile("a-pi-codemode", ".txt", text) };
 	} catch (error) {
 		return { error: error instanceof Error ? error.message : String(error) };
 	}
@@ -463,7 +463,7 @@ async function saveImages(items: (TextContent | ImageContent)[]): Promise<(TextC
 		// A failed write (disk full, unwritable temp dir) must not discard the result of a script whose
 		// tool calls already ran, so it becomes part of the label.
 		try {
-			const path = await writeOutputFile("pi-codemode", extension, bytes);
+			const path = await writeOutputFile("a-pi-codemode", extension, bytes);
 			return `[Image saved to ${path} (${kind})]`;
 		} catch (error) {
 			return `[Image (${kind}) could not be saved: ${error instanceof Error ? error.message : String(error)}]`;

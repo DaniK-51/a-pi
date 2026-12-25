@@ -1,5 +1,5 @@
 // The prompt cache tiers of a model provider's models on the server (`prompt-cache-tiers.ts`): read from each listed
-// model's definition as its kind gives it, whatever the kind (a built-in kind's pi-ai models: Anthropic's have tiers,
+// model's definition as its kind gives it, whatever the kind (a built-in kind's a-pi-ai models: Anthropic's have tiers,
 // OpenAI's none; a plugin's own kind alike); read again when its models change; a definition that can't be read
 // leaves the tiers unknown (none) and the models listed.
 
@@ -15,9 +15,9 @@ import {
 	type Model,
 	plugin,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { thingServer } from "@earendil-works/pi-roam/v1/server";
-import { testModelProvider, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { testModelProvider, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { FauxModelProvider } from "../../../test/faux-model-provider.ts";
 import { eventually } from "../../../test/until.ts";
 import { ModelDefinitions } from "../contract.server.ts";
@@ -151,7 +151,7 @@ function withTiers(
 }
 
 describe("a model provider's prompt cache tiers", () => {
-	it("are read from a built-in kind's pi-ai models: Anthropic's tiers", async () => {
+	it("are read from a built-in kind's a-pi-ai models: Anthropic's tiers", async () => {
 		s = await providersServer();
 		const ann = await s.person("Ann");
 		const anthropic = await s.make(ann, s.pi, kindNamed("anthropic"));

@@ -9,10 +9,10 @@ and change it.
 
 - **Coding tools** (kind `pi.tools.coding`): a configuration thing holding which of `read`, `write`, `edit`, `bash`
   and `manage` (the agents get the kind's own tools) are switched off (`disabled`; a switch not listed is on), and the
-  most output read and bash return (`maxLines`, `maxBytes`). Pi has one at Global, "Coding tools", every tool on. A place
+  most output read and bash return (`maxLines`, `maxBytes`). A-Pi has one at Global, "Coding tools", every tool on. A place
   overrides it with one of its own (Override here): people at Editor make one, agents only at Admin, since it changes
   what agents may do. One per place.
-- **The four tools**, `read`, `write`, `edit` and `bash`: pi's own coding tools (names and arguments unchanged), their
+- **The four tools**, `read`, `write`, `edit` and `bash`: a-pi's own coding tools (names and arguments unchanged), their
   output limits the thing's `maxLines` and `maxBytes` (Durable's 2,000 lines and 50 KB by default), given as direct tools (not behind code mode). They act on the conversation's location (its machine and
   folder), never on the thing.
 - **Tool cards** in the transcript for each of the four: a command with its terminal output and exit code, an edit's
@@ -77,8 +77,8 @@ Disable here on the one from above leaves the agents there and below with no cod
 
 ## Configuration
 
-Global's coding tools take `disabled` from a `pi.json` (the Pi's own, `~/.config/pi/server/<name>/pi.json`, or the
-device policy's, `/etc/pi/pi.json`), and a layer may lock it:
+Global's coding tools take `disabled` from a `pi.json` (the A-Pi's own, `~/.config/a-pi/server/<name>/pi.json`, or the
+device policy's, `/etc/a-pi/pi.json`), and a layer may lock it:
 
 ```jsonc
 { "kinds": { "pi.tools.coding": { "value": { "disabled": ["bash"] }, "lock": true } } }
@@ -86,12 +86,12 @@ device policy's, `/etc/pi/pi.json`), and a layer may lock it:
 
 A value without a lock is a default: a person's later change stands until the file's value changes. A lock fixes the
 switches and withholds Edit from everyone while it is in force; Settings shows the lock's line ("Set in pi.json", "Set
-by device policy") and no Disable here for it. Another coding tools thing below is then not applied. `pi-roam config
+by device policy") and no Disable here for it. Another coding tools thing below is then not applied. `a-pi-roam config
 check` reports each value and the lock.
 
 ## More
 
-`pi:target-api` ("Device policy: a seeded kind's values and locks", "Built-in kinds an app makes"), `pi:harness`,
-`pi:plugins` ("2. A kind: `<plugin>Plugin.thing`", its `override`), `pi:apps` ("Settings screens", a quiet place).
+`a-pi:target-api` ("Device policy: a seeded kind's values and locks", "Built-in kinds an app makes"), `a-pi:harness`,
+`a-pi:plugins` ("2. A kind: `<plugin>Plugin.thing`", its `override`), `a-pi:apps` ("Settings screens", a quiet place).
 Related: `pi.model-tools` (the same switches over image and classifier models), `pi.environments` (the machines and
 folders the tools act on), `pi.terminals`.

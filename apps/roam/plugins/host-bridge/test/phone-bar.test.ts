@@ -12,9 +12,9 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { raiseAsServer, Things } from "@earendil-works/pi-roam/v1/server";
-import { BROWSER_SKIP, owner, type PagePerson, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { raiseAsServer, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { BROWSER_SKIP, owner, type PagePerson, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { meOver, pathTo } from "../../../test/page-tools.ts";
 import { pluginFile } from "../../../test/support.ts";
 import { eventually } from "../../../test/until.ts";

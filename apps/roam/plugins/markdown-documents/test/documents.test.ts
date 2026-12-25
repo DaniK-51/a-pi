@@ -14,10 +14,10 @@ import {
 	SIGN_IN_STORAGE,
 	sessionOf,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { makeThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { SignIns } from "@earendil-works/pi-roam/v1/server/sign-in";
-import { BROWSER_SKIP, Browser, DESKTOP, ids, Place, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { makeThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { SignIns } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
+import { BROWSER_SKIP, Browser, DESKTOP, ids, Place, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { closeChecked, type HooksWorld, hooksWorld } from "../../../test/hooks-world.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
@@ -32,7 +32,7 @@ const CONTENT = `document.querySelector("[data-text-editor]")?.shadowRoot?.query
 /** The text as an editor shows it: its lines' text, joined, the others' carets (their names) left out. */
 const SHOWN = `[...(${CONTENT}?.querySelectorAll(".cm-line") ?? [])].map((line) => {
 	const copy = line.cloneNode(true);
-	for (const caret of copy.querySelectorAll(".pi-roam-text-caret")) caret.remove();
+	for (const caret of copy.querySelectorAll(".a-pi-roam-text-caret")) caret.remove();
 	return copy.textContent;
 }).join("\\n")`;
 

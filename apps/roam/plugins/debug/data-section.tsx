@@ -1,11 +1,11 @@
 // The Session Info pane's data of one conversation, as stored: Durable's documents and conversation record, the
 // session's agent thing as the server keeps it, and the conversation's entries newest first, each opening to its JSON.
 
-import { Button, Text } from "@earendil-works/elanor-react";
-import type { SessionId } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { ErrorLine, useAction, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { useSessionAgent } from "@earendil-works/pi-roam/v1/web/sessions";
+import { Button, Text } from "@dani-k-51/elanor-react";
+import type { SessionId } from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { ErrorLine, useAction, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import { useSessionAgent } from "@dani-k-51/a-pi-roam/v1/web/sessions";
 import { useEffect, useState } from "react";
 import styles from "./info.module.css";
 import { type Debug, pageOf, useConversationDetail } from "./loads.ts";

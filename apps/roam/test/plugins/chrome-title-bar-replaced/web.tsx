@@ -3,9 +3,9 @@
 // `roam-test.end` at the bar's end in the account's place, the account and the title gone. Its page hold puts the three
 // items in the bar on every page.
 
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { Components, componentOf, pageHold } from "@earendil-works/pi-roam/v1/web";
-import { TitleBarItem, TitleBarView, type TitleBarViewProps } from "@earendil-works/pi-roam/v1/web/chrome";
+import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { Components, componentOf, pageHold } from "@dani-k-51/a-pi-roam/v1/web";
+import { TitleBarItem, TitleBarView, type TitleBarViewProps } from "@dani-k-51/a-pi-roam/v1/web/chrome";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [componentOf(TitleBarView, MyBar, { replaces: true })]);

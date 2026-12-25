@@ -1,7 +1,7 @@
 // Korean catalog for pi.ssh.
 
-import type { MessagesOf, Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/ssh";
+import type { MessagesOf, Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/ssh";
 
 export const catalog = {
 	namespace: "pi.ssh",
@@ -95,7 +95,7 @@ export const catalog = {
 		signInRefused: (methods: string) =>
 			`호스트에 로그인하지 못했습니다. 사용자와 비밀번호 또는 키를 확인하세요. 호스트가 제공하는 방식: ${methods}.`,
 		noDaemon: (system: string) =>
-			`이 호스트의 시스템(${system})에서는 Pi를 실행할 수 없습니다. 이 Pi에는 해당 시스템용 pi-env 데몬이 없습니다.`,
+			`이 호스트의 시스템(${system})에서는 Pi를 실행할 수 없습니다. 이 Pi에는 해당 시스템용 a-pi-env 데몬이 없습니다.`,
 		noAgent:
 			"키를 사용하려면 ssh-agent가 필요하지만 이 머신에서는 사용할 수 없습니다. OpenSSH의 ssh-agent를 설치하거나 비밀번호로 로그인하세요.",
 		connectFailed: "호스트에 연결하지 못했습니다. ssh가 보고한 내용은 세부 정보에 있습니다.",

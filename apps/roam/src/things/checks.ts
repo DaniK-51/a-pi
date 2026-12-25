@@ -17,7 +17,7 @@ import {
 	type ThingOrWorkspaceId,
 	type Tx,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { AccessRules, type Asks, placeShortfall, stepAccess, stepRoles } from "./access-rules.ts";
 import { type Caches, readsOf } from "./caches.ts";
 import type { RegisteredKind } from "./contract.server.ts";

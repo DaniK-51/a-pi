@@ -2902,7 +2902,7 @@ describe("Editor component", () => {
 		});
 
 		it("re-queries the autocomplete picker when the cursor moves back into the command name", async () => {
-			// Regression for earendil-works/pi#5496: arrowing left out of a slash
+			// Regression for DaniK-51/pi#5496: arrowing left out of a slash
 			// command's argument region must re-query the picker, not leave the
 			// stale argument list showing. Before the fix, moveCursor() never
 			// called updateAutocomplete(), so `/cmd ` (argument menu) + Left kept
@@ -4787,7 +4787,7 @@ describe("Editor component", () => {
 	});
 
 	describe("Layout cache", () => {
-		// Regression test for https://github.com/earendil-works/pi/issues/8029: every key wrapped the whole text
+		// Regression test for https://github.com/DaniK-51/pi/issues/8029: every key wrapped the whole text
 		// several times, so one Up press in a 7,000-line prompt took over two seconds.
 		it("moves the cursor through a large prompt without wrapping every line again", () => {
 			const editor = new Editor(createTestTUI(), defaultEditorTheme);

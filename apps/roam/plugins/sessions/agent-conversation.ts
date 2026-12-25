@@ -7,7 +7,7 @@
 // a running one's cancel `compaction-cancel.ts`'s. A send to the people (chat mode) and the chat the agent hears with
 // the next input are `chat.ts`'s.
 
-import type { InboxItem, InboxState } from "@earendil-works/pi-durable";
+import type { InboxItem, InboxState } from "@dani-k-51/a-pi-durable";
 import {
 	type Context,
 	epochNow,
@@ -18,18 +18,18 @@ import {
 	unknown,
 	until,
 	whileFollowed,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	ConversationKey,
 	conversationId,
 	type InputAuthor,
 	inputAuthor,
 	type PlacedMention,
-} from "@earendil-works/pi-roam/v1/harness";
-import { MENTIONS_MAX, type MentionPart } from "@earendil-works/pi-roam/v1/mentions";
-import { admitBySessionAccess, type Conversation, type ConversationView } from "@earendil-works/pi-roam/v1/worker";
-import { type OpenHarness, SessionHarness } from "@earendil-works/pi-roam/v1/worker/harness";
-import { Expansion } from "@earendil-works/pi-roam/v1/worker/mentions";
+} from "@dani-k-51/a-pi-roam/v1/harness";
+import { MENTIONS_MAX, type MentionPart } from "@dani-k-51/a-pi-roam/v1/mentions";
+import { admitBySessionAccess, type Conversation, type ConversationView } from "@dani-k-51/a-pi-roam/v1/worker";
+import { type OpenHarness, SessionHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+import { Expansion } from "@dani-k-51/a-pi-roam/v1/worker/mentions";
 import { chatDigest, chatMentions, markHeard, mentionsOwnAgent, writeChat } from "./chat.ts";
 import { cancelCompaction } from "./compaction-cancel.ts";
 import { AgentConversation, type EntriesQuery, type ImageRef, SAID_MAX, type SendPart } from "./contract.ts";

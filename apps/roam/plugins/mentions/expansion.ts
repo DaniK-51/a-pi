@@ -9,7 +9,7 @@
 // unavailable mention carries no content, but says why and what would make it readable. A failure gives a fixed
 // reason, never an error's words. Images: one per mention, four per input.
 
-import type { ImageContent, TextContent } from "@earendil-works/pi-ai";
+import type { ImageContent, TextContent } from "@dani-k-51/a-pi-ai";
 import {
 	agentKind,
 	awaitWithContext,
@@ -25,10 +25,10 @@ import {
 	type PiRoamPrincipal,
 	reportError,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import type { ConversationKey, ExpandedMention, PlacedMention } from "@earendil-works/pi-roam/v1/harness";
-import { WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";
-import { type OpenHarness, SessionHarness, type SessionObjects } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey, ExpandedMention, PlacedMention } from "@dani-k-51/a-pi-roam/v1/harness";
+import { WorkerRuntime } from "@dani-k-51/a-pi-roam/v1/worker";
+import { type OpenHarness, SessionHarness, type SessionObjects } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import {
 	type Budget,
 	type ExpandAt,

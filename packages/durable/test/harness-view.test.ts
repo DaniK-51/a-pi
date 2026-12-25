@@ -3,8 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
-import { applyImmutable, type Op } from "@earendil-works/chord/delta";
-import { type AssistantMessage, type FauxResponseStep, fauxAssistantMessage, fauxText } from "@earendil-works/pi-ai";
+import { applyImmutable, type Op } from "@dani-k-51/chord/delta";
+import { type AssistantMessage, type FauxResponseStep, fauxAssistantMessage, fauxText } from "@dani-k-51/a-pi-ai";
 import {
 	AgentDoc,
 	type Conversation,
@@ -18,7 +18,7 @@ import {
 	MemoryStorage,
 	ProviderDoc,
 	UsageDoc,
-} from "@earendil-works/pi-durable";
+} from "@dani-k-51/a-pi-durable";
 import { describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { allEntries, chatSetup, openChat, waitFor } from "./chat-support.ts";
@@ -569,7 +569,7 @@ describe("conversation view window", () => {
 
 	it("lets a long-lived watch drop the entries that left its window", async () => {
 		// On SQLite, which keeps no entry objects, so only the watch can hold the first one.
-		const directory = await mkdtemp(join(tmpdir(), "pi-durable-view-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-view-"));
 		const storage = await openNodeSqliteStorage(join(directory, "session.sqlite"));
 		const { harness, root } = await openChat(storage, chatSetup());
 		const watch = await root.watch(context, { min: 5, max: 10 });

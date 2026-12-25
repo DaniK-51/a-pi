@@ -1,7 +1,7 @@
 // The Radius the restore's component tests' servers have for their gateway (`// roam-test: server
 // plugins/backup/test/radius-backups.ts`): the stand-in's sign-in side (`test/radius-stand-in.ts`) with an account's
 // backups beside it, as `radius-remote.ts` reads them, which a case puts there (`restore-case.node.ts`). Each case has a
-// server of its own, run under a supervisor as `pi-roam start` does, or a restore is refused: how a restore stands is the
+// server of its own, run under a supervisor as `a-pi-roam start` does, or a restore is refused: how a restore stands is the
 // server's memory, which nothing takes back.
 
 import { createServer, type ServerResponse } from "node:http";

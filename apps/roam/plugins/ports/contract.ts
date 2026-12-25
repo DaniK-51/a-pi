@@ -1,4 +1,4 @@
-// The ports plugin's contract (`@earendil-works/pi-roam/v1/ports`): port forwards, a program listening on a machine's port
+// The ports plugin's contract (`@dani-k-51/a-pi-roam/v1/ports`): port forwards, a program listening on a machine's port
 // (a dev server on 5173) reached at an address of its own through whatever carries the machine's forwards (a relay).
 // The plugin knows no carrier: a forward's id and addresses are its carrier's. Data only: every facet imports it.
 
@@ -27,9 +27,9 @@ import {
 	union,
 	viewer,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { AgentTools, ConversationKey, MANAGE } from "@earendil-works/pi-roam/v1/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import { AgentTools, ConversationKey, MANAGE } from "@dani-k-51/a-pi-roam/v1/harness";
 import { messages } from "./messages.ts";
 import { portsPlugin } from "./plugin.ts";
 
@@ -43,7 +43,7 @@ export const ForwardId = str<ForwardId>({ pattern: "^[a-z0-9]{1,24}$" });
 /** A port of a machine. */
 export const Port = int({ min: 1, max: 65535 });
 
-/** The most characters a forward's name has (pi-env's limit, so every carrier takes it). */
+/** The most characters a forward's name has (a-pi-env's limit, so every carrier takes it). */
 export const NAME_MAX = 40;
 
 /** A forward's name: at most `NAME_MAX` characters, no control characters; `""` clears it. */

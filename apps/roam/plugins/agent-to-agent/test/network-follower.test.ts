@@ -14,8 +14,8 @@ import {
 	type RefState,
 	type ThingListRow,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { type MessagesId, MessagesKind } from "../contract.ts";
 import type { InEffect } from "../facts.ts";
 import { attachNetwork, type HeldNetwork, type ThingsListed } from "../network-follower.ts";

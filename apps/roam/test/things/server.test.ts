@@ -15,8 +15,8 @@ import {
 	type PiRoamPrincipal,
 	ThingKindsView,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { THINGS_PLUGIN } from "../../src/things/contract.ts";
 import { DEVICES, Device, EMPTY, Local, NO_REMOTE, REMOTE, Remote } from "./devices.ts";
 import { BOARD, BOARD_PATH, BOARD_PLUGIN, Board, TestArea } from "./kinds.ts";

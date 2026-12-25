@@ -14,7 +14,7 @@ import {
 	type Static,
 	type ThingId,
 	type Tx,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	type RecordCommitResult,
 	type RecordReserveResult,

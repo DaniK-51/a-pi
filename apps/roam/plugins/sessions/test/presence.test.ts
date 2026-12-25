@@ -21,8 +21,8 @@ import {
 	type SessionId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { FIRST_HERE, SessionHere, SessionPresence } from "../contract.ts";
 import { bySession } from "../presence.ts";

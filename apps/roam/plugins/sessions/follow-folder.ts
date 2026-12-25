@@ -16,10 +16,10 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { Machines } from "@earendil-works/pi-roam/v1/environments";
-import type { Location } from "@earendil-works/pi-roam/v1/harness";
-import type { MoveOfferArgs, MoveOption } from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Machines } from "@dani-k-51/a-pi-roam/v1/environments";
+import type { Location } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { MoveOfferArgs, MoveOption } from "@dani-k-51/a-pi-roam/v1/web";
 import { AgentKind, SessionDefaultsKind, SessionWorkspace } from "./contract.ts";
 import { messages } from "./messages.ts";
 

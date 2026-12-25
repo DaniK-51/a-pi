@@ -3,7 +3,7 @@
 // the new edits. One save at a time, the text asked last, until the store holds it; a refusal stops the queue (the next
 // ask tries again).
 
-import { plugin, type Result, type SlotHandle, slotOf, useHost, usePageSlot } from "@earendil-works/pi-roam/v1/web";
+import { plugin, type Result, type SlotHandle, slotOf, useHost, usePageSlot } from "@dani-k-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import type { InstructionsId } from "./contract.ts";
 

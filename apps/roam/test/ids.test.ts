@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { EntryId } from "@earendil-works/pi-durable";
+import type { EntryId } from "@dani-k-51/a-pi-durable";
 import {
 	type Brand,
 	type IdOf,
@@ -24,10 +24,10 @@ import {
 	str,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { type PagedHold, useSelection, useThing } from "@earendil-works/pi-roam/v1/web";
-import type { HeldThing } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import { type PagedHold, useSelection, useThing } from "@dani-k-51/a-pi-roam/v1/web";
+import type { HeldThing } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 
 const testNames = plugin("test");
 

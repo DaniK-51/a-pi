@@ -22,9 +22,9 @@ import {
 	type Watchable,
 	type WorkspaceId,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey, SessionAccess } from "@earendil-works/pi-roam/v1/server";
-import { SessionControl, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { callerKey, SessionAccess } from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionControl, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import { type BoardId, CanvasSend, type CanvasSendData, type SendArgs } from "./contract.ts";
 import { messages } from "./messages.ts";
 

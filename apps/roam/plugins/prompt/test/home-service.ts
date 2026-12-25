@@ -7,7 +7,7 @@ import { join } from "node:path";
 import type { ComponentServer } from "../../../test/component-server.ts";
 
 export async function server(): Promise<ComponentServer> {
-	const home = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-prompt-home-")));
+	const home = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-prompt-home-")));
 	return {
 		env: { HOME: home },
 		// Empty again, as at the start: the plugin reads the files there anew for each page.

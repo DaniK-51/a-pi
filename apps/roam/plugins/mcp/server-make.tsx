@@ -1,6 +1,6 @@
 // The MCP server's make form, as rows under the make step's frame (`MakeProps`). One column, desktop and phone alike.
 
-import { type MakeProps, useMakeState, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { type MakeProps, useMakeState, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 import { useMemo, useState } from "react";
 import type { McpServerInput } from "./contract.ts";
 import { messages } from "./messages.ts";

@@ -11,7 +11,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { commandsAt } from "@earendil-works/pi-roam/v1/web/kit";
+import { commandsAt } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { TestFilledApp } from "../../../test/plugins/test-app/contract.ts";
 import { FilledCommand } from "../../../test/plugins/test-app/web.tsx";

@@ -2,7 +2,7 @@
 // Sections and actions sort by `order`, ties in plugin order; a section's part, an action's id or a row look's kind two
 // contributions name is reported and the first in plugin order kept.
 
-import type { ComposeContext, KindName, RegistryTable } from "@earendil-works/pi-roam/v1";
+import type { ComposeContext, KindName, RegistryTable } from "@dani-k-51/a-pi-roam/v1";
 import type { CodingRailRow, CodingRailSection, RailAction } from "./contract.web.ts";
 
 /** The rail's sections (see the file's head). */

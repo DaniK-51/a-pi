@@ -1,19 +1,19 @@
 # Public address
 
-The host names this Pi answers on besides localhost. Pi's HTTP server refuses a request whose `Host` is neither a
-loopback name nor a name a plugin allows (a guard against DNS rebinding), so a Pi behind a reverse proxy or a tunnel
+The host names this A-Pi answers on besides localhost. A-Pi's HTTP server refuses a request whose `Host` is neither a
+loopback name nor a name a plugin allows (a guard against DNS rebinding), so a A-Pi behind a reverse proxy or a tunnel
 (Caddy, nginx, a Cloudflare tunnel) needs the name the proxy forwards with (`p4.example.com`).
 
-The plugin seeds one **Public address** at Pi. Its Settings list the host names: everyone at Viewer reads them, an
-Admin of Pi adds, changes and removes them (a person in Settings, an agent with `pi__public_address__address__configure`;
+The plugin seeds one **Public address** at A-Pi. Its Settings list the host names: everyone at Viewer reads them, an
+Admin of A-Pi adds, changes and removes them (a person in Settings, an agent with `pi__public_address__address__configure`;
 a session's own agents only read them, `__config`). A change applies from the next request on. Changing or removing
 the name the page is open on asks first: the page stops working. It says nothing about TLS, DNS or the forwarding:
-those are the proxy's. A proxy on another machine or outside a container needs the Pi listening beyond loopback
-(`pi-roam --host 0.0.0.0`); before any host name is listed, `pi-roam --public-host <name>` admits one for that server,
-so the first sign-in works through the proxy (Pi Roam's `README.md`, also for the clear-text hop from the proxy). Its
-name shows among the names other plugins allow, and removing it here doesn't end it: `pi-roam stop` does.
+those are the proxy's. A proxy on another machine or outside a container needs the A-Pi listening beyond loopback
+(`a-pi-roam --host 0.0.0.0`); before any host name is listed, `a-pi-roam --public-host <name>` admits one for that server,
+so the first sign-in works through the proxy (A-Pi Roam's `README.md`, also for the clear-text hop from the proxy). Its
+name shows among the names other plugins allow, and removing it here doesn't end it: `a-pi-roam stop` does.
 
-The first host name is the Pi's public address (`PublicAddresses`' `host` address, as https): invite links and copied
+The first host name is the A-Pi's public address (`PublicAddresses`' `host` address, as https): invite links and copied
 addresses (Copy link) open there, also from a page on localhost, unless a relay's address ranks first (Radius's,
 while remote access is on). A device link never goes through the relay (it couldn't sign anyone in there): it opens
 at the host name.
@@ -23,6 +23,6 @@ everyone who sees the Settings: a one-time link that signs one more browser in a
 host name here (as https) unless the page is open on one of them; with none, at the page's own address
 (`plugins/sign-in/README.md`).
 
-Where a link would work only on this device (an invite link, or Sign in another device, on a Pi with no host name),
+Where a link would work only on this device (an invite link, or Sign in another device, on a A-Pi with no host name),
 whoever may change the host names sees why a host name helps and **Add a host name**, opening these Settings
 (`PublicAddressParts`).

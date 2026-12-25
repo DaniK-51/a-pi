@@ -11,8 +11,8 @@ import { chmod, chown, mkdir, mkdtemp, realpath, rename, rm, symlink, writeFile 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { awaitWithContext, withAbortSignal } from "@earendil-works/chord/context";
-import { FileWatcher } from "@earendil-works/chord/files";
+import { awaitWithContext, withAbortSignal } from "@dani-k-51/chord/context";
+import { FileWatcher } from "@dani-k-51/chord/files";
 import {
 	configReportLines,
 	BACKGROUND_CONTEXT as context,
@@ -21,8 +21,8 @@ import {
 	type NativeObserver,
 	type RegistryValue,
 	unknown,
-} from "@earendil-works/pi-roam/v1";
-import { within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { within } from "@dani-k-51/a-pi-roam/v1/testing";
 import type { PluginPath } from "../../src/api/v1/shared/ids.ts";
 import {
 	ATTACH_DECLARED,
@@ -86,7 +86,7 @@ const ME = { kind: "posix", owners: [process.getuid?.() ?? -1, 0], groups: [proc
 
 /** A case's folders: the Pi's config and a device policy folder of its own, trusted when the test's user owns them. */
 async function places(t: TestContext): Promise<{ places: ConfigPlaces; config: string; admin: string }> {
-	const root = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-config-")));
+	const root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-config-")));
 	t.after(() => rm(root, { recursive: true, force: true }));
 	const config = join(root, "config");
 	const admin = join(root, "etc-pi");

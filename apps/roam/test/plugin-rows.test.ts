@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { PluginName, PluginPath } from "@earendil-works/pi-roam/v1";
+import type { PluginName, PluginPath } from "@dani-k-51/a-pi-roam/v1";
 import type { AppliedIdentity } from "../src/applied-plugins.ts";
 import { type NameScope, pluginRows } from "../src/plugin-rows.ts";
 import { judgeFolders } from "../src/plugin-selection.ts";

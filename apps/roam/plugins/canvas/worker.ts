@@ -22,8 +22,8 @@ import {
 	Workspace,
 	WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { chord, type ToolOutcome } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1";
+import { chord, type ToolOutcome } from "@dani-k-51/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -33,8 +33,8 @@ import {
 	type SessionObjects,
 	thingTools,
 	WORKSPACE_FROM,
-} from "@earendil-works/pi-roam/v1/worker/harness";
-import { type Budget, thingMention } from "@earendil-works/pi-roam/v1/worker/mentions";
+} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+import { type Budget, thingMention } from "@dani-k-51/a-pi-roam/v1/worker/mentions";
 import { walkedAdd } from "./agent-cursor.ts";
 import { BoardId, BoardKind, ITEMS_PER_CALL, type Item, ItemChange, ItemId, Rect } from "./contract.ts";
 import { DrawItem, newItemOf, ShownItem, shownOf } from "./drawn.ts";

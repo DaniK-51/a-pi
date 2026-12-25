@@ -34,8 +34,8 @@ import {
 	Workspace,
 	WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { chord } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1";
+import { chord } from "@dani-k-51/a-pi-roam/v1/worker";
 import { noPlace } from "./agent-make.ts";
 import { notLivingAt, unlessNotGiven } from "./get-thing.ts";
 import { answered, defineTool } from "./harness-part.ts";

@@ -4,14 +4,14 @@
 // Take back all where they hold it on more than one. The list is the World's (`useSessionElevations`), held while the
 // dock shows; a sheet stays open while its last row goes, so Back still closes what is shown.
 
-import { Button } from "@earendil-works/elanor-react";
+import { Button } from "@dani-k-51/elanor-react";
 import {
 	type AgentElevation,
 	NO_TIME,
 	SessionElevations,
 	type SessionId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	ActionRow,
 	BoltIcon,
@@ -27,7 +27,7 @@ import {
 	usePopup,
 	useSheet,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import styles from "./coding.module.css";
 import { messages } from "./messages.ts";

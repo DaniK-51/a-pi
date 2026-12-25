@@ -1,6 +1,6 @@
 // The skeleton's numbers (ERNDL-954), with Pi Roam launched as its owner starts it, each phase timed at the boundary
 // its label names, in the order a Pi meets them:
-// - the server's launch to ready: `pi-roam server` spawned until it printed its port; the first launch cold
+// - the server's launch to ready: `a-pi-roam server` spawned until it printed its port; the first launch cold
 //   (the release: an empty Node compile cache), then warm;
 // - an apply with nothing changed right after each launch, before any worker, where it builds the worker plugins (the
 //   rollout's set of every kind); the first launch's apart;
@@ -23,7 +23,7 @@ import { cp, mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import type { ApplyAnswer } from "@earendil-works/pi-roam/v1/server";
+import type { ApplyAnswer } from "@dani-k-51/a-pi-roam/v1/server";
 import { COMMAND } from "../src/install.ts";
 import { askServer, type Reply, type ServerAnswer } from "../src/local-socket.ts";
 import { childrenOf, PROBE } from "../test/support.ts";
@@ -39,13 +39,13 @@ import {
 import { benchResults } from "./support/result.ts";
 
 /**
- * Node's arguments that run the `pi-roam` command: the release installed in `--release`, else this checkout's source.
+ * Node's arguments that run the `a-pi-roam` command: the release installed in `--release`, else this checkout's source.
  */
 const { release } = parseArgs({ options: { release: { type: "string" } } }).values;
 const ROAM =
 	release === undefined
 		? COMMAND
-		: [join(release, "install", "node_modules", "@earendil-works", "pi-roam", "dist", "pi-roam.js")];
+		: [join(release, "install", "node_modules", "@DaniK-51", "a-pi-roam", "dist", "a-pi-roam.js")];
 console.log(
 	`Pi Roam from ${release === undefined ? "source" : `the release in ${release}`}, Node ${process.versions.node}`,
 );
@@ -55,9 +55,9 @@ const results = benchResults("skeleton");
 /** How many warm launches, worker starts and applies are measured (the cold first comes on top). */
 const RUNS = results.runs(20, 10);
 
-const root = await mkdtemp(join(tmpdir(), "pi-roam-bench-"));
+const root = await mkdtemp(join(tmpdir(), "a-pi-roam-bench-"));
 // The release enables Node's compile cache: a directory of the bench's own, empty for the cold launch. A source run
-// has none (as a checkout's `pi-roam`), whatever this shell set.
+// has none (as a checkout's `a-pi-roam`), whatever this shell set.
 const env =
 	release === undefined
 		? { ...process.env, NODE_COMPILE_CACHE: undefined }
@@ -114,7 +114,7 @@ try {
 await results.write();
 
 /**
- * The time of an apply over `dataDir`'s socket, as `pi-roam apply` asks it; throws unless it rolled out to every host.
+ * The time of an apply over `dataDir`'s socket, as `a-pi-roam apply` asks it; throws unless it rolled out to every host.
  */
 async function apply(dataDir: string): Promise<number> {
 	const started = performance.now();

@@ -21,8 +21,8 @@ import {
 	plugin,
 	until,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import {
 	createCodingTools,
 	fauxAssistantMessage,
@@ -31,13 +31,13 @@ import {
 	piEnvDaemons,
 	ROOT_CONVERSATION_ID,
 	type SubmissionId,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/worker";
 import {
 	type HeldThing,
 	InterfaceHarnessParts,
 	interfaceSlot,
 	type OpenHarness,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import {
 	FAUX,
 	type HarnessWorld,
@@ -216,7 +216,7 @@ describe("a lookup while This device's old connection closes", () => {
 
 describe("the machine part in the harness", () => {
 	it("runs bash in the conversation's folder on This device held with Work, and stops when Work is withheld", async () => {
-		folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-env-e2e-")));
+		folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-env-e2e-")));
 		const bash = createCodingTools().tools!.find(({ name }) => name === "bash")!;
 		world = await harnessWorld(context, {
 			holding: holding(true),
@@ -239,7 +239,7 @@ describe("the machine part in the harness", () => {
 	});
 
 	it("keeps working across a reload of the environments plugin while the session holds This device", async () => {
-		folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-env-e2e-")));
+		folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-env-e2e-")));
 		const bash = createCodingTools().tools!.find(({ name }) => name === "bash")!;
 		world = await harnessWorld(context, {
 			holding: holding(true),
@@ -258,7 +258,7 @@ describe("the machine part in the harness", () => {
 	});
 
 	it("refuses the worker's old daemon connection after a reload of the environments plugin", async () => {
-		assert.ok(piEnvDaemons().local !== undefined, "no pi-env daemon: run `npm run build:daemon` in packages/env");
+		assert.ok(piEnvDaemons().local !== undefined, "no a-pi-env daemon: run `npm run build:daemon` in packages/env");
 		const flag = process.env.PI_ROAM_LOCAL_PI_ENV;
 		process.env.PI_ROAM_LOCAL_PI_ENV = "1";
 		try {

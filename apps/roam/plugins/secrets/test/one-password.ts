@@ -1,8 +1,8 @@
 // A test-only 1Password-style plugin; its external service is simulated entirely in memory.
 
 import { createHash, randomBytes } from "node:crypto";
-import { contribute, defineFacet, obj, plugin, type ThingId } from "@earendil-works/pi-roam/v1";
-import { thingServer } from "@earendil-works/pi-roam/v1/server";
+import { contribute, defineFacet, obj, plugin, type ThingId } from "@dani-k-51/a-pi-roam/v1";
+import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
 import { Vault } from "../contract.ts";
 import { SECRET_KEY_BYTES, secretError, VaultBackends } from "../vault-backends.ts";
 

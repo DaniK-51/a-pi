@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, hostLanguage, type MessageData, plugin, Translations } from "@earendil-works/pi-roam/v1";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { useErrorText, useMessageText } from "@earendil-works/pi-roam/v1/web";
+import { defineFacet, hostLanguage, type MessageData, plugin, Translations } from "@dani-k-51/a-pi-roam/v1";
+import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { useErrorText, useMessageText } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useRef } from "react";
 import { applying } from "../applying.ts";

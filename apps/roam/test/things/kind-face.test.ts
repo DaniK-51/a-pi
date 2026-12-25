@@ -8,11 +8,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { KindName, KindView } from "@earendil-works/pi-roam/v1";
-import { DocumentKind, DocumentView } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { CodingToolsKind } from "@earendil-works/pi-roam/v1/tools";
-import { groupRows, type InterfaceHeading, kindGrouping } from "@earendil-works/pi-roam/v1/web";
-import { isConfiguration, thingFaceOf, workspaceFaceOf } from "@earendil-works/pi-roam/v1/web/kit";
+import type { KindName, KindView } from "@dani-k-51/a-pi-roam/v1";
+import { DocumentKind, DocumentView } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { CodingToolsKind } from "@dani-k-51/a-pi-roam/v1/tools";
+import { groupRows, type InterfaceHeading, kindGrouping } from "@dani-k-51/a-pi-roam/v1/web";
+import { isConfiguration, thingFaceOf, workspaceFaceOf } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import type { HostedThingProps, ThingPage, WorkspacePage } from "../../src/things/thing-page.ts";
 import type { HostedEntry } from "../../src/things/views.ts";
 

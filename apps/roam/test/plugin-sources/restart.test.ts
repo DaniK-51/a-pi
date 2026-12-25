@@ -11,9 +11,9 @@ import assert from "node:assert/strict";
 import { chmod, readdir, readlink, rm, stat, unlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { after, afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import type { TestServer } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+import type { TestServer } from "@dani-k-51/a-pi-roam/v1/testing";
 import { targetColumns } from "../../src/plugin-sources/records.ts";
 import { PluginStateStore } from "../../src/selection-store.ts";
 import { folders, gitRepository, listing, plugin, serveSources, sourcesOf, staged, write } from "./sources-server.ts";
@@ -68,7 +68,7 @@ describe("a copy asking for another Pi Roam", () => {
 			JSON.stringify({
 				name: "peer",
 				version: "1.0.0",
-				peerDependencies: { "@earendil-works/pi-roam": ">=99.0.0" },
+				peerDependencies: { "@dani-k-51/a-pi-roam": ">=99.0.0" },
 			}),
 		);
 		const { list } = await restarted(server);

@@ -15,8 +15,8 @@ import {
 	type Reference,
 	type ThingId,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import { mergeHeaders } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { mergeHeaders } from "@dani-k-51/a-pi-roam/v1/server";
 import { parseConfigValue, resolveTemplate, variablesOf } from "./config-value.ts";
 import type { KeyProblem, RequestAuth } from "./contract.ts";
 import { runKeyCommand } from "./key-commands.ts";
@@ -98,7 +98,7 @@ export async function resolveHeaders(
 }
 
 /**
- * Key `key` (resolved from a file or an owner's value) as one request's auth of pi-ai's provider `pi`: through its own
+ * Key `key` (resolved from a file or an owner's value) as one request's auth of a-pi-ai's provider `pi`: through its own
  * `apiKey.resolve`, with no ambient context; a provider without API key auth (OAuth only) gets pi's plain key auth.
  * Refused when the provider needs more than a key (Cloudflare's account id: its sign-in stores it).
  */
@@ -112,7 +112,7 @@ export async function keyAuth(thing: ThingId, pi: Provider, key: string, signal:
 		result = await awaitWithContext(resolving, withAbortSignal(signal, BACKGROUND_CONTEXT));
 	} catch (error) {
 		signal.throwIfAborted();
-		// Nothing of the thrown value but pi-ai's error code: a provider's may carry the key.
+		// Nothing of the thrown value but a-pi-ai's error code: a provider's may carry the key.
 		throw new PluginError(
 			providersPlugin.id("auth-failed"),
 			`providers: ${thing}: its request auth failed (${nameOf(error)})`,
@@ -123,7 +123,7 @@ export async function keyAuth(thing: ThingId, pi: Provider, key: string, signal:
 }
 
 /**
- * `auth` with configured headers `headers` over its own (`null` values kept: pi-ai's markers) and, with `authHeader`,
+ * `auth` with configured headers `headers` over its own (`null` values kept: a-pi-ai's markers) and, with `authHeader`,
  * `Authorization: Bearer <key>` (pi's `withConfiguredAuth`; refused without a key).
  */
 export function withConfiguredAuth(
@@ -132,7 +132,7 @@ export function withConfiguredAuth(
 	headers: Readonly<Record<string, string | null>> | undefined,
 	authHeader: boolean,
 ): RequestAuth {
-	// Names compared case-insensitively at each step, so the last layer's wins whatever the case (pi-ai's merge).
+	// Names compared case-insensitively at each step, so the last layer's wins whatever the case (a-pi-ai's merge).
 	let merged = mergeHeaders(auth.auth.headers, headers);
 	if (authHeader) {
 		const key = auth.auth.apiKey;

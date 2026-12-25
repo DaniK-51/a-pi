@@ -3,8 +3,8 @@
 // args picks one of theirs (Go to tab's 1 to 9), and none where the schema takes none (the command then asks, as from
 // the menu); any other takes JSON, checked by the command's schema. The draft is text, read when the key is added.
 
-import { checkValue, type JsonValue } from "@earendil-works/pi-roam/v1";
-import { InputRow, PickRow, RowList, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { checkValue, type JsonValue } from "@dani-k-51/a-pi-roam/v1";
+import { InputRow, PickRow, RowList, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 import { argsText, type KeyArgs } from "./editor-rows.ts";
 import { messages } from "./messages.ts";
 

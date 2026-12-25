@@ -5,7 +5,7 @@
 // Tools are named as pi names MCP tools (`mcp__<server>__<tool>`), the one exception to the harness's naming rule
 // (names.md); a thing's `<server>` is its alias (its name unless set). Of servers whose aliases give the same, the
 // nearest keeps it and each other one gets a short hash of its id, stable whatever else is held; a file server keeps its
-// name's part unless a thing has it. Two tools whose names would meet both get pi-mcp's hash, whatever the listing's
+// name's part unless a thing has it. Two tools whose names would meet both get a-pi-mcp's hash, whatever the listing's
 // order.
 //
 // A tool's parameters are its input schema, behind code mode only: no model API reads it. A thing's call is checked
@@ -24,9 +24,9 @@ import {
 	until,
 	untilAborted,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { createMcpToolName, type ToolNamespace, WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";
-import { MachineFetches, MachineProcesses } from "@earendil-works/pi-roam/v1/worker/environments";
+} from "@dani-k-51/a-pi-roam/v1";
+import { createMcpToolName, type ToolNamespace, WorkerRuntime } from "@dani-k-51/a-pi-roam/v1/worker";
+import { MachineFetches, MachineProcesses } from "@dani-k-51/a-pi-roam/v1/worker/environments";
 import {
 	againWhen,
 	type CodeModeTool,
@@ -37,7 +37,7 @@ import {
 	SessionHarness,
 	thingHarness,
 	thingTools,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { AGENT_TOOLS } from "./agent-tools.ts";
 import { answerOf, hashedPart, isObject, namePart, namespaceOf, toolShape } from "./code-mode-tools.ts";
 import { McpServerKind, type McpTool } from "./contract.ts";
@@ -70,7 +70,7 @@ export default defineFacet((host, self) => {
 		const taken = new Set(servers.map(({ part }) => part));
 		const fromFiles = fileTools(files, taken);
 		const entries = [...servers.flatMap(thingEntries), ...fromFiles.entries];
-		// A name two tools would share (`a-b` and `a_b`) gets pi-mcp's hash for both, whatever the listing's order: a
+		// A name two tools would share (`a-b` and `a_b`) gets a-pi-mcp's hash for both, whatever the listing's order: a
 		// relisting never hands a script's name to another tool.
 		const plainOf = (entry: ToolEntry) => createMcpToolName(entry.part, entry.tool);
 		const shared = new Set<string>();

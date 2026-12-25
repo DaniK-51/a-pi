@@ -1,7 +1,7 @@
 // The machines (target §7, §14): the machine interface (`Machine`) and This device, the machine Pi Roam runs on.
 // Read and Use (people) and Work (agents) give no member: other plugins read them (`machineAccess`) to decide what a
 // caller does on the machine there.
-// Data only (`@earendil-works/pi-roam/v1/environments`): every facet imports it.
+// Data only (`@dani-k-51/a-pi-roam/v1/environments`): every facet imports it.
 
 import {
 	bool,
@@ -15,7 +15,7 @@ import {
 	str,
 	viewer,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { environmentsPlugin } from "./plugin.ts";
 
@@ -52,7 +52,7 @@ export const Machine = environmentsPlugin.interface("machine", {
 /**
  * A machine's fetch: a standard `fetch` whose requests leave from the machine, so they reach what only the machine
  * reaches (a server on its `localhost`, one inside a network it is on). This device's is the plain fetch; a machine
- * reached through pi-env sends them through `pi-env http` there. Generic: it knows HTTP, nothing on top of it.
+ * reached through a-pi-env sends them through `a-pi-env http` there. Generic: it knows HTTP, nothing on top of it.
  */
 export type MachineFetch = (input: string | URL | Request, init?: RequestInit) => Promise<Response>;
 

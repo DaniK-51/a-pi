@@ -2,8 +2,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import type { ToolCall } from "@earendil-works/pi-roam/v1/web/transcript";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ToolCall } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { HANDOFF_CARD } from "../handoff-card.ts";
 import { messages } from "../messages.ts";
 import { HANDOFF_TOOL } from "../own.ts";

@@ -7,9 +7,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type ThingId } from "@earendil-works/pi-roam/v1";
-import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
-import { BROWSER_SKIP, ids } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type ThingId } from "@dani-k-51/a-pi-roam/v1";
+import { MyPreferences } from "@dani-k-51/a-pi-roam/v1/preferences";
+import { BROWSER_SKIP, ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { closeChecked, type HooksWorld, hooksWorld } from "./hooks-world.ts";
 import { Flag } from "./plugins/hooks-probe/contract.ts";
 

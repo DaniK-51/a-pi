@@ -7,10 +7,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, sessionOf, until } from "@earendil-works/pi-roam/v1";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { BROWSER_SKIP, DESKTOP, ids, PHONE, pageWorld, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, sessionOf, until } from "@dani-k-51/a-pi-roam/v1";
+import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { BROWSER_SKIP, DESKTOP, ids, PHONE, pageWorld, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { THINGS_PROBE } from "../../../test/page-tools.ts";
 import { MessagesKind } from "../contract.ts";
 import { A2AStore } from "../own.server.ts";

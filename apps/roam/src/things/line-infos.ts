@@ -17,7 +17,7 @@ import {
 	str,
 	union,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import type { Caches, WorkspaceLine } from "./caches.ts";
 import { OpensWith, type RowSummary } from "./contract.ts";
 import { addTo, removeFrom } from "./keyed-sets.ts";

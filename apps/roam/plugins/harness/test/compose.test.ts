@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineExtension, type Extension } from "@earendil-works/pi-roam/v1/worker";
+import { defineExtension, type Extension } from "@dani-k-51/a-pi-roam/v1/worker";
 import { onlyContribution, pluginsByName, runSettings } from "../compose.ts";
 import type { RunSettings } from "../contract.worker.ts";
 

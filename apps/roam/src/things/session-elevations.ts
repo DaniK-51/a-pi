@@ -3,7 +3,7 @@
 // the session, filed by its session and asked again as its elevations, its reader's roles or a name change
 // (`world.ts`).
 
-import { partyKey, sessionOf, type WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { partyKey, sessionOf, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
 import { shareCheck } from "./checks.ts";
 import type { Caller } from "./contract.ts";
 import { hereOf, type ListReads } from "./list-rows.ts";

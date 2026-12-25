@@ -1,4 +1,4 @@
-# Recipes: doing things with Pi Roam
+# Recipes: doing things with A-Pi Roam
 
 Each recipe is a task: how, the code, the rules that bite, a test, and where to read more. Read them by heading;
 [`plugins.md`](plugins.md), [`things.md`](things.md) and the other area docs keep the rules, and
@@ -15,8 +15,8 @@ without dependencies), or into `apps/roam/plugins/<name>/` (fixing its relative 
 declare is their plugin name's (`acme.counter`, `acme.tally`, `acme.team`, `acme.gauge`, `acme.desk`, `acme.ops`,
 `acme.approvals`), made by
 their maker in `plugin.ts` (`counterPlugin`, `tallyPlugin`, `teamPlugin`, `gaugePlugin`, `deskPlugin`, `approvalsPlugin`; [target-api.md](target-api.md)
-§2 "Names"): when you copy one, rename it in `plugin(...)` and in `plugin.json`'s `name` alike (`pi-roam plugin check`
-refuses a maker naming another plugin than its manifest). Or start from `pi-roam plugin new`, which writes
+§2 "Names"): when you copy one, rename it in `plugin(...)` and in `plugin.json`'s `name` alike (`a-pi-roam plugin check`
+refuses a maker naming another plugin than its manifest). Or start from `a-pi-roam plugin new`, which writes
 `rc-counter` renamed for your plugin into a repository of its own ([writing-plugins.md](writing-plugins.md)).
 
 ---
@@ -45,7 +45,7 @@ rc-counter/
 // rc-counter/contract.ts
 // The counter kind (`acme.counter.counter`): a number. Read sees it; Write adds one and includes Read. An Editor of a
 // place may make one there. Data only: every facet imports it.
-import { editor, int, method, participant, viewer } from "@earendil-works/pi-roam/v1";
+import { editor, int, method, participant, viewer } from "@dani-k-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { counterPlugin } from "./plugin.ts";
 
@@ -89,8 +89,8 @@ export const messages = counterPlugin.messages({
 // rc-counter/server.ts
 // The counter kind on the server: its count, a value per counter that the base stores, versions and retires with the
 // counter, and what a counter is for one caller (the things layer admits; nothing here checks a caller).
-import { defineFacet, int } from "@earendil-works/pi-roam/v1";
-import { thingServer } from "@earendil-works/pi-roam/v1/server";
+import { defineFacet, int } from "@dani-k-51/a-pi-roam/v1";
+import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
 import { CounterKind } from "./contract.ts";
 import { counterPlugin } from "./plugin.ts";
 
@@ -115,9 +115,9 @@ export default defineFacet((host) => {
 // rc-counter/web.tsx
 // The counter on the page: the kind's title and icon, its one view (the count, and +1 for those who may count), its
 // texts.
-import { Button, Stack, Text } from "@earendil-works/elanor-react";
-import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { AddIcon, ErrorLine, type ThingViewProps, thingPage, useAction, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { Button, Stack, Text } from "@dani-k-51/elanor-react";
+import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
+import { AddIcon, ErrorLine, type ThingViewProps, thingPage, useAction, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 import { CounterKind, CounterView } from "./contract.ts";
 import { messages } from "./messages.ts";
 
@@ -176,8 +176,8 @@ function CounterScreen({ held }: ThingViewProps<typeof CounterKind, ["count"]>) 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/pi-roam/v1";
-import { type KindServer, kindServer, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@dani-k-51/a-pi-roam/v1";
+import { type KindServer, kindServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { CounterKind } from "../contract.ts";
 import { counterPlugin } from "../plugin.ts";
 import counterServer from "../server.ts";
@@ -192,9 +192,9 @@ afterEach(() => k.close());
 
 it("increments for a Participant (Write)", async () => {
   const ann = await k.person("Ann");
-  const counter = await k.thingIn(k.pi);
-  await k.role(k.pi, counter, { kind: "person", person: ann.person }, "participant");
-  await k.holding(ann, k.pi, counter, async (ref, ctx) => {
+  const counter = await k.thingIn(k.a-pi);
+  await k.role(k.a-pi, counter, { kind: "person", person: ann.person }, "participant");
+  await k.holding(ann, k.a-pi, counter, async (ref, ctx) => {
     await ref.increment!(ctx);
     await ref.increment!(ctx);
     await until(ref.count!, (count) => count === 2, within("the count", ctx));
@@ -203,9 +203,9 @@ it("increments for a Participant (Write)", async () => {
 
 it("lets a Viewer read the count, not increment it", async () => {
   const ann = await k.person("Ann");
-  const counter = await k.thingIn(k.pi);
-  await k.role(k.pi, counter, { kind: "person", person: ann.person }, "viewer");
-  await k.holding(ann, k.pi, counter, async (ref, ctx) => {
+  const counter = await k.thingIn(k.a-pi);
+  await k.role(k.a-pi, counter, { kind: "person", person: ann.person }, "viewer");
+  await k.holding(ann, k.a-pi, counter, async (ref, ctx) => {
     assert.equal(ref.increment, undefined);
     await until(ref.count!, (count) => count === 0, within("the count", ctx));
   });
@@ -226,7 +226,7 @@ members in the contract, the server side in `thingServer`, one hook and one comp
 // The pad kind (`acme.pad.pad`): a text several people and agents edit at once. Read follows it (and shows the
 // reader's cursor); Write edits it, replaces exact text in it (what an agent's tool calls) and includes Read. Data only:
 // every facet imports it.
-import { arr, editor, int, method, obj, participant, TextReplacement, viewer } from "@earendil-works/pi-roam/v1";
+import { arr, editor, int, method, obj, participant, TextReplacement, viewer } from "@dani-k-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { padPlugin } from "./plugin.ts";
 
@@ -262,8 +262,8 @@ export const PadKind = padPlugin.thing("pad", {
 // rc-pad/server.ts
 // The pad kind on the server: its text, kept by the base (one per pad, stored, retired with the pad), and what a pad
 // is for one caller (the things layer admits; nothing here checks a caller).
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { thingServer } from "@earendil-works/pi-roam/v1/server";
+import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
 import { PadKind, PadText } from "./contract.ts";
 import { padPlugin } from "./plugin.ts";
 
@@ -325,7 +325,7 @@ is the whole kind; the next recipes take its ticks, its input and its event one 
 
 ```ts
 // rc-tally/contract.ts
-import { int, method, obj, opt } from "@earendil-works/pi-roam/v1";
+import { int, method, obj, opt } from "@dani-k-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { tallyPlugin } from "./plugin.ts";
 
@@ -356,7 +356,7 @@ export const TallyKind = tallyPlugin.thing("tally", {
 
 ```ts
 // rc-tally/store.ts
-import { eq, type FacetHost, int, type PiRoamPrincipal, query } from "@earendil-works/pi-roam/v1";
+import { eq, type FacetHost, int, type PiRoamPrincipal, query } from "@dani-k-51/a-pi-roam/v1";
 import { TallyId } from "./contract.ts";
 import { tallyPlugin } from "./plugin.ts";
 
@@ -391,8 +391,8 @@ export function serveStore(host: FacetHost<PiRoamPrincipal>): void {
 ```ts
 // rc-tally/server.ts
 // The tally kind on the server: its store, its shared counting, its mark, and what a tally is for one caller.
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { serveMarks, thingServer } from "@earendil-works/pi-roam/v1/server";
+import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { serveMarks, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
 import { SeenAt, TallyKind } from "./contract.ts";
 import { serveCounting, TallyCounting } from "./counting.ts";
 import { serveStore, TallyStore } from "./store.ts";
@@ -475,12 +475,12 @@ See: target [§3](target-api.md#3-things-definething), [§11](target-api.md#11-r
 
 ### I want a tick read at the place my thing is opened through
 
-A thing from above (living at Pi, opened in a project or a session) gives at most Participant through the place below
-(target §11): an Editor of a project without a role at Pi is Participant on it there, as is someone invited to one
+A thing from above (living at A-Pi, opened in a project or a session) gives at most Participant through the place below
+(target §11): an Editor of a project without a role at A-Pi is Participant on it there, as is someone invited to one
 session. A tick that should follow the role at the place itself is declared `here: true`: through a place below the
 thing's own, the caller gets the ticks of their capped role on the thing and the `here` ticks of their role at that
 place, uncapped; at the thing's own place nothing changes; a None on the thing or no presence at the place gives
-nothing. A tally living at Pi: a project's Editors count many at once through the project, someone invited to one of
+nothing. A tally living at A-Pi: a project's Editors count many at once through the project, someone invited to one of
 its sessions as a Participant counts one at a time.
 
 ```ts
@@ -500,7 +500,7 @@ import { messages } from "./messages.ts";
 
 ```ts
 // rc-tally/server.ts
-import { forbidden } from "@earendil-works/pi-roam/v1";
+import { forbidden } from "@dani-k-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 
       add: async ({ by }, ctx) => {
@@ -522,7 +522,7 @@ import { messages } from "./messages.ts";
   rung) is no new interface or kind version; the kind's next registration records it.
 
 Test: `rc-tally/test/server.test.ts`, "counting many at once, read at the place a tally is counted from"; the layer's:
-`test/things/here-ticks.test.ts` (Admin at Pi, a project's Editor, a session's Participant and Editor, a None on the
+`test/things/here-ticks.test.ts` (Admin at A-Pi, a project's Editor, a session's Participant and Editor, a None on the
 thing, no presence, a Private place).
 
 See: target [§3](target-api.md#3-things-definething), [§11](target-api.md#11-roles-who-may).
@@ -554,23 +554,23 @@ import { TallyStore } from "./store.ts";
 ```ts
 // rc-tally/test/server.test.ts
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until, Workspace } from "@earendil-works/pi-roam/v1";
-import { within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until, Workspace } from "@dani-k-51/a-pi-roam/v1";
+import { within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { TallyKind } from "../contract.ts";
 
   it("starts at the make's start, made by an Editor (its make)", async () => {
     const ann = await k.person("Ann");
     const tally = await k.host.root(
       async (ctx) => {
-        const pi = await ctx.get(Workspace, { workspace: k.pi });
-        await until(pi.state, () => pi.makeThing !== undefined, within("Make in Pi", ctx));
+        const a-pi = await ctx.get(Workspace, { workspace: k.a-pi });
+        await until(pi.state, () => pi.makeThing !== undefined, within("Make in A-Pi", ctx));
         const input = { start: 10 };
         return (await pi.makeThing!({ kind: TallyKind.name, name: "Pushups", input }, ctx)).thing;
       },
       context,
       { principal: ann },
     );
-    await k.holding(ann, k.pi, tally, async (ref, ctx) => {
+    await k.holding(ann, k.a-pi, tally, async (ref, ctx) => {
       await until(ref.count!, (count) => count === 10, within("the start", ctx));
     });
   });
@@ -586,8 +586,8 @@ by Edit (people only); the Settings part shows it and offers the field where Edi
 
 ```tsx
 // rc-tally/tally-settings.tsx
-import { Input, Stack, Text } from "@earendil-works/elanor-react";
-import { ErrorLine, type ThingSettingsProps, useAction, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { Input, Stack, Text } from "@dani-k-51/elanor-react";
+import { ErrorLine, type ThingSettingsProps, useAction, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 import { useState } from "react";
 import type { TallyKind } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -659,19 +659,19 @@ Test: `rc-tally/test/server.test.ts`, "the goal, a setting".
 See: target [§3, "No settings"](target-api.md#3-things-definething),
 [§5](target-api.md#5-a-things-page-side-thingpage).
 
-### I want one thing of my kind in Pi
+### I want one thing of my kind in A-Pi
 
-`seed: { name, input }` makes the plugin's single thing of the kind in Pi when the kind registers (also for a plugin
+`seed: { name, input }` makes the plugin's single thing of the kind in A-Pi when the kind registers (also for a plugin
 installed later), fixed there: nobody removes or moves it. Server code finds its id with `OneThing { kind }`: `""`
 until it is made.
 
 ```ts
 // rc-team/contract.ts
-import { editor, method, obj, str, viewer } from "@earendil-works/pi-roam/v1";
+import { editor, method, obj, str, viewer } from "@dani-k-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { teamPlugin } from "./plugin.ts";
 
-/** The message of the day: one in Pi, seeded when the kind registers, fixed there. */
+/** The message of the day: one in A-Pi, seeded when the kind registers, fixed there. */
 export const MotdKind = teamPlugin.thing("motd", {
   version: 1,
   state: { text: str() },
@@ -694,7 +694,7 @@ See: target [§3](target-api.md#3-things-definething),
 
 ### I want my kind to be restrictable by an admin
 
-An entry of device policy (`/etc/pi/pi.json`'s `kinds`) naming a kind applies only when its server says it may; an
+An entry of device policy (`/etc/a-pi/pi.json`'s `kinds`) naming a kind applies only when its server says it may; an
 entry naming an interface its owner lets policy restrict (`thingInterface(host, Face, { restrict: true })`) also
 binds the kinds implementing it that don't (seeded ones excepted). For `make` alone (no
 more of these made, the existing ones blocked):
@@ -734,13 +734,13 @@ See: target [§4](target-api.md), "Device policy: a kind an admin may restrict".
 
 ### I want my seeded kind to take values from pi.json
 
-A seeded kind's thing (one per Pi, `seed`) may take its fields' values from the config files, `pi.json`'s
+A seeded kind's thing (one per A-Pi, `seed`) may take its fields' values from the config files, `pi.json`'s
 `kinds["<kind>"].value`, and a layer may lock them (`"lock": true`). The kind says which fields, their stored form,
 how to read and write them; the things layer pushes each field when the file's value changes (a person's later change
 stands until then) and keeps a lock (target §4, "Device policy: a seeded kind's values and locks"):
 
 ```jsonc
-// ~/.config/pi/server/default/pi.json
+// ~/.config/a-pi/server/default/pi.json
 { "kinds": { "pi.tools.coding": { "value": { "disabled": ["bash"] }, "lock": true } } }
 ```
 
@@ -775,7 +775,7 @@ thingServer(host, CodingToolsKind, {
   document write moves to `self.tx` + `tx.draft` to read `from`.
 - **`apply` never waits on an effect the same lock gates** (a pass, an upload): it writes the switch and answers.
 - **Reasons of your own** (a `leftOut` or `failed` with your plugin's message): hand over your `messages` in
-  `policy.value` (`messages,`), so `pi-roam config` and agents read them in words, not as keys.
+  `policy.value` (`messages,`), so `a-pi-roam config` and agents read them in words, not as keys.
 - **Effects follow the lock:** an effect acting on the stored values runs only while `effectsOpen(self, Kind.name)` is
   open and stops when it closes (backup's uploads, Radius's sync and link).
 - **The page:** a field a lock fixes is read only on the kind's Settings part, `useLockedFields(Kind.name, thing)`,
@@ -797,7 +797,7 @@ method that changes state emits after its write committed.
 
 ```ts
 // rc-tally/counting.ts
-import { event, type FacetHost, int, method, obj, type PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
+import { event, type FacetHost, int, method, obj, type PiRoamPrincipal } from "@dani-k-51/a-pi-roam/v1";
 import { Counted, TallyId } from "./contract.ts";
 import { tallyPlugin } from "./plugin.ts";
 import { TallyStore } from "./store.ts";
@@ -843,8 +843,8 @@ import { it } from "node:test";
 
   it("fires counted after the add, to a reader", async () => {
     const ann = await k.person("Ann");
-    const tally = await k.thingIn(k.pi);
-    await k.holding(ann, k.pi, tally, async (ref, ctx) => {
+    const tally = await k.thingIn(k.a-pi);
+    await k.holding(ann, k.a-pi, tally, async (ref, ctx) => {
       const heard = Promise.withResolvers<number>();
       await ref.counted!.on(({ value }) => heard.resolve(value.count), ctx);
       await ref.add!({ by: 3 }, ctx);
@@ -865,7 +865,7 @@ they know changed.
 
 ```ts
 // rc-tally/contract-v2.ts
-import { editor, obj } from "@earendil-works/pi-roam/v1";
+import { editor, obj } from "@dani-k-51/a-pi-roam/v1";
 import { TallyKind as TallyKindV1 } from "./contract.ts";
 import { messages } from "./messages.ts";
 
@@ -894,7 +894,7 @@ contract the interface's members merged with its own.
 
 ```ts
 // rc-gauge/contract.ts
-import { editor, type IdOf, int, method, obj, participant, str, viewer } from "@earendil-works/pi-roam/v1";
+import { editor, type IdOf, int, method, obj, participant, str, viewer } from "@dani-k-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { gaugePlugin } from "./plugin.ts";
 
@@ -932,8 +932,8 @@ export const ManualMeter = gaugePlugin.thing("manual", {
 
 ```ts
 // rc-gauge/alarm.ts
-import { type FacetHost, type PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
-import { thingAs } from "@earendil-works/pi-roam/v1/server";
+import { type FacetHost, type PiRoamPrincipal } from "@dani-k-51/a-pi-roam/v1";
+import { thingAs } from "@dani-k-51/a-pi-roam/v1/server";
 import { Meter } from "./contract.ts";
 
 export function serveAlarm(host: FacetHost<PiRoamPrincipal>): void {
@@ -955,14 +955,14 @@ export function serveAlarm(host: FacetHost<PiRoamPrincipal>): void {
 
 ```ts
 // rc-gauge/server.ts
-import { thingInterface } from "@earendil-works/pi-roam/v1/server";
+import { thingInterface } from "@dani-k-51/a-pi-roam/v1/server";
 import { Meter } from "./contract.ts";
 
   thingInterface(host, Meter); // one owner per interface: its history
 ```
 ```tsx
 // rc-gauge/web.tsx
-import { BuildIcon, interfaceHeading, thingPage } from "@earendil-works/pi-roam/v1/web";
+import { BuildIcon, interfaceHeading, thingPage } from "@dani-k-51/a-pi-roam/v1/web";
 import { ManualMeter, Meter } from "./contract.ts";
 import { messages } from "./messages.ts";
 
@@ -971,7 +971,7 @@ import { messages } from "./messages.ts";
 ```
 ```ts
 // rc-gauge/worker.ts
-import { thingHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+import { thingHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { ManualMeter } from "./contract.ts";
 
   thingHarness(self, ManualMeter);
@@ -993,22 +993,22 @@ only the place's folders and the place's uploads folder (`<machine uploads>/<wor
 reach all of it, as Use. Which folders a place has is its kind's plugin's to say: it serves a folders source and
 contributes it to `pi.files`' `PlaceFolders` (a session's: where its main conversation and each subagent not archived
 work); `PlaceFoldersOf { workspace, machine }` follows every source for a place, live, a sorted set. Files, the Changes
-pane and the prompt lists check through the helpers of `@earendil-works/pi-roam/v1/server/files`; a plugin of your own that
+pane and the prompt lists check through the helpers of `@dani-k-51/a-pi-roam/v1/server/files`; a plugin of your own that
 reads a machine for a person uses the same ones and reaches the machine only after them. The desk (`rc-desk`) is a place
 kind with a folder, and a note its people read there:
 
 ```ts
 // rc-desk/server.ts
-import { type Admission, allow, constant, defineFacet, deny, invalid } from "@earendil-works/pi-roam/v1";
-import { callerOfPrincipal, Things, workspaceServer } from "@earendil-works/pi-roam/v1/server";
-import { MachineConnections, reachMachine } from "@earendil-works/pi-roam/v1/server/environments";
+import { type Admission, allow, constant, defineFacet, deny, invalid } from "@dani-k-51/a-pi-roam/v1";
+import { callerOfPrincipal, Things, workspaceServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { MachineConnections, reachMachine } from "@dani-k-51/a-pi-roam/v1/server/environments";
 import {
 	foldersNow,
 	PlaceFolders,
 	PlaceFoldersOf,
 	placeAccess,
 	reachablePath,
-} from "@earendil-works/pi-roam/v1/server/files";
+} from "@dani-k-51/a-pi-roam/v1/server/files";
 import { Desk, Note } from "./contract.ts";
 
 	host.serve(
@@ -1064,8 +1064,8 @@ import { Desk, Note } from "./contract.ts";
 
 ```ts
 // rc-desk/place-folders.ts
-import type { FacetHost, FolderPath, PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
-import { PLACE_FOLDERS_SOURCE } from "@earendil-works/pi-roam/v1/server/files";
+import type { FacetHost, FolderPath, PiRoamPrincipal } from "@dani-k-51/a-pi-roam/v1";
+import { PLACE_FOLDERS_SOURCE } from "@dani-k-51/a-pi-roam/v1/server/files";
 import { deskPlugin } from "./plugin.ts";
 import { DeskStore } from "./store.ts";
 
@@ -1109,7 +1109,7 @@ in, and `makes` lists what they may make there.
 
 ```ts
 // rc-team/contract.ts
-import { bool, editor, obj, opt } from "@earendil-works/pi-roam/v1";
+import { bool, editor, obj, opt } from "@dani-k-51/a-pi-roam/v1";
 import { teamPlugin } from "./plugin.ts";
 
 /** A team's board (`acme.team.board`), the team kind's own view. */
@@ -1125,7 +1125,7 @@ export const Team = teamPlugin.workspace("team", {
 ```
 ```ts
 // rc-team/server.ts
-import { workspaceServer } from "@earendil-works/pi-roam/v1/server";
+import { workspaceServer } from "@dani-k-51/a-pi-roam/v1/server";
 import { Team } from "./contract.ts";
 import { TeamStore } from "./store.ts";
 
@@ -1146,7 +1146,7 @@ import { TeamStore } from "./store.ts";
 ```
 ```tsx
 // rc-team/web.tsx
-import { GroupIcon, workspacePage } from "@earendil-works/pi-roam/v1/web";
+import { GroupIcon, workspacePage } from "@dani-k-51/a-pi-roam/v1/web";
 import { BoardView, Team } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { TeamBoard } from "./team-board.tsx";
@@ -1174,14 +1174,14 @@ An app draws the whole main area for a path and a focus, its own way. It draws w
 opens with it (Opens with, holding below) or the address names it (`?app=`: Switch app's pick, lasting until a move
 reaches a workspace whose own Opens with names another registered app);
 a workspace kind whose workspaces should open in it answers `opensWith` from its `making`. It gets the path rows from
-Pi (inert ancestors named), the focus, and its own piece after `-`, decides what the focus shows, and says so where it
+A-Pi (inert ancestors named), the focus, and its own piece after `-`, decides what the focus shows, and says so where it
 can't show a place (`AppCannotShow`). It isn't on Home by itself: give it [a tile](#i-want-my-app-on-home-a-tile). Its links and moves (`useLinks()`, by a target's ids alone) stay in it, but for
 a workspace whose own Opens with names another app. The hub app's piece is `~settings` or nothing ([a settings screen
 per level](#i-want-a-settings-screen-per-level-in-my-app)).
 
 ```ts
 // rc-team/contract.ts
-import { editor, obj } from "@earendil-works/pi-roam/v1";
+import { editor, obj } from "@dani-k-51/a-pi-roam/v1";
 import { teamPlugin } from "./plugin.ts";
 
 /** The hub: it opens with the hub app (`server.ts`), so it and its teams below draw in it. */
@@ -1193,7 +1193,7 @@ export const Hub = teamPlugin.workspace("hub", {
 ```
 ```ts
 // rc-team/server.ts
-import { workspaceServer } from "@earendil-works/pi-roam/v1/server";
+import { workspaceServer } from "@dani-k-51/a-pi-roam/v1/server";
 import { Hub, HubApp } from "./contract.ts";
 
   /** A hub opens with the hub app from its first commit: it and the teams below draw in it (Settings may change it). */
@@ -1201,7 +1201,7 @@ import { Hub, HubApp } from "./contract.ts";
 ```
 ```tsx
 // rc-team/web.tsx
-import { appView, GroupIcon, workspacePage } from "@earendil-works/pi-roam/v1/web";
+import { appView, GroupIcon, workspacePage } from "@dani-k-51/a-pi-roam/v1/web";
 import { Hub, HubApp } from "./contract.ts";
 import { HubAppView } from "./hub-app.tsx";
 import { hubRoute } from "./hub-route.ts";
@@ -1218,8 +1218,8 @@ import { messages } from "./messages.ts";
 ```
 ```tsx
 // rc-team/hub-app.tsx
-import { Container, Stack, Text } from "@earendil-works/elanor-react";
-import { AppCannotShow, type AppProps, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { Container, Stack, Text } from "@dani-k-51/elanor-react";
+import { AppCannotShow, type AppProps, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 import { HubApp } from "./contract.ts";
 import type { HubMode } from "./hub-route.ts";
 import { messages } from "./messages.ts";
@@ -1243,7 +1243,7 @@ export function HubAppView({ root, path, focus, route }: AppProps<HubMode>) {
 ```
 ```tsx
 // rc-team/hub-app.tsx
-import { HostedView, type Target, type ViewRoute } from "@earendil-works/pi-roam/v1/web";
+import { HostedView, type Target, type ViewRoute } from "@dani-k-51/a-pi-roam/v1/web";
 
 /** The focus's own view by the order (a team's board, a document's view), hosted; its Settings face if it has none. */
 function Focused({ target, route }: { readonly target: Target; readonly route: ViewRoute<HubMode> }) {
@@ -1372,7 +1372,7 @@ fileViewer(self, {
 - A file type your plugin knows (its extension's MIME type):
   `fileTypes(self, [{ extension: "rs", type: "text/x-rust" }])` (`/v1/files`), from your page facet for the File
   pane's foot and from your server facet for the download route's type. A download stays an attachment (never shown
-  on Pi's origin), so a type makes nothing run; how a file shows is your viewer's.
+  on A-Pi's origin), so a type makes nothing run; how a file shows is your viewer's.
 - The transcript's `PathChip { path }` is a file's chip, opening it in the File pane's pending tab (a folder's, its
   label ending in a slash, in the Files pane).
 
@@ -1407,7 +1407,7 @@ face opened while it draws in its own main area instead of the base's full page.
 
 ```ts
 // rc-team/hub-route.ts
-import type { RouteShape } from "@earendil-works/pi-roam/v1/web";
+import type { RouteShape } from "@dani-k-51/a-pi-roam/v1/web";
 
 /** The app's piece: none is its main area, `~settings` the focused level's screen. */
 export const hubRoute: RouteShape<HubMode> = {
@@ -1465,8 +1465,8 @@ export function MotdSettings({ held, readOnly }: ThingSettingsProps<typeof MotdK
 - A Settings face can show in a pane (a session's area shows a kind with no view of its own by its face): a row that
   opens a sheet or another page is a button or a link (`onChoose`, `href`), so a press on it there is that open alone.
 - An install-wide setting uses `PiSettings` (`/v1/web`), owners only: `self.contribute(PiSettings, [{ slot:
-  "this-pi", part: "acme.sync.account", order: 20, component: SyncAccountRow }])`, in This Pi (`slot: "this-pi"`,
-  after the chrome's Plugins 10 and Policy 11 by `order`) or after Pi's things (`slot: "things"`).
+  "this-a-pi", part: "acme.sync.account", order: 20, component: SyncAccountRow }])`, in This A-Pi (`slot: "this-a-pi"`,
+  after the chrome's Plugins 10 and Policy 11 by `order`) or after A-Pi's things (`slot: "things"`).
 
 **Example: Coding tools.** Give the kind one body for Global and Session Settings. The hosts supply the title,
 navigation, origin and inherited actions. Don't add another drawer around the part. The tools plugin registers
@@ -1507,7 +1507,7 @@ screens"](apps.md#settings-screens).
 ### I want my workspace kind's rows to look different in the rail
 
 A contribution to the coding app's registries (this recipe and the two after it) needs the coding plugin installed:
-on a Pi without it, it is reported (`registry_undeclared`) and ignored.
+on a A-Pi without it, it is reported (`registry_undeclared`) and ignored.
 
 The coding rail draws a row's icon, its line (its end's words: a count, a time) and its mark (a status) from
 `CodingRailRows` (`/v1/web/coding`), one entry per kind, the first in plugin order winning a kind; without one, the
@@ -1614,7 +1614,7 @@ export function Unavailable({ why }: { readonly why: string | undefined }) {
   refusal's words where the host gave some, else the base's `NotAvailable` (the words every host draws for unavailable),
   a failure's line (`ErrorLine`), so a failure never looks like no teams. The plugin says unavailable in one small
   component of its own (`Unavailable`), which its board, overview, sessions view and team rows draw too.
-- `model.level(held)` gives all the level's rows, each with its path from Pi. Unchanged rows keep the same objects.
+- `model.level(held)` gives all the level's rows, each with its path from A-Pi. Unchanged rows keep the same objects.
   Pass each row and the model to `RailRowView` for the row's look, link (including Opens with) and menu.
 
 See: target [§20](target-api.md#20-writing-an-app-the-coding-app) ("The coding app's own registries", "The rail"),
@@ -1627,8 +1627,8 @@ See: target [§20](target-api.md#20-writing-an-app-the-coding-app) ("The coding 
 ### I want to make a workspace and things in it from server code
 
 Server code is trusted: `makeWorkspace(things, Kind, { workspace, name, input, by }, ctx)` makes a workspace right
-below one, `makeThing(things, Kind, ...)` a thing in any workspace, both typed by the kind's input; `things.pi()` is
-Pi's id. `by` names whom it is for: a person (its maker: Admin of what is made) or the plugin (an automated source,
+below one, `makeThing(things, Kind, ...)` a thing in any workspace, both typed by the kind's input; `things.a-pi()` is
+A-Pi's id. `by` names whom it is for: a person (its maker: Admin of what is made) or the plugin (an automated source,
 cleaned up with it). Such code lives in a
 plugin's server facet (`server.ts`, or a file it imports): an object's method or a hook calls it with `Things` from
 `ctx.get(Things, {})`; here a test calls it as the server, on a real server ([against a real
@@ -1636,21 +1636,21 @@ server](#i-want-to-test-against-a-real-server-with-a-model); commands: [`testing
 
 ```ts
 // rc-ops/setup.ts
-import { type Context, type FolderPath, type PersonId, type Reference, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { type DocumentId, DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { makeThing, makeWorkspace, type Things } from "@earendil-works/pi-roam/v1/server";
+import { type Context, type FolderPath, type PersonId, type Reference, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { Project } from "@dani-k-51/a-pi-roam/v1/coding";
+import { type DocumentId, DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { makeThing, makeWorkspace, type Things } from "@dani-k-51/a-pi-roam/v1/server";
 
-/** Makes the project "Home" below Pi for person `owner`, working in `folder`, with the document "Groceries"; their ids. */
+/** Makes the project "Home" below A-Pi for person `owner`, working in `folder`, with the document "Groceries"; their ids. */
 export async function setUpHome(
   things: Reference<typeof Things>,
   { owner, folder }: { owner: PersonId; folder: FolderPath },
   ctx: Context,
 ): Promise<{ readonly home: WorkspaceId; readonly document: DocumentId }> {
-  const pi = await things.pi({}, ctx);
+  const a-pi = await things.a-pi({}, ctx);
   const by = { kind: "person", person: owner } as const; // made for them: their maker's row makes them its Admin
   const input = { folder }; // the project's sessions start there, on this device
-  const { workspace: home } = await makeWorkspace(things, Project, { workspace: pi, name: "Home", input, by }, ctx);
+  const { workspace: home } = await makeWorkspace(things, Project, { workspace: a-pi, name: "Home", input, by }, ctx);
   const { thing: document } = await makeThing(
     things,
     DocumentKind,
@@ -1662,7 +1662,7 @@ export async function setUpHome(
 ```
 
 - The make runs the kind's `making` and checks the input against the kind's schema, as any make. `Project` is the
-  coding plugin's workspace kind (`/v1/coding`; its `making` adds the project's fixed "Session defaults"): Pi Roam has
+  coding plugin's workspace kind (`/v1/coding`; its `making` adds the project's fixed "Session defaults"): A-Pi Roam has
   no generic one, so a place to hold things is some plugin's kind, yours ([a workspace kind](#i-want-a-workspace-kind))
   or a built-in's through its `/v1/<plugin>` contract. Another repository's kind comes through its package
   (`@acme/team/contract`, [`plugins.md`](plugins.md) §1), never a path into its folder.
@@ -1674,7 +1674,7 @@ export async function setUpHome(
 
 ```ts
 // rc-ops/test/ops.test.ts
-import { type Ctx, BACKGROUND_CONTEXT as context, type PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
+import { type Ctx, BACKGROUND_CONTEXT as context, type PiRoamPrincipal } from "@dani-k-51/a-pi-roam/v1";
 
 /** Runs `fn` as trusted server code. */
 function asServer<T>(fn: (ctx: Ctx<PiRoamPrincipal>) => Promise<T>): Promise<T> {
@@ -1690,7 +1690,7 @@ async function as<T>(who: PagePerson, fn: (ctx: Ctx<PiRoamPrincipal>) => Promise
 ```
 ```ts
 // rc-ops/test/ops.test.ts
-import { callerKey, Things } from "@earendil-works/pi-roam/v1/server";
+import { callerKey, Things } from "@dani-k-51/a-pi-roam/v1/server";
 
 /** The ticks a principal (its `callerKey`) has on `thing` in `workspace` now; none: not let in. */
 function ticksOf(workspace: WorkspaceId, thing: ThingOrWorkspaceId, callerKey: CallerKey): Promise<readonly string[] | undefined> {
@@ -1710,9 +1710,9 @@ same checks as the add dialog. Offer it only while the workspace's `makes` offer
 
 ```tsx
 // rc-team/new-document.tsx
-import { mayMake, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { useWorkspace } from "@earendil-works/pi-roam/v1/web";
+import { mayMake, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
 
 /** What the button reads of the workspace: what the reader may make there. */
 const MAKES = ["makes"] as const;
@@ -1760,8 +1760,8 @@ by the tick.
 // rc-ops/test/ops.test.ts
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { INVITE_PATH, Workspace, withTicks } from "@earendil-works/pi-roam/v1";
-import { callerKey } from "@earendil-works/pi-roam/v1/server";
+import { INVITE_PATH, Workspace, withTicks } from "@dani-k-51/a-pi-roam/v1";
+import { callerKey } from "@dani-k-51/a-pi-roam/v1/server";
 
 describe("people", () => {
   const ANN = () => ({ kind: "person", person: ann.person }) as const;
@@ -1798,7 +1798,7 @@ describe("people", () => {
 ```
 
 - `setRole` takes a party the picker offers the caller (`usePicker`); one it doesn't offer is refused, so are a group
-  a workspace manages outside its subtree and an owner's own row at Pi. A role on a thing needs Admin on it as seen
+  a workspace manages outside its subtree and an owner's own row at A-Pi. A role on a thing needs Admin on it as seen
   from here too.
 - Who wins: a party's own nearest row decides over group rows farther up; a nearer group row only raises; its own
   None takes them out here and below; an Admin row from above passes None and Private (target §11).
@@ -1850,7 +1850,7 @@ persons and groups. A plugin adds another view of them with `personView` or `gro
 
 ```tsx
 // rc-team/web.tsx
-import { personView } from "@earendil-works/pi-roam/v1/web";
+import { personView } from "@dani-k-51/a-pi-roam/v1/web";
 import { Badge } from "./badge.tsx";
 import { BadgeView } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -1899,7 +1899,7 @@ server are denied.
 
 ```ts
 // rc-team/team-settings.ts
-import { bool, method, obj, Server } from "@earendil-works/pi-roam/v1";
+import { bool, method, obj, Server } from "@dani-k-51/a-pi-roam/v1";
 import { teamPlugin } from "./plugin.ts";
 
 export const TeamSettings = teamPlugin.remote("settings", {
@@ -1913,7 +1913,7 @@ export const TeamSettings = teamPlugin.remote("settings", {
 ```
 ```ts
 // rc-team/team-settings.ts
-import { admitOwner } from "@earendil-works/pi-roam/v1/server";
+import { admitOwner } from "@dani-k-51/a-pi-roam/v1/server";
 
     { admit: admitOwner },
 ```
@@ -1937,8 +1937,8 @@ caller's answer there: `givesTo(self, workspace, caller)` live, declared in the 
 
 ```ts
 // rc-gauge/server.ts
-import { forbidden, isChordError } from "@earendil-works/pi-roam/v1";
-import { thingAs } from "@earendil-works/pi-roam/v1/server";
+import { forbidden, isChordError } from "@dani-k-51/a-pi-roam/v1";
+import { thingAs } from "@dani-k-51/a-pi-roam/v1/server";
 import { type MeterId, Meter } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { GaugeStore } from "./store.ts";
@@ -1993,9 +1993,9 @@ commit) and `removeThing` (removing is deleting: its kind's `deleted` runs).
 ```ts
 // rc-ops/test/ops.test.ts
 import { it } from "node:test";
-import { Workspace, withTicks } from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { callerKey } from "@earendil-works/pi-roam/v1/server";
+import { Workspace, withTicks } from "@dani-k-51/a-pi-roam/v1";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { callerKey } from "@dani-k-51/a-pi-roam/v1/server";
 
   it("moves a thing below in one commit, and deletes it", async () => {
     const { thing: list } = await as(owner, async (ctx) => {
@@ -2031,16 +2031,16 @@ moves; a row's Move to opens it, on a desktop and a phone alike.
 // rc-ops/test/ops.test.ts
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { MovePreview, Workspace, withTicks } from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
+import { MovePreview, Workspace, withTicks } from "@dani-k-51/a-pi-roam/v1";
+import { Project } from "@dani-k-51/a-pi-roam/v1/coding";
+import { makeWorkspace, Things } from "@dani-k-51/a-pi-roam/v1/server";
 
   it("moves Work under another workspace, after a report of what stops coming down", async () => {
     const away = await asServer(async (ctx) => {
       const things = await ctx.get(Things, {});
       const by = { kind: "person", person: owner.person } as const;
-      const pi = await things.pi({}, ctx);
-      return (await makeWorkspace(things, Project, { workspace: pi, name: "Away", input: { folder }, by }, ctx)).workspace;
+      const a-pi = await things.a-pi({}, ctx);
+      return (await makeWorkspace(things, Project, { workspace: a-pi, name: "Away", input: { folder }, by }, ctx)).workspace;
     });
     const parent = await as(owner, async (ctx) => {
       // The report, live while held (Move on the parent); nothing written.
@@ -2057,9 +2057,9 @@ import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
 ```
 ```tsx
 // rc-team/team-rows.tsx
-import { Button, Stack } from "@earendil-works/elanor-react";
-import type { ChildRow, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { ErrorLine, MoveDialog, useMessages, useWorkspace } from "@earendil-works/pi-roam/v1/web";
+import { Button, Stack } from "@dani-k-51/elanor-react";
+import type { ChildRow, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { ErrorLine, MoveDialog, useMessages, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
 import { useState } from "react";
 import { messages } from "./messages.ts";
 import { Unavailable } from "./unavailable.tsx";
@@ -2132,8 +2132,8 @@ import {
   Workspace,
   type WorkspaceId,
   withTicks,
-} from "@earendil-works/pi-roam/v1";
-import type { MoveOption } from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { MoveOption } from "@dani-k-51/a-pi-roam/v1/web";
 import { BoardView, Team } from "./contract.ts";
 import { messages } from "./messages.ts";
 
@@ -2196,8 +2196,8 @@ asks `Things.archivedOf({ workspaces })`.
 // rc-ops/test/ops.test.ts
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { Workspace, withTicks } from "@earendil-works/pi-roam/v1";
-import { Things } from "@earendil-works/pi-roam/v1/server";
+import { Workspace, withTicks } from "@dani-k-51/a-pi-roam/v1";
+import { Things } from "@dani-k-51/a-pi-roam/v1/server";
 
   it("archives Work with everything in it, and restores it", async () => {
     const archive = (archived: boolean) =>
@@ -2238,9 +2238,9 @@ projects below it".
 
 ```tsx
 // rc-team/team-board.tsx
-import { ButtonLink, IconButton, Stack, Text } from "@earendil-works/elanor-react";
-import { compareNames, type ThingListRow } from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
+import { ButtonLink, IconButton, Stack, Text } from "@dani-k-51/elanor-react";
+import { compareNames, type ThingListRow } from "@dani-k-51/a-pi-roam/v1";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
 import {
   ErrorLine,
   SettingsIcon,
@@ -2249,7 +2249,7 @@ import {
   useNarrowViewport,
   useThings,
   type WorkspaceViewProps,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { memo, useMemo } from "react";
 import { InviteButton } from "./invite-button.tsx";
 import { messages } from "./messages.ts";
@@ -2337,7 +2337,7 @@ coding projects (a project may hold projects, there is no folder kind), name `Pr
 
 ```ts
 // rc-team/contract.ts
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
 import { teamPlugin } from "./plugin.ts";
 
 /** Every document of a team (`acme.team.documents`), a view of teams. */
@@ -2352,8 +2352,8 @@ export const TeamDocuments = teamPlugin.selection("documents", {
 ```
 ```ts
 // rc-team/server.ts (shortened)
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { serveSelections } from "@earendil-works/pi-roam/v1/server";
+import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { serveSelections } from "@dani-k-51/a-pi-roam/v1/server";
 import { TeamDocuments, TeamSessions } from "./contract.ts";
 
 export default defineFacet((host) => {
@@ -2362,8 +2362,8 @@ export default defineFacet((host) => {
 ```
 ```tsx
 // rc-team/documents.tsx
-import { Button, ButtonLink, Stack, Text } from "@earendil-works/elanor-react";
-import type { SelectionRow, ThingId } from "@earendil-works/pi-roam/v1";
+import { Button, ButtonLink, Stack, Text } from "@dani-k-51/elanor-react";
+import type { SelectionRow, ThingId } from "@dani-k-51/a-pi-roam/v1";
 import {
   ErrorLine,
   useAction,
@@ -2372,7 +2372,7 @@ import {
   useSelection,
   useTargetNames,
   type WorkspaceViewProps,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { memo } from "react";
 import { TeamDocuments } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -2434,8 +2434,8 @@ const DocumentRow = memo(function DocumentRow(props: {
 ```
 ```tsx
 // rc-team/web.tsx (shortened)
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { workspaceView } from "@earendil-works/pi-roam/v1/web";
+import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { workspaceView } from "@dani-k-51/a-pi-roam/v1/web";
 import { DocumentsView, Team } from "./contract.ts";
 import { Documents } from "./documents.tsx";
 import { messages } from "./messages.ts";
@@ -2503,15 +2503,15 @@ list that shows a mark it doesn't filter by".
 A workspace's hold has its level: `useWorkspace(workspace, ["children"])`'s `held.data.children`, the workspaces right
 below that the reader is present in or on their way through (inert: a level that opens nothing), whole and live; the
 hold reads it from its first answer ([`page.md`](page.md)).
-`useWorkspace(PI_WORKSPACE, ["children"])` holds Pi, whose children are the reader's topmost places. A workspace's view
+`useWorkspace(PI_WORKSPACE, ["children"])` holds A-Pi, whose children are the reader's topmost places. A workspace's view
 needs no hold of its own: registered with `read: ["children"]`, it gets the workspace held (`held`), its host drawing
 loading, unavailable and failed (`Overview` below). Archived ones are their own list, every one below that a restore
 brings back: `useArchived(workspace)`.
 
 ```tsx
 // rc-team/overview.tsx
-import { ButtonLink, Stack, Text } from "@earendil-works/elanor-react";
-import { type ChildRow, compareNames, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { ButtonLink, Stack, Text } from "@dani-k-51/elanor-react";
+import { type ChildRow, compareNames, PI_WORKSPACE, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
 import {
   type AppProps,
   ErrorLine,
@@ -2520,7 +2520,7 @@ import {
   useMessages,
   useWorkspace,
   type WorkspaceViewProps,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import { messages } from "./messages.ts";
 import { Unavailable } from "./unavailable.tsx";
@@ -2541,12 +2541,12 @@ export function Overview({ workspace, held }: WorkspaceViewProps<typeof CHILDREN
   );
 }
 
-/** Home (no path): the reader's topmost workspaces (Pi's children); elsewhere, the ones below the path's workspace. */
+/** Home (no path): the reader's topmost workspaces (A-Pi's children); elsewhere, the ones below the path's workspace. */
 export function TeamsHome({ path }: AppProps) {
   return <Workspaces workspace={path.at(-1)?.workspace ?? PI_WORKSPACE} />;
 }
 
-/** The workspaces right below `workspace` (`PI_WORKSPACE`: Pi), held here with their states said. */
+/** The workspaces right below `workspace` (`PI_WORKSPACE`: A-Pi), held here with their states said. */
 function Workspaces({ workspace }: { readonly workspace: WorkspaceId }) {
   const hold = useWorkspace(workspace, CHILDREN);
   const { t } = useMessages(messages);
@@ -2621,7 +2621,7 @@ is kept and written once the marks are held ([`sessions.md`](sessions.md) "Footg
 
 ```ts
 // rc-tally/contract.ts
-import { int } from "@earendil-works/pi-roam/v1";
+import { int } from "@dani-k-51/a-pi-roam/v1";
 import { tallyPlugin } from "./plugin.ts";
 
 /** The last count a person has seen on a tally, per person and tally: it only rises. */
@@ -2629,15 +2629,15 @@ export const SeenAt = tallyPlugin.mark("seen-at", int({ min: 0 }), 0, { rises: t
 ```
 ```ts
 // rc-tally/server.ts
-import { serveMarks } from "@earendil-works/pi-roam/v1/server";
+import { serveMarks } from "@dani-k-51/a-pi-roam/v1/server";
 import { SeenAt } from "./contract.ts";
 
   serveMarks(host, [SeenAt]);
 ```
 ```ts
 // rc-tally/seen.ts
-import { isChordError, MyMarks, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { messageOf, useAction, useHeld } from "@earendil-works/pi-roam/v1/web";
+import { isChordError, MyMarks, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { messageOf, useAction, useHeld } from "@dani-k-51/a-pi-roam/v1/web";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { SeenAt, type TallyId } from "./contract.ts";
 
@@ -2694,7 +2694,7 @@ sessions.
 
 ```ts
 // rc-team/contract.ts
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import { teamPlugin } from "./plugin.ts";
 
 /** The sessions right in a workspace, each row with its marks (unread among them), newest first. */
@@ -2706,8 +2706,8 @@ export const TeamSessions = teamPlugin.selection("sessions", {
 ```
 ```tsx
 // rc-team/sessions.tsx
-import { Button, ButtonLink, Stack } from "@earendil-works/elanor-react";
-import type { SelectionRow } from "@earendil-works/pi-roam/v1";
+import { Button, ButtonLink, Stack } from "@dani-k-51/elanor-react";
+import type { SelectionRow } from "@dani-k-51/a-pi-roam/v1";
 import {
   ErrorLine,
   useAction,
@@ -2715,8 +2715,8 @@ import {
   useMessages,
   useSelection,
   type WorkspaceViewProps,
-} from "@earendil-works/pi-roam/v1/web";
-import { markOf, reasonOf, SessionMark } from "@earendil-works/pi-roam/v1/web/sessions";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { markOf, reasonOf, SessionMark } from "@dani-k-51/a-pi-roam/v1/web/sessions";
 import { memo } from "react";
 import { TeamSessions } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -2793,10 +2793,10 @@ import {
   type SessionId,
   sessionOf,
   type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { type ModelChoice } from "@earendil-works/pi-roam/v1/harness";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { makeWorkspace, type Things } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type ModelChoice } from "@dani-k-51/a-pi-roam/v1/harness";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { makeWorkspace, type Things } from "@dani-k-51/a-pi-roam/v1/server";
 
 /** Makes session `name` in `workspace` for person `owner`, its agents on `model`; its id. */
 export async function startSession(
@@ -2818,10 +2818,10 @@ export async function startSession(
 // rc-ops/test/ops.test.ts
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { idOf, ThingsList, until, uuidv7, Workspace, withTicks } from "@earendil-works/pi-roam/v1";
-import { AgentConversation, AgentKind } from "@earendil-works/pi-roam/v1/sessions";
-import type { ConversationView, EntryRecord } from "@earendil-works/pi-roam/v1/web";
-import { within } from "@earendil-works/pi-roam/v1/testing";
+import { idOf, ThingsList, until, uuidv7, Workspace, withTicks } from "@dani-k-51/a-pi-roam/v1";
+import { AgentConversation, AgentKind } from "@dani-k-51/a-pi-roam/v1/sessions";
+import type { ConversationView, EntryRecord } from "@dani-k-51/a-pi-roam/v1/web";
+import { within } from "@dani-k-51/a-pi-roam/v1/testing";
 
 describe("a session", () => {
   it("takes Ann's input and answers; she reads the answer in its transcript", async () => {
@@ -2874,7 +2874,7 @@ plugin's own), `model` (the messages they add to the model's context) and `data`
 
 ```ts
 // rc-ops/test/ops.test.ts
-import type { ConversationView } from "@earendil-works/pi-roam/v1/web";
+import type { ConversationView } from "@dani-k-51/a-pi-roam/v1/web";
 
 /** Whether a conversation's window holds an answer. */
 function answered(view: ConversationView | null): boolean {
@@ -2883,7 +2883,7 @@ function answered(view: ConversationView | null): boolean {
 ```
 ```ts
 // rc-ops/test/ops.test.ts
-import type { EntryRecord } from "@earendil-works/pi-roam/v1/web";
+import type { EntryRecord } from "@dani-k-51/a-pi-roam/v1/web";
 
 /** An answer's text: its message's text parts, joined. */
 function textOf(entry: EntryRecord | undefined): string | undefined {
@@ -2910,7 +2910,7 @@ See: target [§9 "Reaching the worker"](target-api.md#reaching-the-worker),
 
 ### I want to keep a secret for a thing
 
-`Secrets` (`/v1/server/secrets`, server code only) encrypts bytes for an ordinary thing with Pi's active vault key: `put` answers
+`Secrets` (`/v1/server/secrets`, server code only) encrypts bytes for an ordinary thing with A-Pi's active vault key: `put` answers
 an opaque `token` that your plugin keeps in its store; `withSecret` hands the value to a callback and zeroes it
 after; `replace` and `remove` change it. The secret goes with its thing.
 
@@ -2918,16 +2918,16 @@ after; `replace` and `remove` change it. The secret goes with its thing.
 // rc-ops/test/ops.test.ts
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { until } from "@earendil-works/pi-roam/v1";
-import { FileVaultKind } from "@earendil-works/pi-roam/v1/secrets";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { Secrets, withSecret } from "@earendil-works/pi-roam/v1/server/secrets";
-import { within } from "@earendil-works/pi-roam/v1/testing";
+import { until } from "@dani-k-51/a-pi-roam/v1";
+import { FileVaultKind } from "@dani-k-51/a-pi-roam/v1/secrets";
+import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
+import { Secrets, withSecret } from "@dani-k-51/a-pi-roam/v1/server/secrets";
+import { within } from "@dani-k-51/a-pi-roam/v1/testing";
 
 describe("a secret", () => {
   it("keeps a value for a thing: read in a callback, gone once removed", async () => {
     await asServer(async (ctx) => {
-      // Pi's file vault, a `one` thing, is made when its kind registers: a put before it is refused.
+      // A-Pi's file vault, a `one` thing, is made when its kind registers: a put before it is refused.
       const vault = (await ctx.get(OneThing, { kind: FileVaultKind.name })).thing;
       await until(vault, (id) => id !== "", within("the file vault", ctx));
       const secrets = await ctx.get(Secrets, {});
@@ -2949,14 +2949,14 @@ describe("a secret", () => {
 
 - Never the value in state, a make input, a log or a feature plugin's store row: a credential comes into a make as a
   one-time sign-in attempt that `making` puts into `Secrets` (the model provider kinds).
-- Every `put` uses Pi's active vault. The owner can change it under Settings → Things → Vault. To offer a vault,
+- Every `put` uses A-Pi's active vault. The owner can change it under Settings → Things → Vault. To offer a vault,
   serve a `Vault` kind and contribute its backend to `VaultBackends` on compatible hosts. Set `migration.label` for
   the name shown in Settings and provide `migration.input` if the kind's make needs input beyond an empty object.
 - Secrets stores authenticated ciphertext and the vault's expected key fingerprint; the file vault stores its one
   32-byte key. A Chord backup carries ciphertext and the fingerprint, not the key. Keep and restore the key file
   separately, or use the owner's recovery key from Backup Settings or the completion sheet after a change to a file
-  vault. The restore card checks and writes the typed key before the restart. A Pi restored without its file key adopts
-  the new Pi's vault and drops the unreadable file-vault values (target §15, "The vault over a restore"). Use `valueUnavailable(error)` to
+  vault. The restore card checks and writes the typed key before the restart. A A-Pi restored without its file key adopts
+  the new A-Pi's vault and drops the unreadable file-vault values (target §15, "The vault over a restore"). Use `valueUnavailable(error)` to
   tell when a value can't be read here (`vault-failed` passes on).
 - A successful write promotes pending Things metadata only after its ciphertext exists. Before going live Secrets
   removes abandoned reservations and provisional ciphertext and sweeps encrypted rows with no committed `things.records`
@@ -2968,28 +2968,28 @@ describe("a secret", () => {
 
 See: target [§15](target-api.md#15-secrets-the-vault).
 
-### I want to keep Pi's vault key in macOS Keychain
+### I want to keep A-Pi's vault key in macOS Keychain
 
-When the Pi server itself runs on macOS, open **Settings → Things → Vault** and choose **macOS Keychain** under
+When the A-Pi server itself runs on macOS, open **Settings → Things → Vault** and choose **macOS Keychain** under
 **Current vault**. Review the confirmation and select **Migrate vault**. To rotate the key in the same backend,
 choose the current vault and select **Rotate key**. If macOS prompts for access, respond on the Mac that runs the server.
-Opening Settings does not read the key. Pi creates a fresh key and moves the saved secrets without changing their
+Opening Settings does not read the key. A-Pi creates a fresh key and moves the saved secrets without changing their
 bindings. If migration stops before the switch, you can resume or cancel it; after the switch, resume to move the
 remaining secrets.
 
-Keep the original keys for old backups. Pi does not include Keychain keys in a backup and does not show them as a
+Keep the original keys for old backups. A-Pi does not include Keychain keys in a backup and does not show them as a
 recovery key. To restore Keychain-backed secrets, the same items must be readable from the macOS account that runs the
-restored Pi. Start a restore on a fresh Pi still using its file vault. On macOS, if the original Keychain items cannot
+restored A-Pi. Start a restore on a fresh A-Pi still using its file vault. On macOS, if the original Keychain items cannot
 be read, the vault step of the restore waits without deleting those secrets. On another operating system, the restored
-Pi uses its file vault instead and you must sign in again for secrets stored under Keychain.
+A-Pi uses its file vault instead and you must sign in again for secrets stored under Keychain.
 
 To return to a file vault, migrate to **File vault** while the Keychain key is still readable, save the new recovery
 key and take a new backup.
 
 ### I want to give the backup a target
 
-The backup is Pi's one `BackupKind` thing (`/v1/backup`), found with `OneThing`; Manage on it (the owner's until given)
-gives `setTarget({ type, settings })` and `setEnabled`. The `folder` target type takes a machine living in Pi (This
+The backup is A-Pi's one `BackupKind` thing (`/v1/backup`), found with `OneThing`; Manage on it (the owner's until given)
+gives `setTarget({ type, settings })` and `setEnabled`. The `folder` target type takes a machine living in A-Pi (This
 device's one thing) and a full path on it.
 
 ```ts
@@ -2999,18 +2999,18 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { until, withTicks } from "@earendil-works/pi-roam/v1";
-import { BackupKind } from "@earendil-works/pi-roam/v1/backup";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { within } from "@earendil-works/pi-roam/v1/testing";
+import { until, withTicks } from "@dani-k-51/a-pi-roam/v1";
+import { BackupKind } from "@dani-k-51/a-pi-roam/v1/backup";
+import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { within } from "@dani-k-51/a-pi-roam/v1/testing";
 
 describe("the backup", () => {
   it("is given a folder on this device as its target by the owner", async () => {
-    const folder = await mkdtemp(join(tmpdir(), "pi-roam-recipe-backup-"));
+    const folder = await mkdtemp(join(tmpdir(), "a-pi-roam-recipe-backup-"));
     try {
-      const [pi, machine, backup] = await asServer(async (ctx) => [
-        await (await ctx.get(Things, {})).pi({}, ctx),
+      const [a-pi, machine, backup] = await asServer(async (ctx) => [
+        await (await ctx.get(Things, {})).a-pi({}, ctx),
         await until(
           (await ctx.get(OneThing, { kind: ThisDevice.name })).thing,
           (id) => id !== "",
@@ -3023,7 +3023,7 @@ describe("the backup", () => {
         ),
       ]);
       const target = await as(owner, async (ctx) => {
-        const manage = withTicks(await ctx.get(BackupKind.contract, { workspace: pi, thing: backup }), "manage")!;
+        const manage = withTicks(await ctx.get(BackupKind.contract, { workspace: a-pi, thing: backup }), "manage")!;
         await manage.setTarget({ type: "folder", settings: { machine, path: folder } }, ctx); // opened once, or refused
         return until(manage.target, (chosen) => chosen !== null, within("the target", ctx));
       });
@@ -3056,8 +3056,8 @@ named by its verb and installed under the kind's agent form (`acme__tally__tally
 
 ```ts
 // rc-tally/worker.ts
-import { agentTool, bool, defineFacet, int, obj, opt, str, Workspace, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { chord, defineSignal, hook, ToolTask } from "@earendil-works/pi-roam/v1/worker";
+import { agentTool, bool, defineFacet, int, obj, opt, str, Workspace, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { chord, defineSignal, hook, ToolTask } from "@dani-k-51/a-pi-roam/v1/worker";
 import {
   answered,
   defineTool,
@@ -3067,7 +3067,7 @@ import {
   type SessionObjects,
   thingTools,
   WORKSPACE_FROM,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { ADD_TOOL, TallyId, TallyKind } from "./contract.ts";
 import { tallyPlugin } from "./plugin.ts";
 
@@ -3206,9 +3206,9 @@ export const ADD_TOOL = agentTool(TallyKind.name, "add");
 ```
 ```ts
 // rc-tally/worker.ts
-import { bool, defineFacet, obj } from "@earendil-works/pi-roam/v1";
-import { defineSignal, hook, ToolTask } from "@earendil-works/pi-roam/v1/worker";
-import { thingTools } from "@earendil-works/pi-roam/v1/worker/harness";
+import { bool, defineFacet, obj } from "@dani-k-51/a-pi-roam/v1";
+import { defineSignal, hook, ToolTask } from "@dani-k-51/a-pi-roam/v1/worker";
+import { thingTools } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { ADD_TOOL, TallyKind } from "./contract.ts";
 import { tallyPlugin } from "./plugin.ts";
 
@@ -3293,7 +3293,7 @@ import {
   type SessionId,
   SessionRequestWrites,
   withTicks,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
   chord,
   hook,
@@ -3303,8 +3303,8 @@ import {
   ToolTask,
   WorkerRuntime,
   withRequestInvocation,
-} from "@earendil-works/pi-roam/v1/worker";
-import { againAll, againWhen, thingHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker";
+import { againAll, againWhen, thingHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { BashApproval, RulesKind } from "./contract.ts";
 import { approvalsPlugin } from "./plugin.ts";
 import { decide, parseRules, type Rules } from "./rules.ts";
@@ -3424,7 +3424,7 @@ with `route.go` (a history step) or `route.replace`; it never writes the address
 
 ```tsx
 // rc-tally/web.tsx
-import { BuildIcon, thingPage } from "@earendil-works/pi-roam/v1/web";
+import { BuildIcon, thingPage } from "@dani-k-51/a-pi-roam/v1/web";
 import { TallyKind, TallyView } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { tallyPlugin } from "./plugin.ts";
@@ -3463,10 +3463,10 @@ call, usually with no views and a Settings part:
   });
 ```
 
-Left out, a registered kind counts as content (`pi:plugins` §2, "Configuration or content").
+Left out, a registered kind counts as content (`a-pi:plugins` §2, "Configuration or content").
 ```ts
 // rc-tally/tally-route.ts
-import type { RouteShape } from "@earendil-works/pi-roam/v1/web";
+import type { RouteShape } from "@dani-k-51/a-pi-roam/v1/web";
 
 /** The view's piece: no segment (the count) or `goal`; nothing is hosted below it. */
 export const TallyRoute: RouteShape<TallyMode> = {
@@ -3479,8 +3479,8 @@ export const TallyRoute: RouteShape<TallyMode> = {
 ```
 ```tsx
 // rc-tally/tally-view.tsx
-import { Button, Stack, Text } from "@earendil-works/elanor-react";
-import { ErrorLine, type ThingViewProps, useAction, useEvents, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { Button, Stack, Text } from "@dani-k-51/elanor-react";
+import { ErrorLine, type ThingViewProps, useAction, useEvents, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 import { useState } from "react";
 import type { TallyKind } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -3562,8 +3562,8 @@ loading, unavailable and failed, as `thingPage` does for a kind's view.
 
 ```tsx
 // rc-team/web.tsx
-import { Pi } from "@earendil-works/pi-roam/v1";
-import { workspaceView } from "@earendil-works/pi-roam/v1/web";
+import { A-Pi } from "@dani-k-51/a-pi-roam/v1";
+import { workspaceView } from "@dani-k-51/a-pi-roam/v1/web";
 import { OverviewView, SessionsView } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { CHILDREN, Overview } from "./overview.tsx";
@@ -3574,7 +3574,7 @@ import { Sessions } from "./sessions.tsx";
     id: SessionsView,
     title: messages.message("sessions"),
     component: Sessions,
-    kinds: [Pi],
+    kinds: [A-Pi],
   });
 ```
 
@@ -3599,7 +3599,7 @@ through ⌘K's Switch app, or where a place opens with it.
 
 ```tsx
 // rc-team/web.tsx
-import { homePart } from "@earendil-works/pi-roam/v1/web/home";
+import { homePart } from "@dani-k-51/a-pi-roam/v1/web/home";
 import { TeamsTile } from "./home-tile.tsx";
 import { teamPlugin } from "./plugin.ts";
 
@@ -3607,8 +3607,8 @@ import { teamPlugin } from "./plugin.ts";
 ```
 ```tsx
 // rc-team/home-tile.tsx
-import { homePath, useMessages } from "@earendil-works/pi-roam/v1/web";
-import type { HomeTileProps, PixelGlyph } from "@earendil-works/pi-roam/v1/web/home";
+import { homePath, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import type { HomeTileProps, PixelGlyph } from "@dani-k-51/a-pi-roam/v1/web/home";
 import { useLayoutEffect } from "react";
 import { TeamsHomeApp } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -3648,14 +3648,14 @@ See: the home plugin's README (`pi.home` in the docs tools), "What it adds"; a t
 ### I want an app for home
 
 Home is drawn by an app with no path and no focus: `?app=`, the install's default (an owner's Start app in
-Preferences under This Pi), the first listed app in plugin order. A Pi's default is the home plugin's launcher (`pi.home.app`, set
+Preferences under This A-Pi), the first listed app in plugin order. A A-Pi's default is the home plugin's launcher (`pi.home.app`, set
 at its first start), so a new app shows in Switch app (unless it registers `listed: false`), on Home only with [a
 tile](#i-want-my-app-on-home-a-tile), and draws home itself only by its tile or entry (`?app=`), or when an owner makes it the start app. Every app is an `appView`; it
 also draws anywhere the address names it.
 
 ```tsx
 // rc-team/web.tsx
-import { appView, GroupIcon } from "@earendil-works/pi-roam/v1/web";
+import { appView, GroupIcon } from "@dani-k-51/a-pi-roam/v1/web";
 import { TeamsHomeApp } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { TeamsHome } from "./overview.tsx";
@@ -3664,10 +3664,10 @@ import { TeamsHome } from "./overview.tsx";
 ```
 ```tsx
 // rc-team/overview.tsx
-import { PI_WORKSPACE } from "@earendil-works/pi-roam/v1";
-import { type AppProps } from "@earendil-works/pi-roam/v1/web";
+import { PI_WORKSPACE } from "@dani-k-51/a-pi-roam/v1";
+import { type AppProps } from "@dani-k-51/a-pi-roam/v1/web";
 
-/** Home (no path): the reader's topmost workspaces (Pi's children); elsewhere, the ones below the path's workspace. */
+/** Home (no path): the reader's topmost workspaces (A-Pi's children); elsewhere, the ones below the path's workspace. */
 export function TeamsHome({ path }: AppProps) {
   return <Workspaces workspace={path.at(-1)?.workspace ?? PI_WORKSPACE} />;
 }
@@ -3717,8 +3717,8 @@ reader is (below). The hub app at the hub itself:
 
 ```tsx
 // rc-team/hub-app.tsx
-import { Button, Heading, Text } from "@earendil-works/elanor-react";
-import { TitleBarItem } from "@earendil-works/pi-roam/v1/web/chrome";
+import { Button, Heading, Text } from "@dani-k-51/elanor-react";
+import { TitleBarItem } from "@dani-k-51/a-pi-roam/v1/web/chrome";
 
 	if (focus === null) {
 		const name = path.at(-1)?.name ?? "";
@@ -3862,7 +3862,7 @@ export const messages = gaugePlugin.messages({
 
 ```tsx
 // rc-gauge/web.tsx
-import { Translations } from "@earendil-works/pi-roam/v1";
+import { Translations } from "@dani-k-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 
   self.contribute(Translations, messages.translations);
@@ -3872,7 +3872,7 @@ import { messages } from "./messages.ts";
 // rc-gauge/test/messages.test.ts
 // The gauge plugin's texts: every key has a text, and a second catalog renders in its place.
 import { it } from "node:test";
-import "@earendil-works/pi-roam/v1";
+import "@dani-k-51/a-pi-roam/v1";
 import { checkCatalog } from "../../../../test/things/catalog.ts";
 import { messages } from "../messages.ts";
 
@@ -3889,7 +3889,7 @@ the language put its slot (a German or Japanese sentence orders its words around
 ```
 ```tsx
 // rc-gauge/meter-view.tsx
-import { Sentence, slot, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { Sentence, slot, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 
   const { t } = useMessages(messages);
   return (
@@ -3915,7 +3915,7 @@ run's line takes the same words for the call's step (its `kind` picks the icon) 
 
 ```tsx
 // rc-tally/web.tsx
-import { toolCard } from "@earendil-works/pi-roam/v1/web/transcript";
+import { toolCard } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { ADD_TOOL } from "./contract.ts"; // the add tool's installed name, as nested script calls carry it
 import { messages } from "./messages.ts";
 
@@ -3993,7 +3993,7 @@ export const TallyNote = tallyPlugin.entry<{ from: string; text: string }>("note
 ```
 ```tsx
 // rc-tally/web.tsx
-import { entryRenderer } from "@earendil-works/pi-roam/v1/web/transcript";
+import { entryRenderer } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { TallyNote } from "./contract.ts";
 
   entryRenderer(self, TallyNote, ({ entry }) => <p>{`${entry.data.from}: ${entry.data.text}`}</p>);
@@ -4020,9 +4020,9 @@ kind and the transcript draws it as the author's message with your renderer's bo
 
 ```ts
 // acme-ci/server.ts
-import { type Ctx, type PiRoamPrincipal, type SessionId } from "@earendil-works/pi-roam/v1";
-import { type ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { SessionControl } from "@earendil-works/pi-roam/v1/sessions";
+import { type Ctx, type PiRoamPrincipal, type SessionId } from "@dani-k-51/a-pi-roam/v1";
+import { type ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionControl } from "@dani-k-51/a-pi-roam/v1/sessions";
 import { CiRun } from "./contract.ts"; // ciPlugin.entry<{ status: string; url: string }>("run")
 import { ciPlugin } from "./plugin.ts";
 
@@ -4066,8 +4066,8 @@ model gets the thing's id and kind only).
 
 ```tsx
 // rc-tally/web.tsx
-import { BuildIcon } from "@earendil-works/pi-roam/v1/web";
-import { thingMention } from "@earendil-works/pi-roam/v1/web/mentions";
+import { BuildIcon } from "@dani-k-51/a-pi-roam/v1/web";
+import { thingMention } from "@dani-k-51/a-pi-roam/v1/web/mentions";
 import { TallyKind } from "./contract.ts";
 import { messages } from "./messages.ts";
 
@@ -4076,8 +4076,8 @@ import { messages } from "./messages.ts";
 ```
 ```ts
 // rc-tally/worker.ts
-import { withTicks } from "@earendil-works/pi-roam/v1";
-import { thingMention } from "@earendil-works/pi-roam/v1/worker/mentions";
+import { withTicks } from "@dani-k-51/a-pi-roam/v1";
+import { thingMention } from "@dani-k-51/a-pi-roam/v1/worker/mentions";
 import { TallyKind } from "./contract.ts";
 
   // A tally mentioned in an input: what the model reads of it, within the mention's budget (a line here).
@@ -4117,18 +4117,18 @@ import { TallyKind } from "./contract.ts";
 
 To let a person drag one of your things into a conversation (a row of your list onto its view: its composer takes it
 as the thing's chip), put its mention on the drag as the row's drag starts, with its address as the text other
-targets take (target §18, "Mentions on a drag"): at the Pi's public base once the page knows it (`usePublicHref`,
+targets take (target §18, "Mentions on a drag"): at the A-Pi's public base once the page knows it (`usePublicHref`,
 read once in the list and handed to its rows), the page's own address meanwhile, so the drag is never held back:
 
 ```tsx
 // rc-tally/tally-row.tsx (a row of your list)
-import { mentionPart, thingMentionType } from "@earendil-works/pi-roam/v1/mentions";
-import { useLinks, usePublicHref } from "@earendil-works/pi-roam/v1/web";
-import { dragMentions } from "@earendil-works/pi-roam/v1/web/mentions";
+import { mentionPart, thingMentionType } from "@dani-k-51/a-pi-roam/v1/mentions";
+import { useLinks, usePublicHref } from "@dani-k-51/a-pi-roam/v1/web";
+import { dragMentions } from "@dani-k-51/a-pi-roam/v1/web/mentions";
 import { TallyKind } from "./contract.ts";
 
   const links = useLinks();
-  const publicHref = usePublicHref(); // the list's, handed to its rows: undefined until the Pi's origin is known
+  const publicHref = usePublicHref(); // the list's, handed to its rows: undefined until the A-Pi's origin is known
   // …
   <li
     draggable
@@ -4163,9 +4163,9 @@ in every composer that takes the slot, in plugin order; it gets where the compos
 
 ```tsx
 // rc-tally/web.tsx
-import { IconButton } from "@earendil-works/elanor-react";
-import { HowToVoteIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { type ComposerButtonProps, composerPart } from "@earendil-works/pi-roam/v1/web/transcript";
+import { IconButton } from "@dani-k-51/elanor-react";
+import { HowToVoteIcon, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import { type ComposerButtonProps, composerPart } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { messages } from "./messages.ts";
 import { tallyPlugin } from "./plugin.ts";
 
@@ -4217,8 +4217,8 @@ things layer's core facet on a counted host: make people and things, give roles
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until, Workspace } from "@earendil-works/pi-roam/v1";
-import { type KindServer, kindServer, refused, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until, Workspace } from "@dani-k-51/a-pi-roam/v1";
+import { type KindServer, kindServer, refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { TallyKind } from "../contract.ts";
 import { tallyPlugin } from "../plugin.ts";
 import tallyServer from "../server.ts";
@@ -4236,14 +4236,14 @@ afterEach(() => k.close());
 // rc-tally/test/server.test.ts
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { until } from "@earendil-works/pi-roam/v1";
-import { within } from "@earendil-works/pi-roam/v1/testing";
+import { until } from "@dani-k-51/a-pi-roam/v1";
+import { within } from "@dani-k-51/a-pi-roam/v1/testing";
 
 describe("counting", () => {
   it("counts up for Count and shows the count to Read", async () => {
     const ann = await k.person("Ann");
-    const tally = await k.thingIn(k.pi);
-    await k.holding(ann, k.pi, tally, async (ref, ctx) => {
+    const tally = await k.thingIn(k.a-pi);
+    await k.holding(ann, k.a-pi, tally, async (ref, ctx) => {
       assert.equal(await ref.add!({ by: 2 }, ctx), 2);
       await until(ref.count!, (count) => count === 2, within("the count", ctx));
     });
@@ -4264,17 +4264,17 @@ See: [`testing.md`](testing.md).
 
 ### I want to test my page components
 
-A component test runs your page code in a page of a real browser on a real Pi with your plugin loaded: about 0.3 s a case,
-once the page and the Pi are up. Test files are `*.test.tsx`, run with the register loaded first:
-`node --conditions=source --import @earendil-works/pi-roam/v1/testing/register --test ./test/counter-view.test.tsx` (a
-plugin outside Pi Roam leaves `--conditions=source` out and installs `@testing-library/dom`, Pi Roam's optional peer). It
+A component test runs your page code in a page of a real browser on a real A-Pi with your plugin loaded: about 0.3 s a case,
+once the page and the A-Pi are up. Test files are `*.test.tsx`, run with the register loaded first:
+`node --conditions=source --import @dani-k-51/a-pi-roam/v1/testing/register --test ./test/counter-view.test.tsx` (a
+plugin outside A-Pi Roam leaves `--conditions=source` out and installs `@testing-library/dom`, A-Pi Roam's optional peer). It
 needs Chrome or Chromium; `CHROMIUM_BIN` names one it doesn't find by itself.
 
 ```tsx
 // rc-counter/test/counter-view.test.tsx
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { CounterKind, CounterView } from "../contract.ts";
 
@@ -4355,15 +4355,15 @@ model's next answers (a `codemode` call runs a script), `h.ask` sends an input a
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
 import {
   TEST_MODEL_PROVIDER,
   type TestHarness,
   type TestServer,
   testHarness,
   testServer,
-} from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-roam/v1/worker";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 
@@ -4411,7 +4411,7 @@ it("makes, counts and reads a tally from a script, and refuses a count once Coun
   `beforeRequest` hooks. `ask` waits on the current worker: for work under way across `h.restart`, submit with
   `(await h.harness(ctx)).submit(...)` and wait in the next worker by the submission's id.
 - Close the harness, then the server in a `finally`: a failing close still closes the server.
-- `h.workspace` is a real session made for the agent below Pi (its workspace, agent thing and own agents' row, from
+- `h.workspace` is a real session made for the agent below A-Pi (its workspace, agent thing and own agents' row, from
   the session kind's make); the server starts no worker of its own for it. A grant changed there reruns a part.
 - A script's call rejects when a tool with a schema answers without `structuredOutput`; a direct tool (`direct: true`)
   is the model's own tool call (`fauxToolCall(name, args)`).
@@ -4424,7 +4424,7 @@ See: [`testing.md`](testing.md) "The rules"; target
 
 ### I want to test against a real server, with a model
 
-`testServer({ plugins })` (`/v1/testing`) starts Pi Roam's real server in the test's process on a fresh data directory,
+`testServer({ plugins })` (`/v1/testing`) starts A-Pi Roam's real server in the test's process on a fresh data directory,
 the built-in plugins and yours loaded, session workers forked as real processes. `host.root(fn)` runs code as the
 server; `client(principal)` is a link signed in as a person, as their page is. `person` makes a person (put into the
 workspaces `in` names) and `owner` names the machine's owner: the principals to sign in as. `testModelProvider` makes a
@@ -4436,8 +4436,8 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type FolderPath } from "@earendil-works/pi-roam/v1";
-import { callerKey, Things } from "@earendil-works/pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, type FolderPath } from "@dani-k-51/a-pi-roam/v1";
+import { callerKey, Things } from "@dani-k-51/a-pi-roam/v1/server";
 import {
   ids,
   owner as machineOwner,
@@ -4447,7 +4447,7 @@ import {
   type TestServer,
   testModelProvider,
   testServer,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { setUpHome, startSession } from "../setup.ts";
 
 let t: TestServer;
@@ -4463,7 +4463,7 @@ let agents: CallerKey;
 
 // Every case gets its own server, and its own place on it.
 beforeEach(async () => {
-  folder = ids.folder(await mkdtemp(join(tmpdir(), "pi-roam-recipe-ops-")));
+  folder = ids.folder(await mkdtemp(join(tmpdir(), "a-pi-roam-recipe-ops-")));
   t = await testServer({ plugins: [TEST_MODEL_PROVIDER] }, context);
   // People come from sign-ins; a test makes them with `person` and names the machine's owner with `owner`.
   owner = await machineOwner(t, context);

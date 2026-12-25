@@ -16,8 +16,8 @@ import {
 	PersonId,
 	type PiRoamPrincipal,
 	str,
-} from "@earendil-works/pi-roam/v1";
-import { MachineId } from "@earendil-works/pi-roam/v1/environments";
+} from "@dani-k-51/a-pi-roam/v1";
+import { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
 import { filesPlugin } from "./plugin.ts";
 
 /** A target issued, then taken by its landing: `take` answers whether `person` may land at `path` on `machine` now. */

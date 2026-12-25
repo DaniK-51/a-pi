@@ -11,9 +11,9 @@
 // so its first phase may begin meanwhile, and at most the summary request it started then is wasted. An automatic
 // compaction doesn't count (Durable lets those overlap, the furthest cut winning).
 
-import { type Context, invalid } from "@earendil-works/pi-roam/v1";
-import { type Conversation, LiveDoc } from "@earendil-works/pi-roam/v1/worker";
-import type { OpenHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+import { type Context, invalid } from "@dani-k-51/a-pi-roam/v1";
+import { type Conversation, LiveDoc } from "@dani-k-51/a-pi-roam/v1/worker";
+import type { OpenHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { messages } from "./messages.ts";
 
 /** Compacts `conversation` of `open` with `instructions`, answering once done; refused when it made no summary. */

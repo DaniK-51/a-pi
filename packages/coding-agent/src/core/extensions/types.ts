@@ -16,7 +16,7 @@ import type {
 	AgentToolUpdateCallback,
 	ThinkingLevel,
 	ToolExecutionMode,
-} from "@earendil-works/pi-agent-core";
+} from "@dani-k-51/a-pi-agent-core";
 import type {
 	Api,
 	AssistantMessageEvent,
@@ -41,7 +41,7 @@ import type {
 	ToolResultMessage,
 	TranscriptContext,
 	Usage,
-} from "@earendil-works/pi-ai";
+} from "@dani-k-51/a-pi-ai";
 import type {
 	AutocompleteItem,
 	AutocompleteProvider,
@@ -54,7 +54,7 @@ import type {
 	OverlayOptions,
 	ProgramStatus,
 	TUI,
-} from "@earendil-works/pi-tui";
+} from "@dani-k-51/a-pi-tui";
 import type { Static, TSchema } from "typebox";
 import type { Theme } from "../../modes/interactive/theme/theme.ts";
 import type { BashResult } from "../bash-executor.ts";
@@ -157,7 +157,7 @@ export type EditorFactory = (tui: TUI, theme: EditorTheme, keybindings: Keybindi
 /**
  * Formats the host's configured keybindings for display.
  * Extensions should use these instead of importing `keyText`/`keyHint`: an import may resolve to another copy of
- * pi-coding-agent, which does not see the host's keybindings.
+ * a-pi-coding-agent, which does not see the host's keybindings.
  */
 export interface KeybindingHints {
 	/** Configured keys for a keybinding id, for example `"ctrl+o"`. Empty when the id has no keys. */
@@ -282,12 +282,12 @@ export interface ExtensionUIContext {
 	 * - `keybindings`: KeybindingsManager for app-level keybindings
 	 *
 	 * For full app keybinding support (escape, ctrl+d, model switching, etc.),
-	 * extend `CustomEditor` from `@earendil-works/pi-coding-agent` and call
+	 * extend `CustomEditor` from `@dani-k-51/a-pi-coding-agent` and call
 	 * `super.handleInput(data)` for keys you don't handle.
 	 *
 	 * @example
 	 * ```ts
-	 * import { CustomEditor } from "@earendil-works/pi-coding-agent";
+	 * import { CustomEditor } from "@dani-k-51/a-pi-coding-agent";
 	 *
 	 * class VimEditor extends CustomEditor {
 	 *   private mode: "normal" | "insert" = "insert";
@@ -2221,7 +2221,7 @@ export interface ExtensionRuntimeState {
 	flagValues: Map<string, boolean | string>;
 	/** Legacy provider-config registrations queued during extension loading, processed when runner binds. */
 	pendingProviderRegistrations: Array<{ name: string; config: ProviderConfig; extensionPath: string }>;
-	/** Native pi-ai provider registrations queued during extension loading, processed when runner binds. */
+	/** Native a-pi-ai provider registrations queued during extension loading, processed when runner binds. */
 	pendingNativeProviderRegistrations: Array<{ provider: Provider; extensionPath: string }>;
 	/** Virtual model registrations queued during extension loading, processed when runner binds. */
 	pendingVirtualModelRegistrations: Array<{ definition: VirtualModelDefinition; extensionPath: string }>;

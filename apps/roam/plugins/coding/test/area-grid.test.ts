@@ -21,8 +21,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { groupOf, groupsOf, type PaneGroupId, type PaneId, panesOf } from "@earendil-works/pi-roam/v1/web/layout";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import { groupOf, groupsOf, type PaneGroupId, type PaneId, panesOf } from "@dani-k-51/a-pi-roam/v1/web/layout";
 import {
 	type AreaFocus,
 	type AreaGrid,

@@ -18,7 +18,7 @@ import { generatePKCE } from "./pkce.ts";
 
 /**
  * An app's own Google `Desktop app` OAuth client, approved by Google for the AI Ultra plan. Google approves each
- * app's client separately and does not allow one app to use another's, so pi-ai ships none.
+ * app's client separately and does not allow one app to use another's, so a-pi-ai ships none.
  */
 export interface GoogleAiUltraClient {
 	clientId: string;

@@ -1,12 +1,12 @@
 // The personal theme's control in the person's own modal route and its page-wide appearance follower.
 
-import { MyPreferences, readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
-import { useHeld, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { MyPreferences, readPreferenceValue } from "@dani-k-51/a-pi-roam/v1/preferences";
+import { useHeld, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	PreferenceChoice,
 	type PreferenceControlProps,
 	usePreference,
-} from "@earendil-works/pi-roam/v1/web/preferences";
+} from "@dani-k-51/a-pi-roam/v1/web/preferences";
 import { useLayoutEffect, useState } from "react";
 import { messages } from "./messages.ts";
 import { Theme } from "./preferences.ts";

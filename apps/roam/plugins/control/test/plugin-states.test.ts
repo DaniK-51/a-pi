@@ -16,9 +16,9 @@ import type {
 	PluginSourceKey,
 	PluginsPolicy,
 	PluginVerdict,
-} from "@earendil-works/pi-roam/v1";
-import type { OwedState } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { OwedState } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { applyChangesOf, entryRows, entryState, failingPlugins, pluginsStatus, toApplyOf } from "../plugin-states.ts";
 
 /** Nothing owed. */

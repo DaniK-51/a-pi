@@ -9,9 +9,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type ConnectionState, contribute, defineFacet } from "@earendil-works/pi-roam/v1";
-import { DESKTOP, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import { CloudOffIcon, CloudSyncIcon, PageConnection } from "@earendil-works/pi-roam/v1/web";
+import { type ConnectionState, contribute, defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { DESKTOP, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
+import { CloudOffIcon, CloudSyncIcon, PageConnection } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { renderToStaticMarkup } from "react-dom/server";
 import titleBarReplaced from "../../../test/plugins/chrome-title-bar-replaced/web.tsx";

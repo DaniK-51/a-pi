@@ -22,8 +22,8 @@ import {
 	sessionOf,
 	until,
 	Workspace,
-} from "@earendil-works/pi-roam/v1";
-import { ReadAt, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ReadAt, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -34,7 +34,7 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { gatedFrames, gateFrames, pathTo, recordFrames, releaseFrames } from "../../../test/page-tools.ts";
 import { TranscriptAnswer } from "../../../test/plugins/transcript-answer/contract.ts";
 import { agentThingOf } from "../../../test/sessions-server.ts";

@@ -2,7 +2,7 @@
 // names (the id and the sender's own label: no lookup, no content); the session's own agent (its workspace's id is
 // the session's) is told it is the one meant.
 
-import { type FacetSelf, sessionOf } from "@earendil-works/pi-roam/v1";
+import { type FacetSelf, sessionOf } from "@dani-k-51/a-pi-roam/v1";
 import { PartyMention } from "./contract.ts";
 import { type Availability, mentionExpander } from "./contract.worker.ts";
 

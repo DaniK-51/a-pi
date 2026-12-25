@@ -11,7 +11,7 @@ import {
 	type RegistryTable,
 	type TableItem,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import type { Things } from "./contract.server.ts";
 import type { Source } from "./contract.ts";
 import { thingsPlugin } from "./plugin.ts";

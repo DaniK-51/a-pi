@@ -1,4 +1,4 @@
-// `pi-roam login` and `logout` (`src/login-command.ts`) over a stand-in Pi whose Radius sign-in moves on at each look:
+// `a-pi-roam login` and `logout` (`src/login-command.ts`) over a stand-in Pi whose Radius sign-in moves on at each look:
 // login asks how on a terminal, and without one wants a flag; through Radius it shows the code (as a QR code where the
 // terminal holds it), a new one once it ran out, and the Pi's address; a Pi signed in already asks whether to keep the
 // account or sign in again, and without a terminal keeps it. A sign-in is followed by its own id: one that failed, was
@@ -9,7 +9,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { JsonValue } from "@earendil-works/pi-roam/v1";
+import type { JsonValue } from "@dani-k-51/a-pi-roam/v1";
 import { qrCode } from "../src/api/v1/shared/qr-code.ts";
 import { type LoginPi, loginCommand, logoutCommand, radiusSignIn } from "../src/login-command.ts";
 import { terminalQr } from "../src/terminal-qr.ts";
@@ -82,7 +82,7 @@ function standIn(answers: Readonly<Record<string, readonly unknown[]>>, fields: 
 	return { pi, ran, args, said, asked };
 }
 
-describe("pi-roam login through Radius", () => {
+describe("a-pi-roam login through Radius", () => {
 	it("asks how, shows the code until it is approved, and says the Pi's address once it is online", async () => {
 		const { pi, ran, args, said, asked } = standIn({
 			"radius-status": [
@@ -141,7 +141,7 @@ describe("pi-roam login through Radius", () => {
 		const { pi } = standIn({ "radius-status": [{ ...ANN, remote: offline }] }, { choose: undefined });
 		await assert.rejects(
 			loginCommand("radius", pi),
-			/as Ann \(Acme\), but .* online there yet: Not enabled.*\n.*`pi-roam login --pi dev --link`/,
+			/as Ann \(Acme\), but .* online there yet: Not enabled.*\n.*`a-pi-roam login --pi dev --link`/,
 		);
 	});
 
@@ -153,7 +153,7 @@ describe("pi-roam login through Radius", () => {
 			"radius-login": [waiting("ABCD-1234")],
 		});
 		await assert.rejects(loginCommand("radius", fresh.pi), says);
-		const kept = standIn({ "radius-status": [off], "radius-remote": [new Error("pi-roam: locked by admin")] });
+		const kept = standIn({ "radius-status": [off], "radius-remote": [new Error("a-pi-roam: locked by admin")] });
 		await assert.rejects(loginCommand(undefined, kept.pi), says);
 	});
 
@@ -167,7 +167,7 @@ describe("pi-roam login through Radius", () => {
 
 	it("says to restart this Pi when its server is older than the command", async () => {
 		const { pi } = standIn({ "radius-status": [{ status: "signedOut", problem: null }] });
-		await assert.rejects(loginCommand("radius", pi), /older than this command: `pi-roam restart --pi dev`/);
+		await assert.rejects(loginCommand("radius", pi), /older than this command: `a-pi-roam restart --pi dev`/);
 	});
 
 	it("prints the code's address as a QR code where the terminal holds it", async () => {
@@ -201,7 +201,7 @@ describe("pi-roam login through Radius", () => {
 	});
 });
 
-describe("pi-roam login on a Pi signed in to Radius", () => {
+describe("a-pi-roam login on a Pi signed in to Radius", () => {
 	it("asks whether to keep the account, whose address then shows as a QR code too", async () => {
 		const { pi, ran, said, asked } = standIn({ "radius-status": [ANN] }, { columns: 80 });
 		await loginCommand(undefined, pi);
@@ -282,12 +282,12 @@ describe("pi-roam login on a Pi signed in to Radius", () => {
 	});
 });
 
-describe("pi-roam login by a link", () => {
+describe("a-pi-roam login by a link", () => {
 	it("prints a fresh link and how to get the next one, whatever Radius answers", async () => {
 		const { pi, said } = standIn({ "owner-link": [LINK], "radius-status": [new Error("Radius hangs")] });
 		await loginCommand("link", pi);
 		assert.equal(said[0], `Open ${LINK}`);
-		assert.match(said[1]!, /`pi-roam login --pi dev` makes a new one/);
+		assert.match(said[1]!, /`a-pi-roam login --pi dev` makes a new one/);
 	});
 
 	it("is the one way without the Radius plugin, asked for by no question; Radius is refused saying so", async () => {
@@ -306,7 +306,7 @@ describe("pi-roam login by a link", () => {
 	});
 });
 
-describe("pi-roam logout", () => {
+describe("a-pi-roam logout", () => {
 	it("always signs out, and says what there was", async () => {
 		for (const [before, says] of [
 			[ANN, /^Signed out of Radius/],

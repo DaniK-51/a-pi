@@ -2,8 +2,8 @@
 // tool's answer, each plugin by its declared name and the newest first, and an apply's word of the plugins it touched
 // that have some at its answer; read once per call from the base's view. Their lines: `page-error-lines.ts`.
 
-import type { Context, PageError, PluginName, PluginPath } from "@earendil-works/pi-roam/v1";
-import type { PluginRows, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+import type { Context, PageError, PluginName, PluginPath } from "@dani-k-51/a-pi-roam/v1";
+import type { PluginRows, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
 import type { AgentPageError, AgentPageErrors, AppliedPageErrors } from "./agent-contract.ts";
 import type { Named } from "./answer.ts";
 import { now } from "./plugin-list.ts";

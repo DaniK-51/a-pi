@@ -2,8 +2,8 @@
 // `?modal=<id>[/<segment>…]`, one at a time. Page data only: the server never reads them (a page reads `ModalRoutes`
 // with `useRegistry`).
 
-import type { FacetHost, FacetSelf, ModalRouteId, PiRoamPrincipal, TableItem } from "@earendil-works/pi-roam/v1";
-import type { RouteShape, ViewRoute } from "@earendil-works/pi-roam/v1/web";
+import type { FacetHost, FacetSelf, ModalRouteId, PiRoamPrincipal, TableItem } from "@dani-k-51/a-pi-roam/v1";
+import type { RouteShape, ViewRoute } from "@dani-k-51/a-pi-roam/v1/web";
 import type { ComponentType } from "react";
 import type { AnyRouteShape, ErasedRoute } from "../api/v1/web/route.ts";
 import { collect, collectedByKey } from "./collect.ts";

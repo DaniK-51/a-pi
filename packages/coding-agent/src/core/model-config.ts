@@ -16,7 +16,7 @@ import {
 	ProviderCompatSchema,
 	SystemOneCompatSchema,
 	ThinkingLevelMapSchema,
-} from "./pi-ai-schemas.ts";
+} from "./a-pi-ai-schemas.ts";
 
 const SamplingParamsSchema = Type.Record(Type.String(), Type.Unknown());
 const SamplingParamsByThinkingLevelSchema = Type.Object(

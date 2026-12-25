@@ -2,7 +2,7 @@
 // takes. Kept per person and board in a stored page slot, so a reload opens where they were; screen points and board
 // points converted, a zoom about a point, a pan, and the camera that fits a region.
 
-import { nullable, num, obj, type Static } from "@earendil-works/pi-roam/v1";
+import { nullable, num, obj, type Static } from "@dani-k-51/a-pi-roam/v1";
 import type { Rect } from "./contract.ts";
 import type { BoardPoint } from "./geometry.ts";
 import { canvasWeb } from "./web-plugin.ts";

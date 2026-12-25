@@ -5,9 +5,9 @@
 import { randomUUID } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Context, PiRoamPrincipal, PluginFacet, SignInId } from "@earendil-works/pi-roam/v1";
-import type { ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { standInConfig } from "@earendil-works/pi-roam/v1/testing";
+import type { Context, PiRoamPrincipal, PluginFacet, SignInId } from "@dani-k-51/a-pi-roam/v1";
+import type { ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+import { standInConfig } from "@dani-k-51/a-pi-roam/v1/testing";
 import { SIGNED_IN, serverCoreFacet } from "../../../test/base.ts";
 import { type World, world } from "../../../test/things/world.ts";
 import signInServer from "../server.ts";
@@ -46,7 +46,7 @@ export function runtime(closed: SignInId[], listening = true): ServerRuntime {
 		machine: { user: "ann", hostname: "test" },
 		config: standInConfig(),
 		// A folder that is never made: no restore's carry-over file in it.
-		dataDir: join(tmpdir(), `pi-roam-sign-in-test-${randomUUID()}`),
+		dataDir: join(tmpdir(), `a-pi-roam-sign-in-test-${randomUUID()}`),
 		listening: () => (listening ? { host: "127.0.0.1", port: 4242 } : undefined),
 		closeLinks: (signIn: SignInId) => void closed.push(signIn),
 	} as unknown as ServerRuntime;
@@ -66,7 +66,7 @@ export function request(
 	const headers = new Headers({ host: "127.0.0.1" });
 	if (token !== undefined && carried === "bearer") headers.set("authorization", `Bearer ${token}`);
 	if (token !== undefined && carried === "subprotocol")
-		headers.set("sec-websocket-protocol", `pi-roam, pi.token.${token}`);
+		headers.set("sec-websocket-protocol", `a-pi-roam, pi.token.${token}`);
 	if (body !== undefined) headers.set("content-type", "application/json");
 	return new Request(`http://127.0.0.1${path}`, {
 		method,

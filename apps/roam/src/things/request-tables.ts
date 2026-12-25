@@ -1,6 +1,6 @@
 // The things store's request tables.
 
-import { arr, bool, int, json, lit, nul, obj, opt, str, union } from "@earendil-works/chord";
+import { arr, bool, int, json, lit, nul, obj, opt, str, union } from "@dani-k-51/chord";
 import { EpochMs, PersonId, SessionId, SourceKey, WorkspaceId } from "../api/v1/shared/ids.ts";
 import { Source } from "./contract.ts";
 import { thingsPlugin } from "./plugin.ts";

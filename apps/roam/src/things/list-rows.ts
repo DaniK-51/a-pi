@@ -25,7 +25,7 @@ import type {
 	ThingId,
 	ThingOrWorkspaceId,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { type AccessRules, type GroupMeeting, placeShortfall, type Who } from "./access-rules.ts";
 import { type AllGroupsSource, allGroups } from "./all-groups.ts";
 import { type AllPeopleSource, allPeople, type PersonRolesSource, personRoles } from "./all-people.ts";

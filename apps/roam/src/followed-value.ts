@@ -2,14 +2,14 @@
 // config file's states. An object's attempt detaches its observer when it ends, so an object nobody holds leaves
 // nothing here. A value that ends (a config file's publisher closing) ends every observer and takes no new value.
 
-import type { WatchEnd } from "@earendil-works/chord/watch";
+import type { WatchEnd } from "@dani-k-51/chord/watch";
 import {
 	BACKGROUND_CONTEXT,
 	type FollowAttach,
 	type FollowAttachment,
 	type FollowObserver,
 	type JsonValue,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 
 /**
  * JSON, also in readonly types (a config file's state): Chord's `JsonValue` has no readonly form, and a state's types

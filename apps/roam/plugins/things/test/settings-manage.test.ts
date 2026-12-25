@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, pageWorld } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP, pageWorld } from "@dani-k-51/a-pi-roam/v1/testing";
 import { press, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { FACE, inPi } from "./share-page.ts";
 

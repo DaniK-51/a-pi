@@ -13,9 +13,9 @@ import {
 	type Reference,
 	str,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { thingServer } from "@earendil-works/pi-roam/v1/server";
-import { ids, owner as machineOwner, refused } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, owner as machineOwner, refused } from "@dani-k-51/a-pi-roam/v1/testing";
 import { Secrets, withSecret } from "../contract.server.ts";
 import { FileVaultKind, Vault, VaultRecovery } from "../contract.ts";
 import { MacKeychainKind } from "../keychain-kind.ts";

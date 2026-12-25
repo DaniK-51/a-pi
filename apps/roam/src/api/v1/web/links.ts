@@ -4,8 +4,8 @@
 // (`navigate`, which decides from the address whether it is a step); every other click stays the browser's. Browser
 // only, but `ownAddress` is pure.
 
-import { defineRegistry } from "@earendil-works/chord";
-import { useRegistry } from "@earendil-works/chord/react";
+import { defineRegistry } from "@dani-k-51/chord";
+import { useRegistry } from "@dani-k-51/chord/react";
 import { useCallback } from "react";
 import { sameTarget } from "../../../things/target-key.ts";
 import type { ModalRouteId } from "../shared/ids.ts";

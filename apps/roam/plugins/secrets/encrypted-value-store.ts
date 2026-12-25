@@ -17,7 +17,7 @@ import {
 	str,
 	ThingId,
 	union,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { secretsPlugin } from "./plugin.ts";
 import { secretError } from "./vault-backends.ts";
 import {

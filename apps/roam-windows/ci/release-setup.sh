@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Sets up what pi-roam-windows-release.yml signs and publishes with (ERNDL-1327, ERNDL-1710): its two GitHub
+# Sets up what a-pi-roam-windows-release.yml signs and publishes with (ERNDL-1327, ERNDL-1710): its two GitHub
 # environments, one per variant (README, "Variants"), and the Azure identity their sign jobs sign in as, allowed to
 # sign with Earendil Inc.'s Artifact Signing certificate profile. The Windows counterpart of
 # apps/roam-mac/scripts/release-keys.sh, but nothing secret passes through it: azure/login trades the job's GitHub OIDC
 # token for the identity's token (a federated credential per environment), so each environment holds three IDs and no
 # secret, and this script handles IDs and names only. The environments' names are the workflow's DEV_ENVIRONMENT
-# (pi-roam-windows-dev-release: Pi Roam Dev's nightly and test) and PUBLIC_ENVIRONMENT (pi-roam-windows-release: Pi
+# (a-pi-roam-windows-dev-release: Pi Roam Dev's nightly and test) and PUBLIC_ENVIRONMENT (a-pi-roam-windows-release: Pi
 # Roam's stable). Two people run it, in this order (README, "CI"):
 #
 #   1. someone who may register apps in the Azure tenant, once, where the signing identity of before the variants
 #      exists: rename its app registration to this script's (APP_NAME), so azure reuses it and its client ID stays:
-#        az ad app update --id <its client ID> --display-name "earendil-works/pi pi-roam-windows"
+#        az ad app update --id <its client ID> --display-name "DaniK-51/pi a-pi-roam-windows"
 #   2. an admin of the repository (GitHub):
 #     ci/release-setup.sh environments     create both environments, deploying from main only; the public one with the
 #                                          signed-in gh user among its required reviewers (self-review allowed, so one
@@ -30,11 +30,11 @@
 #   6. last, once the variants publish: retire what was before them, by hand. The app's federated credential
 #      pi-windows-release (az ad app federated-credential delete --id <client ID> --federated-credential-id
 #      pi-windows-release), then the environments pi-windows-release and pi-windows-nightly-publish (gh api -X DELETE
-#      repos/earendil-works/pi/environments/<name>). dl's pi-windows-dev takes no publish whatever the environments
+#      repos/DaniK-51/pi/environments/<name>). dl's pi-windows-dev takes no publish whatever the environments
 #      (frozen in dl's config), and stays served for the installed packages of before the variants that read its feed.
 #
 # Each part can run again: what is set up already stays, and it says so. REPO overrides the repository (default
-# earendil-works/pi), ARTIFACT_SIGNING_ACCOUNT and ARTIFACT_SIGNING_PROFILE the account and the profile (default
+# DaniK-51/pi), ARTIFACT_SIGNING_ACCOUNT and ARTIFACT_SIGNING_PROFILE the account and the profile (default
 # earendilcodesigning and earendil-public). Needs jq, and gh (GitHub's parts) or az (Azure's; it installs its
 # artifact-signing extension on first use). Docs: Microsoft Learn's "Assign roles in Artifact Signing", "Set up signing
 # integrations to use Artifact Signing", "az artifact-signing", "Create a trust relationship between an app and an
@@ -44,14 +44,14 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-REPO="${REPO:-earendil-works/pi}"
+REPO="${REPO:-DaniK-51/pi}"
 ACCOUNT="${ARTIFACT_SIGNING_ACCOUNT:-earendilcodesigning}"
 PROFILE="${ARTIFACT_SIGNING_PROFILE:-earendil-public}"
-WORKFLOW=../../.github/workflows/pi-roam-windows-release.yml
+WORKFLOW=../../.github/workflows/a-pi-roam-windows-release.yml
 # The identity: one app registration of this name for both variants, its service principal, and one federated
 # credential per environment, named after it, that takes GitHub's tokens for jobs in that environment (the token's
 # `sub` in the repository's default format).
-APP_NAME="$REPO pi-roam-windows"
+APP_NAME="$REPO a-pi-roam-windows"
 ISSUER=https://token.actions.githubusercontent.com
 AUDIENCE=api://AzureADTokenExchange
 # A built-in role, called Trusted Signing Certificate Profile Signer before; its ID stays.
@@ -69,7 +69,7 @@ fail() {
 workflow_setting() {
 	local value
 	value="$(sed -n "s/^  $1: //p" "$WORKFLOW")"
-	[ -n "$value" ] || fail "pi-roam-windows-release.yml sets no $1"
+	[ -n "$value" ] || fail "a-pi-roam-windows-release.yml sets no $1"
 	echo "$value"
 }
 

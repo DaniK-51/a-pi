@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { PageView, usePageView } from "@earendil-works/pi-roam/v1/web";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { PageView, usePageView } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { modelProvider } from "../../../test/component-world.node.ts";
 import pickerPage from "../../../test/plugins/providers-picker/web.tsx";

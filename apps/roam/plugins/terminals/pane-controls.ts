@@ -4,9 +4,9 @@
 // naming none, so the pane shows the next one, not "gone". What the parts offer follows the person's access to each
 // machine as the session's machine list says it (`accessTo`): Use opens, types and kills; Read only watches.
 
-import type { Context, SessionId } from "@earendil-works/pi-roam/v1";
-import type { MachineAccess, MachineId } from "@earendil-works/pi-roam/v1/environments";
-import type { Action, PlainAccess, ViewRoute } from "@earendil-works/pi-roam/v1/web";
+import type { Context, SessionId } from "@dani-k-51/a-pi-roam/v1";
+import type { MachineAccess, MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import type { Action, PlainAccess, ViewRoute } from "@dani-k-51/a-pi-roam/v1/web";
 import { type RefObject, useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { TerminalId } from "./contract.ts";
 import type { MachineRows } from "./location-words.ts";

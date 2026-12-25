@@ -9,8 +9,8 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { MANIFEST_BOUNDS, type PluginName, plugin } from "@earendil-works/pi-roam/v1";
-import * as web from "@earendil-works/pi-roam/v1/web";
+import { MANIFEST_BOUNDS, type PluginName, plugin } from "@dani-k-51/a-pi-roam/v1";
+import * as web from "@dani-k-51/a-pi-roam/v1/web";
 import { pluginNameProblem } from "../src/api/v1/shared/plugin.ts";
 import { PLUGIN_ICONS, pluginTsName, quoted, readManifest, reservedName } from "../src/plugin-manifest.ts";
 
@@ -53,10 +53,10 @@ describe("readManifest", () => {
 	});
 
 	it("reads every field and keeps `$schema` without a warning, also its name from before the rename", () => {
-		for (const schema of ["pi-roam-plugin.schema.json", "p4-plugin.schema.json"]) {
+		for (const schema of ["a-pi-roam-plugin.schema.json", "p4-plugin.schema.json"]) {
 			const read = readManifest(
 				manifest({
-					$schema: `https://pi.dev/schemas/${schema}`,
+					$schema: `https://github.com/DaniK-51/a-pi/schemas/${schema}`,
 					icon: "how_to_vote",
 					requires: ["pi.markdown-documents", "acme.tools"],
 					default: "off",
@@ -211,7 +211,7 @@ describe("the icon set", () => {
 			[...PLUGIN_ICONS].sort(),
 			names.sort(),
 			"When /v1/web icons change, update PLUGIN_ICONS in src/plugin-manifest.ts and ICONS in " +
-				"src/things/shown-plugins.ts, then run npm run generate:schemas in apps/roam for schemas/pi-roam-plugin.schema.json",
+				"src/things/shown-plugins.ts, then run npm run generate:schemas in apps/roam for schemas/a-pi-roam-plugin.schema.json",
 		);
 	});
 });
@@ -221,7 +221,7 @@ describe("pluginTsName", () => {
 		const text = `// The maker of the Markdown documents plugin's names (target §2, "Names"): each is
 // \`pi.markdown-documents.<short>\`.
 
-import { plugin } from "@earendil-works/pi-roam/v1";
+import { plugin } from "@dani-k-51/a-pi-roam/v1";
 
 /** The maker of the plugin's names. */
 export const markdownDocumentsPlugin = plugin("pi.markdown-documents");
@@ -272,7 +272,7 @@ export const markdownDocumentsPlugin = plugin("pi.markdown-documents");
 		assert.equal(pluginTsName(computed).kind, "declined");
 		assert.equal(
 			pluginTsName(
-				'import { plugin } from "@earendil-works/pi-roam/v1"; // export const old = plugin("pi.markdown-documents");\nexport const p = plugin(name);',
+				'import { plugin } from "@dani-k-51/a-pi-roam/v1"; // export const old = plugin("pi.markdown-documents");\nexport const p = plugin(name);',
 			).kind,
 			"declined",
 		);

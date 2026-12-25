@@ -1,12 +1,12 @@
 // The page signed out (no token, or one the server refused), rendered in the page's one React root without a host.
 
-import { EmptyState, Layout } from "@earendil-works/elanor-react";
+import { EmptyState, Layout } from "@dani-k-51/elanor-react";
 import { messages } from "./messages.ts";
 
 /** What the page shows signed out: a title and how to sign in. */
 export function SignedOut() {
 	return (
-		<Layout.Root className="pi-roam-signed-out">
+		<Layout.Root className="a-pi-roam-signed-out">
 			<Layout.Main>
 				<EmptyState.Root>
 					<EmptyState.Body>

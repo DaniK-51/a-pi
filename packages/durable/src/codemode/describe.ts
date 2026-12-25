@@ -6,14 +6,14 @@
  * selected extension's namespace is listed whether or not it has tools yet, so the section stays the same when an
  * extension's deferred tools come and go (an MCP server connecting); the tool's description never changes.
  */
-import type { CodemodeJsonSchema } from "@earendil-works/pi-codemode";
-import { renderToolSample } from "@earendil-works/pi-codemode/declarations";
+import type { CodemodeJsonSchema } from "@dani-k-51/a-pi-codemode";
+import { renderToolSample } from "@dani-k-51/a-pi-codemode/declarations";
 import {
 	CODEMODE_DESCRIPTION,
 	type DiscoveryCatalog,
 	offeredToolsLine,
 	codemodeSection as renderCodemodeSection,
-} from "@earendil-works/pi-codemode/discovery";
+} from "@dani-k-51/a-pi-codemode/discovery";
 import { declaredNamespaces } from "../harness/namespaces.ts";
 import type { Agent, Extension, ToolNamespace, ToolRegistration } from "../harness/types.ts";
 import { CODEMODE_INTERNAL_PREFIX, MODELS_DESCRIPTION } from "./models.ts";
@@ -85,10 +85,10 @@ export function namespacesOf(extensions: readonly Extension[]): ReadonlyMap<stri
 
 /**
  * The `codemode` section: what the `offered` tools (offered to the model, callable by scripts too) resolve to in
- * scripts when that is not their text, which their declarations do not say (see `offeredToolsLine` of pi-codemode);
+ * scripts when that is not their text, which their declarations do not say (see `offeredToolsLine` of a-pi-codemode);
  * then the names of the `tools` scripts can call that have no namespace, then every namespace the selected
  * `extensions` declare, by name, one line each with its description, and tool declarations as far as `budget` allows
- * (see `codemodeSection` of pi-codemode). The text changes only with the namespaces and the tools. `undefined`
+ * (see `codemodeSection` of a-pi-codemode). The text changes only with the namespaces and the tools. `undefined`
  * without any of them.
  */
 export function codemodeSection(

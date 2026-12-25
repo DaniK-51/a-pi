@@ -1,7 +1,7 @@
 // The redirect probe's flow name and methods (test code), which its facets and the tests share.
 
-import type { AuthRedirectAccepts } from "@earendil-works/pi-roam/v1";
-import type { FlowName } from "@earendil-works/pi-roam/v1/auth";
+import type { AuthRedirectAccepts } from "@dani-k-51/a-pi-roam/v1";
+import type { FlowName } from "@dani-k-51/a-pi-roam/v1/auth";
 
 /** The probe's flow: made here (test code), not a kind's. */
 export const PROBE_FLOW = "roam-test-redirect-probe.flow" as FlowName;
@@ -17,7 +17,7 @@ export const ACCEPTS: Readonly<Record<string, AuthRedirectAccepts>> = {
 };
 
 /**
- * The probe's login flow (`server.ts`), shaped as pi-ai's browser logins: `oauth`, a browser method whose choice names
+ * The probe's login flow (`server.ts`), shaped as a-pi-ai's browser logins: `oauth`, a browser method whose choice names
  * its browser login the default (an address, then a pasted code) beside a device code; `plain`, a choice without a
  * default; `key`, an API key's question; `device`, a browser method showing a device code first.
  */

@@ -6,7 +6,7 @@
 // board) or it is dropped (`cancel`); a cursor and its drafts not heard from for 10 s are let go. Each person has a
 // colour of their own, the same on every page (the transcript's sender colours).
 
-import { type Caller, callerKeyOf, uuidv7, type WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { type Caller, callerKeyOf, uuidv7, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
 import {
 	type Access,
 	PageConnection,
@@ -14,7 +14,7 @@ import {
 	useEvents,
 	useHeld,
 	useRegistry,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import {
 	type BoardId,

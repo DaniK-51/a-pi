@@ -1,7 +1,7 @@
 // A disposable sshd on this machine for the ssh plugin's tests: its own host key, `authorized_keys` and home, on a
 // free loopback port, run as the test's own user (no root). Keys sign in; with `passwords`, it also offers password
 // and keyboard-interactive sign-in, which refuse every password a test sends (a non-root sshd accepts only the OS
-// account's own). Skipped where no sshd is installed, or no pi-env daemon for this machine is found.
+// account's own). Skipped where no sshd is installed, or no a-pi-env daemon for this machine is found.
 
 import { type ChildProcess, execFileSync, spawn, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -9,18 +9,18 @@ import { appendFile, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "n
 import { createServer, Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { piEnvDaemons } from "@earendil-works/pi-roam/v1/server";
+import { piEnvDaemons } from "@dani-k-51/a-pi-roam/v1/server";
 import { eventually } from "../../../test/until.ts";
 
 /** This machine's sshd, if one is installed. */
 const SSHD = ["/usr/sbin/sshd", "/usr/bin/sshd"].find((path) => existsSync(path));
 
-/** Why the SSH cases can't run here: no sshd, or no pi-env daemon for this machine; `false`: they run. */
+/** Why the SSH cases can't run here: no sshd, or no a-pi-env daemon for this machine; `false`: they run. */
 export const SSHD_SKIP: string | false =
 	SSHD === undefined
 		? "no sshd on this machine"
 		: piEnvDaemons().local === undefined
-			? "no pi-env daemon for this machine (npm run build:daemon in packages/env, or PI_ROAM_PI_ENV_DAEMONS)"
+			? "no a-pi-env daemon for this machine (npm run build:daemon in packages/env, or PI_ROAM_PI_ENV_DAEMONS)"
 			: false;
 
 /** A running sshd: its port, its folder and home, its host key's `<type> <key>`, and its end. */
@@ -40,7 +40,7 @@ export type Sshd = {
 export async function startSshd(options: { readonly passwords?: boolean } = {}): Promise<Sshd> {
 	const passwords = options.passwords === true ? "yes" : "no";
 	if (SSHD === undefined) throw new Error("no sshd on this machine");
-	const root = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-sshd-")));
+	const root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-sshd-")));
 	const home = join(root, "home");
 	await mkdir(home);
 	const port = await freePort();

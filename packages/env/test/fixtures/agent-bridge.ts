@@ -1,5 +1,5 @@
-// A pi-env client channel through the fake relay as a daemon command for `Connection`: `node agent-bridge.ts <url>
-// serve --token <hex>` opens the channel, sends the pi-env head, and passes the channel's bytes to stdout and stdin's to
+// A a-pi-env client channel through the fake relay as a daemon command for `Connection`: `node agent-bridge.ts <url>
+// serve --token <hex>` opens the channel, sends the a-pi-env head, and passes the channel's bytes to stdout and stdin's to
 // the channel, so a `Connection` with `command: [node, bridge, url]` talks to the agent as it talks to a daemon.
 
 const url = process.argv[2] as string;
@@ -8,7 +8,7 @@ const socket = new WebSocket(url, "pi-server.client.v2");
 socket.binaryType = "arraybuffer";
 const queued: Uint8Array<ArrayBuffer>[] = [];
 socket.addEventListener("open", () => {
-	socket.send(JSON.stringify({ type: "pi-env", token }));
+	socket.send(JSON.stringify({ type: "a-pi-env", token }));
 	for (const chunk of queued.splice(0)) socket.send(chunk);
 });
 socket.addEventListener("message", (event) => {

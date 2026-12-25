@@ -4,9 +4,9 @@
 // person's message draws the board's chip and the note (`CanvasSendBody`), the transcript drawing the bubble and whose
 // it is.
 
-import { Button, IconButton, TextArea } from "@earendil-works/elanor-react";
-import { uuidv7 } from "@earendil-works/pi-roam/v1";
-import { thingMentionType } from "@earendil-works/pi-roam/v1/mentions";
+import { Button, IconButton, TextArea } from "@dani-k-51/elanor-react";
+import { uuidv7 } from "@dani-k-51/a-pi-roam/v1";
+import { thingMentionType } from "@dani-k-51/a-pi-roam/v1/mentions";
 import {
 	type Access,
 	ChatBubbleIcon,
@@ -15,8 +15,8 @@ import {
 	useAction,
 	useMessages,
 	usePopup,
-} from "@earendil-works/pi-roam/v1/web";
-import { type EntryRendererProps, MessageMention } from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { type EntryRendererProps, MessageMention } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { useMemo, useState } from "react";
 import styles from "./board.module.css";
 import { BoardKind, type CanvasSendData, NOTE_MAX, type Rect } from "./contract.ts";

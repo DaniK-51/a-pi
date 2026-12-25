@@ -1,10 +1,10 @@
-// The request code of each API a compatible endpoint speaks, on a session's worker: pi-ai's lazy factories
+// The request code of each API a compatible endpoint speaks, on a session's worker: a-pi-ai's lazy factories
 // (`/v1/worker`), each made at its first request (`CompatibleStreams`), and the compatible kind's request code
 // (`compatibleProvider`), which sends each request through the code of its model's API. A built-in kind's custom model on
-// one of these APIs its pi-ai provider doesn't stream goes the same way (`models-in-use.ts`).
+// one of these APIs its a-pi-ai provider doesn't stream goes the same way (`models-in-use.ts`).
 
-import type { Api, Provider } from "@earendil-works/pi-roam/v1";
-import { PluginError } from "@earendil-works/pi-roam/v1";
+import type { Api, Provider } from "@dani-k-51/a-pi-roam/v1";
+import { PluginError } from "@dani-k-51/a-pi-roam/v1";
 import {
 	anthropicMessagesApi,
 	googleGenerativeAIApi,
@@ -12,12 +12,12 @@ import {
 	openAICompletionsApi,
 	openAIResponsesApi,
 	type ProviderStreams,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/worker";
 import { COMPATIBLE_APIS, COMPATIBLE_NAME, COMPATIBLE_TYPE, type CompatibleApi } from "./contract.ts";
 import { isCompatibleApi } from "./own.ts";
 import { providersPlugin } from "./plugin.ts";
 
-/** pi-ai's request code of each API a compatible endpoint speaks. */
+/** a-pi-ai's request code of each API a compatible endpoint speaks. */
 const FACTORIES: Record<CompatibleApi, () => ProviderStreams> = {
 	"openai-completions": openAICompletionsApi,
 	"openai-responses": openAIResponsesApi,
@@ -45,7 +45,7 @@ export class CompatibleStreams {
 }
 
 /**
- * The compatible kind's request code: pi-ai's provider shape whose requests go through the code of their model's API
+ * The compatible kind's request code: a-pi-ai's provider shape whose requests go through the code of their model's API
  * (`streams`). It lists no models and resolves no auth of its own: the held provider gives both.
  */
 export function compatibleProvider(streams: CompatibleStreams): Provider {

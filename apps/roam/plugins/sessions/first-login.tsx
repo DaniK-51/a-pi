@@ -4,10 +4,10 @@
 // with Sign in, which opens the add sheet over the kinds implementing `ModelProvider`; for anyone else a line that
 // the owner signs in. It goes once a provider reaches them.
 
-import { Button, EmptyState } from "@earendil-works/elanor-react";
-import { ThingKindsView, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { ModelProvider, SessionModels } from "@earendil-works/pi-roam/v1/providers";
-import { AddThing, ErrorLine, useHeld, useMessages, useWatch, useWorkspace } from "@earendil-works/pi-roam/v1/web";
+import { Button, EmptyState } from "@dani-k-51/elanor-react";
+import { ThingKindsView, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { ModelProvider, SessionModels } from "@dani-k-51/a-pi-roam/v1/providers";
+import { AddThing, ErrorLine, useHeld, useMessages, useWatch, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
 import { useState } from "react";
 import { messages } from "./messages.ts";
 

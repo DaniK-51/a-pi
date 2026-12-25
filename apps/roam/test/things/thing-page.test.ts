@@ -31,8 +31,8 @@ import {
 	Translations,
 	translationsFacet,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { BROWSER_SKIP, ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import {
 	type AppProps,
 	Apps,
@@ -55,14 +55,14 @@ import {
 	type WorkspaceViewProps,
 	workspacePage,
 	workspaceView,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	headingOf,
 	InterfaceHeadings,
 	pluginIcon,
 	ThingPages,
 	WorkspacePages,
-} from "@earendil-works/pi-roam/v1/web/kit";
+} from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { PLUGIN_ICONS } from "../../src/plugin-manifest.ts";
 import { servePageRegistries } from "../../src/things/page-registries.ts";
 import { GroupViews, PersonViews, WorkspaceViews } from "../../src/things/views.ts";

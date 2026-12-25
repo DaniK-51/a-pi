@@ -5,8 +5,8 @@ import assert from "node:assert/strict";
 import { relative } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { buildBase, nodeBaseInputs, processConditions, WEB_PREFIX } from "@earendil-works/chord/surfaces";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/chord/context";
+import { buildBase, nodeBaseInputs, processConditions, WEB_PREFIX } from "@dani-k-51/chord/surfaces";
 import { WEB_ENTRY, WORKER } from "../src/install.ts";
 
 /** This checkout's `apps/roam`. */
@@ -23,8 +23,8 @@ function ownFiles(inputs: ReadonlyMap<string, string>): string[] {
 // These packages install under apps/roam to resolve Pi Roam's version of the Marked peer, and with it
 // Elanor's React and Markdown.
 const PINNED = [
-	"node_modules/@earendil-works/elanor-markdown/",
-	"node_modules/@earendil-works/elanor-react/",
+	"node_modules/@dani-k-51/elanor-markdown/",
+	"node_modules/@dani-k-51/elanor-react/",
 	"node_modules/marked/",
 	"node_modules/marked-cjk-friendly/",
 ];

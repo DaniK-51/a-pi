@@ -10,8 +10,8 @@
 import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type HostFailures, until } from "@earendil-works/pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, type HostFailures, until } from "@dani-k-51/a-pi-roam/v1";
+import { ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -20,7 +20,7 @@ import {
 	openPage,
 	owner,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { recording } from "./observer.ts";
 import { pluginFile } from "./support.ts";
 import { eventually } from "./until.ts";
@@ -104,7 +104,7 @@ describe("the page's reports of its plugins", { skip: BROWSER_SKIP }, () => {
 			const file = await pluginFile(page.server.userRoot, "later", "web.ts");
 			await writeFile(
 				file,
-				'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n',
+				'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
 			);
 			await page.server.apply(context);
 			const runtime = (await page.server.host.registry(ServerRuntime, context)).value;

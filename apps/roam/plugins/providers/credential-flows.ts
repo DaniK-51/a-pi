@@ -1,15 +1,15 @@
-// The sign-in flow over a pi-ai provider's own login (`piAiFlow`): the model providers' flows contributed to Auth.
-// The provider is loaded when a sign-in starts. Its failures are pi-ai's (`failures: "pi-ai"`): Auth passes on
+// The sign-in flow over a a-pi-ai provider's own login (`piAiFlow`): the model providers' flows contributed to Auth.
+// The provider is loaded when a sign-in starts. Its failures are a-pi-ai's (`failures: "a-pi-ai"`): Auth passes on
 // only what its table of them keeps, so a provider's answer never reaches the person's page.
 
-import type { Credential, JsonValue, MessageData, Provider } from "@earendil-works/pi-roam/v1";
-import type { FlowName } from "@earendil-works/pi-roam/v1/auth";
-import type { CredentialFlow, CredentialMethod } from "@earendil-works/pi-roam/v1/server/auth";
+import type { Credential, JsonValue, MessageData, Provider } from "@dani-k-51/a-pi-roam/v1";
+import type { FlowName } from "@dani-k-51/a-pi-roam/v1/auth";
+import type { CredentialFlow, CredentialMethod } from "@dani-k-51/a-pi-roam/v1/server/auth";
 import { messages } from "./messages.ts";
 import { ModelProviderStore } from "./own.server.ts";
 
 /**
- * The labels of a provider's sign-in methods (pi-ai's texts): OAuth's, and its API key's when the key has a login; and
+ * The labels of a provider's sign-in methods (a-pi-ai's texts): OAuth's, and its API key's when the key has a login; and
  * whether its OAuth shows a device code only (`deviceCode`), else it opens the provider's page first.
  */
 export type SignInLabels = { readonly oauth?: string; readonly apiKey?: string; readonly deviceCode?: true };
@@ -20,11 +20,11 @@ export type SignInLabels = { readonly oauth?: string; readonly apiKey?: string; 
  */
 type PiAiLabels = { readonly oauth?: MessageData; readonly apiKey?: MessageData; readonly deviceCode?: true };
 
-/** pi-ai's two ways a provider signs in: its OAuth login and its API key's login. */
+/** a-pi-ai's two ways a provider signs in: its OAuth login and its API key's login. */
 const OAUTH = "oauth";
 const API_KEY = "api_key";
 
-/** pi-ai's own texts of a provider's sign-in methods (`SignInLabels`) as `piAiFlow`'s labels, the person's words. */
+/** a-pi-ai's own texts of a provider's sign-in methods (`SignInLabels`) as `piAiFlow`'s labels, the person's words. */
 export function labelsOf({ oauth, apiKey, deviceCode }: SignInLabels): PiAiLabels {
 	return {
 		...(oauth === undefined ? {} : { oauth: messages.message("providerText", oauth) }),
@@ -34,9 +34,9 @@ export function labelsOf({ oauth, apiKey, deviceCode }: SignInLabels): PiAiLabel
 }
 
 /**
- * Flow `flow` signing in with pi-ai's provider that `load` answers (loaded when a sign-in starts): by OAuth when
+ * Flow `flow` signing in with a-pi-ai's provider that `load` answers (loaded when a sign-in starts): by OAuth when
  * `labels` has it (first: a subscription, mostly; opening the provider's page first unless it shows a device code only),
- * by an API key when it has the key's. Its failures are pi-ai's.
+ * by an API key when it has the key's. Its failures are a-pi-ai's.
  */
 export function piAiFlow(flow: FlowName, labels: PiAiLabels, load: () => Promise<Provider>): CredentialFlow {
 	const methods: CredentialMethod[] = [
@@ -48,7 +48,7 @@ export function piAiFlow(flow: FlowName, labels: PiAiLabels, load: () => Promise
 	return {
 		flow,
 		methods,
-		failures: "pi-ai",
+		failures: "a-pi-ai",
 		run: async (interaction, { method }, ctx) => {
 			const { oauth, apiKey } = (await load()).auth;
 			// A sign-in cancelled while its provider loaded starts no login (one may start work outside, a listener).
@@ -65,7 +65,7 @@ export function piAiFlow(flow: FlowName, labels: PiAiLabels, load: () => Promise
 				// The attempts start only a method the flow lists.
 				throw new Error(`providers: ${flow} has no sign-in by ${method}`);
 			}
-			// pi-ai's credentials are JSON (its stores write them as files).
+			// a-pi-ai's credentials are JSON (its stores write them as files).
 			return credential as unknown as JsonValue;
 		},
 	};

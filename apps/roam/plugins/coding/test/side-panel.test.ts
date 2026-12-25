@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, type OpenedPage } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, type OpenedPage } from "@dani-k-51/a-pi-roam/v1/testing";
 import { areaWorld, gone, moved, noErrors, settledArea, sidePane } from "../../../test/coding-area.ts";
 import { type HistoryMove, historyMoves } from "../../../test/page-tools.ts";
 

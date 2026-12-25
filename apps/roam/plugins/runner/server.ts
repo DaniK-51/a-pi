@@ -2,13 +2,13 @@
 // The runner is a native of its object, so its end (a reload of this plugin, the server's close) closes it and stops
 // every worker, and a successor's runner is contributed only after that close finished.
 
-import { contribute, defineFacet, thingsMessages } from "@earendil-works/pi-roam/v1";
+import { contribute, defineFacet, thingsMessages } from "@dani-k-51/a-pi-roam/v1";
 import {
 	ServerRuntime,
 	WorkerRefusals,
 	type WorkerRefusalTable,
 	WorkerRunners,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1/server";
 import { LocalRunner } from "./local-runner.ts";
 import { runnerPlugin } from "./plugin.ts";
 

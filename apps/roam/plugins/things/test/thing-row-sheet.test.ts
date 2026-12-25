@@ -10,8 +10,8 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { BROWSER_SKIP, pageWorld, SHOTS } from "@earendil-works/pi-roam/v1/testing";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { BROWSER_SKIP, pageWorld, SHOTS } from "@dani-k-51/a-pi-roam/v1/testing";
 import { THINGS_PROBE } from "../../../test/page-tools.ts";
 import { eventually } from "../../../test/until.ts";
 

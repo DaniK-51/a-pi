@@ -16,7 +16,7 @@ import {
 	type PiRoamPrincipal,
 	type PluginFacet,
 	str,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { Board, TestArea } from "../../../test/things/kinds.ts";
 import { workerBase } from "../../../test/things/worker-base.ts";
 import { defineTool, type SessionObjects } from "../harness-part.ts";

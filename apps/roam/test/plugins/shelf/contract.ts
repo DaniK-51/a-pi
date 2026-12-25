@@ -3,7 +3,7 @@
 // Viewer, a draft at Editor, a lent one at Admin or by a plugin role, a policed one at Participant that device policy may
 // hold back, a tool that lets in agents alone), places to put them in, a mark, and the Selections over them.
 
-import { admin, bool, editor, obj, participant, type Rung, viewer } from "@earendil-works/pi-roam/v1";
+import { admin, bool, editor, obj, participant, type Rung, viewer } from "@dani-k-51/a-pi-roam/v1";
 import { shelfPlugin } from "./plugin.ts";
 
 const label = (key: string) => ({ namespace: shelfPlugin.name, key, params: [] });

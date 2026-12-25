@@ -5,7 +5,7 @@
 import { spawnSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { join } from "node:path";
-import { createNodePhotonImages } from "@earendil-works/pi-durable/images/node";
+import { createNodePhotonImages } from "@dani-k-51/a-pi-durable/images/node";
 import { beforeAll, describe, expect, it } from "vitest";
 import { getOrThrow } from "../src/env/index.ts";
 import { NodeExecutionEnv } from "../src/env/node.ts";
@@ -105,7 +105,7 @@ describe("read of images, without an image processor", () => {
 	it("names a text-only model in details for UIs, not in what the model gets", async () => {
 		const result = await read("a.png", encode(4, 4, "png"), { input: ["text"] });
 		// The result is replayed after a switch to a vision model, so it keeps the image and no note that the model
-		// cannot see it; pi-ai replaces the image per request instead (#12131).
+		// cannot see it; a-pi-ai replaces the image per request instead (#12131).
 		expect(onlyImage(result).mimeType).toBe("image/png");
 		expect(messages(result)).toEqual(["Read image file a.png [image/png]."]);
 		expect(result.details).toEqual({ imageUnsupportedByModel: "test" });

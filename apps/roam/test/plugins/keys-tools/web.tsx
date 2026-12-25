@@ -1,8 +1,8 @@
 // The plugin whose commands the keys editor's tests change, search and record keys for (test code): five commands, two
 // of them on one key off a Mac, one with args. The tests draw this facet in their own page; the server has its manifest.
 
-import { defineFacet, int, opt, plugin, type Schema, Translations } from "@earendil-works/pi-roam/v1";
-import { type Command, command } from "@earendil-works/pi-roam/v1/web";
+import { defineFacet, int, opt, plugin, type Schema, Translations } from "@dani-k-51/a-pi-roam/v1";
+import { type Command, command } from "@dani-k-51/a-pi-roam/v1/web";
 
 /** The plugin's maker and its texts. */
 const tools = plugin("roam-test-keys-tools");

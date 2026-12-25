@@ -3,8 +3,8 @@
 // the agents (`page-errors-store.ts`). The base declares and serves it (`page-errors-server.ts`) and its page entry
 // calls it (`web/page-errors.ts`); no plugin uses it. Data only: the page bundle imports it.
 
-import { arr, bool, int, method, nul, obj, remote, type Static, str, union } from "@earendil-works/chord";
-import { PageErrorKind, Server } from "@earendil-works/pi-roam/v1";
+import { arr, bool, int, method, nul, obj, remote, type Static, str, union } from "@dani-k-51/chord";
+import { PageErrorKind, Server } from "@dani-k-51/a-pi-roam/v1";
 
 /** How long a message a page sends is at most, in UTF-16 code units: the page cuts a longer one. */
 export const PAGE_MESSAGE_MAX = 2_000;

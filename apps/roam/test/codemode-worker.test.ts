@@ -6,7 +6,7 @@ import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { it } from "node:test";
-import { CodemodeSandbox } from "@earendil-works/pi-roam/v1/worker";
+import { CodemodeSandbox } from "@dani-k-51/a-pi-roam/v1/worker";
 import { codemodeWorker } from "../src/worker.ts";
 import { eventually } from "./until.ts";
 
@@ -15,7 +15,7 @@ it("keeps a script thread's code in the worker's compile cache, which its enviro
 	const before = process.env.NODE_COMPILE_CACHE;
 	delete process.env.NODE_COMPILE_CACHE;
 	// A name the entry has to quote.
-	const cache = await mkdtemp(join(tmpdir(), "pi-roam-script's cache #1 %20-"));
+	const cache = await mkdtemp(join(tmpdir(), "a-pi-roam-script's cache #1 %20-"));
 	t.after(async () => {
 		if (before !== undefined) process.env.NODE_COMPILE_CACHE = before;
 		await rm(cache, { recursive: true, force: true });

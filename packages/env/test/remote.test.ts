@@ -2,8 +2,8 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT, withAbortSignal } from "@earendil-works/chord/context";
-import { getOrThrow, type ShellOutputInfo } from "@earendil-works/pi-durable/env";
+import { BACKGROUND_CONTEXT, withAbortSignal } from "@dani-k-51/chord/context";
+import { getOrThrow, type ShellOutputInfo } from "@dani-k-51/a-pi-durable/env";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { Connection, nodePlatform } from "../src/connection.ts";
 import { RemoteExecutionEnv } from "../src/remote-env.ts";
@@ -18,11 +18,11 @@ afterAll(() => {
 });
 
 function environment(): { env: RemoteExecutionEnv; connection: Connection } {
-	const cwd = mkdtempSync(join(tmpdir(), "pi-env-remote-"));
+	const cwd = mkdtempSync(join(tmpdir(), "a-pi-env-remote-"));
 	dirs.push(cwd);
 	const connection = new Connection({ command: [daemon] });
 	connections.push(connection);
-	return { env: new RemoteExecutionEnv({ connection, id: "pi-env:test", cwd }), connection };
+	return { env: new RemoteExecutionEnv({ connection, id: "a-pi-env:test", cwd }), connection };
 }
 
 describe("RemoteExecutionEnv", () => {
@@ -87,7 +87,7 @@ describe("RemoteExecutionEnv", () => {
 		expect((await env.connection.info()).features).toContain("listFiles");
 		const connection = new Connection({ command: [process.execPath, join(import.meta.dirname, "old-daemon.ts")] });
 		connections.push(connection);
-		const old = new RemoteExecutionEnv({ connection, id: "pi-env:old", cwd: env.cwd });
+		const old = new RemoteExecutionEnv({ connection, id: "a-pi-env:old", cwd: env.cwd });
 		const listed = await old.listFiles(".", undefined, context);
 		expect(listed.ok ? "ok" : listed.error.code).toBe("not_supported");
 	});
@@ -98,7 +98,7 @@ describe("RemoteExecutionEnv", () => {
 		expect(await env.flushDir(".", context)).toEqual({ ok: true, value: undefined });
 		const connection = new Connection({ command: [process.execPath, join(import.meta.dirname, "old-daemon.ts")] });
 		connections.push(connection);
-		const old = new RemoteExecutionEnv({ connection, id: "pi-env:old", cwd: env.cwd });
+		const old = new RemoteExecutionEnv({ connection, id: "a-pi-env:old", cwd: env.cwd });
 		const flushed = await old.flushDir(".", context);
 		expect(flushed.ok ? "ok" : flushed.error.code).toBe("not_supported");
 	});
@@ -108,9 +108,9 @@ describe("RemoteExecutionEnv", () => {
 		// The feature check runs inside the error handling, so a failure while asking is a FileError too.
 		const aborted = await env.flushDir(".", withAbortSignal(AbortSignal.abort(), context));
 		expect(aborted.ok ? "ok" : aborted.error.code).toBe("aborted");
-		const connection = new Connection({ command: [join(tmpdir(), "no-such-pi-env-daemon")] });
+		const connection = new Connection({ command: [join(tmpdir(), "no-such-a-pi-env-daemon")] });
 		connections.push(connection);
-		const missing = new RemoteExecutionEnv({ connection, id: "pi-env:missing", cwd: env.cwd });
+		const missing = new RemoteExecutionEnv({ connection, id: "a-pi-env:missing", cwd: env.cwd });
 		const failed = await missing.flushDir(".", context);
 		expect(failed.ok).toBe(false);
 	});
@@ -221,7 +221,7 @@ describe("RemoteExecutionEnv", () => {
 	});
 
 	it("computes the command at each start and retries a start that failed", async () => {
-		const cwd = mkdtempSync(join(tmpdir(), "pi-env-remote-"));
+		const cwd = mkdtempSync(join(tmpdir(), "a-pi-env-remote-"));
 		dirs.push(cwd);
 		let starts = 0;
 		const connection = new Connection({
@@ -232,7 +232,7 @@ describe("RemoteExecutionEnv", () => {
 			},
 		});
 		connections.push(connection);
-		const env = new RemoteExecutionEnv({ connection, id: "pi-env:test", cwd });
+		const env = new RemoteExecutionEnv({ connection, id: "a-pi-env:test", cwd });
 		const offline = await env.readTextFile("missing.txt", context);
 		expect(offline.ok ? "ok" : [offline.error.code, offline.error.message]).toEqual([
 			"unknown",

@@ -1,8 +1,8 @@
 // The agents' `rename` tool's name and its card (target §18, "Tool cards"). Browser-safe.
 // The name comes from the call's whole arguments: a settled script's cut text names none.
 
-import { agentTool, Workspace } from "@earendil-works/pi-roam/v1";
-import type { ToolCard } from "@earendil-works/pi-roam/v1/web/transcript";
+import { agentTool, Workspace } from "@dani-k-51/a-pi-roam/v1";
+import type { ToolCard } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { textArgument } from "./card-args.ts";
 import { messages } from "./messages.ts";
 

@@ -12,11 +12,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { idOf, type ThingId } from "@earendil-works/pi-roam/v1";
-import { AgentTools } from "@earendil-works/pi-roam/v1/harness";
-import { DESKTOP, PHONE, type Viewport } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { AddThing, Settings, ThingPart } from "@earendil-works/pi-roam/v1/web";
+import { idOf, type ThingId } from "@dani-k-51/a-pi-roam/v1";
+import { AgentTools } from "@dani-k-51/a-pi-roam/v1/harness";
+import { DESKTOP, PHONE, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { AddThing, Settings, ThingPart } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { ownerCalls } from "../../../test/owner-calls.node.ts";
 import { BY, present, worldPage } from "../../../test/world-page.tsx";

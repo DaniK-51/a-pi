@@ -24,9 +24,9 @@ import {
 	type ThingId,
 	until,
 	viewer,
-} from "@earendil-works/pi-roam/v1";
-import { thingServer } from "@earendil-works/pi-roam/v1/server";
-import { type KindServer, kindServer, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { type KindServer, kindServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import type { ThingValueStore } from "../../src/things/thing-value.ts";
 import { BY, type Person } from "./kind-server.ts";
 import { world } from "./world.ts";

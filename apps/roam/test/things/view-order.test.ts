@@ -7,9 +7,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { KindName } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import "@earendil-works/pi-roam/v1";
+import type { KindName } from "@dani-k-51/a-pi-roam/v1";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import "@dani-k-51/a-pi-roam/v1";
 import type { HostedThingProps } from "../../src/things/thing-page.ts";
 import {
 	openedView,

@@ -6,8 +6,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 // `/v1` first: the base's modules import it, and it re-exports the things layer's (import order).
-import "@earendil-works/pi-roam/v1";
-import { type ConfigSource, BACKGROUND_CONTEXT as context, type PluginsPolicy } from "@earendil-works/pi-roam/v1";
+import "@dani-k-51/a-pi-roam/v1";
+import { type ConfigSource, BACKGROUND_CONTEXT as context, type PluginsPolicy } from "@dani-k-51/a-pi-roam/v1";
 import type { ConfigReport, ServerConfig } from "../src/config/config-file.ts";
 import type { AdminPluginsSection } from "../src/config/pi-config.ts";
 import { NO_ADMIN } from "../src/config/places.ts";

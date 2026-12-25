@@ -16,8 +16,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it as each } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, type OpenedPage } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { BROWSER_SKIP, type OpenedPage } from "@dani-k-51/a-pi-roam/v1/testing";
 import { hotSwapRun } from "../src/api/v1/testing/hot-swap/probe.ts";
 import { assertClean } from "./hot-swap-built-ins.ts";
 import { inParts } from "./test-part.ts";
@@ -42,7 +42,7 @@ type HandOver = { held: () => void; readonly timers: Set<ReturnType<typeof setTi
  * before it `ms` on a timer (a closure of that generation), then lets it go.
  */
 function handingOver(ms: number): string {
-	return `import { defineFacet } from "@earendil-works/pi-roam/v1";
+	return `import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
 
 export default defineFacet(() => {
 	const kept = globalThis as { hotSwapHandOver?: { held: () => void; timers: Set<ReturnType<typeof setTimeout>> } };
@@ -488,7 +488,7 @@ describe("the hot-swap probe's controls", { skip: BROWSER_SKIP }, () => {
 	);
 
 	it("leaves nothing behind: no tokens, no folders, after a run and after a failing one", BUILDS, async () => {
-		const temp = await mkdtemp(join(tmpdir(), "pi-roam-hot-swap-control-"));
+		const temp = await mkdtemp(join(tmpdir(), "a-pi-roam-hot-swap-control-"));
 		try {
 			const sample = [testPlugin("hot-swap-sample")];
 			assertClean(await hotSwapRun({ lane: "idle", plugins: sample, applies: 2, temp }, context));

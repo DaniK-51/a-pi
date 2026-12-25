@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Downloads the contents report (Package/contents.ps1, artifact <name>) of the newest signed build of a variant before
-# this run (ERNDL-1710): the newest run of pi-roam-windows-release.yml on main that succeeded, was started by the
+# this run (ERNDL-1710): the newest run of a-pi-roam-windows-release.yml on main that succeeded, was started by the
 # schedule or a dispatch, started before this run (never this run; a re-run of an old run gets an older baseline), whose
 # latest attempt's publish job ran its step Publish and succeeded, and that holds the artifact <name> unexpired. A run's
 # artifacts stay across its attempts: a re-run that checked keyless where its first attempt signed holds that attempt's
@@ -14,7 +14,7 @@
 #
 #   GH_TOKEN=<token with actions: read> ci/previous-contents.sh <name> <folder>   (the folder must not exist)
 #
-# GITHUB_REPOSITORY names the repository (default earendil-works/pi), GITHUB_RUN_ID this run (without it, the bound is
+# GITHUB_REPOSITORY names the repository (default DaniK-51/pi), GITHUB_RUN_ID this run (without it, the bound is
 # now). Needs gh and GNU date (Git for Windows' bash on the runner).
 set -euo pipefail
 [ $# = 2 ] || {
@@ -28,7 +28,7 @@ fail() {
 name="$1"
 folder="$2"
 [ ! -e "$folder" ] || fail "$folder exists"
-repository="${GITHUB_REPOSITORY:-earendil-works/pi}"
+repository="${GITHUB_REPOSITORY:-DaniK-51/pi}"
 if [ -n "${GITHUB_RUN_ID:-}" ]; then
 	before="$(gh api "repos/$repository/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
 else
@@ -42,7 +42,7 @@ since="$(date -u -d '91 days ago' +%Y-%m-%dT%H:%M:%SZ)"
 # `<created_at> <id>` of each eligible run of the event $1. ISO times sort as text.
 runs_of() {
 	local query="branch=main&status=success&event=$1&created=$since..$before&per_page=100"
-	gh api --paginate "repos/$repository/actions/workflows/pi-roam-windows-release.yml/runs?$query" \
+	gh api --paginate "repos/$repository/actions/workflows/a-pi-roam-windows-release.yml/runs?$query" \
 		--jq ".workflow_runs[] | select(.event == \"$1\" and .head_branch == \"main\" and .conclusion == \"success\"
 			and .created_at < \"$before\") | \"\(.created_at) \(.id)\""
 }

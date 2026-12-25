@@ -8,8 +8,8 @@ import {
 	type RegisteredApps,
 	useLinkHref,
 	useLinks,
-} from "@earendil-works/pi-roam/v1/web";
-import type { PageShown } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import type { PageShown } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { useMemo } from "react";
 
 /** One entry: an app and `href`, its link's (under the host's link base). */

@@ -2,7 +2,7 @@
 // Elanor's reveal paints over what React rendered and never renders: a streamed token still renders only the
 // component that shows its text.
 
-import { TextReveal } from "@earendil-works/elanor-react";
+import { TextReveal } from "@dani-k-51/elanor-react";
 import { type ReactNode, useLayoutEffect } from "react";
 import type { Reveal } from "./reveals.ts";
 import { useTranscript } from "./transcript-context.ts";

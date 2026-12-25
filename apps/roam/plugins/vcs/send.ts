@@ -13,9 +13,9 @@ import {
 	type SessionId,
 	until,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey, SessionAccess } from "@earendil-works/pi-roam/v1/server";
-import { SAID_MAX, SessionControl } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { callerKey, SessionAccess } from "@dani-k-51/a-pi-roam/v1/server";
+import { SAID_MAX, SessionControl } from "@dani-k-51/a-pi-roam/v1/sessions";
 import { type Comment, ReviewComments, type ReviewCommentsData, type SentComment } from "./contract.ts";
 import { messages } from "./messages.ts";
 

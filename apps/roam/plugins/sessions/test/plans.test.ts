@@ -10,7 +10,7 @@
 import assert from "node:assert/strict";
 import type { StatementSync } from "node:sqlite";
 import { describe, it } from "node:test";
-import { NodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+import { NodeSqliteDatabase } from "@dani-k-51/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT as context,
 	createHost,
@@ -20,11 +20,11 @@ import {
 	type SessionId,
 	sqliteBackend,
 	type ThingId,
-} from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
-import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import { callerKey } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Machine } from "@dani-k-51/a-pi-roam/v1/environments";
+import { ModelProvider } from "@dani-k-51/a-pi-roam/v1/providers";
+import { callerKey } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { assertPlans, first, pages, recorded } from "../../../test/things/plans.ts";
 import { THINGS } from "../../../test/things/world.ts";
 import { AgentKind, SessionDefaultsKind } from "../contract.ts";

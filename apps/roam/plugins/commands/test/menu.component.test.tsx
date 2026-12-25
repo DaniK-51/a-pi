@@ -30,10 +30,10 @@ import {
 	type Schema,
 	str,
 	Translations,
-} from "@earendil-works/pi-roam/v1";
-import { defineMentionType, type MentionScope } from "@earendil-works/pi-roam/v1/mentions";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
+} from "@dani-k-51/a-pi-roam/v1";
+import { defineMentionType, type MentionScope } from "@dani-k-51/a-pi-roam/v1/mentions";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import {
 	type Command,
 	CommandScope,
@@ -43,14 +43,14 @@ import {
 	useCommand,
 	useSheet,
 	useWorkspace,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	type Found,
 	type MentionTypeEntry,
 	MentionTypes,
 	mentionType,
 	type SourceProps,
-} from "@earendil-works/pi-roam/v1/web/mentions";
+} from "@dani-k-51/a-pi-roam/v1/web/mentions";
 import { waitFor } from "@testing-library/dom";
 import { useEffect, useState } from "react";
 import { onPlatform } from "../../../test/platform.ts";

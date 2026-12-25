@@ -11,9 +11,9 @@ import {
 	type Host,
 	type PiRoamPrincipal,
 	type SessionId,
-} from "@earendil-works/pi-roam/v1";
-import { withChordHost } from "@earendil-works/pi-roam/v1/worker";
-import type { HarnessTool } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import { withChordHost } from "@dani-k-51/a-pi-roam/v1/worker";
+import type { HarnessTool } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { TerminalTools } from "../own.ts";
 import { READ_TOOL, SEND_TOOL } from "../tool-names.ts";
 import { terminalTools } from "../tools.ts";

@@ -29,8 +29,8 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { PolicySnapshots, ThingMarks } from "../../src/things/contract.server.ts";
 import { partyKey } from "../../src/things/contract.ts";
 import { type PolicyNow, policyNow } from "../../src/things/policy.ts";
@@ -227,7 +227,7 @@ async function play(
 	from: number,
 	counts: Counts = { commits: 0, things: 0 },
 ): Promise<Outcome | undefined> {
-	const admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-admin-")));
+	const admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-admin-")));
 	const sequence = await Sequence.open(THING_KINDS, [SHELF], { admin: { folder: admin } });
 	const { w, engine, store } = sequence;
 	try {

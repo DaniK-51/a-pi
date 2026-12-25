@@ -1,5 +1,5 @@
 // The model providers' numbers (ERNDL-1260, its description's "Numbers"), on the providers plugin's server facet over
-// the things plugin's test host (`plugins/providers/test/server-world.ts`), with pi-ai's real model lists: model
+// the things plugin's test host (`plugins/providers/test/server-world.ts`), with a-pi-ai's real model lists: model
 // providers of built-in kinds (Anthropic, OpenAI, Google, OpenRouter, Groq) made in Pi by a person signing in with an
 // API key, so every session's agent below gets them (agents Use at Participant: what comes down to a session's
 // agents). Holds run on the server's host as each session's worker (a root scope with that principal), as the providers
@@ -10,8 +10,8 @@
 //   sessions, then shown again, timed until every one of their `SessionModels` shows it;
 // - the retained heap per session holding `SessionModels` (complete), at 100 and at 1,000 sessions with the 5 model
 //   providers (their `ModelProviderModels` and accounts shared), after a full collection;
-// - per worker, the heap one provider's request code keeps (pi-ai's Anthropic provider loaded as a worker loads it,
-//   `loadProvider`) against all of pi-ai's built-in providers loaded the same way, each read in a process of its own
+// - per worker, the heap one provider's request code keeps (a-pi-ai's Anthropic provider loaded as a worker loads it,
+//   `loadProvider`) against all of a-pi-ai's built-in providers loaded the same way, each read in a process of its own
 //   after a full collection; and the size of what a worker keeps of the models in use (3 models' definitions, as
 //   `SessionModels.definition` answers them) against its provider's whole list, in JSON bytes.
 // Every number is recorded in the result format (`support/result.ts`). A quick run (`PI_ROAM_BENCH_QUICK=1`) times 3 runs
@@ -32,14 +32,14 @@ import {
 	until,
 	untilAborted,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	BUILT_IN_PROVIDERS,
 	builtInModelProviders,
 	type ProviderId,
 	SessionModels,
-} from "@earendil-works/pi-roam/v1/providers";
-import { loadProvider } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/providers";
+import { loadProvider } from "@dani-k-51/a-pi-roam/v1/worker";
 import { ModelProviderModels } from "../plugins/providers/own.ts";
 import { type Person, type ProvidersServer, providersServer } from "../plugins/providers/test/server-world.ts";
 import { benchResults } from "./support/result.ts";
@@ -58,7 +58,7 @@ const PER_SESSION = { kind: "absolute", amount: 1024 } as const;
 /** How many models' definitions a worker keeps in the definitions row (the models in use). */
 const IN_USE = 3;
 
-/** A side measured in a process of its own: one provider's request code, or all of pi-ai's providers. */
+/** A side measured in a process of its own: one provider's request code, or all of a-pi-ai's providers. */
 type CodeSide = "one" | "all";
 
 // The heap rows read after a full collection.
@@ -108,7 +108,7 @@ async function main(): Promise<void> {
 	for (const code of ["one", "all"] as const) {
 		const readings = Array.from({ length: results.runs(5, 2) }, () => codeHeapApart(code));
 		results.memory(
-			code === "one" ? "worker heap: one provider's request code" : "worker heap: all of pi-ai's providers",
+			code === "one" ? "worker heap: one provider's request code" : "worker heap: all of a-pi-ai's providers",
 			readings,
 		);
 	}

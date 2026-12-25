@@ -2,9 +2,9 @@
 // Only an owner turns the switch or edits the name; anyone else reads them. Enter or Save commits a changed name;
 // Save stays visible. An empty name restores the device's name, shown as the field's placeholder.
 
-import { Button, Link } from "@earendil-works/elanor-react";
-import { PI_WORKSPACE, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { PortsKind, messages as portsMessages } from "@earendil-works/pi-roam/v1/ports";
+import { Button, Link } from "@dani-k-51/elanor-react";
+import { PI_WORKSPACE, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { PortsKind, messages as portsMessages } from "@dani-k-51/a-pi-roam/v1/ports";
 import {
 	ErrorLine,
 	InputRow,
@@ -19,7 +19,7 @@ import {
 	useWatch,
 	useWorkspace,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { useState } from "react";
 import type { Managed } from "./account-settings.tsx";
 import { type AccountSwitch, MAX_REMOTE_NAME_LENGTH, type RemoteName, type RemoteStatus } from "./contract.ts";

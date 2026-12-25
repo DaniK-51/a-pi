@@ -3,7 +3,7 @@
 // The failures a runner reports still show, as on a real server.
 
 import { homedir } from "node:os";
-import type { ApplyRecord, PluginMarks, PluginsPolicy } from "@earendil-works/pi-roam/v1";
+import type { ApplyRecord, PluginMarks, PluginsPolicy } from "@dani-k-51/a-pi-roam/v1";
 import type {
 	DiscoveryRows,
 	OwedState,
@@ -11,7 +11,7 @@ import type {
 	ServerRuntime,
 	SourcesListing,
 	SwitchProjection,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1/server";
 import type { AppliedIdentity } from "./applied-plugins.ts";
 import { FollowedValue } from "./followed-value.ts";
 import type { PluginFailures } from "./plugin-failures.ts";
@@ -63,4 +63,4 @@ export function idlePluginsView(failures: PluginFailures): ServerRuntime["plugin
 }
 
 /** What a change of what runs is refused with here. */
-const CHANGES_NOTHING = "pi-roam: this server changes no plugin";
+const CHANGES_NOTHING = "a-pi-roam: this server changes no plugin";

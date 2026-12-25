@@ -4,8 +4,8 @@
 // else its subject's: a settled script keeps only its calls' subjects. A `view`'s picture shows in its step as the
 // call's images do.
 
-import { agentTool, type FacetSelf } from "@earendil-works/pi-roam/v1";
-import { useMessages } from "@earendil-works/pi-roam/v1/web";
+import { agentTool, type FacetSelf } from "@dani-k-51/a-pi-roam/v1";
+import { useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	type CardCall,
 	type ItemCall,
@@ -13,7 +13,7 @@ import {
 	ThingItem,
 	type ToolCard,
 	toolCard,
-} from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { BoardKind } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { countOf, madeOf } from "./tool-calls.ts";

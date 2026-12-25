@@ -1,6 +1,6 @@
 // What the component tests of the Pi's remote access have their servers reach (`// roam-test: server
 // plugins/radius/test/relay-fixture.ts`): one fake relay for the process as the Pi's gateway (`fake-relay.ts`), and its
-// shell; no pi-env daemon is at hand for this computer. As a case starts it takes every connect; a case changes that
+// shell; no a-pi-env daemon is at hand for this computer. As a case starts it takes every connect; a case changes that
 // through `relay-case.node.ts`.
 
 import { mkdtemp, rm } from "node:fs/promises";
@@ -28,7 +28,7 @@ function reset({ relay }: Fixture): void {
 
 export async function server(): Promise<ComponentServer> {
 	up ??= {
-		started: Promise.all([startRelay(), mkdtemp(join(tmpdir(), "pi-roam-no-daemons-"))]).then(
+		started: Promise.all([startRelay(), mkdtemp(join(tmpdir(), "a-pi-roam-no-daemons-"))]).then(
 			([relay, noDaemons]) => ({ relay, noDaemons }),
 		),
 		servers: 0,

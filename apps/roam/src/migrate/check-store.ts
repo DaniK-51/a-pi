@@ -29,7 +29,7 @@ export function checkStore(db: DatabaseSync, target: Manifest): string[] {
 			if (table.startsWith("pi.")) problems.push(`table ${name}: no definition of the reset build`);
 			continue;
 		}
-		if (entry.origin !== "pi-roam") continue;
+		if (entry.origin !== "a-pi-roam") continue;
 		const recorded = JSON.parse(row.definition as string) as { version: number; state: string; fingerprint: string };
 		if (
 			recorded.version !== entry.version ||
@@ -65,7 +65,7 @@ export function checkStore(db: DatabaseSync, target: Manifest): string[] {
 		if (namespace === "chord" || namespace === "chord.job-states") {
 			const name = namespace === "chord" ? kind : target.jobs[kind]?.state;
 			const entry = name === undefined ? undefined : target.documents[name];
-			if (entry?.origin !== "pi-roam") continue;
+			if (entry?.origin !== "a-pi-roam") continue;
 			if (version !== entry.version || fingerprint !== entry.fingerprint) {
 				problems.push(
 					`document ${kind} ${String(row.id)} is at ${version} (${fingerprint}), not ${entry.version} (${entry.fingerprint})`,
@@ -73,7 +73,7 @@ export function checkStore(db: DatabaseSync, target: Manifest): string[] {
 			}
 		} else if (namespace !== "chord.jobs") {
 			const entry = target.durableDocuments[kind];
-			if (entry?.origin === "pi-roam" && version > entry.version) {
+			if (entry?.origin === "a-pi-roam" && version > entry.version) {
 				problems.push(`Durable document ${kind} ${String(row.id)} is at ${version}, above ${entry.version}`);
 			}
 		}

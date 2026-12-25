@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { InMemoryModelsStore, type Model, type Provider } from "@earendil-works/pi-ai";
+import { InMemoryModelsStore, type Model, type Provider } from "@dani-k-51/a-pi-ai";
 import { describe, expect, test, vi } from "vitest";
 import { runAuthLogin } from "../src/cli/auth-login.ts";
 import type { LoginTerminal } from "../src/cli/auth-terminal.ts";
@@ -461,7 +461,7 @@ describe("pi auth login", () => {
 			expect(await run(["radius"], modelRuntime, terminal, undefined, agentDir)).toBe(0);
 			expect(JSON.parse(readFileSync(mcpPath, "utf8")).mcpServers).toEqual({
 				...servers,
-				"radius-mcp-3": { url: "https://radius.pi.dev/mcp", auth: { provider: "radius" } },
+				"radius-mcp-3": { url: "https://radius.github.com/DaniK-51/a-pi/mcp", auth: { provider: "radius" } },
 			});
 			expect(terminal.lines).toContain(`Added MCP server "radius-mcp-3" in ${mcpPath} using the Login Test login.`);
 		} finally {

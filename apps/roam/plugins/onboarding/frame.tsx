@@ -13,8 +13,8 @@
 // room, unseen, the session or the phone in its middle, so the bar stands where it stands on every other step; else
 // at the window's bottom.
 
-import { Button, ButtonLink } from "@earendil-works/elanor-react";
-import { HomeApp } from "@earendil-works/pi-roam/v1/home";
+import { Button, ButtonLink } from "@dani-k-51/elanor-react";
+import { HomeApp } from "@dani-k-51/a-pi-roam/v1/home";
 import {
 	type Command,
 	ConfirmSheet,
@@ -23,8 +23,8 @@ import {
 	useCommand,
 	useLinkHref,
 	useMessages,
-} from "@earendil-works/pi-roam/v1/web";
-import { Hero } from "@earendil-works/pi-roam/v1/web/home";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { Hero } from "@dani-k-51/a-pi-roam/v1/web/home";
 import { type ComponentType, type ReactNode, useRef, useState } from "react";
 import styles from "./frame.module.css";
 import { messages } from "./messages.ts";

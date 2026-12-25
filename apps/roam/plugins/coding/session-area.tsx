@@ -16,9 +16,9 @@
 // thing whose view keeps mounted (its kind's view declares `keepMounted`), is kept mounted, hidden, while another view
 // shows (`Pane.keepMounted`); a thing's from its first drawing on: its view tells the area once the order picked it.
 
-import { Skeleton } from "@earendil-works/elanor-react";
-import type { SessionId, ThingId } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
+import { Skeleton } from "@dani-k-51/elanor-react";
+import type { SessionId, ThingId } from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
 import {
 	AddThing,
 	ErrorLine,
@@ -31,15 +31,15 @@ import {
 	useMessages,
 	useMessageText,
 	useWorkspace,
-} from "@earendil-works/pi-roam/v1/web";
-import { useViewOrder } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { useViewOrder } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import {
 	type Pane,
 	type PaneGroupId,
 	type PaneId,
 	PaneLayout,
 	usePaneShown,
-} from "@earendil-works/pi-roam/v1/web/layout";
+} from "@dani-k-51/a-pi-roam/v1/web/layout";
 import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AddViewButton, addable, hasAddChoices } from "./add-view.tsx";
 import { TRANSCRIPT, viewEntries } from "./area-grid.ts";

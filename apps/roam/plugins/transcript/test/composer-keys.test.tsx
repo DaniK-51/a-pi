@@ -8,12 +8,12 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { defineFacet, type FacetSelf } from "@earendil-works/pi-roam/v1";
-import type { SendPart, SendTo, WhenBusy } from "@earendil-works/pi-roam/v1/sessions";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { KeyRules } from "@earendil-works/pi-roam/v1/web/kit";
+import type { WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { defineFacet, type FacetSelf } from "@dani-k-51/a-pi-roam/v1";
+import type { SendPart, SendTo, WhenBusy } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { KeyRules } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { useMemo, useState } from "react";
 import { onPlatform } from "../../../test/platform.ts";

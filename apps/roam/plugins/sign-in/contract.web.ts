@@ -1,4 +1,4 @@
-// The sign-in plugin's page contract (`@earendil-works/pi-roam/v1/web/sign-in`, target §10): signing the page out, and
+// The sign-in plugin's page contract (`@dani-k-51/a-pi-roam/v1/web/sign-in`, target §10): signing the page out, and
 // "Sign in another device" for the screens that offer it.
 // It ends the sign-in this page started with (kept in this tab's `PAGE_SIGN_IN_STORAGE`), not what the origin's storage
 // keeps now: another tab may have kept a new token since, or forgotten it. The sign-in ends on the server first, over
@@ -13,8 +13,8 @@ import {
 	PAGE_SIGN_IN_STORAGE,
 	SIGN_OUT_PATH,
 	type SignInId,
-} from "@earendil-works/pi-roam/v1";
-import { plugin } from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1";
+import { plugin } from "@dani-k-51/a-pi-roam/v1/web";
 import { signInOf } from "./contract.ts";
 import { signInPlugin } from "./plugin.ts";
 
@@ -46,8 +46,8 @@ export async function signOut(context: Context): Promise<void> {
 			headers: { Authorization: `Bearer ${token}` },
 			signal: context.abortSignal,
 		});
-		if (response.status === 403) throw forbidden("pi-roam: the server can't end this sign-in");
-		if (!response.ok && response.status !== 401) throw new Error(`pi-roam: signing out failed (${response.status})`);
+		if (response.status === 403) throw forbidden("a-pi-roam: the server can't end this sign-in");
+		if (!response.ok && response.status !== 401) throw new Error(`a-pi-roam: signing out failed (${response.status})`);
 		if (response.status === 200) leave = leaveOf(await response.json().catch(() => undefined));
 		forgetSignIn(token);
 	}

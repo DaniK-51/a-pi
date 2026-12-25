@@ -4,8 +4,8 @@
 // 12 s: a refresh every 2 s) and `cached-slow` (5 minutes; it reasons). The worker's probe lists the requests its
 // models got.
 
-import { arr, editor, int, method, obj, opt, Session, SessionId, type Static, str } from "@earendil-works/pi-roam/v1";
-import { type ModelId, ModelProvider, type ProviderTypeId } from "@earendil-works/pi-roam/v1/providers";
+import { arr, editor, int, method, obj, opt, Session, SessionId, type Static, str } from "@dani-k-51/a-pi-roam/v1";
+import { type ModelId, ModelProvider, type ProviderTypeId } from "@dani-k-51/a-pi-roam/v1/providers";
 import { cachedProviderPlugin } from "./plugin.ts";
 
 /** A model provider kind implementing `ModelProvider`. */
@@ -17,10 +17,10 @@ export const CachedProvider = cachedProviderPlugin.thing("cached", {
 	input: obj({ script: opt(arr(str({ max: 10_000 }))) }),
 });
 
-/** The pi-ai provider id of its models (the probe's own). */
+/** The a-pi-ai provider id of its models (the probe's own). */
 export const CACHED_PROVIDER = "cached" as ProviderTypeId;
 
-/** Its models' definitions (pi-ai's `Model`, plain JSON), by prompt cache lifetime (seconds, the short tier). */
+/** Its models' definitions (a-pi-ai's `Model`, plain JSON), by prompt cache lifetime (seconds, the short tier). */
 const cached = (id: string, short: number, reasoning: boolean) => ({
 	// Its models' ids, made here.
 	id: id as ModelId,

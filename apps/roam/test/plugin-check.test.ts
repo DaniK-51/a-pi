@@ -1,4 +1,4 @@
-// `pi-roam plugin check`'s rules (`src/plugin-kit/check.ts`, `exports.ts`): the scaffold's output has no finding; each
+// `a-pi-roam plugin check`'s rules (`src/plugin-kit/check.ts`, `exports.ts`): the scaffold's output has no finding; each
 // rule gives its level and text on a repository breaking it, and none on the shapes it must not mistake for a violation
 // (patterns with exclusions, conditional exports, a commented-out maker, a suite's versions, a `src/` that is a link).
 
@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type PluginName } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, type PluginName } from "@dani-k-51/a-pi-roam/v1";
 import { build } from "esbuild";
 import { type CheckFinding, checkPluginRepository } from "../src/plugin-kit/check.ts";
 import { scaffoldPlugin } from "../src/plugin-kit/scaffold.ts";
@@ -27,19 +27,19 @@ function plugin(name = "acme.polls", title = "Polls"): Record<string, string> {
 			name: "acme-polls",
 			version: "1.0.0",
 			description: "Polls and votes.",
-			keywords: ["pi-roam-plugin"],
+			keywords: ["a-pi-roam-plugin"],
 			license: "MIT",
 			type: "module",
 			exports: { "./contract": "./contract.ts" },
-			peerDependencies: { "@earendil-works/pi-roam": "^1.12.0" },
-			devDependencies: { "@earendil-works/pi-roam": "1.12.0" },
+			peerDependencies: { "@dani-k-51/a-pi-roam": "^1.12.0" },
+			devDependencies: { "@dani-k-51/a-pi-roam": "1.12.0" },
 		}),
 		"plugin.json": JSON.stringify({ name, version: "1.0.0", title, description: "Polls and votes." }),
-		"plugin.ts": `import { plugin } from "@earendil-works/pi-roam/v1";\nexport const pollsPlugin = plugin("${name}");\n`,
+		"plugin.ts": `import { plugin } from "@dani-k-51/a-pi-roam/v1";\nexport const pollsPlugin = plugin("${name}");\n`,
 		"contract.ts": "export {};\n",
 		"server.ts": "export default {};\n",
 		"README.md": `# ${title}\n\nPolls and votes.\n`,
-		"tsconfig.json": '{ "extends": "@earendil-works/pi-roam/tsconfig.plugin.json" }\n',
+		"tsconfig.json": '{ "extends": "@dani-k-51/a-pi-roam/tsconfig.plugin.json" }\n',
 	};
 }
 
@@ -58,7 +58,7 @@ async function check(
 	t: { after: (fn: () => Promise<void>) => void },
 	files: Record<string, string>,
 ): Promise<string[]> {
-	const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-check-")));
+	const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-check-")));
 	t.after(() => rm(dir, { recursive: true, force: true }));
 	for (const [path, text] of Object.entries(files)) {
 		await mkdir(dirname(join(dir, path)), { recursive: true });
@@ -72,9 +72,9 @@ function shown({ level, path, text }: CheckFinding): string {
 	return `${level} ${path}: ${text}`;
 }
 
-describe("pi-roam plugin check", () => {
+describe("a-pi-roam plugin check", () => {
 	it("finds nothing in the scaffold's output, nor in the plain repository", async (t) => {
-		const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-check-")));
+		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-check-")));
 		t.after(() => rm(dir, { recursive: true, force: true }));
 		const made = await scaffoldPlugin(
 			{ folder: join(dir, "hello"), name: "acme.hello" as PluginName, description: "A starter." },
@@ -87,24 +87,24 @@ describe("pi-roam plugin check", () => {
 		assert.deepEqual(await check(t, plugin()), []);
 	});
 
-	it("package.json: type, the @earendil-works/pi-roam peer, the dependencies, the dev dependency, the version", async (t) => {
+	it("package.json: type, the @dani-k-51/a-pi-roam peer, the dependencies, the dev dependency, the version", async (t) => {
 		const cases: [Record<string, string>, RegExp][] = [
 			[withPackage(plugin(), (pkg) => delete pkg.type), /^error package\.json: "type": "module" is missing/],
 			[
 				withPackage(plugin(), (pkg) => delete pkg.peerDependencies),
-				/^error package\.json: peerDependencies needs "@earendil-works\/pi-roam": "\^1\.12\.0"/,
+				/^error package\.json: peerDependencies needs "@DaniK-51\/a-pi-roam": "\^1\.12\.0"/,
 			],
 			[
 				withPackage(plugin(), (pkg) => {
-					pkg.peerDependencies = { "@earendil-works/pi-roam": "^2.0.0" };
+					pkg.peerDependencies = { "@dani-k-51/a-pi-roam": "^2.0.0" };
 				}),
-				/^error package\.json: the @earendil-works\/pi-roam peer range \^2\.0\.0 doesn't admit Pi Roam 1\.12\.0/,
+				/^error package\.json: the @DaniK-51\/a-pi-roam peer range \^2\.0\.0 doesn't admit Pi Roam 1\.12\.0/,
 			],
 			[
 				withPackage(plugin(), (pkg) => {
-					pkg.peerDependencies = { "@earendil-works/pi-roam": "not a range" };
+					pkg.peerDependencies = { "@dani-k-51/a-pi-roam": "not a range" };
 				}),
-				/^error package\.json: the @earendil-works\/pi-roam peer range "not a range" can't be read/,
+				/^error package\.json: the @DaniK-51\/a-pi-roam peer range "not a range" can't be read/,
 			],
 			[
 				withPackage(plugin(), (pkg) => {
@@ -114,13 +114,13 @@ describe("pi-roam plugin check", () => {
 			],
 			[
 				withPackage(plugin(), (pkg) => {
-					pkg.dependencies = { "@earendil-works/pi-roam": "1.12.0" };
+					pkg.dependencies = { "@dani-k-51/a-pi-roam": "1.12.0" };
 				}),
-				/^error package\.json: @earendil-works\/pi-roam in dependencies is the Pi's, never installed by a plugin/,
+				/^error package\.json: @DaniK-51\/a-pi-roam in dependencies is the Pi's, never installed by a plugin/,
 			],
 			[
 				withPackage(plugin(), (pkg) => delete pkg.devDependencies),
-				/^warning package\.json: devDependencies has no @earendil-works\/pi-roam/,
+				/^warning package\.json: devDependencies has no @DaniK-51\/a-pi-roam/,
 			],
 			[
 				withPackage(plugin(), (pkg) => {
@@ -143,19 +143,19 @@ describe("pi-roam plugin check", () => {
 		}
 	});
 
-	it("the metadata npm finds and shows: the pi-roam-plugin keyword, a license, the manifest's description", async (t) => {
+	it("the metadata npm finds and shows: the a-pi-roam-plugin keyword, a license, the manifest's description", async (t) => {
 		assert.deepEqual(
 			await check(
 				t,
 				withPackage(plugin(), (pkg) => delete pkg.keywords),
 			),
-			['warning package.json: keywords has no "pi-roam-plugin": npm\'s search finds Pi Roam plugins by it'],
+			['warning package.json: keywords has no "a-pi-roam-plugin": npm\'s search finds Pi Roam plugins by it'],
 		);
 		const otherKeywords = withPackage(plugin(), (pkg) => {
 			pkg.keywords = ["polls"];
 		});
 		assert.deepEqual(await check(t, otherKeywords), [
-			'warning package.json: keywords has no "pi-roam-plugin": npm\'s search finds Pi Roam plugins by it',
+			'warning package.json: keywords has no "a-pi-roam-plugin": npm\'s search finds Pi Roam plugins by it',
 		]);
 		assert.deepEqual(
 			await check(
@@ -265,7 +265,7 @@ describe("pi-roam plugin check", () => {
 			await check(t, {
 				...plugin(),
 				"plugin.ts":
-					'import { plugin } from "@earendil-works/pi-roam/v1";\nexport const pollsPlugin = plugin("acme.other");\n',
+					'import { plugin } from "@dani-k-51/a-pi-roam/v1";\nexport const pollsPlugin = plugin("acme.other");\n',
 			}),
 			['error plugin.ts: plugin("acme.other") names another plugin than plugin.json\'s acme.polls: make them one'],
 		);
@@ -274,7 +274,7 @@ describe("pi-roam plugin check", () => {
 			await check(t, {
 				...plugin(),
 				"plugin.ts":
-					'import { plugin } from "@earendil-works/pi-roam/v1";\n// was plugin("acme.old")\nexport const pollsPlugin =\n\tplugin(\n\t\t"acme.polls",\n\t);\n',
+					'import { plugin } from "@dani-k-51/a-pi-roam/v1";\n// was plugin("acme.old")\nexport const pollsPlugin =\n\tplugin(\n\t\t"acme.polls",\n\t);\n',
 			}),
 			[],
 		);
@@ -296,7 +296,7 @@ describe("pi-roam plugin check", () => {
 	});
 
 	it("reads a layout-B maker and contract through a src/ that links inside the repository, never one linking out", async (t) => {
-		const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-check-")));
+		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-check-")));
 		t.after(() => rm(dir, { recursive: true, force: true }));
 		const { "plugin.ts": maker, "server.ts": server, ...top } = plugin();
 		delete top["contract.ts"];
@@ -316,7 +316,7 @@ describe("pi-roam plugin check", () => {
 		]);
 		await rm(join(dir, "source", "contract.ts"));
 
-		const outside = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-check-outside-")));
+		const outside = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-check-outside-")));
 		t.after(() => rm(outside, { recursive: true, force: true }));
 		await writeFile(join(outside, "plugin.ts"), maker!);
 		await writeFile(join(outside, "server.ts"), server!);
@@ -329,7 +329,7 @@ describe("pi-roam plugin check", () => {
 
 	// The two consumers the check counts as Node and the facets' builds resolve them (Astra's recheck r3): what it judges.
 	it("own.ts reached as Node and as a server facet's build resolve these exports, which the check reports", async (t) => {
-		const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-check-")));
+		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-check-")));
 		t.after(() => rm(dir, { recursive: true, force: true }));
 		const files = withPackage({ ...plugin(), "own.ts": 'export const own = "own";\n' }, (pkg) => {
 			pkg.exports = {
@@ -360,7 +360,7 @@ describe("pi-roam plugin check", () => {
 
 	it("an unreadable folder of the package outside every export's folder is never read", async (t) => {
 		const files = { ...plugin(), "cache/data": "x" };
-		const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-check-")));
+		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-check-")));
 		t.after(async () => {
 			await chmod(join(dir, "cache"), 0o700);
 			await rm(dir, { recursive: true, force: true });
@@ -395,7 +395,7 @@ describe("pi-roam plugin check", () => {
 		]);
 		assert.deepEqual(await check(t, { ...plugin(), "CHANGELOG.md": "## [1.0.0]\n\n- First.\n" }), []);
 		assert.deepEqual(await check(t, { ...plugin(), "tsconfig.json": "{}" }), [
-			"warning tsconfig.json: extend \"@earendil-works/pi-roam/tsconfig.plugin.json\": Pi Roam's compiler options, which other plugins' contracts are checked with",
+			"warning tsconfig.json: extend \"@dani-k-51/a-pi-roam/tsconfig.plugin.json\": Pi Roam's compiler options, which other plugins' contracts are checked with",
 		]);
 	});
 
@@ -435,7 +435,7 @@ describe("pi-roam plugin check", () => {
 		const { "package.json": __, ...bare } = plugin();
 		assert.ok(
 			(await check(t, bare)).includes(
-				'error .: no package.json at or above the plugin: add one ("type": "module", @earendil-works/pi-roam as a peer)',
+				'error .: no package.json at or above the plugin: add one ("type": "module", @dani-k-51/a-pi-roam as a peer)',
 			),
 		);
 	});

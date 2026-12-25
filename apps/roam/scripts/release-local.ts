@@ -1,16 +1,16 @@
 // A local release of Pi Roam (as p3's release slice designed it, `075bf7226:apps/p3/docs/slices/26-release.md`): builds
-// Pi Roam and the workspace packages it depends on, directly or through another of them (Chord, pi-ai, Durable,
-// pi-telemetry and theirs: their published versions do not have what Pi Roam uses yet), packs them and installs
+// Pi Roam and the workspace packages it depends on, directly or through another of them (Chord, a-pi-ai, Durable,
+// a-pi-telemetry and theirs: their published versions do not have what Pi Roam uses yet), packs them and installs
 // Pi Roam's tarball, the others as overrides, into a directory outside the repository, as a user installing from npm
 // would (no lifecycle script of a dependency runs), so nothing there resolves a workspace source. Its other
 // dependencies (React, Elanor, esbuild, ws) come from the registry at the versions the repository's package-lock.json
 // holds: `npm ci` installs a lock made from it (release-lock.ts), so two releases of one commit hold the same packages.
-// pi-env's package carries every system's daemon in `packages/env/bin/`, prebuilt and put there before (a released
+// a-pi-env's package carries every system's daemon in `packages/env/bin/`, prebuilt and put there before (a released
 // Pi Roam deploys them over SSH): without all of them, each a regular file with the execute mode, it refuses before it
-// touches the output directory or builds anything, and it checks pi-env's tarball for them again. Then the release test
+// touches the output directory or builds anything, and it checks a-pi-env's tarball for them again. Then the release test
 // runs against the install, and with `--bench` the skeleton's and the harness's benches (the latter fails when a worker
 // passed its 55 MiB budget). Run from the repository root:
-//   npm run release:roam:local -- --out /tmp/pi-roam-release [--force] [--skip-test] [--bench]
+//   npm run release:roam:local -- --out /tmp/a-pi-roam-release [--force] [--skip-test] [--bench]
 
 import { execFileSync } from "node:child_process";
 import { lstat, mkdir, readdir, readFile, readlink, realpath, rm, symlink, writeFile } from "node:fs/promises";
@@ -22,14 +22,14 @@ import { type Lock, releaseLock, type Tarball } from "./release-lock.ts";
 const USAGE = `Usage: npm run release:roam:local -- --out <dir> [--force] [--skip-test] [--bench]
 
   --out <dir>   Where the release goes, outside the repository: tarballs/, install/ (an isolated npm install of
-                Pi Roam's tarball) and pi-roam (a link to the installed command)
+                Pi Roam's tarball) and a-pi-roam (a link to the installed command)
   --force       Replace the release a previous run left in <dir>
   --skip-test   Do not run the release test against the install
   --bench       Run bench/skeleton.ts and bench/harness.ts (the worker's 55 MiB memory test) against the install
                 afterwards`;
 
 /** The file that marks a directory as a release this script made: only such a directory is ever emptied. */
-const MARKER = ".pi-roam-release";
+const MARKER = ".a-pi-roam-release";
 
 /** The mark of a release made before the rename: such a directory is this script's too (with its link `p4`). */
 const OLD_MARKER = ".p4-release";
@@ -38,10 +38,10 @@ const OLD_MARKER = ".p4-release";
 const MADE = [MARKER, OLD_MARKER, "tarballs", "install"];
 
 /**
- * The links to the installed command a run leaves in its output directory: `pi-roam`, and `p4` from a run before the
+ * The links to the installed command a run leaves in its output directory: `a-pi-roam`, and `p4` from a run before the
  * rename. `--force` removes one only when it is that link (`commandLink`): anything else of that name is not ours.
  */
-const COMMANDS = ["pi-roam", "p4"];
+const COMMANDS = ["a-pi-roam", "p4"];
 
 /**
  * The workspace packages Pi Roam's `dependencies` name, directly or through another workspace package, each after the
@@ -65,8 +65,8 @@ export async function workspaceDependencies(
 }
 
 /**
- * Every system pi-env ships a daemon for, as its `bin/` names them: a released Pi Roam deploys them to SSH machines, so
- * its pi-env package must carry all of them (`build-binaries.yml`'s `publish-npm` checks the same list).
+ * Every system a-pi-env ships a daemon for, as its `bin/` names them: a released Pi Roam deploys them to SSH machines, so
+ * its a-pi-env package must carry all of them (`build-binaries.yml`'s `publish-npm` checks the same list).
  */
 export const DAEMON_SYSTEMS = [
 	"linux-x64",
@@ -79,13 +79,13 @@ export const DAEMON_SYSTEMS = [
 	"windows-arm64",
 ] as const;
 
-/** Daemon `system`'s path in pi-env's `bin/`. */
+/** Daemon `system`'s path in a-pi-env's `bin/`. */
 function daemonPath(system: (typeof DAEMON_SYSTEMS)[number]): string {
-	return join(`pi-env-${system}`, system.startsWith("windows-") ? "pi-env.exe" : "pi-env");
+	return join(`a-pi-env-${system}`, system.startsWith("windows-") ? "a-pi-env.exe" : "a-pi-env");
 }
 
 /**
- * The daemons the pi-env package at `directory` would not ship runnable, as `bin/`'s relative paths: missing, empty, a
+ * The daemons the a-pi-env package at `directory` would not ship runnable, as `bin/`'s relative paths: missing, empty, a
  * link or in a linked folder (`npm pack` leaves links out of `files`: `bin/` and each system's folder must be real
  * folders too), or without the execute mode for everyone (CI's artifacts lose it: `build-binaries.yml` sets it again
  * before publishing; an install keeps a packed file's mode, so one the owner can't run fails there).
@@ -119,7 +119,7 @@ function runnable(file: { readonly size: number; readonly mode: number }): boole
 /** A file of a tarball as `npm pack --json` lists it (regular files only). */
 export type PackedFile = { readonly path: string; readonly size: number; readonly mode: number };
 
-/** The daemons a pi-env tarball lacks or holds not runnable, by `npm pack`'s list of its files (`files`). */
+/** The daemons a a-pi-env tarball lacks or holds not runnable, by `npm pack`'s list of its files (`files`). */
 export function unpackedDaemons(files: readonly PackedFile[]): string[] {
 	const packed = new Map(files.map((file) => [file.path, file]));
 	return DAEMON_SYSTEMS.map(daemonPath).filter((file) => {
@@ -129,16 +129,16 @@ export function unpackedDaemons(files: readonly PackedFile[]): string[] {
 }
 
 /** The package that carries the daemons. */
-const PI_ENV = "@earendil-works/pi-env";
+const PI_ENV = "@dani-k-51/a-pi-env";
 
 /** How a local release gets its daemons: prebuilt, never built here. */
 const NO_DAEMONS =
-	"packages/env/bin/ must hold every system's pi-env daemon before a release, each a regular file with mode 0755, " +
+	"packages/env/bin/ must hold every system's a-pi-env daemon before a release, each a regular file with mode 0755, " +
 	"not a link nor in a linked folder (prebuilt: CI's env-daemons artifacts of this commit, `chmod 755` again, or a " +
-	"released pi-env's bin/ of the same version, e.g. from `npm pack @earendil-works/pi-env@<version>`)";
+	"released a-pi-env's bin/ of the same version, e.g. from `npm pack @dani-k-51/a-pi-env@<version>`)";
 
 /**
- * Builds the workspace package `found` for packing: `build:offline` when it has one (pi-ai's `build` first regenerates
+ * Builds the workspace package `found` for packing: `build:offline` when it has one (a-pi-ai's `build` first regenerates
  * its model catalog from the network, which a release of Pi Roam must not change), else `build`.
  */
 function buildPackage(found: WorkspacePackage): void {
@@ -147,7 +147,7 @@ function buildPackage(found: WorkspacePackage): void {
 }
 
 /**
- * A release's inputs checked, then its output directory `out` ready (`prepareOutput`): without pi-env among `workspace`,
+ * A release's inputs checked, then its output directory `out` ready (`prepareOutput`): without a-pi-env among `workspace`,
  * or with its package lacking a daemon it would ship runnable (`missingDaemons`), it refuses before anything is
  * removed, so a previous release stays.
  */
@@ -311,7 +311,7 @@ if (import.meta.main) {
 	const lock = releaseLock(repositoryLock, relative(REPOSITORY, ROAM), own);
 	await writeFile(join(install, "package-lock.json"), `${JSON.stringify(lock, null, "\t")}\n`);
 	npm(["ci", "--omit=dev", "--no-audit", "--no-fund"], install);
-	await symlink(commandLink("pi-roam"), join(out, "pi-roam"));
+	await symlink(commandLink("a-pi-roam"), join(out, "a-pi-roam"));
 	if (!values["skip-test"]) run(["npm", "run", "test:release"], install);
 	if (values.bench) {
 		const flags = ["--conditions=source", "--disable-warning=ExperimentalWarning"];
@@ -319,6 +319,6 @@ if (import.meta.main) {
 			run([process.execPath, ...flags, bench, "--release", out], install);
 	}
 	console.log(
-		`\nLocal release of ${roam.name}: ${out}\n  the command: ${join(out, "pi-roam")}\n  the tarball: ${roam.tarball}`,
+		`\nLocal release of ${roam.name}: ${out}\n  the command: ${join(out, "a-pi-roam")}\n  the tarball: ${roam.tarball}`,
 	);
 }

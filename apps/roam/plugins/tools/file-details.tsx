@@ -2,9 +2,9 @@
 // Never the tool's sentence of success ("Successfully replaced 1 block(s)"): the changes say it. Inside the session's
 // file links (`FileLinks`): an edit's line numbers open its file at their lines, and plain code its paths at a line.
 
-import { useMessages } from "@earendil-works/pi-roam/v1/web";
-import { FileLinks } from "@earendil-works/pi-roam/v1/web/files";
-import type { ToolCall } from "@earendil-works/pi-roam/v1/web/transcript";
+import { useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import { FileLinks } from "@dani-k-51/a-pi-roam/v1/web/files";
+import type { ToolCall } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { CodeBlock } from "./code-block.tsx";
 import { editChanges, errorText, targetOf, writtenContent } from "./coding-words.ts";
 import { messages } from "./messages.ts";

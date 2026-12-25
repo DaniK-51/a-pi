@@ -4,7 +4,7 @@
 // contracts. The Files pane's uploads call only `sendFile`: the name's check, Replace and the folder read again are
 // theirs.
 
-import { type Context, reportError, withAbortSignal } from "@earendil-works/pi-roam/v1";
+import { type Context, reportError, withAbortSignal } from "@dani-k-51/a-pi-roam/v1";
 import type { FilesAccess } from "./machine-files.ts";
 
 /** Where a file goes: the machine's files as the person holds them, the folder and the name it lands as. */

@@ -28,11 +28,11 @@ import {
 	until,
 	type WorkspaceId,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { ids, type KindServer, kindServer, within } from "@earendil-works/pi-roam/v1/testing";
-import { type ExecutionEnv, NodeExecutionEnv, type PromptSection } from "@earendil-works/pi-roam/v1/worker";
-import type { HarnessPart } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, type KindServer, kindServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { type ExecutionEnv, NodeExecutionEnv, type PromptSection } from "@dani-k-51/a-pi-roam/v1/worker";
+import type { HarnessPart } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { type AgentsFilesId, AgentsFilesKind, type AgentsFilesSwitches } from "../contract.ts";
 import { watchTargets } from "../project-context.ts";
 import promptServer from "../server.ts";
@@ -56,7 +56,7 @@ let home: string | undefined;
 beforeEach(async () => {
 	n = await kindServer({ name: "pi.prompt", root: ROOT, server: promptServer }, AgentsFilesKind, context);
 	s1 = await n.workspace(S1);
-	folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-agents-files-")));
+	folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-agents-files-")));
 	home = process.env.HOME;
 	// The environment resolves `~` with Node's `homedir()`, which reads `HOME`.
 	process.env.HOME = join(folder, "home");

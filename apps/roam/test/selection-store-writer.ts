@@ -2,10 +2,10 @@
 // `node selection-store-writer.ts <store> after` commits two switches, then dies; `... before` commits one, starts a
 // second and dies before it commits.
 
-import { createHost } from "@earendil-works/chord";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { defineFacet, Server } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { createHost } from "@dani-k-51/chord";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/chord/context";
+import { defineFacet, Server } from "@dani-k-51/a-pi-roam/v1";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { callerKey, SERVER } from "../src/app.ts";
 import { openPrivateStore } from "../src/files.ts";
 import { PluginStateStore, servePluginStateStore } from "../src/selection-store.ts";

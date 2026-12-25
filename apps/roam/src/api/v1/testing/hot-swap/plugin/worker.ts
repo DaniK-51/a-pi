@@ -2,7 +2,7 @@
 // and its heap snapshot. A session's worker runs with `--expose-gc` (`WORKER_V8_FLAGS`).
 
 import { writeHeapSnapshot } from "node:v8";
-import { allow, constant, defineFacet, deny } from "@earendil-works/pi-roam/v1";
+import { allow, constant, defineFacet, deny } from "@dani-k-51/a-pi-roam/v1";
 import { WorkerHeap } from "./contract.ts";
 
 /** A token as the facets of a generation leave it (`../generations.ts`). */

@@ -20,7 +20,7 @@ says how the work goes.
 - **Spacing:** one half-width space between Chinese and Latin letters or digits (`Git 分支`, `3 个文件`,
   `删除 ${name}` where `${name}` is always Latin), none next to full-width punctuation. A value that may be Chinese
   takes the helpers of `spacing.ts` instead (glossary below).
-- **Kept as is:** product and protocol names and code: Pi, Pi Roam, Radius, MCP, SSH, Git, GitHub, npm, Node,
+- **Kept as is:** product and protocol names and code: A-Pi, A-Pi Roam, Radius, MCP, SSH, Git, GitHub, npm, Node,
   AGENTS.md, JSON, URL, HTTP, API, OAuth, Token, Agent; file names, commands, keys, anything in backticks; keyboard keys
   (Esc, Enter, ⌘K).
 - **Placeholders:** every `${…}` of the English stays, its expression unchanged; move it where Chinese word order needs
@@ -42,7 +42,7 @@ says how the work goes.
 
 | English | Simplified Chinese | Notes |
 | --- | --- | --- |
-| Pi (one installation) | Pi | never translated |
+| A-Pi (one installation) | A-Pi | never translated |
 | Global (the top place) | 全局 | |
 | workspace | 工作区 | |
 | place (a workspace or Global) | 位置 | |
@@ -112,7 +112,7 @@ says how the work goes.
 | inherit, inherited; Inherit things | 继承; 继承条目 | |
 | kept by a file or policy | 由 … 管理 | |
 | this machine's administrator | 系统管理员 | 管理员 is the Admin role |
-| Radius agent (pi-env, a program) | Radius 代理程序 | Agent only for AI agents |
+| Radius agent (a-pi-env, a program) | Radius 代理程序 | Agent only for AI agents |
 | entry (a stored record) | 记录 | 条目 stays for things |
 | Conversation record (debug) | 对话数据记录 | 对话记录 is the transcript |
 | host; port; proxy; daemon | 主机; 端口; 代理; 守护进程 | |
@@ -126,7 +126,7 @@ says how the work goes.
 | QR code | 二维码 | |
 | durations | 毫秒 / 秒 / 分钟; combined `3 分 05 秒` | |
 | Details (a label; "the details say") | 详细信息 | |
-| reach (a machine, host or server) | 连接到 | `目前无法连接到该机器。`; reach this Pi (open it): 访问 |
+| reach (a machine, host or server) | 连接到 | `目前无法连接到该机器。`; reach this A-Pi (open it): 访问 |
 | login (stored credentials) | 登录凭据 | a sign-in stays 登录 |
 | computer | 电脑 | machine stays 机器 |
 | address of a host (IP or name) | 地址 | a web address, a provider's or server's URL: 网址 |

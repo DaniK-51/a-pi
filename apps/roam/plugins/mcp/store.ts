@@ -38,7 +38,7 @@ import {
 	str,
 	union,
 	uuidv7,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	type Current,
 	configFile,
@@ -55,7 +55,7 @@ import {
 	type ThingRuns,
 	Things,
 	writeBlock,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1/server";
 import { McpServerId, McpServerKind, McpTransport } from "./contract.ts";
 import { KeyedLine } from "./keyed-line.ts";
 import { McpFile } from "./own.server.ts";

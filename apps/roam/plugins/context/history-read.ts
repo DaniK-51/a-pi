@@ -12,9 +12,9 @@ import {
 	opt,
 	type Static,
 	str,
-} from "@earendil-works/pi-roam/v1";
-import { HistoryEntryId } from "@earendil-works/pi-roam/v1/search";
-import type { ConversationId, EntryId, EntryRecord, Tx } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1";
+import { HistoryEntryId } from "@dani-k-51/a-pi-roam/v1/search";
+import type { ConversationId, EntryId, EntryRecord, Tx } from "@dani-k-51/a-pi-roam/v1/worker";
 import { READ_TOOL, SEARCH_TOOL } from "./own.ts";
 
 /** Arguments to read selected entries, an ascending range, or the tail before the current context. */

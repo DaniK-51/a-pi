@@ -1,7 +1,7 @@
 // Staging a plugin source (`src/plugin-sources/staging.ts`): the inert preview. npm through a stand-in npm (a Node
 // script answering `view` from a table and `pack` with fixture tarballs, logging every command), git through `file://`
 // bare repositories; nothing reaches the network. Resolution (npm's newest fitting version; git's refs exactly), the
-// owned copy (`.pi-roam-copy` first, `copy.json` last), the walk's refusals, the reads (manifests, makers, packages, peers),
+// owned copy (`.a-pi-roam-copy` first, `copy.json` last), the walk's refusals, the reads (manifests, makers, packages, peers),
 // folder sources in place, and that nothing of a package runs and no dependency is installed.
 
 import assert from "node:assert/strict";
@@ -14,7 +14,7 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { after, describe, it } from "node:test";
 import { createGzip } from "node:zlib";
-import { BACKGROUND_CONTEXT, type PluginName, type PluginSourceKey, withCancel } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT, type PluginName, type PluginSourceKey, withCancel } from "@dani-k-51/a-pi-roam/v1";
 import { KINDS } from "../../src/app.ts";
 import { symlinkName } from "../../src/plugin-sources/source.ts";
 import { type Staged, type StageResult, type StagingContext, stage } from "../../src/plugin-sources/staging.ts";
@@ -32,7 +32,7 @@ after(async () => {
 
 /** A new temporary folder (its real path). */
 async function temp(): Promise<string> {
-	const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-staging-")));
+	const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-staging-")));
 	made.push(dir);
 	return dir;
 }
@@ -52,9 +52,9 @@ function pluginFiles(
 	manifest: Readonly<Record<string, unknown>> = {},
 ): Record<string, string> {
 	return {
-		"package.json": JSON.stringify({ peerDependencies: { "@earendil-works/pi-roam": "^1.12.0" }, ...pkg }),
+		"package.json": JSON.stringify({ peerDependencies: { "@dani-k-51/a-pi-roam": "^1.12.0" }, ...pkg }),
 		"plugin.json": JSON.stringify({ name, version: "1.2.0", title: "Polls", description: "Polls.", ...manifest }),
-		"plugin.ts": `import { plugin } from "@earendil-works/pi-roam/v1";\nexport const pollsPlugin = plugin("${name}");\n`,
+		"plugin.ts": `import { plugin } from "@dani-k-51/a-pi-roam/v1";\nexport const pollsPlugin = plugin("${name}");\n`,
 		"server.ts": "export default {};\n",
 	};
 }
@@ -200,7 +200,7 @@ describe("stage: npm", () => {
 		assert.deepEqual(result.against, { generation: 3, revision: 0 });
 		assert.deepEqual(await npmRan(npm.log), ["view", "pack"]);
 		const copy = join(pi.copies, result.copy ?? "");
-		assert.deepEqual((await readdir(copy)).sort(), [".pi-roam-copy", "copy.json", "package"]);
+		assert.deepEqual((await readdir(copy)).sort(), [".a-pi-roam-copy", "copy.json", "package"]);
 		assert.deepEqual(JSON.parse(await readFile(join(copy, "copy.json"), "utf8")), {
 			source: "npm:@acme/polls",
 			request: "npm:@acme/polls",
@@ -211,15 +211,15 @@ describe("stage: npm", () => {
 		});
 	});
 
-	it("takes the newest version of a range whose @earendil-works/pi-roam peer range fits; refuses when none fits", async () => {
+	it("takes the newest version of a range whose @dani-k-51/a-pi-roam peer range fits; refuses when none fits", async () => {
 		const views = {
 			"@acme/polls@^1.2": [
-				{ name: "@acme/polls", version: "1.2.0", peerDependencies: { "@earendil-works/pi-roam": "^1.12.0" } },
-				{ name: "@acme/polls", version: "1.3.0", peerDependencies: { "@earendil-works/pi-roam": "^1.12.0" } },
-				{ name: "@acme/polls", version: "1.4.0", peerDependencies: { "@earendil-works/pi-roam": "^1.13.0" } },
+				{ name: "@acme/polls", version: "1.2.0", peerDependencies: { "@dani-k-51/a-pi-roam": "^1.12.0" } },
+				{ name: "@acme/polls", version: "1.3.0", peerDependencies: { "@dani-k-51/a-pi-roam": "^1.12.0" } },
+				{ name: "@acme/polls", version: "1.4.0", peerDependencies: { "@dani-k-51/a-pi-roam": "^1.13.0" } },
 			],
 			"@acme/polls@2.x": [
-				{ name: "@acme/polls", version: "2.0.0", peerDependencies: { "@earendil-works/pi-roam": "^2.0.0" } },
+				{ name: "@acme/polls", version: "2.0.0", peerDependencies: { "@dani-k-51/a-pi-roam": "^2.0.0" } },
 			],
 		};
 		const npm = await standInNpm(views, {
@@ -249,13 +249,13 @@ describe("stage: npm", () => {
 				/gave @acme\/polls@9\.9\.9/,
 			],
 			[
-				"@earendil-works/pi-roam in its dependencies",
+				"@dani-k-51/a-pi-roam in its dependencies",
 				pluginFiles("acme.polls", {
 					name: "@acme/polls",
 					version: "1.2.0",
-					dependencies: { "@earendil-works/pi-roam": "1.12.0" },
+					dependencies: { "@dani-k-51/a-pi-roam": "1.12.0" },
 				}),
-				/lists @earendil-works\/pi-roam in its dependencies/,
+				/lists @DaniK-51\/a-pi-roam in its dependencies/,
 			],
 			[
 				"a host package in its optional dependencies",
@@ -267,7 +267,7 @@ describe("stage: npm", () => {
 				pluginFiles("acme.polls", {
 					name: "@acme/polls",
 					version: "1.2.0",
-					peerDependencies: { "@earendil-works/pi-roam": "^2" },
+					peerDependencies: { "@dani-k-51/a-pi-roam": "^2" },
 				}),
 				/needs Pi Roam \^2/,
 			],
@@ -276,7 +276,7 @@ describe("stage: npm", () => {
 				pluginFiles("acme.polls", {
 					name: "@acme/polls",
 					version: "1.2.0",
-					peerDependencies: { "@earendil-works/pi-roam": "nope" },
+					peerDependencies: { "@dani-k-51/a-pi-roam": "nope" },
 				}),
 				/can't be read/,
 			],
@@ -302,13 +302,13 @@ describe("stage: npm", () => {
 		}
 	});
 
-	it("warns of a package with no @earendil-works/pi-roam peer range", async () => {
+	it("warns of a package with no @dani-k-51/a-pi-roam peer range", async () => {
 		const files = { ...pluginFiles(), "package.json": JSON.stringify({ name: "@acme/polls", version: "1.2.0" }) };
 		const npm = await standInNpm({}, { "@acme/polls@1.2.0": await tarball(files) });
 		const result = staged(
 			await stage("npm:@acme/polls@1.2.0", undefined, await context({ npm: npm.command }), BACKGROUND_CONTEXT),
 		);
-		assert.deepEqual(result.warnings, ["@acme/polls declares no @earendil-works/pi-roam peer range"]);
+		assert.deepEqual(result.warnings, ["@acme/polls declares no @dani-k-51/a-pi-roam peer range"]);
 	});
 
 	it("refuses a tree holding a link, before anything reads it", async () => {
@@ -475,7 +475,7 @@ describe("stage: a folder", () => {
 	it("shows no control character of a manifest's text or a warning in its preview", async () => {
 		const dir = await temp();
 		const manifest = { title: "Mine\u0007", description: "One\u001b[1m two", version: "1\u0007" };
-		// No @earendil-works/pi-roam peer range: a warning naming the package.
+		// No @dani-k-51/a-pi-roam peer range: a warning naming the package.
 		await write(dir, {
 			...pluginFiles("ana.mine", undefined, manifest),
 			"package.json": JSON.stringify({ name: "name\u0007" }),

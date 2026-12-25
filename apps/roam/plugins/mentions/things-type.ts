@@ -4,7 +4,7 @@
 // per mention. The kind is written in agent form (`pi__markdown_documents__document`), as every listing the agents read names it. The
 // kind and the id are the mention's ids, on its block also where the agents can't open the thing.
 
-import type { ImageContent, TextContent } from "@earendil-works/pi-ai";
+import type { ImageContent, TextContent } from "@dani-k-51/a-pi-ai";
 import {
 	agentKind,
 	type Ctx,
@@ -14,8 +14,8 @@ import {
 	type PiRoamPrincipal,
 	type Reference,
 	type ThingKind,
-} from "@earendil-works/pi-roam/v1";
-import { getThing } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import { getThing } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { type ThingSubject, thingMentionType } from "./contract.ts";
 import { type Availability, type Budget, type MentionAttribute, mentionExpander } from "./contract.worker.ts";
 

@@ -4,7 +4,7 @@
 // facet adds a partial `de-AT` and `de` (`PARTIAL`), for the language's chain; and the probe's preference `Flag` and
 // Selection `Places`. Data only: every facet imports it.
 
-import { bool, editor, int, method, obj, opt, participant, type Translation } from "@earendil-works/pi-roam/v1";
+import { bool, editor, int, method, obj, opt, participant, type Translation } from "@dani-k-51/a-pi-roam/v1";
 import { Place } from "../../../src/api/v1/testing/places/contract.ts";
 import { hooksProbePlugin } from "./plugin.ts";
 

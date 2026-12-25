@@ -12,9 +12,9 @@ import { syncBuiltinESMExports } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/pi-roam/v1";
-import { ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { ids, testServer } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, withCancel } from "@dani-k-51/a-pi-roam/v1";
+import { ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, testServer } from "@dani-k-51/a-pi-roam/v1/testing";
 import { ObservedPlugins } from "../src/observed-plugins.ts";
 import { PluginSelection } from "../src/plugin-selection.ts";
 import { onlyBuiltIns } from "./support.ts";
@@ -25,7 +25,7 @@ async function workerPlugin(dir: string, name: string): Promise<void> {
 	await writeFile(join(dir, "plugin.json"), JSON.stringify({ name, title: "X", description: "X", version: "1.0.0" }));
 	await writeFile(
 		join(dir, "worker.ts"),
-		`import { defineFacet, plugin } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => { plugin("${name}"); });\n`,
+		`import { defineFacet, plugin } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => { plugin("${name}"); });\n`,
 	);
 }
 
@@ -36,7 +36,7 @@ async function serverPlugin(root: string, folder: string, name: string): Promise
 	await writeFile(join(dir, "plugin.json"), JSON.stringify({ name, version: "1.0.0", title: name, description: "x" }));
 	await writeFile(
 		join(dir, "server.ts"),
-		`import { defineFacet, plugin } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => { plugin("${name}"); });\n`,
+		`import { defineFacet, plugin } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => { plugin("${name}"); });\n`,
 	);
 	return dir;
 }
@@ -48,7 +48,7 @@ describe("the plugins' judgement on a server", () => {
 		});
 		await assert.rejects(
 			testServer({ leaveOut: onlyBuiltIns(), bases: "installed" }, context),
-			/pi-roam: the plugins could not be read: EMFILE: too many open files/,
+			/a-pi-roam: the plugins could not be read: EMFILE: too many open files/,
 			"the start says the plugins could not be read, and why",
 		);
 	});
@@ -66,7 +66,7 @@ describe("the plugins' judgement on a server", () => {
 				);
 				await writeFile(
 					join(dir, "server.ts"),
-					`import { defineFacet, plugin } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => { plugin("${name}"); });\n`,
+					`import { defineFacet, plugin } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => { plugin("${name}"); });\n`,
 				);
 			};
 			const applied = () =>
@@ -89,7 +89,7 @@ describe("the plugins' judgement on a server", () => {
 			// The selection's hook refuses the discovery: Chord installs nothing and the apply ships nothing.
 			await assert.rejects(
 				server.apply(context),
-				/pi-roam: the plugins could not be read: EMFILE/,
+				/a-pi-roam: the plugins could not be read: EMFILE/,
 				"nothing ships of an unjudged discovery",
 			);
 			assert.equal(applied(), "acme.x", "nothing recorded under another name");
@@ -119,7 +119,7 @@ describe("the plugins' judgement on a server", () => {
 				},
 				{ times: 1 },
 			);
-			await assert.rejects(server.apply(context), /pi-roam: the plugins could not be read: EMFILE/);
+			await assert.rejects(server.apply(context), /a-pi-roam: the plugins could not be read: EMFILE/);
 			const scripts = await runtime.workerScripts(context);
 			assert.equal(scripts.find((s) => s.plugin.name === "example")?.built.kind, "script");
 			assert.equal((await server.apply(context)).record.stopped, null);

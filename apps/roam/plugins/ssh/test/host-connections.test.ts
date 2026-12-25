@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import type { Connection, openProcess, RemoteExecutionEnv, SshConnectOptions } from "@earendil-works/pi-roam/v1/worker";
-import type { MachineProcess } from "@earendil-works/pi-roam/v1/worker/environments";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { Connection, openProcess, RemoteExecutionEnv, SshConnectOptions } from "@dani-k-51/a-pi-roam/v1/worker";
+import type { MachineProcess } from "@dani-k-51/a-pi-roam/v1/worker/environments";
 import { SshHost } from "../contract.ts";
 import { type HostConnecting, HostConnections } from "../host-connections.ts";
 import type { SshTarget } from "../own.ts";
@@ -16,7 +16,7 @@ import type { SshTarget } from "../own.ts";
 const BOX = ids.thing("box", SshHost);
 const WORKSPACE = ids.workspace("w1");
 const LOCATION = { machine: BOX, folder: ids.folder("/home/anna") };
-const TARGET: SshTarget = { host: "box", knownHostsFile: "/k", hostKeyAlias: "pi-roam-ssh-box", revision: 1 };
+const TARGET: SshTarget = { host: "box", knownHostsFile: "/k", hostKeyAlias: "a-pi-roam-ssh-box", revision: 1 };
 
 /** A stand-in connection: what it was made with, the connection, and how often it was closed. */
 type Made = { readonly options: SshConnectOptions; readonly connection: Connection; closes: number };

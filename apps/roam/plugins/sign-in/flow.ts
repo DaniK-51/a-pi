@@ -15,8 +15,8 @@ import {
 	type SignInId,
 	str,
 	type Tx,
-} from "@earendil-works/pi-roam/v1";
-import { People } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { People } from "@dani-k-51/a-pi-roam/v1/server";
 import { SignInFlow, SignIns } from "./contract.server.ts";
 import { signInPlugin } from "./plugin.ts";
 

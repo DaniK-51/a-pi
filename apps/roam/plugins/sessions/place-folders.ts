@@ -1,5 +1,5 @@
 // The session's folders source for what people with Read on a machine reach there (`PlaceFolders`,
-// `@earendil-works/pi-roam/v1/server/files`): where the session's main conversation and each subagent not archived work, on
+// `@dani-k-51/a-pi-roam/v1/server/files`): where the session's main conversation and each subagent not archived work, on
 // one machine, live from the agent thing's rows: the main conversation's own location, else the session's; a
 // subagent's own, else the main conversation's (its own, else the session's). Files asks it for every place: a
 // workspace that is no session has none (`SessionOf` names no agent thing for it). It reads the session's location,
@@ -7,10 +7,10 @@
 // conversation's own folder and put another in its place), and nothing of the conversations' activity: a subagent's
 // report changes none of what it reads. Its folders are a set, sorted, the same array while it is the same.
 
-import type { FacetHost, FolderPath, PiRoamPrincipal, SessionId } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { PLACE_FOLDERS_SOURCE, sameFolders } from "@earendil-works/pi-roam/v1/server/files";
+import type { FacetHost, FolderPath, PiRoamPrincipal, SessionId } from "@dani-k-51/a-pi-roam/v1";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { PLACE_FOLDERS_SOURCE, sameFolders } from "@dani-k-51/a-pi-roam/v1/server/files";
 import type { ConversationSetting, LocationOrNull } from "./contract.ts";
 import { sessionsPlugin } from "./plugin.ts";
 import { SessionOf } from "./session-access.ts";

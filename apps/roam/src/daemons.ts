@@ -1,7 +1,7 @@
-// pi-env's daemons as Pi Roam finds them (`piEnvDaemons`): a directory laid out as pi-env's `bin/`.
+// a-pi-env's daemons as Pi Roam finds them (`piEnvDaemons`): a directory laid out as a-pi-env's `bin/`.
 // `PI_ROAM_PI_ENV_DAEMONS` (the gates, a developer), when set, is the only place; set but naming no directory throws,
 // empty too. Without it, this machine's daemon is a checkout's cargo build, so a developer's change to the daemon runs,
-// else the installed pi-env package's own `bin/` (pi-env's code is bundled into Pi Roam's, so its own `packagedDaemon`
+// else the installed a-pi-env package's own `bin/` (a-pi-env's code is bundled into Pi Roam's, so its own `packagedDaemon`
 // would look in Pi Roam's folder). Another system's daemon never comes from a checkout's build, which is this machine's
 // only. Resolved at each call: a facet's setup calls it (a registry is no setup's to read), so the environments plugin
 // can refuse the start under `PI_ROAM_LOCAL_PI_ENV=1` with no daemon.
@@ -10,7 +10,7 @@ import { realpathSync, type Stats, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-/** pi-env's daemons as Pi Roam finds them now. */
+/** a-pi-env's daemons as Pi Roam finds them now. */
 export type PiEnvDaemons = {
 	/** This machine's daemon; `undefined` where none is found (a checkout without a build, an unsupported system). */
 	readonly local: string | undefined;
@@ -18,13 +18,13 @@ export type PiEnvDaemons = {
 	for(system: System): string | undefined;
 };
 
-/** A system as pi-env's `bin/` names it. */
+/** A system as a-pi-env's `bin/` names it. */
 export type System = { readonly platform: "linux" | "android" | "darwin" | "windows"; readonly arch: "x64" | "arm64" };
 
 /**
  * Where Pi Roam looks for daemons: the variable's value (`named`, `undefined` when unset), the cargo target directory
- * beside the installed pi-env's sources (`checkout`: there only in a checkout), the installed pi-env's `bin/`
- * (`installed`), and this machine as pi-env names it (`system`).
+ * beside the installed a-pi-env's sources (`checkout`: there only in a checkout), the installed a-pi-env's `bin/`
+ * (`installed`), and this machine as a-pi-env names it (`system`).
  */
 export type DaemonPlaces = {
 	readonly named: string | undefined;
@@ -34,8 +34,8 @@ export type DaemonPlaces = {
 };
 
 /**
- * pi-env's daemons now: only `PI_ROAM_PI_ENV_DAEMONS`'s directory when it is set (set but no directory throws), else a
- * checkout's cargo build, then the installed pi-env's `bin/`.
+ * a-pi-env's daemons now: only `PI_ROAM_PI_ENV_DAEMONS`'s directory when it is set (set but no directory throws), else a
+ * checkout's cargo build, then the installed a-pi-env's `bin/`.
  */
 export function piEnvDaemons(): PiEnvDaemons {
 	const env = packageRoot();
@@ -74,7 +74,7 @@ function sameSystem(a: System, b: System): boolean {
 	return a.platform === b.platform && a.arch === b.arch;
 }
 
-/** A Node platform and architecture as pi-env's `bin/` names them; `undefined` for a system pi-env ships none for. */
+/** A Node platform and architecture as a-pi-env's `bin/` names them; `undefined` for a system a-pi-env ships none for. */
 export function systemOf(platform: NodeJS.Platform, arch: NodeJS.Architecture): System | undefined {
 	const named = platform === "win32" ? "windows" : platform;
 	if (named !== "linux" && named !== "android" && named !== "darwin" && named !== "windows") return undefined;
@@ -85,7 +85,7 @@ export function systemOf(platform: NodeJS.Platform, arch: NodeJS.Architecture): 
 /** The variable's directory through links: a trust boundary (the environment), refused loudly when it is none. */
 function namedDirectory(named: string): string {
 	if (named === "" || statOf(named)?.isDirectory() !== true) {
-		throw new Error(`pi-roam: PI_ROAM_PI_ENV_DAEMONS names no directory: "${named}"`);
+		throw new Error(`a-pi-roam: PI_ROAM_PI_ENV_DAEMONS names no directory: "${named}"`);
 	}
 	return realpathSync(named);
 }
@@ -104,24 +104,24 @@ function statOf(path: string): Stats | undefined {
 	}
 }
 
-/** The daemon of `system` in a directory laid out as pi-env's `bin/`. */
+/** The daemon of `system` in a directory laid out as a-pi-env's `bin/`. */
 function inDirectory(directory: string, system: System): string {
-	return join(directory, `pi-env-${system.platform}-${system.arch}`, daemonFile(system));
+	return join(directory, `a-pi-env-${system.platform}-${system.arch}`, daemonFile(system));
 }
 
 /** The daemon's file name on `system`. */
 function daemonFile(system: System): string {
-	return system.platform === "windows" ? "pi-env.exe" : "pi-env";
+	return system.platform === "windows" ? "a-pi-env.exe" : "a-pi-env";
 }
 
 /**
- * The installed pi-env package's root, resolved from this module (the base's bundle in a release, a checkout's source):
- * its entry module (`src/index.ts` from source, `dist/index.js` built) is one folder below it. `undefined` when pi-env
+ * The installed a-pi-env package's root, resolved from this module (the base's bundle in a release, a checkout's source):
+ * its entry module (`src/index.ts` from source, `dist/index.js` built) is one folder below it. `undefined` when a-pi-env
  * is not installed.
  */
 function packageRoot(): string | undefined {
 	try {
-		return dirname(dirname(fileURLToPath(import.meta.resolve("@earendil-works/pi-env"))));
+		return dirname(dirname(fileURLToPath(import.meta.resolve("@dani-k-51/a-pi-env"))));
 	} catch {
 		return undefined;
 	}

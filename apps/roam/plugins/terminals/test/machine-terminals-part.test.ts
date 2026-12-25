@@ -1,7 +1,7 @@
 // A machine's terminals in its Settings (`machine-terminals-part.tsx`), in a browser at a desktop's width: a kept
 // terminal's session the reader can't see is named as such in plain text, with nothing to press (an open would be
 // refused and replace the Settings with "Not available"), and the page sends no `Locate` for it. The visible session's
-// button, opening it at the click: `pane.test.ts` ("a machine's terminals in its Settings"). Needs This device's pi-env
+// button, opening it at the click: `pane.test.ts` ("a machine's terminals in its Settings"). Needs This device's a-pi-env
 // daemon (testing.md "Commands"). The phone's run, in component tests: `machine-terminals-part.component.test.tsx`.
 // Skipped without `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 
@@ -16,11 +16,11 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Project } from "@dani-k-51/a-pi-roam/v1/coding";
+import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -31,7 +31,7 @@ import {
 	TEST_MODEL_PROVIDER,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { pathTo, recordFrames, sentHolds } from "../../../test/page-tools.ts";
 import { starterOpensWith } from "../../../test/starter-coding.ts";
 import { BY } from "../../../test/things/kind-server.ts";
@@ -43,7 +43,7 @@ describe("a kept terminal's session the reader can't see", { skip: BROWSER_SKIP 
 		// The terminal's shell, as the terminals suite runs it.
 		process.env.SHELL = "/bin/sh";
 		process.env.ENV = "";
-		const dir = await mkdtemp(join(tmpdir(), "pi-roam-kept-hidden-"));
+		const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-kept-hidden-"));
 		let pi: WorkspaceId | undefined;
 		let page: OpenedPage | undefined;
 		let hidden = "";

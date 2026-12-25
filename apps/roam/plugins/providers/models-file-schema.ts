@@ -1,8 +1,8 @@
 // models.json's shape, pi's format (shared: server and page). Two sets: the file's root as the config file reader checks
 // it (closed, so a misspelt `providers` is a problem, never "no providers"; each entry a raw subtree), and pi's open
-// shapes of a provider, a model and a model override, built from pi-ai's own parts as pi's `model-config.ts` builds
+// shapes of a provider, a model and a model override, built from a-pi-ai's own parts as pi's `model-config.ts` builds
 // them, which the one semantic check (`check-config.ts`) applies to each entry and to every configuration the app writes.
-// Configuration pieces stay JSON records on the wire and in storage: a change of pi-ai's schemas changes no contract.
+// Configuration pieces stay JSON records on the wire and in storage: a change of a-pi-ai's schemas changes no contract.
 
 import {
 	arr,
@@ -23,7 +23,7 @@ import {
 	ThinkingLevelMapSchema,
 	unknown,
 	unsafe,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 
 /** models.json as the config file reader checks it: `providers` required, each entry checked by its owner. */
 export const ModelsFileRoot = obj({ providers: map(unknown()) });
@@ -51,7 +51,7 @@ const Positive = unsafe<number>({ type: "number", exclusiveMinimum: 0 });
 /** Request headers, by name (an empty value allowed, as pi). */
 const Headers = map(str());
 
-/** pi-ai's cost with every rate optional, for an override that changes some of them. */
+/** a-pi-ai's cost with every rate optional, for an override that changes some of them. */
 const PartialModelCost = unsafe<Partial<Static<typeof ModelCostSchema>>>(withoutRequired(ModelCostSchema));
 
 /** A custom model of a provider, as pi takes it. */

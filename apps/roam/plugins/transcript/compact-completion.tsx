@@ -2,10 +2,10 @@
 // start of a message in a conversation whose reader has Configure there. A pick inserts `/compact ` as plain text; the
 // composer runs it at the send (`compact-command.ts`).
 
-import type { FacetSelf } from "@earendil-works/pi-roam/v1";
-import { rankLabel } from "@earendil-works/pi-roam/v1/mentions";
-import { AgentConversation, COMPACT_COMMAND } from "@earendil-works/pi-roam/v1/sessions";
-import { useHeld, useMessages } from "@earendil-works/pi-roam/v1/web";
+import type { FacetSelf } from "@dani-k-51/a-pi-roam/v1";
+import { rankLabel } from "@dani-k-51/a-pi-roam/v1/mentions";
+import { AgentConversation, COMPACT_COMMAND } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { useHeld, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 import { useEffect } from "react";
 import { composerPart, type TextSourceProps } from "./contract.web.ts";
 import { messages } from "./messages.ts";

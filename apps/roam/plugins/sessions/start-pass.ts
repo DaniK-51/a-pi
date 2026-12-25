@@ -23,7 +23,7 @@ import {
 	type SessionId,
 	sessionOf,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	ServerRuntime,
 	Things,
@@ -31,7 +31,7 @@ import {
 	WorkerRunners,
 	type WorkerRunnerWrap,
 	WorkerRunnerWraps,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1/server";
 import { SessionStart } from "./contract.ts";
 import { pages } from "./pages.ts";
 import { sessionsPlugin } from "./plugin.ts";

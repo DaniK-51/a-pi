@@ -3,7 +3,7 @@
 // provider's id), the part asked to be given again; `ready` resolves once `SessionModels` is complete and those are
 // in, and fails naming the providers still loading when cancelled; a model not offered is reported and not waited for;
 // a request takes its auth from the thing's `authorize` (the agent's), runs on the kind's request code (loaded once,
-// at the first request) with pi-ai's provider id restored, and a model dropped since is refused, never sent; a
+// at the first request) with a-pi-ai's provider id restored, and a model dropped since is refused, never sent; a
 // configuration that changes a definition no row shows (a new composition) fetches it again, and a request binds to
 // the new one. Design §5's worker cases: a failing key command shows its problem, the provider still available, and
 // a repair's next request clears it; a definition change its summary doesn't show goes out with its auth; a route
@@ -30,9 +30,9 @@ import {
 	type SessionId,
 	until,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { conversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { conversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import {
 	type AssistantMessage,
 	createModels,
@@ -44,8 +44,8 @@ import {
 	MemoryStorage,
 	ROOT_CONVERSATION_ID,
 	withChordHost,
-} from "@earendil-works/pi-roam/v1/worker";
-import type { InterfaceHeld, SessionObjects, SessionSettings } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker";
+import type { InterfaceHeld, SessionObjects, SessionSettings } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { alive, publishPid, startedPid } from "../../../test/program.ts";
 import { eventually } from "../../../test/until.ts";
 import { CacheWarming } from "../cache-warming.ts";
@@ -197,7 +197,7 @@ describe("the models in use", () => {
 		});
 	});
 
-	it("runs a request on the request code, loaded once, with the thing's auth and pi-ai's provider id", async () => {
+	it("runs a request on the request code, loaded once, with the thing's auth and a-pi-ai's provider id", async () => {
 		await withSession(async ({ session, held, models }) => {
 			const code = recordingCode();
 			const inUse = new ModelsInUse(
@@ -860,7 +860,7 @@ describe("a request whose configuration moves while its key resolves", () => {
 	// came, failing after the request's budget instead of sending with the current key.
 	it("goes out with the current key when the model's definition stayed the same", async () => {
 		await withSession(async ({ session, held, models }) => {
-			const dir = await mkdtemp(join(tmpdir(), "pi-roam-key-change-"));
+			const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-key-change-"));
 			const { context: give, cancel } = withCancel(context);
 			try {
 				const model = models[0]!;
@@ -934,7 +934,7 @@ type Requests = {
  */
 async function requesting(chosen: (models: readonly ModelId[]) => ModelId, fn: (r: Requests) => Promise<void>) {
 	await withSession(async ({ session, held, models }) => {
-		const dir = await mkdtemp(join(tmpdir(), "pi-roam-worker-requests-"));
+		const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-worker-requests-"));
 		const { context: give, cancel } = withCancel(context);
 		try {
 			const store = await s.host.get(ModelProviderStore, {}, context);

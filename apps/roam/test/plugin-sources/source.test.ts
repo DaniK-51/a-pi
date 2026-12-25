@@ -8,7 +8,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT, type PluginSourceKey } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT, type PluginSourceKey } from "@dani-k-51/a-pi-roam/v1";
 import {
 	folderKind,
 	parseSource,
@@ -287,7 +287,7 @@ describe("symlinkName", () => {
 
 describe("folderKind", () => {
 	it("tells one repository, a folder of several, and neither apart", async () => {
-		const root = await mkdtemp(join(tmpdir(), "pi-roam-folder-kind-"));
+		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-folder-kind-"));
 		try {
 			const one = join(root, "one");
 			await mkdir(join(one, "src"), { recursive: true });

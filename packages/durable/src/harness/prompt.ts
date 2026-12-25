@@ -1,11 +1,11 @@
-import type { Context } from "@earendil-works/chord/context";
-import type { Message, SystemMessage, Tool } from "@earendil-works/pi-ai";
+import type { Context } from "@dani-k-51/chord/context";
+import type { Message, SystemMessage, Tool } from "@dani-k-51/a-pi-ai";
 import {
 	getCurrentTools,
 	getToolStateChanges,
 	type ToolStateChanges,
 	toToolDeclaration,
-} from "@earendil-works/pi-ai/utils/transcript";
+} from "@dani-k-51/a-pi-ai/utils/transcript";
 import { SystemEntry } from "../entries.ts";
 import type { ContextEdit, TypedEntryDraft } from "../types.ts";
 import type { ContextView, PromptInput, PromptSection, ToolRegistration } from "./types.ts";
@@ -61,7 +61,7 @@ type SystemDraft = TypedEntryDraft<never>;
  * - A head marker with no later `pi.system` entry in context: a complete baseline in the desired order that omits every
  *   retained earlier `pi.system` entry, written even when it restates the replayed values.
  * - Otherwise the minimal section patch (changed values, new sections, `null` removals) with the minimal tool changes
- *   (pi-ai's `getToolStateChanges`, as the coding agent declares them: new and changed declarations added, gone and
+ *   (a-pi-ai's `getToolStateChanges`, as the coding agent declares them: new and changed declarations added, gone and
  *   changed ones removed). A section keeps the place the model has it in, also when its value changes; a new one or one
  *   that comes back appends. A tool keeps its place unless its declaration changed: new and changed ones append. So
  *   the shown order may differ from the desired one until the next baseline (restating everything to restore the order

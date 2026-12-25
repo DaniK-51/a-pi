@@ -4,9 +4,9 @@
 // they show; Inbox is the frame's (`rail-inbox.tsx`), left to the host's menu in the shared phone bar; the things switch
 // is the rail model's.
 
-import { PI_WORKSPACE } from "@earendil-works/pi-roam/v1";
-import { useLinks, useWorkspace } from "@earendil-works/pi-roam/v1/web";
-import { useSharedPhoneBar } from "@earendil-works/pi-roam/v1/web/chrome";
+import { PI_WORKSPACE } from "@dani-k-51/a-pi-roam/v1";
+import { useLinks, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
+import { useSharedPhoneBar } from "@dani-k-51/a-pi-roam/v1/web/chrome";
 import { useMemo } from "react";
 import { RailFootView } from "./contract.web.ts";
 import { useRailInbox } from "./rail-inbox.tsx";

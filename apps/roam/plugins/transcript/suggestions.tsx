@@ -23,16 +23,16 @@ import {
 	type ComposerSuggestionMatch,
 	type ComposerSuggestionsChangeReason,
 	type ComposerSuggestionTrigger,
-} from "@earendil-works/elanor-react";
-import type { JsonValue, TableItem } from "@earendil-works/pi-roam/v1";
-import type { MentionScope, MentionTypeName, MentionWhere } from "@earendil-works/pi-roam/v1/mentions";
+} from "@dani-k-51/elanor-react";
+import type { JsonValue, TableItem } from "@dani-k-51/a-pi-roam/v1";
+import type { MentionScope, MentionTypeName, MentionWhere } from "@dani-k-51/a-pi-roam/v1/mentions";
 import {
 	ChevronRightIcon,
 	useMessages,
 	useMessageText,
 	useNarrowViewport,
 	useRegistry,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	type Found,
 	groupOrder,
@@ -43,7 +43,7 @@ import {
 	MentionTypes,
 	type ShownGroup,
 	useReportedList,
-} from "@earendil-works/pi-roam/v1/web/mentions";
+} from "@dani-k-51/a-pi-roam/v1/web/mentions";
 import {
 	type ComponentType,
 	memo,

@@ -16,11 +16,11 @@ import {
 	type SessionId,
 	sessionOf,
 	Workspace,
-} from "@earendil-works/pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { ThingPart, type ThingSettingsProps } from "@earendil-works/pi-roam/v1/web";
-import { SharePartsAt } from "@earendil-works/pi-roam/v1/web/things";
-import { type CardCall, ToolCards } from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@dani-k-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { ThingPart, type ThingSettingsProps } from "@dani-k-51/a-pi-roam/v1/web";
+import { SharePartsAt } from "@dani-k-51/a-pi-roam/v1/web/things";
+import { type CardCall, ToolCards } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { ownerCalls } from "../../../test/owner-calls.node.ts";
 import { gone, present, type Tree, worldPage } from "../../../test/world-page.tsx";

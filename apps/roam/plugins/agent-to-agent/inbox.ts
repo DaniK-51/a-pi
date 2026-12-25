@@ -3,7 +3,7 @@
 // and writer of the store's inboxes: `SessionInbox` (`inbox-object.ts`), the facts and other plugins' server code
 // (`contract.server.ts`) come through it.
 
-import { type Ctx, invalid, type PiRoamPrincipal, type SessionId } from "@earendil-works/pi-roam/v1";
+import { type Ctx, invalid, type PiRoamPrincipal, type SessionId } from "@dani-k-51/a-pi-roam/v1";
 import type { Inbox, InboxState } from "./contract.ts";
 import { A2AStore } from "./own.server.ts";
 import { forgetRemoved } from "./removed.ts";

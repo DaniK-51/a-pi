@@ -13,8 +13,8 @@ import {
 	obj,
 	plugin,
 	str,
-} from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { LineInfos } from "../../src/things/line-infos.ts";
 import { collected } from "../until.ts";
 import { probe, probeKinds } from "./world-probe.ts";

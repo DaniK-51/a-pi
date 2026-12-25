@@ -3,7 +3,7 @@
 // its ink spans the lockup from the symbol's left edge to the M's right at any width and in any language; below a floor
 // size it keeps the floor and wraps instead.
 
-import { Sentence, slot, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { Sentence, slot, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 import { type CSSProperties, type Ref, type RefObject, useLayoutEffect, useRef } from "react";
 import styles from "./hero.module.css";
 import { ROAM_LETTERS, SYMBOL } from "./intro-blocks.ts";

@@ -10,7 +10,7 @@ import type {
 	MessageData,
 	PiRoamPrincipal,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { thingsPlugin } from "./plugin.ts";
 
 /** One option's offer for one move: its line, whether it is on at first, and its step after the move. */

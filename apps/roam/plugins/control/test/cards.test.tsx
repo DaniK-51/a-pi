@@ -6,9 +6,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 // Runs in a page: what it calls comes from a component's module.
-import "@earendil-works/pi-roam/v1/testing/component";
-import type { MessageData, MessageParam, SessionId } from "@earendil-works/pi-roam/v1";
-import type { CallStatus, CardArgs, CardCall, ToolCard } from "@earendil-works/pi-roam/v1/web/transcript";
+import "@dani-k-51/a-pi-roam/v1/testing/component";
+import type { MessageData, MessageParam, SessionId } from "@dani-k-51/a-pi-roam/v1";
+import type { CallStatus, CardArgs, CardCall, ToolCard } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 
 import { INSTALL_CARD, REMOVE_CARD, RETRY_CARD, SWITCH_CARD, UPDATE_CARD } from "../cards.tsx";
 import { SWITCH_TOOL } from "../tool-names.ts";

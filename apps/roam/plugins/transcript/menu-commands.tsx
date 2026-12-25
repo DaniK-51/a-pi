@@ -10,9 +10,9 @@
 // [instructions]`): its one item compacts, with what is typed as the instructions, through the composer's action on the
 // feed, which keeps the feed held while the compaction is out (10-60 s), so leaving the session meanwhile cuts nothing.
 
-import type { Context, FacetSelf } from "@earendil-works/pi-roam/v1";
-import { rankLabel } from "@earendil-works/pi-roam/v1/mentions";
-import type { Compact } from "@earendil-works/pi-roam/v1/sessions";
+import type { Context, FacetSelf } from "@dani-k-51/a-pi-roam/v1";
+import { rankLabel } from "@dani-k-51/a-pi-roam/v1/mentions";
+import type { Compact } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	CheckIcon,
 	type Command,
@@ -24,9 +24,9 @@ import {
 	useCommand,
 	useMessages,
 	VisibilityIcon,
-} from "@earendil-works/pi-roam/v1/web";
-import { CommandGroup, CommandItem, useCommandMenuQuery } from "@earendil-works/pi-roam/v1/web/commands";
-import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { CommandGroup, CommandItem, useCommandMenuQuery } from "@dani-k-51/a-pi-roam/v1/web/commands";
+import { usePreference } from "@dani-k-51/a-pi-roam/v1/web/preferences";
 import { type Detail, DetailLevel } from "./detail.ts";
 import { messages } from "./messages.ts";
 import { transcriptPlugin } from "./plugin.ts";

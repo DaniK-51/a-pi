@@ -1,11 +1,11 @@
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { getKeybindings, setKeybindings } from "@earendil-works/pi-tui";
+import { getKeybindings, setKeybindings } from "@dani-k-51/a-pi-tui";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@earendil-works/pi-tui", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("@earendil-works/pi-tui")>();
+vi.mock("@dani-k-51/a-pi-tui", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@dani-k-51/a-pi-tui")>();
 	class FakeTui {
 		terminal = { rows: 24 };
 		setClearOnShrink() {}

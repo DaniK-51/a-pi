@@ -1,7 +1,7 @@
 // The canvas plugin's texts people see: its ticks' labels, the refusals a person can cause, the board view's words
 // and its tools' cards.
 
-import { formatNumber } from "@earendil-works/pi-roam/v1";
+import { formatNumber } from "@dani-k-51/a-pi-roam/v1";
 import { canvasPlugin } from "./plugin.ts";
 
 /** The canvas plugin's texts, by key. */

@@ -1,7 +1,7 @@
 // French catalog for pi.terminals.
 
-import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/terminals";
+import { formatNumber, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/terminals";
 
 export const catalog = {
 	namespace: "pi.terminals",
@@ -83,7 +83,7 @@ export const catalog = {
 		cardTerminalTitle: (window: number) => `Terminal ${window}`,
 		cardOpen: (title: string) => `Ouvrir ${title}`,
 		restarting: "Les terminaux redémarrent. Réessayez dans un instant.",
-		noKeptTerminals: "Cette machine ne peut pas conserver de terminaux : il lui faut un daemon pi-env plus récent.",
+		noKeptTerminals: "Cette machine ne peut pas conserver de terminaux : il lui faut un daemon a-pi-env plus récent.",
 		folderMissing: (path: string) => `Il n’y a pas de dossier ${path} sur cette machine.`,
 		notAFolder: (path: string) => `${path} est un fichier, pas un dossier.`,
 		folderUnreadable: (path: string, why: string) => `Impossible de lire le dossier ${path} : ${why}`,

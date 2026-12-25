@@ -11,11 +11,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { ids, TEST_MODEL_PROVIDER, type TestHarness, testHarness, within } from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-roam/v1/worker";
+import { BACKGROUND_CONTEXT as context, until } from "@dani-k-51/a-pi-roam/v1";
+import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, TEST_MODEL_PROVIDER, type TestHarness, testHarness, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-roam/v1/worker";
 import { alive as processAlive } from "../../../test/program.ts";
 import { harnessBuiltIns } from "../../../test/support.ts";
 import { kindE2E } from "../../../test/things/kind-e2e.ts";
@@ -40,7 +40,7 @@ describe("an mcp.json server under a lock, across a reload of the mcp worker fac
 		"stays stopped while locked off after the reload, and answers again once the lock turns it on",
 		BUILDS,
 		async () => {
-			const folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-mcp-reload-")));
+			const folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-mcp-reload-")));
 			const home = process.env.HOME;
 			// This device resolves `~` with the home of the process.
 			process.env.HOME = join(folder, "home");

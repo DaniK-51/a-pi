@@ -5,10 +5,10 @@
 //   2, alternating) timed from the holding's value to its extension installed, the registry's publications per apply,
 //   the heap's growth after GC per apply over 1,000 such applies, and the heap one installed part keeps (1,000 kinds
 //   against none).
-// - Session workers of launched `pi-roam server`s (this checkout's source, or the release with `--release <dir>`), 10
+// - Session workers of launched `a-pi-roam server`s (this checkout's source, or the release with `--release <dir>`), 10
 //   at a time, every one from the same release, flags and compile cache: idle without the harness plugin (a release
 //   copy without it), with the harness and nothing held, with the bench plugin (`plugins/hbench/`: a model provider
-//   whose provider is pi-ai's real Anthropic provider against a local HTTPS stub, `support/stub.ts`, and two tools)
+//   whose provider is a-pi-ai's real Anthropic provider against a local HTTPS stub, `support/stub.ts`, and two tools)
 //   loading its provider at start; then with the provider loaded on its first request (`lazyStream`, as the providers
 //   plugin's): a worker's start until its harness resumed (the first cold), idle, a streamed answer, a burst of 20
 //   turns (two in three with a tool call), V8's heap against the rest after it, and images through the worker's
@@ -35,17 +35,17 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
-import { agentTool, BACKGROUND_CONTEXT as context, plugin, type TableItem } from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { createRegistry } from "@earendil-works/pi-roam/v1/worker";
+import { agentTool, BACKGROUND_CONTEXT as context, plugin, type TableItem } from "@dani-k-51/a-pi-roam/v1";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import { createRegistry } from "@dani-k-51/a-pi-roam/v1/worker";
 import type {
 	HarnessEffects,
 	Holding as Held,
 	HeldThing,
 	ThingHarness,
-} from "@earendil-works/pi-roam/v1/worker/harness";
-import { defineTool } from "@earendil-works/pi-roam/v1/worker/harness";
-import { obj } from "@earendil-works/pi-schema";
+} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+import { defineTool } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+import { obj } from "@dani-k-51/a-pi-schema";
 import { build } from "esbuild";
 import { AgentParts } from "../plugins/harness/agent-parts.ts";
 import { COMMAND, WORKER_V8_FLAGS } from "../src/install.ts";
@@ -62,11 +62,11 @@ type Holding = { apply(grant: number): void; publications(): number };
 
 const { release } = parseArgs({ options: { release: { type: "string" } } }).values;
 
-/** Node's arguments that run `pi-roam`: the release installed in `--release`, else this checkout's source. */
+/** Node's arguments that run `a-pi-roam`: the release installed in `--release`, else this checkout's source. */
 const ROAM =
 	release === undefined
 		? COMMAND
-		: [join(release, "install", "node_modules", "@earendil-works", "pi-roam", "dist", "pi-roam.js")];
+		: [join(release, "install", "node_modules", "@DaniK-51", "a-pi-roam", "dist", "a-pi-roam.js")];
 console.log(
 	`Pi Roam from ${release === undefined ? "source" : `the release in ${release}`}, Node ${process.versions.node}`,
 );
@@ -204,7 +204,7 @@ const HBENCH = {
  * idle, the stream, the burst and the image, not the starts.
  */
 async function workers(): Promise<void> {
-	const root = await mkdtemp(join(tmpdir(), "pi-roam-bench-harness-"));
+	const root = await mkdtemp(join(tmpdir(), "a-pi-roam-bench-harness-"));
 	const stub = await startStub(root);
 	const env = {
 		...process.env,
@@ -334,7 +334,7 @@ async function processorAlone(): Promise<void> {
 	const flags = release === undefined ? ["--conditions=source", ...WORKER_V8_FLAGS] : WORKER_V8_FLAGS;
 	// Each process ends by itself after 90 s, whatever happens to the bench.
 	const idle = "setTimeout(() => process.exit(0), 90_000);";
-	const made = `const { createNodePiImages } = await import("@earendil-works/pi-durable/images/pi-images/node"); globalThis.images = await createNodePiImages({ worker: false }); ${idle}`;
+	const made = `const { createNodePiImages } = await import("@dani-k-51/a-pi-durable/images/pi-images/node"); globalThis.images = await createNodePiImages({ worker: false }); ${idle}`;
 	for (const [name, code] of [
 		["a bare Node process with the worker's flags, idle", idle],
 		["the same, Durable's image processor made", made],
@@ -402,8 +402,8 @@ async function heapAndNative(fleet: Fleet, when: string, readings: readonly numb
 async function withoutHarness(release: string, root: string): Promise<string[]> {
 	const copy = join(root, "release-without-harness");
 	await run("cp", ["-al", join(release, "install"), copy]);
-	await rm(join(copy, "node_modules", "@earendil-works", "pi-roam", "plugins", "harness"), { recursive: true });
-	return [join(copy, "node_modules", "@earendil-works", "pi-roam", "dist", "pi-roam.js")];
+	await rm(join(copy, "node_modules", "@DaniK-51", "a-pi-roam", "plugins", "harness"), { recursive: true });
+	return [join(copy, "node_modules", "@DaniK-51", "a-pi-roam", "dist", "a-pi-roam.js")];
 }
 
 /** Runs `command` with `args`, at most 120 s; throws unless it exits 0. */
@@ -414,7 +414,7 @@ function run(command: string, args: readonly string[]): Promise<void> {
 }
 
 /**
- * Writes the bench plugin's request code (`plugins/hbench/worker.ts`): pi-ai's Anthropic provider of this checkout,
+ * Writes the bench plugin's request code (`plugins/hbench/worker.ts`): a-pi-ai's Anthropic provider of this checkout,
  * bundled with its SDK into one CommonJS file of the plugin, outside its script, which the worker loads with Node on
  * the first request (or at start for the eager row).
  */

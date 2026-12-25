@@ -1,8 +1,8 @@
 // An icon button at the foot of a file in the File pane (Download): Elanor's ghost icon button, named by its label,
 // which its tooltip shows too; on a phone a full touch target around the icon.
 
-import { IconButton, Tooltip } from "@earendil-works/elanor-react";
-import { useNarrowViewport } from "@earendil-works/pi-roam/v1/web";
+import { IconButton, Tooltip } from "@dani-k-51/elanor-react";
+import { useNarrowViewport } from "@dani-k-51/a-pi-roam/v1/web";
 import type { ReactNode } from "react";
 import styles from "./files.module.css";
 

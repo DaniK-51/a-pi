@@ -1,4 +1,4 @@
-// The bodies of the `pi-roam plugin` commands (`src/plugin-kit/commands.ts`): `check` prints one line per finding and
+// The bodies of the `a-pi-roam plugin` commands (`src/plugin-kit/commands.ts`): `check` prints one line per finding and
 // exits 1 on an error, 0 on warnings alone or none; `--json` prints the findings; a folder that isn't there exits 1.
 // `new` against a stand-in Pi: no Pi, made here; a Pi running, `plugin-new` asked with the checked request and its
 // lines printed; a reply lost after the request is "may have been made", never written here as well; `--release` writes a
@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
 import { inOneDirectory } from "../src/files.ts";
 import { ROOT, version } from "../src/install.ts";
 import type { Reply, ServerAnswer, ServerRequest } from "../src/local-socket.ts";
@@ -22,13 +22,13 @@ import { NO_PLUGIN_POLICY } from "../src/plugin-policy.ts";
 /** The example plugin, the scaffold's output: a repository with no finding. */
 const HELLO = fileURLToPath(new URL("../examples/hello", import.meta.url));
 
-describe("pi-roam plugin check", () => {
+describe("a-pi-roam plugin check", () => {
 	it("exits 0 with no findings on the example, 1 with each error's line, 0 on a warning alone; --json", async (t) => {
 		assert.deepEqual(await pluginCheckCommand(HELLO, false, version(), context), {
 			output: `${HELLO}: no findings\n`,
 			code: 0,
 		});
-		const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-commands-")));
+		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-commands-")));
 		t.after(() => rm(dir, { recursive: true, force: true }));
 		await cp(HELLO, dir, { recursive: true });
 		await writeFile(join(dir, "README.md"), "# Other\n\nA starter plugin.\n");
@@ -47,7 +47,7 @@ describe("pi-roam plugin check", () => {
 			},
 		]);
 		assert.deepEqual(await pluginCheckCommand(join(dir, "gone"), false, version(), context), {
-			output: `pi-roam: ${join(dir, "gone")} is no folder\n`,
+			output: `a-pi-roam: ${join(dir, "gone")} is no folder\n`,
 			code: 1,
 		});
 		assert.deepEqual(JSON.parse((await pluginCheckCommand(join(dir, "gone"), true, version(), context)).output), [
@@ -58,7 +58,7 @@ describe("pi-roam plugin check", () => {
 
 /** A scratch folder (a real path), removed after the test. */
 async function scratch(t: { after: (fn: () => Promise<void>) => void }): Promise<string> {
-	const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-new-")));
+	const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-new-")));
 	t.after(() => rm(dir, { recursive: true, force: true }));
 	return dir;
 }
@@ -105,7 +105,7 @@ const RUNNING: Reply<ServerAnswer> = {
 	},
 };
 
-describe("pi-roam plugin new", () => {
+describe("a-pi-roam plugin new", () => {
 	it("makes the repository here with no Pi, saying how to install it; a dashed name warns", async (t) => {
 		const dir = await scratch(t);
 		const { pi, asked } = standInPi(dir, undefined);
@@ -118,14 +118,14 @@ describe("pi-roam plugin new", () => {
 			output: [
 				`made ${join(dir, "reading-list")}`,
 				"warning: reading-list reads reading_list in a kind's tool names: acme__reading_list__counter__increment",
-				`start the Pi, then: pi-roam plugin install ${join(dir, "reading-list")}`,
+				`start the Pi, then: a-pi-roam plugin install ${join(dir, "reading-list")}`,
 				"",
 			].join("\n"),
 			code: 0,
 		});
 		assert.deepEqual(asked, []);
 		const pkg = JSON.parse(await readFile(join(dir, "reading-list", "package.json"), "utf8"));
-		assert.deepEqual(pkg.peerDependencies, { "@earendil-works/pi-roam": "^1.12.0" });
+		assert.deepEqual(pkg.peerDependencies, { "@dani-k-51/a-pi-roam": "^1.12.0" });
 	});
 
 	it("asks the running Pi's plugin-new with the checked request and prints its lines; exit 1 when it failed", async (t) => {
@@ -163,7 +163,7 @@ describe("pi-roam plugin new", () => {
 		const { pi, asked } = standInPi(dir, [RUNNING, { kind: "none" }]);
 		const run = await pluginNewCommand({ folder: "polls", name: "acme.polls", description: "P." }, pi, context);
 		assert.deepEqual(run, {
-			output: `pi-roam: no answer from the Pi: the folder may have been made: ${join(dir, "polls")}\n`,
+			output: `a-pi-roam: no answer from the Pi: the folder may have been made: ${join(dir, "polls")}\n`,
 			code: 1,
 		});
 		assert.equal(asked.length, 2);
@@ -193,12 +193,12 @@ describe("pi-roam plugin new", () => {
 	it("--release writes a local release's tarball and its workspace packages' as they are, in this process", async (t) => {
 		const dir = await scratch(t);
 		const release = join(dir, "release");
-		const overrides = { "@earendil-works/chord": `file:${release}/tarballs/earendil-works-chord-1.12.0.tgz` };
-		const roamSpec = `file:${release}/tarballs/earendil-works-pi-roam-1.12.0.tgz`;
+		const overrides = { "@dani-k-51/chord": `file:${release}/tarballs/DaniK-51-chord-1.12.0.tgz` };
+		const roamSpec = `file:${release}/tarballs/DaniK-51-a-pi-roam-1.12.0.tgz`;
 		await mkdir(join(release, "install"), { recursive: true });
 		await writeFile(
 			join(release, "install", "package.json"),
-			JSON.stringify({ private: true, dependencies: { "@earendil-works/pi-roam": roamSpec }, overrides }),
+			JSON.stringify({ private: true, dependencies: { "@dani-k-51/a-pi-roam": roamSpec }, overrides }),
 		);
 		const { pi, asked } = standInPi(dir, [RUNNING]);
 		const run = await pluginNewCommand(
@@ -209,7 +209,7 @@ describe("pi-roam plugin new", () => {
 		assert.equal(run.code, 0, run.output);
 		assert.deepEqual(asked, [], "a release's scaffold never asks the Pi");
 		const pkg = JSON.parse(await readFile(join(dir, "polls", "package.json"), "utf8"));
-		assert.equal(pkg.devDependencies["@earendil-works/pi-roam"], roamSpec);
+		assert.equal(pkg.devDependencies["@dani-k-51/a-pi-roam"], roamSpec);
 		assert.deepEqual(pkg.overrides, overrides);
 		await writeFile(join(release, "install", "package.json"), "{}");
 		assert.match(

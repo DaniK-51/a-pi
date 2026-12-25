@@ -19,7 +19,7 @@ import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
 import {
 	BROWSER_SKIP,
 	Browser,
@@ -29,7 +29,7 @@ import {
 	openPage,
 	PHONE,
 	SHOTS,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { eventually } from "./until.ts";
 
 const PROBE = "test/plugins/page-probe";
@@ -66,7 +66,7 @@ describe("the browser driver", { skip: BROWSER_SKIP }, () => {
 		await probing({ viewport: PHONE, colorScheme: "dark" }, async ({ browser, open }) => {
 			await open("/w/pi");
 			await browser.wait(`document.querySelector("[data-probe-path]")?.textContent === "/w/pi"`);
-			assert.equal(await browser.evaluate("document.querySelector('.pi-roam-signed-out') === null"), true);
+			assert.equal(await browser.evaluate("document.querySelector('.a-pi-roam-signed-out') === null"), true);
 			assert.equal(await browser.evaluate("innerWidth"), PHONE.width);
 			assert.equal(await browser.evaluate("matchMedia('(pointer: coarse)').matches"), true, "touch emulated");
 			assert.equal(await browser.evaluate("matchMedia('(prefers-color-scheme: dark)').matches"), true);
@@ -289,7 +289,7 @@ describe("the process's Chromium", { skip: BROWSER_SKIP }, () => {
 
 	/** A directory for a run's launches, removed after `fn`. */
 	async function launching(fn: (launches: string) => Promise<void>): Promise<void> {
-		const dir = await mkdtemp(join(tmpdir(), "pi-roam-process-chromium-"));
+		const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-process-chromium-"));
 		try {
 			await fn(join(dir, "launches"));
 		} finally {
@@ -379,7 +379,7 @@ describe("the process's Chromium", { skip: BROWSER_SKIP }, () => {
 	// Opus, ERNDL-1587 follow-up: a wrapper that exited at once on SIGTERM left Chromium writing its profile again for up
 	// to a second after the driver removed it (chromium-docker's shell, 2026-12-08).
 	it("has a CHROMIUM_BIN that exits only once its Chromium did: nothing answers on its port after a SIGTERM", async (t) => {
-		const dir = await mkdtemp(join(tmpdir(), "pi-roam-chromium-bin-"));
+		const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-chromium-bin-"));
 		const child = spawn(
 			process.env.CHROMIUM_BIN!,
 			["--headless=new", "--no-sandbox", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "about:blank"],

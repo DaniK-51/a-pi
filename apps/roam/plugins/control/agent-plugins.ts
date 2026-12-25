@@ -1,7 +1,7 @@
 // `pi.control.agent-plugins { session }` on the server: a session's agents' apply, restart, config report, the errors
 // pages hit, plugin list, switch, plugin sources and new plugin, held by its worker only.
 // Each call asks whether the session's agents hold Work on This device, the server's machine: the power of a shell
-// there, where `pi-roam apply`, `pi-roam restart` and `pi-roam plugin` run. Asked at the call, so a role taken back
+// there, where `a-pi-roam apply`, `a-pi-roam restart` and `a-pi-roam plugin` run. Asked at the call, so a role taken back
 // refuses the next call.
 
 import {
@@ -13,8 +13,8 @@ import {
 	type FacetHost,
 	forbidden,
 	type PiRoamPrincipal,
-} from "@earendil-works/pi-roam/v1";
-import { type ApplyResult, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type ApplyResult, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
 import { AgentPlugins } from "./agent-contract.ts";
 import { agentsHoldWork } from "./contract.server.ts";
 import { messages } from "./messages.ts";
@@ -37,7 +37,7 @@ const NO_WORK =
 
 /** What a restart on a server no supervisor runs says. */
 const NO_SUPERVISOR =
-	"control: this server runs without a supervisor (`pi-roam server`), so a restart would only stop it: ask a person to " +
+	"control: this server runs without a supervisor (`a-pi-roam server`), so a restart would only stop it: ask a person to " +
 	"restart it";
 
 /** Serves `pi.control.agent-plugins` on `host`. */

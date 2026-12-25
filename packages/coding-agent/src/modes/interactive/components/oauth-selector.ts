@@ -1,5 +1,5 @@
-import type { ApiKeyAuth, AuthCheck, OAuthAuth } from "@earendil-works/pi-ai";
-import { isPreferredProvider } from "@earendil-works/pi-ai/providers/preferred";
+import type { ApiKeyAuth, AuthCheck, OAuthAuth } from "@dani-k-51/a-pi-ai";
+import { isPreferredProvider } from "@dani-k-51/a-pi-ai/providers/preferred";
 import {
 	Container,
 	type Focusable,
@@ -10,7 +10,7 @@ import {
 	Spacer,
 	TruncatedText,
 	type TUI,
-} from "@earendil-works/pi-tui";
+} from "@dani-k-51/a-pi-tui";
 import { theme } from "../theme/theme.ts";
 import { DynamicBorder } from "./dynamic-border.ts";
 import { getProviderBrandStyle, type ProviderBrandStyle, startBrandAnimation } from "./provider-brand.ts";

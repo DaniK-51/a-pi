@@ -3,7 +3,7 @@
 // part reading `agent` is tested with `testHarness`.
 
 import assert from "node:assert/strict";
-import type { TestedPlugin } from "@earendil-works/chord/plugins";
+import type { TestedPlugin } from "@dani-k-51/chord/plugins";
 import {
 	BACKGROUND_CONTEXT,
 	type ChordError,
@@ -30,14 +30,14 @@ import {
 	type Watchable,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey, Gives } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { callerKey, Gives } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	type HarnessPart,
 	type HeldThing,
 	type SessionObjects,
 	ThingHarnessParts,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import type { PagePerson } from "./open-page.ts";
 import { Place } from "./places/contract.ts";
 import placesServer from "./places/server.ts";

@@ -9,9 +9,9 @@
 // them changed is dropped (each place is shown by its own part, so its crumbs never show over the place before's rows),
 // and a link's lookup to the person's latest pick.
 
-import { Button, Input, Stack, Text } from "@earendil-works/elanor-react";
-import { fromHome, isFullPath, matchesWords, type WorkspaceId, withAbortSignal } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
+import { Button, Input, Stack, Text } from "@dani-k-51/elanor-react";
+import { fromHome, isFullPath, matchesWords, type WorkspaceId, withAbortSignal } from "@dani-k-51/a-pi-roam/v1";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
 import {
 	CheckIcon,
 	ChevronRightIcon,
@@ -23,7 +23,7 @@ import {
 	SheetFrame,
 	useAction,
 	useMessages,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Unavailable } from "./answer.tsx";
 import type { FileEntry, FolderEntry } from "./contract.ts";

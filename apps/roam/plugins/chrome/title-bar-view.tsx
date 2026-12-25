@@ -8,7 +8,7 @@
 // too, are the chrome's region there (`useTitleRowRegion`), so the app keeps out of them. In a phone bar shared with the
 // host, the app's rail button (`usePhoneNavigation`), else ⋯, takes the host's left slot.
 
-import { Layout, TopNavigation } from "@earendil-works/elanor-react";
+import { Layout, TopNavigation } from "@dani-k-51/elanor-react";
 import { useContext, useLayoutEffect, useMemo, useState } from "react";
 import type { TitleBarViewProps } from "./contract.web.ts";
 import styles from "./title-bar.module.css";

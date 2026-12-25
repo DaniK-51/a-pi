@@ -11,7 +11,7 @@ import type {
 	PiRoamPrincipal,
 	Self,
 	Watchable,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	AccessHandles,
 	attachToWorld,

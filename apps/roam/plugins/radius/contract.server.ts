@@ -1,7 +1,7 @@
-// The Radius plugin's contract for server code (`@earendil-works/pi-roam/v1/server/radius`): the owner's sign-in to Radius
+// The Radius plugin's contract for server code (`@dani-k-51/a-pi-roam/v1/server/radius`): the owner's sign-in to Radius
 // as server code uses it (`RadiusAccess`), never sent to a worker or a page.
 
-import type { Context } from "@earendil-works/pi-roam/v1";
+import type { Context } from "@dani-k-51/a-pi-roam/v1";
 import { radiusPlugin } from "./plugin.ts";
 
 /**

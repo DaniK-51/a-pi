@@ -15,7 +15,7 @@ import { join, normalize } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
 import { ROOT } from "../src/install.ts";
 import { PLUGIN_TEXT_MAX } from "../src/plugin-files.ts";
 import { readShippedDoc, SHIPPED_DOCS, statShippedDoc } from "../src/shipped-docs.ts";
@@ -71,7 +71,7 @@ describe("the shipped docs", () => {
 		}) as typeof realpath;
 		syncBuiltinESMExports();
 		try {
-			await Promise.allSettled([statShippedDoc("pi-roam", context)]);
+			await Promise.allSettled([statShippedDoc("a-pi-roam", context)]);
 		} finally {
 			fs.realpath = realpath;
 			syncBuiltinESMExports();
@@ -110,9 +110,9 @@ describe("the shipped docs", () => {
 	});
 
 	it("read a listed topic through the reader, whole or its head, and nothing for any other", async () => {
-		const whole = await readShippedDoc("pi-roam", context);
+		const whole = await readShippedDoc("a-pi-roam", context);
 		assert.equal(whole.kind, "text");
-		assert.equal(whole.kind === "text" && whole.text, await readFile(join(APP, "docs/pi-roam.md"), "utf8"));
+		assert.equal(whole.kind === "text" && whole.text, await readFile(join(APP, "docs/a-pi-roam.md"), "utf8"));
 		const head = await readShippedDoc("target-api", context, 100);
 		assert.ok(head.kind === "text" && head.text.length <= 100 && head.text.startsWith("# "));
 		const stat = await statShippedDoc("recipes", context);

@@ -9,7 +9,7 @@ import "./at-end.ts";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { after, it } from "node:test";
-import { Browser } from "@earendil-works/pi-roam/v1/testing";
+import { Browser } from "@dani-k-51/a-pi-roam/v1/testing";
 import { eventually } from "../until.ts";
 import { justBeforeFileEnd } from "./at-end.ts";
 

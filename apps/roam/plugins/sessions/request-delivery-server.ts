@@ -6,8 +6,8 @@ import {
 	type FacetHost,
 	type PiRoamPrincipal,
 	type SessionId,
-} from "@earendil-works/pi-roam/v1";
-import { ServerRuntime, SessionDeliveries, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ServerRuntime, SessionDeliveries, Things } from "@dani-k-51/a-pi-roam/v1/server";
 import { RequestDeliveries } from "./own.ts";
 import { sessionsPlugin } from "./plugin.ts";
 

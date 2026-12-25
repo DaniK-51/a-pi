@@ -10,9 +10,9 @@ import {
 	defineFacet,
 	type Reference,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { PersonsRemoved } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { PersonsRemoved } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import type { CleanupSource } from "../../src/things/contract.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

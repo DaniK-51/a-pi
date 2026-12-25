@@ -5,7 +5,7 @@
 // is not listed: it is read from its file when a send fills it in.
 // Plugin-internal, data only: the server, the worker and the page import it.
 
-import { arr, KindName, lit, obj, oneOf, opt, Server, type Static, str, WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { arr, KindName, lit, obj, oneOf, opt, Server, type Static, str, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
 import { ListedFolder, ListedMachine, LookWithin } from "./listed-location.ts";
 import { lookedOf } from "./looked.ts";
 import { promptPlugin } from "./plugin.ts";

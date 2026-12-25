@@ -3,8 +3,8 @@
 // asked and answered on its server (`test/requests.node.ts`), the Inbox's rows, and what the page sent.
 
 import assert from "node:assert/strict";
-import { Question, Request, type RequestId, type Rung, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { Question, Request, type RequestId, type Rung, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { waitFor, within } from "@testing-library/dom";
 import { at, type CodingPlaces, type CodingTree, codingPage } from "../../../test/coding-page.tsx";
 import { asked } from "../../../test/requests.node.ts";

@@ -23,7 +23,7 @@ README's "Translating" says how the work goes.
   `Expand` / `Collapse` → `Ausklappen` / `Einklappen`.
 - **Set by:** `Set by device policy` → `Von der Geräterichtlinie festgelegt` (`von`, not `durch`; `festgelegt`, not
   `gesetzt`); `Set in pi.json` → `In pi.json festgelegt`.
-- **Kept as is:** product and protocol names and code: Pi, Pi Roam, Radius, MCP, SSH, Git, npm, AGENTS.md, JSON, URL,
+- **Kept as is:** product and protocol names and code: A-Pi, A-Pi Roam, Radius, MCP, SSH, Git, npm, AGENTS.md, JSON, URL,
   file names, commands, anything in backticks; established loanwords the catalogs use: Plugin, Agent, Subagent, Skills,
   Widget, Board, Terminal, App, Token, Prompt.
 - **Placeholders:** every `${…}` of the English stays, its expression unchanged; move it where German word order needs
@@ -37,7 +37,7 @@ README's "Translating" says how the work goes.
 
 | English | German | Notes |
 | --- | --- | --- |
-| Pi | Pi (das Pi) | never translated; `dieses Pi`, `das Pi`, never `dieser Pi` |
+| A-Pi | A-Pi (das A-Pi) | never translated; `dieses A-Pi`, `das A-Pi`, never `dieser A-Pi` |
 | Global | Global | |
 | workspace | Arbeitsbereich | |
 | place (a workspace or Global) | Ort | |

@@ -7,14 +7,14 @@ import { mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, PHONE, SHOTS } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP, PHONE, SHOTS } from "@dani-k-51/a-pi-roam/v1/testing";
 import { address } from "../../../test/coding-area.ts";
 import { filesWorld, holdCall, lists, noErrors, pick, piece, showing } from "./files-world.ts";
 
 describe("the Files pane's rows on a phone", { skip: BROWSER_SKIP }, () => {
 	it("uploads with Upload here…, first in the folder", async () => {
 		const w = await filesWorld(PHONE);
-		const source = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-files-pick-")));
+		const source = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-files-pick-")));
 		try {
 			const { page } = w;
 			await writeFile(join(source, "phone.txt"), "from the phone");

@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { bool, type KindInfo, type KindName, str } from "@earendil-works/pi-roam/v1";
+import { bool, type KindInfo, type KindName, str } from "@dani-k-51/a-pi-roam/v1";
 import { kindFactsOf, workspaceFactsOf } from "../../src/things/kind-facts.ts";
 import { Board } from "./kinds.ts";
 

@@ -13,10 +13,10 @@ import { Collapsible } from "@base-ui/react/collapsible";
 import { ContextMenu } from "@base-ui/react/context-menu";
 import { Popover } from "@base-ui/react/popover";
 import { Tooltip } from "@base-ui/react/tooltip";
-import { parse } from "@earendil-works/elanor-markdown/core";
-import { Markdown } from "@earendil-works/elanor-markdown/react";
-import { Collapsible as ElanorCollapsible, mergeProps, useRender } from "@earendil-works/elanor-react";
-import { checkValue, defineFacet, int, obj } from "@earendil-works/pi-roam/v1";
+import { parse } from "@dani-k-51/elanor-markdown/core";
+import { Markdown } from "@dani-k-51/elanor-markdown/react";
+import { Collapsible as ElanorCollapsible, mergeProps, useRender } from "@dani-k-51/elanor-react";
+import { checkValue, defineFacet, int, obj } from "@dani-k-51/a-pi-roam/v1";
 import {
 	ArrowDownwardIcon,
 	ArrowUpwardIcon,
@@ -37,8 +37,8 @@ import {
 	StopCircleIcon,
 	UploadFileIcon,
 	createPortal as webPortal,
-} from "@earendil-works/pi-roam/v1/web";
-import { PageRoot } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { PageRoot } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { lexer } from "marked";
 import type { ReactElement } from "react";
 import { createPortal } from "react-dom";

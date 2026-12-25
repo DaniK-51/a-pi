@@ -2,8 +2,8 @@
 // What its parts share for the page's life lives here, in the facet (a reload of the plugin starts it over): the
 // models of the held conversations and the visits' reveals.
 
-import { collectedByKey, defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import { collectedByKey, defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	Components,
 	CompressIcon,
@@ -12,8 +12,8 @@ import {
 	pageHold,
 	StepsIcon,
 	workspaceView,
-} from "@earendil-works/pi-roam/v1/web";
-import { preferenceView } from "@earendil-works/pi-roam/v1/web/preferences";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { preferenceView } from "@dani-k-51/a-pi-roam/v1/web/preferences";
 import { PathChipPart } from "./answer-chips.tsx";
 import { AttachDropZone } from "./attach-drop.tsx";
 import { CODEMODE_TOOL } from "./cards.ts";

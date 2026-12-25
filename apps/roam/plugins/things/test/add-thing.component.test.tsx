@@ -12,14 +12,14 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { McpServerKind } from "@earendil-works/pi-roam/v1/mcp";
-import { FIRST_DEFAULTS, SessionDefaultsKind, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { Place } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage, ComponentPageOptions } from "@earendil-works/pi-roam/v1/testing/component";
-import { Components, componentOf, SheetFrame } from "@earendil-works/pi-roam/v1/web";
+import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { Project } from "@dani-k-51/a-pi-roam/v1/coding";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { McpServerKind } from "@dani-k-51/a-pi-roam/v1/mcp";
+import { FIRST_DEFAULTS, SessionDefaultsKind, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { Place } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ComponentPage, ComponentPageOptions } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { Components, componentOf, SheetFrame } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { PLACES_PAGE } from "../../../test/places-page.ts";
 import { press } from "./share-steps.tsx";

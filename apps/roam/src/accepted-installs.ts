@@ -25,15 +25,15 @@
 
 import { readFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
-import type { Context } from "@earendil-works/chord/context";
+import type { Context } from "@dani-k-51/chord/context";
 import {
 	type AcceptInstall,
 	type Plugin,
 	type Plugins,
 	type PluginsDiscovery,
 	packageHashOf,
-} from "@earendil-works/chord/plugins";
-import type { ApplyRecord, PluginPath } from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/chord/plugins";
+import type { ApplyRecord, PluginPath } from "@dani-k-51/a-pi-roam/v1";
 import { installedLockPath, type LockedPackage, notInstalled, npmLockAt } from "./npm-lock.ts";
 
 /** The installs an Apply left marked, by Chord name: those `npm install` has not shown yet, those only a restart loads. */

@@ -1,6 +1,6 @@
-// Whether a restart would start (`ServerRuntime.startCheck`, `pi-roam restart`). A checkout moved to a newer commit
+// Whether a restart would start (`ServerRuntime.startCheck`, `a-pi-roam restart`). A checkout moved to a newer commit
 // without `npm ci` and `npm run build` may import built files that are missing or old. Rather than lose the running
-// server, the control plugin and `pi-roam restart` refuse the restart and say what to run. Four checks:
+// server, the control plugin and `a-pi-roam restart` refuse the restart and say what to run. Four checks:
 //
 // - **Installed:** `package-lock.json`'s packages against what npm installed (`node_modules/.package-lock.json`, which
 //   every `npm ci` and `npm install` writes): each entry with the same version, source, integrity and link, none more
@@ -9,11 +9,11 @@
 //   (`accepted-installs.ts`).
 // - **Built:** each file of a workspace package's `dist/` that a started process's base loads (Chord's scan of its
 //   static import graph, `nodeBaseInputs`) is not older than its source in the package's `src/`. Every package's
-//   build rewrites all of its outputs (`tsc -p`, pi-ai's model data copied), so an output older than its source is a
+//   build rewrites all of its outputs (`tsc -p`, a-pi-ai's model data copied), so an output older than its source is a
 //   source written since the last build. A dist that still loads but runs old code beside new base code is only seen
 //   here.
 // - **Loads:** each entry in a child process with the flags and the Node a start uses (the server's command with
-//   `--version`, the workers' entry, and for `pi-roam restart` the supervisor's, which it replaces too): every module of
+//   `--version`, the workers' entry, and for `a-pi-roam restart` the supervisor's, which it replaces too): every module of
 //   their static graphs resolves, links and evaluates as at a start (a file missing, an export gone, a syntax error, a
 //   throw at a module's top); then the command prints its version, and the worker (without an IPC channel) and the
 //   supervisor (without arguments) run nothing.
@@ -27,8 +27,8 @@
 import { spawn } from "node:child_process";
 import { stat } from "node:fs/promises";
 import { dirname, extname, join, relative, sep } from "node:path";
-import { awaitWithContext, type Context, withAbortSignal, withCancel } from "@earendil-works/chord/context";
-import { editedSince, nodeBaseInputs, processConditions } from "@earendil-works/chord/surfaces";
+import { awaitWithContext, type Context, withAbortSignal, withCancel } from "@dani-k-51/chord/context";
+import { editedSince, nodeBaseInputs, processConditions } from "@dani-k-51/chord/surfaces";
 import { BASE_RECORD_MS } from "./base-code.ts";
 import { installedProblems, listed } from "./npm-lock.ts";
 
@@ -46,7 +46,7 @@ export type NodeEntry = { readonly entry: string; readonly execArgv: readonly st
 
 /**
  * The checkout a restart starts: its root (`package-lock.json`, `node_modules`), the server's command, the workers'
- * entry, and the supervisor's (`pi-roam restart` starts a new one).
+ * entry, and the supervisor's (`a-pi-roam restart` starts a new one).
  */
 export type Checkout = {
 	readonly root: string;
@@ -65,7 +65,7 @@ export async function startCheck(checkout: Checkout | undefined, context: Contex
 	return checked(checkout, [serverLoad(checkout), workerLoad(checkout)], context);
 }
 
-/** As `startCheck`, for what `pi-roam restart` starts: a new supervisor besides the server and the workers. */
+/** As `startCheck`, for what `a-pi-roam restart` starts: a new supervisor besides the server and the workers. */
 export async function commandStartCheck(checkout: Checkout | undefined, context: Context): Promise<StartCheck> {
 	context.abortSignal?.throwIfAborted();
 	if (checkout === undefined) return { kind: "ready" };

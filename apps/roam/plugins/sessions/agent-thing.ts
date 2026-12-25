@@ -10,8 +10,8 @@ import {
 	type PersonId,
 	type PiRoamPrincipal,
 	sessionOf,
-} from "@earendil-works/pi-roam/v1";
-import { ServerRuntime, thingServer } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ServerRuntime, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
 import { checkModel, placedMove } from "./choice-checks.ts";
 import { AgentKind } from "./contract.ts";
 import { FactsPublisher } from "./facts.ts";

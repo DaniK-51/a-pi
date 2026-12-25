@@ -10,7 +10,7 @@ import {
 	method,
 	type PiRoamPrincipal,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { BoardId, Motion } from "./contract.ts";
 import { canvasPlugin } from "./plugin.ts";
 

@@ -16,9 +16,9 @@ import {
 	type SessionId,
 	type Source,
 	sessionOf,
-} from "@earendil-works/pi-roam/v1";
-import type { InputAuthor } from "@earendil-works/pi-roam/v1/harness";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { InputAuthor } from "@dani-k-51/a-pi-roam/v1/harness";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -28,7 +28,7 @@ import {
 	pageWorld,
 	SHOTS,
 	type Viewport,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { attributeValues, gateFrames, recordAttribute, releaseFrames } from "../../../test/page-tools.ts";
 import { TranscriptProbe } from "../../../test/plugins/transcript-probe/contract.ts";
 import { inParts } from "../../../test/test-part.ts";

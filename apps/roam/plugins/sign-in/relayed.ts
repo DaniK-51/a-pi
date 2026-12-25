@@ -17,8 +17,8 @@ import {
 	SIGN_IN_STORAGE,
 	type SignInId,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { type HttpRequest, type HttpResponse, People, RolePersons } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type HttpRequest, type HttpResponse, People, RolePersons } from "@dani-k-51/a-pi-roam/v1/server";
 import { browserLabel } from "./browser-label.ts";
 import {
 	RelayedIdentities,

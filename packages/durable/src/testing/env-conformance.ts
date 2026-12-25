@@ -1,5 +1,5 @@
-import type { Context } from "@earendil-works/chord/context";
-import { BACKGROUND_CONTEXT, withAbortSignal } from "@earendil-works/chord/context";
+import type { Context } from "@dani-k-51/chord/context";
+import { BACKGROUND_CONTEXT, withAbortSignal } from "@dani-k-51/chord/context";
 import {
 	type ExecutionEnv,
 	type FileChange,
@@ -429,7 +429,7 @@ export function createEnvConformance(options: EnvConformanceOptions): readonly E
 
 		createCase("argv exec reports missing programs and empty argv as spawn errors", async (env) => {
 			assert.strictEqual(
-				errorCode(await env.exec(["pi-durable-conformance-missing-program"], undefined, context)),
+				errorCode(await env.exec(["a-pi-durable-conformance-missing-program"], undefined, context)),
 				"spawn_error",
 			);
 			assert.strictEqual(errorCode(await env.exec([], undefined, context)), "spawn_error");

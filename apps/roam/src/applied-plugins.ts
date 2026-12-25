@@ -8,8 +8,8 @@
 // first worker starts in it); only successful builds count, and the server's load drops the plugins whose evaluation
 // failed. After each rollout, each kind takes what `deliveryOf` says reached it; everything else keeps its old folder.
 
-import type { Plugin, PluginScript } from "@earendil-works/chord/plugins";
-import type { PluginName, PluginPath } from "@earendil-works/pi-roam/v1";
+import type { Plugin, PluginScript } from "@dani-k-51/chord/plugins";
+import type { PluginName, PluginPath } from "@dani-k-51/a-pi-roam/v1";
 import type { Delivery } from "./delivery.ts";
 import { FollowedValue } from "./followed-value.ts";
 

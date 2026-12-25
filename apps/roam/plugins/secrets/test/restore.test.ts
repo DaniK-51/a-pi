@@ -7,11 +7,11 @@ import { copyFile, lstat, mkdir, mkdtemp, realpath, rm } from "node:fs/promises"
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { it } from "node:test";
-import { encodeSnapshot } from "@earendil-works/chord/sync";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { FileSystemSyncRemote, NodeExecutionEnv, OneThing, ServerRuntime } from "@earendil-works/pi-roam/v1/server";
-import { testServer, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+import { encodeSnapshot } from "@dani-k-51/chord/sync";
+import { BACKGROUND_CONTEXT as context, until } from "@dani-k-51/a-pi-roam/v1";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { FileSystemSyncRemote, NodeExecutionEnv, OneThing, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+import { testServer, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { restoreServerStore } from "../../../test/server-restore.ts";
 import { Secrets, withSecret } from "../contract.server.ts";
 import { FileVaultKind } from "../contract.ts";
@@ -20,7 +20,7 @@ import { secretsPlugin } from "../plugin.ts";
 
 it("restores secrets only when the original vault key is separately restored", async () => {
 	// Leave room for the restored server's Unix socket on macOS.
-	const root = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-v-")));
+	const root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-v-")));
 	try {
 		const folder = join(root, "backup");
 		await mkdir(folder, { mode: 0o700 });

@@ -3,7 +3,7 @@
 // it named was deleted. Ids name characters within one lineage only (`text-fold.ts`): a page re-anchors what it holds
 // at a fold by position (`FoldBridge`), and the owner answers only anchors of the text's lineage now.
 
-import { int, lit, obj, type Static, str, tuple, union } from "@earendil-works/pi-roam/v1";
+import { int, lit, obj, type Static, str, tuple, union } from "@dani-k-51/a-pi-roam/v1";
 import type { ElementId, IdList } from "articulated";
 
 /** An id as an anchor names it: its bunch and counter. */

@@ -1,9 +1,9 @@
 // The read-only tabs opened from committed context markers. Only their entry addresses go into the session area.
 
-import type { EntryId } from "@earendil-works/pi-durable";
-import { checkValue } from "@earendil-works/pi-roam/v1";
-import { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import type { RouteShape } from "@earendil-works/pi-roam/v1/web";
+import type { EntryId } from "@dani-k-51/a-pi-durable";
+import { checkValue } from "@dani-k-51/a-pi-roam/v1";
+import { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { RouteShape } from "@dani-k-51/a-pi-roam/v1/web";
 import { transcriptWeb } from "./web-plugin.ts";
 
 /** A committed entry in the conversation that wrote it. */

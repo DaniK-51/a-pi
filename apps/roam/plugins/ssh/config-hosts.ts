@@ -5,8 +5,8 @@ import { execFile } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import type { FacetHost, PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
-import { admitOwner } from "@earendil-works/pi-roam/v1/server";
+import type { FacetHost, PiRoamPrincipal } from "@dani-k-51/a-pi-roam/v1";
+import { admitOwner } from "@dani-k-51/a-pi-roam/v1/server";
 import { SshConfigHosts } from "./own.ts";
 
 /** An alias with its port and user. */

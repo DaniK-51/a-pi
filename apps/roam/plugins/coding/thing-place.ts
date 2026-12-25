@@ -3,9 +3,9 @@
 // role where a thing from above lives). Followed live, so a move takes the view along. A failed lookup answers in its
 // own words, never the session's in its place. The `open` card places its Open by the same rule.
 
-import type { ManagedRow, SessionId, ThingId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { ThingPlace } from "@earendil-works/pi-roam/v1";
-import { type Hold, locatedThing, useHeld, useLocate } from "@earendil-works/pi-roam/v1/web";
+import type { ManagedRow, SessionId, ThingId, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { ThingPlace } from "@dani-k-51/a-pi-roam/v1";
+import { type Hold, locatedThing, useHeld, useLocate } from "@dani-k-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 
 /**

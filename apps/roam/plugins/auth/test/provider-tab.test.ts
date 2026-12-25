@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, pageWorld } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, pageWorld } from "@dani-k-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { loginForm, otherTabs, PROBE, press } from "./form-page.ts";
 

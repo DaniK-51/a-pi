@@ -1,7 +1,7 @@
 // What `agent-asks.test.tsx` does in the test process, as a plugin's own component test would.
 
-import { BACKGROUND_CONTEXT as context, type RequestId, type SessionId } from "@earendil-works/pi-roam/v1";
-import { agentAsks, caseServer } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type RequestId, type SessionId } from "@dani-k-51/a-pi-roam/v1";
+import { agentAsks, caseServer } from "@dani-k-51/a-pi-roam/v1/testing";
 import { AgentsOnly } from "./plugins/request-types/contract.ts";
 
 /** Has `session`'s agent ask about `about`. */

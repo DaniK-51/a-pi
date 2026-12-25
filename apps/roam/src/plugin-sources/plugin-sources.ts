@@ -8,8 +8,8 @@
 
 import { lstat, readFile, realpath } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { type Context, withAbortSignal } from "@earendil-works/chord/context";
-import { installDependencies } from "@earendil-works/chord/plugins";
+import { type Context, withAbortSignal } from "@dani-k-51/chord/context";
+import { installDependencies } from "@dani-k-51/chord/plugins";
 import {
 	type Artifact,
 	BACKGROUND_CONTEXT,
@@ -24,8 +24,8 @@ import {
 	type SourceOutcome,
 	shownVersion,
 	type UpdateCheck,
-} from "@earendil-works/pi-roam/v1";
-import type { PublishChange, SettledAnswer, SourcePublished } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { PublishChange, SettledAnswer, SourcePublished } from "@dani-k-51/a-pi-roam/v1/server";
 import type { ConfigEntryReport, ConfigState, ServerConfig, SourceRead } from "../config/config-file.ts";
 import { type PiConfig, PiConfigFile, SOURCES_REPORTER } from "../config/pi-config.ts";
 import { privateDirectory } from "../files.ts";
@@ -161,7 +161,7 @@ export type SourcesOptions = {
 	readonly piFile: string;
 	/** The server's log. */
 	log(line: string): void;
-	/** Says what the start does now (`pi-roam start` waits while a step is said): a device policy source's install. */
+	/** Says what the start does now (`a-pi-roam start` waits while a step is said): a device policy source's install. */
 	step(step: string): void;
 };
 
@@ -173,7 +173,7 @@ export class SourcesRefused extends Error {
 	readonly problems: readonly string[];
 
 	constructor(problems: readonly string[]) {
-		super(`pi-roam: device policy's plugin sources can't be installed: ${problems.join("; ")}`);
+		super(`a-pi-roam: device policy's plugin sources can't be installed: ${problems.join("; ")}`);
 		this.name = "SourcesRefused";
 		this.problems = problems;
 	}
@@ -1074,7 +1074,7 @@ export class SourcesBase implements PluginSources {
 	/** The binding; every caller runs after the plugins loaded. */
 	#bound(): SourcesBinding {
 		const binding = this.#binding;
-		if (binding === undefined) throw new Error("pi-roam: plugin sources are used before the plugins loaded");
+		if (binding === undefined) throw new Error("a-pi-roam: plugin sources are used before the plugins loaded");
 		return binding;
 	}
 

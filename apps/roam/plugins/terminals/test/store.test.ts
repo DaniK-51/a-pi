@@ -9,7 +9,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { NodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+import { NodeSqliteDatabase } from "@dani-k-51/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT as context,
 	createHost,
@@ -21,10 +21,10 @@ import {
 	type Reference,
 	Server,
 	sqliteBackend,
-} from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
-import { callerKey, openNodeSqliteDatabase } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Machine } from "@dani-k-51/a-pi-roam/v1/environments";
+import { callerKey, openNodeSqliteDatabase } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { assertPlans, pages, type Recorded, recorded } from "../../../test/things/plans.ts";
 import type { TerminalId } from "../contract.ts";
 import { serveStore, TerminalsStore } from "../store.ts";
@@ -155,7 +155,7 @@ describe("the plans", () => {
 
 describe("a terminal's location", () => {
 	it("is stored in either system's spelling: a POSIX folder and a Windows one read as written", async (t) => {
-		const dir = await mkdtemp(join(tmpdir(), "pi-roam-terminals-paths-"));
+		const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-terminals-paths-"));
 		t.after(() => rm(dir, { recursive: true, force: true }));
 		const path = join(dir, "store.sqlite");
 		await on(

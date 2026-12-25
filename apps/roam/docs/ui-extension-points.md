@@ -1,6 +1,6 @@
 # UI extension points
 
-Every place a plugin changes Pi Roam's pages from the outside: the component tokens it replaces, the registries it adds
+Every place a plugin changes A-Pi Roam's pages from the outside: the component tokens it replaces, the registries it adds
 to, and the hooks that hand it a part's model. One index across the base and the built-in plugins, each entry with its
 import path and where its rules live; the recipes at the end put several together.
 
@@ -23,9 +23,9 @@ built-in view to hand them to (`BuiltIn`: `TitleBarView`, `CodingScreenTitle`, `
 (`AnswerFoot`).
 
 ```tsx
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { Components, componentOf } from "@earendil-works/pi-roam/v1/web";
-import { RailFootView } from "@earendil-works/pi-roam/v1/web/coding";
+import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { Components, componentOf } from "@dani-k-51/a-pi-roam/v1/web";
+import { RailFootView } from "@dani-k-51/a-pi-roam/v1/web/coding";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [componentOf(RailFootView, MyFoot, { replaces: true })]);
@@ -50,7 +50,7 @@ coding app's), target-api §18 (every component), §19 (registries).
 
 | Name | What | Kind |
 | --- | --- | --- |
-| `TitleBarView` | the window's title bar over its model: the page's items by `id` (`{ id, node }`), the title's place, `plugins`, `connection`, `account`, `home` (the Pi mark to Home at its start, where the app draws none), and `BuiltIn` | token |
+| `TitleBarView` | the window's title bar over its model: the page's items by `id` (`{ id, node }`), the title's place, `plugins`, `connection`, `account`, `home` (the A-Pi mark to Home at its start, where the app draws none), and `BuiltIn` | token |
 | `TitleBarItem { id?, children }` | a control in the bar, rendered where declared (a session's frame too); `id` lets a `TitleBarView` replacement place or drop it | token (use it) |
 | `TitleBarTitle { title, subtitle?, icon? }` | what the page shows, named in the bar; the latest mounted shows | token (use it) |
 | `AppTiles`, `PersonInitial` | the apps as a list; a person drawn small | token |
@@ -72,7 +72,7 @@ chrome".
 | `modalRouteView` (`/v1/web/kit`) | a modal route over any page (`?modal=<id>`) |
 | `pageHold` | a component the frame renders for the page's life (a `TitleBarItem` on every page) |
 | `command`, `useCommand` | a command in ⌘K and its key, handled where its target shows |
-| `Recommended`, `MakeElsewhere`, `PiSettings` | kinds offered first in "+ New"; where a kind's make opens; a row of Pi's Settings |
+| `Recommended`, `MakeElsewhere`, `PiSettings` | kinds offered first in "+ New"; where a kind's make opens; a row of A-Pi's Settings |
 | `Settings`, `AddThing`, `Share`, `Invite`, `ManageDialog`, `MoveDialog`, `PageView`, `HostedView`, `AppCannotShow`, `SheetFrame`, `RowSheet`, `ConfirmPopover`, `ConfirmSheet`, `PickerShell`, `TitleRow`, `HereRows`, `RowList` and the rows, `ErrorLine`, `NotAvailable` | the base's components, each a token (the things plugin implements them) |
 
 Rules: [page.md](page.md), [apps.md](apps.md); target-api §5, §18, §21.
@@ -160,7 +160,7 @@ Rules: target-api §18 ("Tool cards", the transcript's extension points, `Sessio
 | `ModelPicker`, `ProviderMark`, `ModelCommands`, `ModelChoices`, `ThinkingChoices`, `ModelsRow`, … | `/v1/web/providers` | model choice and providers' rows |
 | `MentionTypes`, `mentionType`, `thingMention` | `/v1/web/mentions` | what `@` names and how its chip draws |
 | `MachineSettingsParts` | `/v1/web/environments` | a part of every machine's Settings |
-| `PublicAddressParts` (`PublicAddressPartsAt` draws a slot) | `/v1/web/things` | where a link would work only on this device: a way to reach the Pi, under an invite link (`invite`) or in "Sign in another device" (`device`) |
+| `PublicAddressParts` (`PublicAddressPartsAt` draws a slot) | `/v1/web/things` | where a link would work only on this device: a way to reach the A-Pi, under an invite link (`invite`) or in "Sign in another device" (`device`) |
 | `ShareParts` (`SharePartsAt` draws a slot) | `/v1/web/things` | what access given here lets people do through a plugin: atop a place's or a thing's Share (`share`) and in an invite link's sheet (`invite`) |
 | `SignInForm`, `SignInPress`, `RestoreBackup`, `ShowAround`, `RadiusMark`, `RadiusSignIn`, `RecoveryKeyRow` | `/v1/web/<plugin>` | their plugins' forms and marks |
 | `SessionInfoPane`, `TerminalsPane`, `ChangesPaneToken`, `StepsPane` | `/v1/web/<plugin>` | side views a session opens (`useSessionSide().open`; the Changes pane at a conversation's key, the Files pane at `{ conversation?, spot? }`) |
@@ -174,12 +174,12 @@ Rules: target-api §18 ("Tool cards", the transcript's extension points, `Sessio
 swipe. Test plugin: `test/plugins/coding-phone-bar`.
 
 ```tsx
-import { defineFacet, type SessionId } from "@earendil-works/pi-roam/v1";
-import { Components, componentOf, useWorkspace } from "@earendil-works/pi-roam/v1/web";
-import { TitleBarTitle, TitleBarView, type TitleBarViewProps } from "@earendil-works/pi-roam/v1/web/chrome";
-import { CodingScreenTitle, type CodingScreenTitleProps, RailOpenItem } from "@earendil-works/pi-roam/v1/web/coding";
-import { useMachines } from "@earendil-works/pi-roam/v1/web/environments";
-import { useConversationLocation } from "@earendil-works/pi-roam/v1/web/sessions";
+import { defineFacet, type SessionId } from "@dani-k-51/a-pi-roam/v1";
+import { Components, componentOf, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
+import { TitleBarTitle, TitleBarView, type TitleBarViewProps } from "@dani-k-51/a-pi-roam/v1/web/chrome";
+import { CodingScreenTitle, type CodingScreenTitleProps, RailOpenItem } from "@dani-k-51/a-pi-roam/v1/web/coding";
+import { useMachines } from "@dani-k-51/a-pi-roam/v1/web/environments";
+import { useConversationLocation } from "@dani-k-51/a-pi-roam/v1/web/sessions";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [
@@ -225,10 +225,10 @@ a `TitleBarView` replacement puts that item at the bar's end in the account's pl
 returns to Chat, so no strip is needed to get back.
 
 ```tsx
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { Components, componentOf, SheetFrame, useSheet } from "@earendil-works/pi-roam/v1/web";
-import { TitleBarItem, TitleBarView, type TitleBarViewProps } from "@earendil-works/pi-roam/v1/web/chrome";
-import { type SessionTabs, SessionStripView } from "@earendil-works/pi-roam/v1/web/coding";
+import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { Components, componentOf, SheetFrame, useSheet } from "@dani-k-51/a-pi-roam/v1/web";
+import { TitleBarItem, TitleBarView, type TitleBarViewProps } from "@dani-k-51/a-pi-roam/v1/web/chrome";
+import { type SessionTabs, SessionStripView } from "@dani-k-51/a-pi-roam/v1/web/coding";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [

@@ -1,7 +1,7 @@
 // Traditional Chinese catalog for pi.ssh.
 
-import type { MessagesOf, Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/ssh";
+import type { MessagesOf, Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/ssh";
 
 export const catalog = {
 	namespace: "pi.ssh",
@@ -89,7 +89,7 @@ export const catalog = {
 		hostKeyUnknown: "尚未信任主機的金鑰：請測試連線並信任該金鑰。",
 		hostKeyChanged: "主機的金鑰在信任後已變更：請測試連線，只有在您知道變更原因時，才信任新金鑰。",
 		signInRefused: (methods: string) => `登入主機失敗：請檢查使用者，以及密碼或金鑰。主機提供的方式：${methods}。`,
-		noDaemon: (system: string) => `Pi 無法在此主機的系統（${system}）上執行：此 Pi 沒有適用的 pi-env 常駐程式。`,
+		noDaemon: (system: string) => `Pi 無法在此主機的系統（${system}）上執行：此 Pi 沒有適用的 a-pi-env 常駐程式。`,
 		noAgent: "這台機器上無法使用 ssh-agent，而使用金鑰需要 ssh-agent：請安裝 OpenSSH 的 ssh-agent，或改用密碼登入。",
 		connectFailed: "無法連線到主機：詳細資料中有 ssh 回報的內容。",
 		backgrounded: "ssh 轉到背景執行，而未保持連線：請再測試一次。",

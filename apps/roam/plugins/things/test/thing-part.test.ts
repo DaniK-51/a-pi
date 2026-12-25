@@ -8,10 +8,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DocumentKind, DocumentView } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { BROWSER_SKIP, ids, pageWorld } from "@earendil-works/pi-roam/v1/testing";
-import { CodingToolsKind } from "@earendil-works/pi-roam/v1/tools";
-import type { ThingPart } from "@earendil-works/pi-roam/v1/web";
+import { DocumentKind, DocumentView } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { BROWSER_SKIP, ids, pageWorld } from "@dani-k-51/a-pi-roam/v1/testing";
+import { CodingToolsKind } from "@dani-k-51/a-pi-roam/v1/tools";
+import type { ThingPart } from "@dani-k-51/a-pi-roam/v1/web";
 import type { ComponentProps } from "react";
 import { BY } from "../../../test/things/kind-server.ts";
 

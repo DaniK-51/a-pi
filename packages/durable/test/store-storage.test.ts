@@ -24,15 +24,15 @@ import {
 	StoreOwnerTables,
 	sqliteBackend,
 	str,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import { BACKGROUND_CONTEXT, withTelemetry } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { SqliteValue } from "@earendil-works/chord/sqlite";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { createModels } from "@earendil-works/pi-ai";
-import { registerStorageConformance } from "@earendil-works/pi-durable/testing";
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+} from "@dani-k-51/chord";
+import type { Context } from "@dani-k-51/chord/context";
+import { BACKGROUND_CONTEXT, withTelemetry } from "@dani-k-51/chord/context";
+import type { JsonValue } from "@dani-k-51/chord/json";
+import type { SqliteValue } from "@dani-k-51/chord/sqlite";
+import { openNodeSqliteDatabase } from "@dani-k-51/chord/sqlite/node";
+import { createModels } from "@dani-k-51/a-pi-ai";
+import { registerStorageConformance } from "@dani-k-51/a-pi-durable/testing";
+import { InMemoryTelemetryContext } from "@dani-k-51/a-pi-telemetry";
 import { describe, expect, it } from "vitest";
 import { COUNTS_COMPILES, compileCounting } from "../../chord/test/sqlite/helpers.ts";
 import { StorageRequestError } from "../src/errors.ts";
@@ -126,7 +126,7 @@ registerStorageConformance({ describe, expect, it }, "StoreStorage", async (use)
 });
 
 registerStorageConformance({ describe, expect, it }, "StoreStorage across reopen", async (use) => {
-	const directory = await mkdtemp(join(tmpdir(), "pi-durable-store-conformance-"));
+	const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-store-conformance-"));
 	const path = join(directory, "store.sqlite");
 	const storage = new ReopeningStorage(await openStoreStorage(path), path);
 	try {
@@ -551,7 +551,7 @@ describe("archives and batches of Durable data", () => {
 
 describe("head markers (the entry_heads table)", () => {
 	it("a head entry is found after reopen, in an imported archive and in a replayed outbox", async () => {
-		const directory = await mkdtemp(join(tmpdir(), "pi-durable-store-heads-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-store-heads-"));
 		const path = join(directory, "store.sqlite");
 		const open = async () =>
 			await openStore(sqliteBackend(await openNodeSqliteDatabase(path)), context, { outbox: true });

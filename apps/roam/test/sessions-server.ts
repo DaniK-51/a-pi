@@ -26,16 +26,16 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
 import {
 	OneThing,
 	ServerRuntime,
 	type WorkerRunner,
 	WorkerRunners,
 	WorkerRunnerWraps,
-} from "@earendil-works/pi-roam/v1/server";
-import { AgentKind, type AgentThingId, SessionStart, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1/server";
+import { AgentKind, type AgentThingId, SessionStart, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	builtInPlugin,
 	ids,
@@ -45,7 +45,7 @@ import {
 	standInConfig,
 	thingsStore,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import fauxServer from "../src/api/v1/testing/faux-model-provider/server.ts";
 import type { ThingsHost } from "../src/api/v1/testing/things-host.ts";
 import { usedRunner } from "../src/server.ts";
@@ -163,7 +163,7 @@ export async function sessionsServer(
 ): Promise<SessionsServer> {
 	const facet = sessions ?? (await pluginFacet(ROOT, "server", context));
 	// The test's own folder: This device's home and Pi's data directory inside (a real path, as the server's are).
-	const own = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-sessions-")));
+	const own = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-sessions-")));
 	const home = ids.folder(join(own, "home"));
 	await mkdir(home);
 	const current = new Map<SessionId, string>();

@@ -1,7 +1,7 @@
 // Japanese catalog for pi.layout.
 
-import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/web/layout";
+import { formatNumber, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/web/layout";
 
 export const catalog = {
 	namespace: "pi.layout",

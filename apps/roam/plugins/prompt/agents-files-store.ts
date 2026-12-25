@@ -2,8 +2,8 @@
 // All on until first written. Never listed, sorted or searched, so a document, not a table. It checks no caller: the
 // things layer admits them; each write passes the lock check in its commit (the files may lock Pi's switches).
 
-import { type FacetHost, keyed, method, obj, type PiRoamPrincipal } from "@earendil-works/pi-roam/v1";
-import { checkLocks, policySnapshot } from "@earendil-works/pi-roam/v1/server";
+import { type FacetHost, keyed, method, obj, type PiRoamPrincipal } from "@dani-k-51/a-pi-roam/v1";
+import { checkLocks, policySnapshot } from "@dani-k-51/a-pi-roam/v1/server";
 import { AgentsFilesId, AgentsFilesKind, AgentsFilesSwitches, SomeSwitches } from "./contract.ts";
 import { promptPlugin } from "./plugin.ts";
 import { setSwitches } from "./switches-policy.ts";

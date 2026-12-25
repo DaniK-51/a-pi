@@ -8,7 +8,7 @@
 // new block whose grammar is loaded colors at once, before paint, so a step opened or mounted again shows no plain
 // frame.
 
-import type { HighlightedLines } from "@earendil-works/elanor-react";
+import type { HighlightedLines } from "@dani-k-51/elanor-react";
 import { createContext, use, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { BACKGROUND_CONTEXT, reportError } from "../index.ts";
 
@@ -80,7 +80,7 @@ export function useLineColors(
 		const show = (colors: CodeColors) => setColored({ code, language, colors });
 		const start = (tokenize: Tokenize, free: number) =>
 			void colorCode(run, tokenize, free, kept, show).catch((error: unknown) =>
-				reportError("pi-roam web: code could not be colored", error, BACKGROUND_CONTEXT),
+				reportError("a-pi-roam web: code could not be colored", error, BACKGROUND_CONTEXT),
 			);
 		// The first block at once only for code not colored before: other lines shown of the same code (a scroll, a jump
 		// to a hunk) take the page tasks' shared time, the lines above them unpainted work.
@@ -94,7 +94,7 @@ export function useLineColors(
 					if (loaded.kind === "ready" && !run.stopped) start(loaded.tokenize, 0);
 				},
 				(error: unknown) => {
-					if (!run.stopped) reportError("pi-roam web: the code colors could not load", error, BACKGROUND_CONTEXT);
+					if (!run.stopped) reportError("a-pi-roam web: the code colors could not load", error, BACKGROUND_CONTEXT);
 				},
 			);
 		return () => {

@@ -5,9 +5,9 @@
 // gathers it and provides it to everything drawn inside it, the phone's strip (`SessionStripView`) and the transcript's
 // dock among them, so a plugin draws the tabs where and how it wants (`useSessionTabs`).
 
-import type { KindName, ThingId } from "@earendil-works/pi-roam/v1";
-import { namedContext, useMessageText } from "@earendil-works/pi-roam/v1/web";
-import { groupsOf, type Pane, type PaneId, type PaneNode, panesOf } from "@earendil-works/pi-roam/v1/web/layout";
+import type { KindName, ThingId } from "@dani-k-51/a-pi-roam/v1";
+import { namedContext, useMessageText } from "@dani-k-51/a-pi-roam/v1/web";
+import { groupsOf, type Pane, type PaneId, type PaneNode, panesOf } from "@dani-k-51/a-pi-roam/v1/web/layout";
 import { type ComponentType, type RefObject, useContext, useMemo } from "react";
 import { TRANSCRIPT } from "./area-grid.ts";
 import type { AreaActions } from "./area-moves.ts";

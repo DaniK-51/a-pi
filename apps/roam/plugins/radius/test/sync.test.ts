@@ -30,9 +30,9 @@ import {
 	Workspace,
 	withAbortSignal,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { makeThing, ServerCommands, Things, thingIdFor } from "@earendil-works/pi-roam/v1/server";
-import { ids, owner as machineOwner, person, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { makeThing, ServerCommands, Things, thingIdFor } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, owner as machineOwner, person, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { signInRadius } from "../../../test/radius-stand-in.ts";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { kindE2E } from "../../../test/things/kind-e2e.ts";
@@ -42,7 +42,7 @@ import { RadiusAccess, type RadiusAccessValue } from "../contract.server.ts";
 import { type Listing, RadiusAccount, RadiusMachine, type RadiusMachineRow } from "../contract.ts";
 import { Queue } from "../queue.ts";
 import { MachineSync, RadiusSync, type SyncParts } from "../sync.ts";
-import { NOT_ENROLLED, type PiEnvStandIn, piEnvStandIn } from "./pi-env-stand-in.ts";
+import { NOT_ENROLLED, type PiEnvStandIn, piEnvStandIn } from "./a-pi-env-stand-in.ts";
 import { type StandInRadius, startRadius } from "./radius.ts";
 import { machinesIn, RADIUS_BUILT_INS, type RadiusWorld, radiusWorld, syncNow } from "./radius-world.ts";
 
@@ -324,7 +324,7 @@ describe("the sync of the owner's machines into Pi", () => {
 describe("a lock on the Radius account", () => {
 	let admin: string;
 	beforeEach(async () => {
-		admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-radius-admin-")));
+		admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-radius-admin-")));
 		w = await radiusWorld({ leaveOut, admin: { folder: admin } });
 	});
 	afterEach(async () => {

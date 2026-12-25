@@ -1,6 +1,6 @@
 # tui (launcher)
 
-The trusted side of a terminal client (slice 11 §4, decision "Slice 11, P8"): `@earendil-works/chord/tui/launcher`. Needs Node 26.5.1 or later (the Node its
+The trusted side of a terminal client (slice 11 §4, decision "Slice 11, P8"): `@dani-k-51/chord/tui/launcher`. Needs Node 26.5.1 or later (the Node its
 sandbox was checked on); `requireSandboxNode` refuses older ones with a clear error.
 
 ```ts

@@ -23,9 +23,9 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { thingIdFor, thingServer } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { thingIdFor, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { derivedId, KEYED_WAITS } from "../../src/things/keyed-make.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

@@ -17,12 +17,12 @@ import {
 	type Host,
 	type HostError,
 	memoryLinkPair,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import { createPluginRuntime, type PluginRuntime, type PluginScript } from "@earendil-works/chord/plugins/runtime";
-import type { FauxResponseStep } from "@earendil-works/pi-ai";
-import { ProviderDoc } from "@earendil-works/pi-durable";
-import { createNodePiImages } from "@earendil-works/pi-durable/images/pi-images/node";
+} from "@dani-k-51/chord";
+import type { Context } from "@dani-k-51/chord/context";
+import { createPluginRuntime, type PluginRuntime, type PluginScript } from "@dani-k-51/chord/plugins/runtime";
+import type { FauxResponseStep } from "@dani-k-51/a-pi-ai";
+import { ProviderDoc } from "@dani-k-51/a-pi-durable";
+import { createNodePiImages } from "@dani-k-51/a-pi-durable/images/pi-images/node";
 import {
 	BACKGROUND_CONTEXT,
 	type PiRoamPrincipal,
@@ -35,17 +35,17 @@ import {
 	until,
 	uuidv7,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { conversationKey, type Location } from "@earendil-works/pi-roam/v1/harness";
-import type { ProviderId } from "@earendil-works/pi-roam/v1/providers";
-import { callerKey, makeWorkspace, ServerRuntime, Things } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { conversationKey, type Location } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { ProviderId } from "@dani-k-51/a-pi-roam/v1/providers";
+import { callerKey, makeWorkspace, ServerRuntime, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	fauxProvider,
 	type Message,
 	ROOT_CONVERSATION_ID,
 	type SettledSubmissionRecord,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/worker";
 import {
 	type HeldThing,
 	HeldThings,
@@ -55,7 +55,7 @@ import {
 	SessionHarness,
 	SessionSettings,
 	thingHarness,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import harnessWorker from "../../../../plugins/harness/worker.ts";
 import { serveHolding } from "../../../../plugins/sessions/holding.ts";
 import { sessionMentionWorker } from "../../../../plugins/sessions/session-expansion.ts";
@@ -116,7 +116,7 @@ export type TestHarness = {
 	 */
 	held(thing: ThingId, until: (held: HeldThing) => boolean, context: Context): Promise<HeldThing>;
 	/**
-	 * Sets the model's next answers, in order (pi-ai's faux steps: `fauxAssistantMessage`, ...); each request takes
+	 * Sets the model's next answers, in order (a-pi-ai's faux steps: `fauxAssistantMessage`, ...); each request takes
 	 * one.
 	 */
 	respond(steps: readonly FauxResponseStep[]): void;
@@ -188,7 +188,7 @@ export async function testHarness(
 		location,
 		conversations: new Map(),
 	};
-	const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-test-harness-")));
+	const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-test-harness-")));
 	const errors: HostError[] = [];
 	const followed = options.settings === "agent thing";
 	if (followed) await agentModel(server, place.session, settings.model!, context);
@@ -355,7 +355,7 @@ type RecordingModel = {
 function recordingModel(thing: ProviderId): RecordingModel {
 	const faux = fauxProvider({
 		provider: thing,
-		// The definitions are plain JSON, so their `input` is text to TypeScript: the two kinds pi-ai's models take.
+		// The definitions are plain JSON, so their `input` is text to TypeScript: the two kinds a-pi-ai's models take.
 		models: FAUX_MODELS.map(({ id, reasoning, input }) => ({ id, reasoning, input: input as ("text" | "image")[] })),
 	});
 	const { generateImages, classify } = scripted();
@@ -517,7 +517,7 @@ async function startWorker(
 			dir,
 			idleMs: IDLE_MS,
 			images: await createNodePiImages({ worker: false }),
-			// From source and from an install's compiled API alike, pi-codemode finds its own worker file.
+			// From source and from an install's compiled API alike, a-pi-codemode finds its own worker file.
 			codemode: { worker: undefined },
 			// A worker that stops itself (its end) exits: here its host and store close, under a context no caller
 			// cancels. A failed close rejects the stop the test awaits next (its restart or close).

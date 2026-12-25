@@ -5,7 +5,7 @@
 // nothing, the mouse merely moving takes no size, and an attached socket ends when every access goes and is attached
 // again when the access changes or can't be followed, taking no key and no drive once it began to close; the pane's
 // view starts over at a change of access, and a watcher pans over a screen larger than the pane. Its server cases need
-// the pi-env daemon (`npm --prefix packages/env run build:daemon`), its pane cases `PI_ROAM_BROWSER_TESTS=1` and
+// the a-pi-env daemon (`npm --prefix packages/env run build:daemon`), its pane cases `PI_ROAM_BROWSER_TESTS=1` and
 // `CHROMIUM_BIN`. Run by hand, not by `npm test`:
 //   node --conditions=source --disable-warning=ExperimentalWarning plugins/terminals/test/mutations.ts [--rule=<rule>...]
 

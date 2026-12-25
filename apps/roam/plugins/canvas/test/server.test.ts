@@ -18,9 +18,9 @@ import {
 	type PiRoamPrincipal,
 	type Reference,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { makeThing, ThingKinds, Things } from "@earendil-works/pi-roam/v1/server";
-import { ids, type KindServer, kindServer, refused, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { makeThing, ThingKinds, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, type KindServer, kindServer, refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { kindHooks } from "../../../test/things/kind-hooks.ts";
 import { collected, eventually } from "../../../test/until.ts";
 import { BoardTexts } from "../board-texts.ts";

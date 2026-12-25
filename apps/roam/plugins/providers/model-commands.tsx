@@ -11,8 +11,8 @@
 // the first at an equal match (`priority` 1, as New session), and finds Thinking level… by "Change model thinking" too,
 // so "model" lists it beside the model's other commands. No default keys.
 
-import type { FacetSelf } from "@earendil-works/pi-roam/v1";
-import { rankLabel } from "@earendil-works/pi-roam/v1/mentions";
+import type { FacetSelf } from "@dani-k-51/a-pi-roam/v1";
+import { rankLabel } from "@dani-k-51/a-pi-roam/v1/mentions";
 import {
 	AutoAwesomeIcon,
 	CheckIcon,
@@ -22,8 +22,8 @@ import {
 	slotOf,
 	useCommand,
 	useHost,
-} from "@earendil-works/pi-roam/v1/web";
-import { CommandGroup, CommandItem, useCommandMenuQuery } from "@earendil-works/pi-roam/v1/web/commands";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { CommandGroup, CommandItem, useCommandMenuQuery } from "@dani-k-51/a-pi-roam/v1/web/commands";
 import { useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { ModelChoicesProps, ModelCommandsProps, ThinkingChoicesProps } from "./contract.web.ts";
 import { messages } from "./messages.ts";

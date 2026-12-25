@@ -2,9 +2,9 @@
 // attempt through the person's `CredentialSignIn` (questions, their answers, the flow's notices), the credential in no
 // value the page gets; a cancel ends the attempt; a new start replaces the running one (the old id adopts nothing); a
 // flow of no model provider runs through the same attempts, and adopting it into a model provider is refused; a sign-in
-// for a thing hands the thing and the start's target to its flow and names the thing in its attempt; only a person signs in; pi-ai's texts are said
+// for a thing hands the thing and the start's target to its flow and names the thing in its attempt; only a person signs in; a-pi-ai's texts are said
 // on the server as Auth's messages, a flow's own as it said them; a failure ends the attempt in the flow's own words
-// (`failures: "own"`) or, pi-ai's (the default), without what a provider's server answered: a failure no rule takes in
+// (`failures: "own"`) or, a-pi-ai's (the default), without what a provider's server answered: a failure no rule takes in
 // general words with at most its status.
 
 import assert from "node:assert/strict";
@@ -15,7 +15,7 @@ import {
 	type JsonValue,
 	type Provider,
 	until,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	type Attempt,
 	type AttemptId,
@@ -23,10 +23,10 @@ import {
 	flowOf,
 	type Said,
 	type SaidKey,
-} from "@earendil-works/pi-roam/v1/auth";
-import { CredentialFlows, CredentialSignIns } from "@earendil-works/pi-roam/v1/server/auth";
-import { ids, refused, within } from "@earendil-works/pi-roam/v1/testing";
-import { fauxProvider } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/auth";
+import { CredentialFlows, CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
+import { ids, refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { fauxProvider } from "@dani-k-51/a-pi-roam/v1/worker";
 import { builtInModelProviders } from "../contract.ts";
 import { own } from "./own-ids.ts";
 import { type ProvidersServer, providersServer } from "./server-world.ts";
@@ -67,7 +67,7 @@ const OTHER = defineFacet((_host, self) =>
 	]),
 );
 
-/** A flow whose login asks its choice of way first (pi-ai's "browser or a code", the browser its default), then a code. */
+/** A flow whose login asks its choice of way first (a-pi-ai's "browser or a code", the browser its default), then a code. */
 const CHOOSING = defineFacet((_host, self) =>
 	self.contribute(CredentialFlows, [
 		{
@@ -93,13 +93,13 @@ const CHOOSING = defineFacet((_host, self) =>
 );
 
 /**
- * A flow telling pi-ai's own texts (Anthropic's login, word for word: its choice of way, its copy-code address and
- * question, its exchange), one note of its own, then failing as pi-ai does for a code of an older sign-in.
+ * A flow telling a-pi-ai's own texts (Anthropic's login, word for word: its choice of way, its copy-code address and
+ * question, its exchange), one note of its own, then failing as a-pi-ai does for a code of an older sign-in.
  */
 const PI_AI_WORDS = defineFacet((_host, self) =>
 	self.contribute(CredentialFlows, [
 		{
-			flow: own.flow("test.pi-ai-words"),
+			flow: own.flow("test.a-pi-ai-words"),
 			methods: [{ method: "oauth", label: { namespace: "test", key: "oauth", params: [] } }],
 			run: async (interaction) => {
 				await interaction.prompt({
@@ -279,11 +279,11 @@ describe("signing in", () => {
 		});
 	});
 
-	// Page audit round 2 (auth-small-1 M3): pi-ai's English reached the page, which classified it again at every render.
-	it("says pi-ai's texts as Auth's messages, a flow's own as it said them, never pi-ai's English in the attempt", async () => {
-		s = await providersServer([], [{ name: "test-pi-ai-words", facet: PI_AI_WORDS }]);
+	// Page audit round 2 (auth-small-1 M3): a-pi-ai's English reached the page, which classified it again at every render.
+	it("says a-pi-ai's texts as Auth's messages, a flow's own as it said them, never a-pi-ai's English in the attempt", async () => {
+		s = await providersServer([], [{ name: "test-a-pi-ai-words", facet: PI_AI_WORDS }]);
 		const ann = await s.person("Ann");
-		const flow = own.flow("test.pi-ai-words");
+		const flow = own.flow("test.a-pi-ai-words");
 		await s.signInAs(ann, async (sign, ctx) => {
 			const attempt = await sign.start({ flow, method: "oauth", way: { kind: "ask" } }, ctx);
 			const choosing = await until(
@@ -304,7 +304,7 @@ describe("signing in", () => {
 				within("the code", context),
 			);
 			const asked = pasting?.status === "working" ? pasting.prompt : null;
-			// pi-ai's `code#state` is no example the person reads, nor an address to go back to: neither is sent.
+			// a-pi-ai's `code#state` is no example the person reads, nor an address to go back to: neither is sent.
 			assert.deepEqual(asked, { prompt: asked?.prompt, type: "manual_code", said: known("pasteProviderCode") });
 			// The copy-code instructions repeat the question: not told.
 			assert.deepEqual(pasting?.notices, [
@@ -370,7 +370,7 @@ describe("signing in", () => {
 	});
 
 	describe("a failed flow's end", () => {
-		/** What each test method's flow throws: words for the person, none, pi-ai's with a body, a status, a parser's. */
+		/** What each test method's flow throws: words for the person, none, a-pi-ai's with a body, a status, a parser's. */
 		const THROWN = {
 			worded: " That code was wrong: 42. ",
 			mute: "",
@@ -381,7 +381,7 @@ describe("signing in", () => {
 		type Thrown = keyof typeof THROWN;
 
 		/** A flow named `name` whose failures are `failures` (none: left to the default), failing by its method. */
-		const failing = (name: string, failures?: "own" | "pi-ai") =>
+		const failing = (name: string, failures?: "own" | "a-pi-ai") =>
 			defineFacet((_host, self) =>
 				self.contribute(CredentialFlows, [
 					{
@@ -417,7 +417,7 @@ describe("signing in", () => {
 			retry: "choose",
 		});
 
-		/** pi-ai's token exchange failing, its words and status kept below. */
+		/** a-pi-ai's token exchange failing, its words and status kept below. */
 		const TOKEN: Failure = {
 			said: known("notCompleted"),
 			detail: "OpenAI Codex token exchange failed (400)",
@@ -434,9 +434,9 @@ describe("signing in", () => {
 			});
 		});
 
-		it("is pi-ai's words without a provider's answer, any other failure general words with its status at most (`failures: pi-ai`; Astra)", async () => {
-			s = await providersServer([], [{ name: "test-pi-ai", facet: failing("test.pi-ai", "pi-ai") }]);
-			await ends("test.pi-ai", {
+		it("is a-pi-ai's words without a provider's answer, any other failure general words with its status at most (`failures: a-pi-ai`; Astra)", async () => {
+			s = await providersServer([], [{ name: "test-a-pi-ai", facet: failing("test.a-pi-ai", "a-pi-ai") }]);
+			await ends("test.a-pi-ai", {
 				token: TOKEN,
 				teapot: failedTo("HTTP 418"),
 				parse: failedTo(),
@@ -445,7 +445,7 @@ describe("signing in", () => {
 			});
 		});
 
-		it("is pi-ai's for a flow that doesn't say: the default fails closed", async () => {
+		it("is a-pi-ai's for a flow that doesn't say: the default fails closed", async () => {
 			s = await providersServer([], [{ name: "test-default", facet: failing("test.default") }]);
 			await ends("test.default", { token: TOKEN, worded: failedTo() });
 		});

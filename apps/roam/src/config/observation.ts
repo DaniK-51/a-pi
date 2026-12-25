@@ -6,8 +6,8 @@
 
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
-import type { JsonValue } from "@earendil-works/chord/json";
-import { equal } from "@earendil-works/pi-schema";
+import type { JsonValue } from "@dani-k-51/chord/json";
+import { equal } from "@dani-k-51/a-pi-schema";
 import type { ConfigLayer, ConfigProblem, ConfigSource } from "../api/v1/shared/config-layer.ts";
 import type { ErasedConfigFile } from "./config-file.ts";
 import { schemaErrors } from "./display.ts";

@@ -4,10 +4,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { agentTool, BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { conversationKey } from "@earendil-works/pi-roam/v1/harness";
-import type { ConversationId } from "@earendil-works/pi-roam/v1/worker";
-import type { SessionSettings } from "@earendil-works/pi-roam/v1/worker/harness";
+import { agentTool, BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { conversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { ConversationId } from "@dani-k-51/a-pi-roam/v1/worker";
+import type { SessionSettings } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { MessagesKind } from "../contract.ts";
 import { RECEIVER_TEXT, receiverSection } from "../receiver.ts";
 

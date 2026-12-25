@@ -5,7 +5,7 @@
 // `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP } from "@dani-k-51/a-pi-roam/v1/testing";
 import { chromePage } from "./chrome-page.ts";
 import { backTo, MAIN, PLUGINS } from "./tall-page.ts";
 

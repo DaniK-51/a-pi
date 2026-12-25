@@ -1,8 +1,8 @@
 // The Radius shell that frames this Pi's page at a gateway (`shellOf`), and the Pi's page there (`shellPageOf`). Which
-// gateway this Pi uses is the base's one rule (`radiusGateway`, `/v1/server`), shared with pi-ai's Radius provider.
+// gateway this Pi uses is the base's one rule (`radiusGateway`, `/v1/server`), shared with a-pi-ai's Radius provider.
 
 /** Radius's own gateway, whose shell is Radius's own (`DEFAULT_SHELL`). */
-export const DEFAULT_GATEWAY = "https://radius.pi.dev";
+export const DEFAULT_GATEWAY = "https://radius.github.com/DaniK-51/a-pi";
 
 /** The Radius shell of the default gateway: the origin that frames a Pi's page there (cortex's `RADIUS_UI_ORIGIN`). */
 const DEFAULT_SHELL = "https://radius.earendil.com";

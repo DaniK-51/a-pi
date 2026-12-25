@@ -1,10 +1,10 @@
-// The chrome's web contract (`@earendil-works/pi-roam/v1/web/chrome`, target §18): the components it offers others, its
+// The chrome's web contract (`@dani-k-51/a-pi-roam/v1/web/chrome`, target §18): the components it offers others, its
 // Plugins app (its id, so another plugin links to it), the person's own modal route (its id and its piece's shape, so
 // another plugin links to one of its sections), the host's sign-in and title bar policies, and the window's top row
 // an app shares (`useTitleRow`: its free space, the regions taken in it). The components are tokens; their
 // implementations come with the chrome's web facet (`Components`), as the modal route's does (`modalRouteView`).
 
-import { plugin, type RouteShape } from "@earendil-works/pi-roam/v1/web";
+import { plugin, type RouteShape } from "@dani-k-51/a-pi-roam/v1/web";
 import { type ComponentType, type ReactNode, useContext, useLayoutEffect } from "react";
 import { ChromeChoice, SharedPhoneBar } from "./chrome-choice.ts";
 

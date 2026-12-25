@@ -18,11 +18,11 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { INPUT_ENTRY, inputMentions } from "@earendil-works/pi-roam/v1/harness";
-import { Mentions } from "@earendil-works/pi-roam/v1/mentions";
-import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
-import { SessionMention, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { INPUT_ENTRY, inputMentions } from "@dani-k-51/a-pi-roam/v1/harness";
+import { Mentions } from "@dani-k-51/a-pi-roam/v1/mentions";
+import { makeWorkspace, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { SessionMention, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	owner,
 	ROOT_CONVERSATION,
@@ -31,9 +31,9 @@ import {
 	type TestServer,
 	testHarness,
 	testServer,
-} from "@earendil-works/pi-roam/v1/testing";
-import { type EntryRecord, fauxAssistantMessage } from "@earendil-works/pi-roam/v1/worker";
-import { Expansion } from "@earendil-works/pi-roam/v1/worker/mentions";
+} from "@dani-k-51/a-pi-roam/v1/testing";
+import { type EntryRecord, fauxAssistantMessage } from "@dani-k-51/a-pi-roam/v1/worker";
+import { Expansion } from "@dani-k-51/a-pi-roam/v1/worker/mentions";
 
 const MENTIONS = fileURLToPath(new URL("../../mentions/", import.meta.url));
 

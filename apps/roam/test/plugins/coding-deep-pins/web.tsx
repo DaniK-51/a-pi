@@ -4,10 +4,10 @@
 // while it is folded), each through `RailRowView`, so each opens and has its menu also while that place is folded or
 // the tree is hidden. It holds what it draws itself. Test code: `data-` hooks.
 
-import { type ChildRow, defineFacet, type ManagedRow, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { useManagedThings, useWorkspace } from "@earendil-works/pi-roam/v1/web";
-import { CodingRailSections, type RailModel, type RailRow, RailRowView } from "@earendil-works/pi-roam/v1/web/coding";
+import { type ChildRow, defineFacet, type ManagedRow, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { useManagedThings, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
+import { CodingRailSections, type RailModel, type RailRow, RailRowView } from "@dani-k-51/a-pi-roam/v1/web/coding";
 
 export default defineFacet((_host, self) => {
 	self.contribute(CodingRailSections, [

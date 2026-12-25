@@ -1,6 +1,6 @@
-// A stand-in for this computer's pi-env daemon, for This device's agent (`agent-cli.ts`, `device-agent.ts`): a Node
-// script in a folder laid out as pi-env's `bin/` (`PI_ROAM_PI_ENV_DAEMONS`), answering `status`, `install`, `uninstall`
-// and `--version` as pi-env does (`packages/env/docs/agent.md`), from a state file the case writes and changes freely:
+// A stand-in for this computer's a-pi-env daemon, for This device's agent (`agent-cli.ts`, `device-agent.ts`): a Node
+// script in a folder laid out as a-pi-env's `bin/` (`PI_ROAM_PI_ENV_DAEMONS`), answering `status`, `install`, `uninstall`
+// and `--version` as a-pi-env does (`packages/env/docs/agent.md`), from a state file the case writes and changes freely:
 // the status it reports, the version it has, the notes an install answers, whether an uninstall fails (exit 1, words on
 // stderr, as an unregister that can't reach the gateway). Each command it ran is kept with its arguments and stdin.
 // POSIX only (a script the system runs by its `#!` line).
@@ -9,7 +9,7 @@ import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-/** What `pi-env status` reports (the fields Pi reads, and what the real one adds). */
+/** What `a-pi-env status` reports (the fields Pi reads, and what the real one adds). */
 export type StandInStatus = {
 	enrolled: boolean;
 	serverId: string | null;
@@ -48,7 +48,7 @@ export type PiEnvStandIn = {
 	close(): Promise<void>;
 };
 
-/** An agent not enrolled, as a fresh user's pi-env reports it. */
+/** An agent not enrolled, as a fresh user's a-pi-env reports it. */
 export const NOT_ENROLLED: StandInStatus = {
 	enrolled: false,
 	serverId: null,
@@ -62,7 +62,7 @@ export const NOT_ENROLLED: StandInStatus = {
 	version: null,
 };
 
-/** The script: pi-env's agent commands over the state file beside it. */
+/** The script: a-pi-env's agent commands over the state file beside it. */
 const SCRIPT = `#!/usr/bin/env node
 const { readFileSync, writeFileSync, appendFileSync } = require("node:fs");
 const { join } = require("node:path");
@@ -77,7 +77,7 @@ const value = (flag) => { const at = args.indexOf(flag); return at < 0 ? null : 
 const save = () => writeFileSync(file, JSON.stringify(state));
 switch (args[0]) {
 	case "--version":
-		console.log("pi-env " + state.version);
+		console.log("a-pi-env " + state.version);
 		break;
 	case "status":
 		console.log(JSON.stringify(state.status));
@@ -102,7 +102,7 @@ switch (args[0]) {
 	}
 	case "uninstall": {
 		if (state.unregisterFails && !args.includes("--force") && !args.includes("--keep-registration")) {
-			console.error("pi-env uninstall: could not unregister this machine (gateway unreachable). Nothing was removed; pass --force");
+			console.error("a-pi-env uninstall: could not unregister this machine (gateway unreachable). Nothing was removed; pass --force");
 			process.exit(1);
 		}
 		state.status = { enrolled: false, serverId: null, organizationId: null, principalId: null, gateway: null, name: null, service: null, relay: null, managedBy: null, version: null };
@@ -111,18 +111,18 @@ switch (args[0]) {
 		break;
 	}
 	default:
-		console.error("usage: pi-env <command>");
+		console.error("usage: a-pi-env <command>");
 		process.exit(2);
 }
 `;
 
 /** Starts a stand-in daemon for this computer in a new folder, its state `state`. */
 export async function piEnvStandIn(state: StandInState): Promise<PiEnvStandIn> {
-	const bin = await mkdtemp(join(tmpdir(), "pi-env-stand-in-"));
+	const bin = await mkdtemp(join(tmpdir(), "a-pi-env-stand-in-"));
 	const platform = process.platform === "win32" ? "windows" : process.platform;
-	const dir = join(bin, `pi-env-${platform}-${process.arch}`);
+	const dir = join(bin, `a-pi-env-${platform}-${process.arch}`);
 	await mkdir(dir);
-	const daemon = join(dir, "pi-env");
+	const daemon = join(dir, "a-pi-env");
 	await writeFile(daemon, SCRIPT);
 	await chmod(daemon, 0o755);
 	const file = join(dir, "state.json");
@@ -145,5 +145,5 @@ export async function piEnvStandIn(state: StandInState): Promise<PiEnvStandIn> {
 /** The daemon file of stand-in `standIn` (for `agentCli`). */
 export function daemonOf(standIn: PiEnvStandIn): string {
 	const platform = process.platform === "win32" ? "windows" : process.platform;
-	return join(standIn.bin, `pi-env-${platform}-${process.arch}`, "pi-env");
+	return join(standIn.bin, `a-pi-env-${platform}-${process.arch}`, "a-pi-env");
 }

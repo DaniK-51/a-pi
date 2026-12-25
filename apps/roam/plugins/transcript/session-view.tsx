@@ -5,9 +5,9 @@
 // reports shown, as target §20's frame does. Showing it holds the session's presence (`SessionPresence`): the reader is
 // here.
 
-import { Notice } from "@earendil-works/elanor-react";
-import { sessionOf } from "@earendil-works/pi-roam/v1";
-import { AgentConversation, SessionPresence } from "@earendil-works/pi-roam/v1/sessions";
+import { Notice } from "@dani-k-51/elanor-react";
+import { sessionOf } from "@dani-k-51/a-pi-roam/v1";
+import { AgentConversation, SessionPresence } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	ErrorLine,
 	NotAvailable,
@@ -15,13 +15,13 @@ import {
 	useHeld,
 	usePreHold,
 	type WorkspaceViewProps,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	MainConversationOf,
 	type MainConversationTold,
 	NOT_TOLD,
 	SessionPlaceCommands,
-} from "@earendil-works/pi-roam/v1/web/sessions";
+} from "@dani-k-51/a-pi-roam/v1/web/sessions";
 import { useEffect, useRef, useState } from "react";
 import { preHoldSessionComposer } from "./composer-ahead.ts";
 import { AttachDrop, SessionComposer, type SessionComposerHandle, Transcript, TranscriptDock } from "./contract.web.ts";

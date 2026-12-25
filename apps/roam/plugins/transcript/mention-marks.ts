@@ -6,10 +6,10 @@
 // the set of chips changes (each ask goes through the composer's latest `useAction` `overlap`). A failed ask keeps the
 // marks as they were, and the next ask asks about every chip (a recheck cut short is owed).
 
-import { Composer } from "@earendil-works/elanor-react";
-import { withAbortSignal } from "@earendil-works/pi-roam/v1";
-import { MENTIONS_MAX, type MentionAvailability } from "@earendil-works/pi-roam/v1/mentions";
-import type { Action } from "@earendil-works/pi-roam/v1/web";
+import { Composer } from "@dani-k-51/elanor-react";
+import { withAbortSignal } from "@dani-k-51/a-pi-roam/v1";
+import { MENTIONS_MAX, type MentionAvailability } from "@dani-k-51/a-pi-roam/v1/mentions";
+import type { Action } from "@dani-k-51/a-pi-roam/v1/web";
 import type { Message, MessageChip } from "./chips.tsx";
 import type { ComposerProps } from "./contract.web.ts";
 

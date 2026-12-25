@@ -4,9 +4,9 @@
 // the session's objects are live, whether or not a thing of the kind is in the session: they open what they act on for
 // one call.
 
-import type { FacetSelf, KindName, TableItem } from "@earendil-works/pi-roam/v1";
-import { type AnyKind, collect, type WorkspaceKind } from "@earendil-works/pi-roam/v1";
-import type { Extension } from "@earendil-works/pi-roam/v1/worker";
+import type { FacetSelf, KindName, TableItem } from "@dani-k-51/a-pi-roam/v1";
+import { type AnyKind, collect, type WorkspaceKind } from "@dani-k-51/a-pi-roam/v1";
+import type { Extension } from "@dani-k-51/a-pi-roam/v1/worker";
 import type { CodeModeTool, SessionObjects } from "./harness-part.ts";
 import { harnessPlugin } from "./plugin.ts";
 

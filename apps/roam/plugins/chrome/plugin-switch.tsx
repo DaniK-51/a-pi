@@ -14,8 +14,8 @@ import {
 	type SwitchLock,
 	type SwitchRefusal,
 	type SwitchRequest,
-} from "@earendil-works/pi-roam/v1";
-import type { ControlPlugins, PluginEntry, PluginEntryState, SwitchedAnswer } from "@earendil-works/pi-roam/v1/control";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { ControlPlugins, PluginEntry, PluginEntryState, SwitchedAnswer } from "@dani-k-51/a-pi-roam/v1/control";
 import {
 	CheckRow,
 	ConfirmSheet,
@@ -26,7 +26,7 @@ import {
 	useAction,
 	useMessages,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { type ComponentType, useState } from "react";
 import { type ChromeWords, messages } from "./messages.ts";
 

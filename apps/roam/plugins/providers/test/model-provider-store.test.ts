@@ -16,15 +16,15 @@ import {
 	until,
 	type WorkspaceId,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { FileVaultKind } from "@earendil-works/pi-roam/v1/secrets";
-import { OneThing, openNodeSqliteDatabase, ThingRecords } from "@earendil-works/pi-roam/v1/server";
-import { CredentialSignIns } from "@earendil-works/pi-roam/v1/server/auth";
-import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@earendil-works/pi-roam/v1/server/secrets";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { fauxProvider } from "@earendil-works/pi-roam/v1/worker";
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+} from "@dani-k-51/a-pi-roam/v1";
+import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
+import { FileVaultKind } from "@dani-k-51/a-pi-roam/v1/secrets";
+import { OneThing, openNodeSqliteDatabase, ThingRecords } from "@dani-k-51/a-pi-roam/v1/server";
+import { CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
+import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@dani-k-51/a-pi-roam/v1/server/secrets";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import { fauxProvider } from "@dani-k-51/a-pi-roam/v1/worker";
+import { InMemoryTelemetryContext } from "@dani-k-51/a-pi-telemetry";
 import { RecordWrites, THINGS_STORE } from "../../../test/things/faults.ts";
 import { eventually } from "../../../test/until.ts";
 import { fileVaultKeyPath, gateKeyRead } from "../../../test/vault-key.ts";
@@ -52,7 +52,7 @@ const WINNER = "faux-new-sign-in";
 const WINNING_KEY = { type: "api_key", key: WINNER } as const;
 const DIAGNOSTIC = "faux-provider-private-diagnostic";
 
-/** The test provider's pi-ai id. */
+/** The test provider's a-pi-ai id. */
 const TEST_OAUTH = own.providerType("test-oauth");
 const TEST_FLOW = flowOf(Kind);
 
@@ -103,7 +103,7 @@ function oauthProvider() {
 					};
 				},
 				toAuth: async (credential) => {
-					// As pi-ai's Radius flow refuses a credential of another gateway, before anything is sent.
+					// As a-pi-ai's Radius flow refuses a credential of another gateway, before anything is sent.
 					if (state.refuseAuth) throw new Error(DIAGNOSTIC);
 					return { apiKey: credential.access };
 				},
@@ -438,7 +438,7 @@ describe("refreshing", () => {
 		assert.equal((await rowOf(thing))?.status, "signedIn");
 	});
 
-	it("asks for a sign-in again when pi-ai refuses a credential's auth outside a refresh, logging no provider text", async () => {
+	it("asks for a sign-in again when a-pi-ai refuses a credential's auth outside a refresh, logging no provider text", async () => {
 		const logged: string[] = [];
 		mock.method(console, "error", (...args: unknown[]) => logged.push(args.map(String).join(" ")));
 		const valid = {

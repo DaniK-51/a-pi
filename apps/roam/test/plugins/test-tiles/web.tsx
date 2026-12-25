@@ -1,9 +1,9 @@
 // A global app drawing the chrome's `AppTiles` for the tiles' tests (test code): `roam-test-tiles.app`, the tiles of the
 // page it draws, as a launcher shows them.
 
-import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { AppsIcon, appView, useComponent } from "@earendil-works/pi-roam/v1/web";
-import { AppTiles } from "@earendil-works/pi-roam/v1/web/chrome";
+import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
+import { AppsIcon, appView, useComponent } from "@dani-k-51/a-pi-roam/v1/web";
+import { AppTiles } from "@dani-k-51/a-pi-roam/v1/web/chrome";
 import { testTilesPlugin } from "./plugin.ts";
 
 /** The app's title, a catalog of its own, so a page that renders it (the switcher) reports nothing. */

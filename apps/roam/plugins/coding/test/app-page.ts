@@ -2,9 +2,9 @@
 // drawer on a phone, a pick from the session area's "+" menu; the address of a path of places, and where in the history
 // the page is; and a thing its place always has.
 
-import { type AnyKind, idOf, type ThingId, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { Viewport } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { type AnyKind, idOf, type ThingId, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { present, type Tree } from "../../../test/world-page.tsx";
 
 /** The address of `path`, Pi down to its workspace, `rest` after it (a thing, a piece, a query). */

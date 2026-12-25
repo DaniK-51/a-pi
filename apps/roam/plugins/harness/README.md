@@ -15,7 +15,7 @@ under "Agent tools") and the building blocks of a kind that switches a plugin's 
   the tools and prompt sections of the things the agents hold, work resumed after a restart.
 - **Code mode** (the `codemode` tool and section): most tools are behind it, listed one line per namespace;
   `api("<namespace>")` describes a namespace, and scripts call `tools.<name>()`. Whether the agents get it is the
-  nearest **code mode** thing's (kind `pi.harness.codemode`, one per place, Pi has one at Global, "Code mode", on):
+  nearest **code mode** thing's (kind `pi.harness.codemode`, one per place, A-Pi has one at Global, "Code mode", on):
   its switch, and `maxOutputTokens`, a script's output budget when the script sets none (10,000 tokens by default).
 - **Agent tools** (the interface `pi.harness.agent-tools`): every kind giving the agents a set of tools implements
   it (coding tools, code mode, places and things, context tools, docs, model tools, subagents, terminal tools, review
@@ -85,10 +85,10 @@ changes only what it names, applied on the row as stored, so calls of one script
 - `preview_private({ workspace? })` (who would lose their role, changing nothing) and `set_private({ private,
   workspace? })`: read the preview and ask the person first.
 - `invite({ role, workspace?, thing?, uses?, expires?, note?, group? })`: an invite link (`{ url, invite, local? }`;
-  `local`: the Pi has no public address, so the link is a path on this machine); `preview_invite({ workspace? })`: the
+  `local`: the A-Pi has no public address, so the link is a path on this machine); `preview_invite({ workspace? })`: the
   machines a newcomer to a session would reach through its agents (tell the person before inviting into a session);
   `invites({ workspace? })`, `invite_link({ invite, workspace? })` (its address again, and the people it brought, each
-  with `goes`: whether a revoke with `removePeople` removes them from this Pi) and `revoke_invite({ invite,
+  with `goes`: whether a revoke with `removePeople` removes them from this A-Pi) and `revoke_invite({ invite,
   removePeople, workspace? })` (with `removePeople` it also removes the people it made whom nothing else keeps: ask
   first).
 - `groups({ workspace?, for? })` (the groups one may give a role there; `for: "invites"`: those an invite link from
@@ -138,7 +138,7 @@ const { url, local } = await tools.pi__things__workspace__invite({ workspace: we
 
 ## More
 
-`pi:harness` (for plugin authors: tools on a kind, parts, prompt sections, hooks, code mode), `pi:target-api` ("What the
+`a-pi:harness` (for plugin authors: tools on a kind, parts, prompt sections, hooks, code mode), `a-pi:target-api` ("What the
 agent can reach: the harness's things tools", "Code mode", "Who sent an input"). Related plugins: `pi.sessions`,
 `pi.subagents`, `pi.docs` (`pi__docs__tools__list`, `pi__docs__tools__read`), `pi.context` (search, read, `handoff`), `pi.tools`,
 `pi.model-tools`, `pi.mentions`, `pi.prompt`.

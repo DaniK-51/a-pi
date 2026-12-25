@@ -51,7 +51,7 @@ describe("Pi Roam's files", () => {
 					join(root, "plugins"),
 					join(dist, "worker.js"),
 					join(dist, "src", "web", "page.js"),
-					[join(dist, "pi-roam.js")],
+					[join(dist, "a-pi-roam.js")],
 					[join(dist, "supervisor.js")],
 				],
 				file,

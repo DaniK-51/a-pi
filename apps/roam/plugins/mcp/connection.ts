@@ -43,7 +43,7 @@ import {
 	untilAborted,
 	type Writable,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	blockMessage,
 	type McpTransport as ClientTransport,
@@ -68,8 +68,8 @@ import {
 	StreamableHttpTransport,
 	ThingBlocks,
 	type ThingRuns,
-} from "@earendil-works/pi-roam/v1/server";
-import { Secrets } from "@earendil-works/pi-roam/v1/server/secrets";
+} from "@dani-k-51/a-pi-roam/v1/server";
+import { Secrets } from "@dani-k-51/a-pi-roam/v1/server/secrets";
 import { type McpSignInSource, McpSignInSources } from "./contract.server.ts";
 import { McpServerId, McpServerKind, McpStatus, McpTool, McpToolCall } from "./contract.ts";
 import { PI_CLIENT, SecretOAuthStore } from "./credential.ts";
@@ -175,7 +175,7 @@ const CONNECTED: McpStatus = { kind: "connected" };
 /** No tools listed. */
 const NO_TOOLS: readonly ListedTool[] = [];
 
-/** pi-mcp's error classes, from the server's API, for the problems (`problems.ts`). */
+/** a-pi-mcp's error classes, from the server's API, for the problems (`problems.ts`). */
 const SERVER_ERRORS: McpErrors = {
 	McpConnectionClosedError,
 	McpError,

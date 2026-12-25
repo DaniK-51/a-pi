@@ -1,10 +1,10 @@
-// What `pi-roam migrate` knows of a build's stored definitions (ERNDL-1192): a manifest per build, frozen in this
+// What `a-pi-roam migrate` knows of a build's stored definitions (ERNDL-1192): a manifest per build, frozen in this
 // folder, the pre-reset build's (`prereset.ts`, what a store to convert must hold) and the reset release's (`reset.ts`,
 // what the converter writes). Each definition says where it comes from: Pi Roam's own were reset to version 1;
 // Durable's and Chord's own keep their versions and are never touched.
 
 /** Who declared a definition: Pi Roam (its base or a built-in plugin), or Durable or Chord themselves. */
-export type Origin = "pi-roam" | "durable" | "chord";
+export type Origin = "a-pi-roam" | "durable" | "chord";
 
 /** A column as Chord's catalog records it (`chord_tables.definition`'s `columns`). */
 export type ColumnRecord = {

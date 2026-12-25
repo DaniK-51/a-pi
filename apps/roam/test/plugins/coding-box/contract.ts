@@ -1,8 +1,8 @@
 // The coding app's page tests' second machine kind (test code): `roam-test-coding-box.box`, implementing
 // `pi.environments.machine`, made by people, so a project's machine can be picked and then go away.
 
-import { obj } from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
+import { obj } from "@dani-k-51/a-pi-roam/v1";
+import { Machine } from "@dani-k-51/a-pi-roam/v1/environments";
 import { codingBoxPlugin } from "./plugin.ts";
 
 /** A box: a machine kind of this test plugin. */

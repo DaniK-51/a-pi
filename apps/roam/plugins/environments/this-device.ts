@@ -7,7 +7,7 @@
 
 import { realpath } from "node:fs/promises";
 import { homedir } from "node:os";
-import type { Context } from "@earendil-works/pi-roam/v1";
+import type { Context } from "@dani-k-51/a-pi-roam/v1";
 import {
 	Connection,
 	DaemonCommandsExecutionEnv,
@@ -19,7 +19,7 @@ import {
 	placedFolder,
 	RemoteExecutionEnv,
 	type ServerRuntime,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1/server";
 import type { MachineConnection, MachineConnector, MachineHost } from "./contract.server.ts";
 import { plainFetch, ThisDevice } from "./contract.ts";
 import { keptTerminals } from "./kept-terminals.ts";

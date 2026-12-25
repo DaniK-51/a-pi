@@ -2,8 +2,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, ids, PHONE, thingsStore } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, ids, PHONE, thingsStore } from "@dani-k-51/a-pi-roam/v1/testing";
 import { gatedFrames, gateFrames, heldFrames, press, recordFrames, releaseFrames } from "../../../test/page-tools.ts";
 import { paging } from "../../../test/test-app-page.ts";
 import { eventually } from "../../../test/until.ts";

@@ -10,8 +10,8 @@
 // agent's spawn, update and stop, the agent to agent tools, a kind's own tools so scoped) is never granted, also with
 // no allowlist: in a subagent it would only be refused, and its namespace would show in `api()`.
 
-import type { RegistrySnapshot } from "@earendil-works/pi-durable";
-import { CODEMODE_TOOL_NAME, type Extension, namespacesOf } from "@earendil-works/pi-roam/v1/worker";
+import type { RegistrySnapshot } from "@dani-k-51/a-pi-durable";
+import { CODEMODE_TOOL_NAME, type Extension, namespacesOf } from "@dani-k-51/a-pi-roam/v1/worker";
 import type { ToolsAllowlist } from "./contract.ts";
 import { mainOnlyTool } from "./installed-tool.ts";
 import { REPLY_TOOL } from "./reply.ts";

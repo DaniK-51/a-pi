@@ -1,6 +1,6 @@
 // The words around Elanor's `Message` that every message row shows alike.
 
-import { useMessages } from "@earendil-works/pi-roam/v1/web";
+import { useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import { messages } from "./messages.ts";
 

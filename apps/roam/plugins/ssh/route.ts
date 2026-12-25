@@ -10,7 +10,7 @@
 import { execFile } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
-import { invalid } from "@earendil-works/pi-roam/v1";
+import { invalid } from "@dani-k-51/a-pi-roam/v1";
 import type { SshAddress } from "./contract.ts";
 import { messages } from "./messages.ts";
 

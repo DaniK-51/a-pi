@@ -1,6 +1,6 @@
 // A copy of this checkout's Pi Roam (`apps/roam` without `dist`) that a test or a bench edits, base files included, and
-// runs as `pi-roam server` (testing.md rule 12): `<root>/apps/roam` beside the repository's `package.json` and
-// `package-lock.json`, with `<root>/node_modules` a directory of links, `@earendil-works/pi-roam` to the copy and every
+// runs as `a-pi-roam server` (testing.md rule 12): `<root>/apps/roam` beside the repository's `package.json` and
+// `package-lock.json`, with `<root>/node_modules` a directory of links, `@dani-k-51/a-pi-roam` to the copy and every
 // other entry to the repository's (linking the whole scope would resolve Pi Roam to the checkout, and an edit of the
 // copy would change nothing that runs). Removed by `remove`.
 
@@ -27,7 +27,7 @@ const MODULES = fileURLToPath(new URL("../../../node_modules/", import.meta.url)
 
 /** Copies Pi Roam into a new temporary directory, with its package links. */
 export async function copyApp(): Promise<CopiedApp> {
-	const root = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-copy-")));
+	const root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-copy-")));
 	try {
 		const app = join(root, "apps", "roam");
 		const source = join(APPS, "roam");
@@ -38,13 +38,13 @@ export async function copyApp(): Promise<CopiedApp> {
 		const copied = (path: string): boolean => resolve(path) !== dist && !basename(path).startsWith(".packed-page-");
 		await cp(source, app, { recursive: true, filter: copied });
 		const modules = join(root, "node_modules");
-		const scope = join(modules, "@earendil-works");
+		const scope = join(modules, "@DaniK-51");
 		await mkdir(scope, { recursive: true });
 		for (const entry of await readdir(MODULES)) {
-			if (entry !== "@earendil-works") await symlink(join(MODULES, entry), join(modules, entry));
+			if (entry !== "@DaniK-51") await symlink(join(MODULES, entry), join(modules, entry));
 		}
-		for (const entry of await readdir(join(MODULES, "@earendil-works"))) {
-			const target = entry === "pi-roam" ? app : await realpath(join(MODULES, "@earendil-works", entry));
+		for (const entry of await readdir(join(MODULES, "@DaniK-51"))) {
+			const target = entry === "a-pi-roam" ? app : await realpath(join(MODULES, "@DaniK-51", entry));
 			await symlink(target, join(scope, entry));
 		}
 		// The repository's manifest and lockfile: a restart of the copy checks its lockfile against what is installed

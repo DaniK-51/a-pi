@@ -1,8 +1,8 @@
 // A team's workspaces as rows that move: each row's Move to opens the move's dialog, on a desktop and a phone alike,
 // offered only where the reader has Move on the team (a move is the parent's method).
-import { Button, Stack } from "@earendil-works/elanor-react";
-import type { ChildRow, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { ErrorLine, MoveDialog, useMessages, useWorkspace } from "@earendil-works/pi-roam/v1/web";
+import { Button, Stack } from "@dani-k-51/elanor-react";
+import type { ChildRow, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { ErrorLine, MoveDialog, useMessages, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
 import { useState } from "react";
 import { messages } from "./messages.ts";
 import { Unavailable } from "./unavailable.tsx";

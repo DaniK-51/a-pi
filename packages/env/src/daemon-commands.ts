@@ -1,10 +1,10 @@
-// Commands run by a pi-env daemon (`exec`): `DaemonCommands`, which `RemoteExecutionEnv` and
+// Commands run by a a-pi-env daemon (`exec`): `DaemonCommands`, which `RemoteExecutionEnv` and
 // `DaemonCommandsExecutionEnv` share, and `DaemonCommandsExecutionEnv`, this machine's files on Node with its commands
 // in the daemon. The daemon starts each command in a process group (Unix) or a job object (Windows) of its own, so a
 // timeout, an abort, `cleanup()` or a lost connection ends everything the command started; on Windows Node can't
 // (`taskkill /T` misses a process whose parent exited).
 
-import type { Context } from "@earendil-works/chord/context";
+import type { Context } from "@dani-k-51/chord/context";
 import {
 	ExecutionError,
 	err,
@@ -14,7 +14,7 @@ import {
 	type ShellExecResult,
 	type ShellOutputInfo,
 	type ShellOutputSkip,
-} from "@earendil-works/pi-durable/env";
+} from "@dani-k-51/a-pi-durable/env";
 import { type Connection, RemoteError } from "./connection.ts";
 import { LocalExecutionEnv, type LocalExecutionEnvOptions } from "./list-files.ts";
 

@@ -1,5 +1,5 @@
 {
-	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"$schema": "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-plugin.schema.json",
 	"name": "pi.harness",
 	"title": "Agent harness",
 	"description": "The agent's runtime on a session's worker: the kinds' tools and parts, and the agents' things tools.",

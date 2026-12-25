@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { BROWSER_SKIP, ids, pageWorld, SHOTS, type Viewport } from "@earendil-works/pi-roam/v1/testing";
+import { Machine } from "@dani-k-51/a-pi-roam/v1/environments";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { BROWSER_SKIP, ids, pageWorld, SHOTS, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
 import { press } from "../../../test/page-tools.ts";
 import { EditBox } from "../../../test/plugins/box-machine/contract.ts";
 

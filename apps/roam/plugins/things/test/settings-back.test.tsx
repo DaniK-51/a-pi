@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, plugin, type ThingId, Translations, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
+import { defineFacet, plugin, type ThingId, Translations, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
 import {
 	type AppProps,
 	appView,
@@ -17,7 +17,7 @@ import {
 	type Target,
 	useLinks,
 	usePageView,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { absent, present, worldPage } from "../../../test/world-page.tsx";
 
 /** The case's Radius, a thing in Pi (`opened`). */

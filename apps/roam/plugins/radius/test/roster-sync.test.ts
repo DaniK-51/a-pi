@@ -10,10 +10,10 @@ import {
 	type PersonId,
 	until,
 	withTicks,
-} from "@earendil-works/pi-roam/v1";
-import { callerKey, People, ServerCommands, Things } from "@earendil-works/pi-roam/v1/server";
-import { SignInFlow, SignIns } from "@earendil-works/pi-roam/v1/server/sign-in";
-import { ids, person, refused, targetPath, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { callerKey, People, ServerCommands, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { SignInFlow, SignIns } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
+import { ids, person, refused, targetPath, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { peoplePickerRows } from "../../../test/people-picker.ts";
 import { ORGANIZATION, PRINCIPAL } from "../../../test/radius-stand-in.ts";
 import { eventually } from "../../../test/until.ts";

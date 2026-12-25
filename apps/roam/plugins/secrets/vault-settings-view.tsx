@@ -11,10 +11,10 @@ import {
 	Stack,
 	Table,
 	Text,
-} from "@earendil-works/elanor-react";
-import { compareNames, type KindName, type ThingId, withAbortSignal } from "@earendil-works/pi-roam/v1";
-import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import { RadiusAccount } from "@earendil-works/pi-roam/v1/radius";
+} from "@dani-k-51/elanor-react";
+import { compareNames, type KindName, type ThingId, withAbortSignal } from "@dani-k-51/a-pi-roam/v1";
+import { ModelProvider } from "@dani-k-51/a-pi-roam/v1/providers";
+import { RadiusAccount } from "@dani-k-51/a-pi-roam/v1/radius";
 import {
 	ActionRow,
 	ChevronRightIcon,
@@ -38,7 +38,7 @@ import {
 	useSheet,
 	useTargetNames,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { useEffect, useRef, useState } from "react";
 import { FileVaultKind } from "./contract.ts";
 import { MacKeychainKind } from "./keychain-kind.ts";

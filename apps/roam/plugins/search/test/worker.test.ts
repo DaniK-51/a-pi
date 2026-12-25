@@ -16,11 +16,11 @@ import {
 	until,
 	uuidv7,
 	Workspace,
-} from "@earendil-works/pi-roam/v1";
-import { conversationId, conversationKey, inputDraft } from "@earendil-works/pi-roam/v1/harness";
-import { WorkspaceMention } from "@earendil-works/pi-roam/v1/mentions";
-import { makeWorkspace, ServerRuntime, Things } from "@earendil-works/pi-roam/v1/server";
-import { AgentConversation, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1";
+import { conversationId, conversationKey, inputDraft } from "@dani-k-51/a-pi-roam/v1/harness";
+import { WorkspaceMention } from "@dani-k-51/a-pi-roam/v1/mentions";
+import { makeWorkspace, ServerRuntime, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { AgentConversation, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner,
@@ -32,7 +32,7 @@ import {
 	testModelProvider,
 	testServer,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import {
 	type Conversation,
 	type EntryId,
@@ -43,8 +43,8 @@ import {
 	ROOT_CONVERSATION_ID,
 	StoreStorage,
 	WorkerBusy,
-} from "@earendil-works/pi-roam/v1/worker";
-import { SessionSettings } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker";
+import { SessionSettings } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { harnessBuiltIns } from "../../../test/support.ts";
 import { eventually } from "../../../test/until.ts";
 import { warmWorkers } from "../../../test/worker-cache.ts";

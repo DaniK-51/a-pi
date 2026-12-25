@@ -27,7 +27,7 @@ import {
 	SelectList,
 	type TUI,
 	TuiMainScreen,
-} from "@earendil-works/pi-tui";
+} from "@dani-k-51/a-pi-tui";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 

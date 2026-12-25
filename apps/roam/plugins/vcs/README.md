@@ -17,7 +17,7 @@ tools: a switch per tool). The repository's own commands come from a backend plu
 - **Review comments**: the session's own, each anchored to lines of one side of a file (`old` or `new`) with the
   lines' text, so it is found again in another range or after an edit.
 - **Sent comments in the transcript**: a person's sent drafts, shown as their message.
-- **`VcsBackends`** (a registry, `@earendil-works/pi-roam/v1/server/vcs`): where a backend plugin contributes the commands
+- **`VcsBackends`** (a registry, `@dani-k-51/a-pi-roam/v1/server/vcs`): where a backend plugin contributes the commands
   of one system; of several that read a folder, the highest `priority` wins.
 - **Review tools** (kind `pi.vcs.tools`) in a place's Settings under Agent tools: one switch per tool.
 

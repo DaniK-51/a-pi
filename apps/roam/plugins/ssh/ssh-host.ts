@@ -4,9 +4,9 @@
 // (the server user's configuration, agent and key files) is an owner's, and a saved secret never goes to a new
 // destination.
 
-import { type FacetHost, ordered, type PiRoamPrincipal, type Static, sortedSplices } from "@earendil-works/pi-roam/v1";
-import { thingServer } from "@earendil-works/pi-roam/v1/server";
-import { machineGone, machineStatus, reconnectMachine } from "@earendil-works/pi-roam/v1/server/environments";
+import { type FacetHost, ordered, type PiRoamPrincipal, type Static, sortedSplices } from "@dani-k-51/a-pi-roam/v1";
+import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { machineGone, machineStatus, reconnectMachine } from "@dani-k-51/a-pi-roam/v1/server/environments";
 import { SshAccess } from "./access.ts";
 import { KeyFacts, type SignInView, SshHost, SshHostId } from "./contract.ts";
 import { fingerprintOf } from "./fingerprint.ts";

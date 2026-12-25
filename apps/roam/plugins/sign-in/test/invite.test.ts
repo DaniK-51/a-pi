@@ -18,8 +18,8 @@ import {
 	partyKey,
 	type Source,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ids, type TestThings, thingsStore } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ids, type TestThings, thingsStore } from "@dani-k-51/a-pi-roam/v1/testing";
 import { TestArea } from "../../../test/things/kinds.ts";
 import { SignIns } from "../contract.server.ts";
 import { request, SIGN_IN, type SignInWorld, signInWorld } from "./support.ts";

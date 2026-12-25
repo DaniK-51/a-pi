@@ -1,8 +1,8 @@
-// The version control plugin's web contract (`@earendil-works/pi-roam/v1/web/vcs`): its side entry's token, so another page
+// The version control plugin's web contract (`@dani-k-51/a-pi-roam/v1/web/vcs`): its side entry's token, so another page
 // part (a file's "Show changes") opens the Changes pane beside the conversation.
 
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { plugin } from "@earendil-works/pi-roam/v1/web";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { plugin } from "@dani-k-51/a-pi-roam/v1/web";
 
 /** The plugin's names on the page: its side entry's token. */
 const vcsWeb = plugin("pi.vcs");

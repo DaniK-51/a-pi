@@ -1,7 +1,7 @@
 // The `manage` row (target §18): the last of an agent tools kind's switches, "Agents pick their own tools", on
 // unless `manage` is in the switches off. Make forms use a checkbox and live Settings use a switch.
 
-import { type CheckRow, SwitchRow, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { type CheckRow, SwitchRow, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 import { messages } from "./messages.ts";
 import { MANAGE } from "./tool-switches.ts";
 

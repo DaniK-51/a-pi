@@ -1,9 +1,9 @@
 // The mention types of a model choice (target §6 and §18, "Mentions"): a model and a thinking level. Data only, shared
 // by the page side and the worker side.
 
-import { obj, type Static, str } from "@earendil-works/pi-roam/v1";
-import { ThinkingLevel } from "@earendil-works/pi-roam/v1/harness";
-import { defineMentionType } from "@earendil-works/pi-roam/v1/mentions";
+import { obj, type Static, str } from "@dani-k-51/a-pi-roam/v1";
+import { ThinkingLevel } from "@dani-k-51/a-pi-roam/v1/harness";
+import { defineMentionType } from "@dani-k-51/a-pi-roam/v1/mentions";
 import type { ModelId, ProviderId } from "./contract.ts";
 import { providersPlugin } from "./plugin.ts";
 

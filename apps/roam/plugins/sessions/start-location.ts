@@ -13,10 +13,10 @@ import {
 	type Source,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import type { Location } from "@earendil-works/pi-roam/v1/harness";
-import { callerOf, OneThing, type Requirement, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import type { Location } from "@dani-k-51/a-pi-roam/v1/harness";
+import { callerOf, OneThing, type Requirement, Things } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	checkMachine,
 	machineAnswer,
@@ -24,7 +24,7 @@ import {
 	machineScratch,
 	machineTick,
 	placedLocation,
-} from "@earendil-works/pi-roam/v1/server/environments";
+} from "@dani-k-51/a-pi-roam/v1/server/environments";
 import type { LocationChoiceInputOrNull, LocationChoiceOrNull, StartLocation } from "./contract.ts";
 import { messages } from "./messages.ts";
 

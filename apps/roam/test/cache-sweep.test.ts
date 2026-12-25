@@ -6,8 +6,8 @@ import { existsSync } from "node:fs";
 import { mkdir, readdir, rm, symlink, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { testServer } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { testServer } from "@dani-k-51/a-pi-roam/v1/testing";
 import { sweepCache } from "../src/cache-sweep.ts";
 import { atEnd, caseFolder, compiledCodeApart } from "./case-end.ts";
 import { onlyBuiltIns } from "./support.ts";
@@ -17,7 +17,7 @@ const OWN = `${process.version}-x64-0123abcd-1000`;
 
 /** A folder with an empty file at each of `paths`. */
 async function folder(t: TestContext, paths: readonly string[]): Promise<string> {
-	const root = await caseFolder(t, "pi-roam-sweep-");
+	const root = await caseFolder(t, "a-pi-roam-sweep-");
 	for (const path of paths) {
 		await mkdir(dirname(join(root, path)), { recursive: true });
 		await writeFile(join(root, path), "");

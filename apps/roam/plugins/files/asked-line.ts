@@ -2,7 +2,7 @@
 // it into sight once, the mark staying. Page state, never the address: the File pane's tab is the file's whatever its
 // line (another line is no other tab), so a reload shows the file from its start.
 
-import { plugin } from "@earendil-works/pi-roam/v1/web";
+import { plugin } from "@dani-k-51/a-pi-roam/v1/web";
 
 /** A line asked for a file: its number (1-based), and whether it is still to be brought into sight. */
 export type AskedLine = { readonly line: number; readonly reveal: boolean };

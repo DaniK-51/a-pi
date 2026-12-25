@@ -4,8 +4,8 @@
 // The provider has no sign-in of its own: an owner signs the Pi in under Global → Radius. Everyone let in on the
 // provider sees the same, except for Manage actions and the link to the account (requires access).
 
-import { Stack, Text } from "@earendil-works/elanor-react";
-import { PI_WORKSPACE, type WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { Stack, Text } from "@dani-k-51/elanor-react";
+import { PI_WORKSPACE, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
 import {
 	ErrorLine,
 	RowList,
@@ -16,8 +16,8 @@ import {
 	useThings,
 	useWorkspace,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
-import { ModelsRefreshedRow, ModelsRow, PromptCacheSettings } from "@earendil-works/pi-roam/v1/web/providers";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { ModelsRefreshedRow, ModelsRow, PromptCacheSettings } from "@dani-k-51/a-pi-roam/v1/web/providers";
 import { RadiusAccount, type RadiusModels } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { SETTINGS } from "./own.ts";

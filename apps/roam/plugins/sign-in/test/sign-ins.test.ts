@@ -44,12 +44,12 @@ import {
 	type Reference,
 	type SignInId,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { FileVaultKind } from "@earendil-works/pi-roam/v1/secrets";
-import { Authenticators, LinkOpened, OneThing, People, PersonsRemoved } from "@earendil-works/pi-roam/v1/server";
-import { CARRY_OVER_FILE, RestoreCarryOvers } from "@earendil-works/pi-roam/v1/server/backup";
-import { Secrets } from "@earendil-works/pi-roam/v1/server/secrets";
-import { ids, person, type TestServer, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { FileVaultKind } from "@dani-k-51/a-pi-roam/v1/secrets";
+import { Authenticators, LinkOpened, OneThing, People, PersonsRemoved } from "@dani-k-51/a-pi-roam/v1/server";
+import { CARRY_OVER_FILE, RestoreCarryOvers } from "@dani-k-51/a-pi-roam/v1/server/backup";
+import { Secrets } from "@dani-k-51/a-pi-roam/v1/server/secrets";
+import { ids, person, type TestServer, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { SignIns } from "../contract.server.ts";
 import { OWNER } from "../owner.ts";

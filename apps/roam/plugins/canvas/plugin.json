@@ -1,5 +1,5 @@
 {
-	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"$schema": "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-plugin.schema.json",
 	"name": "pi.canvas",
 	"title": "Canvas",
 	"description": "Shared boards people and agents sketch on together, live, with everyone's cursors.",

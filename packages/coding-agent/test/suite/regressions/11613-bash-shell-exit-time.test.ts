@@ -16,7 +16,7 @@ vi.mock("../../../src/utils/shell.ts", async (importOriginal) => {
 });
 
 /**
- * Regression test for https://github.com/earendil-works/pi/issues/11613#issuecomment-7865033556
+ * Regression test for https://github.com/DaniK-51/pi/issues/11613#issuecomment-7865033556
  *
  * When a timeout hits after the shell exited, the tool reports how long the shell ran. That clock started after
  * spawn() and the setup that follows it, while the shell already runs from spawn(). Slow setup made a shell that ran

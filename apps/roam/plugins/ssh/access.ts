@@ -3,7 +3,7 @@
 // never puts back a key a change or delete just took out, and the known-hosts file always holds the pins the store
 // holds. Trust takes effect at the write: host keys a make or change brings replace the host's pins in Pi's known-hosts
 // file at once. Only the server writes that file (the server's connector and a worker's `SshTargets` both prepare
-// here): pi-env orders one process's writes; two processes could lose one.
+// here): a-pi-env orders one process's writes; two processes could lose one.
 //
 // A password is signed in once by the server's master connection, which the workers' connections run over, so no
 // worker ever needs it. A replaced secret is listed in the store as retired until it left the agent and the vault, so
@@ -40,7 +40,7 @@ import {
 	str,
 	union,
 	untilAborted,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	acceptHostKey,
 	callerKey,
@@ -49,13 +49,13 @@ import {
 	type SshTarget as PiEnvTarget,
 	piEnvDaemons,
 	ServerRuntime,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	MAX_SECRET_VALUE_BYTES,
 	Secrets,
 	valueUnavailable,
 	withSecret,
-} from "@earendil-works/pi-roam/v1/server/secrets";
+} from "@dani-k-51/a-pi-roam/v1/server/secrets";
 import { Agent, agentPaths } from "./agent.ts";
 import { SecretHandle, SignInChoice, SshAddress, SshHostId, SshHostKeys } from "./contract.ts";
 import { fingerprintOf } from "./fingerprint.ts";
@@ -202,7 +202,7 @@ const CARRIED: StagedFor = { carried: true };
 
 /** The alias SSH host `machine`'s keys are trusted under: its own, so another host's trust never applies to it. */
 export function hostKeyAlias(machine: SshHostId): string {
-	return `pi-roam-ssh-${machine}`;
+	return `a-pi-roam-ssh-${machine}`;
 }
 
 /**
@@ -673,7 +673,7 @@ export function serveAccess(host: FacetHost<PiRoamPrincipal>): void {
 						...fingerprintOf(kept.staged.publicKey),
 					};
 				}
-				const { privateKey, publicKey } = makeManagedKey("pi-roam-ssh");
+				const { privateKey, publicKey } = makeManagedKey("a-pi-roam-ssh");
 				const staged: Staged = {
 					kind: "key",
 					managed: true,
@@ -979,7 +979,7 @@ function filesOf(dataDir: () => string) {
 	};
 }
 
-/** An address as pi-env's target takes it (no key). */
+/** An address as a-pi-env's target takes it (no key). */
 function addressOf(address: SshAddress): Pick<PiEnvTarget, "host" | "user" | "port"> {
 	const { host, user, port } = address;
 	return { host, ...(user === undefined ? {} : { user }), ...(port === undefined ? {} : { port }) };

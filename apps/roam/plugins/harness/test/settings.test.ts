@@ -9,11 +9,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
-import { defineExtension, defineTask, defineTool, Harness, MemoryStorage } from "@earendil-works/pi-durable";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
-import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import { ids, ROOT_CONVERSATION } from "@earendil-works/pi-roam/v1/testing";
+import { defineExtension, defineTask, defineTool, Harness, MemoryStorage } from "@dani-k-51/a-pi-durable";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { Machine } from "@dani-k-51/a-pi-roam/v1/environments";
+import { ModelProvider } from "@dani-k-51/a-pi-roam/v1/providers";
+import { ids, ROOT_CONVERSATION } from "@dani-k-51/a-pi-roam/v1/testing";
 import {
 	AgentDoc,
 	type ConversationId,
@@ -22,8 +22,8 @@ import {
 	fauxProvider,
 	type Models,
 	ROOT_CONVERSATION_ID,
-} from "@earendil-works/pi-roam/v1/worker";
-import { obj } from "@earendil-works/pi-schema";
+} from "@dani-k-51/a-pi-roam/v1/worker";
+import { obj } from "@dani-k-51/a-pi-schema";
 import { collected } from "../../../test/until.ts";
 import { conversationKey, type ModelChoice } from "../contract.ts";
 import type { KnownSettings } from "../contract.worker.ts";

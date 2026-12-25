@@ -31,7 +31,7 @@ async function plugin(root: string, dir: string, label: string, source?: string)
 		"worker.ts":
 			source ??
 			[
-				'import { constant, defineFacet, local, str } from "@earendil-works/chord";',
+				'import { constant, defineFacet, local, str } from "@dani-k-51/chord";',
 				`const Item = local("test.${dir}", { version: 1, params: {}, members: { label: str() } });`,
 				`export default defineFacet((host) => host.serve(Item, () => ({ label: constant(${JSON.stringify(label)}) })));`,
 			].join("\n"),
@@ -115,8 +115,8 @@ describe("loading and reloading with complete sets", () => {
 	// ERNDL-1548 (ERNDL-1542 round 1, Astra 6): the same script shipped from another root binds another `pluginFile`.
 	it("evaluates the same script anew when shipped from another plugin directory, so pluginFile names the new one; the same directory keeps the facet", async () => {
 		const source = [
-			'import { constant, defineFacet, local, str } from "@earendil-works/chord";',
-			'import { pluginFile } from "@earendil-works/chord/plugins";',
+			'import { constant, defineFacet, local, str } from "@dani-k-51/chord";',
+			'import { pluginFile } from "@dani-k-51/chord/plugins";',
 			'const Item = local("test.reader", { version: 1, params: {}, members: { label: str() } });',
 			'export default defineFacet((host) => host.serve(Item, () => ({ label: constant(pluginFile("notes.txt")) })));',
 		].join("\n");
@@ -224,7 +224,7 @@ describe("runs", () => {
 		];
 		const contributing = (value: string) =>
 			[
-				'import { defineFacet, defineRegistry } from "@earendil-works/chord";',
+				'import { defineFacet, defineRegistry } from "@dani-k-51/chord";',
 				'const Revision = defineRegistry("test.revision", { version: 1 });',
 				`export default defineFacet((host, self) => self.contribute(Revision, ${JSON.stringify(value)}));`,
 			].join("\n");

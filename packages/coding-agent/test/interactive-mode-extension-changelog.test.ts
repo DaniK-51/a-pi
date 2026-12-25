@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { Container } from "@earendil-works/pi-tui";
+import { Container } from "@dani-k-51/a-pi-tui";
 import { afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
 import { ExtensionRunner } from "../src/core/extensions/runner.ts";
 import type { Extension, MarkdownMessageType, MarkdownTransformer } from "../src/core/extensions/types.ts";
@@ -90,7 +90,7 @@ describe("InteractiveMode extension changelog", () => {
 	}
 
 	beforeEach(() => {
-		tempDir = mkdtempSync(join(tmpdir(), "pi-extension-changelog-"));
+		tempDir = mkdtempSync(join(tmpdir(), "a-pi-extension-changelog-"));
 		packageRoot = join(tempDir, "pkg");
 		mkdirSync(packageRoot);
 		writeFileSync(join(packageRoot, "CHANGELOG.md"), CHANGELOG);

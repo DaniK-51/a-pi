@@ -2,9 +2,9 @@
 // access count, otherwise just the invitation for a reader who may share. The label and tooltip keep both counts.
 // Only the open sheet holds the whole list. Keep it open even if the button goes away: Back must close a visible sheet.
 
-import { Chip, Tooltip } from "@earendil-works/elanor-react";
-import type { PersonId, SessionId } from "@earendil-works/pi-roam/v1";
-import { SessionHere as Here, SessionPresence } from "@earendil-works/pi-roam/v1/sessions";
+import { Chip, Tooltip } from "@dani-k-51/elanor-react";
+import type { PersonId, SessionId } from "@dani-k-51/a-pi-roam/v1";
+import { SessionHere as Here, SessionPresence } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	ErrorLine,
 	LockIcon,
@@ -14,7 +14,7 @@ import {
 	useMe,
 	useMessages,
 	useSheet,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import { usePlaceAccess } from "./access.ts";
 import styles from "./coding.module.css";

@@ -44,12 +44,12 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Machine } from "@earendil-works/pi-roam/v1/environments";
-import { ModelProvider } from "@earendil-works/pi-roam/v1/providers";
-import { Gives, ServerRuntime, type Subtree, serveSelections, WorkerRunners } from "@earendil-works/pi-roam/v1/server";
-import { AgentKind } from "@earendil-works/pi-roam/v1/sessions";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Machine } from "@dani-k-51/a-pi-roam/v1/environments";
+import { ModelProvider } from "@dani-k-51/a-pi-roam/v1/providers";
+import { Gives, ServerRuntime, type Subtree, serveSelections, WorkerRunners } from "@dani-k-51/a-pi-roam/v1/server";
+import { AgentKind } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { sessionChoices } from "../plugins/sessions/references.ts";
 import sessionsFacet from "../plugins/sessions/server.ts";
 import { AgentStore } from "../plugins/sessions/store.ts";

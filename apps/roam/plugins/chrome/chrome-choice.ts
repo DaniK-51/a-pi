@@ -1,6 +1,6 @@
 // The chrome's private contexts for the drawing app's choices. Its contract exposes only the hooks.
 
-import { namedContext } from "@earendil-works/pi-roam/v1/web";
+import { namedContext } from "@dani-k-51/a-pi-roam/v1/web";
 import type { PhoneNavigation } from "./contract.web.ts";
 import { chromePlugin } from "./plugin.ts";
 

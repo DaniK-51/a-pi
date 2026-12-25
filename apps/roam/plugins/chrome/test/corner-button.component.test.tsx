@@ -10,8 +10,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { DESKTOP, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import { type ComponentPage, closePage } from "@earendil-works/pi-roam/v1/testing/component";
+import { DESKTOP, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
+import { type ComponentPage, closePage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { CardKind } from "../../../test/plugins/chrome-kinds/contract.ts";
 import { at, chromePage, press, type Tree } from "./chrome-world.tsx";

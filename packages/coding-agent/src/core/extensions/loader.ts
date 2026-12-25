@@ -7,9 +7,9 @@ import * as fs from "node:fs";
 import { createRequire } from "node:module";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Provider } from "@earendil-works/pi-ai";
-import { mcpNamespace } from "@earendil-works/pi-mcp";
-import type { KeyId } from "@earendil-works/pi-tui";
+import type { Provider } from "@dani-k-51/a-pi-ai";
+import { mcpNamespace } from "@dani-k-51/a-pi-mcp";
+import type { KeyId } from "@dani-k-51/a-pi-tui";
 import type { createJiti } from "jiti";
 import { CONFIG_DIR_NAME, getAgentDir, isBunBinary, isBundledNode } from "../../config.ts";
 import { canonicalizePath, pathsEqual, resolvePath } from "../../utils/paths.ts";
@@ -97,37 +97,37 @@ function getAliases(): Record<string, string> {
 	};
 
 	const piCodingAgentEntry = packageIndex;
-	const piAgentCoreEntry = resolveWorkspaceOrImport("agent/dist/index.js", "@earendil-works/pi-agent-core");
-	const piTuiEntry = resolveWorkspaceOrImport("tui/dist/index.js", "@earendil-works/pi-tui");
-	// Extensions resolve the pi-ai root to the extension view: the compat
+	const piAgentCoreEntry = resolveWorkspaceOrImport("agent/dist/index.js", "@dani-k-51/a-pi-agent-core");
+	const piTuiEntry = resolveWorkspaceOrImport("tui/dist/index.js", "@dani-k-51/a-pi-tui");
+	// Extensions resolve the a-pi-ai root to the extension view: the compat
 	// entrypoint (a strict superset of the core entrypoint) plus TypeBox's Type,
-	// Static and TSchema, so extensions using the old global API and pi-ai's
+	// Static and TSchema, so extensions using the old global API and a-pi-ai's
 	// former TypeBox re-exports keep working.
-	const piAiCompatEntry = path.resolve(__dirname, "pi-ai-extension-view.js");
-	const piAiModelsEntry = resolveWorkspaceOrImport("ai/dist/models.js", "@earendil-works/pi-ai/models");
-	const piAiOauthEntry = resolveWorkspaceOrImport("ai/dist/oauth.js", "@earendil-works/pi-ai/oauth");
+	const piAiCompatEntry = path.resolve(__dirname, "a-pi-ai-extension-view.js");
+	const piAiModelsEntry = resolveWorkspaceOrImport("ai/dist/models.js", "@dani-k-51/a-pi-ai/models");
+	const piAiOauthEntry = resolveWorkspaceOrImport("ai/dist/oauth.js", "@dani-k-51/a-pi-ai/oauth");
 	const piAiProvidersEntry = resolveWorkspaceOrImport(
 		"ai/dist/providers/all.js",
-		"@earendil-works/pi-ai/providers/all",
+		"@dani-k-51/a-pi-ai/providers/all",
 	);
 
 	_aliases = {
-		"@earendil-works/pi-coding-agent": piCodingAgentEntry,
-		"@earendil-works/pi-agent-core": piAgentCoreEntry,
-		"@earendil-works/pi-tui": piTuiEntry,
-		"@earendil-works/pi-ai/providers/all": piAiProvidersEntry,
-		"@earendil-works/pi-ai/compat": piAiCompatEntry,
-		"@earendil-works/pi-ai/models": piAiModelsEntry,
-		"@earendil-works/pi-ai/oauth": piAiOauthEntry,
-		"@earendil-works/pi-ai": piAiCompatEntry,
-		"@mariozechner/pi-coding-agent": piCodingAgentEntry,
-		"@mariozechner/pi-agent-core": piAgentCoreEntry,
-		"@mariozechner/pi-tui": piTuiEntry,
-		"@mariozechner/pi-ai/providers/all": piAiProvidersEntry,
-		"@mariozechner/pi-ai/compat": piAiCompatEntry,
-		"@mariozechner/pi-ai/models": piAiModelsEntry,
-		"@mariozechner/pi-ai/oauth": piAiOauthEntry,
-		"@mariozechner/pi-ai": piAiCompatEntry,
+		"@dani-k-51/a-pi-coding-agent": piCodingAgentEntry,
+		"@dani-k-51/a-pi-agent-core": piAgentCoreEntry,
+		"@dani-k-51/a-pi-tui": piTuiEntry,
+		"@dani-k-51/a-pi-ai/providers/all": piAiProvidersEntry,
+		"@dani-k-51/a-pi-ai/compat": piAiCompatEntry,
+		"@dani-k-51/a-pi-ai/models": piAiModelsEntry,
+		"@dani-k-51/a-pi-ai/oauth": piAiOauthEntry,
+		"@dani-k-51/a-pi-ai": piAiCompatEntry,
+		"@mariozechner/a-pi-coding-agent": piCodingAgentEntry,
+		"@mariozechner/a-pi-agent-core": piAgentCoreEntry,
+		"@mariozechner/a-pi-tui": piTuiEntry,
+		"@mariozechner/a-pi-ai/providers/all": piAiProvidersEntry,
+		"@mariozechner/a-pi-ai/compat": piAiCompatEntry,
+		"@mariozechner/a-pi-ai/models": piAiModelsEntry,
+		"@mariozechner/a-pi-ai/oauth": piAiOauthEntry,
+		"@mariozechner/a-pi-ai": piAiCompatEntry,
 		typebox: typeboxEntry,
 		"typebox/compile": typeboxCompileEntry,
 		"typebox/value": typeboxValueEntry,

@@ -2,13 +2,13 @@
 
 A session's terminals: shells on the machines it works on, which people watch and type into in the Terminals pane
 and the agents drive with their terminal tools (`pi__terminals__tools`, given through the terminal tools thing in effect, `pi.terminals.tools`,
-one of the agent tools: a switch per tool). Each terminal is kept by its machine's pi-env daemon, so its program
+one of the agent tools: a switch per tool). Each terminal is kept by its machine's a-pi-env daemon, so its program
 outlives the page, a plugin apply, a server restart and a dropped connection.
 
 ## What it adds
 - **Terminals pane** (a session side entry): the shown terminal live, the session's terminals
   listed beside it (a switcher on a phone), and New. Opens below the transcript, which keeps most of the height.
-- **A machine's terminals** (a part at the end of every machine's Settings): this Pi's terminals kept on that machine,
+- **A machine's terminals** (a part at the end of every machine's Settings): this A-Pi's terminals kept on that machine,
   in sessions or not, so none runs unseen.
 - **The agents' terminal tools** (namespace `pi__terminals__tools`), given where the terminal tools thing in effect has
   their switches on; the kind's own `make`, `config` and `switch` in the same namespace.
@@ -83,14 +83,14 @@ A call that opens a terminal shows its card in the transcript, even inside a scr
 - A machine's Settings list its terminals only to people with Use on it.
 - The agents open terminals only on a machine one of the session's conversations works on, at most 8 of theirs
   running in a session at once.
-- A machine keeps terminals through its pi-env connection; one without it (This device on Node without a daemon), or
-  with a pi-env daemon too old, can't open any.
+- A machine keeps terminals through its a-pi-env connection; one without it (This device on Node without a daemon), or
+  with a a-pi-env daemon too old, can't open any.
 - Archiving or removing a session kills its terminals' programs.
 - Closing kills the program. A person's close asks first while a job runs in front of the shell (on Windows the
   machine can't tell, so it always asks); the agents' close doesn't.
 - Window numbers are reused once a terminal closed; the agents' reads follow the terminal by its id.
 
 ## More
-`pi:sessions` ("The transcript"), `pi:target-api` ("The pane grid"; `SessionParts` and `sidePart` in "18. Reusing
-built-ins"), `pi:harness` ("Tools").
+`a-pi:sessions` ("The transcript"), `a-pi:target-api` ("The pane grid"; `SessionParts` and `sidePart` in "18. Reusing
+built-ins"), `a-pi:harness` ("Tools").
 Related plugins: `pi.environments` (machines, the machine rule), `pi.files`, `pi.coding` (the session's area).

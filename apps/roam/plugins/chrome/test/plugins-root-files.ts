@@ -2,7 +2,7 @@
 
 /** A server facet that builds and does nothing. */
 export const SERVER =
-	'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n';
+	'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** `folder`'s manifest: acme's plugin of that name, `more` over it. */
 export const manifest = (folder: string, more: object = {}) =>

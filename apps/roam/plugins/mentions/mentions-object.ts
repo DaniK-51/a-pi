@@ -13,9 +13,9 @@ import {
 	type PiRoamPrincipal,
 	reportError,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { admitBySessionAccess, WorkerRuntime } from "@earendil-works/pi-roam/v1/worker";
-import { SessionHarness } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1";
+import { admitBySessionAccess, WorkerRuntime } from "@dani-k-51/a-pi-roam/v1/worker";
+import { SessionHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { type MentionAvailability, Mentions } from "./contract.ts";
 import { MentionExpanders } from "./contract.worker.ts";
 import { expandAt } from "./expansion.ts";

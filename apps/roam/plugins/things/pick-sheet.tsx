@@ -2,9 +2,9 @@
 // Its search matches by the server's word rule (`matchesWords`). Its owner opens it with `useSheet` and renders it
 // while that sheet is open, so Back closes it.
 
-import { Stack, Text } from "@earendil-works/elanor-react";
-import { matchesWords } from "@earendil-works/pi-roam/v1";
-import { CheckIcon, ChoiceRow, RowList, SearchField, SheetFrame, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { Stack, Text } from "@dani-k-51/elanor-react";
+import { matchesWords } from "@dani-k-51/a-pi-roam/v1";
+import { CheckIcon, ChoiceRow, RowList, SearchField, SheetFrame, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 import { type ComponentType, useState } from "react";
 import { page } from "./page-messages.ts";
 

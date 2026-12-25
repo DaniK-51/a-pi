@@ -72,33 +72,33 @@ describe("client identity", () => {
 	});
 
 	it("formats user agents", () => {
-		expect(formatUserAgent()).toBe(`pi/${PI_AI_VERSION} (${process.platform}; ${runtime}; ${process.arch}) pi-ai`);
+		expect(formatUserAgent()).toBe(`pi/${PI_AI_VERSION} (${process.platform}; ${runtime}; ${process.arch}) a-pi-ai`);
 		expect(formatUserAgent({ version: "9.9.9" })).toBe(
-			`pi/9.9.9 (${process.platform}; ${runtime}; ${process.arch}) pi-ai`,
+			`pi/9.9.9 (${process.platform}; ${runtime}; ${process.arch}) a-pi-ai`,
 		);
-		expect(formatUserAgent({ version: "9.9.9", client: "pi-coding-agent" })).toBe(
-			`pi/9.9.9 (${process.platform}; ${runtime}; ${process.arch}) pi-coding-agent`,
+		expect(formatUserAgent({ version: "9.9.9", client: "a-pi-coding-agent" })).toBe(
+			`pi/9.9.9 (${process.platform}; ${runtime}; ${process.arch}) a-pi-coding-agent`,
 		);
-		expect(formatUserAgent({ userAgent: "short", version: "9.9.9" })).toBe("pi pi-ai");
-		expect(formatUserAgent({ userAgent: "short", client: "pi-durable" })).toBe("pi pi-durable");
+		expect(formatUserAgent({ userAgent: "short", version: "9.9.9" })).toBe("pi a-pi-ai");
+		expect(formatUserAgent({ userAgent: "short", client: "a-pi-durable" })).toBe("pi a-pi-durable");
 		expect(formatUserAgent({ version: "9.9.9", client: "" })).toBe(
 			`pi/9.9.9 (${process.platform}; ${runtime}; ${process.arch})`,
 		);
 		expect(formatUserAgent({ userAgent: "short", client: "" })).toBe("pi");
 		expect(formatUserAgent({ userAgent: { custom: "acme/1.0" } })).toBe("acme/1.0");
-		expect(formatUserAgent({ userAgent: { custom: "acme/1.0" }, client: "pi-coding-agent" })).toBe("acme/1.0");
+		expect(formatUserAgent({ userAgent: { custom: "acme/1.0" }, client: "a-pi-coding-agent" })).toBe("acme/1.0");
 	});
 
 	it("merges identities field by field", () => {
 		expect(mergeClientIdentity(undefined, undefined)).toBeUndefined();
 		expect(
 			mergeClientIdentity(
-				{ attribution: PI_ATTRIBUTION, userAgent: "short", client: "pi-agent-core" },
+				{ attribution: PI_ATTRIBUTION, userAgent: "short", client: "a-pi-agent-core" },
 				{ attribution: undefined, version: "1.0.0" },
 			),
-		).toEqual({ attribution: PI_ATTRIBUTION, userAgent: "short", client: "pi-agent-core", version: "1.0.0" });
-		expect(mergeClientIdentity({ client: "pi-agent-core" }, { client: "pi-coding-agent" })).toEqual({
-			client: "pi-coding-agent",
+		).toEqual({ attribution: PI_ATTRIBUTION, userAgent: "short", client: "a-pi-agent-core", version: "1.0.0" });
+		expect(mergeClientIdentity({ client: "a-pi-agent-core" }, { client: "a-pi-coding-agent" })).toEqual({
+			client: "a-pi-coding-agent",
 		});
 		expect(mergeClientIdentity({ attribution: PI_ATTRIBUTION }, { attribution: null })).toEqual({
 			attribution: null,
@@ -112,22 +112,22 @@ describe("client identity", () => {
 		expect(getIdentityHeaders(openRouter)).toEqual({ "User-Agent": formatUserAgent({ client: "" }) });
 	});
 
-	it("adds the client token only to first-party requests: pi.dev and its subdomains", () => {
+	it("adds the client token only to first-party requests: github.com/DaniK-51/a-pi and its subdomains", () => {
 		const userAgent = (baseUrl: string, identity?: ClientIdentity) =>
 			getIdentityHeaders(target("custom", baseUrl), { userAgent: "short", ...identity })["User-Agent"];
-		expect(userAgent("https://pi.dev/api")).toBe("pi pi-ai");
-		expect(userAgent("https://radius.pi.dev/v1", { client: "pi-coding-agent" })).toBe("pi pi-coding-agent");
-		expect(userAgent("https://radius.pi.dev/v1", { client: "" })).toBe("pi");
-		expect(userAgent("https://openrouter.ai/api/v1", { client: "pi-coding-agent" })).toBe("pi");
-		expect(userAgent("https://notpi.dev/v1", { client: "pi-coding-agent" })).toBe("pi");
-		expect(userAgent("https://pi.dev.example.com/v1", { client: "pi-coding-agent" })).toBe("pi");
-		expect(userAgent("not a url", { client: "pi-coding-agent" })).toBe("pi");
+		expect(userAgent("https://github.com/DaniK-51/a-pi/api")).toBe("pi a-pi-ai");
+		expect(userAgent("https://radius.github.com/DaniK-51/a-pi/v1", { client: "a-pi-coding-agent" })).toBe("pi a-pi-coding-agent");
+		expect(userAgent("https://radius.github.com/DaniK-51/a-pi/v1", { client: "" })).toBe("pi");
+		expect(userAgent("https://openrouter.ai/api/v1", { client: "a-pi-coding-agent" })).toBe("pi");
+		expect(userAgent("https://notgithub.com/DaniK-51/a-pi/v1", { client: "a-pi-coding-agent" })).toBe("pi");
+		expect(userAgent("https://github.com/DaniK-51/a-pi.example.com/v1", { client: "a-pi-coding-agent" })).toBe("pi");
+		expect(userAgent("not a url", { client: "a-pi-coding-agent" })).toBe("pi");
 	});
 
 	it("attributes OpenRouter requests", () => {
 		const openRouter = target("openrouter", "https://openrouter.ai/api/v1");
 		expect(getAttributionHeaders(openRouter, { attribution: PI_ATTRIBUTION })).toEqual({
-			"HTTP-Referer": "https://pi.dev",
+			"HTTP-Referer": "https://github.com/DaniK-51/a-pi",
 			"X-OpenRouter-Title": "pi",
 			"X-OpenRouter-Categories": "cli-agent",
 		});
@@ -215,8 +215,8 @@ describe("client identity in requests", () => {
 	});
 
 	it("merges request identity over the Models and wrapper identities", async () => {
-		// The provider id selects OpenRouter attribution; the pi.dev host shows the client token.
-		const model = completionsModel("openrouter", "https://radius.pi.dev/v1");
+		// The provider id selects OpenRouter attribution; the github.com/DaniK-51/a-pi host shows the client token.
+		const model = completionsModel("openrouter", "https://radius.github.com/DaniK-51/a-pi/v1");
 		const attribution = (name: string) => ({ name, url: "https://acme.example" });
 		const models = createModels({ identity: { attribution: attribution("models"), userAgent: "short" } });
 		models.setProvider(
@@ -234,12 +234,12 @@ describe("client identity in requests", () => {
 		};
 
 		const fromModels = await send(models);
-		expect(fromModels.get("user-agent")).toBe("pi pi-ai");
+		expect(fromModels.get("user-agent")).toBe("pi a-pi-ai");
 		expect(fromModels.get("x-openrouter-title")).toBe("models");
 
-		const wrapped = withClientIdentity(models, { attribution: attribution("wrapper"), client: "pi-durable" });
+		const wrapped = withClientIdentity(models, { attribution: attribution("wrapper"), client: "a-pi-durable" });
 		const fromWrapper = await send(wrapped);
-		expect(fromWrapper.get("user-agent")).toBe("pi pi-durable");
+		expect(fromWrapper.get("user-agent")).toBe("pi a-pi-durable");
 		expect(fromWrapper.get("x-openrouter-title")).toBe("wrapper");
 		expect(wrapped.getModel("openrouter", "test-model")).toBe(model);
 		// A MutableModels stays mutable.
@@ -254,9 +254,9 @@ describe("client identity in requests", () => {
 			}),
 		);
 
-		const fromRequest = await send(wrapped, { attribution: null, client: "pi-coding-agent" });
+		const fromRequest = await send(wrapped, { attribution: null, client: "a-pi-coding-agent" });
 		expect(fromRequest.has("x-openrouter-title")).toBe(false);
-		expect(fromRequest.get("user-agent")).toBe("pi pi-coding-agent");
+		expect(fromRequest.get("user-agent")).toBe("pi a-pi-coding-agent");
 	});
 
 	it("sends the OpenCode session header to custom providers pointing at OpenCode", async () => {

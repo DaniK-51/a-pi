@@ -10,9 +10,9 @@ import { mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type ThingId, withTicks } from "@earendil-works/pi-roam/v1";
-import { McpServerKind } from "@earendil-works/pi-roam/v1/mcp";
-import type { TestServer } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type ThingId, withTicks } from "@dani-k-51/a-pi-roam/v1";
+import { McpServerKind } from "@dani-k-51/a-pi-roam/v1/mcp";
+import type { TestServer } from "@dani-k-51/a-pi-roam/v1/testing";
 import { lockedOn } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
 import { RadiusAccount } from "../contract.ts";
@@ -74,7 +74,7 @@ describe("the tools switch under device policy", () => {
 	beforeEach(async () => {
 		// This describe's own world: the one the file's hook made has no device policy folder.
 		await w.close();
-		admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-radius-admin-")));
+		admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-radius-admin-")));
 		w = await radiusWorld({ admin: { folder: admin } });
 	});
 

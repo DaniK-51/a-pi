@@ -17,8 +17,8 @@ import {
 	type LoopLink,
 	type SocketEvents,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import type { Action } from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { Action } from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	ACK_BATCH,
 	ACK_DELAY_MS,

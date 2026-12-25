@@ -5,14 +5,14 @@
 import { mkdir, mkdtemp, open, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { type Context, sqliteBackend } from "@earendil-works/pi-roam/v1";
+import { type Context, sqliteBackend } from "@dani-k-51/a-pi-roam/v1";
 import {
 	FileSyncStateStore,
 	openNodeSqliteDatabase,
 	pullSession,
 	type SessionSyncStore,
 	type SyncFileSystem,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1/server";
 
 /**
  * Pulls server store `name` (`server-<device>`) from `remote` into the new data directory `dataDir`, its sync state
@@ -29,7 +29,7 @@ export async function restoreServerStore(
 	const path = join(dataDir, "server", "store.sqlite");
 	// Private from the start, as the server opens its stores.
 	await (await open(path, "wx", 0o600)).close();
-	const scratch = await mkdtemp(join(tmpdir(), "pi-roam-restore-"));
+	const scratch = await mkdtemp(join(tmpdir(), "a-pi-roam-restore-"));
 	try {
 		const { store } = await pullSession({
 			sessionId: name,

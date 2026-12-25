@@ -1,7 +1,7 @@
 // Korean catalog for pi.terminals.
 
-import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/terminals";
+import { formatNumber, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/terminals";
 
 export const catalog = {
 	namespace: "pi.terminals",
@@ -81,7 +81,7 @@ export const catalog = {
 		cardTerminalTitle: (window: number) => `터미널 ${window}`,
 		cardOpen: (title: string) => `${title} 열기`,
 		restarting: "터미널이 다시 시작되는 중입니다. 잠시 후 다시 시도하세요.",
-		noKeptTerminals: "이 머신은 터미널을 유지할 수 없습니다. 새 버전의 pi-env 데몬이 필요합니다.",
+		noKeptTerminals: "이 머신은 터미널을 유지할 수 없습니다. 새 버전의 a-pi-env 데몬이 필요합니다.",
 		folderMissing: (path: string) => `이 머신에 ${path} 폴더가 없습니다.`,
 		notAFolder: (path: string) => `${path}은(는) 폴더가 아니라 파일입니다.`,
 		folderUnreadable: (path: string, why: string) => `${path} 폴더를 읽을 수 없습니다: ${why}`,

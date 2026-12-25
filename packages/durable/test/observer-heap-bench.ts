@@ -17,8 +17,8 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { createModels } from "@earendil-works/pi-ai/models";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/chord/context";
+import { createModels } from "@dani-k-51/a-pi-ai/models";
 import { type Conversation, type ConversationView, createRegistry, Harness, type Observer } from "../src/index.ts";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 
@@ -45,7 +45,7 @@ else {
 
 /** The run: the heap per observer after each mark, printed as JSON. */
 async function run(): Promise<void> {
-	const directory = mkdtempSync(join(tmpdir(), "pi-durable-observer-heap-"));
+	const directory = mkdtempSync(join(tmpdir(), "a-pi-durable-observer-heap-"));
 	try {
 		const storage = await openNodeSqliteStorage(join(directory, "session.sqlite"));
 		const harness = await Harness.open(storage, { models: createModels(), registry: createRegistry() }, context);

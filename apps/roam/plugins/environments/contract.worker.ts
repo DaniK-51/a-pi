@@ -1,19 +1,19 @@
-// The environments plugin's contract for worker facets (`@earendil-works/pi-roam/v1/worker/environments`, target §7, §19).
+// The environments plugin's contract for worker facets (`@dani-k-51/a-pi-roam/v1/worker/environments`, target §7, §19).
 // The owner's harness part asks the entry of a held machine's kind for its environment. A missing entry gives none,
 // except that This device's own entry is awaited through a reload. Programs start and HTTP requests leave only where an
 // environment the part gave runs (`MachineProcesses`, `MachineFetches`). Of a kind contributed twice, the first by
 // plugin name keeps it; the second is reported.
 
-import type { Context, KindName, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { ExecutionEnv } from "@earendil-works/pi-roam/v1/worker";
-import type { HarnessLocation } from "@earendil-works/pi-roam/v1/worker/harness";
+import type { Context, KindName, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { ExecutionEnv } from "@dani-k-51/a-pi-roam/v1/worker";
+import type { HarnessLocation } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import type { MachineFetch, MachineId } from "./contract.ts";
 import { environmentsPlugin } from "./plugin.ts";
 
 /**
  * A program to start with plain pipes (one speaking a protocol on stdin and stdout, an MCP server): its program and
  * arguments, run directly without a shell (on Windows a batch file such as `npx.cmd` needs `cmd.exe /c`), variables
- * added to the machine's environment variables (`env`), and where its output goes, raw bytes in order. pi-env's
+ * added to the machine's environment variables (`env`), and where its output goes, raw bytes in order. a-pi-env's
  * `openProcess` options without the folder, so a kind passes them on as they are.
  */
 export type MachineProcessOptions = {
@@ -24,7 +24,7 @@ export type MachineProcessOptions = {
 };
 
 /**
- * A program running on a machine (pi-mcp's `McpPipe`, pi-env's `RemoteProcess`). When it exits, whatever it started
+ * A program running on a machine (a-pi-mcp's `McpPipe`, a-pi-env's `RemoteProcess`). When it exits, whatever it started
  * in its process group is killed with it, so a wrapper such as `npx` that exits leaves nothing running.
  */
 export type MachineProcess = {

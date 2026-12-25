@@ -3,7 +3,7 @@
 // after a pause, so a server pended meanwhile (during the batch, or the pause) waits for the next round and is never
 // lost. A round is the store's routine, woken by `wake` at each pend (folded while one runs).
 
-import type { Context } from "@earendil-works/pi-roam/v1";
+import type { Context } from "@dani-k-51/a-pi-roam/v1";
 
 /** What the pending settles run on: one server's recovery (settled now, or gone), the pause, the wake, a report. */
 export type PendingSettlesParts<K> = {

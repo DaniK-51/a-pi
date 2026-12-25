@@ -1,4 +1,4 @@
-// The Radius machine's forward carrier (`ForwardCarriers`, `/v1/server/ports`): a machine's forwards are its pi-env
+// The Radius machine's forward carrier (`ForwardCarriers`, `/v1/server/ports`): a machine's forwards are its a-pi-env
 // agent's (`forwards.json`, which answers while this Pi is down).
 //
 // This Pi tags each forward it opens (`MachineTag`, versioned), so only its own count as opened by it; anyone else's
@@ -28,12 +28,12 @@ import {
 	unknown,
 	until,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { type Forward, type ForwardId, type MachineForwards, Opened } from "@earendil-works/pi-roam/v1/ports";
-import { type Connection, Things } from "@earendil-works/pi-roam/v1/server";
-import { MachineConnections, type MachineHost, type MachineKeep } from "@earendil-works/pi-roam/v1/server/environments";
-import { type ForwardCarrier, ForwardCarriers, type ForwardOpen } from "@earendil-works/pi-roam/v1/server/ports";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import { type Forward, type ForwardId, type MachineForwards, Opened } from "@dani-k-51/a-pi-roam/v1/ports";
+import { type Connection, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { MachineConnections, type MachineHost, type MachineKeep } from "@dani-k-51/a-pi-roam/v1/server/environments";
+import { type ForwardCarrier, ForwardCarriers, type ForwardOpen } from "@dani-k-51/a-pi-roam/v1/server/ports";
 import { RadiusAccess, type RadiusAccessValue } from "./contract.server.ts";
 import { RadiusMachine } from "./contract.ts";
 import { messages } from "./messages.ts";
@@ -44,7 +44,7 @@ import { open } from "./radius-api.ts";
 export type MachineForwardsParts = {
 	keep(): MachineKeep;
 	access(): RadiusAccessValue | undefined;
-	/** The pi-env connection behind `host`, as the connector made it. */
+	/** The a-pi-env connection behind `host`, as the connector made it. */
 	connectionOf(host: MachineHost): Connection | undefined;
 	/** This Pi's id (its root workspace's): what its tags carry. */
 	pi(context: Context): Promise<WorkspaceId>;
@@ -126,7 +126,7 @@ export function machineForwards(parts: MachineForwardsParts): MachineForwardsCar
 		const agent = await agentOf(parts, machine, context);
 		const reply = await request(agent, "forwardSet", fields, context);
 		const found = (reply as { readonly forward?: unknown }).forward;
-		if (checkValue(AgentForward, found) !== undefined) throw radiusError(FAILED, "pi-env answered no forward");
+		if (checkValue(AgentForward, found) !== undefined) throw radiusError(FAILED, "a-pi-env answered no forward");
 		// Checked just before: the agent's answer.
 		const forward = forwardOf(found as AgentForward, await parts.pi(context));
 		publish(machine, await read(machine, context));
@@ -278,7 +278,7 @@ function sameOpener(a: Forward["opened"], b: Forward["opened"]): boolean {
 /** What a failure that is no problem of the plugin's says. */
 const FAILED = messages.message("forwardsFailed");
 
-/** A forward as pi-env's agent answers it (wire input: checked). */
+/** A forward as a-pi-env's agent answers it (wire input: checked). */
 const AgentForward = open(
 	obj({
 		id: str({ pattern: "^[a-z0-9]{1,24}$" }),
@@ -291,14 +291,14 @@ const AgentForward = open(
 	}),
 );
 
-/** A forward as pi-env's agent answers it (see `AgentForward`). */
+/** A forward as a-pi-env's agent answers it (see `AgentForward`). */
 type AgentForward = Static<typeof AgentForward>;
 
 /** What `forwards` answers (wire input: checked). */
 const AgentForwards = open(obj({ forwards: arr(AgentForward) }));
 
 /**
- * What this Pi keeps with each forward it opens on a machine (pi-env's `tag`), version 1: this Pi's id, so only its own
+ * What this Pi keeps with each forward it opens on a machine (a-pi-env's `tag`), version 1: this Pi's id, so only its own
  * count as its, and how it was opened. A later field (the forward's lifetime) is a version 2 with its migration.
  */
 const MachineTag = obj({ p4: lit(1), pi: WorkspaceId, opened: Opened });
@@ -345,7 +345,7 @@ async function agentOf(parts: MachineForwardsParts, machine: MachineId, context:
 	if (!(features ?? []).includes("forwards")) {
 		throw radiusError(
 			messages.message("machineNoForwards"),
-			"the machine's pi-env agent is too old to forward ports: update pi-env on the machine",
+			"the machine's a-pi-env agent is too old to forward ports: update a-pi-env on the machine",
 		);
 	}
 	return connection;
@@ -355,7 +355,7 @@ async function agentOf(parts: MachineForwardsParts, machine: MachineId, context:
 async function listed(agent: Connection, context: Context): Promise<readonly AgentForward[]> {
 	const reply = await request(agent, "forwards", {}, context);
 	const reason = checkValue(AgentForwards, reply);
-	if (reason !== undefined) throw radiusError(FAILED, `pi-env's forwards: ${reason}`);
+	if (reason !== undefined) throw radiusError(FAILED, `a-pi-env's forwards: ${reason}`);
 	// Checked just before: the agent's answer.
 	return (reply as Static<typeof AgentForwards>).forwards;
 }

@@ -4,18 +4,18 @@
 // (`stage.ts`): what closes at its end does so for what it reports as it closes.
 
 import "../../../../web/page.css";
-import builtInFacets from "pi-roam-test:built-ins";
-import ownFacets from "pi-roam-test:own";
+import builtInFacets from "a-pi-roam-test:built-ins";
+import ownFacets from "a-pi-roam-test:own";
 import {
 	createHost,
 	followActiveLanguage,
 	type HostError,
 	translationsFacet,
 	webSocketLink,
-} from "@earendil-works/chord";
-import { HostProvider } from "@earendil-works/chord/react";
-import { MarkdownEnginesProvider } from "@earendil-works/elanor-markdown/react";
-import { CSPProvider } from "@earendil-works/elanor-react";
+} from "@dani-k-51/chord";
+import { HostProvider } from "@dani-k-51/chord/react";
+import { MarkdownEnginesProvider } from "@dani-k-51/elanor-markdown/react";
+import { CSPProvider } from "@dani-k-51/elanor-react";
 import {
 	type AnyKind,
 	BACKGROUND_CONTEXT,
@@ -30,9 +30,9 @@ import {
 	type ThingId,
 	type ViewId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { navigate, PageView, usePageView, useRegistry } from "@earendil-works/pi-roam/v1/web";
-import { type ComponentEntry, PageHolds } from "@earendil-works/pi-roam/v1/web/kit";
+} from "@dani-k-51/a-pi-roam/v1";
+import { navigate, PageView, usePageView, useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+import { type ComponentEntry, PageHolds } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { type BoundFunctions, getQueriesForElement, type queries, waitFor } from "@testing-library/dom";
 import { type ReactNode, StrictMode } from "react";
 import { createRoot } from "react-dom/client";

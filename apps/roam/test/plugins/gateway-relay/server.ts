@@ -1,8 +1,8 @@
 // Another gateway's relay (as the Radius plugin is one): it knows the Pis whose ids start with `acme-` (`PiRelays`),
 // each a Pi its sign-in lists, named by that id, and no other id.
 
-import { contribute, defineFacet, plugin } from "@earendil-works/pi-roam/v1";
-import { PiRelays } from "@earendil-works/pi-roam/v1/server";
+import { contribute, defineFacet, plugin } from "@dani-k-51/a-pi-roam/v1";
+import { PiRelays } from "@dani-k-51/a-pi-roam/v1/server";
 
 /** The start of the ids of the Pis this relay knows. */
 export const PREFIX = "acme-";

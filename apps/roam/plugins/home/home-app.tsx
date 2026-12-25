@@ -8,10 +8,10 @@
 // the Pi Roam intro plays on the first run once per person and device, landing on its hero. It reads no path or focus:
 // at home both are empty, and named on a workspace it draws the same.
 
-import { bool, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { SessionModels } from "@earendil-works/pi-roam/v1/providers";
-import { type AppProps, useComponent, useHeld, useMe, usePageSlot, useWorkspace } from "@earendil-works/pi-roam/v1/web";
-import { ModelPicker } from "@earendil-works/pi-roam/v1/web/providers";
+import { bool, PI_WORKSPACE, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { SessionModels } from "@dani-k-51/a-pi-roam/v1/providers";
+import { type AppProps, useComponent, useHeld, useMe, usePageSlot, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
+import { ModelPicker } from "@dani-k-51/a-pi-roam/v1/web/providers";
 import { useRef, useState } from "react";
 import { type Entrance, FirstRun } from "./first-run.tsx";
 import { type GlobalThing, useFloorThings, useGlobalThings } from "./global-things.ts";

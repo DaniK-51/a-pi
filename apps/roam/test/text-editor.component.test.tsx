@@ -8,10 +8,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { EditorView } from "@codemirror/view";
-import { invalid, sessionOf, type ThingId } from "@earendil-works/pi-roam/v1";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { type ComponentPage, componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { TextEditor, useCollabText, useThing } from "@earendil-works/pi-roam/v1/web";
+import { invalid, sessionOf, type ThingId } from "@dani-k-51/a-pi-roam/v1";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { TextEditor, useCollabText, useThing } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { PadKind, PadText, PadView } from "../docs/recipes/rc-pad/contract.ts";
 import padWeb from "../docs/recipes/rc-pad/web.tsx";

@@ -27,9 +27,9 @@ import {
 	type SimpleStreamOptions,
 	type StreamOptions,
 	type TranscriptContext,
-} from "@earendil-works/pi-ai";
-import { getApiProvider, getClassifierApiProvider, getImagesApiProvider } from "@earendil-works/pi-ai/compat";
-import { classifierErrorResult, imageErrorResult } from "@earendil-works/pi-ai/utils/model-operations";
+} from "@dani-k-51/a-pi-ai";
+import { getApiProvider, getClassifierApiProvider, getImagesApiProvider } from "@dani-k-51/a-pi-ai/compat";
+import { classifierErrorResult, imageErrorResult } from "@dani-k-51/a-pi-ai/utils/model-operations";
 import type {
 	ModelConfig,
 	ModelsJsonClassifierModelOverride,
@@ -871,7 +871,7 @@ export function composeModelProvider(
 		provider.cancelDeferred = (model, handle, options) => cancelDeferred(model, handle, options);
 	}
 	// Order, as for chat: the extension's implementation of the model's api, the base provider's if it
-	// implements that api (it may adapt requests, such as Cloudflare's account placeholder), pi-ai's built-in
+	// implements that api (it may adapt requests, such as Cloudflare's account placeholder), a-pi-ai's built-in
 	// one. The methods exist only when a layer can hold models of that type, so a chat-only provider has none.
 	const holds = (type: ModelType) =>
 		config?.models?.some((entry) => (entry.type ?? "chat") === type) ||

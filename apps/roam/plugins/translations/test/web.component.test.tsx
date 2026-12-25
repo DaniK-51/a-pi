@@ -7,11 +7,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, PAGE_SIGN_IN_STORAGE, until } from "@earendil-works/pi-roam/v1";
-import { MySignIns } from "@earendil-works/pi-roam/v1/sign-in";
-import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { useRegistry } from "@earendil-works/pi-roam/v1/web";
-import { PageRoot } from "@earendil-works/pi-roam/v1/web/kit";
+import { BACKGROUND_CONTEXT as context, PAGE_SIGN_IN_STORAGE, until } from "@dani-k-51/a-pi-roam/v1";
+import { MySignIns } from "@dani-k-51/a-pi-roam/v1/sign-in";
+import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+import { PageRoot } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 
 /** The page's root, as the page draws it: the chrome's frame. */

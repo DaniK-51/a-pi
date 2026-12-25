@@ -2,15 +2,15 @@
 // (`worldPage`), and the waits for what a page draws. What each person may do is
 // the server's own answer: a role in a place, never a list of ticks.
 
-import type { AnyKind, KindName, PersonId, Rung, ThingId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { ids, Place, type TestThings } from "@earendil-works/pi-roam/v1/testing";
+import type { AnyKind, KindName, PersonId, Rung, ThingId, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { ids, Place, type TestThings } from "@dani-k-51/a-pi-roam/v1/testing";
 import {
 	type CaseWorld,
 	type ComponentPage,
 	type ComponentPageOptions,
 	componentPage,
 	type Remote,
-} from "@earendil-works/pi-roam/v1/testing/component";
+} from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 
 /** What the case's rows are written by. */

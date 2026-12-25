@@ -1,7 +1,7 @@
 // The owner's Forward a port action. Port, optional name and initial access are one draft, submitted together.
 
-import { Button, Stack } from "@earendil-works/elanor-react";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
+import { Button, Stack } from "@dani-k-51/elanor-react";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
 import {
 	ActionRow,
 	CheckRow,
@@ -12,7 +12,7 @@ import {
 	SettingsEthernetIcon,
 	useAction,
 	useMessages,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { useState } from "react";
 import { NAME_MAX } from "./contract.ts";
 import type { Managed } from "./forwards-settings.tsx";

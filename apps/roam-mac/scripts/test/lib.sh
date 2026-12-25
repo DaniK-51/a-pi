@@ -3,7 +3,7 @@
 # goes with the test, an app holding Sparkle as the Release build embeds it, expectations on a script's outcome, and
 # stand-ins of `sleep` and of dl.
 
-scratch="$(mktemp -d "${TMPDIR:-/tmp}/pi-roam-mac-script-test.XXXXXX")"
+scratch="$(mktemp -d "${TMPDIR:-/tmp}/a-pi-roam-mac-script-test.XXXXXX")"
 trap 'chmod -R u+rwx "$scratch" 2>/dev/null; rm -rf "$scratch"' EXIT
 # A command that fails a test by `set -e` says which, where: else a quiet one (a `codesign >/dev/null 2>&1`) ends the
 # test with nothing said.
@@ -51,7 +51,7 @@ sparkle_app() {
 	cp App/Info.plist "$app/Contents/Info.plist"
 	plutil -replace SUFeedURL -string "$feed" "$app/Contents/Info.plist"
 	plutil -replace SUPublicEDKey -string "$key" "$app/Contents/Info.plist"
-	plutil -replace CFBundleIdentifier -string com.earendil.pi-roam.dev "$app/Contents/Info.plist"
+	plutil -replace CFBundleIdentifier -string com.earendil.a-pi-roam.dev "$app/Contents/Info.plist"
 	plutil -replace CFBundleExecutable -string "Pi Roam Dev" "$app/Contents/Info.plist"
 	plutil -replace CFBundlePackageType -string APPL "$app/Contents/Info.plist"
 }
@@ -67,7 +67,7 @@ sign_sparkle_app() {
 }
 
 # The nightly channel, as CI builds it.
-feed=https://dl.earendil.com/pi-roam-mac-dev/nightly/appcast.xml
+feed=https://dl.earendil.com/a-pi-roam-mac-dev/nightly/appcast.xml
 key="$(head -c 32 /dev/zero | tr '\0' '\7' | base64)"
 
 # Ad hoc, whatever this Mac's .env says (an empty variable wins over the file).

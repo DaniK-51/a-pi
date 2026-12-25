@@ -26,9 +26,9 @@ import {
 	union,
 	unknown,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { AttemptId, FlowName } from "@earendil-works/pi-roam/v1/auth";
-import { KeptDeclaration } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { AttemptId, FlowName } from "@dani-k-51/a-pi-roam/v1/auth";
+import { KeptDeclaration } from "@dani-k-51/a-pi-roam/v1/server";
 import { AccountCatalog } from "./catalog-models.ts";
 import {
 	ConfigRevision,
@@ -101,7 +101,7 @@ export const StoredConfig = obj({
 export type StoredConfig = Static<typeof StoredConfig>;
 
 /**
- * One model's definition as a request is bound to it (`ModelProviderAccount.bound`): pi-ai's model as plain JSON, its
+ * One model's definition as a request is bound to it (`ModelProviderAccount.bound`): a-pi-ai's model as plain JSON, its
  * revision (a uuidv7 per composed model object), and the configuration revision it was composed from.
  */
 export const BoundDefinition = obj({ definition: unknown(), revision: str(), setup: ConfigRevision });
@@ -110,7 +110,7 @@ export const BoundDefinition = obj({ definition: unknown(), revision: str(), set
 export type BoundDefinition = Static<typeof BoundDefinition>;
 
 /**
- * A model provider as its many holders read it: its thing, its pi-ai provider, how it signed in, whether its last
+ * A model provider as its many holders read it: its thing, its a-pi-ai provider, how it signed in, whether its last
  * refresh worked, the ids of its account's models (`null`: all of its provider's), its prompt cache settings and where
  * its key comes from. Never the credential.
  */
@@ -152,8 +152,8 @@ const ProviderSignInInput = obj({
 export type ProviderSignIn = Static<typeof ProviderSignInInput>;
 
 /**
- * A model provider's login as a restore carries it (`ModelProviderStore.logins`): its thing, its pi-ai provider and its
- * credential, plaintext (pi-ai's, JSON).
+ * A model provider's login as a restore carries it (`ModelProviderStore.logins`): its thing, its a-pi-ai provider and its
+ * credential, plaintext (a-pi-ai's, JSON).
  */
 export const CarriedLogin = obj({
 	provider: ProviderId,
@@ -369,8 +369,8 @@ export const ProviderVariables = providersPlugin.local("provider-variables", {
 });
 
 /**
- * A provider's catalog's models: none (no plugin contributes the provider), listed (each chat model, pi-ai's `Model`,
- * with its summary; its image and classifier models apart, `typed`, pi-ai's definitions), or failed (`ModelCatalog`'s
+ * A provider's catalog's models: none (no plugin contributes the provider), listed (each chat model, a-pi-ai's `Model`,
+ * with its summary; its image and classifier models apart, `typed`, a-pi-ai's definitions), or failed (`ModelCatalog`'s
  * failed: its provider's module won't load).
  */
 export const ProviderCatalogModels = union([
@@ -383,15 +383,15 @@ export const ProviderCatalogModels = union([
 export type ProviderCatalogModels = Static<typeof ProviderCatalogModels>;
 
 /**
- * The models of pi-ai's provider `providerType`, the same for every account of it (`models`): none while no
- * plugin contributes the provider; listed: its chat models and apart its image and classifier models (pi-ai's shipped ones with pi.dev's newer catalog of it over
+ * The models of a-pi-ai's provider `providerType`, the same for every account of it (`models`): none while no
+ * plugin contributes the provider; listed: its chat models and apart its image and classifier models (a-pi-ai's shipped ones with github.com/DaniK-51/a-pi's newer catalog of it over
  * them, as given: read only), each with its summary; or failed while its provider's module won't load (told as data,
  * `ModelCatalog`'s failed: `message` in the reader's words, `details` the error's own text). Live once its provider's
- * load settled and its saved catalog was read; changes when a refresh brings another catalog. When pi.dev's catalog
- * was last refreshed (`refreshedAt`, `ModelsRefreshedAt`: `none` for a provider pi.dev keeps none of, or while the
+ * load settled and its saved catalog was read; changes when a refresh brings another catalog. When github.com/DaniK-51/a-pi's catalog
+ * was last refreshed (`refreshedAt`, `ModelsRefreshedAt`: `none` for a provider github.com/DaniK-51/a-pi keeps none of, or while the
  * server fetches no catalog), apart, so a refresh that brings nothing new changes no models; and `refresh`, a check
  * now whatever the last one's time (refused where there is no catalog, and when the check fails). Which catalog the
- * models are (`catalogAt`: pi.dev's `Last-Modified`; when none is in use, the shipped models' generation time), so an
+ * models are (`catalogAt`: github.com/DaniK-51/a-pi's `Last-Modified`; when none is in use, the shipped models' generation time), so an
  * account's own catalog built from it (OpenRouter's) knows when it is built from another. Server code of this plugin
  * only (`provider-catalog.ts`).
  */
@@ -407,14 +407,14 @@ export const ProviderCatalog = providersPlugin.local("provider-catalog", {
 });
 
 /**
- * Model provider `provider`'s account at pi-ai's provider `providerType` (its kind's), the same for every holder: its
+ * Model provider `provider`'s account at a-pi-ai's provider `providerType` (its kind's), the same for every holder: its
  * account's models as summaries (`rows`, the rows its `models` list reads: its provider's catalog cut to its account,
  * `ProviderCatalog`, composed with its configuration in pi's order, `compose.ts`; none while it has no row of that
  * provider, its provider is gone or can't be loaded), its image and classifier models (`typed`: its catalog's, never in
  * `rows`), whether they can be listed (`catalog`: failed while its
  * provider's module won't load or its configuration doesn't compose), when they were last refreshed (`refreshedAt`)
  * and a Refresh now (`refresh`; an OpenRouter or Radius login's own catalog once it has one, `account-catalog.ts`, else
- * its provider's), one of them as pi-ai's definition (plain JSON; `null`: it has no such model), the same with its
+ * its provider's), one of them as a-pi-ai's definition (plain JSON; `null`: it has no such model), the same with its
  * revision and the configuration revision it was composed from (`bound`: a uuidv7 per composed model, what a request
  * is authorized for; both of a chat or a typed model), one chat model's fields with its catalog's (`model`, for Settings), and which composition the
  * definitions are (`defined`: a uuidv7 per composed list, so a worker fetches the models in use again). Live once its

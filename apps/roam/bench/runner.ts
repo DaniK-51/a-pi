@@ -23,7 +23,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
-import type { ApplyAnswer } from "@earendil-works/pi-roam/v1/server";
+import type { ApplyAnswer } from "@dani-k-51/a-pi-roam/v1/server";
 import { COMMAND } from "../src/install.ts";
 import { askServer, type Reply, type ServerAnswer } from "../src/local-socket.ts";
 import { childrenOf } from "../test/support.ts";
@@ -51,14 +51,14 @@ const ROUNDS = results.runs(20, 10);
 /** The bench's plugin. */
 const PLUGIN = fileURLToPath(new URL("./plugins/worker-start/", import.meta.url));
 
-const root = await mkdtemp(join(tmpdir(), "pi-roam-runner-bench-"));
+const root = await mkdtemp(join(tmpdir(), "a-pi-roam-runner-bench-"));
 try {
 	const dataDir = join(root, "pi");
 	const plugin = join(dataDir, "plugins", "worker-start");
 	await mkdir(dataDir, { mode: 0o700 });
 	await cp(PLUGIN, plugin, { recursive: true });
 	await cp(GC_PLUGIN, join(dataDir, "plugins", "gc"), { recursive: true });
-	// A checkout's `pi-roam` has no compile cache, whatever this shell set.
+	// A checkout's `a-pi-roam` has no compile cache, whatever this shell set.
 	const server = await launchTracked(COMMAND, dataDir, { ...process.env, NODE_COMPILE_CACHE: undefined });
 	try {
 		const starts: number[] = [];
@@ -119,7 +119,7 @@ function answerOf(reply: Reply<ServerAnswer>): unknown {
 }
 
 /**
- * The time of an apply over `dataDir`'s socket, as `pi-roam apply` asks it; throws unless no step stopped, no host
+ * The time of an apply over `dataDir`'s socket, as `a-pi-roam apply` asks it; throws unless no step stopped, no host
  * failed and the workers step reloaded exactly `reloaded` sessions.
  */
 async function applied(dataDir: string, reloaded: number): Promise<number> {

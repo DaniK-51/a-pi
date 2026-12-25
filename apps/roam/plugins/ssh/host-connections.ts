@@ -1,10 +1,10 @@
-// A session's worker's SSH connections (its `MachineEnvs` entry): one pi-env connection per host, for its environments,
-// its programs and the requests sent from it (`pi-env http`, `connectionFetch`). It is kept while the server's target
+// A session's worker's SSH connections (its `MachineEnvs` entry): one a-pi-env connection per host, for its environments,
+// its programs and the requests sent from it (`a-pi-env http`, `connectionFetch`). It is kept while the server's target
 // for the host stays the same, and replaced (the old one closed) when it changed. Closing latches first: a lookup still
 // waiting when the entry's object ends opens nothing afterwards. A request, like a program, looks up the target first:
 // a trust or key change replaces the connection before it.
 
-import type { Context, WorkspaceId } from "@earendil-works/pi-roam/v1";
+import type { Context, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
 import type {
 	Connection,
 	ConnectionFetch,
@@ -13,9 +13,9 @@ import type {
 	openProcess,
 	RemoteExecutionEnv,
 	RemoteInfo,
-} from "@earendil-works/pi-roam/v1/worker";
-import type { MachineProcess, MachineProcessOptions } from "@earendil-works/pi-roam/v1/worker/environments";
-import type { HarnessLocation } from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker";
+import type { MachineProcess, MachineProcessOptions } from "@dani-k-51/a-pi-roam/v1/worker/environments";
+import type { HarnessLocation } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import type { SshHostId } from "./contract.ts";
 import type { SshTarget } from "./own.ts";
 import { connectTo, filesOf, type SshConnecting } from "./ssh-connection.ts";
@@ -28,7 +28,7 @@ export type HostConnecting = SshConnecting & {
 	readonly lookup: (machine: SshHostId, workspace: WorkspaceId, context: Context) => Promise<SshTarget>;
 	readonly RemoteExecutionEnv: typeof RemoteExecutionEnv;
 	readonly openProcess: typeof openProcess;
-	/** pi-env's `connectionFetch`, for the requests sent from the machine. */
+	/** a-pi-env's `connectionFetch`, for the requests sent from the machine. */
 	readonly connectionFetch: typeof connectionFetch;
 };
 

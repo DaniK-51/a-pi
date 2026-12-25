@@ -2,14 +2,14 @@
 // address (`own.ts`, `ACCEPTS`), never calling out. Without a catcher, or one that answers nothing, it finishes at once
 // with `{ caught: false }`; with one it shows the provider's address (the catcher's `uri` and the flow's `state` in its
 // query, as a provider's authorization address carries them) and finishes with the address the browser reached. And
-// a login flow shaped as pi-ai's browser logins (`LOGIN_FLOW`): `oauth` (a browser method) asks a choice whose default is
+// a login flow shaped as a-pi-ai's browser logins (`LOGIN_FLOW`): `oauth` (a browser method) asks a choice whose default is
 // its browser login, which shows the provider's address and then a pasted code (finishing with what was pasted), beside
 // a device code (shown, then waiting); `plain` asks a choice without a default (finishing with the pick); `key` asks a
 // secret (finishing with it); `device`, a browser method showing a device code first.
 
-import { defineFacet, type JsonValue } from "@earendil-works/pi-roam/v1";
-import { Http } from "@earendil-works/pi-roam/v1/server";
-import { CredentialFlows, type CredentialInteraction } from "@earendil-works/pi-roam/v1/server/auth";
+import { defineFacet, type JsonValue } from "@dani-k-51/a-pi-roam/v1";
+import { Http } from "@dani-k-51/a-pi-roam/v1/server";
+import { CredentialFlows, type CredentialInteraction } from "@dani-k-51/a-pi-roam/v1/server/auth";
 import { messages } from "./messages.ts";
 import { ACCEPTS, LOGIN_FLOW, PROBE_CODE, PROBE_FLOW, PROBE_HOST } from "./own.ts";
 
@@ -54,7 +54,7 @@ export default defineFacet((_host, self) => {
 				}
 				const how = await interaction.prompt({
 					type: "select",
-					// pi-ai's Radius choice, word for word: the form says it in the person's words (`pi-ai-texts.ts`).
+					// a-pi-ai's Radius choice, word for word: the form says it in the person's words (`a-pi-ai-texts.ts`).
 					message: "Sign in to Radius:",
 					options: [
 						{ id: "browser", label: "Sign in with browser (recommended)" },

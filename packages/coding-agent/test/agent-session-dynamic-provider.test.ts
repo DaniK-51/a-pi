@@ -1,8 +1,8 @@
 import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Provider } from "@earendil-works/pi-ai";
-import { getModel } from "@earendil-works/pi-ai/compat";
+import type { Provider } from "@dani-k-51/a-pi-ai";
+import { getModel } from "@dani-k-51/a-pi-ai/compat";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { AuthStorage } from "../src/core/auth-storage.ts";
 import { ModelRuntime } from "../src/core/model-runtime.ts";
@@ -122,7 +122,7 @@ describe("AgentSession dynamic provider registration", () => {
 		session.dispose();
 	});
 
-	it("registers native pi-ai providers during extension loading", async () => {
+	it("registers native a-pi-ai providers during extension loading", async () => {
 		const session = await createSession([
 			(pi) => {
 				pi.registerProvider(nativeAnthropicProvider("http://localhost:8080/native-top-level"));
@@ -156,7 +156,7 @@ describe("AgentSession dynamic provider registration", () => {
 		session.dispose();
 	});
 
-	it("registers native pi-ai providers at command time", async () => {
+	it("registers native a-pi-ai providers at command time", async () => {
 		const session = await createSession([
 			(pi) => {
 				pi.registerCommand("use-native", {

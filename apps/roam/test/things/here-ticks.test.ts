@@ -25,9 +25,9 @@ import {
 	type ThingId,
 	viewer,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Gives, NEW_AGENTS, thingServer } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Gives, NEW_AGENTS, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";
 import { TestArea } from "./kinds.ts";

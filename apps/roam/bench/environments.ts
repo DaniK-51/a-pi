@@ -7,7 +7,7 @@
 // machine part's `env` per call (the held machine found, its kind's entry asked) beside a direct `new
 // NodeExecutionEnv`. The keeper of machine connections: a reach of This device on its kept connection, and the heap one
 // kept connection holds (boxes on a stand-in connector, each reached once through `reachMachine`: the keeper's entry,
-// the stand-in's host and what the reach leaves). This device through pi-env's daemon (`PI_ROAM_LOCAL_PI_ENV=1`): its
+// the stand-in's host and what the reach leaves). This device through a-pi-env's daemon (`PI_ROAM_LOCAL_PI_ENV=1`): its
 // cold start to `hello`, the heap a started connection holds, a command's round trip and a 1 MiB read on Node and
 // through the daemon, and a walk of apps/roam (`node_modules` skipped, `.gitignore` not read): `listFiles` through the
 // daemon beside a walk on Node with `openDirReader`. It needs this machine's daemon: `npm run build:daemon` in
@@ -30,8 +30,8 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { Machine, type MachineId, Machines, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
+} from "@dani-k-51/a-pi-roam/v1";
+import { Machine, type MachineId, Machines, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
 import {
 	Connection,
 	LocalExecutionEnv,
@@ -40,15 +40,15 @@ import {
 	piEnvDaemons,
 	RemoteExecutionEnv,
 	Things,
-} from "@earendil-works/pi-roam/v1/server";
-import { MachineConnections, reachMachine } from "@earendil-works/pi-roam/v1/server/environments";
-import { ids, testPlugin } from "@earendil-works/pi-roam/v1/testing";
-import { NodeExecutionEnv } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/server";
+import { MachineConnections, reachMachine } from "@dani-k-51/a-pi-roam/v1/server/environments";
+import { ids, testPlugin } from "@dani-k-51/a-pi-roam/v1/testing";
+import { NodeExecutionEnv } from "@dani-k-51/a-pi-roam/v1/worker";
 import {
 	InterfaceHarnessParts,
 	type InterfaceHeld,
 	type SessionObjects,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import environmentsServer from "../plugins/environments/server.ts";
 import thingsWorker from "../plugins/harness/thing-parts.ts";
 import { ThingsStore } from "../src/things/contract.server.ts";
@@ -299,12 +299,12 @@ for (const machine of keptBoxes) await reachMachine(boxThings, boxKeep, boxPi, m
 results.perOperation("the keeper: the heap one kept connection holds", [((await heap()) - keptBefore) / KEPT]);
 await boxed.close(context);
 
-// This device through pi-env's daemon (`PI_ROAM_LOCAL_PI_ENV=1`), against Node: the daemon's cold start to its `hello`
+// This device through a-pi-env's daemon (`PI_ROAM_LOCAL_PI_ENV=1`), against Node: the daemon's cold start to its `hello`
 // (what a connect under the flag waits for), the heap a started connection holds on the server, and the agent's tools'
 // and Files' common operations either way.
 const daemon = piEnvDaemons().local;
 if (daemon === undefined)
-	throw new Error("bench: no pi-env daemon: set PI_ROAM_PI_ENV_DAEMONS, or run npm run build:daemon");
+	throw new Error("bench: no a-pi-env daemon: set PI_ROAM_PI_ENV_DAEMONS, or run npm run build:daemon");
 const colds: number[] = [];
 for (let round = 0; round < ROUNDS; round++) {
 	const connection = new Connection({ command: [daemon] });
@@ -321,7 +321,7 @@ results.perOperation("This device's daemon: the heap one started connection hold
 	((await heap()) - connectionsBefore) / CONNECTIONS,
 ]);
 for (const connection of connections) connection.close();
-const folder = await mkdtemp(join(tmpdir(), "pi-roam-bench-environments-"));
+const folder = await mkdtemp(join(tmpdir(), "a-pi-roam-bench-environments-"));
 await writeFile(join(folder, "one-mib"), Buffer.alloc(1024 * 1024, 7));
 const connection = new Connection({ command: [daemon] });
 const node = new NodeExecutionEnv({ cwd: folder });

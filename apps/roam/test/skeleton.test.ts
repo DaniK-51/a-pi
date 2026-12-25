@@ -11,9 +11,9 @@ import { writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { after, afterEach, before, beforeEach, describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId, until } from "@earendil-works/pi-roam/v1";
-import { ServerRuntime, type WorkerRunner, WorkerRunners } from "@earendil-works/pi-roam/v1/server";
-import { ids, refused, type TestServer, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type SessionId, until } from "@dani-k-51/a-pi-roam/v1";
+import { ServerRuntime, type WorkerRunner, WorkerRunners } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids, refused, type TestServer, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { askServer } from "../src/local-socket.ts";
 import { Probe } from "./plugins/probe/contract.ts";
 import {
@@ -204,7 +204,7 @@ describe("applying to a session worker", () => {
 	});
 	afterEach(() => t?.close(context));
 
-	// One apply per change, once the watcher marked it, through the command `pi-roam apply` sends.
+	// One apply per change, once the watcher marked it, through the command `a-pi-roam apply` sends.
 	it("an apply ships a changed worker plugin to a running worker", async () => {
 		const file = join(t.userRoot, "versioned", "worker.ts");
 		const client = await t.client(ANN, context);
@@ -220,7 +220,7 @@ describe("applying to a session worker", () => {
 	});
 
 	// Astra B1, review round 4, adapted to the decision (one runner, wraps): a plugin changing how workers run, added by
-	// an apply while a worker is held, hid that worker from the status `pi-roam stop` kills by.
+	// an apply while a worker is held, hid that worker from the status `a-pi-roam stop` kills by.
 	it("the status names a held worker after an apply added a wrap, and the wrap's own workers beside it", async (c) => {
 		const pid = (await probe(c, t, id)).pid.value;
 		// A process the wrap says it runs elsewhere. It waits on stdin until teardown.
@@ -242,10 +242,10 @@ describe("applying to a session worker", () => {
 function wrapPlugin(pid: number): string {
 	return `import {
 	defineFacet,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	WorkerRunnerWraps,
-} from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1/server";
 export default defineFacet((_host, self) =>
 	self.contribute(WorkerRunnerWraps, (inner) => ({
 		start: (address, ctx) => inner.start(address, ctx),

@@ -22,10 +22,10 @@ import {
 	plugin,
 	union,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { NodeExecutionEnv } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import type { SyncFileSystem } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1";
+import { NodeExecutionEnv } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { SyncFileSystem } from "@dani-k-51/a-pi-roam/v1/worker";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { eventually } from "../../../test/until.ts";
 import { type BackupStatus, BackupTargetId } from "../contract.ts";
@@ -106,7 +106,7 @@ async function withUploads(
 	}) => Promise<void>,
 	wrap: (files: SyncFileSystem) => SyncFileSystem = (files) => files,
 ): Promise<void> {
-	const dir = await mkdtemp(join(tmpdir(), "pi-roam-backup-store-uploads-"));
+	const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-backup-store-uploads-"));
 	const opened = await storeWithWriter([{ name: "backup-test-switch", facet: switchFacet }]);
 	const sw = await opened.host.get(Switch, {}, context);
 	const made: Fake[] = [];

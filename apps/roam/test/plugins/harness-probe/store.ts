@@ -14,7 +14,7 @@ import {
 	queries,
 	query,
 	union,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { CounterId } from "./contract.ts";
 import { harnessProbePlugin } from "./plugin.ts";
 

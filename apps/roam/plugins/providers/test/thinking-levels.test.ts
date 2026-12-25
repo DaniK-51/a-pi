@@ -1,11 +1,11 @@
 // The thinking levels the picker and the menu show (`thinking-levels.ts`): a model's own, every one for a model not
-// offered; the level a choice runs at, held to pi-ai's `clampThinkingLevel` for every set of levels a model can have.
+// offered; the level a choice runs at, held to a-pi-ai's `clampThinkingLevel` for every set of levels a model can have.
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { Api, Model } from "@earendil-works/pi-roam/v1";
-import { THINKING_LEVELS } from "@earendil-works/pi-roam/v1/harness";
-import { clampThinkingLevel } from "@earendil-works/pi-roam/v1/server";
+import type { Api, Model } from "@dani-k-51/a-pi-roam/v1";
+import { THINKING_LEVELS } from "@dani-k-51/a-pi-roam/v1/harness";
+import { clampThinkingLevel } from "@dani-k-51/a-pi-roam/v1/server";
 import type { ProviderId } from "../contract.ts";
 import { modelInfo } from "../model-definitions.ts";
 import { levelRunAt, offeredLevels, shownChoice } from "../thinking-levels.ts";
@@ -31,7 +31,7 @@ function modelWith(mask: number): Model<Api> {
 
 describe("the thinking levels shown", () => {
 	// #13464
-	it("show a level as pi-ai runs it, for every set of levels", () => {
+	it("show a level as a-pi-ai runs it, for every set of levels", () => {
 		for (let mask = 0; mask < 1 << THINKING_LEVELS.length; mask++) {
 			const model = modelWith(mask);
 			const chosen = { providerLabel: "Test", model: modelInfo(model) };

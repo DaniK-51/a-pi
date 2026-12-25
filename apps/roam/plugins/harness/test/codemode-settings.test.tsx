@@ -4,9 +4,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ThingId } from "@earendil-works/pi-roam/v1";
-import { CodemodeKind } from "@earendil-works/pi-roam/v1/harness";
-import { AddThing, ThingPart } from "@earendil-works/pi-roam/v1/web";
+import type { ThingId } from "@dani-k-51/a-pi-roam/v1";
+import { CodemodeKind } from "@dani-k-51/a-pi-roam/v1/harness";
+import { AddThing, ThingPart } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { present, worldPage } from "../../../test/world-page.tsx";
 import { CodemodeMake } from "../codemode-settings.tsx";

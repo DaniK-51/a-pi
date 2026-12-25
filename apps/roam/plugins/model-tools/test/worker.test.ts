@@ -13,10 +13,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type ThingId, until } from "@earendil-works/pi-roam/v1";
-import { ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import type { Location } from "@earendil-works/pi-roam/v1/harness";
-import { envPathsOn, makeThing, OneThing, Things } from "@earendil-works/pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, type ThingId, until } from "@dani-k-51/a-pi-roam/v1";
+import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import type { Location } from "@dani-k-51/a-pi-roam/v1/harness";
+import { envPathsOn, makeThing, OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	ids,
 	owner as machineOwner,
@@ -26,8 +26,8 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-roam/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { type ModelToolsId, ModelToolsKind } from "../contract.ts";
 import { ModelToolsStore } from "../server.ts";
@@ -42,7 +42,7 @@ let home: string | undefined;
 let modelTools: ThingId;
 
 before(async () => {
-	folder = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-model-tools-")));
+	folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-model-tools-")));
 	home = process.env.HOME;
 	// This device's environment resolves `~` with Node's `homedir()`, which reads `HOME`.
 	process.env.HOME = join(folder, "home");

@@ -4,9 +4,9 @@
 // draws its row from its title and line, in a boundary of its own: a failing one leaves the others. The current Pi's
 // owner also sees Start app under This Pi.
 
-import type { MessageData } from "@earendil-works/pi-roam/v1";
-import { RowHeading, RowList, useMessages, useMessageText, useRegistry } from "@earendil-works/pi-roam/v1/web";
-import { type PreferenceView, PreferenceViews } from "@earendil-works/pi-roam/v1/web/preferences";
+import type { MessageData } from "@dani-k-51/a-pi-roam/v1";
+import { RowHeading, RowList, useMessages, useMessageText, useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+import { type PreferenceView, PreferenceViews } from "@dani-k-51/a-pi-roam/v1/web/preferences";
 import { type ReactNode, useMemo } from "react";
 import styles from "./me-sections.module.css";
 import { messages } from "./messages.ts";

@@ -1,9 +1,9 @@
 // Send with its menu of Steer and Queue (Max's Composer spec, "Sending while the agent works"), and with chat mode the
 // other way (Send to Pi, Send to people).
 
-import { Composer, KeyboardKey, KeyboardShortcut } from "@earendil-works/elanor-react";
-import type { SendTo, WhenBusy } from "@earendil-works/pi-roam/v1/sessions";
-import { ContextMenu, useMessages, usePopup } from "@earendil-works/pi-roam/v1/web";
+import { Composer, KeyboardKey, KeyboardShortcut } from "@dani-k-51/elanor-react";
+import type { SendTo, WhenBusy } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { ContextMenu, useMessages, usePopup } from "@dani-k-51/a-pi-roam/v1/web";
 import { Fragment, useMemo, useRef } from "react";
 import styles from "./composer.module.css";
 import { messages } from "./messages.ts";

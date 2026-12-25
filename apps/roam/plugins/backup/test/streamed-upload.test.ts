@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { PutBatchResult, SyncBody } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+import type { PutBatchResult, SyncBody } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 import { StreamedUpload } from "../streamed-upload.ts";
 
 /** A remote that reads the whole body, then answers `created` with what it read. */

@@ -16,16 +16,16 @@
 // A side entry the address names that the registry doesn't have (its plugin went, a typo in a link) falls back to the
 // transcript in place; a stored view of such an entry stays stored but isn't shown, so it comes back with its plugin.
 
-import type { ThingId } from "@earendil-works/pi-roam/v1";
-import { type SidePartToken, useNarrowViewport, useScreenId, type ViewRoute } from "@earendil-works/pi-roam/v1/web";
+import type { ThingId } from "@dani-k-51/a-pi-roam/v1";
+import { type SidePartToken, useNarrowViewport, useScreenId, type ViewRoute } from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	groupOf,
 	type PaneEdit,
 	type PaneFocus,
 	type PaneGroupId,
 	type PaneId,
-} from "@earendil-works/pi-roam/v1/web/layout";
-import type { SessionSide, SideOpenOptions, SidePlacement, SideTabs } from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@dani-k-51/a-pi-roam/v1/web/layout";
+import type { SessionSide, SideOpenOptions, SidePlacement, SideTabs } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef } from "react";
 import { type CodingRoute, MAIN } from "./app-route.ts";
 import {

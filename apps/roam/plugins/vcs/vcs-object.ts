@@ -25,17 +25,17 @@ import {
 	type SessionId,
 	type TableItem,
 	type Watchable,
-} from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import type { LocationInput } from "@earendil-works/pi-roam/v1/harness";
-import { callerOfPrincipal, givesTo, placedFolder, ServerRuntime, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import type { LocationInput } from "@dani-k-51/a-pi-roam/v1/harness";
+import { callerOfPrincipal, givesTo, placedFolder, ServerRuntime, Things } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	MachineConnections,
 	type MachineHost,
 	type MachineKeep,
 	reachMachine,
-} from "@earendil-works/pi-roam/v1/server/environments";
-import { inFolders, outsideFolders, placeReachNow, reachablePath } from "@earendil-works/pi-roam/v1/server/files";
+} from "@dani-k-51/a-pi-roam/v1/server/environments";
+import { inFolders, outsideFolders, placeReachNow, reachablePath } from "@dani-k-51/a-pi-roam/v1/server/files";
 import { type VcsBackend, VcsBackends } from "./contract.server.ts";
 import {
 	type Anchor,

@@ -15,8 +15,8 @@ import {
 	type PiRoamPrincipal,
 	until,
 	Workspace,
-} from "@earendil-works/pi-roam/v1";
-import { ThingKinds } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ThingKinds } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	ids,
 	type KindServer,
@@ -24,7 +24,7 @@ import {
 	owner as machineOwner,
 	refused,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { kindHooks } from "../../../test/things/kind-hooks.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { world } from "../../../test/things/world.ts";

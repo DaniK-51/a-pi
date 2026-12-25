@@ -18,9 +18,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import type { Context } from "@earendil-works/chord/context";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { createModels } from "@earendil-works/pi-ai/models";
+import type { Context } from "@dani-k-51/chord/context";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/chord/context";
+import { createModels } from "@dani-k-51/a-pi-ai/models";
 import { type Conversation, createRegistry, type EntryId, Harness, LiveDoc, type Storage } from "../src/index.ts";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { openStoreStorage } from "./store-storage-support.ts";
@@ -113,7 +113,7 @@ function delivered(watches: readonly Watch[], id: () => EntryId | undefined): Pr
 }
 
 async function run(scenario: Scenario): Promise<Record<string, number>> {
-	const directory = mkdtempSync(join(tmpdir(), "pi-durable-view-bench-"));
+	const directory = mkdtempSync(join(tmpdir(), "a-pi-durable-view-bench-"));
 	let storage: Storage | undefined;
 	try {
 		const path = join(directory, "session.sqlite");

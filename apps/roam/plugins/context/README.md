@@ -9,7 +9,7 @@ below it get, and how many hits a search answers when it asks for no number.
 
 - **Context tools** (kind `pi.context.tools`, one of the agent tools: a place's Settings shows it under "Agent tools"):
   a configuration thing holding which of `search`, `read`, `handoff` and `manage` (on: the agents get the kind's own tools:
-  make, config, switch, configure) are switched off (`disabled`; a switch not listed is on) and `searchLimit` (1 to 20, 10 by default). Pi has one at Global, "Context tools", every tool on. A place
+  make, config, switch, configure) are switched off (`disabled`; a switch not listed is on) and `searchLimit` (1 to 20, 10 by default). A-Pi has one at Global, "Context tools", every tool on. A place
   overrides it with one of its own (Override here): people at Editor make one, agents only at Admin, since it changes
   what agents may do. One per place.
 - **The tools**: `search` and `read` behind code mode (`pi__context__tools__search`, `pi__context__tools__read`),
@@ -83,5 +83,5 @@ one from above leaves the agents there and below with no context tools.
 
 ## More
 
-`pi:harness` ("Reading history in Code Mode", "Handing off to fresh context"), `pi:sessions` ("Searching
+`a-pi:harness` ("Reading history in Code Mode", "Handing off to fresh context"), `a-pi:sessions` ("Searching
 transcripts"). Related: `pi.search` (the index), `pi.tools` (the coding tools), `pi.harness` (code mode).

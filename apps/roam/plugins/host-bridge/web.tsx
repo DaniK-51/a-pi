@@ -4,17 +4,17 @@
 // has no host. The bridge's object reads no other plugin's registry, so its handshake never waits on an optional
 // plugin: the mention files a drag offers come from a second object, through the bridge's own `DragMentions`.
 
-import { contribute, defineFacet, isChordError, type RegistryValue, type TableItem } from "@earendil-works/pi-roam/v1";
-import { MyPreferences, readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
-import { LinkBase } from "@earendil-works/pi-roam/v1/web";
+import { contribute, defineFacet, isChordError, type RegistryValue, type TableItem } from "@dani-k-51/a-pi-roam/v1";
+import { MyPreferences, readPreferenceValue } from "@dani-k-51/a-pi-roam/v1/preferences";
+import { LinkBase } from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	HostKeepsSignIn,
 	HostNeedsSeparateBar,
 	HostPhoneRail,
 	rememberedTheme,
 	Theme,
-} from "@earendil-works/pi-roam/v1/web/chrome";
-import { type MentionTypeEntry, MentionTypes } from "@earendil-works/pi-roam/v1/web/mentions";
+} from "@dani-k-51/a-pi-roam/v1/web/chrome";
+import { type MentionTypeEntry, MentionTypes } from "@dani-k-51/a-pi-roam/v1/web/mentions";
 import { dragData, dragFiles } from "./drag-files.ts";
 import { DragMentions } from "./own.ts";
 import { hostBridgePlugin } from "./plugin.ts";

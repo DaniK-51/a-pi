@@ -13,9 +13,9 @@
 import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import type { InputAuthor } from "@earendil-works/pi-roam/v1/harness";
-import { BROWSER_SKIP, type Browser, DESKTOP, type OpenedPage } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import type { InputAuthor } from "@dani-k-51/a-pi-roam/v1/harness";
+import { BROWSER_SKIP, type Browser, DESKTOP, type OpenedPage } from "@dani-k-51/a-pi-roam/v1/testing";
 import { type CodingWorld, codingWorld } from "./coding-world.ts";
 import { pathTo } from "./page-tools.ts";
 import { TranscriptAnswer } from "./plugins/transcript-answer/contract.ts";
@@ -27,8 +27,8 @@ import { frames, leaveTheEnd, rest } from "./transcript-page.ts";
  * The owner's plugin, generation `GEN`: an attacher of the composer reporting it attaches nothing (the composer keeps
  * the report), its token in the script's scope (the closure handed to `__hsKeep`, never called, puts it there).
  */
-const REMOUNT_PLUGIN = `import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { composerPart } from "@earendil-works/pi-roam/v1/web/transcript";
+const REMOUNT_PLUGIN = `import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { composerPart } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { useEffect } from "react";
 const token = { hsTokenName: "remount-GEN" };
 (globalThis as { __hsKeep?: (keep: () => unknown) => void }).__hsKeep?.(() => token);

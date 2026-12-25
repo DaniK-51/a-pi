@@ -1,8 +1,8 @@
 // The Plugins page's Restart (`plugins-page.tsx`, `pi.control.plugins`' `restart()`) end to end: a copy of Pi Roam
 // (`test/copied.ts`) whose base files a case edits, its owner signed in in a browser through the owner link, the
-// chrome's Plugins app open. Under `pi-roam server` (no supervisor: a restart would only stop it) an edited base file
+// chrome's Plugins app open. Under `a-pi-roam server` (no supervisor: a restart would only stop it) an edited base file
 // is named in the "Restart needed" row before any apply, and no Restart is offered; What changed says which file, alone,
-// beside a change of the device policy, and beside what an Apply would take. Under `pi-roam start` (its
+// beside a change of the device policy, and beside what an Apply would take. Under `a-pi-roam start` (its
 // supervisor) the row has Restart, which asks first in the one confirm; confirmed, the server answers and restarts (a
 // new server pid), and the page comes back on the new base: reloaded (the page's base changed), the row gone. Phone
 // (400 px) and desktop (1300 px), with screenshots of the row and the confirm. Skipped without `PI_ROAM_BROWSER_TESTS=1` and
@@ -14,7 +14,7 @@ import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promi
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BROWSER_SKIP, Browser, type Viewport } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP, Browser, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
 import { type CopiedApp, copyApp } from "../../../test/copied.ts";
 import { askServer } from "../../../test/local-socket.ts";
 import { supervisedPi } from "../../../test/supervised.ts";
@@ -35,8 +35,8 @@ const ASK_MS = BUILDS.timeout;
 const PHONE: Viewport = { width: 400, height: 844, phone: true };
 const DESKTOP: Viewport = { width: 1300, height: 900, phone: false };
 
-/** Where the shots go: `PI_ROAM_SHOTS`, else `/tmp/pi-roam-shots/`. */
-const SHOTS = process.env.PI_ROAM_SHOTS ?? "/tmp/pi-roam-shots";
+/** Where the shots go: `PI_ROAM_SHOTS`, else `/tmp/a-pi-roam-shots/`. */
+const SHOTS = process.env.PI_ROAM_SHOTS ?? "/tmp/a-pi-roam-shots";
 
 /** The Plugins page, the chrome's Plugins app at home. */
 const PLUGINS_PAGE = "/?app=pi.chrome.plugins";
@@ -54,7 +54,7 @@ let policy: string;
 
 before(async () => {
 	copy = await copyApp();
-	policy = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-plugins-policy-")));
+	policy = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-plugins-policy-")));
 	const places = join(copy.app, "src/config/places.ts");
 	const own = `{ kind: "system", folder: ${JSON.stringify(policy)}, store: { kind: "none" }, rules: piOwners(process.getuid!(), process.getgid!()) }`;
 	const source = await readFile(places, "utf8");
@@ -70,14 +70,14 @@ after(async () => {
 
 /** A plugin of the owner's own, and a server facet that does nothing. */
 const NOTE = JSON.stringify({ name: "acme.note", version: "1.0.0", title: "Note", description: "Notes" });
-const NOTHING = 'import { defineFacet } from "@earendil-works/pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const NOTHING = 'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** Cases on the copy, one after another: each edits its base and puts it back. */
 let cases = 0;
 
 /** A new data directory of the case's own (its remover the case's: `supervisedPi`'s teardown, or `t.after`). */
 async function dataDirOf(): Promise<string> {
-	const dataDir = join(tmpdir(), `pi-roam-plugins-restart-${process.pid}-${++cases}`);
+	const dataDir = join(tmpdir(), `a-pi-roam-plugins-restart-${process.pid}-${++cases}`);
 	await mkdir(join(dataDir, "plugins"), { recursive: true, mode: 0o700 });
 	return dataDir;
 }
@@ -115,7 +115,7 @@ async function ownersPage(
 }
 
 describe("the Plugins page's Restart", { skip: BROWSER_SKIP }, () => {
-	it("names an edited base file under `pi-roam server` and offers no Restart there", BUILDS, async (t) => {
+	it("names an edited base file under `a-pi-roam server` and offers no Restart there", BUILDS, async (t) => {
 		const dataDir = await dataDirOf();
 		const note = join(dataDir, "plugins", "note");
 		await mkdir(note);

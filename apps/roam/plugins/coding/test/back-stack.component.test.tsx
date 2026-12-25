@@ -14,8 +14,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DESKTOP, ids, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import { CodingToolsKind } from "@earendil-works/pi-roam/v1/tools";
+import { DESKTOP, ids, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
+import { CodingToolsKind } from "@dani-k-51/a-pi-roam/v1/tools";
 import { waitFor } from "@testing-library/dom";
 import { at, codingPage } from "../../../test/coding-page.tsx";
 import { CardKind } from "../../../test/plugins/chrome-kinds/contract.ts";

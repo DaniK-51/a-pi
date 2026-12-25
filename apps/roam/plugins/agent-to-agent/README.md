@@ -7,7 +7,7 @@ session's inbox says whether others may start with it, and agents that are Admin
 ## What it adds
 
 - **The kind `pi.agent-to-agent.messages`** ("Agent to agent"): one of the agent tools, one per place, the nearest
-  applies; seeded in Pi, so every session is in Pi's agent network until a place overrides it (Override here: an agent
+  applies; seeded in A-Pi, so every session is in A-Pi's agent network until a place overrides it (Override here: an agent
   network of its own, fenced both ways) or hides it (Disable here: no agent network there). One switch per tool
   (`send`, `answer`, `stop`, `list`) and `manage` for the kind's own tools. Making one and switching it need Admin, for
   people and agents alike: whoever may share a place sets its agent network, so Disable here, Enable here, moving and
@@ -90,5 +90,5 @@ server:     the kind's method decides by the rules above, on reads taken at the 
 
 ## For plugins
 
-- **`setSessionInbox(session, inbox, ctx)`** (`@earendil-works/pi-roam/v1/server/agent-to-agent`): server code that made a
+- **`setSessionInbox(session, inbox, ctx)`** (`@dani-k-51/a-pi-roam/v1/server/agent-to-agent`): server code that made a
   session sets its inbox right after the make (a bot's channel, a game lab), as trusted code.

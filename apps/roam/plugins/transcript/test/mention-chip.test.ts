@@ -11,7 +11,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, PHONE } from "@earendil-works/pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
 import {
 	closing,
 	MENTION_LOOKS,

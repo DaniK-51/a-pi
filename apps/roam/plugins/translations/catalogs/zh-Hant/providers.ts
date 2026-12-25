@@ -1,7 +1,7 @@
 // Traditional Chinese catalog for pi.providers.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/providers";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/providers";
 import { afterHan, spaced } from "./spacing.ts";
 
 /** How `refreshedAt` shows the time. */
@@ -133,7 +133,7 @@ export const catalog = {
 		keptField: (file: string) => `已在此 Pi 的${spaced(file)}中設定：請編輯該檔案來變更。`,
 		keyInFile: (file: string) => `它的金鑰設定在${spaced(file)}中：不需在此登入。`,
 		keeperWaiting: "目前無法載入它的供應商：保持原狀。",
-		keptPending: "它在 models.json 中的條目目前未生效：執行 pi-roam config check 可查看詳細資訊。",
+		keptPending: "它在 models.json 中的條目目前未生效：執行 a-pi-roam config check 可查看詳細資訊。",
 		configNoLongerFits: "它的設定已不再相容：請以 JSON 編輯。",
 		connection: "連線",
 		advanced: "進階",

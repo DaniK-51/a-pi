@@ -23,10 +23,10 @@ import {
 	type Reference,
 	type SignInId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { makeThing, Things } from "@earendil-works/pi-roam/v1/server";
-import { SignIns } from "@earendil-works/pi-roam/v1/server/sign-in";
-import { person, type TestServer, testServer, thingsStore } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { makeThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { SignIns } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
+import { person, type TestServer, testServer, thingsStore } from "@dani-k-51/a-pi-roam/v1/testing";
 import { RELAY_HEADER, SECRET, SHELL } from "../../../test/plugins/relay-probe/server.ts";
 import { signInBuiltIns } from "../../../test/support.ts";
 import { BY, type Person } from "../../../test/things/kind-server.ts";

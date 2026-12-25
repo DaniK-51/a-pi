@@ -1,7 +1,7 @@
-// Where Pi Roam's code is on this machine (`src/pi-roam-code.ts`): in this checkout, `apps/roam` with its plugins and
-// API as source, and Chord's, Durable's and pi-ai's type declarations through the workspace links to their packages'
-// own folders, Chord's docs beside them; in an installed build's layout (`@earendil-works/pi-roam` and its dependencies
-// side by side in one `node_modules`), each package found as Node finds it from `@earendil-works/pi-roam`'s folder, its
+// Where Pi Roam's code is on this machine (`src/a-pi-roam-code.ts`): in this checkout, `apps/roam` with its plugins and
+// API as source, and Chord's, Durable's and a-pi-ai's type declarations through the workspace links to their packages'
+// own folders, Chord's docs beside them; in an installed build's layout (`@dani-k-51/a-pi-roam` and its dependencies
+// side by side in one `node_modules`), each package found as Node finds it from `@dani-k-51/a-pi-roam`'s folder, its
 // types' folder its manifest's.
 
 import assert from "node:assert/strict";
@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { PI_ROAM_CODE, piRoamCodeAt } from "../src/pi-roam-code.ts";
+import { PI_ROAM_CODE, piRoamCodeAt } from "../src/a-pi-roam-code.ts";
 
 /** This checkout's `apps/roam`, and its repository. */
 const ROAM = realpathSync(fileURLToPath(new URL("..", import.meta.url)));
@@ -37,29 +37,29 @@ describe("Pi Roam's code", () => {
 		let install: string;
 
 		before(async () => {
-			install = realpathSync(await mkdtemp(join(tmpdir(), "pi-roam-code-")));
-			const scope = join(install, "node_modules", "@earendil-works");
-			await mkdir(join(scope, "pi-roam"), { recursive: true });
-			await writeFile(join(scope, "pi-roam", "package.json"), JSON.stringify({ name: "@earendil-works/pi-roam" }));
+			install = realpathSync(await mkdtemp(join(tmpdir(), "a-pi-roam-code-")));
+			const scope = join(install, "node_modules", "@DaniK-51");
+			await mkdir(join(scope, "a-pi-roam"), { recursive: true });
+			await writeFile(join(scope, "a-pi-roam", "package.json"), JSON.stringify({ name: "@dani-k-51/a-pi-roam" }));
 			for (const [name, types] of [
 				["chord", "./dist/index.d.ts"],
-				["pi-durable", "./dist/index.d.ts"],
-				["pi-ai", "./types/index.d.ts"],
+				["a-pi-durable", "./dist/index.d.ts"],
+				["a-pi-ai", "./types/index.d.ts"],
 			] as const) {
 				await mkdir(join(scope, name), { recursive: true });
 				const exports = { ".": { types, import: "./dist/index.js" } };
 				await writeFile(
 					join(scope, name, "package.json"),
-					JSON.stringify({ name: `@earendil-works/${name}`, type: "module", types, exports }),
+					JSON.stringify({ name: `@dani-k-51/${name}`, type: "module", types, exports }),
 				);
 			}
 		});
 
 		after(() => rm(install, { recursive: true, force: true }));
 
-		it("finds each package beside @earendil-works/pi-roam in its `node_modules`, its types where its manifest names them", () => {
-			const scope = join(install, "node_modules", "@earendil-works");
-			const roamDir = join(scope, "pi-roam");
+		it("finds each package beside @dani-k-51/a-pi-roam in its `node_modules`, its types where its manifest names them", () => {
+			const scope = join(install, "node_modules", "@DaniK-51");
+			const roamDir = join(scope, "a-pi-roam");
 			assert.deepEqual(piRoamCodeAt(roamDir), {
 				root: roamDir,
 				plugins: join(roamDir, "plugins"),
@@ -67,8 +67,8 @@ describe("Pi Roam's code", () => {
 				web: join(roamDir, "src", "web"),
 				chord: join(scope, "chord", "dist"),
 				chordDocs: join(scope, "chord", "docs"),
-				durable: join(scope, "pi-durable", "dist"),
-				ai: join(scope, "pi-ai", "types"),
+				durable: join(scope, "a-pi-durable", "dist"),
+				ai: join(scope, "a-pi-ai", "types"),
 			});
 		});
 	});

@@ -7,9 +7,9 @@
 // "Models last refreshed" with Refresh models (`ModelsRefreshedRow`) are also any model provider kind's
 // (`/v1/web/providers`).
 
-import { CodeSnippet, Collapsible, CopyButton, Notice, Stack, Text } from "@earendil-works/elanor-react";
-import type { Context } from "@earendil-works/pi-roam/v1";
-import type { AttemptId, FlowName } from "@earendil-works/pi-roam/v1/auth";
+import { CodeSnippet, Collapsible, CopyButton, Notice, Stack, Text } from "@dani-k-51/elanor-react";
+import type { Context } from "@dani-k-51/a-pi-roam/v1";
+import type { AttemptId, FlowName } from "@dani-k-51/a-pi-roam/v1/auth";
 import {
 	ActionRow,
 	CloudSyncIcon,
@@ -22,8 +22,8 @@ import {
 	useMessageText,
 	useWatch,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
-import { SignInForm } from "@earendil-works/pi-roam/v1/web/auth";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { SignInForm } from "@dani-k-51/a-pi-roam/v1/web/auth";
 import type { ComponentType } from "react";
 import { ConfigRows } from "./config-sheets.tsx";
 import { type CompatibleKind, NO_CONFIG, type ProviderConfigView } from "./contract.ts";

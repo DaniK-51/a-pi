@@ -2,8 +2,8 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { type AssistantMessage, createModels, fauxAssistantMessage, type Message } from "@earendil-works/pi-ai";
-import { AssistantEntry, type Harness, LiveDoc, type TaskId } from "@earendil-works/pi-durable";
+import { type AssistantMessage, createModels, fauxAssistantMessage, type Message } from "@dani-k-51/a-pi-ai";
+import { AssistantEntry, type Harness, LiveDoc, type TaskId } from "@dani-k-51/a-pi-durable";
 import { afterEach, describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import {
@@ -28,7 +28,7 @@ afterEach(async () => {
 });
 
 async function sqlitePath(): Promise<string> {
-	const directory = await mkdtemp(join(tmpdir(), "pi-durable-generation-"));
+	const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-generation-"));
 	directories.add(directory);
 	return join(directory, "session.sqlite");
 }

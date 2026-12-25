@@ -5,7 +5,7 @@
 // `workspace.ts`; the store's and the index's objects are server only (`contract.server.ts`).
 //
 // Import order: `/v1` is the entry. It re-exports this module, and this module imports `/v1`, so importing this
-// file before `@earendil-works/pi-roam/v1` throws a `ReferenceError` (a name used before the cycle initialized it). Plugin
+// file before `@dani-k-51/a-pi-roam/v1` throws a `ReferenceError` (a name used before the cycle initialized it). Plugin
 // authors import only `/v1`; the things layer's tests (`test/things/`) import `/v1` first (testing.md).
 
 import {
@@ -39,7 +39,7 @@ import {
 	unknown,
 	type ViewId,
 	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 // Not through `/v1`: a schema this module uses at its top level must be evaluated before it (the cycle above).
 import { ConfigLayer } from "../api/v1/shared/config-layer.ts";
 import type { InviteId } from "./people.ts";

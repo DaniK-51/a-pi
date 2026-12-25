@@ -8,9 +8,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, 
 import { tmpdir } from "node:os";
 import { dirname, join, win32 } from "node:path";
 import { pathToFileURL } from "node:url";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { ToolExecutionApi, ToolExecutionResult, ToolRegistration } from "@earendil-works/pi-durable";
+import { BACKGROUND_CONTEXT } from "@dani-k-51/chord/context";
+import type { JsonValue } from "@dani-k-51/chord/json";
+import type { ToolExecutionApi, ToolExecutionResult, ToolRegistration } from "@dani-k-51/a-pi-durable";
 import { afterAll, describe, expect, it } from "vitest";
 import { type ExecutionEnv, err, FileError, ok } from "../src/env/index.ts";
 import { NodeExecutionEnv } from "../src/env/node.ts";
@@ -39,7 +39,7 @@ afterAll(() => {
 
 /** A fresh directory holding `files` (name to text). */
 function folder(files: Record<string, string>): string {
-	const dir = join(tmpdir(), `pi-durable-paths-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+	const dir = join(tmpdir(), `a-pi-durable-paths-${Date.now()}-${Math.random().toString(36).slice(2)}`);
 	mkdirSync(dir, { recursive: true });
 	dirs.push(dir);
 	for (const [name, text] of Object.entries(files)) writeFileSync(join(dir, name), text);

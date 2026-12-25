@@ -5,9 +5,9 @@
 // its value from the files (`policy.value`, target §4 "Device policy"), and a lock there withholds Edit; every write of
 // `enabled` passes the lock check in its commit. A flip of `manage` switches it alone in its commit.
 
-import { bool, defineFacet, keyed, method, obj, oneOf, opt, type Static } from "@earendil-works/pi-roam/v1";
-import { MANAGE } from "@earendil-works/pi-roam/v1/harness";
-import { type Applied, checkLocks, policySnapshot, thingServer } from "@earendil-works/pi-roam/v1/server";
+import { bool, defineFacet, keyed, method, obj, oneOf, opt, type Static } from "@dani-k-51/a-pi-roam/v1";
+import { MANAGE } from "@dani-k-51/a-pi-roam/v1/harness";
+import { type Applied, checkLocks, policySnapshot, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
 import { SubagentToolsDisabled, SubagentToolsId, SubagentToolsKind } from "./contract.ts";
 import { subagentsPlugin } from "./plugin.ts";
 

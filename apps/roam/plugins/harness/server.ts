@@ -2,8 +2,8 @@
 // target §7), the code mode kind served (`thingServer`, target §4) over its value per thing, and the places and things
 // tools (`places-tools.ts`, their switches a value per thing).
 
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { thingInterface, thingServer } from "@earendil-works/pi-roam/v1/server";
+import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { thingInterface, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
 import { AgentTools } from "./agent-tools-interface.ts";
 import { CodemodeKind, CodemodeState, FIRST_CODEMODE } from "./codemode-kind.ts";
 import { servePlacesTools } from "./places-tools.ts";

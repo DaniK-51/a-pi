@@ -1,7 +1,7 @@
 // Simplified Chinese catalog for pi.radius.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/radius";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/radius";
 
 const MOMENT: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };
 
@@ -82,7 +82,7 @@ export const catalog = {
 		addToPi: "添加到 Pi",
 		addMachine: "添加机器",
 		addHint:
-			"在要添加的机器上运行以下任一命令。它会安装 Radius 代理程序（pi-env），将该机器连接到 Radius。之后它会显示在此处的机器列表中；开关开启时，也会自动显示在 Pi 中。",
+			"在要添加的机器上运行以下任一命令。它会安装 Radius 代理程序（a-pi-env），将该机器连接到 Radius。之后它会显示在此处的机器列表中；开关开启时，也会自动显示在 Pi 中。",
 		asking: "正在向 Radius 申请注册码…",
 		expires: (at: string) => `此注册码只能使用一次，有效期至 ${formatTime(at, MOMENT)}。`,
 		shell: "macOS 和 Linux",
@@ -107,11 +107,11 @@ export const catalog = {
 		thisDevice: "本设备",
 		deviceSwitch: "将本设备添加到 Radius",
 		deviceHint:
-			"在本设备上安装 Radius 代理程序（pi-env），使其成为你在 Radius 的机器之一，你的其他 Pi 也能连接到它。关闭此项会将其从 Radius 移除。",
+			"在本设备上安装 Radius 代理程序（a-pi-env），使其成为你在 Radius 的机器之一，你的其他 Pi 也能连接到它。关闭此项会将其从 Radius 移除。",
 		deviceSignedOut: "请先在“全局 → Radius 连接”中将此 Pi 登录 Radius，才能将本设备添加到 Radius。",
 		deviceStopped: "未运行",
 		deviceByHand: "手动安装",
-		deviceVersion: (version: string) => `pi-env ${version}`,
+		deviceVersion: (version: string) => `a-pi-env ${version}`,
 		deviceOther: (gateway: string) =>
 			`本设备的 Radius 代理程序已连接到其他 Radius 账号或网关（${gateway}）。替换它即可使用此 Pi 的账号。`,
 		deviceOtherNamed: (name: string, gateway: string) =>
@@ -128,14 +128,14 @@ export const catalog = {
 		deviceRevoked:
 			"本设备已在 Radius 中被移除。其手动安装的代理程序保持不变。开启此项可重新添加本设备，或卸载该代理程序。",
 		deviceUninstall: "从本设备卸载代理程序",
-		deviceFailed: "无法使用本设备的 Radius 代理程序（pi-env）。详细信息中说明了出错原因。",
+		deviceFailed: "无法使用本设备的 Radius 代理程序（a-pi-env）。详细信息中说明了出错原因。",
 		deviceChanged: "本设备的 Radius 代理程序在此期间已更改。请重新查看，然后再试一次。",
 		ownerOnlyDevice: "只有此 Pi 的所有者才能将本设备添加到 Radius 或从中移除。",
 		signedInAgain: "此 Pi 在此期间已重新登录 Radius。请重试。",
 		notAgent: "只有在此机器上工作的会话 Agent 才能连接到它。",
 		staleTarget: "与此机器的连接已失效。请重新请求该机器。",
 		machineOffline:
-			"此机器未连接到 Radius：它已关机或处于睡眠状态，或者其 pi-env 代理程序未运行。请启动它，然后重试。",
+			"此机器未连接到 Radius：它已关机或处于睡眠状态，或者其 a-pi-env 代理程序未运行。请启动它，然后重试。",
 		machineRemoved: "此机器已从 Radius 移除。请重新注册它，或在 Pi 中将其删除。",
 		connectFailed: "无法通过 Radius 连接到此机器。详细信息中说明了出错原因。",
 		remote: "远程访问",
@@ -165,6 +165,6 @@ export const catalog = {
 		tooManyForwards: (count: number) => `本设备已有 ${formatNumber(count)} 个端口转发。请先关闭一个。`,
 		ownPort: (port: number) => `端口 ${port} 是此 Pi 自身使用的端口，永远不会被转发。`,
 		forwardsFailed: "无法连接到此机器的端口转发。详细信息中说明了出错原因。",
-		machineNoForwards: "此机器的 Radius 代理程序（pi-env）版本过旧，无法转发端口。请在该机器上更新它。",
+		machineNoForwards: "此机器的 Radius 代理程序（a-pi-env）版本过旧，无法转发端口。请在该机器上更新它。",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

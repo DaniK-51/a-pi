@@ -7,8 +7,8 @@
 
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
-import { contribute, defineFacet } from "@earendil-works/pi-roam/v1";
-import { ServerCommands } from "@earendil-works/pi-roam/v1/server";
+import { contribute, defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { ServerCommands } from "@dani-k-51/a-pi-roam/v1/server";
 
 /** V8's collector with its options (`--expose-gc`'s `gc`). */
 type Collector = (options: { type: "major"; execution: "sync"; flavor: "last-resort" }) => void;

@@ -1,4 +1,4 @@
-// `pi-roam plugin new`'s scaffold (`src/plugin-kit/`): the files it writes (the counter recipe renamed, and nothing
+// `a-pi-roam plugin new`'s scaffold (`src/plugin-kit/`): the files it writes (the counter recipe renamed, and nothing
 // else changed in it; the manifest and the maker naming one plugin, A's name reader judging the maker), the one input
 // check the command and the agents' tool share, a target never replaced, and its staging: two scaffolds of one target,
 // a file written into the claimed target, a failed write and a cancelled call each leave only what was there. The
@@ -17,7 +17,7 @@ import {
 	dashedNameWarning,
 	type NewPluginArgs,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { ROOT, version } from "../src/install.ts";
 import { checkPluginRepository } from "../src/plugin-kit/check.ts";
 import { newPluginProblems } from "../src/plugin-kit/input.ts";
@@ -64,7 +64,7 @@ function request(folder: string, name = "acme.reading-list", extra: Partial<NewP
 
 /** A scratch folder, removed after the test. */
 async function scratch(t: { after: (fn: () => Promise<void>) => void }): Promise<string> {
-	const dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-scaffold-")));
+	const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-scaffold-")));
 	t.after(() => rm(dir, { recursive: true, force: true }));
 	return dir;
 }
@@ -133,34 +133,34 @@ describe("the files", () => {
 		assert.match(nested.get("plugin.ts")!, /plugin\("acme\.counter\.rc-counter"\)/);
 	});
 
-	it("package.json: the manifest's description, the pi-roam-plugin keyword, MIT; peer ^version, dev dependency exact, the tool pins; a release's tarballs and overrides as they are", async () => {
+	it("package.json: the manifest's description, the a-pi-roam-plugin keyword, MIT; peer ^version, dev dependency exact, the tool pins; a release's tarballs and overrides as they are", async () => {
 		const texts = await recipe();
 		const published = JSON.parse(
 			repositoryFiles({ name: "acme.reading-list", title: "R", description: "D" }, ROAM, texts).get("package.json")!,
 		);
 		assert.equal(published.name, "acme-reading-list");
 		assert.equal(published.description, "D");
-		assert.deepEqual(published.keywords, ["pi-roam-plugin"]);
+		assert.deepEqual(published.keywords, ["a-pi-roam-plugin"]);
 		assert.equal(published.license, "MIT");
 		assert.equal(published.repository, undefined);
 		assert.equal(published.type, "module");
-		assert.deepEqual(published.peerDependencies, { "@earendil-works/pi-roam": "^1.12.0" });
-		assert.equal(published.devDependencies["@earendil-works/pi-roam"], "1.12.0");
+		assert.deepEqual(published.peerDependencies, { "@dani-k-51/a-pi-roam": "^1.12.0" });
+		assert.equal(published.devDependencies["@dani-k-51/a-pi-roam"], "1.12.0");
 		assert.equal(published.overrides, undefined);
 		const release: PiRoamSource = {
 			kind: "release",
 			root: APP,
 			version: "1.12.0",
-			spec: "file:/r/earendil-works-pi-roam-1.12.0.tgz",
-			overrides: { "@earendil-works/chord": "file:/r/earendil-works-chord-1.12.0.tgz" },
+			spec: "file:/r/DaniK-51-a-pi-roam-1.12.0.tgz",
+			overrides: { "@dani-k-51/chord": "file:/r/DaniK-51-chord-1.12.0.tgz" },
 		};
 		const released = JSON.parse(
 			repositoryFiles({ name: "acme.reading-list", title: "R", description: "D" }, release, texts).get(
 				"package.json",
 			)!,
 		);
-		assert.equal(released.devDependencies["@earendil-works/pi-roam"], "file:/r/earendil-works-pi-roam-1.12.0.tgz");
-		assert.deepEqual(released.peerDependencies, { "@earendil-works/pi-roam": "^1.12.0" });
+		assert.equal(released.devDependencies["@dani-k-51/a-pi-roam"], "file:/r/DaniK-51-a-pi-roam-1.12.0.tgz");
+		assert.deepEqual(released.peerDependencies, { "@dani-k-51/a-pi-roam": "^1.12.0" });
 		assert.deepEqual(released.overrides, release.overrides);
 	});
 });
@@ -370,8 +370,8 @@ describe("the longest name", () => {
 		assert.equal(name.length, 128);
 		const made = await scaffoldPlugin(request(join(dir, "long"), name), dir, ROAM, [], context);
 		// The repository's Biome base, as an install has it.
-		await mkdir(join(made.folder, "node_modules", "@earendil-works"), { recursive: true });
-		await symlink(APP, join(made.folder, "node_modules", "@earendil-works", "pi-roam"));
+		await mkdir(join(made.folder, "node_modules", "@DaniK-51"), { recursive: true });
+		await symlink(APP, join(made.folder, "node_modules", "@DaniK-51", "a-pi-roam"));
 		const formatted = await run("biome", ["check", "--write", "."], made.folder);
 		assert.equal(formatted.code, 0, formatted.output);
 		const checked = await run("biome", ["check", "--error-on-warnings", "."], made.folder);
@@ -379,7 +379,7 @@ describe("the longest name", () => {
 		const maker = await readFile(join(made.folder, "plugin.ts"), "utf8");
 		assert.deepEqual(pluginTsName(maker), { kind: "name", name });
 		assert.deepEqual(pluginTsName(maker.replace(name, "acme.other")), { kind: "name", name: "acme.other" });
-		// `pi-roam plugin check` of the formatted repository: no finding but the dashed name's; a literal changed
+		// `a-pi-roam plugin check` of the formatted repository: no finding but the dashed name's; a literal changed
 		// after the format, the mismatch.
 		const findings = await checkPluginRepository(made.folder, ROAM.version, context);
 		assert.deepEqual(

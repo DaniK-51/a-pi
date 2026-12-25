@@ -4,10 +4,10 @@
 import assert from "node:assert/strict";
 import { mkdir, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import type { MachineId } from "@earendil-works/pi-roam/v1/environments";
-import { MachineConnections } from "@earendil-works/pi-roam/v1/server/environments";
-import { caseServer } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import { MachineConnections } from "@dani-k-51/a-pi-roam/v1/server/environments";
+import { caseServer } from "@dani-k-51/a-pi-roam/v1/testing";
 import { OfflineBox } from "../../../test/plugins/folder-box/contract.ts";
 
 /** Makes a first reach of an offline box, so the machine picker lists it as unavailable already. */

@@ -1,7 +1,7 @@
 // Simplified Chinese catalog for pi.terminals.
 
-import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/terminals";
+import { formatNumber, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/terminals";
 import { afterHan, spaced } from "./spacing.ts";
 
 export const catalog = {
@@ -80,7 +80,7 @@ export const catalog = {
 		cardTerminalTitle: (window: number) => `终端 ${window}`,
 		cardOpen: (title: string) => `打开${afterHan(title)}`,
 		restarting: "终端正在重启。请稍后重试。",
-		noKeptTerminals: "此机器无法保留终端：需要更新版本的 pi-env 守护进程。",
+		noKeptTerminals: "此机器无法保留终端：需要更新版本的 a-pi-env 守护进程。",
 		folderMissing: (path: string) => `此机器上没有文件夹 ${path}。`,
 		notAFolder: (path: string) => `${path} 是文件，不是文件夹。`,
 		folderUnreadable: (path: string, why: string) => `无法读取文件夹 ${path}：${why}`,

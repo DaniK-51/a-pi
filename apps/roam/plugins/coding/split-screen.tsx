@@ -1,6 +1,6 @@
 // The overview stays mounted while a detail opens on the right. A phone detail can render in a portal.
 
-import { useNarrowViewport } from "@earendil-works/pi-roam/v1/web";
+import { useNarrowViewport } from "@dani-k-51/a-pi-roam/v1/web";
 import type { ComponentProps, ReactNode } from "react";
 import styles from "./coding.module.css";
 

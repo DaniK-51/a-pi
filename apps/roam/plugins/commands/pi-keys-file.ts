@@ -3,7 +3,7 @@
 // good keys apply) (`PiKeysFile`), which the keys editor shows them. Nobody else holds it: for them it is nothing to
 // show.
 
-import { useHeld, useMe } from "@earendil-works/pi-roam/v1/web";
+import { useHeld, useMe } from "@dani-k-51/a-pi-roam/v1/web";
 import type { KeysLayerStatus } from "./own.ts";
 import { PiKeysFile } from "./own.ts";
 

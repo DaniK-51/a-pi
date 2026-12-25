@@ -12,7 +12,7 @@ import {
 	type PiRoamPrincipal,
 	reportError,
 	type TableItem,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { INTERFACE_MISMATCH, INTERFACE_VERSION } from "./binding.ts";
 import { type InterfaceEntry, type RegisteredKind, ThingInterfaces, ThingKinds } from "./contract.server.ts";
 import { pluginOfName } from "./contract.ts";

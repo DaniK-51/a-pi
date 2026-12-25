@@ -3,11 +3,11 @@
 // agent lives in it and whether it was asked anything yet. Read, never stored: each fact is the page's live answer,
 // `undefined` while it is read. The step table (`steps.ts`) turns them into states.
 
-import { idOf, NO_KIND, type ThingListRow, ThingsList, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { type ProviderId, SessionModels } from "@earendil-works/pi-roam/v1/providers";
-import { AgentKind } from "@earendil-works/pi-roam/v1/sessions";
-import { useHeld, useWorkspace } from "@earendil-works/pi-roam/v1/web";
-import { useNearestDefaults } from "@earendil-works/pi-roam/v1/web/sessions";
+import { idOf, NO_KIND, type ThingListRow, ThingsList, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { type ProviderId, SessionModels } from "@dani-k-51/a-pi-roam/v1/providers";
+import { AgentKind } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { useHeld, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
+import { useNearestDefaults } from "@dani-k-51/a-pi-roam/v1/web/sessions";
 import { useMemo } from "react";
 import type { FactValues } from "./steps.ts";
 

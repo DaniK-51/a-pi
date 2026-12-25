@@ -2,8 +2,8 @@
 // A settled script's call names its file by the path its tool's summary kept. An edit's changes are Durable's diff once
 // done, else the replacements asked for, read as Durable reads them.
 
-import { lastName, type MessageData } from "@earendil-works/pi-roam/v1";
-import { codeLanguage } from "@earendil-works/pi-roam/v1/web";
+import { lastName, type MessageData } from "@dani-k-51/a-pi-roam/v1";
+import { codeLanguage } from "@dani-k-51/a-pi-roam/v1/web";
 import type {
 	CallStatus,
 	CardCall,
@@ -11,7 +11,7 @@ import type {
 	StepCode,
 	ToolCall,
 	ToolCard,
-} from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import type { DiffForm } from "./diff-lines.tsx";
 import { messages } from "./messages.ts";
 
@@ -187,7 +187,7 @@ function failureLine(call: ToolCall): string | undefined {
 
 /**
  * The errors a file tool fails with, said in the card's words with the call's path. As the environments word them,
- * This device and pi-env's daemon alike: a read's or write's error starts with the system's code (`ENOENT: no such
+ * This device and a-pi-env's daemon alike: a read's or write's error starts with the system's code (`ENOENT: no such
  * file or directory, open '…'`); an edit's ends with the environment's (`Could not edit file: a.ts. Error code:
  * not_found.`). Matched there only, never in the rest of the words (a path may hold `ENOENT`).
  */

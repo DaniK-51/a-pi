@@ -3,9 +3,9 @@
 // `conversations`) renders it not. A failed or refused list, and a session without an agent thing of its own, answer
 // failed and unavailable, never loading for good.
 
-import { idOf, type SessionId, type Workspace } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { type Held, type Hold, type Read, useThing, useThings, useWorkspace } from "@earendil-works/pi-roam/v1/web";
+import { idOf, type SessionId, type Workspace } from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { type Held, type Hold, type Read, useThing, useThings, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
 import { useLayoutEffect, useMemo } from "react";
 import { AgentKind, ROOT_MAIN, type SessionSummary } from "./contract.ts";
 

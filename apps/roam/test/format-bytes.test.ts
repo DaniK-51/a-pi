@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { createLanguage, formatBytes, plugin } from "@earendil-works/pi-roam/v1";
+import { createLanguage, formatBytes, plugin } from "@dani-k-51/a-pi-roam/v1";
 
 /** A message giving a size, as the files plugin's `size` and the composer's `fileSize` do. */
 const messages = plugin("roam-test.bytes").messages({ en: { size: (bytes: number) => formatBytes(bytes) } });

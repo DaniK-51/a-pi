@@ -14,9 +14,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { MyMarks, type SessionId, Workspace, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { DESKTOP, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { MyMarks, type SessionId, Workspace, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { DESKTOP, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { at, type CodingPlaces, type CodingTree, codingPage } from "../../../test/coding-page.tsx";
 import { menuClosed, menuRows, openMenu, pickRow } from "../../../test/command-menu.ts";

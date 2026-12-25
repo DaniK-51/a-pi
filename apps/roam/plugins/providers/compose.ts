@@ -5,7 +5,7 @@
 // keyed reads of indexes kept as models are upserted, never a scan per model. A model the configuration doesn't touch
 // keeps its object. Configured headers are never in a definition: a custom model has none, as in pi.
 
-import type { Api, MessageData, Model } from "@earendil-works/pi-roam/v1";
+import type { Api, MessageData, Model } from "@dani-k-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import type { FileModelValue, FileOverrideValue } from "./models-file-schema.ts";
 
@@ -24,7 +24,7 @@ export type Composed =
 	| { readonly kind: "failed"; readonly reason: MessageData };
 
 /**
- * The models of a provider of pi-ai provider `providerType` with base models `base` and configuration `config` (none:
+ * The models of a provider of a-pi-ai provider `providerType` with base models `base` and configuration `config` (none:
  * `base` itself), in pi's order.
  */
 export function composeModels(

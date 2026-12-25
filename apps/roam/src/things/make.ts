@@ -26,8 +26,8 @@ import {
 	uuidv7,
 	type ViewId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { checkValue } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { checkValue } from "@dani-k-51/a-pi-roam/v1/server";
 import type { Asks } from "./access-rules.ts";
 import type { Reads } from "./caches.ts";
 import type { Checked, Permission } from "./checks.ts";

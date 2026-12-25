@@ -13,9 +13,9 @@ import {
 	type PluginFacet,
 	plugin,
 	viewer,
-} from "@earendil-works/pi-roam/v1";
-import { type Applied, thingServer } from "@earendil-works/pi-roam/v1/server";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type Applied, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
 
 const lamps = plugin("acme.lamps");
 const label = (key: string) => ({ namespace: "acme.lamps", key, params: [] });

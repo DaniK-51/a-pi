@@ -3,9 +3,9 @@
 // themself; Pi's Settings face (its You group) and the person's own page lead there with these rows, so "settings"
 // found anywhere reaches it in one press. Sign-ins are not among them: the person's own page adds its row after them.
 
-import { PersonIcon, RowList, SettingsIcon, useMe, useMessages, ValueRow } from "@earendil-works/pi-roam/v1/web";
-import { MeModalRoute, type MeSection, meRoute } from "@earendil-works/pi-roam/v1/web/chrome";
-import { useModalRouteHref } from "@earendil-works/pi-roam/v1/web/kit";
+import { PersonIcon, RowList, SettingsIcon, useMe, useMessages, ValueRow } from "@dani-k-51/a-pi-roam/v1/web";
+import { MeModalRoute, type MeSection, meRoute } from "@dani-k-51/a-pi-roam/v1/web/chrome";
+import { useModalRouteHref } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import type { ReactNode } from "react";
 import { page } from "./page-messages.ts";
 

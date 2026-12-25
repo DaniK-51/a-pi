@@ -18,8 +18,8 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { setImmediate as turn } from "node:timers/promises";
-import { BACKGROUND_CONTEXT as context, Server, until, withCancel, withTicks } from "@earendil-works/pi-roam/v1";
-import { ids, PolicySnapshots, refused, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, Server, until, withCancel, withTicks } from "@dani-k-51/a-pi-roam/v1";
+import { ids, PolicySnapshots, refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { lockedOn, valueHooksOf } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
 import { CodingToolsKind } from "../contract.ts";
@@ -215,7 +215,7 @@ describe("Pi's coding tools locked from the files", () => {
 	let admin: string;
 	let locked: ToolsWorld;
 	beforeEach(async () => {
-		admin = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-tools-admin-")));
+		admin = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-tools-admin-")));
 		locked = await toolsWorld(admin);
 	});
 	afterEach(async () => {

@@ -3,8 +3,8 @@
 // from its form, its machine asked only when it is pressed (a path naming no file searched for, several or none said
 // in a popover at the link). The code's text stays as written (the links are its own words), so it reads, selects and copies as it is.
 
-import { CodeText } from "@earendil-works/pi-roam/v1/web";
-import { useFileLink } from "@earendil-works/pi-roam/v1/web/files";
+import { CodeText } from "@dani-k-51/a-pi-roam/v1/web";
+import { useFileLink } from "@dani-k-51/a-pi-roam/v1/web/files";
 import { useMemo } from "react";
 import styles from "./code-block.module.css";
 import { type OutputPart, outputParts } from "./output-paths.ts";

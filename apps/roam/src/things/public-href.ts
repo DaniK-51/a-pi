@@ -2,7 +2,7 @@
 // a plugin names one (`PublicBase`: a relay's page of the Pi, a host name's origin), so an owner on a loopback address
 // copies a link others can open.
 
-import { useHeld } from "@earendil-works/pi-roam/v1/web";
+import { useHeld } from "@dani-k-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import { PublicBase } from "./public-base.ts";
 

@@ -1,8 +1,8 @@
-// Auth's page contract (`@earendil-works/pi-roam/v1/web/auth`): the sign-in form and sign-in press component tokens, and
+// Auth's page contract (`@dani-k-51/a-pi-roam/v1/web/auth`): the sign-in form and sign-in press component tokens, and
 // which attempts a sign-in form can resume.
 
-import type { Context, ThingId } from "@earendil-works/pi-roam/v1";
-import { namedContext, plugin } from "@earendil-works/pi-roam/v1/web";
+import type { Context, ThingId } from "@dani-k-51/a-pi-roam/v1";
+import { namedContext, plugin } from "@dani-k-51/a-pi-roam/v1/web";
 import type { ComponentType, ReactNode } from "react";
 import type { AttemptId, FlowName } from "./contract.ts";
 

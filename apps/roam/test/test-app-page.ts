@@ -15,8 +15,8 @@ import {
 	type PersonId,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { OneThing, ThingKinds } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { OneThing, ThingKinds } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	DESKTOP,
 	ids,
@@ -29,7 +29,7 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1/testing";
 import { storeWrites } from "../src/api/v1/testing/page-world.ts";
 import { WITHOUT_APPS } from "./support.ts";
 import { BY } from "./things/kind-server.ts";

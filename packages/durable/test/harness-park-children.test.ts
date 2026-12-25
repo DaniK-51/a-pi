@@ -9,7 +9,7 @@ import {
 	fauxText,
 	fauxToolCall,
 	type ToolResultMessage,
-} from "@earendil-works/pi-ai";
+} from "@dani-k-51/a-pi-ai";
 import {
 	defineSignal,
 	defineTask,
@@ -25,8 +25,8 @@ import {
 	ToolResultEntry,
 	ToolTask,
 	type WakeReason,
-} from "@earendil-works/pi-durable";
-import { obj, str } from "@earendil-works/pi-schema";
+} from "@dani-k-51/a-pi-durable";
+import { obj, str } from "@dani-k-51/a-pi-schema";
 import { afterEach, describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { allEntries, type ChatSetup, chatSetup, openChat, waitFor } from "./chat-support.ts";
@@ -44,7 +44,7 @@ afterEach(async () => {
 });
 
 async function sqlitePath(): Promise<string> {
-	const directory = await mkdtemp(join(tmpdir(), "pi-durable-children-"));
+	const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-children-"));
 	directories.add(directory);
 	return join(directory, "session.sqlite");
 }

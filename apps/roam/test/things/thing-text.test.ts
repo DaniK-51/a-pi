@@ -33,9 +33,9 @@ import {
 	until,
 	viewer,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
-import { documentSource, type SourceEdits, thingServer } from "@earendil-works/pi-roam/v1/server";
-import { type KindServer, kindServer, Place, refused, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { documentSource, type SourceEdits, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { type KindServer, kindServer, Place, refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { TextAnchor, TextQuote } from "../../src/things/text-anchor.ts";
 import { type Mutation, textOf } from "../../src/things/text-mutations.ts";
 import { AGENT_CURSOR_MS, CURSOR_GONE_MS, type ShownCursor, TextSession } from "../../src/things/text-session.ts";

@@ -1,4 +1,4 @@
-// What the stand-in takes in place of `@earendil-works/pi-roam/v1/web` (`build.ts`): the page's moves in its history, which
+// What the stand-in takes in place of `@dani-k-51/a-pi-roam/v1/web` (`build.ts`): the page's moves in its history, which
 // in Pi Roam go through its history owner.
 
 /** Goes to `path` in a new history entry. */

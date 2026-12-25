@@ -2,7 +2,7 @@
 // `Switcher` renders at each screen update; the switcher itself (`SwitcherView`) is a memo component, drawn only when a
 // name or a marker changed.
 
-import { Menu, ProjectSwitcher } from "@earendil-works/elanor-react";
+import { Menu, ProjectSwitcher } from "@dani-k-51/elanor-react";
 import {
 	CheckIcon,
 	CloseIcon,
@@ -10,7 +10,7 @@ import {
 	SmartToyIcon,
 	useMessages,
 	usePopup,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { memo } from "react";
 import { useLocationWords } from "./location-words.ts";
 import { messages } from "./messages.ts";

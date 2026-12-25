@@ -6,7 +6,7 @@
 #   variant       dev or public
 #   product_name  `Pi Roam Dev`: the app's name, its executable's and its disk image's volume
 #   app_name      `Pi Roam Dev.app`: the bundle's
-#   bundle_id     `com.earendil.pi-roam.dev`
+#   bundle_id     `com.earendil.a-pi-roam.dev`
 #   file_name     `Pi-Roam-Dev`: the product name with `-` for each space, which names the app's files in CI and on
 #                 dl.earendil.com (dl takes no space in a name, earendil-pkg's src/dl/names.ts)
 

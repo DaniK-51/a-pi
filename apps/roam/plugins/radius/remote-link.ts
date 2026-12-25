@@ -25,8 +25,8 @@ import {
 	reportError,
 	type Watchable,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
-import { WebSocket } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { WebSocket } from "@dani-k-51/a-pi-roam/v1/server";
 import type { RadiusAccessValue } from "./contract.server.ts";
 import type { RemoteStatus } from "./contract.ts";
 import type { StoredForward } from "./device-forwards.ts";

@@ -9,7 +9,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { TestContext } from "node:test";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+import { openNodeSqliteDatabase } from "@dani-k-51/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT as context,
 	createHost,
@@ -39,9 +39,9 @@ import {
 	type WorkspaceId,
 	type WorkspaceKind,
 	type WorkspacePath,
-} from "@earendil-works/pi-roam/v1";
-import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import { InMemoryTelemetryContext } from "@dani-k-51/a-pi-telemetry";
 import { ArchiveWrites } from "../../src/things/archive.ts";
 import { archivedRows } from "../../src/things/archived-lists.ts";
 import { type Caches, openCaches } from "../../src/things/caches.ts";
@@ -252,7 +252,7 @@ export async function probe(t: TestContext, with_: ProbeKinds = probeKinds(), no
 	kinds = with_;
 	clock = new FakeClock(now);
 	const time = clock;
-	const dir = await mkdtemp(join(tmpdir(), "pi-roam-world-probe-"));
+	const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-world-probe-"));
 	const file = join(dir, "probe.sqlite");
 	const store = await openStore(sqliteBackend(await openNodeSqliteDatabase(file)), context);
 	const recorder = new InMemoryTelemetryContext();

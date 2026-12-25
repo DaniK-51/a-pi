@@ -1,9 +1,9 @@
 // The agents' docs tools (`pi__docs__tools__list`, `pi__docs__tools__read`), behind code mode in the namespace `pi__docs__tools`: each call holds the
 // server's `Docs` for its call scope (`chord`). Both are reads, so a restart runs them again.
 
-import { bool, described, int, invalid, obj, opt, str, union } from "@earendil-works/pi-roam/v1";
-import { chord } from "@earendil-works/pi-roam/v1/worker";
-import { answered, defineTool } from "@earendil-works/pi-roam/v1/worker/harness";
+import { bool, described, int, invalid, obj, opt, str, union } from "@dani-k-51/a-pi-roam/v1";
+import { chord } from "@dani-k-51/a-pi-roam/v1/worker";
+import { answered, defineTool } from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import { DOC_ID_MAX, type DocId, DocOutline, Docs, DocsList, DocText, SECTION_ARG_MAX } from "./own.ts";
 import { DOCS_LIST, DOCS_READ } from "./tool-names.ts";
 
@@ -16,7 +16,7 @@ export const DOCS_DESCRIPTION = "Pi Roam's documentation and every plugin's: how
  * characters, past which it drops them.
  */
 export const DOCS_INSTRUCTIONS =
-	"Ids: pi:<topic> is Pi Roam's own (start: pi:pi-roam; writing a plugin: pi:writing-plugins); a plugin's " +
+	"Ids: pi:<topic> is Pi Roam's own (start: pi:a-pi-roam; writing a plugin: pi:writing-plugins); a plugin's " +
 	"README is its name (pi.markdown-documents), its other docs <name>:<topic>. A kind " +
 	"pi.markdown-documents.document is plugin pi.markdown-documents's.";
 

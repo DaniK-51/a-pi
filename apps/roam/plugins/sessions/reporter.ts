@@ -37,14 +37,14 @@ import {
 	reportError,
 	untilAborted,
 	type Writable,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	type ConversationKey,
 	conversationId,
 	INPUT_ENTRY,
 	type ModelChoice,
-} from "@earendil-works/pi-roam/v1/harness";
-import type { ModelId, ProviderId } from "@earendil-works/pi-roam/v1/providers";
+} from "@dani-k-51/a-pi-roam/v1/harness";
+import type { ModelId, ProviderId } from "@dani-k-51/a-pi-roam/v1/providers";
 import {
 	type ConversationView,
 	LiveDoc,
@@ -52,13 +52,13 @@ import {
 	type Message,
 	type WatchCall,
 	WorkerRuntime,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/worker";
 import {
 	type OpenHarness,
 	SessionHarness,
 	SessionSettings,
 	type SessionSettings as Settings,
-} from "@earendil-works/pi-roam/v1/worker/harness";
+} from "@dani-k-51/a-pi-roam/v1/worker/harness";
 import type { ConversationInfo, LocationOrNull, ModelChoiceOrNull, RunState, Spend } from "./contract.ts";
 import { MAIN_NAME, OwnAgent, type Report } from "./own.ts";
 import { sessionsPlugin } from "./plugin.ts";
@@ -606,7 +606,7 @@ function modelOf(view: ConversationView): ModelChoiceOrNull {
 		| { readonly model?: { readonly provider: string; readonly modelId: string }; readonly thinkingLevel?: string }
 		| undefined;
 	if (agent?.model === undefined) return null;
-	// The levels Durable stores are pi-ai's, `ThinkingLevel`'s names; none stored: off.
+	// The levels Durable stores are a-pi-ai's, `ThinkingLevel`'s names; none stored: off.
 	const thinking = (agent.thinkingLevel ?? "off") as ModelChoice["thinking"];
 	// The harness configures a conversation's model by the model provider's id and the model's id there (`changeOf`,
 	// harness/settings.ts): Durable's agent document names them back.
@@ -616,7 +616,7 @@ function modelOf(view: ConversationView): ModelChoiceOrNull {
 
 /**
  * An entry's time: the newest of its model messages' timestamps (`undefined`: none has one), milliseconds since the
- * epoch as pi-ai stamps them.
+ * epoch as a-pi-ai stamps them.
  */
 function timeOf(messages: readonly { readonly timestamp?: number }[] | undefined): EpochMs | undefined {
 	let at: number | undefined;

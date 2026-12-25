@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { SessionId } from "@earendil-works/pi-roam/v1";
-import { CommandScope } from "@earendil-works/pi-roam/v1/web";
+import type { SessionId } from "@dani-k-51/a-pi-roam/v1";
+import { CommandScope } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { openMenu, pickRow } from "../../../test/command-menu.ts";
 import { onPlatform } from "../../../test/platform.ts";

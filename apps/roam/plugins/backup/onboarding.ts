@@ -4,7 +4,7 @@
 // The server cannot replace its own open stores: the restore writes the Pi into the staging folder, marks it complete
 // and restarts the server, which takes the staged data before it opens anything. A restore cut off leaves no mark, so
 // its staged data is dropped at the next start. One restore at a time, none once one is staged: the staging folder is
-// one. Only a supervised server (`pi-roam start`) restores: a foreground one would only stop at the restart.
+// one. Only a supervised server (`a-pi-roam start`) restores: a foreground one would only stop at the restart.
 //
 // Nothing runs during a restore: it first puts the Pi in a restore (`Things.beginRestore`), so the things layer takes
 // no change, and only then checks the Pi is new: no session can be made after the check. It runs on its own lifetime,
@@ -41,7 +41,7 @@ import {
 	type ThingId,
 	untilAborted,
 	withAbortSignal,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	completeStaged,
 	NodeExecutionEnv,
@@ -50,9 +50,9 @@ import {
 	stagedDir,
 	Things,
 	unmarkStaged,
-} from "@earendil-works/pi-roam/v1/server";
-import { Secrets, secretError } from "@earendil-works/pi-roam/v1/server/secrets";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+} from "@dani-k-51/a-pi-roam/v1/server";
+import { Secrets, secretError } from "@dani-k-51/a-pi-roam/v1/server/secrets";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
 import { exportCarryOver, refreshCarryOver, stageCarryOver } from "./carry-over.ts";
 import { RestoreCarryOvers } from "./contract.server.ts";
 import { BackupKind, PiBackup, RestoreProgress, TargetChoice } from "./contract.ts";

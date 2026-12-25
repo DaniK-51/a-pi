@@ -62,7 +62,7 @@ async function serveRaw(answer: (socket: Socket) => void): Promise<string> {
 	return `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 }
 
-/** The pid of the `pi-env http` program the daemon behind `connection` runs; `ps`, so not on Windows. */
+/** The pid of the `a-pi-env http` program the daemon behind `connection` runs; `ps`, so not on Windows. */
 async function programPid(connection: Connection): Promise<number | undefined> {
 	const { pid } = await connection.info();
 	const program = execFileSync("ps", ["-axo", "pid=,ppid=,command="], { encoding: "utf8" })

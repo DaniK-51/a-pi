@@ -4,8 +4,8 @@
 // history entry: every change of its piece is made in place, over the page's part as the entry has it then, and only
 // while that entry still names the same modal route (`replaceModalRoute`).
 
-import type { ModalRouteId } from "@earendil-works/pi-roam/v1";
-import { type OnPiece, useRegistry } from "@earendil-works/pi-roam/v1/web";
+import type { ModalRouteId } from "@dani-k-51/a-pi-roam/v1";
+import { type OnPiece, useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import { replaceModalRoute, useModalRouteAddress } from "../api/v1/web/route.ts";
 import { ModalRoutes, type RegisteredModalRoute } from "./modal-routes.ts";

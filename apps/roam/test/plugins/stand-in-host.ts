@@ -3,10 +3,10 @@
 // `placedFolder` reads), so a location on such a machine is placed at its write; no other member of `ExecutionEnv` is
 // called. Its requests are the plain fetch: the machine stands for this one.
 
-import type { FolderPath } from "@earendil-works/pi-roam/v1";
-import { plainFetch } from "@earendil-works/pi-roam/v1/environments";
-import type { ExecutionEnv } from "@earendil-works/pi-roam/v1/server";
-import type { MachineConnection } from "@earendil-works/pi-roam/v1/server/environments";
+import type { FolderPath } from "@dani-k-51/a-pi-roam/v1";
+import { plainFetch } from "@dani-k-51/a-pi-roam/v1/environments";
+import type { ExecutionEnv } from "@dani-k-51/a-pi-roam/v1/server";
+import type { MachineConnection } from "@dani-k-51/a-pi-roam/v1/server/environments";
 
 /** The stand-in connection, its home `/home/box`. */
 export const STAND_IN_CONNECTION: MachineConnection = {

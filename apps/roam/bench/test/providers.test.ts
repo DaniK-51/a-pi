@@ -26,7 +26,7 @@ describe("the providers bench", () => {
 			["heap per session holding SessionModels, 20 sessions", "bytes/op", PER_SESSION, undefined, false, 1],
 			["heap per session holding SessionModels, 100 sessions", "bytes/op", PER_SESSION, undefined, false, 1],
 			["worker heap: one provider's request code", "MiB", MIB, undefined, false, 2],
-			["worker heap: all of pi-ai's providers", "MiB", MIB, undefined, false, 2],
+			["worker heap: all of a-pi-ai's providers", "MiB", MIB, undefined, false, 2],
 		]);
 	});
 });

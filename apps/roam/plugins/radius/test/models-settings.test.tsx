@@ -9,9 +9,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { IdOf, ThingId, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
-import { ThingPart, useThing } from "@earendil-works/pi-roam/v1/web";
+import type { IdOf, ThingId, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { ThingPart, useThing } from "@dani-k-51/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { ownerCalls } from "../../../test/owner-calls.node.ts";
 import { BY, present, worldPage } from "../../../test/world-page.tsx";
@@ -113,9 +113,9 @@ describe("Radius's models' Settings face", () => {
 		const { page, at } = await opened();
 		page.render(<Unlisted {...at} />);
 		await page.screen.findByText("Radius's models can't be listed right now.");
-		assert.ok(page.screen.queryByText("pi-ai's provider won't load") === null);
+		assert.ok(page.screen.queryByText("a-pi-ai's provider won't load") === null);
 		await page.user.click(await page.screen.findByRole("button", { name: "Details" }));
-		await page.screen.findByText("pi-ai's provider won't load");
+		await page.screen.findByText("a-pi-ai's provider won't load");
 	});
 
 	it("says Global → Radius needs a sign-in while the Pi is signed out", async () => {
@@ -150,7 +150,7 @@ function Unlisted({ pi, models }: At) {
 	const catalog = {
 		kind: "failed",
 		message: messages.message("modelsUnlisted"),
-		details: "pi-ai's provider won't load",
+		details: "a-pi-ai's provider won't load",
 	} as const;
 	return (
 		<RadiusModelsSettings

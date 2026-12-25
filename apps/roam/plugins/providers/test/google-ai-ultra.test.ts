@@ -1,4 +1,4 @@
-// The Google AI Ultra plan's model provider on pi-ai's real sign-in, Google's token endpoint stubbed: it signs in with
+// The Google AI Ultra plan's model provider on a-pi-ai's real sign-in, Google's token endpoint stubbed: it signs in with
 // pi's own Google client; the page gets Google's Unpaid Services notice with its link beside the address; it finishes by
 // the browser's return to this machine, or by the address pasted from another device; its credential keeps the DPoP key
 // in the vault through a rotation, and the nonce a refresh brought goes with the next one.
@@ -6,9 +6,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/pi-roam/v1";
-import { type Attempt, type AttemptId, flowOf } from "@earendil-works/pi-roam/v1/auth";
-import { ids, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@dani-k-51/a-pi-roam/v1";
+import { type Attempt, type AttemptId, flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
+import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { builtInKindOf, ModelProvider } from "../contract.ts";
 import { ModelProviderStore } from "../own.server.ts";
 import { type ProvidersServer, providersServer } from "./server-world.ts";

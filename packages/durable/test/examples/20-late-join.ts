@@ -3,10 +3,10 @@
 // Run from packages/durable:
 //   node --conditions=source --experimental-strip-types test/examples/20-late-join.ts
 
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import { createModels } from "@earendil-works/pi-ai/models";
-import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@earendil-works/pi-ai/providers/faux";
-import { obj } from "@earendil-works/pi-schema";
+import { BACKGROUND_CONTEXT } from "@dani-k-51/chord/context";
+import { createModels } from "@dani-k-51/a-pi-ai/models";
+import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@dani-k-51/a-pi-ai/providers/faux";
+import { obj } from "@dani-k-51/a-pi-schema";
 import {
 	createRegistry,
 	defineExtension,

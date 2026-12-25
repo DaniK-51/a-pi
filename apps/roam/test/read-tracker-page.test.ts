@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, ids, type OpenedPage, openPage } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, ids, type OpenedPage, openPage } from "@dani-k-51/a-pi-roam/v1/testing";
 import { eventually } from "./until.ts";
 
 /** The base probe's page signed in as Anna, the chrome left out. */
@@ -26,7 +26,7 @@ function opened(): Promise<OpenedPage> {
 
 /** The warning the probe's reader gets. */
 const UNUSED =
-	/warning: pi-roam: .+ reads "made" but never uses it: it re-renders on every change to it\. Drop it from read\./;
+	/warning: a-pi-roam: .+ reads "made" but never uses it: it re-renders on every change to it\. Drop it from read\./;
 
 describe("a member read and never used, in a browser", { skip: BROWSER_SKIP }, () => {
 	it("is reported once when its reader unmounts, an error unless allowed", async () => {

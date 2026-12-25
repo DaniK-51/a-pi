@@ -52,7 +52,7 @@ import {
 	type ThingOrWorkspaceId,
 	type WorkspaceId,
 	type WorkspacePath,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import {
 	AccessRules,
 	computeAccess,

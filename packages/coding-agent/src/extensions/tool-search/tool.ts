@@ -1,5 +1,5 @@
 /**
- * Tool discovery: the optional `tool_search` tool, ranking with pi-codemode's BM25 ranker, as
+ * Tool discovery: the optional `tool_search` tool, ranking with a-pi-codemode's BM25 ranker, as
  * `searchTools()` in codemode scripts does.
  *
  * `tool_search` searches tools that are not declared to
@@ -8,9 +8,9 @@
  * like any other tool change and survives `/tree`, resume, and fork on that branch.
  */
 
-import type { CodemodeJsonSchema } from "@earendil-works/pi-codemode";
-import { searchCatalog } from "@earendil-works/pi-codemode/discovery";
-import { isMcpInputSchemaDeclarable } from "@earendil-works/pi-mcp";
+import type { CodemodeJsonSchema } from "@dani-k-51/a-pi-codemode";
+import { searchCatalog } from "@dani-k-51/a-pi-codemode/discovery";
+import { isMcpInputSchemaDeclarable } from "@dani-k-51/a-pi-mcp";
 import { type Static, Type } from "typebox";
 import type { ExtensionAPI, ToolDefinition, ToolExposure } from "../../core/extensions/types.ts";
 

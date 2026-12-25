@@ -16,7 +16,7 @@ import {
 	until,
 	type WorkspaceId,
 	withCancel,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { type InEffect, inEffectIn } from "./facts.ts";
 import type { AgentNetwork } from "./network-object.ts";
 import type { NetworkShown } from "./own.ts";

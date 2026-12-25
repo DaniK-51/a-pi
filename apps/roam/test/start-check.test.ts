@@ -4,7 +4,7 @@
 // (a checkout without `npm run build`), a built file missing (a base importing a `dist/` file only a build makes) or
 // missing an export, a lockfile whose packages were not installed, more installed than it names, or nothing
 // installed, each refuses with the problem and what to run; an optional package npm skips on this system does not. A
-// supervisor that does not load refuses `pi-roam restart`'s check only (the server's restart keeps the running one). A file
+// supervisor that does not load refuses `a-pi-roam restart`'s check only (the server's restart keeps the running one). A file
 // written or removed during the check refuses it; a caller gone or the deadline passed never answers ready, also when it
 // happens after every child answered; a caller gone kills a load that traps `SIGTERM`. This checkout itself is ready,
 // through its real command (`--version`), worker and supervisor entries, and a release is never checked.
@@ -16,7 +16,7 @@ import { syncBuiltinESMExports } from "node:module";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
 import { promisify } from "node:util";
-import { BACKGROUND_CONTEXT as context, withAbortSignal } from "@earendil-works/chord/context";
+import { BACKGROUND_CONTEXT as context, withAbortSignal } from "@dani-k-51/chord/context";
 import { CHECKOUT } from "../src/install.ts";
 import { type Checkout, commandStartCheck, startCheck } from "../src/start-check.ts";
 import { alive, startOf, temporaryHome, written } from "./support.ts";
@@ -40,7 +40,7 @@ const LOCKED = {
 
 /** The fixture checkout of case `t`, built and installed (see the file's head), removed after it. */
 async function checkoutOf(t: TestContext): Promise<{ readonly checkout: Checkout; readonly root: string }> {
-	const root = await temporaryHome("pi-roam-start-check-");
+	const root = await temporaryHome("a-pi-roam-start-check-");
 	t.after(() => rm(root, { recursive: true, force: true }));
 	await written(join(root, "package-lock.json"), JSON.stringify({ lockfileVersion: 3, packages: LOCKED }));
 	// What npm installed: every package of the lockfile but the root and the one for another system.
@@ -225,7 +225,7 @@ describe("a checkout's start check", () => {
 		]);
 	});
 
-	it("refuses a supervisor that does not load for `pi-roam restart`, which starts a new one; not for the server's restart", async (t) => {
+	it("refuses a supervisor that does not load for `a-pi-roam restart`, which starts a new one; not for the server's restart", async (t) => {
 		const { checkout } = await checkoutOf(t);
 		await writeFile(checkout.supervisor.entry, "export const ;\n");
 		assert.deepEqual(await problemsOf(checkout), [], "the running supervisor stays: not checked");

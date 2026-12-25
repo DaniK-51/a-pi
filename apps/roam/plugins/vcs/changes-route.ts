@@ -1,9 +1,9 @@
 // The Changes pane's piece of the address (`~side/pi.vcs.changes/<conversation>`): the conversation whose repository it
 // shows; none is the view's own conversation.
 
-import { checkValue } from "@earendil-works/pi-roam/v1";
-import { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import type { RouteShape } from "@earendil-works/pi-roam/v1/web";
+import { checkValue } from "@dani-k-51/a-pi-roam/v1";
+import { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import type { RouteShape } from "@dani-k-51/a-pi-roam/v1/web";
 
 /** The pane's route shape: a conversation, or none (the view's own). */
 export const changesRoute: RouteShape<ConversationKey | undefined> = {

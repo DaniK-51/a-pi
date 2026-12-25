@@ -7,9 +7,9 @@
 // (`useSignOutOffered`) this browser's row has none. Once another one is signed out its row goes, the focus moves to
 // the next row's Sign out (else to the section's heading) and the page says it was signed out.
 
-import { announce, Button, IconButton, type IconButtonProps, Tooltip } from "@earendil-works/elanor-react";
-import type { Context, SignInId } from "@earendil-works/pi-roam/v1";
-import { type MySignIn, MySignIns } from "@earendil-works/pi-roam/v1/sign-in";
+import { announce, Button, IconButton, type IconButtonProps, Tooltip } from "@dani-k-51/elanor-react";
+import type { Context, SignInId } from "@dani-k-51/a-pi-roam/v1";
+import { type MySignIn, MySignIns } from "@dani-k-51/a-pi-roam/v1/sign-in";
 import {
 	ConfirmPopover,
 	ErrorLine,
@@ -26,8 +26,8 @@ import {
 	useMessageText,
 	useNarrowViewport,
 	ValueRow,
-} from "@earendil-works/pi-roam/v1/web";
-import { pageSignIn } from "@earendil-works/pi-roam/v1/web/sign-in";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { pageSignIn } from "@dani-k-51/a-pi-roam/v1/web/sign-in";
 import { memo, type RefObject, useCallback, useMemo, useState } from "react";
 import sections from "./me-sections.module.css";
 import styles from "./me-sign-ins.module.css";

@@ -11,8 +11,8 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
 // `/v1` first: the things layer's modules import it, and it re-exports them (`messages.ts`, import order).
-import { type KindName, obj, str, type TableItem, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { ConfigState, KeptDeclaration, LayerRead } from "@earendil-works/pi-roam/v1/server";
+import { type KindName, obj, str, type TableItem, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { ConfigState, KeptDeclaration, LayerRead } from "@dani-k-51/a-pi-roam/v1/server";
 import type { AdminPiConfig, PiConfig } from "../../src/config/pi-config.ts";
 import type { InterfaceEntry, KindHook, RegisteredKind } from "../../src/things/contract.server.ts";
 import { derivedId } from "../../src/things/keyed-make.ts";

@@ -3,7 +3,7 @@
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createModels } from "@earendil-works/pi-ai";
+import { createModels } from "@dani-k-51/a-pi-ai";
 import {
 	createRegistry,
 	defineTool,
@@ -12,8 +12,8 @@ import {
 	NestedCallDoc,
 	type TaskId,
 	ToolTask,
-} from "@earendil-works/pi-durable";
-import { obj, opt, str, unknown } from "@earendil-works/pi-schema";
+} from "@dani-k-51/a-pi-durable";
+import { obj, opt, str, unknown } from "@dani-k-51/a-pi-schema";
 import { describe, expect, it } from "vitest";
 import { CodemodeJournalDoc, type CodemodeToolDetails } from "../src/codemode/codemode.ts";
 import { CodemodeDeadlineTask, disarmDeadline } from "../src/codemode/deadline.ts";
@@ -599,7 +599,7 @@ describe("a timeout while parked, as the script's own failure", () => {
 
 	it("keeps the spill path in details when its own text is cut", async () => {
 		const chat = parkChat();
-		const directory = await mkdtemp(join(tmpdir(), "pi-durable-codemode-timeout-"));
+		const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-codemode-timeout-"));
 		try {
 			const env = new NodeExecutionEnv({ cwd: directory });
 			env.createTempDir = async () => ({ ok: true, value: directory });

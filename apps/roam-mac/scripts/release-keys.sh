@@ -1,6 +1,6 @@
 #!/bin/bash
 # Run it yourself in a terminal, never through an agent: it uploads the Mac release's keys as secrets of
-# pi-roam-mac-release.yml's GitHub environments, and no key reaches its output.
+# a-pi-roam-mac-release.yml's GitHub environments, and no key reaches its output.
 #
 #   signing      the Developer ID certificate and the notary key, for both variants (SIGNING_ENVIRONMENT: sign's)
 #   dev|public   the variant's Sparkle key (<VARIANT>_ENVIRONMENT: its publishing jobs')
@@ -29,7 +29,7 @@
 #   upload-sparkle-key           upload the variant's Sparkle key in your login keychain (never makes one)
 #   status                       the environment's reviewers and branch policies, its secrets' names and dates
 #
-# Needs `gh`, signed in with admin rights on the repository; REPO names another repository (default earendil-works/pi).
+# Needs `gh`, signed in with admin rights on the repository; REPO names another repository (default DaniK-51/pi).
 set -euo pipefail
 unset CDPATH
 usage="usage: release-keys.sh signing create-environment | request-certificate | upload-certificate <file.cer>
@@ -44,10 +44,10 @@ fail() {
 app="$(cd "$(dirname "$0")/.." && pwd)"
 # shellcheck source=scripts/signing-identity.sh
 source "$app/scripts/signing-identity.sh"
-REPO="${REPO:-earendil-works/pi}"
-WORKFLOW="$(cd "$app/../.." && pwd)/.github/workflows/pi-roam-mac-release.yml"
+REPO="${REPO:-DaniK-51/pi}"
+WORKFLOW="$(cd "$app/../.." && pwd)/.github/workflows/a-pi-roam-mac-release.yml"
 # Between request-certificate and upload-certificate the private key waits here, readable by you only.
-PENDING="$HOME/.pi-roam-certificate-request"
+PENDING="$HOME/.a-pi-roam-certificate-request"
 GENERATE_KEYS="$app/PiKit/.build/artifacts/sparkle/Sparkle/bin/generate_keys"
 LOGIN_KEYCHAIN="$HOME/Library/Keychains/login.keychain-db"
 # macOS's LibreSSL: its pkcs12 writes the formats `security import` reads (below).
@@ -65,7 +65,7 @@ secret() {
 workflow_setting() {
 	local value
 	value="$(sed -n "s/^  $1: //p" "$WORKFLOW")"
-	[ -n "$value" ] || fail "pi-roam-mac-release.yml sets no $1"
+	[ -n "$value" ] || fail "a-pi-roam-mac-release.yml sets no $1"
 	echo "$value"
 }
 
@@ -187,7 +187,7 @@ upload_certificate() {
 	unit="$(subject_field organizationalUnitName "$work/cert.pem")"
 	# What signing-identity.sh's signing_identity picks: the kind's name, the Team ID as the subject's OU.
 	case "$identity" in "$kind: "*) ;; *) fail "not a $kind certificate: $identity" ;; esac
-	[ "$unit" = "$team" ] || fail "$identity is of team $unit, pi-roam-mac-release.yml signs with team $team"
+	[ "$unit" = "$team" ] || fail "$identity is of team $unit, a-pi-roam-mac-release.yml signs with team $team"
 	check_chain "$work/cert.pem" "$work/ca.pem" \
 		"Upload $PENDING/request.csr to Apple again, with profile type \"G2 Sub-CA\"."
 	echo "Certificate: $identity"
@@ -324,7 +324,7 @@ trusted_sparkle_key() {
 	local trusted
 	trusted="$(workflow_setting "${PREFIX}_SPARKLE_PUBLIC_KEY")"
 	[[ "$trusted" =~ ^[A-Za-z0-9+/]{43}=$ ]] ||
-		fail "pi-roam-mac-release.yml has no Sparkle public key for $VARIANT yet ($trusted): $0 $VARIANT make-sparkle-key" \
+		fail "a-pi-roam-mac-release.yml has no Sparkle public key for $VARIANT yet ($trusted): $0 $VARIANT make-sparkle-key" \
 			"makes one"
 	echo "$trusted"
 }
@@ -336,13 +336,13 @@ make_sparkle_key() {
 	local trusted public
 	require_protection
 	if trusted="$(trusted_sparkle_key 2>/dev/null)"; then
-		fail "pi-roam-mac-release.yml trusts a Sparkle key for $VARIANT already ($trusted): upload it with" \
+		fail "a-pi-roam-mac-release.yml trusts a Sparkle key for $VARIANT already ($trusted): upload it with" \
 			"$0 $VARIANT upload-sparkle-key"
 	fi
 	[ -x "$GENERATE_KEYS" ] || (cd "$app/PiKit" && swift package resolve >/dev/null)
 	if public="$("$GENERATE_KEYS" --account "$SPARKLE_ACCOUNT" -p 2>/dev/null)"; then
 		fail "your login keychain has a Sparkle key of account $SPARKLE_ACCOUNT already ($public): put its public key" \
-			"into pi-roam-mac-release.yml as ${PREFIX}_SPARKLE_PUBLIC_KEY, then $0 $VARIANT upload-sparkle-key"
+			"into a-pi-roam-mac-release.yml as ${PREFIX}_SPARKLE_PUBLIC_KEY, then $0 $VARIANT upload-sparkle-key"
 	fi
 	scratch
 	"$GENERATE_KEYS" --account "$SPARKLE_ACCOUNT" >/dev/null 2>"$work/error" ||
@@ -357,7 +357,7 @@ make_sparkle_key() {
 
 		  $public
 
-		1. Put it into .github/workflows/pi-roam-mac-release.yml as ${PREFIX}_SPARKLE_PUBLIC_KEY, and commit it.
+		1. Put it into .github/workflows/a-pi-roam-mac-release.yml as ${PREFIX}_SPARKLE_PUBLIC_KEY, and commit it.
 		2. Back up the private key in a password manager: export it with
 		   $GENERATE_KEYS --account $SPARKLE_ACCOUNT -x <file>
 		   store the file's contents, then delete the file. Without it no build of $VARIANT can update its apps.
@@ -365,7 +365,7 @@ make_sparkle_key() {
 }
 
 # Never makes a key: every installed app trusts only the workflow's public key, so a new pair would stop their updates
-# (a rotation ships one build with the new public key, still signed with the old key: pi-roam-mac-release.yml).
+# (a rotation ships one build with the new public key, still signed with the old key: a-pi-roam-mac-release.yml).
 upload_sparkle_key() {
 	local trusted public
 	require_protection
@@ -377,7 +377,7 @@ upload_sparkle_key() {
 			"$(cat "$work/error")"$'\n'"If it is not there, import its backup with" \
 			"$GENERATE_KEYS --account $SPARKLE_ACCOUNT -f <file>"
 	[ "$public" = "$trusted" ] ||
-		fail "the keychain's Sparkle key ($public) is not the one pi-roam-mac-release.yml trusts ($trusted)"
+		fail "the keychain's Sparkle key ($public) is not the one a-pi-roam-mac-release.yml trusts ($trusted)"
 	"$GENERATE_KEYS" --account "$SPARKLE_ACCOUNT" -x "$work/sparkle.key" >/dev/null
 	echo "Uploading to $ENVIRONMENT"
 	secret SPARKLE_PRIVATE_KEY <"$work/sparkle.key"

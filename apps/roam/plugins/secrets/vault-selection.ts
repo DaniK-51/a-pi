@@ -1,6 +1,6 @@
 // The selected primary vault and the bounded state of an active migration.
 
-import { checkValue, lit, nul, obj, type Static, str, ThingId, union } from "@earendil-works/pi-roam/v1";
+import { checkValue, lit, nul, obj, type Static, str, ThingId, union } from "@dani-k-51/a-pi-roam/v1";
 import { secretError } from "./vault-backends.ts";
 
 const Fingerprint = str({ pattern: "^[a-f0-9]{64}$" });

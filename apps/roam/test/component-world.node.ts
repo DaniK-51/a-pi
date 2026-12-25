@@ -7,9 +7,9 @@ import {
 	type PersonId,
 	type SessionId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 
-import { type TestServer, testModelProvider } from "@earendil-works/pi-roam/v1/testing";
+import { type TestServer, testModelProvider } from "@dani-k-51/a-pi-roam/v1/testing";
 import { caseServer, policyFolder } from "../src/api/v1/testing/in-page/case-server.ts";
 import { homeFolder as folderOf } from "./home-folder.ts";
 import { asAgents } from "./sessions-server.ts";

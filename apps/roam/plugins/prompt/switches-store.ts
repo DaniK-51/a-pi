@@ -15,8 +15,8 @@ import {
 	type Static,
 	type StringSchema,
 	type ThingKind,
-} from "@earendil-works/pi-roam/v1";
-import { checkLocks, policySnapshot, thingServer } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { checkLocks, policySnapshot, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
 import {
 	SKILLS_SWITCHES,
 	SkillsId,

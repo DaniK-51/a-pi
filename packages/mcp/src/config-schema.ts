@@ -1,5 +1,5 @@
 /**
- * The shared `mcpServers` shape as a JSON Schema (pi-schema builders): the source of this package's
+ * The shared `mcpServers` shape as a JSON Schema (a-pi-schema builders): the source of this package's
  * configuration types (`Static`), and the parts an application composes into a published schema for
  * its own config file, as pi does for `mcp.json`.
  *
@@ -7,8 +7,8 @@
  * application and enforces the cross-field rules a schema cannot express (transport selection, port
  * agreement, `cimd` restrictions). The assembled entry schemas are closed, which published schemas
  * want so editors flag mistyped keys; an application that adds fields of its own spreads the
- * property maps into its own objects. Their optional fields are pi-schema `opt()` values, which
- * `obj()` recognizes by class, so the application must use the same `@earendil-works/pi-schema`
+ * property maps into its own objects. Their optional fields are a-pi-schema `opt()` values, which
+ * `obj()` recognizes by class, so the application must use the same `@dani-k-51/a-pi-schema`
  * copy as this package.
  */
 
@@ -27,7 +27,7 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/pi-schema";
+} from "@dani-k-51/a-pi-schema";
 import { STATELESS_PROTOCOL_VERSION } from "./protocol/types.ts";
 
 const LOOPBACK_URL = "(localhost|127\\.0\\.0\\.1|\\[::1\\])";

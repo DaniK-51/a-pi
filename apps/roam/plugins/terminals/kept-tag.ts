@@ -1,4 +1,4 @@
-// What the machine keeps with each kept terminal of this plugin (pi-env's `tag`).
+// What the machine keeps with each kept terminal of this plugin (a-pi-env's `tag`).
 // Enough to list a terminal no row of this Pi holds any more in the machine's Settings, and to find a started program
 // whose id was never stored. Read back from the machine: a trust boundary, checked by its schema.
 
@@ -13,7 +13,7 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { TerminalId } from "./contract.ts";
 
 /** Whom a kept terminal belongs to: a session (later a workspace may own one: a field, not a fixed shape). */

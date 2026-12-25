@@ -11,7 +11,7 @@ import {
 	type StoreSelf,
 	type Tx,
 	until,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { SessionDeliveries } from "./contract.server.ts";
 import type { EndConversation } from "./elevation-ends.ts";
 import { CHAINED, chainOnRestartLimit, passCrashGate, RetryState, retrying } from "./jobs.ts";

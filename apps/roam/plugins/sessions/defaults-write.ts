@@ -9,9 +9,9 @@
 // defaults, else new ones made there that start from the values in effect there, since the nearest defaults apply whole
 // (new ones holding the model alone would take every other value from the first ones).
 
-import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import type { ModelChoice } from "@earendil-works/pi-roam/v1/harness";
-import { type Result, useAction, useMakeIn, useMessages, useThing, useWorkspace } from "@earendil-works/pi-roam/v1/web";
+import type { WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { ModelChoice } from "@dani-k-51/a-pi-roam/v1/harness";
+import { type Result, useAction, useMakeIn, useMessages, useThing, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import { FIRST_DEFAULTS, type LocationChoice, SessionDefaultsKind } from "./contract.ts";
 import { messages } from "./messages.ts";

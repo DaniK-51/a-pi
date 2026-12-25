@@ -11,9 +11,9 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/pi-roam/v1";
-import { OneThing } from "@earendil-works/pi-roam/v1/server";
-import { BROWSER_SKIP, DESKTOP, ids, openPage, owner, within } from "@earendil-works/pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@dani-k-51/a-pi-roam/v1";
+import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
+import { BROWSER_SKIP, DESKTOP, ids, openPage, owner, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { applyMarked, piSettings, press } from "../../../test/page-tools.ts";
 import { lockedOn } from "../../../test/things/kind-server.ts";
 
@@ -37,7 +37,7 @@ const MARKED = `document.querySelector('[data-things-policy-line="pi"][data-relo
 
 describe("the Settings face's lock line, across a reload of the things page facet", { skip: BROWSER_SKIP }, () => {
 	it("is drawn by the new code once an edit of its component is applied (desktop)", async () => {
-		const dir = await mkdtemp(join(tmpdir(), "pi-roam-things-copy-"));
+		const dir = await mkdtemp(join(tmpdir(), "a-pi-roam-things-copy-"));
 		const copy = join(dir, "things");
 		await cp(THINGS, copy, { recursive: true, filter: (path) => basename(path) !== "test" });
 		const page = await openPage(

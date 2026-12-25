@@ -1,4 +1,4 @@
-// A choice on a terminal with the keys of pi.dev's installer, which `pi-roam login` follows: up and down (or k and
+// A choice on a terminal with the keys of github.com/DaniK-51/a-pi's installer, which `a-pi-roam login` follows: up and down (or k and
 // j) move, Enter picks, Esc or Ctrl-C leaves, as does the input's end. Once picked, only the question and the pick stay.
 // Nothing is set on the terminal but its raw mode, which Node takes back however the process ends.
 

@@ -2,7 +2,7 @@
 // source with how it stands (ready, missing, failed for the inputs it was tried with, needs another Pi Roam,
 // dependencies changed), the records no layer lists as dropped rows, and the reports of `pi.json`'s entries.
 
-import type { Artifact, EpochMs, PluginName, PluginSourceKey, SourceLayer } from "@earendil-works/pi-roam/v1";
+import type { Artifact, EpochMs, PluginName, PluginSourceKey, SourceLayer } from "@dani-k-51/a-pi-roam/v1";
 import type { ConfigEntryReport } from "../config/config-file.ts";
 import type { SourceRecord, SourceRecordBootstrap } from "../selection-store.ts";
 import type { EffectiveSources, SourceCase, SourceView } from "./effective.ts";

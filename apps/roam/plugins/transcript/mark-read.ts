@@ -3,8 +3,8 @@
 // failure. A write the page's link took down with it (`unavailable`: a phone put away mid-write) is no failure either:
 // the connection's return writes the mark again, so the view never shows a notice that nothing would clear.
 
-import { type Context, type EpochMs, isChordError, MyMarks, type SessionId } from "@earendil-works/pi-roam/v1";
-import { ReadAt } from "@earendil-works/pi-roam/v1/sessions";
+import { type Context, type EpochMs, isChordError, MyMarks, type SessionId } from "@dani-k-51/a-pi-roam/v1";
+import { ReadAt } from "@dani-k-51/a-pi-roam/v1/sessions";
 import {
 	messageOf,
 	PageConnection,
@@ -12,7 +12,7 @@ import {
 	useAction,
 	useHeld,
 	useRegistry,
-} from "@earendil-works/pi-roam/v1/web";
+} from "@dani-k-51/a-pi-roam/v1/web";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 /** The marks' hold reads nothing: their `set` is all a mark calls. */

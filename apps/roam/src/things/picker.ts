@@ -16,7 +16,7 @@
 // reader may name (an agent offered but not named is in the list unsearched only: its session's name is no field the
 // reader sees).
 
-import type { GroupId, ManagedByKey, PartyKey, PersonId, Role, WorkspaceId } from "@earendil-works/pi-roam/v1";
+import type { GroupId, ManagedByKey, PartyKey, PersonId, Role, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
 import type { Asks, Who } from "./access-rules.ts";
 import { type AgentGrant, offeredAgents } from "./agents-offer.ts";
 import { groupMemberCount } from "./all-groups.ts";

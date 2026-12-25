@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 # shellcheck disable=SC2154 # lib.sh's $scratch: test-scripts.sh sources it first
 # scripts/payload.sh on a small build laid out as `pieces:roam:local` writes it (a manifest, a Pi Roam piece with its five
-# links, two platforms' Node pieces, two pi-env pieces): the runtime is the darwin-arm64 Node, the Pi Roam piece's
+# links, two platforms' Node pieces, two a-pi-env pieces): the runtime is the darwin-arm64 Node, the Pi Roam piece's
 # node_modules with its links made what they name and the other platform's esbuild left out, and build.json, with the
 # modes the app's copy keeps under any umask, also with CDPATH set. A call without a build folder or with "" for one
 # (also from a folder holding a build), a missing one, one without a manifest, a piece whose sha256 or size is not the
@@ -29,15 +29,15 @@ parts() {
 		echo "esbuild of $node" >"$scratch/node-$node/bin/esbuild"
 		chmod 755 "$scratch/node-$node/bin/node" "$scratch/node-$node/bin/esbuild"
 		echo "Node's license" >"$scratch/node-$node/LICENSE"
-		mkdir -p "$scratch/pi-env/$node/pi-env-$node"
-		echo "daemon of $node" >"$scratch/pi-env/$node/pi-env-$node/pi-env"
-		chmod 755 "$scratch/pi-env/$node/pi-env-$node/pi-env"
+		mkdir -p "$scratch/a-pi-env/$node/a-pi-env-$node"
+		echo "daemon of $node" >"$scratch/a-pi-env/$node/a-pi-env-$node/a-pi-env"
+		chmod 755 "$scratch/a-pi-env/$node/a-pi-env-$node/a-pi-env"
 	done
-	piece="$scratch/pi-roam/node_modules"
-	mkdir -p "$scratch/pi-roam/bin" "$piece/@earendil-works/pi-roam/dist" "$piece/@earendil-works/pi-env"
-	echo launcher >"$scratch/pi-roam/bin/pi-roam"
-	echo pi-roam >"$piece/@earendil-works/pi-roam/dist/pi-roam.js"
-	ln -s ../../../pi-env "$piece/@earendil-works/pi-env/bin"
+	piece="$scratch/a-pi-roam/node_modules"
+	mkdir -p "$scratch/a-pi-roam/bin" "$piece/@dani-k-51/a-pi-roam/dist" "$piece/@dani-k-51/a-pi-env"
+	echo launcher >"$scratch/a-pi-roam/bin/a-pi-roam"
+	echo a-pi-roam >"$piece/@dani-k-51/a-pi-roam/dist/a-pi-roam.js"
+	ln -s ../../../a-pi-env "$piece/@dani-k-51/a-pi-env/bin"
 	for node in darwin-arm64 linux-x64; do
 		mkdir -p "$piece/@esbuild/$node/bin"
 		echo "{}" >"$piece/@esbuild/$node/package.json"
@@ -66,14 +66,14 @@ pieces() {
 			"node": "v26.13.1",
 			"piEnv": "1.9.0",
 			"pieces": {
-				"pi-roam": $(piece pi-roam-202612140837.tar.gz "$scratch/pi-roam" bin node_modules),
+				"a-pi-roam": $(piece a-pi-roam-202612140837.tar.gz "$scratch/a-pi-roam" bin node_modules),
 				"node": {
 					"darwin-arm64": $(piece node-darwin-arm64.tar.gz "$scratch/node-darwin-arm64" LICENSE bin),
 					"linux-x64": $(piece node-linux-x64.tar.gz "$scratch/node-linux-x64" LICENSE bin)
 				},
 				"piEnv": {
-					"darwin-arm64": $(piece pi-env-darwin-arm64.tar.gz "$scratch/pi-env/darwin-arm64" pi-env-darwin-arm64),
-					"linux-x64": $(piece pi-env-linux-x64.tar.gz "$scratch/pi-env/linux-x64" pi-env-linux-x64)
+					"darwin-arm64": $(piece a-pi-env-darwin-arm64.tar.gz "$scratch/a-pi-env/darwin-arm64" a-pi-env-darwin-arm64),
+					"linux-x64": $(piece a-pi-env-linux-x64.tar.gz "$scratch/a-pi-env/linux-x64" a-pi-env-linux-x64)
 				}
 			}
 		}
@@ -92,7 +92,7 @@ left() {
 }
 
 test_the_runtime_is_the_build_s_pieces_with_their_links_made_what_they_name() {
-	local modules="$runtime/pi-roam/node_modules" commit committed odd
+	local modules="$runtime/a-pi-roam/node_modules" commit committed odd
 	parts
 	pieces
 	(umask 002 && expect_success "$tree/scripts/payload.sh" "$build") >/dev/null
@@ -105,23 +105,23 @@ test_the_runtime_is_the_build_s_pieces_with_their_links_made_what_they_name() {
 			./node/LICENSE
 			./node/bin
 			./node/bin/node
-			./pi-roam
-			./pi-roam/node_modules
-			./pi-roam/node_modules/@earendil-works
-			./pi-roam/node_modules/@earendil-works/pi-env
-			./pi-roam/node_modules/@earendil-works/pi-env/bin
-			./pi-roam/node_modules/@earendil-works/pi-env/bin/pi-env-darwin-arm64
-			./pi-roam/node_modules/@earendil-works/pi-env/bin/pi-env-darwin-arm64/pi-env
-			./pi-roam/node_modules/@earendil-works/pi-env/bin/pi-env-linux-x64
-			./pi-roam/node_modules/@earendil-works/pi-env/bin/pi-env-linux-x64/pi-env
-			./pi-roam/node_modules/@earendil-works/pi-roam
-			./pi-roam/node_modules/@earendil-works/pi-roam/dist
-			./pi-roam/node_modules/@earendil-works/pi-roam/dist/pi-roam.js
-			./pi-roam/node_modules/@esbuild
-			./pi-roam/node_modules/@esbuild/darwin-arm64
-			./pi-roam/node_modules/@esbuild/darwin-arm64/bin
-			./pi-roam/node_modules/@esbuild/darwin-arm64/bin/esbuild
-			./pi-roam/node_modules/@esbuild/darwin-arm64/package.json
+			./a-pi-roam
+			./a-pi-roam/node_modules
+			./a-pi-roam/node_modules/@DaniK-51
+			./a-pi-roam/node_modules/@dani-k-51/a-pi-env
+			./a-pi-roam/node_modules/@dani-k-51/a-pi-env/bin
+			./a-pi-roam/node_modules/@dani-k-51/a-pi-env/bin/a-pi-env-darwin-arm64
+			./a-pi-roam/node_modules/@dani-k-51/a-pi-env/bin/a-pi-env-darwin-arm64/a-pi-env
+			./a-pi-roam/node_modules/@dani-k-51/a-pi-env/bin/a-pi-env-linux-x64
+			./a-pi-roam/node_modules/@dani-k-51/a-pi-env/bin/a-pi-env-linux-x64/a-pi-env
+			./a-pi-roam/node_modules/@dani-k-51/a-pi-roam
+			./a-pi-roam/node_modules/@dani-k-51/a-pi-roam/dist
+			./a-pi-roam/node_modules/@dani-k-51/a-pi-roam/dist/a-pi-roam.js
+			./a-pi-roam/node_modules/@esbuild
+			./a-pi-roam/node_modules/@esbuild/darwin-arm64
+			./a-pi-roam/node_modules/@esbuild/darwin-arm64/bin
+			./a-pi-roam/node_modules/@esbuild/darwin-arm64/bin/esbuild
+			./a-pi-roam/node_modules/@esbuild/darwin-arm64/package.json
 		TREE
 	)" ] || fail "the runtime is not the build's: $(cd "$runtime" && find . | LC_ALL=C sort)"
 	[ -z "$(find "$runtime" -type l)" ] || fail "the runtime holds a link"
@@ -132,7 +132,7 @@ test_the_runtime_is_the_build_s_pieces_with_their_links_made_what_they_name() {
 	[ "$(cat "$runtime/node/bin/node")" = "node of darwin-arm64" ] || fail "not darwin-arm64's Node"
 	[ "$(cat "$modules/@esbuild/darwin-arm64/bin/esbuild")" = "esbuild of darwin-arm64" ] ||
 		fail "not darwin-arm64's esbuild"
-	[ "$(cat "$modules/@earendil-works/pi-env/bin/pi-env-linux-x64/pi-env")" = "daemon of linux-x64" ] ||
+	[ "$(cat "$modules/@dani-k-51/a-pi-env/bin/a-pi-env-linux-x64/a-pi-env")" = "daemon of linux-x64" ] ||
 		fail "not linux-x64's daemon"
 	commit="$(git -C "$tree" rev-parse HEAD)"
 	committed="$(TZ=UTC git -C "$tree" log -1 --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ)"
@@ -145,8 +145,8 @@ test_a_piece_whose_sha256_or_size_is_not_the_manifest_s_is_refused() {
 	parts
 	pieces
 	used
-	printf 'x' | dd of="$build/files/pi-env-linux-x64.tar.gz" bs=1 seek=20 conv=notrunc 2>/dev/null
-	expect_failure "pi-env-linux-x64.tar.gz's sha256 is not" "$tree/scripts/payload.sh" "$build"
+	printf 'x' | dd of="$build/files/a-pi-env-linux-x64.tar.gz" bs=1 seek=20 conv=notrunc 2>/dev/null
+	expect_failure "a-pi-env-linux-x64.tar.gz's sha256 is not" "$tree/scripts/payload.sh" "$build"
 	left ""
 	printf 'x' >>"$build/files/node-darwin-arm64.tar.gz"
 	expect_failure "node-darwin-arm64.tar.gz is not" "$tree/scripts/payload.sh" "$build"
@@ -166,9 +166,9 @@ test_a_link_of_the_pi_roam_piece_besides_its_five_is_refused() {
 	parts
 	pieces
 	used
-	ln -s pi-roam.js "$scratch/pi-roam/node_modules/@earendil-works/pi-roam/dist/main.js"
+	ln -s a-pi-roam.js "$scratch/a-pi-roam/node_modules/@dani-k-51/a-pi-roam/dist/main.js"
 	pieces
-	expect_failure "links are not shipped:"$'\n'"./pi-roam/node_modules/@earendil-works/pi-roam/dist/main.js" \
+	expect_failure "links are not shipped:"$'\n'"./a-pi-roam/node_modules/@dani-k-51/a-pi-roam/dist/main.js" \
 		"$tree/scripts/payload.sh" "$build"
 	left ""
 }

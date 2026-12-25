@@ -1,7 +1,7 @@
 // Traditional Chinese catalog for pi.subagents.
 
-import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/subagents";
+import { formatNumber, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/subagents";
 import { afterHan, spaced } from "./spacing.ts";
 
 export const catalog = {

@@ -1,7 +1,7 @@
-// `@earendil-works/pi-durable/images/pi-images/cloudflare`. Wrangler's default `CompiledWasm` rule turns this import
+// `@dani-k-51/a-pi-durable/images/pi-images/cloudflare`. Wrangler's default `CompiledWasm` rule turns this import
 // into a `WebAssembly.Module`; Workers cannot compile WebAssembly from bytes at runtime. Other bundlers do not support
 // it: use `createPiImages()` there.
-import piImagesWasm from "@earendil-works/pi-images/pi-images.wasm";
+import piImagesWasm from "@dani-k-51/a-pi-images/pi-images.wasm";
 import type { ImageProcessor } from "../../tools/image-processor.ts";
 import { createPiImages } from "./index.ts";
 

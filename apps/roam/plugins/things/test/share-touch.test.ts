@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { partyKey } from "@earendil-works/pi-roam/v1";
-import { BROWSER_SKIP, PHONE, pageWorld } from "@earendil-works/pi-roam/v1/testing";
+import { partyKey } from "@dani-k-51/a-pi-roam/v1";
+import { BROWSER_SKIP, PHONE, pageWorld } from "@dani-k-51/a-pi-roam/v1/testing";
 import { press, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { closeParty, holder, openParty, person } from "./share-page.ts";
 

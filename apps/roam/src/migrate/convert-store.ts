@@ -8,8 +8,8 @@
 // name pre-reset versions. The store schema's marker (Chord's entry 4) is the caller's, after the commit.
 
 import type { DatabaseSync, SQLInputValue } from "node:sqlite";
-import { apply, type Op } from "@earendil-works/chord/delta";
-import type { JsonValue } from "@earendil-works/chord/json";
+import { apply, type Op } from "@dani-k-51/chord/delta";
+import type { JsonValue } from "@dani-k-51/chord/json";
 import {
 	LEGACY_CELLS,
 	LEGACY_DOCUMENTS,
@@ -149,7 +149,7 @@ function planTables(db: DatabaseSync, { pre, target }: Manifests, reasons: strin
 			);
 			continue;
 		}
-		if (entry.origin !== "pi-roam") {
+		if (entry.origin !== "a-pi-roam") {
 			plans.push({ kind: "keep" });
 			continue;
 		}
@@ -365,7 +365,7 @@ function judgeDocuments(rows: readonly DocumentRow[], { pre, target }: Manifests
 		const what = `document ${row.kind} (${row.owner}, ${row.namespace}, id ${row.id})`;
 		if (of.kind === "chord") {
 			const entry = pre.documents[of.name];
-			if (entry === undefined || entry.origin !== "pi-roam") continue;
+			if (entry === undefined || entry.origin !== "a-pi-roam") continue;
 			if (row.version > entry.version || (row.version === entry.version && row.fingerprint !== entry.fingerprint)) {
 				reasons.push(
 					`${what} is at version ${row.version} (${row.fingerprint}), which the pre-reset build does not have`,
@@ -377,7 +377,7 @@ function judgeDocuments(rows: readonly DocumentRow[], { pre, target }: Manifests
 			}
 		} else if (of.kind === "durable") {
 			const entry = pre.durableDocuments[of.name];
-			if (entry === undefined || entry.origin !== "pi-roam") continue;
+			if (entry === undefined || entry.origin !== "a-pi-roam") continue;
 			if (row.version > entry.version)
 				reasons.push(`${what} is at version ${row.version}, above the pre-reset ${entry.version}`);
 			else if (
@@ -420,7 +420,7 @@ function convertDocuments(db: DatabaseSync, rows: readonly DocumentRow[], { pre,
 			} else if (row.kind.startsWith("pi.")) count(`kept leftover Durable document ${row.kind}`);
 			continue;
 		}
-		if (entry.origin !== "pi-roam") continue;
+		if (entry.origin !== "a-pi-roam") continue;
 		const reset = of.kind === "chord" ? target.documents[of.name]! : target.durableDocuments[of.name]!;
 		const fingerprint = "fingerprint" in reset ? reset.fingerprint : "";
 		if (row.version < entry.version) {
@@ -528,7 +528,7 @@ const TASKS = "pi.harness.durable:tasks";
 function judgeTasks(db: DatabaseSync, { pre }: Manifests, reasons: string[]): void {
 	if (!sqlTables(db).has(TASKS)) return;
 	for (const [kind, entry] of Object.entries(pre.durableTasks)) {
-		if (entry.origin !== "pi-roam") continue;
+		if (entry.origin !== "a-pi-roam") continue;
 		const rows = db
 			.prepare(
 				`SELECT id, json_extract(record, '$.version') v, status FROM ${q(TASKS)} WHERE kind = ? AND status != 'terminal'`,
@@ -550,7 +550,7 @@ function convertTasks(db: DatabaseSync, { pre, target }: Manifests): string[] {
 	const lines: string[] = [];
 	for (const [kind, entry] of Object.entries(pre.durableTasks)) {
 		const reset = target.durableTasks[kind];
-		if (entry.origin !== "pi-roam" || reset === undefined || reset.version === entry.version) continue;
+		if (entry.origin !== "a-pi-roam" || reset === undefined || reset.version === entry.version) continue;
 		const { changes } = db
 			.prepare(`UPDATE ${q(TASKS)} SET record = json_set(record, '$.version', ?) WHERE kind = ?`)
 			.run(reset.version, kind);

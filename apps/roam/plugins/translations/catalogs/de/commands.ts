@@ -1,7 +1,7 @@
 // German catalog for pi.commands.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/pi-roam/v1";
-import type { messages } from "@earendil-works/pi-roam/v1/commands";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
+import type { messages } from "@dani-k-51/a-pi-roam/v1/commands";
 
 const RESULT_FORMATS = {
 	time: { hour: "2-digit", minute: "2-digit", hourCycle: "h23" },

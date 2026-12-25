@@ -10,9 +10,9 @@ import {
 	SelectionList,
 	until,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
-import { person, type TestServer, testServer, thingsStore, within } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { makeWorkspace, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { person, type TestServer, testServer, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
 import { Team, TeamDocuments } from "../contract.ts";
 import { fileDocument } from "../filing.ts";
 import { teamPlugin } from "../plugin.ts";

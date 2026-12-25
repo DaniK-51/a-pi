@@ -7,11 +7,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type Party, partyKey, sessionOf } from "@earendil-works/pi-roam/v1";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { ids, Place } from "@earendil-works/pi-roam/v1/testing";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { type Party, partyKey, sessionOf } from "@dani-k-51/a-pi-roam/v1";
+import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { ids, Place } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { closeParty, openParty, personParty, pick, press, readsAs, writes } from "./share-steps.tsx";
 import { absent, BY, gone, present, thingsPage } from "./things-page.tsx";

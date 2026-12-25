@@ -1,8 +1,8 @@
-// The debug plugin's web contract (`@earendil-works/pi-roam/v1/web/debug`): its side entry's token and the spot its piece
+// The debug plugin's web contract (`@dani-k-51/a-pi-roam/v1/web/debug`): its side entry's token and the spot its piece
 // names, so another page part can open a session's Session Info at a section beside it.
 
-import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
-import { plugin } from "@earendil-works/pi-roam/v1/web";
+import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { plugin } from "@dani-k-51/a-pi-roam/v1/web";
 
 /** The plugin's names on the page: its side entry's token. */
 const debugWeb = plugin("pi.debug");

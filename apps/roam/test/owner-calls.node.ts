@@ -6,9 +6,9 @@ import {
 	type KindName,
 	type ThingId,
 	type WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
-import { ThingKinds } from "@earendil-works/pi-roam/v1/server";
-import { caseServer, owner } from "@earendil-works/pi-roam/v1/testing";
+} from "@dani-k-51/a-pi-roam/v1";
+import { ThingKinds } from "@dani-k-51/a-pi-roam/v1/server";
+import { caseServer, owner } from "@dani-k-51/a-pi-roam/v1/testing";
 
 /** Calls `method` of thing `thing` (a `kind` reached at `workspace`) with `args` as the machine's owner; its answer. */
 export async function ownerCalls(

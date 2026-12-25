@@ -85,7 +85,7 @@ function brokenUseEvents(broken: Partial<typeof USE_EVENTS>): string {
 	useRef as useMutantRef,
 	useState as useMutantState,
 } from "react";
-import { withAbortSignal as mutantSignal } from "@earendil-works/chord/context";
+import { withAbortSignal as mutantSignal } from "@dani-k-51/chord/context";
 import { BACKGROUND_CONTEXT as MUTANT_CONTEXT } from "./index.ts";
 export function useEvents(member: any, listener: any): void {
 	const latest = useMutantRef(listener);
@@ -395,7 +395,7 @@ const APPS: readonly Mutation[] = [
 		find: 'function Hosted({ target, view, piece, onPiece }: HostedViewProps) {\n\tconst picked = useViewOrder(target, { where: "tab", asked: view });',
 		// The hosted view applying the path's app, as the page host does: a tab drawing an app.
 		replace:
-			'import { pickApp as mutantPickApp } from "../../src/things/app-order.ts";\nimport { useRegistry as useMutantRegistry } from "@earendil-works/pi-roam/v1/web";\nimport { Apps as MutantApps } from "../../src/things/apps.ts";\nimport { useLocate as useMutantLocate } from "../../src/things/lists-page.ts";\nfunction Hosted({ target, view, piece, onPiece }: HostedViewProps) {\n\tconst located = useMutantLocate(target);\n\tconst apps = useMutantRegistry(MutantApps);\n\tconst pickedApp = located.kind === "ready" ? mutantPickApp({ kind: "none" }, located.path, apps) : undefined;\n\tconst appRoute = useHostedRoute(pickedApp?.kind === "app" ? pickedApp.app.route : undefined, piece, onPiece);\n\tconst picked = useViewOrder(target, { where: "tab", asked: view });\n\tif (pickedApp?.kind === "app" && located.kind === "ready") return <pickedApp.app.component choice={{ kind: "app", app: pickedApp.app.id }} root={pickedApp.root} path={located.path} focus={target} route={appRoute} />;',
+			'import { pickApp as mutantPickApp } from "../../src/things/app-order.ts";\nimport { useRegistry as useMutantRegistry } from "@dani-k-51/a-pi-roam/v1/web";\nimport { Apps as MutantApps } from "../../src/things/apps.ts";\nimport { useLocate as useMutantLocate } from "../../src/things/lists-page.ts";\nfunction Hosted({ target, view, piece, onPiece }: HostedViewProps) {\n\tconst located = useMutantLocate(target);\n\tconst apps = useMutantRegistry(MutantApps);\n\tconst pickedApp = located.kind === "ready" ? mutantPickApp({ kind: "none" }, located.path, apps) : undefined;\n\tconst appRoute = useHostedRoute(pickedApp?.kind === "app" ? pickedApp.app.route : undefined, piece, onPiece);\n\tconst picked = useViewOrder(target, { where: "tab", asked: view });\n\tif (pickedApp?.kind === "app" && located.kind === "ready") return <pickedApp.app.component choice={{ kind: "app", app: pickedApp.app.id }} root={pickedApp.root} path={located.path} focus={target} route={appRoute} />;',
 		tests: ["plugins/things/test/page-hosting.test.ts"],
 		fails: "[data-pane-body][data-pane=",
 	},
@@ -1015,7 +1015,7 @@ const MOVED_IN: readonly Mutation[] = [
 		find: "// Page code and plugin names are no secret; every piece of data flows over the authenticated link only.\n\t\t\t\tpublic: true,",
 		replace: "public: false,",
 		tests: [HOOKS.signedOut],
-		fails: '.pi-roam-signed-out") !== null',
+		fails: '.a-pi-roam-signed-out") !== null',
 	},
 	{
 		rule: "ERNDL-1271 moved-in: a page without a token deletes nothing from storage",

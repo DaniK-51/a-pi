@@ -3,8 +3,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import type { ComponentPage } from "@earendil-works/pi-roam/v1/testing/component";
+import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { absent, present, worldPage } from "../../../test/world-page.tsx";
 import { RestoreCard } from "../restore-card.tsx";

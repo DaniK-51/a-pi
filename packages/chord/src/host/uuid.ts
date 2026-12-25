@@ -1,4 +1,4 @@
-// UUIDv7 (§3, after pi-ai's `uuidv7`): time-ordered ids, minted for Chord's own new ids (host incarnations, object
+// UUIDv7 (§3, after a-pi-ai's `uuidv7`): time-ordered ids, minted for Chord's own new ids (host incarnations, object
 // instances, job runs, folder ids, telemetry scopes, ...) and exported for apps' own new ids.
 
 /** The largest sequence: 41 bits, exact as a number (below 2^53). */
@@ -11,7 +11,7 @@ let lastTimestamp = -1;
 let sequence: number | undefined;
 
 /**
- * A time-ordered UUIDv7. Its bits are pi-ai's: 48 of milliseconds, version 7, the 41-bit sequence (its first value
+ * A time-ordered UUIDv7. Its bits are a-pi-ai's: 48 of milliseconds, version 7, the 41-bit sequence (its first value
  * random), variant 10, one random bit and 32 random bits, from one call of the platform's random source per id into
  * a reused buffer. Made with numbers and the text from one reused list of char codes: with bigints, a fresh buffer and
  * a list of char codes per id an id cost 1.7 KiB and 1.4 µs (one per object instance).

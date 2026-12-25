@@ -5,9 +5,9 @@
 // are the server's for a place (`Workspace.roles`, the rule `setRole` checks), a thing's Share its kind's, for people
 // and for a session's agents apart, each with its label from the kind's data (`KindView.roles`).
 
-import type { KindName, RoleValue, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { type Audience, pluginRolesOf, ThingKindsView, type Workspace } from "@earendil-works/pi-roam/v1";
-import { type Access, useHeld, useWatch, useWorkspace } from "@earendil-works/pi-roam/v1/web";
+import type { KindName, RoleValue, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { type Audience, pluginRolesOf, ThingKindsView, type Workspace } from "@dani-k-51/a-pi-roam/v1";
+import { type Access, useHeld, useWatch, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
 import { useMemo } from "react";
 
 /**

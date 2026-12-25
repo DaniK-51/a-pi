@@ -1,27 +1,27 @@
 # MCP servers
 
-Model Context Protocol servers Pi connects to, their sign-ins and tools, and the servers of mcp.json files. A server
+Model Context Protocol servers A-Pi connects to, their sign-ins and tools, and the servers of mcp.json files. A server
 added in Settings, by an agent, or by an `mcp.json` file, gives its tools to the agents at and below its place as
 `mcp__<alias>__<tool>`; this doc says how to add one, sign in, name its tools and limit what servers reach.
 
 ## What it adds
 
-- **MCP server** (kind `pi.mcp.server`): one server Pi's server reaches, over HTTP at an address (Streamable HTTP) or
+- **MCP server** (kind `pi.mcp.server`): one server A-Pi's server reaches, over HTTP at an address (Streamable HTTP) or
   as a program it starts on This device (stdio), with its sign-in (OAuth, kept in Secrets), its connection's status,
   the tools it lists and its alias. Made by people at Editor of the place and by agents at Admin there; a program only
   by someone who may use This device (a person's Use, the agents' Work there). Agents never sign in: they ask a person
   to (`ask_sign_in`). A configuration thing: its tools reach every session where it applies.
 - **mcp.json** (kind `pi.mcp.files`): the switches saying whether the agents' own `mcp.json` files run where they work:
-  the machine's file (`~/.config/pi/mcp.json`, on unless set) and the project's (`.pi/mcp.json` in the working folder,
-  off unless set: a folder's file starts programs as soon as a session works there). Pi has one at Global, "mcp.json";
+  the machine's file (`~/.config/a-pi/mcp.json`, on unless set) and the project's (`.a-pi/mcp.json` in the working folder,
+  off unless set: a folder's file starts programs as soon as a session works there). A-Pi has one at Global, "mcp.json";
   a place overrides it with its own (people at Editor, agents at Admin). It also keeps the sign-ins of the files'
   servers by address.
-- **This Pi's mcp.json**: a config file of the server whose entries become MCP servers at Global (Configuration).
+- **This A-Pi's mcp.json**: a config file of the server whose entries become MCP servers at Global (Configuration).
 
 ## For agents
 
 Each MCP server whose tools you may use (Use, Viewer) is a code-mode namespace of its own, `mcp__<server>`, its tools
-named as pi names MCP tools, `mcp__<server>__<tool>`; `api("mcp__<server>")` describes them, with the server's
+named as a-pi names MCP tools, `mcp__<server>__<tool>`; `api("mcp__<server>")` describes them, with the server's
 instructions. A file's server is named the same way, by its name in the file.
 
 - **The name:** `<server>` is the server thing's alias, its name while unset (letters and digits, one `_` between
@@ -82,15 +82,15 @@ if (status === "signIn") await tools.pi__mcp__server__ask_sign_in({ server, why:
 
 - **+ New → MCP server** in a place's Settings: "Connects through" a Web address (`https://example.com/mcp`) or a
   Program on This device (a command such as `npx -y @modelcontextprotocol/server-everything`, and a full folder path,
-  the home folder without one). Pi starts the program on This device, as the account Pi runs as, and talks to it over
+  the home folder without one). A-Pi starts the program on This device, as the account A-Pi runs as, and talks to it over
   its input and output. The command is split as a shell reads it (quotes, backslashes), with no variables or globs.
 - **Its Settings:** the status and **Tools** come first, followed by **Sign in** or **Sign out** where available and
-  **Reconnect**. Connection failures show a notice with expandable details while Pi retries. Under **Configuration**,
+  **Reconnect**. Connection failures show a notice with expandable details while A-Pi retries. Under **Configuration**,
   **Save** applies edits to the connection and alias, and is disabled until a value changes. An alias edit updates how
   the tools are named. Sign in runs in the browser. A local return address is offered when a server refuses HTTPS
   registration, and pasting the return address works either way. Changing the address needs signing in again.
-- **mcp.json** in a place's Settings: two switches, "The machine's file (~/.config/pi/mcp.json)" and "The project's file
-  (.pi/mcp.json)". Seen from a session it also lists each location's files and servers with their status and tools,
+- **mcp.json** in a place's Settings: two switches, "The machine's file (~/.config/a-pi/mcp.json)" and "The project's file
+  (.a-pi/mcp.json)". Seen from a session it also lists each location's files and servers with their status and tools,
   the entries left out ("Not loaded", with why), and a file's server by address with its own Sign in. It never starts
   a session's worker: a session not running says so.
 - **An agent's ask to sign in** ("Sign in to <server>"): a card in the agent's conversation and a row in Waiting for
@@ -108,7 +108,7 @@ if (status === "signIn") await tools.pi__mcp__server__ask_sign_in({ server, why:
 - **mcp.json is an override:** one per place, the nearest in effect applies; Disable here: "no mcp.json servers run here
   and below".
 - **The alias names tools only:** the sign-in stays the thing's.
-- **Which server is which:** a server's key is its alias's namespace and its address (pi's `<namespace>|<url>`), so one
+- **Which server is which:** a server's key is its alias's namespace and its address (a-pi's `<namespace>|<url>`), so one
   address can be several servers. A loopback address (`localhost`, `127.0.0.0/8`, `::1`) is another server on every
   machine, so its key also names the machine it is reached from.
 - **A file's server by address that an MCP server thing on the session's path has** (by key, not disabled there)
@@ -132,7 +132,7 @@ if (status === "signIn") await tools.pi__mcp__server__ask_sign_in({ server, why:
   changes, so one kept at its old address moves once the new one is let in; a move skipped while its thing wasn't live
   (its workspace archived, its make under way) is made once it is, and a connection waiting for a move the policy
   refused says why.
-- **The mcp.json switches from `pi.json`:** the switches of Pi's MCP files (`pi.mcp.files`: the machine's and the
+- **The mcp.json switches from `pi.json`:** the switches of A-Pi's MCP files (`pi.mcp.files`: the machine's and the
   project's `mcp.json`) may come from `pi.json`, and a layer may lock them (every write checked at its commit,
   `files-store.ts`). A switch turned off, or the hold on the switches lost (a lock being applied closes the seed to the
   agents), withdraws a place's servers at once, before any await (`file-servers.ts`): none listed, a waiting call or
@@ -143,30 +143,30 @@ if (status === "signIn") await tools.pi__mcp__server__ask_sign_in({ server, why:
 
 **Two kinds of mcp.json:**
 
-- **This Pi's `mcp.json`**, in the Pi's own config folder (`~/.config/pi/server/<name>/mcp.json`), and the machine
-  administrator's (`/etc/pi/mcp.json` on Linux): read by the Pi's server. Each entry becomes an MCP server in Pi that
-  every session of this Pi uses, kept in step with the file: change the entry and the server changes (another address
+- **This A-Pi's `mcp.json`**, in the A-Pi's own config folder (`~/.config/a-pi/server/<name>/mcp.json`), and the machine
+  administrator's (`/etc/a-pi/mcp.json` on Linux): read by the A-Pi's server. Each entry becomes an MCP server in A-Pi that
+  every session of this A-Pi uses, kept in step with the file: change the entry and the server changes (another address
   needs signing in again), remove it and the server goes. People can rename, share and sign in to such a server, but
   can't delete or move it, nor change its address in Settings: edit the file. An administrator's entry wins over the
-  Pi's of the same name. An entry may hold `url`, or `command`, `args` and a full `cwd` (run on This device);
-  `"enabled": false` turns it off. `headers`, `oauth` and `env` aren't supported in this file yet, and Pi expands no
-  `${NAME}`. `pi-roam config` shows each server's name only; `pi-roam config check` says, without values, why an entry
+  A-Pi's of the same name. An entry may hold `url`, or `command`, `args` and a full `cwd` (run on This device);
+  `"enabled": false` turns it off. `headers`, `oauth` and `env` aren't supported in this file yet, and A-Pi expands no
+  `${NAME}`. `a-pi-roam config` shows each server's name only; `a-pi-roam config check` says, without values, why an entry
   wasn't applied.
-- **The agents' `mcp.json`** (`~/.config/pi/mcp.json`, and a project's `.pi/mcp.json` behind its switch): read by a
+- **The agents' `mcp.json`** (`~/.config/a-pi/mcp.json`, and a project's `.a-pi/mcp.json` behind its switch): read by a
   session's worker on each machine it works on. Its servers are programs or addresses for that session, not things
   (Settings, "mcp.json"). The files are untrusted: credentials (`auth`, `oauth`, `headers`, or in an address), placement
   (`runOn`, `shared`) and `${NAME}` (but `"NAME": "${NAME}"` under `env`, the machine's own variable inherited) are
   refused with their reason. The project's file may turn a server of the machine's on or off, never redefine it.
 
 ```jsonc
-// ~/.config/pi/server/<name>/mcp.json
+// ~/.config/a-pi/server/<name>/mcp.json
 { "mcpServers": {
   "docs":       { "url": "https://mcp.acme.internal/docs" },
   "everything": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-everything"], "cwd": "/srv/mcp" }
 } }
 ```
 
-**Device policy** (`/etc/pi/pi.json`):
+**Device policy** (`/etc/a-pi/pi.json`):
 
 ```jsonc
 { "kinds": { "pi.mcp.server": { "allow": [{ "url": "https://mcp.acme.internal/" }], "deny": [{ "command": "npx" }] } } }
@@ -177,7 +177,7 @@ if (status === "signIn") await tools.pi__mcp__server__ask_sign_in({ server, why:
 
 ## More
 
-`pi:target-api` (by section: "The machine kinds and the mcp.json files" for the mcp.json kind and this Pi's mcp.json,
+`a-pi:target-api` (by section: "The machine kinds and the mcp.json files" for the mcp.json kind and this A-Pi's mcp.json,
 "Device policy: a kind an admin may restrict", "Device policy: a seeded kind's values and locks", "Code mode"),
-`pi:names` (an MCP server's tool), `pi:harness`, `pi:pi-roam`. Related: `pi.radius` (Radius's MCP server), `pi.secrets`
+`a-pi:names` (an MCP server's tool), `a-pi:harness`, `a-pi:a-pi-roam`. Related: `pi.radius` (Radius's MCP server), `pi.secrets`
 (where sign-ins are kept), `pi.environments` (machines, This device, Work).

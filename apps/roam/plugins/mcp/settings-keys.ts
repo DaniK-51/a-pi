@@ -16,9 +16,9 @@ import {
 	type Watchable,
 	type WorkspaceId,
 	type Writable,
-} from "@earendil-works/pi-roam/v1";
-import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
-import { mcpNamespace, OneThing } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+import { mcpNamespace, OneThing } from "@dani-k-51/a-pi-roam/v1/server";
 import { type McpServerId, type McpServerKey, McpServerKind } from "./contract.ts";
 import { ownWorker, serverKey } from "./own.ts";
 import { McpSettingsServers } from "./settings-servers.ts";

@@ -22,7 +22,7 @@ import {
 	type Static,
 	str,
 	UpdateCheck,
-} from "@earendil-works/pi-roam/v1";
+} from "@dani-k-51/a-pi-roam/v1";
 import { controlPlugin } from "./plugin.ts";
 
 /** Each source's last update check, with the artifact, request and record revision it judged. */

@@ -2,9 +2,9 @@
 // the `open` tool's shown thing (its Open in the session's side pane). The card needs the terminal's id: a call's
 // `details` carry it, a settled script's call its subject.
 
-import { CodeSnippet, FileCard, IconButton, Text, Tooltip } from "@earendil-works/elanor-react";
-import type { FacetSelf, JsonObject, JsonValue } from "@earendil-works/pi-roam/v1";
-import { OpenInFullIcon, TerminalIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { CodeSnippet, FileCard, IconButton, Text, Tooltip } from "@dani-k-51/elanor-react";
+import type { FacetSelf, JsonObject, JsonValue } from "@dani-k-51/a-pi-roam/v1";
+import { OpenInFullIcon, TerminalIcon, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
 import {
 	type CardCall,
 	type Label,
@@ -13,7 +13,7 @@ import {
 	type ToolCard,
 	toolCard,
 	useSessionSide,
-} from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { CALL_LINES, callLine, type LineOf, usedTerminal } from "./call-line.ts";
 import type { TerminalSubject } from "./contract.ts";
 import { TerminalsPane } from "./contract.web.ts";

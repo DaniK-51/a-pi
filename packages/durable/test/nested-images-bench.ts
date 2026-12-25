@@ -15,11 +15,11 @@ import { randomBytes } from "node:crypto";
 import { mkdtemp, readdir, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import type { ImageContent } from "@earendil-works/pi-ai";
-import { createModels } from "@earendil-works/pi-ai/models";
-import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@earendil-works/pi-ai/providers/faux";
-import { arr, lit, num, obj, opt, str } from "@earendil-works/pi-schema";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/chord/context";
+import type { ImageContent } from "@dani-k-51/a-pi-ai";
+import { createModels } from "@dani-k-51/a-pi-ai/models";
+import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@dani-k-51/a-pi-ai/providers/faux";
+import { arr, lit, num, obj, opt, str } from "@dani-k-51/a-pi-schema";
 import {
 	createRegistry,
 	defineExtension,
@@ -168,7 +168,7 @@ function registryFor(scenario: Scenario, probe: Probe) {
 }
 
 async function runScenario(scenario: Scenario): Promise<Result> {
-	const directory = await mkdtemp(join(tmpdir(), "pi-durable-images-bench-"));
+	const directory = await mkdtemp(join(tmpdir(), "a-pi-durable-images-bench-"));
 	try {
 		const faux = fauxProvider();
 		const models = createModels();

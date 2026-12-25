@@ -1,10 +1,10 @@
-// A Radius machine end to end, against a stand-in Radius serving each channel with a real `pi-env serve`: a real
+// A Radius machine end to end, against a stand-in Radius serving each channel with a real `a-pi-env serve`: a real
 // Pi Roam server connected to it through the Radius plugin, and a session's worker in this process. The owner lists
 // their machines (`RadiusMachines`) and the sync makes one in Pi; Files' path reaches it (commands run there), it shows
 // ready, the machine picker lists it, and the session's worker runs commands and programs on it through the server's
 // relay, never holding the bearer.
 // When Radius drops the machine, gone offline, the next request is refused and the last problem says why; back
-// online, the worker's next channel works and the problem clears. Skipped where no pi-env daemon for this machine is
+// online, the worker's next channel works and the problem clears. Skipped where no a-pi-env daemon for this machine is
 // found.
 
 import assert from "node:assert/strict";
@@ -13,10 +13,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { type Ctx, BACKGROUND_CONTEXT as context, type PiRoamPrincipal, until } from "@earendil-works/pi-roam/v1";
-import { Machines } from "@earendil-works/pi-roam/v1/environments";
-import { type ExecutionEnv, Things } from "@earendil-works/pi-roam/v1/server";
-import { MachineConnections, reachMachine } from "@earendil-works/pi-roam/v1/server/environments";
+import { type Ctx, BACKGROUND_CONTEXT as context, type PiRoamPrincipal, until } from "@dani-k-51/a-pi-roam/v1";
+import { Machines } from "@dani-k-51/a-pi-roam/v1/environments";
+import { type ExecutionEnv, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { MachineConnections, reachMachine } from "@dani-k-51/a-pi-roam/v1/server/environments";
 import {
 	ids,
 	owner as machineOwner,
@@ -26,9 +26,9 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@earendil-works/pi-roam/v1/testing";
-import { withChordHost } from "@earendil-works/pi-roam/v1/worker";
-import { MachineEnvs } from "@earendil-works/pi-roam/v1/worker/environments";
+} from "@dani-k-51/a-pi-roam/v1/testing";
+import { withChordHost } from "@dani-k-51/a-pi-roam/v1/worker";
+import { MachineEnvs } from "@dani-k-51/a-pi-roam/v1/worker/environments";
 import { talked } from "../../../test/program.ts";
 import { signInRadius } from "../../../test/radius-stand-in.ts";
 import { eventually } from "../../../test/until.ts";
@@ -49,7 +49,7 @@ let owner: Extract<PiRoamPrincipal, { kind: "person" }>;
 before(async () => {
 	if (DAEMON_SKIP !== false) return;
 	radius = await startRadius();
-	dir = await mkdtemp(join(tmpdir(), "pi-roam-radius-e2e-"));
+	dir = await mkdtemp(join(tmpdir(), "a-pi-roam-radius-e2e-"));
 	process.env.PI_ROAM_RADIUS_GATEWAY = radius.gateway;
 	t = await testServer({ plugins: [TEST_MODEL_PROVIDER] }, context);
 	const people = await machineOwner(t, context);

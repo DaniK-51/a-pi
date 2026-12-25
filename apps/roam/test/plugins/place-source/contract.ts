@@ -14,8 +14,8 @@ import {
 	type Static,
 	str,
 	union,
-} from "@earendil-works/pi-roam/v1";
-import { PLACE_FOLDERS_SOURCE } from "@earendil-works/pi-roam/v1/server/files";
+} from "@dani-k-51/a-pi-roam/v1";
+import { PLACE_FOLDERS_SOURCE } from "@dani-k-51/a-pi-roam/v1/server/files";
 import { placeSourcePlugin } from "./plugin.ts";
 
 /** What a source answers now: these folders, a failure (it recovers at the next folders), or its end for good. */

@@ -10,7 +10,7 @@ import { chmod, mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
 import {
 	Connection,
 	DaemonCommandsExecutionEnv,
@@ -20,10 +20,10 @@ import {
 	openProcess,
 	piEnvDaemons,
 	RemoteExecutionEnv,
-} from "@earendil-works/pi-roam/v1/worker";
+} from "@dani-k-51/a-pi-roam/v1/worker";
 import { localMode, type ThisDeviceEnvs, thisDeviceEnvs } from "../local-mode.ts";
 
-const DAEMON = "/opt/pi-env/pi-env";
+const DAEMON = "/opt/a-pi-env/a-pi-env";
 
 const before = process.env.PI_ROAM_LOCAL_PI_ENV;
 
@@ -47,8 +47,8 @@ describe("This device's mode", () => {
 
 	it("is wholly the daemon under PI_ROAM_LOCAL_PI_ENV=1, on Windows too, and only for 1", () => {
 		process.env.PI_ROAM_LOCAL_PI_ENV = "1";
-		assert.deepEqual(localMode(DAEMON, "linux"), { kind: "pi-env", daemon: DAEMON });
-		assert.deepEqual(localMode(DAEMON, "win32"), { kind: "pi-env", daemon: DAEMON });
+		assert.deepEqual(localMode(DAEMON, "linux"), { kind: "a-pi-env", daemon: DAEMON });
+		assert.deepEqual(localMode(DAEMON, "win32"), { kind: "a-pi-env", daemon: DAEMON });
 		process.env.PI_ROAM_LOCAL_PI_ENV = "true";
 		assert.deepEqual(localMode(DAEMON, "linux"), { kind: "listing", daemon: DAEMON });
 	});
@@ -57,7 +57,7 @@ describe("This device's mode", () => {
 		process.env.PI_ROAM_LOCAL_PI_ENV = "1";
 		assert.throws(
 			() => localMode(undefined, "linux"),
-			/PI_ROAM_LOCAL_PI_ENV=1 needs a pi-env daemon.*PI_ROAM_PI_ENV_DAEMONS.*npm run build:daemon/,
+			/PI_ROAM_LOCAL_PI_ENV=1 needs a a-pi-env daemon.*PI_ROAM_PI_ENV_DAEMONS.*npm run build:daemon/,
 			"the flag without a daemon throws",
 		);
 	});
@@ -66,13 +66,13 @@ describe("This device's mode", () => {
 		delete process.env.PI_ROAM_LOCAL_PI_ENV;
 		assert.throws(
 			() => localMode(undefined, "win32"),
-			/on Windows needs a pi-env daemon.*PI_ROAM_PI_ENV_DAEMONS.*npm run build:daemon/,
+			/on Windows needs a a-pi-env daemon.*PI_ROAM_PI_ENV_DAEMONS.*npm run build:daemon/,
 			"Windows without a daemon throws",
 		);
 	});
 });
 
-/** pi-env's and Node's classes as a facet's API gives them. */
+/** a-pi-env's and Node's classes as a facet's API gives them. */
 const CLASSES = {
 	Connection,
 	DaemonCommandsExecutionEnv,
@@ -90,7 +90,7 @@ function daemon(): string {
 	const found = piEnvDaemons().local;
 	assert.ok(
 		found !== undefined,
-		"no pi-env daemon: set PI_ROAM_PI_ENV_DAEMONS, or run `npm run build:daemon` in packages/env",
+		"no a-pi-env daemon: set PI_ROAM_PI_ENV_DAEMONS, or run `npm run build:daemon` in packages/env",
 	);
 	return found;
 }
@@ -108,7 +108,7 @@ describe("This device's environments with the daemon's commands", () => {
 	let envs: ThisDeviceEnvs | undefined;
 
 	beforeEach(async () => {
-		dir = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-local-mode-")));
+		dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-local-mode-")));
 	});
 
 	afterEach(async () => {
@@ -133,7 +133,7 @@ describe("This device's environments with the daemon's commands", () => {
 	});
 
 	it("are ready once the daemon answered: one that can't start refuses them", { skip: WINDOWS }, async () => {
-		const script = join(dir, "daemons", "pi-env");
+		const script = join(dir, "daemons", "a-pi-env");
 		await mkdir(join(script, ".."));
 		await writeFile(script, "#!/bin/sh\nexit 3\n");
 		await chmod(script, 0o755);
@@ -151,7 +151,7 @@ describe("This device's environments on Windows", { skip: !WINDOWS }, () => {
 		for (const mode of [{ kind: "node" }, { kind: "listing", daemon: DAEMON }] as const) {
 			assert.throws(
 				() => thisDeviceEnvs(mode, CLASSES),
-				/on Windows runs commands and programs only through pi-env's daemon/,
+				/on Windows runs commands and programs only through a-pi-env's daemon/,
 				`mode ${mode.kind} refused on Windows`,
 			);
 		}

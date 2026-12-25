@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { idOf } from "@earendil-works/pi-roam/v1";
-import { ComputerIcon, useRegistry } from "@earendil-works/pi-roam/v1/web";
-import { PageRoot } from "@earendil-works/pi-roam/v1/web/kit";
+import { idOf } from "@dani-k-51/a-pi-roam/v1";
+import { ComputerIcon, useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+import { PageRoot } from "@dani-k-51/a-pi-roam/v1/web/kit";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import probeWeb from "../../../test/plugins/things-probe/web.tsx";

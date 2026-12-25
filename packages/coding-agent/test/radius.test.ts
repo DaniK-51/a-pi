@@ -1,13 +1,13 @@
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { InMemoryModelsStore } from "@earendil-works/pi-ai";
-import * as providers from "@earendil-works/pi-ai/providers/all";
+import { InMemoryModelsStore } from "@dani-k-51/a-pi-ai";
+import * as providers from "@dani-k-51/a-pi-ai/providers/all";
 import {
 	DEFAULT_RADIUS_GATEWAY,
 	getRadiusAllModelsFromConfig,
 	getRadiusModelsFromConfig,
-} from "@earendil-works/pi-ai/providers/radius-config";
+} from "@dani-k-51/a-pi-ai/providers/radius-config";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthStorage } from "../src/core/auth-storage.ts";
 import { ModelRuntime } from "../src/core/model-runtime.ts";
@@ -121,7 +121,7 @@ describe("Radius provider", () => {
 		expect((await modelsStore.read(RADIUS_PROVIDER_ID))?.models).toHaveLength(1);
 		const radiusRequest = vi
 			.mocked(fetch)
-			.mock.calls.find(([url]) => String(url) === "https://radius.pi.dev/v1/config");
+			.mock.calls.find(([url]) => String(url) === "https://radius.github.com/DaniK-51/a-pi/v1/config");
 		expect(radiusRequest?.[1]?.headers).toMatchObject({ authorization: "Bearer access-token" });
 	});
 
@@ -161,7 +161,7 @@ describe("Radius provider", () => {
 		});
 
 		expect(runtime.getAvailableSnapshot().filter((model) => model.provider === RADIUS_PROVIDER_ID)).toEqual([]);
-		expect(fetchSpy.mock.calls.some(([url]) => String(url).includes("radius.pi.dev/v1/config"))).toBe(false);
+		expect(fetchSpy.mock.calls.some(([url]) => String(url).includes("radius.github.com/DaniK-51/a-pi/v1/config"))).toBe(false);
 	});
 
 	it("warns once per switch from membership to PAYG on the same Radius model", async () => {

@@ -1,4 +1,4 @@
-// Auth's server contract (`@earendil-works/pi-roam/v1/server/auth`): sign-in flows, per-person attempts, the handoff to the
+// Auth's server contract (`@dani-k-51/a-pi-roam/v1/server/auth`): sign-in flows, per-person attempts, the handoff to the
 // vault and browser returns.
 
 import {
@@ -21,8 +21,8 @@ import {
 	ThingId,
 	union,
 	unknown,
-} from "@earendil-works/pi-roam/v1";
-import { MAX_SECRET_VALUE_BYTES, Secrets } from "@earendil-works/pi-roam/v1/server/secrets";
+} from "@dani-k-51/a-pi-roam/v1";
+import { MAX_SECRET_VALUE_BYTES, Secrets } from "@dani-k-51/a-pi-roam/v1/server/secrets";
 import { Attempt, AttemptId, FlowName, PromptId, SignInWay } from "./contract.ts";
 import { authPlugin } from "./plugin.ts";
 
@@ -61,9 +61,9 @@ export const OAuthReturnReceiver = authPlugin.registry<OAuthReturnHandler, OAuth
 );
 
 /**
- * What a flow asks and tells the person while it runs (pi-ai's login interaction). An attempt that knows the page's
+ * What a flow asks and tells the person while it runs (a-pi-ai's login interaction). An attempt that knows the page's
  * origin (`browserOrigin`) also catches the browser's redirect (`catchRedirect`) on Pi's own callback route, where the
- * provider accepts that address: pi-ai's browser flows take it as they are.
+ * provider accepts that address: a-pi-ai's browser flows take it as they are.
  */
 export type CredentialInteraction = {
 	readonly signal: AbortSignal;
@@ -85,14 +85,14 @@ export type CredentialMethod = { readonly method: string; readonly label: Messag
  * a thing is started by its kind's server code (`CredentialSignIns.start`), behind the thing's own tick, so a flow
  * checks no person. An attempt makes nothing: whoever adopts it checks the person may (a make's Make, a tick).
  * `failures` says whose words its failures are: `own`, written for the person (the MCP server's), shown as they are;
- * `pi-ai` (the default), pi-ai's login's, written for a terminal and possibly carrying what a provider's server answered,
- * so Auth passes on only what its table of pi-ai's failures keeps and says any other in general words. The default is
+ * `a-pi-ai` (the default), a-pi-ai's login's, written for a terminal and possibly carrying what a provider's server answered,
+ * so Auth passes on only what its table of a-pi-ai's failures keeps and says any other in general words. The default is
  * the safe one: a flow that forgets to say loses its wording, never leaks a provider's answer (a token endpoint's body).
  */
 export type CredentialFlow = {
 	readonly flow: FlowName;
 	readonly methods: readonly CredentialMethod[];
-	readonly failures?: "pi-ai" | "own";
+	readonly failures?: "a-pi-ai" | "own";
 	run(
 		interaction: CredentialInteraction,
 		options: {

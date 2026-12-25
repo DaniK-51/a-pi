@@ -8,7 +8,7 @@ kind's page side), §18 (components and hooks), §21 (views, apps, the address, 
 | File | What |
 | --- | --- |
 | your `web.tsx` | `defineFacet((host, self) => …)`: `thingPage`, `workspacePage`, `workspaceView`, `appView`, `toolCard`, `pageHold`, `Components`, `Translations` |
-| `src/web/page.tsx` (base) | starts the history owner, follows the links to the page's own addresses (`followLinks`), renders `PageRoot` (the chrome's `frame.tsx`: every `pageHold`, the bars, `PageView`); once the plugins loaded and none fills it (the chrome's web facet failed to build, threw in this browser, or isn't installed), a notice (`no-root.tsx`) with the command line's repair (`pi-roam status`, the server's log, `pi-roam apply`, reload) instead of a blank page; sends what the page hits while it runs (a render error, an uncaught error or rejection, a `reportError`) to the server, which shows it to the owner and the agents under the plugin that threw it (`web/page-errors.ts`, target-api §21): a plugin catches nothing for it |
+| `src/web/page.tsx` (base) | starts the history owner, follows the links to the page's own addresses (`followLinks`), renders `PageRoot` (the chrome's `frame.tsx`: every `pageHold`, the bars, `PageView`); once the plugins loaded and none fills it (the chrome's web facet failed to build, threw in this browser, or isn't installed), a notice (`no-root.tsx`) with the command line's repair (`a-pi-roam status`, the server's log, `a-pi-roam apply`, reload) instead of a blank page; sends what the page hits while it runs (a render error, an uncaught error or rejection, a `reportError`) to the server, which shows it to the owner and the agents under the plugin that threw it (`web/page-errors.ts`, target-api §21): a plugin catches nothing for it |
 | `src/things/page-view.ts`, `view-host.ts` | the page host: which app or view draws the address, an arrival address resolved; links and moves to a target (`useLinks`) |
 | `src/things/modal-routes.ts`, `modal-route-view.ts` | modal routes (`modalRouteView`, the `ModalRoutes` registry) and what the page draws over its main area (`useModalRouteView`); the chrome's `modal-route-host.tsx` draws it |
 | `src/api/v1/web/{held,held-store,access,action,read-tracker,page-slot,route,links,sheet,page-history,popup,viewport}.ts` (base) | holds and the page's store of references, their snapshots (`read`, `can`, `plain`), actions on a hold (`useAction`), the read-but-never-used check, page slots, the address, the link base and the links' listener, sheets, history, menus, the phone form |
@@ -213,9 +213,9 @@ switch (hold.kind) {
   `held.can.write`), not a wider hold. Each hook call records which members of `held.data` are got (in render, in an
   effect or a handler, in a child given `held` or `held.data`), and at its component's unmount, or when the page
   hides, each member read and never got is reported once (`reportWarning`, `/v1`):
-  `pi-roam: <component> reads "<member>" but never uses it: it re-renders on every change to it. Drop it from read.` The
+  `a-pi-roam: <component> reads "<member>" but never uses it: it re-renders on every change to it. Drop it from read.` The
   component is named by its registration (a kind's view or Settings part) or by the hook's call site: in a component
-  test the component's function and file; in a Pi's page its minified name and its line and column in the
+  test the component's function and file; in a A-Pi's page its minified name and its line and column in the
   combined plugins file, which carries no source map (the code around that column names the plugin and the component;
   a base hook called from a plugin names the plugin's caller). Tests fail on it ([testing.md](testing.md)). A member a
   component uses in a branch it
@@ -329,7 +329,7 @@ A wave is the requests the page sends before reading an answer; each costs a rou
 link 2, Back to the document within the linger 1 (open its text again). The session defaults commands' background
 list of places is counted separately: nothing drawn waits for its answer.
 
-- Page-wide data (the person, Pi, the owner's plugins) is a `pageHold(self, Hold)`: a component that holds through
+- Page-wide data (the person, A-Pi, the owner's plugins) is a `pageHold(self, Hold)`: a component that holds through
   `useHeld` and renders nothing, rendered by the frame from the page's start. It goes out in the first wave.
   The things plugin holds `PublicBase` this way: Copy link in a view and drags from the coding rail read the same live
   reference through `usePublicHref()` without fetching it on each open. The hook answers `undefined` until that
@@ -349,7 +349,7 @@ list of places is counted separately: nothing drawn waits for its answer.
   context; a drawer holding its own lists fetches again on an open after the linger let them go
   ([apps.md](apps.md)).
 - A page hold that walks levels (one hold per level, each from the last one's answer) adds a wave per level to every
-  reload: keep chains out of page holds; hold page-wide objects there (the app tiles read only `Apps`, Pi and
+  reload: keep chains out of page holds; hold page-wide objects there (the app tiles read only `Apps`, A-Pi and
   `DefaultApp`).
 
 ## A thing that goes away, optimistic UI
@@ -395,7 +395,7 @@ const remove = (note: NoteId) =>
 `run` takes one call at a time. A second call while one is out (a double press, two presses in one turn) answers
 `{ kind: "busy" }` at once and runs nothing. Disabling a control on `action.pending` is for looks only; correctness
 doesn't depend on it. A busy answer is reported once per visit (`reportWarning`, as a member read and never used is),
-naming where `run` was called: `pi-roam: <caller>: run answered busy: a call of this visit was still out. A call meant
+naming where `run` was called: `a-pi-roam: <caller>: run answered busy: a call of this visit was still out. A call meant
 to overlap uses action.overlap.` A deliberate single write pressed twice says it once; a call meant to overlap written
 with `run` shows at its first refusal. Tests fail on it unless they allow the page's warnings
 ([testing.md](testing.md)).
@@ -605,7 +605,7 @@ and its `held` are new when its state, its grant or a member it reads changes, a
 counts by identity (a target, a filter's `kind`, `useMove`'s `moved`): keep it in a constant or a memo; ids, texts,
 `params` and `read` count by value.
 
-- **How Pi Roam keeps it.** A hook reading a hold or a list answers an answer built once per change at the source and
+- **How A-Pi Roam keeps it.** A hook reading a hold or a list answers an answer built once per change at the source and
   shared by every reader: `answerCache` (`src/api/v1/web/answer-cache.ts`, the base's) builds a list's
   `{ kind: "ready", rows }` once per value the list tells, `held.ts` a `Held` once per reference, grant, read set and
   read values (`access.ts`). A hook composing several answers, or a component's own state, memoizes over them
@@ -737,9 +737,9 @@ useEffect(() => setParentSummary(summary), [summary]); // the parent renders, th
   replacement places the items by their `id` (`<TitleBarItem id="acme.fonts">`), drops the account or the title.
 
   ```tsx
-  import { defineFacet } from "@earendil-works/pi-roam/v1";
-  import { pageHold } from "@earendil-works/pi-roam/v1/web";
-  import { TitleBarItem } from "@earendil-works/pi-roam/v1/web/chrome";
+  import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
+  import { pageHold } from "@dani-k-51/a-pi-roam/v1/web";
+  import { TitleBarItem } from "@dani-k-51/a-pi-roam/v1/web/chrome";
 
   function FontHold() {
   	return (
@@ -800,7 +800,7 @@ useEffect(() => setParentSummary(summary), [summary]); // the parent renders, th
   the controls in the row:
 
   ```tsx
-  import { useTitleRowRegion } from "@earendil-works/pi-roam/v1/web/chrome";
+  import { useTitleRowRegion } from "@dani-k-51/a-pi-roam/v1/web/chrome";
   import { type ReactNode, useState } from "react";
 
   function RowControls({ className, children }: { className: string; children: ReactNode }) {
@@ -963,7 +963,7 @@ The base does all of it; a plugin does nothing for it.
 
 | What | Where |
 | --- | --- |
-| the manifest, the Pi mark's icons, the service worker | `src/web/public/`, served to anyone by `src/installable.ts` (a home screen fetches them without the page's sign-in) |
+| the manifest, the A-Pi mark's icons, the service worker | `src/web/public/`, served to anyone by `src/installable.ts` (a home screen fetches them without the page's sign-in) |
 | the head's manifest, icons and bar colours | `INSTALLABLE_HEAD`, in `pageHtml` (`src/server.ts`) |
 | the CSP letting the page load the manifest and register the worker | `INSTALLABLE_CSP` (`manifest-src`, `worker-src`), the base's page facet |
 | the registration | `src/web/page.tsx` |
@@ -1056,9 +1056,9 @@ by the chrome's frame, named by the address's last query field, one at a time, o
 "Modal routes"):
 
 ```text
-/w/<pi>/<webshop>/<deploy-fix>?app=pi.coding.app                                  the session
-/w/<pi>/<webshop>/<deploy-fix>?app=pi.coding.app&modal=pi.chrome.me               the account over it: a step
-/w/<pi>/<webshop>/<deploy-fix>?app=pi.coding.app&modal=pi.chrome.me/sign-ins      a section chosen: in place
+/w/<a-pi>/<webshop>/<deploy-fix>?app=pi.coding.app                                  the session
+/w/<a-pi>/<webshop>/<deploy-fix>?app=pi.coding.app&modal=pi.chrome.me               the account over it: a step
+/w/<a-pi>/<webshop>/<deploy-fix>?app=pi.coding.app&modal=pi.chrome.me/sign-ins      a section chosen: in place
 Back, the close button or Escape                                                  the session, as it was
 Forward                                                                           the modal route again, at Sign-ins
 ```
@@ -1112,14 +1112,14 @@ Escape closes the innermost first.
 ## The address and links
 
 ```text
-/w/<pi>/<…>/<ws>[/t/<thing> | /p/<person> | /g/<group>][/settings][/-/<piece>][?app=<app> | ?view=<view>]
+/w/<a-pi>/<…>/<ws>[/t/<thing> | /p/<person> | /g/<group>][/settings][/-/<piece>][?app=<app> | ?view=<view>]
 /at/w/<ws>[/t/<thing> | /p/<person> | /g/<group>][/settings][/-/<piece>][?from=<app> | ?app=<app> | ?view=<view>]
 …[?|&]modal=<id>[/<segment>…]                 after either (and home's), last: a modal route over that page
 ```
 
 The first is the full address: `?app=` names the app drawing the main area (target §21), `?view=` a view and no app;
-the path is every workspace id from Pi down, any other path is "Not available" (never `/w/<id>` for anything below
-Pi; `/w/<pi>` is Pi's own path). `/settings` is the generic Settings face, whatever app the path picks. The second is
+the path is every workspace id from A-Pi down, any other path is "Not available" (never `/w/<id>` for anything below
+A-Pi; `/w/<a-pi>` is A-Pi's own path). `/settings` is the generic Settings face, whatever app the path picks. The second is
 a target's **arrival address**: its ids alone, what a link names. The page holds the target's `Locate` (the one it
 holds for any address of the target), and once it answers it replaces the arrival address in place with the full one
 (one history step for the click; the same `Locate`, never a second): "Not available" at the arrival address where it
@@ -1131,7 +1131,7 @@ is denied, Back returning.
 const links = useLinks(); // one object while the drawing app, the link base and the nearest view host stay
 <a href={links.href({ kind: "workspace", workspace: row.workspace })}>{row.name}</a>; // /at/w/<id>?from=<app>, no read
 <a href={links.href(space, { kind: "piece", piece: herdRoute.format({ kind: "space", tab }) })}>{name}</a>; // pins Herd
-<Button onClick={() => links.open(pi, { kind: "settings" })}>Settings</Button>; // a move, the same rule
+<Button onClick={() => links.open(a-pi, { kind: "settings" })}>Settings</Button>; // a move, the same rule
 ```
 
 | `to` | Where it goes |
@@ -1148,7 +1148,7 @@ const links = useLinks(); // one object while the drawing app, the link base and
   object per row, and nothing bounds the holds a page makes.
 - **`open`** moves through the nearest view host: a host showing targets in its own parts (an app's panes) provides
   one (`ViewHostProvider`, `ViewHost { open }`); with none, the page navigates: straight to the full address
-  where the target's workspace is on the path the page shows (no read: the gear to Pi), else to the arrival address.
+  where the target's workspace is on the path the page shows (no read: the gear to A-Pi), else to the arrival address.
   **`replace`** is the same in place of the current entry (an app correcting an arriving address into its own form:
   a push would leave a wrong Back step); under a provider, which keeps no history of the page's, it is the provider's
   `open`.
@@ -1271,14 +1271,14 @@ type PlaceEntry = {
 ```
 
 `order` is on a registry only where its owner's entries sit among the plugins' (the coding rail's Search 2, Pinned 10,
-Places 50, Archive 90; This Pi's Plugins 10, Policy 11: each owner documents its numbers with the registry, so a plugin
+Places 50, Archive 90; This A-Pi's Plugins 10, Policy 11: each owner documents its numbers with the registry, so a plugin
 places itself between them); everywhere else entries come in plugin order. The place registries: `CodingRailSections`
 (`/v1/web/coding`: the rail's `header` and `body`), `SessionParts` (`/v1/web/transcript`: a session frame's `header`, a
 view of its area, `side`), `ComposerParts` (`/v1/web/transcript`: buttons at `controls`, `footer` and `below`, how files
 upload at `attach`; completions at `suggestions` with fields of their own instead of a `component`), `HomeParts`
 (`/v1/web/home`: a `tile` after Coding), `ProfileRows` (`/v1/web/preferences`: a row of the person's `profile`),
-`PiSettings` (`/v1/web`: a row of Pi's Settings face in `this-pi`, its owners' This Pi, the chrome's Plugins 10 and
-Policy 11 among them, or in `things`, after Pi's things), `MachineSettingsParts` (`/v1/web/environments`: the `end` of
+`PiSettings` (`/v1/web`: a row of A-Pi's Settings face in `this-a-pi`, its owners' This A-Pi, the chrome's Plugins 10 and
+Policy 11 among them, or in `things`, after A-Pi's things), `MachineSettingsParts` (`/v1/web/environments`: the `end` of
 every machine's Settings part) and `PublicAddressParts` (`/v1/web/things`: where a link would work only on this device,
 under an invite link at `invite`, drawn by the things plugin's invite sheet, and in "Sign in another device" at
 `device`, drawn by the sign-in plugin's panel; by `order`, though no entry is the drawer's own, so that Radius's way,
@@ -1465,9 +1465,9 @@ page twice.
 **A menu that survives Back, or lets keys through to the view under it.**
 
 ```tsx
-import { Menu } from "@earendil-works/elanor-react"; // wrong: Elanor's own
+import { Menu } from "@dani-k-51/elanor-react"; // wrong: Elanor's own
 <Menu.Root>
-import { Menu } from "@earendil-works/pi-roam/v1/web"; // right: its root takes `usePopup`, its popup is a modal scope
+import { Menu } from "@dani-k-51/a-pi-roam/v1/web"; // right: its root takes `usePopup`, its popup is a modal scope
 <Menu.Root>
 ```
 

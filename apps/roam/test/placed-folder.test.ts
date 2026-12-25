@@ -14,15 +14,15 @@ import { mkdir, mkdtemp, readdir, realpath, rm, symlink, writeFile } from "node:
 import { tmpdir } from "node:os";
 import { join, win32 } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, isFullPath } from "@earendil-works/pi-roam/v1";
-import { NodeExecutionEnv, placedFolder } from "@earendil-works/pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, isFullPath } from "@dani-k-51/a-pi-roam/v1";
+import { NodeExecutionEnv, placedFolder } from "@dani-k-51/a-pi-roam/v1/server";
 
 /** The test's own folder, as this machine spells it. */
 let root: string;
 let env: NodeExecutionEnv;
 
 beforeEach(async () => {
-	root = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-placed-")));
+	root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-placed-")));
 	env = new NodeExecutionEnv({ cwd: root });
 });
 
@@ -143,7 +143,7 @@ describe("by the system's own rules", () => {
 		const work = await folder("Work");
 		assert.equal(await placed(`${root.replaceAll("\\", "/")}/WORK/`), work);
 		// The temporary folder as Windows hands it out (`RUNNER~1` on a runner), placed by its long name.
-		const short = await mkdtemp(join(tmpdir(), "pi-roam-short-"));
+		const short = await mkdtemp(join(tmpdir(), "a-pi-roam-short-"));
 		assert.equal(await placed(short), await realpath(short));
 		await rm(short, { recursive: true, force: true });
 	});

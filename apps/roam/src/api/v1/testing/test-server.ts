@@ -13,8 +13,8 @@ import {
 	type PluginFacet,
 	type Watchable,
 	webSocketLink,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
+} from "@dani-k-51/chord";
+import type { Context } from "@dani-k-51/chord/context";
 import {
 	type AppApi,
 	CodeCache,
@@ -24,9 +24,9 @@ import {
 	type PluginScript,
 	type PluginsState,
 	type TestedPlugin,
-} from "@earendil-works/chord/plugins";
-import { createNodePiImages } from "@earendil-works/pi-durable/images/pi-images/node";
-import type { ImageProcessor } from "@earendil-works/pi-durable/tools";
+} from "@dani-k-51/chord/plugins";
+import { createNodePiImages } from "@dani-k-51/a-pi-durable/images/pi-images/node";
+import type { ImageProcessor } from "@dani-k-51/a-pi-durable/tools";
 import {
 	constant,
 	defineFacet,
@@ -38,9 +38,9 @@ import {
 	Server,
 	Session,
 	type SessionId,
-} from "@earendil-works/pi-roam/v1";
-import type { ApplyResult, ServerRuntime, WorkerState } from "@earendil-works/pi-roam/v1/server";
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+} from "@dani-k-51/a-pi-roam/v1";
+import type { ApplyResult, ServerRuntime, WorkerState } from "@dani-k-51/a-pi-roam/v1/server";
+import { InMemoryTelemetryContext } from "@dani-k-51/a-pi-telemetry";
 import { WebSocket } from "ws";
 import { callerKey, KINDS, type PiRoamPrincipal, SERVER, workerPrincipal } from "../../../app.ts";
 import { type ConfigReader, openConfig } from "../../../config/config-reader.ts";
@@ -129,7 +129,7 @@ export async function testPlugin(
 	// The test's own folder: its directories and This device's home inside, so its close removes only what it made and
 	// nothing works in the real home. Real paths, private, as `ServerRuntime` promises (on macOS the temporary folder is
 	// behind a link).
-	const own = await realpath(await mkdtemp(join(tmpdir(), "pi-roam-test-plugin-")));
+	const own = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-test-plugin-")));
 	const dirs = testDirs(own);
 	for (const made of [dirs.data, dirs.state, dirs.cache]) await mkdir(made, { mode: 0o700 });
 	const dir = dirs.data;
@@ -304,7 +304,7 @@ function workerStubs(
 		dir,
 		idleMs: facet.idleMs ?? IDLE_MS,
 		images,
-		// From source and from an install's compiled API alike, pi-codemode finds its own worker file.
+		// From source and from an install's compiled API alike, a-pi-codemode finds its own worker file.
 		codemode: { worker: undefined },
 		close: facet.close ?? (() => {}),
 	});
@@ -407,7 +407,7 @@ export type TestServerOptions = {
 	readonly idleMs?: number;
 	/**
 	 * Where its server fetches live model catalogs (`ServerRuntime.modelCatalogOrigin`: a test's stand-in); none by
-	 * default, so no test reaches pi.dev: a provider's models are its shipped ones and its saved catalog.
+	 * default, so no test reaches github.com/DaniK-51/a-pi: a provider's models are its shipped ones and its saved catalog.
 	 */
 	readonly modelCatalogOrigin?: string;
 	/**
@@ -417,13 +417,13 @@ export type TestServerOptions = {
 	readonly admin?: { readonly folder: string };
 	/**
 	 * A shared plugin root of the test's own, the family folder's `plugins/` (`~/.config/pi/plugins`) every Pi of a
-	 * machine loads: given, it and the Pi's own root (`userRoot`) are one stack, the Pi's own first, as `pi-roam server`
+	 * machine loads: given, it and the Pi's own root (`userRoot`) are one stack, the Pi's own first, as `a-pi-roam server`
 	 * lays them out (of two copies of a plugin's name, the Pi's own loads and the shared one is shadowed); none by
 	 * default.
 	 */
 	readonly sharedRoot?: string;
 	/**
-	 * As under a supervisor (`pi-roam start`): Restart is offered, and what the server asks its supervisor for is told
+	 * As under a supervisor (`a-pi-roam start`): Restart is offered, and what the server asks its supervisor for is told
 	 * here, nothing ending. By default none runs it.
 	 */
 	readonly supervised?: (end: ServerEnd) => void;
@@ -484,7 +484,7 @@ export type TestServer = {
 	 */
 	count(name: string): number;
 	/**
-	 * Builds the changed plugins and rolls them out through the base's one apply path, as `pi-roam apply` does: the
+	 * Builds the changed plugins and rolls them out through the base's one apply path, as `a-pi-roam apply` does: the
 	 * rollout and the apply's record. Reading `comparison` or `restartNeeded` on either requires recorded bases.
 	 */
 	apply(context: Context): Promise<ApplyResult>;
@@ -570,10 +570,10 @@ async function startTestServer(
 	context: Context,
 ): Promise<TestServer> {
 	// A real path, as the server makes its data directory (on macOS the temporary folder is behind a link).
-	const root = owned ?? (await realpath(await mkdtemp(join(tmpdir(), "pi-roam-test-"))));
+	const root = owned ?? (await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-test-"))));
 	const dataDir = options.dataDir ?? join(root, "data");
 	const home = await homeIn(root);
-	const tested = await mkdtemp(join(tmpdir(), "pi-roam-tested-"));
+	const tested = await mkdtemp(join(tmpdir(), "a-pi-roam-tested-"));
 	// The copies of built-ins and the test model provider: Pi's own plugins, from a root of links of their own, kept with
 	// the server's own folder across a restart (what a test put there still loads), removed with it.
 	const shippedLinks = join(root, "shipped");
@@ -814,7 +814,7 @@ export async function omittedNames(builtIn: string, leaveOut: readonly string[])
 
 /**
  * The API a server whose built-in root is `builtIn` builds against: Pi Roam's, with the built-in contracts
- * (`@earendil-works/pi-roam/v1/<plugin>`, `/v1/<facet>/<plugin>`) resolved in `builtIn` instead of Pi Roam's own
+ * (`@dani-k-51/a-pi-roam/v1/<plugin>`, `/v1/<facet>/<plugin>`) resolved in `builtIn` instead of Pi Roam's own
  * `plugins/`. Its `package.json` gets Pi Roam's contract patterns rebased onto it (`./plugins/*` becomes `./*`), so a
  * copy's plugins import the copy's contracts: an edit of one reaches its importers, and every build finds them in the
  * root it was given (watched from the start). Pi Roam's own built-in root keeps Pi Roam's API.

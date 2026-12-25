@@ -7,9 +7,9 @@
 // with its comments, or one picked file's in a long range or a new folder). A wide pane puts them side by side; a narrow one folds the navigator into a bar over the diffs. The pane
 // reads the repository as it opens, on Refresh and at each end of the agent's turn.
 
-import { Button, IconButton, SegmentedControl, Text, Tooltip } from "@earendil-works/elanor-react";
-import { type Context, type SessionId, uuidv7 } from "@earendil-works/pi-roam/v1";
-import type { ConversationKey, Location } from "@earendil-works/pi-roam/v1/harness";
+import { Button, IconButton, SegmentedControl, Text, Tooltip } from "@dani-k-51/elanor-react";
+import { type Context, type SessionId, uuidv7 } from "@dani-k-51/a-pi-roam/v1";
+import type { ConversationKey, Location } from "@dani-k-51/a-pi-roam/v1/harness";
 import {
 	CallSplitIcon,
 	ChevronLeftIcon,
@@ -26,9 +26,9 @@ import {
 	useWarmCodeColors,
 	ViewAgendaIcon,
 	ViewColumn2Icon,
-} from "@earendil-works/pi-roam/v1/web";
-import { ConversationPicker, TimeAgo, useConversationLocation } from "@earendil-works/pi-roam/v1/web/sessions";
-import type { SidePartProps } from "@earendil-works/pi-roam/v1/web/transcript";
+} from "@dani-k-51/a-pi-roam/v1/web";
+import { ConversationPicker, TimeAgo, useConversationLocation } from "@dani-k-51/a-pi-roam/v1/web/sessions";
+import type { SidePartProps } from "@dani-k-51/a-pi-roam/v1/web/transcript";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type Thread, threadsOf } from "./anchors.ts";
 import { type Review, StaleReview, ThreadCard } from "./comments.tsx";

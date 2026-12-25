@@ -1,22 +1,22 @@
-# pi-env http
+# a-pi-env http
 
-`pi-env http` makes HTTP requests from the machine it runs on, for a client on another machine. A client (Pi Roam)
-reaches a machine through a pi-env connection, but some servers are reachable only from that machine: a server on its
-`localhost`, or one inside a VPN the machine is on. Through `pi-env http`, the client's requests leave from the machine
+`a-pi-env http` makes HTTP requests from the machine it runs on, for a client on another machine. A client (A-Pi Roam)
+reaches a machine through a a-pi-env connection, but some servers are reachable only from that machine: a server on its
+`localhost`, or one inside a VPN the machine is on. Through `a-pi-env http`, the client's requests leave from the machine
 and reach those servers as a program running there would.
 
-Example: Pi Roam runs on a laptop; the machine `gpu` is inside a company VPN; an MCP server is at
-`https://mcp.corp.internal/mcp`. The laptop can't resolve that name. Pi Roam starts `pi-env http` on `gpu` through its
-existing pi-env connection and sends `POST https://mcp.corp.internal/mcp` to it; the request leaves from `gpu`, inside
+Example: A-Pi Roam runs on a laptop; the machine `gpu` is inside a company VPN; an MCP server is at
+`https://mcp.corp.internal/mcp`. The laptop can't resolve that name. A-Pi Roam starts `a-pi-env http` on `gpu` through its
+existing a-pi-env connection and sends `POST https://mcp.corp.internal/mcp` to it; the request leaves from `gpu`, inside
 the VPN, and the response comes back over the same connection.
 
-It is a generic carrier: it knows HTTP, not MCP or any other protocol on top of it. Pi Roam's first user is MCP servers
+It is a generic carrier: it knows HTTP, not MCP or any other protocol on top of it. A-Pi Roam's first user is MCP servers
 named by URL in `mcp.json` files, with their OAuth sign-in; others (model providers only the machine reaches, fetching
 internal documents) can use the same.
 
 ## Why a mode, not an operation
 
-`pi-env http` is a second mode of the same binary, like `pi-env hold`, not an operation of `pi-env serve`:
+`a-pi-env http` is a second mode of the same binary, like `a-pi-env hold`, not an operation of `a-pi-env serve`:
 
 - The protocol of `serve` and the agent's sessions stays as it is; a client that never uses HTTP pays nothing.
 - The client starts it through the existing `process` operation ([protocol.md](protocol.md)), so it works over every
@@ -27,7 +27,7 @@ internal documents) can use the same.
 ## Starting it
 
 ```text
-pi-env http --token <hex>
+a-pi-env http --token <hex>
 ```
 
 It speaks the wire protocol of [protocol.md](protocol.md) on stdin and stdout: the sync line `PI-ENV <token>\n`, the
@@ -37,7 +37,7 @@ same frames, cancellation and liveness (pings every 5 s; it exits 30 s after rec
 
 The client finds the binary through `hello`, which reports `exe`, the full path of the running binary, in every mode.
 Over SSH the client knows the path it deployed to; on a Radius machine the agent's binary was installed by its owner
-(`install` copies it to `<data>/bin/pi-env`), so the client asks.
+(`install` copies it to `<data>/bin/a-pi-env`), so the client asks.
 
 ## Operations
 
@@ -125,7 +125,7 @@ needs one.
   readers (`daemon/src/http1.rs`) and TCP and TLS connect (`daemon/src/net.rs`) with the agent.
 - TypeScript: `src/http.ts`, exported from the package.
   - `connectionFetch(connection, options)` is what a client normally uses: a `ConnectionFetch` with a standard
-    `fetch(input, init)` whose requests leave from the connection's machine, and `close()`. It starts `pi-env http` at
+    `fetch(input, init)` whose requests leave from the connection's machine, and `close()`. It starts `a-pi-env http` at
     the first request, and starts it again for the next request after the program ended or a request failed as lost
     (the connection starts its daemon again as for every request). A request that failed is never sent again: its
     outcome is the caller's to judge. `close()` ends the program; later requests fail.

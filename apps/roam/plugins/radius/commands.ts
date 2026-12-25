@@ -1,4 +1,4 @@
-// The Radius plugin's server commands (`ServerCommands`), for `pi-roam` and the desktop apps. They are the owner's,
+// The Radius plugin's server commands (`ServerCommands`), for `a-pi-roam` and the desktop apps. They are the owner's,
 // over the data directory's socket. The sign-in's: `radius-status`, `radius-login` (by device code; with `{
 // "attempt", "remote" }` under an id its command follows it by, also turning remote access on once approved; with `{ "way":
 // "browser" }` by the system browser, which Radius returns to the Pi's own callback), `radius-logout` and `radius-remote`
@@ -10,7 +10,7 @@
 // `radius-status` also names what a desktop app needs beside the sign-in: the Radius server id this Pi registered as
 // and the name an owner gave it at Radius (an app shows one Pi, by that name, where it reaches it through the socket
 // and Radius lists it too) and the address of the Radius thing's Settings face (where an app sends the owner to sign
-// in), and what `pi-roam login` prints: whether remote access is on and how it stands (its status names the Pi's page
+// in), and what `a-pi-roam login` prints: whether remote access is on and how it stands (its status names the Pi's page
 // in Radius once online), the sign-in the Pi has, also while a new one waits, and how the command's own one ended.
 
 import {
@@ -31,8 +31,8 @@ import {
 	str,
 	union,
 	until,
-} from "@earendil-works/pi-roam/v1";
-import { OneThing, ServerCommands, Things } from "@earendil-works/pi-roam/v1/server";
+} from "@dani-k-51/a-pi-roam/v1";
+import { OneThing, ServerCommands, Things } from "@dani-k-51/a-pi-roam/v1/server";
 import { RadiusAccountSignIn } from "./account-sign-in.ts";
 import type { CommandAttempt, CommandSignInState, CommandStart } from "./command-sign-in.ts";
 import { RadiusAccess } from "./contract.server.ts";

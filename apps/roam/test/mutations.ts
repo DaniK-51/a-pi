@@ -964,7 +964,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "the load still runs",
 	},
 	{
-		rule: "ERNDL-1893: `pi-roam restart` checks the new supervisor's load before it stops anything",
+		rule: "ERNDL-1893: `a-pi-roam restart` checks the new supervisor's load before it stops anything",
 		file: "src/start-check.ts",
 		find: "return checked(checkout, [serverLoad(checkout), workerLoad(checkout), supervisor], context);",
 		replace: "return checked(checkout, [serverLoad(checkout), workerLoad(checkout)], context);",
@@ -1008,7 +1008,7 @@ const MUTATIONS: readonly Mutation[] = [
 	{
 		rule: "a PI_ROAM_PI_ENV_DAEMONS naming no directory throws",
 		file: "src/daemons.ts",
-		find: "throw new Error(`pi-roam: PI_ROAM_PI_ENV_DAEMONS names no directory",
+		find: "throw new Error(`a-pi-roam: PI_ROAM_PI_ENV_DAEMONS names no directory",
 		replace: "return named;\n\t\tvoid new Error(`",
 		tests: ["test/daemons.test.ts"],
 		fails: "a variable naming no directory throws",
@@ -1046,12 +1046,12 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "an empty, a partly executable and a linked daemon are missing",
 	},
 	{
-		rule: "a release refuses a workspace without pi-env before it removes anything",
+		rule: "a release refuses a workspace without a-pi-env before it removes anything",
 		file: "scripts/release-local.ts",
 		find: "if (env === undefined) throw new Error(",
 		replace: "if (env === undefined) return prepareOutput(out, force);\n\tif (env === undefined) throw new Error(",
 		tests: ["test/release-local.test.ts"],
-		fails: "the preflight refuses a workspace without pi-env",
+		fails: "the preflight refuses a workspace without a-pi-env",
 	},
 	{
 		rule: "a release's install hoists a package whose name comes at one version, as npm does",
@@ -1775,8 +1775,8 @@ const MUTATIONS: readonly Mutation[] = [
 	{
 		rule: "ERNDL-1059: a holder's proof answers its own nonce only",
 		file: "src/local-pipe.ts",
-		find: '.update("pi-roam-channel-v1\\0").update(nonce)',
-		replace: '.update("pi-roam-channel-v1\\0")',
+		find: '.update("a-pi-roam-channel-v1\\0").update(nonce)',
+		replace: '.update("a-pi-roam-channel-v1\\0")',
 		tests: ["test/local-pipe.test.ts"],
 		fails: "another nonce: a replay",
 	},
@@ -1855,8 +1855,8 @@ const MUTATIONS: readonly Mutation[] = [
 	{
 		rule: "a picked port that is no port number is refused",
 		file: "src/files.ts",
-		find: 'if (!(typeof port === "number" && Number.isInteger(port) && port > 0 && port <= 65535)) {\n\t\tthrow new Error(`pi-roam: ',
-		replace: "if (false) {\n\t\tthrow new Error(`pi-roam: ",
+		find: 'if (!(typeof port === "number" && Number.isInteger(port) && port > 0 && port <= 65535)) {\n\t\tthrow new Error(`a-pi-roam: ',
+		replace: "if (false) {\n\t\tthrow new Error(`a-pi-roam: ",
 		tests: ["test/files.test.ts"],
 		fails: "a picked port of 0 is refused",
 	},
@@ -2007,15 +2007,15 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "kept before the supervisor ended",
 	},
 	{
-		rule: "pi-roam start says why a start failed, from the failure the supervisor kept",
+		rule: "a-pi-roam start says why a start failed, from the failure the supervisor kept",
 		file: "src/bin.ts",
-		find: "if (kept === undefined) return `pi-roam: the server did not start: it exited; see ",
-		replace: "if (true) return `pi-roam: the server did not start: it exited; see ",
+		find: "if (kept === undefined) return `a-pi-roam: the server did not start: it exited; see ",
+		replace: "if (true) return `a-pi-roam: the server did not start: it exited; see ",
 		tests: ["test/command.test.ts"],
 		fails: "the start says why it failed",
 	},
 	{
-		rule: "pi-roam config check exits 1 on a problem, an entry not applied or held, or an owner not heard",
+		rule: "a-pi-roam config check exits 1 on a problem, an entry not applied or held, or an owner not heard",
 		file: "src/bin.ts",
 		find: "if (check && !clean(output)) process.exitCode = 1;",
 		replace: "if (false) process.exitCode = 1;",
@@ -3316,7 +3316,7 @@ const MUTATIONS: readonly Mutation[] = [
 	{
 		rule: "a start whose plugins could not be read says so",
 		file: "src/observed-plugins.ts",
-		find: "`pi-roam: the plugins could not be read: ",
+		find: "`a-pi-roam: the plugins could not be read: ",
 		replace: "`",
 		tests: ["test/plugins-judgement.test.ts"],
 		fails: "the start says the plugins could not be read, and why",
