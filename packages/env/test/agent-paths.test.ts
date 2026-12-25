@@ -100,8 +100,8 @@ describe.skipIf(process.platform === "win32")("where the agent keeps its files",
 		}
 		expect(warned(["paths"])).toBe(
 			[
-				`a-pi-env: warning: XDG_DATA_HOME is ${env.XDG_DATA_HOME}, but a-pi-env keeps its files below ${join(home, ".local", "share")} whatever it says, so that every shell and service finds them`,
-				`a-pi-env: warning: XDG_STATE_HOME is ${env.XDG_STATE_HOME}, but a-pi-env keeps its files below ${join(home, ".local", "state")} whatever it says, so that every shell and service finds them`,
+				`pi-env: warning: XDG_DATA_HOME is ${env.XDG_DATA_HOME}, but pi-env keeps its files below ${join(home, ".local", "share")} whatever it says, so that every shell and service finds them`,
+				`pi-env: warning: XDG_STATE_HOME is ${env.XDG_STATE_HOME}, but pi-env keeps its files below ${join(home, ".local", "state")} whatever it says, so that every shell and service finds them`,
 				"",
 			].join("\n"),
 		);

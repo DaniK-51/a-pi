@@ -56,9 +56,9 @@ function connectTo(place: Place): Connection {
 	return connection;
 }
 
-/** The runtime folder of `place`'s daemons, `a-pi-env-<user>` (a uid on Unix, a hash of the SID on Windows). */
+/** The runtime folder of `place`'s daemons, `pi-env-<user>` (a uid on Unix, a hash of the SID on Windows). */
 function runtimeFolder(place: Place): string {
-	const name = readdirSync(place.tmpdir).find((entry) => entry.startsWith("a-pi-env-"));
+	const name = readdirSync(place.tmpdir).find((entry) => entry.startsWith("pi-env-"));
 	if (name === undefined) throw new Error(`no runtime folder in ${place.tmpdir}`);
 	return join(place.tmpdir, name);
 }
@@ -395,7 +395,7 @@ describe("kept terminals", () => {
 			await output.waitFor("ready");
 			expect(readdirSync(place.tmpdir)).toEqual([]);
 			const userTemp = execFileSync("/usr/bin/getconf", ["DARWIN_USER_TEMP_DIR"], { encoding: "utf8" }).trim();
-			const folder = join(userTemp, `a-pi-env-${process.getuid!()}`);
+			const folder = join(userTemp, `pi-env-${process.getuid!()}`);
 			const sockets = readdirSync(folder).filter((scopeFolder) =>
 				existsSync(join(folder, scopeFolder, `${terminal.kept}.sock`)),
 			);
@@ -480,7 +480,7 @@ describe("kept terminals", () => {
 		"refuses a runtime folder others may enter, and socket paths that are too long",
 		async () => {
 			const place = newPlace();
-			mkdirSync(join(place.tmpdir, `a-pi-env-${process.getuid!()}`), { mode: 0o755 });
+			mkdirSync(join(place.tmpdir, `pi-env-${process.getuid!()}`), { mode: 0o755 });
 			const connection = connectTo(place);
 			await expect(listTerminals(connection, "s")).rejects.toMatchObject({ code: "EACCES" });
 			await expect(

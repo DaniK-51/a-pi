@@ -237,7 +237,7 @@ export class FakeRelay {
 	#oauth(url: string, form: Record<string, string>): [number, Record<string, unknown>] {
 		const path = url.split("?")[0];
 		if (path === "/v1/oauth/device") {
-			if (form.client_id !== "a-pi-env" || form.scope !== "host offline_access")
+			if (form.client_id !== "pi-env" || form.scope !== "host offline_access")
 				return [400, { error: "invalid_scope" }];
 			if (this.servers.has(form.server_id ?? "")) return [400, { error: "server_id_claimed" }];
 			this.serverId = form.server_id;
@@ -256,7 +256,7 @@ export class FakeRelay {
 		if (path === "/v1/oauth/revoke") {
 			this.revokeRequests.push(form);
 			if (this.revokeStatus !== 200) return [this.revokeStatus, { error: "server_error" }];
-			if (form.client_id !== "a-pi-env") return [401, { error: "invalid_client" }];
+			if (form.client_id !== "pi-env") return [401, { error: "invalid_client" }];
 			// Revoking a host grant signs its machine out (RFC 7009: an unknown token is answered 200 as well).
 			if (this.#refresh.has(form.token ?? "")) {
 				this.revoke();
@@ -266,7 +266,7 @@ export class FakeRelay {
 		}
 		if (path !== "/v1/oauth/token") return [404, { error: "not_found" }];
 		this.tokenRequests.push(form);
-		if (form.client_id !== "a-pi-env") return [400, { error: "invalid_client" }];
+		if (form.client_id !== "pi-env") return [400, { error: "invalid_client" }];
 		if (form.grant_type === "urn:radius:params:oauth:grant-type:enrollment_code") {
 			const bound = this.reenrollCodes.get(form.code ?? "");
 			if (bound !== undefined && bound !== form.server_id)

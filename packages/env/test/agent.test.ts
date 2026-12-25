@@ -184,7 +184,7 @@ describe.skipIf(process.platform === "win32")("a-pi-env agent", () => {
 			expect(relay.tokenRequests.at(-1)).toMatchObject({ code, name: "test machine", server_id: relay.serverId });
 			expect(result.stderr).toContain("nohup");
 			expect(result.stderr).not.toContain("No user service manager");
-			const binary = join(state, "bin", "a-pi-env");
+			const binary = join(state, "bin", "pi-env");
 			expect(statSync(binary).mode & 0o111).not.toBe(0);
 			expect(readFileSync(binary).equals(readFileSync(daemon))).toBe(true);
 			const config = JSON.parse(readFileSync(join(state, "agent.json"), "utf8"));
@@ -451,10 +451,10 @@ describe.skipIf(process.platform === "win32")("a-pi-env agent", () => {
 			expect(browser.refused).toBe(1008);
 			expect((await relay.openChannel({ principal: OWNER, publicOrigin: PUBLIC_ORIGIN })).refused).toBe(1008);
 			const noHead = await relay.openChannel({ principal: OWNER });
-			noHead.channel?.send(JSON.stringify({ type: "a-pi-env", token: "NOT-HEX" }));
+			noHead.channel?.send(JSON.stringify({ type: "pi-env", token: "NOT-HEX" }));
 			expect((await noHead.channel?.closed)?.code).toBe(1008);
 			const textAfter = await relay.openChannel({ principal: OWNER });
-			textAfter.channel?.send(JSON.stringify({ type: "a-pi-env", token: "abc123" }));
+			textAfter.channel?.send(JSON.stringify({ type: "pi-env", token: "abc123" }));
 			const first = await textAfter.channel?.next();
 			expect(first && "binary" in first && first.binary.toString()).toBe("PI-ENV abc123\n");
 			textAfter.channel?.send("text is not allowed after the head");
@@ -464,7 +464,7 @@ describe.skipIf(process.platform === "win32")("a-pi-env agent", () => {
 		it("answers the owner's requests to the machine's own origin with 404", async () => {
 			const result = await relay.http({ principal: OWNER, path: "/" });
 			expect(result.status).toBe(404);
-			expect(result.body.toString()).toBe("This machine runs a-pi-env without Pi.\n");
+			expect(result.body.toString()).toBe("This machine runs pi-env without Pi.\n");
 			expect((await relay.http({ principal: MEMBER, path: "/" })).closed).toBe(1008);
 		});
 	});
@@ -969,7 +969,7 @@ describe.skipIf(process.platform === "win32")("a-pi-env agent", () => {
 		let dir: string;
 		let version: string;
 		const config = () => JSON.parse(readFileSync(join(dir, "agent.json"), "utf8")) as Record<string, unknown>;
-		const binary = () => join(dir, "bin", "a-pi-env");
+		const binary = () => join(dir, "bin", "pi-env");
 		const install = async (...args: string[]) => {
 			const result = await cli(["install", "--state", dir, "--no-service", ...args]);
 			expect(result.code, result.stderr).toBe(0);
@@ -985,7 +985,7 @@ describe.skipIf(process.platform === "win32")("a-pi-env agent", () => {
 			fake = await new FakeRelay().start();
 			cleanups.push(() => fake.close());
 			dir = stateDir();
-			version = (await cli(["--version"])).stdout.trim().replace(/^a-pi-env /, "");
+			version = (await cli(["--version"])).stdout.trim().replace(/^pi-env /, "");
 		});
 
 		it("records who installed it and the binary's version, and keeps both", async () => {
@@ -1072,7 +1072,7 @@ describe.skipIf(process.platform === "win32")("a-pi-env agent", () => {
 			expect(lastJson(result.stdout)).toEqual({ uninstalled: true, stateRemoved: true, unregistered: true });
 			expect(fake.revokeRequests.at(-1)).toEqual({
 				token,
-				client_id: "a-pi-env",
+				client_id: "pi-env",
 				token_type_hint: "refresh_token",
 			});
 			expect(fake.revoked).toBe(true);

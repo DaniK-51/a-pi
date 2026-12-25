@@ -56,7 +56,7 @@ function addApp(): string {
 	const executable = join(contents, "MacOS", "Pi Roam");
 	writeFileSync(
 		executable,
-		`#!/bin/sh\n[ "$1" = --a-pi-env-agent ] || exit 1\nshift\necho $$ > '${join(home, "app-pid")}'\nexec "$@"\n`,
+		`#!/bin/sh\n[ "$1" = --pi-env-agent ] || exit 1\nshift\necho $$ > '${join(home, "app-pid")}'\nexec "$@"\n`,
 	);
 	chmodSync(executable, 0o755);
 	return executable;
@@ -108,8 +108,8 @@ describe.runIf(process.platform === "darwin" && process.env.PI_ENV_TEST_LAUNCHD 
 				});
 				expect(JSON.parse(command)).toEqual([
 					app,
-					"--a-pi-env-agent",
-					join(state, "bin", "a-pi-env"),
+					"--pi-env-agent",
+					join(state, "bin", "pi-env"),
 					"agent",
 					"--state",
 					state,
