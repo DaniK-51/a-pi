@@ -76,7 +76,15 @@ function main() {
 	const { values } = parseArgs({ options: { catalog: { type: "string" } } });
 	const catalogPath = resolve(values.catalog ?? join(root, ".artifacts/model-catalog/models.all.json"));
 
-	const release = run("npm", ["view", PI_AI_PACKAGE, "version"], root).trim();
+	let release;
+	try {
+		release = run("npm", ["view", PI_AI_PACKAGE, "version"], root).trim();
+	} catch (error) {
+		// Not published yet (a repository before its first release): no released pi receives this catalog.
+		if (!String(error).includes("E404")) throw error;
+		console.log(`Skipped: ${PI_AI_PACKAGE} has no release on npm yet, so no released pi receives this catalog.`);
+		return;
+	}
 	if (compareModelCatalogPiVersions(release, MINIMUM_PI_VERSION) < 0) {
 		console.log(
 			`Skipped: the latest release ${release} is older than MINIMUM_PI_VERSION ${MINIMUM_PI_VERSION}, so no released pi receives this catalog.`,
