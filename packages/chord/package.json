@@ -1,6 +1,6 @@
 {
 	"name": "@danik-51/chord",
-	"version": "1.11.0",
+	"version": "1.11.1",
 	"description": "Object runtime for apps across processes: contracts, documents, a store, links, plugins with hot reload, HTTP, web and terminal clients",
 	"type": "module",
 	"main": "./dist/index.js",
@@ -160,8 +160,8 @@
 		"node": ">=22.19.0"
 	},
 	"dependencies": {
-		"@danik-51/a-pi-schema": "1.11.0",
-		"@danik-51/a-pi-telemetry": "1.11.0"
+		"@danik-51/a-pi-schema": "1.11.1",
+		"@danik-51/a-pi-telemetry": "1.11.1"
 	},
 	"peerDependencies": {
 		"esbuild": "^0.28.2",

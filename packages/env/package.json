@@ -1,6 +1,6 @@
 {
 	"name": "@danik-51/a-pi-env",
-	"version": "1.11.0",
+	"version": "1.11.1",
 	"description": "Remote execution environments for Pi Durable: a small daemon deployed over SSH and its ExecutionEnv client",
 	"type": "module",
 	"main": "./dist/index.js",
@@ -46,8 +46,8 @@
 		"node": ">=22.19.0"
 	},
 	"dependencies": {
-		"@danik-51/chord": "1.11.0",
-		"@danik-51/a-pi-durable": "1.11.0"
+		"@danik-51/chord": "1.11.1",
+		"@danik-51/a-pi-durable": "1.11.1"
 	},
 	"devDependencies": {
 		"vitest": "4.1.12"
