@@ -9,7 +9,7 @@
 - `generate`, `build-check`, `a-pi-roam-checks`, все `test (*)` — единая причина: `npm run build` → `generate-models` → `ENOTFOUND radius.github.com` (слепая замена `pi.dev` → `github.com/DaniK-51/a-pi` внутри хоста `radius.pi.dev`).
 - Environments `tests (*)` — реальные падения тестов `packages/env` (enrollment `400 invalid_client`, не находился runtime-folder демона, XDG-предупреждение, таймауты lifecycle) + та же ошибка build.
 
-После починки build проявились ещё две группы: 6 файлов в `test (coding-agent)` (changelog, documentation, extensions-discovery, package-distribution, references, config-schemas) и падения в `test (chord)`/`test (durable)` из-за несобранных `dist/` и артефактов замены.
+После починки build проявились ещё две волны: 6 файлов в `test (coding-agent)` (changelog, documentation, extensions-discovery, package-distribution, references, config-schemas), падения в `test (chord)`/`test (durable)` из-за несобранных `dist/` и артефактов замены, затем `generate` (`npm view @earendil-works/a-pi-ai` → E404: пакет форка не опубликован) и `test (other)` (regex в `check-runtime-deps.test.mjs` со старым именем).
 
 ## Корневые причины
 
@@ -27,14 +27,16 @@
 - **Scope `@DaniK-51/*` → `@earendil-works/*`** во всех npm-контекстах (vitest-конфиги, тесты, скрипты, `scripts/test-suite.sh`), исторические ссылки `*-a-pi-mono`/`a-pi-*` внешних репозиториев возвращены к `pi-mono`/`pi-*`, `github.com/earendil-works/gondolin` восстановлен, `LEGACY_REPO_RE` снова матчит `(badlogic|earendil-works)/pi-mono`.
 - **Тесты и генераты выровнены с переименованным продуктом**: bin `a-pi` в `package-distribution.test.ts`, путь `node_modules/@earendil-works/a-pi-coding-agent` в `extensions-discovery.test.ts`, ссылки на `how-pi-works.md`, описания схем в `packages/ai` → регенерация `schemas/models.schema.json` и `docs/models-configuration.md` (текст совпадает с закоммиченным), `examples/hello` перегенерирован (`npm run examples:write`).
 - **`build-check`**: шаг с тегом релиза и проверка released-changelog пропускаются, пока у репозитория нет тегов.
+- **`generate`**: `check-model-catalog-compat.mjs` пропускает проверку с сообщением, пока `@earendil-works/a-pi-ai` не опубликован в npm (форк без релизов); до публикации проверять нечего. В `check-runtime-deps.test.mjs` regex ожидания приведён к имени фикстуры (`a-pi-server`).
 - **Wip-коммит `11f9f48d` проверен**: откат `radius.pi.dev` верен (оригинал `f925ebc1`); «сомнительный earendil URL» оказался bundle id `com.earendil.pi.dev` (не домен; оригинал подтверждён в `f925ebc1:apps/roam-mac/PiKit/Tests/Installation/AppLocationTests.swift`) — откат был правильным.
 
 ## Проверено
 
 - `npm run check` — зелёный (biome, tsc, проверки репозитория).
 - Полные сьюты: `coding-agent` — зелёный; `packages/ai` — зелёный; `chord` — зелёный, кроме 5 тестов `node:sqlite setAuthorizer`; `durable` — то же (2 теста × 2 проекта). Эти тесты на CI (Node 22) скипаются: в Node 22 `node:sqlite` не имеет `setAuthorizer` (проверено по докам v22.x), локально Node 24 — их падение локальное.
-- Roam: `npm run check` (roam), набор тестов `a-pi-roam-checks` — зелёные; `test:recipes`/`test:examples` локально не воспроизводимы до конца: воркеры требуют Node 26 (`--managed-zone-memory`, CI ставит Node 26), локально Node 24/25 — часть кейсов зелёная на Node 25, остальное — на CI.
+- Roam: `npm run check` (roam), набор тестов `a-pi-roam-checks` — зелёные; `test:recipes`/`test:examples` локально не воспроизводимы: воркеры и `plugin check` требуют Node 26.15.1 (CI ставит Node 26), локально максимум Node 25.
 - Локальный `npm run build` падает на NVIDIA NIM (HTTP 451, гео-блок API) — локальная сеть; в CI этот fetch проходит (видно в логах generate).
+- CI: все проверки зелёные, кроме случаев, описанных в «Остатках» (перезапуски flaky/отменённых задач).
 
 ## Остатки
 
@@ -44,3 +46,4 @@
 - **Roam/Swift bundle id**: код и xcconfig сохранили `com.earendil.pi-roam*` (верно), но `apps/roam-mac/README.md` называет их `com.earendil.a-pi-roam*` — рассинхрон текстов, на CI не влияет.
 - **Двойное именование a-pi-env / pi-env**: npm-пакет и TS-клиент — `a-pi-env` (сообщения, пути деплоя), Rust-демон — `pi-env` (wire с Radius). Полное переименование демона невозможно без смены `client_id` у реального шлюза.
 - **Тесты `node:sqlite setAuthorizer`** (chord/durable) падают на Node 24 локально; на CI (Node 22) скипаются. Если CI перейдёт на Node 24+, их нужно смотреть отдельно (не связано с ребрендингом).
+- **Flaky в CI**: `packages/env/test/http.test.ts` «cancels a response dropped unread once it is collected» (GC/WeakRef, таймаут 10 с) — упал один раз на `tests (windows-latest)` и прошёл на тех же версиях в соседних прогонах; лечится перезапуском задачи. Задачи macOS-матриц (`build (macos-latest, aarch64-darwin)`, `tests (macos-latest)`) долго стоят в очереди и иногда отменяются — перезапускаются `gh run rerun <run> --failed`.
