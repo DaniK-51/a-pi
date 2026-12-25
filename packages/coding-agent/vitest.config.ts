@@ -32,8 +32,8 @@ export const shared = mergeConfig(
 		},
 		resolve: {
 			alias: [
-				{ find: /^@DaniK-51\/a-pi-ai$/, replacement: workspaceSourcePaths.aiIndex },
-				{ find: /^@DaniK-51\/a-pi-agent-core$/, replacement: workspaceSourcePaths.agentIndex },
+				{ find: /^@earendil-works\/a-pi-ai$/, replacement: workspaceSourcePaths.aiIndex },
+				{ find: /^@earendil-works\/a-pi-agent-core$/, replacement: workspaceSourcePaths.agentIndex },
 				{ find: /^@mariozechner\/a-pi-ai$/, replacement: workspaceSourcePaths.aiIndex },
 				{ find: /^@mariozechner\/a-pi-ai\/oauth$/, replacement: workspaceSourcePaths.aiOAuth },
 				{ find: /^@mariozechner\/a-pi-agent-core$/, replacement: workspaceSourcePaths.agentIndex },

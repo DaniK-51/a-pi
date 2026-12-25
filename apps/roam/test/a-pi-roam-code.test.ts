@@ -38,7 +38,7 @@ describe("Pi Roam's code", () => {
 
 		before(async () => {
 			install = realpathSync(await mkdtemp(join(tmpdir(), "a-pi-roam-code-")));
-			const scope = join(install, "node_modules", "@DaniK-51");
+			const scope = join(install, "node_modules", "@earendil-works");
 			await mkdir(join(scope, "a-pi-roam"), { recursive: true });
 			await writeFile(
 				join(scope, "a-pi-roam", "package.json"),
@@ -61,7 +61,7 @@ describe("Pi Roam's code", () => {
 		after(() => rm(install, { recursive: true, force: true }));
 
 		it("finds each package beside @earendil-works/a-pi-roam in its `node_modules`, its types where its manifest names them", () => {
-			const scope = join(install, "node_modules", "@DaniK-51");
+			const scope = join(install, "node_modules", "@earendil-works");
 			const roamDir = join(scope, "a-pi-roam");
 			assert.deepEqual(piRoamCodeAt(roamDir), {
 				root: roamDir,

@@ -92,19 +92,19 @@ describe("a-pi-roam plugin check", () => {
 			[withPackage(plugin(), (pkg) => delete pkg.type), /^error package\.json: "type": "module" is missing/],
 			[
 				withPackage(plugin(), (pkg) => delete pkg.peerDependencies),
-				/^error package\.json: peerDependencies needs "@DaniK-51\/a-pi-roam": "\^1\.12\.0"/,
+				/^error package\.json: peerDependencies needs "@earendil-works\/a-pi-roam": "\^1\.12\.0"/,
 			],
 			[
 				withPackage(plugin(), (pkg) => {
 					pkg.peerDependencies = { "@earendil-works/a-pi-roam": "^2.0.0" };
 				}),
-				/^error package\.json: the @DaniK-51\/a-pi-roam peer range \^2\.0\.0 doesn't admit Pi Roam 1\.12\.0/,
+				/^error package\.json: the @earendil-works\/a-pi-roam peer range \^2\.0\.0 doesn't admit Pi Roam 1\.12\.0/,
 			],
 			[
 				withPackage(plugin(), (pkg) => {
 					pkg.peerDependencies = { "@earendil-works/a-pi-roam": "not a range" };
 				}),
-				/^error package\.json: the @DaniK-51\/a-pi-roam peer range "not a range" can't be read/,
+				/^error package\.json: the @earendil-works\/a-pi-roam peer range "not a range" can't be read/,
 			],
 			[
 				withPackage(plugin(), (pkg) => {
@@ -116,11 +116,11 @@ describe("a-pi-roam plugin check", () => {
 				withPackage(plugin(), (pkg) => {
 					pkg.dependencies = { "@earendil-works/a-pi-roam": "1.12.0" };
 				}),
-				/^error package\.json: @DaniK-51\/a-pi-roam in dependencies is the Pi's, never installed by a plugin/,
+				/^error package\.json: @earendil-works\/a-pi-roam in dependencies is the Pi's, never installed by a plugin/,
 			],
 			[
 				withPackage(plugin(), (pkg) => delete pkg.devDependencies),
-				/^warning package\.json: devDependencies has no @DaniK-51\/a-pi-roam/,
+				/^warning package\.json: devDependencies has no @earendil-works\/a-pi-roam/,
 			],
 			[
 				withPackage(plugin(), (pkg) => {

@@ -24,7 +24,7 @@ function reachesPage(path: string): boolean {
 
 /** Whether `source` imports the page itself. */
 export function importsPage(source: string): boolean {
-	return /\b(?:from|import)\s*(["'])@DaniK-51\/a-pi-roam\/v1\/testing\/component\1/.test(source);
+	return /\b(?:from|import)\s*(["'])@earendil-works\/a-pi-roam\/v1\/testing\/component\1/.test(source);
 }
 
 /** The modules under a `test` folder that the module at `path` imports by a relative path: what it tests opens no page. */

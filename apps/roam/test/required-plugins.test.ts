@@ -488,7 +488,7 @@ describe("the derived set", () => {
 			if (from === undefined) continue;
 			const source = manifests.get(from)!;
 			for (const { path } of input.imports) {
-				const to = /^@DaniK-51\/a-pi-roam\/v1\/(?:(?:server|worker|web)\/)?([\w-]+)$/.exec(path)?.[1];
+				const to = /^@earendil-works\/a-pi-roam\/v1\/(?:(?:server|worker|web)\/)?([\w-]+)$/.exec(path)?.[1];
 				const target = to === undefined || to === from ? undefined : manifests.get(to);
 				if (target === undefined || source.requires?.includes(target.name)) continue;
 				const pair = `${source.name} -> ${target.name}`;

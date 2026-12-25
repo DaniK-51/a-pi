@@ -246,9 +246,9 @@ function inPage(own: readonly string[]): Plugin {
 				const contents = `import own from "own";\nexport default ${own};\nexport const { ${names} } = ${own};`;
 				return { contents, resolveDir: ROOT, loader: "js" };
 			});
-			builder.onResolve({ filter: /^@DaniK-51\/a-pi-roam\/v1\/testing$/ }, () => page("page-testing"));
+			builder.onResolve({ filter: /^@earendil-works\/a-pi-roam\/v1\/testing$/ }, () => page("page-testing"));
 			// What a page gives every plugin is Pi Roam's own, wherever the plugin is: one copy of each, as on a Pi's page.
-			builder.onResolve({ filter: /^@DaniK-51\/a-pi-roam\// }, ({ path }) => ({
+			builder.onResolve({ filter: /^@earendil-works\/a-pi-roam\// }, ({ path }) => ({
 				path: fileURLToPath(import.meta.resolve(path)),
 			}));
 			builder.onResolve({ filter: HOSTED }, ({ path, kind, pluginData }) =>

@@ -255,7 +255,7 @@ describe("stage: npm", () => {
 					version: "1.2.0",
 					dependencies: { "@earendil-works/a-pi-roam": "1.12.0" },
 				}),
-				/lists @DaniK-51\/a-pi-roam in its dependencies/,
+				/lists @earendil-works\/a-pi-roam in its dependencies/,
 			],
 			[
 				"a host package in its optional dependencies",

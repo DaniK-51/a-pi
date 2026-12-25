@@ -202,7 +202,7 @@ describe("a computed require refuses what the build refuses (slice 12 fix round 
 		await writePlugin(root, "mixed", {
 			"worker.ts": [
 				'import { value } from "@acme/app/v3";',
-				`export default { setup: () => {}, other: () => require(${join("@acme/app", "v2")}), chord: () => require(${join("@DaniK-51", "chord", "next")}), same: () => require(${join("@acme/app", "v3")}).value + value };`,
+				`export default { setup: () => {}, other: () => require(${join("@acme/app", "v2")}), chord: () => require(${join("@earendil-works", "chord", "next")}), same: () => require(${join("@acme/app", "v3")}).value + value };`,
 			].join("\n"),
 		});
 		await writeFiles(root, {

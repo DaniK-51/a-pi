@@ -12,7 +12,7 @@ export default defineConfig({
 		silent: "passed-only",
 	},
 	resolve: {
-		alias: [{ find: /^@DaniK-51\/a-pi-telemetry$/, replacement: telemetrySrcIndex }],
+		alias: [{ find: /^@earendil-works\/a-pi-telemetry$/, replacement: telemetrySrcIndex }],
 		// Workspace packages without a build (a-pi-schema) resolve to their source.
 		conditions: ["source"],
 	},

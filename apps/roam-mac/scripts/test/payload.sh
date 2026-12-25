@@ -107,7 +107,7 @@ test_the_runtime_is_the_build_s_pieces_with_their_links_made_what_they_name() {
 			./node/bin/node
 			./a-pi-roam
 			./a-pi-roam/node_modules
-			./a-pi-roam/node_modules/@DaniK-51
+			./a-pi-roam/node_modules/@earendil-works
 			./a-pi-roam/node_modules/@earendil-works/a-pi-env
 			./a-pi-roam/node_modules/@earendil-works/a-pi-env/bin
 			./a-pi-roam/node_modules/@earendil-works/a-pi-env/bin/a-pi-env-darwin-arm64

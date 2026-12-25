@@ -534,7 +534,7 @@ async function piRoamPiece(
 		throw new Error(`install-pieces: the release installed esbuild ${installed.version}, not ${esbuild.version}`);
 	}
 	// Beside its package.json, where `a-pi-roam status` reads which build it is (`build` in src/install.ts).
-	await writeFile(join(nodeModules, "@DaniK-51", "a-pi-roam", "build.json"), `${JSON.stringify({ build })}\n`);
+	await writeFile(join(nodeModules, "@earendil-works", "a-pi-roam", "build.json"), `${JSON.stringify({ build })}\n`);
 	const entries = await piRoamEntries(nodeModules, join(ROAM, "scripts", "a-pi-roam-launcher.sh"), esbuild.packages);
 	const file = `a-pi-roam-${build}.tar.gz`;
 	const written = await writeTarGz(join(files, file), entries, piRoamFileCheck([release, await realpath(release)]));

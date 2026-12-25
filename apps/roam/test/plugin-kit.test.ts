@@ -66,9 +66,9 @@ describe("the shipped config bases", () => {
 	it("a repository outside the checkout extends both by the package's name: TypeScript and Biome apply them", async (t) => {
 		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-plugin-kit-"));
 		t.after(() => rm(root, { recursive: true, force: true }));
-		await mkdir(join(root, "node_modules", "@DaniK-51"), { recursive: true });
+		await mkdir(join(root, "node_modules", "@earendil-works"), { recursive: true });
 		await mkdir(join(root, "node_modules", "@types"));
-		await symlink(APP, join(root, "node_modules", "@DaniK-51", "a-pi-roam"));
+		await symlink(APP, join(root, "node_modules", "@earendil-works", "a-pi-roam"));
 		await symlink(join(REPO, "node_modules", "@types", "node"), join(root, "node_modules", "@types", "node"));
 		await symlink(join(REPO, "node_modules", "undici-types"), join(root, "node_modules", "undici-types"));
 		await writeFile(join(root, "package.json"), '{ "name": "acme-kit", "type": "module" }\n');

@@ -66,7 +66,7 @@ const { release } = parseArgs({ options: { release: { type: "string" } } }).valu
 const ROAM =
 	release === undefined
 		? COMMAND
-		: [join(release, "install", "node_modules", "@DaniK-51", "a-pi-roam", "dist", "a-pi-roam.js")];
+		: [join(release, "install", "node_modules", "@earendil-works", "a-pi-roam", "dist", "a-pi-roam.js")];
 console.log(
 	`Pi Roam from ${release === undefined ? "source" : `the release in ${release}`}, Node ${process.versions.node}`,
 );
@@ -402,8 +402,8 @@ async function heapAndNative(fleet: Fleet, when: string, readings: readonly numb
 async function withoutHarness(release: string, root: string): Promise<string[]> {
 	const copy = join(root, "release-without-harness");
 	await run("cp", ["-al", join(release, "install"), copy]);
-	await rm(join(copy, "node_modules", "@DaniK-51", "a-pi-roam", "plugins", "harness"), { recursive: true });
-	return [join(copy, "node_modules", "@DaniK-51", "a-pi-roam", "dist", "a-pi-roam.js")];
+	await rm(join(copy, "node_modules", "@earendil-works", "a-pi-roam", "plugins", "harness"), { recursive: true });
+	return [join(copy, "node_modules", "@earendil-works", "a-pi-roam", "dist", "a-pi-roam.js")];
 }
 
 /** Runs `command` with `args`, at most 120 s; throws unless it exits 0. */

@@ -222,7 +222,7 @@ const BASE_ENTRIES = new Set([
  */
 function resolveImport(from: string, specifier: string): string | undefined {
 	if (specifier.startsWith(".")) return posix.join(posix.dirname(from), specifier);
-	const subpath = /^@DaniK-51\/a-pi-roam\/v1\/(.+)$/.exec(specifier)?.[1];
+	const subpath = /^@earendil-works\/a-pi-roam\/v1\/(.+)$/.exec(specifier)?.[1];
 	if (subpath === undefined || BASE_ENTRIES.has(subpath)) return undefined;
 	const [first, second] = subpath.split("/");
 	return second === undefined ? `plugins/${first}/${CONTRACTS[""]}` : `plugins/${second}/${CONTRACTS[first]}`;

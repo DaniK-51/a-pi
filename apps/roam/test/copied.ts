@@ -38,13 +38,13 @@ export async function copyApp(): Promise<CopiedApp> {
 		const copied = (path: string): boolean => resolve(path) !== dist && !basename(path).startsWith(".packed-page-");
 		await cp(source, app, { recursive: true, filter: copied });
 		const modules = join(root, "node_modules");
-		const scope = join(modules, "@DaniK-51");
+		const scope = join(modules, "@earendil-works");
 		await mkdir(scope, { recursive: true });
 		for (const entry of await readdir(MODULES)) {
-			if (entry !== "@DaniK-51") await symlink(join(MODULES, entry), join(modules, entry));
+			if (entry !== "@earendil-works") await symlink(join(MODULES, entry), join(modules, entry));
 		}
-		for (const entry of await readdir(join(MODULES, "@DaniK-51"))) {
-			const target = entry === "a-pi-roam" ? app : await realpath(join(MODULES, "@DaniK-51", entry));
+		for (const entry of await readdir(join(MODULES, "@earendil-works"))) {
+			const target = entry === "a-pi-roam" ? app : await realpath(join(MODULES, "@earendil-works", entry));
 			await symlink(target, join(scope, entry));
 		}
 		// The repository's manifest and lockfile: a restart of the copy checks its lockfile against what is installed

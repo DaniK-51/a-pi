@@ -164,7 +164,7 @@ describe("the build's guards", () => {
 		checkVersions(manifest, { "@earendil-works/chord": "1.5.2" });
 		assert.throws(
 			() => checkVersions(manifest, { "@earendil-works/chord": "1.5.3" }),
-			/@DaniK-51\/chord is pinned to 1\.5\.2, the workspace has 1\.5\.3$/,
+			/@earendil-works\/chord is pinned to 1\.5\.2, the workspace has 1\.5\.3$/,
 		);
 	});
 
@@ -177,7 +177,7 @@ describe("the build's guards", () => {
 		checkSharedPins(manifest, [codemode]);
 		assert.throws(
 			() => checkSharedPins(manifest, [{ ...codemode, dependencies: { "quickjs-wasi": "3.6.3" } }]),
-			/quickjs-wasi is pinned to 3\.6\.2, @DaniK-51\/a-pi-codemode depends on 3\.6\.3$/,
+			/quickjs-wasi is pinned to 3\.6\.2, @earendil-works\/a-pi-codemode depends on 3\.6\.3$/,
 		);
 	});
 

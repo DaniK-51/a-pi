@@ -187,13 +187,13 @@ Public OSS session data helps improve coding agents with real-world tasks, tool 
 
 For the full explanation, see [this post on X](https://x.com/badlogicgames/status/2037811643774652911).
 
-To publish sessions, use [`badlogic/a-pi-share-hf`](https://github.com/badlogic/a-pi-share-hf). Read its README.md for setup instructions. All you need is a Hugging Face account, the Hugging Face CLI, and `a-pi-share-hf`.
+To publish sessions, use [`badlogic/pi-share-hf`](https://github.com/badlogic/pi-share-hf). Read its README.md for setup instructions. All you need is a Hugging Face account, the Hugging Face CLI, and `pi-share-hf`.
 
-You can also watch [this video](https://x.com/badlogicgames/status/2041151967695634619), where I show how I publish my `a-pi-mono` sessions.
+You can also watch [this video](https://x.com/badlogicgames/status/2041151967695634619), where I show how I publish my `pi-mono` sessions.
 
-I regularly publish my own `a-pi-mono` work sessions here:
+I regularly publish my own `pi-mono` work sessions here:
 
-- [badlogicgames/a-pi-mono on Hugging Face](https://huggingface.co/datasets/badlogicgames/a-pi-mono)
+- [badlogicgames/pi-mono on Hugging Face](https://huggingface.co/datasets/badlogicgames/pi-mono)
 
 ## License
 

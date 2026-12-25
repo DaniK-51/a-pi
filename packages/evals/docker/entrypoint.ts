@@ -32,7 +32,7 @@ function assertWorkspace(): void {
 	for (const name of ["package.json", "dist/index.js"]) {
 		if (!existsSync(join(codingAgentDir, name))) throw new Error(`Installed coding-agent is missing ${name}.`);
 	}
-	const internalScope = "/repo/node_modules/@DaniK-51";
+	const internalScope = "/repo/node_modules/@earendil-works";
 	for (const packageName of readdirSync(internalScope)) {
 		if (packageName === "a-pi-coding-agent") continue;
 		const packageDirectory = join(internalScope, packageName);

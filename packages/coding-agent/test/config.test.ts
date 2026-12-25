@@ -55,7 +55,7 @@ afterEach(() => {
 function createNpmPrefixInstall(template = "pi-prefix-"): { prefix: string; packageDir: string } {
 	const prefix = mkdtempSync(join(tmpdir(), template));
 	const root = join(prefix, "lib", "node_modules");
-	const scopeDir = join(root, "@DaniK-51");
+	const scopeDir = join(root, "@earendil-works");
 	const packageDir = join(scopeDir, "a-pi-coding-agent");
 	mkdirSync(packageDir, { recursive: true });
 	tempDir = prefix;
@@ -112,7 +112,7 @@ function createBunGlobalInstall(): { packageDir: string } {
 	const prefix = join(temp, ".bun");
 	const bunBin = join(prefix, "bin");
 	const root = join(prefix, "install", "global", "node_modules");
-	const scopeDir = join(root, "@DaniK-51");
+	const scopeDir = join(root, "@earendil-works");
 	const packageDir = join(scopeDir, "a-pi-coding-agent");
 	mkdirSync(packageDir, { recursive: true });
 	mkdirSync(bunBin, { recursive: true });
@@ -165,7 +165,7 @@ describe("findNodePackageDir", () => {
 describe("detectInstallMethod", () => {
 	test("detects pnpm from Windows .pnpm install paths", () => {
 		setExecPath(
-			"C:\\Users\\Admin\\Documents\\pnpm-repository\\global\\5\\.pnpm\\@DaniK-51+a-pi-coding-agent@0.67.68\\node_modules\\@DaniK-51\\a-pi-coding-agent\\dist\\cli.js",
+			"C:\\Users\\Admin\\Documents\\pnpm-repository\\global\\5\\.pnpm\\@earendil-works+a-pi-coding-agent@0.67.68\\node_modules\\@earendil-works\\a-pi-coding-agent\\dist\\cli.js",
 		);
 
 		expect(detectInstallMethod()).toBe("pnpm");
@@ -195,7 +195,7 @@ describe("detectInstallMethod", () => {
 			"global-nub",
 			"5",
 			"node_modules",
-			"@DaniK-51",
+			"@earendil-works",
 			"a-pi-coding-agent",
 		);
 		mkdirSync(packageDir, { recursive: true });
@@ -326,7 +326,7 @@ describe("detectInstallMethod", () => {
 	});
 
 	test("does not infer Windows npm custom prefixes from package paths", () => {
-		const packageDir = "C:\\Users\\Admin\\npm prefix\\node_modules\\@DaniK-51\\a-pi-coding-agent";
+		const packageDir = "C:\\Users\\Admin\\npm prefix\\node_modules\\@earendil-works\\a-pi-coding-agent";
 		process.env.PI_PACKAGE_DIR = packageDir;
 		setExecPath(`${packageDir}\\dist\\cli.js`);
 
@@ -380,7 +380,7 @@ describe("detectInstallMethod", () => {
 		const binDir = join(temp, "bin");
 		const root = join(temp, "Library", "pnpm", "global", "v11");
 		const packageName = "@earendil-works/a-pi-coding-agent";
-		const globalPackageDir = join(root, "11e9a", "node_modules", "@DaniK-51", "a-pi-coding-agent");
+		const globalPackageDir = join(root, "11e9a", "node_modules", "@earendil-works", "a-pi-coding-agent");
 		const storePackageDir = join(
 			temp,
 			"Library",
@@ -388,12 +388,12 @@ describe("detectInstallMethod", () => {
 			"store",
 			"v11",
 			"links",
-			"@DaniK-51",
+			"@earendil-works",
 			"a-pi-coding-agent",
 			"0.75.0",
 			"hash",
 			"node_modules",
-			"@DaniK-51",
+			"@earendil-works",
 			"a-pi-coding-agent",
 		);
 		mkdirSync(globalPackageDir, { recursive: true });

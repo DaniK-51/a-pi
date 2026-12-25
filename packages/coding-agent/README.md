@@ -63,10 +63,10 @@ Public OSS session data helps improve models, prompts, tools, and evaluations us
 
 For the full explanation, see [this post on X](https://x.com/badlogicgames/status/2037811643774652911).
 
-To publish sessions, use [`badlogic/a-pi-share-hf`](https://github.com/badlogic/a-pi-share-hf) using a Hugging Face account and the Hugging Face CLI.
+To publish sessions, use [`badlogic/pi-share-hf`](https://github.com/badlogic/pi-share-hf) using a Hugging Face account and the Hugging Face CLI.
 
 - [Demo video](https://x.com/badlogicgames/status/2041151967695634619) on how to publish A-Pi sessions
-- Published A-Pi development sessions: [`badlogicgames/a-pi-mono` on Hugging Face](https://huggingface.co/datasets/badlogicgames/a-pi-mono).
+- Published A-Pi development sessions: [`badlogicgames/pi-mono` on Hugging Face](https://huggingface.co/datasets/badlogicgames/pi-mono).
 
 ## Development
 

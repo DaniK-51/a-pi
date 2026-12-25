@@ -59,5 +59,5 @@ test("accepts a valid coding-agent package", (t) => {
 // #9132: smoke-test the public SDK, not just a bundled CLI that hides missing imports.
 test("fails when the SDK imports an undeclared package despite a working CLI", (t) => {
 	const directory = createFixture(t, { importUndeclared: true });
-	assert.throws(() => smokeTestCodingAgent(directory), /Cannot find package '@DaniK-51\/undeclared'/);
+	assert.throws(() => smokeTestCodingAgent(directory), /Cannot find package '@earendil-works\/undeclared'/);
 });

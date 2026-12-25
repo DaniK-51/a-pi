@@ -45,7 +45,7 @@ const { release } = parseArgs({ options: { release: { type: "string" } } }).valu
 const ROAM =
 	release === undefined
 		? COMMAND
-		: [join(release, "install", "node_modules", "@DaniK-51", "a-pi-roam", "dist", "a-pi-roam.js")];
+		: [join(release, "install", "node_modules", "@earendil-works", "a-pi-roam", "dist", "a-pi-roam.js")];
 console.log(
 	`Pi Roam from ${release === undefined ? "source" : `the release in ${release}`}, Node ${process.versions.node}`,
 );

@@ -20,7 +20,7 @@ esac
 projects=$("${vitest[@]:0:2}" list --filesOnly --json | node -e '
 	let input = "";
 	process.stdin.on("data", (chunk) => (input += chunk)).on("end", () => {
-		const taken = /^(@DaniK-51\/(a-pi-coding-agent|a-pi-durable|chord)|a-pi-coding-agent-isolated|chord-isolated|durable-.*)$/;
+		const taken = /^(@earendil-works\/(a-pi-coding-agent|a-pi-durable|chord)|a-pi-coding-agent-isolated|chord-isolated|durable-.*)$/;
 		const names = new Set(JSON.parse(input).map((file) => file.projectName));
 		for (const name of names) if (!taken.test(name)) console.log(`--project=${name}`);
 	});

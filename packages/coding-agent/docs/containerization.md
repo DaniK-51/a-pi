@@ -152,7 +152,7 @@ OpenShell inference routing can keep raw model credentials outside the sandbox. 
 
 ## Route tools through Gondolin
 
-[Gondolin](https://github.com/DaniK-51/gondolin) is a local Linux micro-VM. Its example extension keeps the A-Pi process and file-based provider credentials on the host while routing the built-in tools and user `!` commands into the VM.
+[Gondolin](https://github.com/earendil-works/gondolin) is a local Linux micro-VM. Its example extension keeps the A-Pi process and file-based provider credentials on the host while routing the built-in tools and user `!` commands into the VM.
 
 Commands inside the VM inherit the host process environment. Provider keys supplied through environment variables can therefore be visible inside the VM. Do not use this pattern as a credential boundary unless you remove sensitive variables or change the extension's environment handling.
 

@@ -50,7 +50,7 @@ if (PI_ROAM_RELEASE === undefined) throw new Error("release.test.ts: set PI_ROAM
 
 /** The install's node_modules and the installed package. */
 const MODULES = join(PI_ROAM_RELEASE, "node_modules");
-const PACKAGE = join(MODULES, "@DaniK-51", "a-pi-roam");
+const PACKAGE = join(MODULES, "@earendil-works", "a-pi-roam");
 
 /** Node's arguments that run the installed command. */
 const ROAM = [join(PACKAGE, "dist", "a-pi-roam.js")];
@@ -228,7 +228,7 @@ describe("the installed release", () => {
 		});
 		const [daemon, version] = found.stdout.trim().split("\n");
 		const system = `${process.platform === "win32" ? "windows" : process.platform}-${process.arch}`;
-		const installed = join(await realpath(MODULES), "@DaniK-51", "a-pi-env");
+		const installed = join(await realpath(MODULES), "@earendil-works", "a-pi-env");
 		assert.equal(daemon, join(installed, "bin", `a-pi-env-${system}`, "a-pi-env"));
 		assert.match(version, /^\d+\.\d+\.\d+/, "the installed daemon answered");
 		// The bundled server's environments plugin decides This device's mode in its setup: without a daemon the start
@@ -292,11 +292,11 @@ describe("the installed release", () => {
 		const modules = join(nested, "node_modules");
 		assert.deepEqual(
 			(await readdir(modules)).filter((name) => !name.startsWith(".")),
-			["@DaniK-51"],
+			["@earendil-works"],
 		);
-		const installed = join(modules, "@DaniK-51", "a-pi-roam");
+		const installed = join(modules, "@earendil-works", "a-pi-roam");
 		assert.ok((await readdir(join(installed, "node_modules"))).includes("quickjs-wasi"));
-		assert.ok((await readdir(join(installed, "node_modules", "@DaniK-51"))).includes("pi-images"));
+		assert.ok((await readdir(join(installed, "node_modules", "@earendil-works"))).includes("pi-images"));
 		const dataDir = join(root, "nested-data");
 		await mkdir(dataDir, { mode: 0o700 });
 		await cp(PROBE, join(dataDir, "plugins", "probe"), { recursive: true });
@@ -559,7 +559,7 @@ describe("the installed release", () => {
 		}).catch((error: { stdout: string }) => error);
 		assert.match(
 			outside.stdout,
-			/^outside\.tsx\(\d+,\d+\): error TS2305: Module '"@DaniK-51\/a-pi-roam\/v1\/web"' has no exported member 'AbcIcon'\.\n$/,
+			/^outside\.tsx\(\d+,\d+\): error TS2305: Module '"@earendil-works\/a-pi-roam\/v1\/web"' has no exported member 'AbcIcon'\.\n$/,
 		);
 	});
 });

@@ -51,7 +51,7 @@ const { release } = parseArgs({ options: { release: { type: "string" } } }).valu
 const ROAM =
 	release === undefined
 		? COMMAND
-		: [join(release, "install", "node_modules", "@DaniK-51", "a-pi-roam", "dist", "a-pi-roam.js")];
+		: [join(release, "install", "node_modules", "@earendil-works", "a-pi-roam", "dist", "a-pi-roam.js")];
 /** The checkout's head commit, and whether its tree differs from it: the run's numbers are that commit's only if clean. */
 const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" }).trim();
 const head = `${git("rev-parse", "--short", "HEAD")} (${git("status", "--porcelain").length === 0 ? "clean" : "modified"})`;

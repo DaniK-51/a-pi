@@ -370,8 +370,8 @@ describe("the longest name", () => {
 		assert.equal(name.length, 128);
 		const made = await scaffoldPlugin(request(join(dir, "long"), name), dir, ROAM, [], context);
 		// The repository's Biome base, as an install has it.
-		await mkdir(join(made.folder, "node_modules", "@DaniK-51"), { recursive: true });
-		await symlink(APP, join(made.folder, "node_modules", "@DaniK-51", "a-pi-roam"));
+		await mkdir(join(made.folder, "node_modules", "@earendil-works"), { recursive: true });
+		await symlink(APP, join(made.folder, "node_modules", "@earendil-works", "a-pi-roam"));
 		const formatted = await run("biome", ["check", "--write", "."], made.folder);
 		assert.equal(formatted.code, 0, formatted.output);
 		const checked = await run("biome", ["check", "--error-on-warnings", "."], made.folder);

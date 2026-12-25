@@ -5654,7 +5654,7 @@ other page hooks above are `/v1/web`'s.
   archived workspace comes back with it), for a caller present or inert at `workspace`. A row is listed where the
   caller would be present in it once restored and is present or inert at its parent now: the union of what each live
   workspace at or below `workspace` would show of its archived children, so the parent is on the caller's path and a
-  page names it through its own hold ("Fix deploy · in a-pi-mono"; `useWorkspace(row.parent, ["info"])`), where Restore and Delete
+  page names it through its own hold ("Fix deploy · in pi-mono"; `useWorkspace(row.parent, ["info"])`), where Restore and Delete
   are asked for a Move holder (section 8). `archivedAt` is the value of the archive holding the row out (when it was
   archived; rows a restore leaves archived below a workspace it brings back keep their archive's). Archived rows are
   no rows of the World's: the list's source holds the visible rows, read from the store at the store's turn and judged
@@ -8116,7 +8116,7 @@ A-Pi                      opens with the coding app; coding tools, Defaults (see
 ├ webshop (Project)     defaults (folder /home/anna/webshop), project rules
 │ ├ Deploy fix (SessionWorkspace)   the agent thing (fixed); documents and terminals made while working
 │ └ ERNDL-1193 (SessionWorkspace)
-└ a-pi-mono (Project)
+└ pi-mono (Project)
   └ Hello world (SessionWorkspace)
 ```
 

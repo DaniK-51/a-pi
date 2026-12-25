@@ -118,7 +118,7 @@ describe("the lock of a release's install", () => {
 
 	it("refuses a workspace package without a tarball", () => {
 		const tarballs = new Map([...TARBALLS].filter(([name]) => name !== "@earendil-works/a-pi-ai"));
-		assert.throws(() => lockOf(repository(), tarballs), /@DaniK-51\/a-pi-ai has no tarball/);
+		assert.throws(() => lockOf(repository(), tarballs), /@earendil-works\/a-pi-ai has no tarball/);
 	});
 
 	it("refuses a tree in which a dependency would find another version than in the repository", () => {
@@ -134,7 +134,7 @@ describe("the lock of a release's install", () => {
 		};
 		assert.throws(
 			() => lockOf(nested),
-			/node_modules\/gaxios would not find agent-base at node_modules\/@DaniK-51\/a-pi-ai\/node_modules\/agent-base/,
+			/node_modules\/gaxios would not find agent-base at node_modules\/@earendil-works\/a-pi-ai\/node_modules\/agent-base/,
 			"a tree that resolves another version is refused",
 		);
 	});

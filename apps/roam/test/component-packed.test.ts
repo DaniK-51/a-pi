@@ -24,10 +24,10 @@ describe("a component test in an author's plugin", { skip: BROWSER_SKIP, timeout
 		await writeFile(join(plugin, "package.json"), JSON.stringify({ name: "counter", type: "module" }));
 		// What `npm install` gives the author: Pi Roam, and what it depends on beside it.
 		const modules = join(plugin, "node_modules");
-		await mkdir(join(modules, "@DaniK-51"), { recursive: true });
-		await symlink(await packed(), join(modules, "@DaniK-51", "a-pi-roam"), "junction");
+		await mkdir(join(modules, "@earendil-works"), { recursive: true });
+		await symlink(await packed(), join(modules, "@earendil-works", "a-pi-roam"), "junction");
 		for (const name of await readdir(join(REPOSITORY, "node_modules")))
-			if (name !== "@DaniK-51" && !name.startsWith("."))
+			if (name !== "@earendil-works" && !name.startsWith("."))
 				await symlink(join(REPOSITORY, "node_modules", name), join(modules, name), "junction");
 	});
 	after(() => rm(plugin, { recursive: true, force: true }));
