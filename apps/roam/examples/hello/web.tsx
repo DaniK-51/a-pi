@@ -1,6 +1,6 @@
 // The counter on the page: the kind's title and icon, its one view (the count, and +1 for those who may count), its
 // texts.
-import { Button, Stack, Text } from "@earendil-works/elanor-react";
+
 import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
 import {
 	AddIcon,
@@ -10,6 +10,7 @@ import {
 	useAction,
 	useMessages,
 } from "@earendil-works/a-pi-roam/v1/web";
+import { Button, Stack, Text } from "@earendil-works/elanor-react";
 import { CounterKind, CounterView } from "./contract.ts";
 import { messages } from "./messages.ts";
 
