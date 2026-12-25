@@ -14,7 +14,7 @@ If A-Pi is already installed, choose what you want to do:
 - [Choose a model](models.md) or connect a subscription, API key, local model, or compatible endpoint.
 - [Continue or branch a session](sessions.md) to resume work or explore another approach without losing history.
 - [Configure A-Pi](configuration.md) for your preferences, working folders, instructions, and reusable resources.
-- [Understand how A-Pi works](how-a-pi-works.md), including tools, context, sessions, and the agent loop.
+- [Understand how A-Pi works](how-pi-works.md), including tools, context, sessions, and the agent loop.
 
 ## Customize A-Pi
 
