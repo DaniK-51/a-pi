@@ -10,8 +10,8 @@ import {
 	epochNow,
 	untilAborted,
 	type Watchable,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { SyncFileSystem } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1";
+import type { SyncFileSystem } from "@earendil-works/a-pi-roam/v1/worker";
 import type { BackupStatus, BackupTargetId } from "./contract.ts";
 import { PausedOutbox } from "./pause.ts";
 import { type BackupUploader, bookmarksOf } from "./uploader.ts";

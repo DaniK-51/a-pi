@@ -1,7 +1,7 @@
 // What the agents' terminal tools tell the model: each answer as short text (scripts get the same answer as a value),
 // in the form the tools eval reads.
 
-import type { Static } from "@dani-k-51/a-pi-roam/v1";
+import type { Static } from "@earendil-works/a-pi-roam/v1";
 import type { ToolRead, ToolWindow } from "./own.ts";
 import type { ListAnswer } from "./tool-answers.ts";
 

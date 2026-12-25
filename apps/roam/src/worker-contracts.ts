@@ -7,7 +7,7 @@
 // Only what every session's agent needs is compared: another contract that changed fails where it is used, and no
 // session is kept from running for it. Plugins' contracts come with the scripts the server sends, so they always match.
 
-import { ThingKindsView, Workspace } from "@dani-k-51/a-pi-roam/v1";
+import { ThingKindsView, Workspace } from "@earendil-works/a-pi-roam/v1";
 
 /** The base's contracts no session's agent runs without: its place and the kinds' tools. */
 const NEEDED = [Workspace, ThingKindsView];

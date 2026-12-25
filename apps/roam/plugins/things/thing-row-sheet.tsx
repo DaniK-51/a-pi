@@ -8,7 +8,7 @@ import type {
 	ManagedRow,
 	MessageData,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	ActionRow,
 	AddThing,
@@ -29,8 +29,8 @@ import {
 	useRegistry,
 	useWorkspace,
 	VisibilityOffIcon,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { ThingPages, useOpenThing, WorkspacePages } from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { ThingPages, useOpenThing, WorkspacePages } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { type ComponentType, Fragment, type ReactElement, useMemo, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import type { LockedSeeds } from "./file-policy-lines.tsx";

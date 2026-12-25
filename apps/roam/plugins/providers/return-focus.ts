@@ -7,7 +7,7 @@ import {
 	announce,
 	type DropdownRootChangeEventReason,
 	type SearchableDropdownRootChangeEventReason,
-} from "@dani-k-51/elanor-react";
+} from "@earendil-works/elanor-react";
 import { useMemo, useRef } from "react";
 
 /** Why a list closed, as its root tells it. */

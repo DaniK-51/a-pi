@@ -14,8 +14,8 @@ import {
 	plugin,
 	type SelectionSpec,
 	unread,
-} from "@dani-k-51/a-pi-roam/v1";
-import { serveMarks, serveSelections } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { serveMarks, serveSelections } from "@earendil-works/a-pi-roam/v1/server";
 import { ReadAt, SessionSummary, SessionWorkspace } from "../contract.ts";
 
 const testNames = plugin("test");

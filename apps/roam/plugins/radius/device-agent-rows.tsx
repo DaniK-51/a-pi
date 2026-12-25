@@ -5,7 +5,7 @@
 // none. Drawn in Global → Radius's machines and on This device's Settings, read only for anyone but an owner
 // (`changes` none); one column, desktop and phone alike.
 
-import type { MessagesOf, Translator } from "@dani-k-51/a-pi-roam/v1";
+import type { MessagesOf, Translator } from "@earendil-works/a-pi-roam/v1";
 import {
 	ActionRow,
 	ConfirmSheet,
@@ -18,7 +18,7 @@ import {
 	useAction,
 	useMessages,
 	ValueRow,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import { useState } from "react";
 import { type DeviceAgent, MANAGED_BY_PI } from "./contract.ts";
 import { messages } from "./messages.ts";

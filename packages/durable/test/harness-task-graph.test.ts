@@ -1,8 +1,8 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { applyImmutable, type Op } from "@dani-k-51/chord/delta";
-import type { JsonValue } from "@dani-k-51/chord/json";
+import { applyImmutable, type Op } from "@earendil-works/chord/delta";
+import type { JsonValue } from "@earendil-works/chord/json";
 import {
 	type ConversationId,
 	type ConversationView,
@@ -12,7 +12,7 @@ import {
 	type Observer,
 	type TaskGraph,
 	type TaskId,
-} from "@dani-k-51/a-pi-durable";
+} from "@earendil-works/a-pi-durable";
 import { describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { ControlledStorage, context, flush, onValue } from "./session-support.ts";

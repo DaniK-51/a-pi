@@ -18,11 +18,11 @@ import {
 	until,
 	uuidv7,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { ConversationKey, ModelChoice } from "@dani-k-51/a-pi-roam/v1/harness";
-import type { ProviderId } from "@dani-k-51/a-pi-roam/v1/providers";
-import { makeWorkspace, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { AgentConversation, AgentKind, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1";
+import type { ConversationKey, ModelChoice } from "@earendil-works/a-pi-roam/v1/harness";
+import type { ProviderId } from "@earendil-works/a-pi-roam/v1/providers";
+import { makeWorkspace, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { AgentConversation, AgentKind, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	callAnswer,
 	ids,
@@ -34,8 +34,8 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
-import type { ConversationView, EntryRecord, LiveState } from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/testing";
+import type { ConversationView, EntryRecord, LiveState } from "@earendil-works/a-pi-roam/v1/web";
 
 let t: TestServer;
 let owner: PagePerson;

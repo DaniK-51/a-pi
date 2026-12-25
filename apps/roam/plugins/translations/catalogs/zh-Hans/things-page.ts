@@ -1,7 +1,7 @@
 // Simplified Chinese catalog for pi.things.page.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
-import type { messages as page } from "@dani-k-51/a-pi-roam/v1/things";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/a-pi-roam/v1";
+import type { messages as page } from "@earendil-works/a-pi-roam/v1/things";
 import { afterHan, beforeHan, spaced } from "./spacing.ts";
 
 const UNTIL: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };

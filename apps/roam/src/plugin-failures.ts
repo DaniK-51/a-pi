@@ -24,8 +24,8 @@
 //
 // The list is published only when it changed. The last apply's record is history and is never read here.
 
-import type { FailedPlugin, HostFailures, LoadReport, ReloadReport, RunningHost } from "@dani-k-51/a-pi-roam/v1";
-import type { WorkerIncarnation, WorkerPluginsReport } from "@dani-k-51/a-pi-roam/v1/server";
+import type { FailedPlugin, HostFailures, LoadReport, ReloadReport, RunningHost } from "@earendil-works/a-pi-roam/v1";
+import type { WorkerIncarnation, WorkerPluginsReport } from "@earendil-works/a-pi-roam/v1/server";
 import type { SessionId } from "./api/v1/shared/ids.ts";
 import { failedPlugins } from "./failure-lines.ts";
 import { FollowedValue } from "./followed-value.ts";

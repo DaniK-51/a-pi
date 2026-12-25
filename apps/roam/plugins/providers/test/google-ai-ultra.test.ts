@@ -6,9 +6,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@dani-k-51/a-pi-roam/v1";
-import { type Attempt, type AttemptId, flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/a-pi-roam/v1";
+import { type Attempt, type AttemptId, flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { builtInKindOf, ModelProvider } from "../contract.ts";
 import { ModelProviderStore } from "../own.server.ts";
 import { type ProvidersServer, providersServer } from "./server-world.ts";

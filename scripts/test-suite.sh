@@ -7,9 +7,9 @@ set -euo pipefail
 suite="${1:?usage: scripts/test-suite.sh <coding-agent|durable|chord|other>}"
 vitest=(node node_modules/vitest/dist/cli.js --run)
 case "$suite" in
-	coding-agent) exec "${vitest[@]}" --project @dani-k-51/a-pi-coding-agent --project a-pi-coding-agent-isolated ;;
-	durable) exec "${vitest[@]}" --project @dani-k-51/a-pi-durable --project "durable-*" ;;
-	chord) exec "${vitest[@]}" --project @dani-k-51/chord --project chord-isolated ;;
+	coding-agent) exec "${vitest[@]}" --project @earendil-works/a-pi-coding-agent --project a-pi-coding-agent-isolated ;;
+	durable) exec "${vitest[@]}" --project @earendil-works/a-pi-durable --project "durable-*" ;;
+	chord) exec "${vitest[@]}" --project @earendil-works/chord --project chord-isolated ;;
 	other) ;;
 	*)
 		echo "unknown suite: $suite" >&2

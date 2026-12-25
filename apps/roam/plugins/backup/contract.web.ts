@@ -1,7 +1,7 @@
-// The backup plugin's web contract (`@dani-k-51/a-pi-roam/v1/web/backup`, target §18): the component it offers others.
+// The backup plugin's web contract (`@earendil-works/a-pi-roam/v1/web/backup`, target §18): the component it offers others.
 // A token only: its implementation comes with the plugin's web facet.
 
-import { plugin } from "@dani-k-51/a-pi-roam/v1/web";
+import { plugin } from "@earendil-works/a-pi-roam/v1/web";
 import type { ReactNode } from "react";
 
 /** The plugin's names on the page: its component token. */

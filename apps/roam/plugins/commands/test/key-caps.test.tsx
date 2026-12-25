@@ -4,9 +4,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import "@dani-k-51/a-pi-roam/v1/testing/component";
-import { type KeySteps, parseKey } from "@dani-k-51/a-pi-roam/v1";
-import { keyLabel } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import "@earendil-works/a-pi-roam/v1/testing/component";
+import { type KeySteps, parseKey } from "@earendil-works/a-pi-roam/v1";
+import { keyLabel } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { renderToStaticMarkup } from "react-dom/server";
 import { KeyCaps } from "../key-caps.tsx";
 

@@ -8,8 +8,8 @@ import {
 	defineFacet,
 	deny,
 	type Preference,
-} from "@dani-k-51/a-pi-roam/v1";
-import { isJsonValue } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { isJsonValue } from "@earendil-works/a-pi-roam/v1/server";
 import { Preferences } from "./contract.server.ts";
 import { MyPreferences, PreferenceKey } from "./contract.ts";
 import { PreferenceStore, serveStore } from "./store.ts";

@@ -28,12 +28,12 @@ import {
 	type SessionId,
 	sessionOf,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Machine, type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { Files } from "@dani-k-51/a-pi-roam/v1/files";
-import { ids, ROOT_CONVERSATION as MAIN } from "@dani-k-51/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { CommandScope, useHeld } from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1";
+import { Machine, type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { Files } from "@earendil-works/a-pi-roam/v1/files";
+import { ids, ROOT_CONVERSATION as MAIN } from "@earendil-works/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { CommandScope, useHeld } from "@earendil-works/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { menuClosed, openMenu as openMenuWith, pickRow as pick, menuRows as rows } from "../../../test/command-menu.ts";
 import { homeFolder } from "../../../test/component-world.node.ts";

@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
 import { inOneDirectory } from "../src/files.ts";
 import { ROOT, version } from "../src/install.ts";
 import type { Reply, ServerAnswer, ServerRequest } from "../src/local-socket.ts";
@@ -125,7 +125,7 @@ describe("a-pi-roam plugin new", () => {
 		});
 		assert.deepEqual(asked, []);
 		const pkg = JSON.parse(await readFile(join(dir, "reading-list", "package.json"), "utf8"));
-		assert.deepEqual(pkg.peerDependencies, { "@dani-k-51/a-pi-roam": "^1.12.0" });
+		assert.deepEqual(pkg.peerDependencies, { "@earendil-works/a-pi-roam": "^1.12.0" });
 	});
 
 	it("asks the running Pi's plugin-new with the checked request and prints its lines; exit 1 when it failed", async (t) => {
@@ -193,12 +193,12 @@ describe("a-pi-roam plugin new", () => {
 	it("--release writes a local release's tarball and its workspace packages' as they are, in this process", async (t) => {
 		const dir = await scratch(t);
 		const release = join(dir, "release");
-		const overrides = { "@dani-k-51/chord": `file:${release}/tarballs/DaniK-51-chord-1.12.0.tgz` };
+		const overrides = { "@earendil-works/chord": `file:${release}/tarballs/DaniK-51-chord-1.12.0.tgz` };
 		const roamSpec = `file:${release}/tarballs/DaniK-51-a-pi-roam-1.12.0.tgz`;
 		await mkdir(join(release, "install"), { recursive: true });
 		await writeFile(
 			join(release, "install", "package.json"),
-			JSON.stringify({ private: true, dependencies: { "@dani-k-51/a-pi-roam": roamSpec }, overrides }),
+			JSON.stringify({ private: true, dependencies: { "@earendil-works/a-pi-roam": roamSpec }, overrides }),
 		);
 		const { pi, asked } = standInPi(dir, [RUNNING]);
 		const run = await pluginNewCommand(
@@ -209,7 +209,7 @@ describe("a-pi-roam plugin new", () => {
 		assert.equal(run.code, 0, run.output);
 		assert.deepEqual(asked, [], "a release's scaffold never asks the Pi");
 		const pkg = JSON.parse(await readFile(join(dir, "polls", "package.json"), "utf8"));
-		assert.equal(pkg.devDependencies["@dani-k-51/a-pi-roam"], roamSpec);
+		assert.equal(pkg.devDependencies["@earendil-works/a-pi-roam"], roamSpec);
 		assert.deepEqual(pkg.overrides, overrides);
 		await writeFile(join(release, "install", "package.json"), "{}");
 		assert.match(

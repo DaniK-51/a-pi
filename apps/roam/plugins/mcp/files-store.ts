@@ -16,8 +16,8 @@ import {
 	type PiRoamPrincipal,
 	type Static,
 	str,
-} from "@dani-k-51/a-pi-roam/v1";
-import { checkLocks, policySnapshot } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { checkLocks, policySnapshot } from "@earendil-works/a-pi-roam/v1/server";
 import { McpServerKey } from "./contract.ts";
 import { FIRST_SWITCHES, McpFilesId, McpFilesKind, McpFilesSwitches, SomeFilesSwitches } from "./files-kind.ts";
 import { mcpPlugin } from "./plugin.ts";

@@ -9,7 +9,7 @@
 // preview reads its report from the store instead (`move-preview.ts`); the World only tells it when to read again
 // (`pulses.ts`).
 
-import type { KindName, PartyKey, ThingId, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { KindName, PartyKey, ThingId, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import { type Caller, partyOf } from "./contract.ts";
 import { labelled, labelOf } from "./labels.ts";
 import { hereOf, type ListReads, onThing, personOf } from "./list-rows.ts";

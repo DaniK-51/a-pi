@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { redirect, type Sheet, useSheet } from "@dani-k-51/a-pi-roam/v1/web";
-import { useDialog } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { redirect, type Sheet, useSheet } from "@earendil-works/a-pi-roam/v1/web";
+import { useDialog } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { StrictMode, startTransition, useEffect, useLayoutEffect, useState } from "react";
 import { createRoot } from "react-dom/client";

@@ -1,7 +1,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fauxAssistantMessage } from "@dani-k-51/a-pi-ai";
+import { fauxAssistantMessage } from "@earendil-works/a-pi-ai";
 import {
 	AssistantEntry,
 	ConversationBusy,
@@ -13,7 +13,7 @@ import {
 	type SubmissionId,
 	type SubmissionRecord,
 	UserEntry,
-} from "@dani-k-51/a-pi-durable";
+} from "@earendil-works/a-pi-durable";
 import { afterEach, describe, expect, it } from "vitest";
 import type { SessionImpl } from "../src/session/session.ts";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";

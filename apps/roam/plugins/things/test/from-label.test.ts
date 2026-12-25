@@ -3,7 +3,7 @@
 // `CHROMIUM_BIN` (ERNDL-1768).
 
 import { describe } from "node:test";
-import { BROWSER_SKIP } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BROWSER_SKIP } from "@earendil-works/a-pi-roam/v1/testing";
 import { DESKTOP_LIGHT, onPages } from "../../../test/page-tools.ts";
 
 describe("FromLabel in a browser", { skip: BROWSER_SKIP }, () => {

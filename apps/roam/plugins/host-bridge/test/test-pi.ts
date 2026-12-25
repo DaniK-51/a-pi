@@ -7,9 +7,9 @@ import { cp, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { type Context, SIGN_IN_STORAGE, until } from "@dani-k-51/a-pi-roam/v1";
-import { SignIns } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
-import { Browser, owner, type TestServer, testServer, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { type Context, SIGN_IN_STORAGE, until } from "@earendil-works/a-pi-roam/v1";
+import { SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
+import { Browser, owner, type TestServer, testServer, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
 
 /**
  * The guard of a setup or a case whose work is builds (a Pi's start, an apply): seconds in a checkout, about 170 s in

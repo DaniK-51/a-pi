@@ -38,9 +38,9 @@ import { DatabaseSync } from "node:sqlite";
 import { describe, it as each, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/chord/context";
-import { encodeSnapshot } from "@dani-k-51/chord/sync";
-import { processLock } from "@dani-k-51/chord/workers";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import { encodeSnapshot } from "@earendil-works/chord/sync";
+import { processLock } from "@earendil-works/chord/workers";
 import {
 	type Host,
 	type KindName,
@@ -48,17 +48,17 @@ import {
 	type ThingId,
 	until,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { BackupKind } from "@dani-k-51/a-pi-roam/v1/backup";
-import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+} from "@earendil-works/a-pi-roam/v1";
+import { BackupKind } from "@earendil-works/a-pi-roam/v1/backup";
+import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
 import {
 	FileSystemSyncRemote,
 	NodeExecutionEnv,
 	OneThing,
 	ServerRuntime,
 	Things,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { FAILED_STARTS, RESTART_EXIT, serverLog } from "../src/files.ts";
 import { COMMAND, filesOf, SUPERVISOR } from "../src/install.ts";
 import { pipeOf } from "../src/local-pipe.ts";
@@ -643,8 +643,8 @@ describe("the a-pi-roam command", { concurrency }, () => {
 			await written(join(root, folder, "plugin.json"), manifestOf(`roam-test-${folder}`));
 			await written(
 				join(root, folder, "server.ts"),
-				`import { contribute, defineFacet, plugin } from "@dani-k-51/a-pi-roam/v1";
-import { ServerCommands } from "@dani-k-51/a-pi-roam/v1/server";
+				`import { contribute, defineFacet, plugin } from "@earendil-works/a-pi-roam/v1";
+import { ServerCommands } from "@earendil-works/a-pi-roam/v1/server";
 
 export default defineFacet((host) => {
 	contribute(host, plugin("roam-test-${folder}").id("where"), (self) => {
@@ -661,8 +661,8 @@ export default defineFacet((host) => {
 		await written(join(family, "problems", "plugin.json"), manifestOf("roam-test-problems"));
 		await written(
 			join(family, "problems", "server.ts"),
-			`import { contribute, defineFacet, plugin } from "@dani-k-51/a-pi-roam/v1";
-import { ServerCommands, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+			`import { contribute, defineFacet, plugin } from "@earendil-works/a-pi-roam/v1";
+import { ServerCommands, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
 
 export default defineFacet((host) => {
 	contribute(host, plugin("roam-test-problems").id("problems"), (self) => {
@@ -721,7 +721,7 @@ export default defineFacet((host) => {
 		assert.match(status.out, /^\s+failing\s+roam-test-broken \(the Plugins page, or /m, status.out);
 		await written(
 			facet,
-			'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
+			'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
 		);
 		const applied = await roam("apply");
 		assert.equal(applied.code, 0, applied.out);
@@ -834,7 +834,7 @@ export default defineFacet((host) => {
 		);
 		await writeFile(
 			join(folder, "server.ts"),
-			'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
+			'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
 		);
 		const started = await roam("--port", "0");
 		assert.equal(started.code, 0, started.out);
@@ -1086,7 +1086,7 @@ export default defineFacet((host) => {
 		);
 		await writeFile(
 			join(dir, "server.ts"),
-			'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
+			'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
 		);
 		const started = await roam("--port", "0");
 		assert.equal(started.code, 0, started.out);
@@ -1594,7 +1594,7 @@ export default defineFacet((host) => {
 		);
 		await writeFile(
 			join(copy.app, "plugins", "chrome", "server.ts"),
-			'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => { throw new Error("chrome broken"); });\n',
+			'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => { throw new Error("chrome broken"); });\n',
 		);
 		const copied = async (...args: string[]): Promise<Ran> => {
 			try {

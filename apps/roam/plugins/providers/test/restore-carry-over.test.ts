@@ -15,11 +15,11 @@ import {
 	keyedEntries,
 	type ThingId,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import { Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { type RestoreCarryOver, RestoreCarryOvers } from "@dani-k-51/a-pi-roam/v1/server/backup";
-import { Secrets } from "@dani-k-51/a-pi-roam/v1/server/secrets";
+} from "@earendil-works/a-pi-roam/v1";
+import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import { Things } from "@earendil-works/a-pi-roam/v1/server";
+import { type RestoreCarryOver, RestoreCarryOvers } from "@earendil-works/a-pi-roam/v1/server/backup";
+import { Secrets } from "@earendil-works/a-pi-roam/v1/server/secrets";
 import { builtInModelProviders, NO_CONFIG, type ProviderId, type ProviderTypeId } from "../contract.ts";
 import { ModelProviderStore } from "../own.server.ts";
 import { holdProviderSignIn, type ProvidersServer, providersServer, storedProviderIds } from "./server-world.ts";

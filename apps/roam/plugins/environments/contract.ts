@@ -1,7 +1,7 @@
 // The machines (target §7, §14): the machine interface (`Machine`) and This device, the machine Pi Roam runs on.
 // Read and Use (people) and Work (agents) give no member: other plugins read them (`machineAccess`) to decide what a
 // caller does on the machine there.
-// Data only (`@dani-k-51/a-pi-roam/v1/environments`): every facet imports it.
+// Data only (`@earendil-works/a-pi-roam/v1/environments`): every facet imports it.
 
 import {
 	bool,
@@ -15,7 +15,7 @@ import {
 	str,
 	viewer,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { environmentsPlugin } from "./plugin.ts";
 

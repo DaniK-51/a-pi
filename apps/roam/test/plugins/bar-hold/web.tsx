@@ -2,8 +2,8 @@
 // `roam-test-bar-hold.close` (not listed): the chrome around it, no rail, and in the title bar a Close link with its icon
 // to Home (`data-bar-close`), a page item wider than the hold's that grows with the text size, for the bar's fold.
 
-import { ButtonLink } from "@dani-k-51/elanor-react";
-import { defineFacet, plugin, Translations } from "@dani-k-51/a-pi-roam/v1";
+import { ButtonLink } from "@earendil-works/elanor-react";
+import { defineFacet, plugin, Translations } from "@earendil-works/a-pi-roam/v1";
 import {
 	appView,
 	CloseIcon,
@@ -13,8 +13,8 @@ import {
 	type RouteShape,
 	useLinkHref,
 	useMessages,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { TitleBarItem } from "@dani-k-51/a-pi-roam/v1/web/chrome";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { TitleBarItem } from "@earendil-works/a-pi-roam/v1/web/chrome";
 
 /** The maker of the plugin's names. */
 const barHoldPlugin = plugin("roam-test-bar-hold");

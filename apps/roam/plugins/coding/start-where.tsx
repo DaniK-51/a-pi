@@ -10,10 +10,10 @@
 // differs from where the screen starts over (the rail's root, the location its Defaults give), putting both back. Each
 // shape is one message with the pills as its slots (`/v1/web`'s `slot`), so each language orders its words around them.
 
-import { Button, IconButton, Tooltip } from "@dani-k-51/elanor-react";
-import { Pi, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { LocationChoice, LocationChoiceOrNull } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { Button, IconButton, Tooltip } from "@earendil-works/elanor-react";
+import { Pi, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import type { LocationChoice, LocationChoiceOrNull } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	CloseIcon,
 	FolderIcon,
@@ -23,15 +23,15 @@ import {
 	useNames,
 	useThings,
 	useWorkspace,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { useOpenCommandMenu } from "@dani-k-51/a-pi-roam/v1/web/commands";
-import { useMachines } from "@dani-k-51/a-pi-roam/v1/web/environments";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { useOpenCommandMenu } from "@earendil-works/a-pi-roam/v1/web/commands";
+import { useMachines } from "@earendil-works/a-pi-roam/v1/web/environments";
 import {
 	LocationCommand,
 	LocationPage,
 	LocationPicker,
 	type LocationPreset,
-} from "@dani-k-51/a-pi-roam/v1/web/sessions";
+} from "@earendil-works/a-pi-roam/v1/web/sessions";
 import { Fragment, type ReactNode } from "react";
 import styles from "./coding.module.css";
 import { messages } from "./messages.ts";

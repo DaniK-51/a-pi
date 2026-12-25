@@ -7,7 +7,7 @@ import {
 	setKeybindings,
 	type TUI,
 	TuiMainScreen,
-} from "@dani-k-51/a-pi-tui";
+} from "@earendil-works/a-pi-tui";
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { VirtualTerminal } from "../../tui/test/virtual-terminal.ts";
 import type { EditorFactory } from "../src/core/extensions/types.ts";

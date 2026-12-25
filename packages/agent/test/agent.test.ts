@@ -1,4 +1,4 @@
-import { type ClientIdentity, PI_ATTRIBUTION } from "@dani-k-51/a-pi-ai";
+import { type ClientIdentity, PI_ATTRIBUTION } from "@earendil-works/a-pi-ai";
 import {
 	type AssistantMessage,
 	createAssistantMessageEventStream,
@@ -6,8 +6,8 @@ import {
 	getModel,
 	toToolDeclaration,
 	type UserMessage,
-} from "@dani-k-51/a-pi-ai/compat";
-import { obj } from "@dani-k-51/a-pi-schema";
+} from "@earendil-works/a-pi-ai/compat";
+import { obj } from "@earendil-works/a-pi-schema";
 import { describe, expect, it } from "vitest";
 import {
 	Agent,

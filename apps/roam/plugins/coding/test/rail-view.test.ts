@@ -28,10 +28,10 @@ import {
 	epochPlus,
 	MyMarks,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { setRowFacts, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { ReadAt, ROOT_MAIN, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { BROWSER_SKIP, DESKTOP, ids, PHONE, Place, SHOTS } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { setRowFacts, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { ReadAt, ROOT_MAIN, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { BROWSER_SKIP, DESKTOP, ids, PHONE, Place, SHOTS } from "@earendil-works/a-pi-roam/v1/testing";
 import { codingWorld } from "../../../test/coding-world.ts";
 import { homeFolder } from "../../../test/home-folder.ts";
 import { gatedFrames, gateFrames, pathTo, recordFrames, releaseFrames, sentHolds } from "../../../test/page-tools.ts";

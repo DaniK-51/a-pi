@@ -29,7 +29,7 @@ import {
 	PluginError,
 	reportError,
 	type Writable,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	type AnyModel,
 	getBuiltinModelDataGeneratedAt,
@@ -37,7 +37,7 @@ import {
 	type ModelsStoreEntry,
 	type ModelTypeMap,
 	ServerRuntime,
-} from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/server";
 import { CatalogCache } from "./catalog-cache.ts";
 import { CheckSchedule } from "./check-schedule.ts";
 import { type ModelProviderType, ModelProviderTypes } from "./contract.server.ts";

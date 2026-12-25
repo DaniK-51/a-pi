@@ -4,14 +4,14 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { JsonValue } from "@dani-k-51/chord/json";
+import type { JsonValue } from "@earendil-works/chord/json";
 import {
 	type AssistantMessage,
 	fauxAssistantMessage,
 	fauxText,
 	fauxToolCall,
 	type ToolResultMessage,
-} from "@dani-k-51/a-pi-ai";
+} from "@earendil-works/a-pi-ai";
 import {
 	defineTool,
 	type EntryRecord,
@@ -28,8 +28,8 @@ import {
 	type ToolRegistration,
 	ToolResultEntry,
 	ToolTask,
-} from "@dani-k-51/a-pi-durable";
-import { bool, obj, opt, str } from "@dani-k-51/a-pi-schema";
+} from "@earendil-works/a-pi-durable";
+import { bool, obj, opt, str } from "@earendil-works/a-pi-schema";
 import { afterEach, describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { commitWrites } from "../src/testing/commit-writes.ts";

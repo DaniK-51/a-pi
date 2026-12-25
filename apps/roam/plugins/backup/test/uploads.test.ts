@@ -10,9 +10,9 @@ import { existsSync } from "node:fs";
 import { readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, isChordError, type SessionId } from "@dani-k-51/a-pi-roam/v1";
-import { FileSystemSyncRemote, NodeExecutionEnv } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, thingsStore } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, isChordError, type SessionId } from "@earendil-works/a-pi-roam/v1";
+import { FileSystemSyncRemote, NodeExecutionEnv } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, thingsStore } from "@earendil-works/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import {
 	BACKUP_PAUSED,

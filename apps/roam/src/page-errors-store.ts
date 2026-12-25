@@ -15,7 +15,7 @@
 //
 // The view (`followed`) is published only when something changed; an unchanged entry keeps its row object.
 
-import type { PagePosition } from "@dani-k-51/chord/surfaces";
+import type { PagePosition } from "@earendil-works/chord/surfaces";
 import {
 	type Caller,
 	type CallerKey,
@@ -26,7 +26,7 @@ import {
 	type PluginName,
 	type PluginPath,
 	type ReloadReport,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { FollowedValue } from "./followed-value.ts";
 import type { PageErrorReport, PageErrorsReport, PageFrame } from "./page-errors.ts";
 

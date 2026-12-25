@@ -12,11 +12,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@dani-k-51/a-pi-roam/v1";
-import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { RemoteTerminal, TerminalOptions } from "@dani-k-51/a-pi-roam/v1/server";
-import { MachineConnections } from "@dani-k-51/a-pi-roam/v1/server/environments";
-import { ids, person, refused, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/a-pi-roam/v1";
+import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import type { RemoteTerminal, TerminalOptions } from "@earendil-works/a-pi-roam/v1/server";
+import { MachineConnections } from "@earendil-works/a-pi-roam/v1/server/environments";
+import { ids, person, refused, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { BY, type Person } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
 import type { TerminalId } from "../contract.ts";

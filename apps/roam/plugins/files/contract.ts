@@ -1,4 +1,4 @@
-// Files' contract (`@dani-k-51/a-pi-roam/v1/files`, target §4, "Calls naming another thing"): a person's view of one
+// Files' contract (`@earendil-works/a-pi-roam/v1/files`, target §4, "Calls naming another thing"): a person's view of one
 // machine's files from a workspace, the whole machine as its connection reaches it. `Files { workspace, machine }`
 // shows the machine's home folder (followed), and answers what a path names, the files below a folder best matching a
 // query (`search`: the `file` mention type's source), a folder's entries best matching a name's start (`complete`: the
@@ -10,7 +10,7 @@
 // (`FileShown`: an upload landing on it shows). A followed read that fails answers why as its value (`ReadFailure`),
 // with a `refresh` to read again. For a person the machine's ticks there let in, live: one with Use reaches the whole
 // machine, one with Read only the place's folders and its uploads folder (`access` says which; the server checks every
-// path after following its links: `@dani-k-51/a-pi-roam/v1/server/files`). No Files kind, no ticks of its own. The
+// path after following its links: `@earendil-works/a-pi-roam/v1/server/files`). No Files kind, no ticks of its own. The
 // routes' paths are the plugin's own (`own.ts`): others get the addresses from `Files`. The MIME types file names say are a registry any plugin adds to (`FileTypes`, `fileTypes`), on the server
 // (the download route's types) and on the page (the File pane's foot).
 
@@ -38,8 +38,8 @@ import {
 	union,
 	WorkspaceId,
 	whileFollowed,
-} from "@dani-k-51/a-pi-roam/v1";
-import { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+} from "@earendil-works/a-pi-roam/v1";
+import { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
 import { PlacedFilePath } from "./file-mention.ts";
 import { filesPlugin } from "./plugin.ts";
 

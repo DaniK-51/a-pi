@@ -2,8 +2,8 @@
 // A script's nested call's arguments are cut when long (code mode keeps them cut for display), so a cut call's name is
 // read from the start of its JSON, where it is.
 
-import type { MessageData } from "@dani-k-51/a-pi-roam/v1";
-import type { CardArgs, CardCall } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import type { MessageData } from "@earendil-works/a-pi-roam/v1";
+import type { CardArgs, CardCall } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { messages } from "./messages.ts";
 import { SUBAGENTS_NAMESPACE } from "./names.ts";
 

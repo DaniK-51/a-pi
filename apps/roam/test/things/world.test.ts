@@ -48,9 +48,9 @@ import {
 	ticksOf,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Gives, OneThing, serveSelections } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { Gives, OneThing, serveSelections } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { PolicySnapshots, ThingsStore } from "../../src/things/contract.server.ts";
 import { type CleanupSource, managedByKey, NO_KIND, partyKey, sourceKey } from "../../src/things/contract.ts";
 import { EVERY_THING, hereOf, thingAt } from "../../src/things/list-rows.ts";

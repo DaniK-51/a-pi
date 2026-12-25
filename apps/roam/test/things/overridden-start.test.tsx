@@ -4,10 +4,10 @@
 // `plugins/prompt/test/switches-form.test.tsx`.
 
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type ThingId, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { SkillsKind } from "@dani-k-51/a-pi-roam/v1/prompt";
-import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { useOverriddenStart } from "@dani-k-51/a-pi-roam/v1/web";
+import { BACKGROUND_CONTEXT as context, type ThingId, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { SkillsKind } from "@earendil-works/a-pi-roam/v1/prompt";
+import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { useOverriddenStart } from "@earendil-works/a-pi-roam/v1/web";
 
 /** The start as words: `null` for a picked null, `none` while there is none. */
 function Start({ workspace, thing }: { readonly workspace: WorkspaceId; readonly thing: ThingId }) {

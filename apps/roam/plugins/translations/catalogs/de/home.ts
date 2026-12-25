@@ -1,7 +1,7 @@
 // German catalog for pi.home.
 
-import { formatNumber, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
-import type { messages } from "@dani-k-51/a-pi-roam/v1/home";
+import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/a-pi-roam/v1";
+import type { messages } from "@earendil-works/a-pi-roam/v1/home";
 
 const LIST = new Intl.ListFormat("de", { type: "conjunction" });
 

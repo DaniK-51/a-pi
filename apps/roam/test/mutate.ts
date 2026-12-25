@@ -138,7 +138,7 @@ async function runTests(app: string, tests: readonly string[]): Promise<Outcome>
 				await run(app, [
 					"--conditions=source",
 					"--disable-warning=ExperimentalWarning",
-					...(hook === undefined ? [] : ["--import", `@dani-k-51/a-pi-roam/v1/testing/${hook}`]),
+					...(hook === undefined ? [] : ["--import", `@earendil-works/a-pi-roam/v1/testing/${hook}`]),
 					"--test",
 					"--test-timeout=120000",
 					"--test-reporter=spec",

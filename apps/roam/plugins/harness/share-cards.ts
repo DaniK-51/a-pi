@@ -2,8 +2,8 @@
 // a plugin role turned on or off, a role reset to what comes from above, a place made Private or opened. Browser-safe.
 // A card's words come from the call's whole arguments (`card-args.ts`).
 
-import { agentTool, Workspace } from "@dani-k-51/a-pi-roam/v1";
-import type { ToolCard } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { agentTool, Workspace } from "@earendil-works/a-pi-roam/v1";
+import type { ToolCard } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { argument, textArgument } from "./card-args.ts";
 import { messages } from "./messages.ts";
 

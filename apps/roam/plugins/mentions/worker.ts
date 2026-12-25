@@ -3,8 +3,8 @@
 // imported from the things layer's file as `/v1` doesn't export it (the same for every collected registry; exporting
 // it is Mario's to decide).
 
-import { collectedByKey, defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { HarnessPlugins } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+import { collectedByKey, defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { HarnessPlugins } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { type MentionExpanderEntry, MentionExpanders, SlashRewrites } from "./contract.worker.ts";
 import { serveExpansion } from "./expansion.ts";
 import { serveMentions } from "./mentions-object.ts";

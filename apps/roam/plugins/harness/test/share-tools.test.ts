@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, sessionOf, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { makeThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, sessionOf, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { makeThing, Things } from "@earendil-works/a-pi-roam/v1/server";
 import { KitKind } from "../../../test/plugins/agent-kit/contract.ts";
 import { OPERATOR, type ShareWorld, shareWorld } from "./share-world.ts";
 

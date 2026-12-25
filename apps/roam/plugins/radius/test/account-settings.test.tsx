@@ -10,10 +10,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ThingId } from "@dani-k-51/a-pi-roam/v1";
-import { PortsKind } from "@dani-k-51/a-pi-roam/v1/ports";
-import { DESKTOP, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
-import { Settings } from "@dani-k-51/a-pi-roam/v1/web";
+import type { ThingId } from "@earendil-works/a-pi-roam/v1";
+import { PortsKind } from "@earendil-works/a-pi-roam/v1/ports";
+import { DESKTOP, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
+import { Settings } from "@earendil-works/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { ORGANIZATION_NAME, USER } from "../../../test/radius-names.ts";
 import { BY, gone, present } from "../../../test/world-page.tsx";

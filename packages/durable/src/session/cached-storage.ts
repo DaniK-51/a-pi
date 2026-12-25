@@ -1,6 +1,6 @@
 // Write-through cache of hot Storage record reads for the Session that owns the Storage.
-import type { Context } from "@dani-k-51/chord/context";
-import type { JsonValue } from "@dani-k-51/chord/json";
+import type { Context } from "@earendil-works/chord/context";
+import type { JsonValue } from "@earendil-works/chord/json";
 import type {
 	CommitResult,
 	ConversationId,

@@ -12,8 +12,8 @@
 // and the defaults commands at Global. Switch session… lists one level. Direct title search in the root menu reaches
 // other projects through the session mention source (session-mention-web.ts). No default keys.
 
-import { type FacetSelf, PI_WORKSPACE, type SessionId, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { rankLabel } from "@dani-k-51/a-pi-roam/v1/mentions";
+import { type FacetSelf, PI_WORKSPACE, type SessionId, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { rankLabel } from "@earendil-works/a-pi-roam/v1/mentions";
 import {
 	ArchiveIcon,
 	ChatBubbleIcon,
@@ -27,8 +27,8 @@ import {
 	useCommand,
 	useLinks,
 	useWorkspace,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { CommandGroup, CommandItem, useCommandMenuQuery } from "@dani-k-51/a-pi-roam/v1/web/commands";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { CommandGroup, CommandItem, useCommandMenuQuery } from "@earendil-works/a-pi-roam/v1/web/commands";
 import { SessionWorkspace } from "./contract.ts";
 import { PlacePage } from "./contract.web.ts";
 import { DefaultsCommandsView, DefaultsHandlers } from "./defaults-commands.tsx";

@@ -1,4 +1,4 @@
-import type { AssistantMessage } from "@dani-k-51/a-pi-ai";
+import type { AssistantMessage } from "@earendil-works/a-pi-ai";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createHarness, type Harness } from "../harness.ts";
 

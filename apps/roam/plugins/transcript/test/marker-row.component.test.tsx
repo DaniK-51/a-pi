@@ -2,10 +2,10 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { conversationId } from "@dani-k-51/a-pi-roam/v1/harness";
-import { ids, ROOT_CONVERSATION } from "@dani-k-51/a-pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import type { EntryRecord } from "@dani-k-51/a-pi-roam/v1/web";
+import { conversationId } from "@earendil-works/a-pi-roam/v1/harness";
+import { ids, ROOT_CONVERSATION } from "@earendil-works/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import type { EntryRecord } from "@earendil-works/a-pi-roam/v1/web";
 import { RowCache } from "../row-cache.ts";
 import { RowView } from "../rows/row-view.tsx";
 import { CallCache, committedRows } from "../rows.ts";

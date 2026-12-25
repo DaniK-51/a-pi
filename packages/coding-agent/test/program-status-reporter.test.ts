@@ -1,5 +1,5 @@
-import type { AssistantMessage } from "@dani-k-51/a-pi-ai";
-import type { ProgramStatus, Terminal } from "@dani-k-51/a-pi-tui";
+import type { AssistantMessage } from "@earendil-works/a-pi-ai";
+import type { ProgramStatus, Terminal } from "@earendil-works/a-pi-tui";
 import { describe, expect, it } from "vitest";
 import type { AgentSessionEvent } from "../src/core/agent-session.ts";
 import { ProgramStatusReporter } from "../src/modes/interactive/program-status-reporter.ts";

@@ -13,8 +13,8 @@
 // words, and a chip's unseen `@<label>` there (the generic chip's `@`, a file chip's said text) makes them the said
 // text's.
 
-import type { MentionPart } from "@dani-k-51/a-pi-roam/v1/mentions";
-import { copyMentionParts } from "@dani-k-51/a-pi-roam/v1/web/mentions";
+import type { MentionPart } from "@earendil-works/a-pi-roam/v1/mentions";
+import { copyMentionParts } from "@earendil-works/a-pi-roam/v1/web/mentions";
 import type { ClipboardEvent } from "react";
 
 /** A sent chip as a copy gives it: its copy text, and its mention for a composer. */

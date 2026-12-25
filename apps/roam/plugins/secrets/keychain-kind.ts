@@ -1,6 +1,6 @@
 // The built-in Keychain kind, shared by Secrets' server and page but not offered as a plugin contract.
 
-import { obj } from "@dani-k-51/a-pi-roam/v1";
+import { obj } from "@earendil-works/a-pi-roam/v1";
 import { Vault } from "./contract.ts";
 import { secretsPlugin } from "./plugin.ts";
 

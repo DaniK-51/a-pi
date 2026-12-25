@@ -19,7 +19,7 @@ import {
 	type SessionId,
 	SessionRequestWrites,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	chord,
 	hook,
@@ -29,8 +29,8 @@ import {
 	ToolTask,
 	WorkerRuntime,
 	withRequestInvocation,
-} from "@dani-k-51/a-pi-roam/v1/worker";
-import { againAll, againWhen, thingHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker";
+import { againAll, againWhen, thingHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { BashApproval, RulesKind } from "./contract.ts";
 import { approvalsPlugin } from "./plugin.ts";
 import { decide, parseRules, type Rules } from "./rules.ts";

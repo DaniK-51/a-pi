@@ -1,4 +1,4 @@
-import type { CredentialStore } from "@dani-k-51/a-pi-ai";
+import type { CredentialStore } from "@earendil-works/a-pi-ai";
 import { resolveCliModel } from "../core/model-resolver.ts";
 import { ModelRuntime } from "../core/model-runtime.ts";
 import { InMemoryCodingAgentModelsStore } from "../core/models-store.ts";

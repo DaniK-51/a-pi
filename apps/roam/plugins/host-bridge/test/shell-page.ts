@@ -7,8 +7,8 @@ import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
-import { type Context, checkValue, until } from "@dani-k-51/a-pi-roam/v1";
-import { type Browser, DESKTOP, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { type Context, checkValue, until } from "@earendil-works/a-pi-roam/v1";
+import { type Browser, DESKTOP, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { pluginFile } from "../../../test/support.ts";
 import { eventually } from "../../../test/until.ts";
 import { PageMessage, type Values } from "../spec/schemas.ts";
@@ -103,8 +103,8 @@ export class ShellPage {
 			const t = pi.server;
 			await writeFile(
 				await pluginFile(t.userRoot, "framer", "server.ts"),
-				`import { contribute, defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { Http } from "@dani-k-51/a-pi-roam/v1/server";
+				`import { contribute, defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { Http } from "@earendil-works/a-pi-roam/v1/server";
 export default defineFacet((host) => contribute(host, "framer.http", (self) => self.contribute(Http, { framers: ${JSON.stringify([origin, pi.origin])}, csp: { "frame-src": ["'self'"] } })));
 `,
 			);

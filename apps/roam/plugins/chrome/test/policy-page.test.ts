@@ -13,8 +13,8 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
 import { applyMarked, piSettings } from "../../../test/page-tools.ts";
 
 /** The Policy page's address. */

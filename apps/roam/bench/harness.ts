@@ -35,17 +35,17 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
-import { agentTool, BACKGROUND_CONTEXT as context, plugin, type TableItem } from "@dani-k-51/a-pi-roam/v1";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import { createRegistry } from "@dani-k-51/a-pi-roam/v1/worker";
+import { agentTool, BACKGROUND_CONTEXT as context, plugin, type TableItem } from "@earendil-works/a-pi-roam/v1";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { createRegistry } from "@earendil-works/a-pi-roam/v1/worker";
 import type {
 	HarnessEffects,
 	Holding as Held,
 	HeldThing,
 	ThingHarness,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
-import { defineTool } from "@dani-k-51/a-pi-roam/v1/worker/harness";
-import { obj } from "@dani-k-51/a-pi-schema";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { defineTool } from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { obj } from "@earendil-works/a-pi-schema";
 import { build } from "esbuild";
 import { AgentParts } from "../plugins/harness/agent-parts.ts";
 import { COMMAND, WORKER_V8_FLAGS } from "../src/install.ts";
@@ -334,7 +334,7 @@ async function processorAlone(): Promise<void> {
 	const flags = release === undefined ? ["--conditions=source", ...WORKER_V8_FLAGS] : WORKER_V8_FLAGS;
 	// Each process ends by itself after 90 s, whatever happens to the bench.
 	const idle = "setTimeout(() => process.exit(0), 90_000);";
-	const made = `const { createNodePiImages } = await import("@dani-k-51/a-pi-durable/images/pi-images/node"); globalThis.images = await createNodePiImages({ worker: false }); ${idle}`;
+	const made = `const { createNodePiImages } = await import("@earendil-works/a-pi-durable/images/pi-images/node"); globalThis.images = await createNodePiImages({ worker: false }); ${idle}`;
 	for (const [name, code] of [
 		["a bare Node process with the worker's flags, idle", idle],
 		["the same, Durable's image processor made", made],

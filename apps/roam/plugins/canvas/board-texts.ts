@@ -19,8 +19,8 @@ import {
 	forbidden,
 	type PiRoamPrincipal,
 	type Reference,
-} from "@dani-k-51/a-pi-roam/v1";
-import { callerKey, callerOfPrincipal, Gives } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { callerKey, callerOfPrincipal, Gives } from "@earendil-works/a-pi-roam/v1/server";
 import { type BoardId, BoardKind, BoardText, BoardTextView, type ItemId } from "./contract.ts";
 import { canvasPlugin } from "./plugin.ts";
 import { CanvasStore } from "./store.ts";

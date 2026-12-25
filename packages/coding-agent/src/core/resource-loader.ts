@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join, resolve, sep } from "node:path";
-import { detectCapabilities, getTerminalColorMode, type TerminalColorMode } from "@dani-k-51/a-pi-tui";
+import { detectCapabilities, getTerminalColorMode, type TerminalColorMode } from "@earendil-works/a-pi-tui";
 import chalk from "chalk";
 import { APP_NAME, CONFIG_DIR_NAME } from "../config.ts";
 import { loadThemeFromPath, type Theme } from "../modes/interactive/theme/theme.ts";
@@ -59,10 +59,10 @@ export interface ResourceLoaderReloadOptions {
 }
 
 const HOST_PROVIDED_EXTENSION_PACKAGES = new Set([
-	"@dani-k-51/a-pi-agent-core",
-	"@dani-k-51/a-pi-ai",
-	"@dani-k-51/a-pi-coding-agent",
-	"@dani-k-51/a-pi-tui",
+	"@earendil-works/a-pi-agent-core",
+	"@earendil-works/a-pi-ai",
+	"@earendil-works/a-pi-coding-agent",
+	"@earendil-works/a-pi-tui",
 	"@mariozechner/a-pi-agent-core",
 	"@mariozechner/a-pi-ai",
 	"@mariozechner/a-pi-coding-agent",

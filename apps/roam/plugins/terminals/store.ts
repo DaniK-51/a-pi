@@ -28,9 +28,9 @@ import {
 	str,
 	type Tx,
 	union,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import { Location } from "@dani-k-51/a-pi-roam/v1/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import { Location } from "@earendil-works/a-pi-roam/v1/harness";
 import { TerminalId } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { CallKey, TerminalName, TerminalRow, TerminalRun } from "./own.ts";

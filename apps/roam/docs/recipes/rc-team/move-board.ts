@@ -8,8 +8,8 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { MoveOption } from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1";
+import type { MoveOption } from "@earendil-works/a-pi-roam/v1/web";
 import { BoardView, Team } from "./contract.ts";
 import { messages } from "./messages.ts";
 

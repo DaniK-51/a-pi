@@ -7,12 +7,12 @@
 // `localStorage`'s `providers-picker.hooks` set (`{ workspace, session }`) it shows instead what the hooks answer:
 // `useSessionModels` of a new session's agents in the workspace from two components, and of the session's own.
 
-import { Button, Fieldset } from "@dani-k-51/elanor-react";
-import { defineFacet, type SessionId, Translations, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { type ModelChoice, THINKING_LEVELS } from "@dani-k-51/a-pi-roam/v1/harness";
-import type { ModelId, ModelInfo, ProviderId } from "@dani-k-51/a-pi-roam/v1/providers";
-import { appView, FolderIcon, RowList, SheetFrame, useSheet } from "@dani-k-51/a-pi-roam/v1/web";
-import { ModelPicker, useSessionModels } from "@dani-k-51/a-pi-roam/v1/web/providers";
+import { Button, Fieldset } from "@earendil-works/elanor-react";
+import { defineFacet, type SessionId, Translations, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { type ModelChoice, THINKING_LEVELS } from "@earendil-works/a-pi-roam/v1/harness";
+import type { ModelId, ModelInfo, ProviderId } from "@earendil-works/a-pi-roam/v1/providers";
+import { appView, FolderIcon, RowList, SheetFrame, useSheet } from "@earendil-works/a-pi-roam/v1/web";
+import { ModelPicker, useSessionModels } from "@earendil-works/a-pi-roam/v1/web/providers";
 import { useRef, useState } from "react";
 import { providersPickerPlugin } from "./plugin.ts";
 

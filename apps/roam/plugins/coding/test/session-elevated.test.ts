@@ -8,8 +8,8 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { epochNow, epochPlus, NO_TIME, sessionOf } from "@dani-k-51/a-pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, PHONE, SHOTS, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
+import { epochNow, epochPlus, NO_TIME, sessionOf } from "@earendil-works/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, PHONE, SHOTS, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
 import { codingWorld } from "../../../test/coding-world.ts";
 import { pathTo } from "../../../test/page-tools.ts";
 import { BY } from "../../../test/things/kind-server.ts";

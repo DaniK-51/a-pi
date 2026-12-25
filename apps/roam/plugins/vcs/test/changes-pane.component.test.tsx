@@ -5,11 +5,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, sessionOf } from "@dani-k-51/a-pi-roam/v1";
-import { Machine, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { ids, ROOT_CONVERSATION } from "@dani-k-51/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { BACKGROUND_CONTEXT as context, sessionOf } from "@earendil-works/a-pi-roam/v1";
+import { Machine, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { ids, ROOT_CONVERSATION } from "@earendil-works/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { present, worldPage } from "../../../test/world-page.tsx";
 import { ChangesPane } from "../changes-pane.tsx";

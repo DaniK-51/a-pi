@@ -6,7 +6,7 @@ import {
 	closeTerminal,
 	listTerminals,
 	openTerminal,
-} from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/server";
 import type { KeptTerminals } from "./contract.server.ts";
 
 /** The kept terminals of the machine behind `connection`. */

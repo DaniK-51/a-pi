@@ -27,9 +27,9 @@ import {
 	remote,
 	type Schema,
 	type Static,
-} from "@dani-k-51/chord";
-import type { JsonValue } from "@dani-k-51/chord/json";
-import { defineEntry, type Entry } from "@dani-k-51/a-pi-durable";
+} from "@earendil-works/chord";
+import type { JsonValue } from "@earendil-works/chord/json";
+import { defineEntry, type Entry } from "@earendil-works/a-pi-durable";
 import { pluginOfName, type THING_PARAMS, type ThingAdmission } from "../../../things/contract.ts";
 import type { ChordTicks, Events, Methods, States } from "../../../things/declaration.ts";
 import {

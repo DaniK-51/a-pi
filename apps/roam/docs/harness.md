@@ -31,16 +31,16 @@ holds and opens in its area), `tool-allowlist.ts`
 (a subagent's tools allowlist as its Durable tools filter), `runtime.ts` (open, ready, resume, submit, end), `agent-parts.ts` and `installs.ts` (calling parts,
 installing them), `settings.ts` (choices into Durable), `codemode.ts`.
 
-A worker facet imports the harness's contract from `@dani-k-51/a-pi-roam/v1/worker/harness` (bundled into the facet as a
+A worker facet imports the harness's contract from `@earendil-works/a-pi-roam/v1/worker/harness` (bundled into the facet as a
 copy, like every built-in's contract): `thingTools`, `workspaceTools`, `thingHarness`, `defineTool` (Durable's, typed
 with A-Pi Roam's `direct?` and `scope?`), `answered`, `getThing`, `getThingWith`, `makeAsAgents`, `makeWorkspaceAsAgents`,
 `inEffectAt`, `noPlace`, `ROLE_FIX`, `MAKER_NOTE`, `WORKSPACE_FROM`, `againWhen`, `againAll`, `switchedTools`,
 `switchesTools`, `managedPart`, `managedTools`, the types `SessionObjects`, `HeldThing` and `KindToolsDeclaration`. The
 agent tools' other pieces: `AgentTools`, `toolSwitches`, `switchesValue`, `switchOf`, `MANAGE`, `CodemodeKind`,
 `PlacesToolsKind` from `/v1/harness`; `serveToolSwitches` from `/v1/server/harness`; `switchesPage`, `ManageRow`,
-`LimitRow` from `/v1/web/harness`. From the base's `@dani-k-51/a-pi-roam/v1/worker` (the worker loads one instance):
+`LimitRow` from `/v1/web/harness`. From the base's `@earendil-works/a-pi-roam/v1/worker` (the worker loads one instance):
 `chord`, `hold`, and Durable's values (`hook`, `ToolTask`, `defineExtension`, `section`). Schemas (`obj`, `str`, `opt`,
-...), `agentTool`, `Workspace`, `WorkspaceId`, `withTicks` and `defineFacet` come from `@dani-k-51/a-pi-roam/v1`.
+...), `agentTool`, `Workspace`, `WorkspaceId`, `withTicks` and `defineFacet` come from `@earendil-works/a-pi-roam/v1`.
 
 ### Acting or shaping
 
@@ -62,15 +62,15 @@ agent tools' other pieces: `AgentTools`, `toolSwitches`, `switchesValue`, `switc
 
 ```ts
 // markdown-documents/worker.ts (shortened)
-import { agentTool, defineFacet, obj, str, Workspace } from "@dani-k-51/a-pi-roam/v1";
-import { chord } from "@dani-k-51/a-pi-roam/v1/worker";
+import { agentTool, defineFacet, obj, str, Workspace } from "@earendil-works/a-pi-roam/v1";
+import { chord } from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
 	getThingWith,
 	type SessionObjects,
 	thingTools,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { DocumentEdits, DocumentId, DocumentKind } from "./contract.ts";
 
 /** Where a document's id comes from, as the tools' descriptions say it. */

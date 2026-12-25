@@ -1,5 +1,5 @@
 {
-	"name": "@dani-k-51/a-pi-agent-core",
+	"name": "@earendil-works/a-pi-agent-core",
 	"version": "1.11.0",
 	"description": "General-purpose agent with transport abstraction, state management, and attachment support",
 	"type": "module",
@@ -23,8 +23,8 @@
 		"prepublishOnly": "npm run build"
 	},
 	"dependencies": {
-		"@dani-k-51/a-pi-ai": "1.11.0",
-		"@dani-k-51/a-pi-schema": "1.11.0"
+		"@earendil-works/a-pi-ai": "1.11.0",
+		"@earendil-works/a-pi-schema": "1.11.0"
 	},
 	"keywords": [
 		"ai",

@@ -3,7 +3,7 @@
 // an empty file (no bytes, or whitespace only) is `{}`. No parser text leaves here: V8's message quotes the input, so a
 // failure is only its line and column.
 
-import { isJsonValue, type JsonValue } from "@dani-k-51/chord/json";
+import { isJsonValue, type JsonValue } from "@earendil-works/chord/json";
 
 /** A config file's format: JSON with comments and trailing commas, or plain JSON. */
 export type ConfigFormat = "json" | "jsonc";

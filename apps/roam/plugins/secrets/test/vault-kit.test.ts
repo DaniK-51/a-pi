@@ -4,7 +4,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ids, vaultBackendCases } from "@dani-k-51/a-pi-roam/v1/testing";
+import { ids, vaultBackendCases } from "@earendil-works/a-pi-roam/v1/testing";
 import { fileVaultBackend } from "../file-vault.ts";
 
 vaultBackendCases("the file vault", async (t) => {

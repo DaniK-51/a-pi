@@ -4,7 +4,7 @@
 // stays out until added back.
 // Each opening of "Add a machine" asks for a fresh code: a code works once. One column on a phone and a desktop alike.
 
-import { Button } from "@dani-k-51/elanor-react";
+import { Button } from "@earendil-works/elanor-react";
 import {
 	ActionRow,
 	ErrorLine,
@@ -18,7 +18,7 @@ import {
 	useSheet,
 	useWatch,
 	ValueRow,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import { memo, useRef, useState } from "react";
 import type { Managed } from "./account-settings.tsx";
 import type { AccountSwitch, Enrollment, RadiusMachineRow } from "./contract.ts";

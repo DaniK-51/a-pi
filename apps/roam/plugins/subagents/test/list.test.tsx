@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { AgentKind } from "@dani-k-51/a-pi-roam/v1/sessions";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { AgentKind } from "@earendil-works/a-pi-roam/v1/sessions";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { asAgent } from "../../../test/component-world.node.ts";
 import { present } from "../../../test/world-page.tsx";

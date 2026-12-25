@@ -6,7 +6,7 @@ import {
 	PI_ATTRIBUTION,
 	type SimpleStreamOptions,
 	type SystemMessage,
-} from "@dani-k-51/a-pi-ai";
+} from "@earendil-works/a-pi-ai";
 import {
 	AssistantEntry,
 	type Conversation,
@@ -24,7 +24,7 @@ import {
 	type TaskId,
 	UserEntry,
 	wrapSection,
-} from "@dani-k-51/a-pi-durable";
+} from "@earendil-works/a-pi-durable";
 import { describe, expect, it } from "vitest";
 import { resolveSettings } from "../src/harness/agent.ts";
 import type { SessionImpl } from "../src/session/session.ts";

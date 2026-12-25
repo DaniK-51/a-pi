@@ -13,12 +13,12 @@ import {
 	defineFacet,
 	type FollowObserver,
 	invalid,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { Forward, ForwardId, ForwardStatus, MachineForwards } from "@dani-k-51/a-pi-roam/v1/ports";
-import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
-import { MachineHosts } from "@dani-k-51/a-pi-roam/v1/server/environments";
-import { ForwardCarriers } from "@dani-k-51/a-pi-roam/v1/server/ports";
+} from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import type { Forward, ForwardId, ForwardStatus, MachineForwards } from "@earendil-works/a-pi-roam/v1/ports";
+import { thingServer } from "@earendil-works/a-pi-roam/v1/server";
+import { MachineHosts } from "@earendil-works/a-pi-roam/v1/server/environments";
+import { ForwardCarriers } from "@earendil-works/a-pi-roam/v1/server/ports";
 import { STAND_IN_CONNECTION } from "../stand-in-host.ts";
 import { Bare, Box, type TestCarrier } from "./contract.ts";
 import { testPortsPlugin } from "./plugin.ts";

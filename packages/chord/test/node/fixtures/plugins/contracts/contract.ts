@@ -1,6 +1,6 @@
 // Fixture plugin (slice 7c): contracts, and a server facet serving nothing; the other fixtures import (copy) them.
 
-import { hostKind, int, local, method, remote, str } from "@dani-k-51/chord";
+import { hostKind, int, local, method, remote, str } from "@earendil-works/chord";
 
 /** The host kind of the fixtures' worker. */
 export const Worker = hostKind("test.worker");

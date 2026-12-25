@@ -14,7 +14,7 @@ import {
 	type Static,
 	str,
 	union,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { CAPABILITIES_MAX, CAPABILITY_NAME_MAX, codePointsEnd, inThisVersion, VERSION } from "./wire.ts";
 
 /** Any length or position: bounded, so a value no window has (and `Infinity`) is malformed. */

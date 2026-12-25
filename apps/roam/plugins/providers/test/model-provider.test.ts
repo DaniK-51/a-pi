@@ -17,12 +17,12 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
-import { CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
-import { Secrets, withSecret } from "@dani-k-51/a-pi-roam/v1/server/secrets";
-import { ids, refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import { thingServer } from "@earendil-works/a-pi-roam/v1/server";
+import { CredentialSignIns } from "@earendil-works/a-pi-roam/v1/server/auth";
+import { Secrets, withSecret } from "@earendil-works/a-pi-roam/v1/server/secrets";
+import { ids, refused, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { builtInModelProviders, ModelProvider, type ProviderId } from "../contract.ts";
 import { ModelProviderStore } from "../own.server.ts";

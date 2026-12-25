@@ -12,8 +12,8 @@ import {
 	createHost,
 	type PiRoamPrincipal,
 	webSocketLink,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids, person, testServer } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids, person, testServer } from "@earendil-works/a-pi-roam/v1/testing";
 import { kindE2E } from "../../../test/things/kind-e2e.ts";
 import { SignIns } from "../contract.server.ts";
 

@@ -1,8 +1,8 @@
-import { createHost, memoryLinkPair } from "@dani-k-51/chord";
-import { createAssistantMessageEventStream, validateToolArguments } from "@dani-k-51/a-pi-ai";
-import { complete, getModel, getProviders, streamSimple } from "@dani-k-51/a-pi-ai/compat";
-import { Agent, streamProxy } from "@dani-k-51/a-pi-agent-core";
-import { obj, str } from "@dani-k-51/a-pi-schema";
+import { createHost, memoryLinkPair } from "@earendil-works/chord";
+import { createAssistantMessageEventStream, validateToolArguments } from "@earendil-works/a-pi-ai";
+import { complete, getModel, getProviders, streamSimple } from "@earendil-works/a-pi-ai/compat";
+import { Agent, streamProxy } from "@earendil-works/a-pi-agent-core";
+import { obj, str } from "@earendil-works/a-pi-schema";
 
 // Keep this entry browser-safe. It is bundled by scripts/check-browser-smoke.mjs
 // to catch accidental Node-only runtime imports in browser-facing package exports.

@@ -11,12 +11,12 @@ import {
 	type PiRoamPrincipal,
 	type SessionId,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { Location, LocationInput, ModelChoice } from "@dani-k-51/a-pi-roam/v1/harness";
-import { SessionModels } from "@dani-k-51/a-pi-roam/v1/providers";
-import { type Requirement, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { checkMachine, machineAnswer, placedLocation } from "@dani-k-51/a-pi-roam/v1/server/environments";
-import { listOffers } from "@dani-k-51/a-pi-roam/v1/server/providers";
+} from "@earendil-works/a-pi-roam/v1";
+import type { Location, LocationInput, ModelChoice } from "@earendil-works/a-pi-roam/v1/harness";
+import { SessionModels } from "@earendil-works/a-pi-roam/v1/providers";
+import { type Requirement, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { checkMachine, machineAnswer, placedLocation } from "@earendil-works/a-pi-roam/v1/server/environments";
+import { listOffers } from "@earendil-works/a-pi-roam/v1/server/providers";
 import { messages } from "./messages.ts";
 
 /**

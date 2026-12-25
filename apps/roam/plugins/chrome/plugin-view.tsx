@@ -10,8 +10,8 @@
 // Raw HTML in a text shows as text and only web and mail addresses become links (Elanor's `Markdown`, as the files
 // plugin's viewer).
 
-import { Markdown } from "@dani-k-51/elanor-markdown/react";
-import { Button, ButtonLink, Heading, InlineCode, Link, Stack, Text } from "@dani-k-51/elanor-react";
+import { Markdown } from "@earendil-works/elanor-markdown/react";
+import { Button, ButtonLink, Heading, InlineCode, Link, Stack, Text } from "@earendil-works/elanor-react";
 import {
 	appendedPath,
 	type Context,
@@ -22,14 +22,14 @@ import {
 	type RecheckAnswer,
 	type RunningHost,
 	withAbortSignal,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import type {
 	ControlPlugins,
 	FailingPlugin,
 	PluginDetails,
 	PluginEntry,
 	TopicRow,
-} from "@dani-k-51/a-pi-roam/v1/control";
+} from "@earendil-works/a-pi-roam/v1/control";
 import {
 	ChevronLeftIcon,
 	ErrorLine,
@@ -41,8 +41,8 @@ import {
 	useMessages,
 	ValueRow,
 	type ViewRoute,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { pluginIcon, usePluginWords } from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { pluginIcon, usePluginWords } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { type ReactNode, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { type ChromeWords, messages } from "./messages.ts";
 import { PluginSwitchFacts } from "./plugin-switch.tsx";

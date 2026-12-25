@@ -10,10 +10,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
-import type { Spend } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import type { EntryRecord, TranscriptItem } from "@dani-k-51/a-pi-roam/v1/web";
+import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
+import type { Spend } from "@earendil-works/a-pi-roam/v1/sessions";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import type { EntryRecord, TranscriptItem } from "@earendil-works/a-pi-roam/v1/web";
 import {
 	byCost,
 	type ConversationSpend,

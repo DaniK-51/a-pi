@@ -3,8 +3,8 @@
 // layer), the hint of the unlocked values a file sets ("Default from pi.json: user, project"), and the seeds a lock
 // keeps from being hidden (no Hide here on them, nor while what the files fix is loading).
 
-import { FilePolicy, type ManagedRow, type ThingId } from "@dani-k-51/a-pi-roam/v1";
-import { LockIcon, RowNote, useFilePolicy, useHeld, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import { FilePolicy, type ManagedRow, type ThingId } from "@earendil-works/a-pi-roam/v1";
+import { LockIcon, RowNote, useFilePolicy, useHeld, useMessages } from "@earendil-works/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import { page } from "./page-messages.ts";
 

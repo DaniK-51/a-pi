@@ -8,7 +8,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
 import {
 	BROWSER_SKIP,
 	type Browser,
@@ -16,7 +16,7 @@ import {
 	ids,
 	type OpenedPage,
 	openPage,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 
 const PROBE = "test/plugins/commands-probe";
 const ANNA = { kind: "person", person: ids.person("anna"), name: "Anna" } as const;

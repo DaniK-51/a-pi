@@ -14,9 +14,9 @@ import {
 	Stack,
 	Text,
 	TextArea,
-} from "@dani-k-51/elanor-react";
-import type { Context } from "@dani-k-51/a-pi-roam/v1";
-import { type PlainAccess, useMe, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/elanor-react";
+import type { Context } from "@earendil-works/a-pi-roam/v1";
+import { type PlainAccess, useMe, useMessages } from "@earendil-works/a-pi-roam/v1/web";
 import type { SignInChoice } from "./contract.ts";
 import { messages } from "./messages.ts";
 import type { SshDraft, TestArgs } from "./own.ts";

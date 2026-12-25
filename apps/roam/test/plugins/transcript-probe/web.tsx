@@ -9,11 +9,11 @@
 // `noSession` writing where no session is (a new-session screen's composer); with `senders`, the sender line
 // (`SenderLine`) of each kind of sender in a message bubble.
 
-import { Message } from "@dani-k-51/elanor-react";
-import { defineFacet, type EpochMs, type SessionId, Translations } from "@dani-k-51/a-pi-roam/v1";
-import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
-import type { WhenBusy } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { PageRoot } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { Message } from "@earendil-works/elanor-react";
+import { defineFacet, type EpochMs, type SessionId, Translations } from "@earendil-works/a-pi-roam/v1";
+import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
+import type { WhenBusy } from "@earendil-works/a-pi-roam/v1/sessions";
+import { PageRoot } from "@earendil-works/a-pi-roam/v1/web/kit";
 import {
 	type CardCall,
 	Composer,
@@ -24,7 +24,7 @@ import {
 	type ToolCall,
 	Transcript,
 	toolCard,
-} from "@dani-k-51/a-pi-roam/v1/web/transcript";
+} from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { useRef, useState } from "react";
 import { ProbeNote } from "./contract.ts";
 import { transcriptProbePlugin } from "./plugin.ts";

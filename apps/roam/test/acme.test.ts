@@ -10,11 +10,11 @@ import { mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, ThingKindsView, until, Workspace } from "@dani-k-51/a-pi-roam/v1";
-import { McpServerKind } from "@dani-k-51/a-pi-roam/v1/mcp";
-import { builtInKindOf, builtInModelProviders, ModelProvider } from "@dani-k-51/a-pi-roam/v1/providers";
-import { makeThing, ThingBlocks, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, owner, type TestServer, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, ThingKindsView, until, Workspace } from "@earendil-works/a-pi-roam/v1";
+import { McpServerKind } from "@earendil-works/a-pi-roam/v1/mcp";
+import { builtInKindOf, builtInModelProviders, ModelProvider } from "@earendil-works/a-pi-roam/v1/providers";
+import { makeThing, ThingBlocks, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, owner, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
 
 /** Acme's MCP server, the one address its policy allows. */
 const ACME = "https://mcp.acme.example/";

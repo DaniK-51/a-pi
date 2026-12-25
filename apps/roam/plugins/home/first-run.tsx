@@ -15,12 +15,12 @@
 // plugins (`useHomeTiles`): lit from the start and wired to nothing (they need no provider: Show me around's tour
 // begins by adding one), each opens where its plugin says at any time.
 
-import { Button } from "@dani-k-51/elanor-react";
-import type { IdOf, KindName, ThingId, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { CodingApp } from "@dani-k-51/a-pi-roam/v1/coding";
-import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { RadiusAccount } from "@dani-k-51/a-pi-roam/v1/radius";
-import { CodingToolsKind } from "@dani-k-51/a-pi-roam/v1/tools";
+import { Button } from "@earendil-works/elanor-react";
+import type { IdOf, KindName, ThingId, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { CodingApp } from "@earendil-works/a-pi-roam/v1/coding";
+import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import type { RadiusAccount } from "@earendil-works/a-pi-roam/v1/radius";
+import { CodingToolsKind } from "@earendil-works/a-pi-roam/v1/tools";
 import {
 	AddIcon,
 	homePath,
@@ -30,8 +30,8 @@ import {
 	useMessages,
 	useNarrowViewport,
 	useSheet,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { useSessionModels } from "@dani-k-51/a-pi-roam/v1/web/providers";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { useSessionModels } from "@earendil-works/a-pi-roam/v1/web/providers";
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Act, type ActDrawer, type ActHead, enterFromSide } from "./act.tsx";
 import { Mini } from "./act-mini.tsx";

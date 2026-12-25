@@ -22,7 +22,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import type { ApplyAnswer } from "@dani-k-51/a-pi-roam/v1/server";
+import type { ApplyAnswer } from "@earendil-works/a-pi-roam/v1/server";
 import { askServer } from "../src/local-socket.ts";
 import { copyApp } from "../test/copied.ts";
 import { launchTracked, withServer } from "./support/launched.ts";

@@ -10,9 +10,9 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type IdOf, SIGN_IN_STORAGE, until } from "@dani-k-51/a-pi-roam/v1";
-import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, type IdOf, SIGN_IN_STORAGE, until } from "@earendil-works/a-pi-roam/v1";
+import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	BROWSER_SKIP,
 	Browser,
@@ -23,7 +23,7 @@ import {
 	pageWorld,
 	SHOTS,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import {
 	browseTo,
 	gatedFrames,

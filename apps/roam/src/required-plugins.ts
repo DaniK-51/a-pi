@@ -5,8 +5,8 @@
 // without a facet its job needs refuses the discovery (the start fails; an apply ships nothing and the old set keeps
 // running), and so does a targeted apply that would change which plugins are required outside what it takes.
 
-import type { PluginError } from "@dani-k-51/chord/plugins";
-import type { PluginName, PluginPath, RequiredWhy } from "@dani-k-51/a-pi-roam/v1";
+import type { PluginError } from "@earendil-works/chord/plugins";
+import type { PluginName, PluginPath, RequiredWhy } from "@earendil-works/a-pi-roam/v1";
 import { configSourceText } from "./api/v1/shared/config-layer.ts";
 import { plugin } from "./api/v1/shared/plugin.ts";
 import { failureLines } from "./failure-lines.ts";

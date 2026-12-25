@@ -1,7 +1,7 @@
 // The request store's deadline (`deadlines.ts` runs it): an open request's expiry. A closed request stays until its
 // workspace or asking session is removed, so its cards and Inbox history keep reading it.
 
-import type { EpochMs } from "@dani-k-51/a-pi-roam/v1";
+import type { EpochMs } from "@earendil-works/a-pi-roam/v1";
 import type { RequestId } from "./request-contract.ts";
 
 /** The earliest open request's expiry, supplied by the store's indexed head. */

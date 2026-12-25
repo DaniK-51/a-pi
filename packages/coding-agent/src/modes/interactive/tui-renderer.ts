@@ -1,5 +1,5 @@
-import type { Terminal, WheelScrollLines } from "@dani-k-51/a-pi-tui";
-import { ProcessTerminal, type TUI, TuiAltScreen, TuiMainScreen } from "@dani-k-51/a-pi-tui";
+import type { Terminal, WheelScrollLines } from "@earendil-works/a-pi-tui";
+import { ProcessTerminal, type TUI, TuiAltScreen, TuiMainScreen } from "@earendil-works/a-pi-tui";
 import { copyToClipboard } from "../../utils/clipboard.ts";
 import { openBrowser } from "../../utils/open-browser.ts";
 import { keyDisplayText } from "./components/keybinding-hints.ts";

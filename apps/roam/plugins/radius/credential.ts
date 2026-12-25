@@ -27,17 +27,17 @@ import {
 	ThingId,
 	union,
 	unknown,
-} from "@dani-k-51/a-pi-roam/v1";
-import { RequestAuth } from "@dani-k-51/a-pi-roam/v1/providers";
-import { ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { RequestAuth } from "@earendil-works/a-pi-roam/v1/providers";
+import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	authorizeStored,
 	CredentialChange,
 	type CredentialRow,
 	type StoredCredential,
 	settleStored,
-} from "@dani-k-51/a-pi-roam/v1/server/providers";
-import { Secrets, valueUnavailable, withSecret } from "@dani-k-51/a-pi-roam/v1/server/secrets";
+} from "@earendil-works/a-pi-roam/v1/server/providers";
+import { Secrets, valueUnavailable, withSecret } from "@earendil-works/a-pi-roam/v1/server/secrets";
 import { radiusPlugin } from "./plugin.ts";
 import { radiusProviderLoader } from "./radius-provider.ts";
 

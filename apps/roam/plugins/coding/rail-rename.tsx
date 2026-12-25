@@ -1,9 +1,9 @@
 // The coding rail's desktop Rename. A double click asks for the same item as the menu, holding its levels only
 // while checking and editing. The first click is still a link, so a session can open while its name is being edited.
 
-import { Input } from "@dani-k-51/elanor-react";
-import { NAME_MAX, thingsMessages } from "@dani-k-51/a-pi-roam/v1";
-import { ErrorLine, useAction, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import { Input } from "@earendil-works/elanor-react";
+import { NAME_MAX, thingsMessages } from "@earendil-works/a-pi-roam/v1";
+import { ErrorLine, useAction, useMessages } from "@earendil-works/a-pi-roam/v1/web";
 import {
 	type KeyboardEvent,
 	type MouseEvent,

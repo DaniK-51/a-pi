@@ -5,13 +5,13 @@
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type WorkspaceId, withTicks } from "@dani-k-51/a-pi-roam/v1";
-import { Machine, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { ModelProvider, type ProviderId } from "@dani-k-51/a-pi-roam/v1/providers";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { componentOf, type MakeState, useThing } from "@dani-k-51/a-pi-roam/v1/web";
-import { ModelPicker, type ModelPickerProps } from "@dani-k-51/a-pi-roam/v1/web/providers";
+import { BACKGROUND_CONTEXT as context, type WorkspaceId, withTicks } from "@earendil-works/a-pi-roam/v1";
+import { Machine, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { ModelProvider, type ProviderId } from "@earendil-works/a-pi-roam/v1/providers";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { componentOf, type MakeState, useThing } from "@earendil-works/a-pi-roam/v1/web";
+import { ModelPicker, type ModelPickerProps } from "@earendil-works/a-pi-roam/v1/web/providers";
 import { waitFor } from "@testing-library/dom";
 import { menuClosed, pickRow } from "../../../test/command-menu.ts";
 import { modelProvider } from "../../../test/component-world.node.ts";

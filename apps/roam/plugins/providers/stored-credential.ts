@@ -37,9 +37,9 @@ import {
 	str,
 	type ThingId,
 	union,
-} from "@dani-k-51/a-pi-roam/v1";
-import { createModels, ModelsError } from "@dani-k-51/a-pi-roam/v1/server";
-import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@dani-k-51/a-pi-roam/v1/server/secrets";
+} from "@earendil-works/a-pi-roam/v1";
+import { createModels, ModelsError } from "@earendil-works/a-pi-roam/v1/server";
+import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@earendil-works/a-pi-roam/v1/server/secrets";
 import type { CredentialRow, StoredCredential } from "./contract.server.ts";
 import { ModelId, type RequestAuth, SignInMethod } from "./contract.ts";
 import { messages } from "./messages.ts";

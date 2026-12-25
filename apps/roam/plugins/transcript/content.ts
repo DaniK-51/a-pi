@@ -1,15 +1,15 @@
 // A message's content as rows draw it.
 
-import { type EpochMs, epochOf } from "@dani-k-51/a-pi-roam/v1";
+import { type EpochMs, epochOf } from "@earendil-works/a-pi-roam/v1";
 import {
 	type InputAuthor,
 	inputAuthor,
 	inputMentions,
 	type SentMention,
 	saidParts,
-} from "@dani-k-51/a-pi-roam/v1/harness";
-import { type ChatData, ChatEntry, type ImageReference } from "@dani-k-51/a-pi-roam/v1/sessions";
-import type { AssistantMessage, EntryRecord } from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/harness";
+import { type ChatData, ChatEntry, type ImageReference } from "@earendil-works/a-pi-roam/v1/sessions";
+import type { AssistantMessage, EntryRecord } from "@earendil-works/a-pi-roam/v1/web";
 import { plainText } from "./quote-text.ts";
 
 /** A user message's or a result's content: a text, or parts. */

@@ -17,8 +17,8 @@
 import { type ChildProcessWithoutNullStreams, spawn } from "node:child_process";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
-import { uuidv7 } from "@dani-k-51/a-pi-roam/v1";
-import { piEnvDaemons } from "@dani-k-51/a-pi-roam/v1/server";
+import { uuidv7 } from "@earendil-works/a-pi-roam/v1";
+import { piEnvDaemons } from "@earendil-works/a-pi-roam/v1/server";
 import { WebSocketServer } from "ws";
 import { ORGANIZATION, oauthStandIn, type StandInOAuth } from "../../../test/radius-stand-in.ts";
 import { type ScriptedAgent, serveAgent } from "./a-pi-env-agent.ts";

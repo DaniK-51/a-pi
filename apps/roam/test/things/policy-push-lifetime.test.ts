@@ -36,7 +36,7 @@ import {
 	untilAborted,
 	viewer,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	type Applied,
 	checkLocks,
@@ -44,8 +44,8 @@ import {
 	policySnapshot,
 	thingNamed,
 	thingServer,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { PolicySnapshots, ThingsStore } from "../../src/things/contract.server.ts";
 import { STEP_DEADLINE } from "../../src/things/policy-push.ts";
 import { PushRecords } from "../../src/things/policy-records.ts";

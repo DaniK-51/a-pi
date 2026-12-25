@@ -2,7 +2,7 @@
 // "The control plugin's tools"): the wire schemas the base's scaffold and the control plugin's server and worker share.
 // Browser-safe: plain schemas.
 
-import { arr, obj, opt, type Static, str } from "@dani-k-51/chord";
+import { arr, obj, opt, type Static, str } from "@earendil-works/chord";
 import { agentTool } from "./agent-names.ts";
 import { described } from "./described.ts";
 import { FolderPath, PluginName } from "./ids.ts";

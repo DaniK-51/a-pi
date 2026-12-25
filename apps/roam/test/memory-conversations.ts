@@ -1,9 +1,9 @@
 // A Durable harness in memory whose main conversation a server test writes into as a session's worker would
 // (`test/plugins/transcript-probe/writes.ts`): for a rule about conversations that needs no session.
 
-import { createModels } from "@dani-k-51/a-pi-ai/models";
-import { createRegistry, Harness, MemoryStorage } from "@dani-k-51/a-pi-durable";
-import type { Context } from "@dani-k-51/a-pi-roam/v1";
+import { createModels } from "@earendil-works/a-pi-ai/models";
+import { createRegistry, Harness, MemoryStorage } from "@earendil-works/a-pi-durable";
+import type { Context } from "@earendil-works/a-pi-roam/v1";
 import { type ProbeWrites, probeClock, probeWrites } from "./plugins/transcript-probe/writes.ts";
 
 /** The harness, its root conversation made, and the writes into it; no model answers (`letAnswer`). Close it. */

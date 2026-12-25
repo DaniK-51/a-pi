@@ -21,8 +21,8 @@ import {
 	plugin,
 	until,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
 import {
 	createCodingTools,
 	fauxAssistantMessage,
@@ -31,13 +31,13 @@ import {
 	piEnvDaemons,
 	ROOT_CONVERSATION_ID,
 	type SubmissionId,
-} from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	type HeldThing,
 	InterfaceHarnessParts,
 	interfaceSlot,
 	type OpenHarness,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import {
 	FAUX,
 	type HarnessWorld,

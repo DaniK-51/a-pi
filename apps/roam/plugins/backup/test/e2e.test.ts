@@ -15,8 +15,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { openNodeSqliteDatabase } from "@dani-k-51/chord/sqlite/node";
-import { FileSyncStateStore, pullSession } from "@dani-k-51/chord/sync";
+import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+import { FileSyncStateStore, pullSession } from "@earendil-works/chord/sync";
 import {
 	type Context,
 	BACKGROUND_CONTEXT as context,
@@ -29,17 +29,17 @@ import {
 	until,
 	type WithTicks,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+} from "@earendil-works/a-pi-roam/v1";
+import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
 import {
 	FileSystemSyncRemote,
 	makeWorkspace,
 	NodeExecutionEnv,
 	ServerRuntime,
 	Things,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { ids, owner as machineOwner, type TestServer, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { ids, owner as machineOwner, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { BackupProbe } from "../../../test/plugins/backup-probe/contract.ts";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { kindE2E, restarted } from "../../../test/things/kind-e2e.ts";

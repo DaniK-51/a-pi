@@ -14,16 +14,16 @@ import {
 	until,
 	type WorkspaceId,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids, ROOT_CONVERSATION, testModelProvider, within } from "@dani-k-51/a-pi-roam/v1/testing";
-import { ROOT_CONVERSATION_ID } from "@dani-k-51/a-pi-roam/v1/worker";
-import type { KnownSettings, OpenHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids, ROOT_CONVERSATION, testModelProvider, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { ROOT_CONVERSATION_ID } from "@earendil-works/a-pi-roam/v1/worker";
+import type { KnownSettings, OpenHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import {
 	type HeldThing,
 	InterfaceHarnessParts,
 	interfaceSlot,
 	thingHarness,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { FAUX_MODELS, FauxModelProvider, fauxServer, scripted } from "../../../test/faux-model-provider.ts";
 import { SENDER } from "../../../test/harness-world.ts";
 import { ModelDefinitions } from "../contract.server.ts";

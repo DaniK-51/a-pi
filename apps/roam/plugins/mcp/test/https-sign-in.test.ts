@@ -24,12 +24,12 @@ import {
 	until,
 	withAbortSignal,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { FileVaultKind } from "@dani-k-51/a-pi-roam/v1/secrets";
-import { makeThing, makeWorkspace, OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { OAUTH_CALLBACK_PATH as CALLBACK, CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { owner, person, type TestServer, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { FileVaultKind } from "@earendil-works/a-pi-roam/v1/secrets";
+import { makeThing, makeWorkspace, OneThing, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { OAUTH_CALLBACK_PATH as CALLBACK, CredentialSignIns } from "@earendil-works/a-pi-roam/v1/server/auth";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { owner, person, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { kindE2E } from "../../../test/things/kind-e2e.ts";
 import { eventually } from "../../../test/until.ts";
@@ -41,8 +41,8 @@ const ORIGIN = "https://pi.example.test";
 const OTHER_ORIGIN = "https://another.example.test";
 
 /** Admits the two Pi names as HTTPS in Chord; traffic still goes only to the test server's loopback listener. */
-const HOSTS_PLUGIN = `import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { Http } from "@dani-k-51/a-pi-roam/v1/server";
+const HOSTS_PLUGIN = `import { defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { Http } from "@earendil-works/a-pi-roam/v1/server";
 export default defineFacet((_host, self) => self.contribute(Http, {
 	hosts: ${JSON.stringify([new URL(ORIGIN).host, new URL(OTHER_ORIGIN).host])},
 }));

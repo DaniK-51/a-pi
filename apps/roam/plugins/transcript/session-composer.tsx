@@ -16,17 +16,17 @@
 // It holds the same feed as the transcript. The field's `check` over the conversation's `Mentions` is held only while
 // the feed is held with Send, so asking never starts a worker the feed hadn't.
 
-import { Composer as ElanorComposer, Notice } from "@dani-k-51/elanor-react";
-import { type Context, type SessionId, uuidv7 } from "@dani-k-51/a-pi-roam/v1";
-import type { ModelChoice } from "@dani-k-51/a-pi-roam/v1/harness";
-import { Mentions, type MentionWhere } from "@dani-k-51/a-pi-roam/v1/mentions";
-import type { ProviderRows } from "@dani-k-51/a-pi-roam/v1/providers";
+import { Composer as ElanorComposer, Notice } from "@earendil-works/elanor-react";
+import { type Context, type SessionId, uuidv7 } from "@earendil-works/a-pi-roam/v1";
+import type { ModelChoice } from "@earendil-works/a-pi-roam/v1/harness";
+import { Mentions, type MentionWhere } from "@earendil-works/a-pi-roam/v1/mentions";
+import type { ProviderRows } from "@earendil-works/a-pi-roam/v1/providers";
 import {
 	type AgentConversation,
 	type AgentKind,
 	ConversationChoice,
 	type SendPart,
-} from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	type Access,
 	ErrorLine,
@@ -36,20 +36,20 @@ import {
 	useHost,
 	useMe,
 	useMessages,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import {
 	ModelCommands,
 	ModelPicker,
 	type ModelPickerHandle,
 	useModelNotice,
 	useSessionModels,
-} from "@dani-k-51/a-pi-roam/v1/web/providers";
+} from "@earendil-works/a-pi-roam/v1/web/providers";
 import {
 	LocationCommand,
 	MakeDefaultCommand,
 	SessionLocation,
 	useSessionAgent,
-} from "@dani-k-51/a-pi-roam/v1/web/sessions";
+} from "@earendil-works/a-pi-roam/v1/web/sessions";
 import {
 	type ReactNode,
 	type RefObject,

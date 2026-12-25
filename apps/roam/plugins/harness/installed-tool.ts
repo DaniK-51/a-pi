@@ -5,8 +5,8 @@
 // tool keeps its own `callers` (`["model"]`: the model alone calls it, never a script, as `handoff`), and loses a
 // `deferred` it was given (one made without `defineTool`): it is offered to the model.
 
-import { forbidden } from "@dani-k-51/a-pi-roam/v1";
-import { type Extension, withRequestInvocation } from "@dani-k-51/a-pi-roam/v1/worker";
+import { forbidden } from "@earendil-works/a-pi-roam/v1";
+import { type Extension, withRequestInvocation } from "@earendil-works/a-pi-roam/v1/worker";
 import { topLevel } from "./contract.worker.ts";
 
 /** A tool as Durable's registry takes it. */

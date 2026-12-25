@@ -12,8 +12,8 @@ import {
 	type Reference,
 	sessionOf,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { makeWorkspace, Things } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { makeWorkspace, Things } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	Place,
@@ -23,8 +23,8 @@ import {
 	type TestServer,
 	testHarness,
 	testServer,
-} from "@dani-k-51/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/a-pi-roam/v1/worker";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 
 let t: TestServer;

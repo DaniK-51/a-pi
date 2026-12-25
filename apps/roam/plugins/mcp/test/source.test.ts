@@ -28,8 +28,8 @@ import {
 	until,
 	withCancel,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type ServerConfig, ServerRuntime, ThingBlocks, Things } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { type ServerConfig, ServerRuntime, ThingBlocks, Things } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	builtInPlugin,
 	ids,
@@ -39,7 +39,7 @@ import {
 	serveConfigFiles,
 	standInConfig,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { McpConnection } from "../connection.ts";
 import { McpSignInSources } from "../contract.server.ts";

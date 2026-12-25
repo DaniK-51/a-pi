@@ -21,7 +21,7 @@ import {
 	type NativeWatchable,
 	type RefState,
 	type Watchable,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import type { AnchorRange, TextAnchor } from "./text-anchor.ts";
 import { TextClient } from "./text-client.ts";

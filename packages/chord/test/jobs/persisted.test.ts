@@ -6,7 +6,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { InMemoryTelemetryContext } from "@dani-k-51/a-pi-telemetry";
+import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BACKGROUND_CONTEXT as context, withCancel, withTelemetry } from "../../src/context/index.ts";
 import { arr, int, local, num, obj, str } from "../../src/contracts/index.ts";

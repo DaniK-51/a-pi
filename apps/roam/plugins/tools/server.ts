@@ -20,8 +20,8 @@ import {
 	query,
 	str,
 	type Tx,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type Applied, checkLocks, policySnapshot, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { type Applied, checkLocks, policySnapshot, thingServer } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	CODING_CHANGE_FIELDS,
 	CODING_SWITCHES,

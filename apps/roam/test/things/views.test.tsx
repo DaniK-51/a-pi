@@ -19,9 +19,9 @@ import {
 	plugin,
 	Workspace,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Place } from "@dani-k-51/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+} from "@earendil-works/a-pi-roam/v1";
+import { Place } from "@earendil-works/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import {
 	type GroupViewProps,
 	groupView,
@@ -34,7 +34,7 @@ import {
 	useRegistry,
 	type WorkspaceViewProps,
 	workspaceView,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useLayoutEffect, useState } from "react";
 import { GroupViews, PersonViews } from "../../src/things/views.ts";

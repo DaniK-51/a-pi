@@ -1,8 +1,8 @@
 // The reader's message handed into the conversation (`handed-sends.tsx`: a new session's first one), on its way: faded
 // as a queued one, no time, its note saying how far it went (its files uploading, then sending).
 
-import type { SendPart } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import type { SendPart } from "@earendil-works/a-pi-roam/v1/sessions";
+import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import { toParts } from "../chips.tsx";
 import type { ShownMention } from "../content.ts";

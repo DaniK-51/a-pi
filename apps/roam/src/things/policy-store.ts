@@ -13,7 +13,7 @@ import type {
 	TableItem,
 	ThingId,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	type ConfigEntryReport,
 	type ConfigGeneration,
@@ -21,7 +21,7 @@ import {
 	checkValue,
 	type KeptDeclaration,
 	type LayerRead,
-} from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/server";
 import { configSourceText } from "../api/v1/shared/config-layer.ts";
 import type { AdminPiConfig, PiConfig } from "../config/pi-config.ts";
 import type { InterfaceEntry, KindHook, RegisteredKind } from "./contract.server.ts";

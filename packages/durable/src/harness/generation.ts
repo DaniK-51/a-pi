@@ -1,6 +1,6 @@
-import type { Context } from "@dani-k-51/chord/context";
-import type { Draft } from "@dani-k-51/chord/delta";
-import { copyJson, type JsonValue } from "@dani-k-51/chord/json";
+import type { Context } from "@earendil-works/chord/context";
+import type { Draft } from "@earendil-works/chord/delta";
+import { copyJson, type JsonValue } from "@earendil-works/chord/json";
 import type {
 	Api,
 	AssistantMessage,
@@ -10,10 +10,10 @@ import type {
 	ModelThinkingLevel,
 	SimpleStreamOptions,
 	ToolCall,
-} from "@dani-k-51/a-pi-ai";
-import { isContextOverflow } from "@dani-k-51/a-pi-ai/utils/overflow";
-import { isRetryableAssistantError, retryDelayMs } from "@dani-k-51/a-pi-ai/utils/retry";
-import { getCurrentTools } from "@dani-k-51/a-pi-ai/utils/transcript";
+} from "@earendil-works/a-pi-ai";
+import { isContextOverflow } from "@earendil-works/a-pi-ai/utils/overflow";
+import { isRetryableAssistantError, retryDelayMs } from "@earendil-works/a-pi-ai/utils/retry";
+import { getCurrentTools } from "@earendil-works/a-pi-ai/utils/transcript";
 import { AssistantEntry, ResetEntry, SystemEntry, UserEntry } from "../entries.ts";
 import type { ExecutionEnv } from "../env/index.ts";
 import type { TaskCreationOptions } from "../session/transaction.ts";

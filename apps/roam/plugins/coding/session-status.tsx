@@ -3,10 +3,10 @@
 // `SessionMark` (unread, failed). The sessions plugin draws no comet: the transcript is the coding plugin's
 // requirement, not the sessions plugin's.
 
-import { messages as sessionsMessages } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { useMessages } from "@dani-k-51/a-pi-roam/v1/web";
-import { SessionMark, type SessionStatus } from "@dani-k-51/a-pi-roam/v1/web/sessions";
-import { WorkingMark } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { messages as sessionsMessages } from "@earendil-works/a-pi-roam/v1/sessions";
+import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { SessionMark, type SessionStatus } from "@earendil-works/a-pi-roam/v1/web/sessions";
+import { WorkingMark } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import styles from "./session-status.module.css";
 
 /** Status `status`'s mark (a failed one named by its `reason`); an idle session has none. */

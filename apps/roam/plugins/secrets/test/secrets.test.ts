@@ -21,7 +21,7 @@ import {
 	type ThingId,
 	until,
 	withAbortSignal,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	OneThing,
 	type ServerRuntime as Runtime,
@@ -30,8 +30,8 @@ import {
 	Things,
 	thingServer,
 	workspaceServer,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, owner as machineOwner, standInConfig, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { ids, owner as machineOwner, standInConfig, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { RecordWrites } from "../../../test/things/faults.ts";
 import { Board, HOOKS, TestArea } from "../../../test/things/kinds.ts";
 import { type World, type WorldOptions, world } from "../../../test/things/world.ts";

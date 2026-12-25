@@ -6,7 +6,7 @@
 #   build.json                    which build this is: the commit, its time (UTC) and Node's version, so a runtime
 #                                 copy, named by the manifest's hash, can say which build it holds (ERNDL-1197)
 #   node/bin/node, node/LICENSE   the darwin-arm64 Node piece's: the official Node, checked against its pin by the build
-#   a-pi-roam/node_modules          the Pi Roam piece's (a-pi-roam in @dani-k-51/a-pi-roam/dist/a-pi-roam.js, its dependencies,
+#   a-pi-roam/node_modules          the Pi Roam piece's (a-pi-roam in @earendil-works/a-pi-roam/dist/a-pi-roam.js, its dependencies,
 #                                 esbuild), its links made what they name: a-pi-env's bin/ a folder of every a-pi-env
 #                                 piece's daemon (bin/a-pi-env-<system>/), @esbuild/darwin-arm64's bin/esbuild the Node
 #                                 piece's binary; the other platforms' @esbuild packages are left out
@@ -67,12 +67,12 @@ mv "$stage/a-pi-roam/node_modules" "$assembled/a-pi-roam/node_modules"
 
 # The Pi Roam piece's links, replaced by what they name (`rm` refuses a folder where the piece has a link).
 modules="$assembled/a-pi-roam/node_modules"
-rm "$modules/@dani-k-51/a-pi-env/bin"
-mkdir "$modules/@dani-k-51/a-pi-env/bin"
+rm "$modules/@earendil-works/a-pi-env/bin"
+mkdir "$modules/@earendil-works/a-pi-env/bin"
 for system in $(jq -r '.pieces.piEnv | keys[]' "$manifest"); do
 	# shellcheck disable=SC2016 # jq's $system, bound by checked
 	piece="$(checked '.pieces.piEnv[$system]' "$system")"
-	tar -xzf "$piece" -C "$modules/@dani-k-51/a-pi-env/bin"
+	tar -xzf "$piece" -C "$modules/@earendil-works/a-pi-env/bin"
 done
 for platform in "$modules"/@esbuild/*; do
 	[ "$platform" = "$modules/@esbuild/darwin-arm64" ] || rm -r "$platform"

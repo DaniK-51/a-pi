@@ -1,5 +1,5 @@
-import type { AgentTool } from "@dani-k-51/a-pi-agent-core";
-import { type FauxResponseStep, fauxAssistantMessage, fauxToolCall } from "@dani-k-51/a-pi-ai";
+import type { AgentTool } from "@earendil-works/a-pi-agent-core";
+import { type FauxResponseStep, fauxAssistantMessage, fauxToolCall } from "@earendil-works/a-pi-ai";
 import { Type } from "typebox";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ExtensionContext } from "../../src/core/extensions/index.ts";

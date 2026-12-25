@@ -1,14 +1,14 @@
 // The widget kind's view: a version in its sandboxed frame, under a bar that steps through the versions.
 // The frame follows new versions while the newest is shown.
 
-import { Button, IconButton, Text } from "@dani-k-51/elanor-react";
+import { Button, IconButton, Text } from "@earendil-works/elanor-react";
 import {
 	ChevronLeftIcon,
 	ChevronRightIcon,
 	ErrorIcon,
 	type ThingViewProps,
 	useMessages,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import type { WidgetKind } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { FramedWidget } from "./widget-frame.tsx";

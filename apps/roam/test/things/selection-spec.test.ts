@@ -24,7 +24,7 @@ import {
 	str,
 	touchedWithin,
 	unread,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { Device } from "./devices.ts";
 import { TestSession } from "./kinds.ts";
 

@@ -8,8 +8,8 @@ import {
 	type SessionId,
 	type ThingId,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { caseServer, owner } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { caseServer, owner } from "@earendil-works/a-pi-roam/v1/testing";
 import { PadKind } from "../docs/recipes/rc-pad/contract.ts";
 import { stateOfSnapshot } from "../src/things/text-log.ts";
 

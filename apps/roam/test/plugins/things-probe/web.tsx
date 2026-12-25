@@ -25,9 +25,9 @@ import {
 	type ThingOrWorkspaceId,
 	type ViewId,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { ModelProvider } from "@dani-k-51/a-pi-roam/v1/providers";
+} from "@earendil-works/a-pi-roam/v1";
+import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { ModelProvider } from "@earendil-works/a-pi-roam/v1/providers";
 import {
 	AddThing,
 	HostedView,
@@ -44,8 +44,8 @@ import {
 	useRegistry,
 	useWorkspace,
 	ViewHostProvider,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { FromLabel, PageHolds, PageRoot, useRoute } from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { FromLabel, PageHolds, PageRoot, useRoute } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 export default defineFacet((_host, self) => {

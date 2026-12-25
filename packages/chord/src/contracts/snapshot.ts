@@ -2,7 +2,7 @@
 // also produces its normal form (the fingerprint input). The walk runs at the snapshot's first read, not at its
 // declaration: a facet declares every contract of the files it imports (its own copies), and binds a few of them.
 
-import type { JsonSchema } from "@dani-k-51/a-pi-schema";
+import type { JsonSchema } from "@earendil-works/a-pi-schema";
 import { isJsonValue, type JsonValue } from "../json.ts";
 import { Followed } from "./schema.ts";
 

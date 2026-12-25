@@ -21,7 +21,7 @@
 // that comparison. Their `restart` (installs only a restart loads: `restartOnly`) is judged on the installed discovery,
 // again after each call that installed another. Marks that equal those shown are not published again.
 
-import type { Context } from "@dani-k-51/chord/context";
+import type { Context } from "@earendil-works/chord/context";
 import type {
 	AcceptInstall,
 	AppliedChanges,
@@ -36,8 +36,8 @@ import type {
 	PluginsState,
 	RolloutResult,
 	RolloutStep,
-} from "@dani-k-51/chord/plugins";
-import type { WatchHandle } from "@dani-k-51/chord/watch";
+} from "@earendil-works/chord/plugins";
+import type { WatchHandle } from "@earendil-works/chord/watch";
 import {
 	BACKGROUND_CONTEXT,
 	type ConfigSource,
@@ -57,8 +57,8 @@ import {
 	type ProblemRow,
 	type ReloadReport,
 	type Watchable,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { DiscoveryRows } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import type { DiscoveryRows } from "@earendil-works/a-pi-roam/v1/server";
 import { restartOnly } from "./accepted-installs.ts";
 import { type AppliedIdentity, AppliedPlugins, type NameOf } from "./applied-plugins.ts";
 import { BaseCodeChanges } from "./base-code-changes.ts";

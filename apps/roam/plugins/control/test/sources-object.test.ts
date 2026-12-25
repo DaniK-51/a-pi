@@ -31,7 +31,7 @@ import {
 	type PluginsPolicy,
 	until,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	type AppliedIdentity,
 	type DiscoveryRows,
@@ -39,8 +39,8 @@ import {
 	ServerCommands,
 	ServerRuntime,
 	type SwitchProjection,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, owner as machineOwner, standInConfig, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { ids, owner as machineOwner, standInConfig, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { FollowedValue } from "../../../test/followed.ts";
 import { type World, world } from "../../../test/things/world.ts";
 import { eventually } from "../../../test/until.ts";

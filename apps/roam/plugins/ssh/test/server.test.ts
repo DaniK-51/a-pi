@@ -31,11 +31,11 @@ import {
 	type SessionId,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Machine } from "@dani-k-51/a-pi-roam/v1/environments";
-import { FileVaultKind } from "@dani-k-51/a-pi-roam/v1/secrets";
-import { OneThing, type ServerConfig, ServerRuntime, ThingBlocks } from "@dani-k-51/a-pi-roam/v1/server";
-import { Secrets } from "@dani-k-51/a-pi-roam/v1/server/secrets";
+} from "@earendil-works/a-pi-roam/v1";
+import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
+import { FileVaultKind } from "@earendil-works/a-pi-roam/v1/secrets";
+import { OneThing, type ServerConfig, ServerRuntime, ThingBlocks } from "@earendil-works/a-pi-roam/v1/server";
+import { Secrets } from "@earendil-works/a-pi-roam/v1/server/secrets";
 import {
 	builtInPlugin,
 	ids,
@@ -45,7 +45,7 @@ import {
 	pluginFacet,
 	standInConfig,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { type PolicedConfig, policedConfig } from "../../../test/device-runtime.ts";
 import { eventually } from "../../../test/until.ts";
 import { hostKeyAlias, SshAccess } from "../access.ts";

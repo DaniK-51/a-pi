@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PersonId } from "@dani-k-51/a-pi-roam/v1";
-import { ServerCommands } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, owner as machineOwner, thingsStore } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PersonId } from "@earendil-works/a-pi-roam/v1";
+import { ServerCommands } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, owner as machineOwner, thingsStore } from "@earendil-works/a-pi-roam/v1/testing";
 import { SignIns } from "../contract.server.ts";
 import { OWNER_PATH } from "../owner.ts";
 import { request, type SignInWorld, signInWorld } from "./support.ts";

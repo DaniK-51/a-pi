@@ -4,8 +4,8 @@
 // piece in the part's own state, not the address (its navigation is no Back step). The part is keyed by the thing:
 // another thing is another mount, its piece starting anew. Base bundle: no JSX here.
 
-import { checkValue, type KindName, type ThingId, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+import { checkValue, type KindName, type ThingId, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { useRegistry } from "@earendil-works/a-pi-roam/v1/web";
 import { createElement, type ReactNode, useMemo, useState } from "react";
 import type { MakeProps } from "./hooks.ts";
 import { useHostedRoute } from "./hosted-route.ts";

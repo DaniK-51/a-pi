@@ -9,9 +9,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { PersonId } from "@dani-k-51/a-pi-roam/v1";
-import { partyKey } from "@dani-k-51/a-pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, type PageWorld, PHONE, pageWorld } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { PersonId } from "@earendil-works/a-pi-roam/v1";
+import { partyKey } from "@earendil-works/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, type PageWorld, PHONE, pageWorld } from "@earendil-works/a-pi-roam/v1/testing";
 import { press, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { holder, makeLink, openInvite, pick } from "./share-page.ts";
 

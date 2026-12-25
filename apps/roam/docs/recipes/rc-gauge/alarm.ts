@@ -1,7 +1,7 @@
 // A consumer of the interface: server code that holds any meter through `acme.gauge.meter`, never naming
 // its kind.
-import { bool, type FacetHost, method, obj, type PiRoamPrincipal, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { thingAs } from "@dani-k-51/a-pi-roam/v1/server";
+import { bool, type FacetHost, method, obj, type PiRoamPrincipal, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { thingAs } from "@earendil-works/a-pi-roam/v1/server";
 import { Meter, MeterId } from "./contract.ts";
 import { gaugePlugin } from "./plugin.ts";
 

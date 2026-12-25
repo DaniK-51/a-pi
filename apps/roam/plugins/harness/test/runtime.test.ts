@@ -17,7 +17,7 @@ import { dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { after, afterEach, before, describe, it, mock } from "node:test";
 import { deflateSync } from "node:zlib";
-import { createContextKey, withContextValue } from "@dani-k-51/chord/context";
+import { createContextKey, withContextValue } from "@earendil-works/chord/context";
 import {
 	bool,
 	type Context,
@@ -35,10 +35,10 @@ import {
 	untilAborted,
 	type Writable,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Machine } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { MentionTypeName } from "@dani-k-51/a-pi-roam/v1/mentions";
-import { ModelProvider } from "@dani-k-51/a-pi-roam/v1/providers";
+} from "@earendil-works/a-pi-roam/v1";
+import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
+import type { MentionTypeName } from "@earendil-works/a-pi-roam/v1/mentions";
+import { ModelProvider } from "@earendil-works/a-pi-roam/v1/providers";
 import {
 	builtInPlugin,
 	ids,
@@ -46,7 +46,7 @@ import {
 	ROOT_CONVERSATION,
 	refused,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import {
 	AgentDoc,
 	type Conversation,
@@ -70,7 +70,7 @@ import {
 	type Tx,
 	WorkerBusy,
 	WorkerRuntime,
-} from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/worker";
 import { type SessionsServer, sessionsServer } from "../../../test/sessions-server.ts";
 import { collected, eventually } from "../../../test/until.ts";
 import { againWhen } from "../again-when.ts";

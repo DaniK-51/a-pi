@@ -20,7 +20,7 @@ import {
 	isChordError,
 	type PageErrorKind,
 	type PiRoamPrincipal,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	PAGE_COMPONENTS_MAX,
 	PAGE_FN_MAX,

@@ -2,8 +2,8 @@
 // The words are the tool card's (`callLabel`): the transcript knows no tool by name. A verb given its object as a
 // parameter places it in the reader's language; the object is styled where it stands.
 
-import { InlineCode } from "@dani-k-51/elanor-react";
-import type { MessageData } from "@dani-k-51/a-pi-roam/v1";
+import { InlineCode } from "@earendil-works/elanor-react";
+import type { MessageData } from "@earendil-works/a-pi-roam/v1";
 import {
 	AutoAwesomeIcon,
 	BuildIcon,
@@ -16,7 +16,7 @@ import {
 	TerminalIcon,
 	useMessages,
 	useMessageText,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import type { ComponentType } from "react";
 import { callLabel, shortArgument } from "./cards.ts";
 import type { CallStatus, CardCall, Label, ToolCard } from "./contract.web.ts";

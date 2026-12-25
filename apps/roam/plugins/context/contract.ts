@@ -21,8 +21,8 @@ import {
 	type Static,
 	str,
 	viewer,
-} from "@dani-k-51/a-pi-roam/v1";
-import { AgentTools, MANAGE } from "@dani-k-51/a-pi-roam/v1/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import { AgentTools, MANAGE } from "@earendil-works/a-pi-roam/v1/harness";
 import { messages } from "./messages.ts";
 import { contextPlugin } from "./plugin.ts";
 

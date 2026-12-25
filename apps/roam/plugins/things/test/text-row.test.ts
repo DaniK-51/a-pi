@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, PHONE, pageWorld } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, PHONE, pageWorld } from "@earendil-works/a-pi-roam/v1/testing";
 
 import { THINGS_PROBE } from "../../../test/page-tools.ts";
 

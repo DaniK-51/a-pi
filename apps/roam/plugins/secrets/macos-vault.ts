@@ -3,7 +3,7 @@
 import { Buffer } from "node:buffer";
 import { execFile } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
-import type { Context, ThingId } from "@dani-k-51/a-pi-roam/v1";
+import type { Context, ThingId } from "@earendil-works/a-pi-roam/v1";
 import { MacKeychainKind } from "./keychain-kind.ts";
 import { SECRET_KEY_BYTES, secretError, type VaultBackend } from "./vault-backends.ts";
 

@@ -15,7 +15,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, contribute, defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, contribute, defineFacet } from "@earendil-works/a-pi-roam/v1";
 import { type World, world } from "../../../test/things/world.ts";
 import { eventually } from "../../../test/until.ts";
 import { ShellEnv, ShellVariableFollowers } from "../contract.server.ts";

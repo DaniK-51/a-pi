@@ -10,7 +10,7 @@
 // commands plugin also gets the pages handlers answer (`CommandMenu`) and every press's decision while it logs them
 // (`KeyLog`). Browser only.
 
-import { defineRegistry } from "@dani-k-51/chord";
+import { defineRegistry } from "@earendil-works/chord";
 import type { ComponentType, ReactNode } from "react";
 import {
 	type ComposeContext,

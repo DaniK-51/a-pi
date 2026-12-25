@@ -9,8 +9,8 @@ import type {
 	ThingId,
 	ViewId,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type Read, type Target, useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1";
+import { type Read, type Target, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
 import { useCallback, useMemo } from "react";
 import { NO_READ } from "../api/v1/web/access.ts";
 import { LOADING, UNAVAILABLE } from "../api/v1/web/held.ts";

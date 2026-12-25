@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { MyMarks, type SessionId, sessionOf } from "@dani-k-51/a-pi-roam/v1";
-import { ReadAt, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { MyMarks, type SessionId, sessionOf } from "@earendil-works/a-pi-roam/v1";
+import { ReadAt, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { useEffect } from "react";
 import { useMarkRead } from "../mark-read.ts";

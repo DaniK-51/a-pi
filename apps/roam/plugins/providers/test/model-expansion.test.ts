@@ -14,7 +14,7 @@ import {
 	type PiRoamPrincipal,
 	PluginError,
 	until,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	ids,
 	owner as machineOwner,
@@ -26,9 +26,9 @@ import {
 	testModelProvider,
 	testServer,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
-import type { SessionObjects } from "@dani-k-51/a-pi-roam/v1/worker/harness";
-import type { Budget, ExpandAt } from "@dani-k-51/a-pi-roam/v1/worker/mentions";
+} from "@earendil-works/a-pi-roam/v1/testing";
+import type { SessionObjects } from "@earendil-works/a-pi-roam/v1/worker/harness";
+import type { Budget, ExpandAt } from "@earendil-works/a-pi-roam/v1/worker/mentions";
 import { type ModelId, type ProviderId, SessionModels } from "../contract.ts";
 import { MODEL_EXPANDER, NOT_OFFERED_REASON, THINKING_EXPANDER } from "../model-expansion.ts";
 import { ModelProviderModels, NOT_OFFERED } from "../own.ts";

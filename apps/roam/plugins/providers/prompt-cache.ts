@@ -1,7 +1,7 @@
 // A model provider's prompt cache settings changed on the server (`ModelProvider`'s `setPromptCache`), for the
 // built-in kinds' store and for a kind that keeps them as a thing value.
 
-import type { Ctx, PiRoamPrincipal, ThingValueAt } from "@dani-k-51/a-pi-roam/v1";
+import type { Ctx, PiRoamPrincipal, ThingValueAt } from "@earendil-works/a-pi-roam/v1";
 import type { PromptCache, PromptCacheChange } from "./contract.ts";
 
 /** `current` with `change`'s fields given, the others kept. */

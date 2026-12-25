@@ -3,7 +3,7 @@
 // link); and its host name's origin, where a link that must not pass a relay opens (a device link). Data only: every
 // host imports it.
 
-import { nul, Server, str, union } from "@dani-k-51/a-pi-roam/v1";
+import { nul, Server, str, union } from "@earendil-works/a-pi-roam/v1";
 import { thingsPlugin } from "./plugin.ts";
 
 /**

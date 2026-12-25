@@ -7,8 +7,8 @@ import * as crypto from "node:crypto";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import type { AgentMessage, ThinkingLevel } from "@dani-k-51/a-pi-agent-core";
-import type { AuthEvent, AuthPrompt } from "@dani-k-51/a-pi-ai";
+import type { AgentMessage, ThinkingLevel } from "@earendil-works/a-pi-agent-core";
+import type { AuthEvent, AuthPrompt } from "@earendil-works/a-pi-ai";
 import {
 	type AssistantMessage,
 	type ImageContent,
@@ -16,8 +16,8 @@ import {
 	type Message,
 	type Model,
 	type Usage,
-} from "@dani-k-51/a-pi-ai/compat";
-import { compareProviders } from "@dani-k-51/a-pi-ai/providers/preferred";
+} from "@earendil-works/a-pi-ai/compat";
+import { compareProviders } from "@earendil-works/a-pi-ai/providers/preferred";
 import type {
 	AutocompleteItem,
 	AutocompleteProvider,
@@ -30,8 +30,8 @@ import type {
 	ProgramResumeCommand,
 	SlashCommand,
 	TuiMainScreenRenderState,
-} from "@dani-k-51/a-pi-tui";
-import * as TuiLayouts from "@dani-k-51/a-pi-tui";
+} from "@earendil-works/a-pi-tui";
+import * as TuiLayouts from "@earendil-works/a-pi-tui";
 import {
 	CombinedAutocompleteProvider,
 	type Component,
@@ -54,7 +54,7 @@ import {
 	type TuiMouseEvent,
 	type TuiMouseEventResult,
 	visibleWidth,
-} from "@dani-k-51/a-pi-tui";
+} from "@earendil-works/a-pi-tui";
 import chalk from "chalk";
 import { spawn } from "child_process";
 import {

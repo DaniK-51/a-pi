@@ -8,17 +8,17 @@
 
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { type FollowAttach, type RegistryValue, unknown } from "@dani-k-51/chord";
+import { type FollowAttach, type RegistryValue, unknown } from "@earendil-works/chord";
 import {
 	awaitWithContext,
 	BACKGROUND_CONTEXT,
 	type Context,
 	withAbortSignal,
 	withCancel,
-} from "@dani-k-51/chord/context";
-import { type ContentReads, FileWatcher } from "@dani-k-51/chord/files";
-import type { JsonValue } from "@dani-k-51/chord/json";
-import { reportError } from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/chord/context";
+import { type ContentReads, FileWatcher } from "@earendil-works/chord/files";
+import type { JsonValue } from "@earendil-works/chord/json";
+import { reportError } from "@earendil-works/a-pi-roam/v1";
 import { type ConfigLayer, type ConfigProblem, configSourceText } from "../api/v1/shared/config-layer.ts";
 import type { ConfigFileReport } from "../api/v1/shared/config-report.ts";
 import type { PluginPath } from "../api/v1/shared/ids.ts";

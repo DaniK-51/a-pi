@@ -9,10 +9,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, epochNow, epochPlus, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { setRowFacts, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { ROOT_MAIN, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { BROWSER_SKIP, DESKTOP } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, epochNow, epochPlus, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { setRowFacts, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { ROOT_MAIN, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { BROWSER_SKIP, DESKTOP } from "@earendil-works/a-pi-roam/v1/testing";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { beforeLoad, frames } from "../../../test/transcript-page.ts";
 import { Pinned } from "../pins.ts";

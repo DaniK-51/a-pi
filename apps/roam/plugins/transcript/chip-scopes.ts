@@ -2,12 +2,12 @@
 // Read from the draft at each change, but answered as the same array while the places stay the same: typing words
 // renders nothing more.
 
-import { Composer } from "@dani-k-51/elanor-react";
-import { checkValue, type TableItem } from "@dani-k-51/a-pi-roam/v1";
-import type { Location, LocationInput } from "@dani-k-51/a-pi-roam/v1/harness";
-import type { MentionScope, MentionWhere } from "@dani-k-51/a-pi-roam/v1/mentions";
-import { useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
-import { type MentionTypeEntry, MentionTypes } from "@dani-k-51/a-pi-roam/v1/web/mentions";
+import { Composer } from "@earendil-works/elanor-react";
+import { checkValue, type TableItem } from "@earendil-works/a-pi-roam/v1";
+import type { Location, LocationInput } from "@earendil-works/a-pi-roam/v1/harness";
+import type { MentionScope, MentionWhere } from "@earendil-works/a-pi-roam/v1/mentions";
+import { useRegistry } from "@earendil-works/a-pi-roam/v1/web";
+import { type MentionTypeEntry, MentionTypes } from "@earendil-works/a-pi-roam/v1/web/mentions";
 import { useCallback, useRef, useSyncExternalStore } from "react";
 import type { Message } from "./chips.tsx";
 import type { DraftStore } from "./draft.ts";

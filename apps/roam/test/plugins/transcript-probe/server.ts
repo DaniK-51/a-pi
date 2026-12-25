@@ -2,10 +2,10 @@
 // no data of its own; no live catalog, pi's prompt cache settings, fixed) and its model's definition
 // (`ModelDefinitions`), and a worker refusal for as long as a case asks for it.
 
-import { constant, contribute, defineFacet, invalid, thingsMessages } from "@dani-k-51/a-pi-roam/v1";
-import { DEFAULT_PROMPT_CACHE, type ModelsRefreshedAt } from "@dani-k-51/a-pi-roam/v1/providers";
-import { thingServer, WorkerRefusals } from "@dani-k-51/a-pi-roam/v1/server";
-import { ModelDefinitions, ModelRows, modelInfo, modelRows } from "@dani-k-51/a-pi-roam/v1/server/providers";
+import { constant, contribute, defineFacet, invalid, thingsMessages } from "@earendil-works/a-pi-roam/v1";
+import { DEFAULT_PROMPT_CACHE, type ModelsRefreshedAt } from "@earendil-works/a-pi-roam/v1/providers";
+import { thingServer, WorkerRefusals } from "@earendil-works/a-pi-roam/v1/server";
+import { ModelDefinitions, ModelRows, modelInfo, modelRows } from "@earendil-works/a-pi-roam/v1/server/providers";
 import { PROBE_MODEL, PROBE_PROVIDER, ProbeProvider, RefusedWorker } from "./contract.ts";
 import { transcriptProbePlugin } from "./plugin.ts";
 

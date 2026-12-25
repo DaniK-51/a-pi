@@ -70,7 +70,7 @@ See [examples/extensions/](../examples/extensions/) for working implementations.
 Create `~/.a-pi/agent/extensions/my-extension.ts`:
 
 ```typescript
-import { type ExtensionAPI, isToolCallEventType } from "@dani-k-51/a-pi-coding-agent";
+import { type ExtensionAPI, isToolCallEventType } from "@earendil-works/a-pi-coding-agent";
 import { Type } from "typebox";
 
 export default function (a-pi: ExtensionAPI) {
@@ -156,12 +156,12 @@ Settings also accept built-in extensions as `builtin:<name>` entries; see [Setti
 
 | Package | Purpose |
 |---------|---------|
-| `@dani-k-51/a-pi-coding-agent` | Extension types (`ExtensionAPI`, `ExtensionContext`, events) and helpers |
-| `@dani-k-51/a-pi-agent-core` | Agent message and tool types |
+| `@earendil-works/a-pi-coding-agent` | Extension types (`ExtensionAPI`, `ExtensionContext`, events) and helpers |
+| `@earendil-works/a-pi-agent-core` | Agent message and tool types |
 | `typebox`, `typebox/compile`, `typebox/value` | Schema definitions for tool parameters |
-| `@dani-k-51/a-pi-ai` | AI utilities (`StringEnum` for string enums, transcript helpers, model types). Inside A-Pi it also exports TypeBox's `Type`, `Static` and `TSchema`, which the published package no longer re-exports; import them from `typebox` in new code |
-| `@dani-k-51/a-pi-ai/compat`, `/models`, `/oauth`, `/providers/all` | Provider construction, built-in APIs, and OAuth helpers |
-| `@dani-k-51/a-pi-tui` | TUI components for custom rendering |
+| `@earendil-works/a-pi-ai` | AI utilities (`StringEnum` for string enums, transcript helpers, model types). Inside A-Pi it also exports TypeBox's `Type`, `Static` and `TSchema`, which the published package no longer re-exports; import them from `typebox` in new code |
+| `@earendil-works/a-pi-ai/compat`, `/models`, `/oauth`, `/providers/all` | Provider construction, built-in APIs, and OAuth helpers |
+| `@earendil-works/a-pi-tui` | TUI components for custom rendering |
 
 A-Pi maps these imports to its own copies, so extensions share A-Pi's classes and registries. The legacy `@mariozechner/*` and `@sinclair/typebox` names map to the same modules.
 
@@ -171,7 +171,7 @@ For distributed A-Pi packages installed with `a-pi install` (npm or git), runtim
 
 ### Tool parameter schemas and TypeBox
 
-A-Pi validates tool arguments as JSON Schema with `@dani-k-51/a-pi-schema`, whatever built the schema; TypeBox schemas are JSON Schema and work unchanged. Before validation, loosely typed arguments are coerced: numeric strings to numbers, `"true"` to `true`, a single value to a one-item array, `null` in an optional property dropped. TypeBox features outside JSON Schema do not apply to tool arguments:
+A-Pi validates tool arguments as JSON Schema with `@earendil-works/a-pi-schema`, whatever built the schema; TypeBox schemas are JSON Schema and work unchanged. Before validation, loosely typed arguments are coerced: numeric strings to numbers, `"true"` to `true`, a single value to a one-item array, `null` in an optional property dropped. TypeBox features outside JSON Schema do not apply to tool arguments:
 
 - `Type.Refine()` refinements are not run. Check such constraints in `execute()`.
 - `Type.BigInt()`, `Type.Undefined()` and `Type.Void()` reject every argument, since JSON has no such values. Codecs (`Type.Codec()`) do not decode: `execute()` receives the JSON value.
@@ -188,7 +188,7 @@ Node.js built-ins (`node:fs`, `node:path`, etc.) are also available.
 An extension exports a default factory function that receives `ExtensionAPI`. The factory can be synchronous or asynchronous:
 
 ```typescript
-import type { ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
+import type { ExtensionAPI } from "@earendil-works/a-pi-coding-agent";
 
 export default function (a-pi: ExtensionAPI) {
   // Subscribe to events
@@ -217,7 +217,7 @@ If the factory returns a `Promise`, A-Pi awaits it before continuing startup. Th
 Use an async factory for one-time startup work such as fetching remote configuration or dynamically discovering available models.
 
 ```typescript
-import type { ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
+import type { ExtensionAPI } from "@earendil-works/a-pi-coding-agent";
 
 export default async function (a-pi: ExtensionAPI) {
   const response = await fetch("http://localhost:1234/v1/models");
@@ -831,7 +831,7 @@ pi.on("context", async (event, ctx) => {
 Fired before each LLM call, after every `context` handler has run and A-Pi has restored the prompt and tool state. `event.messages` is the full transcript, including the leading system message and any mid-conversation prompt or tool patches (see [Session Format](session-format.md#sessionmessageentry)). The returned messages are sent as they are: this hook owns the prompt and tool declarations for the request.
 
 ```typescript
-import { getCurrentSystemMessage } from "@dani-k-51/a-pi-ai";
+import { getCurrentSystemMessage } from "@earendil-works/a-pi-ai";
 
 pi.on("context_with_system", async (event, ctx) => {
   const cut = findCutIndex(event.messages);
@@ -841,7 +841,7 @@ pi.on("context_with_system", async (event, ctx) => {
 });
 ```
 
-Rules: keep a system message at index 0 (providers read the prompt and initial tool declarations there; A-Pi reports an error if a handler drops it). Removing a system message removes the tool declarations and section patches it carries. Check your output with `getCurrentSystemPrompt()` and `getCurrentTools()` from `@dani-k-51/a-pi-ai`. Handlers run in extension load order; a `systemPrompt` forced from `before_agent_start` is still projected onto the request afterwards.
+Rules: keep a system message at index 0 (providers read the prompt and initial tool declarations there; A-Pi reports an error if a handler drops it). Removing a system message removes the tool declarations and section patches it carries. Check your output with `getCurrentSystemPrompt()` and `getCurrentTools()` from `@earendil-works/a-pi-ai`. Handlers run in extension load order; a `systemPrompt` forced from `before_agent_start` is still projected onto the request afterwards.
 
 #### before_provider_headers
 
@@ -988,7 +988,7 @@ Behavior guarantees:
 - `terminate` only applies to a blocked call; the agent stops early only when every finalized result in the batch is terminating
 
 ```typescript
-import { isToolCallEventType } from "@dani-k-51/a-pi-coding-agent";
+import { isToolCallEventType } from "@earendil-works/a-pi-coding-agent";
 
 pi.on("tool_call", async (event, ctx) => {
   // event.toolName - "bash", "read", "write", "edit", etc.
@@ -1027,7 +1027,7 @@ export type MyToolInput = Static<typeof myToolSchema>;
 Use `isToolCallEventType` with explicit type parameters:
 
 ```typescript
-import { isToolCallEventType } from "@dani-k-51/a-pi-coding-agent";
+import { isToolCallEventType } from "@earendil-works/a-pi-coding-agent";
 import type { MyToolInput } from "./my-tool.ts";
 
 pi.on("tool_call", (event) => {
@@ -1052,7 +1052,7 @@ In parallel tool mode, `tool_result` and `tool_execution_end` may interleave in 
 Use `ctx.signal` for nested async work inside the handler. This lets Esc cancel model calls, `fetch()`, and other abort-aware operations started by the extension.
 
 ```typescript
-import { isBashToolResult } from "@dani-k-51/a-pi-coding-agent";
+import { isBashToolResult } from "@earendil-works/a-pi-coding-agent";
 
 pi.on("tool_result", async (event, ctx) => {
   // event.toolName, event.toolCallId, event.input, event.parentToolCallId
@@ -1080,7 +1080,7 @@ pi.on("tool_result", async (event, ctx) => {
 Fired when user executes `!` or `!!` commands. **Can intercept.**
 
 ```typescript
-import { createLocalBashOperations } from "@dani-k-51/a-pi-coding-agent";
+import { createLocalBashOperations } from "@earendil-works/a-pi-coding-agent";
 
 pi.on("user_bash", (event, ctx) => {
   // event.command - the bash command
@@ -1183,7 +1183,7 @@ Current working directory.
 Use `CONFIG_DIR_NAME` instead of hardcoding `.a-pi` when constructing project-local config paths. Rebranded distributions can use a different config directory name.
 
 ```typescript
-import { CONFIG_DIR_NAME, type ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
+import { CONFIG_DIR_NAME, type ExtensionAPI } from "@earendil-works/a-pi-coding-agent";
 import { join } from "node:path";
 
 export default function (a-pi: ExtensionAPI) {
@@ -1446,7 +1446,7 @@ Options:
 To discover available sessions, use the static `SessionManager.list()` or `SessionManager.listAll()` methods:
 
 ```typescript
-import { SessionManager } from "@dani-k-51/a-pi-coding-agent";
+import { SessionManager } from "@earendil-works/a-pi-coding-agent";
 
 pi.registerCommand("switch", {
   description: "Switch to another session",
@@ -1595,7 +1595,7 @@ See [dynamic-tools.ts](../examples/extensions/dynamic-tools.ts) for a full examp
 
 ```typescript
 import { Type } from "typebox";
-import { StringEnum } from "@dani-k-51/a-pi-ai";
+import { StringEnum } from "@earendil-works/a-pi-ai";
 
 pi.registerTool({
   name: "my_tool",
@@ -1770,7 +1770,7 @@ pi.registerCommand("stats", {
 Optional: add argument auto-completion for `/command ...`. `getArgumentCompletions` can also return a `Promise`:
 
 ```typescript
-import type { AutocompleteItem } from "@dani-k-51/a-pi-tui";
+import type { AutocompleteItem } from "@earendil-works/a-pi-tui";
 
 pi.registerCommand("deploy", {
   description: "Deploy to an environment",
@@ -1864,7 +1864,7 @@ If a transformer throws, A-Pi keeps the Markdown produced so far and continues w
 Register a custom TUI renderer for custom entries with your `customType`. Custom entries are created with `pi.appendEntry()` and do not participate in LLM context.
 
 ```typescript
-import { Box, Text } from "@dani-k-51/a-pi-tui";
+import { Box, Text } from "@earendil-works/a-pi-tui";
 
 pi.registerEntryRenderer("status-card", (entry, { expanded }, theme) => {
   const data = entry.data as { title: string; count: number };
@@ -2012,10 +2012,10 @@ Dynamic providers can implement `refreshModels`. A-Pi calls it during model refr
 
 `context.signal` is always a concrete signal and provider callbacks must pass it to blocking I/O. Public `ModelRuntime.refresh()` and `ModelRegistry.refresh()` calls accept an optional signal and are unbounded when it is omitted; extensions and applications choose their own deadlines. Cancellation stops the caller waiting even if a provider ignores the signal, but cooperation is still required to stop the underlying work.
 
-Extensions that need native provider auth, filtering, refresh, or stream behavior can register a complete `Provider` from `@dani-k-51/a-pi-ai`. The provider becomes the composition base and `models.json` overrides still apply above it.
+Extensions that need native provider auth, filtering, refresh, or stream behavior can register a complete `Provider` from `@earendil-works/a-pi-ai`. The provider becomes the composition base and `models.json` overrides still apply above it.
 
 ```typescript
-import { createProvider, openAICompletionsApi } from "@dani-k-51/a-pi-ai/compat";
+import { createProvider, openAICompletionsApi } from "@earendil-works/a-pi-ai/compat";
 
 const provider = createProvider({
   id: "local-server",
@@ -2227,7 +2227,7 @@ Pass the real target file path to `withFileMutationQueue()`, not the raw user ar
 Queue the entire mutation window on that target path. That includes read-modify-write logic, not just the final write.
 
 ```typescript
-import { withFileMutationQueue } from "@dani-k-51/a-pi-coding-agent";
+import { withFileMutationQueue } from "@earendil-works/a-pi-coding-agent";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 
@@ -2252,7 +2252,7 @@ async execute(_toolCallId, params, _signal, _onUpdate, ctx) {
 
 ```typescript
 import { type Static, Type } from "typebox";
-import { StringEnum } from "@dani-k-51/a-pi-ai";
+import { StringEnum } from "@earendil-works/a-pi-ai";
 
 const myToolSchema = Type.Object({
   action: StringEnum(["list", "add"] as const),
@@ -2327,7 +2327,7 @@ async execute(toolCallId, params) {
 }
 ```
 
-**String enums:** Prefer `StringEnum` from `@dani-k-51/a-pi-ai`. It produces a plain `enum` schema that every provider accepts.
+**String enums:** Prefer `StringEnum` from `@earendil-works/a-pi-ai`. It produces a plain `enum` schema that every provider accepts.
 
 **Structured output:** Declare `outputSchema` and return a matching `structuredContent` when the result is data. The model still receives `content`; programmatic callers such as codemode scripts receive `structuredContent` instead of the text. Tools without `outputSchema` are passed to scripts as their text content. To report a failure that still carries data, return the result with `isError: true` instead of throwing: the model sees an error, and scripts still receive `structuredContent`.
 
@@ -2422,7 +2422,7 @@ Built-in tool implementations:
 Built-in tools support pluggable operations for delegating to remote systems (SSH, containers, etc.):
 
 ```typescript
-import { createReadTool, type ReadOperations } from "@dani-k-51/a-pi-coding-agent";
+import { createReadTool, type ReadOperations } from "@earendil-works/a-pi-coding-agent";
 
 const localRead = createReadTool(cwd);
 
@@ -2458,7 +2458,7 @@ For `user_bash`, extensions can reuse A-Pi's local shell backend via `createLoca
 The `bash` and `powershell` tools also support a spawn hook to adjust the command, cwd, or env before execution:
 
 ```typescript
-import { createBashTool } from "@dani-k-51/a-pi-coding-agent";
+import { createBashTool } from "@earendil-works/a-pi-coding-agent";
 
 const bashTool = createBashTool(cwd, {
   spawnHook: ({ command, cwd, env }) => ({
@@ -2496,7 +2496,7 @@ import {
   formatSize,        // Human-readable size (e.g., "50KB", "1.5MB")
   DEFAULT_MAX_BYTES, // 50KB
   DEFAULT_MAX_LINES, // 2000
-} from "@dani-k-51/a-pi-coding-agent";
+} from "@earendil-works/a-pi-coding-agent";
 
 async execute(toolCallId, params, signal, onUpdate, ctx) {
   const output = await runCommand();
@@ -2592,7 +2592,7 @@ Use `context.state` for cross-slot shared state. Keep slot-local caches on the r
 Renders the tool call or header:
 
 ```typescript
-import { Text } from "@dani-k-51/a-pi-tui";
+import { Text } from "@earendil-works/a-pi-tui";
 
 renderCall(args, theme, context) {
   const text = (context.lastComponent as Text | undefined) ?? new Text("", 0, 0);
@@ -2651,7 +2651,7 @@ The same functions are available as `options.keyHint()`/`options.keyText()` in m
 - `keyHint(keybinding, description)` - Formats a configured keybinding id such as `"app.tools.expand"` or `"tui.select.confirm"`, followed by the description
 - `keyText(keybinding)` - Returns the raw configured key text for a keybinding id, or `""` if the id has no keys
 
-In renderers, use these instead of importing `keyHint()` or `keyText()` from `@dani-k-51/a-pi-coding-agent`. An extension can resolve its own copy of the package, for example from its own `node_modules`, and that copy does not see a-pi's configured keybindings: `app.*` ids then format as `""`. `rawKeyHint(key, description)` formats a literal key string and is safe to import.
+In renderers, use these instead of importing `keyHint()` or `keyText()` from `@earendil-works/a-pi-coding-agent`. An extension can resolve its own copy of the package, for example from its own `node_modules`, and that copy does not see a-pi's configured keybindings: `app.*` ids then format as `""`. `rawKeyHint(key, description)` formats a literal key string and is safe to import.
 
 Use namespaced keybinding ids:
 - Coding-agent ids use the `app.*` namespace, for example `app.tools.expand`, `app.editor.external`, `app.session.rename`
@@ -2696,7 +2696,7 @@ A-Pi also ships a built-in `tool_search` tool. Register tools with `exposure: "d
 The following extension registers two inactive searchable tools and keeps `search_tools` active as their loader. The example uses simple keyword matching, but the search implementation could use BM25, embeddings, a remote catalog, or project-specific routing.
 
 ```typescript
-import type { ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
+import type { ExtensionAPI } from "@earendil-works/a-pi-coding-agent";
 import { Type } from "typebox";
 
 const SEARCHABLE_TOOL_NAMES = new Set(["lookup_weather", "search_issues"]);
@@ -3093,7 +3093,7 @@ See [github-issue-autocomplete.ts](../examples/extensions/github-issue-autocompl
 For complex UI, use `ctx.ui.custom()`. This temporarily replaces the editor with your component until `done()` is called:
 
 ```typescript
-import { truncateToWidth } from "@dani-k-51/a-pi-tui";
+import { truncateToWidth } from "@earendil-works/a-pi-tui";
 
 const result = await ctx.ui.custom<boolean>((tui, theme, keybindings, done) => ({
   render(width: number): string[] {
@@ -3159,8 +3159,8 @@ See [`OverlayOptions` and `OverlayHandle`](https://github.com/DaniK-51/a-pi/blob
 Replace the main input editor with a custom implementation (vim mode, emacs mode, etc.):
 
 ```typescript
-import { CustomEditor, type ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
-import { matchesKey } from "@dani-k-51/a-pi-tui";
+import { CustomEditor, type ExtensionAPI } from "@earendil-works/a-pi-coding-agent";
+import { matchesKey } from "@earendil-works/a-pi-tui";
 
 class VimEditor extends CustomEditor {
   private mode: "normal" | "insert" = "insert";
@@ -3211,7 +3211,7 @@ See [modal-editor.ts](../examples/extensions/modal-editor.ts) for a complete exa
 Register a custom renderer for messages with your `customType`. Use message renderers for content that should participate in LLM context:
 
 ```typescript
-import { Text } from "@dani-k-51/a-pi-tui";
+import { Text } from "@earendil-works/a-pi-tui";
 
 pi.registerMessageRenderer("my-extension", (message, options, theme) => {
   const { expanded, outputPad } = options;
@@ -3278,7 +3278,7 @@ theme.style(text, { fg: "success", bg: "toolSuccessBg", bold: true })
 For syntax highlighting in custom tool renderers:
 
 ```typescript
-import { highlightCode, getLanguageFromPath } from "@dani-k-51/a-pi-coding-agent";
+import { highlightCode, getLanguageFromPath } from "@earendil-works/a-pi-coding-agent";
 
 // Highlight code with an explicit language; returns one string per line
 const lines = highlightCode("const x = 1;", "typescript");

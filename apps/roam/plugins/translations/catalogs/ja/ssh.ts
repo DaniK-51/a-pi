@@ -1,7 +1,7 @@
 // Japanese catalog for pi.ssh.
 
-import type { MessagesOf, Translation } from "@dani-k-51/a-pi-roam/v1";
-import type { messages } from "@dani-k-51/a-pi-roam/v1/ssh";
+import type { MessagesOf, Translation } from "@earendil-works/a-pi-roam/v1";
+import type { messages } from "@earendil-works/a-pi-roam/v1/ssh";
 
 export const catalog = {
 	namespace: "pi.ssh",

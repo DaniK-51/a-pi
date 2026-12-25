@@ -19,8 +19,8 @@ import {
 	Workspace,
 	WorkspaceId,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { chord } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1";
+import { chord } from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -35,7 +35,7 @@ import {
 	type SessionObjects,
 	thingTools,
 	WORKSPACE_FROM,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { Disabled, ModelSwitch, ModelToolsId, ModelToolsKind } from "./contract.ts";
 
 /** Where a model tools make applies for the agent that made it (see the file's head). */

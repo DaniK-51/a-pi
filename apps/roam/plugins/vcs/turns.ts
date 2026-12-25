@@ -2,9 +2,9 @@
 // conversation's run going from busy to anything else. The pane reads it as it opens and on Refresh too; nothing
 // watches the files, so a change made in a terminal shows at the next turn's end or Refresh.
 
-import type { SessionId } from "@dani-k-51/a-pi-roam/v1";
-import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
-import { useSessionAgent } from "@dani-k-51/a-pi-roam/v1/web/sessions";
+import type { SessionId } from "@earendil-works/a-pi-roam/v1";
+import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
+import { useSessionAgent } from "@earendil-works/a-pi-roam/v1/web/sessions";
 import { useEffect, useRef, useState } from "react";
 
 /** What the count reads of the session's agent thing: its conversations and their runs. */

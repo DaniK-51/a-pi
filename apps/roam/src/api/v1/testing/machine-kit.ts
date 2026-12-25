@@ -3,9 +3,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, pathParts } from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { MachineConnector, MachineHost } from "@dani-k-51/a-pi-roam/v1/server/environments";
+import { BACKGROUND_CONTEXT as context, pathParts } from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import type { MachineConnector, MachineHost } from "@earendil-works/a-pi-roam/v1/server/environments";
 
 /** A connector under test and a machine of its kind it reaches. */
 export type MachineUnderTest = {

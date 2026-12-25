@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import type { Cell, Frame, VtTerminal } from "../ghostty.ts";
-import "@dani-k-51/a-pi-roam/v1/testing/component";
+import "@earendil-works/a-pi-roam/v1/testing/component";
 import { Screen } from "../screen.ts";
 
 /** A row of plain cells spelling `text`. */

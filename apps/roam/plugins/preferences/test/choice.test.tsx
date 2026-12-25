@@ -6,10 +6,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { invalid } from "@dani-k-51/a-pi-roam/v1";
-import { DESKTOP } from "@dani-k-51/a-pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { RowList } from "@dani-k-51/a-pi-roam/v1/web";
+import { invalid } from "@earendil-works/a-pi-roam/v1";
+import { DESKTOP } from "@earendil-works/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { RowList } from "@earendil-works/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { PreferenceChoicePart } from "../choice.tsx";
 

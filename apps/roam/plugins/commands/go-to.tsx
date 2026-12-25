@@ -8,9 +8,9 @@
 // where its type's `open` answers a target (`links.open`); one opening a session's side pane (a file) has nowhere to
 // open in the menu and is left out.
 
-import type { JsonValue, MessageData, TableItem, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import type { MentionWhere } from "@dani-k-51/a-pi-roam/v1/mentions";
-import { type Destination, type Target, useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+import type { JsonValue, MessageData, TableItem, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import type { MentionWhere } from "@earendil-works/a-pi-roam/v1/mentions";
+import { type Destination, type Target, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
 import {
 	type Found,
 	groupOrder,
@@ -21,7 +21,7 @@ import {
 	MentionTypes,
 	type ShownList,
 	useReportedList,
-} from "@dani-k-51/a-pi-roam/v1/web/mentions";
+} from "@earendil-works/a-pi-roam/v1/web/mentions";
 import { type ComponentType, memo, type ReactNode, useCallback, useMemo } from "react";
 
 /** A row of Go to: what it names, shown as the source said, and where a pick goes. */

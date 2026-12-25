@@ -6,11 +6,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import "@dani-k-51/a-pi-roam/v1";
-import type { PathRow } from "@dani-k-51/a-pi-roam/v1";
-import type { RegisteredApp, RegisteredApps } from "@dani-k-51/a-pi-roam/v1/web";
-import type { PageShown, Route } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import "@earendil-works/a-pi-roam/v1";
+import type { PathRow } from "@earendil-works/a-pi-roam/v1";
+import type { RegisteredApp, RegisteredApps } from "@earendil-works/a-pi-roam/v1/web";
+import type { PageShown, Route } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { drawnPage } from "../../src/things/page-view.ts";
 
 /** An app with id `id`, a registration of its own each call. */

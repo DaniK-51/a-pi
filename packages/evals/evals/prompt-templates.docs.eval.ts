@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { contentText } from "@dani-k-51/a-pi-ai";
+import { contentText } from "@earendil-works/a-pi-ai";
 import { describeEval, StructuredOutputJudge } from "vitest-evals";
 import { createPiDocumentationEvalHarness } from "../src/harness.ts";
 

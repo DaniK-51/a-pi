@@ -11,7 +11,7 @@ import {
 	getAgentDir,
 	type PromptTemplate,
 	SessionManager,
-} from "@dani-k-51/a-pi-coding-agent";
+} from "@earendil-works/a-pi-coding-agent";
 
 // Define custom templates
 const deployTemplate: PromptTemplate = {

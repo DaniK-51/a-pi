@@ -23,9 +23,9 @@ import {
 	type Source,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { People, RequestOutcomeOf, raiseAsServer, serveRequestTypes, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, refused, type TestThings, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { People, RequestOutcomeOf, raiseAsServer, serveRequestTypes, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, refused, type TestThings, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { custom, majority } from "../../src/things/request-rules.ts";
 import { Board, TestArea } from "./kinds.ts";
 import { personsRemovedStub, type World, world } from "./world.ts";

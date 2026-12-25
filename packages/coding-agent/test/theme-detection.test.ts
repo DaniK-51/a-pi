@@ -1,4 +1,4 @@
-import { resetCapabilitiesCache, setCapabilities } from "@dani-k-51/a-pi-tui";
+import { resetCapabilitiesCache, setCapabilities } from "@earendil-works/a-pi-tui";
 import { afterEach, describe, expect, it } from "vitest";
 import {
 	detectColorFgBgTheme,

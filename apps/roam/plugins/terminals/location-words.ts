@@ -9,10 +9,10 @@ import {
 	pathParts,
 	type Static,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId, MachineRow } from "@dani-k-51/a-pi-roam/v1/environments";
-import { Files } from "@dani-k-51/a-pi-roam/v1/files";
-import { useHeld, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1";
+import type { MachineId, MachineRow } from "@earendil-works/a-pi-roam/v1/environments";
+import { Files } from "@earendil-works/a-pi-roam/v1/files";
+import { useHeld, useMessages } from "@earendil-works/a-pi-roam/v1/web";
 import { messages } from "./messages.ts";
 import type { TerminalPlace } from "./own.ts";
 

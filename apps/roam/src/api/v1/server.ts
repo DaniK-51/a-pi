@@ -1,4 +1,4 @@
-// Pi Roam's API v1 for server facets (`@dani-k-51/a-pi-roam/v1/server`): the base's names for server code.
+// Pi Roam's API v1 for server facets (`@earendil-works/a-pi-roam/v1/server`): the base's names for server code.
 // It re-exports the packages it pins, one instance per server. Its things layer side: target §3-§15.
 
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
@@ -12,11 +12,11 @@ import {
 	type LoadReport,
 	type ReloadReport,
 	type RouteHandle,
-} from "@dani-k-51/chord";
-import type { Context } from "@dani-k-51/chord/context";
-import type { HttpRequest, ListenAddress } from "@dani-k-51/chord/http";
-import type { JsonValue } from "@dani-k-51/chord/json";
-import type { PluginScript, RolloutHost, RolloutResult } from "@dani-k-51/chord/plugins";
+} from "@earendil-works/chord";
+import type { Context } from "@earendil-works/chord/context";
+import type { HttpRequest, ListenAddress } from "@earendil-works/chord/http";
+import type { JsonValue } from "@earendil-works/chord/json";
+import type { PluginScript, RolloutHost, RolloutResult } from "@earendil-works/chord/plugins";
 import type { PiRoamPrincipal } from "../../app.ts";
 import type { AppliedFolder, AppliedIdentity } from "../../applied-plugins.ts";
 import type { ServerConfig } from "../../config/config-file.ts";
@@ -51,16 +51,16 @@ import "./index.ts";
 
 // Chord's `uuidv7`, `/v1`'s: it takes the place of a-pi-ai's (its root is re-exported whole below), so every `/v1*` entry
 // gives the same function, one generator for the ids Pi Roam and its plugins mint (a-pi-ai and Durable keep their own).
-export { uuidv7 } from "@dani-k-51/chord";
+export { uuidv7 } from "@earendil-works/chord";
 // Chord Delta's ops, for a store that takes changes as ops from a page or a model (the HTML widgets' state), checked at
 // the boundary (`assertDeltaOp`); the store applies them through its document's draft.
-export { assertValidOp as assertDeltaOp, type Op as DeltaOp } from "@dani-k-51/chord/delta";
-export * from "@dani-k-51/chord/http";
+export { assertValidOp as assertDeltaOp, type Op as DeltaOp } from "@earendil-works/chord/delta";
+export * from "@earendil-works/chord/http";
 // Whether a value is strict JSON (finite numbers, plain objects and arrays, no cycles): stored by a JSON column as is.
-export { isJsonValue } from "@dani-k-51/chord/json";
-export type { PluginScript, RolloutHost, RolloutResult, RolloutStep } from "@dani-k-51/chord/plugins";
+export { isJsonValue } from "@earendil-works/chord/json";
+export type { PluginScript, RolloutHost, RolloutResult, RolloutStep } from "@earendil-works/chord/plugins";
 // SQLite opened for a store file of this machine: the backup's restore writes a new Pi's stores before it starts.
-export { openNodeSqliteDatabase } from "@dani-k-51/chord/sqlite/node";
+export { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 // Chord's sync layer, for the backup plugin's server facet: targets, the relay, the upload of the server's own store,
 // and the restore.
 export {
@@ -79,29 +79,29 @@ export {
 	type SyncFileSystem,
 	type UploadResult,
 	uploadSession,
-} from "@dani-k-51/chord/sync";
+} from "@earendil-works/chord/sync";
 export {
 	/**
 	 * Takes the lock of a name (a session's), owned by the kernel for the holder's life; waits while another holds it.
 	 */
 	processLock,
-} from "@dani-k-51/chord/workers";
+} from "@earendil-works/chord/workers";
 // Durable's and a-pi-ai's roots whole, tied to the versions Pi Roam pins.
-export * from "@dani-k-51/a-pi-ai";
+export * from "@earendil-works/a-pi-ai";
 // When a-pi-ai's built-in model data was generated, read from its manifest alone (no provider loaded): a remote catalog
 // is used only when it is newer.
-export { getBuiltinModelDataGeneratedAt } from "@dani-k-51/a-pi-ai/providers/model-data-generated-at";
+export { getBuiltinModelDataGeneratedAt } from "@earendil-works/a-pi-ai/providers/model-data-generated-at";
 // OpenRouter's per-key model list over a catalog, without loading the provider or its model data: a login's own catalog
 // (the providers plugin's account catalogs).
-export { personalizeOpenRouterCatalog } from "@dani-k-51/a-pi-ai/providers/openrouter-user-models";
+export { personalizeOpenRouterCatalog } from "@earendil-works/a-pi-ai/providers/openrouter-user-models";
 // The page a browser lands on after an OAuth redirect, as a-pi-ai's own sign-ins show it: Auth's callback and every other
 // return a plugin serves look the same.
-export { OAUTH_PAGE_STYLE, type OAuthPageOptions, oauthPageHtml } from "@dani-k-51/a-pi-ai/utils/oauth-page";
-export * from "@dani-k-51/a-pi-durable";
+export { OAUTH_PAGE_STYLE, type OAuthPageOptions, oauthPageHtml } from "@earendil-works/a-pi-ai/utils/oauth-page";
+export * from "@earendil-works/a-pi-durable";
 // Durable's environments, for server code that works with a machine's files (a machine's host, the backup's folder
 // target and its data directory).
-export { type ExecutionEnv, FileError, type Result } from "@dani-k-51/a-pi-durable/env";
-export { NodeExecutionEnv } from "@dani-k-51/a-pi-durable/env/node";
+export { type ExecutionEnv, FileError, type Result } from "@earendil-works/a-pi-durable/env";
+export { NodeExecutionEnv } from "@earendil-works/a-pi-durable/env/node";
 // a-pi-env's client, for machine kinds' connections (This device through its daemon, remote machines: an SSH host's
 // connection and its host-key trust, a Radius machine's relayed channel as a `Transport`), programs started there with
 // plain pipes (`openProcess`), their kept terminals (`keptTerminals`, below) and the HTTP requests sent from them
@@ -137,7 +137,7 @@ export {
 	type TerminalOptions,
 	type Transport,
 	type TransportEvents,
-} from "@dani-k-51/a-pi-env";
+} from "@earendil-works/a-pi-env";
 // a-pi-mcp's client, for the MCP servers Pi's server connects to (the mcp plugin): over HTTP or as a program on This
 // device, with the errors a failed connect tells apart and the revision whose tool changes need a subscription; and a
 // server's namespace as pi names it, which a server's key (its sign-in's) starts with; the check of one entry of pi's
@@ -157,7 +157,7 @@ export {
 	StdioTransport,
 	StreamableHttpTransport,
 	validateMcpServerConfig,
-} from "@dani-k-51/a-pi-mcp";
+} from "@earendil-works/a-pi-mcp";
 // a-pi-mcp's OAuth, for the MCP servers that sign in (the mcp plugin): the sign-in's two halves with the loopback address
 // the browser returns to, a server's challenge, the errors a sign-in tells apart, and the auth provider a connection
 // sends and refreshes the stored tokens with.
@@ -176,7 +176,7 @@ export {
 	parseWwwAuthenticate,
 	startMcpSignIn,
 	waitForLoopbackSignIn,
-} from "@dani-k-51/a-pi-mcp/oauth";
+} from "@earendil-works/a-pi-mcp/oauth";
 // Marked, the Markdown reader the page's Markdown is built on, for server code reading Markdown's blocks as the page
 // does (the docs plugin's headings): a parser of its own (`new Marked()`) and its token shapes.
 export { Marked, type Tokens } from "marked";

@@ -13,7 +13,7 @@ import {
 	type Static,
 	str,
 	union,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { TerminalId } from "./contract.ts";
 
 /** Whom a kept terminal belongs to: a session (later a workspace may own one: a field, not a fixed shape). */

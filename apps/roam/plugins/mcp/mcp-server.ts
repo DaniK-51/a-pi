@@ -8,9 +8,9 @@
 // by every holder and ends with its last holder. Device policy may restrict what its servers reach: a make's input is
 // prepared (its transport placed) once, judged, and handed to `making`.
 
-import { type Ctx, type FacetHost, forbidden, invalid, type PiRoamPrincipal } from "@dani-k-51/a-pi-roam/v1";
-import { callerOf, Things, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
-import { CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
+import { type Ctx, type FacetHost, forbidden, invalid, type PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
+import { callerOf, Things, thingServer } from "@earendil-works/a-pi-roam/v1/server";
+import { CredentialSignIns } from "@earendil-works/a-pi-roam/v1/server/auth";
 import { McpConnection } from "./connection.ts";
 import { McpSignInSources } from "./contract.server.ts";
 import { McpServerKind } from "./contract.ts";

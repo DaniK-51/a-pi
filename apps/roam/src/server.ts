@@ -23,14 +23,14 @@ import {
 	type RegistryTable,
 	type RegistryValue,
 	type Watchable,
-} from "@dani-k-51/chord";
+} from "@earendil-works/chord";
 import {
 	awaitWithContext,
 	BACKGROUND_CONTEXT,
 	type Context,
 	withCancel,
 	withoutAbortSignal,
-} from "@dani-k-51/chord/context";
+} from "@earendil-works/chord/context";
 import {
 	createHttp,
 	Http,
@@ -39,8 +39,8 @@ import {
 	type HttpRequest,
 	type HttpResponse,
 	type ListenAddress,
-} from "@dani-k-51/chord/http";
-import type { JsonValue } from "@dani-k-51/chord/json";
+} from "@earendil-works/chord/http";
+import type { JsonValue } from "@earendil-works/chord/json";
 import {
 	type AppApi,
 	CodeCache,
@@ -53,9 +53,9 @@ import {
 	type PluginsError,
 	type PluginsState,
 	type RolloutStep,
-} from "@dani-k-51/chord/plugins";
-import { type BuildMemo, type PageAssets, pageScripts, WEB_PREFIX, webSurface } from "@dani-k-51/chord/surfaces";
-import * as v1 from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/chord/plugins";
+import { type BuildMemo, type PageAssets, pageScripts, WEB_PREFIX, webSurface } from "@earendil-works/chord/surfaces";
+import * as v1 from "@earendil-works/a-pi-roam/v1";
 import {
 	type EpochMs,
 	epochNow,
@@ -70,8 +70,8 @@ import {
 	type ServerBase,
 	Session,
 	until,
-} from "@dani-k-51/a-pi-roam/v1";
-import * as v1server from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import * as v1server from "@earendil-works/a-pi-roam/v1/server";
 import {
 	LinkOpened,
 	type LinkOpenedHook,
@@ -86,9 +86,9 @@ import {
 	WorkerRunners,
 	type WorkerRunnerWrap,
 	WorkerRunnerWraps,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import * as v1worker from "@dani-k-51/a-pi-roam/v1/worker";
-import type { TelemetryContext } from "@dani-k-51/a-pi-telemetry";
+} from "@earendil-works/a-pi-roam/v1/server";
+import * as v1worker from "@earendil-works/a-pi-roam/v1/worker";
+import type { TelemetryContext } from "@earendil-works/a-pi-telemetry";
 import { acceptInstalls } from "./accepted-installs.ts";
 import { mintedFolder } from "./api/v1/shared/ids.ts";
 import {
@@ -242,7 +242,7 @@ export type ServerOptions = {
 	 */
 	readonly hostExports?: HostExports;
 	/**
-	 * The API plugins build against (`PLUGIN_API` unless given): where `@dani-k-51/a-pi-roam/v1/<plugin>` contracts
+	 * The API plugins build against (`PLUGIN_API` unless given): where `@earendil-works/a-pi-roam/v1/<plugin>` contracts
 	 * come from. A test server whose built-in plugins are a copy gives one whose contracts are the copy's.
 	 */
 	readonly api?: AppApi;
@@ -1138,13 +1138,13 @@ async function answer(request: unknown, answering: Answering, context: Context):
 }
 
 /** The API's modules the server evaluates its plugins' server facets with: this process's instances, by specifier. */
-export const SERVER_MODULES = { "@dani-k-51/a-pi-roam/v1": v1, "@dani-k-51/a-pi-roam/v1/server": v1server };
+export const SERVER_MODULES = { "@earendil-works/a-pi-roam/v1": v1, "@earendil-works/a-pi-roam/v1/server": v1server };
 
 /**
  * The Node host packages whose names the server's plugin builds read from the module itself: the server's and the
  * workers'.
  */
-const NAMED_MODULES = { ...SERVER_MODULES, "@dani-k-51/a-pi-roam/v1/worker": v1worker };
+const NAMED_MODULES = { ...SERVER_MODULES, "@earendil-works/a-pi-roam/v1/worker": v1worker };
 
 /**
  * Whether a page's token still signs it in (asked before it reconnects; the desktop apps ask it too, those released
@@ -1389,7 +1389,7 @@ export async function pageAssets(): Promise<ReadonlyMap<string, PageAsset>> {
 		assets.set(path, asset);
 		assets.set(`${INVITE_PATH}${path.slice(1)}`, asset);
 	};
-	const elanor = dirname(require.resolve("@dani-k-51/elanor-fonts/niphra-sans.css"));
+	const elanor = dirname(require.resolve("@earendil-works/elanor-fonts/niphra-sans.css"));
 	const files = ["niphra-sans.css", "niphra-serif.css", "niphra-mono.css"];
 	for (const directory of ["files", "licenses"]) {
 		for (const file of await readdir(join(elanor, directory))) {
@@ -1397,7 +1397,7 @@ export async function pageAssets(): Promise<ReadonlyMap<string, PageAsset>> {
 		}
 	}
 	for (const file of files) await serve(`/fonts/elanor/${file}`, join(elanor, file));
-	await serve("/tokens.css", require.resolve("@dani-k-51/design-tokens/pi.css"), MIME_TYPES[".css"]);
+	await serve("/tokens.css", require.resolve("@earendil-works/design-tokens/pi.css"), MIME_TYPES[".css"]);
 	return assets;
 }
 

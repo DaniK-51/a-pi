@@ -31,7 +31,7 @@ import {
 	withCancel,
 	withContextValue,
 	withoutAbortSignal,
-} from "@dani-k-51/chord/context";
+} from "@earendil-works/chord/context";
 import {
 	type AppliedChanges,
 	type Built,
@@ -39,7 +39,7 @@ import {
 	type PluginScript,
 	type RolloutHost,
 	type RolloutStep,
-} from "@dani-k-51/chord/plugins";
+} from "@earendil-works/chord/plugins";
 import {
 	type AppliedHost,
 	type ApplyRecord,
@@ -49,8 +49,8 @@ import {
 	epochNow,
 	type FailedPlugin,
 	type PluginPath,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { ApplyResult } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import type { ApplyResult } from "@earendil-works/a-pi-roam/v1/server";
 import type { InstallsLeft } from "./accepted-installs.ts";
 import type { ApplyRecords } from "./apply-records.ts";
 import type { Bases } from "./base-code.ts";

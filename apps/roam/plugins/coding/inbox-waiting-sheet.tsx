@@ -1,9 +1,9 @@
 // The list and the arrows share a selection, in both the desktop pane and the phone drawer.
 
-import { announce, IconButton, Stack } from "@dani-k-51/elanor-react";
-import type { RequestId } from "@dani-k-51/a-pi-roam/v1";
-import { ExpandLessIcon, ExpandMoreIcon, useMessages, useRequest } from "@dani-k-51/a-pi-roam/v1/web";
-import { RequestBrowser } from "@dani-k-51/a-pi-roam/v1/web/things";
+import { announce, IconButton, Stack } from "@earendil-works/elanor-react";
+import type { RequestId } from "@earendil-works/a-pi-roam/v1";
+import { ExpandLessIcon, ExpandMoreIcon, useMessages, useRequest } from "@earendil-works/a-pi-roam/v1/web";
+import { RequestBrowser } from "@earendil-works/a-pi-roam/v1/web/things";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import styles from "./inbox.module.css";
 import type { InboxData, useInboxPage } from "./inbox-data.ts";

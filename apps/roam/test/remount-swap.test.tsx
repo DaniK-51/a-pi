@@ -10,15 +10,15 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineRegistry, local } from "@dani-k-51/chord";
-import { HostProvider, useRegistry } from "@dani-k-51/chord/react";
+import { defineRegistry, local } from "@earendil-works/chord";
+import { HostProvider, useRegistry } from "@earendil-works/chord/react";
 import {
 	BACKGROUND_CONTEXT as context,
 	createHost,
 	defineFacet,
 	type PiRoamPrincipal,
-} from "@dani-k-51/a-pi-roam/v1";
-import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+} from "@earendil-works/a-pi-roam/v1";
+import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { type ComponentType, memo, useState } from "react";
 import { flushSync } from "react-dom";

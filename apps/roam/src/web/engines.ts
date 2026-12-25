@@ -6,9 +6,9 @@
 // grammar it came from: the code face starts over when its grammar was replaced, and the Markdown face takes a fresh
 // Elanor highlighter, whose kept states are of the old grammar.
 
-import shikiTheme, { type CodeHighlighter, shikiHighlighter } from "@dani-k-51/elanor-code-themes/shiki";
-import { highlighterEngine, katexMath, peleDiagrams } from "@dani-k-51/elanor-markdown/engines";
-import type { MarkdownEngines } from "@dani-k-51/elanor-markdown/react";
+import shikiTheme, { type CodeHighlighter, shikiHighlighter } from "@earendil-works/elanor-code-themes/shiki";
+import { highlighterEngine, katexMath, peleDiagrams } from "@earendil-works/elanor-markdown/engines";
+import type { MarkdownEngines } from "@earendil-works/elanor-markdown/react";
 import type { BundledLanguage } from "shiki";
 import type { GrammarState, HighlighterCore } from "shiki/core";
 import type * as ShikiLanguages from "shiki/langs";

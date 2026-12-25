@@ -1,4 +1,4 @@
-import { fauxAssistantMessage } from "@dani-k-51/a-pi-ai";
+import { fauxAssistantMessage } from "@earendil-works/a-pi-ai";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { SessionBeforeCompactEvent } from "../../src/core/extensions/index.ts";
 import { createHarness, type Harness } from "./harness.ts";

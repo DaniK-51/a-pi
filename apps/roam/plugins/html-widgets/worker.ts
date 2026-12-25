@@ -22,9 +22,9 @@ import {
 	Workspace,
 	WorkspaceId,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { PromptSection } from "@dani-k-51/a-pi-roam/v1/worker";
-import { chord } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1";
+import type { PromptSection } from "@earendil-works/a-pi-roam/v1/worker";
+import { chord } from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -36,8 +36,8 @@ import {
 	thingHarness,
 	thingTools,
 	WORKSPACE_FROM,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
-import { type Budget, thingMention } from "@dani-k-51/a-pi-roam/v1/worker/mentions";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { type Budget, thingMention } from "@earendil-works/a-pi-roam/v1/worker/mentions";
 import {
 	type ErrorKind,
 	FrameRow,

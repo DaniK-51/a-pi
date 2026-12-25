@@ -2,8 +2,8 @@
 // made, a link revoked. Browser-safe. The link itself is in the call's answer, which the agent passes on: a settled
 // script's call keeps only its arguments, so the card names what was done, not the address.
 
-import { agentTool, Workspace } from "@dani-k-51/a-pi-roam/v1";
-import type { ToolCard } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { agentTool, Workspace } from "@earendil-works/a-pi-roam/v1";
+import type { ToolCard } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { textArgument } from "./card-args.ts";
 import { messages } from "./messages.ts";
 

@@ -13,9 +13,9 @@ import {
 	type Schema,
 	type Self,
 	type Static,
-} from "@dani-k-51/chord";
-import type { Context } from "@dani-k-51/chord/context";
-import type { JsonValue } from "@dani-k-51/chord/json";
+} from "@earendil-works/chord";
+import type { Context } from "@earendil-works/chord/context";
+import type { JsonValue } from "@earendil-works/chord/json";
 import { ServerRuntime } from "../api/v1/server.ts";
 import type { ConfigGeneration, ConfigLayer, ConfigProblem, ConfigSource } from "../api/v1/shared/config-layer.ts";
 

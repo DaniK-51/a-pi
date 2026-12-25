@@ -21,7 +21,7 @@ import {
 	type Schema,
 	type Static,
 	sortedSplices,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	admitOwner,
 	type PluginLocation,
@@ -31,7 +31,7 @@ import {
 	ServerRuntime,
 	type SwitchProjection,
 	statPluginFile,
-} from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/server";
 import {
 	ControlPlugins,
 	FailingOrder,

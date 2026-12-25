@@ -1,11 +1,11 @@
 // The test carrier's side of the port forwards' component tests (`test/plugins/ports-carrier`), in the test process: a box's
 // forwards and whether it can forward, as its carrier says them.
 
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { Forward, ForwardId, ForwardStatus } from "@dani-k-51/a-pi-roam/v1/ports";
-import { ForwardCarriers, type ForwardOpen } from "@dani-k-51/a-pi-roam/v1/server/ports";
-import { caseServer } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import type { Forward, ForwardId, ForwardStatus } from "@earendil-works/a-pi-roam/v1/ports";
+import { ForwardCarriers, type ForwardOpen } from "@earendil-works/a-pi-roam/v1/server/ports";
+import { caseServer } from "@earendil-works/a-pi-roam/v1/testing";
 import { Box, type TestCarrier } from "../../../test/plugins/ports-carrier/contract.ts";
 
 async function carrier(): Promise<TestCarrier> {

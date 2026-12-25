@@ -5,7 +5,7 @@
 import { spawnSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { join } from "node:path";
-import { createNodePhotonImages } from "@dani-k-51/a-pi-durable/images/node";
+import { createNodePhotonImages } from "@earendil-works/a-pi-durable/images/node";
 import { beforeAll, describe, expect, it } from "vitest";
 import { getOrThrow } from "../src/env/index.ts";
 import { NodeExecutionEnv } from "../src/env/node.ts";

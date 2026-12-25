@@ -3,8 +3,8 @@
 // its agents reach), drawn by `order` at the top of a place's or a thing's Share (`share`) and in an invite link's
 // sheet (`invite`). A part draws nothing where it has nothing to say.
 
-import type { ThingId, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+import type { ThingId, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { useRegistry } from "@earendil-works/a-pi-roam/v1/web";
 import { composePlaceParts, type PlacePart, placePartsAt } from "./place-parts.ts";
 import { thingsPlugin } from "./plugin.ts";
 

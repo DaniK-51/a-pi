@@ -13,10 +13,10 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
-import { type ServerInput, SessionControl } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { builtInPlugin, Place, pluginFacet, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
+import { type ServerInput, SessionControl } from "@earendil-works/a-pi-roam/v1/sessions";
+import { builtInPlugin, Place, pluginFacet, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { type SessionsServer, sessionsServer, type WorkerStandIn } from "../../../test/sessions-server.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { type MessagesId, MessagesKind } from "../contract.ts";

@@ -13,10 +13,10 @@ import {
 	until,
 	type WorkspaceId,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { ConversationKey, Location } from "@dani-k-51/a-pi-roam/v1/harness";
-import { hold } from "@dani-k-51/a-pi-roam/v1/worker";
-import type { OpenHarness, SessionObjects } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import type { ConversationKey, Location } from "@earendil-works/a-pi-roam/v1/harness";
+import { hold } from "@earendil-works/a-pi-roam/v1/worker";
+import type { OpenHarness, SessionObjects } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { locationKey } from "./listed-location.ts";
 import { type Skill, SkillsList } from "./skills-list.ts";
 

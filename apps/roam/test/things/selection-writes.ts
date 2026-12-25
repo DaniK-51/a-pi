@@ -10,8 +10,8 @@ import {
 	NO_TIME,
 	type PersonId,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import type { Caches } from "../../src/things/caches.ts";
 import type { PolicyNow } from "../../src/things/policy.ts";
 import { WorkspaceContractKind } from "../../src/things/workspace.ts";

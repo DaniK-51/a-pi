@@ -24,15 +24,15 @@ import {
 	StoreOwnerTables,
 	sqliteBackend,
 	str,
-} from "@dani-k-51/chord";
-import type { Context } from "@dani-k-51/chord/context";
-import { BACKGROUND_CONTEXT, withTelemetry } from "@dani-k-51/chord/context";
-import type { JsonValue } from "@dani-k-51/chord/json";
-import type { SqliteValue } from "@dani-k-51/chord/sqlite";
-import { openNodeSqliteDatabase } from "@dani-k-51/chord/sqlite/node";
-import { createModels } from "@dani-k-51/a-pi-ai";
-import { registerStorageConformance } from "@dani-k-51/a-pi-durable/testing";
-import { InMemoryTelemetryContext } from "@dani-k-51/a-pi-telemetry";
+} from "@earendil-works/chord";
+import type { Context } from "@earendil-works/chord/context";
+import { BACKGROUND_CONTEXT, withTelemetry } from "@earendil-works/chord/context";
+import type { JsonValue } from "@earendil-works/chord/json";
+import type { SqliteValue } from "@earendil-works/chord/sqlite";
+import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+import { createModels } from "@earendil-works/a-pi-ai";
+import { registerStorageConformance } from "@earendil-works/a-pi-durable/testing";
+import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
 import { describe, expect, it } from "vitest";
 import { COUNTS_COMPILES, compileCounting } from "../../chord/test/sqlite/helpers.ts";
 import { StorageRequestError } from "../src/errors.ts";

@@ -2,13 +2,13 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type AnyKind, BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { PluginToolsKind } from "@dani-k-51/a-pi-roam/v1/control";
-import { PlacesToolsKind } from "@dani-k-51/a-pi-roam/v1/harness";
-import { TerminalToolsKind } from "@dani-k-51/a-pi-roam/v1/terminals";
-import { PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
-import { ReviewToolsKind } from "@dani-k-51/a-pi-roam/v1/vcs";
-import { AddThing, ThingPart } from "@dani-k-51/a-pi-roam/v1/web";
+import { type AnyKind, BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { PluginToolsKind } from "@earendil-works/a-pi-roam/v1/control";
+import { PlacesToolsKind } from "@earendil-works/a-pi-roam/v1/harness";
+import { TerminalToolsKind } from "@earendil-works/a-pi-roam/v1/terminals";
+import { PHONE } from "@earendil-works/a-pi-roam/v1/testing";
+import { ReviewToolsKind } from "@earendil-works/a-pi-roam/v1/vcs";
+import { AddThing, ThingPart } from "@earendil-works/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { worldPage } from "./world-page.tsx";
 

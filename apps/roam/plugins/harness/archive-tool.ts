@@ -29,8 +29,8 @@ import {
 	uuidv7,
 	Workspace,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { chord } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1";
+import { chord } from "@earendil-works/a-pi-roam/v1/worker";
 import { noPlace } from "./agent-make.ts";
 import { ARCHIVE_TOOL, type ArchivedDetails, RESTORE_TOOL } from "./archive-card.ts";
 import { unlessNotGiven } from "./get-thing.ts";

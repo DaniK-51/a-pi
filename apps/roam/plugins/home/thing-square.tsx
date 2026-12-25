@@ -9,7 +9,7 @@
 // large; left out it fills its grid's cell) and captioned (`caption`: its title and a line under the tile, one line
 // each, as wide as its column; no tooltip then), the `<li>` then holding the tile and the caption.
 
-import { AddIcon, CheckIcon, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import { AddIcon, CheckIcon, useMessages } from "@earendil-works/a-pi-roam/v1/web";
 import { type CSSProperties, type KeyboardEvent, type LiHTMLAttributes, type ReactNode, type Ref, useId } from "react";
 import type { GlobalThing } from "./global-things.ts";
 import { messages } from "./messages.ts";

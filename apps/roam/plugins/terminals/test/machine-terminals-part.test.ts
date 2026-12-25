@@ -16,11 +16,11 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Project } from "@dani-k-51/a-pi-roam/v1/coding";
-import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1";
+import { Project } from "@earendil-works/a-pi-roam/v1/coding";
+import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -31,7 +31,7 @@ import {
 	TEST_MODEL_PROVIDER,
 	thingsStore,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { pathTo, recordFrames, sentHolds } from "../../../test/page-tools.ts";
 import { starterOpensWith } from "../../../test/starter-coding.ts";
 import { BY } from "../../../test/things/kind-server.ts";

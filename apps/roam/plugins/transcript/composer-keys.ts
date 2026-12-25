@@ -5,8 +5,8 @@
 // Enter adds a line, Escape stops only with nothing written. No handler is mounted for them (`useCommand`): a key that
 // isn't the field's never sends, and Cmd+K doesn't list them. Registered by the web facet (`composerKeys`).
 
-import type { FacetSelf } from "@dani-k-51/a-pi-roam/v1";
-import { type Command, command } from "@dani-k-51/a-pi-roam/v1/web";
+import type { FacetSelf } from "@earendil-works/a-pi-roam/v1";
+import { type Command, command } from "@earendil-works/a-pi-roam/v1/web";
 import { messages } from "./messages.ts";
 import { transcriptPlugin } from "./plugin.ts";
 

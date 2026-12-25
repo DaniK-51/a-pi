@@ -8,7 +8,7 @@ import {
 	formatUserAgent,
 	type ModelsStoreEntry,
 	PI_AI_VERSION,
-} from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/server";
 import { CATALOG_MODEL_TYPES, usableModels } from "./catalog-models.ts";
 import type { ProviderTypeId } from "./contract.ts";
 

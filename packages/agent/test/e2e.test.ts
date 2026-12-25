@@ -10,7 +10,7 @@ import {
 	streamSimple,
 	type ToolResultMessage,
 	type UserMessage,
-} from "@dani-k-51/a-pi-ai/compat";
+} from "@earendil-works/a-pi-ai/compat";
 import { afterEach, describe, expect, it } from "vitest";
 import { Agent, type AgentEvent } from "../src/index.ts";
 import { calculateTool } from "./utils/calculate.ts";

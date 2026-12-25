@@ -9,8 +9,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { type CodeColors, CodeLines, CodeText, type ShownLines, useCodeColors } from "@dani-k-51/a-pi-roam/v1/web";
+import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { type CodeColors, CodeLines, CodeText, type ShownLines, useCodeColors } from "@earendil-works/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { type CodeTokenizer, CodeTokenizerContext, type Tokenize } from "../src/api/v1/web/code-colors.ts";

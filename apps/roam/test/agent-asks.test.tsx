@@ -11,10 +11,10 @@ import {
 	RequestInbox,
 	sessionOf,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { RequestSheet, useRequest } from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { RequestSheet, useRequest } from "@earendil-works/a-pi-roam/v1/web";
 import { asksAbout } from "./agent-asks.node.ts";
 import { AgentsOnly } from "./plugins/request-types/contract.ts";
 import requestTypes from "./plugins/request-types/web.tsx";

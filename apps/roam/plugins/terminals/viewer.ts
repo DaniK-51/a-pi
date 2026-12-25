@@ -12,8 +12,8 @@
 // completes, and the access the socket started with no longer holds, so a key in flight neither reaches the program nor
 // takes the drive, and such a viewer is never handed one.
 
-import { checkValue } from "@dani-k-51/a-pi-roam/v1";
-import type { WebSocketHandle } from "@dani-k-51/a-pi-roam/v1/server";
+import { checkValue } from "@earendil-works/a-pi-roam/v1";
+import type { WebSocketHandle } from "@earendil-works/a-pi-roam/v1/server";
 import type { TerminalAccess } from "./own.ts";
 import type { RunningTerminal, ViewerSink } from "./running.ts";
 import {

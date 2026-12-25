@@ -12,22 +12,22 @@ import { isAbsolute, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
-import { type Context, BACKGROUND_CONTEXT as context, withAbortSignal } from "@dani-k-51/chord/context";
-import { processLock } from "@dani-k-51/chord/workers";
+import { type Context, BACKGROUND_CONTEXT as context, withAbortSignal } from "@earendil-works/chord/context";
+import { processLock } from "@earendil-works/chord/workers";
 import {
 	type ConfigFileReport,
 	configReportLines,
 	type JsonValue,
 	reportError,
 	reportWarning,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import type {
 	ApplyAnswer,
 	ConfigCheck,
 	LayerRead,
 	PluginListAnswer,
 	SwitchAnswer,
-} from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/server";
 import { configSourceText } from "./api/v1/shared/config-layer.ts";
 import { hostNameOf } from "./api/v1/shared/host-name.ts";
 import { pluginNameProblem } from "./api/v1/shared/plugin.ts";
@@ -127,7 +127,7 @@ Commands:
              Make a plugin repository in a new folder (outside every plugin root): a starter counter kind with a view
              and its tests, plugin.json, README, CHANGELOG, the tsconfig and Biome config. With the Pi running it is
              added as a plugin source and rolled out; else start the Pi, then a-pi-roam plugin install <folder>.
-             --release: depend on a local release (npm run release:roam:local) instead of @dani-k-51/a-pi-roam from
+             --release: depend on a local release (npm run release:roam:local) instead of @earendil-works/a-pi-roam from
              npm; exit 1 when it wasn't made, or its install failed
   plugin check [<folder>] [--json]
              Check a plugin's repository (the working folder by default) as Pi Roam would load it: one line per

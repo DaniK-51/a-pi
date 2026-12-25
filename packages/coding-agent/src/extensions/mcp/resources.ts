@@ -10,7 +10,7 @@
  * the model; binary resources are saved to temp files. Scripts get the JSON payloads.
  */
 
-import type { ImageContent, JsonValue, TextContent } from "@dani-k-51/a-pi-ai";
+import type { ImageContent, JsonValue, TextContent } from "@earendil-works/a-pi-ai";
 import {
 	type ContentBlock,
 	type ListResourcesResult,
@@ -21,7 +21,7 @@ import {
 	type Resource,
 	type ResourceTemplate,
 	toMcpModelContent,
-} from "@dani-k-51/a-pi-mcp";
+} from "@earendil-works/a-pi-mcp";
 import type { TSchema } from "typebox";
 import type { ToolAnnotations, ToolDefinition } from "../../core/extensions/types.ts";
 import {

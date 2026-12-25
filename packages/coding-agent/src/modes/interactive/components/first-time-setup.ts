@@ -1,4 +1,4 @@
-import { Container, getKeybindings, Spacer, Text } from "@dani-k-51/a-pi-tui";
+import { Container, getKeybindings, Spacer, Text } from "@earendil-works/a-pi-tui";
 import { APP_NAME } from "../../../config.ts";
 import { theme } from "../theme/theme.ts";
 import { DynamicBorder } from "./dynamic-border.ts";

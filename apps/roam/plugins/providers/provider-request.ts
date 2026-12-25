@@ -15,8 +15,8 @@ import {
 	type Reference,
 	type ThingId,
 	withAbortSignal,
-} from "@dani-k-51/a-pi-roam/v1";
-import { mergeHeaders } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { mergeHeaders } from "@earendil-works/a-pi-roam/v1/server";
 import { parseConfigValue, resolveTemplate, variablesOf } from "./config-value.ts";
 import type { KeyProblem, RequestAuth } from "./contract.ts";
 import { runKeyCommand } from "./key-commands.ts";

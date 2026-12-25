@@ -16,10 +16,10 @@ import {
 	type PiRoamPrincipal,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids, type KindServer, kindServer, Place, refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
-import type { PromptSection } from "@dani-k-51/a-pi-roam/v1/worker";
-import { type HarnessPart, type HeldThing, ThingHarnessParts } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids, type KindServer, kindServer, Place, refused, within } from "@earendil-works/a-pi-roam/v1/testing";
+import type { PromptSection } from "@earendil-works/a-pi-roam/v1/worker";
+import { type HarnessPart, type HeldThing, ThingHarnessParts } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { BY } from "../../../test/things/kind-server.ts";
 import { AgentsFilesKind, type InstructionsId, InstructionsKind, SkillsKind, TemplatesKind } from "../contract.ts";
 import promptServer from "../server.ts";

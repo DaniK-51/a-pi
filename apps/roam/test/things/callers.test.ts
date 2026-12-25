@@ -4,9 +4,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type CallerKey, isChordError } from "@dani-k-51/a-pi-roam/v1";
-import { callerOf, callerOfPrincipal } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import { type CallerKey, isChordError } from "@earendil-works/a-pi-roam/v1";
+import { callerOf, callerOfPrincipal } from "@earendil-works/a-pi-roam/v1/server";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { callerOfKey } from "../../src/things/callers.ts";
 
 describe("callers", () => {

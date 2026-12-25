@@ -22,8 +22,8 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { makeThing, makeWorkspace, OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { makeThing, makeWorkspace, OneThing, Things } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	Place,
@@ -36,8 +36,8 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/a-pi-roam/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { SubagentToolsKind } from "../contract.ts";
 import { SUBAGENT_ACTIONS, subagentTool } from "../names.ts";

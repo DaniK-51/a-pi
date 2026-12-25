@@ -5,10 +5,10 @@
 // off or a lock on the account is being applied or held closed (`effectsOpen`): a kept server restored while its
 // removal waits isn't usable meanwhile.
 
-import { bool, contribute, type FacetHost, method, obj, type PiRoamPrincipal } from "@dani-k-51/a-pi-roam/v1";
-import { McpServerId, McpServerKind } from "@dani-k-51/a-pi-roam/v1/mcp";
-import { effectsOpen, LockedKeeps, makeThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { McpSignInSources } from "@dani-k-51/a-pi-roam/v1/server/mcp";
+import { bool, contribute, type FacetHost, method, obj, type PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
+import { McpServerId, McpServerKind } from "@earendil-works/a-pi-roam/v1/mcp";
+import { effectsOpen, LockedKeeps, makeThing, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { McpSignInSources } from "@earendil-works/a-pi-roam/v1/server/mcp";
 import { RadiusAccess } from "./contract.server.ts";
 import { RadiusAccount } from "./contract.ts";
 import { FIRST_KEPT, Kept, keepOne } from "./kept-thing.ts";

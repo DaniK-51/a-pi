@@ -12,13 +12,13 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, Me, type SessionId } from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import type { ViewRoute } from "@dani-k-51/a-pi-roam/v1/web";
-import { usePaneConversations } from "@dani-k-51/a-pi-roam/v1/web/sessions";
-import { type SessionSide, SessionSideProvider, type SideOpenOptions } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { BACKGROUND_CONTEXT as context, Me, type SessionId } from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import type { ViewRoute } from "@earendil-works/a-pi-roam/v1/web";
+import { usePaneConversations } from "@earendil-works/a-pi-roam/v1/web/sessions";
+import { type SessionSide, SessionSideProvider, type SideOpenOptions } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { useEffect, useMemo, useState } from "react";
 import { written } from "../../../test/coding-page.tsx";

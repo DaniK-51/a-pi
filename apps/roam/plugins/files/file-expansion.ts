@@ -4,9 +4,9 @@
 // (the machine's id is one the agents work on, so it tells them nothing they may not know). Else it is unavailable,
 // with its machine and path (the mention's ids) and no content, saying why and what would make it readable.
 
-import { agentTool, type Context, type FacetSelf, parentPath } from "@dani-k-51/a-pi-roam/v1";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import type { ExecutionEnv } from "@dani-k-51/a-pi-roam/v1/worker";
+import { agentTool, type Context, type FacetSelf, parentPath } from "@earendil-works/a-pi-roam/v1";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import type { ExecutionEnv } from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	type Availability,
 	type Budget,
@@ -15,7 +15,7 @@ import {
 	type MentionAttribute,
 	type MentionTypeWorker,
 	mentionExpander,
-} from "@dani-k-51/a-pi-roam/v1/worker/mentions";
+} from "@earendil-works/a-pi-roam/v1/worker/mentions";
 import { FileMention, type FileSubject } from "./file-mention.ts";
 
 const READABLE: Availability = { kind: "readable" };

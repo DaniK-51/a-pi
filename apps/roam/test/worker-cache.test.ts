@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { promisify } from "node:util";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
 import { leaseServer } from "../src/api/v1/testing/kept-servers.ts";
 import { inOneDirectory } from "../src/files.ts";
 import { PLUGINS } from "../src/install.ts";

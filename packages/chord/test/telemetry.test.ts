@@ -5,8 +5,8 @@ import {
 	type StoredSpan,
 	type TelemetryCarrier,
 	type TelemetryMetrics,
-} from "@dani-k-51/a-pi-telemetry";
-import { renderTrace } from "@dani-k-51/a-pi-telemetry/render";
+} from "@earendil-works/a-pi-telemetry";
+import { renderTrace } from "@earendil-works/a-pi-telemetry/render";
 import { describe, expect, it } from "vitest";
 import { BACKGROUND_CONTEXT, type Context, withTelemetry } from "../src/context/index.ts";
 import { ChordError } from "../src/data/index.ts";

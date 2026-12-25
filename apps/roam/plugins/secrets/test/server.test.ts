@@ -14,9 +14,9 @@ import {
 	PluginError,
 	type PluginFacet,
 	until,
-} from "@dani-k-51/a-pi-roam/v1";
-import { OneThing, type ServerRuntime as Runtime, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, refused, standInConfig, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { OneThing, type ServerRuntime as Runtime, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, refused, standInConfig, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { Board } from "../../../test/things/kinds.ts";
 import { type World, world } from "../../../test/things/world.ts";
 import { eventually } from "../../../test/until.ts";

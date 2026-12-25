@@ -2,11 +2,11 @@
 // mentions (`@` in a composer), the board view's commands, a person's board sent to the agent and the agents' tools'
 // cards in the transcript, a board recommended in a session, and its texts.
 
-import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { command, EditIcon, Recommended, thingPage } from "@dani-k-51/a-pi-roam/v1/web";
-import { thingMention } from "@dani-k-51/a-pi-roam/v1/web/mentions";
-import { entryRenderer } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { command, EditIcon, Recommended, thingPage } from "@earendil-works/a-pi-roam/v1/web";
+import { thingMention } from "@earendil-works/a-pi-roam/v1/web/mentions";
+import { entryRenderer } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { BOARD_READ, BoardScreen } from "./board-view.tsx";
 import { BOARD_COMMANDS } from "./commands.ts";
 import { BoardKind, BoardView, CanvasSend } from "./contract.ts";

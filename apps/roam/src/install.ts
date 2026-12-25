@@ -4,7 +4,7 @@
 
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
-import type { AppApi, HostResolution } from "@dani-k-51/chord/plugins";
+import type { AppApi, HostResolution } from "@earendil-works/chord/plugins";
 import { API } from "./app.ts";
 import type { Checkout } from "./start-check.ts";
 
@@ -135,7 +135,7 @@ export const CHECKOUT = FILES.checkout;
 
 /**
  * The files Pi Roam's API publishes, as plugin builds take them: the built-in plugins' contracts
- * (`@dani-k-51/a-pi-roam/v1/<plugin>`, `/v1/<facet>/<plugin>`: `package.json` patterns onto each plugin's
+ * (`@earendil-works/a-pi-roam/v1/<plugin>`, `/v1/<facet>/<plugin>`: `package.json` patterns onto each plugin's
  * `contract.ts` and `contract.<facet>.ts`). A plugin importing one gets a copy of the running Pi Roam's file, resolved
  * under `source` (the contracts ship as source in both layouts) and tracked, so an edit of a contract reloads every
  * plugin that copied it. The API's own modules are never copied; those no kind hosts (the testing ones, whose registers

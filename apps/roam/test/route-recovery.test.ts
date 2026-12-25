@@ -22,8 +22,8 @@ import {
 	SessionId,
 	str,
 	until,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { RouteRecovery } from "../src/route-recovery.ts";
 import { collected } from "./until.ts";
 

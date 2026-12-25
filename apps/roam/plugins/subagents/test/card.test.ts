@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { JsonObject } from "@dani-k-51/a-pi-roam/v1";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import type { CardArgs, CardCall } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import type { JsonObject } from "@earendil-works/a-pi-roam/v1";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import type { CardArgs, CardCall } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { wordsOf } from "../card-words.ts";
 import { type SubagentAction, subagentTool } from "../names.ts";
 

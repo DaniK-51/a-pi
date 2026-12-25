@@ -3,9 +3,9 @@
 // command menu), as the start screen offers its project's own folder. A scratch folder is no folder a running session
 // can move into: none is offered then.
 
-import type { SessionId } from "@dani-k-51/a-pi-roam/v1";
-import type { Location } from "@dani-k-51/a-pi-roam/v1/harness";
-import { type CommandResult, useNames, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
+import type { SessionId } from "@earendil-works/a-pi-roam/v1";
+import type { Location } from "@earendil-works/a-pi-roam/v1/harness";
+import { type CommandResult, useNames, useWorkspace } from "@earendil-works/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import type { LocationPreset } from "./contract.web.ts";
 import { messages } from "./messages.ts";

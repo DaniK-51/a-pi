@@ -2,7 +2,7 @@
 // plugin's): the one place a providers test makes a model's, a a-pi-ai provider's, an attempt's, a flow's, a question's,
 // the device's or a configuration revision's id from a literal. Types only: each returns its argument.
 
-import type { AttemptId, FlowName, PromptId } from "@dani-k-51/a-pi-roam/v1/auth";
+import type { AttemptId, FlowName, PromptId } from "@earendil-works/a-pi-roam/v1/auth";
 import type { ConfigRevision, ModelId, ProviderTypeId } from "../contract.ts";
 import type { DeviceId } from "../own.server.ts";
 

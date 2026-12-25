@@ -6,8 +6,8 @@
 // its own (its agent thing's `making` does, and its `made` its maker's recent folder), so it has no
 // `deleted` or `made`.
 
-import type { FacetHost, PiRoamPrincipal } from "@dani-k-51/a-pi-roam/v1";
-import { workspaceServer } from "@dani-k-51/a-pi-roam/v1/server";
+import type { FacetHost, PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
+import { workspaceServer } from "@earendil-works/a-pi-roam/v1/server";
 import { modelOfferedCheck } from "./choice-checks.ts";
 import { AgentKind, SessionWorkspace } from "./contract.ts";
 import { nearestDefaults } from "./defaults.ts";

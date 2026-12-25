@@ -30,9 +30,9 @@ import {
 	plugin,
 	until,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import { makeThing, OneThing, ThingBlocks, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { makeThing, OneThing, ThingBlocks, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { deviceRuntime, type PolicedConfig, policedConfig } from "../../../test/device-runtime.ts";
 import { BOX_HOME, BoxConnects, connectedBoxes, TestBox } from "../../../test/test-machine.ts";
 import { BY } from "../../../test/things/kind-server.ts";

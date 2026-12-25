@@ -11,10 +11,10 @@ import {
 	type PiRoamPrincipal,
 	type Reference,
 	until,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { PlacedMention } from "@dani-k-51/a-pi-roam/v1/harness";
-import type { Holding } from "@dani-k-51/a-pi-roam/v1/worker/harness";
-import type { ExpandAt, Said, SlashRewrite, ToolsAt } from "@dani-k-51/a-pi-roam/v1/worker/mentions";
+} from "@earendil-works/a-pi-roam/v1";
+import type { PlacedMention } from "@earendil-works/a-pi-roam/v1/harness";
+import type { Holding } from "@earendil-works/a-pi-roam/v1/worker/harness";
+import type { ExpandAt, Said, SlashRewrite, ToolsAt } from "@earendil-works/a-pi-roam/v1/worker/mentions";
 import { TemplatesKind } from "./contract.ts";
 import { offeredTemplates } from "./found-search.ts";
 import { heldSwitches } from "./held-switches.ts";

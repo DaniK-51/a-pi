@@ -29,9 +29,9 @@ import {
 	sessionOf,
 	type ThingId,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { serveSelections } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { serveSelections } from "@earendil-works/a-pi-roam/v1/server";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { WORLD_ROLE_WALKS } from "../../src/things/access-rules.ts";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_KIND } from "../../src/things/contract.ts";

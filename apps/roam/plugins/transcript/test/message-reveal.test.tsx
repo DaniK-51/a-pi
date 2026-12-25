@@ -4,13 +4,13 @@
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import type { EntryId } from "@dani-k-51/a-pi-durable";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { MyPreferences } from "@dani-k-51/a-pi-roam/v1/preferences";
-import { AgentConversation, type EntriesQuery } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { ROOT_CONVERSATION } from "@dani-k-51/a-pi-roam/v1/testing";
-import { navigate } from "@dani-k-51/a-pi-roam/v1/web";
-import { useRoute } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import type { EntryId } from "@earendil-works/a-pi-durable";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { MyPreferences } from "@earendil-works/a-pi-roam/v1/preferences";
+import { AgentConversation, type EntriesQuery } from "@earendil-works/a-pi-roam/v1/sessions";
+import { ROOT_CONVERSATION } from "@earendil-works/a-pi-roam/v1/testing";
+import { navigate } from "@earendil-works/a-pi-roam/v1/web";
+import { useRoute } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { Transcript } from "../contract.web.ts";
 import { DetailLevel } from "../detail.ts";

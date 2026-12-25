@@ -15,16 +15,16 @@ import {
 	str,
 	ThingId,
 	type Tx,
-} from "@dani-k-51/a-pi-roam/v1";
-import { DEFAULT_PROMPT_CACHE, type ModelsRefreshedAt, PromptCache } from "@dani-k-51/a-pi-roam/v1/providers";
-import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { DEFAULT_PROMPT_CACHE, type ModelsRefreshedAt, PromptCache } from "@earendil-works/a-pi-roam/v1/providers";
+import { thingServer } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	ModelDefinitions,
 	ModelRows,
 	modelInfo,
 	modelRows,
 	setPromptCache,
-} from "@dani-k-51/a-pi-roam/v1/server/providers";
+} from "@earendil-works/a-pi-roam/v1/server/providers";
 import {
 	FAUX_MODELS,
 	FAUX_PROVIDER,

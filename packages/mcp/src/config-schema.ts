@@ -8,7 +8,7 @@
  * agreement, `cimd` restrictions). The assembled entry schemas are closed, which published schemas
  * want so editors flag mistyped keys; an application that adds fields of its own spreads the
  * property maps into its own objects. Their optional fields are a-pi-schema `opt()` values, which
- * `obj()` recognizes by class, so the application must use the same `@dani-k-51/a-pi-schema`
+ * `obj()` recognizes by class, so the application must use the same `@earendil-works/a-pi-schema`
  * copy as this package.
  */
 
@@ -27,7 +27,7 @@ import {
 	type Static,
 	str,
 	union,
-} from "@dani-k-51/a-pi-schema";
+} from "@earendil-works/a-pi-schema";
 import { STATELESS_PROTOCOL_VERSION } from "./protocol/types.ts";
 
 const LOOPBACK_URL = "(localhost|127\\.0\\.0\\.1|\\[::1\\])";

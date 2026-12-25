@@ -9,7 +9,7 @@ import {
 	createCodemodeExtension,
 	type Extension,
 	type WorkerRuntime,
-} from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/worker";
 
 /**
  * The heap cap of each script's VM: past it the script fails with `InternalError: out of memory`, the worker stays.

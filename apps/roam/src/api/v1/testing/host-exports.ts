@@ -4,7 +4,7 @@
 
 import { createHash } from "node:crypto";
 import { dirname, join, sep } from "node:path";
-import { HostExports, type HostResolution } from "@dani-k-51/chord/plugins";
+import { HostExports, type HostResolution } from "@earendil-works/chord/plugins";
 import { version as esbuildVersion } from "esbuild";
 import { PLUGIN_HOSTS, ROOT } from "../../../install.ts";
 import { SERVER_MODULES } from "../../../server.ts";

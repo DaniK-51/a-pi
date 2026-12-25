@@ -21,16 +21,16 @@ import {
 	SessionId,
 	sortedSplices,
 	type Watchable,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import { callerOfPrincipal, givesTo, Things } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import { callerOfPrincipal, givesTo, Things } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	checkMachine,
 	machineAccess,
 	machineAnswer,
 	machineDenial,
-} from "@dani-k-51/a-pi-roam/v1/server/environments";
-import { SignIns } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
+} from "@earendil-works/a-pi-roam/v1/server/environments";
+import { SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
 import type { TerminalId } from "./contract.ts";
 import { liveHost, type RunningTerminals, RunningTerminalsRegistry, type TerminalHost } from "./host.ts";
 import { messages } from "./messages.ts";

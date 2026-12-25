@@ -1,7 +1,7 @@
 // Server code making things: a document filed in a workspace the plugin was told about, as the plugin.
-import type { Context, Reference, Source, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { type DocumentId, DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { makeThing, type Things } from "@dani-k-51/a-pi-roam/v1/server";
+import type { Context, Reference, Source, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { type DocumentId, DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { makeThing, type Things } from "@earendil-works/a-pi-roam/v1/server";
 import { teamPlugin } from "./plugin.ts";
 
 /** Who the plugin's own makes are by: the plugin (an automated source, cleaned up with it). */

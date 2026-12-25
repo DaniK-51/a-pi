@@ -17,7 +17,7 @@ import {
 	dashedNameWarning,
 	type NewPluginArgs,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { ROOT, version } from "../src/install.ts";
 import { checkPluginRepository } from "../src/plugin-kit/check.ts";
 import { newPluginProblems } from "../src/plugin-kit/input.ts";
@@ -144,23 +144,23 @@ describe("the files", () => {
 		assert.equal(published.license, "MIT");
 		assert.equal(published.repository, undefined);
 		assert.equal(published.type, "module");
-		assert.deepEqual(published.peerDependencies, { "@dani-k-51/a-pi-roam": "^1.12.0" });
-		assert.equal(published.devDependencies["@dani-k-51/a-pi-roam"], "1.12.0");
+		assert.deepEqual(published.peerDependencies, { "@earendil-works/a-pi-roam": "^1.12.0" });
+		assert.equal(published.devDependencies["@earendil-works/a-pi-roam"], "1.12.0");
 		assert.equal(published.overrides, undefined);
 		const release: PiRoamSource = {
 			kind: "release",
 			root: APP,
 			version: "1.12.0",
 			spec: "file:/r/DaniK-51-a-pi-roam-1.12.0.tgz",
-			overrides: { "@dani-k-51/chord": "file:/r/DaniK-51-chord-1.12.0.tgz" },
+			overrides: { "@earendil-works/chord": "file:/r/DaniK-51-chord-1.12.0.tgz" },
 		};
 		const released = JSON.parse(
 			repositoryFiles({ name: "acme.reading-list", title: "R", description: "D" }, release, texts).get(
 				"package.json",
 			)!,
 		);
-		assert.equal(released.devDependencies["@dani-k-51/a-pi-roam"], "file:/r/DaniK-51-a-pi-roam-1.12.0.tgz");
-		assert.deepEqual(released.peerDependencies, { "@dani-k-51/a-pi-roam": "^1.12.0" });
+		assert.equal(released.devDependencies["@earendil-works/a-pi-roam"], "file:/r/DaniK-51-a-pi-roam-1.12.0.tgz");
+		assert.deepEqual(released.peerDependencies, { "@earendil-works/a-pi-roam": "^1.12.0" });
 		assert.deepEqual(released.overrides, release.overrides);
 	});
 });

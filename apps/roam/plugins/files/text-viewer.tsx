@@ -5,7 +5,7 @@
 // here. A line asked for (`FileViewerProps.line`) is marked by a band behind it in the gutter and the text, under their
 // words (the last line for one past the file's end).
 
-import { CodeText, codeLanguage } from "@dani-k-51/a-pi-roam/v1/web";
+import { CodeText, codeLanguage } from "@earendil-works/a-pi-roam/v1/web";
 import { type CSSProperties, useMemo } from "react";
 import type { FileViewer, FileViewerProps } from "./contract.web.ts";
 import styles from "./files.module.css";

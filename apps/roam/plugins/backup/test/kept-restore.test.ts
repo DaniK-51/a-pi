@@ -17,22 +17,22 @@ import {
 	type ThingId,
 	type WithTicks,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+} from "@earendil-works/a-pi-roam/v1";
+import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
 import {
 	FileSystemSyncRemote,
 	keyedThingId,
 	NodeExecutionEnv,
 	ServerRuntime,
 	Things,
-} from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	type TestServer,
 	testServer,
 	thingsStore,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { BackupKind } from "../contract.ts";
 import { BackupDevice } from "../device.ts";

@@ -1,8 +1,8 @@
 // The sessions plugin on the server (target §9).
 
-import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { serveMarks } from "@dani-k-51/a-pi-roam/v1/server";
-import { PlaceFolders } from "@dani-k-51/a-pi-roam/v1/server/files";
+import { defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { serveMarks } from "@earendil-works/a-pi-roam/v1/server";
+import { PlaceFolders } from "@earendil-works/a-pi-roam/v1/server/files";
 import { serveAgentThing } from "./agent-thing.ts";
 import { serveAgentThings } from "./agent-things.ts";
 import { ReadAt, SessionWorkspace } from "./contract.ts";

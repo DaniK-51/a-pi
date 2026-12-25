@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { JsonValue } from "@dani-k-51/chord/json";
+import type { JsonValue } from "@earendil-works/chord/json";
 import {
 	type AssistantMessage,
 	type FauxResponseStep,
@@ -11,7 +11,7 @@ import {
 	type Models,
 	type SystemMessage,
 	type ToolResultMessage,
-} from "@dani-k-51/a-pi-ai";
+} from "@earendil-works/a-pi-ai";
 import {
 	AgentDoc,
 	type Conversation,
@@ -30,8 +30,8 @@ import {
 	type ToolRegistration,
 	ToolResultEntry,
 	ToolTask,
-} from "@dani-k-51/a-pi-durable";
-import { obj, opt, str } from "@dani-k-51/a-pi-schema";
+} from "@earendil-works/a-pi-durable";
+import { obj, opt, str } from "@earendil-works/a-pi-schema";
 import { describe, expect, it } from "vitest";
 import { NodeExecutionEnv } from "../src/env/node.ts";
 import { createBashTool, createEditTool, createReadTool } from "../src/tools/index.ts";

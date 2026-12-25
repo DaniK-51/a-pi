@@ -3,7 +3,7 @@
 // it, compact (`shownOf`: a stroke's points counted, not listed). The agent thinks in board coordinates; the board
 // stores a stroke and a line relative to their box, so a resize scales them.
 
-import { arr, Caller, lit, num, obj, oneOf, opt, type Static, str, union, uuidv7 } from "@dani-k-51/a-pi-roam/v1";
+import { arr, Caller, lit, num, obj, oneOf, opt, type Static, str, union, uuidv7 } from "@earendil-works/a-pi-roam/v1";
 import {
 	Arrowheads,
 	Coordinate,

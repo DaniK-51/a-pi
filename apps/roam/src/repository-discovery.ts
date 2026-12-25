@@ -4,8 +4,8 @@
 import { mkdtemp, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
-import type { Context } from "@dani-k-51/chord/context";
-import { type Discovery, discoverPlugins } from "@dani-k-51/chord/plugins";
+import type { Context } from "@earendil-works/chord/context";
+import { type Discovery, discoverPlugins } from "@earendil-works/chord/plugins";
 
 /**
  * The repository in `dir` discovered as `discoverPlugins` discovers it in a root: linked as `name` (its folder's name by

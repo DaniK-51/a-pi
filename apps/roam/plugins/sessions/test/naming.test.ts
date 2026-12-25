@@ -17,9 +17,9 @@ import {
 	uuidv7,
 	Workspace,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { conversationKey, INPUT_ENTRY, type InputAuthor } from "@dani-k-51/a-pi-roam/v1/harness";
-import type { MentionTypeName } from "@dani-k-51/a-pi-roam/v1/mentions";
+} from "@earendil-works/a-pi-roam/v1";
+import { conversationKey, INPUT_ENTRY, type InputAuthor } from "@earendil-works/a-pi-roam/v1/harness";
+import type { MentionTypeName } from "@earendil-works/a-pi-roam/v1/mentions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -27,9 +27,9 @@ import {
 	ROOT_CONVERSATION,
 	testModelProvider,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
-import { fauxAssistantMessage } from "@dani-k-51/a-pi-roam/v1/worker";
-import { type OpenHarness, SessionSettings } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/testing";
+import { fauxAssistantMessage } from "@earendil-works/a-pi-roam/v1/worker";
+import { type OpenHarness, SessionSettings } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { codingWorld } from "../../../test/coding-world.ts";
 import {
 	FAUX,

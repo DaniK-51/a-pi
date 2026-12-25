@@ -2,7 +2,7 @@
 // Which transcript and composer the frame shows is not the registry's: the `Transcript` and `SessionComposer` tokens,
 // swapped through `Components`.
 
-import type { SessionPart } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import type { SessionPart } from "@earendil-works/a-pi-roam/v1/web/transcript";
 
 /** A header item of `SessionParts`. */
 export type HeaderPart = Extract<SessionPart, { readonly slot: "header" }>;

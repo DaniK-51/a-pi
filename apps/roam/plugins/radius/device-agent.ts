@@ -28,8 +28,8 @@ import {
 	str,
 	union,
 	type Writable,
-} from "@dani-k-51/a-pi-roam/v1";
-import { piEnvDaemons, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { piEnvDaemons, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
 import { type AgentCli, type AgentStatus, agentCli } from "./agent-cli.ts";
 import { RadiusAccess, type RadiusAccessValue } from "./contract.server.ts";
 import { type AgentRelay, type AgentService, DeviceAgent, MANAGED_BY_PI } from "./contract.ts";

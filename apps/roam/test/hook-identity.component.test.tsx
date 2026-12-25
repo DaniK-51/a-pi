@@ -7,13 +7,13 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { Machine, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { MyPreferences } from "@dani-k-51/a-pi-roam/v1/preferences";
-import { RadiusAccount } from "@dani-k-51/a-pi-roam/v1/radius";
-import { FIRST_DEFAULTS, SessionDefaultsKind } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { Machine, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { MyPreferences } from "@earendil-works/a-pi-roam/v1/preferences";
+import { RadiusAccount } from "@earendil-works/a-pi-roam/v1/radius";
+import { FIRST_DEFAULTS, SessionDefaultsKind } from "@earendil-works/a-pi-roam/v1/sessions";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { devicePolicy, homeFolder } from "./component-world.node.ts";
 import { BellKind, Flag } from "./plugins/hooks-probe/contract.ts";

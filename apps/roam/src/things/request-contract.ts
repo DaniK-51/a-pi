@@ -18,8 +18,8 @@ import {
 	str,
 	union,
 	unknown,
-} from "@dani-k-51/chord";
-import type { JsonValue } from "@dani-k-51/chord/json";
+} from "@earendil-works/chord";
+import type { JsonValue } from "@earendil-works/chord/json";
 import { Server } from "../api/v1/index.ts";
 import { described } from "../api/v1/shared/described.ts";
 import { EpochMs, KindName, PersonId, SessionId, SourceKey, WorkspaceId } from "../api/v1/shared/ids.ts";

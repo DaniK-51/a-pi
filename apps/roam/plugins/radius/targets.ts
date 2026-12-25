@@ -12,8 +12,8 @@ import {
 	type PiRoamPrincipal,
 	type Watchable,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { callerOfPrincipal, givesTo } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { callerOfPrincipal, givesTo } from "@earendil-works/a-pi-roam/v1/server";
 import type { RadiusMachineId } from "./contract.ts";
 import { RadiusChannels } from "./machine-channels.ts";
 import { messages } from "./messages.ts";

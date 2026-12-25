@@ -9,8 +9,8 @@
 // switch's does): the discovery it judges must give the same folders, else it is refused before anything is built and
 // Check again answers `moved`.
 
-import type { Context } from "@dani-k-51/chord/context";
-import type { PluginName, PluginPath, PluginRowKey, RecheckAnswer } from "@dani-k-51/a-pi-roam/v1";
+import type { Context } from "@earendil-works/chord/context";
+import type { PluginName, PluginPath, PluginRowKey, RecheckAnswer } from "@earendil-works/a-pi-roam/v1";
 import type { AppliedRollout } from "./applying.ts";
 import { type CaptureTarget, capture, captureMoved, withCaptured } from "./captured-identity.ts";
 import type { Loaded } from "./plugin-changes.ts";

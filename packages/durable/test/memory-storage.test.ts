@@ -1,5 +1,5 @@
-import { BACKGROUND_CONTEXT } from "@dani-k-51/chord/context";
-import { registerStorageConformance } from "@dani-k-51/a-pi-durable/testing";
+import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+import { registerStorageConformance } from "@earendil-works/a-pi-durable/testing";
 import { describe, expect, it } from "vitest";
 import { idFromNumber, seqFromNumber } from "../src/ids.ts";
 import { MemoryStorage } from "../src/storage/memory.ts";

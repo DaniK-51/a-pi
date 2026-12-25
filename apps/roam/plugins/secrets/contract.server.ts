@@ -15,7 +15,7 @@ import {
 	str,
 	ThingId,
 	union,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { secretsPlugin } from "./plugin.ts";
 
 export { SECRET_KEY_BYTES, secretError, type VaultBackend, VaultBackends } from "./vault-backends.ts";

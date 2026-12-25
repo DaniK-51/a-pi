@@ -5,9 +5,9 @@
 // list goes on; loading, an empty folder and a failure (with Retry) as notes. The entries are the folder's
 // `FolderListing` (`useListings`), drawn by a part of their own that an upload's progress doesn't render.
 
-import { Button, Stack, Text } from "@dani-k-51/elanor-react";
-import type { WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
+import { Button, Stack, Text } from "@earendil-works/elanor-react";
+import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
 import {
 	ChevronRightIcon,
 	ChoiceRow,
@@ -18,7 +18,7 @@ import {
 	UploadFileIcon,
 	useAction,
 	useMessages,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import { memo, useMemo } from "react";
 import type { FileEntry, FolderEntry } from "./contract.ts";
 import styles from "./files.module.css";

@@ -2,7 +2,7 @@
 // In Settings each row writes only its own field (`setFields`), so another editor's change to a field they left alone
 // stays, also one saved at the same moment. One column, desktop and phone alike.
 
-import type { Context, Host, ThingId, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { Context, Host, ThingId, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import {
 	CheckRow,
 	ErrorLine,
@@ -20,8 +20,8 @@ import {
 	useMessages,
 	useOverriddenStart,
 	ValueRow,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { ModelPicker, useSessionModels } from "@dani-k-51/a-pi-roam/v1/web/providers";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { ModelPicker, useSessionModels } from "@earendil-works/a-pi-roam/v1/web/providers";
 import { startTransition, useOptimistic, useRef, useState } from "react";
 import { FIRST_DEFAULTS, type SessionDefaults, SessionDefaultsKind } from "./contract.ts";
 import { LocationPickerView } from "./location-picker.tsx";

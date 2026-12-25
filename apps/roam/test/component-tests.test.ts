@@ -13,7 +13,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { stripVTControlCharacters } from "node:util";
-import { BROWSER_SKIP } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BROWSER_SKIP } from "@earendil-works/a-pi-roam/v1/testing";
 import { chromiumPath } from "../src/api/v1/testing/chromium-path.ts";
 
 /**
@@ -29,7 +29,7 @@ async function run(files: readonly string[], args: readonly string[] = []): Prom
 				"--conditions=source",
 				"--disable-warning=ExperimentalWarning",
 				"--import",
-				"@dani-k-51/a-pi-roam/v1/testing/register",
+				"@earendil-works/a-pi-roam/v1/testing/register",
 				"--test-force-exit",
 				"--test-reporter=spec",
 				...args,

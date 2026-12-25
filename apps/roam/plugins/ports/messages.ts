@@ -1,6 +1,6 @@
 // The ports plugin's texts people read, imported by the contract and by every facet that renders.
 
-import { formatNumber } from "@dani-k-51/a-pi-roam/v1";
+import { formatNumber } from "@earendil-works/a-pi-roam/v1";
 import { portsPlugin } from "./plugin.ts";
 
 /** The plugin's texts, by key. */

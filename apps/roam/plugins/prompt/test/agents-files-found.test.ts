@@ -7,8 +7,8 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, sep } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { type Context, BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { FileError, NodeExecutionEnv } from "@dani-k-51/a-pi-roam/v1/server";
+import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { FileError, NodeExecutionEnv } from "@earendil-works/a-pi-roam/v1/server";
 import { foundFiles, type Where } from "../agents-files-found.ts";
 import { applied } from "../agents-files-list.ts";
 

@@ -11,9 +11,9 @@ import {
 	type Reference,
 	type SessionId,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import { caseServer, owner } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import { caseServer, owner } from "@earendil-works/a-pi-roam/v1/testing";
 import { WebSocketServer } from "ws";
 import type { TerminalId } from "../contract.ts";
 import { liveHost } from "../host.ts";

@@ -1,4 +1,4 @@
-import { colorToHex, okhslColor } from "@dani-k-51/a-pi-tui";
+import { colorToHex, okhslColor } from "@earendil-works/a-pi-tui";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";

@@ -53,8 +53,8 @@ import {
 	union,
 	type Watchable,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { callerKey } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { callerKey } from "@earendil-works/a-pi-roam/v1/server";
 import { DENIED } from "./admission.ts";
 import type { ArchivedSource } from "./archived-lists.ts";
 import { ArchivedPlace } from "./archived-place.ts";

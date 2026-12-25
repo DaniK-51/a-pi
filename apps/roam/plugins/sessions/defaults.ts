@@ -29,11 +29,11 @@ import {
 	type Tx,
 	union,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { ProviderId } from "@dani-k-51/a-pi-roam/v1/providers";
-import { type Applied, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
-import { placedLocation } from "@dani-k-51/a-pi-roam/v1/server/environments";
+} from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import type { ProviderId } from "@earendil-works/a-pi-roam/v1/providers";
+import { type Applied, thingServer } from "@earendil-works/a-pi-roam/v1/server";
+import { placedLocation } from "@earendil-works/a-pi-roam/v1/server/environments";
 import {
 	DefaultsFields,
 	FIRST_DEFAULTS,

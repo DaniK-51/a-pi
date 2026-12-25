@@ -9,10 +9,10 @@
 // removing it asks for the folder at once; a scratch folder is the location page's first row there. The places are
 // held only while the page shows. Read only while the commands plugin is off (no menu to open): the words alone.
 
-import { Button } from "@dani-k-51/elanor-react";
-import { type KindName, mayMake, Pi, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { rankLabel } from "@dani-k-51/a-pi-roam/v1/mentions";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { Button } from "@earendil-works/elanor-react";
+import { type KindName, mayMake, Pi, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { rankLabel } from "@earendil-works/a-pi-roam/v1/mentions";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	AddIcon,
 	AddThing,
@@ -24,7 +24,7 @@ import {
 	useRolePlaces,
 	useWorkspace,
 	type WholeHold,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import {
 	CommandGroup,
 	CommandItem,
@@ -32,8 +32,8 @@ import {
 	useCommandMenuInput,
 	useCommandMenuQuery,
 	useOpenCommandMenu,
-} from "@dani-k-51/a-pi-roam/v1/web/commands";
-import { LocationPage, type LocationPageProps } from "@dani-k-51/a-pi-roam/v1/web/sessions";
+} from "@earendil-works/a-pi-roam/v1/web/commands";
+import { LocationPage, type LocationPageProps } from "@earendil-works/a-pi-roam/v1/web/sessions";
 import { type ReactNode, useMemo, useState } from "react";
 import styles from "./coding.module.css";
 import { Project } from "./contract.ts";

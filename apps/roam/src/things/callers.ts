@@ -7,7 +7,7 @@ import {
 	type PersonId,
 	type PiRoamPrincipal,
 	type SessionId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { type Caller, NEW_AGENTS, type Source, THINGS_PLUGIN } from "./contract.ts";
 
 /** The server as a caller. */

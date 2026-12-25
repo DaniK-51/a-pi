@@ -9,11 +9,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { SessionId } from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { slotOf } from "@dani-k-51/a-pi-roam/v1/web";
-import { type SessionSide, SessionSideProvider, type SideOpenOptions } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import type { SessionId } from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { slotOf } from "@earendil-works/a-pi-roam/v1/web";
+import { type SessionSide, SessionSideProvider, type SideOpenOptions } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import type { ReactNode } from "react";
 import { AskedLines } from "../asked-line.ts";

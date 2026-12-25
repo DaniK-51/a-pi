@@ -1,6 +1,6 @@
 // Texts for Global → Radius connection, machines, This device at Radius, tools, remote access and port forwarding.
 
-import { formatNumber, formatTime } from "@dani-k-51/a-pi-roam/v1";
+import { formatNumber, formatTime } from "@earendil-works/a-pi-roam/v1";
 import { radiusPlugin } from "./plugin.ts";
 
 // A module constant: `formatTime` keeps its formatter per language and options object.

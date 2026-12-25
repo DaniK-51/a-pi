@@ -5,10 +5,10 @@
 // for a comment (Shift extends); the form shows under the selection's last line, the file's threads under theirs, and
 // the threads whose lines are gone above the diff, marked outdated. The path opens the file in the File pane.
 
-import { Button, IconButton, Text } from "@dani-k-51/elanor-react";
-import { appendedPath, type FolderPath } from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { LocationInput } from "@dani-k-51/a-pi-roam/v1/harness";
+import { Button, IconButton, Text } from "@earendil-works/elanor-react";
+import { appendedPath, type FolderPath } from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import type { LocationInput } from "@earendil-works/a-pi-roam/v1/harness";
 import {
 	CheckIcon,
 	ChevronRightIcon,
@@ -17,9 +17,9 @@ import {
 	ErrorLine,
 	ExpandMoreIcon,
 	useMessages,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { FilePane } from "@dani-k-51/a-pi-roam/v1/web/files";
-import { useSessionSide } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { FilePane } from "@earendil-works/a-pi-roam/v1/web/files";
+import { useSessionSide } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { memo, type ReactNode, use, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { placeThreads, type Thread } from "./anchors.ts";
 import { CommentForm, dedented, type Review, StaleReview, ThreadCard } from "./comments.tsx";

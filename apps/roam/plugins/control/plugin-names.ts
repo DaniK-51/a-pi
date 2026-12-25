@@ -1,8 +1,8 @@
 // How the server's reports name plugins (an apply's, a switch's): `name (path)`, the manifest's name beside the Chord
 // name a record keeps, from the rows judged after the change and, for a plugin it removed, from those before it.
 
-import type { PluginPath } from "@dani-k-51/a-pi-roam/v1";
-import type { PluginRows } from "@dani-k-51/a-pi-roam/v1/server";
+import type { PluginPath } from "@earendil-works/a-pi-roam/v1";
+import type { PluginRows } from "@earendil-works/a-pi-roam/v1/server";
 import type { Named } from "./answer.ts";
 
 /**

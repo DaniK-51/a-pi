@@ -6,11 +6,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { SessionId } from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { MentionWhere } from "@dani-k-51/a-pi-roam/v1/mentions";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import type { ChipTooltipProps } from "@dani-k-51/a-pi-roam/v1/web/mentions";
+import type { SessionId } from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import type { MentionWhere } from "@earendil-works/a-pi-roam/v1/mentions";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import type { ChipTooltipProps } from "@earendil-works/a-pi-roam/v1/web/mentions";
 import { waitFor } from "@testing-library/dom";
 import { cloneElement } from "react";
 import { FileChip } from "../file-chip.tsx";

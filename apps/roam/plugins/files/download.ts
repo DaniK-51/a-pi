@@ -22,9 +22,9 @@ import {
 	type Reference,
 	type TableItem,
 	withAbortSignal,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Http, type HttpRequest, type HttpResponse, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { MachineConnections, type MachineKeep } from "@dani-k-51/a-pi-roam/v1/server/environments";
+} from "@earendil-works/a-pi-roam/v1";
+import { Http, type HttpRequest, type HttpResponse, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { MachineConnections, type MachineKeep } from "@earendil-works/a-pi-roam/v1/server/environments";
 import { reachablePath } from "./contract.server.ts";
 import { type FileType, FileTypes } from "./contract.ts";
 import { isPage, typeIn } from "./file-type.ts";

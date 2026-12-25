@@ -22,7 +22,7 @@
 // above the groups, Update all (while updates exist) below them; what a source change
 // couldn't do stays above the list until dismissed (`SourceNotice`).
 
-import { Button, Heading, InlineCode, Stack, Text } from "@dani-k-51/elanor-react";
+import { Button, Heading, InlineCode, Stack, Text } from "@earendil-works/elanor-react";
 import {
 	type ApplyRecord,
 	type Context,
@@ -31,7 +31,7 @@ import {
 	type PluginMarks,
 	type PluginName,
 	type PluginOrigin,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import type {
 	ApplyChange,
 	ApplyWhy,
@@ -40,7 +40,7 @@ import type {
 	PluginsStatus,
 	SourceRow,
 	UpdatesState,
-} from "@dani-k-51/a-pi-roam/v1/control";
+} from "@earendil-works/a-pi-roam/v1/control";
 import {
 	type AppProps,
 	ConfirmSheet,
@@ -65,8 +65,8 @@ import {
 	useSheet,
 	ValueRow,
 	WarningIcon,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { pluginIcon, useDialog, usePluginWords } from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { pluginIcon, useDialog, usePluginWords } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { type ReactNode, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useState } from "react";
 import { AddPluginRow } from "./add-plugin.tsx";
 import { type ChromeWords, messages } from "./messages.ts";

@@ -1,8 +1,8 @@
 // The agents' group tools' names and the cards of those that change something (target §18, "Tool cards"): a group
 // made, renamed or deleted, a member added or taken out. Browser-safe. Names come from the call's whole arguments.
 
-import { agentTool, Workspace } from "@dani-k-51/a-pi-roam/v1";
-import type { ToolCard } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { agentTool, Workspace } from "@earendil-works/a-pi-roam/v1";
+import type { ToolCard } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { textArgument } from "./card-args.ts";
 import { messages } from "./messages.ts";
 

@@ -10,11 +10,11 @@
 // widget) lights up as it arrives. Only on the frame's first arrival this visit: shown again (Back, then Next), it stands
 // in place, its copies lit. With reduced motion only the tones fade.
 
-import { idOf, type ThingId, type ThingListRow, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { WidgetKind } from "@dani-k-51/a-pi-roam/v1/html-widgets";
-import { AgentKind } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { ErrorLine, useKindIcon, useMessages, useThings } from "@dani-k-51/a-pi-roam/v1/web";
-import { type GlobalThing, type SquareLight, type SquareTone, ThingSquare } from "@dani-k-51/a-pi-roam/v1/web/home";
+import { idOf, type ThingId, type ThingListRow, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { WidgetKind } from "@earendil-works/a-pi-roam/v1/html-widgets";
+import { AgentKind } from "@earendil-works/a-pi-roam/v1/sessions";
+import { ErrorLine, useKindIcon, useMessages, useThings } from "@earendil-works/a-pi-roam/v1/web";
+import { type GlobalThing, type SquareLight, type SquareTone, ThingSquare } from "@earendil-works/a-pi-roam/v1/web/home";
 import { type ComponentType, useEffect, useId, useMemo, useState } from "react";
 import { useGlobalStage } from "./global-stage.tsx";
 import { messages } from "./messages.ts";

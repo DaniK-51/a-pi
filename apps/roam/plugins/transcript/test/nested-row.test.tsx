@@ -3,8 +3,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { LiveStore } from "../live-store.ts";
 import { LiveNestedRow } from "../rows/nested-row.tsx";

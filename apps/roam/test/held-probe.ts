@@ -2,7 +2,7 @@
 // go: how many references linger, the page's eviction of them (`HeldStore.drain`), and the state of one object's
 // reference (`undefined`: the page holds it no more). The store is the page host's own, as the page's hooks take it.
 
-import type { Contract, Host, ParamsOf, Principal, RefState } from "@dani-k-51/a-pi-roam/v1";
+import type { Contract, Host, ParamsOf, Principal, RefState } from "@earendil-works/a-pi-roam/v1";
 import { heldStoreOf, paramsKey } from "../src/api/v1/web/held-store.ts";
 
 /** What the page of `host` holds: `lingering`, `drain()`, and `state(Type, params)` of one object's reference. */

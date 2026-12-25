@@ -16,15 +16,15 @@ import {
 	until,
 	type WorkspaceId,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import { FileVaultKind } from "@dani-k-51/a-pi-roam/v1/secrets";
-import { OneThing, openNodeSqliteDatabase, ThingRecords } from "@dani-k-51/a-pi-roam/v1/server";
-import { CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
-import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@dani-k-51/a-pi-roam/v1/server/secrets";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import { fauxProvider } from "@dani-k-51/a-pi-roam/v1/worker";
-import { InMemoryTelemetryContext } from "@dani-k-51/a-pi-telemetry";
+} from "@earendil-works/a-pi-roam/v1";
+import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import { FileVaultKind } from "@earendil-works/a-pi-roam/v1/secrets";
+import { OneThing, openNodeSqliteDatabase, ThingRecords } from "@earendil-works/a-pi-roam/v1/server";
+import { CredentialSignIns } from "@earendil-works/a-pi-roam/v1/server/auth";
+import { MAX_SECRET_VALUE_BYTES, Secrets, withSecret } from "@earendil-works/a-pi-roam/v1/server/secrets";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { fauxProvider } from "@earendil-works/a-pi-roam/v1/worker";
+import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
 import { RecordWrites, THINGS_STORE } from "../../../test/things/faults.ts";
 import { eventually } from "../../../test/until.ts";
 import { fileVaultKeyPath, gateKeyRead } from "../../../test/vault-key.ts";

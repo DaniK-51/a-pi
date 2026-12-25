@@ -3,8 +3,8 @@
 // demand. A client that drops resumes after the newest entry it has.
 // Run from packages/durable:
 //   node --conditions=source --experimental-strip-types test/examples/31-transcript.ts
-import { BACKGROUND_CONTEXT } from "@dani-k-51/chord/context";
-import { createModels } from "@dani-k-51/a-pi-ai/models";
+import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+import { createModels } from "@earendil-works/a-pi-ai/models";
 import {
 	ConversationTranscript,
 	createRegistry,

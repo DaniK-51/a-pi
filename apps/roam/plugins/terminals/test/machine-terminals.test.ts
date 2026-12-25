@@ -14,11 +14,11 @@ import {
 	type Reference,
 	until,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { openTerminal } from "@dani-k-51/a-pi-roam/v1/server";
-import { MachineConnections } from "@dani-k-51/a-pi-roam/v1/server/environments";
-import { ids, person, refused, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { openTerminal } from "@earendil-works/a-pi-roam/v1/server";
+import { MachineConnections } from "@earendil-works/a-pi-roam/v1/server/environments";
+import { ids, person, refused, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { daemonConnection } from "../../../test/kept-terminals.ts";
 import { BY, type Person } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";

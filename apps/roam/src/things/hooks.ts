@@ -13,7 +13,7 @@ import type {
 	ThingOrWorkspaceId,
 	ViewId,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import type { KeptFrom, OpensWith, Source } from "./contract.ts";
 import type { ThingKind } from "./kind.ts";
 import type { ThingRuns } from "./policy-compile.ts";

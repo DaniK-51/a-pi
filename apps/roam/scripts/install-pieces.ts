@@ -178,7 +178,7 @@ export async function piRoamEntries(
 	await walk(nodeModules, "node_modules", entries);
 	// Dangling until the installer makes the build's `a-pi-env` link: Pi Roam finds the daemons in a-pi-env's `bin/`
 	// (src/daemons.ts), through links.
-	entries.push({ kind: "link", path: "node_modules/@dani-k-51/a-pi-env/bin", target: "../../../a-pi-env" });
+	entries.push({ kind: "link", path: "node_modules/@earendil-works/a-pi-env/bin", target: "../../../a-pi-env" });
 	// On POSIX esbuild resolves @esbuild/<platform>/bin/esbuild through a link to the Node piece. PowerShell
 	// installs @esbuild/win32-<arch>/esbuild.exe directly; no Windows package or link goes in the shared piece.
 	entries.push({ kind: "folder", path: "node_modules/@esbuild" });
@@ -222,7 +222,7 @@ async function walk(folder: string, path: string, entries: TarEntry[]): Promise<
 /** What the Pi Roam piece leaves out of the install's `node_modules`, besides every `.bin`. */
 const LEFT_OUT = new Set([
 	"node_modules/.package-lock.json",
-	"node_modules/@dani-k-51/a-pi-env/bin",
+	"node_modules/@earendil-works/a-pi-env/bin",
 	"node_modules/@esbuild",
 ]);
 

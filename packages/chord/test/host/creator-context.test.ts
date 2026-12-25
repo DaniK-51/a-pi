@@ -2,7 +2,7 @@
 // without the signal until the cut, then the creator's telemetry only. What objects do with it (old work in their first
 // activation, nothing of the creator kept afterwards) is tested with the object (object.test.ts).
 
-import { InMemoryTelemetryContext, NOOP_TELEMETRY_CONTEXT } from "@dani-k-51/a-pi-telemetry";
+import { InMemoryTelemetryContext, NOOP_TELEMETRY_CONTEXT } from "@earendil-works/a-pi-telemetry";
 import { describe, expect, it } from "vitest";
 import {
 	BACKGROUND_CONTEXT,

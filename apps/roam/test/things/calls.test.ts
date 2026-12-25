@@ -16,7 +16,7 @@ import {
 	defineFacet,
 	type PiRoamPrincipal,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { CLEANUP_RERUNS, RunningCalls, ThingCalls, untilQuiet } from "../../src/things/calls.ts";
 import { eventually } from "../until.ts";
 import { BOARD_PATH } from "./kinds.ts";

@@ -15,8 +15,8 @@ import {
 	type PersonRoleRow,
 	PI_WORKSPACE,
 	type PiPersonRow,
-} from "@dani-k-51/a-pi-roam/v1";
-import { PeopleSignIns, type PersonSignIns } from "@dani-k-51/a-pi-roam/v1/sign-in";
+} from "@earendil-works/a-pi-roam/v1";
+import { PeopleSignIns, type PersonSignIns } from "@earendil-works/a-pi-roam/v1/sign-in";
 import {
 	ActionRow,
 	type Held,
@@ -30,8 +30,8 @@ import {
 	usePerson,
 	useWorkspace,
 	ValueRow,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { comparePersonRoles, usePersonRoles, usePlaceAt } from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { comparePersonRoles, usePersonRoles, usePlaceAt } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { useMemo, useState } from "react";
 import { ErrorLine } from "./error-line.tsx";
 import { HoldError } from "./hold-error.tsx";

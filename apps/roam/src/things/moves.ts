@@ -17,7 +17,7 @@ import {
 	str,
 	ThingId,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { shareRowFields } from "./lists.ts";
 import { thingsPlugin } from "./plugin.ts";
 

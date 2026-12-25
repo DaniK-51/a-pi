@@ -10,8 +10,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { describe, it } from "node:test";
-import { isChordError } from "@dani-k-51/a-pi-roam/v1";
-import { Marked, SHIPPED_DOCS } from "@dani-k-51/a-pi-roam/v1/server";
+import { isChordError } from "@earendil-works/a-pi-roam/v1";
+import { Marked, SHIPPED_DOCS } from "@earendil-works/a-pi-roam/v1/server";
 import { collected } from "../../../test/until.ts";
 import {
 	HEADING_CHARS,

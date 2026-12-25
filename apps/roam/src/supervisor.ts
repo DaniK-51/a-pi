@@ -24,7 +24,7 @@
 import "./minimum-node.ts";
 import { type ChildProcess, spawn } from "node:child_process";
 import { writeSync } from "node:fs";
-import { BACKGROUND_CONTEXT } from "@dani-k-51/chord/context";
+import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import { epochNow } from "./api/v1/shared/ids.ts";
 import { FAILED_STARTS, type FailedStart, openServerLog, RESTART_EXIT } from "./files.ts";
 import { isHandOver, startHelper } from "./hand-over.ts";

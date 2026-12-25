@@ -1,7 +1,7 @@
 // The prompt plugin's web facet: its kinds' page entries and Settings parts, the skill `@` source, the `/` completion.
 
-import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
-import { BuildIcon, DescriptionIcon, DraftIcon, EditSquareIcon, thingPage } from "@dani-k-51/a-pi-roam/v1/web";
+import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
+import { BuildIcon, DescriptionIcon, DraftIcon, EditSquareIcon, thingPage } from "@earendil-works/a-pi-roam/v1/web";
 import { AgentsFilesMake, AgentsFilesSettings, FILE_SWITCHES } from "./agents-files-form.tsx";
 import { AgentsFilesKind, InstructionsKind, SkillsKind, TemplatesKind } from "./contract.ts";
 import { InstructionsMake } from "./instructions-make.tsx";

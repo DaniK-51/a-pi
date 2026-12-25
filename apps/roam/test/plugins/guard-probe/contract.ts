@@ -1,7 +1,7 @@
 // The guard probe's kind (test code, `plugins/things/test/settings-place-at-least.test.tsx`): a guard, for which its
 // kind asks Admin at a place to hide, show, move or remove one there (`placeAtLeast`, target §3).
 
-import { admin, viewer } from "@dani-k-51/a-pi-roam/v1";
+import { admin, viewer } from "@earendil-works/a-pi-roam/v1";
 import { guardProbePlugin } from "./plugin.ts";
 
 /** A guard: Use, for everyone. */

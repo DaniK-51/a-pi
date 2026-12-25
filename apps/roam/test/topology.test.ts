@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, isChordError, type PiRoamPrincipal, until } from "@dani-k-51/a-pi-roam/v1";
-import { ServerCommands } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, isChordError, type PiRoamPrincipal, until } from "@earendil-works/a-pi-roam/v1";
+import { ServerCommands } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { Probe } from "./plugins/probe/contract.ts";
 import { ANN, letIn, shut } from "./support.ts";
 import { type Topology, topology } from "./topology.ts";

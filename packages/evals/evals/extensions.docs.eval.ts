@@ -1,4 +1,4 @@
-import { contentText } from "@dani-k-51/a-pi-ai";
+import { contentText } from "@earendil-works/a-pi-ai";
 import { describeEval, StructuredOutputJudge, ToolCallJudge } from "vitest-evals";
 import { createPiDocumentationEvalHarness, DOCUMENTATION_EVAL_TOOLS } from "../src/harness.ts";
 

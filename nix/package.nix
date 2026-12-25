@@ -25,7 +25,7 @@ let
   modelCatalog = fetchurl {
     name = "pi-model-catalog.json";
     # The typed catalog is the representation whose bytes the revision hashes.
-    url = "https://github.com/DaniK-51/a-pi/api/models/revisions/${modelCatalogPin.revision}?types=chat,image,classifier";
+    url = "https://pi.dev/api/models/revisions/${modelCatalogPin.revision}?types=chat,image,classifier";
     sha256 = lib.removePrefix "sha256-" modelCatalogPin.revision;
   };
 
@@ -80,14 +80,14 @@ let
     # The install lock points internal packages at registry releases. Replace
     # them with the packages built from this checkout.
     packageSourceOverrides = {
-      "node_modules/@dani-k-51/a-pi-agent-core" = workspacePackages + "/agent.tgz";
-      "node_modules/@dani-k-51/a-pi-ai" = workspacePackages + "/ai.tgz";
-      "node_modules/@dani-k-51/a-pi-codemode" = workspacePackages + "/codemode.tgz";
-      "node_modules/@dani-k-51/a-pi-coding-agent" = workspacePackages + "/coding-agent.tgz";
-      "node_modules/@dani-k-51/a-pi-mcp" = workspacePackages + "/mcp.tgz";
-      "node_modules/@dani-k-51/a-pi-schema" = workspacePackages + "/schema.tgz";
-      "node_modules/@dani-k-51/a-pi-telemetry" = workspacePackages + "/telemetry.tgz";
-      "node_modules/@dani-k-51/a-pi-tui" = workspacePackages + "/tui.tgz";
+      "node_modules/@earendil-works/a-pi-agent-core" = workspacePackages + "/agent.tgz";
+      "node_modules/@earendil-works/a-pi-ai" = workspacePackages + "/ai.tgz";
+      "node_modules/@earendil-works/a-pi-codemode" = workspacePackages + "/codemode.tgz";
+      "node_modules/@earendil-works/a-pi-coding-agent" = workspacePackages + "/coding-agent.tgz";
+      "node_modules/@earendil-works/a-pi-mcp" = workspacePackages + "/mcp.tgz";
+      "node_modules/@earendil-works/a-pi-schema" = workspacePackages + "/schema.tgz";
+      "node_modules/@earendil-works/a-pi-telemetry" = workspacePackages + "/telemetry.tgz";
+      "node_modules/@earendil-works/a-pi-tui" = workspacePackages + "/tui.tgz";
     };
   };
 in
@@ -125,7 +125,7 @@ stdenv.mkDerivation {
     # bash tool keep the user's node/npm (e.g. from mise or nvm). fd, ripgrep,
     # and the clipboard tools are Pi's own dependencies and take precedence.
     makeWrapper ${nodejs}/bin/node "$out/bin/pi" \
-      --add-flags "$out/lib/pi/node_modules/@dani-k-51/a-pi-coding-agent/dist/bundle/cli.js" \
+      --add-flags "$out/lib/pi/node_modules/@earendil-works/a-pi-coding-agent/dist/bundle/cli.js" \
       --suffix PATH : ${lib.makeBinPath [ nodejs ]} \
       --prefix PATH : ${
         lib.makeBinPath (
@@ -152,7 +152,7 @@ stdenv.mkDerivation {
     ${nodejs}/bin/node -e \
       "const fs = require('node:fs');
        const path = require('node:path');
-       const dir = '$out/lib/pi/node_modules/@dani-k-51/a-pi-tui/native/' + process.platform + '/prebuilds/' + process.platform + '-' + process.arch;
+       const dir = '$out/lib/pi/node_modules/@earendil-works/a-pi-tui/native/' + process.platform + '/prebuilds/' + process.platform + '-' + process.arch;
        if (fs.existsSync(dir)) {
          for (const file of fs.readdirSync(dir)) {
            if (file.endsWith('.node')) require(path.join(dir, file));

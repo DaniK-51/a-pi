@@ -14,8 +14,8 @@ import {
 	type PiRoamPrincipal,
 	Workspace,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type Availability, type Expanded, mentionExpander } from "@dani-k-51/a-pi-roam/v1/worker/mentions";
+} from "@earendil-works/a-pi-roam/v1";
+import { type Availability, type Expanded, mentionExpander } from "@earendil-works/a-pi-roam/v1/worker/mentions";
 import { SessionMention, SessionWorkspace } from "./contract.ts";
 
 const READABLE: Availability = { kind: "readable" };

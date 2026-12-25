@@ -25,9 +25,9 @@ import {
 	PAGE_SIGN_IN_STORAGE,
 	SIGN_IN_STORAGE,
 	type SignInId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { SignIns } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
-import { BROWSER_SKIP, ids, type OpenedPage, openPage, SHOTS } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
+import { BROWSER_SKIP, ids, type OpenedPage, openPage, SHOTS } from "@earendil-works/a-pi-roam/v1/testing";
 import { transform } from "esbuild";
 import { SIGNED_IN_PATH } from "../src/app.ts";
 
@@ -64,17 +64,17 @@ async function page(
 	const element = (type: unknown, props: Record<string, unknown>) => ({ type, props });
 	const modules: Record<string, unknown> = {
 		// No apply here: the page's reload state never changes (its errors' keys start over at one).
-		"@dani-k-51/chord": { reloadState: () => ({ subscribe: () => {}, read: () => ({ applying: false }) }) },
-		"@dani-k-51/chord/web": {
+		"@earendil-works/chord": { reloadState: () => ({ subscribe: () => {}, read: () => ({ applying: false }) }) },
+		"@earendil-works/chord/web": {
 			startPage: (options: { canRetry: () => Promise<boolean>; render: (host: object) => void }) => {
 				retry = options.canRetry;
 				draw = options.render;
 			},
 		},
-		"@dani-k-51/chord/react": { HostProvider: "HostProvider", useHost: () => ({}) },
+		"@earendil-works/chord/react": { HostProvider: "HostProvider", useHost: () => ({}) },
 		"../api/v1/web/route.ts": { startPageHistory: () => {} },
-		"@dani-k-51/elanor-react": { CSPProvider: "CSPProvider" },
-		"@dani-k-51/elanor-markdown/react": { MarkdownEnginesProvider: "MarkdownEnginesProvider" },
+		"@earendil-works/elanor-react": { CSPProvider: "CSPProvider" },
+		"@earendil-works/elanor-markdown/react": { MarkdownEnginesProvider: "MarkdownEnginesProvider" },
 		"./engines.ts": { pageEngines: () => ({}) },
 		"../api/v1/web/code-colors.ts": { CodeTokenizerContext: "CodeTokenizerContext" },
 		"./page-facet.ts": { pageFacet: () => ({}) },

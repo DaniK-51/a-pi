@@ -2,7 +2,7 @@
 // Each kind shows once. Recommended wins over the Configuration fold, and a search ignores the fold. Pure: the sheet
 // hands it titles already in the reader's language.
 
-import type { KindName, PluginName, ThingId } from "@dani-k-51/a-pi-roam/v1";
+import type { KindName, PluginName, ThingId } from "@earendil-works/a-pi-roam/v1";
 import {
 	foldName,
 	type KindView,
@@ -11,8 +11,8 @@ import {
 	type ThingListRow,
 	type WorkspaceKindView,
 	wordsOf,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type InterfaceSortKey, overrideStateOf } from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1";
+import { type InterfaceSortKey, overrideStateOf } from "@earendil-works/a-pi-roam/v1/web";
 
 /**
  * One kind offered: a thing kind or a workspace kind (`makes`, as the server's kinds view says: what the make calls), its

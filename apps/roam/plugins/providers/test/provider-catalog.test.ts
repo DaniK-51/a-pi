@@ -27,10 +27,10 @@ import {
 	type Provider,
 	type Reference,
 	until,
-} from "@dani-k-51/a-pi-roam/v1";
-import { formatUserAgent, getBuiltinModelDataGeneratedAt, PI_AI_VERSION } from "@dani-k-51/a-pi-roam/v1/server";
-import { refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
-import { fauxProvider } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1";
+import { formatUserAgent, getBuiltinModelDataGeneratedAt, PI_AI_VERSION } from "@earendil-works/a-pi-roam/v1/server";
+import { refused, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { fauxProvider } from "@earendil-works/a-pi-roam/v1/worker";
 import { ModelProviderTypes } from "../contract.server.ts";
 import { builtInModelProviders, type ProviderId } from "../contract.ts";
 import {

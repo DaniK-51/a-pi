@@ -23,9 +23,9 @@ import {
 	TypedPath,
 	union,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type MachineAccess, MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import { Location, LocationInput } from "@dani-k-51/a-pi-roam/v1/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import { type MachineAccess, MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import { Location, LocationInput } from "@earendil-works/a-pi-roam/v1/harness";
 import { TerminalId } from "./contract.ts";
 import { terminalsPlugin } from "./plugin.ts";
 

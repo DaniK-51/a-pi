@@ -1,9 +1,9 @@
-// The terminals plugin's contract (`@dani-k-51/a-pi-roam/v1/terminals`): a terminal's id and its message catalog.
+// The terminals plugin's contract (`@earendil-works/a-pi-roam/v1/terminals`): a terminal's id and its message catalog.
 // Terminals are kept by the machine, so a program outlives the page, an apply, a restart and a dropped connection; the
 // objects people and agents reach them through are the plugin's own (`own.ts`).
 
-import { type Brand, int, obj, type Static, str } from "@dani-k-51/a-pi-roam/v1";
-import { toolSwitches } from "@dani-k-51/a-pi-roam/v1/harness";
+import { type Brand, int, obj, type Static, str } from "@earendil-works/a-pi-roam/v1";
+import { toolSwitches } from "@earendil-works/a-pi-roam/v1/harness";
 import { terminalsPlugin } from "./plugin.ts";
 
 // The plugin's message catalog, for translations (`translations`).

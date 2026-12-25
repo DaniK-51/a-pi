@@ -3,8 +3,8 @@
 // nothing. One step up, no path: the app's rail and the address stay the map. The page's own face opened from an app
 // that draws no Settings face of its own (Home: its address's `?from=`) goes back to that app instead: "‹ Home".
 
-import { ButtonLink } from "@dani-k-51/elanor-react";
-import type { PathRow, ViewId } from "@dani-k-51/a-pi-roam/v1";
+import { ButtonLink } from "@earendil-works/elanor-react";
+import type { PathRow, ViewId } from "@earendil-works/a-pi-roam/v1";
 import {
 	Apps,
 	ChevronLeftIcon,
@@ -16,8 +16,8 @@ import {
 	useMessageText,
 	useNames,
 	useRegistry,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { targetKey, useRoute } from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { targetKey, useRoute } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { page } from "./page-messages.ts";
 import styles from "./thing-settings.module.css";
 

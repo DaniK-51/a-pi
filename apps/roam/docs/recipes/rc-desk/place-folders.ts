@@ -1,7 +1,7 @@
 // The desk's folders source for `pi.files`' `PlaceFolders`: a desk's folder on the machine asked, live from the store,
 // none for a workspace that is no desk (no row: every source is asked for every place).
-import type { FacetHost, FolderPath, PiRoamPrincipal } from "@dani-k-51/a-pi-roam/v1";
-import { PLACE_FOLDERS_SOURCE } from "@dani-k-51/a-pi-roam/v1/server/files";
+import type { FacetHost, FolderPath, PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
+import { PLACE_FOLDERS_SOURCE } from "@earendil-works/a-pi-roam/v1/server/files";
 import { deskPlugin } from "./plugin.ts";
 import { DeskStore } from "./store.ts";
 

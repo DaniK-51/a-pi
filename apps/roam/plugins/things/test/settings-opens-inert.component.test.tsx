@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
-import { navigate, useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
-import { PageRoot } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { ids, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
+import { navigate, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
+import { PageRoot } from "@earendil-works/a-pi-roam/v1/web/kit";
 import testApp from "../../../test/plugins/test-app/web.tsx";
 import { absent, present, worldPage } from "../../../test/world-page.tsx";
 

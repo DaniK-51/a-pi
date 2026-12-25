@@ -3,7 +3,7 @@
 // files and no other change under them; the backend asks the tree before the range which of them existed, and the
 // topmost new ones stand for their files (`grouped`). Pure paths in, values out, so each step is tested on its own.
 
-import { type ChangedFile, NEW_FOLDER_FILES, type NewFolder } from "@dani-k-51/a-pi-roam/v1/vcs";
+import { type ChangedFile, NEW_FOLDER_FILES, type NewFolder } from "@earendil-works/a-pi-roam/v1/vcs";
 
 /**
  * The folders under `within` (`undefined`: the repository's root) holding at least `NEW_FOLDER_FILES` of `files`, all

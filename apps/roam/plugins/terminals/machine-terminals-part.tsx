@@ -1,8 +1,8 @@
 // A machine's terminals in its Settings: this Pi's kept terminals on the machine, in sessions or not.
 // Terminals that outlived their session are found here, so none runs unseen.
 
-import { Button, Link } from "@dani-k-51/elanor-react";
-import { type FolderPath, formatTime, type SessionId } from "@dani-k-51/a-pi-roam/v1";
+import { Button, Link } from "@earendil-works/elanor-react";
+import { type FolderPath, formatTime, type SessionId } from "@earendil-works/a-pi-roam/v1";
 import {
 	ConfirmPopover,
 	ErrorLine,
@@ -16,8 +16,8 @@ import {
 	useNarrowViewport,
 	useTargetNames,
 	ValueRow,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import type { MachineSettingsPartProps } from "@dani-k-51/a-pi-roam/v1/web/environments";
+} from "@earendil-works/a-pi-roam/v1/web";
+import type { MachineSettingsPartProps } from "@earendil-works/a-pi-roam/v1/web/environments";
 import { memo, useMemo } from "react";
 import { folderWords, useHome } from "./location-words.ts";
 import styles from "./machine-terminals.module.css";

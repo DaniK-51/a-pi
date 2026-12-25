@@ -16,7 +16,7 @@ export type PiRoamCode = {
 	readonly root: string;
 	/** The built-in plugins, as source. */
 	readonly plugins: string;
-	/** The API plugins import (`@dani-k-51/a-pi-roam/v1*`), as source. */
+	/** The API plugins import (`@earendil-works/a-pi-roam/v1*`), as source. */
 	readonly api: string;
 	/** The page's base, as source. */
 	readonly web: string;
@@ -44,7 +44,7 @@ function ownFolder(): string {
 /** The code of the Pi Roam package at `root` (its real path), its packages resolved from there. */
 export function piRoamCodeAt(root: string): PiRoamCode {
 	const from = join(root, "package.json");
-	const chord = packageFolder("@dani-k-51/chord", from);
+	const chord = packageFolder("@earendil-works/chord", from);
 	return {
 		root,
 		plugins: join(root, "plugins"),
@@ -52,8 +52,8 @@ export function piRoamCodeAt(root: string): PiRoamCode {
 		web: join(root, "src", "web"),
 		chord: typesFolder(chord),
 		chordDocs: join(chord, "docs"),
-		durable: typesFolder(packageFolder("@dani-k-51/a-pi-durable", from)),
-		ai: typesFolder(packageFolder("@dani-k-51/a-pi-ai", from)),
+		durable: typesFolder(packageFolder("@earendil-works/a-pi-durable", from)),
+		ai: typesFolder(packageFolder("@earendil-works/a-pi-ai", from)),
 	};
 }
 

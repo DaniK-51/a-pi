@@ -5,7 +5,7 @@
 // text), the others kept. Command ids aren't checked: commands are declared on the page only, so a mistyped id is the
 // editor's to show ("No plugin declares this command").
 
-import { checkValue, parseKey } from "@dani-k-51/a-pi-roam/v1";
+import { checkValue, parseKey } from "@earendil-works/a-pi-roam/v1";
 import { type StoredChange, StoredChangeSchema, type StoredChanges } from "./own.ts";
 
 /** A layer's entries read: its changes, and the entries skipped (why, by command id). */

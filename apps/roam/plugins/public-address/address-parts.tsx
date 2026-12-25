@@ -4,9 +4,9 @@
 // Settings, where it is added. Nothing for anyone else, or while what they read loads, nor inside those Settings
 // (`InAddressSettings`), where it would lead to the page it is on.
 
-import { Link, Stack } from "@dani-k-51/elanor-react";
-import { idOf, PI_WORKSPACE, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { RowNote, useLinks, useMessages, useThing, useThings, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
+import { Link, Stack } from "@earendil-works/elanor-react";
+import { idOf, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { RowNote, useLinks, useMessages, useThing, useThings, useWorkspace } from "@earendil-works/a-pi-roam/v1/web";
 import { createContext, useContext } from "react";
 import { PublicAddressKind } from "./contract.ts";
 import { messages } from "./messages.ts";

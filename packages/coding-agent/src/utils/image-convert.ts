@@ -1,4 +1,4 @@
-import { getCapabilities, type ImageTranscoder, setImageTranscoder } from "@dani-k-51/a-pi-tui";
+import { getCapabilities, type ImageTranscoder, setImageTranscoder } from "@earendil-works/a-pi-tui";
 import { applyExifOrientation } from "./exif-orientation.ts";
 import { loadPhoton } from "./photon.ts";
 

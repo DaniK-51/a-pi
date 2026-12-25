@@ -1,9 +1,9 @@
 // The commands plugin on the server: the person's keys (the preference `pi.commands.keys`), and the Pi's and the device
 // policy's `keybindings.json`, declared to the config reader (`own.server.ts`) and served (`pi-keys-server.ts`).
 
-import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { ConfigFiles } from "@dani-k-51/a-pi-roam/v1/server";
-import { Preferences } from "@dani-k-51/a-pi-roam/v1/server/preferences";
+import { defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { ConfigFiles } from "@earendil-works/a-pi-roam/v1/server";
+import { Preferences } from "@earendil-works/a-pi-roam/v1/server/preferences";
 import { KeybindingsFile } from "./own.server.ts";
 import { Keys } from "./own.ts";
 import { servePiKeys } from "./pi-keys-server.ts";

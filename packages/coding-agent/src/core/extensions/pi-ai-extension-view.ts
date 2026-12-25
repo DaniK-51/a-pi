@@ -1,5 +1,5 @@
 /**
- * The `@dani-k-51/a-pi-ai` module extensions import: a-pi-ai's compat entry point plus TypeBox's `Type`, `Static` and
+ * The `@earendil-works/a-pi-ai` module extensions import: a-pi-ai's compat entry point plus TypeBox's `Type`, `Static` and
  * `TSchema`, which a-pi-ai's main entry no longer re-exports, and a `StringEnum` built with TypeBox (`TUnsafe<T>`), so
  * extensions that use it inside `Type.Object` type-check and infer as before. The TypeBox is the coding agent's own,
  * the same one extensions get for `typebox`.
@@ -7,7 +7,7 @@
 
 import { type TUnsafe, Type } from "typebox";
 
-export * from "@dani-k-51/a-pi-ai/compat";
+export * from "@earendil-works/a-pi-ai/compat";
 export type { Static, TSchema } from "typebox";
 export { Type };
 

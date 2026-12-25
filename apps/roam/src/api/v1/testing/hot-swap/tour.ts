@@ -4,8 +4,8 @@
 // target, every view its Opens with offers and its Settings face (as the probe's map app reads them, `plugin/web.tsx`);
 // in the session, an agent turn, a draft, and every side entry its "+" menu adds (open from then on).
 
-import type { WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { HomeApp } from "@dani-k-51/a-pi-roam/v1/home";
+import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { HomeApp } from "@earendil-works/a-pi-roam/v1/home";
 import { PAINTED_AND_IDLE } from "../browser.ts";
 import type { OpenedPage } from "../open-page.ts";
 import { pending } from "../waits.ts";

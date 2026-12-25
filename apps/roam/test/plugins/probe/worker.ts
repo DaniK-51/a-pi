@@ -7,14 +7,14 @@ import { getCompileCacheDir } from "node:module";
 import { join } from "node:path";
 import { constants, type NodeGCPerformanceDetail, type PerformanceEntry, PerformanceObserver } from "node:perf_hooks";
 import { promisify } from "node:util";
-import { constant, contribute, defineFacet, sleep, until, type Writable } from "@dani-k-51/a-pi-roam/v1";
+import { constant, contribute, defineFacet, sleep, until, type Writable } from "@earendil-works/a-pi-roam/v1";
 import {
 	CodemodeSandbox,
 	createModels,
 	loadProvider,
 	WorkerBusy,
 	WorkerRuntime,
-} from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/worker";
 import { Probe } from "./contract.ts";
 import { bedrockPayload, oauthAsks } from "./late-loads.ts";
 import { probePlugin } from "./plugin.ts";

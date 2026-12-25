@@ -34,7 +34,7 @@ import {
 	unknown,
 	until,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	type ConversationKey,
 	conversationId,
@@ -43,7 +43,7 @@ import {
 	Location,
 	ModelChoice,
 	ToolsAllowlist,
-} from "@dani-k-51/a-pi-roam/v1/harness";
+} from "@earendil-works/a-pi-roam/v1/harness";
 import {
 	CODEMODE_TOOL_NAME,
 	type ConversationId,
@@ -55,7 +55,7 @@ import {
 	type ToolExecutionApi,
 	type ToolOutcome,
 	type Tx,
-} from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -64,8 +64,8 @@ import {
 	type OpenHarness,
 	type SessionObjects,
 	topLevel,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
-import { PlaceInput, placeOf } from "@dani-k-51/a-pi-roam/v1/worker/sessions";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { PlaceInput, placeOf } from "@earendil-works/a-pi-roam/v1/worker/sessions";
 import { MAIN_NAME, REPLY_TOOL, SUBAGENTS_NAMESPACE, subagentTool } from "./names.ts";
 import { answeredAt, ended, type Outcome } from "./outcome.ts";
 import {

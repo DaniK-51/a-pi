@@ -33,15 +33,15 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	Gives,
 	NEW_AGENTS,
 	type Subtree,
 	serveThingReferences,
 	workspaceServer,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { MovePreview, MoveReport } from "../../src/things/moves.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

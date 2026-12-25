@@ -19,8 +19,8 @@
  * Usage: pi -e ./jev-router.ts --model jev/auto
  */
 
-import type { Message } from "@dani-k-51/a-pi-ai";
-import type { ExtensionAPI, ExtensionContext, ModelRoute, ModelRouteRequest } from "@dani-k-51/a-pi-coding-agent";
+import type { Message } from "@earendil-works/a-pi-ai";
+import type { ExtensionAPI, ExtensionContext, ModelRoute, ModelRouteRequest } from "@earendil-works/a-pi-coding-agent";
 
 const PROVIDER = "openai-codex";
 const SOL = "gpt-5.6-sol";

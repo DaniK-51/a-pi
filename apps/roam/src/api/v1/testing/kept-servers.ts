@@ -21,7 +21,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join, resolve, sep } from "node:path";
 import { after, afterEach, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT, type Context } from "@dani-k-51/chord/context";
+import { BACKGROUND_CONTEXT, type Context } from "@earendil-works/chord/context";
 import { inOneDirectory } from "../../../files.ts";
 import { INSTALLED, ROOT } from "../../../install.ts";
 import { Baseline } from "./baseline.ts";

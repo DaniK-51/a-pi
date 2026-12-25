@@ -17,8 +17,8 @@ import {
 	ThingPlace,
 	Workspace,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { chord } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1";
+import { chord } from "@earendil-works/a-pi-roam/v1/worker";
 import { unlessNotGiven } from "./get-thing.ts";
 import { answered, defineTool } from "./harness-part.ts";
 import { OPEN_TOOL, type OpenDetails } from "./open-shown.ts";

@@ -15,9 +15,9 @@ import {
 	type Source,
 	type WorkspaceId,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { caseServer, ids, ROOT_CONVERSATION } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { Things } from "@earendil-works/a-pi-roam/v1/server";
+import { caseServer, ids, ROOT_CONVERSATION } from "@earendil-works/a-pi-roam/v1/testing";
 import { eventually } from "./until.ts";
 
 const PLUGIN: Source = { kind: "plugin", plugin: ids.plugin("pi.testing") };

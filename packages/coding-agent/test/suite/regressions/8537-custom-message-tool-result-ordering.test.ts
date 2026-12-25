@@ -1,5 +1,5 @@
-import type { AgentMessage, AgentTool } from "@dani-k-51/a-pi-agent-core";
-import { fauxAssistantMessage, fauxToolCall } from "@dani-k-51/a-pi-ai";
+import type { AgentMessage, AgentTool } from "@earendil-works/a-pi-agent-core";
+import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/a-pi-ai";
 import { Type } from "typebox";
 import { afterEach, describe, expect, it } from "vitest";
 import { convertToLlm } from "../../../src/core/messages.ts";

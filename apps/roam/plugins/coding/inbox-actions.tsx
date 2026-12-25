@@ -1,7 +1,7 @@
 // Like the sidebar, show a menu on desktop and a history-backed row sheet on phones.
 
-import { IconButton } from "@dani-k-51/elanor-react";
-import type { RequestView } from "@dani-k-51/a-pi-roam/v1";
+import { IconButton } from "@earendil-works/elanor-react";
+import type { RequestView } from "@earendil-works/a-pi-roam/v1";
 import {
 	ActionRow,
 	ChatBubbleIcon,
@@ -14,8 +14,8 @@ import {
 	useComponent,
 	useMessages,
 	useNarrowViewport,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { TranscriptEntryLink } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { TranscriptEntryLink } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { useRef, useState } from "react";
 import styles from "./inbox.module.css";
 import { requestEntry } from "./inbox-parts.tsx";

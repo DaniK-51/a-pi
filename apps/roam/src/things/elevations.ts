@@ -19,7 +19,7 @@ import {
 	query,
 	type Tx,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import type { Reads } from "./caches.ts";
 import { type Party, partyKey, type Source } from "./contract.ts";
 import { messages } from "./messages.ts";

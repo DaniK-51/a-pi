@@ -2,7 +2,7 @@
 // or an apply finds the editor open where they left it. The text itself is the document's live text: nothing of it is
 // kept here.
 
-import { bool } from "@dani-k-51/a-pi-roam/v1";
+import { bool } from "@earendil-works/a-pi-roam/v1";
 import { markdownDocumentsWeb } from "./web-plugin.ts";
 
 /** Each document's mode, by the document's id: `true` while it is open in the editor. */

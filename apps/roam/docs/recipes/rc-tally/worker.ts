@@ -15,8 +15,8 @@ import {
 	Workspace,
 	WorkspaceId,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { chord, defineSignal, hook, ToolTask } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1";
+import { chord, defineSignal, hook, ToolTask } from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -26,8 +26,8 @@ import {
 	type SessionObjects,
 	thingTools,
 	WORKSPACE_FROM,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
-import { thingMention } from "@dani-k-51/a-pi-roam/v1/worker/mentions";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { thingMention } from "@earendil-works/a-pi-roam/v1/worker/mentions";
 import { ADD_TOOL, TallyId, TallyKind } from "./contract.ts";
 import { tallyPlugin } from "./plugin.ts";
 

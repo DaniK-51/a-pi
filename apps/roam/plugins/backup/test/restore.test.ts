@@ -21,7 +21,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { encodeSnapshot } from "@dani-k-51/chord/sync";
+import { encodeSnapshot } from "@earendil-works/chord/sync";
 import {
 	BACKGROUND_CONTEXT as context,
 	type PiRoamPrincipal,
@@ -29,8 +29,8 @@ import {
 	sessionOf,
 	type WithTicks,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+} from "@earendil-works/a-pi-roam/v1";
+import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
 import {
 	FileSystemSyncRemote,
 	makeWorkspace,
@@ -39,15 +39,15 @@ import {
 	ServerRuntime,
 	type SessionSyncStore,
 	Things,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
 	type TestServer,
 	testServer,
 	thingsStore,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { BackupProbe } from "../../../test/plugins/backup-probe/contract.ts";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { eventually } from "../../../test/until.ts";

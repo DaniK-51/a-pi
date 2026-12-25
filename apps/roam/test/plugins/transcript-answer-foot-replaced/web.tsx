@@ -2,9 +2,9 @@
 // `replaces`, drawing its own row from the data and the copy piece: Copy, then the time right after it, no Quote; the
 // answer's key and Markdown, and whether quoting is offered, on its element.
 
-import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { Components, componentOf } from "@dani-k-51/a-pi-roam/v1/web";
-import { AnswerFoot, type AnswerFootProps } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { Components, componentOf } from "@earendil-works/a-pi-roam/v1/web";
+import { AnswerFoot, type AnswerFootProps } from "@earendil-works/a-pi-roam/v1/web/transcript";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [componentOf(AnswerFoot, MyFoot, { replaces: true })]);

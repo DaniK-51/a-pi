@@ -1,8 +1,8 @@
 // What git prints, read: `log` records, `diff --name-status -z` and `diff --numstat -z` merged into changed files.
 // Pure text in, values out, so each form is tested on its own.
 
-import { epochOf } from "@dani-k-51/a-pi-roam/v1";
-import type { ChangedFile, FileStatus, Revision } from "@dani-k-51/a-pi-roam/v1/vcs";
+import { epochOf } from "@earendil-works/a-pi-roam/v1";
+import type { ChangedFile, FileStatus, Revision } from "@earendil-works/a-pi-roam/v1/vcs";
 
 /** The `log --format` that `logRevisions` reads: hash, short hash, author, author time, subject, a record end. */
 export const LOG_FORMAT = "--format=%H%x00%h%x00%an%x00%at%x00%s%x1e";

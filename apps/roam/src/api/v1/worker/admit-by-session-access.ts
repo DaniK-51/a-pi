@@ -13,7 +13,7 @@ import {
 	deny,
 	type TickName,
 	ticksOf,
-} from "@dani-k-51/chord";
+} from "@earendil-works/chord";
 import { callerKey, type PiRoamPrincipal } from "../../../app.ts";
 import { SessionAccess } from "../shared/session-access.ts";
 import { WorkerRuntime } from "../worker.ts";

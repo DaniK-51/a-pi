@@ -2,8 +2,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, withTicks } from "@dani-k-51/a-pi-roam/v1";
-import { AgentConversation, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { BACKGROUND_CONTEXT as context, withTicks } from "@earendil-works/a-pi-roam/v1";
+import { AgentConversation, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	callAnswer,
@@ -16,7 +16,7 @@ import {
 	TEST_MODEL_PROVIDER,
 	testModelProvider,
 	thingsStore,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { ANSWER, noErrors } from "../../../test/coding-area.ts";
 import { codingWorld } from "../../../test/coding-world.ts";
 import { pathTo } from "../../../test/page-tools.ts";

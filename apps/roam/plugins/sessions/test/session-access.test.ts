@@ -25,9 +25,9 @@ import {
 	viewer,
 	type Workspace,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { callerKey, SessionAccess, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, Place, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { callerKey, SessionAccess, thingServer } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, Place, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { BOARD, Board } from "../../../test/things/kinds.ts";
 import { collected } from "../../../test/until.ts";

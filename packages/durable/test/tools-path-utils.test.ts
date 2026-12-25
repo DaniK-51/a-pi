@@ -8,9 +8,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, 
 import { tmpdir } from "node:os";
 import { dirname, join, win32 } from "node:path";
 import { pathToFileURL } from "node:url";
-import { BACKGROUND_CONTEXT } from "@dani-k-51/chord/context";
-import type { JsonValue } from "@dani-k-51/chord/json";
-import type { ToolExecutionApi, ToolExecutionResult, ToolRegistration } from "@dani-k-51/a-pi-durable";
+import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+import type { JsonValue } from "@earendil-works/chord/json";
+import type { ToolExecutionApi, ToolExecutionResult, ToolRegistration } from "@earendil-works/a-pi-durable";
 import { afterAll, describe, expect, it } from "vitest";
 import { type ExecutionEnv, err, FileError, ok } from "../src/env/index.ts";
 import { NodeExecutionEnv } from "../src/env/node.ts";

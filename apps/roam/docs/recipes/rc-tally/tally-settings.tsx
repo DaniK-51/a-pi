@@ -2,8 +2,8 @@
 // until the person types; what they typed is written when the field loses the focus (nothing typed: nothing written)
 // and stays shown until the server took it, so a refusal keeps it to correct, and a goal another person set meanwhile
 // shows once the field holds nothing unsent.
-import { Input, Stack, Text } from "@dani-k-51/elanor-react";
-import { ErrorLine, type ThingSettingsProps, useAction, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import { Input, Stack, Text } from "@earendil-works/elanor-react";
+import { ErrorLine, type ThingSettingsProps, useAction, useMessages } from "@earendil-works/a-pi-roam/v1/web";
 import { useState } from "react";
 import type { TallyKind } from "./contract.ts";
 import { messages } from "./messages.ts";

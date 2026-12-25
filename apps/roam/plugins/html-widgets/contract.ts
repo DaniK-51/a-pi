@@ -1,4 +1,4 @@
-// The widget kind (`pi.html-widgets.widget`, `@dani-k-51/a-pi-roam/v1/html-widgets`): an HTML document the agents make for a
+// The widget kind (`pi.html-widgets.widget`, `@earendil-works/a-pi-roam/v1/html-widgets`): an HTML document the agents make for a
 // person (a chart, a form, a small tool), run in a sandboxed frame, every version kept. Its state (`pi.state`: one JSON
 // object per widget, across its versions) is kept on the server and shared live between everyone who has it open and
 // the agents. Whoever may write a widget sees its open frames and runs code in one of them; a frame sends a value to the
@@ -32,7 +32,7 @@ import {
 	unknown,
 	viewer,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { htmlWidgetsPlugin } from "./plugin.ts";
 

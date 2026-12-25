@@ -12,7 +12,7 @@ import {
 	type Static,
 	str,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { ManagedBy, Source } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { thingsPlugin } from "./plugin.ts";

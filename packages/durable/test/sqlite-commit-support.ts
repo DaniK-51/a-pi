@@ -5,9 +5,9 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT } from "@dani-k-51/chord/context";
-import type { JsonValue } from "@dani-k-51/chord/json";
-import type { SqliteDatabase } from "@dani-k-51/chord/sqlite";
+import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+import type { JsonValue } from "@earendil-works/chord/json";
+import type { SqliteDatabase } from "@earendil-works/chord/sqlite";
 import { expect } from "vitest";
 import { afterEachTest } from "../../../vitest.support-hooks.ts";
 import { idFromNumber } from "../src/ids.ts";

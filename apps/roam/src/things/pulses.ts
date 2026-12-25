@@ -11,7 +11,7 @@ import {
 	type KindName,
 	reportError,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import type { PlaceLine, WorkspaceLine } from "./caches.ts";
 import { addTo, removeFrom } from "./keyed-sets.ts";
 

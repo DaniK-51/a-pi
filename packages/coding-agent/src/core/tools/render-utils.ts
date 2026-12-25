@@ -1,6 +1,6 @@
 import { pathToFileURL } from "node:url";
-import type { ImageContent, TextContent } from "@dani-k-51/a-pi-ai";
-import { getCapabilities, getImageDimensions, hyperlink, imageFallback } from "@dani-k-51/a-pi-tui";
+import type { ImageContent, TextContent } from "@earendil-works/a-pi-ai";
+import { getCapabilities, getImageDimensions, hyperlink, imageFallback } from "@earendil-works/a-pi-tui";
 import type { Theme } from "../../modes/interactive/theme/theme.ts";
 import { stripAnsi } from "../../utils/ansi.ts";
 import { resolvePath, shortenHomePath } from "../../utils/paths.ts";

@@ -26,8 +26,8 @@ import {
 	ThingsList,
 	Workspace,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { refused } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { refused } from "@earendil-works/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import type { ListedSession, MessagesId } from "../contract.ts";
 import { sessionNow, targetOf } from "../facts.ts";

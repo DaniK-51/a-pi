@@ -15,9 +15,9 @@ import {
 	type Model,
 	plugin,
 	until,
-} from "@dani-k-51/a-pi-roam/v1";
-import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
-import { testModelProvider, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { thingServer } from "@earendil-works/a-pi-roam/v1/server";
+import { testModelProvider, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { FauxModelProvider } from "../../../test/faux-model-provider.ts";
 import { eventually } from "../../../test/until.ts";
 import { ModelDefinitions } from "../contract.server.ts";

@@ -139,14 +139,14 @@ describe("the component tests' jobs", () => {
 	const plugins = (file: string) => (Number(/p(\d)/.exec(file)![1]) % 2 === 0 ? "" : "test/plugins/other");
 
 	it("are of the files that import the component tests' API, whatever the quotes", () => {
-		const api = "@dani-k-51/a-pi-roam/v1/testing/component";
+		const api = "@earendil-works/a-pi-roam/v1/testing/component";
 		for (const line of [
 			`import { componentPage } from "${api}";`,
 			`import { componentPage } from '${api}'`,
 			`import "${api}";`,
 		])
 			assert.equal(importsPage(line), true, line);
-		assert.equal(importsPage('import { ids } from "@dani-k-51/a-pi-roam/v1/testing";'), false);
+		assert.equal(importsPage('import { ids } from "@earendil-works/a-pi-roam/v1/testing";'), false);
 	});
 
 	it("are of a file whose helper under a test folder opens the page, never of one whose subject would", async () => {
@@ -154,10 +154,10 @@ describe("the component tests' jobs", () => {
 		try {
 			await mkdir(join(folder, "test"));
 			const write = (name: string, source: string) => writeFile(join(folder, name), source);
-			await write("test/page.tsx", 'import "@dani-k-51/a-pi-roam/v1/testing/component";');
+			await write("test/page.tsx", 'import "@earendil-works/a-pi-roam/v1/testing/component";');
 			await write("test/again.ts", 'export * from "./page.tsx";\nimport "./by-helper.test.tsx";');
 			await write("test/by-helper.test.tsx", 'import { opened } from "./again.ts";');
-			await write("view.tsx", 'import "@dani-k-51/a-pi-roam/v1/testing/component";');
+			await write("view.tsx", 'import "@earendil-works/a-pi-roam/v1/testing/component";');
 			await write("test/plain.test.tsx", 'import "../view.tsx";\nimport "./gone.ts";');
 			await write("test/server.test.ts", 'import "./page.tsx";');
 			const found = (name: string) => isComponentTest(join(folder, "test", name));

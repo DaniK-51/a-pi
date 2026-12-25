@@ -1,6 +1,6 @@
 // Consequential requests open the same full form from either the transcript or the Inbox.
 
-import { Button, Notice, Stack, Text } from "@dani-k-51/elanor-react";
+import { Button, Notice, Stack, Text } from "@earendil-works/elanor-react";
 import {
 	checkValue,
 	epochNow,
@@ -14,7 +14,7 @@ import {
 	type Static,
 	ThingKindsView,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	ErrorLine,
 	InputRow,
@@ -28,8 +28,8 @@ import {
 	useNames,
 	useRegistry,
 	useRolePlaces,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { SignInResume } from "@dani-k-51/a-pi-roam/v1/web/auth";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { SignInResume } from "@earendil-works/a-pi-roam/v1/web/auth";
 import {
 	type AskElevation,
 	type AskRole,
@@ -39,7 +39,7 @@ import {
 	ThingPages,
 	type ThingRequestAnswer,
 	type ThingRequestForm,
-} from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web/kit";
 import { type ReactNode, useState } from "react";
 import type { Offer } from "./add-offers.ts";
 import { OffersHold } from "./offers-hold.tsx";

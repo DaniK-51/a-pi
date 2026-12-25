@@ -18,10 +18,10 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
-import { ForwardCarriers } from "@dani-k-51/a-pi-roam/v1/server/ports";
+} from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
+import { ForwardCarriers } from "@earendil-works/a-pi-roam/v1/server/ports";
 import {
 	owner,
 	person,
@@ -30,7 +30,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { Bare, Box, type TestCarrier } from "../../../test/plugins/ports-carrier/contract.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { type Forward, ForwardsOn, type MachineForwards, type PortsId, PortsKind } from "../contract.ts";

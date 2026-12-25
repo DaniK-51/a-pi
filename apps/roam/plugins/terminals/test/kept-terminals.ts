@@ -1,8 +1,8 @@
 // The terminals plugin's test Pi owns its scope across restarts.
 
-import type { WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { listTerminals } from "@dani-k-51/a-pi-roam/v1/server";
-import type { TestServer } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { listTerminals } from "@earendil-works/a-pi-roam/v1/server";
+import type { TestServer } from "@earendil-works/a-pi-roam/v1/testing";
 import { closeTerminalScope, daemonConnection } from "../../../test/kept-terminals.ts";
 import { terminalsPlugin } from "../plugin.ts";
 

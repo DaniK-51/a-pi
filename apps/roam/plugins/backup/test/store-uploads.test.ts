@@ -22,10 +22,10 @@ import {
 	plugin,
 	union,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import { NodeExecutionEnv } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import type { SyncFileSystem } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1";
+import { NodeExecutionEnv } from "@earendil-works/a-pi-roam/v1/server";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import type { SyncFileSystem } from "@earendil-works/a-pi-roam/v1/worker";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { eventually } from "../../../test/until.ts";
 import { type BackupStatus, BackupTargetId } from "../contract.ts";

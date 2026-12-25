@@ -2,12 +2,12 @@
 // through the worker's TranscriptProbe (test/plugins/transcript-probe) or `written` (test/plugins/transcript-answer).
 // Open before drawing: a case can put the first entry in the conversation, or hold the page's first frames back.
 
-import { BACKGROUND_CONTEXT, type SessionId, sessionOf } from "@dani-k-51/a-pi-roam/v1";
-import type { ExpandedMention } from "@dani-k-51/a-pi-roam/v1/harness";
-import { type SendPart, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import type { ComponentPageOptions } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
-import { PageRoot } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { BACKGROUND_CONTEXT, type SessionId, sessionOf } from "@earendil-works/a-pi-roam/v1";
+import type { ExpandedMention } from "@earendil-works/a-pi-roam/v1/harness";
+import { type SendPart, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import type { ComponentPageOptions } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { useRegistry } from "@earendil-works/a-pi-roam/v1/web";
+import { PageRoot } from "@earendil-works/a-pi-roam/v1/web/kit";
 import type { ReactNode } from "react";
 import { TranscriptProbe } from "../../../test/plugins/transcript-probe/contract.ts";
 import probeWeb from "../../../test/plugins/transcript-probe/web.tsx";

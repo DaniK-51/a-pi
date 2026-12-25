@@ -1,4 +1,4 @@
-import { fauxAssistantMessage } from "@dani-k-51/a-pi-ai";
+import { fauxAssistantMessage } from "@earendil-works/a-pi-ai";
 import { describe, expect, it } from "vitest";
 import { createHarness } from "../harness.ts";
 

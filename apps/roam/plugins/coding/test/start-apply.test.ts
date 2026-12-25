@@ -14,7 +14,7 @@ import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
 import type { CodingWorld } from "../../../test/coding-world.ts";
 import { pasteFiles, plainFile, uploadsIn } from "../../../test/page-uploads.ts";
 import { manifestOf } from "../../../test/support.ts";

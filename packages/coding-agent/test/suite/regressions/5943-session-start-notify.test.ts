@@ -1,5 +1,5 @@
-import { fauxAssistantMessage } from "@dani-k-51/a-pi-ai";
-import { Container, Text } from "@dani-k-51/a-pi-tui";
+import { fauxAssistantMessage } from "@earendil-works/a-pi-ai";
+import { Container, Text } from "@earendil-works/a-pi-tui";
 import { describe, expect, it, vi } from "vitest";
 import type { AgentSessionEvent } from "../../../src/core/agent-session.ts";
 import { InteractiveMode } from "../../../src/modes/interactive/interactive-mode.ts";

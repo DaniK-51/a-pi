@@ -1,12 +1,12 @@
-// The commands plugin's page contract (`@dani-k-51/a-pi-roam/v1/web/commands`, target §21 "Commands and keys"): its own
+// The commands plugin's page contract (`@earendil-works/a-pi-roam/v1/web/commands`, target §21 "Commands and keys"): its own
 // commands (the menu, `OpenMenu`; the key log, `LogKeys`: other plugins name them, `useCommandKeys(OpenMenu)`), what a
 // page a handler answered (`{ page }`) draws its choices with (`CommandGroup`, `CommandItem`), reads and sets the query
 // by (`useCommandMenuQuery`, `useCommandMenuInput`) and shows a chip of its own in the field with
 // (`useCommandMenuChip`), how a control elsewhere opens the menu on a page (`useOpenCommandMenu`, through
 // `CommandMenuOpener`), and the menu's button for whoever places it (`CommandMenuButton`).
 
-import type { EpochMs, MessageData } from "@dani-k-51/a-pi-roam/v1";
-import { type Command, type CommandResult, SearchIcon, StepsIcon, useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+import type { EpochMs, MessageData } from "@earendil-works/a-pi-roam/v1";
+import { type Command, type CommandResult, SearchIcon, StepsIcon, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
 import { type ComponentType, type ReactNode, useContext, useLayoutEffect, useRef, useState } from "react";
 import { messages } from "./messages.ts";
 import { commandsWeb, MenuInput, type MenuInputValue, MenuQuery } from "./own.web.ts";

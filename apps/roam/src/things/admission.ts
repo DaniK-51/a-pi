@@ -21,8 +21,8 @@ import {
 	ticksOf,
 	type Watchable,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { callerKey } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { callerKey } from "@earendil-works/a-pi-roam/v1/server";
 import { BLOCK_REASONS, type Block } from "./block.ts";
 import { askerOfKey, callerOfKey, callerOfPrincipal, SERVER } from "./callers.ts";
 import {

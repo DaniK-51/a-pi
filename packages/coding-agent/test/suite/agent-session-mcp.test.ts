@@ -1,8 +1,8 @@
 import { readFileSync, rmSync } from "node:fs";
-import { fauxAssistantMessage, fauxToolCall, getCurrentTools, type TranscriptContext } from "@dani-k-51/a-pi-ai";
-import type { SystemMessage, ToolResultMessage } from "@dani-k-51/a-pi-ai/compat";
-import { createMcpToolName, type JsonRpcRequest, LATEST_PROTOCOL_VERSION } from "@dani-k-51/a-pi-mcp";
-import { createInMemoryTransportPair } from "@dani-k-51/a-pi-mcp/testing";
+import { fauxAssistantMessage, fauxToolCall, getCurrentTools, type TranscriptContext } from "@earendil-works/a-pi-ai";
+import type { SystemMessage, ToolResultMessage } from "@earendil-works/a-pi-ai/compat";
+import { createMcpToolName, type JsonRpcRequest, LATEST_PROTOCOL_VERSION } from "@earendil-works/a-pi-mcp";
+import { createInMemoryTransportPair } from "@earendil-works/a-pi-mcp/testing";
 import { Type } from "typebox";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ExtensionAPI, ExtensionFactory } from "../../src/core/extensions/types.ts";

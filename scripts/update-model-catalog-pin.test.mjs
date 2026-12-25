@@ -97,8 +97,8 @@ test("pins the newest typed catalog after verifying its immutable URL", async ()
 	// No pi-version: main's version is the last release, which github.com/DaniK-51/a-pi answers
 	// with the catalog for released clients (#10985).
 	assert.deepEqual(requests, [
-		`https://github.com/DaniK-51/a-pi/api/models?${typed}`,
-		`https://github.com/DaniK-51/a-pi/api/models/revisions/${liveRevision}?${typed}`,
+		`https://pi.dev/api/models?${typed}`,
+		`https://pi.dev/api/models/revisions/${liveRevision}?${typed}`,
 	]);
 	assert.equal(readPin(), pinFile(liveRevision));
 });
@@ -110,9 +110,9 @@ test("keeps a pin that still hydrates the checkout and has the live model groups
 		updated: false,
 	});
 	assert.deepEqual(requests, [
-		`https://github.com/DaniK-51/a-pi/api/models/revisions/${currentRevision}?${typed}`,
-		`https://github.com/DaniK-51/a-pi/api/models?${typed}`,
-		`https://github.com/DaniK-51/a-pi/api/models/revisions/${liveRevision}?${typed}`,
+		`https://pi.dev/api/models/revisions/${currentRevision}?${typed}`,
+		`https://pi.dev/api/models?${typed}`,
+		`https://pi.dev/api/models/revisions/${liveRevision}?${typed}`,
 	]);
 	assert.equal(readPin(), pinFile(currentRevision));
 });

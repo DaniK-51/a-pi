@@ -3,14 +3,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ProviderCompatSchema } from "@dani-k-51/a-pi-ai/providers/compat-schema";
+import { ProviderCompatSchema } from "@earendil-works/a-pi-ai/providers/compat-schema";
 import {
 	ModelCostSchema,
 	ModelInputLimitsSchema,
 	ModelPromptCacheSchema,
 	ModelThinkingLevelSchema,
 	ThinkingLevelMapSchema,
-} from "@dani-k-51/a-pi-ai/providers/model-schema";
+} from "@earendil-works/a-pi-ai/providers/model-schema";
 import type { TSchema } from "typebox";
 import { KeybindingsSchema, KeybindingValueSchema } from "../src/core/keybindings-schema.ts";
 import { McpConfigSchema, McpExposureSchema, McpOAuthSchema } from "../src/core/mcp-config-schema.ts";

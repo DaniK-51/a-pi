@@ -1,8 +1,8 @@
 // The group page's browser tests' helpers (`group-view.test.ts`, `group-members.test.ts`): Kids with Leo in it, a
 // member's sheet opened and closed.
 
-import type { GroupId, PersonId } from "@dani-k-51/a-pi-roam/v1";
-import { ids, type PageWorld } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { GroupId, PersonId } from "@earendil-works/a-pi-roam/v1";
+import { ids, type PageWorld } from "@earendil-works/a-pi-roam/v1/testing";
 
 /**
  * Kids put into `workspace` (Team by default; owners manage it), Leo in it by hand and through a provider and put in

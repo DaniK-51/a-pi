@@ -6,10 +6,10 @@
 // (`network-object.ts`), and its Selection of a network's sessions (`list.ts`). The plugin makes no thing itself but
 // through its `seed`.
 
-import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { MANAGE } from "@dani-k-51/a-pi-roam/v1/harness";
-import { ServerRuntime, serveSelections, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
-import { SessionRemoved } from "@dani-k-51/a-pi-roam/v1/server/sessions";
+import { defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { MANAGE } from "@earendil-works/a-pi-roam/v1/harness";
+import { ServerRuntime, serveSelections, thingServer } from "@earendil-works/a-pi-roam/v1/server";
+import { SessionRemoved } from "@earendil-works/a-pi-roam/v1/server/sessions";
 import { type Broker, brokerMethods } from "./broker.ts";
 import { A2A_SWITCHES, MessagesKind } from "./contract.ts";
 import { serveSessionInbox } from "./inbox-object.ts";

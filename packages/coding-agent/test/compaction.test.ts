@@ -1,6 +1,6 @@
-import type { AgentMessage } from "@dani-k-51/a-pi-agent-core";
-import type { AssistantMessage, Usage } from "@dani-k-51/a-pi-ai/compat";
-import { getModel } from "@dani-k-51/a-pi-ai/compat";
+import type { AgentMessage } from "@earendil-works/a-pi-agent-core";
+import type { AssistantMessage, Usage } from "@earendil-works/a-pi-ai/compat";
+import { getModel } from "@earendil-works/a-pi-ai/compat";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { beforeEach, describe, expect, it } from "vitest";

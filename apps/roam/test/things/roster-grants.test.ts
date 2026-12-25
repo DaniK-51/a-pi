@@ -10,9 +10,9 @@ import {
 	type Source,
 	until,
 	type Writable,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type PluginGroupSource, PluginGroupSources, type PluginRosterScope } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { type PluginGroupSource, PluginGroupSources, type PluginRosterScope } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, refused, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { partyKey } from "../../src/things/contract.ts";
 import { PickerList } from "../../src/things/lists.ts";

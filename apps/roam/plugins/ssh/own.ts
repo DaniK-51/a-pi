@@ -17,7 +17,7 @@ import {
 	str,
 	union,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { SecretHandle, SignInChoice, SshAddress, SshHostId, SshHostKey, SshHostKeys } from "./contract.ts";
 import { sshPlugin } from "./plugin.ts";
 

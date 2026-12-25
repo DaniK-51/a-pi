@@ -32,7 +32,7 @@ import {
 	type Static,
 	str,
 	type TableDefinition,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { pluginNameProblem } from "./api/v1/shared/plugin.ts";
 import { Artifact, PluginOnOff, PluginSourceKey } from "./api/v1/shared/plugin-state.ts";
 import type { ServerConfig } from "./config/config-file.ts";

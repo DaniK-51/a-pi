@@ -28,8 +28,8 @@ import {
 	Workspace,
 	WorkspaceId,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { AskElevation, chord, ElevationWhy, raiseAsAgents, ThingRequest } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1";
+import { AskElevation, chord, ElevationWhy, raiseAsAgents, ThingRequest } from "@earendil-works/a-pi-roam/v1/worker";
 import { answered, defineTool } from "./harness-part.ts";
 
 const Request = described(str<RequestId>(), "The request id returned by a request tool or `requests`.");

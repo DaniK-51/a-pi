@@ -1,6 +1,6 @@
 // Pi Roam's public API holds its boundaries (target §2, "Entry points"): the base's entry points (`/v1`, `/v1/server`,
 // `/v1/worker`, `/v1/web`) export the base's own names and packages, never a plugin's file; a built-in plugin's
-// production code reaches another plugin and the base only through `@dani-k-51/a-pi-roam/v1*` (another plugin's API is
+// production code reaches another plugin and the base only through `@earendil-works/a-pi-roam/v1*` (another plugin's API is
 // its contract files, `/v1/<plugin>` and `/v1/<facet>/<plugin>`), never by a relative path out of its own folder; the
 // base's code imports no plugin and no plugin file is in its static graph (the files only `/v1/testing` and
 // `/v1/testing/component` reach excepted: tests never reload); `package.json` maps the four contract patterns and no
@@ -37,7 +37,7 @@ const PRODUCTION = [
 ];
 
 /** Pi Roam's package name: its own imports by it resolve through `package.json`'s exports. */
-const PACKAGE = "@dani-k-51/a-pi-roam";
+const PACKAGE = "@earendil-works/a-pi-roam";
 
 /** `package.json`'s exports of modules, each subpath (or pattern) to its source file (the config bases are files). */
 const EXPORTS: Readonly<Record<string, { readonly source: string }>> = Object.fromEntries(
@@ -203,7 +203,7 @@ function relativeTargets(file: string): string[] {
 }
 
 /**
- * The source file an import of Pi Roam's own package names (`@dani-k-51/a-pi-roam/v1/markdown-documents`), else
+ * The source file an import of Pi Roam's own package names (`@earendil-works/a-pi-roam/v1/markdown-documents`), else
  * `undefined`.
  */
 function ownPackageTarget(spec: string): string | undefined {
@@ -544,15 +544,15 @@ describe("Pi Roam's public API", () => {
 			"plugins/fx/web.tsx": 'import { Pane } from "./pane.tsx";\nexport const web = Pane;',
 			"plugins/fx/pane.tsx": 'import { load } from "./load.ts";\nexport const Pane = () => load();',
 			"plugins/fx/load.ts":
-				'import { BACKGROUND_CONTEXT } from "@dani-k-51/a-pi-roam/v1";\nexport const load = () => BACKGROUND_CONTEXT;',
+				'import { BACKGROUND_CONTEXT } from "@earendil-works/a-pi-roam/v1";\nexport const load = () => BACKGROUND_CONTEXT;',
 			"plugins/fx/contract.web.ts": "// BACKGROUND_CONTEXT in a comment names nothing\nexport const token = 1;",
 			"plugins/fx/server.ts":
-				'import { BACKGROUND_CONTEXT } from "@dani-k-51/a-pi-roam/v1";\nexport const ctx = BACKGROUND_CONTEXT;',
-			"plugins/fx/test/web.test.tsx": 'import { BACKGROUND_CONTEXT } from "@dani-k-51/a-pi-roam/v1";',
+				'import { BACKGROUND_CONTEXT } from "@earendil-works/a-pi-roam/v1";\nexport const ctx = BACKGROUND_CONTEXT;',
+			"plugins/fx/test/web.test.tsx": 'import { BACKGROUND_CONTEXT } from "@earendil-works/a-pi-roam/v1";',
 			"plugins/fy/web.tsx": 'import { ctx } from "./server.ts";\nexport const web = ctx;',
 			"plugins/fy/server.ts":
-				'import * as v1 from "@dani-k-51/a-pi-roam/v1";\nexport const ctx = v1.BACKGROUND_CONTEXT;',
-			"plugins/fz/server.ts": 'import { BACKGROUND_CONTEXT } from "@dani-k-51/a-pi-roam/v1";',
+				'import * as v1 from "@earendil-works/a-pi-roam/v1";\nexport const ctx = v1.BACKGROUND_CONTEXT;',
+			"plugins/fz/server.ts": 'import { BACKGROUND_CONTEXT } from "@earendil-works/a-pi-roam/v1";',
 		};
 		const read = (file: string) => files[file];
 		assert.deepEqual(pagesNamingBackground("plugins/fx", read), ["plugins/fx/load.ts"]);

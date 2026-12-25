@@ -3,9 +3,9 @@
 // probe's `tooLoud` message when asked to.
 // roam-test: keeps state by thing (a bell's count; `src/api/v1/testing/kept-servers.ts`)
 
-import { defineFacet, invalid } from "@dani-k-51/a-pi-roam/v1";
-import { serveSelections, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
-import { Preferences } from "@dani-k-51/a-pi-roam/v1/server/preferences";
+import { defineFacet, invalid } from "@earendil-works/a-pi-roam/v1";
+import { serveSelections, thingServer } from "@earendil-works/a-pi-roam/v1/server";
+import { Preferences } from "@earendil-works/a-pi-roam/v1/server/preferences";
 import { BellKind, Flag, messages, Places } from "./contract.ts";
 
 export default defineFacet((host, facet) => {

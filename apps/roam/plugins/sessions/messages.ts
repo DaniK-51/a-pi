@@ -1,6 +1,6 @@
 // The sessions plugin's texts people see: titles, ticks' labels, refusals, status marks and a move dialog's lines.
 
-import { formatNumber } from "@dani-k-51/a-pi-roam/v1";
+import { formatNumber } from "@earendil-works/a-pi-roam/v1";
 import { sessionsPlugin } from "./plugin.ts";
 
 /** The sessions plugin's texts, by key. */

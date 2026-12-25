@@ -1,8 +1,8 @@
 // A second plugin drawing what the transcript probe draws: a card for the probe's tool and a renderer for its entry
 // kind, each the second for its name (the first by plugin name, the probe's, keeps it; this one is reported).
 
-import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { entryRenderer, toolCard } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { entryRenderer, toolCard } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { ProbeNote } from "../transcript-probe/contract.ts";
 
 export default defineFacet((_host, self) => {

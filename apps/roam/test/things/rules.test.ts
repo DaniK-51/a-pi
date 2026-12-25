@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import "@dani-k-51/a-pi-roam/v1";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import "@earendil-works/a-pi-roam/v1";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { itemKey } from "../../src/things/contract.ts";
 import { NO_ROLE, type RoleAnswer } from "../../src/things/role-at.ts";
 import {

@@ -12,8 +12,8 @@ import {
 	type Self,
 	type Watchable,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Gives, ServerRuntime, thingServer, WorkspaceKindOf } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { Gives, ServerRuntime, thingServer, WorkspaceKindOf } from "@earendil-works/a-pi-roam/v1/server";
 import { BoardTexts, retexted, retired, serveBoardTexts } from "./board-texts.ts";
 import { type BoardId, BoardKind, ITEMS_MAX, type Item, type Rect, type Viewer } from "./contract.ts";
 import { meets } from "./geometry.ts";

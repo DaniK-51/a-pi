@@ -1,6 +1,6 @@
 // The sign-in plugin on the server: who someone is.
 
-import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { defineFacet } from "@earendil-works/a-pi-roam/v1";
 import { serveDeviceLinks } from "./device-link.ts";
 import { serveFlow } from "./flow.ts";
 import { serveInvite } from "./invite.ts";

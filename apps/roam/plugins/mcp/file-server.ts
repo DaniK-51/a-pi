@@ -17,8 +17,8 @@ import {
 	type Problem,
 	untilAborted,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { Location } from "@dani-k-51/a-pi-roam/v1/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import type { Location } from "@earendil-works/a-pi-roam/v1/harness";
 import {
 	type ExecutionEnv,
 	type McpAuthProvider,
@@ -34,9 +34,9 @@ import {
 	PipeTransport,
 	STATELESS_PROTOCOL_VERSION,
 	StreamableHttpTransport,
-} from "@dani-k-51/a-pi-roam/v1/worker";
-import type { MachineFetcher, MachineProcessStarter } from "@dani-k-51/a-pi-roam/v1/worker/environments";
-import type { OpenHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker";
+import type { MachineFetcher, MachineProcessStarter } from "@earendil-works/a-pi-roam/v1/worker/environments";
+import type { OpenHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import type { McpStatus } from "./contract.ts";
 import type { FileToken } from "./file-auth.ts";
 import type { FileServer, FileTransport } from "./file-config.ts";

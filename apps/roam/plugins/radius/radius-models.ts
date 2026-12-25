@@ -16,7 +16,7 @@ import {
 	obj,
 	type PiRoamPrincipal,
 	unknown,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	DEFAULT_PROMPT_CACHE,
 	ModelCatalog,
@@ -27,14 +27,14 @@ import {
 	PromptCache,
 	messages as providersMessages,
 	TypedModelInfo,
-} from "@dani-k-51/a-pi-roam/v1/providers";
-import { effectsOpen, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/providers";
+import { effectsOpen, thingServer } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	type ModelDefinitionSource,
 	ModelRows,
 	modelRows,
 	setPromptCache,
-} from "@dani-k-51/a-pi-roam/v1/server/providers";
+} from "@earendil-works/a-pi-roam/v1/server/providers";
 import { type AccountAccess, RadiusAccountSignIn } from "./account-sign-in.ts";
 import { type AccountState, RadiusAccount, RadiusModels } from "./contract.ts";
 import { GatewayModels, type Listing, NO_LISTING, NOT_REFRESHED } from "./gateway-models.ts";

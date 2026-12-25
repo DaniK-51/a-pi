@@ -6,11 +6,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { McpServerKind } from "@dani-k-51/a-pi-roam/v1/mcp";
-import { AgentsFilesKind } from "@dani-k-51/a-pi-roam/v1/prompt";
-import { DESKTOP, PHONE, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
-import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { useMessageText } from "@dani-k-51/a-pi-roam/v1/web";
+import { McpServerKind } from "@earendil-works/a-pi-roam/v1/mcp";
+import { AgentsFilesKind } from "@earendil-works/a-pi-roam/v1/prompt";
+import { DESKTOP, PHONE, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
+import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { useMessageText } from "@earendil-works/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { devicePolicy } from "../../../test/component-world.node.ts";
 import { beginChange } from "../../../test/things/config.node.ts";

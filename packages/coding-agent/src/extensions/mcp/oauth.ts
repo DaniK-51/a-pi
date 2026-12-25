@@ -13,8 +13,8 @@
 import { createHash } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { oauthErrorHtml, oauthSuccessHtml } from "@dani-k-51/a-pi-ai/utils/oauth-page";
-import { mcpNamespace } from "@dani-k-51/a-pi-mcp";
+import { oauthErrorHtml, oauthSuccessHtml } from "@earendil-works/a-pi-ai/utils/oauth-page";
+import { mcpNamespace } from "@earendil-works/a-pi-mcp";
 import {
 	completeMcpSignIn,
 	createMcpAuthProvider as createAuthProvider,
@@ -29,7 +29,7 @@ import {
 	type OAuthChallenge,
 	startMcpSignIn,
 	waitForLoopbackSignIn,
-} from "@dani-k-51/a-pi-mcp/oauth";
+} from "@earendil-works/a-pi-mcp/oauth";
 import lockfile from "proper-lockfile";
 import { APP_NAME, getAgentDir } from "../../config.ts";
 import { type AuthStorageBackend, FileAuthStorageBackend } from "../../core/auth-storage.ts";

@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ModelChoice } from "@dani-k-51/a-pi-roam/v1/harness";
-import { ModelProvider } from "@dani-k-51/a-pi-roam/v1/providers";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ModelChoice } from "@earendil-works/a-pi-roam/v1/harness";
+import { ModelProvider } from "@earendil-works/a-pi-roam/v1/providers";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { levelPicked, type Pending, shownPick } from "../model-choice.ts";
 
 const A: ModelChoice = { provider: ids.thing("p", ModelProvider), model: ids.model("a"), thinking: "medium" };

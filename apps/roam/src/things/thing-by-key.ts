@@ -5,7 +5,7 @@
 //
 // Import order: `/v1` is the entry. It re-exports this module, and this module imports `/v1` (testing.md).
 
-import { type KindName, kindNameOf, obj, type Static, str } from "@dani-k-51/a-pi-roam/v1";
+import { type KindName, kindNameOf, obj, type Static, str } from "@earendil-works/a-pi-roam/v1";
 
 /** A thing named by key in a config file: `"<kind>:<key>"` (a keyed thing), or `"<kind>"` (the kind's seeded thing). */
 export const ThingByKey = obj({ thing: str({ min: 1 }) });

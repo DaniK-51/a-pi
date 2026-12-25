@@ -6,8 +6,8 @@
 // rolled out everywhere, its switch not done) says so in it. A preview shows only while the field still says what it
 // looked up: an edit asks for a new lookup.
 
-import { Button, Stack, Text } from "@dani-k-51/elanor-react";
-import { type Context, shownVersion } from "@dani-k-51/a-pi-roam/v1";
+import { Button, Stack, Text } from "@earendil-works/elanor-react";
+import { type Context, shownVersion } from "@earendil-works/a-pi-roam/v1";
 import {
 	type ControlPlugins,
 	type InstallAnswer,
@@ -15,7 +15,7 @@ import {
 	type PreviewPlugin,
 	recordFailed,
 	type SourcePreview,
-} from "@dani-k-51/a-pi-roam/v1/control";
+} from "@earendil-works/a-pi-roam/v1/control";
 import {
 	ActionRow,
 	AddIcon,
@@ -30,7 +30,7 @@ import {
 	useAction,
 	useMessages,
 	useSheet,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import { useLayoutEffect, useRef, useState } from "react";
 import styles from "./add-plugin.module.css";
 import { type ChromeWords, messages } from "./messages.ts";

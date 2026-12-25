@@ -17,19 +17,19 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import type { ModelChoice } from "@dani-k-51/a-pi-roam/v1/harness";
-import { type ModelInfo, ModelProvider, type ProviderRows } from "@dani-k-51/a-pi-roam/v1/providers";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { CommandScope, componentOf } from "@dani-k-51/a-pi-roam/v1/web";
-import { CommandItem } from "@dani-k-51/a-pi-roam/v1/web/commands";
+import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import type { ModelChoice } from "@earendil-works/a-pi-roam/v1/harness";
+import { type ModelInfo, ModelProvider, type ProviderRows } from "@earendil-works/a-pi-roam/v1/providers";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { CommandScope, componentOf } from "@earendil-works/a-pi-roam/v1/web";
+import { CommandItem } from "@earendil-works/a-pi-roam/v1/web/commands";
 import {
 	ModelChoices,
 	type ModelChoicesProps,
 	ThinkingChoices,
 	type ThinkingChoicesProps,
-} from "@dani-k-51/a-pi-roam/v1/web/providers";
+} from "@earendil-works/a-pi-roam/v1/web/providers";
 import { waitFor } from "@testing-library/dom";
 import { menuClosed, openMenu as openMenuWith, pickRow as pick, menuRows as rows } from "../../../test/command-menu.ts";
 import { modelProvider } from "../../../test/component-world.node.ts";

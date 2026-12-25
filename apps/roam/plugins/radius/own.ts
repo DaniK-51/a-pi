@@ -15,9 +15,9 @@ import {
 	union,
 	WorkspaceId,
 	whileFollowed,
-} from "@dani-k-51/a-pi-roam/v1";
-import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import type { ProviderTypeId } from "@dani-k-51/a-pi-roam/v1/providers";
+} from "@earendil-works/a-pi-roam/v1";
+import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import type { ProviderTypeId } from "@earendil-works/a-pi-roam/v1/providers";
 import { DeviceAgent, Listing, RadiusAccount, RadiusMachineId, RadiusMachineRow, RadiusServerId } from "./contract.ts";
 import { radiusPlugin } from "./plugin.ts";
 

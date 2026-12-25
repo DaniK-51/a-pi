@@ -1,4 +1,4 @@
-import { type Component, Container, Text } from "@dani-k-51/a-pi-tui";
+import { type Component, Container, Text } from "@earendil-works/a-pi-tui";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { InteractiveMode } from "../src/modes/interactive/interactive-mode.ts";
 import { initTheme } from "../src/modes/interactive/theme/theme.ts";

@@ -1,6 +1,6 @@
 // The context plugin's texts people see: the kind's Settings and the tools' steps in the transcript.
 
-import { formatNumber } from "@dani-k-51/a-pi-roam/v1";
+import { formatNumber } from "@earendil-works/a-pi-roam/v1";
 import { contextPlugin } from "./plugin.ts";
 
 /** The context plugin's texts, by key. */

@@ -4,7 +4,7 @@
 //
 // What one report says is computed by `ReportedAccess` (`reported-access.ts`), held while a link is kept.
 
-import { type Context, reportError, until, type Watchable, withAbortSignal } from "@dani-k-51/a-pi-roam/v1";
+import { type Context, reportError, until, type Watchable, withAbortSignal } from "@earendil-works/a-pi-roam/v1";
 import type { RadiusAccessValue } from "./contract.server.ts";
 import { messages } from "./messages.ts";
 import { radiusError } from "./problems.ts";

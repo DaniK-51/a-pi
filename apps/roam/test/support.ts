@@ -19,7 +19,7 @@ import { networkInterfaces, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import type { TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/chord/context";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
 import {
 	type Context,
 	contribute,
@@ -30,9 +30,9 @@ import {
 	Session,
 	SessionId,
 	str,
-} from "@dani-k-51/a-pi-roam/v1";
-import { callerKey } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, type ServerError, type TestServerOptions } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { callerKey } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, type ServerError, type TestServerOptions } from "@earendil-works/a-pi-roam/v1/testing";
 import { startOf as liveStart } from "../scripts/test-temp.ts";
 import { FACET_CACHE } from "../src/api/v1/testing/facet-cache.ts";
 import { HOST_EXPORTS } from "../src/api/v1/testing/host-exports.ts";
@@ -407,7 +407,7 @@ export function constantPlugin(name: string, value: string): string {
 	Session,
 	SessionId,
 	str,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 const Constant = plugin(${JSON.stringify(name)}).remote(${JSON.stringify(name)}, {
 	version: 1,
 	params: { session: SessionId },
@@ -422,8 +422,8 @@ export default defineFacet((host) => {
 
 /** The plugin `name` of the user's root, which contributes `source` as a head script run `when` it says. */
 export function scriptPlugin(name: string, source: string, when: "always" | "signedOut" = "signedOut"): string {
-	return `import { contribute, defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { PageHeadScripts } from "@dani-k-51/a-pi-roam/v1/server";
+	return `import { contribute, defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { PageHeadScripts } from "@earendil-works/a-pi-roam/v1/server";
 export default defineFacet((host) => {
 	contribute(host, "${name}.script", (self) => self.contribute(PageHeadScripts, { source: ${JSON.stringify(source)}, when: ${JSON.stringify(when)} }));
 });

@@ -13,8 +13,8 @@ import type {
 	ToolResultMessage,
 	TranscriptContext,
 	Usage,
-} from "@dani-k-51/a-pi-ai";
-import type { Static } from "@dani-k-51/a-pi-schema";
+} from "@earendil-works/a-pi-ai";
+import type { Static } from "@earendil-works/a-pi-schema";
 
 /**
  * Stream function used by the agent loop. `Models.streamSimple` satisfies
@@ -351,7 +351,7 @@ export interface AgentLoopConfig extends SimpleStreamOptions {
 /**
  * Thinking/reasoning level for models that support it.
  * Note: "xhigh" and "max" are only supported by selected model families. Use model
- * thinking-level metadata from @dani-k-51/a-pi-ai to detect support for a concrete model.
+ * thinking-level metadata from @earendil-works/a-pi-ai to detect support for a concrete model.
  */
 export type ThinkingLevel = "off" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max";
 

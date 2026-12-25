@@ -26,10 +26,10 @@ import {
 	ThingId,
 	Workspace,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type ServerHooks, Things, thingInterface, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, refused, thingsStore } from "@dani-k-51/a-pi-roam/v1/testing";
-import { ThingRequest } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1";
+import { type ServerHooks, Things, thingInterface, thingServer } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, refused, thingsStore } from "@earendil-works/a-pi-roam/v1/testing";
+import { ThingRequest } from "@earendil-works/a-pi-roam/v1/worker";
 import { ThingRequestForm } from "../../src/things/request-builtins.ts";
 import { RequestStore } from "../../src/things/request-store.ts";
 import { TreeWrites } from "../../src/things/tree.ts";

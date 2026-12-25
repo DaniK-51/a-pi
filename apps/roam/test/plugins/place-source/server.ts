@@ -9,8 +9,8 @@ import {
 	type FolderPath,
 	type FollowObserver,
 	type PiRoamPrincipal,
-} from "@dani-k-51/a-pi-roam/v1";
-import { PlaceFolders, type PlaceFoldersEntry, type PlaceFoldersSource } from "@dani-k-51/a-pi-roam/v1/server/files";
+} from "@earendil-works/a-pi-roam/v1";
+import { PlaceFolders, type PlaceFoldersEntry, type PlaceFoldersSource } from "@earendil-works/a-pi-roam/v1/server/files";
 import { Control, KIND_A, KIND_B, type Mode, SourceA, SourceB } from "./contract.ts";
 
 /** No folders. */

@@ -5,8 +5,8 @@
 
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { ModelsStore, ModelsStoreEntry, ModelsStoreOperationOptions } from "@dani-k-51/a-pi-roam/v1/server";
-import { uuidv7 } from "@dani-k-51/a-pi-roam/v1/server";
+import type { ModelsStore, ModelsStoreEntry, ModelsStoreOperationOptions } from "@earendil-works/a-pi-roam/v1/server";
+import { uuidv7 } from "@earendil-works/a-pi-roam/v1/server";
 import { usableModels } from "./catalog-models.ts";
 
 /** a-pi-ai's `ModelsStore` over the files in `folder` (see the file's head). */

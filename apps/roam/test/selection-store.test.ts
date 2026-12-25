@@ -11,8 +11,8 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { createHost, type Host, type HostError, type TableDefinition } from "@dani-k-51/chord";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/chord/context";
+import { createHost, type Host, type HostError, type TableDefinition } from "@earendil-works/chord";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
 import {
 	bool,
 	defineFacet,
@@ -24,9 +24,9 @@ import {
 	plugin,
 	Server,
 	str,
-} from "@dani-k-51/a-pi-roam/v1";
-import { completeStaged, stagedDir } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { completeStaged, stagedDir } from "@earendil-works/a-pi-roam/v1/server";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import type { PluginSourceKey } from "../src/api/v1/shared/plugin-state.ts";
 import { callerKey, SERVER } from "../src/app.ts";
 import { openPrivateStore, takeStaged } from "../src/files.ts";

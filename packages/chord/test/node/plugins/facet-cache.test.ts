@@ -88,7 +88,7 @@ vi.mock("esbuild", async (importOriginal) => {
 	};
 });
 
-const NODE: BuildOptions = { hostPackages: ["@dani-k-51/chord"], platform: "node" };
+const NODE: BuildOptions = { hostPackages: ["@earendil-works/chord"], platform: "node" };
 
 /** The plugin named `name` as discovery finds it in `root` now. */
 async function discovered(root: string, name: string): Promise<Plugin> {
@@ -241,7 +241,7 @@ describe("what misses: each input a build depends on, changed", () => {
 		const options: BuildOptions[] = [
 			NODE,
 			{ ...NODE, platform: "browser" },
-			{ ...NODE, hostPackages: ["@dani-k-51/chord", "react"] },
+			{ ...NODE, hostPackages: ["@earendil-works/chord", "react"] },
 			{ ...NODE, publicPath: "/assets/" },
 			{ ...NODE, api },
 			{ ...NODE, api: { ...api, versions: ["v3", "v2"] } },

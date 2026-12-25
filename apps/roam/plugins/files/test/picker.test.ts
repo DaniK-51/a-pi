@@ -9,9 +9,9 @@ import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { Machine, type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, until, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { Machine, type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -26,7 +26,7 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { recordFrames } from "../../../test/page-tools.ts";
 import { eventually } from "../../../test/until.ts";
 

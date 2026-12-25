@@ -11,8 +11,8 @@ import {
 	sessionOf,
 	type ThingId,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type TestThings, thingsStore } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { type TestThings, thingsStore } from "@earendil-works/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { Board, TestArea } from "../../../test/things/kinds.ts";
 import type { World } from "../../../test/things/world.ts";

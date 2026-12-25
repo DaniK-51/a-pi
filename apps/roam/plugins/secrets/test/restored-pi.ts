@@ -11,18 +11,18 @@ import { existsSync } from "node:fs";
 import { copyFile, mkdir, mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { encodeSnapshot } from "@dani-k-51/chord/sync";
+import { encodeSnapshot } from "@earendil-works/chord/sync";
 import {
 	BACKGROUND_CONTEXT as context,
 	type JsonValue,
 	type Reference,
 	type ThingId,
 	until,
-} from "@dani-k-51/a-pi-roam/v1";
-import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { FileSystemSyncRemote, NodeExecutionEnv, OneThing, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
-import { RestoreCarryOvers } from "@dani-k-51/a-pi-roam/v1/server/backup";
-import { owner, type TestServer, testServer, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { FileSystemSyncRemote, NodeExecutionEnv, OneThing, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
+import { RestoreCarryOvers } from "@earendil-works/a-pi-roam/v1/server/backup";
+import { owner, type TestServer, testServer, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { restoreServerStore } from "../../../test/server-restore.ts";
 import { type Sealed, Secrets, withSecret } from "../contract.server.ts";
 import { FileVaultKind, VaultRecovery } from "../contract.ts";

@@ -19,9 +19,9 @@ import {
 	type Rung,
 	type ThingId,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
-import { SignIns } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
+} from "@earendil-works/a-pi-roam/v1";
+import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
+import { SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
 import {
 	DESKTOP,
 	ids,
@@ -33,7 +33,7 @@ import {
 	type TestThings,
 	thingsStore,
 	type Viewport,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import {
 	gatedFrames,
 	gateFrames,

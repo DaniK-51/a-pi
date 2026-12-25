@@ -5,8 +5,8 @@
 // `-3`).
 
 import { randomBytes } from "node:crypto";
-import { type Context, PluginError } from "@dani-k-51/a-pi-roam/v1";
-import type { ExecutionEnv, ImageContent } from "@dani-k-51/a-pi-roam/v1/worker";
+import { type Context, PluginError } from "@earendil-works/a-pi-roam/v1";
+import type { ExecutionEnv, ImageContent } from "@earendil-works/a-pi-roam/v1/worker";
 import { modelToolsPlugin } from "./plugin.ts";
 
 /** An image written: its full path on the machine and its type. */

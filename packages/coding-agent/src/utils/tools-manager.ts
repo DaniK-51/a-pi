@@ -1,4 +1,4 @@
-import { formatUserAgent } from "@dani-k-51/a-pi-ai";
+import { formatUserAgent } from "@earendil-works/a-pi-ai";
 import { type SpawnSyncReturns, spawnSync } from "child_process";
 import { chmodSync, createWriteStream, existsSync, mkdirSync, readdirSync, renameSync, rmSync } from "fs";
 import { arch, platform } from "os";

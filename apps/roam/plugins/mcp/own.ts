@@ -21,10 +21,10 @@ import {
 	str,
 	until,
 	type Watchable,
-} from "@dani-k-51/a-pi-roam/v1";
-import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { ThingRuns } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import type { ThingRuns } from "@earendil-works/a-pi-roam/v1/server";
 import { type McpServerKey, McpServerKind, type McpStatus, McpTransport, type McpTransportInput } from "./contract.ts";
 import { McpFilesKind } from "./files-kind.ts";
 

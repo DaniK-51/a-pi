@@ -31,14 +31,14 @@ import {
 	reportError,
 	Session,
 	type SessionId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import type {
 	PluginScript,
 	RolloutHost,
 	StartedWorker,
 	WorkerRunner,
 	WorkerState,
-} from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/server";
 import { type RunnerRuntime, WorkerProcess } from "./worker-process.ts";
 
 /**

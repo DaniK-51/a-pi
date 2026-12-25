@@ -1,7 +1,7 @@
 // The language choice, which the chrome's server facet also serves as Chord's `LocaleChoice` (the page's language).
 // Kept apart from the theme so a theme declaration edit can still apply with the chrome plugin alone.
 
-import { nul, str, union } from "@dani-k-51/a-pi-roam/v1";
+import { nul, str, union } from "@earendil-works/a-pi-roam/v1";
 import { chromePlugin } from "./plugin.ts";
 
 /** A language tag, or null to follow the browser's languages. */

@@ -22,9 +22,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { invalid } from "@dani-k-51/a-pi-roam/v1";
-import { ids, PHONE, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { invalid } from "@earendil-works/a-pi-roam/v1";
+import { ids, PHONE, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { waitFor, within } from "@testing-library/dom";
 import {
 	SCRIPTED_FLOW,

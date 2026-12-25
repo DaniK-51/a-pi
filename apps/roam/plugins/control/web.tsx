@@ -1,10 +1,10 @@
 // The control plugin's web facet: the cards of the agents' apply, restart, config, errors, list, switch, plugin source
 // and new plugin tools (`cards.tsx`), and its texts.
 
-import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
-import { CheckRow, ShapesIcon } from "@dani-k-51/a-pi-roam/v1/web";
-import { switchesPage } from "@dani-k-51/a-pi-roam/v1/web/harness";
-import { toolCard } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
+import { CheckRow, ShapesIcon } from "@earendil-works/a-pi-roam/v1/web";
+import { switchesPage } from "@earendil-works/a-pi-roam/v1/web/harness";
+import { toolCard } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import {
 	APPLY_CARD,
 	CHECK_UPDATES_CARD,

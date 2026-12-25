@@ -1,8 +1,8 @@
 // A place for a session's agents: `make` makes one right below a place where the agents may make one, as the agents
 // (their role there, the kind's `make`), Private in its make's commit when asked.
 
-import { bool, defineFacet, obj, opt, str, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { chord } from "@dani-k-51/a-pi-roam/v1/worker";
+import { bool, defineFacet, obj, opt, str, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { chord } from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -11,7 +11,7 @@ import {
 	type SessionObjects,
 	WORKSPACE_FROM,
 	workspaceTools,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { Place } from "./contract.ts";
 
 export default defineFacet((_host, self) => {

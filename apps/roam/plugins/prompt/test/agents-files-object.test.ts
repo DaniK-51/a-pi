@@ -23,11 +23,11 @@ import {
 	until,
 	viewer,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Project } from "@dani-k-51/a-pi-roam/v1/coding";
-import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1";
+import { Project } from "@earendil-works/a-pi-roam/v1/coding";
+import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	owner,
 	type PagePerson,
@@ -36,7 +36,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { AgentsFilesList, type FoundFile } from "../agents-files-list.ts";
 import { HOME_FOLDER } from "../listed-location.ts";

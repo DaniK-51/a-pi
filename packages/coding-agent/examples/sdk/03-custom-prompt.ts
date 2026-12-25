@@ -9,7 +9,7 @@ import {
 	DefaultResourceLoader,
 	getAgentDir,
 	SessionManager,
-} from "@dani-k-51/a-pi-coding-agent";
+} from "@earendil-works/a-pi-coding-agent";
 
 const cwd = process.cwd();
 const agentDir = getAgentDir();

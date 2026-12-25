@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ControlPlugins } from "@dani-k-51/a-pi-roam/v1/control";
+import { ControlPlugins } from "@earendil-works/a-pi-roam/v1/control";
 import { waitFor } from "@testing-library/dom";
 import { menuClosed, menuRows, openMenu, pickRow } from "../../../test/command-menu.ts";
 import { onPlatform } from "../../../test/platform.ts";
@@ -34,7 +34,7 @@ describe("the owner's plugin commands", () => {
 		const page = await commandsPage();
 		await rootFiles({
 			"polls/server.ts":
-				'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => void 0);\n',
+				'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => void 0);\n',
 		});
 		await present('[data-plugins-chip="changed"]');
 		const apply = page.calls.hold(ControlPlugins, "apply");

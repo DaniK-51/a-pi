@@ -18,15 +18,15 @@ import {
 	until,
 	type WithTicks,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { OneThing, Things } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	type TestServer,
 	type TestServerOptions,
 	testServer,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { signInRadius } from "../../../test/radius-stand-in.ts";
 import type { RadiusAccessValue } from "../contract.server.ts";
 import { RadiusAccount, type RemoteStatus } from "../contract.ts";
@@ -46,8 +46,8 @@ export const OLD_SIGN_IN_ROUTE = "/_p4/sign-in/radius/";
  * prefix, which a joiner reaches); the socket `/_test/echo` echoes, `bye` closes. All public: they show what the
  * link passes on.
  */
-const ECHO_PLUGIN = `import { contribute, defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { Http } from "@dani-k-51/a-pi-roam/v1/server";
+const ECHO_PLUGIN = `import { contribute, defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { Http } from "@earendil-works/a-pi-roam/v1/server";
 export default defineFacet((host) => {
 	contribute(host, "relay-echo", (self) => {
 		self.contribute(Http, {

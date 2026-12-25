@@ -16,7 +16,7 @@ import { syncBuiltinESMExports } from "node:module";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
 import { promisify } from "node:util";
-import { BACKGROUND_CONTEXT as context, withAbortSignal } from "@dani-k-51/chord/context";
+import { BACKGROUND_CONTEXT as context, withAbortSignal } from "@earendil-works/chord/context";
 import { CHECKOUT } from "../src/install.ts";
 import { type Checkout, commandStartCheck, startCheck } from "../src/start-check.ts";
 import { alive, startOf, temporaryHome, written } from "./support.ts";

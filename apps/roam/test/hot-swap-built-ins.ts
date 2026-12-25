@@ -2,7 +2,7 @@
 // over every built-in facet, and the assertion that prints the whole report.
 
 import assert from "node:assert/strict";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
 import { type HotSwapReport, type HotSwapRunOptions, hotSwapRun } from "../src/api/v1/testing/hot-swap/probe.ts";
 
 /** Runs `lane` over every built-in plugin, marked (`alone`: those named), and asserts it kept nothing. */

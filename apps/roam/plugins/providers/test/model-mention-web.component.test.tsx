@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { SendPart } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { DESKTOP, PHONE, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
-import { Composer, type ComposerProps } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import type { SendPart } from "@earendil-works/a-pi-roam/v1/sessions";
+import { DESKTOP, PHONE, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
+import { Composer, type ComposerProps } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { modelProvider } from "../../../test/component-world.node.ts";
 import { mentionsPage, pick, write } from "../../../test/mentions-page.tsx";

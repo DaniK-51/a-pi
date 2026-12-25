@@ -35,12 +35,12 @@ import {
 	until,
 	type ViewId,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Machine, type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { ModelProvider } from "@dani-k-51/a-pi-roam/v1/providers";
-import { callerKey, OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { MachineConnections, MachineHosts, scratchRootOf } from "@dani-k-51/a-pi-roam/v1/server/environments";
+} from "@earendil-works/a-pi-roam/v1";
+import { Machine, type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { ModelProvider } from "@earendil-works/a-pi-roam/v1/providers";
+import { callerKey, OneThing, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { MachineConnections, MachineHosts, scratchRootOf } from "@earendil-works/a-pi-roam/v1/server/environments";
 import {
 	builtInPlugin,
 	ids,
@@ -49,7 +49,7 @@ import {
 	refused,
 	testModelProvider,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { BOX_UPLOADS, TestBox } from "../../../test/test-machine.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";

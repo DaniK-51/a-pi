@@ -1,7 +1,7 @@
 // A held provider's definitions over a list of models, for the tests of a held provider of another plugin's kind (one
 // whose requests aren't bound to a revision): each model as defined, none to wait for, no other API's request code.
 
-import type { Api, Model } from "@dani-k-51/a-pi-roam/v1";
+import type { Api, Model } from "@earendil-works/a-pi-roam/v1";
 import type { ProviderSource } from "../held-provider.ts";
 
 /** The definitions a held provider reads, `models` now. */

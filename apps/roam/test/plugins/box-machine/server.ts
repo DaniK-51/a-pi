@@ -1,7 +1,7 @@
 // The box machine's server facet (test code): a box is always ready.
 
-import { constant, defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { constant, defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { thingServer } from "@earendil-works/a-pi-roam/v1/server";
 import { EditBox } from "./contract.ts";
 
 export default defineFacet((host) => {

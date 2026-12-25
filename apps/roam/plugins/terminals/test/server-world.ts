@@ -20,13 +20,13 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Project } from "@dani-k-51/a-pi-roam/v1/coding";
-import type { MachineAccess } from "@dani-k-51/a-pi-roam/v1/environments";
-import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { type ApplyResult, OneThing, WebSocket } from "@dani-k-51/a-pi-roam/v1/server";
-import { SignIns } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1";
+import { Project } from "@earendil-works/a-pi-roam/v1/coding";
+import type { MachineAccess } from "@earendil-works/a-pi-roam/v1/environments";
+import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { type ApplyResult, OneThing, WebSocket } from "@earendil-works/a-pi-roam/v1/server";
+import { SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner,
@@ -35,7 +35,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { BY, type Person } from "../../../test/things/kind-server.ts";
 import { type TerminalPlace, Terminals, TerminalTools } from "../own.ts";
 import { closeTerminalTest, keptOf } from "./kept-terminals.ts";

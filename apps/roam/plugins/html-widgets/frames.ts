@@ -42,8 +42,8 @@ import {
 	str,
 	unknown,
 	uuidv7,
-} from "@dani-k-51/a-pi-roam/v1";
-import { callerKey, callerOfPrincipal, Gives } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { callerKey, callerOfPrincipal, Gives } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	type AskId,
 	FrameAnswer,

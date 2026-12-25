@@ -10,7 +10,7 @@ maker `plugin("<name>")` repeats the name; the built-ins `pi.<plugin>`); a repos
 (`src/things`, in the base) is the shared model: workspaces hold things of kinds; a grant gives a party a tick on a
 thing; the World answers who may do what and serves the lists. Pages are React on Elanor, for desktop and phone.
 
-"p4" was A-Pi Roam's development name; the command is `a-pi-roam`, the package `@dani-k-51/a-pi-roam` (in
+"p4" was A-Pi Roam's development name; the command is `a-pi-roam`, the package `@earendil-works/a-pi-roam` (in
 `apps/roam`), its install pieces `a-pi-roam-<build>.tar.gz`, its variables `PI_ROAM_*`. "p4" stays only where it can't
 change yet (wire and stored values), in code names (`PiRoamPrincipal`), and in text this rename leaves as it is: decision
 logs, Linear titles, Chord's docs and CHANGELOGs.

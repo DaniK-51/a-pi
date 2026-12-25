@@ -4,9 +4,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import "@dani-k-51/a-pi-roam/v1";
-import { BACKGROUND_CONTEXT as context, type ShareRow } from "@dani-k-51/a-pi-roam/v1";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import "@earendil-works/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, type ShareRow } from "@earendil-works/a-pi-roam/v1";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { write } from "../share.ts";
 import { hereFirst, isHere, shareOrder } from "../share-order.ts";
 

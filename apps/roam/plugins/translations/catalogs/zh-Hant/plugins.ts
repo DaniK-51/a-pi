@@ -1,6 +1,6 @@
 // The built-in plugins' titles and descriptions in Traditional Chinese, by plugin name (their `plugin.json`s' English otherwise).
 
-import type { PluginTextsEntry } from "@dani-k-51/a-pi-roam/v1/web";
+import type { PluginTextsEntry } from "@earendil-works/a-pi-roam/v1/web";
 
 /** Every built-in plugin's Traditional Chinese title and description. */
 export const pluginTexts: PluginTextsEntry = {

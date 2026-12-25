@@ -16,7 +16,7 @@ import {
 	query,
 	str,
 	unknown,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { Preferences } from "./contract.server.ts";
 import { messages } from "./messages.ts";
 import { preferencesPlugin } from "./plugin.ts";

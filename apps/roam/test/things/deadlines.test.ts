@@ -12,8 +12,8 @@ import {
 	Server,
 	type Writable,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { runDeadlines } from "../../src/things/deadlines.ts";
 import type { RequestId } from "../../src/things/request-contract.ts";
 import type { RequestDeadline } from "../../src/things/request-deadlines.ts";

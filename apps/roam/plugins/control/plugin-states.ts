@@ -20,8 +20,8 @@ import {
 	type PluginsPolicy,
 	type RunningHost,
 	switchedOff,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { AppliedIdentity, OwedState, SwitchProjection } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import type { AppliedIdentity, OwedState, SwitchProjection } from "@earendil-works/a-pi-roam/v1/server";
 import type {
 	ApplyChange,
 	ApplyWhy,

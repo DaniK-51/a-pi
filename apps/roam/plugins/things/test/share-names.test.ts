@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { partyKey } from "@dani-k-51/a-pi-roam/v1";
-import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { BROWSER_SKIP, DESKTOP, ids, type PageWorld, PHONE, pageWorld } from "@dani-k-51/a-pi-roam/v1/testing";
+import { partyKey } from "@earendil-works/a-pi-roam/v1";
+import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { BROWSER_SKIP, DESKTOP, ids, type PageWorld, PHONE, pageWorld } from "@earendil-works/a-pi-roam/v1/testing";
 import { press, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { closeParty, holder, openParty, person, sheetOf } from "./share-page.ts";
 

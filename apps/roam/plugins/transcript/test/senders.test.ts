@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { InputAuthor } from "@dani-k-51/a-pi-roam/v1/harness";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { InputAuthor } from "@earendil-works/a-pi-roam/v1/harness";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { type Senders, sameAuthor, senderOf } from "../senders.ts";
 
 /** Anna reads; the page knows Leo's name now. */

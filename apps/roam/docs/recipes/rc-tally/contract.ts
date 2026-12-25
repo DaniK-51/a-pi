@@ -15,7 +15,7 @@ import {
 	participant,
 	str,
 	viewer,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { tallyPlugin } from "./plugin.ts";
 

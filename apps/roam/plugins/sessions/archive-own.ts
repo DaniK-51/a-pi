@@ -22,7 +22,7 @@ import {
 	reportError,
 	type SessionId,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	chord,
 	defineDoc,
@@ -34,14 +34,14 @@ import {
 	hook,
 	hookTask,
 	LiveDoc,
-} from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
 	ROLE_FIX,
 	type SessionObjects,
 	topLevel,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { OwnAgent } from "./own.ts";
 import { sessionsPlugin } from "./plugin.ts";
 

@@ -20,10 +20,10 @@ import {
 	SessionId,
 	Workspace,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ANSWER_ENTRIES_MAX } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { chord } from "@dani-k-51/a-pi-roam/v1/worker";
-import { answered, defineTool, getThingWith, type Holding, ROLE_FIX } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import { ANSWER_ENTRIES_MAX } from "@earendil-works/a-pi-roam/v1/sessions";
+import { chord } from "@earendil-works/a-pi-roam/v1/worker";
+import { answered, defineTool, getThingWith, type Holding, ROLE_FIX } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import {
 	Answers,
 	Cursor,

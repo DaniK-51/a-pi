@@ -15,8 +15,8 @@
 // `test/conversation-figures.test.ts` pins them to the originals. The clean fix is Durable publishing its measure in
 // the conversation's view, which needs Mario's yes (a Durable change).
 
-import type { Spend } from "@dani-k-51/a-pi-roam/v1/sessions";
-import type { AssistantMessage, EntryRecord, TranscriptItem } from "@dani-k-51/a-pi-roam/v1/web";
+import type { Spend } from "@earendil-works/a-pi-roam/v1/sessions";
+import type { AssistantMessage, EntryRecord, TranscriptItem } from "@earendil-works/a-pi-roam/v1/web";
 
 /** One conversation's row of the session's spend. */
 export type ConversationSpend = Spend["conversations"][number];

@@ -3,7 +3,7 @@
 // `--yes` skips the question, and without a terminal and without `--yes` it is refused. Only a running server installs:
 // a stopped Pi says how else to add a source. The exit is 1 when the answer says it failed (`sourceAnswer`'s rule).
 
-import type { Artifact, JsonValue } from "@dani-k-51/a-pi-roam/v1";
+import type { Artifact, JsonValue } from "@earendil-works/a-pi-roam/v1";
 import type { Reply, ServerAnswer, ServerRequest } from "./local-socket.ts";
 import type { CommandRun } from "./plugin-kit/commands.ts";
 

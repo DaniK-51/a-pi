@@ -1,6 +1,6 @@
 import { Buffer } from "node:buffer";
-import type { AgentTool } from "@dani-k-51/a-pi-agent-core";
-import { fauxAssistantMessage, fauxToolCall } from "@dani-k-51/a-pi-ai";
+import type { AgentTool } from "@earendil-works/a-pi-agent-core";
+import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/a-pi-ai";
 import { Type } from "typebox";
 import { afterEach, describe, expect, it } from "vitest";
 import type { BashOperations } from "../../src/core/tools/bash.ts";

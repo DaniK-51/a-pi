@@ -58,7 +58,7 @@ import {
 	until,
 	viewer,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	type Applied,
 	type Converted,
@@ -69,8 +69,8 @@ import {
 	policySnapshot,
 	ServerRuntime,
 	thingServer,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { type PagePerson, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { type PagePerson, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { editorIn } from "../../src/api/v1/testing/kind-server.ts";
 import { PolicySnapshots, ThingsStore } from "../../src/things/contract.server.ts";
 import { FilePolicy } from "../../src/things/file-policy.ts";

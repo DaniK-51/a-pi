@@ -2,8 +2,8 @@
 // (a press moves the focus to the button: the element focused at the pointer's down is where the menu's commands are
 // found), after its placer's `onPress` (a drawer closing first).
 
-import { Button, IconButton, Stack, Tooltip } from "@dani-k-51/elanor-react";
-import { SearchIcon, useMessageText, useNarrowViewport } from "@dani-k-51/a-pi-roam/v1/web";
+import { Button, IconButton, Stack, Tooltip } from "@earendil-works/elanor-react";
+import { SearchIcon, useMessageText, useNarrowViewport } from "@earendil-works/a-pi-roam/v1/web";
 import { type ReactNode, useRef } from "react";
 import { OpenMenu } from "./contract.web.ts";
 import { FirstKeyCaps } from "./key-caps.tsx";

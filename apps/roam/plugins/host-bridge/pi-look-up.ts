@@ -14,8 +14,8 @@ import {
 	type PiRoamPrincipal,
 	type Static,
 	str,
-} from "@dani-k-51/a-pi-roam/v1";
-import { PiRelays, ServerCommands } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { PiRelays, ServerCommands } from "@earendil-works/a-pi-roam/v1/server";
 import { hostBridgePlugin } from "./plugin.ts";
 
 /**

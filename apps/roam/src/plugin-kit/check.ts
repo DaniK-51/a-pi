@@ -6,9 +6,9 @@
 
 import { readdir, readFile, stat } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
-import type { Context } from "@dani-k-51/chord/context";
-import type { Plugin } from "@dani-k-51/chord/plugins";
-import { changelogSince, dashedNameWarning } from "@dani-k-51/a-pi-roam/v1";
+import type { Context } from "@earendil-works/chord/context";
+import type { Plugin } from "@earendil-works/chord/plugins";
+import { changelogSince, dashedNameWarning } from "@earendil-works/a-pi-roam/v1";
 import { KINDS } from "../app.ts";
 import { HOST_PACKAGES, hostDependencyIn } from "../host-packages.ts";
 import { type PluginLocation, pluginLocation, readPluginFile } from "../plugin-files.ts";
@@ -202,7 +202,7 @@ function unread(
 
 /**
  * One effective package (`dir`, holding `plugins`): `package.json` (a trust boundary) parses and is `type: module`;
- * `@dani-k-51/a-pi-roam` a fitting peer and a dev dependency, no host package installed (there and at a workspace's
+ * `@earendil-works/a-pi-roam` a fitting peer and a dev dependency, no host package installed (there and at a workspace's
  * install top); its `exports` name files, expose no `own*.ts` and each plugin's contracts; a one-plugin package's
  * version is its manifest's (`only`); the metadata npm finds it by (`checkMetadata`); its tsconfig extends Pi Roam's
  * tsconfig base.
@@ -280,7 +280,7 @@ async function packageJson(path: string, findings: Findings): Promise<Record<str
 }
 
 /**
- * An error when `pkg` (at `path`) installs `@dani-k-51/a-pi-roam` or a host package, as the sources' install refuses
+ * An error when `pkg` (at `path`) installs `@earendil-works/a-pi-roam` or a host package, as the sources' install refuses
  * it.
  */
 function hostDependencies(path: string, pkg: Record<string, unknown>, findings: Findings): void {

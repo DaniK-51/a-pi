@@ -9,10 +9,10 @@ import {
 	pathSegments,
 	resolvedPath,
 	segmentsPath,
-} from "@dani-k-51/a-pi-roam/v1";
-import { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
-import type { RouteShape } from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1";
+import { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
+import type { RouteShape } from "@earendil-works/a-pi-roam/v1/web";
 
 /** A machine and a full path on it: where the pane shows. */
 export type FilesSpot = { readonly machine: MachineId; readonly path: string };

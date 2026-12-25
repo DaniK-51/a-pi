@@ -4,8 +4,8 @@
  * Run with: node --import ./src/experimental/source-resolver.ts test/streaming-render-debug.ts
  */
 
-import type { AssistantMessage } from "@dani-k-51/a-pi-ai";
-import { ProcessTerminal, type TUI, TuiMainScreen } from "@dani-k-51/a-pi-tui";
+import type { AssistantMessage } from "@earendil-works/a-pi-ai";
+import { ProcessTerminal, type TUI, TuiMainScreen } from "@earendil-works/a-pi-tui";
 import { readFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";

@@ -3,9 +3,9 @@
 // and each comment: the document's words it is about (as the server read them at the send), or that they were deleted,
 // and what it says. An entry stored before documents had a live text draws the same (its version is not shown).
 
-import { thingMentionType } from "@dani-k-51/a-pi-roam/v1/mentions";
-import { useMessages } from "@dani-k-51/a-pi-roam/v1/web";
-import { type EntryRendererProps, MessageMention } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { thingMentionType } from "@earendil-works/a-pi-roam/v1/mentions";
+import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { type EntryRendererProps, MessageMention } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { useMemo } from "react";
 import { rowKeys } from "./comments.tsx";
 import { type DocumentCommentsData, DocumentKind } from "./contract.ts";

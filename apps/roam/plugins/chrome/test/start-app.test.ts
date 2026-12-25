@@ -2,9 +2,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { CodingApp } from "@dani-k-51/a-pi-roam/v1/coding";
-import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { CodingApp } from "@earendil-works/a-pi-roam/v1/coding";
+import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
 import { meOver } from "./chrome-page.ts";
 
 const START = "[data-preferences] [data-start-app]";

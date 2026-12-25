@@ -2,8 +2,8 @@
 
 import { describe, it } from "node:test";
 // `/v1` first: it re-exports the things plugin's shared modules, which import it in turn (target §2).
-import "@dani-k-51/a-pi-roam/v1";
-import { thingsMessages as messages } from "@dani-k-51/a-pi-roam/v1";
+import "@earendil-works/a-pi-roam/v1";
+import { thingsMessages as messages } from "@earendil-works/a-pi-roam/v1";
 import { checkCatalog } from "./catalog.ts";
 
 describe("the things plugin's messages", () => {

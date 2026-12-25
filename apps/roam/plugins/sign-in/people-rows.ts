@@ -9,7 +9,7 @@ import {
 	type FollowAttach,
 	type FollowObserver,
 	type PersonId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import type { PersonSignIns } from "./contract.ts";
 
 /** A sign-in as the count reads it: its person and its last use. */

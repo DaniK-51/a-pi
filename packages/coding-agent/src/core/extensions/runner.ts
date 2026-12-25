@@ -2,15 +2,15 @@
  * Extension runner - executes extensions and manages their lifecycle.
  */
 
-import type { AgentMessage, AgentTool } from "@dani-k-51/a-pi-agent-core";
+import type { AgentMessage, AgentTool } from "@earendil-works/a-pi-agent-core";
 import {
 	getCurrentSystemMessage,
 	type ImageContent,
 	type Model,
 	type Provider,
 	type ProviderHeaders,
-} from "@dani-k-51/a-pi-ai";
-import type { KeyId } from "@dani-k-51/a-pi-tui";
+} from "@earendil-works/a-pi-ai";
+import type { KeyId } from "@earendil-works/a-pi-tui";
 import { type Theme, theme } from "../../modes/interactive/theme/theme.ts";
 import type { CacheWarmingAction } from "../cache-warmer.ts";
 import type { ResourceDiagnostic } from "../diagnostics.ts";

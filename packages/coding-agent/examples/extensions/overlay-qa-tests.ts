@@ -19,9 +19,9 @@
  *   /overlay-streaming  - Multiple input panels with simulated streaming (Tab to cycle focus)
  */
 
-import type { ExtensionAPI, ExtensionCommandContext, Theme } from "@dani-k-51/a-pi-coding-agent";
-import type { Component, OverlayAnchor, OverlayHandle, OverlayOptions, TUI } from "@dani-k-51/a-pi-tui";
-import { decodePrintableKey, Input, matchesKey, truncateToWidth, visibleWidth } from "@dani-k-51/a-pi-tui";
+import type { ExtensionAPI, ExtensionCommandContext, Theme } from "@earendil-works/a-pi-coding-agent";
+import type { Component, OverlayAnchor, OverlayHandle, OverlayOptions, TUI } from "@earendil-works/a-pi-tui";
+import { decodePrintableKey, Input, matchesKey, truncateToWidth, visibleWidth } from "@earendil-works/a-pi-tui";
 import { spawn } from "child_process";
 
 // Global handle for toggle demo (in real code, use a more elegant pattern)

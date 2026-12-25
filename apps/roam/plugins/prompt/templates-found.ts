@@ -5,7 +5,7 @@
 // are taken by name, so the same files give the same list. Only an absence means "nothing there": any other failure
 // fails the look. Each path is full, as the worker reads the file.
 
-import type { Context } from "@dani-k-51/a-pi-roam/v1";
+import type { Context } from "@earendil-works/a-pi-roam/v1";
 import { answered, entriesOf, present, type Where } from "./machine-paths.ts";
 import type { WatchTarget } from "./project-context.ts";
 import { templateFile } from "./template-file.ts";

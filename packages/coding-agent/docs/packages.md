@@ -103,10 +103,10 @@ Put runtime packages imported by extensions in `dependencies`. A-Pi installs pac
 
 A-Pi supplies these packages to extensions and skills:
 
-- `@dani-k-51/a-pi-ai`
-- `@dani-k-51/a-pi-agent-core`
-- `@dani-k-51/a-pi-coding-agent`
-- `@dani-k-51/a-pi-tui`
+- `@earendil-works/a-pi-ai`
+- `@earendil-works/a-pi-agent-core`
+- `@earendil-works/a-pi-coding-agent`
+- `@earendil-works/a-pi-tui`
 - `typebox`
 
 Declare the host-provided packages listed above in `peerDependencies` with a `"*"` range and do not bundle them. A-Pi suppresses automatic peer installation for managed npm packages and git packages installed with npm, pnpm, or Bun. Local packages are not installed or modified, so their dependency tree remains the package author's responsibility.

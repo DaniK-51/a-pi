@@ -33,9 +33,9 @@ import {
 	str,
 	union,
 	type Writable,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { AttemptId } from "@dani-k-51/a-pi-roam/v1/auth";
-import type { CredentialInteraction } from "@dani-k-51/a-pi-roam/v1/server/auth";
+} from "@earendil-works/a-pi-roam/v1";
+import type { AttemptId } from "@earendil-works/a-pi-roam/v1/auth";
+import type { CredentialInteraction } from "@earendil-works/a-pi-roam/v1/server/auth";
 import type { Claim } from "./account-sign-in.ts";
 import { messages } from "./messages.ts";
 import { isRadiusError, nameOf, problemOf } from "./problems.ts";

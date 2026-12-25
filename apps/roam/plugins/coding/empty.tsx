@@ -1,6 +1,6 @@
 // The coding app's empty states: one line of text on Elanor's `EmptyState`, with optional actions below it.
 
-import { EmptyState } from "@dani-k-51/elanor-react";
+import { EmptyState } from "@earendil-works/elanor-react";
 import type { ReactNode } from "react";
 
 /** An empty state with `text`, and `children` (buttons) as its actions. */

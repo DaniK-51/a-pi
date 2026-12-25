@@ -13,9 +13,9 @@
 // Run from apps/roam with Node 26, on an otherwise idle machine (or `bench:compare`): node --conditions=source
 // --disable-warning=ExperimentalWarning bench/deletion.ts
 
-import { BACKGROUND_CONTEXT as context, defineFacet, method, plugin, type ThingId } from "@dani-k-51/a-pi-roam/v1";
-import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, defineFacet, method, plugin, type ThingId } from "@earendil-works/a-pi-roam/v1";
+import { thingServer } from "@earendil-works/a-pi-roam/v1/server";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { thingsHost } from "../src/api/v1/testing/things-host.ts";
 import { eventually } from "../src/api/v1/testing/waits.ts";
 import { type RunningCalls, ThingCalls } from "../src/things/calls.ts";

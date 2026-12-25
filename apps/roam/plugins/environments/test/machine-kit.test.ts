@@ -5,9 +5,9 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { FolderPath } from "@dani-k-51/a-pi-roam/v1";
-import { piEnvDaemons } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, machineConnectorCases } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { FolderPath } from "@earendil-works/a-pi-roam/v1";
+import { piEnvDaemons } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, machineConnectorCases } from "@earendil-works/a-pi-roam/v1/testing";
 import { Machine } from "../contract.ts";
 import type { LocalMode } from "../local-mode.ts";
 import { thisDeviceConnector } from "../this-device.ts";

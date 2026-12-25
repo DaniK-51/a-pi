@@ -16,7 +16,7 @@ import type {
 	AgentToolUpdateCallback,
 	ThinkingLevel,
 	ToolExecutionMode,
-} from "@dani-k-51/a-pi-agent-core";
+} from "@earendil-works/a-pi-agent-core";
 import type {
 	Api,
 	AssistantMessageEvent,
@@ -41,7 +41,7 @@ import type {
 	ToolResultMessage,
 	TranscriptContext,
 	Usage,
-} from "@dani-k-51/a-pi-ai";
+} from "@earendil-works/a-pi-ai";
 import type {
 	AutocompleteItem,
 	AutocompleteProvider,
@@ -54,7 +54,7 @@ import type {
 	OverlayOptions,
 	ProgramStatus,
 	TUI,
-} from "@dani-k-51/a-pi-tui";
+} from "@earendil-works/a-pi-tui";
 import type { Static, TSchema } from "typebox";
 import type { Theme } from "../../modes/interactive/theme/theme.ts";
 import type { BashResult } from "../bash-executor.ts";
@@ -282,12 +282,12 @@ export interface ExtensionUIContext {
 	 * - `keybindings`: KeybindingsManager for app-level keybindings
 	 *
 	 * For full app keybinding support (escape, ctrl+d, model switching, etc.),
-	 * extend `CustomEditor` from `@dani-k-51/a-pi-coding-agent` and call
+	 * extend `CustomEditor` from `@earendil-works/a-pi-coding-agent` and call
 	 * `super.handleInput(data)` for keys you don't handle.
 	 *
 	 * @example
 	 * ```ts
-	 * import { CustomEditor } from "@dani-k-51/a-pi-coding-agent";
+	 * import { CustomEditor } from "@earendil-works/a-pi-coding-agent";
 	 *
 	 * class VimEditor extends CustomEditor {
 	 *   private mode: "normal" | "insert" = "insert";

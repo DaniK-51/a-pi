@@ -8,7 +8,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { INVITE_PATH } from "@dani-k-51/a-pi-roam/v1";
+import { INVITE_PATH } from "@earendil-works/a-pi-roam/v1";
 import { ORGANIZATION } from "../../../test/radius-stand-in.ts";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { heartbeat } from "../remote-link.ts";

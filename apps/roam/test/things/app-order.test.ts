@@ -13,10 +13,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import "@dani-k-51/a-pi-roam/v1";
-import type { KindName, PathRow } from "@dani-k-51/a-pi-roam/v1";
-import type { RegisteredApp, RegisteredApps } from "@dani-k-51/a-pi-roam/v1/web";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import "@earendil-works/a-pi-roam/v1";
+import type { KindName, PathRow } from "@earendil-works/a-pi-roam/v1";
+import type { RegisteredApp, RegisteredApps } from "@earendil-works/a-pi-roam/v1/web";
 import type { RouteOf } from "../../src/api/v1/web/route.ts";
 import { appOfLink, arrivalOf, pickApp, pickHomeApp } from "../../src/things/app-order.ts";
 

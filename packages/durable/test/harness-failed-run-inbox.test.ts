@@ -1,5 +1,5 @@
-import { type FauxResponseStep, fauxAssistantMessage } from "@dani-k-51/a-pi-ai";
-import { type AfterFailedRun, AssistantEntry, MemoryStorage } from "@dani-k-51/a-pi-durable";
+import { type FauxResponseStep, fauxAssistantMessage } from "@earendil-works/a-pi-ai";
+import { type AfterFailedRun, AssistantEntry, MemoryStorage } from "@earendil-works/a-pi-durable";
 import { describe, expect, it } from "vitest";
 import { chatSetup, openChat, textOf } from "./chat-support.ts";
 import { context } from "./session-support.ts";

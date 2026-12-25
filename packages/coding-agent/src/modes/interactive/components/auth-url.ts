@@ -1,4 +1,4 @@
-import { Container, hyperlink, Text, type TUI } from "@dani-k-51/a-pi-tui";
+import { Container, hyperlink, Text, type TUI } from "@earendil-works/a-pi-tui";
 import { copyToClipboard } from "../../../utils/clipboard.ts";
 import { theme } from "../theme/theme.ts";
 import { keyHint } from "./keybinding-hints.ts";

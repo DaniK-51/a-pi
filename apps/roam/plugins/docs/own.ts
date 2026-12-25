@@ -17,8 +17,8 @@ import {
 	type Static,
 	str,
 	union,
-} from "@dani-k-51/a-pi-roam/v1";
-import { PluginEntryState } from "@dani-k-51/a-pi-roam/v1/control";
+} from "@earendil-works/a-pi-roam/v1";
+import { PluginEntryState } from "@earendil-works/a-pi-roam/v1/control";
 import { docsPlugin } from "./plugin.ts";
 
 /** A doc's id: a plugin's name (its README), `<name>:<topic>` (a file of its `docs/`), or `pi:<topic>` (the base's). */

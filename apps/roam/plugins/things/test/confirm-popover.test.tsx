@@ -7,10 +7,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { Tooltip } from "@dani-k-51/elanor-react";
-import type { Context } from "@dani-k-51/a-pi-roam/v1";
-import { type ComponentPage, closePage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { navigate } from "@dani-k-51/a-pi-roam/v1/web";
+import { Tooltip } from "@earendil-works/elanor-react";
+import type { Context } from "@earendil-works/a-pi-roam/v1";
+import { type ComponentPage, closePage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { navigate } from "@earendil-works/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import type { ComponentProps } from "react";
 import { ConfirmPopover } from "../confirm-popover.tsx";

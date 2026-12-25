@@ -7,10 +7,10 @@
 // keeps their finished one, under the key its own target gives; `signOut` drops one by its key. Pi's switches may come
 // from the files, and a lock there withholds Edit (`policy`, target §4 "Policy").
 
-import type { FacetHost, PiRoamPrincipal } from "@dani-k-51/a-pi-roam/v1";
-import { type Applied, Things, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
-import { CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
-import { checkMachine, machineAnswer } from "@dani-k-51/a-pi-roam/v1/server/environments";
+import type { FacetHost, PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
+import { type Applied, Things, thingServer } from "@earendil-works/a-pi-roam/v1/server";
+import { CredentialSignIns } from "@earendil-works/a-pi-roam/v1/server/auth";
+import { checkMachine, machineAnswer } from "@earendil-works/a-pi-roam/v1/server/environments";
 import { type FileTarget, targetKey } from "./credential.ts";
 import { McpFileCredentials } from "./file-credentials.ts";
 import { FIRST_SWITCHES, McpFilesKind, SWITCHES } from "./files-kind.ts";

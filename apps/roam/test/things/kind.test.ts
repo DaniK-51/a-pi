@@ -22,7 +22,7 @@ import {
 	type ThingKind,
 	tickMapping,
 	ticksOf,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 
 const testNames = plugin("test");
 

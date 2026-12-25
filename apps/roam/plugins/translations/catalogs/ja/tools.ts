@@ -1,7 +1,7 @@
 // Japanese catalog for pi.tools.
 
-import { formatNumber, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
-import type { messages } from "@dani-k-51/a-pi-roam/v1/tools";
+import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/a-pi-roam/v1";
+import type { messages } from "@earendil-works/a-pi-roam/v1/tools";
 
 export const catalog = {
 	namespace: "pi.tools",

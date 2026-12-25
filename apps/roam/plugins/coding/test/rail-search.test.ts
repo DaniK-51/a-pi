@@ -2,12 +2,12 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { CodingApp } from "@dani-k-51/a-pi-roam/v1/coding";
-import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { type SearchHit, SessionSearch } from "@dani-k-51/a-pi-roam/v1/search";
-import { ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { CodingApp } from "@earendil-works/a-pi-roam/v1/coding";
+import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { type SearchHit, SessionSearch } from "@earendil-works/a-pi-roam/v1/search";
+import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	type Browser,
@@ -17,7 +17,7 @@ import {
 	PHONE,
 	ROOT_CONVERSATION,
 	SHOTS,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { type CodingWorld, codingWorld } from "../../../test/coding-world.ts";
 import { pathTo } from "../../../test/page-tools.ts";
 import { TranscriptAnswer } from "../../../test/plugins/transcript-answer/contract.ts";

@@ -1,7 +1,7 @@
 // The environments plugin's own names for its server facet, which its server code shares: not its public API (its
 // contract files), so no other plugin imports them.
 
-import { FolderPath, method, nul, obj, str, TypedPath, union, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { FolderPath, method, nul, obj, str, TypedPath, union, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import { MachineId } from "./contract.ts";
 import { environmentsPlugin } from "./plugin.ts";
 

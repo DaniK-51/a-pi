@@ -12,9 +12,9 @@ import {
 	plugin,
 	type ThingId,
 	viewer,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ServerRuntime, thingServer, workspaceServer } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, standInConfig } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ServerRuntime, thingServer, workspaceServer } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, standInConfig } from "@earendil-works/a-pi-roam/v1/testing";
 
 const testNames = plugin("test");
 

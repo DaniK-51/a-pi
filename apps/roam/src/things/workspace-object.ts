@@ -32,8 +32,8 @@ import {
 	type Watchable,
 	WorkspaceId,
 	whileFollowed,
-} from "@dani-k-51/a-pi-roam/v1";
-import { callerKey } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { callerKey } from "@earendil-works/a-pi-roam/v1/server";
 import { DENIED } from "./admission.ts";
 import type { WorkspaceLine } from "./caches.ts";
 import { actorOfPrincipal, callerOfKey, callerOfPrincipal, SERVER, sourceOfPrincipal } from "./callers.ts";

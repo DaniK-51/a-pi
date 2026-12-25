@@ -36,7 +36,7 @@ import {
 	type Watchable,
 	type WorkspaceId,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	type ConfigEntryReport,
 	type ConfigFileDef,

@@ -1,4 +1,4 @@
-// The coding app's own registries and view tokens (`@dani-k-51/a-pi-roam/v1/web/coding`, target §19, §20).
+// The coding app's own registries and view tokens (`@earendil-works/a-pi-roam/v1/web/coding`, target §19, §20).
 // Page-only: entries carry components. The rail's look is component tokens that only render a model (the rail's
 // headless `rail-model.ts`, the foot's `rail-foot.tsx`), so every rule lives in the model; a plugin replaces one
 // through `Components`, the first declared replacement in plugin order winning. The start composer, the session frame
@@ -13,8 +13,8 @@ import type {
 	SessionId,
 	ThingId,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type Links, type PreHold, plugin, type Target } from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1";
+import { type Links, type PreHold, plugin, type Target } from "@earendil-works/a-pi-roam/v1/web";
 import type { ComponentType } from "react";
 import { codingPlugin } from "./plugin.ts";
 import type { RailFootModel } from "./rail-foot.tsx";

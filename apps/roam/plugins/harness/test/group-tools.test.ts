@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
 import { type ShareWorld, shareWorld } from "./share-world.ts";
 
 let w: ShareWorld;

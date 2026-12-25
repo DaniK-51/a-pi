@@ -5,8 +5,8 @@
 // button: it selects that line of its side for a comment, Shift extends the selection. The review's threads and the
 // comment being written show under the row they belong to.
 
-import type { CodeToken } from "@dani-k-51/elanor-react";
-import { CodeLines, type ShownLines, useCodeColors, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import type { CodeToken } from "@earendil-works/elanor-react";
+import { CodeLines, type ShownLines, useCodeColors, useMessages } from "@earendil-works/a-pi-roam/v1/web";
 import { memo, type ReactNode, useCallback, useMemo, useState } from "react";
 import type { Side } from "./contract.ts";
 import { messages } from "./messages.ts";

@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { KindName, ThingListRow } from "@dani-k-51/a-pi-roam/v1";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import { inEffectOf, overrideStateOf } from "@dani-k-51/a-pi-roam/v1/web";
+import type { KindName, ThingListRow } from "@earendil-works/a-pi-roam/v1";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { inEffectOf, overrideStateOf } from "@earendil-works/a-pi-roam/v1/web";
 
 const DEFAULTS = ids.kind("pi.sessions.defaults");
 const DOCUMENT = ids.kind("pi.markdown-documents.document");

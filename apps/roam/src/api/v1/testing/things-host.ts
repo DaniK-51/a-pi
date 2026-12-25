@@ -9,7 +9,7 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
-import { openNodeSqliteDatabase } from "@dani-k-51/chord/sqlite/node";
+import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT,
 	type ChordStore,
@@ -24,9 +24,9 @@ import {
 	type PluginFacet,
 	Server,
 	sqliteBackend,
-} from "@dani-k-51/a-pi-roam/v1";
-import { callerKey, createHttp, type ServerConfig, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
-import { InMemoryTelemetryContext, NOOP_TELEMETRY_CONTEXT } from "@dani-k-51/a-pi-telemetry";
+} from "@earendil-works/a-pi-roam/v1";
+import { callerKey, createHttp, type ServerConfig, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
+import { InMemoryTelemetryContext, NOOP_TELEMETRY_CONTEXT } from "@earendil-works/a-pi-telemetry";
 import { type ConfigReader, openConfig } from "../../../config/config-reader.ts";
 import { configPlaces } from "../../../config/places.ts";
 import thingsServer from "../../../things/server.ts";

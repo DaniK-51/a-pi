@@ -1,8 +1,8 @@
 // What a terminal tool's card reads from a call: its short line ("send 1: C-c") and the terminal it used.
 // Both are a model's or a stored result's data: checked before they are read.
 
-import { checkValue, type JsonObject, type JsonValue } from "@dani-k-51/a-pi-roam/v1";
-import type { CardArgs } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { checkValue, type JsonObject, type JsonValue } from "@earendil-works/a-pi-roam/v1";
+import type { CardArgs } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { TerminalSubject } from "./contract.ts";
 import { CAPTURE_TOOL, CLOSE_TOOL, LIST_TOOL, OPEN_TOOL, READ_TOOL, SEND_TOOL } from "./tool-names.ts";
 

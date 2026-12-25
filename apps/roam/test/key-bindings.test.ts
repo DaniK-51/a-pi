@@ -9,9 +9,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { obj, plugin, type RegistryTable, str } from "@dani-k-51/a-pi-roam/v1";
-import type { Command, CommandResult } from "@dani-k-51/a-pi-roam/v1/web";
-import { bindingsOf, type KeyChange, type KeyRulesValue } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { obj, plugin, type RegistryTable, str } from "@earendil-works/a-pi-roam/v1";
+import type { Command, CommandResult } from "@earendil-works/a-pi-roam/v1/web";
+import { bindingsOf, type KeyChange, type KeyRulesValue } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { composeCommands } from "../src/api/v1/web/commands.ts";
 import { stepIndexKey } from "../src/api/v1/web/key-events.ts";
 import { collected } from "./until.ts";

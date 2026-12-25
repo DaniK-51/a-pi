@@ -6,7 +6,7 @@
 // when a run is under way (`stopConversation`), so the subagents' reports and the people's composers see it as one.
 // Every call is refused once the session's work ended.
 
-import type { EntryRecord } from "@dani-k-51/a-pi-durable";
+import type { EntryRecord } from "@earendil-works/a-pi-durable";
 import {
 	type Admission,
 	type Admit,
@@ -22,16 +22,16 @@ import {
 	type PiRoamPrincipal,
 	ResetEntry,
 	until,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	type ConversationKey,
 	conversationId,
 	type DrawnEntry,
 	type InputAuthor,
 	inputAuthor,
-} from "@dani-k-51/a-pi-roam/v1/harness";
-import { type Conversation, LiveDoc } from "@dani-k-51/a-pi-roam/v1/worker";
-import { type OpenHarness, SessionHarness, SessionSettings } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/harness";
+import { type Conversation, LiveDoc } from "@earendil-works/a-pi-roam/v1/worker";
+import { type OpenHarness, SessionHarness, SessionSettings } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { SessionControl } from "./contract.ts";
 import { stopConversation, workEnded } from "./stop.ts";
 

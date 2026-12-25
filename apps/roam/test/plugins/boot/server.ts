@@ -5,9 +5,9 @@
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { contribute, defineFacet, type PluginName, plugin, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { makeThing, ServerCommands, ServerRuntime, Things } from "@dani-k-51/a-pi-roam/v1/server";
+import { contribute, defineFacet, type PluginName, plugin, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { makeThing, ServerCommands, ServerRuntime, Things } from "@earendil-works/a-pi-roam/v1/server";
 
 export default defineFacet((host) => {
 	contribute(host, plugin("roam-test-boot").id("document"), (self) => {

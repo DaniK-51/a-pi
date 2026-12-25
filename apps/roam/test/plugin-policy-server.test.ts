@@ -13,10 +13,10 @@ import { syncBuiltinESMExports } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { CodeCache, FacetCache } from "@dani-k-51/chord/plugins";
-import { BACKGROUND_CONTEXT as context, type PluginsPolicy, withAbortSignal } from "@dani-k-51/a-pi-roam/v1";
-import { type PluginSources, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
-import { testServer } from "@dani-k-51/a-pi-roam/v1/testing";
+import { CodeCache, FacetCache } from "@earendil-works/chord/plugins";
+import { BACKGROUND_CONTEXT as context, type PluginsPolicy, withAbortSignal } from "@earendil-works/a-pi-roam/v1";
+import { type PluginSources, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
+import { testServer } from "@earendil-works/a-pi-roam/v1/testing";
 import { openConfig } from "../src/config/config-reader.ts";
 import { configPlaces, NO_ADMIN } from "../src/config/places.ts";
 import { inOneDirectory, piDirsOn } from "../src/files.ts";
@@ -38,7 +38,7 @@ import { eventually } from "./until.ts";
 const CODE = new CodeCache(join(tmpdir(), "a-pi-roam-policy-code"));
 
 /** A facet that does nothing. */
-const FACET = 'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const FACET = 'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 describe("the device policy over plugins on a running server", () => {
 	it("loads the owner's roots without a device policy, and says what the device policy's edits would change", async (t) => {
@@ -566,7 +566,7 @@ describe("the owner's plugin roots on a running server", () => {
 			await mkdir(dir, { recursive: true });
 			await writeFile(
 				join(dir, "server.ts"),
-				'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
+				'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
 			);
 			await writeFile(
 				join(dir, "plugin.json"),

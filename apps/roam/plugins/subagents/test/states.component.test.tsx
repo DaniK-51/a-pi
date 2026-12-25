@@ -9,8 +9,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { DESKTOP, PHONE, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { DESKTOP, PHONE, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
 import { waitFor } from "@testing-library/dom";
 import { present } from "../../../test/world-page.tsx";
 import { HOSTS, opened } from "./subagents-page.ts";

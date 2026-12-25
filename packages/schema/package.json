@@ -1,5 +1,5 @@
 {
-	"name": "@dani-k-51/a-pi-schema",
+	"name": "@earendil-works/a-pi-schema",
 	"version": "1.11.0",
 	"description": "JSON Schema validation without eval: drafts 2020-12 and 7, compiled into plain closures",
 	"type": "module",

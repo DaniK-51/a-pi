@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, contribute, defineFacet, type SessionId } from "@dani-k-51/a-pi-roam/v1";
-import type { RadiusAccessValue } from "@dani-k-51/a-pi-roam/v1/server/radius";
+import { BACKGROUND_CONTEXT as context, contribute, defineFacet, type SessionId } from "@earendil-works/a-pi-roam/v1";
+import type { RadiusAccessValue } from "@earendil-works/a-pi-roam/v1/server/radius";
 import type { DeviceId } from "../own.ts";
 import { radiusTarget } from "../radius.ts";
 import { BackupTargets, openChoice } from "../targets.ts";

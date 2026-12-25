@@ -1,7 +1,7 @@
 // The hub app's piece of the address: none is its main area (the focused team's own piece follows), `~settings` the
 // focused level's settings screen.
 
-import type { RouteShape } from "@dani-k-51/a-pi-roam/v1/web";
+import type { RouteShape } from "@earendil-works/a-pi-roam/v1/web";
 
 /** What the hub app shows: its main area, or the focused level's settings screen. */
 export type HubMode = "main" | "settings";

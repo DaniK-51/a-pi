@@ -16,8 +16,8 @@ import {
 	type Reference,
 	reportError,
 	type TableItem,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Things } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { Things } from "@earendil-works/a-pi-roam/v1/server";
 import { type ModelDefinitionSource, ModelDefinitions } from "./contract.server.ts";
 import {
 	type ModelInfo,

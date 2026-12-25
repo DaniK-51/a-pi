@@ -3,8 +3,8 @@
  * Validates that the faux provider and session factory work correctly.
  */
 
-import type { AgentTool } from "@dani-k-51/a-pi-agent-core";
-import type { AssistantMessage } from "@dani-k-51/a-pi-ai";
+import type { AgentTool } from "@earendil-works/a-pi-agent-core";
+import type { AssistantMessage } from "@earendil-works/a-pi-ai";
 import { Type } from "typebox";
 import { afterEach, describe, expect, it } from "vitest";
 import { createHarness, createHarnessWithExtensions, type Harness } from "./test-harness.ts";

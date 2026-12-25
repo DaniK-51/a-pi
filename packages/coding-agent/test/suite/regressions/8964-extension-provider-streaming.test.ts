@@ -1,5 +1,5 @@
-import { type AssistantMessage, fauxAssistantMessage, fauxProvider } from "@dani-k-51/a-pi-ai";
-import { getApiProvider } from "@dani-k-51/a-pi-ai/compat";
+import { type AssistantMessage, fauxAssistantMessage, fauxProvider } from "@earendil-works/a-pi-ai";
+import { getApiProvider } from "@earendil-works/a-pi-ai/compat";
 import { expect, it } from "vitest";
 import { createHarness } from "../harness.ts";
 

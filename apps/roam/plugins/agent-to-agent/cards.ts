@@ -2,8 +2,8 @@
 // words, running and done; a send's step shows its message's first line under it, an inbox's says whether it read or
 // set one.
 
-import { agentTool, type FacetSelf } from "@dani-k-51/a-pi-roam/v1";
-import { type CardCall, toolCard } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { agentTool, type FacetSelf } from "@earendil-works/a-pi-roam/v1";
+import { type CardCall, toolCard } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { MessagesKind } from "./contract.ts";
 import { messages } from "./messages.ts";
 

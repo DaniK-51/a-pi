@@ -21,17 +21,17 @@
 // its machine's `Files`): a path is placed there from its form and drawn as a file mention at once, and asked of the
 // machine only when its chip is pressed (`filePathReading`); outside a session it shows as written.
 
-import type { FacetSelf, SessionId } from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
-import type { MentionScope, MentionWhere } from "@dani-k-51/a-pi-roam/v1/mentions";
-import { DescriptionIcon, useAction, useMessages, useNames, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
+import type { FacetSelf, SessionId } from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
+import type { MentionScope, MentionWhere } from "@earendil-works/a-pi-roam/v1/mentions";
+import { DescriptionIcon, useAction, useMessages, useNames, useWorkspace } from "@earendil-works/a-pi-roam/v1/web";
 import {
 	mentionType,
 	type PathReaderProps,
 	type SourceProps,
 	useMentionSearch,
-} from "@dani-k-51/a-pi-roam/v1/web/mentions";
+} from "@earendil-works/a-pi-roam/v1/web/mentions";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useFailureText } from "./failure-text.ts";
 import { FileChip } from "./file-chip.tsx";

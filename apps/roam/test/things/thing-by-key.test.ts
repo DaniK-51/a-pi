@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type KindName, namedThing, uuidv7, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { keyedThingId } from "@dani-k-51/a-pi-roam/v1/server";
+import { type KindName, namedThing, uuidv7, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { keyedThingId } from "@earendil-works/a-pi-roam/v1/server";
 import { derivedId } from "../../src/things/keyed-make.ts";
 
 describe("namedThing", () => {

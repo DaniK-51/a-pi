@@ -19,9 +19,9 @@ import {
 	type SessionId,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Machine } from "@dani-k-51/a-pi-roam/v1/environments";
-import { builtInPlugin, ids, pluginFacet, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
+import { builtInPlugin, ids, pluginFacet, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { type SessionsServer, sessionsServer, withMachines } from "../../../test/sessions-server.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { bySession } from "../file-board.ts";

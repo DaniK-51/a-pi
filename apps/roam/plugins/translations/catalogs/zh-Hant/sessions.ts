@@ -1,7 +1,7 @@
 // Traditional Chinese catalog for pi.sessions.
 
-import { formatNumber, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
-import type { messages } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/a-pi-roam/v1";
+import type { messages } from "@earendil-works/a-pi-roam/v1/sessions";
 import { afterHan, beforeHan, spaced } from "./spacing.ts";
 
 export const catalog = {

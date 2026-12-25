@@ -8,7 +8,7 @@
 // new block whose grammar is loaded colors at once, before paint, so a step opened or mounted again shows no plain
 // frame.
 
-import type { HighlightedLines } from "@dani-k-51/elanor-react";
+import type { HighlightedLines } from "@earendil-works/elanor-react";
 import { createContext, use, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { BACKGROUND_CONTEXT, reportError } from "../index.ts";
 

@@ -1,9 +1,9 @@
 // The subagents plugin's web facet: the subagent tools' look, Settings part and make step, its texts and the page's
 // subagents (target §9): the summary and its list, a subagent's tab in a session's area, the conversation commands.
 
-import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
-import { Components, componentOf, SmartToyIcon, thingPage } from "@dani-k-51/a-pi-roam/v1/web";
-import { SessionParts, sidePart, toolCard } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
+import { Components, componentOf, SmartToyIcon, thingPage } from "@earendil-works/a-pi-roam/v1/web";
+import { SessionParts, sidePart, toolCard } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { spawnCard, subagentCard } from "./card.tsx";
 import { SubagentToolsKind } from "./contract.ts";
 import { ConversationCommands, SubagentPane, SubagentsBar } from "./contract.web.ts";

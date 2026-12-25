@@ -3,17 +3,17 @@
 // so a session made in the project starts in its folder: the one thing a project comes with. The maker must still use
 // that machine at the commit, and the model must be one a new session's agents there are offered.
 
-import { type Ctx, type FacetHost, forbidden, type PiRoamPrincipal } from "@dani-k-51/a-pi-roam/v1";
-import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { callerOf, OneThing, type Requirement, Things, workspaceServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { type Ctx, type FacetHost, forbidden, type PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { callerOf, OneThing, type Requirement, Things, workspaceServer } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	checkMachine,
 	machineAnswer,
 	machineTick,
 	placedLocation,
-} from "@dani-k-51/a-pi-roam/v1/server/environments";
-import { modelOfferedCheck, nearestDefaults } from "@dani-k-51/a-pi-roam/v1/server/sessions";
-import { type SessionDefaults, SessionDefaultsKind } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1/server/environments";
+import { modelOfferedCheck, nearestDefaults } from "@earendil-works/a-pi-roam/v1/server/sessions";
+import { type SessionDefaults, SessionDefaultsKind } from "@earendil-works/a-pi-roam/v1/sessions";
 import { Project } from "./contract.ts";
 import { messages } from "./messages.ts";
 

@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -15,7 +15,7 @@ import {
 	openPage,
 	PHONE,
 	SHOTS,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { meOver } from "../../../test/page-tools.ts";
 import { signInRadius } from "../../../test/radius-stand-in.ts";
 import { type FakeRelay, SHELL, startRelay } from "./fake-relay.ts";

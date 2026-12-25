@@ -30,29 +30,29 @@ test("pins published and private dependencies without touching registry aliases,
 	const root = await mkdtemp(join(tmpdir(), "pi-sync-versions-"));
 	try {
 		await writeManifest(root, "packages/ai", {
-			name: "@dani-k-51/a-pi-ai",
+			name: "@earendil-works/a-pi-ai",
 			version: "2.0.0",
 		});
 		await writeManifest(root, "packages/coding-agent", {
-			name: "@dani-k-51/a-pi-coding-agent",
+			name: "@earendil-works/a-pi-coding-agent",
 			version: "2.0.0",
 			dependencies: {
-				"@dani-k-51/a-pi-ai": "^2.0.0",
+				"@earendil-works/a-pi-ai": "^2.0.0",
 			},
 			devDependencies: {
-				"@dani-k-51/a-pi-ai": "~1.0.0",
+				"@earendil-works/a-pi-ai": "~1.0.0",
 			},
 			optionalDependencies: {
-				"@dani-k-51/a-pi-ai": "1.0.0",
+				"@earendil-works/a-pi-ai": "1.0.0",
 			},
 		});
 		await writeManifest(root, "packages/evals", {
-			name: "@dani-k-51/a-pi-evals",
+			name: "@earendil-works/a-pi-evals",
 			version: "9.9.9",
 			private: true,
 			dependencies: {
-				"@dani-k-51/a-pi-coding-agent": "^1.0.0",
-				"@mariozechner/a-pi-ai": "npm:@dani-k-51/a-pi-ai@1.0.0",
+				"@earendil-works/a-pi-coding-agent": "^1.0.0",
+				"@mariozechner/a-pi-ai": "npm:@earendil-works/a-pi-ai@1.0.0",
 			},
 		});
 		await writeManifest(root, "apps/example", {
@@ -60,14 +60,14 @@ test("pins published and private dependencies without touching registry aliases,
 			version: "0.0.1",
 			private: true,
 			dependencies: {
-				"@dani-k-51/a-pi-ai": "1.0.0",
+				"@earendil-works/a-pi-ai": "1.0.0",
 			},
 		});
 		await writeManifest(root, "apps/roam", {
-			name: "@dani-k-51/a-pi-roam",
+			name: "@earendil-works/a-pi-roam",
 			version: "1.0.0",
 			dependencies: {
-				"@dani-k-51/a-pi-ai": "1.0.0",
+				"@earendil-works/a-pi-ai": "1.0.0",
 			},
 		});
 		await writeManifest(root, "packages/coding-agent/install-lock", {
@@ -75,7 +75,7 @@ test("pins published and private dependencies without touching registry aliases,
 			version: "0.0.0",
 			private: true,
 			dependencies: {
-				"@dani-k-51/a-pi-coding-agent": "^1.0.0",
+				"@earendil-works/a-pi-coding-agent": "^1.0.0",
 			},
 		});
 
@@ -84,27 +84,27 @@ test("pins published and private dependencies without touching registry aliases,
 
 		const agentManifest = await readManifest(root, "packages/coding-agent");
 		for (const section of ["dependencies", "devDependencies", "optionalDependencies"]) {
-			assert.equal(agentManifest[section]["@dani-k-51/a-pi-ai"], "2.0.0");
+			assert.equal(agentManifest[section]["@earendil-works/a-pi-ai"], "2.0.0");
 		}
 		const evalsManifest = await readManifest(root, "packages/evals");
-		assert.equal(evalsManifest.dependencies["@dani-k-51/a-pi-coding-agent"], "2.0.0");
-		assert.equal(evalsManifest.dependencies["@mariozechner/a-pi-ai"], "npm:@dani-k-51/a-pi-ai@1.0.0");
+		assert.equal(evalsManifest.dependencies["@earendil-works/a-pi-coding-agent"], "2.0.0");
+		assert.equal(evalsManifest.dependencies["@mariozechner/a-pi-ai"], "npm:@earendil-works/a-pi-ai@1.0.0");
 		const appManifest = await readManifest(root, "apps/example");
-		assert.equal(appManifest.dependencies["@dani-k-51/a-pi-ai"], "2.0.0");
+		assert.equal(appManifest.dependencies["@earendil-works/a-pi-ai"], "2.0.0");
 		assert.equal(appManifest.version, "0.0.1");
 		// Pi Roam is published in lockstep: its version follows the packages'.
 		const piRoamManifest = await readManifest(root, "apps/roam");
 		assert.equal(piRoamManifest.version, "2.0.0");
-		assert.equal(piRoamManifest.dependencies["@dani-k-51/a-pi-ai"], "2.0.0");
+		assert.equal(piRoamManifest.dependencies["@earendil-works/a-pi-ai"], "2.0.0");
 		const generatedManifest = await readManifest(root, "packages/coding-agent/install-lock");
-		assert.equal(generatedManifest.dependencies["@dani-k-51/a-pi-coding-agent"], "^1.0.0");
+		assert.equal(generatedManifest.dependencies["@earendil-works/a-pi-coding-agent"], "^1.0.0");
 
 		const alreadySynced = runSyncVersions(root);
 		assert.equal(alreadySynced.status, 0, alreadySynced.stderr);
 		assert.match(alreadySynced.stdout, /All inter-package dependencies are already in sync/);
 
 		await writeManifest(root, "packages/ai", {
-			name: "@dani-k-51/a-pi-ai",
+			name: "@earendil-works/a-pi-ai",
 			version: "3.0.0",
 		});
 		const lockstepFailure = runSyncVersions(root);
@@ -118,12 +118,12 @@ test("syncs to the published packages only, not to private fixtures or nested co
 	const root = await mkdtemp(join(tmpdir(), "pi-sync-versions-"));
 	try {
 		await writeManifest(root, "packages/coding-agent", {
-			name: "@dani-k-51/a-pi-coding-agent",
+			name: "@earendil-works/a-pi-coding-agent",
 			version: "2.0.0",
 		});
 		// Leftover output of scripts/build-binaries.sh: a non-private copy of the manifest at an older version.
 		await writeManifest(root, "packages/coding-agent/binaries/darwin-arm64", {
-			name: "@dani-k-51/a-pi-coding-agent",
+			name: "@earendil-works/a-pi-coding-agent",
 			version: "1.0.0",
 		});
 		await writeManifest(root, "packages/chord/test/examples/deps/greeting", {
@@ -137,16 +137,16 @@ test("syncs to the published packages only, not to private fixtures or nested co
 			dependencies: { "example-greeting": "file:../../deps/greeting" },
 		});
 		await writeManifest(root, "packages/evals", {
-			name: "@dani-k-51/a-pi-evals",
+			name: "@earendil-works/a-pi-evals",
 			version: "2.0.0",
 			private: true,
-			dependencies: { "@dani-k-51/a-pi-coding-agent": "1.0.0" },
+			dependencies: { "@earendil-works/a-pi-coding-agent": "1.0.0" },
 		});
 
 		const result = runSyncVersions(root);
 		assert.equal(result.status, 0, result.stderr);
 		const evalsManifest = await readManifest(root, "packages/evals");
-		assert.equal(evalsManifest.dependencies["@dani-k-51/a-pi-coding-agent"], "2.0.0");
+		assert.equal(evalsManifest.dependencies["@earendil-works/a-pi-coding-agent"], "2.0.0");
 		const pluginManifest = await readManifest(root, "packages/chord/test/examples/plugins/report");
 		assert.equal(pluginManifest.dependencies["example-greeting"], "file:../../deps/greeting");
 	} finally {
@@ -158,7 +158,7 @@ test("writes the a-pi-ai version constant", async () => {
 	const root = await mkdtemp(join(tmpdir(), "pi-sync-versions-"));
 	try {
 		await writeManifest(root, "packages/ai", {
-			name: "@dani-k-51/a-pi-ai",
+			name: "@earendil-works/a-pi-ai",
 			version: "2.0.0",
 		});
 		const versionPath = join(root, "packages/ai/src/utils/version.ts");

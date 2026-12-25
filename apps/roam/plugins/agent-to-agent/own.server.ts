@@ -17,7 +17,7 @@ import {
 	SessionId,
 	str,
 	union,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { Inbox } from "./contract.ts";
 import { agentToAgentPlugin } from "./plugin.ts";
 

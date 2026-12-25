@@ -1,4 +1,4 @@
-import type { Usage } from "@dani-k-51/a-pi-ai/compat";
+import type { Usage } from "@earendil-works/a-pi-ai/compat";
 import { describe, expect, it } from "vitest";
 import { combineUsage } from "../src/core/usage-totals.ts";
 

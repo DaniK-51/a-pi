@@ -6,7 +6,7 @@ import {
 	type EntryId,
 	type StorageWrite,
 	type TaskId,
-} from "@dani-k-51/a-pi-durable";
+} from "@earendil-works/a-pi-durable";
 import { describe, expect, it } from "vitest";
 import {
 	context,

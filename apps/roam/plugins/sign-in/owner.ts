@@ -11,7 +11,7 @@ import {
 	epochPlus,
 	type FacetHost,
 	type PiRoamPrincipal,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	hashToken,
 	matchesHash,
@@ -19,7 +19,7 @@ import {
 	People,
 	ServerCommands,
 	ServerRuntime,
-} from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/server";
 import { asRequested } from "./base-routes.ts";
 import { browserLabel } from "./browser-label.ts";
 import { SIGN_IN_PREFIX, SignInFlow, SignInProviders } from "./contract.server.ts";

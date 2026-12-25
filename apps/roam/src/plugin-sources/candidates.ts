@@ -5,8 +5,8 @@
 // judged again without it (its old plugins' claims come back), until nothing more drops. A batch the required set
 // refuses keeps, in order, each change with which it still holds.
 
-import type { Plugin } from "@dani-k-51/chord/plugins";
-import type { PluginOrigin } from "@dani-k-51/a-pi-roam/v1";
+import type { Plugin } from "@earendil-works/chord/plugins";
+import type { PluginOrigin } from "@earendil-works/a-pi-roam/v1";
 import { type CandidateRead, type FolderVerdict, judgeFolders } from "../plugin-selection.ts";
 import type { StagedPlugin } from "./staging.ts";
 

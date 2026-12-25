@@ -14,20 +14,20 @@ import {
 	ipcLink,
 	type Link,
 	TellingLink,
-} from "@dani-k-51/chord";
-import { type Context, BACKGROUND_CONTEXT as context } from "@dani-k-51/chord/context";
+} from "@earendil-works/chord";
+import { type Context, BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
 import {
 	CodeCache,
 	createPluginRuntime,
 	type PluginRuntime,
 	type PluginScript,
-} from "@dani-k-51/chord/plugins/runtime";
-import { crossed, crossedReport, processLock } from "@dani-k-51/chord/workers";
-import { createNodePiImages } from "@dani-k-51/a-pi-durable/images/pi-images/node";
-import * as v1 from "@dani-k-51/a-pi-roam/v1";
-import { reportError, Session } from "@dani-k-51/a-pi-roam/v1";
-import * as v1worker from "@dani-k-51/a-pi-roam/v1/worker";
-import { WorkerBusy, WorkerRuntime } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/chord/plugins/runtime";
+import { crossed, crossedReport, processLock } from "@earendil-works/chord/workers";
+import { createNodePiImages } from "@earendil-works/a-pi-durable/images/pi-images/node";
+import * as v1 from "@earendil-works/a-pi-roam/v1";
+import { reportError, Session } from "@earendil-works/a-pi-roam/v1";
+import * as v1worker from "@earendil-works/a-pi-roam/v1/worker";
+import { WorkerBusy, WorkerRuntime } from "@earendil-works/a-pi-roam/v1/worker";
 import { type FromWorker, type ToWorker, workerControl, workerMessage } from "./api/v1/shared/control.ts";
 import type { PluginName, SessionId } from "./api/v1/shared/ids.ts";
 import { callerKey, type PiRoamPrincipal, SERVER, workerPrincipal } from "./app.ts";
@@ -305,7 +305,7 @@ function fatal(error: unknown): void {
  * The API's modules a session worker evaluates its plugins' worker facets with: this process's instances, by
  * specifier; never the server's module, which holds the HTTP stack.
  */
-export const WORKER_MODULES = { "@dani-k-51/a-pi-roam/v1": v1, "@dani-k-51/a-pi-roam/v1/worker": v1worker };
+export const WORKER_MODULES = { "@earendil-works/a-pi-roam/v1": v1, "@earendil-works/a-pi-roam/v1/worker": v1worker };
 
 /** The base's facet on a worker: it serves `WorkerRuntime` (the process values) and `WorkerBusy` (the counts' sum). */
 export function workerCoreFacet(runtime: WorkerRuntime): Facet<PiRoamPrincipal> {

@@ -21,7 +21,7 @@ with Read only the place's folders (a session's: where its conversations work) a
 - **Folder and file pickers** (`FolderPicker`, `FilePicker`): a machine browsed in a sheet, offered to other plugins'
   pages to pick a path on it.
 
-- **What a person reaches at a place** (`@dani-k-51/a-pi-roam/v1/server/files`): the place kinds' folders sources
+- **What a person reaches at a place** (`@earendil-works/a-pi-roam/v1/server/files`): the place kinds' folders sources
   (`PlaceFolders`, one per workspace kind; the sessions plugin's gives where a session's main conversation and each
   subagent not archived work), followed for a place by `PlaceFoldersOf`, and the checks every plugin reading a machine
   for a person uses (`placeAccess`, `foldersNow`, `placeReachNow`, `reachablePath`, `inFolders`): Files, the Changes pane (`pi.vcs`) and the AGENTS.md, skills and

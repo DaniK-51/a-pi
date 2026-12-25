@@ -1,8 +1,8 @@
 // The coding app's default `RailView` (target §20, "The rail"), the same on a desktop sidebar and in a phone's drawer.
 // A plugin wanting another rail replaces this view (`componentOf(RailView, MyRail, { replaces: true })`).
 
-import { Heading, Stack } from "@dani-k-51/elanor-react";
-import { useMessages, useMessageText } from "@dani-k-51/a-pi-roam/v1/web";
+import { Heading, Stack } from "@earendil-works/elanor-react";
+import { useMessages, useMessageText } from "@earendil-works/a-pi-roam/v1/web";
 import type { ReactNode } from "react";
 import { messages } from "./messages.ts";
 import styles from "./rail.module.css";

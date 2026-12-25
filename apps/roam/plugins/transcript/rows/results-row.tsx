@@ -2,7 +2,7 @@
 // place right after its call (a settled script's calls' at the script's place): nothing shows after the answer. Each
 // re-renders at the frames that change its own call's slot.
 
-import { useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+import { useRegistry } from "@earendil-works/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import { nestedToolCall, toolCallOf } from "../cards.ts";
 import { type NestedCall, ToolCards } from "../contract.web.ts";

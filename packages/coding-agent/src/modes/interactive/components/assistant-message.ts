@@ -1,4 +1,4 @@
-import type { AssistantMessage } from "@dani-k-51/a-pi-ai";
+import type { AssistantMessage } from "@earendil-works/a-pi-ai";
 import {
 	type Component,
 	Container,
@@ -7,7 +7,7 @@ import {
 	MouseRegion,
 	Spacer,
 	Text,
-} from "@dani-k-51/a-pi-tui";
+} from "@earendil-works/a-pi-tui";
 import type { MarkdownTransformer } from "../../../core/extensions/types.ts";
 import { getMarkdownTheme, theme } from "../theme/theme.ts";
 import { createMarkdownTransform } from "./markdown-transform.ts";

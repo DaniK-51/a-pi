@@ -1,4 +1,4 @@
-import { replaceControlCharacters } from "@dani-k-51/a-pi-tui";
+import { replaceControlCharacters } from "@earendil-works/a-pi-tui";
 
 /**
  * The `http:` or `https:` URL `value` names, normalized, or undefined. The shared launcher also opens files and custom

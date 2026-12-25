@@ -3,7 +3,7 @@
 // and the unlocked fields a file sets (by layer), never a value or a reason; `useFilePolicy` reads one kind's row on
 // the page. Owners read the values and states themselves in `PolicyValuesView` (`policy-values-report.ts`).
 
-import { arr, KindName, nul, obj, oneOf, Server, type Static, str, ThingId, union } from "@dani-k-51/a-pi-roam/v1";
+import { arr, KindName, nul, obj, oneOf, Server, type Static, str, ThingId, union } from "@earendil-works/a-pi-roam/v1";
 // The config layers straight from their file: `/v1` re-exports this module, a value read at load needs its source.
 import { ConfigLayer } from "../api/v1/shared/config-layer.ts";
 import type { RegisteredKind } from "./contract.server.ts";

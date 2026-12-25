@@ -23,16 +23,16 @@ import {
 	ThingId,
 	union,
 	unknown,
-} from "@dani-k-51/a-pi-roam/v1";
-import { createMcpResultSchema } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1";
+import { createMcpResultSchema } from "@earendil-works/a-pi-roam/v1/worker";
 import type {
 	CodeModeReply,
 	CodeModeTool,
 	DirectTool,
 	HarnessPart,
 	KindTool,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
-import { answered, defineTool } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { answered, defineTool } from "@earendil-works/a-pi-roam/v1/worker/harness";
 
 /** A tool's answer for the cases. */
 const answer = async (text: string) => ({ output: [{ type: "text" as const, text }], structuredOutput: text });

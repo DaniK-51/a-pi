@@ -1,12 +1,12 @@
 // The person's detail level in their own modal route: how much of a turn the transcript shows, a choice among the
 // levels.
 
-import { useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
 import {
 	PreferenceChoice,
 	type PreferenceControlProps,
 	usePreference,
-} from "@dani-k-51/a-pi-roam/v1/web/preferences";
+} from "@earendil-works/a-pi-roam/v1/web/preferences";
 import { type Detail, DetailLevel } from "./detail.ts";
 import { messages } from "./messages.ts";
 

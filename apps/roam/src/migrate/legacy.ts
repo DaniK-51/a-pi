@@ -10,7 +10,7 @@
 // version 3 (a live one is refused, a terminal one never runs again); requests of `pi.things.thing` version 1 (their
 // input and answer are version 2's as they are).
 
-import type { JsonValue } from "@dani-k-51/chord/json";
+import type { JsonValue } from "@earendil-works/chord/json";
 
 /** A value stored at version `from` in the newest pre-reset version's shape. */
 export type Migrate = (old: JsonValue, from: number) => JsonValue;

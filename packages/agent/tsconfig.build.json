@@ -3,8 +3,8 @@
 	"compilerOptions": {
 		"outDir": "./dist",
 		"paths": {
-			"@dani-k-51/a-pi-ai": ["../ai/dist/index.d.ts"],
-			"@dani-k-51/a-pi-ai/*": ["../ai/dist/*.d.ts", "../ai/dist/providers/*.d.ts"]
+			"@earendil-works/a-pi-ai": ["../ai/dist/index.d.ts"],
+			"@earendil-works/a-pi-ai/*": ["../ai/dist/*.d.ts", "../ai/dist/providers/*.d.ts"]
 		},
 		"rootDir": "./src"
 	},

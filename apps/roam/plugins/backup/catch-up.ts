@@ -47,9 +47,9 @@ import {
 	type WorkspaceId,
 	withAbortSignal,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import { effectsOpen, ServerRuntime, serveSelections, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { SessionStart, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1";
+import { effectsOpen, ServerRuntime, serveSelections, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { SessionStart, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import { BackupKind, BackupStatus, BackupTargetId } from "./contract.ts";
 import { stoppedMessage } from "./messages.ts";
 import { StateKind } from "./own.ts";

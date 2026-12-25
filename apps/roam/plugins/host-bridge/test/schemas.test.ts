@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { checkValue } from "@dani-k-51/a-pi-roam/v1";
+import { checkValue } from "@earendil-works/a-pi-roam/v1";
 import { isRouteKey, readHostMessage, readPageMessage, Values } from "../spec/schemas.ts";
 import { VERSION } from "../spec/wire.ts";
 

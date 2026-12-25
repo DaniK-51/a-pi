@@ -7,9 +7,9 @@ import {
 	type PiRoamPrincipal,
 	type PluginFacet,
 	type Provider,
-} from "@dani-k-51/a-pi-roam/v1";
-import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import { fauxProvider } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1";
+import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import { fauxProvider } from "@earendil-works/a-pi-roam/v1/worker";
 import type { ProviderId } from "../contract.ts";
 import { serveBuiltInKind } from "../model-provider.ts";
 import { ModelProviderStore } from "../own.server.ts";

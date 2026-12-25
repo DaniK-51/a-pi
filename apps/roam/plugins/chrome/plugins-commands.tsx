@@ -10,8 +10,8 @@
 // menu closes the menu before it runs the handler, so the confirm's sheet opens after the menu's closed and never
 // closes with it. No default keys.
 
-import type { FacetSelf } from "@dani-k-51/a-pi-roam/v1";
-import type { ControlPlugins } from "@dani-k-51/a-pi-roam/v1/control";
+import type { FacetSelf } from "@earendil-works/a-pi-roam/v1";
+import type { ControlPlugins } from "@earendil-works/a-pi-roam/v1/control";
 import {
 	type Command,
 	ConfirmSheet,
@@ -24,7 +24,7 @@ import {
 	useAction,
 	useCommand,
 	useMessages,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import { useEffect, useState } from "react";
 import { messages } from "./messages.ts";
 import { chromePlugin } from "./plugin.ts";

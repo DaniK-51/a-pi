@@ -16,9 +16,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until } from "@dani-k-51/a-pi-roam/v1";
-import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/a-pi-roam/v1";
+import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	TEST_MODEL_PROVIDER,
 	type TestHarness,
@@ -27,9 +27,9 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall, PI_ROAM_CODE } from "@dani-k-51/a-pi-roam/v1/worker";
-import { HeldThings, type Holding } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall, PI_ROAM_CODE } from "@earendil-works/a-pi-roam/v1/worker";
+import { HeldThings, type Holding } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { harnessBuiltIns } from "../../../test/support.ts";
 import { PART_CHARS } from "../doc-text.ts";
 import { DOCS_INSTRUCTIONS } from "../docs-tools.ts";
@@ -66,7 +66,7 @@ before(async () => {
 	);
 	await writeFile(
 		join(plugin, "server.ts"),
-		'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
+		'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
 	);
 	const headings = Array.from({ length: HEADINGS }, (_, index) => `## Heading number ${index + 1}\n\nText.\n`);
 	await writeFile(join(plugin, "docs", "headings.md"), `# Headings\n\n${headings.join("\n")}`);

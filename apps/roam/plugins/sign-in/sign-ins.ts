@@ -41,7 +41,7 @@ import {
 	TOKEN_PROTOCOL,
 	until,
 	uuidv7,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	Authenticators,
 	type HttpRequest,
@@ -52,8 +52,8 @@ import {
 	People,
 	PersonsRemoved,
 	ServerRuntime,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { carryOverPending, RestoreCarryOvers, restoreCarryOver } from "@dani-k-51/a-pi-roam/v1/server/backup";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { carryOverPending, RestoreCarryOvers, restoreCarryOver } from "@earendil-works/a-pi-roam/v1/server/backup";
 import { carriedWait } from "./carried-wait.ts";
 import { RelayedIdentities, SignIns, type UrlTokenLasts } from "./contract.server.ts";
 import { signInOf } from "./contract.ts";

@@ -3,8 +3,8 @@
 // launcher doesn't launch itself). It draws the page the chrome's frame draws (`ShownPage`), so while the next address
 // loads a kept app's rows keep its path. Everything it reads is a page-wide hold, so it fetches nothing of its own.
 
-import { Card, Stack, Text } from "@dani-k-51/elanor-react";
-import { matchesWords } from "@dani-k-51/a-pi-roam/v1";
+import { Card, Stack, Text } from "@earendil-works/elanor-react";
+import { matchesWords } from "@earendil-works/a-pi-roam/v1";
 import {
 	Apps,
 	ChevronRightIcon,
@@ -12,8 +12,8 @@ import {
 	useMessages,
 	useMessageText,
 	useRegistry,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import type { PageShown } from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web";
+import type { PageShown } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { useContext, useState } from "react";
 import styles from "./app-tiles.module.css";
 import { messages } from "./messages.ts";

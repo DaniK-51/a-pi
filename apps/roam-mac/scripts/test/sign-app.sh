@@ -117,8 +117,8 @@ sign_payload() {
 		mkdir -p "$(dirname "$runtime/$path")"
 		cc -arch "$architecture" -o "$runtime/$path" "$scratch/main.c"
 	done < <(grep -v -e '^#' -e '^$' scripts/pins/payload-code.txt)
-	mkdir -p "$runtime/a-pi-roam/node_modules/@dani-k-51/a-pi-env/bin/a-pi-env-linux-x64"
-	printf '\177ELF\2\1\1' >"$runtime/a-pi-roam/node_modules/@dani-k-51/a-pi-env/bin/a-pi-env-linux-x64/a-pi-env"
+	mkdir -p "$runtime/a-pi-roam/node_modules/@earendil-works/a-pi-env/bin/a-pi-env-linux-x64"
+	printf '\177ELF\2\1\1' >"$runtime/a-pi-roam/node_modules/@earendil-works/a-pi-env/bin/a-pi-env-linux-x64/a-pi-env"
 	mkdir -p "$tree/App"
 	cp -R scripts Config "$tree/"
 	cp App/Info.plist App/Pi.entitlements "$tree/App/"

@@ -1,6 +1,6 @@
 // Enrollment in a plugin's verified rosters, separate from the roles and identities of the people it enrolls.
 
-import { and, eq, inArray, type PersonId, query, type Static, type Tx } from "@dani-k-51/a-pi-roam/v1";
+import { and, eq, inArray, type PersonId, query, type Static, type Tx } from "@earendil-works/a-pi-roam/v1";
 import type { Cleanup } from "./cleanup.ts";
 import type { PluginPeopleSnapshot, PluginRosterScope } from "./contract.server.ts";
 import { sourceKey } from "./contract.ts";

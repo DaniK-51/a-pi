@@ -5,8 +5,8 @@
 // link, only while the file that asked still shows: one gone meanwhile saves nothing, and an address that fails (the
 // file gone since) never navigates Pi away.
 
-import type { Context } from "@dani-k-51/a-pi-roam/v1";
-import { useAction, useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+import type { Context } from "@earendil-works/a-pi-roam/v1";
+import { useAction, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FileEntry } from "./contract.ts";
 import { type FileViewer, FileViewers, type ViewedFile, type ViewerStatus } from "./contract.web.ts";

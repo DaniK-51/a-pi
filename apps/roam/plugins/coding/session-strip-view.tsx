@@ -4,9 +4,9 @@
 // replaces this view (`componentOf(SessionStripView, MyStrip, { replaces: true })`) and draws the tabs from the same
 // model, there or elsewhere in the area (`useSessionTabs`).
 
-import { IconButton, Tabs } from "@dani-k-51/elanor-react";
-import { CloseIcon, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
-import { type PaneId, PaneTabMenu } from "@dani-k-51/a-pi-roam/v1/web/layout";
+import { IconButton, Tabs } from "@earendil-works/elanor-react";
+import { CloseIcon, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { type PaneId, PaneTabMenu } from "@earendil-works/a-pi-roam/v1/web/layout";
 import { useLayoutEffect, useRef } from "react";
 import { hasAddChoices } from "./add-view.tsx";
 import styles from "./coding.module.css";

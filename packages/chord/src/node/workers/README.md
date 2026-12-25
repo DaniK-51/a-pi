@@ -1,6 +1,6 @@
 # workers
 
-What an app's own worker runner takes from Chord (`@dani-k-51/chord/workers`; design §23, "Workers"). How worker
+What an app's own worker runner takes from Chord (`@earendil-works/chord/workers`; design §23, "Workers"). How worker
 processes are forked, kept alive, restarted and shipped plugins is the app's: Chord runs none. The entry point loads no
 esbuild, so a worker entry may import it. Node-only.
 

@@ -13,10 +13,10 @@ import {
 	plugin,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { makeThing, OneThing, ServerRuntime, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { builtInPlugin, ids, pluginFacet, testPlugin, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { makeThing, OneThing, ServerRuntime, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { builtInPlugin, ids, pluginFacet, testPlugin, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { MachineConnections, MachineHosts, reachMachine } from "../contract.server.ts";
 import { ThisDevice } from "../contract.ts";

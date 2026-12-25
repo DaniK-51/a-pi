@@ -1,6 +1,6 @@
 // The pad on the page: the kind's title and icon, its one view (the text in an editor everyone types into at once,
 // read-only for a reader), its texts.
-import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
+import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
 import {
 	DraftIcon,
 	ErrorLine,
@@ -10,7 +10,7 @@ import {
 	useCollabText,
 	useErrorText,
 	useMessages,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import { PadKind, PadText, PadView } from "./contract.ts";
 import { messages } from "./messages.ts";
 

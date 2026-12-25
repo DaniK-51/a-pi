@@ -24,7 +24,7 @@ import {
 	Transaction,
 } from "@codemirror/state";
 import { Decoration, type DecorationSet, EditorView, keymap, WidgetType } from "@codemirror/view";
-import { useMessages } from "@dani-k-51/chord/react";
+import { useMessages } from "@earendil-works/chord/react";
 import { tags } from "@lezer/highlight";
 import { createElement, Fragment, Suspense, useLayoutEffect, useRef, useState } from "react";
 import { ErrorLine } from "../../../things/contract.web.ts";

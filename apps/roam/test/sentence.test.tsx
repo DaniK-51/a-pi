@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import "@dani-k-51/a-pi-roam/v1/testing/component";
+import "@earendil-works/a-pi-roam/v1/testing/component";
 import { type ReactNode, useState } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";

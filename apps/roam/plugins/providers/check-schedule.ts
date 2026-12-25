@@ -4,7 +4,7 @@
 // runs at a time (a person's Refresh beside the loop's). Shared by github.com/DaniK-51/a-pi's catalogs (`provider-catalog.ts`), a login's
 // own catalog (`account-catalog.ts`) and Radius's models (the radius plugin, through `/v1/server/providers`).
 
-import { type Context, sleep, untilAborted, withCancel } from "@dani-k-51/a-pi-roam/v1";
+import { type Context, sleep, untilAborted, withCancel } from "@earendil-works/a-pi-roam/v1";
 
 /** A background check's timer (see the file's head): never due and running until its owner says otherwise. */
 export class CheckSchedule {

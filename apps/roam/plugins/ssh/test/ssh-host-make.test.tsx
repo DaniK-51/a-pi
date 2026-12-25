@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { type MakeState, useHeld } from "@dani-k-51/a-pi-roam/v1/web";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { type MakeState, useHeld } from "@earendil-works/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { StrictMode, useState } from "react";
 import type { SshHostInput } from "../contract.ts";

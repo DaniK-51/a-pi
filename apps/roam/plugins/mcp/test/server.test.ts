@@ -26,9 +26,9 @@ import {
 	until,
 	Workspace,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { OneThing, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { OneThing, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	builtInPlugin,
 	ids,
@@ -39,7 +39,7 @@ import {
 	serveConfigFiles,
 	standInConfig,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { alive } from "../../../test/program.ts";
 import type { Person } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";

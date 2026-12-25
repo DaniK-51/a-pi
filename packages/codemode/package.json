@@ -1,5 +1,5 @@
 {
-	"name": "@dani-k-51/a-pi-codemode",
+	"name": "@earendil-works/a-pi-codemode",
 	"version": "1.11.0",
 	"description": "Sandboxed JavaScript execution where the only capability is calling injected tools",
 	"type": "module",

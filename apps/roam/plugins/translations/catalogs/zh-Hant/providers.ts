@@ -1,7 +1,7 @@
 // Traditional Chinese catalog for pi.providers.
 
-import { formatNumber, formatTime, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
-import type { messages } from "@dani-k-51/a-pi-roam/v1/providers";
+import { formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/a-pi-roam/v1";
+import type { messages } from "@earendil-works/a-pi-roam/v1/providers";
 import { afterHan, spaced } from "./spacing.ts";
 
 /** How `refreshedAt` shows the time. */

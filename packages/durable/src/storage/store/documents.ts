@@ -10,8 +10,8 @@ import {
 	type DocumentRecord as EngineRecord,
 	loadContent,
 	readDocumentEntry,
-} from "@dani-k-51/chord";
-import type { SqliteExecutor } from "@dani-k-51/chord/sqlite";
+} from "@earendil-works/chord";
+import type { SqliteExecutor } from "@earendil-works/chord/sqlite";
 import { seqFromNumber } from "../../ids.ts";
 import type {
 	DocumentAddress,

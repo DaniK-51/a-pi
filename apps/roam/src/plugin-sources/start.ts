@@ -3,7 +3,7 @@
 // run (`convergeLinks`), and the startup commit's record changes computed, which the base writes once its store is
 // served, before the sweep. Nothing here reaches the network.
 
-import { type Artifact, epochNow, type PluginSourceKey } from "@dani-k-51/a-pi-roam/v1";
+import { type Artifact, epochNow, type PluginSourceKey } from "@earendil-works/a-pi-roam/v1";
 import type { SourceRecord, SourceRecordBootstrap } from "../selection-store.ts";
 import { copyPackage, copyState, wholeAt } from "./disk.ts";
 import type { EffectiveSources, SourceView } from "./effective.ts";

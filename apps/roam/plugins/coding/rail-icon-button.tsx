@@ -1,6 +1,6 @@
 // The rail's icon-only actions use the same accessible name and tooltip, unless the name also carries a count (`tip`).
 
-import { IconButton, type IconButtonProps, Tooltip } from "@dani-k-51/elanor-react";
+import { IconButton, type IconButtonProps, Tooltip } from "@earendil-works/elanor-react";
 import type { ReactNode } from "react";
 
 /** Place the tip inside the window, including when the sidebar is collapsed. */

@@ -13,9 +13,9 @@ import {
 	type FacetHost,
 	type PiRoamPrincipal,
 	Workspace,
-} from "@dani-k-51/a-pi-roam/v1";
-import { callerOfPrincipal, givesTo, WorkspaceKindOf } from "@dani-k-51/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1";
+import { callerOfPrincipal, givesTo, WorkspaceKindOf } from "@earendil-works/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import { inboxSet } from "./inbox.ts";
 import { A2AStore } from "./own.server.ts";
 import { SessionInbox } from "./own.ts";

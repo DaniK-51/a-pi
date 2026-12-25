@@ -14,7 +14,7 @@ import { mkdir, rm, writeFile } from "node:fs/promises";
 import { Socket } from "node:net";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT, type MessageData, type Problem } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT, type MessageData, type Problem } from "@earendil-works/a-pi-roam/v1";
 import {
 	acceptHostKey,
 	type PiEnvDaemons,
@@ -23,7 +23,7 @@ import {
 	scanHostKey,
 	sshArguments,
 	sshConnection,
-} from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/server";
 import { Agent } from "./agent.ts";
 import type { AskpassBroker } from "./askpass.ts";
 import type { SshAddress, SshHostId } from "./contract.ts";

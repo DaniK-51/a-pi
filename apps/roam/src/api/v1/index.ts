@@ -1,16 +1,16 @@
-// Pi Roam's API, version 1, for every host kind (`@dani-k-51/a-pi-roam/v1`): the base's own names and the package
+// Pi Roam's API, version 1, for every host kind (`@earendil-works/a-pi-roam/v1`): the base's own names and the package
 // roots it pins, one instance per process (a plugin's build leaves this module out and each process passes its own in).
 // Chord's root less its definers of names, `plugin()` (the one way a plugin makes a name: target §2, "Names"),
 // a-pi-schema's root whole, a-pi-ai's types of providers, `defineFacet` typed with Pi Roam's principals, Pi Roam's host
 // kinds and ids, the helpers for plugins (`withTicks`, `checkValue`, `described`, `contribute`, `until`, `reportError`,
 // `reportWarning`), the page's sign-in constants and the base's own addresses (`SIGN_OUT_PATH`, `INVITE_PATH`), and the
 // things layer's shared names (target §3-§11: kinds, interfaces, workspaces, roles and ticks, marks, selections, the
-// lists and objects it serves). A built-in plugin's API is its contract files, `@dani-k-51/a-pi-roam/v1/<plugin>`
+// lists and objects it serves). A built-in plugin's API is its contract files, `@earendil-works/a-pi-roam/v1/<plugin>`
 // and `/v1/<facet>/<plugin>` (`package.json`'s patterns), never this module. Browser-safe: no Node module. The things
 // layer's modules import this one in turn: what they use of it at their top level is Chord's (a re-export, evaluated
 // first) or `plugin()`, never another name this module defines itself.
 
-import type { TableDefinition } from "@dani-k-51/chord";
+import type { TableDefinition } from "@earendil-works/chord";
 import {
 	defineFacet as chordFacet,
 	type FacetHost,
@@ -20,9 +20,9 @@ import {
 	local,
 	PluginError,
 	type StoreSelf,
-} from "@dani-k-51/chord";
-import type { Context } from "@dani-k-51/chord/context";
-import type { NativeWatchable } from "@dani-k-51/chord/watch";
+} from "@earendil-works/chord";
+import type { Context } from "@earendil-works/chord/context";
+import type { NativeWatchable } from "@earendil-works/chord/watch";
 import type { PiRoamPrincipal } from "../../app.ts";
 import { SessionId } from "./shared/ids.ts";
 import { reportSink } from "./shared/report-sink.ts";
@@ -449,7 +449,7 @@ export {
 	when,
 	whileFollowed,
 	writeContent,
-} from "@dani-k-51/chord";
+} from "@earendil-works/chord";
 export {
 	/** Waits for `promise` until it settles or `context` aborts (the abort rejects this wait only; the work goes on). */
 	awaitWithContext,
@@ -459,10 +459,10 @@ export {
 	withAbortSignal,
 	/** A child of a context with its own `cancel(reason)`. */
 	withCancel,
-} from "@dani-k-51/chord/context";
-export type { JsonValue } from "@dani-k-51/chord/json";
+} from "@earendil-works/chord/context";
+export type { JsonValue } from "@earendil-works/chord/json";
 /** What `until` follows: a reference's state, a member, any watchable. */
-export type { NativeWatchable } from "@dani-k-51/chord/watch";
+export type { NativeWatchable } from "@earendil-works/chord/watch";
 // a-pi-ai's types of providers and their auth, for every kind's facets (types only: nothing loads).
 export type {
 	Api,
@@ -479,25 +479,25 @@ export type {
 	OAuthAuth,
 	Provider,
 	ProviderAuth,
-} from "@dani-k-51/a-pi-ai";
+} from "@earendil-works/a-pi-ai";
 // a-pi-ai's schemas of a model's configuration (models.json's parts, pi's format), for a plugin's own configuration of
 // models: compat, cost, input limits and modalities, prompt cache lifetimes, thinking levels, and a-pi-ai's builder of
 // an object open to other fields, as pi's files are (pure schemas: nothing loads).
-export { ProviderCompatSchema } from "@dani-k-51/a-pi-ai/providers/compat-schema";
+export { ProviderCompatSchema } from "@earendil-works/a-pi-ai/providers/compat-schema";
 export {
 	ModelCostSchema,
 	ModelInputLimitsSchema,
 	ModelInputModalitySchema,
 	ModelPromptCacheSchema,
 	ThinkingLevelMapSchema,
-} from "@dani-k-51/a-pi-ai/providers/model-schema";
+} from "@earendil-works/a-pi-ai/providers/model-schema";
 // a-pi-ai's preferred provider ordering (pure data and comparator: no provider or model catalog loads).
 export {
 	compareProviders,
 	isPreferredProvider,
 	PREFERRED_PROVIDER_IDS,
-} from "@dani-k-51/a-pi-ai/providers/preferred";
-export { openObject } from "@dani-k-51/a-pi-ai/providers/schema-builders";
+} from "@earendil-works/a-pi-ai/providers/preferred";
+export { openObject } from "@earendil-works/a-pi-ai/providers/schema-builders";
 // Durable's typed entry kinds, for every host: a plugin declares its own in its contract (`plugin(...).entry<D>(name)`,
 // the transcript draws it with `entryRenderer`), and the built-in kinds are the transcript's own rows.
 export {
@@ -508,7 +508,7 @@ export {
 	SystemEntry,
 	ToolResultEntry,
 	UserEntry,
-} from "@dani-k-51/a-pi-durable";
+} from "@earendil-works/a-pi-durable";
 // Chord's root, less its definers of names (`local`, `remote`, `defineRegistry`, `defineTable`, `defineDocument`,
 // `defineJob`, `defineMessages`, `defineColumns`, `hostKind`): a plugin names what it declares through `plugin()`
 // ("Names", target §2); the base declares its own `pi.` names with Chord's definers directly. `defineFacet` is this
@@ -516,7 +516,7 @@ export {
 // a-pi-schema's root whole, tied to the version Pi Roam pins (Chord's schema language is built on it; Chord's own names,
 // listed below, win where both have one). Its `obj` is the one: `obj(fields)` is Chord's closed object, and
 // `obj(fields, { open: true })` the one spelling of an open one.
-export * from "@dani-k-51/a-pi-schema";
+export * from "@earendil-works/a-pi-schema";
 export {
 	forgetSignIn,
 	INVITE_PATH,

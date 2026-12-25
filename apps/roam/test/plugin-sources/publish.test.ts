@@ -13,14 +13,14 @@ import fs, { readdir, readFile, readlink, rm, stat, symlink, unlink, writeFile }
 import { syncBuiltinESMExports } from "node:module";
 import { join } from "node:path";
 import { after, afterEach, describe, it, mock } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PluginSourceKey, withCancel } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, type PluginSourceKey, withCancel } from "@earendil-works/a-pi-roam/v1";
 import {
 	type ListedState,
 	type PluginSources,
 	ServerRuntime,
 	type SourcesListing,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import type { TestServer } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/server";
+import type { TestServer } from "@earendil-works/a-pi-roam/v1/testing";
 import { symlinkName } from "../../src/plugin-sources/source.ts";
 import {
 	folders,
@@ -752,7 +752,7 @@ describe("reports and marks", () => {
 			// The facet writes what its dependency answers where the test reads it (outside the folder: no edit of it).
 			"server.ts": [
 				'import { writeFileSync } from "node:fs";',
-				'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";',
+				'import { defineFacet } from "@earendil-works/a-pi-roam/v1";',
 				'import leftPad from "left-pad";',
 				`export default defineFacet(() => writeFileSync(${JSON.stringify(ran)}, leftPad()));`,
 			].join("\n"),

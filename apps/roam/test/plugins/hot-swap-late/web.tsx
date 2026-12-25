@@ -1,7 +1,7 @@
 // The late-successor control's late contributor: an object's component in `Late`, so a reload's successor contributes
 // it only once it is live, after the reload resolved.
 
-import { contribute, defineFacet } from "@dani-k-51/a-pi-roam/v1";
+import { contribute, defineFacet } from "@earendil-works/a-pi-roam/v1";
 import { Late } from "../hot-swap-reader/contract.web.ts";
 
 export default defineFacet((host) => {

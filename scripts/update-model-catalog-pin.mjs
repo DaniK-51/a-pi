@@ -17,7 +17,7 @@ function sha256(bytes) {
 }
 
 async function fetchRevision(revision) {
-	const response = await fetch(`https://github.com/DaniK-51/a-pi/api/models/revisions/${revision}?${MODEL_TYPES}`);
+	const response = await fetch(`https://pi.dev/api/models/revisions/${revision}?${MODEL_TYPES}`);
 	if (!response.ok) throw new Error(`Catalog revision ${revision} is unavailable: HTTP ${response.status}`);
 	const bytes = Buffer.from(await response.arrayBuffer());
 	if (sha256(bytes) !== revision) throw new Error(`Catalog revision ${revision} does not match its content`);
@@ -31,7 +31,7 @@ async function fetchRevision(revision) {
  * clients, which predates any `MINIMUM_PI_VERSION` bump main depends on.
  */
 async function fetchLiveCatalog() {
-	const response = await fetch(`https://github.com/DaniK-51/a-pi/api/models?${MODEL_TYPES}`);
+	const response = await fetch(`https://pi.dev/api/models?${MODEL_TYPES}`);
 	if (!response.ok) throw new Error(`Catalog discovery failed: HTTP ${response.status}`);
 	const revision = response.headers.get("x-pi-model-catalog-revision");
 	if (typeof revision !== "string" || !REVISION_RE.test(revision)) {

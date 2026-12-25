@@ -18,8 +18,8 @@ import {
 	type PiRoamPrincipal,
 	type Reference,
 	type SessionId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids, Place } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids, Place } from "@earendil-works/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { ReadAt } from "../contract.ts";
 import { type SessionsServer, sessionsServer } from "./sessions.ts";

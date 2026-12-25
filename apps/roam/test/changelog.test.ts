@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { changelogSince } from "@dani-k-51/a-pi-roam/v1";
+import { changelogSince } from "@earendil-works/a-pi-roam/v1";
 
 const CHANGELOG = `# Changelog
 

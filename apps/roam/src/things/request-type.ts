@@ -1,7 +1,7 @@
 // A plugin's request declaration: its schemas, policy, and wording.
 
-import { invalid, type MessageData, obj, type Schema, type Static, schemaFingerprint } from "@dani-k-51/chord";
-import { isJsonValue, type JsonValue } from "@dani-k-51/chord/json";
+import { invalid, type MessageData, obj, type Schema, type Static, schemaFingerprint } from "@earendil-works/chord";
+import { isJsonValue, type JsonValue } from "@earendil-works/chord/json";
 import { checkValue } from "../api/v1/shared/check-value.ts";
 import { messages } from "./messages.ts";
 import type { RequestOutcome, RequestTallyVisibility } from "./request-contract.ts";

@@ -17,10 +17,10 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
-import { AgentKind, SessionDefaultsKind, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
+import { AgentKind, SessionDefaultsKind, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	builtInPlugin,
 	ids,
@@ -30,7 +30,7 @@ import {
 	refused,
 	testModelProvider,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { type SessionsServer, sessionsServer, withMachines, withModels } from "../../../test/sessions-server.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { Project } from "../contract.ts";

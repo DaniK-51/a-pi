@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ChildPresence, SelectionRow } from "@dani-k-51/a-pi-roam/v1";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { ChildPresence, SelectionRow } from "@earendil-works/a-pi-roam/v1";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { ReadAt, ROOT_MAIN } from "../contract.ts";
 import { markOf, reasonOf, type SessionStatus } from "../status.ts";
 

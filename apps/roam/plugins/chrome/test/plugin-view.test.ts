@@ -11,9 +11,9 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PluginName } from "@dani-k-51/a-pi-roam/v1";
-import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE, thingsStore } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PluginName } from "@earendil-works/a-pi-roam/v1";
+import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE, thingsStore } from "@earendil-works/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { pluginsPath } from "../plugins-route.ts";
 import { modOf } from "./chrome-page.ts";
@@ -46,11 +46,11 @@ before(async () => {
 	);
 	await writeFile(
 		join(probe, "plugin.ts"),
-		'import { plugin } from "@dani-k-51/a-pi-roam/v1";\n\n/** The maker of the plugin\'s names. */\nexport const docsProbePlugin = plugin("test.docs-probe");\n',
+		'import { plugin } from "@earendil-works/a-pi-roam/v1";\n\n/** The maker of the plugin\'s names. */\nexport const docsProbePlugin = plugin("test.docs-probe");\n',
 	);
 	await writeFile(
 		join(probe, "web.ts"),
-		'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
+		'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n',
 	);
 	await writeFile(join(probe, "README.md"), README);
 	await writeFile(join(probe, "CHANGELOG.md"), "## [1.0.0]\n\n- First\n");

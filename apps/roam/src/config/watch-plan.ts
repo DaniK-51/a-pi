@@ -7,8 +7,8 @@
 // holds the changed path's folder (or the path itself, a folder made or removed) to observe.
 
 import { dirname, isAbsolute, relative } from "node:path";
-import type { Context } from "@dani-k-51/chord/context";
-import type { FileWatcher } from "@dani-k-51/chord/files";
+import type { Context } from "@earendil-works/chord/context";
+import type { FileWatcher } from "@earendil-works/chord/files";
 import type { Looked } from "./observation.ts";
 import type { Element, Walked } from "./walk.ts";
 

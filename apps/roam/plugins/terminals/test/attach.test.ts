@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { Static } from "@dani-k-51/a-pi-roam/v1";
-import { Machine, type MachineAccess, type MachineRow } from "@dani-k-51/a-pi-roam/v1/environments";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { Static } from "@earendil-works/a-pi-roam/v1";
+import { Machine, type MachineAccess, type MachineRow } from "@earendil-works/a-pi-roam/v1/environments";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { type AccessWatch, followAccess } from "../attach.ts";
 import { CLOSE_ACCESS } from "../socket-protocol.ts";
 

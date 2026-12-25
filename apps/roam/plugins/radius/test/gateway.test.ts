@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { radiusGateway } from "@dani-k-51/a-pi-roam/v1/server";
+import { radiusGateway } from "@earendil-works/a-pi-roam/v1/server";
 import { shellOf } from "../gateway.ts";
 
 /** Radius's own gateway. */

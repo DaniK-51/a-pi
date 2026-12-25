@@ -8,8 +8,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { BROWSER_SKIP, ids, thingsStore } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { BROWSER_SKIP, ids, thingsStore } from "@earendil-works/a-pi-roam/v1/testing";
 import { press } from "../../../test/page-tools.ts";
 import { paging } from "../../../test/test-app-page.ts";
 import { eventually } from "../../../test/until.ts";

@@ -10,8 +10,8 @@ import {
 	SessionRequestWrites,
 	sessionOf,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -24,8 +24,8 @@ import {
 	refused,
 	TEST_PLACES,
 	thingsStore,
-} from "@dani-k-51/a-pi-roam/v1/testing";
-import { AskElevation } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/testing";
+import { AskElevation } from "@earendil-works/a-pi-roam/v1/worker";
 import { gateFrames, pathTo, recordFrames, releaseFrames } from "../../../test/page-tools.ts";
 
 const BY = { kind: "plugin", plugin: ids.plugin("test.role-beneficiary") } as const;

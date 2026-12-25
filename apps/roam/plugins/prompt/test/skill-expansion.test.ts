@@ -10,10 +10,10 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type EpochMs, type FolderPath, until } from "@dani-k-51/a-pi-roam/v1";
-import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { ExpandedMention } from "@dani-k-51/a-pi-roam/v1/harness";
-import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context, type EpochMs, type FolderPath, until } from "@earendil-works/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import type { ExpandedMention } from "@earendil-works/a-pi-roam/v1/harness";
+import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	ROOT_CONVERSATION,
 	TEST_MODEL_PROVIDER,
@@ -22,8 +22,8 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
-import { Expansion } from "@dani-k-51/a-pi-roam/v1/worker/mentions";
+} from "@earendil-works/a-pi-roam/v1/testing";
+import { Expansion } from "@earendil-works/a-pi-roam/v1/worker/mentions";
 import { eventually } from "../../../test/until.ts";
 import { type SkillsId, SkillsKind } from "../contract.ts";
 import { NOT_FOUND } from "../skill-expansion.ts";

@@ -5,21 +5,21 @@
 // unavailable. Its HTTP requests go through `a-pi-env http` on the same connection (`connectionFetch`). `connections`
 // keeps each connection by host for the machine's forward carrier. The keeper closes what a connect opened.
 
-import { BACKGROUND_CONTEXT, type Context, type FolderPath, type Reference } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT, type Context, type FolderPath, type Reference } from "@earendil-works/a-pi-roam/v1";
 import {
 	Connection,
 	connectionFetch,
 	placedFolder,
 	RemoteExecutionEnv,
 	remoteUploadsDir,
-} from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/server";
 import {
 	keptTerminals,
 	type MachineConnection,
 	type MachineConnector,
 	type MachineHost,
 	type MachinePlatform,
-} from "@dani-k-51/a-pi-roam/v1/server/environments";
+} from "@earendil-works/a-pi-roam/v1/server/environments";
 import { RadiusMachine, type RadiusMachineId } from "./contract.ts";
 import type { RadiusChannels } from "./machine-channels.ts";
 import { filesOf } from "./own.ts";

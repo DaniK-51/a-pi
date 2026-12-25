@@ -7,8 +7,8 @@
  * (issues #6259, #6276).
  */
 
-import type { AgentMessage, AgentToolResult } from "@dani-k-51/a-pi-agent-core";
-import { fauxAssistantMessage, fauxToolCall } from "@dani-k-51/a-pi-ai";
+import type { AgentMessage, AgentToolResult } from "@earendil-works/a-pi-agent-core";
+import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/a-pi-ai";
 import { Type } from "typebox";
 import { describe, expect, it } from "vitest";
 import { type SessionEntry, sessionEntryToContextMessages } from "../../src/core/session-manager.ts";

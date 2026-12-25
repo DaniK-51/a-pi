@@ -19,11 +19,11 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Project } from "@dani-k-51/a-pi-roam/v1/coding";
-import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { makeWorkspace, OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1";
+import { Project } from "@earendil-works/a-pi-roam/v1/coding";
+import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { makeWorkspace, OneThing, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -34,7 +34,7 @@ import {
 	TEST_MODEL_PROVIDER,
 	type Viewport,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { type TemplatesId, TemplatesKind } from "../contract.ts";
 import { matchingTemplates, offeredTemplates } from "../found-search.ts";

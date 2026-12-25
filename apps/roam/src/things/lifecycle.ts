@@ -22,7 +22,7 @@ import {
 	until,
 	type Watchable,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { type RunningCalls, untilQuiet } from "./calls.ts";
 import type { ThingCleanup } from "./contract.server.ts";
 import type { ServerHooks } from "./hooks.ts";

@@ -2,7 +2,7 @@
 // sources that set it (a later source replaces an earlier one's field). What "Set in pi.json", "Set by device policy"
 // and `a-pi-roam config` say; base code only (its readers are the base's: the plugins' policy, sources and switches).
 
-import type { JsonValue } from "@dani-k-51/chord/json";
+import type { JsonValue } from "@earendil-works/chord/json";
 import { CONFIG_LAYERS, type ConfigLayer, type ConfigSource } from "../api/v1/shared/config-layer.ts";
 import type { ConfigState, LayerRead } from "./config-file.ts";
 import { segmentsOf } from "./display.ts";

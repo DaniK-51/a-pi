@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { RowList, useHeld } from "@dani-k-51/a-pi-roam/v1/web";
+import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { RowList, useHeld } from "@earendil-works/a-pi-roam/v1/web";
 import { present } from "../../../test/world-page.tsx";
 import { MyRadiusLink, type RadiusLink } from "../own.ts";
 import { RadiusProfileRow } from "../profile-row.tsx";

@@ -30,7 +30,7 @@ apps and the A-Pi's models, laid out as the first run left them. It is the A-Pi'
   removing a provider. Backups are coming soon: the provider choice
   lists them as "Backups (soon)", the backups row says "Coming soon" (or "On" where they already are),
   and Global's backup square, while off, says "Coming soon".
-- **Its look for other plugins** (`@dani-k-51/a-pi-roam/v1/web/home`): the squares of Global's things and their group,
+- **Its look for other plugins** (`@earendil-works/a-pi-roam/v1/web/home`): the squares of Global's things and their group,
   the act and its mini square, the hero, the building logo, the provider choice, Global's things as Home reads them
   (`GlobalThingsOf`, handing them to its children) and the mark's flight (`MarkFlight`), all component tokens; besides
   them only their props' types, the tile's (`HomeTile`, `PixelGlyph`), no code to copy. The onboarding draws Home's

@@ -1,9 +1,9 @@
 // SSH hosts for the ssh plugin's component tests, in the test process: one made by a person with a secret they staged, as
 // their page would, another editor's changes to it, what one has saved, and the key staged for a make.
 
-import { BACKGROUND_CONTEXT as context, type PersonId, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { makeThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { caseServer, owner } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PersonId, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { makeThing, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { caseServer, owner } from "@earendil-works/a-pi-roam/v1/testing";
 import { ownerCalls } from "../../../test/owner-calls.node.ts";
 import { SshAccess } from "../access.ts";
 import { type SignInChoice, type SshAddress, SshHost, type SshHostId } from "../contract.ts";

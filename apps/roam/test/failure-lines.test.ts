@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ChordError } from "@dani-k-51/a-pi-roam/v1";
+import { ChordError } from "@earendil-works/a-pi-roam/v1";
 import { failedPlugins, failureLines } from "../src/failure-lines.ts";
 
 describe("failure lines", () => {

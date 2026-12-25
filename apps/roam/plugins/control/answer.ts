@@ -21,8 +21,8 @@ import {
 	type SwitchRefusal,
 	type SwitchRequest,
 	shownVersion,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { ApplyAnswer, ConfigCheck, SwitchAnswer } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import type { ApplyAnswer, ConfigCheck, SwitchAnswer } from "@earendil-works/a-pi-roam/v1/server";
 import type { FailedStart } from "./agent-contract.ts";
 import {
 	type InstallAnswer,

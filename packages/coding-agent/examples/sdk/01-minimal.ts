@@ -5,7 +5,7 @@
  * from cwd and ~/.pi/agent. Model chosen from settings or first available.
  */
 
-import { createAgentSession } from "@dani-k-51/a-pi-coding-agent";
+import { createAgentSession } from "@earendil-works/a-pi-coding-agent";
 
 const { session } = await createAgentSession();
 

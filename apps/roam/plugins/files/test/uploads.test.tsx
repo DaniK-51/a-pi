@@ -4,9 +4,9 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import type { Context } from "@dani-k-51/a-pi-roam/v1";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import type { Context } from "@earendil-works/a-pi-roam/v1";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import type { FilesAccess } from "../machine-files.ts";
 import { type Uploads, useUploads } from "../uploads.ts";

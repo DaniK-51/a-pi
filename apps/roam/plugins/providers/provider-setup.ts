@@ -16,14 +16,14 @@ import {
 	type ThingId,
 	uuidv7,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	type ConfigState,
 	configFile,
 	type KeptDeclaration,
 	keyedThingId,
 	Things,
-} from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/server";
 import type { ConfigRevision } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { ModelsFile } from "./models-file.ts";

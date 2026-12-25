@@ -8,14 +8,14 @@
 // is in effect. Home's floor leaves out what
 // stands for a model provider and what a provider's sign-in brings in besides it (`useFloorThings`).
 
-import { type IdOf, idOf, type KindName, PublicBase, type ThingId, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { BackupKind } from "@dani-k-51/a-pi-roam/v1/backup";
-import { McpServerKind } from "@dani-k-51/a-pi-roam/v1/mcp";
-import { ModelProvider } from "@dani-k-51/a-pi-roam/v1/providers";
-import { PublicAddressKind } from "@dani-k-51/a-pi-roam/v1/public-address";
-import { RadiusAccount } from "@dani-k-51/a-pi-roam/v1/radius";
-import { SessionDefaultsKind } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { useHeld, useHeldEach, useKindIcon, useMessages, useThing, useThings } from "@dani-k-51/a-pi-roam/v1/web";
+import { type IdOf, idOf, type KindName, PublicBase, type ThingId, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { BackupKind } from "@earendil-works/a-pi-roam/v1/backup";
+import { McpServerKind } from "@earendil-works/a-pi-roam/v1/mcp";
+import { ModelProvider } from "@earendil-works/a-pi-roam/v1/providers";
+import { PublicAddressKind } from "@earendil-works/a-pi-roam/v1/public-address";
+import { RadiusAccount } from "@earendil-works/a-pi-roam/v1/radius";
+import { SessionDefaultsKind } from "@earendil-works/a-pi-roam/v1/sessions";
+import { useHeld, useHeldEach, useKindIcon, useMessages, useThing, useThings } from "@earendil-works/a-pi-roam/v1/web";
 import { type ComponentType, type ReactNode, useMemo } from "react";
 import { messages } from "./messages.ts";
 

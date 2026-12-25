@@ -5,9 +5,9 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
-import { testServer } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
+import { testServer } from "@earendil-works/a-pi-roam/v1/testing";
 import { BaseRecords, INSTALLED_BASES } from "../src/base-code.ts";
 
 describe("testServer's bases", () => {

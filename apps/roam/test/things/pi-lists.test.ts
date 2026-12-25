@@ -16,8 +16,8 @@ import {
 	type Source,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids, refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids, refused, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { partyKey } from "../../src/things/contract.ts";
 import { AllGroups, AllInviteLinks, InviteLink } from "../../src/things/lists.ts";

@@ -10,8 +10,8 @@ import {
 	type FacetHost,
 	type PiRoamPrincipal,
 	type Writable,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
 import {
 	admitBySessionAccess,
 	type ConversationId,
@@ -21,8 +21,8 @@ import {
 	UsageDoc,
 	type UsageState,
 	type WatchCall,
-} from "@dani-k-51/a-pi-roam/v1/worker";
-import type { OpenHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker";
+import type { OpenHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { SessionSpend, type Spend } from "./contract.ts";
 import { sessionsPlugin } from "./plugin.ts";
 

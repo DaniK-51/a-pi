@@ -20,8 +20,8 @@ import {
 	ThingByKey,
 	union,
 	until,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type Applied, type Converted, type FieldInput, thingNamed } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { type Applied, type Converted, type FieldInput, thingNamed } from "@earendil-works/a-pi-roam/v1/server";
 import { TargetChoice } from "./contract.ts";
 import { messages } from "./messages.ts";
 import type { BackupStore } from "./store.ts";

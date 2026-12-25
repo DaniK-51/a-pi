@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { type PlatformPath, posix, win32 } from "node:path";
 import { StringDecoder } from "node:string_decoder";
 import { fileURLToPath } from "node:url";
-import type { Context } from "@dani-k-51/chord/context";
+import type { Context } from "@earendil-works/chord/context";
 import {
 	type BinaryReader,
 	type DirReader,
@@ -27,7 +27,7 @@ import {
 	type TextLine,
 	type TextLineReader,
 	type WatchTarget,
-} from "@dani-k-51/a-pi-durable/env";
+} from "@earendil-works/a-pi-durable/env";
 import { type Connection, type Json, nodePlatform, RemoteError, type RemoteInfo } from "./connection.ts";
 import { DaemonCommands } from "./daemon-commands.ts";
 import { abortResult, toFileError } from "./errors.ts";

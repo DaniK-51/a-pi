@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { namedContext } from "@dani-k-51/a-pi-roam/v1/web";
+import { namedContext } from "@earendil-works/a-pi-roam/v1/web";
 
 describe("a named context", () => {
 	it("is the same object for every ask of its name, made with the first ask's fallback", () => {

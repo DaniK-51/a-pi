@@ -6,11 +6,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { makeThing, setRowFacts, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { ROOT_MAIN, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { BROWSER_SKIP, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { makeThing, setRowFacts, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { ROOT_MAIN, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { BROWSER_SKIP, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
 import { noErrors } from "../../../test/coding-area.ts";
 import { codingWorld } from "../../../test/coding-world.ts";
 import { gatedFrames, pathTo, recordFrames, releaseFrames } from "../../../test/page-tools.ts";

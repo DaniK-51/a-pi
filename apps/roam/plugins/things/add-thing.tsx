@@ -3,8 +3,8 @@
 // `opens`, what was made opens while the sheet is still open, so the page takes the sheet's entry and Back lands where
 // the person was; a make answered after Back opens nothing.
 
-import { Button, Heading, IconButton, Stack, Text } from "@dani-k-51/elanor-react";
-import { type KindName, NAME_MAX, type PluginName, type ThingId, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { Button, Heading, IconButton, Stack, Text } from "@earendil-works/elanor-react";
+import { type KindName, NAME_MAX, type PluginName, type ThingId, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import {
 	ArrowBackIcon,
 	ChevronRightIcon,
@@ -22,7 +22,7 @@ import {
 	useNarrowViewport,
 	useRegistry,
 	useWorkspace,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import {
 	type Added,
 	headingOf,
@@ -37,7 +37,7 @@ import {
 	useDrawingApp,
 	usePluginInfo,
 	WorkspacePages,
-} from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web/kit";
 import {
 	type ComponentType,
 	type KeyboardEvent,

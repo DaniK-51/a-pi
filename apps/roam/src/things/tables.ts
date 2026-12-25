@@ -33,7 +33,7 @@ import {
 	type ViewId,
 	WorkspaceId,
 	WorkspacePath,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { Item, type OpensWith, Party, Source as SourceSchema, TickFor } from "./contract.ts";
 import type { RetireArgs } from "./lifecycle.ts";
 import type { PeopleTables } from "./people.ts";

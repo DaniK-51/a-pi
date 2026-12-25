@@ -40,9 +40,9 @@ import {
 	Session,
 	type SessionId,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type PluginScript, processLock, type WorkerIncarnation } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, workerScripts } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { type PluginScript, processLock, type WorkerIncarnation } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, workerScripts } from "@earendil-works/a-pi-roam/v1/testing";
 import { FORCED_EXIT_MS, WORKER } from "../../../test/base.ts";
 import { collected, eventually } from "../../../test/until.ts";
 import { warmWorkers } from "../../../test/worker-cache.ts";

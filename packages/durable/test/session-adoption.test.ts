@@ -1,7 +1,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
-import type { Context } from "@dani-k-51/chord/context";
+import type { Context } from "@earendil-works/chord/context";
 import {
 	type CommitPublication,
 	type CommitResult,
@@ -9,7 +9,7 @@ import {
 	MemoryStorage,
 	type Seq,
 	type StorageWrite,
-} from "@dani-k-51/a-pi-durable";
+} from "@earendil-works/a-pi-durable";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { FileError, Result } from "../src/env/index.ts";
 import { NodeExecutionEnv } from "../src/env/node.ts";

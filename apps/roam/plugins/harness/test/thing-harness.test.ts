@@ -15,8 +15,8 @@ import {
 	type HostError,
 	type PiRoamPrincipal,
 	type PluginFacet,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { Device, Remote } from "../../../test/things/devices.ts";
 import { Board, Defaults } from "../../../test/things/kinds.ts";
 import { workerBase } from "../../../test/things/worker-base.ts";

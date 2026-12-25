@@ -1,7 +1,7 @@
 // Traditional Chinese catalog for pi.debug.
 
-import { formatBytes, formatNumber, formatTime, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
-import type { messages } from "@dani-k-51/a-pi-roam/v1/debug";
+import { formatBytes, formatNumber, formatTime, type MessagesOf, type Translation } from "@earendil-works/a-pi-roam/v1";
+import type { messages } from "@earendil-works/a-pi-roam/v1/debug";
 import { afterHan } from "./spacing.ts";
 
 // Module constants: `formatTime` and `formatNumber` cache their formatters per language and options object.

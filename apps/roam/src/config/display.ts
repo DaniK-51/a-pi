@@ -5,10 +5,10 @@
 // cut back to the deepest one that is (`/` for the file). The base's own texts for schema errors are written per
 // keyword, never a-pi-schema's message. Owners show values they validated through `shownValue`.
 
-import type { Schema } from "@dani-k-51/chord";
-import type { JsonValue } from "@dani-k-51/chord/json";
-import { reportError } from "@dani-k-51/a-pi-roam/v1";
-import { compile, type JsonSchema, type ValidationError, type Validator } from "@dani-k-51/a-pi-schema";
+import type { Schema } from "@earendil-works/chord";
+import type { JsonValue } from "@earendil-works/chord/json";
+import { reportError } from "@earendil-works/a-pi-roam/v1";
+import { compile, type JsonSchema, type ValidationError, type Validator } from "@earendil-works/a-pi-schema";
 
 /** What may be shown of a config file, by JSON pointer pattern (`*` matches one key; `/plugins/on`, `/kinds/*\/lock`). */
 export type ConfigDisplay = Readonly<Record<string, "value" | "present" | ((value: JsonValue) => JsonValue)>>;

@@ -9,7 +9,7 @@
 import { copyFile, lstat, readdir, readlink, rename, rm, symlink } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { backup, DatabaseSync } from "node:sqlite";
-import { BACKGROUND_CONTEXT, type Context } from "@dani-k-51/chord/context";
+import { BACKGROUND_CONTEXT, type Context } from "@earendil-works/chord/context";
 import { openPrivateStore, privateDirectory, stagedDir, writePrivate } from "../files.ts";
 import { askServer } from "../local-socket.ts";
 import { checkStore } from "./check-store.ts";

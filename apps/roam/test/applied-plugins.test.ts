@@ -13,8 +13,8 @@ import type {
 	Plugin,
 	PluginScript,
 	RolloutHost,
-} from "@dani-k-51/chord/plugins";
-import type { PluginName, PluginPath } from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/chord/plugins";
+import type { PluginName, PluginPath } from "@earendil-works/a-pi-roam/v1";
 import { AppliedPlugins, type NameOf } from "../src/applied-plugins.ts";
 import { deliveryOf } from "../src/delivery.ts";
 

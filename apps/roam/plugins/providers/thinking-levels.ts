@@ -2,7 +2,7 @@
 // (`levelsShown`), which it offers (`offeredLevels`), and which one a choice's level runs at (`levelRunAt`); and a choice
 // as other plugins' texts name it (`shownChoice`, in the providers' page contract).
 
-import { type ModelChoice, THINKING_LEVELS, type ThinkingLevel } from "@dani-k-51/a-pi-roam/v1/harness";
+import { type ModelChoice, THINKING_LEVELS, type ThinkingLevel } from "@earendil-works/a-pi-roam/v1/harness";
 import type { ProviderRows } from "./contract.ts";
 import { type OfferedModel, offeredModel } from "./model-offer.ts";
 

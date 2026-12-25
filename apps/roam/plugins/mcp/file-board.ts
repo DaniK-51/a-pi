@@ -28,8 +28,8 @@ import {
 	type Static,
 	str,
 	union,
-} from "@dani-k-51/a-pi-roam/v1";
-import { callerKey, SessionAccess } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { callerKey, SessionAccess } from "@earendil-works/a-pi-roam/v1/server";
 import { FileStatus, McpFileReport, McpFileStatus } from "./file-status.ts";
 import { ownWorker } from "./own.ts";
 import { mcpPlugin } from "./plugin.ts";

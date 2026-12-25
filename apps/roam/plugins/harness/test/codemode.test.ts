@@ -19,8 +19,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, it } from "node:test";
 import type { Worker } from "node:worker_threads";
-import { defineSignal, MemoryStorage, type Storage } from "@dani-k-51/a-pi-durable";
-import { openNodeSqliteStorage } from "@dani-k-51/a-pi-durable/storage/sqlite/node";
+import { defineSignal, MemoryStorage, type Storage } from "@earendil-works/a-pi-durable";
+import { openNodeSqliteStorage } from "@earendil-works/a-pi-durable/storage/sqlite/node";
 import {
 	agentTool,
 	type Context,
@@ -31,7 +31,7 @@ import {
 	plugin,
 	str,
 	untilAborted,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	CodemodeSandbox,
 	type CodemodeSandboxBase,
@@ -49,7 +49,7 @@ import {
 	type TaskId,
 	ToolTask,
 	WorkerBusy,
-} from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/worker";
 import { collected, eventually } from "../../../test/until.ts";
 import { CODEMODE_HEAP_BYTES, sessionCodemode, workerSandbox } from "../codemode.ts";
 import type { OpenHarness } from "../contract.worker.ts";

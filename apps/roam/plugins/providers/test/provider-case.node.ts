@@ -9,11 +9,11 @@ import {
 	type KindName,
 	type PersonId,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type AttemptId, flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import { makeThing, ServerRuntime, Things, thingIdFor } from "@dani-k-51/a-pi-roam/v1/server";
-import { CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
-import { caseServer } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { type AttemptId, flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import { makeThing, ServerRuntime, Things, thingIdFor } from "@earendil-works/a-pi-roam/v1/server";
+import { CredentialSignIns } from "@earendil-works/a-pi-roam/v1/server/auth";
+import { caseServer } from "@earendil-works/a-pi-roam/v1/testing";
 import {
 	builtInModelProviders,
 	CompatibleKind,

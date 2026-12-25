@@ -205,7 +205,7 @@ const CONTRACTS: Readonly<Record<string, string>> = {
 	web: "contract.web.ts",
 };
 
-/** The base's own entry points under `@dani-k-51/a-pi-roam/v1/`, which are no plugin's. */
+/** The base's own entry points under `@earendil-works/a-pi-roam/v1/`, which are no plugin's. */
 const BASE_ENTRIES = new Set([
 	"server",
 	"worker",
@@ -236,7 +236,7 @@ export function chordSuite(changed: readonly string[]): { readonly run: boolean;
 	const folders = workspaceFolders();
 	const watched = [
 		"packages/chord/",
-		...dependencyFolders("@dani-k-51/chord", folders).map((folder) => `${folder}/`),
+		...dependencyFolders("@earendil-works/chord", folders).map((folder) => `${folder}/`),
 	];
 	const hit = changed.find(
 		(file) => file === "package-lock.json" || watched.some((folder) => file.startsWith(folder)),

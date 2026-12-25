@@ -21,9 +21,9 @@ import {
 	uuidv7,
 	Workspace,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { INPUT_ENTRY, type InputAuthor, inputMentions } from "@dani-k-51/a-pi-roam/v1/harness";
-import { makeThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { INPUT_ENTRY, type InputAuthor, inputMentions } from "@earendil-works/a-pi-roam/v1/harness";
+import { makeThing, Things } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	ids,
 	owner,
@@ -33,9 +33,9 @@ import {
 	type TestServer,
 	testHarness,
 	testServer,
-} from "@dani-k-51/a-pi-roam/v1/testing";
-import { type EntryRecord, fauxAssistantMessage } from "@dani-k-51/a-pi-roam/v1/worker";
-import { HeldThings } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/testing";
+import { type EntryRecord, fauxAssistantMessage } from "@earendil-works/a-pi-roam/v1/worker";
+import { HeldThings } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { CardKind, PinKind } from "../../../test/plugins/mention-kind/contract.ts";
 import { Mentions, type MentionTypeName } from "../contract.ts";
 import { Expansion } from "../contract.worker.ts";

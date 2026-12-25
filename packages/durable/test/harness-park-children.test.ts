@@ -9,7 +9,7 @@ import {
 	fauxText,
 	fauxToolCall,
 	type ToolResultMessage,
-} from "@dani-k-51/a-pi-ai";
+} from "@earendil-works/a-pi-ai";
 import {
 	defineSignal,
 	defineTask,
@@ -25,8 +25,8 @@ import {
 	ToolResultEntry,
 	ToolTask,
 	type WakeReason,
-} from "@dani-k-51/a-pi-durable";
-import { obj, str } from "@dani-k-51/a-pi-schema";
+} from "@earendil-works/a-pi-durable";
+import { obj, str } from "@earendil-works/a-pi-schema";
 import { afterEach, describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { allEntries, type ChatSetup, chatSetup, openChat, waitFor } from "./chat-support.ts";

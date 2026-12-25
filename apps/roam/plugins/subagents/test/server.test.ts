@@ -16,9 +16,9 @@ import {
 	type PiRoamPrincipal,
 	until,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { OneThing, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, owner, testPlugin, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { OneThing, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, owner, testPlugin, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { kindServerOn, lockedOn, valueHooksOf } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
 import { type SubagentToolsId, SubagentToolsKind } from "../contract.ts";

@@ -13,7 +13,7 @@ import {
 	str,
 	union,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { Inbox, InboxState, MessagesId } from "./contract.ts";
 import { agentToAgentPlugin } from "./plugin.ts";
 

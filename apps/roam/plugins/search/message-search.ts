@@ -1,7 +1,7 @@
 // Hold the person's search only while the command page has a query. A newer query supersedes an in-flight one.
 
-import { withAbortSignal } from "@dani-k-51/a-pi-roam/v1";
-import { useAction, useHeld } from "@dani-k-51/a-pi-roam/v1/web";
+import { withAbortSignal } from "@earendil-works/a-pi-roam/v1";
+import { useAction, useHeld } from "@earendil-works/a-pi-roam/v1/web";
 import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { type SearchHit, SessionSearch } from "./contract.ts";
 

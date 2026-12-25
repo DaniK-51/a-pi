@@ -1,9 +1,9 @@
 // An answer's thinking as a row of its own (detail 3 and 4): a line like a run's, "Thought", closed at 3, open at 4.
 // An answer of only thinking reports itself shown, as an answer row does.
 
-import { Collapsible, Text, Ticker } from "@dani-k-51/elanor-react";
-import type { EpochMs } from "@dani-k-51/a-pi-roam/v1";
-import { type AssistantMessage, type EntryRecord, ExpandMoreIcon } from "@dani-k-51/a-pi-roam/v1/web";
+import { Collapsible, Text, Ticker } from "@earendil-works/elanor-react";
+import type { EpochMs } from "@earendil-works/a-pi-roam/v1";
+import { type AssistantMessage, type EntryRecord, ExpandMoreIcon } from "@earendil-works/a-pi-roam/v1/web";
 import { useEffect, useRef } from "react";
 import { ThoughtIcon, ThoughtWords } from "../call-words.tsx";
 import { answerOf } from "../content.ts";

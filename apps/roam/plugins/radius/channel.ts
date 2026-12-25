@@ -3,8 +3,8 @@
 // A refused upgrade says why from its status alone: Radius's body goes only to the server's log, any bearer in it
 // redacted. Server only: the bearer never leaves it.
 
-import type { Context } from "@dani-k-51/a-pi-roam/v1";
-import { type Transport, type TransportEvents, WebSocket } from "@dani-k-51/a-pi-roam/v1/server";
+import type { Context } from "@earendil-works/a-pi-roam/v1";
+import { type Transport, type TransportEvents, WebSocket } from "@earendil-works/a-pi-roam/v1/server";
 import type { RadiusAccessValue } from "./contract.server.ts";
 import { messages } from "./messages.ts";
 import { radiusError, redacted } from "./problems.ts";

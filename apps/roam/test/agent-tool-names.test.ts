@@ -15,9 +15,9 @@ import {
 	toolOfAgent,
 	until,
 	Workspace,
-} from "@dani-k-51/a-pi-roam/v1";
-import { PortsKind } from "@dani-k-51/a-pi-roam/v1/ports";
-import { makeThing, OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { PortsKind } from "@earendil-works/a-pi-roam/v1/ports";
+import { makeThing, OneThing, Things } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	TEST_MODEL_PROVIDER,
@@ -27,7 +27,7 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { CounterKind } from "./plugins/harness-probe/contract.ts";
 
 /** A plugin's folder, from `apps/roam`. */

@@ -1,7 +1,7 @@
 // The page in a browser too old for it (one without the Navigation API, which the page's history moves through).
 // It renders in the page's one React root without a host.
 
-import { EmptyState, Layout } from "@dani-k-51/elanor-react";
+import { EmptyState, Layout } from "@earendil-works/elanor-react";
 import { messages } from "./messages.ts";
 
 /** What the page shows in a browser too old for it: a title and what to use instead. */

@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DESKTOP, PHONE, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { DESKTOP, PHONE, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { PLUGINS_PAGE } from "../plugins-chip.tsx";
 import { CHROME, chromePage, here, press, Root } from "./chrome-world.tsx";

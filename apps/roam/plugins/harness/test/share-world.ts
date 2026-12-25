@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type Rung, sessionOf, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { makeWorkspace, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { BACKGROUND_CONTEXT as context, type Rung, sessionOf, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { makeWorkspace, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	owner as machineOwner,
 	type PagePerson,
@@ -22,8 +22,8 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@dani-k-51/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/a-pi-roam/v1/worker";
 
 /** The agent kit test plugin: a kit's Run tick is for agents at Admin or its Operator role. */
 export const AGENT_KIT = fileURLToPath(new URL("../../../test/plugins/agent-kit/", import.meta.url));

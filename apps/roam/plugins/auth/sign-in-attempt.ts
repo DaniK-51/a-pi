@@ -4,8 +4,8 @@
 // cancels it, cancels a running one when the page part goes, and hands a finished one to `onDone` (`onUndone` when
 // the one shown is no longer finished). The credential is never in the page.
 
-import type { Context } from "@dani-k-51/a-pi-roam/v1";
-import { type Action, type Hold, type Result, useAction, useHeld } from "@dani-k-51/a-pi-roam/v1/web";
+import type { Context } from "@earendil-works/a-pi-roam/v1";
+import { type Action, type Hold, type Result, useAction, useHeld } from "@earendil-works/a-pi-roam/v1/web";
 import { useContext, useEffect, useEffectEvent, useRef, useState } from "react";
 import { pastedReturn } from "./browser-return.ts";
 import {

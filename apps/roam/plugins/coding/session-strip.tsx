@@ -3,8 +3,8 @@
 // its draft), as does a view that keeps mounted, hidden; another view mounts only while shown. The area's moves own
 // focus, previews and history.
 
-import { Tabs } from "@dani-k-51/elanor-react";
-import { type Pane, PaneShown } from "@dani-k-51/a-pi-roam/v1/web/layout";
+import { Tabs } from "@earendil-works/elanor-react";
+import { type Pane, PaneShown } from "@earendil-works/a-pi-roam/v1/web/layout";
 import { TRANSCRIPT } from "./area-grid.ts";
 import styles from "./coding.module.css";
 import { SessionStripView } from "./contract.web.ts";

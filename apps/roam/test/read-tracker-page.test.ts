@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, ids, type OpenedPage, openPage } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, ids, type OpenedPage, openPage } from "@earendil-works/a-pi-roam/v1/testing";
 import { eventually } from "./until.ts";
 
 /** The base probe's page signed in as Anna, the chrome left out. */

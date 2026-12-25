@@ -3,10 +3,10 @@
 // are no more than the subtree's workspaces; else what `under` holds, by key. Neither read visits more than that many
 // index entries (and one) to decide.
 
-import type { Ctx, FacetHost, MessageData, PiRoamPrincipal, QueryPage, ThingId } from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { ProviderId } from "@dani-k-51/a-pi-roam/v1/providers";
-import { type Subtree, serveThingReferences } from "@dani-k-51/a-pi-roam/v1/server";
+import type { Ctx, FacetHost, MessageData, PiRoamPrincipal, QueryPage, ThingId } from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import type { ProviderId } from "@earendil-works/a-pi-roam/v1/providers";
+import { type Subtree, serveThingReferences } from "@earendil-works/a-pi-roam/v1/server";
 import { type AgentThingId, type SessionDefaultsId, SessionDefaultsKind } from "./contract.ts";
 import { DefaultsStore } from "./defaults.ts";
 import { messages } from "./messages.ts";

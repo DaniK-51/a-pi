@@ -1,4 +1,4 @@
-// The MCP server's contract (`@dani-k-51/a-pi-roam/v1/mcp`): the kind `pi.mcp.server`, an MCP server Pi's server reaches.
+// The MCP server's contract (`@earendil-works/a-pi-roam/v1/mcp`): the kind `pi.mcp.server`, an MCP server Pi's server reaches.
 // People make one at Editor, agents at Admin; a stdio one only while the maker may use This device (a person's Use, the
 // agents' Work): it runs code there. Agents never sign in. Its alias names its tools (its name unless set). A make
 // hands over the transport, never a secret. No view: opened anywhere, its Settings face shows its Settings part.
@@ -25,8 +25,8 @@ import {
 	union,
 	unknown,
 	viewer,
-} from "@dani-k-51/a-pi-roam/v1";
-import { AttemptId } from "@dani-k-51/a-pi-roam/v1/auth";
+} from "@earendil-works/a-pi-roam/v1";
+import { AttemptId } from "@earendil-works/a-pi-roam/v1/auth";
 import { messages } from "./messages.ts";
 import { mcpPlugin } from "./plugin.ts";
 

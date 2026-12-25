@@ -10,15 +10,15 @@ import { mkdir, mkdtemp, realpath, rm, symlink, unlink } from "node:fs/promises"
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import type { DiscoveryProblem, Plugin } from "@dani-k-51/chord/plugins";
+import type { DiscoveryProblem, Plugin } from "@earendil-works/chord/plugins";
 // `/v1` first: the base's modules import it, and it re-exports the things layer's (import order).
-import "@dani-k-51/a-pi-roam/v1";
+import "@earendil-works/a-pi-roam/v1";
 import {
 	type ConfigSource,
 	BACKGROUND_CONTEXT as context,
 	type PluginName,
 	type PluginSourceKey,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { UntrustedFolder } from "../src/files.ts";
 import { NO_PLUGIN_POLICY, type PluginPolicy } from "../src/plugin-policy.ts";
 import { type LinkedSource, type LinkedSources, RootMoved, type RootSetInput, rootSetOf } from "../src/root-set.ts";

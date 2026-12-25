@@ -1,4 +1,4 @@
-import type { Component } from "@dani-k-51/a-pi-tui";
+import type { Component } from "@earendil-works/a-pi-tui";
 import { theme } from "../theme/theme.ts";
 
 /**

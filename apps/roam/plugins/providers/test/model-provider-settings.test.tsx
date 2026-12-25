@@ -8,11 +8,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { PluginError, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import type { AttemptId } from "@dani-k-51/a-pi-roam/v1/auth";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { componentOf, ThingPart } from "@dani-k-51/a-pi-roam/v1/web";
-import { SignInForm, type SignInFormProps } from "@dani-k-51/a-pi-roam/v1/web/auth";
+import { PluginError, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import type { AttemptId } from "@earendil-works/a-pi-roam/v1/auth";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { componentOf, ThingPart } from "@earendil-works/a-pi-roam/v1/web";
+import { SignInForm, type SignInFormProps } from "@earendil-works/a-pi-roam/v1/web/auth";
 import { waitFor } from "@testing-library/dom";
 import { present, worldPage } from "../../../test/world-page.tsx";
 import { builtInKindOf, CompatibleKind, type ProviderId } from "../contract.ts";

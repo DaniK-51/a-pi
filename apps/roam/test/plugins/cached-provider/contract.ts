@@ -4,8 +4,8 @@
 // 12 s: a refresh every 2 s) and `cached-slow` (5 minutes; it reasons). The worker's probe lists the requests its
 // models got.
 
-import { arr, editor, int, method, obj, opt, Session, SessionId, type Static, str } from "@dani-k-51/a-pi-roam/v1";
-import { type ModelId, ModelProvider, type ProviderTypeId } from "@dani-k-51/a-pi-roam/v1/providers";
+import { arr, editor, int, method, obj, opt, Session, SessionId, type Static, str } from "@earendil-works/a-pi-roam/v1";
+import { type ModelId, ModelProvider, type ProviderTypeId } from "@earendil-works/a-pi-roam/v1/providers";
 import { cachedProviderPlugin } from "./plugin.ts";
 
 /** A model provider kind implementing `ModelProvider`. */

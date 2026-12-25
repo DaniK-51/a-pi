@@ -10,15 +10,15 @@
 // compared as this device presses them (`stepIndexKey`: off a Mac `ctrl+t` and `mod+t` are one press, on a Mac `super`
 // and `mod`), never by their text, which stays as written for storage.
 
-import { checkValue, type JsonValue, type KeySteps, matchesWords, type Schema } from "@dani-k-51/a-pi-roam/v1";
-import type { Command } from "@dani-k-51/a-pi-roam/v1/web";
+import { checkValue, type JsonValue, type KeySteps, matchesWords, type Schema } from "@earendil-works/a-pi-roam/v1";
+import type { Command } from "@earendil-works/a-pi-roam/v1/web";
 import {
 	type Bindings,
 	type BoundKey,
 	type DeclaredCommands,
 	type KeyProblem,
 	stepIndexKey,
-} from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web/kit";
 import { type KeyEntries, sameJson } from "./key-entries.ts";
 
 /** One key of a row: in effect, as this device presses it, its args in words (none without), the commands it is also on. */

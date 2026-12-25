@@ -9,7 +9,7 @@ plugins/<plugin>/     a folder of a repository (the built-ins: apps/roam/plugins
   plugin.json         the manifest: its name (the plugin's identity), title, description, icon, version, requires
   plugin.ts           export const <plugin>Plugin = plugin("<name>"): the maker of every name it declares, the same name
   contract.ts         the plugin's API for every host: kinds, interfaces, tokens, shared schemas; data only
-                      (a built-in's is `@dani-k-51/a-pi-roam/v1/<plugin>`)
+                      (a built-in's is `@earendil-works/a-pi-roam/v1/<plugin>`)
   contract.server.ts  its API for other plugins' server code only: registries, local contracts, server helpers
                       (also contract.worker.ts, contract.web.ts; a built-in's are `/v1/<facet>/<plugin>`)
   own.ts              names only the plugin's own facets share, no other plugin's (also own.server.ts, ...)
@@ -154,13 +154,13 @@ acme-tools/                          apps/roam/plugins/      (the root is one re
   never runs npm in your folder: run `npm install` there, then Apply, which takes that install as done once npm's
   lockfiles show it and rebuilds them; a `package.json` whose install top lists `chord.external` packages needs a
   restart of A-Pi instead ([base.md](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/base.md) "Plugin sources" holds the rule).
-- **A plugin repository's `package.json`** lists `@dani-k-51/a-pi-roam` as a peer and a dev dependency (types and tests;
+- **A plugin repository's `package.json`** lists `@earendil-works/a-pi-roam` as a peer and a dev dependency (types and tests;
   the running A-Pi's instance is the one the plugin gets), never in `dependencies`; nor React, React DOM, Elanor or
   the other host packages (target §2, "Host packages"). Its `name` plays no role in A-Pi Roam. Its `tsconfig.json` extends
-  `@dani-k-51/a-pi-roam/tsconfig.plugin.json` and its `biome.json` (`"root": true`) `@dani-k-51/a-pi-roam/biome.plugin.json`:
+  `@earendil-works/a-pi-roam/tsconfig.plugin.json` and its `biome.json` (`"root": true`) `@earendil-works/a-pi-roam/biome.plugin.json`:
   A-Pi Roam's own compiler options and Biome rules, shipped with A-Pi Roam (`config/`; `test/plugin-kit.test.ts` keeps them
   A-Pi Roam's). TypeScript checks another plugin's contract (a `.ts` under `node_modules`) with the importer's options, so
-  every plugin shares these. Its tests run with `--import @dani-k-51/a-pi-roam/v1/testing/register`
+  every plugin shares these. Its tests run with `--import @earendil-works/a-pi-roam/v1/testing/register`
   ([testing.md](testing.md) "Commands"), which strips the types of another plugin's contract installed from npm.
   `a-pi-roam plugin new <folder> --name <name> --description <text>` (or the agents' `pi__control__plugins__new`) writes
   such a repository with its scripts, run in this order: `npm install --ignore-scripts`, `npm run format`, `npm run
@@ -173,21 +173,21 @@ acme-tools/                          apps/roam/plugins/      (the root is one re
   declares its context with `namedContext(name, fallback)`, `/v1/web`: one per name on the page, whichever copy asks;
   a plain `createContext` would be one per copy, its provider and readers never meeting), and contracts Chord binds by
   name and version, never by object.
-- **Imports:** the base's entry points: `@dani-k-51/a-pi-roam/v1`; `/v1/server`, `/v1/worker`, `/v1/web` in their
+- **Imports:** the base's entry points: `@earendil-works/a-pi-roam/v1`; `/v1/server`, `/v1/worker`, `/v1/web` in their
   facets; `/v1/testing` in `test/`. `/v1/web` is the author's index: what a plugin's pages use. `/v1/web/kit` beside it
   holds what only the base's component implementations and the page host use (the things and chrome plugins, a
   replacement of a base token); a plugin drawing its own pages never needs it. A token's props are its own:
   `ComponentProps<typeof SheetFrame>` (React's), never a props type of the index. A built-in plugin's contract files:
-  `@dani-k-51/a-pi-roam/v1/<plugin>` (its `contract.ts`) and `/v1/<facet>/<plugin>` (`contract.server.ts`, `.worker.ts`,
+  `@earendil-works/a-pi-roam/v1/<plugin>` (its `contract.ts`) and `/v1/<facet>/<plugin>` (`contract.server.ts`, `.worker.ts`,
   `.web.ts`: only that facet's part):
   the shared names from the one, the facet's from the other (`import { Machine } from
-  "@dani-k-51/a-pi-roam/v1/environments"`, `import { checkMachine } from "@dani-k-51/a-pi-roam/v1/server/environments"`).
+  "@earendil-works/a-pi-roam/v1/environments"`, `import { checkMachine } from "@earendil-works/a-pi-roam/v1/server/environments"`).
   Your own files; other files of your root by relative path (copies); your
   npm dependencies (bundled). A web facet also gets the host packages (React, React DOM with `react-dom/client`,
   Elanor, Marked, Elanor's Markdown, Elanor's Base UI parts), never as dependencies; any other path of a host package
   (`@base-ui/react/menu`) is refused by the build (a second copy), a base change to ask for.
   No facet imports Chord directly or uses `import()`, but for one name: a server or worker facet reads a file it ships
-  (a `.wasm`, which only a page's build makes an asset) through `pluginFile(path)` from `@dani-k-51/chord/plugins`,
+  (a `.wasm`, which only a page's build makes an asset) through `pluginFile(path)` from `@earendil-works/chord/plugins`,
   bound to its own folder by the facet's loader (`terminals/ghostty-wasm.ts`; not approved yet). A path out of the
   root is a build error.
 - **Another plugin's kind or contract comes through its contract files for the built-ins** (above: bundled as a
@@ -227,7 +227,7 @@ contracts (and never `own*.ts`), and other plugins import them through npm:
 acme-polls/                 one plugin, flat (layout A)
   package.json              { "name": "@acme/polls",
                               "exports": { "./contract": "./contract.ts", "./contract.web": "./contract.web.ts" },
-                              "peerDependencies": { "@dani-k-51/a-pi-roam": "…" } }
+                              "peerDependencies": { "@earendil-works/a-pi-roam": "…" } }
   plugin.ts                 export const pollsPlugin = plugin("acme.polls")
   contract.ts               PollsKind, PollId, Vote: what any host of another plugin may use
   contract.web.ts           PollChip (a component token), the page's API only

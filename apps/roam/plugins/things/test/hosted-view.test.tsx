@@ -8,8 +8,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, plugin, type ThingId, Workspace, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import type { ComponentPageOptions } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { defineFacet, plugin, type ThingId, Workspace, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import type { ComponentPageOptions } from "@earendil-works/a-pi-roam/v1/testing/component";
 import {
 	type Command,
 	componentOf,
@@ -20,8 +20,8 @@ import {
 	useCommand,
 	useLocate,
 	workspaceView,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { type ComponentEntry, commandsAt } from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { type ComponentEntry, commandsAt } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { type ComponentProps, useState } from "react";
 import { TagKind } from "../../../test/plugins/chrome-kinds/contract.ts";

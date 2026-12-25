@@ -24,7 +24,7 @@ import {
 	type Watchable,
 	WorkspaceId,
 	withAbortSignal,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	abortWhenLost,
 	Gives,
@@ -34,8 +34,8 @@ import {
 	ServerRuntime,
 	thingServer,
 	WorkspaceKindOf,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { SignIns } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
 import {
 	type FrameRow,
 	type PresentRow,

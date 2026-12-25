@@ -2,8 +2,8 @@
 // running ones first, then by last activity, newest first; grouped by what their runs came to. Over a row of A's own
 // subagents lists.
 
-import { NO_TIME } from "@dani-k-51/a-pi-roam/v1";
-import type { ConversationInfo, SubagentRow } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { NO_TIME } from "@earendil-works/a-pi-roam/v1";
+import type { ConversationInfo, SubagentRow } from "@earendil-works/a-pi-roam/v1/sessions";
 
 /** `rows` (a subagents list's rows) in the page's order: running first, then the newest activity first. */
 export function byWork(rows: readonly SubagentRow[]): readonly SubagentRow[] {

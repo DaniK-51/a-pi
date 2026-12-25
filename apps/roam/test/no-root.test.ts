@@ -7,8 +7,8 @@
 import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
 import { messages } from "../src/web/messages.ts";
 import { pluginFile } from "./support.ts";
 

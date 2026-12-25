@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { keptAt, visibleRows } from "../list/keep-row.ts";
 
 /** A scroller of rows `heights` high (keys `edge`, then `r1`…), laid out one below the other, at scroll position 0. */

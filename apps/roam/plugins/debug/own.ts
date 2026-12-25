@@ -2,8 +2,8 @@
 // debugging, and the shapes its methods answer. Durable's raw values (documents, entries, the task graph) travel as
 // `unknown` and are typed here; the page casts each one once, where it reads it.
 
-import { int, method, obj, opt, Session, SessionId, unknown, whileFollowed } from "@dani-k-51/a-pi-roam/v1";
-import { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
+import { int, method, obj, opt, Session, SessionId, unknown, whileFollowed } from "@earendil-works/a-pi-roam/v1";
+import { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
 import { debugPlugin } from "./plugin.ts";
 
 /** How many entries one `steps` page holds at most. */

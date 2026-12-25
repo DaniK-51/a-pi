@@ -14,9 +14,9 @@ import {
 	type ThingId,
 	Workspace,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { makeThing, makeWorkspace, Things } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { makeThing, makeWorkspace, Things } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	Place,
@@ -28,8 +28,8 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@dani-k-51/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/a-pi-roam/v1/worker";
 
 let t: TestServer;
 let h: TestHarness;

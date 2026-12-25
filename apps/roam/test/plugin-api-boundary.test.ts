@@ -7,8 +7,8 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { buildFacet, discoverPlugins } from "@dani-k-51/chord/plugins";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { buildFacet, discoverPlugins } from "@earendil-works/chord/plugins";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
 import { KINDS } from "../src/app.ts";
 import { PLUGIN_API } from "../src/install.ts";
 
@@ -21,11 +21,11 @@ const FACETS = [
 
 describe("the test entry points in a plugin's facet", () => {
 	for (const entry of ["testing/register", "testing/component"]) {
-		it(`a facet importing @dani-k-51/a-pi-roam/v1/${entry} is refused at its build, on every host`, async (t) => {
+		it(`a facet importing @earendil-works/a-pi-roam/v1/${entry} is refused at its build, on every host`, async (t) => {
 			const root = await mkdtemp(join(tmpdir(), "a-pi-roam-boundary-"));
 			t.after(() => rm(root, { recursive: true, force: true }));
 			await mkdir(join(root, "test-reader"));
-			const reads = `import "@dani-k-51/a-pi-roam/v1/${entry}";\nexport default {};\n`;
+			const reads = `import "@earendil-works/a-pi-roam/v1/${entry}";\nexport default {};\n`;
 			for (const { file } of FACETS) await writeFile(join(root, "test-reader", file), reads);
 			const { plugins } = await discoverPlugins(
 				[{ path: root, required: true }],

@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DESKTOP, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { type Command, ConfirmSheet, plugin, SheetFrame, useCommand, useSheet } from "@dani-k-51/a-pi-roam/v1/web";
-import { commandsAt } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { DESKTOP, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { type Command, ConfirmSheet, plugin, SheetFrame, useCommand, useSheet } from "@earendil-works/a-pi-roam/v1/web";
+import { commandsAt } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 

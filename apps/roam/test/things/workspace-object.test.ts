@@ -50,9 +50,9 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Gives, Things, thingServer, workspaceServer } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { Gives, Things, thingServer, workspaceServer } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, refused, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { KindHooks, ThingsStore } from "../../src/things/contract.server.ts";
 import { partyKey } from "../../src/things/contract.ts";
 import { thingsPlugin } from "../../src/things/plugin.ts";

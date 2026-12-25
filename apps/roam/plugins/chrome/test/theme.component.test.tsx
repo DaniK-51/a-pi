@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { MyPreferences } from "@dani-k-51/a-pi-roam/v1/preferences";
-import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { MyPreferences } from "@earendil-works/a-pi-roam/v1/preferences";
+import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { Theme } from "../preferences.ts";
 import { REMEMBERED_THEME } from "../remembered-theme.ts";

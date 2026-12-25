@@ -1,7 +1,7 @@
 // Simplified Chinese catalog for pi.search.
 
-import { formatNumber, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
-import type { messages } from "@dani-k-51/a-pi-roam/v1/search";
+import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/a-pi-roam/v1";
+import type { messages } from "@earendil-works/a-pi-roam/v1/search";
 
 export const catalog = {
 	namespace: "pi.search",

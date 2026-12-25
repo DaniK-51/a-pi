@@ -34,9 +34,9 @@ import {
 	sleep,
 	str,
 	union,
-} from "@dani-k-51/a-pi-roam/v1";
-import { chord, WorkerRuntime } from "@dani-k-51/a-pi-roam/v1/worker";
-import { answered, defineTool, switchedTools, switchesTools } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import { chord, WorkerRuntime } from "@earendil-works/a-pi-roam/v1/worker";
+import { answered, defineTool, switchedTools, switchesTools } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import {
 	type AgentApplied,
 	AgentConfig,

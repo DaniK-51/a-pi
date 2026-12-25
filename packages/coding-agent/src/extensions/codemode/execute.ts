@@ -3,7 +3,7 @@
  * execute.lazy.ts so the sandbox runtime only loads when a script runs.
  */
 
-import type { AgentTool, AgentToolCallOutcome, AgentToolResult } from "@dani-k-51/a-pi-agent-core";
+import type { AgentTool, AgentToolCallOutcome, AgentToolResult } from "@earendil-works/a-pi-agent-core";
 import type {
 	AnyModel,
 	ClassifierContext,
@@ -14,7 +14,7 @@ import type {
 	ModelTypeMap,
 	TextContent,
 	Usage,
-} from "@dani-k-51/a-pi-ai";
+} from "@earendil-works/a-pi-ai";
 import {
 	type CodemodeOutputItem,
 	type CodemodeResult,
@@ -25,14 +25,14 @@ import {
 	parseCodemodeSource,
 	pendingNamespaceOf,
 	renderToolSample,
-} from "@dani-k-51/a-pi-codemode";
+} from "@earendil-works/a-pi-codemode";
 import {
 	DISCOVERY_GLOBALS,
 	type DiscoveryCatalog,
 	type DiscoveryNamespace,
 	discover,
 	namedNamespaces,
-} from "@dani-k-51/a-pi-codemode/discovery";
+} from "@earendil-works/a-pi-codemode/discovery";
 import { getCodemodeWorkerSpecifier, getQuickJSWasmPath } from "../../config.ts";
 import type { ExtensionToolContext, PendingNamespace, ToolNamespace } from "../../core/extensions/types.ts";
 import type { SessionEntry } from "../../core/session-manager.ts";

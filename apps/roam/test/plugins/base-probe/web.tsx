@@ -2,7 +2,7 @@
 // Counter (`held`), a hold with invalid params (`refused`), a reader of a member it never uses (`unused`), and a
 // reader of `useNarrowViewport` (`viewport`). Sheets and links use the separate navigation probe.
 
-import { defineFacet, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { defineFacet, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import {
 	Components,
 	componentOf,
@@ -12,8 +12,8 @@ import {
 	useNarrowViewport,
 	type ViewHost,
 	ViewHostProvider,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { PageRoot, useRoute } from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { PageRoot, useRoute } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { useState } from "react";
 import { Counter } from "./contract.ts";
 

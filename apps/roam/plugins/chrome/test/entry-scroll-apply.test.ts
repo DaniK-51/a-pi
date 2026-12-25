@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
 import {
 	BROWSER_SKIP,
 	type Browser,
@@ -19,7 +19,7 @@ import {
 	owner,
 	thingsStore,
 	type Viewport,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { modOf, pathTo } from "./chrome-page.ts";
 import { MAIN, PLUGINS } from "./tall-page.ts";
 

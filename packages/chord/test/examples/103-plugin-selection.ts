@@ -16,9 +16,9 @@ import { createPlugins, type PluginChoice, type RolloutStep } from "../../src/no
 
 const context = BACKGROUND_CONTEXT;
 const root = await realpath(await mkdtemp(join(tmpdir(), "chord-example-103-")));
-const modules = { "@dani-k-51/chord": chord };
+const modules = { "@earendil-works/chord": chord };
 const facet = (label: string) =>
-	`import { defineFacet } from "@dani-k-51/chord";\nexport default defineFacet(() => ${JSON.stringify(label)});\n`;
+	`import { defineFacet } from "@earendil-works/chord";\nexport default defineFacet(() => ${JSON.stringify(label)});\n`;
 
 /** Writes `files` (path to text) under the root. */
 async function write(files: Readonly<Record<string, string>>): Promise<void> {
@@ -34,7 +34,7 @@ let switches = new Map<string, PluginChoice>([
 	["ssh", { kind: "exclude", reason: "Turned off" }],
 	["clock", { kind: "load", required: true }],
 ]);
-const kinds = { server: { platform: "node", hostPackages: ["@dani-k-51/chord"] } } as const;
+const kinds = { server: { platform: "node", hostPackages: ["@earendil-works/chord"] } } as const;
 const plugins = createPlugins(
 	{
 		roots: [root],

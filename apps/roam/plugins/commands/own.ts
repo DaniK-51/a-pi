@@ -20,7 +20,7 @@ import {
 	str,
 	union,
 	unknown,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { commandsPlugin } from "./plugin.ts";
 
 /** A key as stored: its text, or with the args it hands the handler. */

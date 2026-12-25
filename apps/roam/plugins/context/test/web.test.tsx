@@ -3,10 +3,10 @@
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { type CardCall, ToolCards } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { type CardCall, ToolCards } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { HANDOFF_CARD } from "../handoff-card.ts";
 import { messages } from "../messages.ts";
 import { HANDOFF_TOOL, READ_TOOL, SEARCH_TOOL } from "../own.ts";

@@ -19,7 +19,7 @@ import {
 	type TelemetrySpan,
 	type TypedSpanStarter,
 	type TypedTelemetryMetrics,
-} from "@dani-k-51/a-pi-telemetry";
+} from "@earendil-works/a-pi-telemetry";
 import type { Address } from "./contracts/index.ts";
 import { isChordError } from "./data/index.ts";
 

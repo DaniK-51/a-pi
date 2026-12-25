@@ -3,8 +3,8 @@
 // (`keybindings-file.ts`), so one bad entry is skipped and reported, never the whole file dropped; what `a-pi-roam
 // config` may show: a key's text and whether it has args, never the args (any JSON a handler takes).
 
-import { type JsonValue, map, parseKey, unknown } from "@dani-k-51/a-pi-roam/v1";
-import { defineConfigFile } from "@dani-k-51/a-pi-roam/v1/server";
+import { type JsonValue, map, parseKey, unknown } from "@earendil-works/a-pi-roam/v1";
+import { defineConfigFile } from "@earendil-works/a-pi-roam/v1/server";
 import { commandsPlugin } from "./plugin.ts";
 
 /** The reporter of the file's entries (`pi-keys-server.ts`): `a-pi-roam config check` waits for its report. */

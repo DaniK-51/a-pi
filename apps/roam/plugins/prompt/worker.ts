@@ -12,16 +12,16 @@
 //
 // Prompt templates: an empty part, so that the agents hold its things (no section: only a person uses a template).
 
-import { compareNames, contribute, defineFacet, untilAborted, withTicks } from "@dani-k-51/a-pi-roam/v1";
-import { NodeExecutionEnv, type PromptSection } from "@dani-k-51/a-pi-roam/v1/worker";
+import { compareNames, contribute, defineFacet, untilAborted, withTicks } from "@earendil-works/a-pi-roam/v1";
+import { NodeExecutionEnv, type PromptSection } from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	type HeldThing,
 	HeldThings,
 	type OpenHarness,
 	SessionHarness,
 	thingHarness,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
-import { SlashRewrites } from "@dani-k-51/a-pi-roam/v1/worker/mentions";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { SlashRewrites } from "@earendil-works/a-pi-roam/v1/worker/mentions";
 import { agentTools } from "./agent-tools.ts";
 import { AgentsFilesKind, InstructionsKind, SkillsKind, TemplatesKind } from "./contract.ts";
 import { AgentsLoads } from "./loads.ts";

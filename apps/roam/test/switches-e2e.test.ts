@@ -15,10 +15,10 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, type JsonValue, until } from "@dani-k-51/a-pi-roam/v1";
-import { ControlPlugins } from "@dani-k-51/a-pi-roam/v1/control";
-import { ServerCommands, ServerRuntime, type SwitchAnswer } from "@dani-k-51/a-pi-roam/v1/server";
-import { MachineHosts } from "@dani-k-51/a-pi-roam/v1/server/environments";
+import { BACKGROUND_CONTEXT as context, type JsonValue, until } from "@earendil-works/a-pi-roam/v1";
+import { ControlPlugins } from "@earendil-works/a-pi-roam/v1/control";
+import { ServerCommands, ServerRuntime, type SwitchAnswer } from "@earendil-works/a-pi-roam/v1/server";
+import { MachineHosts } from "@earendil-works/a-pi-roam/v1/server/environments";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -28,7 +28,7 @@ import {
 	type TestServer,
 	testServer,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { INSTALLED_BASES } from "../src/base-code.ts";
 import { Probe } from "./plugins/probe/contract.ts";
 import { AGENTS_PROBE, letIn, onlyBuiltIns, PROBE, pageHtml } from "./support.ts";
@@ -38,11 +38,11 @@ import { warmWorkers } from "./worker-cache.ts";
 const FIXTURE = "acme.fixture";
 
 /** A facet that builds and does nothing. */
-const QUIET = 'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const QUIET = 'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** The fixture's server facet: each evaluation counted on `globalThis` (one process holds the test and its server). */
-const FIXTURE_SERVER = `import { contribute, defineFacet, plugin } from "@dani-k-51/a-pi-roam/v1";
-import { ServerCommands } from "@dani-k-51/a-pi-roam/v1/server";
+const FIXTURE_SERVER = `import { contribute, defineFacet, plugin } from "@earendil-works/a-pi-roam/v1";
+import { ServerCommands } from "@earendil-works/a-pi-roam/v1/server";
 
 const counted = globalThis as { piRoamFixtureEvaluations?: number };
 counted.piRoamFixtureEvaluations = (counted.piRoamFixtureEvaluations ?? 0) + 1;

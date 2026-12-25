@@ -1,5 +1,5 @@
 {
-	"name": "@dani-k-51/a-pi-evals",
+	"name": "@earendil-works/a-pi-evals",
 	"version": "1.11.0",
 	"private": true,
 	"type": "module",
@@ -12,8 +12,8 @@
 		"test": "vitest run --config vitest.test.config.ts"
 	},
 	"devDependencies": {
-		"@dani-k-51/a-pi-ai": "1.11.0",
-		"@dani-k-51/a-pi-coding-agent": "1.11.0",
+		"@earendil-works/a-pi-ai": "1.11.0",
+		"@earendil-works/a-pi-coding-agent": "1.11.0",
 		"@types/node": "22.19.19",
 		"@vitest-evals/core": "0.15.0",
 		"vitest": "4.1.12",

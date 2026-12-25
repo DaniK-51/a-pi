@@ -2,7 +2,7 @@
 // It is installed right after code mode, before every part's sections; its text is fixed, so it never adds a system
 // entry after the first request or costs the provider's prompt cache.
 
-import { defineExtension, section } from "@dani-k-51/a-pi-roam/v1/worker";
+import { defineExtension, section } from "@earendil-works/a-pi-roam/v1/worker";
 import { harnessPlugin } from "./plugin.ts";
 
 /** What the model is told about the sender blocks (English: prompts are never translated). */

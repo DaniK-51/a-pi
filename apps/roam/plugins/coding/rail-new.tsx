@@ -6,9 +6,9 @@
 // into `newKind`. A menu on a desktop (Back closes it), the row sheet on a phone. The start opener is read here alone:
 // it changes with each move in the app, and the rail around would render with it.
 
-import { Button, IconButton, Stack } from "@dani-k-51/elanor-react";
-import type { KindName } from "@dani-k-51/a-pi-roam/v1";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { Button, IconButton, Stack } from "@earendil-works/elanor-react";
+import type { KindName } from "@earendil-works/a-pi-roam/v1";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	ActionRow,
 	AddIcon,
@@ -23,7 +23,7 @@ import {
 	useNames,
 	useNarrowViewport,
 	useRegistry,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import { type ComponentType, useContext, useMemo, useRef, useState } from "react";
 import { Project } from "./contract.ts";
 import { messages } from "./messages.ts";

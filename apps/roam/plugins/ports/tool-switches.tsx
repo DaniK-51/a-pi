@@ -3,9 +3,9 @@
 // line under it where there is something to know), then Agents pick their own tools (`manage`). A flip switches only
 // its tool (`switchTool`), so another person's flip meanwhile stays. One column, desktop and phone alike.
 
-import { Stack } from "@dani-k-51/elanor-react";
-import type { ThingId } from "@dani-k-51/a-pi-roam/v1";
-import { MANAGE } from "@dani-k-51/a-pi-roam/v1/harness";
+import { Stack } from "@earendil-works/elanor-react";
+import type { ThingId } from "@earendil-works/a-pi-roam/v1";
+import { MANAGE } from "@earendil-works/a-pi-roam/v1/harness";
 import {
 	CheckRow,
 	ErrorLine,
@@ -20,8 +20,8 @@ import {
 	useMessages,
 	useOverriddenStart,
 	useWatch,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { ManageRow } from "@dani-k-51/a-pi-roam/v1/web/harness";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { ManageRow } from "@earendil-works/a-pi-roam/v1/web/harness";
 import { useState } from "react";
 import { PORTS_SWITCHES, PortsKind, type PortsSwitch } from "./contract.ts";
 import { messages } from "./messages.ts";

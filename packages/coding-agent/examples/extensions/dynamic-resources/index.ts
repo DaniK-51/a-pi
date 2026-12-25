@@ -1,6 +1,6 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
+import type { ExtensionAPI } from "@earendil-works/a-pi-coding-agent";
 
 const baseDir = dirname(fileURLToPath(import.meta.url));
 

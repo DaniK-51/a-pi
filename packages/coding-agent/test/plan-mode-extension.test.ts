@@ -1,5 +1,5 @@
-import type { AgentMessage } from "@dani-k-51/a-pi-agent-core";
-import type { AssistantMessage } from "@dani-k-51/a-pi-ai";
+import type { AgentMessage } from "@earendil-works/a-pi-agent-core";
+import type { AssistantMessage } from "@earendil-works/a-pi-ai";
 import { describe, expect, it, vi } from "vitest";
 import planModeExtension from "../examples/extensions/plan-mode/index.ts";
 import type { ExtensionAPI, ExtensionContext } from "../src/core/extensions/index.ts";

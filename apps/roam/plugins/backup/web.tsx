@@ -1,7 +1,7 @@
 // The backup plugin's web facet (target §5): the backup thing's page entry, the restore card and the plugin's texts.
 
-import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
-import { CloudIcon, Components, componentOf, thingPage } from "@dani-k-51/a-pi-roam/v1/web";
+import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
+import { CloudIcon, Components, componentOf, thingPage } from "@earendil-works/a-pi-roam/v1/web";
 import { BackupSettings, BackupStatusLine, SETTINGS_READ, STATUS_READ } from "./backup-settings.tsx";
 import { BackupKind } from "./contract.ts";
 import { RestoreBackup } from "./contract.web.ts";

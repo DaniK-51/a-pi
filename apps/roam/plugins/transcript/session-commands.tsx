@@ -3,7 +3,7 @@
 // terminal), mounted with the area's opener in the host's command scope, so they act on the view around the focus.
 // Nothing outside an area (`useSessionSide()` none: the session's own view, a hosted view).
 
-import { useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+import { useRegistry } from "@earendil-works/a-pi-roam/v1/web";
 import { type SessionCommandsProps, SessionParts, useSessionSide } from "./contract.web.ts";
 
 /** The side entries' commands of one view (see the file's head). */

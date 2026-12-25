@@ -25,7 +25,7 @@
 // start one somewhere else at or below the rail's root. Where they may start one nowhere, the rail's root opens the
 // first of their places instead (a guest of one session lands in it).
 
-import { Heading, Text } from "@dani-k-51/elanor-react";
+import { Heading, Text } from "@earendil-works/elanor-react";
 import {
 	awaitWithContext,
 	type Context,
@@ -36,15 +36,15 @@ import {
 	type Workspace,
 	type WorkspaceId,
 	withAbortSignal,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { ModelChoice } from "@dani-k-51/a-pi-roam/v1/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import type { ModelChoice } from "@earendil-works/a-pi-roam/v1/harness";
 import {
 	type LocationChoice,
 	type LocationChoiceOrNull,
 	type SendPart,
 	SessionWorkspace,
-} from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	ErrorLine,
 	type Held,
@@ -57,20 +57,20 @@ import {
 	useThings,
 	useWatch,
 	useWorkspace,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import {
 	firstOffered,
 	ModelCommands,
 	ModelPicker,
 	type SessionModelsHold,
 	useSessionModels,
-} from "@dani-k-51/a-pi-roam/v1/web/providers";
+} from "@earendil-works/a-pi-roam/v1/web/providers";
 import {
 	FirstLogin,
 	MakeDefaultCommand,
 	type NearestDefaults,
 	useNearestDefaults,
-} from "@dani-k-51/a-pi-roam/v1/web/sessions";
+} from "@earendil-works/a-pi-roam/v1/web/sessions";
 import {
 	AttachDrop,
 	Composer,
@@ -78,7 +78,7 @@ import {
 	type HandOver,
 	type SendHow,
 	TranscriptColumn,
-} from "@dani-k-51/a-pi-roam/v1/web/transcript";
+} from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { type RefObject, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import styles from "./coding.module.css";
 import type { StartComposerProps } from "./contract.web.ts";

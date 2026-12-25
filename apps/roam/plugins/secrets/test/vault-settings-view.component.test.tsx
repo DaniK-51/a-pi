@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { IdOf, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { useThing } from "@dani-k-51/a-pi-roam/v1/web";
+import type { IdOf, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { useThing } from "@earendil-works/a-pi-roam/v1/web";
 import { present, worldPage } from "../../../test/world-page.tsx";
 import { FileVaultKind } from "../contract.ts";
 import { type VaultPosition, VaultSettings, VaultSettingsKind } from "../vault-settings.ts";

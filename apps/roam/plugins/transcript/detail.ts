@@ -1,7 +1,7 @@
 // How much of a turn the transcript shows, a setting in the person's own modal route: the rest goes on its run's lines
 // and into the steps view.
 
-import { oneOf } from "@dani-k-51/a-pi-roam/v1";
+import { oneOf } from "@earendil-works/a-pi-roam/v1";
 import { transcriptPlugin } from "./plugin.ts";
 
 /**

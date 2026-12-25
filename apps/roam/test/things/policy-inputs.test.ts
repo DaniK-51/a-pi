@@ -6,9 +6,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 // `/v1` first: the things layer's modules import it, and it re-exports them (`messages.ts`, import order).
-import "@dani-k-51/a-pi-roam/v1";
-import type { KindName } from "@dani-k-51/a-pi-roam/v1";
-import type { LayerRead } from "@dani-k-51/a-pi-roam/v1/server";
+import "@earendil-works/a-pi-roam/v1";
+import type { KindName } from "@earendil-works/a-pi-roam/v1";
+import type { LayerRead } from "@earendil-works/a-pi-roam/v1/server";
 import type { AdminPiConfig, PiConfig } from "../../src/config/pi-config.ts";
 import type { KindFacts } from "../../src/things/kind-facts.ts";
 import { compilePolicy } from "../../src/things/policy-compile.ts";

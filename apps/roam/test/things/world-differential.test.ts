@@ -33,7 +33,7 @@ import {
 	sessionOf,
 	type ThingId,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { partyOf } from "../../src/things/contract.ts";
 import { inviteLinks } from "../../src/things/invite-links.ts";
 import { managedList, shareList, thingsList } from "../../src/things/list-rows.ts";

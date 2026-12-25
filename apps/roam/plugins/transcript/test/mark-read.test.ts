@@ -13,9 +13,9 @@ import {
 	MyMarks,
 	type PiRoamPrincipal,
 	type SessionId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ReadAt } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { ids, Place } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ReadAt } from "@earendil-works/a-pi-roam/v1/sessions";
+import { ids, Place } from "@earendil-works/a-pi-roam/v1/testing";
 import { type SessionsServer, sessionsServer } from "../../../test/sessions-server.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { markRead } from "../mark-read.ts";

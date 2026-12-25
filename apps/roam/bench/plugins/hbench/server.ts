@@ -18,9 +18,9 @@ import {
 	type Source,
 	sessionOf,
 	until,
-} from "@dani-k-51/a-pi-roam/v1";
-import { makeWorkspace, ServerCommands, ServerRuntime, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1";
+import { makeWorkspace, ServerCommands, ServerRuntime, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import { HBench } from "./contract.ts";
 import { hbenchPlugin } from "./plugin.ts";
 

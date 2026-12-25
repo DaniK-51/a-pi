@@ -1,8 +1,8 @@
 // A plugin replacing the base probe's `placed` component (test code): it sorts after the probe in plugin order, so only
 // its declared override (`replaces`) makes it win, with nothing reported.
 
-import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { Components, componentOf, plugin } from "@dani-k-51/a-pi-roam/v1/web";
+import { defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { Components, componentOf, plugin } from "@earendil-works/a-pi-roam/v1/web";
 
 /**
  * The base probe's token, declared again under the probe's plugin name: a token is its name, and a test plugin has no

@@ -21,7 +21,7 @@
 //   the plugin, the server's restart, a lost network, the person's access changed: `CLOSE_ACCESS`) is opened again by
 //   the page, with a new address.
 
-import { int, lit, obj, type Static } from "@dani-k-51/a-pi-roam/v1";
+import { int, lit, obj, type Static } from "@earendil-works/a-pi-roam/v1";
 
 /** What the server sends as text. */
 export type ServerMessage =

@@ -1,4 +1,4 @@
-import type { AgentMessage } from "@dani-k-51/a-pi-agent-core";
+import type { AgentMessage } from "@earendil-works/a-pi-agent-core";
 import {
 	type AssistantMessage,
 	getCurrentSystemMessage,
@@ -10,7 +10,7 @@ import {
 	type Usage,
 	type UserMessage,
 	uuidv7,
-} from "@dani-k-51/a-pi-ai";
+} from "@earendil-works/a-pi-ai";
 import { randomUUID } from "crypto";
 import {
 	appendFileSync,

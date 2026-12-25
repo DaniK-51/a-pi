@@ -36,7 +36,7 @@ import {
 	switchedOff,
 	uuidv7,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	type ListedSource,
 	ServerRuntime,
@@ -44,7 +44,7 @@ import {
 	type Staged,
 	type StageResult,
 	type Submitted,
-} from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/server";
 import {
 	type InstallAnswer,
 	type PreviewPlugin,

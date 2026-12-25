@@ -5,8 +5,8 @@ import {
 	type Model,
 	type ToolResultMessage,
 	type UserMessage,
-} from "@dani-k-51/a-pi-ai";
-import { arr, obj, str } from "@dani-k-51/a-pi-schema";
+} from "@earendil-works/a-pi-ai";
+import { arr, obj, str } from "@earendil-works/a-pi-schema";
 import { describe, expect, it } from "vitest";
 import { agentLoop, agentLoopContinue, runAgentLoop, runToolCall } from "../src/agent-loop.ts";
 import { setDefaultStreamFn } from "../src/index.ts";

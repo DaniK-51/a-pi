@@ -6,7 +6,7 @@ import {
 	Spacer,
 	Text,
 	truncateToWidth,
-} from "@dani-k-51/a-pi-tui";
+} from "@earendil-works/a-pi-tui";
 import { theme } from "../theme/theme.ts";
 import { DynamicBorder } from "./dynamic-border.ts";
 

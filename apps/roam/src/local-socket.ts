@@ -25,9 +25,9 @@ import { chmod, lstat, mkdir, readlink, rename, stat, symlink } from "node:fs/pr
 import { connect, createServer, type Server, type Socket } from "node:net";
 import { basename, dirname, isAbsolute, join } from "node:path";
 import { promisify } from "node:util";
-import { type Context, withAbortSignal } from "@dani-k-51/chord/context";
-import type { JsonValue } from "@dani-k-51/chord/json";
-import { processLock } from "@dani-k-51/chord/workers";
+import { type Context, withAbortSignal } from "@earendil-works/chord/context";
+import type { JsonValue } from "@earendil-works/chord/json";
+import { processLock } from "@earendil-works/chord/workers";
 import type { EpochMs } from "./api/v1/shared/ids.ts";
 import { type FailedStart, isFailedStarts } from "./files.ts";
 import type { HandOver } from "./hand-over.ts";

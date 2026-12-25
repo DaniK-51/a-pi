@@ -9,12 +9,12 @@ import {
 	type SessionId,
 	sessionOf,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Project } from "@dani-k-51/a-pi-roam/v1/coding";
-import type { ModelChoice } from "@dani-k-51/a-pi-roam/v1/harness";
-import { type DocumentId, DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { makeThing, makeWorkspace, type Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1";
+import { Project } from "@earendil-works/a-pi-roam/v1/coding";
+import type { ModelChoice } from "@earendil-works/a-pi-roam/v1/harness";
+import { type DocumentId, DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { makeThing, makeWorkspace, type Things } from "@earendil-works/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 
 /** Makes the project "Home" below Pi for person `owner`, working in `folder`, with the document "Groceries"; their ids. */
 export async function setUpHome(

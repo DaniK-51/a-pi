@@ -26,7 +26,7 @@ import {
 	query,
 	str,
 	type Tx,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	BoardId,
 	ERASED_MAX,

@@ -36,9 +36,9 @@ import {
 	type WorkspaceId,
 	withAbortSignal,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { CodemodeKind } from "@dani-k-51/a-pi-roam/v1/harness";
-import { makeThing, makeWorkspace, Things } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { CodemodeKind } from "@earendil-works/a-pi-roam/v1/harness";
+import { makeThing, makeWorkspace, Things } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	owner as machineOwner,
 	Place,
@@ -50,9 +50,9 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@dani-k-51/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall, withChordHost } from "@dani-k-51/a-pi-roam/v1/worker";
-import type { GivenAnswer, SessionObjects } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall, withChordHost } from "@earendil-works/a-pi-roam/v1/worker";
+import type { GivenAnswer, SessionObjects } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { eventually } from "../../../test/until.ts";
 import { AGENT_TOOLS } from "../agent-tools.ts";
 import { type CodingToolsId, CodingToolsKind, DEFAULT_MAX_BYTES, DEFAULT_MAX_LINES } from "../contract.ts";

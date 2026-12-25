@@ -7,8 +7,8 @@
 import assert from "node:assert/strict";
 import { describe, it, mock } from "node:test";
 import { fileURLToPath } from "node:url";
-import { createHost } from "@dani-k-51/chord";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/chord/context";
+import { createHost } from "@earendil-works/chord";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
 import {
 	ChordError,
 	constant,
@@ -23,7 +23,7 @@ import {
 	type Writable,
 	withAbortSignal,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { build, type Metafile } from "esbuild";
 
 const testNames = plugin("test");
@@ -227,7 +227,7 @@ async function piRoamInputsOf(entry: string): Promise<Metafile["inputs"]> {
 				name: "a-pi-roam-only",
 				setup: (on) =>
 					on.onResolve({ filter: /^[^./]/ }, ({ path }) =>
-						path.startsWith("@dani-k-51/a-pi-roam/") ? undefined : { path, external: true },
+						path.startsWith("@earendil-works/a-pi-roam/") ? undefined : { path, external: true },
 					),
 			},
 		],
@@ -273,7 +273,7 @@ describe("the API's module graphs", () => {
 			[],
 		);
 		assert.deepEqual(
-			externalImports(inputs).filter((path) => path.startsWith("@dani-k-51/chord/http")),
+			externalImports(inputs).filter((path) => path.startsWith("@earendil-works/chord/http")),
 			[],
 		);
 	});

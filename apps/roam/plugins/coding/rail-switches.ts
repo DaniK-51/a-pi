@@ -1,8 +1,8 @@
 // The rail's things switch (target §20, "The rail"): which things the tree shows, none, each level's content or all of
 // them (content at first). Kept per person on this device, in a stored page slot.
 
-import { obj, oneOf } from "@dani-k-51/a-pi-roam/v1";
-import { usePageSlot } from "@dani-k-51/a-pi-roam/v1/web";
+import { obj, oneOf } from "@earendil-works/a-pi-roam/v1";
+import { usePageSlot } from "@earendil-works/a-pi-roam/v1/web";
 import type { RailSwitches } from "./rail-model.ts";
 import { codingWeb } from "./web-plugin.ts";
 

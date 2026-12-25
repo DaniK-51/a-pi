@@ -2,10 +2,10 @@
 // inbox after them, `inbox-setting.tsx`), the note on Share where people would talk to a network's sessions
 // (`network-note.tsx`, through the things plugin's `ShareParts`), the tools' steps (`cards.ts`) and its texts.
 
-import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
-import { CheckRow, ForumIcon } from "@dani-k-51/a-pi-roam/v1/web";
-import { switchesPage } from "@dani-k-51/a-pi-roam/v1/web/harness";
-import { ShareParts } from "@dani-k-51/a-pi-roam/v1/web/things";
+import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
+import { CheckRow, ForumIcon } from "@earendil-works/a-pi-roam/v1/web";
+import { switchesPage } from "@earendil-works/a-pi-roam/v1/web/harness";
+import { ShareParts } from "@earendil-works/a-pi-roam/v1/web/things";
 import { a2aCards } from "./cards.ts";
 import { A2A_SWITCHES, MessagesKind } from "./contract.ts";
 import { InboxSetting } from "./inbox-setting.tsx";

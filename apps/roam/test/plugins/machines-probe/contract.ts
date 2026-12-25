@@ -1,8 +1,8 @@
 // The machine picker's probe's own machine kind (test code): `roam-test-machines-probe.box`, implementing
 // `pi.environments.machine`, so `useMachines` has machines of several names to answer.
 
-import { obj } from "@dani-k-51/a-pi-roam/v1";
-import { Machine } from "@dani-k-51/a-pi-roam/v1/environments";
+import { obj } from "@earendil-works/a-pi-roam/v1";
+import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
 import { machinesProbePlugin } from "./plugin.ts";
 
 /** A box: a machine kind of the probe plugin. */

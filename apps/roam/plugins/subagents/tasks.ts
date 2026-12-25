@@ -20,8 +20,8 @@ import {
 	reportError,
 	until,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { conversationId, conversationKey, type InputAuthor, inputDraft } from "@dani-k-51/a-pi-roam/v1/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import { conversationId, conversationKey, type InputAuthor, inputDraft } from "@earendil-works/a-pi-roam/v1/harness";
 import {
 	type ConversationId,
 	chord,
@@ -36,14 +36,14 @@ import {
 	type TaskId,
 	type TaskRuntime,
 	type Tx,
-} from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/worker";
 import type {
 	KnownSettings,
 	OpenHarness,
 	SessionObjects,
 	SessionSettings,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
-import { StopsDoc } from "@dani-k-51/a-pi-roam/v1/worker/sessions";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
+import { StopsDoc } from "@earendil-works/a-pi-roam/v1/worker/sessions";
 import { type Outcome, outcomeOf, reportAuthor } from "./outcome.ts";
 import { subagentsPlugin } from "./plugin.ts";
 

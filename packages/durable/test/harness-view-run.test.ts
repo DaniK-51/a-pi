@@ -3,8 +3,8 @@
 
 import { GCProfiler, getHeapStatistics, setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
-import type { Draft } from "@dani-k-51/chord/delta";
-import { applyImmutable, type Op } from "@dani-k-51/chord/delta";
+import type { Draft } from "@earendil-works/chord/delta";
+import { applyImmutable, type Op } from "@earendil-works/chord/delta";
 import {
 	type AssistantMessage,
 	type FauxResponseStep,
@@ -12,7 +12,7 @@ import {
 	fauxText,
 	fauxThinking,
 	fauxToolCall,
-} from "@dani-k-51/a-pi-ai";
+} from "@earendil-works/a-pi-ai";
 import {
 	type Conversation,
 	type ConversationView,
@@ -21,8 +21,8 @@ import {
 	LiveDoc,
 	type LiveState,
 	MemoryStorage,
-} from "@dani-k-51/a-pi-durable";
-import { num, obj } from "@dani-k-51/a-pi-schema";
+} from "@earendil-works/a-pi-durable";
+import { num, obj } from "@earendil-works/a-pi-schema";
 import { describe, expect, it } from "vitest";
 import { type ChatSetup, chatSetup, openChat, textOf, waitFor } from "./chat-support.ts";
 import { addTool } from "./harness-support.ts";

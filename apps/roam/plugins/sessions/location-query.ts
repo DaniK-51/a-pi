@@ -13,7 +13,7 @@ import {
 	pathBelow,
 	pathParts,
 	resolvedPath,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 
 /**
  * What a query asks: `empty`; `search`, the words; `path`, the folder it names (full), the start of a name below it

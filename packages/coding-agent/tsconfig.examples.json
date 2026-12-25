@@ -3,10 +3,10 @@
 	"compilerOptions": {
 		"noEmit": true,
 		"paths": {
-			"@dani-k-51/a-pi-coding-agent": ["./src/index.ts"],
-			"@dani-k-51/a-pi-coding-agent/hooks": ["./src/core/hooks/index.ts"],
-			"@dani-k-51/a-pi-tui": ["../tui/src/index.ts"],
-			"@dani-k-51/a-pi-ai": ["../ai/src/index.ts"],
+			"@earendil-works/a-pi-coding-agent": ["./src/index.ts"],
+			"@earendil-works/a-pi-coding-agent/hooks": ["./src/core/hooks/index.ts"],
+			"@earendil-works/a-pi-tui": ["../tui/src/index.ts"],
+			"@earendil-works/a-pi-ai": ["../ai/src/index.ts"],
 			"typebox": ["../../node_modules/typebox"]
 		},
 		"skipLibCheck": true

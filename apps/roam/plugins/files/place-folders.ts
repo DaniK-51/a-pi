@@ -21,8 +21,8 @@ import {
 	type RegistryValue,
 	type TableItem,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	PlaceFolders,
 	type PlaceFoldersEntry,

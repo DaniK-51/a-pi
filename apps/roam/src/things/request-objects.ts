@@ -13,8 +13,8 @@ import {
 	type SessionId,
 	type Static,
 	type TickName,
-} from "@dani-k-51/a-pi-roam/v1";
-import { callerKey, SessionAccess } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { callerKey, SessionAccess } from "@earendil-works/a-pi-roam/v1/server";
 import { AccessHandles, ThingInterfaces, ThingKinds, ThingsStore } from "./contract.server.ts";
 import { NO_WORKSPACE, sourceKey } from "./contract.ts";
 import { inboxRevision } from "./inbox-revision.ts";

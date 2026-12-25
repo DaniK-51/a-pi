@@ -5,11 +5,11 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type PiRoamPrincipal, until } from "@dani-k-51/a-pi-roam/v1";
-import { type Attempt, CredentialSignIn, flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import { builtInKindOf } from "@dani-k-51/a-pi-roam/v1/providers";
-import { CredentialSignIns, OAUTH_CALLBACK_PATH } from "@dani-k-51/a-pi-roam/v1/server/auth";
-import { person, type TestServer, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PiRoamPrincipal, until } from "@earendil-works/a-pi-roam/v1";
+import { type Attempt, CredentialSignIn, flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import { builtInKindOf } from "@earendil-works/a-pi-roam/v1/providers";
+import { CredentialSignIns, OAUTH_CALLBACK_PATH } from "@earendil-works/a-pi-roam/v1/server/auth";
+import { person, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { type StandInRadius, startOAuthRadius } from "../../../test/radius-stand-in.ts";
 
 // a-pi-ai's Radius provider has a built-in kind.

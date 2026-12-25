@@ -2,8 +2,8 @@
 // `signed-out.generated.ts`) to every page's HTML (`spec/README.md`, "Signed out"), and the desktop apps' command
 // `pi-look-up` (`pi-look-up.ts`).
 
-import { contribute, defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { PageHeadScripts } from "@dani-k-51/a-pi-roam/v1/server";
+import { contribute, defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { PageHeadScripts } from "@earendil-works/a-pi-roam/v1/server";
 import { servePiLookUp } from "./pi-look-up.ts";
 import { hostBridgePlugin } from "./plugin.ts";
 import { SIGNED_OUT_SCRIPT } from "./signed-out.generated.ts";

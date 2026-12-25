@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { Modal } from "@dani-k-51/elanor-react";
-import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { Modal } from "@earendil-works/elanor-react";
+import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { TitleInPlace } from "../title-in-place.tsx";

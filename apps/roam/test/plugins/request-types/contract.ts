@@ -12,7 +12,7 @@ import {
 	plugin,
 	type RequestType,
 	str,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 
 const types = plugin("roam-test-request-types");
 

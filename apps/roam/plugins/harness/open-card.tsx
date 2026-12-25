@@ -4,9 +4,9 @@
 //
 // A call's details (the thing) exist only while it is live; once its script settled, only its arguments.
 
-import type { JsonValue, ThingId } from "@dani-k-51/a-pi-roam/v1";
-import { useMessages } from "@dani-k-51/a-pi-roam/v1/web";
-import { type CardCall, ThingItem, type ToolCard } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import type { JsonValue, ThingId } from "@earendil-works/a-pi-roam/v1";
+import { useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { type CardCall, ThingItem, type ToolCard } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { messages } from "./messages.ts";
 import { detailsOf, thingArgument } from "./open-shown.ts";
 

@@ -11,10 +11,10 @@ import {
 	SelectionList,
 	type SessionId,
 	until,
-} from "@dani-k-51/a-pi-roam/v1";
-import { setRowFacts, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { builtInPlugin, ids, pluginFacet, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { setRowFacts, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { builtInPlugin, ids, pluginFacet, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { type SessionsServer, sessionsServer, withMachines, withModels } from "../../../test/sessions-server.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";

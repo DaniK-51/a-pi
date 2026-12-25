@@ -1,7 +1,7 @@
 // Where an agents' elevation may be asked and granted (target §11, "Elevations"): at the asking session or a workspace
 // above it, the grant at the asked place or one between it and the session (narrower), all live.
 
-import { invalid, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { invalid, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import type { Asks } from "./access-rules.ts";
 import type { Party } from "./contract.ts";
 import { isLive } from "./tree.ts";

@@ -4,11 +4,11 @@
 // title bar's ⚙ reads it), and the side entries a session's "+" menu adds. The probe's tour reads it and
 // visits each (`../tour.ts`).
 
-import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { type AppProps, appView, useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
-import { AppTiles } from "@dani-k-51/a-pi-roam/v1/web/chrome";
-import { useViewChoices } from "@dani-k-51/a-pi-roam/v1/web/kit";
-import { SessionParts } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { type AppProps, appView, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
+import { AppTiles } from "@earendil-works/a-pi-roam/v1/web/chrome";
+import { useViewChoices } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { SessionParts } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { hotSwapPlugin } from "./plugin.ts";
 
 /** The map app's id. */

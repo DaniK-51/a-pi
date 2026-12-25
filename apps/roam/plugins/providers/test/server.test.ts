@@ -6,9 +6,9 @@
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type Provider, until } from "@dani-k-51/a-pi-roam/v1";
-import { within } from "@dani-k-51/a-pi-roam/v1/testing";
-import { fauxProvider } from "@dani-k-51/a-pi-roam/v1/worker";
+import { BACKGROUND_CONTEXT as context, type Provider, until } from "@earendil-works/a-pi-roam/v1";
+import { within } from "@earendil-works/a-pi-roam/v1/testing";
+import { fauxProvider } from "@earendil-works/a-pi-roam/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { builtInModelProviders } from "../contract.ts";
 import { ModelProviderStore } from "../own.server.ts";
@@ -20,7 +20,7 @@ const factory = globalThis as { providersTestFactory?: () => Provider | Promise<
 
 registerHooks({
 	resolve(specifier, hookContext, next) {
-		if (specifier !== "@dani-k-51/a-pi-ai/providers/baseten") return next(specifier, hookContext);
+		if (specifier !== "@earendil-works/a-pi-ai/providers/baseten") return next(specifier, hookContext);
 		const source = "export function basetenProvider() { return globalThis.providersTestFactory(); }";
 		return { url: `data:text/javascript,${encodeURIComponent(source)}`, shortCircuit: true };
 	},

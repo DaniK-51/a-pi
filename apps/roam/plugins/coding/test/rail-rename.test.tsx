@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type ThingId, Workspace } from "@dani-k-51/a-pi-roam/v1";
-import { DESKTOP, ids, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { CodingToolsKind } from "@dani-k-51/a-pi-roam/v1/tools";
+import { type ThingId, Workspace } from "@earendil-works/a-pi-roam/v1";
+import { DESKTOP, ids, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { CodingToolsKind } from "@earendil-works/a-pi-roam/v1/tools";
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { at, codingPage } from "../../../test/coding-page.tsx";
 import testApp from "../../../test/plugins/test-app/web.tsx";

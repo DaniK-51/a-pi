@@ -13,7 +13,7 @@ import {
 	type SessionId,
 	Workspace,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import type { AgentStore } from "./store.ts";
 
 /** Names session `session` `name` if it still has its stand-in name (see the file's head), as the server on `host`. */

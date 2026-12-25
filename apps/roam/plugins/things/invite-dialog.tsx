@@ -12,7 +12,7 @@
 // address that link works only on this device, which the sheet says, with the ways other plugins offer to reach the Pi
 // (`PublicAddressParts` at `invite`).
 
-import { Button, CopyButton, Input, Stack, Text } from "@dani-k-51/elanor-react";
+import { Button, CopyButton, Input, Stack, Text } from "@earendil-works/elanor-react";
 import {
 	type AgentsThing,
 	type GroupId,
@@ -24,8 +24,8 @@ import {
 	type ThingId,
 	type ThingListRow,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Machine } from "@dani-k-51/a-pi-roam/v1/environments";
+} from "@earendil-works/a-pi-roam/v1";
+import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
 import {
 	GroupIcon,
 	InputRow,
@@ -43,8 +43,8 @@ import {
 	useThings,
 	useWorkspace,
 	ValueRow,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { useDialog, usePicker } from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { useDialog, usePicker } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { useMemo, useState } from "react";
 import { PublicAddressPartsAt, SharePartsAt } from "./contract.web.ts";
 import { ErrorLine } from "./error-line.tsx";

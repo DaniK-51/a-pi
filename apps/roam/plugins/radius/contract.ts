@@ -1,4 +1,4 @@
-// The Radius plugin's contract (`@dani-k-51/a-pi-roam/v1/radius`, target §7, §15): the Pi's one Radius sign-in, the
+// The Radius plugin's contract (`@earendil-works/a-pi-roam/v1/radius`, target §7, §15): the Pi's one Radius sign-in, the
 // owner's (`RadiusAccount`), the Radius machine (`RadiusMachine`) and Radius's models in Pi (`RadiusModels`).
 // Manage, an Admin's, shows the sign-in; only an owner signs it in or out, turns its switches, enrolls a machine and
 // adds This device to Radius (`DeviceAgent`: its a-pi-env agent).
@@ -22,10 +22,10 @@ import {
 	type Static,
 	str,
 	union,
-} from "@dani-k-51/a-pi-roam/v1";
-import { AttemptId } from "@dani-k-51/a-pi-roam/v1/auth";
-import { Machine } from "@dani-k-51/a-pi-roam/v1/environments";
-import { ModelProvider } from "@dani-k-51/a-pi-roam/v1/providers";
+} from "@earendil-works/a-pi-roam/v1";
+import { AttemptId } from "@earendil-works/a-pi-roam/v1/auth";
+import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
+import { ModelProvider } from "@earendil-works/a-pi-roam/v1/providers";
 import { messages } from "./messages.ts";
 import { radiusPlugin } from "./plugin.ts";
 

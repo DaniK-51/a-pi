@@ -29,9 +29,9 @@ import {
 	type ThingId,
 	type WorkspaceId,
 	withAbortSignal,
-} from "@dani-k-51/a-pi-roam/v1";
-import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, type TestThings, thingsStore } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { thingServer } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, type TestThings, thingsStore } from "@earendil-works/a-pi-roam/v1/testing";
 import { BOARD_PATH, Board, boardFacet, Login, TestArea } from "../../../test/things/kinds.ts";
 import { type World, world } from "../../../test/things/world.ts";
 import { getThing, getThingWith } from "../get-thing.ts";

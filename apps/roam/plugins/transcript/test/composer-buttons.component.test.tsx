@@ -10,10 +10,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { sessionOf } from "@dani-k-51/a-pi-roam/v1";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { DESKTOP, PHONE, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
-import { Composer, type ComposerPart } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { sessionOf } from "@earendil-works/a-pi-roam/v1";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { DESKTOP, PHONE, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
+import { Composer, type ComposerPart } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { waitFor } from "@testing-library/dom";
 import { CardKind } from "../../../test/plugins/mention-kind/contract.ts";
 import mentionKind from "../../../test/plugins/mention-kind/web.tsx";

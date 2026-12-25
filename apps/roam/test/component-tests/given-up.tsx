@@ -2,7 +2,7 @@
 // case's page, and the limits are shorter.
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import "@dani-k-51/a-pi-roam/v1/testing/component";
+import "@earendil-works/a-pi-roam/v1/testing/component";
 
 await new Promise((resolve) => setTimeout(resolve, 800));
 

@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { JsonValue } from "@dani-k-51/chord/json";
+import type { JsonValue } from "@earendil-works/chord/json";
 import type { ConfigState } from "../../src/config/config-file.ts";
 import { configOrigin } from "../../src/config/config-origin.ts";
 

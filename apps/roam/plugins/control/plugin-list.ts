@@ -11,8 +11,8 @@ import {
 	type FollowAttach,
 	type PluginName,
 	type PluginSwitch,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { PluginListAnswer, PluginListRow, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import type { PluginListAnswer, PluginListRow, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
 import { STATE_WORDS } from "./answer.ts";
 import type { PluginEntryState, SwitchedAnswer } from "./contract.ts";
 import { type JudgedRow, judgedRows } from "./plugin-states.ts";

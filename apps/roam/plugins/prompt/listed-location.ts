@@ -1,8 +1,8 @@
 // A location as the prompt plugin's server lists take it in params, and its key for the worker's per-location maps.
 
-import { oneOf, PLACED_PATH_PATTERN, type Static, str } from "@dani-k-51/a-pi-roam/v1";
-import { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { Location } from "@dani-k-51/a-pi-roam/v1/harness";
+import { oneOf, PLACED_PATH_PATTERN, type Static, str } from "@earendil-works/a-pi-roam/v1";
+import { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import type { Location } from "@earendil-works/a-pi-roam/v1/harness";
 
 /** A location's machine in params: its thing's id (the machine's own id schema). */
 export const ListedMachine = MachineId;

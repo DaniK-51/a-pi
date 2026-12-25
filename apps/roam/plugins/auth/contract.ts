@@ -1,4 +1,4 @@
-// The shared sign-in contract (`@dani-k-51/a-pi-roam/v1/auth`): attempt ids and the steps a person sees. A finished
+// The shared sign-in contract (`@earendil-works/a-pi-roam/v1/auth`): attempt ids and the steps a person sees. A finished
 // attempt's credential stays on the server until its consumer adopts it.
 
 import {
@@ -19,7 +19,7 @@ import {
 	str,
 	ThingId,
 	union,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { authPlugin } from "./plugin.ts";
 

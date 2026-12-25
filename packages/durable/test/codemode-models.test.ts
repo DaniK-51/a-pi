@@ -1,7 +1,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Context } from "@dani-k-51/chord/context";
+import type { Context } from "@earendil-works/chord/context";
 import {
 	type AssistantImages,
 	type ClassifierResult,
@@ -10,9 +10,9 @@ import {
 	fauxText,
 	fauxToolCall,
 	type MutableModels,
-} from "@dani-k-51/a-pi-ai";
-import { CodemodeSandbox } from "@dani-k-51/a-pi-codemode";
-import { MemoryStorage, ToolResultEntry, UsageDoc } from "@dani-k-51/a-pi-durable";
+} from "@earendil-works/a-pi-ai";
+import { CodemodeSandbox } from "@earendil-works/a-pi-codemode";
+import { MemoryStorage, ToolResultEntry, UsageDoc } from "@earendil-works/a-pi-durable";
 import { describe, expect, it } from "vitest";
 import { createCodemodeExtension } from "../src/codemode/codemode.ts";
 import type { ExecutionEnv } from "../src/env/index.ts";

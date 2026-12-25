@@ -6,7 +6,7 @@ import {
 	fauxToolCall,
 	type Models,
 	type SimpleStreamOptions,
-} from "@dani-k-51/a-pi-ai";
+} from "@earendil-works/a-pi-ai";
 import {
 	type Conversation,
 	createRegistry,
@@ -17,8 +17,8 @@ import {
 	type HarnessSettings,
 	MemoryStorage,
 	type Registry,
-} from "@dani-k-51/a-pi-durable";
-import { obj } from "@dani-k-51/a-pi-schema";
+} from "@earendil-works/a-pi-durable";
+import { obj } from "@earendil-works/a-pi-schema";
 import { describe, expect, it } from "vitest";
 import { allEntries, textOf } from "./chat-support.ts";
 import { context } from "./session-support.ts";

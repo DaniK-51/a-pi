@@ -2,7 +2,7 @@
 // frames Chord's link carries. A gate holds them back, from the first one naming a text on, until the test lets them go,
 // so an answer stays outstanding for as long as a case needs, with no timing of its own.
 
-import type { Link } from "@dani-k-51/chord";
+import type { Link } from "@earendil-works/chord";
 import { frameOf, type SentFrame, type SentHold } from "../frames.ts";
 
 /** What the page sent, and the gate (see the file's head). */

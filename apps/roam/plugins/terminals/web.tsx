@@ -1,10 +1,10 @@
 // The terminals plugin's web facet: the Terminals pane, a machine's terminals in its Settings, the tools' cards.
 
-import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
-import { CheckRow, TerminalIcon } from "@dani-k-51/a-pi-roam/v1/web";
-import { MachineSettingsParts } from "@dani-k-51/a-pi-roam/v1/web/environments";
-import { switchesPage } from "@dani-k-51/a-pi-roam/v1/web/harness";
-import { SessionParts, sidePart } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
+import { CheckRow, TerminalIcon } from "@earendil-works/a-pi-roam/v1/web";
+import { MachineSettingsParts } from "@earendil-works/a-pi-roam/v1/web/environments";
+import { switchesPage } from "@earendil-works/a-pi-roam/v1/web/harness";
+import { SessionParts, sidePart } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { terminalsCommands } from "./commands.ts";
 import { TERMINAL_SWITCHES, TerminalToolsKind } from "./contract.ts";
 import { TerminalsPane } from "./contract.web.ts";

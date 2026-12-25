@@ -1,4 +1,4 @@
-import { obj, opt, type Static, str } from "@dani-k-51/a-pi-schema";
+import { obj, opt, type Static, str } from "@earendil-works/a-pi-schema";
 import type { AgentTool, AgentToolResult } from "../../src/types.ts";
 
 export interface GetCurrentTimeResult extends AgentToolResult<{ utcTimestamp: number }> {}

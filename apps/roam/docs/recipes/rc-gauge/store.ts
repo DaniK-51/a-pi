@@ -1,5 +1,5 @@
 // The gauge store: each manual meter's level, keyed by its thing.
-import { eq, type FacetHost, int, method, obj, type PiRoamPrincipal, queries, query } from "@dani-k-51/a-pi-roam/v1";
+import { eq, type FacetHost, int, method, obj, type PiRoamPrincipal, queries, query } from "@earendil-works/a-pi-roam/v1";
 import { MeterId } from "./contract.ts";
 import { gaugePlugin } from "./plugin.ts";
 

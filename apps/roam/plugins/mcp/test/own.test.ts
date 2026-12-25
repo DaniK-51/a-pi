@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { Machine } from "@dani-k-51/a-pi-roam/v1/environments";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { serverKey } from "../own.ts";
 
 const BOX = ids.thing("box", Machine);

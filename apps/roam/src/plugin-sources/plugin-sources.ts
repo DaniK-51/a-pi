@@ -8,8 +8,8 @@
 
 import { lstat, readFile, realpath } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { type Context, withAbortSignal } from "@dani-k-51/chord/context";
-import { installDependencies } from "@dani-k-51/chord/plugins";
+import { type Context, withAbortSignal } from "@earendil-works/chord/context";
+import { installDependencies } from "@earendil-works/chord/plugins";
 import {
 	type Artifact,
 	BACKGROUND_CONTEXT,
@@ -24,8 +24,8 @@ import {
 	type SourceOutcome,
 	shownVersion,
 	type UpdateCheck,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { PublishChange, SettledAnswer, SourcePublished } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import type { PublishChange, SettledAnswer, SourcePublished } from "@earendil-works/a-pi-roam/v1/server";
 import type { ConfigEntryReport, ConfigState, ServerConfig, SourceRead } from "../config/config-file.ts";
 import { type PiConfig, PiConfigFile, SOURCES_REPORTER } from "../config/pi-config.ts";
 import { privateDirectory } from "../files.ts";

@@ -25,8 +25,8 @@ import {
 	type ThingId,
 	Workspace,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids, type TestThings, thingsStore } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids, type TestThings, thingsStore } from "@earendil-works/a-pi-roam/v1/testing";
 import {
 	Board,
 	Defaults,

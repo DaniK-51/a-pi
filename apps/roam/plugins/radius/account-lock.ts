@@ -2,8 +2,8 @@
 // is checked at its commit against a lock of `pi.radius.account` (`checkLocks`: a locked field keeps its bound value, a
 // frozen one refuses any change).
 
-import type { Context, PiRoamPrincipal, Self } from "@dani-k-51/a-pi-roam/v1";
-import { checkLocks, OneThing, policySnapshot } from "@dani-k-51/a-pi-roam/v1/server";
+import type { Context, PiRoamPrincipal, Self } from "@earendil-works/a-pi-roam/v1";
+import { checkLocks, OneThing, policySnapshot } from "@earendil-works/a-pi-roam/v1/server";
 import { type AccountSwitch, RadiusAccount } from "./contract.ts";
 
 export type { AccountSwitch } from "./contract.ts";

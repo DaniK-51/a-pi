@@ -15,10 +15,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { navigate, redirect, type Sheet, useScreenId, useSheet } from "@dani-k-51/a-pi-roam/v1/web";
-import { mayTakeFocus, type Route, useRoute } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { navigate, redirect, type Sheet, useScreenId, useSheet } from "@earendil-works/a-pi-roam/v1/web";
+import { mayTakeFocus, type Route, useRoute } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { useEffect } from "react";
 import { closeModalRoute, modalRoutePath, replaceAddress, replaceModalRoute } from "../src/api/v1/web/route.ts";

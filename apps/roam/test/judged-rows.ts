@@ -1,8 +1,8 @@
 // Judged rows for tests of what a by-name action takes (`plugin-rows.test.ts`, `recheck.test.ts`): folders judged by
 // the manifest's rules from manifests made in memory, and a record of what runs.
 
-import type { Plugin } from "@dani-k-51/chord/plugins";
-import type { PluginName, PluginPath } from "@dani-k-51/a-pi-roam/v1";
+import type { Plugin } from "@earendil-works/chord/plugins";
+import type { PluginName, PluginPath } from "@earendil-works/a-pi-roam/v1";
 import type { AppliedFolder, AppliedIdentity } from "../src/applied-plugins.ts";
 import { folderLocation } from "../src/plugin-files.ts";
 import { readManifest } from "../src/plugin-manifest.ts";

@@ -1,7 +1,7 @@
 // The counter kind on the server: its count, a value per counter that the base stores, versions and retires with the
 // counter, and what a counter is for one caller (the things layer admits; nothing here checks a caller).
-import { defineFacet, int } from "@dani-k-51/a-pi-roam/v1";
-import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { defineFacet, int } from "@earendil-works/a-pi-roam/v1";
+import { thingServer } from "@earendil-works/a-pi-roam/v1/server";
 import { CounterKind } from "./contract.ts";
 import { helloPlugin } from "./plugin.ts";
 

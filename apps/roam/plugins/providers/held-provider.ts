@@ -36,7 +36,7 @@ import {
 	PluginError,
 	type Provider,
 	withAbortSignal,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	type AnyModel,
 	type AssistantMessageEvent,
@@ -51,8 +51,8 @@ import {
 	mergeHeaders,
 	type ProviderStreams,
 	type StreamOptions,
-} from "@dani-k-51/a-pi-roam/v1/worker";
-import type { InterfaceHeld } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker";
+import type { InterfaceHeld } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import type { BoundAt, RequestBinding, SentRequest } from "./cache-warming.ts";
 import type { ModelId, ModelProvider, ProviderId, RequestAuth } from "./contract.ts";
 import { accountTypeOf, NOT_OFFERED, REQUEST_BUDGET_MS } from "./own.ts";

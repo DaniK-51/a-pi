@@ -2,7 +2,7 @@
 // Imports only Node and types, so both facets use it.
 
 import { connect } from "node:net";
-import type { Transport, TransportEvents } from "@dani-k-51/a-pi-roam/v1/worker";
+import type { Transport, TransportEvents } from "@earendil-works/a-pi-roam/v1/worker";
 import type { RadiusTarget } from "./own.ts";
 
 /** A byte stream to the machine through the relay at `target`, for the a-pi-env session `token`. */

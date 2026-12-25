@@ -27,9 +27,9 @@ import {
 	type Reference,
 	until,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import { fauxProvider, mergeHeaders } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1";
+import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import { fauxProvider, mergeHeaders } from "@earendil-works/a-pi-roam/v1/worker";
 import { alive, publishPid, startedPid } from "../../../test/program.ts";
 import { eventually } from "../../../test/until.ts";
 import type { ConfigRevision, ProviderId } from "../contract.ts";

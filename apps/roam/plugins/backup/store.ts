@@ -33,8 +33,8 @@ import {
 	union,
 	unknown,
 	uuidv7,
-} from "@dani-k-51/a-pi-roam/v1";
-import { checkLocks, OneThing, policySnapshot, Things } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { checkLocks, OneThing, policySnapshot, Things } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	BackupKind,
 	BackupState,

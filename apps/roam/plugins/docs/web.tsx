@@ -1,8 +1,8 @@
 // The docs plugin on the page: its tools kind's page (`switchesPage`: its switches in Settings) and its texts.
 
-import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
-import { CheckRow, DescriptionIcon } from "@dani-k-51/a-pi-roam/v1/web";
-import { switchesPage } from "@dani-k-51/a-pi-roam/v1/web/harness";
+import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
+import { CheckRow, DescriptionIcon } from "@earendil-works/a-pi-roam/v1/web";
+import { switchesPage } from "@earendil-works/a-pi-roam/v1/web/harness";
 import { DOCS_SWITCHES, DocsToolsKind } from "./contract.ts";
 import { messages } from "./messages.ts";
 

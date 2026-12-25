@@ -30,8 +30,8 @@ import {
 	WorkspaceId,
 	withAbortSignal,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { chord, raiseAsAgents } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1";
+import { chord, raiseAsAgents } from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -41,7 +41,7 @@ import {
 	makeAsAgents,
 	type SessionObjects,
 	WORKSPACE_FROM,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { McpAlias, McpServerId, McpServerKind, type McpStatus, McpTransport, McpTransportInput } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { asksSignIn, firstConnect } from "./own.ts";

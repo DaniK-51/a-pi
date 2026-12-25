@@ -2,8 +2,8 @@
 // memory reference storage (seeds 1, 3, 5; seeds 2, 4, 6 in sqlite-commit-reference.test.ts, split so that no one file
 // is the suite's slowest), and the statement count of a call, which must not grow with its batches.
 
-import type { JsonValue } from "@dani-k-51/chord/json";
-import type { SqliteDatabase, SqliteExecutor, SqliteValue } from "@dani-k-51/chord/sqlite";
+import type { JsonValue } from "@earendil-works/chord/json";
+import type { SqliteDatabase, SqliteExecutor, SqliteValue } from "@earendil-works/chord/sqlite";
 import { describe, expect, it } from "vitest";
 import { idFromNumber } from "../src/ids.ts";
 import { MemoryStorage } from "../src/storage/memory.ts";

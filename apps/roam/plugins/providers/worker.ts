@@ -16,15 +16,15 @@ import {
 	type Provider,
 	reportError,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import { createModels, loadProvider, WorkerBusy } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1";
+import { createModels, loadProvider, WorkerBusy } from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	type InterfaceHeld,
 	lazyKindHarness,
 	SessionHarness,
 	SessionSettings,
 	thingHarness,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { CacheWarming } from "./cache-warming.ts";
 import { CompatibleStreams, compatibleProvider } from "./compatible-requests.ts";
 import { builtInKindOf, CompatibleKind, ModelProvider, type ProviderId, type ProviderTypeId } from "./contract.ts";

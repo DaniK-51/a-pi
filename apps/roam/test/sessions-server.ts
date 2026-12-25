@@ -26,16 +26,16 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+} from "@earendil-works/a-pi-roam/v1";
+import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
 import {
 	OneThing,
 	ServerRuntime,
 	type WorkerRunner,
 	WorkerRunners,
 	WorkerRunnerWraps,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { AgentKind, type AgentThingId, SessionStart, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { AgentKind, type AgentThingId, SessionStart, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	builtInPlugin,
 	ids,
@@ -45,7 +45,7 @@ import {
 	standInConfig,
 	thingsStore,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import fauxServer from "../src/api/v1/testing/faux-model-provider/server.ts";
 import type { ThingsHost } from "../src/api/v1/testing/things-host.ts";
 import { usedRunner } from "../src/server.ts";

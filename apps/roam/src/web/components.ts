@@ -3,8 +3,8 @@
 // first kept), as a second plain entry is. So a plugin swaps a built-in's component whatever its place in plugin
 // order, and a report means two plugins collide by accident.
 
-import { type ComposeContext, keyedEntries, type RegistryTable, type TableItem } from "@dani-k-51/a-pi-roam/v1";
-import type { ComponentEntry } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { type ComposeContext, keyedEntries, type RegistryTable, type TableItem } from "@earendil-works/a-pi-roam/v1";
+import type { ComponentEntry } from "@earendil-works/a-pi-roam/v1/web/kit";
 
 /** `Components`' value: each token's implementation by its name, by the rule of the file's head. */
 export function composedComponents(

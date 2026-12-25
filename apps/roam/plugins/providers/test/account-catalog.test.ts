@@ -15,10 +15,10 @@ import {
 	type Reference,
 	until,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import { getBuiltinModelDataGeneratedAt } from "@dani-k-51/a-pi-roam/v1/server";
-import { within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import { getBuiltinModelDataGeneratedAt } from "@earendil-works/a-pi-roam/v1/server";
+import { within } from "@earendil-works/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { OWN_REFRESH_MS } from "../account-catalog.ts";
 import { builtInKindOf, type ModelInfo, type ProviderId } from "../contract.ts";

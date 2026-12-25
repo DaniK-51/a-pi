@@ -14,10 +14,10 @@ import {
 	type ComposerAttachDetails,
 	type ComposerSubmitDetails,
 	Notice,
-} from "@dani-k-51/elanor-react";
-import { checkValue, type PersonId } from "@dani-k-51/a-pi-roam/v1";
-import type { MentionWhere } from "@dani-k-51/a-pi-roam/v1/mentions";
-import type { SendPart, SendTo, WhenBusy } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/elanor-react";
+import { checkValue, type PersonId } from "@earendil-works/a-pi-roam/v1";
+import type { MentionWhere } from "@earendil-works/a-pi-roam/v1/mentions";
+import type { SendPart, SendTo, WhenBusy } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	useAction,
 	useHost,
@@ -26,9 +26,9 @@ import {
 	useMessages,
 	useMessageText,
 	useRegistry,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { mayTakeFocus } from "@dani-k-51/a-pi-roam/v1/web/kit";
-import { MentionTypes, pastedMentionParts } from "@dani-k-51/a-pi-roam/v1/web/mentions";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { mayTakeFocus } from "@earendil-works/a-pi-roam/v1/web/kit";
+import { MentionTypes, pastedMentionParts } from "@earendil-works/a-pi-roam/v1/web/mentions";
 import {
 	type KeyboardEvent,
 	memo,

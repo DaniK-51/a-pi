@@ -13,9 +13,9 @@ import {
 	type Reference,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type ExecutionEnv, makeThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { MachineConnections, type MachineHost, reachMachine } from "@dani-k-51/a-pi-roam/v1/server/environments";
+} from "@earendil-works/a-pi-roam/v1";
+import { type ExecutionEnv, makeThing, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { MachineConnections, type MachineHost, reachMachine } from "@earendil-works/a-pi-roam/v1/server/environments";
 import {
 	ids,
 	owner as machineOwner,
@@ -25,14 +25,14 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
-import { withChordHost } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/testing";
+import { withChordHost } from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	type MachineEnvironment,
 	MachineEnvs,
 	type MachineProcess,
 	type MachineProcessOptions,
-} from "@dani-k-51/a-pi-roam/v1/worker/environments";
+} from "@earendil-works/a-pi-roam/v1/worker/environments";
 import { SshAccess } from "../access.ts";
 import { SshHost, type SshHostId, type SshHostInput } from "../contract.ts";
 import { SshDraft, type TestArgs, type TestRun } from "../own.ts";

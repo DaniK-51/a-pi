@@ -1,7 +1,7 @@
 import * as os from "node:os";
-import type { AgentMessage, StreamFn, ThinkingLevel } from "@dani-k-51/a-pi-agent-core";
-import { contentText, normalizeContext, type RetryPolicy, uuidv7 } from "@dani-k-51/a-pi-ai";
-import type { Api, Model, Provider, SimpleStreamOptions } from "@dani-k-51/a-pi-ai/compat";
+import type { AgentMessage, StreamFn, ThinkingLevel } from "@earendil-works/a-pi-agent-core";
+import { contentText, normalizeContext, type RetryPolicy, uuidv7 } from "@earendil-works/a-pi-ai";
+import type { Api, Model, Provider, SimpleStreamOptions } from "@earendil-works/a-pi-ai/compat";
 import { VERSION } from "../config.ts";
 import { getPiUserAgent } from "../utils/pi-user-agent.ts";
 import { writeZipArchive } from "../utils/zip.ts";

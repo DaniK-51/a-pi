@@ -19,9 +19,9 @@ import {
 	type Step,
 	type StoreWrite,
 	writeContent,
-} from "@dani-k-51/chord";
-import type { Context } from "@dani-k-51/chord/context";
-import type { JsonValue } from "@dani-k-51/chord/json";
+} from "@earendil-works/chord";
+import type { Context } from "@earendil-works/chord/context";
+import type { JsonValue } from "@earendil-works/chord/json";
 import { StorageRequestError } from "../../errors.ts";
 import type {
 	DocumentContent,

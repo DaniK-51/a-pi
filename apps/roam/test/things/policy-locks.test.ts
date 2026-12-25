@@ -11,7 +11,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { bool, type KindName, type TableItem, type ThingId } from "@dani-k-51/a-pi-roam/v1";
+import { bool, type KindName, type TableItem, type ThingId } from "@earendil-works/a-pi-roam/v1";
 import type { RegisteredKind } from "../../src/things/contract.server.ts";
 import { lookupOf } from "../../src/things/lookup.ts";
 import { compilePolicy, type LayerInput } from "../../src/things/policy-compile.ts";

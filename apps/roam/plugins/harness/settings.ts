@@ -16,8 +16,8 @@
 // applies from the next request or tool call, also in a run under way; a call already running keeps the environment
 // it got.
 
-import type { Registry, RegistrySnapshot } from "@dani-k-51/a-pi-durable";
-import type { Context } from "@dani-k-51/a-pi-roam/v1";
+import type { Registry, RegistrySnapshot } from "@earendil-works/a-pi-durable";
+import type { Context } from "@earendil-works/a-pi-roam/v1";
 import {
 	type AgentChange,
 	AgentDoc,
@@ -29,7 +29,7 @@ import {
 	type Models,
 	ROOT_CONVERSATION_ID,
 	type Tx,
-} from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	type ConversationKey,
 	conversationId,

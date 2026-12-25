@@ -10,7 +10,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Schema } from "@dani-k-51/chord";
+import type { Schema } from "@earendil-works/chord";
 import { StoredChangesSchema } from "../plugins/commands/own.ts";
 import { AdminPiConfig, PiConfig } from "../src/config/pi-config.ts";
 import { PluginManifestFile } from "../src/plugin-manifest.ts";

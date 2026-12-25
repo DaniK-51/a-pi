@@ -1,6 +1,6 @@
 // A copy of this checkout's Pi Roam (`apps/roam` without `dist`) that a test or a bench edits, base files included, and
 // runs as `a-pi-roam server` (testing.md rule 12): `<root>/apps/roam` beside the repository's `package.json` and
-// `package-lock.json`, with `<root>/node_modules` a directory of links, `@dani-k-51/a-pi-roam` to the copy and every
+// `package-lock.json`, with `<root>/node_modules` a directory of links, `@earendil-works/a-pi-roam` to the copy and every
 // other entry to the repository's (linking the whole scope would resolve Pi Roam to the checkout, and an edit of the
 // copy would change nothing that runs). Removed by `remove`.
 

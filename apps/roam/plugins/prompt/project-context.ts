@@ -6,9 +6,9 @@
 // leaves the heading out too, so nothing about AGENTS.md is sent, as pi does. A thing that goes away keeps its last
 // switches here until the harness gives the part again without it (plugins.md §7).
 
-import { type Context, withTicks } from "@dani-k-51/a-pi-roam/v1";
-import type { ExecutionEnv, PromptSection } from "@dani-k-51/a-pi-roam/v1/worker";
-import type { HeldThing } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+import { type Context, withTicks } from "@earendil-works/a-pi-roam/v1";
+import type { ExecutionEnv, PromptSection } from "@earendil-works/a-pi-roam/v1/worker";
+import type { HeldThing } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import type { AgentsFilesKind, AgentsFilesSwitches } from "./contract.ts";
 import type { AgentsLoads } from "./loads.ts";
 

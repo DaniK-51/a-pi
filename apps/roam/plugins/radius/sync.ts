@@ -34,8 +34,8 @@ import {
 	type Watchable,
 	type Writable,
 	withAbortSignal,
-} from "@dani-k-51/a-pi-roam/v1";
-import { effectsOpen, makeThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { effectsOpen, makeThing, Things } from "@earendil-works/a-pi-roam/v1/server";
 import { accountLock } from "./account-lock.ts";
 import { RadiusAccess, type RadiusAccessValue } from "./contract.server.ts";
 import {

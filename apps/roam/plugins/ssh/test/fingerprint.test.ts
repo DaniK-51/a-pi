@@ -7,7 +7,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import "@dani-k-51/a-pi-roam/v1";
+import "@earendil-works/a-pi-roam/v1";
 import { fingerprintOf } from "../fingerprint.ts";
 
 describe("a public key's fingerprint", () => {

@@ -12,7 +12,7 @@ import {
 	useAction,
 	useHeld,
 	useMessages,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import { ModelProviderPromptCache, type PromptCacheRetention } from "./contract.ts";
 import type { PromptCacheSettingsProps } from "./contract.web.ts";
 import { messages } from "./messages.ts";

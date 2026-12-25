@@ -4,7 +4,7 @@
 // the session's. The session's agent thing is found as `SessionAccess` finds it (`SessionOf`). For people let in on it
 // and the server (`admitLetIn`): no worker holds it.
 
-import type { FacetHost, PiRoamPrincipal } from "@dani-k-51/a-pi-roam/v1";
+import type { FacetHost, PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
 import { ConversationChoice } from "./contract.ts";
 import { admitLetIn, SessionOf } from "./session-access.ts";
 import { AgentStore } from "./store.ts";

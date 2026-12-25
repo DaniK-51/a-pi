@@ -1,4 +1,4 @@
-import { InMemoryTelemetryContext } from "@dani-k-51/a-pi-telemetry";
+import { InMemoryTelemetryContext } from "@earendil-works/a-pi-telemetry";
 import { describe, expect, it, vi } from "vitest";
 import { abortOrigin } from "../../src/context/abort-origin.ts";
 import { BACKGROUND_CONTEXT as context, withAbortSignal, withTelemetry } from "../../src/context/index.ts";

@@ -18,8 +18,8 @@ import {
 	type PersonId,
 	PolicyValuesView,
 	until,
-} from "@dani-k-51/a-pi-roam/v1";
-import { makeThing, OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { makeThing, OneThing, Things } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	ids,
 	owner as machineOwner,
@@ -30,7 +30,7 @@ import {
 	testHarness,
 	testServer,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { type CodingSwitch, type CodingTool, type CodingToolsId, CodingToolsKind } from "../contract.ts";
 import { CodingToolsStore } from "../server.ts";

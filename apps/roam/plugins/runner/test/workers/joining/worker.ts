@@ -5,9 +5,9 @@
 
 import { connect, type Socket } from "node:net";
 import { join } from "node:path";
-import { contribute, defineFacet, plugin, until, untilAborted } from "@dani-k-51/a-pi-roam/v1";
-import { defineExtension, defineTask, ROOT_CONVERSATION_ID, WorkerRuntime } from "@dani-k-51/a-pi-roam/v1/worker";
-import { HarnessPlugins, SessionHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+import { contribute, defineFacet, plugin, until, untilAborted } from "@earendil-works/a-pi-roam/v1";
+import { defineExtension, defineTask, ROOT_CONVERSATION_ID, WorkerRuntime } from "@earendil-works/a-pi-roam/v1/worker";
+import { HarnessPlugins, SessionHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
 
 /** The maker of the fixture's names. */
 const runnerTestJoiningPlugin = plugin("roam-runner-test-joining");

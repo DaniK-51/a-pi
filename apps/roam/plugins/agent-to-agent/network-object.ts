@@ -16,8 +16,8 @@ import {
 	ThingsList,
 	Workspace,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { callerOfPrincipal, givesTo, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { callerOfPrincipal, givesTo, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
 import { MessagesId, MessagesKind } from "./contract.ts";
 import { attachNetwork, type HoldNetwork } from "./network-follower.ts";
 import { NetworkInEffect, NetworkShown } from "./own.ts";

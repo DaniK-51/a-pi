@@ -1,6 +1,6 @@
-import { withTelemetry } from "@dani-k-51/chord/context";
-import { fauxAssistantMessage, fauxToolCall } from "@dani-k-51/a-pi-ai";
-import { CodemodeSandbox } from "@dani-k-51/a-pi-codemode";
+import { withTelemetry } from "@earendil-works/chord/context";
+import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/a-pi-ai";
+import { CodemodeSandbox } from "@earendil-works/a-pi-codemode";
 import {
 	CompactionTask,
 	defineTask,
@@ -10,14 +10,14 @@ import {
 	MemoryStorage,
 	type Storage,
 	type TaskId,
-} from "@dani-k-51/a-pi-durable";
-import { obj, str } from "@dani-k-51/a-pi-schema";
+} from "@earendil-works/a-pi-durable";
+import { obj, str } from "@earendil-works/a-pi-schema";
 import {
 	InMemoryTelemetryContext,
 	NOOP_TELEMETRY_CONTEXT,
 	NOOP_TELEMETRY_METRICS,
 	type TelemetryContext,
-} from "@dani-k-51/a-pi-telemetry";
+} from "@earendil-works/a-pi-telemetry";
 import { describe, expect, it, vi } from "vitest";
 import { createCodemodeTool } from "../src/codemode/codemode.ts";
 import { type ChatSetup, chatSetup, waitFor } from "./chat-support.ts";

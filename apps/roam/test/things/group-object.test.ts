@@ -27,8 +27,8 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids, refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids, refused, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { messageKey } from "../../src/api/v1/testing/kind-server.ts";
 import { AccessRules } from "../../src/things/access-rules.ts";
 import { AccessHandles, GroupAccess, ThingsStore } from "../../src/things/contract.server.ts";

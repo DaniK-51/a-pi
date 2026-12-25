@@ -15,7 +15,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BROWSER_SKIP, Browser, callAnswer, DESKTOP } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BROWSER_SKIP, Browser, callAnswer, DESKTOP } from "@earendil-works/a-pi-roam/v1/testing";
 import { type CopiedApp, copyApp } from "../../../test/copied.ts";
 import { askServer } from "../../../test/local-socket.ts";
 import { type SupervisedPi, supervisedPi } from "../../../test/supervised.ts";
@@ -41,7 +41,7 @@ const AFTER = "Back after the restart.";
 const AFTER_APPLY = "Applied it.";
 
 /** A plugin's worker facet that builds and sets up nothing. */
-const WORKER_OK = 'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
+const WORKER_OK = 'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 
 /** Where the shots go: `PI_ROAM_SHOTS`, else `/tmp/a-pi-roam-shots/`. */
 const SHOTS = process.env.PI_ROAM_SHOTS ?? "/tmp/a-pi-roam-shots";

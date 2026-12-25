@@ -27,8 +27,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/chord/context";
-import { completeStaged, stagedDir, unmarkStaged } from "@dani-k-51/a-pi-roam/v1/server";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
+import { completeStaged, stagedDir, unmarkStaged } from "@earendil-works/a-pi-roam/v1/server";
 import { userPrivateGroup } from "../src/config/places.ts";
 import {
 	DEFAULT_PORT,
@@ -106,7 +106,7 @@ type PathsCase = {
 /** Where every Pi tool keeps its files, per platform: the cases Pi Roam and a-pi-env are both checked against. */
 const PLATFORM_PATHS = JSON.parse(
 	readFileSync(
-		join(fileURLToPath(import.meta.resolve("@dani-k-51/a-pi-env")), "..", "..", "docs", "platform-paths.json"),
+		join(fileURLToPath(import.meta.resolve("@earendil-works/a-pi-env")), "..", "..", "docs", "platform-paths.json"),
 		"utf8",
 	),
 ) as { readonly cases: readonly PathsCase[] };

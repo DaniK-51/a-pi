@@ -9,8 +9,8 @@ import {
 	type Host,
 	type PiRoamPrincipal,
 	type PluginFacet,
-} from "@dani-k-51/a-pi-roam/v1";
-import { PersonsRemoved } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { PersonsRemoved } from "@earendil-works/a-pi-roam/v1/server";
 import { type ThingsHost, type ThingsHostOptions, thingsHost } from "../../src/api/v1/testing/things-host.ts";
 import { AccessHandles } from "../../src/things/contract.server.ts";
 import { World as TheWorld } from "../../src/things/world.ts";

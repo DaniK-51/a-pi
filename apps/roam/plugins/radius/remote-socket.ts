@@ -7,8 +7,8 @@
 // a slow reader slows only its own channel and nothing buffers here without bound.
 
 import type { Socket } from "node:net";
-import type { Context } from "@dani-k-51/a-pi-roam/v1";
-import { WebSocket } from "@dani-k-51/a-pi-roam/v1/server";
+import type { Context } from "@earendil-works/a-pi-roam/v1";
+import { WebSocket } from "@earendil-works/a-pi-roam/v1/server";
 import type { Channel, ChannelSink, LoopbackTarget } from "./remote-channel.ts";
 import { CHANNEL_SUBPROTOCOL, type RequestHead } from "./remote-protocol.ts";
 

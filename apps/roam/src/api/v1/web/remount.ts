@@ -5,8 +5,8 @@
 // was ready (given back and taken again in the same commit: `held-store.ts`), the scroll positions the chrome keeps per
 // entry. A component's own state, an open menu, the focus and a text selection start over.
 
-import { reloadState } from "@dani-k-51/chord";
-import { useHost } from "@dani-k-51/chord/react";
+import { reloadState } from "@earendil-works/chord";
+import { useHost } from "@earendil-works/chord/react";
 import { createElement, Fragment, type ReactNode, useSyncExternalStore } from "react";
 
 /** Draws `children` keyed by the plugin script reloads of the page's host that ended: each end mounts them anew. */

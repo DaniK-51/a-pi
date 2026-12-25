@@ -9,9 +9,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, type SessionId, sessionOf, Translations, Workspace } from "@dani-k-51/a-pi-roam/v1";
-import { type SendPart, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { defineFacet, type SessionId, sessionOf, Translations, Workspace } from "@earendil-works/a-pi-roam/v1";
+import { type SendPart, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { createRef, useEffect } from "react";
 import { MessageComposer } from "../composer.tsx";

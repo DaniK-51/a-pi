@@ -1,7 +1,7 @@
 # surfaces (server side)
 
 The web and terminal surfaces' server side (slice 11 §1, §4; decisions "Slice 11, P3" and "P5"):
-`@dani-k-51/chord/surfaces`. An app creates them beside its host, HTTP and plugins components:
+`@earendil-works/chord/surfaces`. An app creates them beside its host, HTTP and plugins components:
 
 ```ts
 const web = webSurface({ plugins, entry: "./src/web/main.ts", page: (request, assets) => shell(request.nonce, assets), paths: ["/"], public: false }, ctx);

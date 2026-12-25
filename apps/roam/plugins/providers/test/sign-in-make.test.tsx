@@ -3,11 +3,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { AttemptId, FlowName } from "@dani-k-51/a-pi-roam/v1/auth";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import { type ComponentPage, componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { componentOf, type MakeState } from "@dani-k-51/a-pi-roam/v1/web";
-import { SignInForm } from "@dani-k-51/a-pi-roam/v1/web/auth";
+import type { AttemptId, FlowName } from "@earendil-works/a-pi-roam/v1/auth";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import { type ComponentPage, componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { componentOf, type MakeState } from "@earendil-works/a-pi-roam/v1/web";
+import { SignInForm } from "@earendil-works/a-pi-roam/v1/web/auth";
 import { waitFor } from "@testing-library/dom";
 import { compatibleMake } from "../compatible-make.tsx";
 import { signInMake } from "../sign-in-make.tsx";

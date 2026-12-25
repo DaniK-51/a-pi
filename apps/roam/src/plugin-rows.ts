@@ -7,7 +7,7 @@
 // refused `moved`; two folders claiming the name `ambiguous`; a name only a shadowed copy holds `shadowed`. A full
 // Apply delivers each of those.
 
-import type { PluginName, PluginPath, PluginRow } from "@dani-k-51/a-pi-roam/v1";
+import type { PluginName, PluginPath, PluginRow } from "@earendil-works/a-pi-roam/v1";
 import type { AppliedFolder, AppliedIdentity } from "./applied-plugins.ts";
 import type { PluginLocation } from "./plugin-files.ts";
 import type { FolderVerdict, SelectionSnapshot } from "./plugin-selection.ts";

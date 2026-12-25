@@ -1,8 +1,8 @@
 // Independently bundled request tools, using the same invocation context as the built-in Question tool.
 
-import { defineFacet, SessionRequestReceipt } from "@dani-k-51/a-pi-roam/v1";
-import { defineExtension, raiseAsAgents, ThingRequest } from "@dani-k-51/a-pi-roam/v1/worker";
-import { answered, defineTool, HarnessPlugins } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+import { defineFacet, SessionRequestReceipt } from "@earendil-works/a-pi-roam/v1";
+import { defineExtension, raiseAsAgents, ThingRequest } from "@earendil-works/a-pi-roam/v1/worker";
+import { answered, defineTool, HarnessPlugins } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { Review } from "./contract.ts";
 
 export default defineFacet((_host, self) => {

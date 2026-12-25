@@ -1,4 +1,4 @@
-import { fauxAssistantMessage } from "@dani-k-51/a-pi-ai";
+import { fauxAssistantMessage } from "@earendil-works/a-pi-ai";
 import { afterEach, describe, expect, it } from "vitest";
 import { toJsonEvent } from "../../../src/modes/json-event.ts";
 import { createHarness, type Harness } from "../harness.ts";

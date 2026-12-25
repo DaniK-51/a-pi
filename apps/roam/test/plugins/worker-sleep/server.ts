@@ -2,7 +2,7 @@
 // (it outlives the workers, not the server; a real inbox stores its requests).
 // roam-test: keeps state (each session's mailbox; `src/api/v1/testing/kept-servers.ts`)
 
-import { allow, constant, defineFacet, deny, type SessionId } from "@dani-k-51/a-pi-roam/v1";
+import { allow, constant, defineFacet, deny, type SessionId } from "@earendil-works/a-pi-roam/v1";
 import { Mailbox } from "./contract.ts";
 
 type Request = { request: string; closed: boolean; raises: number };

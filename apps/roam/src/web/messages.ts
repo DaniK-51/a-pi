@@ -2,7 +2,7 @@
 // old for it, and when no plugin fills its root. The first two have no host and the third no chrome (whose plugins
 // follow the reader's language), so they read the first catalog, English.
 
-import { defineMessages } from "@dani-k-51/chord";
+import { defineMessages } from "@earendil-works/chord";
 
 /** The page's messages, by key. */
 export const messages = defineMessages("pi.page", {

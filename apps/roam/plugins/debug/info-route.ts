@@ -1,9 +1,9 @@
 // The Session Info pane's piece of the address (`~side/pi.debug.session-info/<section>[/<conversation>]`): the section
 // shown and the conversation it shows, so a reload lands on them and Back returns to the section shown before.
 
-import { checkValue } from "@dani-k-51/a-pi-roam/v1";
-import { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
-import type { RouteShape } from "@dani-k-51/a-pi-roam/v1/web";
+import { checkValue } from "@earendil-works/a-pi-roam/v1";
+import { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
+import type { RouteShape } from "@earendil-works/a-pi-roam/v1/web";
 import { INFO_SECTIONS, type InfoSection, type InfoSpot } from "./contract.web.ts";
 
 /** The pane's start: its overview, of the conversation the view is bound to. */

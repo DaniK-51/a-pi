@@ -6,11 +6,11 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT } from "@dani-k-51/chord/context";
-import type { ToolResultMessage } from "@dani-k-51/a-pi-ai";
-import { createModels } from "@dani-k-51/a-pi-ai/models";
-import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@dani-k-51/a-pi-ai/providers/faux";
-import { obj } from "@dani-k-51/a-pi-schema";
+import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
+import type { ToolResultMessage } from "@earendil-works/a-pi-ai";
+import { createModels } from "@earendil-works/a-pi-ai/models";
+import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@earendil-works/a-pi-ai/providers/faux";
+import { obj } from "@earendil-works/a-pi-schema";
 import { createRegistry, defineExtension, defineTool, Harness, ToolResultEntry } from "../../src/index.ts";
 import { openNodeSqliteStorage } from "../../src/storage/sqlite/node.ts";
 

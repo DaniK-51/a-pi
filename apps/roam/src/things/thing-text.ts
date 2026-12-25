@@ -41,7 +41,7 @@ import {
 	union,
 	uuidv7,
 	type Watchable,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import type { DocumentDefiner, Local } from "../api/v1/shared/plugin.ts";
 import type { Caller } from "./contract.ts";
 import type { IdOf, ThingKind } from "./kind.ts";

@@ -8,8 +8,8 @@ import { cp, rename } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, until } from "@dani-k-51/a-pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { AppPage, areas } from "./app-page.ts";
 import { BUILDS, type TestPi, testPi } from "./test-pi.ts";
 

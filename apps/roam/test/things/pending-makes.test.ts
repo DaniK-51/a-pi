@@ -30,9 +30,9 @@ import {
 	until,
 	untilAborted,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { thingServer, type WorkspaceHooks, workspaceServer } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { thingServer, type WorkspaceHooks, workspaceServer } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { ThingKinds, ThingsStore, WorkspaceKinds } from "../../src/things/contract.server.ts";
 import { FIRST_DELAY } from "../../src/things/jobs.ts";
 import { PendingMakesRun } from "../../src/things/pending-makes.ts";

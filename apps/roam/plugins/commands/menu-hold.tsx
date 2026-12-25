@@ -10,8 +10,8 @@
 // opens the menu again on that page above the one picked from, titled by the row picked, so Backspace goes back up; up
 // from a page the menu opened on closes it. A command that failed, from a key or a pick, shows as a notice (`failure-notices.tsx`).
 
-import { type CommandResult, useCommand, useSheet } from "@dani-k-51/a-pi-roam/v1/web";
-import { runCommand } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { type CommandResult, useCommand, useSheet } from "@earendil-works/a-pi-roam/v1/web";
+import { runCommand } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { useCallback, useEffect, useState } from "react";
 import { LogKeys, OpenMenu } from "./contract.web.ts";
 import { FAILURES_SHOWN, type Failure, FailureNotices } from "./failure-notices.tsx";

@@ -5,7 +5,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { NodeSqliteDatabase, openNodeSqliteDatabase } from "@dani-k-51/chord/sqlite/node";
+import { NodeSqliteDatabase, openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT as context,
 	createHost,
@@ -18,8 +18,8 @@ import {
 	Server,
 	sqliteBackend,
 	type ThingId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { pages, recorded } from "../../../test/things/plans.ts";
 import { EncryptedValueStore, serveEncryptedValueStore } from "../encrypted-value-store.ts";
 import { messages } from "../messages.ts";

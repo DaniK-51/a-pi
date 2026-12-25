@@ -43,9 +43,9 @@ import {
 	until,
 	withCancel,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { FileVaultKind, VaultRecovery } from "@dani-k-51/a-pi-roam/v1/secrets";
+} from "@earendil-works/a-pi-roam/v1";
+import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { FileVaultKind, VaultRecovery } from "@earendil-works/a-pi-roam/v1/secrets";
 import {
 	completeStaged,
 	FileSyncStateStore,
@@ -59,10 +59,10 @@ import {
 	stagedDir,
 	Things,
 	uploadSession,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { Secrets, withSecret } from "@dani-k-51/a-pi-roam/v1/server/secrets";
-import { SignIns } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { Secrets, withSecret } from "@earendil-works/a-pi-roam/v1/server/secrets";
+import { SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
@@ -71,7 +71,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { BackupProbe, CarryProbe } from "../../../test/plugins/backup-probe/contract.ts";
 import { isRestoreRefusal, RestoreGate } from "../../../test/restore-gate.ts";
 import { storeWithWriter } from "../../../test/store-with-writer.ts";

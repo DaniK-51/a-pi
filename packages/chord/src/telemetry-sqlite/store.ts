@@ -9,7 +9,7 @@ import type {
 	StoredSpan,
 	StoredTrace,
 	TraceQuery,
-} from "@dani-k-51/a-pi-telemetry";
+} from "@earendil-works/a-pi-telemetry";
 import { BOUND_LIMIT, type SqliteDatabase, type SqliteValue } from "../sqlite/index.ts";
 
 type SpanRow = {

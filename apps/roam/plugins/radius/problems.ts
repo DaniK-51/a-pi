@@ -4,9 +4,9 @@
 // (`gateway-models.ts`) shows the gateway's answer with the bearer redacted, in the log and in a refused Refresh, unlike
 // the flow's errors.
 
-import { type MessageData, PluginError, type Problem } from "@dani-k-51/a-pi-roam/v1";
-import { ModelsError } from "@dani-k-51/a-pi-roam/v1/server";
-import { redactedAnswer } from "@dani-k-51/a-pi-roam/v1/server/providers";
+import { type MessageData, PluginError, type Problem } from "@earendil-works/a-pi-roam/v1";
+import { ModelsError } from "@earendil-works/a-pi-roam/v1/server";
+import { redactedAnswer } from "@earendil-works/a-pi-roam/v1/server/providers";
 import { radiusPlugin } from "./plugin.ts";
 
 /** The code of the plugin's errors. */

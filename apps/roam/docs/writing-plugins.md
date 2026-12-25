@@ -15,7 +15,7 @@ source; with no A-Pi running the command makes it and says to `a-pi-roam plugin 
 
 ```text
 reading-list/
-  package.json      description, keyword a-pi-roam-plugin, MIT; type module; @dani-k-51/a-pi-roam as peer (^ the
+  package.json      description, keyword a-pi-roam-plugin, MIT; type module; @earendil-works/a-pi-roam as peer (^ the
                     running version) and dev dependency; the scripts
   plugin.json       name, version 0.1.0, title, description: the manifest (a-pi:plugins §1 "The manifest")
   plugin.ts         export const readingListPlugin = plugin("acme.reading-list"): the maker of every name
@@ -45,14 +45,14 @@ In the repository's folder:
 npm install --ignore-scripts
 npm run format        # Biome writes A-Pi Roam's formatting (a long name reflows plugin.ts)
 npm run check         # tsc, Biome, a-pi-roam plugin check
-npm test              # the server tests: node --import @dani-k-51/a-pi-roam/v1/testing/register --test "test/*.test.ts"
+npm test              # the server tests: node --import @earendil-works/a-pi-roam/v1/testing/register --test "test/*.test.ts"
 npm run test:page     # the component tests (*.test.tsx), in a page of Chrome or Chromium (CHROMIUM_BIN names one it doesn't find)
 ```
 
-`tsconfig.json` extends `@dani-k-51/a-pi-roam/tsconfig.plugin.json` and `biome.json` `@dani-k-51/a-pi-roam/biome.plugin.json`:
+`tsconfig.json` extends `@earendil-works/a-pi-roam/tsconfig.plugin.json` and `biome.json` `@earendil-works/a-pi-roam/biome.plugin.json`:
 A-Pi Roam's own compiler options and rules. Keep them: TypeScript checks another plugin's contract with your options.
 Tests resolve A-Pi Roam from `node_modules` as anyone who installs it does, without `--conditions=source`.
-`--import @dani-k-51/a-pi-roam/v1/testing/register` strips the types of another plugin's contract installed from npm
+`--import @earendil-works/a-pi-roam/v1/testing/register` strips the types of another plugin's contract installed from npm
 (plugins ship as source, and Node strips no file under `node_modules`); ESM only, so the package is `"type":
 "module"` (`a-pi:testing` "Commands", `docs/testing.md`). `a-pi-roam plugin check` reads the files only and says what
 breaks the rules of steps 1 and 8, each finding with its fix.
@@ -94,7 +94,7 @@ A-Pi Roam's folder, the scaffold's output, checked and tested on every change of
 The rules in order; the first that fits wins. Every hook below is in a server facet, from `/v1/server`:
 
 ```ts
-import { ConfigFiles, configFile, defineConfigFile, keepThingsFrom, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { ConfigFiles, configFile, defineConfigFile, keepThingsFrom, thingServer } from "@earendil-works/a-pi-roam/v1/server";
 ```
 
 `thingServer`'s `policy.value` ([ERNDL-1844 Policy: values and locks](https://linear.app/earendil/issue/ERNDL-1844)),
@@ -128,7 +128,7 @@ store: `a-pi:data` (`docs/data.md`) and the recipe "I want to change a kind afte
 
 - Publish the repository on npm as source: no build, `"type": "module"`, `exports` naming your contracts only
   (`"./contract": "./contract.ts"`), never an `own*.ts` (`a-pi:plugins` §1 "Your plugin's API is its contract files").
-- `@dani-k-51/a-pi-roam` stays a peer (`^` the version you tested) and a dev dependency, never in `dependencies`, nor
+- `@earendil-works/a-pi-roam` stays a peer (`^` the version you tested) and a dev dependency, never in `dependencies`, nor
   React, React DOM, Elanor or the other host packages: the running A-Pi's are the ones your plugin gets.
 - The manifest's `version` equals `package.json`'s; `CHANGELOG.md` gets a `## [<version>]` heading per release (the
   Plugins page shows the newer entries as "What's new").
@@ -153,16 +153,16 @@ yours.
 
 ## 10. Against a checkout
 
-`@dani-k-51/a-pi-roam` is on npm: the scaffold pins the running A-Pi Roam's version as the dev dependency, and
+`@earendil-works/a-pi-roam` is on npm: the scaffold pins the running A-Pi Roam's version as the dev dependency, and
 `npm install` resolves it from the registry. To test a plugin against a checkout's unreleased changes instead, make a
 local release from the checkout and scaffold with it (or point an existing plugin's `file:` paths at its tarballs);
 the release's own command writes its version and tarballs:
 
 ```sh
 # once, in the checkout: every system's a-pi-env daemon in packages/env/bin/, from the published a-pi-env at the version
-# A-Pi Roam pins (apps/roam/package.json's "@dani-k-51/a-pi-env"), which the release refuses to build without
-pin=$(node -p 'require("./apps/roam/package.json").dependencies["@dani-k-51/a-pi-env"]')
-(cd /tmp && npm pack "@dani-k-51/a-pi-env@$pin" && tar -xzf "DaniK-51-a-pi-env-$pin.tgz")
+# A-Pi Roam pins (apps/roam/package.json's "@earendil-works/a-pi-env"), which the release refuses to build without
+pin=$(node -p 'require("./apps/roam/package.json").dependencies["@earendil-works/a-pi-env"]')
+(cd /tmp && npm pack "@earendil-works/a-pi-env@$pin" && tar -xzf "DaniK-51-a-pi-env-$pin.tgz")
 cp -a /tmp/package/bin/. packages/env/bin/
 npm run release:roam:local -- --out ~/a-pi-roam-release --skip-test
 ~/a-pi-roam-release/a-pi-roam plugin new ~/code/reading-list --name acme.reading-list --description "…" --release ~/a-pi-roam-release
@@ -170,7 +170,7 @@ npm run release:roam:local -- --out ~/a-pi-roam-release --skip-test
 
 `--release <release folder>` writes the release's tarballs as the dev dependency and its workspace packages as `overrides`,
 so the plugin installs, checks and tests as after a publish. Before you share the plugin, go back to the published
-version (`npm install --save-dev --save-exact @dani-k-51/a-pi-roam@<version>`, the `overrides` removed): `file:`
+version (`npm install --save-dev --save-exact @earendil-works/a-pi-roam@<version>`, the `overrides` removed): `file:`
 paths work on your machine only. Never link `node_modules` to a checkout or extend a
 checkout's `tsconfig.json` by an absolute path: that works on one machine only and tests against sources nobody else
 has.
@@ -178,8 +178,8 @@ has.
 ## 11. Where A-Pi Roam's code is
 
 The docs say how; the code shows it. A-Pi Roam's package folder on the machine (a checkout's `apps/roam`, or
-`node_modules/@dani-k-51/a-pi-roam` in an install) holds the built-in plugins as source in `plugins/` (the model kind is
-`plugins/markdown-documents/`) and the API plugins import (`@dani-k-51/a-pi-roam/v1*`) as source in `src/api/` and
+`node_modules/@earendil-works/a-pi-roam` in an install) holds the built-in plugins as source in `plugins/` (the model kind is
+`plugins/markdown-documents/`) and the API plugins import (`@earendil-works/a-pi-roam/v1*`) as source in `src/api/` and
 `src/web/`. Chord, Durable and a-pi-ai are its dependencies, found from that folder as Node finds them (beside it in an
 install's `node_modules`, the workspace's `packages/` in a checkout): their type declarations are each package's
 `dist/` (`.d.ts`), and Chord's docs its `docs/` (`plugin-authoring.md`, `design.md`).

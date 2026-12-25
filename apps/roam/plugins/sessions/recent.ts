@@ -10,7 +10,7 @@ import {
 	type FacetHost,
 	type PiRoamPrincipal,
 	type Watchable,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { RecentFolders } from "./own.ts";
 import { AgentStore } from "./store.ts";

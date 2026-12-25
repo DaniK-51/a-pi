@@ -59,16 +59,16 @@ test("serves Pi user agents the catalog for their version", () => {
 	// Regression test for #9099: released clients identify themselves only by User-Agent.
 	assert.deepEqual(
 		parseModelCatalogRequest(
-			"https://github.com/DaniK-51/a-pi/api/models/providers/openrouter?types=chat%2Cimage",
+			"https://pi.dev/api/models/providers/openrouter?types=chat%2Cimage",
 			"pi/0.84.4 (linux; node/v22.0.0; x64)",
 		),
 		{ kind: "catalog", piVersion: "0.84.4", representation: "typed" },
 	);
 	assert.deepEqual(
-		parseModelCatalogRequest("https://github.com/DaniK-51/a-pi/api/models", "pi/0.84.4 (linux; node/v22.0.0; x64) a-pi-coding-agent"),
+		parseModelCatalogRequest("https://pi.dev/api/models", "pi/0.84.4 (linux; node/v22.0.0; x64) a-pi-coding-agent"),
 		{ kind: "catalog", piVersion: "0.84.4", representation: "legacy" },
 	);
-	assert.deepEqual(parseModelCatalogRequest("https://github.com/DaniK-51/a-pi/api/models", "pi/0.84.4"), {
+	assert.deepEqual(parseModelCatalogRequest("https://pi.dev/api/models", "pi/0.84.4"), {
 		kind: "catalog",
 		piVersion: "0.84.4",
 		representation: "legacy",
@@ -77,15 +77,15 @@ test("serves Pi user agents the catalog for their version", () => {
 
 test("serves explicit and unversioned catalog requests", () => {
 	assert.deepEqual(
-		parseModelCatalogRequest("https://github.com/DaniK-51/a-pi/api/models?pi-version=0.83.0", "pi/0.85.1 (linux; node/v22.0.0; x64)"),
+		parseModelCatalogRequest("https://pi.dev/api/models?pi-version=0.83.0", "pi/0.85.1 (linux; node/v22.0.0; x64)"),
 		{ kind: "catalog", piVersion: "0.83.0", representation: "legacy" },
 	);
-	assert.deepEqual(parseModelCatalogRequest("https://github.com/DaniK-51/a-pi/api/models?types=chat", "curl/8.0.0"), {
+	assert.deepEqual(parseModelCatalogRequest("https://pi.dev/api/models?types=chat", "curl/8.0.0"), {
 		kind: "catalog",
 		piVersion: undefined,
 		representation: "typed",
 	});
-	assert.deepEqual(parseModelCatalogRequest("https://github.com/DaniK-51/a-pi/api/models", "pi/latest"), {
+	assert.deepEqual(parseModelCatalogRequest("https://pi.dev/api/models", "pi/latest"), {
 		kind: "catalog",
 		piVersion: undefined,
 		representation: "legacy",
@@ -93,11 +93,11 @@ test("serves explicit and unversioned catalog requests", () => {
 });
 
 test("rejects invalid catalog request parameters", () => {
-	assert.deepEqual(parseModelCatalogRequest("https://github.com/DaniK-51/a-pi/api/models?pi-version=latest", undefined), {
+	assert.deepEqual(parseModelCatalogRequest("https://pi.dev/api/models?pi-version=latest", undefined), {
 		kind: "invalid",
 		error: "Invalid Pi version.",
 	});
-	assert.deepEqual(parseModelCatalogRequest("https://github.com/DaniK-51/a-pi/api/models?types=", "pi/0.84.4"), {
+	assert.deepEqual(parseModelCatalogRequest("https://pi.dev/api/models?types=", "pi/0.84.4"), {
 		kind: "invalid",
 		error: "Invalid model types.",
 	});

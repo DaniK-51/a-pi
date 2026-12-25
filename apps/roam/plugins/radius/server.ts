@@ -4,11 +4,11 @@
 // (`restore-carry-over.ts`), tells each person whether they are linked to Radius (`my-link.ts`), and says which Pi a
 // Radius server id names (`pi-relay.ts`).
 
-import { contribute, defineFacet, type Reference } from "@dani-k-51/a-pi-roam/v1";
-import type { Connection } from "@dani-k-51/a-pi-roam/v1/server";
-import { CredentialFlows } from "@dani-k-51/a-pi-roam/v1/server/auth";
-import { type MachineHost, MachineHosts } from "@dani-k-51/a-pi-roam/v1/server/environments";
-import { ModelDefinitions } from "@dani-k-51/a-pi-roam/v1/server/providers";
+import { contribute, defineFacet, type Reference } from "@earendil-works/a-pi-roam/v1";
+import type { Connection } from "@earendil-works/a-pi-roam/v1/server";
+import { CredentialFlows } from "@earendil-works/a-pi-roam/v1/server/auth";
+import { type MachineHost, MachineHosts } from "@earendil-works/a-pi-roam/v1/server/environments";
+import { ModelDefinitions } from "@earendil-works/a-pi-roam/v1/server/providers";
 import { serveAccount } from "./account.ts";
 import { type AccountAccess, RADIUS_SIGN_IN, RadiusAccountSignIn, serveAccountSignIn } from "./account-sign-in.ts";
 import { serveCommands } from "./commands.ts";

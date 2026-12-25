@@ -6,7 +6,7 @@ import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { it } from "node:test";
-import { CodemodeSandbox } from "@dani-k-51/a-pi-roam/v1/worker";
+import { CodemodeSandbox } from "@earendil-works/a-pi-roam/v1/worker";
 import { codemodeWorker } from "../src/worker.ts";
 import { eventually } from "./until.ts";
 

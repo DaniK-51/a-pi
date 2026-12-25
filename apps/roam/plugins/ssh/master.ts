@@ -9,7 +9,7 @@ import { type ChildProcess, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { type SshTarget as PiEnvTarget, sshArguments } from "@dani-k-51/a-pi-roam/v1/server";
+import { type SshTarget as PiEnvTarget, sshArguments } from "@earendil-works/a-pi-roam/v1/server";
 import type { AskpassEnv } from "./askpass.ts";
 
 /**

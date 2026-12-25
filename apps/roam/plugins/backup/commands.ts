@@ -16,9 +16,9 @@ import {
 	type Static,
 	str,
 	union,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type MachineId, Machines, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { OneThing, ServerCommands, ServerRuntime, Things } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { type MachineId, Machines, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { OneThing, ServerCommands, ServerRuntime, Things } from "@earendil-works/a-pi-roam/v1/server";
 import type { TargetChoice } from "./contract.ts";
 import { messages, ownMessage } from "./messages.ts";
 import { Onboarding } from "./onboarding.ts";

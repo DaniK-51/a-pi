@@ -9,7 +9,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { JsonValue } from "@dani-k-51/a-pi-roam/v1";
+import type { JsonValue } from "@earendil-works/a-pi-roam/v1";
 import { qrCode } from "../src/api/v1/shared/qr-code.ts";
 import { type LoginPi, loginCommand, logoutCommand, radiusSignIn } from "../src/login-command.ts";
 import { terminalQr } from "../src/terminal-qr.ts";

@@ -1,4 +1,4 @@
-import { createModels } from "@dani-k-51/a-pi-ai";
+import { createModels } from "@earendil-works/a-pi-ai";
 import {
 	type AnyTask,
 	createRegistry,
@@ -10,7 +10,7 @@ import {
 	type RegistryReader,
 	type ReportInfo,
 	type Storage,
-} from "@dani-k-51/a-pi-durable";
+} from "@earendil-works/a-pi-durable";
 import { pendingWait } from "./pending.ts";
 import { context, flush } from "./session-support.ts";
 

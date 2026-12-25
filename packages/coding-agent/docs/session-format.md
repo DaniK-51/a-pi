@@ -38,7 +38,7 @@ Source on GitHub ([a-pi](https://github.com/DaniK-51/a-pi)):
 - [`packages/ai/src/types.ts`](https://github.com/DaniK-51/a-pi/blob/main/packages/ai/src/types.ts) - Base message and content-block types
 - [`packages/agent/src/types.ts`](https://github.com/DaniK-51/a-pi/blob/main/packages/agent/src/types.ts) - Extensible `AgentMessage` union
 
-For TypeScript definitions in your project, inspect `node_modules/@dani-k-51/a-pi-coding-agent/dist/` and `node_modules/@dani-k-51/a-pi-ai/dist/`.
+For TypeScript definitions in your project, inspect `node_modules/@earendil-works/a-pi-coding-agent/dist/` and `node_modules/@earendil-works/a-pi-ai/dist/`.
 
 ## Messages
 

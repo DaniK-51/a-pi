@@ -1,5 +1,5 @@
 // The tally view's piece of the address: none (the count) or `goal`.
-import type { RouteShape } from "@dani-k-51/a-pi-roam/v1/web";
+import type { RouteShape } from "@earendil-works/a-pi-roam/v1/web";
 
 /** The view's mode: the count, or the goal shown big. */
 export type TallyMode = "count" | "goal";

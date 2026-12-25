@@ -1,5 +1,5 @@
-import { type Api, type Context, contentText, type Model, type ModelsSimpleStreamOptions } from "@dani-k-51/a-pi-ai";
-import { ModelRuntime } from "@dani-k-51/a-pi-coding-agent";
+import { type Api, type Context, contentText, type Model, type ModelsSimpleStreamOptions } from "@earendil-works/a-pi-ai";
+import { ModelRuntime } from "@earendil-works/a-pi-coding-agent";
 
 type ModelFields = {
 	id: string;

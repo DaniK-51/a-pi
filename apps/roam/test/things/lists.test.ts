@@ -21,9 +21,9 @@ import {
 	ThingListRow as ThingListRowSchema,
 	ThingsList,
 	Workspace,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { Things } from "@earendil-works/a-pi-roam/v1/server";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { partyKey } from "../../src/things/contract.ts";
 import { serveLists } from "../../src/things/list-objects.ts";

@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { createModels, InMemoryCredentialStore, type OAuthCredential, type Provider } from "@dani-k-51/a-pi-ai";
-import { loadProvider } from "@dani-k-51/a-pi-roam/v1/server";
+import { createModels, InMemoryCredentialStore, type OAuthCredential, type Provider } from "@earendil-works/a-pi-ai";
+import { loadProvider } from "@earendil-works/a-pi-roam/v1/server";
 
 /** A gateway on this machine that nothing serves: no request may reach it. */
 const CUSTOM_GATEWAY = "http://127.0.0.1:9";

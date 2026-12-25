@@ -69,8 +69,8 @@ const server = createHost<P>({ address: Server(), principal: { kind: "server" },
 const plugins = createPlugins({
 	roots: ["./plugins"],
 	kinds: {
-		server: { platform: "node", hostPackages: ["@dani-k-51/chord", "@app/core"] },
-		worker: { platform: "node", hostPackages: ["@dani-k-51/chord", "@app/core"] },
+		server: { platform: "node", hostPackages: ["@earendil-works/chord", "@app/core"] },
+		worker: { platform: "node", hostPackages: ["@earendil-works/chord", "@app/core"] },
 	},
 	onError,
 }, ctx);

@@ -1,9 +1,9 @@
 // The HTML widgets plugin's web facet.
 
-import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
-import { CodeIcon, thingPage } from "@dani-k-51/a-pi-roam/v1/web";
-import { thingMention } from "@dani-k-51/a-pi-roam/v1/web/mentions";
-import { entryRenderer } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
+import { CodeIcon, thingPage } from "@earendil-works/a-pi-roam/v1/web";
+import { thingMention } from "@earendil-works/a-pi-roam/v1/web/mentions";
+import { entryRenderer } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { WidgetKind, WidgetSend, WidgetView } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { WidgetSendBody } from "./send-row.tsx";

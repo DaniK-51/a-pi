@@ -27,8 +27,8 @@
 import { spawn } from "node:child_process";
 import { stat } from "node:fs/promises";
 import { dirname, extname, join, relative, sep } from "node:path";
-import { awaitWithContext, type Context, withAbortSignal, withCancel } from "@dani-k-51/chord/context";
-import { editedSince, nodeBaseInputs, processConditions } from "@dani-k-51/chord/surfaces";
+import { awaitWithContext, type Context, withAbortSignal, withCancel } from "@earendil-works/chord/context";
+import { editedSince, nodeBaseInputs, processConditions } from "@earendil-works/chord/surfaces";
 import { BASE_RECORD_MS } from "./base-code.ts";
 import { installedProblems, listed } from "./npm-lock.ts";
 

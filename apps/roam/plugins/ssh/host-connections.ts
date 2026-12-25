@@ -4,7 +4,7 @@
 // waiting when the entry's object ends opens nothing afterwards. A request, like a program, looks up the target first:
 // a trust or key change replaces the connection before it.
 
-import type { Context, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { Context, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import type {
 	Connection,
 	ConnectionFetch,
@@ -13,9 +13,9 @@ import type {
 	openProcess,
 	RemoteExecutionEnv,
 	RemoteInfo,
-} from "@dani-k-51/a-pi-roam/v1/worker";
-import type { MachineProcess, MachineProcessOptions } from "@dani-k-51/a-pi-roam/v1/worker/environments";
-import type { HarnessLocation } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker";
+import type { MachineProcess, MachineProcessOptions } from "@earendil-works/a-pi-roam/v1/worker/environments";
+import type { HarnessLocation } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import type { SshHostId } from "./contract.ts";
 import type { SshTarget } from "./own.ts";
 import { connectTo, filesOf, type SshConnecting } from "./ssh-connection.ts";

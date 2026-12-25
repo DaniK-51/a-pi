@@ -22,7 +22,7 @@ import {
 	type SelectionRowKey,
 	type ThingId,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	type Hold,
 	PageConnection,
@@ -33,7 +33,7 @@ import {
 	useHost,
 	useRegistry,
 	useScreenId,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import { useEffect, useMemo, useState } from "react";
 import { answerCache } from "../api/v1/web/answer-cache.ts";
 import { LOADING, type PreHold, UNAVAILABLE } from "../api/v1/web/held.ts";

@@ -1,6 +1,6 @@
 // The people-role plugin on the page (test code): its texts, which Share names the role by.
 
-import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
+import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
 import { peopleRolePlugin } from "./plugin.ts";
 
 /** The plugin's texts. */

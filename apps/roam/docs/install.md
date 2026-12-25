@@ -76,12 +76,12 @@ small file:
   `.bin` links and hidden lock, a-pi-env's `bin/` and the `@esbuild/<platform>` package: what is left is JavaScript and
   the same for every platform; `bin/a-pi-roam`, the launcher (`scripts/a-pi-roam-launcher.sh`, below), which belongs to the
   build it starts; and relative links where the platform's files were, into the build's folder ("On disk"):
-  `node_modules/@dani-k-51/a-pi-env/bin -> ../../../a-pi-env`, where `src/daemons.ts` finds the daemons, and for each
+  `node_modules/@earendil-works/a-pi-env/bin -> ../../../a-pi-env`, where `src/daemons.ts` finds the daemons, and for each
   macOS and Linux platform `node_modules/@esbuild/<platform>/` with the npm package's own `package.json` and
   `bin/esbuild -> ../../../../node/bin/esbuild`, which esbuild resolves (its `lib/main.js`, by
   `require.resolve("@esbuild/<platform>/bin/esbuild")`, through links). `<build>` is the build's version: its commit's
   committer time in UTC to the minute (`202612140837`), as the Mac app's (`apps/roam-mac/scripts/build-app.sh`). The
-  piece says it in `node_modules/@dani-k-51/a-pi-roam/build.json` (`{ "build": "202612140837" }`), which `a-pi-roam
+  piece says it in `node_modules/@earendil-works/a-pi-roam/build.json` (`{ "build": "202612140837" }`), which `a-pi-roam
   status` shows: several builds share one version.
 
 A file's name says what is in it, and a name never comes back with other bytes: the Node pin, the esbuild version, the
@@ -109,9 +109,9 @@ group 0, modes 755 or 644, gzip level 9 by the pinned Node's zlib. For the same 
 **Windows server:** format 2's `pieces.node["windows-<arch>"]` names
 `node-<node>-esbuild-<esbuild>-windows-<arch>.tar.gz`. The build gets esbuild from the lock's `@esbuild/win32-<arch>`.
 Under `%LOCALAPPDATA%\A-Pi\install\a-pi-roam\<build>`, PowerShell unpacks the shared A-Pi Roam piece without its POSIX
-links, the Node piece into `node/` and the daemons into `node_modules/@dani-k-51/a-pi-env/bin/`. It places
+links, the Node piece into `node/` and the daemons into `node_modules/@earendil-works/a-pi-env/bin/`. It places
 `esbuild.exe` at `node_modules/@esbuild/win32-<arch>/esbuild.exe`. `%LOCALAPPDATA%\A-Pi\install\bin\a-pi-roam.cmd`
-runs `node_modules/@dani-k-51/a-pi-roam/dist/a-pi-roam.js` with `node/bin/node.exe`. No symlink privileges are needed.
+runs `node_modules/@earendil-works/a-pi-roam/dist/a-pi-roam.js` with `node/bin/node.exe`. No symlink privileges are needed.
 
 The installer refuses "both" where it has no Node piece, on Android, and on musl (`ldd --version` says so, or a
 `/lib/ld-musl-*` loader exists; a-pi-env's `linux-*` daemons run there), and says `--machine` works there. After
@@ -262,7 +262,7 @@ install/
   another file; while a build still has `bin/p4` (an older install's, or a nightly's from before the rename, as github.com/DaniK-51/a-pi
   ships the installer first), `a-pi-roam` links to that. The launcher, a small `sh` script, follows
   the links to its own path once, so it runs the build `current` named when it started: that build's `node/bin/node`
-  on `node_modules/@dani-k-51/a-pi-roam/dist/a-pi-roam.js`. It sets no variable: A-Pi Roam finds the daemons and esbuild's
+  on `node_modules/@earendil-works/a-pi-roam/dist/a-pi-roam.js`. It sets no variable: A-Pi Roam finds the daemons and esbuild's
   binary through the build's links (the A-Pi Roam piece's, above), so nothing of the install reaches the agent's commands,
   which inherit the server's environment (a project's own esbuild of another version would refuse an
   `ESBUILD_BINARY_PATH` of this one). Node is never put on `PATH`: the person's own `node`, and what the agent's
@@ -291,7 +291,7 @@ install/
 
 Radius's control plane serves a-pi-env's installers today (`radius/packages/control-plane/src/web/views/a-pi/install.ts`,
 `install-sh.ts`, `install-ps1.ts` at `/a-pi-env/install.sh` and `/a-pi-env/install.ps1`): they download the whole
-`@dani-k-51/a-pi-env` package (every system's daemon) from npm, check its integrity, take one daemon out and run
+`@earendil-works/a-pi-env` package (every system's daemon) from npm, check its integrity, take one daemon out and run
 `a-pi-env install`. The switch:
 
 1. `mintPiServerEnrollment` (`radius/packages/control-plane/src/a-pi-servers.ts`) gives github.com/DaniK-51/a-pi's commands: done for `sh`

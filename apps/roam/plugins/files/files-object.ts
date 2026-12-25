@@ -19,10 +19,10 @@ import {
 	pathParts,
 	type Reference,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { placedFolder, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { MachineConnections, type MachineHost, scratchRootOf } from "@dani-k-51/a-pi-roam/v1/server/environments";
-import { SignIns } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
+} from "@earendil-works/a-pi-roam/v1";
+import { placedFolder, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { MachineConnections, type MachineHost, scratchRootOf } from "@earendil-works/a-pi-roam/v1/server/environments";
+import { SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
 import { AttachSlots } from "./attach-slots.ts";
 import { attachTarget, uploadsFolderOn } from "./attachments.ts";
 import { completeIn } from "./complete.ts";

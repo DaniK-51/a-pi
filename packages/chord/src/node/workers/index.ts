@@ -1,4 +1,4 @@
-// What an app's own worker runner takes from Chord (`@dani-k-51/chord/workers`): `processLock` with
+// What an app's own worker runner takes from Chord (`@earendil-works/chord/workers`): `processLock` with
 // `processLockState` (a lock's state, read without taking it), the crossing of errors and reload reports over a
 // worker's control channel (`crossed`, `crossedReport` and back), and the comparison of what a worker runs with a
 // rollout's set (`sameStart`, `runsAll`). It never loads esbuild, so a worker entry may import it. Node-only.

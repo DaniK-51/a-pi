@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, PluginError } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, PluginError } from "@earendil-works/a-pi-roam/v1";
 import { agentCli } from "../agent-cli.ts";
 import { daemonOf, NOT_ENROLLED, type PiEnvStandIn, piEnvStandIn } from "./a-pi-env-stand-in.ts";
 

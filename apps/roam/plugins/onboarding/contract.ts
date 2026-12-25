@@ -1,7 +1,7 @@
-// The onboarding plugin's contract (`@dani-k-51/a-pi-roam/v1/onboarding`): its app's name, the tracks and steps, and the
+// The onboarding plugin's contract (`@earendil-works/a-pi-roam/v1/onboarding`): its app's name, the tracks and steps, and the
 // owner's onboarding (`Onboarding`), and its messages for the German catalog. Data only: every facet imports it.
 
-import { arr, bool, method, nullable, obj, oneOf, Server, type Static, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { arr, bool, method, nullable, obj, oneOf, Server, type Static, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import { onboardingPlugin } from "./plugin.ts";
 
 // The plugin's message catalog, for translations (`translations`).

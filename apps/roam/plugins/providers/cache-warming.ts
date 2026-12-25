@@ -19,7 +19,7 @@
 // they are sent (Durable's `beforeRequest`, `beforeCompact`), so a refresh never overlaps them.
 
 import { isDeepStrictEqual } from "node:util";
-import { BACKGROUND_CONTEXT, reportError } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT, reportError } from "@earendil-works/a-pi-roam/v1";
 import {
 	type Api,
 	type AssistantMessage,
@@ -44,8 +44,8 @@ import {
 	type Models,
 	recordUsage,
 	type SimpleStreamOptions,
-} from "@dani-k-51/a-pi-roam/v1/worker";
-import { topLevel } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker";
+import { topLevel } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import type { ProviderId } from "./contract.ts";
 
 /**

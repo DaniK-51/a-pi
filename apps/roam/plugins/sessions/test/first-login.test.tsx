@@ -3,9 +3,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { SessionModels } from "@dani-k-51/a-pi-roam/v1/providers";
-import { useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
+import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { SessionModels } from "@earendil-works/a-pi-roam/v1/providers";
+import { useWorkspace } from "@earendil-works/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { present, worldPage } from "../../../test/world-page.tsx";

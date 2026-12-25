@@ -3,10 +3,10 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, until } from "@dani-k-51/a-pi-roam/v1";
-import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import { CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
-import { BROWSER_SKIP, DESKTOP, owner, PHONE, SHOTS, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until } from "@earendil-works/a-pi-roam/v1";
+import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import { CredentialSignIns } from "@earendil-works/a-pi-roam/v1/server/auth";
+import { BROWSER_SKIP, DESKTOP, owner, PHONE, SHOTS, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { codingWorld } from "../../../test/coding-world.ts";
 import { press } from "../../../test/page-tools.ts";
 import { builtInKindOf } from "../contract.ts";

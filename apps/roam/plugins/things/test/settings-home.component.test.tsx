@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
+import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { PHONE } from "@earendil-works/a-pi-roam/v1/testing";
 import { waitFor } from "@testing-library/dom";
 import { present, thingsPage } from "./things-page.tsx";
 

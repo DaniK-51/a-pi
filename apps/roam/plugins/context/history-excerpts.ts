@@ -1,9 +1,9 @@
 // Renders committed transcript entries as bounded quotes, never as replayed model messages.
 
-import { described, obj, oneOf, opt, type Static, str } from "@dani-k-51/a-pi-roam/v1";
-import { inputAuthor, saidParts } from "@dani-k-51/a-pi-roam/v1/harness";
-import { HistoryEntryId } from "@dani-k-51/a-pi-roam/v1/search";
-import type { EntryId, EntryRecord, UserMessage } from "@dani-k-51/a-pi-roam/v1/worker";
+import { described, obj, oneOf, opt, type Static, str } from "@earendil-works/a-pi-roam/v1";
+import { inputAuthor, saidParts } from "@earendil-works/a-pi-roam/v1/harness";
+import { HistoryEntryId } from "@earendil-works/a-pi-roam/v1/search";
+import type { EntryId, EntryRecord, UserMessage } from "@earendil-works/a-pi-roam/v1/worker";
 
 /** An excerpt has only the displayed role, author and words, never the entry's raw model or data. */
 export const HistoryExcerpt = obj({

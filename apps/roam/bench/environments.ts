@@ -30,8 +30,8 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Machine, type MachineId, Machines, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
+} from "@earendil-works/a-pi-roam/v1";
+import { Machine, type MachineId, Machines, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
 import {
 	Connection,
 	LocalExecutionEnv,
@@ -40,15 +40,15 @@ import {
 	piEnvDaemons,
 	RemoteExecutionEnv,
 	Things,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { MachineConnections, reachMachine } from "@dani-k-51/a-pi-roam/v1/server/environments";
-import { ids, testPlugin } from "@dani-k-51/a-pi-roam/v1/testing";
-import { NodeExecutionEnv } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { MachineConnections, reachMachine } from "@earendil-works/a-pi-roam/v1/server/environments";
+import { ids, testPlugin } from "@earendil-works/a-pi-roam/v1/testing";
+import { NodeExecutionEnv } from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	InterfaceHarnessParts,
 	type InterfaceHeld,
 	type SessionObjects,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import environmentsServer from "../plugins/environments/server.ts";
 import thingsWorker from "../plugins/harness/thing-parts.ts";
 import { ThingsStore } from "../src/things/contract.server.ts";

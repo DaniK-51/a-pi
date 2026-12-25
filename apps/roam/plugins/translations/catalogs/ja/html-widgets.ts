@@ -1,7 +1,7 @@
 // Japanese catalog for pi.html-widgets.
 
-import { formatNumber, type MessagesOf, type Translation } from "@dani-k-51/a-pi-roam/v1";
-import type { messages } from "@dani-k-51/a-pi-roam/v1/html-widgets";
+import { formatNumber, type MessagesOf, type Translation } from "@earendil-works/a-pi-roam/v1";
+import type { messages } from "@earendil-works/a-pi-roam/v1/html-widgets";
 
 export const catalog = {
 	namespace: "pi.html-widgets",

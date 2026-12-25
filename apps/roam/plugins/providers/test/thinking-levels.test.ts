@@ -3,9 +3,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { Api, Model } from "@dani-k-51/a-pi-roam/v1";
-import { THINKING_LEVELS } from "@dani-k-51/a-pi-roam/v1/harness";
-import { clampThinkingLevel } from "@dani-k-51/a-pi-roam/v1/server";
+import type { Api, Model } from "@earendil-works/a-pi-roam/v1";
+import { THINKING_LEVELS } from "@earendil-works/a-pi-roam/v1/harness";
+import { clampThinkingLevel } from "@earendil-works/a-pi-roam/v1/server";
 import type { ProviderId } from "../contract.ts";
 import { modelInfo } from "../model-definitions.ts";
 import { levelRunAt, offeredLevels, shownChoice } from "../thinking-levels.ts";

@@ -8,7 +8,7 @@
 // `shift+mod+t` and `mod+shift+t` are one key. Also the check of a whole value typed or imported (Edit as JSON, Import)
 // and what replacing one value with another changes, per command.
 
-import { type JsonValue, parseKey } from "@dani-k-51/a-pi-roam/v1";
+import { type JsonValue, parseKey } from "@earendil-works/a-pi-roam/v1";
 import type { StoredChange, StoredChanges, StoredKey } from "./own.ts";
 
 /** The person's entries, by command id (the preference's value). */

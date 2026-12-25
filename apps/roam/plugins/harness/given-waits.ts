@@ -4,7 +4,7 @@
 // changes nothing for a waiter: it takes the successor part's give the same way. Bounded: `"not-given"` once the bound
 // passes, the holding is withdrawn, the harness closes, or the waiter's context ends (also before it waited).
 
-import type { Context, ThingId } from "@dani-k-51/a-pi-roam/v1";
+import type { Context, ThingId } from "@earendil-works/a-pi-roam/v1";
 import type { GivenAnswer, HeldThing } from "./harness-part.ts";
 
 /** The things of `kind`'s give whose extension is installed now; `undefined`: none is. */

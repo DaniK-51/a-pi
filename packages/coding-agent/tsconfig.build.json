@@ -3,12 +3,12 @@
 	"compilerOptions": {
 		"outDir": "./dist",
 		"paths": {
-			"@dani-k-51/a-pi-agent-core": ["../agent/dist/index.d.ts"],
-			"@dani-k-51/a-pi-agent-core/*": ["../agent/dist/*.d.ts"],
-			"@dani-k-51/a-pi-ai": ["../ai/dist/index.d.ts"],
-			"@dani-k-51/a-pi-ai/*": ["../ai/dist/*.d.ts", "../ai/dist/providers/*.d.ts"],
-			"@dani-k-51/a-pi-tui": ["../tui/dist/index.d.ts"],
-			"@dani-k-51/a-pi-tui/*": ["../tui/dist/*.d.ts", "../tui/dist/components/*.d.ts"]
+			"@earendil-works/a-pi-agent-core": ["../agent/dist/index.d.ts"],
+			"@earendil-works/a-pi-agent-core/*": ["../agent/dist/*.d.ts"],
+			"@earendil-works/a-pi-ai": ["../ai/dist/index.d.ts"],
+			"@earendil-works/a-pi-ai/*": ["../ai/dist/*.d.ts", "../ai/dist/providers/*.d.ts"],
+			"@earendil-works/a-pi-tui": ["../tui/dist/index.d.ts"],
+			"@earendil-works/a-pi-tui/*": ["../tui/dist/*.d.ts", "../tui/dist/components/*.d.ts"]
 		},
 		"rootDir": "./src"
 	},

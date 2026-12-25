@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { stepsRoute } from "../steps-route.ts";
 
 describe("the steps view's piece", () => {

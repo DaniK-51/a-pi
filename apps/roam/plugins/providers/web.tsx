@@ -1,8 +1,8 @@
 // The providers plugin's web facet (target §5, §7).
 
-import { defineFacet, PREFERRED_PROVIDER_IDS, Translations } from "@dani-k-51/a-pi-roam/v1";
-import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import { Components, componentOf, interfaceHeading, NeurologyIcon, thingPage } from "@dani-k-51/a-pi-roam/v1/web";
+import { defineFacet, PREFERRED_PROVIDER_IDS, Translations } from "@earendil-works/a-pi-roam/v1";
+import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import { Components, componentOf, interfaceHeading, NeurologyIcon, thingPage } from "@earendil-works/a-pi-roam/v1/web";
 import { compatibleMake } from "./compatible-make.tsx";
 import { builtInKindOf, builtInModelProviders, CompatibleKind, ModelProvider } from "./contract.ts";
 import {

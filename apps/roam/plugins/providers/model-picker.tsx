@@ -12,9 +12,9 @@ import {
 	type SearchableDropdownTriggerProps,
 	Skeleton,
 	Text,
-} from "@dani-k-51/elanor-react";
-import { map, num, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import type { ModelChoice, ThinkingLevel } from "@dani-k-51/a-pi-roam/v1/harness";
+} from "@earendil-works/elanor-react";
+import { map, num, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import type { ModelChoice, ThinkingLevel } from "@earendil-works/a-pi-roam/v1/harness";
 import {
 	AddThing,
 	CheckIcon,
@@ -27,7 +27,7 @@ import {
 	usePopup,
 	ValueRow,
 	WarningIcon,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import {
 	memo,
 	type ReactNode,

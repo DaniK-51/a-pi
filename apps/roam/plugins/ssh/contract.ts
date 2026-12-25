@@ -1,4 +1,4 @@
-// The SSH host's contract (`@dani-k-51/a-pi-roam/v1/ssh`, target §7): the kind `pi.ssh.host`, a machine reached over SSH.
+// The SSH host's contract (`@earendil-works/a-pi-roam/v1/ssh`, target §7): the kind `pi.ssh.host`, a machine reached over SSH.
 // A make hands over a secret (a password, a key, a passphrase) only as the one-time handle the plugin's draft staged it
 // under (`SecretHandle`), never itself. Signing in with the server machine's own SSH setup is an owner's to hand out.
 
@@ -18,8 +18,8 @@ import {
 	type Static,
 	str,
 	union,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Machine } from "@dani-k-51/a-pi-roam/v1/environments";
+} from "@earendil-works/a-pi-roam/v1";
+import { Machine } from "@earendil-works/a-pi-roam/v1/environments";
 import { messages } from "./messages.ts";
 import { sshPlugin } from "./plugin.ts";
 

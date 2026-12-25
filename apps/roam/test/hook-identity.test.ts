@@ -15,10 +15,10 @@ import {
 	type SessionId,
 	sessionOf,
 	type ThingId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { raiseAsServer, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { BROWSER_SKIP, ids } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { raiseAsServer, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { BROWSER_SKIP, ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { closeChecked, type HooksWorld, hooksWorld } from "./hooks-world.ts";
 import { BY } from "./things/kind-server.ts";
 import { exportedHooks } from "./web-hooks.ts";

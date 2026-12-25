@@ -13,9 +13,9 @@ import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type JsonValue, until } from "@dani-k-51/a-pi-roam/v1";
-import { type PluginListAnswer, ServerCommands, type SwitchAnswer } from "@dani-k-51/a-pi-roam/v1/server";
-import { owner, type TestServer, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type JsonValue, until } from "@earendil-works/a-pi-roam/v1";
+import { type PluginListAnswer, ServerCommands, type SwitchAnswer } from "@earendil-works/a-pi-roam/v1/server";
+import { owner, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { ControlPlugins } from "../contract.ts";
 
@@ -79,7 +79,7 @@ describe("the owner's switch", () => {
 		const manifest = { name: "acme.maker", version: "1.0.0", title: "Maker", description: "M.", default: "off" };
 		await writeFile(join(dir, "plugin.json"), JSON.stringify(manifest));
 		const facet =
-			'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
+			'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => {});\n';
 		await writeFile(join(dir, "server.ts"), facet);
 		const blank = { ...manifest, name: "acme.blank", title: "Blank" };
 		await mkdir(join(own.userRoot, "blank"));
@@ -229,8 +229,8 @@ async function plugin(folder: string, name: string, requires: readonly string[] 
 	);
 	await writeFile(
 		join(dir, "server.ts"),
-		`import { contribute, defineFacet, plugin } from "@dani-k-51/a-pi-roam/v1";
-import { ServerCommands } from "@dani-k-51/a-pi-roam/v1/server";
+		`import { contribute, defineFacet, plugin } from "@earendil-works/a-pi-roam/v1";
+import { ServerCommands } from "@earendil-works/a-pi-roam/v1/server";
 
 export default defineFacet((host) => {
 	contribute(host, plugin("${name}").id("ping"), (self) => {
@@ -254,7 +254,7 @@ async function board(): Promise<void> {
 	);
 	await writeFile(
 		join(server.userRoot, "board", "server.ts"),
-		`import { defineFacet, plugin } from "@dani-k-51/a-pi-roam/v1";
+		`import { defineFacet, plugin } from "@earendil-works/a-pi-roam/v1";
 
 export default defineFacet((host) => {
 	host.serve(${registry}, { compose: (table) => table.map(({ value }) => value) });
@@ -268,7 +268,7 @@ export default defineFacet((host) => {
 	);
 	await writeFile(
 		join(server.userRoot, "pins", "server.ts"),
-		`import { contribute, defineFacet, plugin } from "@dani-k-51/a-pi-roam/v1";
+		`import { contribute, defineFacet, plugin } from "@earendil-works/a-pi-roam/v1";
 
 export default defineFacet((host) => {
 	contribute(host, plugin("acme.pins").id("card"), (self) => {

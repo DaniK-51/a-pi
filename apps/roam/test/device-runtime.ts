@@ -12,9 +12,9 @@ import {
 	type Host,
 	type PiRoamPrincipal,
 	type PluginFacet,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type ServerConfig, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
-import { standInConfig } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { type ServerConfig, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
+import { standInConfig } from "@earendil-works/a-pi-roam/v1/testing";
 import { testAdmin } from "../src/api/v1/testing/test-config.ts";
 import { openConfig } from "../src/config/config-reader.ts";
 import { configPlaces } from "../src/config/places.ts";

@@ -2,10 +2,10 @@
 // (`radius-fixture.ts`), what Radius lists and how it answers, this computer's agent, and what the owner's other page
 // does.
 
-import { BACKGROUND_CONTEXT as context, type PersonId } from "@dani-k-51/a-pi-roam/v1";
-import { Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { SignInFlow } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
-import { caseServer, thingsStore } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type PersonId } from "@earendil-works/a-pi-roam/v1";
+import { Things } from "@earendil-works/a-pi-roam/v1/server";
+import { SignInFlow } from "@earendil-works/a-pi-roam/v1/server/sign-in";
+import { caseServer, thingsStore } from "@earendil-works/a-pi-roam/v1/testing";
 import { ORGANIZATION, PRINCIPAL, signInRadius } from "../../../test/radius-stand-in.ts";
 import type { RadiusMachineId } from "../contract.ts";
 import { RadiusDeviceAgent } from "../device-agent.ts";

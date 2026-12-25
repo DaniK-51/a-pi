@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { navigate, Popover, type Sheet, usePopup, useSheet } from "@dani-k-51/a-pi-roam/v1/web";
+import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { navigate, Popover, type Sheet, usePopup, useSheet } from "@earendil-works/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useEffect } from "react";
 import { useAddress } from "../src/api/v1/web/route.ts";

@@ -11,10 +11,10 @@ import {
 	forbidden,
 	type PiRoamPrincipal,
 	type SessionId,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import { MANAGE, switchesValue } from "@dani-k-51/a-pi-roam/v1/harness";
-import { Things, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import { MANAGE, switchesValue } from "@earendil-works/a-pi-roam/v1/harness";
+import { Things, thingServer } from "@earendil-works/a-pi-roam/v1/server";
 import { ForwardCarriers } from "./contract.server.ts";
 import { PORTS_SWITCHES, PortsKind, type PortsSwitch } from "./contract.ts";
 import { carrierFor } from "./machine-carrier.ts";

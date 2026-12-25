@@ -2,8 +2,8 @@
 // as a test host of the things layer alone loads it, and its facet as an edit or its removal leaves it: the page's rung
 // raised, or none of its kinds registered.
 
-import { defineFacet, type PiRoamPrincipal, type PluginFacet, type Rung, viewer } from "@dani-k-51/a-pi-roam/v1";
-import { serveMarks, serveSelections, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { defineFacet, type PiRoamPrincipal, type PluginFacet, type Rung, viewer } from "@earendil-works/a-pi-roam/v1";
+import { serveMarks, serveSelections, thingServer } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	Draft,
 	Lent,

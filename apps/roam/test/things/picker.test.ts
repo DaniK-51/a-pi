@@ -34,8 +34,8 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids, refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids, refused, within } from "@earendil-works/a-pi-roam/v1/testing";
 import type { Who } from "../../src/things/access-rules.ts";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { managedByKey, NO_WORKSPACE, partyKey, partyOf, sourceKey, thingItemKey } from "../../src/things/contract.ts";

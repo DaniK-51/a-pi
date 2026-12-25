@@ -1,7 +1,7 @@
 // `fitImage`, `fitImages` and the `fit-images` extension (src/images/fit.ts): images fitted to the model's limits as
 // they enter a conversation, before they are stored.
-import type { ImageContent, TextContent, ToolResultMessage } from "@dani-k-51/a-pi-ai";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-ai";
+import type { ImageContent, TextContent, ToolResultMessage } from "@earendil-works/a-pi-ai";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/a-pi-ai";
 import {
 	defineTool,
 	type HookApi,
@@ -12,9 +12,9 @@ import {
 	type ToolHooks,
 	ToolResultEntry,
 	ToolTask,
-} from "@dani-k-51/a-pi-durable";
-import { createFitImagesExtension, fitImage, fitImages } from "@dani-k-51/a-pi-durable/images/fit";
-import { obj } from "@dani-k-51/a-pi-schema";
+} from "@earendil-works/a-pi-durable";
+import { createFitImagesExtension, fitImage, fitImages } from "@earendil-works/a-pi-durable/images/fit";
+import { obj } from "@earendil-works/a-pi-schema";
 import { beforeAll, describe, expect, it } from "vitest";
 import {
 	DEFAULT_IMAGE_LIMITS,

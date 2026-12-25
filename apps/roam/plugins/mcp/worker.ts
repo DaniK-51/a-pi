@@ -24,9 +24,9 @@ import {
 	until,
 	untilAborted,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { createMcpToolName, type ToolNamespace, WorkerRuntime } from "@dani-k-51/a-pi-roam/v1/worker";
-import { MachineFetches, MachineProcesses } from "@dani-k-51/a-pi-roam/v1/worker/environments";
+} from "@earendil-works/a-pi-roam/v1";
+import { createMcpToolName, type ToolNamespace, WorkerRuntime } from "@earendil-works/a-pi-roam/v1/worker";
+import { MachineFetches, MachineProcesses } from "@earendil-works/a-pi-roam/v1/worker/environments";
 import {
 	againWhen,
 	type CodeModeTool,
@@ -37,7 +37,7 @@ import {
 	SessionHarness,
 	thingHarness,
 	thingTools,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { AGENT_TOOLS } from "./agent-tools.ts";
 import { answerOf, hashedPart, isObject, namePart, namespaceOf, toolShape } from "./code-mode-tools.ts";
 import { McpServerKind, type McpTool } from "./contract.ts";

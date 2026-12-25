@@ -13,9 +13,9 @@ import {
 	ThingPlace,
 	until,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import { makeThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, testModelProvider, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { makeThing, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, testModelProvider, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { FauxModelProvider, fauxServer } from "../../../test/faux-model-provider.ts";
 import { eventually } from "../../../test/until.ts";
 import { builtInModelProviders, SessionModels } from "../contract.ts";

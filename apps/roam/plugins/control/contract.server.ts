@@ -1,11 +1,11 @@
-// The control plugin's server contract (`@dani-k-51/a-pi-roam/v1/server/control`): the one check of whether a session's
+// The control plugin's server contract (`@earendil-works/a-pi-roam/v1/server/control`): the one check of whether a session's
 // agents may act on This device, the server's machine, for every server facet that gives them its power or its paths;
 // and the one rule of how a plugin folder stands, for every server reader of the plugins' rows.
 
-import type { Ctx, PiRoamPrincipal, SessionId } from "@dani-k-51/a-pi-roam/v1";
-import { ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { machineAnswer, machineAvailable } from "@dani-k-51/a-pi-roam/v1/server/environments";
+import type { Ctx, PiRoamPrincipal, SessionId } from "@earendil-works/a-pi-roam/v1";
+import { ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { OneThing, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { machineAnswer, machineAvailable } from "@earendil-works/a-pi-roam/v1/server/environments";
 
 // A row's state by the rule the Plugins page's rows use, from `ServerRuntime.plugins`' marks, failures, applied and owed.
 export { type EntryInputs, entryState } from "./plugin-states.ts";

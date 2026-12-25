@@ -2,7 +2,7 @@
 // The button is the step's words, not its icon.
 
 import { Accordion } from "@base-ui/react/accordion";
-import { ExpandMoreIcon } from "@dani-k-51/a-pi-roam/v1/web";
+import { ExpandMoreIcon } from "@earendil-works/a-pi-roam/v1/web";
 import type { ComponentProps, ReactNode } from "react";
 import styles from "./timeline.module.css";
 

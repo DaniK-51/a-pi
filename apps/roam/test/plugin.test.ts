@@ -16,8 +16,8 @@ import {
 	Server,
 	str,
 	type ViewId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { plugin as webPlugin } from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1";
+import { plugin as webPlugin } from "@earendil-works/a-pi-roam/v1/web";
 
 const polls = plugin("acme.polls");
 

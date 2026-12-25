@@ -3,7 +3,7 @@
 // Home's first run, for a page other than it (the tour), which draws the flight while it is under way and the
 // provider's square once it landed. The slot is told when to turn to take the mark (`onReceiving`).
 
-import type { KindName } from "@dani-k-51/a-pi-roam/v1";
+import type { KindName } from "@earendil-works/a-pi-roam/v1";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { flyMark, landingBox } from "./flight.ts";
 import { M, wait } from "./motion.ts";

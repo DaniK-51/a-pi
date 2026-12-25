@@ -11,16 +11,16 @@ import {
 	type PiRoamPrincipal,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { AttemptId } from "@dani-k-51/a-pi-roam/v1/auth";
-import { THINKING_LEVELS } from "@dani-k-51/a-pi-roam/v1/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import type { AttemptId } from "@earendil-works/a-pi-roam/v1/auth";
+import { THINKING_LEVELS } from "@earendil-works/a-pi-roam/v1/harness";
 import {
 	DEFAULT_PROMPT_CACHE,
 	type ModelId,
 	type ModelProvider,
 	type ProviderId,
-} from "@dani-k-51/a-pi-roam/v1/providers";
-import { ModelRows } from "@dani-k-51/a-pi-roam/v1/server/providers";
+} from "@earendil-works/a-pi-roam/v1/providers";
+import { ModelRows } from "@earendil-works/a-pi-roam/v1/server/providers";
 import { within } from "./waits.ts";
 
 /** A person, as the kit's cases hold the provider. */

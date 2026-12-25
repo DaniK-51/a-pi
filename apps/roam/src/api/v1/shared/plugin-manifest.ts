@@ -2,7 +2,7 @@
 // file as read (target §21, "Plugins"). Browser-safe: plain schemas and constants, no Node module; the reader is the
 // base's `src/plugin-manifest.ts`.
 
-import { arr, int, lit, nul, obj, oneOf, type Static, str, union } from "@dani-k-51/chord";
+import { arr, int, lit, nul, obj, oneOf, type Static, str, union } from "@earendil-works/chord";
 import { PluginName } from "./ids.ts";
 import { pluginNameMax } from "./plugin.ts";
 

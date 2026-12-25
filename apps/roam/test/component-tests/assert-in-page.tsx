@@ -1,7 +1,7 @@
 // The page's assert in the page itself, beside Node's in the test process (`test/component-tests.test.ts` runs this).
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import "@dani-k-51/a-pi-roam/v1/testing/component";
+import "@earendil-works/a-pi-roam/v1/testing/component";
 import { nodeOthers, nodeVerdicts } from "./node-verdicts.node.ts";
 import { others, pairs, verdicts } from "./values.ts";
 

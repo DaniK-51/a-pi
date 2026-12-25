@@ -47,17 +47,17 @@ import {
 	untilAborted,
 	uuidv7,
 	withAbortSignal,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { Forward, MachineForwards } from "@dani-k-51/a-pi-roam/v1/ports";
+} from "@earendil-works/a-pi-roam/v1";
+import type { Forward, MachineForwards } from "@earendil-works/a-pi-roam/v1/ports";
 import {
 	effectsOpen,
 	Http,
 	type PublicAddress,
 	PublicAddresses,
 	ServerRuntime,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { ForwardCarriers } from "@dani-k-51/a-pi-roam/v1/server/ports";
-import { RelayedIdentities, SignInProviders } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { ForwardCarriers } from "@earendil-works/a-pi-roam/v1/server/ports";
+import { RelayedIdentities, SignInProviders } from "@earendil-works/a-pi-roam/v1/server/sign-in";
 import {
 	type AccessSet,
 	type Connects,

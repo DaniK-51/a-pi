@@ -1,9 +1,9 @@
 // The team's own view (`acme.team.board`): its documents (whole, live), each a link to it (in the app drawing the
 // board, if any), a new one by sheet, Invite and the team's Settings (a move through the view host: the face of the
 // place, Back returns); the grid's columns follow the pane's width (a container query).
-import { ButtonLink, IconButton, Stack, Text } from "@dani-k-51/elanor-react";
-import { compareNames, type ThingListRow } from "@dani-k-51/a-pi-roam/v1";
-import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
+import { ButtonLink, IconButton, Stack, Text } from "@earendil-works/elanor-react";
+import { compareNames, type ThingListRow } from "@earendil-works/a-pi-roam/v1";
+import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
 import {
 	ErrorLine,
 	SettingsIcon,
@@ -12,7 +12,7 @@ import {
 	useNarrowViewport,
 	useThings,
 	type WorkspaceViewProps,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import { memo, useMemo } from "react";
 import { InviteButton } from "./invite-button.tsx";
 import { messages } from "./messages.ts";

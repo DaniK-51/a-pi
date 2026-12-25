@@ -12,7 +12,7 @@ import {
 	type Command,
 	TitleIcon,
 	useCommand,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import { useLayoutEffect, useRef } from "react";
 import { messages } from "./messages.ts";
 import { chromePlugin } from "./plugin.ts";

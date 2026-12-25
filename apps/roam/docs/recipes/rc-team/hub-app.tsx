@@ -7,8 +7,8 @@
 // (`TitleBarItem`).
 // Named where no place opening with it is above the target (Switch app's pick), it can't show the target and says so
 // (`AppCannotShow`). An app draws the main area to its edges: Elanor's `Container` insets what it draws.
-import { Button, Container, Heading, Link, Stack, Text } from "@dani-k-51/elanor-react";
-import { compareNames, type PathRow, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { Button, Container, Heading, Link, Stack, Text } from "@earendil-works/elanor-react";
+import { compareNames, type PathRow, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import {
 	AppCannotShow,
 	type AppProps,
@@ -20,8 +20,8 @@ import {
 	useMessages,
 	useWorkspace,
 	type ViewRoute,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { TitleBarItem } from "@dani-k-51/a-pi-roam/v1/web/chrome";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { TitleBarItem } from "@earendil-works/a-pi-roam/v1/web/chrome";
 import { useMemo } from "react";
 import { HubApp, Team } from "./contract.ts";
 import type { HubMode } from "./hub-route.ts";

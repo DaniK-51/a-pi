@@ -4,8 +4,8 @@
 import assert from "node:assert/strict";
 import { timingSafeEqual } from "node:crypto";
 import { describe, it } from "node:test";
-import { PluginError } from "@dani-k-51/a-pi-roam/v1";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import { PluginError } from "@earendil-works/a-pi-roam/v1";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { MAX_SECRET_VALUE_BYTES } from "../contract.server.ts";
 import { messages } from "../messages.ts";
 import { secretsPlugin } from "../plugin.ts";

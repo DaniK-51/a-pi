@@ -10,8 +10,8 @@
 // `.git` created or removed moves them). Only an absence means "nothing there": any other failure fails the look. Each
 // path is full, as the agent reads the file.
 
-import { appendedPath, type Context, lastName, parentPath, pathBelow } from "@dani-k-51/a-pi-roam/v1";
-import type { ExecutionEnv } from "@dani-k-51/a-pi-roam/v1/server";
+import { appendedPath, type Context, lastName, parentPath, pathBelow } from "@earendil-works/a-pi-roam/v1";
+import type { ExecutionEnv } from "@earendil-works/a-pi-roam/v1/server";
 import { answered, entriesOf, fromRoot, present, type Where } from "./machine-paths.ts";
 import type { WatchTarget } from "./project-context.ts";
 import { skillFile } from "./skill-file.ts";

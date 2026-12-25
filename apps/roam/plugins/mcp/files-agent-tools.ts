@@ -5,8 +5,8 @@
 // `set` answers no committed state, and a value pieced together in the tool could show switches that never were). Signing in to a file's server by
 // URL stays people's (its Settings). Nothing is held for these tools: each opens its thing for its call.
 
-import { agentTool, obj, opt, Workspace, WorkspaceId, withTicks } from "@dani-k-51/a-pi-roam/v1";
-import { chord } from "@dani-k-51/a-pi-roam/v1/worker";
+import { agentTool, obj, opt, Workspace, WorkspaceId, withTicks } from "@earendil-works/a-pi-roam/v1";
+import { chord } from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	answered,
 	defineTool,
@@ -17,7 +17,7 @@ import {
 	makeAsAgents,
 	type SessionObjects,
 	WORKSPACE_FROM,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { McpFilesId, McpFilesKind, McpFilesSwitches, SomeFilesSwitches } from "./files-kind.ts";
 
 /** Where an MCP files thing's id comes from, as the tools' descriptions say it. */

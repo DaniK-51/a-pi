@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { builtinProviders } from "@dani-k-51/a-pi-ai/providers/all";
-import { loadProvider } from "@dani-k-51/a-pi-roam/v1/server";
+import { builtinProviders } from "@earendil-works/a-pi-ai/providers/all";
+import { loadProvider } from "@earendil-works/a-pi-roam/v1/server";
 import { COMPATIBLE_TYPE } from "../contract.ts";
 import { BUILT_IN_PROVIDERS, type BuiltInProvider } from "../kinds.ts";
 import { signInLabels } from "./server-world.ts";

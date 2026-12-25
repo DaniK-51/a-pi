@@ -2,7 +2,7 @@
 // it now, the system prompt and tools the model has (replayed from the context's system messages, so what was sent,
 // never a fresh render), the context's messages by size, and its Durable documents.
 
-import type { Context } from "@dani-k-51/a-pi-roam/v1";
+import type { Context } from "@earendil-works/a-pi-roam/v1";
 import {
 	type Agent,
 	AgentDoc,
@@ -14,7 +14,7 @@ import {
 	type Message,
 	ProviderDoc,
 	UsageDoc,
-} from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/worker";
 import type {
 	AgentDetail,
 	ContextDetail,

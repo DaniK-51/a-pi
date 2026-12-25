@@ -18,7 +18,7 @@ import type {
 	ThingOrWorkspaceId,
 	WorkspaceId,
 	WorkspacePath,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import type { Block } from "./block.ts";
 import type { Reads, ThingLine, WorkspaceLine } from "./caches.ts";
 import {

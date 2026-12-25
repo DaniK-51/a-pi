@@ -14,10 +14,10 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { describe, it, mock, type TestContext } from "node:test";
 import { setImmediate as tick } from "node:timers/promises";
-import { createHost, type HostError, type Link, memoryLinkPair, openStore, sqliteBackend } from "@dani-k-51/chord";
-import { type Context, BACKGROUND_CONTEXT as context, withAbortSignal } from "@dani-k-51/chord/context";
-import { openNodeSqliteDatabase } from "@dani-k-51/chord/sqlite/node";
-import { contribute, defineFacet, type PiRoamPrincipal, Session, until, WebScripts } from "@dani-k-51/a-pi-roam/v1";
+import { createHost, type HostError, type Link, memoryLinkPair, openStore, sqliteBackend } from "@earendil-works/chord";
+import { type Context, BACKGROUND_CONTEXT as context, withAbortSignal } from "@earendil-works/chord/context";
+import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+import { contribute, defineFacet, type PiRoamPrincipal, Session, until, WebScripts } from "@earendil-works/a-pi-roam/v1";
 import {
 	type HttpRequest,
 	LinkOpened,
@@ -28,8 +28,8 @@ import {
 	type WorkerRunner,
 	WorkerRunners,
 	WorkerRunnerWraps,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, type TestServerOptions, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { ids, type TestServerOptions, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { PLUGINS } from "../src/install.ts";
 import { exchange, serverSocket } from "../src/local-socket.ts";
 import { type RunningServer, serverCoreFacet, startWorker, usedRunner } from "../src/server.ts";
@@ -349,7 +349,7 @@ describe("the server", () => {
 		const { errors } = await server(t, [], {
 			"broken/plugin.json": manifestOf("broken"),
 			"broken/server.ts":
-				'import { defineFacet } from "@dani-k-51/a-pi-roam/v1";\nexport default defineFacet(() => { throw new Error("broken setup"); });\n',
+				'import { defineFacet } from "@earendil-works/a-pi-roam/v1";\nexport default defineFacet(() => { throw new Error("broken setup"); });\n',
 			"syntax/plugin.json": manifestOf("syntax"),
 			"syntax/server.ts": "export default ((\n",
 		});

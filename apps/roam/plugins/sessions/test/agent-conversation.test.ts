@@ -16,7 +16,7 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import type { Message } from "@dani-k-51/a-pi-ai";
+import type { Message } from "@earendil-works/a-pi-ai";
 import {
 	AssistantEntry,
 	CompactionEntry,
@@ -33,9 +33,9 @@ import {
 	type WithTicks,
 	withCancel,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { conversationKey, INPUT_ENTRY, inputChat } from "@dani-k-51/a-pi-roam/v1/harness";
-import { ids, ROOT_CONVERSATION, refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { conversationKey, INPUT_ENTRY, inputChat } from "@earendil-works/a-pi-roam/v1/harness";
+import { ids, ROOT_CONVERSATION, refused, within } from "@earendil-works/a-pi-roam/v1/testing";
 import {
 	type CompactionStatus,
 	type ConversationView,
@@ -44,8 +44,8 @@ import {
 	type LiveState,
 	ROOT_CONVERSATION_ID,
 	type SubmissionId,
-} from "@dani-k-51/a-pi-roam/v1/worker";
-import type { OpenHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker";
+import type { OpenHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import {
 	FAUX,
 	type HarnessWorld,

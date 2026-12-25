@@ -24,7 +24,7 @@ import {
 	PI_WORKSPACE,
 	type PiRoamPrincipal,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -38,7 +38,7 @@ import {
 	testModelProvider,
 	thingsStore,
 	type Viewport,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { codingWorld } from "../../../test/coding-world.ts";
 import { historyMoves, recordFrames, recordHistory, sentHolds } from "../../../test/page-tools.ts";
 import { starterOpensWith } from "../../../test/starter-coding.ts";

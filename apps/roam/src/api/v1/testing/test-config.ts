@@ -4,8 +4,8 @@
 // a folder of the test's own, trusted as its user's), for the real reader `thingsHost` and `testServer` open with their
 // `admin` option.
 
-import type { FacetHost, PiRoamPrincipal } from "@dani-k-51/a-pi-roam/v1";
-import { ConfigFiles, type ConfigState, type ServerConfig } from "@dani-k-51/a-pi-roam/v1/server";
+import type { FacetHost, PiRoamPrincipal } from "@earendil-works/a-pi-roam/v1";
+import { ConfigFiles, type ConfigState, type ServerConfig } from "@earendil-works/a-pi-roam/v1/server";
 import { ATTACH_DECLARED, configCandidates } from "../../../config/config-file.ts";
 import { type AdminPiConfig, type PiConfig, PiConfigFile } from "../../../config/pi-config.ts";
 import { type AdminPlaces, NO_ADMIN } from "../../../config/places.ts";

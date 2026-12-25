@@ -8,9 +8,9 @@
 // a control opening the menu itself (the start screen's Where list, where no folder pill shows). A page draws inside the
 // menu, from the node its handler answered: it gets the holder as it was then.
 
-import type { FacetSelf, SessionId } from "@dani-k-51/a-pi-roam/v1";
-import type { ConversationKey, Location } from "@dani-k-51/a-pi-roam/v1/harness";
-import { type Command, command, FolderIcon, useAction, useCommand } from "@dani-k-51/a-pi-roam/v1/web";
+import type { FacetSelf, SessionId } from "@earendil-works/a-pi-roam/v1";
+import type { ConversationKey, Location } from "@earendil-works/a-pi-roam/v1/harness";
+import { type Command, command, FolderIcon, useAction, useCommand } from "@earendil-works/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import type { LocationCommandProps, LocationPageProps } from "./contract.web.ts";
 import { useConversationLocation } from "./conversation-location.ts";

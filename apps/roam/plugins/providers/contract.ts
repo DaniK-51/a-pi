@@ -1,4 +1,4 @@
-// The providers plugin's contract (`@dani-k-51/a-pi-roam/v1/providers`, target §7, §14): the model provider interface.
+// The providers plugin's contract (`@earendil-works/a-pi-roam/v1/providers`, target §7, §14): the model provider interface.
 // A finished sign-in's credential stays on the server; only its attempt id reaches a make.
 
 import {
@@ -26,9 +26,9 @@ import {
 	unknown,
 	viewer,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { AttemptId } from "@dani-k-51/a-pi-roam/v1/auth";
-import { ThinkingLevel } from "@dani-k-51/a-pi-roam/v1/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import { AttemptId } from "@earendil-works/a-pi-roam/v1/auth";
+import { ThinkingLevel } from "@earendil-works/a-pi-roam/v1/harness";
 import { BUILT_IN_PROVIDERS } from "./kinds.ts";
 import { messages } from "./messages.ts";
 import { providersPlugin } from "./plugin.ts";

@@ -3,10 +3,10 @@
 // labels draws again only the parts that may name a mention by label (a text with an `@`, a code span), never every
 // answer.
 
-import type { SessionId } from "@dani-k-51/a-pi-roam/v1";
-import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
-import type { MentionWhere } from "@dani-k-51/a-pi-roam/v1/mentions";
-import { type TranscriptItem, usePeople } from "@dani-k-51/a-pi-roam/v1/web";
+import type { SessionId } from "@earendil-works/a-pi-roam/v1";
+import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
+import type { MentionWhere } from "@earendil-works/a-pi-roam/v1/mentions";
+import { type TranscriptItem, usePeople } from "@earendil-works/a-pi-roam/v1/web";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import {
 	type Known,

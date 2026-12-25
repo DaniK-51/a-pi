@@ -17,9 +17,9 @@ import type {
 	Role,
 	ThingId,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { ApplyResult, RolloutResult } from "@dani-k-51/a-pi-roam/v1/server";
-import { type TestServer, type TestServerOptions, testServer } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import type { ApplyResult, RolloutResult } from "@earendil-works/a-pi-roam/v1/server";
+import { type TestServer, type TestServerOptions, testServer } from "@earendil-works/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";
 import { BY, type Person } from "./kind-server.ts";

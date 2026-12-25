@@ -5,7 +5,7 @@
 // single-use output stays right). Its output never leaves memory and no failure says the command or what it printed.
 
 import { homedir } from "node:os";
-import { type ProgramFailed, type ProgramTexts, runProgram } from "@dani-k-51/a-pi-roam/v1/server/shell-env";
+import { type ProgramFailed, type ProgramTexts, runProgram } from "@earendil-works/a-pi-roam/v1/server/shell-env";
 
 /** What a command's run came to: its output, why it gave none, or that the request ended first. */
 export type CommandResult =

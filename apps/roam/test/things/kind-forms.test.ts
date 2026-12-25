@@ -10,8 +10,8 @@ import {
 	type KindInfo,
 	type KindName,
 	type TableItem,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { FormRecorder, type KindFormRow, recordedTicksOf } from "../../src/things/kind-forms.ts";
 import { lookupOf } from "../../src/things/lookup.ts";
 import { NO_LOCKS } from "../../src/things/policy-locks.ts";

@@ -3,10 +3,10 @@
 // tour's commands (End the tour, `EndTour`, Escape; Next step and Previous step, `NextStep` and `PreviousStep`,
 // the arrows), and its texts.
 
-import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
-import { AutoAwesomeIcon, appView, Components, command, componentOf } from "@dani-k-51/a-pi-roam/v1/web";
-import { homePart } from "@dani-k-51/a-pi-roam/v1/web/home";
-import { composerPart } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
+import { AutoAwesomeIcon, appView, Components, command, componentOf } from "@earendil-works/a-pi-roam/v1/web";
+import { homePart } from "@earendil-works/a-pi-roam/v1/web/home";
+import { composerPart } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { OnboardingApp } from "./contract.ts";
 import { ShowAround } from "./contract.web.ts";
 import { EndTour, NextStep, PreviousStep } from "./frame.tsx";

@@ -3,8 +3,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { PI_WORKSPACE, type Rung, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { useThing, useThings, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
+import { PI_WORKSPACE, type Rung, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { useThing, useThings, useWorkspace } from "@earendil-works/a-pi-roam/v1/web";
 import { present, worldPage } from "../../../test/world-page.tsx";
 import { HostNameOffer } from "../address-parts.tsx";
 import { type PublicAddressId, PublicAddressKind } from "../contract.ts";

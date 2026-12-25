@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, type FacetSelf, type PiRoamPrincipal, type PluginFacet } from "@dani-k-51/a-pi-roam/v1";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { KeyRules } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { defineFacet, type FacetSelf, type PiRoamPrincipal, type PluginFacet } from "@earendil-works/a-pi-roam/v1";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { KeyRules } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { onPlatform } from "../../../test/platform.ts";
 import { present } from "../../../test/world-page.tsx";

@@ -13,8 +13,8 @@ import {
 	type FacetHost,
 	forbidden,
 	type PiRoamPrincipal,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type ApplyResult, ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { type ApplyResult, ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
 import { AgentPlugins } from "./agent-contract.ts";
 import { agentsHoldWork } from "./contract.server.ts";
 import { messages } from "./messages.ts";

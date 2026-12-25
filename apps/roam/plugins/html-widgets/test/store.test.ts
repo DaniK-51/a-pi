@@ -21,9 +21,9 @@ import {
 	type Reference,
 	Server,
 	sqliteBackend,
-} from "@dani-k-51/a-pi-roam/v1";
-import { callerKey, openNodeSqliteDatabase } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, refused } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { callerKey, openNodeSqliteDatabase } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, refused } from "@earendil-works/a-pi-roam/v1/testing";
 import { STATE_BYTES_MAX, STATE_OPS_MAX, WidgetKind } from "../contract.ts";
 import { htmlWidgetsPlugin } from "../plugin.ts";
 import { stateBridge, type WidgetStateApi } from "../state-bridge.ts";

@@ -1,7 +1,7 @@
 // The harness plugin on a session's worker (target §6, §19).
 
-import { contribute, defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { WorkerRuntime } from "@dani-k-51/a-pi-roam/v1/worker";
+import { contribute, defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { WorkerRuntime } from "@earendil-works/a-pi-roam/v1/worker";
 import { PLACES_NAMESPACE, placesTools, serveAgentTools, WORKSPACE_TOOLS } from "./agent-tools.ts";
 import { codemodePart, codemodeTools } from "./codemode-tools.ts";
 import { onlyContribution, pluginsByName, runSettings } from "./compose.ts";

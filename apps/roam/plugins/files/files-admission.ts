@@ -13,9 +13,9 @@ import {
 	type PiRoamPrincipal,
 	type Watchable,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import { callerOfPrincipal } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import { callerOfPrincipal } from "@earendil-works/a-pi-roam/v1/server";
 import { placeAccess } from "./contract.server.ts";
 import type { FilesAdmitted } from "./contract.ts";
 

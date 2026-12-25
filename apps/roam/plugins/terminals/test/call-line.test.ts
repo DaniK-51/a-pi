@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { CALL_LINES, callLine, usedTerminal } from "../call-line.ts";
 import { CAPTURE_TOOL, CLOSE_TOOL, LIST_TOOL, OPEN_TOOL, READ_TOOL, SEND_TOOL } from "../tool-names.ts";
 import { terminalTools } from "../tools.ts";

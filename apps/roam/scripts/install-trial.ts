@@ -29,7 +29,7 @@ const USAGE = `Usage: npm run pieces:roam:trial -- --pieces <dir> --out <dir>
 
 /** The links of the Pi Roam piece, by their paths in the build's folder, and what they name. */
 const PIECE_LINKS = new Map([
-	["node_modules/@dani-k-51/a-pi-env/bin", "../../../a-pi-env"],
+	["node_modules/@earendil-works/a-pi-env/bin", "../../../a-pi-env"],
 	...POSIX_NODE_PLATFORMS.map((platform) => [
 		`node_modules/@esbuild/${platform}/bin/esbuild`,
 		"../../../../node/bin/esbuild",

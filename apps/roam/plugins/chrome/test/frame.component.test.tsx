@@ -11,11 +11,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { type Command, pageHold, plugin, useCommand } from "@dani-k-51/a-pi-roam/v1/web";
-import { TitleBarItem } from "@dani-k-51/a-pi-roam/v1/web/chrome";
-import { commandsAt } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { type Command, pageHold, plugin, useCommand } from "@earendil-works/a-pi-roam/v1/web";
+import { TitleBarItem } from "@earendil-works/a-pi-roam/v1/web/chrome";
+import { commandsAt } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { CHROME, chromePage, here, Root } from "./chrome-world.tsx";
 

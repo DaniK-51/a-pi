@@ -2,7 +2,7 @@
 // stagings answered from a table it fills, every submission, discard and check recorded, each submission answered by
 // the case (applied with no record by default); the switches asked of the change queue recorded, each delivered.
 
-import type { Artifact, ChangeAnswer, PluginName, PluginSourceKey, UpdateCheck } from "@dani-k-51/a-pi-roam/v1";
+import type { Artifact, ChangeAnswer, PluginName, PluginSourceKey, UpdateCheck } from "@earendil-works/a-pi-roam/v1";
 import type {
 	ListedSource,
 	PluginChange,
@@ -12,8 +12,8 @@ import type {
 	Staged,
 	StageResult,
 	Submitted,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { FollowedValue } from "../../../test/followed.ts";
 
 /** A source of the list: `source` as listed by the app, current, ready, running `running`, unless `fields` say. */

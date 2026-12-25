@@ -12,8 +12,8 @@ import {
 	type RowOf,
 	type Static,
 	type Tx,
-} from "@dani-k-51/a-pi-roam/v1";
-import { checkValue, isJsonValue } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { checkValue, isJsonValue } from "@earendil-works/a-pi-roam/v1/server";
 import type { Caches } from "./caches.ts";
 import type { RowFactsArgs } from "./contract.server.ts";
 import { asThing, asWorkspace } from "./contract.ts";

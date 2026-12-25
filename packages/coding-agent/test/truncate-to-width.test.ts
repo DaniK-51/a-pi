@@ -1,4 +1,4 @@
-import { truncateToWidth, visibleWidth } from "@dani-k-51/a-pi-tui";
+import { truncateToWidth, visibleWidth } from "@earendil-works/a-pi-tui";
 import { describe, expect, it } from "vitest";
 
 /**

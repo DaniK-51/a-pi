@@ -4,7 +4,7 @@
  * Configure provider auth through ModelRuntime.
  */
 
-import { createAgentSession, ModelRuntime, SessionManager } from "@dani-k-51/a-pi-coding-agent";
+import { createAgentSession, ModelRuntime, SessionManager } from "@earendil-works/a-pi-coding-agent";
 
 const modelRuntime = await ModelRuntime.create();
 const { session: defaultAuthSession } = await createAgentSession({

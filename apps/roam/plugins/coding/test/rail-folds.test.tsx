@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { PersonId, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { PersonId, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import { waitFor } from "@testing-library/dom";
 import { at, type CodingTree, codingPage } from "../../../test/coding-page.tsx";
 import { modelProvider } from "../../../test/component-world.node.ts";

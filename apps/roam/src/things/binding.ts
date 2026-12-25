@@ -9,7 +9,7 @@ import {
 	type PluginName,
 	type PluginPath,
 	type TableItem,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import type { InterfaceEntry, ServedBinding } from "./contract.server.ts";
 import { pluginOfName } from "./contract.ts";
 import { contradicts, type InterfaceIdentity } from "./interface.ts";

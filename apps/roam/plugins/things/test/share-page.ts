@@ -3,8 +3,8 @@
 // row's words, its Why line), a `PickRow`'s pick, a workspace's Settings face and a rename in place, and whether the
 // page fits a phone's width.
 
-import type { Party, ThingOrWorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import type { PageWorld } from "@dani-k-51/a-pi-roam/v1/testing";
+import type { Party, ThingOrWorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import type { PageWorld } from "@earendil-works/a-pi-roam/v1/testing";
 import type { Paged } from "../../../test/page-tools.ts";
 import { press } from "../../../test/page-tools.ts";
 import { sheetOf } from "./share-selectors.ts";

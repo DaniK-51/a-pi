@@ -1,8 +1,8 @@
 // A recording observer of a followed source (Chord's `FollowObserver`) for the base's tests: each value it was given, in
 // order, and whether it was told the source ended.
 
-import type { WatchEnd } from "@dani-k-51/chord/watch";
-import type { FollowObserver } from "@dani-k-51/a-pi-roam/v1";
+import type { WatchEnd } from "@earendil-works/chord/watch";
+import type { FollowObserver } from "@earendil-works/a-pi-roam/v1";
 
 /** An observer keeping every value it was given (`values`) and its end, if it was told one. */
 export function recording<T>(): FollowObserver<unknown> & { readonly values: T[]; ended: WatchEnd | undefined } {

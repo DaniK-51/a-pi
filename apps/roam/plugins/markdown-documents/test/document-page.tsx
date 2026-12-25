@@ -4,10 +4,10 @@
 
 import assert from "node:assert/strict";
 import { EditorView } from "@codemirror/view";
-import type { SessionId, ThingId } from "@dani-k-51/a-pi-roam/v1";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { PageView, type SlotHandle, slotOf, usePageView } from "@dani-k-51/a-pi-roam/v1/web";
+import type { SessionId, ThingId } from "@earendil-works/a-pi-roam/v1";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { PageView, type SlotHandle, slotOf, usePageView } from "@earendil-works/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import type { Doc } from "../../../test/document-text.node.ts";
 import { gone, present, worldPage } from "../../../test/world-page.tsx";

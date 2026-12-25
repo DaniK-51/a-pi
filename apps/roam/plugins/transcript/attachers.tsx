@@ -4,8 +4,8 @@
 // They are rendered too where a send handed over to a session uploads its held files (`handed-sends.tsx`); a part
 // reports `none` with why where nothing attaches, so such a send comes back rather than waits.
 
-import type { MentionWhere } from "@dani-k-51/a-pi-roam/v1/mentions";
-import { useMessages, useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+import type { MentionWhere } from "@earendil-works/a-pi-roam/v1/mentions";
+import { useMessages, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { type AttacherProps, type AttachReport, type ComposerPart, ComposerParts } from "./contract.web.ts";
 import { messages } from "./messages.ts";

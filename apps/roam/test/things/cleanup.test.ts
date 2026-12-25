@@ -12,8 +12,8 @@ import {
 	type Reference,
 	type Source,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import type { CleanupSource } from "../../src/things/contract.ts";
 import { NO_PARENT } from "../../src/things/tables.ts";

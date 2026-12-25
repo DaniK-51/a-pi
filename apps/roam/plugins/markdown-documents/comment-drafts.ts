@@ -12,7 +12,7 @@
 // batch; a refused send leaves them to change again. An anchor named anew (`TextSession.rangeOf` across a fold) is the
 // same comment: it keeps the request id, and so does one seen deleted.
 
-import { arr, bool, nullable, obj, type Static, str, TextAnchor, uuidv7 } from "@dani-k-51/a-pi-roam/v1";
+import { arr, bool, nullable, obj, type Static, str, TextAnchor, uuidv7 } from "@earendil-works/a-pi-roam/v1";
 import { COMMENT_MAX, COMMENTS_MAX, QUOTE_MAX } from "./contract.ts";
 import { markdownDocumentsWeb } from "./web-plugin.ts";
 

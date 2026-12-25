@@ -6,11 +6,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defineFacet, Locate, plugin, Translations, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { type PagedHold, useLocate, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
-import { useAgentsPicker } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { defineFacet, Locate, plugin, Translations, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { type PagedHold, useLocate, useMessages } from "@earendil-works/a-pi-roam/v1/web";
+import { useAgentsPicker } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { useLayoutEffect } from "react";
 import { type AgentPickRow, AgentsPicker } from "../../src/things/lists.ts";
 import { worldPage } from "../world-page.tsx";

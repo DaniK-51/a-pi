@@ -2,7 +2,7 @@
 // the person's profile and the drawing app's own row. Its drawer is a sheet: Back dismisses it, a destination takes its
 // entry.
 
-import { Drawer, IconButton } from "@dani-k-51/elanor-react";
+import { Drawer, IconButton } from "@earendil-works/elanor-react";
 import {
 	ChoiceRow,
 	HomeIcon,
@@ -13,8 +13,8 @@ import {
 	useLinkHref,
 	useMessages,
 	useSheet,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { CommandScopeProvider, useModalRouteHref, useOverlayCommandScope } from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { CommandScopeProvider, useModalRouteHref, useOverlayCommandScope } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { MeModalRoute, meRoute, type PhoneNavigation } from "./contract.web.ts";
 import { messages } from "./messages.ts";
 import styles from "./top-bar.module.css";

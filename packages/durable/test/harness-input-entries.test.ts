@@ -10,7 +10,7 @@ import {
 	fauxText,
 	fauxToolCall,
 	type Context as ModelContext,
-} from "@dani-k-51/a-pi-ai";
+} from "@earendil-works/a-pi-ai";
 import {
 	type Conversation,
 	ConversationBusy,
@@ -22,8 +22,8 @@ import {
 	type LiveState,
 	MemoryStorage,
 	type SubmissionDraft,
-} from "@dani-k-51/a-pi-durable";
-import { obj } from "@dani-k-51/a-pi-schema";
+} from "@earendil-works/a-pi-durable";
+import { obj } from "@earendil-works/a-pi-schema";
 import { describe, expect, it } from "vitest";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";
 import { allEntries, type ChatSetup, chatSetup, openChat, textOf, waitFor } from "./chat-support.ts";

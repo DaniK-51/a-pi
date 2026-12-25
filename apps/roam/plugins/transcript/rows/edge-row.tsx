@@ -1,8 +1,8 @@
 // The list's top edge (one height in every state) and a gap between held entries, which loads its entries once drawn
 // near the reader (`list/near.ts`). A gap's failed load waits for Retry.
 
-import { Button, Text } from "@dani-k-51/elanor-react";
-import { HistoryIcon, useAction, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import { Button, Text } from "@earendil-works/elanor-react";
+import { HistoryIcon, useAction, useMessages } from "@earendil-works/a-pi-roam/v1/web";
 import { useContext, useEffect, useEffectEvent, useState, useSyncExternalStore } from "react";
 import { useNear } from "../list/near.ts";
 import { RowsAbove } from "../list/rows-above.ts";

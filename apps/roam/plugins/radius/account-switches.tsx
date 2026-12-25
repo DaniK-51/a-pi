@@ -10,7 +10,7 @@ import {
 	useAction,
 	useMessages,
 	useWatch,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import type { Managed } from "./account-settings.tsx";
 import type { AccountSwitch } from "./contract.ts";
 import { messages } from "./messages.ts";

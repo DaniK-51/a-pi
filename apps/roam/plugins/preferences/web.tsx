@@ -7,8 +7,8 @@ import {
 	defineFacet,
 	type RegistryTable,
 	Translations,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Components, componentOf } from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1";
+import { Components, componentOf } from "@earendil-works/a-pi-roam/v1/web";
 import { PreferenceChoicePart } from "./choice.tsx";
 import {
 	PreferenceChoice,

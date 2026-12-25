@@ -6,7 +6,7 @@ import {
 	type PiRoamPrincipal,
 	reportError,
 	type TableItem,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { BASE_PREFIX, OLD_BASE_PREFIX } from "../app.ts";
 import { type PiLookUp, type PiRelay, PiRelays } from "./contract.server.ts";
 

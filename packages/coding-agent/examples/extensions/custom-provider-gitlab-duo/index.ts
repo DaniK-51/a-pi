@@ -21,8 +21,8 @@ import {
 	type SimpleStreamOptions,
 	type ThinkingLevelMap,
 	type TranscriptContext,
-} from "@dani-k-51/a-pi-ai/compat";
-import type { ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
+} from "@earendil-works/a-pi-ai/compat";
+import type { ExtensionAPI } from "@earendil-works/a-pi-coding-agent";
 
 // =============================================================================
 // Constants

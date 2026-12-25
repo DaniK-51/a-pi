@@ -6,8 +6,8 @@ import {
 	type PersonId,
 	type PiRoamPrincipal,
 	type SessionId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { SessionPresence } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1";
+import { SessionPresence } from "@earendil-works/a-pi-roam/v1/sessions";
 import { caseServer } from "../src/api/v1/testing/in-page/case-server.ts";
 
 let client: Host<PiRoamPrincipal>;

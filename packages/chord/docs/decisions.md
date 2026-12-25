@@ -9,7 +9,7 @@ first and win until the design is updated.
 - **p3 next to p2, fully isolated.** The new design is built as a new app (`apps/p3`) with its own data directory. p2
   keeps running unchanged with its data. Plugins are ported to p3 one at a time.
 - **No legacy data migration.** p3 starts empty: no import of p2's `catalog.sqlite`, `shares.sqlite` or subagents table.
-- **Chord v2 lives in `packages/chord/src/next`** (export `@dani-k-51/chord/next`), developed on `private` only
+- **Chord v2 lives in `packages/chord/src/next`** (export `@earendil-works/chord/next`), developed on `private` only
   (owner override of the "a-pi first" rule for this directory) and upstreamed to a-pi once stable; then `next/` replaces
   today's Chord and p2 is deleted. `next/` imports `../context`, `../delta`, `../json`, `../output` directly, so
   Durable's `Context`, `Draft` and `JsonValue` are the same modules and types in v2 (no copies, no type conflicts).
@@ -176,7 +176,7 @@ first and win until the design is updated.
   storage is shaped for Durable (scans by id, no tags); Chord documents and Durable transcripts never commit together,
   so they need not share a storage. Node-specific storages live outside the portable core; a Durable Object SQLite
   storage can follow. (Replaces the earlier "adapter over Durable's node SQLite storage" for the playground.)
-- **Durable's SQLite driver layer moves into Chord** (`@dani-k-51/chord/sqlite`, `/sqlite/node`,
+- **Durable's SQLite driver layer moves into Chord** (`@earendil-works/chord/sqlite`, `/sqlite/node`,
   `/sqlite/cloudflare`): the `SqliteDatabase`/`SqliteExecutor` interfaces, the `node:sqlite` and Durable Object
   drivers, the migration runner and schema-prefix helpers. Durable imports them from Chord (it already depends on
   Chord, so no cycle) and re-exports them under its old paths so no Durable user breaks. Chord's SQLite document
@@ -308,7 +308,7 @@ first and win until the design is updated.
   latter two. `TaskOptions.trace?: TelemetryCarrier | "root"` (absent: inherit). No protection against broken adapters.
   Telemetry never walks or reads data just to measure (checkpoint event compares the phase only). Instrument caches are
   `WeakMap`s keyed by the adapter's metrics object.
-- **Telemetry store (owner, 2026-10-18):** a SQLite adapter in Chord (`@dani-k-51/chord/telemetry-sqlite`, reusing
+- **Telemetry store (owner, 2026-10-18):** a SQLite adapter in Chord (`@earendil-works/chord/telemetry-sqlite`, reusing
   `chord/sqlite`, Node and Cloudflare): settled spans one row each (events and links inline), metrics aggregated per
   series per 10 s, a 1 s batched flush that also deletes rows older than the retention (7 days), a bounded queue of
   settled spans (dropped and counted), no retries. A shared read interface `TelemetryStore` in a-pi-telemetry, modeled on
@@ -1651,7 +1651,7 @@ validation and copies the v2 kernel added around Delta.
   private.
 - **Slice 6b D1: `StoreStorage` and `durableView` live in Durable (owner, 2026-10-27: "they are only used if durable
   is used"):** in Durable's own `src` (an ordinary a-pi module, now that Chord v2 is upstream), importing
-  `@dani-k-51/chord/next` (Chord's `./next` export comes with them; now the root export). No package cycle: Durable already depends on
+  `@earendil-works/chord/next` (Chord's `./next` export comes with them; now the root export). No package cycle: Durable already depends on
   Chord, Chord imports nothing of Durable (S13). Durable's conformance suite runs in Durable's tests and CI.
 - **Slice 6b D2: Durable's records are ordinary declared tables of the store (owner, 2026-10-27: "a, that's the whole
   purpose of this slice"):** `StoreStorage` declares conversations, entries, tasks, submissions and `record_ids` as
@@ -2153,13 +2153,13 @@ validation and copies the v2 kernel added around Delta.
 - **API versions in the import path (owner, 2026-10-31: "this sounds about right"; "must be declared by the plugin in
   code, we do not want to dig around package.json files anymore"):** the app's base code is internal except its API
   modules, which it exposes as host packages with a version in the path (`@acme/app/v3`; Chord's
-  `@dani-k-51/chord/v2`); the app lists the versions it still provides (an older one as the same module, or a
+  `@earendil-works/chord/v2`); the app lists the versions it still provides (an older one as the same module, or a
   thin layer); an import of an unlisted version is a build error naming the available ones. No `package.json` field
   and no npm ranges for this. Contracts and registry tokens inside an API keep their own versions. The rest of the
   plugin model is a proposal (`docs/plugin-model/`).
 - **A schema package beneath a-pi-ai and Chord (owner, 2026-10-31: "i want the schema package"; "if we keep it a
   dependency in a-pi-ai, we must be able to rip it out"; TypeBox is "horrible to treeshake"):** a small package with no
-  dependencies (working name `@dani-k-51/schema`) under both a-pi-ai and Chord (siblings: neither depends on the
+  dependencies (working name `@earendil-works/schema`) under both a-pi-ai and Chord (siblings: neither depends on the
   other): helpers returning plain JSON Schema, a structural `JsonSchema` type, `Static` from the helpers' literal
   types, and a validator for general JSON Schema (tool schemas from MCP servers and extensions use `$ref`, `anyOf`,
   `pattern`, ...), without `eval` or `new Function` (CSP-safe). Chord v2 drops TypeBox; a-pi-ai's core never imports
@@ -2168,7 +2168,7 @@ validation and copies the v2 kernel added around Delta.
   ArkType's API). Open: which validator (measure `@cfworker/json-schema` and TypeBox against the official
   JSON-Schema-Test-Suite and Chord's argument checks first), and moving `Type` out of a-pi-ai's main export.
   **Built** (owner, 2026-10-31: "clone a-pi add the package, done"; a-pi `fab2c53`): `packages/schema`,
-  `@dani-k-51/a-pi-schema`: `compile(schema, { draft, formats, schemas })` with `check` (narrowing) and `errors`
+  `@earendil-works/a-pi-schema`: `compile(schema, { draft, formats, schemas })` with `check` (narrowing) and `errors`
   (JSON Pointer paths), Chord-style builders typed with `Static`, formats as the opt-in `./formats` entry, leaf and regex
   checks shared through weak caches (GC-tested); its own closure-compiled validator, chosen after measuring
   (`/tmp/schema-measure.md`, Radius 01m69x3dz2fsg9k1r33vde7hv6): 2,222 of 2,223 core suite tests (TypeBox 2,200,
@@ -2365,7 +2365,7 @@ validation and copies the v2 kernel added around Delta.
   change, nothing written). Why: the budget of 1,200 spans per minute is per page (incarnation), and one principal may
   open up to 1,000 pages' worth of links, so a guest could fill the store's queue for its whole retention; an app admits
   whom it trusts (p2: owners only). The kit admits every page (its links are signed in). Its entry points are public for
-  an app with its own hosts: `@dani-k-51/chord/telemetry-ingest` (the recorder, the batches and objects, the facet,
+  an app with its own hosts: `@earendil-works/chord/telemetry-ingest` (the recorder, the batches and objects, the facet,
   the senders).
 - **Surfaces for an app with its own HTTP stack and styling (owner, 2026-11-12: "Chord 1: yes", "Chord 2: yes", "Cloud:
   (b)"; p2's move onto the web surface):** (1) `webSurface(server, { ..., routes: false })` contributes no `Http`
@@ -2900,7 +2900,7 @@ validation and copies the v2 kernel added around Delta.
   so no removal can delete a blob the copied index names; it refuses an existing target. (10) `meta: null` is stored
   as absent; space names are `[a-z0-9][a-z0-9._-]{0,63}`, paths at most 1,024 characters without empty, `.` or `..`
   segments. (11) `cancel(upload)` drops an upload a writer gave up (a server route whose client went away), so it
-  holds neither a slot of the cap nor bytes for the hour until it expires. (12) `@dani-k-51/chord/app/files`
+  holds neither a slot of the cap nor bytes for the hour until it expires. (12) `@earendil-works/chord/app/files`
   exports `Files`, `FilesFolder`, `filesFacet`, `copyFiles` and the kit's private directories and stores without the
   rest of the kit, for an app's worker process that must load neither esbuild nor the server's components (p2's). (13) A
   write takes an optional `created` for imports (owner, 2026-11-05, after p2's migration dry run: every migrated file
@@ -3644,7 +3644,7 @@ From `research/chord-on-durable-objects.md`, adopted for the Chord v2 kernel bec
   beyond a use (a pinned Durable phase holding an old table is fine). Natives reach other plugins only this way: no
   `opaque` members, no natives in method results. What a native's old value does after its owner restarts is the
   owner's `close` (a model runtime keeps working until collected; a closed SSH connection fails its in-flight `exec`).
-- **HTTP is an optional Chord component** (**superseded in part** by "Slice 10's points": `html` instead of `page`, request bodies through `json`/`body`, authentication one app hook, plugin sockets instead of a channel component until a second user) (`@dani-k-51/chord/http`): a route gets a plain request summary
+- **HTTP is an optional Chord component** (**superseded in part** by "Slice 10's points": `html` instead of `page`, request bodies through `json`/`body`, authentication one app hook, plugin sockets instead of a channel component until a second user) (`@earendil-works/chord/http`): a route gets a plain request summary
   (method, path params, query, principal, selected headers; parsed and capped JSON bodies; uploads handed over in
   chunks) and returns a response description (`json`, `page`, `bytes` with `size`, `mime` and `read(offset, length)`,
   `redirect`, `error`). The component does ranges (206/416), HEAD, download headers, streaming, abort on disconnect and
@@ -3753,7 +3753,7 @@ From `research/chord-on-durable-objects.md`, adopted for the Chord v2 kernel bec
   `limits.ephemeralSessions` to `limits.ephemeralSignIns`, the files `sign-ins.ts` and `ephemeral-sign-ins.ts`, example
   `54-app-sign-ins`. No migration: nothing deployed uses the kit's sign-ins (p2 has its own); a kit app's existing
   sign-ins and cookies are not read under the new names (everyone signs in again).
-- **Sync: no writer epochs (owner, 2026-11-23):** p2 uses the sync layer (`@dani-k-51/chord/sync`) only to back
+- **Sync: no writer epochs (owner, 2026-11-23):** p2 uses the sync layer (`@earendil-works/chord/sync`) only to back
   sessions up, one writer per session; a backup restored on another machine will fork into a new session instead of
   sharing one history. Writer epochs (`uploadSession`'s `epoch`, the `stale_epoch` results) are removed: no remote
   issued them. They can come back as an addition: a session without an epoch grants one to the device that wrote its
@@ -3761,7 +3761,7 @@ From `research/chord-on-durable-objects.md`, adopted for the Chord v2 kernel bec
   (`SYNC_PROTOCOL`, `protocol_too_old`) only once the session needs epochs, so older writers keep their other
   sessions; reads are never gated.
 - **Sync serves backup: a full copy after the head, a deleted remote copy starts over (owner, 2026-11-20 to
-  2026-11-23):** p2 uses the sync layer (`@dani-k-51/chord/sync`) only to back sessions up, one writer per session.
+  2026-11-23):** p2 uses the sync layer (`@earendil-works/chord/sync`) only to back sessions up, one writer per session.
   (1) A store whose outbox does not reach back to what the remote holds (turned off, dropping its commits, and on
   again) uploads an archive into the slot after the remote's head; a restore starts from the newest archive along the
   chain (supersedes "only the slot after 0 can be one"). An archive and not the commits between, because the store
@@ -3916,7 +3916,7 @@ From `research/chord-on-durable-objects.md`, adopted for the Chord v2 kernel bec
   Options: (a) the limit in the text, statements cached per distinct limit (keeps limit-dependent plans; a page's size
   comes from its caller and a window's loads vary with the pages asked, so the shape's text cache and the backend's
   statement cache would grow or churn); (b) `LIMIT +?`, one text per shape; (c) `(? + 0)` or `CAST`, as (b) but longer.
-  Taken: (b), one constant `BOUND_LIMIT` in Chord's SQLite facade (`@dani-k-51/chord/sqlite`), used by every Chord
+  Taken: (b), one constant `BOUND_LIMIT` in Chord's SQLite facade (`@earendil-works/chord/sqlite`), used by every Chord
   statement that binds a limit (a read's range, a table's pages, the documents engine's pages, the outbox, export,
   telemetry's trace heads) and by Durable's `SqliteStorage` scans; a limit that is a constant of its statement (a
   probe's `LIMIT 1`, `PAIRED_ROWS`, a first-row read) stays a literal. The planner no longer sees the value. D83's
@@ -5719,7 +5719,7 @@ Refines "References share one wire hold".
   folder, drop-in folders, the folders holding a link of a chain) with the read rules the plugins component already
   has: events that only say "look again", stat-first rescans, a bounded number of open descriptors. The watcher was
   internal to Chord; a second watcher written in p4 would copy its event, debounce and watch-renewal rules.
-- **Rule:** `src/node/files/` is exported as `@dani-k-51/chord/files` (Node only): `FileWatcher` with its options
+- **Rule:** `src/node/files/` is exported as `@earendil-works/chord/files` (Node only): `FileWatcher` with its options
   and the types its methods name, and `ContentReads`, the limiter a watcher's `reads` gives, for an app's own calls to
   share the watcher's descriptor budget. Nothing in the watcher changes; an app makes its own instance (the plugins
   component's stays its own).
@@ -5861,7 +5861,7 @@ Refines "References share one wire hold".
 - **Problem:** `fetchPlugin` refused an npm package over `maxUnpackedBytes` with a plain `Error` whose message said so.
   An app telling that refusal apart from a failed command (p4 shows "unpacks to more than 256 MiB" as a refusal, a
   failed `npm pack` as a failure with its output in the log) had to match the message's text, which nothing promised.
-- **Rule:** the refusal rejects with `FetchRefused` (`@dani-k-51/chord/plugins`): `reason: "unpacked_too_large"`
+- **Rule:** the refusal rejects with `FetchRefused` (`@earendil-works/chord/plugins`): `reason: "unpacked_too_large"`
   and the `max` it was refused against, its message as before. Every other failure (a command, a read, an abort) keeps
   its kind.
 - **Why not a ChordError code:** the error never crosses a link, and a new code or reason changes the error table,
@@ -6056,7 +6056,7 @@ and "A watch waits through a first failure" (natives).
 ## A plugin's import of a name its host package lacks fails the build (ERNDL-1887, 2026-12-15; the owner: "whatever helps the agent to fix shit when it builds plugins")
 
 - **Problem:** host packages are external for esbuild, so it can't see what they export: a web plugin importing
-  `defineFacet` from `@dani-k-51/a-pi-roam/v1/web` (it is `/v1`'s) built cleanly, its apply's web step said nothing, and
+  `defineFacet` from `@earendil-works/a-pi-roam/v1/web` (it is `/v1`'s) built cleanly, its apply's web step said nothing, and
   the page threw `(0, l.defineFacet) is not a function` when it loaded the script. The person or the agent applying it
   learnt of it only from the browser's console.
 - **Rule:** a plugin build resolves an ES import (`import`, `export … from`) of a host package whose names it knows to

@@ -32,14 +32,14 @@ import {
 	until,
 	untilAborted,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	BUILT_IN_PROVIDERS,
 	builtInModelProviders,
 	type ProviderId,
 	SessionModels,
-} from "@dani-k-51/a-pi-roam/v1/providers";
-import { loadProvider } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/providers";
+import { loadProvider } from "@earendil-works/a-pi-roam/v1/worker";
 import { ModelProviderModels } from "../plugins/providers/own.ts";
 import { type Person, type ProvidersServer, providersServer } from "../plugins/providers/test/server-world.ts";
 import { benchResults } from "./support/result.ts";

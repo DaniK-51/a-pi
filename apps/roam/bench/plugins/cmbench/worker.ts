@@ -20,10 +20,10 @@ import {
 	until,
 	uuidv7,
 	Workspace,
-} from "@dani-k-51/a-pi-roam/v1";
-import { conversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
-import type { ModelId, ProviderId } from "@dani-k-51/a-pi-roam/v1/providers";
-import { AgentKind } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1";
+import { conversationKey } from "@earendil-works/a-pi-roam/v1/harness";
+import type { ModelId, ProviderId } from "@earendil-works/a-pi-roam/v1/providers";
+import { AgentKind } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	type Conversation,
 	fauxAssistantMessage,
@@ -32,7 +32,7 @@ import {
 	fauxToolCall,
 	ROOT_CONVERSATION_ID,
 	WorkerRuntime,
-} from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	defineTool,
 	type HeldThing,
@@ -43,7 +43,7 @@ import {
 	SessionSettings,
 	thingHarness,
 	thingTools,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { CmBench } from "./contract.ts";
 import { cmbenchPlugin } from "./plugin.ts";
 import { scriptGave, textOf } from "./result.ts";

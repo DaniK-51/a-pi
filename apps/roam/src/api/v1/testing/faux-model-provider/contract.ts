@@ -2,8 +2,8 @@
 // so other plugins' tests get a session with models without a sign-in; and one image and one classifier model
 // (`FAUX_TYPED_MODELS`) answering fixed results, for tests of tools that call them.
 
-import { arr, editor, type JsonObject, obj, opt, plugin, str } from "@dani-k-51/a-pi-roam/v1";
-import { type ModelId, ModelProvider, type ProviderTypeId } from "@dani-k-51/a-pi-roam/v1/providers";
+import { arr, editor, type JsonObject, obj, opt, plugin, str } from "@earendil-works/a-pi-roam/v1";
+import { type ModelId, ModelProvider, type ProviderTypeId } from "@earendil-works/a-pi-roam/v1/providers";
 
 /** The maker of the test model provider's names (its plugin name, target §2 "Names"). */
 export const fauxPlugin = plugin("pi.test-model-provider");

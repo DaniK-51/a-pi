@@ -29,9 +29,9 @@ import {
 	Workspace,
 	type WorkspaceId,
 	withCancel,
-} from "@dani-k-51/a-pi-roam/v1";
-import { serveMarks, ThingRecords, Things, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { serveMarks, ThingRecords, Things, thingServer } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { ThingsStore } from "../../src/things/contract.server.ts";
 import { OneSeeding } from "../../src/things/one.ts";
 import { PendingMakesRun } from "../../src/things/pending-makes.ts";

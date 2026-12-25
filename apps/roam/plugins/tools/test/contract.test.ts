@@ -9,9 +9,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { memberNames, ticksOf } from "@dani-k-51/a-pi-roam/v1";
-import { AgentTools } from "@dani-k-51/a-pi-roam/v1/harness";
-import { createCodingTools } from "@dani-k-51/a-pi-roam/v1/worker";
+import { memberNames, ticksOf } from "@earendil-works/a-pi-roam/v1";
+import { AgentTools } from "@earendil-works/a-pi-roam/v1/harness";
+import { createCodingTools } from "@earendil-works/a-pi-roam/v1/worker";
 import { CODING_SWITCHES, CODING_TOOLS, CodingToolsKind } from "../contract.ts";
 
 describe("the coding tools kind", () => {

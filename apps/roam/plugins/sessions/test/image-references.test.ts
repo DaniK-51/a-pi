@@ -7,9 +7,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { INPUT_ENTRY, saidParts } from "@dani-k-51/a-pi-roam/v1/harness";
-import { ids } from "@dani-k-51/a-pi-roam/v1/testing";
-import type { ConversationView, EntryRecord } from "@dani-k-51/a-pi-roam/v1/worker";
+import { INPUT_ENTRY, saidParts } from "@earendil-works/a-pi-roam/v1/harness";
+import { ids } from "@earendil-works/a-pi-roam/v1/testing";
+import type { ConversationView, EntryRecord } from "@earendil-works/a-pi-roam/v1/worker";
 import type { ImageReference } from "../contract.ts";
 import { entryContent, imageBytes, shownEntry, viewMapper } from "../image-references.ts";
 

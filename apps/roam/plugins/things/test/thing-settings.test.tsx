@@ -8,9 +8,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ShareList, type ThingId, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { Settings, useAction, useWorkspace } from "@dani-k-51/a-pi-roam/v1/web";
+import { ShareList, type ThingId, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { Settings, useAction, useWorkspace } from "@earendil-works/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { gone, present, worldPage } from "../../../test/world-page.tsx";

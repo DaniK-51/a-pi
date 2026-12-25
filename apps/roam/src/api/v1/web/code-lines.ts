@@ -4,7 +4,7 @@
 // holding an end of the page's selection stays until the selection moves, so scrolling never drops a selection.
 // Written with `createElement`: `/v1/web` loads as plain modules (Node strips types but runs no JSX).
 
-import { HighlightedCode, type HighlightedLines } from "@dani-k-51/elanor-react";
+import { HighlightedCode, type HighlightedLines } from "@earendil-works/elanor-react";
 import {
 	createElement,
 	Fragment,

@@ -12,7 +12,7 @@ import type {
 	Schema,
 	StringSchema,
 	TickInfo,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import type { TickFor } from "./contract.ts";
 
 /** Refuses a tick's name with a `/`. */

@@ -33,8 +33,8 @@ import {
 	until,
 	Workspace,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ids, type TestThings, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { ids, type TestThings, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { ElevationWrites } from "../../src/things/elevations.ts";
 import { ShareList } from "../../src/things/lists.ts";
 import { thingsPlugin } from "../../src/things/plugin.ts";

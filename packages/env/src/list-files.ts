@@ -1,4 +1,4 @@
-import type { Context } from "@dani-k-51/chord/context";
+import type { Context } from "@earendil-works/chord/context";
 import {
 	type ExecutionEnv,
 	err,
@@ -11,8 +11,8 @@ import {
 	type ListFilesOptions,
 	ok,
 	type Result,
-} from "@dani-k-51/a-pi-durable/env";
-import { NodeExecutionEnv } from "@dani-k-51/a-pi-durable/env/node";
+} from "@earendil-works/a-pi-durable/env";
+import { NodeExecutionEnv } from "@earendil-works/a-pi-durable/env/node";
 import type { Connection } from "./connection.ts";
 import { abortResult, toFileError } from "./errors.ts";
 import { openFileSearchOver } from "./file-search.ts";

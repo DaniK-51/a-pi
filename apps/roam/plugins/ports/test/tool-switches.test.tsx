@@ -5,9 +5,9 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { PluginError } from "@dani-k-51/a-pi-roam/v1";
-import type { ComponentPageOptions } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { type MakeState, ThingPart } from "@dani-k-51/a-pi-roam/v1/web";
+import { PluginError } from "@earendil-works/a-pi-roam/v1";
+import type { ComponentPageOptions } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { type MakeState, ThingPart } from "@earendil-works/a-pi-roam/v1/web";
 import { waitFor } from "@testing-library/dom";
 import { worldPage } from "../../../test/world-page.tsx";
 import { messages, PortsKind, type PortsSwitch } from "../contract.ts";

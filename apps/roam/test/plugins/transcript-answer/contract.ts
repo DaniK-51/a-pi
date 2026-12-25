@@ -18,8 +18,8 @@ import {
 	Session,
 	SessionId,
 	str,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ConversationKey, ExpandedMention, InputAuthor } from "@dani-k-51/a-pi-roam/v1/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import { ConversationKey, ExpandedMention, InputAuthor } from "@earendil-works/a-pi-roam/v1/harness";
 import { transcriptAnswerPlugin } from "./plugin.ts";
 
 /** The answer writer on a session's worker (anyone may hold it: a test's). */

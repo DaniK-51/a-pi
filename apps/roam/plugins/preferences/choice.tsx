@@ -1,7 +1,7 @@
 // `PreferenceChoice`'s implementation (`contract.web.ts`): a preference's choice among values as a row of the kit's
 // (`PickRow`), a pick saved at once and a refusal under the row.
 
-import { ErrorLine, PickRow, useAction } from "@dani-k-51/a-pi-roam/v1/web";
+import { ErrorLine, PickRow, useAction } from "@earendil-works/a-pi-roam/v1/web";
 import { useMemo, useRef, useState } from "react";
 import styles from "./choice.module.css";
 import type { PreferenceChoiceProps } from "./contract.web.ts";

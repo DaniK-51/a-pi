@@ -13,8 +13,8 @@ import { createRequire } from "node:module";
 import { setTimeout as sleep } from "node:timers/promises";
 import { getHeapStatistics } from "node:v8";
 import { deflateSync } from "node:zlib";
-import { pluginFile } from "@dani-k-51/chord/plugins";
-import type { Model } from "@dani-k-51/a-pi-ai";
+import { pluginFile } from "@earendil-works/chord/plugins";
+import type { Model } from "@earendil-works/a-pi-ai";
 import {
 	type Context,
 	constant,
@@ -30,11 +30,11 @@ import {
 	until,
 	uuidv7,
 	Workspace,
-} from "@dani-k-51/a-pi-roam/v1";
-import { conversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
-import type { ModelId, ProviderId } from "@dani-k-51/a-pi-roam/v1/providers";
-import { AgentKind } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { lazyStream, ROOT_CONVERSATION_ID, WorkerRuntime } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1";
+import { conversationKey } from "@earendil-works/a-pi-roam/v1/harness";
+import type { ModelId, ProviderId } from "@earendil-works/a-pi-roam/v1/providers";
+import { AgentKind } from "@earendil-works/a-pi-roam/v1/sessions";
+import { lazyStream, ROOT_CONVERSATION_ID, WorkerRuntime } from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	defineTool,
 	type HeldThing,
@@ -43,7 +43,7 @@ import {
 	SessionHarness,
 	SessionSettings,
 	thingHarness,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { HBench } from "./contract.ts";
 import { hbenchPlugin } from "./plugin.ts";
 

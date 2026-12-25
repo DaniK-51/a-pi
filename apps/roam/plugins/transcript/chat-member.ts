@@ -1,7 +1,7 @@
 // Chat availability in a session. Share names parties, not permissions: a person's effective Send can differ from
 // their group's. Ask for one person at a time without sending the group's roster to the page.
 
-import { bool, GroupId, int, nul, obj, PersonId, Server, SessionId, ThingId, union } from "@dani-k-51/a-pi-roam/v1";
+import { bool, GroupId, int, nul, obj, PersonId, Server, SessionId, ThingId, union } from "@earendil-works/a-pi-roam/v1";
 import { transcriptPlugin } from "./plugin.ts";
 
 /** No group: a person listed directly. */

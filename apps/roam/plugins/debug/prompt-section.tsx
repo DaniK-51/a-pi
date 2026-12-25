@@ -2,9 +2,9 @@
 // with each one's size, the tools declared to it, and the agent Durable resolves now (model, extensions with their
 // tools, sections and hooks), with the sections the agent renders that show nothing.
 
-import { CopyButton, Text } from "@dani-k-51/elanor-react";
-import type { ConversationKey } from "@dani-k-51/a-pi-roam/v1/harness";
-import { ErrorLine, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import { CopyButton, Text } from "@earendil-works/elanor-react";
+import type { ConversationKey } from "@earendil-works/a-pi-roam/v1/harness";
+import { ErrorLine, useMessages } from "@earendil-works/a-pi-roam/v1/web";
 import styles from "./info.module.css";
 import { type Debug, useConversationDetail } from "./loads.ts";
 import { messages } from "./messages.ts";

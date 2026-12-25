@@ -11,8 +11,8 @@ import { chmod, chown, mkdir, mkdtemp, realpath, rename, rm, symlink, writeFile 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { awaitWithContext, withAbortSignal } from "@dani-k-51/chord/context";
-import { FileWatcher } from "@dani-k-51/chord/files";
+import { awaitWithContext, withAbortSignal } from "@earendil-works/chord/context";
+import { FileWatcher } from "@earendil-works/chord/files";
 import {
 	configReportLines,
 	BACKGROUND_CONTEXT as context,
@@ -21,8 +21,8 @@ import {
 	type NativeObserver,
 	type RegistryValue,
 	unknown,
-} from "@dani-k-51/a-pi-roam/v1";
-import { within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { within } from "@earendil-works/a-pi-roam/v1/testing";
 import type { PluginPath } from "../../src/api/v1/shared/ids.ts";
 import {
 	ATTACH_DECLARED,

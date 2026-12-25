@@ -20,9 +20,9 @@ import {
 	type WithTicks,
 	type WorkspaceId,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type AttemptId, flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import { builtInKindOf } from "@dani-k-51/a-pi-roam/v1/providers";
+} from "@earendil-works/a-pi-roam/v1";
+import { type AttemptId, flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import { builtInKindOf } from "@earendil-works/a-pi-roam/v1/providers";
 import {
 	makeThing,
 	makeWorkspace,
@@ -30,9 +30,9 @@ import {
 	ServerCommands,
 	Things,
 	thingIdFor,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { CredentialFlows, CredentialSignIns, OAUTH_CALLBACK_PATH } from "@dani-k-51/a-pi-roam/v1/server/auth";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { CredentialFlows, CredentialSignIns, OAUTH_CALLBACK_PATH } from "@earendil-works/a-pi-roam/v1/server/auth";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	owner as machineOwner,
 	person,
@@ -41,7 +41,7 @@ import {
 	testServer,
 	thingsStore,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import {
 	ORGANIZATION,
 	ORGANIZATION_NAME,

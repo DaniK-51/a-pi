@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { stripVTControlCharacters } from "node:util";
-import { BROWSER_SKIP } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BROWSER_SKIP } from "@earendil-works/a-pi-roam/v1/testing";
 import { REPOSITORY } from "../scripts/build-release.ts";
 import { packed } from "./packed.ts";
 
@@ -39,7 +39,7 @@ describe("a component test in an author's plugin", { skip: BROWSER_SKIP, timeout
 				process.execPath,
 				[
 					"--import",
-					"@dani-k-51/a-pi-roam/v1/testing/register",
+					"@earendil-works/a-pi-roam/v1/testing/register",
 					"--test-reporter=spec",
 					"--test",
 					"test/counter-view.tsx",

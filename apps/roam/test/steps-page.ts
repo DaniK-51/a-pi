@@ -4,8 +4,8 @@
 // small PNG for a picture a call returns.
 
 import { deflateSync } from "node:zlib";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import type { OpenedPage } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import type { OpenedPage } from "@earendil-works/a-pi-roam/v1/testing";
 import type { CodingWorld } from "./coding-world.ts";
 import { TranscriptAnswer } from "./plugins/transcript-answer/contract.ts";
 import { LINE, step, type Written } from "./steps.ts";

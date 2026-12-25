@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ControlPlugins } from "@dani-k-51/a-pi-roam/v1/control";
+import { ControlPlugins } from "@earendil-works/a-pi-roam/v1/control";
 import { menuClosed, menuRows, openMenu, pickRow } from "../../../test/command-menu.ts";
 import { devicePolicy } from "../../../test/component-world.node.ts";
 import { onPlatform } from "../../../test/platform.ts";

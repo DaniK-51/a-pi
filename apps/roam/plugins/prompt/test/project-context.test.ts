@@ -28,11 +28,11 @@ import {
 	until,
 	type WorkspaceId,
 	withAbortSignal,
-} from "@dani-k-51/a-pi-roam/v1";
-import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, type KindServer, kindServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
-import { type ExecutionEnv, NodeExecutionEnv, type PromptSection } from "@dani-k-51/a-pi-roam/v1/worker";
-import type { HarnessPart } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, type KindServer, kindServer, within } from "@earendil-works/a-pi-roam/v1/testing";
+import { type ExecutionEnv, NodeExecutionEnv, type PromptSection } from "@earendil-works/a-pi-roam/v1/worker";
+import type { HarnessPart } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { type AgentsFilesId, AgentsFilesKind, type AgentsFilesSwitches } from "../contract.ts";
 import { watchTargets } from "../project-context.ts";
 import promptServer from "../server.ts";

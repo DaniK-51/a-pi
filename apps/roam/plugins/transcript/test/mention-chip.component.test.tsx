@@ -11,8 +11,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, PublicBase } from "@dani-k-51/a-pi-roam/v1";
-import { PartyMention, thingMentionType } from "@dani-k-51/a-pi-roam/v1/mentions";
+import { BACKGROUND_CONTEXT as context, PublicBase } from "@earendil-works/a-pi-roam/v1";
+import { PartyMention, thingMentionType } from "@earendil-works/a-pi-roam/v1/mentions";
 import { waitFor, within } from "@testing-library/dom";
 import { written } from "../../../test/coding-page.tsx";
 import { drag, dragData } from "../../../test/drag-data.ts";

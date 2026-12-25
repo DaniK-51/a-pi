@@ -24,7 +24,7 @@ import {
 	Translations,
 	type ViewId,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	command,
 	type Held,
@@ -43,8 +43,8 @@ import {
 	useThing,
 	useWatch,
 	useWorkspace,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { PageRoot, useRoute } from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { PageRoot, useRoute } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { BellKind, messages, PARTIAL } from "./contract.ts";
 import { FreshProbe, IdentityProbe, LoopsProbe, Ring } from "./identity.tsx";

@@ -1,7 +1,7 @@
 // Resolution rules for requests, evaluated over a fixed set of addressees.
 
-import { int, lit, obj, type Schema, type Static, str, union } from "@dani-k-51/chord";
-import type { JsonValue } from "@dani-k-51/chord/json";
+import { int, lit, obj, type Schema, type Static, str, union } from "@earendil-works/chord";
+import type { JsonValue } from "@earendil-works/chord/json";
 import type { PersonId } from "../api/v1/shared/ids.ts";
 
 /** One response per addressee, replaced by their next response while the request is open. */

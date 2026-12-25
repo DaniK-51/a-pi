@@ -1,6 +1,6 @@
 // A request declared outside the Things and harness bundles.
 
-import { bool, obj, participant, plugin, str } from "@dani-k-51/a-pi-roam/v1";
+import { bool, obj, participant, plugin, str } from "@earendil-works/a-pi-roam/v1";
 
 export const Review = plugin("roam-test-request-raise-probe").request("review", {
 	version: 1,

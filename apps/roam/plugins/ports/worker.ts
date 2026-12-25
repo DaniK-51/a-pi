@@ -5,15 +5,15 @@
 // the model emitted before is refused, `agent-tools.ts`). The kind's own tools (`make`, `config`, `switch`) are the
 // agents' while `manage` is on (`switchesTools`, withheld by `managedPart`).
 
-import { contribute, defineFacet, type ThingId, withTicks } from "@dani-k-51/a-pi-roam/v1";
-import { MANAGE, switchOf } from "@dani-k-51/a-pi-roam/v1/harness";
+import { contribute, defineFacet, type ThingId, withTicks } from "@earendil-works/a-pi-roam/v1";
+import { MANAGE, switchOf } from "@earendil-works/a-pi-roam/v1/harness";
 import {
 	againWhen,
 	managedPart,
 	SessionHarness,
 	switchesTools,
 	thingHarness,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { type LocationOf, PORTS_DESCRIPTION, portTools } from "./agent-tools.ts";
 import { PORTS_SWITCHES, PortsKind } from "./contract.ts";
 import { portsPlugin } from "./plugin.ts";

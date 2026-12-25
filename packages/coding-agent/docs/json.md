@@ -215,7 +215,7 @@ type JsonAgentSessionEvent =
     };
 ```
 
-Use the exported `JsonAgentSessionEvent` type from `@dani-k-51/a-pi-coding-agent`. Its implementation is in [`json-event.ts`](https://github.com/DaniK-51/a-pi/blob/main/packages/coding-agent/src/modes/json-event.ts).
+Use the exported `JsonAgentSessionEvent` type from `@earendil-works/a-pi-coding-agent`. Its implementation is in [`json-event.ts`](https://github.com/DaniK-51/a-pi/blob/main/packages/coding-agent/src/modes/json-event.ts).
 
 ## Example
 

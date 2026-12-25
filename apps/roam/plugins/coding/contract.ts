@@ -1,9 +1,9 @@
-// The coding plugin's contract (`@dani-k-51/a-pi-roam/v1/coding`, target §8, §20): its workspace kind, a project.
+// The coding plugin's contract (`@earendil-works/a-pi-roam/v1/coding`, target §8, §20): its workspace kind, a project.
 // Data only: no app is named here (the coding app is a global app).
 
-import { bool, editor, obj, opt, type Static, str, TypedPath } from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import { ModelChoiceOrNull } from "@dani-k-51/a-pi-roam/v1/sessions";
+import { bool, editor, obj, opt, type Static, str, TypedPath } from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import { ModelChoiceOrNull } from "@earendil-works/a-pi-roam/v1/sessions";
 import { codingPlugin } from "./plugin.ts";
 
 // The plugin's message catalog, for translations (`translations`).

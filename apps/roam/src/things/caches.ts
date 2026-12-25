@@ -14,7 +14,7 @@ import {
 	type CheckRead,
 	type StoreSelf,
 	type TableDefinition,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { foldName } from "./fold.ts";
 import { kindFormOf } from "./kind-forms.ts";
 import type { GroupMembers, Invites } from "./people.ts";

@@ -7,7 +7,7 @@
 import { randomBytes } from "node:crypto";
 import { rm } from "node:fs/promises";
 import { join } from "node:path";
-import { invalid, type PersonId } from "@dani-k-51/a-pi-roam/v1";
+import { invalid, type PersonId } from "@earendil-works/a-pi-roam/v1";
 import { Agent } from "./agent.ts";
 import type { AskpassBroker } from "./askpass.ts";
 import type { SshHostId } from "./contract.ts";

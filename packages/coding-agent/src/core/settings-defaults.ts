@@ -1,4 +1,4 @@
-import { DEFAULT_MAX_AGENT_RETRY_DELAY_MS } from "@dani-k-51/a-pi-ai/utils/retry";
+import { DEFAULT_MAX_AGENT_RETRY_DELAY_MS } from "@earendil-works/a-pi-ai/utils/retry";
 
 /** Runtime defaults shared by settings accessors and the published JSON Schema. */
 export const SETTINGS_DEFAULTS = {

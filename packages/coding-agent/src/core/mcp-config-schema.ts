@@ -29,7 +29,7 @@ import {
 	mcpOAuthProperties,
 	mcpServerBaseProperties,
 	mcpStdioServerProperties,
-} from "@dani-k-51/a-pi-mcp/config-schema";
+} from "@earendil-works/a-pi-mcp/config-schema";
 import {
 	type Annotations,
 	bool,
@@ -42,7 +42,7 @@ import {
 	str,
 	union,
 	unsafe,
-} from "@dani-k-51/a-pi-schema";
+} from "@earendil-works/a-pi-schema";
 import { Type } from "typebox";
 import { MCP_EXPOSURE_ALIASES, MCP_EXPOSURES, type McpExposure } from "./mcp-servers.ts";
 

@@ -12,10 +12,10 @@
 // card without the Radius plugin's thing); signed in with Radius's models off, its press opens Radius's Settings
 // instead. `onSignedIn` hands the flight its source, the card's mark.
 
-import type { IdOf, KindName, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { type AttemptId, flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import { BUILT_IN_PROVIDERS, builtInKindOf, ModelProvider } from "@dani-k-51/a-pi-roam/v1/providers";
-import { RadiusAccount, RadiusModels } from "@dani-k-51/a-pi-roam/v1/radius";
+import type { IdOf, KindName, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { type AttemptId, flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import { BUILT_IN_PROVIDERS, builtInKindOf, ModelProvider } from "@earendil-works/a-pi-roam/v1/providers";
+import { RadiusAccount, RadiusModels } from "@earendil-works/a-pi-roam/v1/radius";
 import {
 	AddThing,
 	CheckIcon,
@@ -30,14 +30,14 @@ import {
 	useMakeIn,
 	useMessages,
 	useThing,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import {
 	SignInPress,
 	type SignInPressProps,
 	type SignInPressState,
 	SignInResume,
-} from "@dani-k-51/a-pi-roam/v1/web/auth";
-import { RadiusSignIn } from "@dani-k-51/a-pi-roam/v1/web/radius";
+} from "@earendil-works/a-pi-roam/v1/web/auth";
+import { RadiusSignIn } from "@earendil-works/a-pi-roam/v1/web/radius";
 import {
 	type ComponentType,
 	createContext,

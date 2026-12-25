@@ -17,12 +17,12 @@ import {
 	type Host,
 	type HostError,
 	memoryLinkPair,
-} from "@dani-k-51/chord";
-import type { Context } from "@dani-k-51/chord/context";
-import { createPluginRuntime, type PluginRuntime, type PluginScript } from "@dani-k-51/chord/plugins/runtime";
-import type { FauxResponseStep } from "@dani-k-51/a-pi-ai";
-import { ProviderDoc } from "@dani-k-51/a-pi-durable";
-import { createNodePiImages } from "@dani-k-51/a-pi-durable/images/pi-images/node";
+} from "@earendil-works/chord";
+import type { Context } from "@earendil-works/chord/context";
+import { createPluginRuntime, type PluginRuntime, type PluginScript } from "@earendil-works/chord/plugins/runtime";
+import type { FauxResponseStep } from "@earendil-works/a-pi-ai";
+import { ProviderDoc } from "@earendil-works/a-pi-durable";
+import { createNodePiImages } from "@earendil-works/a-pi-durable/images/pi-images/node";
 import {
 	BACKGROUND_CONTEXT,
 	type PiRoamPrincipal,
@@ -35,17 +35,17 @@ import {
 	until,
 	uuidv7,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { conversationKey, type Location } from "@dani-k-51/a-pi-roam/v1/harness";
-import type { ProviderId } from "@dani-k-51/a-pi-roam/v1/providers";
-import { callerKey, makeWorkspace, ServerRuntime, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1";
+import { conversationKey, type Location } from "@earendil-works/a-pi-roam/v1/harness";
+import type { ProviderId } from "@earendil-works/a-pi-roam/v1/providers";
+import { callerKey, makeWorkspace, ServerRuntime, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	fauxProvider,
 	type Message,
 	ROOT_CONVERSATION_ID,
 	type SettledSubmissionRecord,
-} from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	type HeldThing,
 	HeldThings,
@@ -55,7 +55,7 @@ import {
 	SessionHarness,
 	SessionSettings,
 	thingHarness,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import harnessWorker from "../../../../plugins/harness/worker.ts";
 import { serveHolding } from "../../../../plugins/sessions/holding.ts";
 import { sessionMentionWorker } from "../../../../plugins/sessions/session-expansion.ts";

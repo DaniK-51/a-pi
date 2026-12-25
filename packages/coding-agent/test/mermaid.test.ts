@@ -1,4 +1,4 @@
-import { Marked, resetCapabilitiesCache, setCapabilities } from "@dani-k-51/a-pi-tui";
+import { Marked, resetCapabilitiesCache, setCapabilities } from "@earendil-works/a-pi-tui";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { MarkdownTransformContext } from "../src/core/extensions/types.ts";
 import type { MermaidRenderingMode } from "../src/core/settings-manager.ts";

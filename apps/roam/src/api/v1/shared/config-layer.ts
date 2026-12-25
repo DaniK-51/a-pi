@@ -2,7 +2,7 @@
 // (target §28): the names every host shares (the policy's layer of a kept thing, a switch's lock, a report).
 // Browser-safe.
 
-import { int, lit, obj, oneOf, opt, type Static, str, union } from "@dani-k-51/chord";
+import { int, lit, obj, oneOf, opt, type Static, str, union } from "@earendil-works/chord";
 
 /** A config layer, strongest first: the machine's device policy, the organization (later), the Pi's own file. */
 export type ConfigLayer = "admin" | "organization" | "pi";

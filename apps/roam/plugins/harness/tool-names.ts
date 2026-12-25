@@ -5,8 +5,8 @@
 // give them, `pi__things__workspace`): its tools are named under it. A tool that fails is left out of its extension,
 // reported once.
 
-import { agentTool, toolOfAgent } from "@dani-k-51/a-pi-roam/v1";
-import { toCodemodeIdentifier } from "@dani-k-51/a-pi-roam/v1/worker";
+import { agentTool, toolOfAgent } from "@earendil-works/a-pi-roam/v1";
+import { toCodemodeIdentifier } from "@earendil-works/a-pi-roam/v1/worker";
 
 /**
  * Whom a tool's name is checked for: a direct or always-installed tool, a part's tool behind code mode under `name`

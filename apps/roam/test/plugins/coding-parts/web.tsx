@@ -2,9 +2,9 @@
 // session's id and a button reporting the answer time the page test types as shown, through the frame's `onShown`)
 // and a header item of `SessionParts`.
 
-import { defineFacet, epochPlus, NO_TIME } from "@dani-k-51/a-pi-roam/v1";
-import { Components, componentOf } from "@dani-k-51/a-pi-roam/v1/web";
-import { SessionParts, Transcript, type TranscriptProps } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import { defineFacet, epochPlus, NO_TIME } from "@earendil-works/a-pi-roam/v1";
+import { Components, componentOf } from "@earendil-works/a-pi-roam/v1/web";
+import { SessionParts, Transcript, type TranscriptProps } from "@earendil-works/a-pi-roam/v1/web/transcript";
 
 /** A transcript that reports `data-at`'s time as shown when its button is pressed. */
 function TestTranscript({ session, onShown }: TranscriptProps) {

@@ -1,6 +1,6 @@
 // The current Pi's shared Start app setting, offered in Preferences to its owners.
 
-import { DefaultApp, type ViewId } from "@dani-k-51/a-pi-roam/v1";
+import { DefaultApp, type ViewId } from "@earendil-works/a-pi-roam/v1";
 import {
 	Apps,
 	ErrorLine,
@@ -11,8 +11,8 @@ import {
 	useMessages,
 	useMessageText,
 	useRegistry,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { PreferenceChoice } from "@dani-k-51/a-pi-roam/v1/web/preferences";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { PreferenceChoice } from "@earendil-works/a-pi-roam/v1/web/preferences";
 import styles from "./me-sections.module.css";
 import { messages } from "./messages.ts";
 

@@ -14,8 +14,8 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP, type OpenedPage, openPage, owner } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP, type OpenedPage, openPage, owner } from "@earendil-works/a-pi-roam/v1/testing";
 import { pluginFile } from "../../../test/support.ts";
 
 /** The chrome's files the plugin runs. */
@@ -33,7 +33,7 @@ async function scrollersPlugin(gen: number): Promise<string> {
 	const code = (await Promise.all(["restore.ts", "scrollers.ts"].map((name) => readFile(join(CHROME, name), "utf8"))))
 		.map((source) => source.replace(/^import .*$/gm, "").replace(/^export /gm, ""))
 		.join("\n");
-	return `import { defineFacet, plugin } from "@dani-k-51/a-pi-roam/v1";
+	return `import { defineFacet, plugin } from "@earendil-works/a-pi-roam/v1";
 const chromePlugin = plugin("hs-scrollers");
 const token = { gen: ${gen} };
 (globalThis as { __hsKeep?: (keep: () => unknown) => void }).__hsKeep?.(() => token);

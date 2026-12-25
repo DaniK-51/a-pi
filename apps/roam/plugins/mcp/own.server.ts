@@ -14,10 +14,10 @@ import {
 	type PiRoamPrincipal,
 	unknown,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { type ConfigDisplay, defineConfigFile, OneThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { machineAnswer, machineAvailable, placedLocation } from "@dani-k-51/a-pi-roam/v1/server/environments";
+} from "@earendil-works/a-pi-roam/v1";
+import { type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { type ConfigDisplay, defineConfigFile, OneThing, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { machineAnswer, machineAvailable, placedLocation } from "@earendil-works/a-pi-roam/v1/server/environments";
 import type { McpTransport, McpTransportInput } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { mcpPlugin } from "./plugin.ts";

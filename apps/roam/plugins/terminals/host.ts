@@ -26,9 +26,9 @@ import {
 	uuidv7,
 	type Writable,
 	withAbortSignal,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import type { LocationInput } from "@dani-k-51/a-pi-roam/v1/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import type { MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import type { LocationInput } from "@earendil-works/a-pi-roam/v1/harness";
 import {
 	callerKey,
 	type FileError,
@@ -36,14 +36,14 @@ import {
 	type RemoteTerminal,
 	SessionAccess,
 	Things,
-} from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/server";
 import {
 	type KeptTerminals,
 	MachineConnections,
 	type MachineHost,
 	type MachineKeep,
 	reachMachine,
-} from "@dani-k-51/a-pi-roam/v1/server/environments";
+} from "@earendil-works/a-pi-roam/v1/server/environments";
 import type { TerminalId } from "./contract.ts";
 import type { Ghostty } from "./ghostty.ts";
 import { loadGhostty } from "./ghostty-wasm.ts";

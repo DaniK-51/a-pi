@@ -14,7 +14,7 @@
 import { createReadStream } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
-import type { ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
+import type { ExtensionAPI } from "@earendil-works/a-pi-coding-agent";
 
 interface ConflictBlock {
 	file: string;

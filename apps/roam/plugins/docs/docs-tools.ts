@@ -1,9 +1,9 @@
 // The agents' docs tools (`pi__docs__tools__list`, `pi__docs__tools__read`), behind code mode in the namespace `pi__docs__tools`: each call holds the
 // server's `Docs` for its call scope (`chord`). Both are reads, so a restart runs them again.
 
-import { bool, described, int, invalid, obj, opt, str, union } from "@dani-k-51/a-pi-roam/v1";
-import { chord } from "@dani-k-51/a-pi-roam/v1/worker";
-import { answered, defineTool } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+import { bool, described, int, invalid, obj, opt, str, union } from "@earendil-works/a-pi-roam/v1";
+import { chord } from "@earendil-works/a-pi-roam/v1/worker";
+import { answered, defineTool } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { DOC_ID_MAX, type DocId, DocOutline, Docs, DocsList, DocText, SECTION_ARG_MAX } from "./own.ts";
 import { DOCS_LIST, DOCS_READ } from "./tool-names.ts";
 

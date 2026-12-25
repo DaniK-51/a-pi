@@ -1,8 +1,8 @@
-// The secrets plugin's web contract (`@dani-k-51/a-pi-roam/v1/web/secrets`, target §18): the components it offers others,
+// The secrets plugin's web contract (`@earendil-works/a-pi-roam/v1/web/secrets`, target §18): the components it offers others,
 // as tokens; their implementations come with the plugin's web facet (`Components`). `RecoveryKeyRow`: the owner's row
 // showing the recovery key beside the notice in Backup Settings.
 
-import { plugin } from "@dani-k-51/a-pi-roam/v1/web";
+import { plugin } from "@earendil-works/a-pi-roam/v1/web";
 
 /** The plugin's names on the page: its component tokens. */
 const secretsWeb = plugin("pi.secrets");

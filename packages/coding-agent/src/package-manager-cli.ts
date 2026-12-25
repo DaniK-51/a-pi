@@ -10,8 +10,8 @@ import {
 	writeFileSync,
 } from "node:fs";
 import { delimiter, dirname, join, resolve } from "node:path";
-import { ModelsError } from "@dani-k-51/a-pi-ai";
-import { Markdown, type MarkdownTheme } from "@dani-k-51/a-pi-tui";
+import { ModelsError } from "@earendil-works/a-pi-ai";
+import { Markdown, type MarkdownTheme } from "@earendil-works/a-pi-tui";
 import chalk from "chalk";
 import lockfile from "proper-lockfile";
 import { selectConfig } from "./cli/config-selector.ts";
@@ -53,7 +53,7 @@ export type PackageCommand = "install" | "remove" | "update" | "list";
 
 type UpdateTarget = { type: "all" } | { type: "self" } | { type: "extensions"; source?: string } | { type: "models" };
 
-const DEFAULT_INSTALLER_API_BASE = "https://github.com/DaniK-51/a-pi/api/installer/releases";
+const DEFAULT_INSTALLER_API_BASE = "https://pi.dev/api/installer/releases";
 const MANAGED_INSTALL_MARKER = "managed-install.json";
 const MANAGED_RELEASE_VERSION_RE = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 

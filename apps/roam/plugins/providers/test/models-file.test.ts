@@ -24,10 +24,10 @@ import {
 	type ThingId,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import { keyedThingId, ServerRuntime, Things, thingIdFor } from "@dani-k-51/a-pi-roam/v1/server";
-import { owner, type TestServer, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import { keyedThingId, ServerRuntime, Things, thingIdFor } from "@earendil-works/a-pi-roam/v1/server";
+import { owner, type TestServer, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { signInBuiltIns } from "../../../test/support.ts";
 import {
 	builtInModelProviders,

@@ -17,13 +17,13 @@ import {
 	sourceKey,
 	until,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { flowOf } from "@dani-k-51/a-pi-roam/v1/auth";
-import { builtInKindOf } from "@dani-k-51/a-pi-roam/v1/providers";
-import { thingIdFor } from "@dani-k-51/a-pi-roam/v1/server";
-import { CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
-import { ModelDefinitions } from "@dani-k-51/a-pi-roam/v1/server/providers";
-import { ids, person, refused, type TestServer, thingsStore, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { flowOf } from "@earendil-works/a-pi-roam/v1/auth";
+import { builtInKindOf } from "@earendil-works/a-pi-roam/v1/providers";
+import { thingIdFor } from "@earendil-works/a-pi-roam/v1/server";
+import { CredentialSignIns } from "@earendil-works/a-pi-roam/v1/server/auth";
+import { ModelDefinitions } from "@earendil-works/a-pi-roam/v1/server/providers";
+import { ids, person, refused, type TestServer, thingsStore, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { onlyBuiltIns } from "../../../test/support.ts";
 import { heldClosedOn, lockedOn } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";

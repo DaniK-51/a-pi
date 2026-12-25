@@ -1,4 +1,4 @@
-// Auth's server contract (`@dani-k-51/a-pi-roam/v1/server/auth`): sign-in flows, per-person attempts, the handoff to the
+// Auth's server contract (`@earendil-works/a-pi-roam/v1/server/auth`): sign-in flows, per-person attempts, the handoff to the
 // vault and browser returns.
 
 import {
@@ -21,8 +21,8 @@ import {
 	ThingId,
 	union,
 	unknown,
-} from "@dani-k-51/a-pi-roam/v1";
-import { MAX_SECRET_VALUE_BYTES, Secrets } from "@dani-k-51/a-pi-roam/v1/server/secrets";
+} from "@earendil-works/a-pi-roam/v1";
+import { MAX_SECRET_VALUE_BYTES, Secrets } from "@earendil-works/a-pi-roam/v1/server/secrets";
 import { Attempt, AttemptId, FlowName, PromptId, SignInWay } from "./contract.ts";
 import { authPlugin } from "./plugin.ts";
 

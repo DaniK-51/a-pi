@@ -13,8 +13,8 @@ import {
 	type PluginRow,
 	type PluginText,
 	type UnshownWhy,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { PluginEntryState } from "@dani-k-51/a-pi-roam/v1/control";
+} from "@earendil-works/a-pi-roam/v1";
+import type { PluginEntryState } from "@earendil-works/a-pi-roam/v1/control";
 import {
 	type FileStat,
 	listPluginTopics,
@@ -31,7 +31,7 @@ import {
 	SHIPPED_DOCS,
 	statPluginFile,
 	statShippedDoc,
-} from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/server";
 import { headOf, outlineOf, partOf, partsOf, sectionOf, treeOf } from "./doc-text.ts";
 import type { DocId, DocOutline, DocRow, DocsList, DocText, PluginDocs } from "./own.ts";
 import { DOCS_LIST, DOCS_READ } from "./tool-names.ts";

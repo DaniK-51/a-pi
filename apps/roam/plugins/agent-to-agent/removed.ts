@@ -3,8 +3,8 @@
 // record, a grant) reads after its commit whether the sessions it named still exist (live or archived: archived ones
 // keep theirs), and forgets those gone: the removal's commit comes before its cleanup, so a write after it sees it.
 
-import type { Ctx, PiRoamPrincipal, SessionId } from "@dani-k-51/a-pi-roam/v1";
-import { Things } from "@dani-k-51/a-pi-roam/v1/server";
+import type { Ctx, PiRoamPrincipal, SessionId } from "@earendil-works/a-pi-roam/v1";
+import { Things } from "@earendil-works/a-pi-roam/v1/server";
 import { A2AStore } from "./own.server.ts";
 
 /** Forgets those of `sessions` removed for good, read after a write naming them; answers whether any was. */

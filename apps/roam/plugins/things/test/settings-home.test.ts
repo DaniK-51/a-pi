@@ -8,8 +8,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { BROWSER_SKIP, DESKTOP, pageWorld } from "@dani-k-51/a-pi-roam/v1/testing";
+import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { BROWSER_SKIP, DESKTOP, pageWorld } from "@earendil-works/a-pi-roam/v1/testing";
 import { at, historyMoves, press, recordHistory, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { inPi } from "./share-page.ts";
 

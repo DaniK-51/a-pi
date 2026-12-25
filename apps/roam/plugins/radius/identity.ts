@@ -4,7 +4,7 @@
 // (only the principal's id, `usr_…`, which is never shown): their name is their member's at Radius
 // (`GET /v1/organizations/<organization>/members/<user>`, which every member may read of themselves).
 
-import { type Context, obj, opt, str } from "@dani-k-51/a-pi-roam/v1";
+import { type Context, obj, opt, str } from "@earendil-works/a-pi-roam/v1";
 import { messages } from "./messages.ts";
 import { radiusError } from "./problems.ts";
 import { checked, open, radiusRequest } from "./radius-api.ts";

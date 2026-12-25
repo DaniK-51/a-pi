@@ -12,10 +12,10 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { THINKING_LEVELS } from "@dani-k-51/a-pi-roam/v1/harness";
-import { BROWSER_SKIP, ids, testModelProvider } from "@dani-k-51/a-pi-roam/v1/testing";
-import { byRank } from "@dani-k-51/a-pi-roam/v1/web/mentions";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { THINKING_LEVELS } from "@earendil-works/a-pi-roam/v1/harness";
+import { BROWSER_SKIP, ids, testModelProvider } from "@earendil-works/a-pi-roam/v1/testing";
+import { byRank } from "@earendil-works/a-pi-roam/v1/web/mentions";
 import { closing, MENTION_LOOKS, type MentionsWorld, mentionsWorld, pick } from "../../../test/mentions-world.ts";
 import { PlanMention } from "../../../test/plugins/mention-probe/contract.ts";
 import type { ModelInfo, ProviderRows } from "../contract.ts";

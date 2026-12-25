@@ -1,7 +1,7 @@
 // The MCP file status available to a session's page.
 
-import type { SessionId } from "@dani-k-51/a-pi-roam/v1";
-import { useHeld } from "@dani-k-51/a-pi-roam/v1/web";
+import type { SessionId } from "@earendil-works/a-pi-roam/v1";
+import { useHeld } from "@earendil-works/a-pi-roam/v1/web";
 import { useMemo } from "react";
 import { McpFileStatus } from "./file-status.ts";
 

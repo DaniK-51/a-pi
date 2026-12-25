@@ -17,7 +17,7 @@ import {
 	query,
 	str,
 	WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { TrackProgress } from "./contract.ts";
 import { onboardingPlugin } from "./plugin.ts";
 import { FIRST_STEP, type TourStep, Track } from "./steps.ts";

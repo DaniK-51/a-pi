@@ -9,8 +9,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { useThing, useWatch } from "@dani-k-51/a-pi-roam/v1/web";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { useThing, useWatch } from "@earendil-works/a-pi-roam/v1/web";
 import { ORGANIZATION } from "../../../test/radius-names.ts";
 import { present } from "../../../test/world-page.tsx";
 import { RemoteDevicePart, RemoteOffer } from "../address-parts.tsx";

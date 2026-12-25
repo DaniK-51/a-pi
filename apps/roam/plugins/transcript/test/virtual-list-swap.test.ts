@@ -9,16 +9,16 @@
 import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { BROWSER_SKIP, DESKTOP } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { BROWSER_SKIP, DESKTOP } from "@earendil-works/a-pi-roam/v1/testing";
 import { address, noErrors } from "../../../test/coding-area.ts";
 import { codingWorld } from "../../../test/coding-world.ts";
 import { PAINTED_AND_IDLE } from "../../../test/page-tools.ts";
 import { pluginFile } from "../../../test/support.ts";
 
 /** The tool card, generation `GEN`: its token in `window.cardGenerations`, held weakly. */
-const SWAP_CARD = `import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { toolCard } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+const SWAP_CARD = `import { defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { toolCard } from "@earendil-works/a-pi-roam/v1/web/transcript";
 const token = { generation: GEN };
 ((window as { cardGenerations?: WeakRef<object>[] }).cardGenerations ??= [])[GEN] = new WeakRef(token);
 export default defineFacet((_host, self) => {

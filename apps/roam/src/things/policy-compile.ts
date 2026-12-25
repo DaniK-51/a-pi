@@ -3,7 +3,7 @@
 // `policy-values.ts`), and the matchers that judge what a thing runs against them. Pure: the things store compiles at
 // each install, the judgements (`policy.ts`) read the result synchronously.
 
-import type { JsonValue, KindName, MessageData, Static } from "@dani-k-51/a-pi-roam/v1";
+import type { JsonValue, KindName, MessageData, Static } from "@earendil-works/a-pi-roam/v1";
 import { CONFIG_LAYERS, type ConfigGeneration, type ConfigLayer } from "../api/v1/shared/config-layer.ts";
 import { pathBelow } from "../api/v1/shared/full-paths.ts";
 import { pointerOf } from "../config/display.ts";

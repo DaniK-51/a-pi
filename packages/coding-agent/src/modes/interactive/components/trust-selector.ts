@@ -1,4 +1,4 @@
-import { Container, getKeybindings, Spacer, Text } from "@dani-k-51/a-pi-tui";
+import { Container, getKeybindings, Spacer, Text } from "@earendil-works/a-pi-tui";
 import {
 	getProjectTrustOptions,
 	type ProjectTrustOption,

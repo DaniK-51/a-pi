@@ -2,7 +2,7 @@
 // And its document names an icon, without which the browser's own request for one makes each server build the page.
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import "@dani-k-51/a-pi-roam/v1/testing/component";
+import "@earendil-works/a-pi-roam/v1/testing/component";
 // @ts-expect-error: nothing here declares what a picture is; the page's bundle gives its address.
 import mark from "./mark.svg";
 

@@ -3,7 +3,7 @@
 // server and a session's worker both read failures here, each handing over a-pi-mcp's error classes from its own API
 // (`McpErrors`): this module imports only types of either.
 
-import type { MessageData, Problem } from "@dani-k-51/a-pi-roam/v1";
+import type { MessageData, Problem } from "@earendil-works/a-pi-roam/v1";
 import type {
 	McpConnectionClosedError,
 	McpError,
@@ -11,7 +11,7 @@ import type {
 	McpInitializeRejectedError,
 	McpSessionExpiredError,
 	McpTimeoutError,
-} from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/worker";
 import type { McpTransport } from "./contract.ts";
 import { messages } from "./messages.ts";
 

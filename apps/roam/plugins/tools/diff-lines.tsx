@@ -4,15 +4,15 @@
 // lines as it is now (`FileLinks`, asked of the machine when pressed): Durable numbers context and removed lines
 // on the old side, so each is moved by the lines added and removed before it (a removed line to where it was).
 
-import type { HighlightedLines } from "@dani-k-51/elanor-react";
+import type { HighlightedLines } from "@earendil-works/elanor-react";
 import {
 	type CodeColors,
 	CodeLines,
 	type ShownLines,
 	useCodeColors,
 	useMessages,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { useFileLink } from "@dani-k-51/a-pi-roam/v1/web/files";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { useFileLink } from "@earendil-works/a-pi-roam/v1/web/files";
 import { type ReactNode, useCallback, useMemo, useState } from "react";
 import styles from "./code-block.module.css";
 import { messages } from "./messages.ts";

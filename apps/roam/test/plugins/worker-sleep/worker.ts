@@ -16,7 +16,7 @@ import {
 	str,
 	until,
 	type Writable,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	defineExtension,
 	defineSignal,
@@ -27,8 +27,8 @@ import {
 	type TaskId,
 	ToolTask,
 	WorkerBusy,
-} from "@dani-k-51/a-pi-roam/v1/worker";
-import { defineTool, HarnessPlugins, SessionHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker";
+import { defineTool, HarnessPlugins, SessionHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { Mailbox, WorkerSleepProbe } from "./contract.ts";
 import { workerSleepPlugin } from "./plugin.ts";
 

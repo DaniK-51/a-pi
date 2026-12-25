@@ -11,8 +11,8 @@ import type {
 	ThingId,
 	ThingKind,
 	ThingValue,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type ThingImplementArgs, type ThingImplementation, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { type ThingImplementArgs, type ThingImplementation, thingServer } from "@earendil-works/a-pi-roam/v1/server";
 import { MANAGE } from "./tool-switches.ts";
 
 /**

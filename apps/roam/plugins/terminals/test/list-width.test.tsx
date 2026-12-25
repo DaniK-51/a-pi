@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { PersonId } from "@dani-k-51/a-pi-roam/v1";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import type { PersonId } from "@earendil-works/a-pi-roam/v1";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { useRef } from "react";
 import { dragSplitter, Known, remount, storageNow, storedPage, withFullStorage } from "../../../test/stored-slots.tsx";

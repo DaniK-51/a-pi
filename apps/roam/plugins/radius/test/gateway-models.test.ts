@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it, type TestContext } from "node:test";
-import { BACKGROUND_CONTEXT as context, until, withTicks } from "@dani-k-51/a-pi-roam/v1";
-import { type TestServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, until, withTicks } from "@earendil-works/a-pi-roam/v1";
+import { type TestServer, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { MODELS_REFRESH_MS, MODELS_RETRY_MS, savedDueAt } from "../gateway-models.ts";
 import { gatewayModel } from "./radius.ts";

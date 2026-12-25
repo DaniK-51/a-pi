@@ -5,10 +5,10 @@
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, sessionOf } from "@dani-k-51/a-pi-roam/v1";
-import { AgentConversation, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { DESKTOP, ids, PHONE, ROOT_CONVERSATION, type Viewport } from "@dani-k-51/a-pi-roam/v1/testing";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { BACKGROUND_CONTEXT as context, sessionOf } from "@earendil-works/a-pi-roam/v1";
+import { AgentConversation, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
+import { DESKTOP, ids, PHONE, ROOT_CONVERSATION, type Viewport } from "@earendil-works/a-pi-roam/v1/testing";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { waitFor, within } from "@testing-library/dom";
 import { at, codingPage } from "../../../test/coding-page.tsx";
 import { TranscriptProbe } from "../../../test/plugins/transcript-probe/contract.ts";

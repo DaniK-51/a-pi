@@ -16,9 +16,9 @@ import {
 	query,
 	type Reference,
 	type SignInId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { PersonsRemoved } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, owner as machineOwner, type TestThings, thingsStore } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { PersonsRemoved } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, owner as machineOwner, type TestThings, thingsStore } from "@earendil-works/a-pi-roam/v1/testing";
 import { world } from "../../../test/things/world.ts";
 import { eventually } from "../../../test/until.ts";
 import { SignInFlow, SignIns } from "../contract.server.ts";

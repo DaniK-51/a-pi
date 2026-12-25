@@ -26,7 +26,7 @@ import {
 	query,
 	type TableOf,
 	type Tx,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { isRestoreRefusal } from "./restores.ts";
 import { PolicyPushed } from "./tables.ts";
 

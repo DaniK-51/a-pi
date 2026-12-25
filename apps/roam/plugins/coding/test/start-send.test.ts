@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP, PHONE } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP, PHONE } from "@earendil-works/a-pi-roam/v1/testing";
 import { gatedFrames, gateFrames, releaseFrames } from "../../../test/page-tools.ts";
 import { uploadsIn } from "../../../test/page-uploads.ts";
 import { eventually } from "../../../test/until.ts";

@@ -20,9 +20,9 @@ import {
 	sortedSplices,
 	type Watchable,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Machine, MachineId } from "@dani-k-51/a-pi-roam/v1/environments";
-import { callerOfPrincipal, givesTo } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { Machine, MachineId } from "@earendil-works/a-pi-roam/v1/environments";
+import { callerOfPrincipal, givesTo } from "@earendil-works/a-pi-roam/v1/server";
 import { ForwardCarriers } from "./contract.server.ts";
 import { Forward, ForwardStatus, ForwardsOn, type MachineForwards, type PortsId } from "./contract.ts";
 import { messages } from "./messages.ts";

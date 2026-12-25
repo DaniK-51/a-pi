@@ -28,8 +28,8 @@ import { connect, createServer, type Server, type Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, withCancel } from "@dani-k-51/chord/context";
-import { processLock } from "@dani-k-51/chord/workers";
+import { BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/chord/context";
+import { processLock } from "@earendil-works/chord/workers";
 import { pipeOf } from "../src/local-pipe.ts";
 import {
 	askServer,

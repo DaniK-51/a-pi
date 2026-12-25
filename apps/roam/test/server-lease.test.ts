@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
 import { ServerLease } from "../src/api/v1/testing/server-lease.ts";
 import type { TestServer } from "../src/api/v1/testing/test-server.ts";
 

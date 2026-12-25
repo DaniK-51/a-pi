@@ -4,7 +4,7 @@
 // `loading` (a link down a moment, a reload) keeps its last values. Read at each use (each request's selection, each
 // script's start), so a flip applies from the next request.
 
-import { withTicks } from "@dani-k-51/a-pi-roam/v1";
+import { withTicks } from "@earendil-works/a-pi-roam/v1";
 import { CodemodeKind } from "./codemode-kind.ts";
 import type { Holding } from "./contract.worker.ts";
 import type { HeldThing } from "./harness-part.ts";

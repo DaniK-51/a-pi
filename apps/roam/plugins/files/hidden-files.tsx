@@ -4,8 +4,8 @@
 // others; changed by an item of a listing's "…" menu (`ShowHiddenItem`: the Files pane's folder menu on a desktop;
 // `HiddenMenu` on a phone, where "Upload here…" is a row, and in the pickers).
 
-import { IconButton, type IconButtonDensity } from "@dani-k-51/elanor-react";
-import { bool } from "@dani-k-51/a-pi-roam/v1";
+import { IconButton, type IconButtonDensity } from "@earendil-works/elanor-react";
+import { bool } from "@earendil-works/a-pi-roam/v1";
 import {
 	Menu,
 	MoreHorizIcon,
@@ -14,7 +14,7 @@ import {
 	usePopup,
 	VisibilityIcon,
 	VisibilityOffIcon,
-} from "@dani-k-51/a-pi-roam/v1/web";
+} from "@earendil-works/a-pi-roam/v1/web";
 import type { ReactNode } from "react";
 import { messages } from "./messages.ts";
 import { filesWeb } from "./web-plugin.ts";

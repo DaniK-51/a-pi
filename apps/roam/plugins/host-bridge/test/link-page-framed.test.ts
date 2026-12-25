@@ -5,14 +5,14 @@
 
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, INVITE_PATH } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, INVITE_PATH } from "@earendil-works/a-pi-roam/v1";
 import {
 	BROWSER_SKIP,
 	owner as machineOwner,
 	Place,
 	TEST_PLACES,
 	thingsStore,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { ShellPage } from "./shell-page.ts";
 import { BUILDS, type TestPi, testPi } from "./test-pi.ts";
 

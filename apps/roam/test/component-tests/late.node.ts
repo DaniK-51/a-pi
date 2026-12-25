@@ -1,7 +1,7 @@
 // Work of a case in the test process that outlives it (`must-fail-a.tsx`, `scopes.tsx`).
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT } from "@earendil-works/a-pi-roam/v1";
 import { caseServer, policyFolder } from "../../src/api/v1/testing/in-page/case-server.ts";
 import type { TestServer } from "../../src/api/v1/testing/test-server.ts";
 

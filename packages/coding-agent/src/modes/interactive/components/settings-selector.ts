@@ -1,5 +1,5 @@
-import type { ThinkingLevel } from "@dani-k-51/a-pi-agent-core";
-import { getSupportedThinkingLevels, type Model, type Transport } from "@dani-k-51/a-pi-ai";
+import type { ThinkingLevel } from "@earendil-works/a-pi-agent-core";
+import { getSupportedThinkingLevels, type Model, type Transport } from "@earendil-works/a-pi-ai";
 import {
 	type Component,
 	Container,
@@ -11,7 +11,7 @@ import {
 	Spacer,
 	Text,
 	type WheelScrollLines,
-} from "@dani-k-51/a-pi-tui";
+} from "@earendil-works/a-pi-tui";
 import { formatHttpIdleTimeoutMs, HTTP_IDLE_TIMEOUT_CHOICES } from "../../../core/http-dispatcher.ts";
 import { SETTINGS_DEFAULTS } from "../../../core/settings-defaults.ts";
 import {

@@ -20,9 +20,9 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { afterEach, describe, it, mock } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, thingsMessages, until } from "@dani-k-51/a-pi-roam/v1";
-import { type PluginScript, processLock, ServerRuntime, WorkerRunners } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, type TestServer, type TestServerOptions, testServer, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, thingsMessages, until } from "@earendil-works/a-pi-roam/v1";
+import { type PluginScript, processLock, ServerRuntime, WorkerRunners } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, type TestServer, type TestServerOptions, testServer, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { Probe } from "../../../test/plugins/probe/contract.ts";
 import {
 	AGENTS_PROBE,

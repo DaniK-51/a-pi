@@ -30,7 +30,7 @@ import {
 	viewer,
 	type Watchable,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	ConfigFiles,
 	type ConfigReport,
@@ -46,8 +46,8 @@ import {
 	Things,
 	thingIdFor,
 	thingServer,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { serveConfigFiles, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { serveConfigFiles, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { ATTACH_DECLARED } from "../../src/config/config-file.ts";
 import { FollowedValue, type ReadonlyJson } from "../../src/followed-value.ts";
 import { KEYED_WAITS } from "../../src/things/keyed-make.ts";

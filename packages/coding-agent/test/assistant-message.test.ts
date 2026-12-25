@@ -1,5 +1,5 @@
-import type { AssistantMessage } from "@dani-k-51/a-pi-ai";
-import type { TuiMouseEvent } from "@dani-k-51/a-pi-tui";
+import type { AssistantMessage } from "@earendil-works/a-pi-ai";
+import type { TuiMouseEvent } from "@earendil-works/a-pi-tui";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { AssistantMessageComponent } from "../src/modes/interactive/components/assistant-message.ts";
 import { UserMessageComponent } from "../src/modes/interactive/components/user-message.ts";

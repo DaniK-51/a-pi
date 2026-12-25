@@ -2,7 +2,7 @@
 // go (one is sent only while followed), and a page of a paged list (the archive list, the agents picker) after a number
 // of rows, its window grown with the list's `more` until it holds them; nothing stays followed after the call.
 
-import { type Ctx, type PiRoamPrincipal, until, type Watchable } from "@dani-k-51/a-pi-roam/v1";
+import { type Ctx, type PiRoamPrincipal, until, type Watchable } from "@earendil-works/a-pi-roam/v1";
 
 /** A member's value as it is now: followed for one look, then let go (a followed member is sent only while followed). */
 export async function valueOnce<T>(member: Watchable<T>, ctx: Ctx<PiRoamPrincipal>): Promise<T> {

@@ -3,9 +3,9 @@
 // device policy or not, read by the Pi's owner or by an Admin of Pi who is none; the part as its host holds it, and the
 // calls the page made of the thing.
 
-import type { WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import type { ComponentPage, ComponentPageOptions } from "@dani-k-51/a-pi-roam/v1/testing/component";
-import { useThing } from "@dani-k-51/a-pi-roam/v1/web";
+import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import type { ComponentPage, ComponentPageOptions } from "@earendil-works/a-pi-roam/v1/testing/component";
+import { useThing } from "@earendil-works/a-pi-roam/v1/web";
 import { devicePolicy } from "../../../test/component-world.node.ts";
 import { ownerCalls } from "../../../test/owner-calls.node.ts";
 import { type Tree, worldPage } from "../../../test/world-page.tsx";

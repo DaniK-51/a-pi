@@ -175,7 +175,7 @@ describe("the daemons a release carries", () => {
 
 	/** The workspace of a release whose a-pi-env package is at `directory`. */
 	const workspaceAt = (directory: string) => [
-		{ name: "@dani-k-51/a-pi-env", version: "0", directory, dependencies: {}, scripts: {} },
+		{ name: "@earendil-works/a-pi-env", version: "0", directory, dependencies: {}, scripts: {} },
 	];
 
 	it("a failed preflight keeps the prior release: the daemons are checked before --force removes anything", async (t) => {

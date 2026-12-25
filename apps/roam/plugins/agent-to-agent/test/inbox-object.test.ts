@@ -7,8 +7,8 @@
 
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type SessionId, until } from "@dani-k-51/a-pi-roam/v1";
-import { ids, refused, within } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context, type SessionId, until } from "@earendil-works/a-pi-roam/v1";
+import { ids, refused, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { BY } from "../../../test/things/kind-server.ts";
 import { type A2AWorld, a2aWorld } from "./a2a-world.ts";
 

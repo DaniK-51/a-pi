@@ -30,9 +30,9 @@ import {
 	type RegistryTable,
 	reportError,
 	type TableItem,
-} from "@dani-k-51/a-pi-roam/v1";
-import { ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
-import { MAX_SECRET_VALUE_BYTES, type Sealed, Secrets, valueDamaged } from "@dani-k-51/a-pi-roam/v1/server/secrets";
+} from "@earendil-works/a-pi-roam/v1";
+import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
+import { MAX_SECRET_VALUE_BYTES, type Sealed, Secrets, valueDamaged } from "@earendil-works/a-pi-roam/v1/server/secrets";
 import { CARRY_OVER_FILE, type RestoreCarryOver, RestoreCarryOvers } from "./contract.server.ts";
 import { CARRY_OVER_STAGES, CarriedFiling, CarryOverFile, readCarryOverFile } from "./own.server.ts";
 import { backupPlugin } from "./plugin.ts";

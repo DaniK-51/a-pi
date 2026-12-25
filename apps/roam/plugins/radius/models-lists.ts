@@ -15,9 +15,9 @@
 // providers plugin keeps a login's own list in a table of its own too, `account-catalogs`, for its own reason: a
 // request's auth reads the login's row, which must not carry hundreds of models.)
 
-import { type Context, json, ne, type PiRoamPrincipal, type StoreSelf, str } from "@dani-k-51/a-pi-roam/v1";
-import type { AnyModel, ModelsStore, ModelsStoreEntry } from "@dani-k-51/a-pi-roam/v1/server";
-import { AccountCatalog, usableModels } from "@dani-k-51/a-pi-roam/v1/server/providers";
+import { type Context, json, ne, type PiRoamPrincipal, type StoreSelf, str } from "@earendil-works/a-pi-roam/v1";
+import type { AnyModel, ModelsStore, ModelsStoreEntry } from "@earendil-works/a-pi-roam/v1/server";
+import { AccountCatalog, usableModels } from "@earendil-works/a-pi-roam/v1/server/providers";
 import { radiusPlugin } from "./plugin.ts";
 
 /** One sign-in's list: its id and its catalog (`AccountCatalog`). */

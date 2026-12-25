@@ -8,8 +8,8 @@
 // closed (its `ended`): on a phone the view under the viewer (the steps view) leaves as the File pane shows, and its
 // sheet closing with it would take the page back over a move made while it was open.
 
-import { IconButton, ImageViewer, type ImageViewerHandle, type ImageViewerItem } from "@dani-k-51/elanor-react";
-import { DockToRightIcon, DownloadIcon, useLinks, useMessages, useSheet } from "@dani-k-51/a-pi-roam/v1/web";
+import { IconButton, ImageViewer, type ImageViewerHandle, type ImageViewerItem } from "@earendil-works/elanor-react";
+import { DockToRightIcon, DownloadIcon, useLinks, useMessages, useSheet } from "@earendil-works/a-pi-roam/v1/web";
 import { use, useCallback, useEffect, useRef } from "react";
 import { KnownMentionsContext } from "./answer-chips.tsx";
 import { useSessionSide } from "./contract.web.ts";

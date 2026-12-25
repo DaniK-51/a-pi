@@ -1,7 +1,7 @@
 // Traditional Chinese catalog for pi.onboarding.
 
-import type { MessagesOf, Translation } from "@dani-k-51/a-pi-roam/v1";
-import type { messages } from "@dani-k-51/a-pi-roam/v1/onboarding";
+import type { MessagesOf, Translation } from "@earendil-works/a-pi-roam/v1";
+import type { messages } from "@earendil-works/a-pi-roam/v1/onboarding";
 
 export const catalog = {
 	namespace: "pi.onboarding",

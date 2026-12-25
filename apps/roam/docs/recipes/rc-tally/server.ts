@@ -1,6 +1,6 @@
 // The tally kind on the server: its store, its shared counting, its mark, and what a tally is for one caller.
-import { defineFacet, forbidden } from "@dani-k-51/a-pi-roam/v1";
-import { serveMarks, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { defineFacet, forbidden } from "@earendil-works/a-pi-roam/v1";
+import { serveMarks, thingServer } from "@earendil-works/a-pi-roam/v1/server";
 import { SeenAt, TallyKind } from "./contract.ts";
 import { serveCounting, TallyCounting } from "./counting.ts";
 import { messages } from "./messages.ts";

@@ -1,4 +1,4 @@
-// Preferences' page contract (`@dani-k-51/a-pi-roam/v1/web/preferences`): bindings, the rows the person's own modal route
+// Preferences' page contract (`@earendil-works/a-pi-roam/v1/web/preferences`): bindings, the rows the person's own modal route
 // (the chrome's) puts in its Preferences section by group (`PreferenceViews`), the sections a plugin adds under
 // "Your preferences" (`PreferenceSections`), the rows a plugin adds to its profile (`ProfileRows`, drawn with the kit's
 // `ValueRow`), and the one choice row those preferences draw (`PreferenceChoice`, a token: its implementation comes
@@ -12,9 +12,9 @@ import {
 	type JsonValue,
 	type MessageData,
 	type Preference,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type OnPiece, plugin, useHeld } from "@dani-k-51/a-pi-roam/v1/web";
-import type { ComponentToken, RowData } from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1";
+import { type OnPiece, plugin, useHeld } from "@earendil-works/a-pi-roam/v1/web";
+import type { ComponentToken, RowData } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { type ComponentType, type ReactNode, useCallback, useLayoutEffect, useMemo, useRef } from "react";
 import { MyPreferences, readPreferenceValue } from "./contract.ts";
 import { messages } from "./messages.ts";

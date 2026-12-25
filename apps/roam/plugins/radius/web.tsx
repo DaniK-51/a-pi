@@ -6,11 +6,11 @@
 // device"), the Radius row of a person's own profile, and This device's Radius agent on This device's
 // Settings (`MachineSettingsParts`). Machines and models have no make form: the sync and the plugin make them.
 
-import { defineFacet, Translations } from "@dani-k-51/a-pi-roam/v1";
-import { Components, ComputerIcon, componentOf, thingPage } from "@dani-k-51/a-pi-roam/v1/web";
-import { MachineSettingsParts } from "@dani-k-51/a-pi-roam/v1/web/environments";
-import { profileRow } from "@dani-k-51/a-pi-roam/v1/web/preferences";
-import { PublicAddressParts } from "@dani-k-51/a-pi-roam/v1/web/things";
+import { defineFacet, Translations } from "@earendil-works/a-pi-roam/v1";
+import { Components, ComputerIcon, componentOf, thingPage } from "@earendil-works/a-pi-roam/v1/web";
+import { MachineSettingsParts } from "@earendil-works/a-pi-roam/v1/web/environments";
+import { profileRow } from "@earendil-works/a-pi-roam/v1/web/preferences";
+import { PublicAddressParts } from "@earendil-works/a-pi-roam/v1/web/things";
 import { RadiusAccountSettings } from "./account-settings.tsx";
 import { RemoteDevicePart, RemoteOffer } from "./address-parts.tsx";
 import { RadiusAccount, RadiusMachine, RadiusModels } from "./contract.ts";

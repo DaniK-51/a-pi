@@ -19,10 +19,10 @@ import {
 	QUERY_MAX,
 	SIGN_IN_STORAGE,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { DocumentKind } from "@dani-k-51/a-pi-roam/v1/markdown-documents";
-import { ServerRuntime } from "@dani-k-51/a-pi-roam/v1/server";
-import { SignIns } from "@dani-k-51/a-pi-roam/v1/server/sign-in";
+} from "@earendil-works/a-pi-roam/v1";
+import { DocumentKind } from "@earendil-works/a-pi-roam/v1/markdown-documents";
+import { ServerRuntime } from "@earendil-works/a-pi-roam/v1/server";
+import { SignIns } from "@earendil-works/a-pi-roam/v1/server/sign-in";
 import {
 	BROWSER_SKIP,
 	Browser,
@@ -31,7 +31,7 @@ import {
 	type PageWorld,
 	Place,
 	pageWorld,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import {
 	gatedFrames,
 	gateFrames,

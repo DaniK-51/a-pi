@@ -11,11 +11,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import { AgentTools } from "@dani-k-51/a-pi-roam/v1/harness";
-import { SessionDefaultsKind } from "@dani-k-51/a-pi-roam/v1/sessions";
-import { BROWSER_SKIP, DESKTOP, ids, type PageWorld, PHONE, pageWorld } from "@dani-k-51/a-pi-roam/v1/testing";
-import { CodingToolsKind } from "@dani-k-51/a-pi-roam/v1/tools";
+import type { WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import { AgentTools } from "@earendil-works/a-pi-roam/v1/harness";
+import { SessionDefaultsKind } from "@earendil-works/a-pi-roam/v1/sessions";
+import { BROWSER_SKIP, DESKTOP, ids, type PageWorld, PHONE, pageWorld } from "@earendil-works/a-pi-roam/v1/testing";
+import { CodingToolsKind } from "@earendil-works/a-pi-roam/v1/tools";
 import {
 	gatedFrames,
 	gateFrames,

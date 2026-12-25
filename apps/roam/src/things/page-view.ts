@@ -19,7 +19,7 @@
 // The page host reads the page's part of the address only: a modal route opened, changed or closed over it decides
 // nothing anew, and every correction it writes keeps the modal route as the entry has it (`redirect`).
 
-import type { Contract, ParamsOf, PathRow, ViewId, WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import type { Contract, ParamsOf, PathRow, ViewId, WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import {
 	homePath,
 	navigate,
@@ -28,8 +28,8 @@ import {
 	type Target,
 	useHeld,
 	useRegistry,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { type Route, useRoute } from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { type Route, useRoute } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { NO_READ } from "../api/v1/web/access.ts";
 import { LOADING, UNAVAILABLE, useCarriedHeld } from "../api/v1/web/held.ts";

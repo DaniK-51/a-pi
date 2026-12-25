@@ -3,9 +3,9 @@
 // two views or more (with one, Default and that view mean the same); the face asks `useOpensWithChoices` first, so a
 // Manage with nothing else to show draws no heading.
 
-import type { OpensWith, ViewId } from "@dani-k-51/a-pi-roam/v1";
-import { Apps, type SettingsTarget, useMessages, useMessageText, useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
-import { useOpensWith, useViewChoices } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import type { OpensWith, ViewId } from "@earendil-works/a-pi-roam/v1";
+import { Apps, type SettingsTarget, useMessages, useMessageText, useRegistry } from "@earendil-works/a-pi-roam/v1/web";
+import { useOpensWith, useViewChoices } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { useMemo } from "react";
 import { page } from "./page-messages.ts";
 import { PickRow } from "./rows.tsx";

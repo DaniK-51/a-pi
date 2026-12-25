@@ -4,7 +4,7 @@
 // result after the answer: most writes are the work (a scratch script, a throwaway test), not what the turn was for;
 // an answer names the files it means as chips.
 
-import type { ToolCard } from "@dani-k-51/a-pi-roam/v1/web/transcript";
+import type { ToolCard } from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { bashWords, editWords, readWords, writeWords } from "./coding-words.ts";
 import { CommandDetail } from "./command-detail.tsx";
 import type { CodingTool } from "./contract.ts";

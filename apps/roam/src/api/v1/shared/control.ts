@@ -2,8 +2,8 @@
 // `{ piRoam: message }` in V8 serialization, so a `Map` crosses as it is; the IPC link takes only its frames. Reports,
 // errors and what a worker runs are Chord's (`crossed`, `sameStart`, `runsAll`).
 
-import type { PluginScript } from "@dani-k-51/chord/plugins/runtime";
-import type { CrossedError, CrossedReport, Runs } from "@dani-k-51/chord/workers";
+import type { PluginScript } from "@earendil-works/chord/plugins/runtime";
+import type { CrossedError, CrossedReport, Runs } from "@earendil-works/chord/workers";
 import type { PluginName, SessionId } from "./ids.ts";
 
 export {
@@ -18,7 +18,7 @@ export {
 	startSetOf,
 	uncrossed,
 	uncrossedReport,
-} from "@dani-k-51/chord/workers";
+} from "@earendil-works/chord/workers";
 
 /** What the server sends a worker. */
 export type ToWorker =

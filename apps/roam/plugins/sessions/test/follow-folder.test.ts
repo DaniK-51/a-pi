@@ -16,15 +16,15 @@ import {
 	sessionOf,
 	until,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	Machine,
 	type MachineAccess,
 	type MachineId,
 	Machines,
 	ThisDevice,
-} from "@dani-k-51/a-pi-roam/v1/environments";
-import { callerKey, OneThing, SessionAccess } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1/environments";
+import { callerKey, OneThing, SessionAccess } from "@earendil-works/a-pi-roam/v1/server";
 import {
 	BROWSER_SKIP,
 	ids,
@@ -32,7 +32,7 @@ import {
 	pageWorld,
 	ROOT_CONVERSATION,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { homeFolder } from "../../../test/home-folder.ts";
 import { EditBox } from "../../../test/plugins/box-machine/contract.ts";
 import { BY } from "../../../test/things/kind-server.ts";

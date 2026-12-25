@@ -22,7 +22,7 @@ import {
 	type TableItem,
 	ThingId,
 	type Watchable,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import type { DocumentDefiner, Local } from "../api/v1/shared/plugin.ts";
 import type { IdOf, ThingKind } from "./kind.ts";
 import type { Deleted } from "./lifecycle.ts";

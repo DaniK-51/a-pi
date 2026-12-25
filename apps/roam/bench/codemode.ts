@@ -26,8 +26,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { openNodeSqliteStorage } from "@dani-k-51/a-pi-durable/storage/sqlite/node";
-import { type Context, BACKGROUND_CONTEXT as context, obj, str, untilAborted } from "@dani-k-51/a-pi-roam/v1";
+import { openNodeSqliteStorage } from "@earendil-works/a-pi-durable/storage/sqlite/node";
+import { type Context, BACKGROUND_CONTEXT as context, obj, str, untilAborted } from "@earendil-works/a-pi-roam/v1";
 import {
 	createModels,
 	createRegistry,
@@ -37,8 +37,8 @@ import {
 	fauxText,
 	fauxToolCall,
 	Harness,
-} from "@dani-k-51/a-pi-roam/v1/worker";
-import { defineTool } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker";
+import { defineTool } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { sessionCodemode, workerSandbox } from "../plugins/harness/codemode.ts";
 import { COMMAND } from "../src/install.ts";
 import { benchCommand, Fleet } from "./support/fleet.ts";

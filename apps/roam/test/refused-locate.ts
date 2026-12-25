@@ -2,8 +2,8 @@
 // contract everywhere; a case saying that a failure at a thing's home never falls through to the session needs the
 // session's own `Locate` to answer, or the broken rule would read as failed too.
 
-import { Locate, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
-import type { ComponentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { Locate, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
+import type { ComponentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { REFUSED_HOLD } from "../src/api/v1/testing/in-page/page-calls.ts";
 
 /** Refuses each new hold of `Locate` at `workspace` from now on, saying `words`: no failure of the case, as `refuseHolds`'. */

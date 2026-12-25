@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as context, type Party, type Role, sessionOf } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, type Party, type Role, sessionOf } from "@earendil-works/a-pi-roam/v1";
 import {
 	owner as machineOwner,
 	TEST_MODEL_PROVIDER,
@@ -16,8 +16,8 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@dani-k-51/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/a-pi-roam/v1/worker";
 
 /** The mcp plugin's folder: its worker facet is the session's. */
 const MCP = fileURLToPath(new URL("../", import.meta.url));

@@ -1,7 +1,7 @@
 // A decline belongs to the Coding frame. Leaving the list or refreshing a page must not cancel or resend it.
 
-import { Request } from "@dani-k-51/a-pi-roam/v1";
-import { useAction, useHeld } from "@dani-k-51/a-pi-roam/v1/web";
+import { Request } from "@earendil-works/a-pi-roam/v1";
+import { useAction, useHeld } from "@earendil-works/a-pi-roam/v1/web";
 import { useEffect, useRef } from "react";
 import type { Decline, InboxData } from "./inbox-data.ts";
 

@@ -20,8 +20,8 @@ import {
 	type Static,
 	str,
 	ThingId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { openNodeSqliteDatabase } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import { openNodeSqliteDatabase } from "@earendil-works/a-pi-roam/v1/server";
 import { EncryptedValueStore } from "./encrypted-value-store.ts";
 import type { FileVaultBackend } from "./file-vault.ts";
 import { secretsPlugin } from "./plugin.ts";

@@ -33,8 +33,8 @@
 // Tokens only, in the base's page code (`/v1/web`); the rows behind them are the things plugin's
 // (`plugins/things/rows.tsx`), so a live apply of that plugin changes them on every open page.
 
-import { plugin } from "@dani-k-51/a-pi-roam/v1/web";
-import type { ComponentToken } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { plugin } from "@earendil-works/a-pi-roam/v1/web";
+import type { ComponentToken } from "@earendil-works/a-pi-roam/v1/web/kit";
 import type { ComponentType, ReactNode } from "react";
 
 /** The things layer's names on the page: its row tokens. */

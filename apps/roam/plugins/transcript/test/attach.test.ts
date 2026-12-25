@@ -26,11 +26,11 @@ import {
 	until,
 	type WorkspaceId,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Project } from "@dani-k-51/a-pi-roam/v1/coding";
-import { Machine, type MachineId, ThisDevice } from "@dani-k-51/a-pi-roam/v1/environments";
-import { envPathsOn, OneThing } from "@dani-k-51/a-pi-roam/v1/server";
-import { AgentConversation, SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1";
+import { Project } from "@earendil-works/a-pi-roam/v1/coding";
+import { Machine, type MachineId, ThisDevice } from "@earendil-works/a-pi-roam/v1/environments";
+import { envPathsOn, OneThing } from "@earendil-works/a-pi-roam/v1/server";
+import { AgentConversation, SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -46,8 +46,8 @@ import {
 	thingsStore,
 	type Viewport,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
-import type { ConversationView } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/testing";
+import type { ConversationView } from "@earendil-works/a-pi-roam/v1/worker";
 import { address } from "../../../test/coding-area.ts";
 import { pathTo } from "../../../test/page-tools.ts";
 import { dragFile, PNG, pasteFiles, plainFile, pngFile, uploadsIn } from "../../../test/page-uploads.ts";

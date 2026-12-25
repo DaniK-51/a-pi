@@ -11,9 +11,9 @@ import {
 	type SessionId,
 	sessionOf,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { Project } from "@dani-k-51/a-pi-roam/v1/coding";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1";
+import { Project } from "@earendil-works/a-pi-roam/v1/coding";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import {
 	ids,
 	owner as machineOwner,
@@ -25,7 +25,7 @@ import {
 	type TestThings,
 	thingsStore,
 	type Viewport,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { homeFolder } from "./home-folder.ts";
 import { pathTo } from "./page-tools.ts";
 import { starterOpensWith } from "./starter-coding.ts";

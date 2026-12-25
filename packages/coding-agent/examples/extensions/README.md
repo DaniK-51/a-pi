@@ -144,7 +144,7 @@ For isolation setup and limitations, see [Run A-Pi in an isolated environment](.
 See [docs/extensions.md](../../docs/extensions.md) for full documentation.
 
 ```typescript
-import type { ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
+import type { ExtensionAPI } from "@earendil-works/a-pi-coding-agent";
 import { Type } from "typebox";
 
 export default function (a-pi: ExtensionAPI) {
@@ -186,7 +186,7 @@ export default function (a-pi: ExtensionAPI) {
 
 **Use StringEnum for string parameters** (required for Google API compatibility):
 ```typescript
-import { StringEnum } from "@dani-k-51/a-pi-ai";
+import { StringEnum } from "@earendil-works/a-pi-ai";
 
 // Good
 action: StringEnum(["list", "add"] as const)

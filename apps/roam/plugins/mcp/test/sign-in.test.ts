@@ -26,12 +26,12 @@ import {
 	until,
 	withCancel,
 	withTicks,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { Attempt, AttemptId } from "@dani-k-51/a-pi-roam/v1/auth";
-import { FileVaultKind } from "@dani-k-51/a-pi-roam/v1/secrets";
-import { OneThing, ServerRuntime, ThingRecords, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { CredentialSignIns } from "@dani-k-51/a-pi-roam/v1/server/auth";
-import { Secrets, withSecret } from "@dani-k-51/a-pi-roam/v1/server/secrets";
+} from "@earendil-works/a-pi-roam/v1";
+import type { Attempt, AttemptId } from "@earendil-works/a-pi-roam/v1/auth";
+import { FileVaultKind } from "@earendil-works/a-pi-roam/v1/secrets";
+import { OneThing, ServerRuntime, ThingRecords, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { CredentialSignIns } from "@earendil-works/a-pi-roam/v1/server/auth";
+import { Secrets, withSecret } from "@earendil-works/a-pi-roam/v1/server/secrets";
 import {
 	builtInPlugin,
 	ids,
@@ -41,7 +41,7 @@ import {
 	serveConfigFiles,
 	standInConfig,
 	within,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import type { Person } from "../../../test/things/kind-server.ts";
 import { eventually } from "../../../test/until.ts";
 import { type McpServerId, McpServerKind, type McpStatus, type McpTransport } from "../contract.ts";

@@ -14,4 +14,4 @@ while [ -L "$self" ]; do
 	esac
 done
 build=$(CDPATH='' cd -P "$(dirname "$self")/.." && pwd)
-exec "$build/node/bin/node" "$build/node_modules/@dani-k-51/a-pi-roam/dist/a-pi-roam.js" "$@"
+exec "$build/node/bin/node" "$build/node_modules/@earendil-works/a-pi-roam/dist/a-pi-roam.js" "$@"

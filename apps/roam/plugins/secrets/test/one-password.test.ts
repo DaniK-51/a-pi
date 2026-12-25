@@ -11,9 +11,9 @@ import {
 	defineFacet,
 	PluginError,
 	plugin,
-} from "@dani-k-51/a-pi-roam/v1";
-import { OneThing } from "@dani-k-51/a-pi-roam/v1/server";
-import { owner as machineOwner } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { OneThing } from "@earendil-works/a-pi-roam/v1/server";
+import { owner as machineOwner } from "@earendil-works/a-pi-roam/v1/testing";
 import { eventually } from "../../../test/until.ts";
 import { Secrets, withSecret } from "../contract.server.ts";
 import { FileVaultKind } from "../contract.ts";

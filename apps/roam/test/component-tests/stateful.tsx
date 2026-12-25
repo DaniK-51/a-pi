@@ -2,8 +2,8 @@
 // roam-test: plugins test/plugins/base-probe
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { componentPage } from "@dani-k-51/a-pi-roam/v1/testing/component";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { componentPage } from "@earendil-works/a-pi-roam/v1/testing/component";
 import { Counter } from "../plugins/base-probe/contract.ts";
 
 for (const name of ["green one", "green two"])

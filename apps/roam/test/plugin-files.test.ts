@@ -24,9 +24,9 @@ import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
-import { BACKGROUND_CONTEXT as context, withCancel } from "@dani-k-51/chord/context";
-import type { Plugin } from "@dani-k-51/chord/plugins";
-import { MANIFEST_BOUNDS } from "@dani-k-51/a-pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, withCancel } from "@earendil-works/chord/context";
+import type { Plugin } from "@earendil-works/chord/plugins";
+import { MANIFEST_BOUNDS } from "@earendil-works/a-pi-roam/v1";
 import {
 	folderLocation,
 	listPluginTopics,
@@ -491,7 +491,7 @@ describe("descriptors", () => {
 		const reader = pathToFileURL(join(import.meta.dirname, "../src/plugin-files.ts")).href;
 		const script = `
 			import { openSync, writeSync } from "node:fs";
-			import { BACKGROUND_CONTEXT } from "@dani-k-51/chord/context";
+			import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 			import { folderLocation, readPluginFile } from ${JSON.stringify(reader)};
 			const location = folderLocation(${JSON.stringify(dir)});
 			const held = [];

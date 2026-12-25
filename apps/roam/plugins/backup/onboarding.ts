@@ -41,7 +41,7 @@ import {
 	type ThingId,
 	untilAborted,
 	withAbortSignal,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	completeStaged,
 	NodeExecutionEnv,
@@ -50,9 +50,9 @@ import {
 	stagedDir,
 	Things,
 	unmarkStaged,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import { Secrets, secretError } from "@dani-k-51/a-pi-roam/v1/server/secrets";
-import { SessionWorkspace } from "@dani-k-51/a-pi-roam/v1/sessions";
+} from "@earendil-works/a-pi-roam/v1/server";
+import { Secrets, secretError } from "@earendil-works/a-pi-roam/v1/server/secrets";
+import { SessionWorkspace } from "@earendil-works/a-pi-roam/v1/sessions";
 import { exportCarryOver, refreshCarryOver, stageCarryOver } from "./carry-over.ts";
 import { RestoreCarryOvers } from "./contract.server.ts";
 import { BackupKind, PiBackup, RestoreProgress, TargetChoice } from "./contract.ts";

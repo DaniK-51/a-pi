@@ -1,4 +1,4 @@
-import { InMemoryTelemetryContext, NOOP_TELEMETRY_CONTEXT } from "@dani-k-51/a-pi-telemetry";
+import { InMemoryTelemetryContext, NOOP_TELEMETRY_CONTEXT } from "@earendil-works/a-pi-telemetry";
 import { describe, expect, it, vi } from "vitest";
 import {
 	awaitWithContext,

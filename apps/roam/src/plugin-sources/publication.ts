@@ -2,7 +2,7 @@
 // its turn, what committing it writes and does to its link (`plannedChange`, checked against one snapshot of the list),
 // and what a failed flip leaves. The base's object (`plugin-sources.ts`) runs them at its turn and flips the links.
 
-import type { Context } from "@dani-k-51/chord/context";
+import type { Context } from "@earendil-works/chord/context";
 import {
 	type Artifact,
 	type EpochMs,
@@ -12,8 +12,8 @@ import {
 	type SourceLayer,
 	type SourceOutcome,
 	shownVersion,
-} from "@dani-k-51/a-pi-roam/v1";
-import type { SourcePublished } from "@dani-k-51/a-pi-roam/v1/server";
+} from "@earendil-works/a-pi-roam/v1";
+import type { SourcePublished } from "@earendil-works/a-pi-roam/v1/server";
 import type { AppSource, SourceRecord } from "../selection-store.ts";
 import { copyHolds, copyPackage, linkTarget, wholeAt } from "./disk.ts";
 import type { EffectiveSources, SourceView } from "./effective.ts";

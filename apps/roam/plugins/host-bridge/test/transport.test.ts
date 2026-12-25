@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { BROWSER_SKIP, type Browser, DESKTOP } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { BROWSER_SKIP, type Browser, DESKTOP } from "@earendil-works/a-pi-roam/v1/testing";
 import type { HostMessage, PageMessage, Values } from "../spec/schemas.ts";
 import { CHANNEL, VERSION } from "../spec/wire.ts";
 import { hostTransport, type Transport } from "../transport.ts";

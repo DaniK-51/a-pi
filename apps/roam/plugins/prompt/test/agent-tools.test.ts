@@ -16,7 +16,7 @@ import {
 	type Role,
 	sessionOf,
 	ThingsList,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import {
 	owner as machineOwner,
 	TEST_MODEL_PROVIDER,
@@ -26,8 +26,8 @@ import {
 	testHarness,
 	testServer,
 	thingsStore,
-} from "@dani-k-51/a-pi-roam/v1/testing";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dani-k-51/a-pi-roam/v1/worker";
+} from "@earendil-works/a-pi-roam/v1/testing";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/a-pi-roam/v1/worker";
 import { eventually } from "../../../test/until.ts";
 import { AgentsFilesKind, InstructionsKind, SkillsKind, TemplatesKind } from "../contract.ts";
 

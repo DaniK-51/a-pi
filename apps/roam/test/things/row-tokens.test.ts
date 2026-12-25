@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ActionRow, CheckRow, ChoiceRow, InputRow, TitleRow, ValueRow } from "@dani-k-51/a-pi-roam/v1/web";
+import type { ActionRow, CheckRow, ChoiceRow, InputRow, TitleRow, ValueRow } from "@earendil-works/a-pi-roam/v1/web";
 import type { ComponentProps } from "react";
 
 type ActionProps = ComponentProps<typeof ActionRow>;

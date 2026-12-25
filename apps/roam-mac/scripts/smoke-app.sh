@@ -76,7 +76,7 @@ copy="${copy%/}"
 	shasum -a 256 -c --quiet -)
 # Only a copy that passed every check runs, the cleanup's `a-pi-roam stop` included.
 node="$copy/node/bin/node"
-pi_roam_js="$copy/a-pi-roam/node_modules/@dani-k-51/a-pi-roam/dist/a-pi-roam.js"
+pi_roam_js="$copy/a-pi-roam/node_modules/@earendil-works/a-pi-roam/dist/a-pi-roam.js"
 echo "smoke: copied as the app copies in $(echo "$copied" | sed -n 3p) ms, every hash checked" \
 	"($(echo "$copied" | head -1))"
 
@@ -170,7 +170,7 @@ worker="$(ask probe.start | sed -n 's/.*"pid":\([0-9][0-9]*\).*/\1/p')"
 [ -n "$worker" ] || fail "probe.start named no worker"
 [ "$(realpath "$(ps -o comm= -p "$worker")")" = "$(realpath "$node")" ] || fail "the worker ($worker) runs another Node"
 worker_args="$(ps -o args= -p "$worker")" || fail "the worker ($worker) is gone"
-grep -qF -- "$copy/a-pi-roam/node_modules/@dani-k-51/a-pi-roam/dist/worker.js" <<<"$worker_args" ||
+grep -qF -- "$copy/a-pi-roam/node_modules/@earendil-works/a-pi-roam/dist/worker.js" <<<"$worker_args" ||
 	fail "the worker ($worker) runs no worker bundle of the copy: $worker_args"
 ask probe.image '{"width":1,"height":1,"collected":true}' >/dev/null
 ask probe.script '{"ok":true,"text":"2,4,6"}' >/dev/null

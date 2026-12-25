@@ -1,6 +1,6 @@
-import type { AgentTool } from "@dani-k-51/a-pi-agent-core";
-import { fauxAssistantMessage, fauxToolCall } from "@dani-k-51/a-pi-ai";
-import type { ExtensionAPI } from "@dani-k-51/a-pi-coding-agent";
+import type { AgentTool } from "@earendil-works/a-pi-agent-core";
+import { fauxAssistantMessage, fauxToolCall } from "@earendil-works/a-pi-ai";
+import type { ExtensionAPI } from "@earendil-works/a-pi-coding-agent";
 import { Type } from "typebox";
 import { afterEach, describe, expect, it } from "vitest";
 import { createHarness, getAssistantTexts, getUserTexts, type Harness } from "../harness.ts";

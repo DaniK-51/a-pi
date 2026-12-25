@@ -14,7 +14,7 @@ describe("getNativeModuleCandidates", () => {
 			moduleUrl: pathToFileURL(bundledModule).href,
 			execPath: resolve("virtual", "node", "node.exe"),
 			resolvePackage: (specifier) => {
-				assert.equal(specifier, "@dani-k-51/a-pi-tui");
+				assert.equal(specifier, "@earendil-works/a-pi-tui");
 				return join(packageRoot, "dist", "index.js");
 			},
 		});

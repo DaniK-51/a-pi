@@ -12,9 +12,9 @@ import {
 	type PiRoamPrincipal,
 	Server,
 	until,
-} from "@dani-k-51/a-pi-roam/v1";
-import { callerKey, Gives } from "@dani-k-51/a-pi-roam/v1/server";
-import { ids, within } from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1";
+import { callerKey, Gives } from "@earendil-works/a-pi-roam/v1/server";
+import { ids, within } from "@earendil-works/a-pi-roam/v1/testing";
 import { DEVICES, Device, Local } from "../../../test/things/devices.ts";
 import { serveAgentThings } from "../agent-things.ts";
 import { AgentKind } from "../contract.ts";

@@ -1,6 +1,6 @@
-import type { Context } from "@dani-k-51/chord/context";
-import { characterEnd } from "@dani-k-51/chord/output";
-import { lit, num, obj, opt, type Static, str, union } from "@dani-k-51/a-pi-schema";
+import type { Context } from "@earendil-works/chord/context";
+import { characterEnd } from "@earendil-works/chord/output";
+import { lit, num, obj, opt, type Static, str, union } from "@earendil-works/a-pi-schema";
 import {
 	type BinaryReader,
 	type FileInfo,

@@ -7,9 +7,9 @@
 // a device code (shown, then waiting); `plain` asks a choice without a default (finishing with the pick); `key` asks a
 // secret (finishing with it); `device`, a browser method showing a device code first.
 
-import { defineFacet, type JsonValue } from "@dani-k-51/a-pi-roam/v1";
-import { Http } from "@dani-k-51/a-pi-roam/v1/server";
-import { CredentialFlows, type CredentialInteraction } from "@dani-k-51/a-pi-roam/v1/server/auth";
+import { defineFacet, type JsonValue } from "@earendil-works/a-pi-roam/v1";
+import { Http } from "@earendil-works/a-pi-roam/v1/server";
+import { CredentialFlows, type CredentialInteraction } from "@earendil-works/a-pi-roam/v1/server/auth";
 import { messages } from "./messages.ts";
 import { ACCEPTS, LOGIN_FLOW, PROBE_CODE, PROBE_FLOW, PROBE_HOST } from "./own.ts";
 

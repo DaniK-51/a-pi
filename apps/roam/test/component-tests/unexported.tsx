@@ -1,7 +1,7 @@
 // A component test file that takes a name its package doesn't export: it fails alone, the files beside it run.
 import { it } from "node:test";
-import * as web from "@dani-k-51/a-pi-roam/v1/web";
+import * as web from "@earendil-works/a-pi-roam/v1/web";
 // @ts-expect-error: the package has no such name.
-import { noSuchName } from "@dani-k-51/a-pi-roam/v1/web/kit";
+import { noSuchName } from "@earendil-works/a-pi-roam/v1/web/kit";
 
 it("never runs", () => console.log(web, noSuchName));

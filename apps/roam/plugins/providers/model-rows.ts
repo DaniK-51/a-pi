@@ -9,7 +9,7 @@ import {
 	type Self,
 	sortedSplices,
 	type Watchable,
-} from "@dani-k-51/a-pi-roam/v1";
+} from "@earendil-works/a-pi-roam/v1";
 import { ModelInfo } from "./contract.ts";
 
 /** A model provider's models by name, then id, by UTF-16 code unit (as Chord compares them): every list's order. */

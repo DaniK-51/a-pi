@@ -23,8 +23,8 @@ import {
 	type ThingId,
 	Workspace,
 	type WorkspaceId,
-} from "@dani-k-51/a-pi-roam/v1";
-import { RadiusAccount } from "@dani-k-51/a-pi-roam/v1/radius";
+} from "@earendil-works/a-pi-roam/v1";
+import { RadiusAccount } from "@earendil-works/a-pi-roam/v1/radius";
 import {
 	type Command,
 	type Hold,
@@ -77,12 +77,12 @@ import {
 	useThings,
 	useWatch,
 	useWorkspace,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { useSharedPhoneBar, useTitleRow } from "@dani-k-51/a-pi-roam/v1/web/chrome";
-import { useDrawerSwipe, useSessionTabs } from "@dani-k-51/a-pi-roam/v1/web/coding";
-import { useCommandMenuInput, useCommandMenuQuery, useOpenCommandMenu } from "@dani-k-51/a-pi-roam/v1/web/commands";
-import { useMachines } from "@dani-k-51/a-pi-roam/v1/web/environments";
-import { useFileLink } from "@dani-k-51/a-pi-roam/v1/web/files";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { useSharedPhoneBar, useTitleRow } from "@earendil-works/a-pi-roam/v1/web/chrome";
+import { useDrawerSwipe, useSessionTabs } from "@earendil-works/a-pi-roam/v1/web/coding";
+import { useCommandMenuInput, useCommandMenuQuery, useOpenCommandMenu } from "@earendil-works/a-pi-roam/v1/web/commands";
+import { useMachines } from "@earendil-works/a-pi-roam/v1/web/environments";
+import { useFileLink } from "@earendil-works/a-pi-roam/v1/web/files";
 import {
 	type PageShown,
 	useAgentsPicker,
@@ -117,12 +117,12 @@ import {
 	useThingFaces,
 	useViewChoices,
 	useViewOrder,
-} from "@dani-k-51/a-pi-roam/v1/web/kit";
-import { usePaneShown } from "@dani-k-51/a-pi-roam/v1/web/layout";
-import { useSessionFileServerNames } from "@dani-k-51/a-pi-roam/v1/web/mcp";
-import { type ListGroup, type ListSource, useReportedList } from "@dani-k-51/a-pi-roam/v1/web/mentions";
-import { usePreference } from "@dani-k-51/a-pi-roam/v1/web/preferences";
-import { useModelNotice, useSessionModels } from "@dani-k-51/a-pi-roam/v1/web/providers";
+} from "@earendil-works/a-pi-roam/v1/web/kit";
+import { usePaneShown } from "@earendil-works/a-pi-roam/v1/web/layout";
+import { useSessionFileServerNames } from "@earendil-works/a-pi-roam/v1/web/mcp";
+import { type ListGroup, type ListSource, useReportedList } from "@earendil-works/a-pi-roam/v1/web/mentions";
+import { usePreference } from "@earendil-works/a-pi-roam/v1/web/preferences";
+import { useModelNotice, useSessionModels } from "@earendil-works/a-pi-roam/v1/web/providers";
 import {
 	useConversationLocation,
 	useFailureWords,
@@ -132,13 +132,13 @@ import {
 	usePlaceActs,
 	useSessionAgent,
 	useSessionPreset,
-} from "@dani-k-51/a-pi-roam/v1/web/sessions";
+} from "@earendil-works/a-pi-roam/v1/web/sessions";
 import {
 	useMarkRead,
 	useModelChoice,
 	useOpenConversation,
 	useSessionSide,
-} from "@dani-k-51/a-pi-roam/v1/web/transcript";
+} from "@earendil-works/a-pi-roam/v1/web/transcript";
 import { memo, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { BellKind, Flag, messages, Places } from "./contract.ts";
 import { hooksProbePlugin } from "./plugin.ts";

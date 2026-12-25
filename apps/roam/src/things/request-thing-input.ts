@@ -1,6 +1,6 @@
 // The worker's Make request token; the store decides and records the target's category.
 
-import { map, obj, opt, type Schema, str } from "@dani-k-51/chord";
+import { map, obj, opt, type Schema, str } from "@earendil-works/chord";
 import { KindName } from "../api/v1/shared/ids.ts";
 import { thingsPlugin } from "./plugin.ts";
 import { RequestValue } from "./request-contract.ts";

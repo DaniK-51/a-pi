@@ -15,7 +15,7 @@ import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { piEnvDaemons } from "@dani-k-51/a-pi-roam/v1/worker";
+import { piEnvDaemons } from "@earendil-works/a-pi-roam/v1/worker";
 import { alive as processAlive } from "../../../test/program.ts";
 import { eventually } from "../../../test/until.ts";
 

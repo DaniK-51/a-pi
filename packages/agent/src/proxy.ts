@@ -14,7 +14,7 @@ import {
 	type ToolCall,
 	ToolCallArgumentsStream,
 	type TranscriptContext,
-} from "@dani-k-51/a-pi-ai";
+} from "@earendil-works/a-pi-ai";
 
 /**
  * Proxy event types - server sends these with partial field stripped to reduce bandwidth.

@@ -737,9 +737,9 @@ useEffect(() => setParentSummary(summary), [summary]); // the parent renders, th
   replacement places the items by their `id` (`<TitleBarItem id="acme.fonts">`), drops the account or the title.
 
   ```tsx
-  import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
-  import { pageHold } from "@dani-k-51/a-pi-roam/v1/web";
-  import { TitleBarItem } from "@dani-k-51/a-pi-roam/v1/web/chrome";
+  import { defineFacet } from "@earendil-works/a-pi-roam/v1";
+  import { pageHold } from "@earendil-works/a-pi-roam/v1/web";
+  import { TitleBarItem } from "@earendil-works/a-pi-roam/v1/web/chrome";
 
   function FontHold() {
   	return (
@@ -800,7 +800,7 @@ useEffect(() => setParentSummary(summary), [summary]); // the parent renders, th
   the controls in the row:
 
   ```tsx
-  import { useTitleRowRegion } from "@dani-k-51/a-pi-roam/v1/web/chrome";
+  import { useTitleRowRegion } from "@earendil-works/a-pi-roam/v1/web/chrome";
   import { type ReactNode, useState } from "react";
 
   function RowControls({ className, children }: { className: string; children: ReactNode }) {
@@ -1465,9 +1465,9 @@ page twice.
 **A menu that survives Back, or lets keys through to the view under it.**
 
 ```tsx
-import { Menu } from "@dani-k-51/elanor-react"; // wrong: Elanor's own
+import { Menu } from "@earendil-works/elanor-react"; // wrong: Elanor's own
 <Menu.Root>
-import { Menu } from "@dani-k-51/a-pi-roam/v1/web"; // right: its root takes `usePopup`, its popup is a modal scope
+import { Menu } from "@earendil-works/a-pi-roam/v1/web"; // right: its root takes `usePopup`, its popup is a modal scope
 <Menu.Root>
 ```
 

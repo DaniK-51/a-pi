@@ -4,9 +4,9 @@
 // `pi.send`), each quoting the live text its anchor names at the send. The comments are a stored draft per document
 // (`comment-drafts.ts`), each anchored to the live text (`placed-comments.ts`: one whose text was deleted says so).
 
-import { Button, IconButton, Text, TextArea } from "@dani-k-51/elanor-react";
-import { type Context, isChordError, thingsMessages } from "@dani-k-51/a-pi-roam/v1";
-import { type Access, CloseIcon, ErrorLine, messageOf, useAction, useMessages } from "@dani-k-51/a-pi-roam/v1/web";
+import { Button, IconButton, Text, TextArea } from "@earendil-works/elanor-react";
+import { type Context, isChordError, thingsMessages } from "@earendil-works/a-pi-roam/v1";
+import { type Access, CloseIcon, ErrorLine, messageOf, useAction, useMessages } from "@earendil-works/a-pi-roam/v1/web";
 import { type RefObject, useEffect, useState } from "react";
 import { type DraftComment, type DraftComments, draftsOf } from "./comment-drafts.ts";
 import { COMMENT_MAX, type DocumentComment, type DocumentKind } from "./contract.ts";

@@ -1,7 +1,7 @@
 // The pad kind on the server: its text, kept by the base (one per pad, stored, retired with the pad), and what a pad
 // is for one caller (the things layer admits; nothing here checks a caller).
-import { defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { thingServer } from "@earendil-works/a-pi-roam/v1/server";
 import { PadKind, PadText } from "./contract.ts";
 import { padPlugin } from "./plugin.ts";
 

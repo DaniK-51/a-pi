@@ -1,7 +1,7 @@
 // The other plugins' parts of Home (`HomeParts`) as Home draws them: the tiles after Coding (`useHomeTiles`), one for
 // each `tile` part that told one, in plugin order.
 
-import { useRegistry } from "@dani-k-51/a-pi-roam/v1/web";
+import { useRegistry } from "@earendil-works/a-pi-roam/v1/web";
 import { type ComponentType, type ReactNode, useCallback, useLayoutEffect, useMemo, useState } from "react";
 import { type HomePart, HomeParts, type HomeTile, type HomeTileProps } from "./contract.web.ts";
 

@@ -10,16 +10,16 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, type FolderPath } from "@dani-k-51/a-pi-roam/v1";
-import { rankLabel } from "@dani-k-51/a-pi-roam/v1/mentions";
+import { BACKGROUND_CONTEXT as context, type FolderPath } from "@earendil-works/a-pi-roam/v1";
+import { rankLabel } from "@earendil-works/a-pi-roam/v1/mentions";
 import {
 	Connection,
 	type ExecutionEnv,
 	LocalExecutionEnv,
 	NodeExecutionEnv,
 	piEnvDaemons,
-} from "@dani-k-51/a-pi-roam/v1/server";
-import type { MachineHost } from "@dani-k-51/a-pi-roam/v1/server/environments";
+} from "@earendil-works/a-pi-roam/v1/server";
+import type { MachineHost } from "@earendil-works/a-pi-roam/v1/server/environments";
 import { eventually } from "../../../test/until.ts";
 import { FileIndex } from "../file-index.ts";
 

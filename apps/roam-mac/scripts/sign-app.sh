@@ -121,7 +121,7 @@ grep -v -e '^#' -e '^$' scripts/pins/payload-code.txt >"$work/code"
 	print "$kind\t", substr($_, 2), "\n" if $kind ne "";
 ' | LC_ALL=C sort -t $'\t' -k2 >"$work/native"
 payload=Contents/Resources/runtime
-daemons="$payload/a-pi-roam/node_modules/@dani-k-51/a-pi-env/bin"
+daemons="$payload/a-pi-roam/node_modules/@earendil-works/a-pi-env/bin"
 while IFS=$'\t' read -r kind path; do
 	case "$kind $path" in
 		"mach-o Contents/MacOS/$product_name" | "mach-o Contents/Frameworks/Sparkle.framework/"*) continue ;;

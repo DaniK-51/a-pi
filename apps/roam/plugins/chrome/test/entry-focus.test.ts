@@ -11,7 +11,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BROWSER_SKIP, DESKTOP } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BROWSER_SKIP, DESKTOP } from "@earendil-works/a-pi-roam/v1/testing";
 import { chromePage, pathTo } from "./chrome-page.ts";
 import { drawn, go, MAIN, PLUGINS, SETTINGS_DRAWN, settingsOf, tall } from "./tall-page.ts";
 

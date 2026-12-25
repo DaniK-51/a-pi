@@ -2,7 +2,7 @@
 // catalog has a text, and a second catalog of the same keys renders in its place.
 
 import assert from "node:assert/strict";
-import { type Catalog, type Messages, plugin } from "@dani-k-51/a-pi-roam/v1";
+import { type Catalog, type Messages, plugin } from "@earendil-works/a-pi-roam/v1";
 
 /**
  * Asserts that every key of `messages`' own catalog renders a text, and that a second catalog renders instead. A text

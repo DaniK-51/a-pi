@@ -1,8 +1,8 @@
 // The backup plugin on the server: its store and the doors to it (the backup thing and its remotes), and target types.
 // A restore carries what the new Pi's first start set up over on top of the restored Pi (`carry-over.ts`).
 
-import { allow, constant, defineFacet, deny } from "@dani-k-51/a-pi-roam/v1";
-import { callerOfPrincipal, effectsOpen, givesTo, thingServer } from "@dani-k-51/a-pi-roam/v1/server";
+import { allow, constant, defineFacet, deny } from "@earendil-works/a-pi-roam/v1";
+import { callerOfPrincipal, effectsOpen, givesTo, thingServer } from "@earendil-works/a-pi-roam/v1/server";
 import { applyBackup, BACKUP_FIELDS, convertBackup, readBackup } from "./backup-policy.ts";
 import { serveCarryOvers } from "./carry-over.ts";
 import { CatchUp, serveCatchUp } from "./catch-up.ts";

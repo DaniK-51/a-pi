@@ -12,15 +12,15 @@ import {
 	type PiRoamPrincipal,
 	unknown,
 	until,
-} from "@dani-k-51/a-pi-roam/v1";
-import { type ConversationKey, conversationId } from "@dani-k-51/a-pi-roam/v1/harness";
+} from "@earendil-works/a-pi-roam/v1";
+import { type ConversationKey, conversationId } from "@earendil-works/a-pi-roam/v1/harness";
 import {
 	admitBySessionAccess,
 	type Conversation,
 	type EntryId,
 	WorkerRuntime,
-} from "@dani-k-51/a-pi-roam/v1/worker";
-import { HarnessSettings, type OpenHarness, SessionHarness } from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker";
+import { HarnessSettings, type OpenHarness, SessionHarness } from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { conversationDetail } from "./conversation-detail.ts";
 import { SessionDebug, type StepsPage, type WorkerOverview } from "./own.ts";
 import { debugPlugin } from "./plugin.ts";

@@ -16,9 +16,9 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir, userInfo } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { makeThing, Things } from "@dani-k-51/a-pi-roam/v1/server";
-import { Secrets, withSecret } from "@dani-k-51/a-pi-roam/v1/server/secrets";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { makeThing, Things } from "@earendil-works/a-pi-roam/v1/server";
+import { Secrets, withSecret } from "@earendil-works/a-pi-roam/v1/server/secrets";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -27,7 +27,7 @@ import {
 	PHONE,
 	pageWorld,
 	SHOTS,
-} from "@dani-k-51/a-pi-roam/v1/testing";
+} from "@earendil-works/a-pi-roam/v1/testing";
 import { LOOKS, recordFrames, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { eventually } from "../../../test/until.ts";
 import { SshAccess } from "../access.ts";

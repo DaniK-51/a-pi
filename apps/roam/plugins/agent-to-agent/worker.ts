@@ -4,15 +4,15 @@
 // prompt section (`receiver.ts`), given in the main conversation while its agent may reply. Code mode lists the
 // namespace in every request in one line; how to use it comes on demand (`api("pi__agent_to_agent__messages")`).
 
-import { contribute, defineFacet } from "@dani-k-51/a-pi-roam/v1";
-import { defineExtension } from "@dani-k-51/a-pi-roam/v1/worker";
+import { contribute, defineFacet } from "@earendil-works/a-pi-roam/v1";
+import { defineExtension } from "@earendil-works/a-pi-roam/v1/worker";
 import {
 	HarnessPlugins,
 	HeldThings,
 	SessionSettings,
 	switchedTools,
 	switchesTools,
-} from "@dani-k-51/a-pi-roam/v1/worker/harness";
+} from "@earendil-works/a-pi-roam/v1/worker/harness";
 import { A2A_SWITCHES, MessagesKind } from "./contract.ts";
 import { agentToAgentPlugin } from "./plugin.ts";
 import { receiverSection } from "./receiver.ts";

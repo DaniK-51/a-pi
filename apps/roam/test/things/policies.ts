@@ -2,7 +2,7 @@
 // rows, shared by the policy's tests; and the policy where nothing restricts, for the things layer's other tests (an
 // installed snapshot of no layers, a kind's data with its facts as `thingServer` registers them).
 
-import type { KindInfo, KindName, PluginName, ThingId } from "@dani-k-51/a-pi-roam/v1";
+import type { KindInfo, KindName, PluginName, ThingId } from "@earendil-works/a-pi-roam/v1";
 import type { RegisteredKind } from "../../src/things/contract.server.ts";
 import { type KindFacts, kindFactsOf } from "../../src/things/kind-facts.ts";
 import type { JudgedRow, LockEntry, PolicyNow } from "../../src/things/policy.ts";

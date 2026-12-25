@@ -1,7 +1,7 @@
 // The offers at a place on the page ("+ New", target §18): what `makes` offers the reader there, as `Offer`s.
 // The place's things list is held only while `makes` holds an `override` kind: a place without one pays nothing more.
 
-import { type KindName, NO_KIND, ThingKindsView, ThingsList, type WorkspaceId } from "@dani-k-51/a-pi-roam/v1";
+import { type KindName, NO_KIND, ThingKindsView, ThingsList, type WorkspaceId } from "@earendil-works/a-pi-roam/v1";
 import {
 	MakeElsewhere,
 	useHeld,
@@ -9,8 +9,8 @@ import {
 	useRegistry,
 	useWatch,
 	useWorkspace,
-} from "@dani-k-51/a-pi-roam/v1/web";
-import { type ListKind, type MakeElsewhereEntry, ThingPages, WorkspacePages } from "@dani-k-51/a-pi-roam/v1/web/kit";
+} from "@earendil-works/a-pi-roam/v1/web";
+import { type ListKind, type MakeElsewhereEntry, ThingPages, WorkspacePages } from "@earendil-works/a-pi-roam/v1/web/kit";
 import { type ReactNode, useCallback } from "react";
 import { type Above, type Offer, offersFrom } from "./add-offers.ts";
 import { ErrorLine } from "./error-line.tsx";

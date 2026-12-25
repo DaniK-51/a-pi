@@ -8,8 +8,8 @@
  *   node test.ts claude-sonnet-4-5-20250929 --thinking
  */
 
-import { type Api, type Context, type Model, registerApiProvider, streamSimple } from "@dani-k-51/a-pi-ai/compat";
-import { getAgentDir } from "@dani-k-51/a-pi-coding-agent";
+import { type Api, type Context, type Model, registerApiProvider, streamSimple } from "@earendil-works/a-pi-ai/compat";
+import { getAgentDir } from "@earendil-works/a-pi-coding-agent";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { MODELS, streamGitLabDuo } from "./index.ts";

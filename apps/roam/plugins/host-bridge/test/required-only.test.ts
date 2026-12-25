@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { after, afterEach, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@dani-k-51/a-pi-roam/v1";
-import { BROWSER_SKIP, type Browser, DESKTOP } from "@dani-k-51/a-pi-roam/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/a-pi-roam/v1";
+import { BROWSER_SKIP, type Browser, DESKTOP } from "@earendil-works/a-pi-roam/v1/testing";
 import { onlyBuiltIns, REQUIRED_BUILT_INS } from "../../../test/support.ts";
 import { AppPage, areas } from "./app-page.ts";
 import { appBrowser } from "./fixture-pages.ts";
