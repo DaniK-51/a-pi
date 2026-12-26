@@ -462,6 +462,9 @@ jobs:
         run: npm publish "$RUNNER_TEMP/in/a-pi-roam.tgz" --provenance --access public
 
   announce-pi-dev-release:
+    # Анонс модель-каталога на pi.dev (S3) — сервис earendil, для форка не применим
+    # (нет AWS-кредов, NoCredentials). Неблокирующий: не должен мешать GitHub Release.
+    continue-on-error: true
     runs-on: ubuntu-latest
     needs: publish-npm
     environment: pi-model-upload
