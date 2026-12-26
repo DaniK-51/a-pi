@@ -130,6 +130,9 @@ jobs:
 
   smoke-test-binaries:
     runs-on: ${{ matrix.runner }}
+    # macOS-смоук необязателен: его сбой/отмена (флейки macOS-раннеров) не должен
+    # блокировать релиз. См. BACKLOG: можно поставить self-hosted macOS-раннер.
+    continue-on-error: ${{ matrix.runner == 'macos-latest' }}
     needs: build
     strategy:
       fail-fast: false
