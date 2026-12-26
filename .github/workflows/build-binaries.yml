@@ -130,16 +130,15 @@ jobs:
 
   smoke-test-binaries:
     runs-on: ${{ matrix.runner }}
-    # macOS-смоук необязателен: его сбой/отмена (флейки macOS-раннеров) не должен
-    # блокировать релиз. См. BACKLOG: можно поставить self-hosted macOS-раннер.
-    continue-on-error: ${{ matrix.runner == 'macos-latest' }}
+    # macOS вынесен из релиза: флейки/отмены GitHub-macOS-раннеров блокировали релиз.
+    # darwin-бинари и так кросс-компилируются на ubuntu (job build). macOS-проверки —
+    # см. BACKLOG (self-hosted macOS-раннер).
     needs: build
     strategy:
       fail-fast: false
       matrix:
         runner:
           - ubuntu-latest
-          - macos-latest
           - windows-latest
     permissions:
       actions: read
@@ -356,7 +355,7 @@ jobs:
       - name: Check a-pi-env daemons
         run: |
           set -euo pipefail
-          for name in linux-x64 linux-arm64 android-arm64 android-x64 darwin-arm64 darwin-x64; do
+          for name in linux-x64 linux-arm64 android-arm64 android-x64; do
             test -s "packages/env/bin/a-pi-env-${name}/a-pi-env"
           done
           for name in windows-x64 windows-arm64; do
