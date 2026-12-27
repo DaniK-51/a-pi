@@ -223,7 +223,7 @@ status() {
 'dotnet: ' + \$(if (Test-Path C:\\Tools\\dotnet\\dotnet.exe) { (& C:\\Tools\\dotnet\\dotnet.exe --version) } else { 'missing: tools/vm setup' })
 'desktop-run: ' + (Test-Path C:\\Tools\\desktop-run.ps1)
 $ARCH; \$exe = $EXE
-'app (Debug build): ' + \$(if (Get-Process Pi -ErrorAction SilentlyContinue | Where-Object { \$_.Path -eq \$exe }) { 'running' } else { 'not running' })"
+'app (Debug build): ' + \$(if (Get-Process A-Pi -ErrorAction SilentlyContinue | Where-Object { \$_.Path -eq \$exe }) { 'running' } else { 'not running' })"
 }
 
 # ——— The loop ———
@@ -311,7 +311,7 @@ stop() {
 	# Under the lock: the Debug build's Pi is the app another session's UI tests may be running.
 	hold
 	ps "$ARCH; \$exe = $EXE
-Get-Process Pi -ErrorAction SilentlyContinue | Where-Object { \$_.Path -eq \$exe } | Stop-Process -Force
+Get-Process A-Pi -ErrorAction SilentlyContinue | Where-Object { \$_.Path -eq \$exe } | Stop-Process -Force
 Start-Sleep -Milliseconds 300"
 }
 
@@ -336,7 +336,7 @@ run() {
 	ps "$ARCH; \$exe = $EXE
 if (-not (Test-Path \$exe)) { throw 'not built: tools/vm build' }
 C:\\Tools\\desktop-run.ps1 -Exe \$exe -Env 'WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=$DEVTOOLS_PORT'
-Start-Sleep 2; Get-Process Pi | Select-Object Id, SessionId | Format-Table -AutoSize | Out-String"
+Start-Sleep 2; Get-Process A-Pi | Select-Object Id, SessionId | Format-Table -AutoSize | Out-String"
 }
 
 # The UI tests launch the app themselves (PI_APP), in the desktop session, where windows and input exist; the package's
@@ -376,7 +376,7 @@ trace() {
 	copy=/tmp/win11-$name.speedscope.json
 	# Its files in the VM go also when the collector failed (a partial capture).
 	ps "$ARCH; \$exe = $EXE
-\$app = @(Get-Process Pi -ErrorAction SilentlyContinue | Where-Object { \$_.Path -eq \$exe })
+\$app = @(Get-Process A-Pi -ErrorAction SilentlyContinue | Where-Object { \$_.Path -eq \$exe })
 if (\$app.Count -ne 1) { Write-Error 'trace: the Debug build is not running (tools/vm run)' }
 New-Item -ItemType Directory -Force C:\\dev\\diag | Out-Null
 & \"\$env:USERPROFILE\\.dotnet\\tools\\dotnet-trace.exe\" collect -p \$app[0].Id --duration ([TimeSpan]::FromSeconds($seconds).ToString('dd\\:hh\\:mm\\:ss')) --format Speedscope -o 'C:\\dev\\diag\\$name.nettrace' | Select-Object -Last 1

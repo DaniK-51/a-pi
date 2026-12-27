@@ -28,7 +28,7 @@ public static class U {
 # Physical pixels everywhere: a DPI-unaware process gets scaled (virtualized) window and cursor coordinates.
 [void][U]::SetProcessDpiAwarenessContext([IntPtr](-4))
 # The Debug build's window only (PI_APP, which tools/vm sets): a published app a measure runs is another Pi.
-$hwnd = (Get-Process Pi -ErrorAction SilentlyContinue |
+$hwnd = (Get-Process A-Pi -ErrorAction SilentlyContinue |
   Where-Object { $_.Path -eq $env:PI_APP -and $_.MainWindowHandle -ne 0 } | Select-Object -First 1).MainWindowHandle
 if (-not $hwnd) { throw "the Debug build's Pi has no window (tools/vm run)" }
 $scale = [U]::GetDpiForWindow($hwnd) / 96.0
