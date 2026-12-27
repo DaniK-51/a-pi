@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import type { ThinkingLevel } from "@danik-51/a-pi-agent-core";
 import type { Model } from "@danik-51/a-pi-ai";
 import type { ExtensionAPI, ExtensionContext } from "../../core/extensions/types.ts";
-import type { SessionOpOutcome, SessionOps } from "./session-ops.ts";
+import type { SessionOp, SessionOpOutcome, SessionOps } from "./session-ops.ts";
 import { type SpokeState, summarizeEntry } from "./wire.ts";
 
 /** Thinking levels accepted by `set_thinking`: the `ThinkingLevel` values. */
@@ -240,7 +240,7 @@ export class SpokeActions {
 
 	private async runSessionOp(
 		sessionOps: SessionOps,
-		op: "new_session" | "switch_session" | "fork",
+		op: SessionOp,
 		params: Record<string, unknown>,
 	): Promise<Record<string, unknown>> {
 		const outcome: SessionOpOutcome = await sessionOps.run(op, params);

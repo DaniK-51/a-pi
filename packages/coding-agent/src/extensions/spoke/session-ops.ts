@@ -81,11 +81,6 @@ export class SessionOps {
 		return !this.inFlight && this.pending.size === 0;
 	}
 
-	/** True while a session operation this bridge ran is still going. */
-	isActive(): boolean {
-		return !this.isIdle();
-	}
-
 	/** Run one session operation through the internal command. Never rejects. */
 	run(op: SessionOp, params: Record<string, unknown>): Promise<SessionOpOutcome> {
 		if (!this.isIdle()) {

@@ -64,7 +64,7 @@ export default function spokeExtension(pi: ExtensionAPI): void {
 		const isReplacement = event.reason === "new" || event.reason === "resume" || event.reason === "fork";
 		// A replacement this spoke's own session operation caused must still deliver the
 		// operation's ack: the link closes right after it. Everything else ends the link now.
-		const retiring = isReplacement && sessionOps.isActive() && link.retireAfterAck();
+		const retiring = isReplacement && !sessionOps.isIdle() && link.retireAfterAck();
 		if (!retiring) {
 			sessionOps.failPending(event.reason);
 			link.stop();

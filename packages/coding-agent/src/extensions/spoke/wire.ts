@@ -66,7 +66,7 @@ export interface SpokeState {
 export interface SpokeMessageEntry {
 	type: string | undefined;
 	role: string | undefined;
-	id: string | null;
+	id: string;
 	preview: string;
 	text: string;
 }
@@ -170,7 +170,7 @@ export function summarizeEntry(entry: SessionEntry): SpokeMessageEntry {
 	return {
 		type: entry.type,
 		role: entry.type === "message" ? entry.message.role : undefined,
-		id: entry.id ?? null,
+		id: entry.id,
 		preview: full.slice(0, ENTRY_PREVIEW_CHARS),
 		text: full,
 	};

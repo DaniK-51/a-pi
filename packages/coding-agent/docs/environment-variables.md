@@ -120,6 +120,10 @@ fallbacks, the `A_PI_*` names win when both are set:
 | `A_PI_SPOKE_NAME` | Session name to report when the session has no name of its own (legacy name `PI_SPOKE_NAME`) |
 | `A_PI_SPOKE` | Set to `off` (also `0`, `false`, `no`) to disable the spoke entirely |
 
+Empty-value semantics: the URL uses presence — an empty `A_PI_HUB_URL` (or `PIHUB_URL` when the
+new name is unset) disables the spoke for the run. The token and name use fallback: an empty
+`A_PI_HUB_TOKEN`/`A_PI_SPOKE_NAME` leaves the legacy name a chance to fill them.
+
 The spoke also stays disconnected in offline mode (`PI_OFFLINE`/`--offline`) and when disabled
 like any built-in extension (`-builtin:spoke` in the `extensions` setting, `a-pi config`, or
 `--no-extensions`). A standalone pi-spoke extension that registers the internal `pi-spoke-session`
