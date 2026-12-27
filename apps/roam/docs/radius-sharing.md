@@ -4,7 +4,7 @@ How people other than the owner reach a A-Pi through Radius: invite links that w
 see the A-Pi they were given a role on, and access that ends in Radius the moment it ends in the A-Pi. Radius stays
 optional: without it everything here falls back to the A-Pi's own address, as today. The Radius side of this work is
 `plans/plan-a-pi-sharing.md` in the Radius repository; the two are built and landed together. A-Pi Roam connects with a new
-host protocol, `a-pi-server.host.v6`, which selects this model at Radius; a host on v5 (the
+host protocol, `pi-server.host.v6`, which selects this model at Radius; a host on v5 (the
 a-pi-env agent) keeps Radius's email shares and Radius-held invites.
 
 Built: steps 1 to 4 of "Build order" (the A-Pi's Radius addresses, `PublicAddresses`, absolute invite links and Copy
@@ -329,7 +329,7 @@ invite and sign-in tests pass with the radius plugin absent.
 
 Both sides build against this; a change here changes both.
 
-- **Host link:** subprotocol `a-pi-server.host.v6` (A-Pi Roam offers only v6), query `join_prefix=/_pi-roam/invite/` beside
+- **Host link:** subprotocol `pi-server.host.v6` (A-Pi Roam offers only v6), query `join_prefix=/_pi-roam/invite/` beside
   `name`, `bridge`, `channel_tickets`, `replace`. The upgrade answer carries `x-radius-origin`,
   `x-radius-join-url` and the forward templates.
 - **Channel principals** (`connection_open`): `{ kind: "user", id, organization_id, email?, joining?: true }`,

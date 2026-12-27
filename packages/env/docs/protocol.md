@@ -4,7 +4,7 @@ Version 1. The client starts `a-pi-env serve --token <hex>` (over `ssh`, or dire
 process's stdin and stdout. stderr is diagnostic text for logs only.
 
 `a-pi-env agent` serves the same byte stream over a Radius env channel instead of stdio ([agent.md](agent.md)): the
-client's text head `{"type":"a-pi-env","token":"<hex>"}` takes the place of `--token`, the client's binary messages are
+client's text head `{"type":"pi-env","token":"<hex>"}` takes the place of `--token`, the client's binary messages are
 stdin and the agent's binary messages are stdout (message boundaries carry no meaning), and the end of the channel is
 the end of stdin. Everything below applies unchanged; only sessions of the agent have the `forwards` operations.
 

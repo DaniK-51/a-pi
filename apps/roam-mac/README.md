@@ -931,7 +931,7 @@ no A-Pi) and puts back the user defaults it wrote.
 ## This Mac's a-pi-env
 
 Radius reaches this Mac through `a-pi-env agent`, a LaunchAgent that `a-pi-env install` writes, starts and removes. With
-the app installed, launchd starts the app's executable with `--a-pi-env-agent` and the agent's command, which it execs
+the app installed, launchd starts the app's executable with `--pi-env-agent` and the agent's command, which it execs
 before anything of the app runs (`PiEnvAgent.swift`): macOS then counts the agent as the app, with the app's
 permissions. Info.plist's `PiEnvAgent` tells a-pi-env that an app can do this. The app does nothing else about the agent
 (`packages/env/docs/agent.md`, "Services").

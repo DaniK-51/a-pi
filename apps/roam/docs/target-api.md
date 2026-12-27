@@ -2724,7 +2724,7 @@ which a watchdog kills when the worker dies without its close; on Windows only w
   listed them (a list read whole, and the listing's state) and enrolls one for an owner (`enroll`: a code with the
   install commands, beside `addMachine`); the owners' `RadiusMachines` (a machine's Settings: the same listing) removes
   one at Radius (with the sync on, its thing goes too); deleting the thing leaves the machine enrolled. Every channel
-  (`/v1/servers/<id>/connect`, `a-pi-server.client.v2`, the head `{ type: "a-pi-env", token }`, then a-pi-env's bytes) opens
+  (`/v1/servers/<id>/connect`, `pi-server.client.v2`, the head `{ type: "pi-env", token }`, then a-pi-env's bytes) opens
   on the server, through its relay socket (`<ticket> <token>` per connection): the connector's and each worker's
   (`RadiusTargets { workspace, machine }`, for the session's agent with Work there, answers the socket and its ticket),
   so workers never get the bearer. A refused upgrade says why from its own status (signed out, the session ended, the
@@ -6263,7 +6263,7 @@ and clears the returned buffer in `finally`; a caller that uses `get` directly c
 - **Remote access through Radius** (the Radius plugin, `remote.ts`): the switch "Remote access" in Settings
   → Radius (`remote`, `setRemote`; off until an owner turns it on: it opens the A-Pi to the owner's Radius account)
   keeps, while the A-Pi is signed in, one host link to Radius's relay (`wss://<gateway>/v1/servers/<server id>/connect`,
-  `a-pi-server.host.v6`, the sign-in's bearer fresh at each connect, `name` the A-Pi's name at Radius: the one an owner gave it
+  `pi-server.host.v6`, the sign-in's bearer fresh at each connect, `name` the A-Pi's name at Radius: the one an owner gave it
   in the same Settings (`remoteName`, `setRemoteName`: one line of at most 63 characters, emptied back to none), else
   the machine's host name; a rename while the link is up goes at once as `PUT /v1/servers/<server id>/name`, without
   a reconnect, one that fails or comes while the link is down with the next connect), `bridge=a-pi-host`,

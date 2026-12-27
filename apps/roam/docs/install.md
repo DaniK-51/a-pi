@@ -294,7 +294,7 @@ Radius's control plane serves a-pi-env's installers today (`radius/packages/cont
 `@danik-51/a-pi-env` package (every system's daemon) from npm, check its integrity, take one daemon out and run
 `a-pi-env install`. The switch:
 
-1. `mintPiServerEnrollment` (`radius/packages/control-plane/src/a-pi-servers.ts`) gives github.com/DaniK-51/a-pi's commands: done for `sh`
+1. `mintPiServerEnrollment` (`radius/packages/control-plane/src/pi-servers.ts`) gives github.com/DaniK-51/a-pi's commands: done for `sh`
    (`curl -fsSL https://github.com/DaniK-51/a-pi/roam/install.sh | PI_ENV_CODE=CODE sh -s -- --machine --gateway URL`); the PowerShell
    command stays Radius's `/a-pi-env/install.ps1`, shown as experimental in A-Pi and in Radius, until github.com/DaniK-51/a-pi has
    machine mode in `install.ps1`;
