@@ -11,11 +11,11 @@ themselves through Windows (below, "Updates"; ERNDL-1388).
 **The A-Pi is the default A-Pi on this PC, else a stand-in.** Once A-Pi Roam made the default A-Pi's data directory
 (`%LOCALAPPDATA%\A-Pi\pis\default`: `a-pi-roam` started it once), the app shows that A-Pi: it asks the A-Pi's server for its
 origin and owner links over A-Pi Roam's command channel on Windows, the server's named pipe, and believes an answer only
-once the pipe's holder proved it holds the key the server wrote into its data directory (`A-Pi.Core/LocalPiChannel.cs`;
+once the pipe's holder proved it holds the key the server wrote into its data directory (`Pi.Core/LocalPiChannel.cs`;
 A-Pi Roam's `apps/roam/src/local-pipe.ts`, ERNDL-1059); the app never starts or stops that A-Pi (`a-pi-roam start` does).
 Another A-Pi on this PC is chosen on the command line as `a-pi-roam` chooses it: `A-Pi.exe --a-pi dev` shows `a-pi-roam --a-pi
 dev`'s A-Pi, `A-Pi.exe --dir <path>` `a-pi-roam --dir <path>`'s (for a command line `a-pi-roam` refuses, the window says why in
-a dialog and closes; `A-Pi.Core/PiChoice.cs`), never the stand-in: the window waits for one that isn't running. The
+a dialog and closes; `Pi.Core/PiChoice.cs`), never the stand-in: the window waits for one that isn't running. The
 packaged app gets no command line from Start; its app execution alias gives it one: `a-pi-roam-dev-app --a-pi dev` (A-Pi Roam
 Dev), `a-pi-roam-app --a-pi dev` (A-Pi Roam). Restart to Update
 starts the new version on the same A-Pi. Without the default A-Pi, the app shows the host bridge's shared stand-in pages
@@ -26,7 +26,7 @@ page (the page with no sign-in: A-Pi Roam's signed-out script): a top bar marked
 the values it applied. Remote Pis come first (owner, 2026-12-01): the channel to a remote A-Pi comes beside them as a
 window's channel (ERNDL-1088, its Windows part ERNDL-1227; `IPiChannel`: the model of the page knows no other).
 
-**Signing in** is A-Pi Roam's own (`A-Pi.Core/PageSignIn.cs`; the window's states in `A-Pi.Core/WindowState.cs`, shared with
+**Signing in** is A-Pi Roam's own (`Pi.Core/PageSignIn.cs`; the window's states in `Pi.Core/WindowState.cs`, shared with
 the macOS app on ERNDL-1474): the web view keeps one sign-in per A-Pi in the origin's storage, as a browser does.
 The window opens the A-Pi's `/_pi-roam/signed-in` under the cover, checks the sign-in kept there, redeems an owner link
 from the channel only when none is kept or the A-Pi refused it, then loads the page's last known route (the A-Pi's root at
@@ -70,7 +70,7 @@ runs on its desktop.
 ```sh
 tools/vm setup             # once per VM: SSH, .NET 10 and the helpers in C:\Tools (--native-aot: and MSVC)
 tools/vm dev               # copy the sources into the VM, build (Debug), start the app on Windows' desktop
-tools/vm test              # A-Pi.Core's unit tests
+tools/vm test              # Pi.Core's unit tests
 tools/vm format            # dotnet format in the VM, the C# files it changed copied back (--check: only report)
 tools/vm ui-test           # the UI tests (they take the VM's screen)
 tools/vm publish           # Release with Native AOT (needs the MSVC Build Tools: tools/vm setup --native-aot)
@@ -97,12 +97,12 @@ owner's page, and the sign-in the web view keeps for the A-Pi (which lasts acros
 though, catches more without a GPU (QEMU), where the window's first frames come late.
 
 On a Windows PC, the same from the folder: `dotnet build A-Pi\A-Pi.csproj -r win-x64 -p:Platform=x64`, `dotnet test
-A-Pi.Core.Tests`, and with `PI_APP` naming the built `A-Pi.exe`, `dotnet test A-Pi.UITests --filter TestCategory!=Package`
+Pi.Core.Tests`, and with `PI_APP` naming the built `A-Pi.exe`, `dotnet test Pi.UITests --filter TestCategory!=Package`
 on the desktop (the package's tests install and remove packages: `tools/vm package-test`; `tools/vm` passes
 `-p:Platform` only to keep the VM's builds apart);
 `dotnet publish A-Pi\A-Pi.csproj -c Release -r win-x64 -p:Platform=x64` for the Native AOT build (with the MSVC Build
-Tools). `A-Pi.Core` has no Windows dependency, so its tests should run with any .NET 10 SDK (`dotnet test
-A-Pi.Core.Tests`); only Windows ran them so far: the Macs this was built on have no .NET SDK. `global.json` keeps every
+Tools). `Pi.Core` has no Windows dependency, so its tests should run with any .NET 10 SDK (`dotnet test
+Pi.Core.Tests`); only Windows ran them so far: the Macs this was built on have no .NET SDK. `global.json` keeps every
 command on .NET 10 (the newest 10.0 feature band installed): GitHub's Windows images also carry .NET 11, which `dotnet`
 would pick otherwise.
 
@@ -120,7 +120,7 @@ check` does not cover C#.
 How the tests are written (owner, 2026-11-27 and 2026-11-28; the macOS app follows the same rules):
 
 - A behaviour is tested in the lowest layer that can show it: the page's side in A-Pi Roam's browser tests, the app's
-  logic in `A-Pi.Core.Tests` without a screen, the rest in the UI tests.
+  logic in `Pi.Core.Tests` without a screen, the rest in the UI tests.
 - No test modes: tests use only what a person or the platform has (WebView2's own environment variables, Windows
   settings, put back afterwards).
 - Tests read what the page shows through its DevTools (opened by WebView2's own variable, never by the app) and the
@@ -135,7 +135,7 @@ How the tests are written (owner, 2026-11-27 and 2026-11-28; the macOS app follo
   the migration's review each new or changed rule was, by hand; a systematic run over the two state machines is open
   (ERNDL-1085).
 
-- **`A-Pi.Core.Tests`** (MSTest): the host bridge's shared conformance cases (`ConformanceTests.cs`: every page message
+- **`Pi.Core.Tests`** (MSTest): the host bridge's shared conformance cases (`ConformanceTests.cs`: every page message
   read as `conformance.json` expects, and every trace for any host and for the apps run through the model of the page,
   its state machine and the bridge's numbers and scripts), the safe areas and their JSON, the host bridge's messages and
   scripts and from which origin a message is taken, its calls into a web view (`WebViewBridgeTests.cs`: the scripts in
@@ -154,7 +154,7 @@ How the tests are written (owner, 2026-11-27 and 2026-11-28; the macOS app follo
   web view noted gone until the next need), each recovery once until a page is shown, across web views, then the
   fallback; the 8 s and Show anyway, the bridge silent). The model's later work runs on the test's own thread
   (`TestThread.cs`), and its waits (1 s, 5 s, 8 s) on the test's clock (`TestClock.cs`), never waited for with a sleep.
-- **`A-Pi.UITests`** (MSTest with FlaUI and Windows' hit test, on the app `PI_APP` names):
+- **`Pi.UITests`** (MSTest with FlaUI and Windows' hit test, on the app `PI_APP` names):
   - unpackaged, the window is named A-Pi Roam Dev (the dev variant);
   - the page loads and shows the values the app measured; its top bar stays clear of the caption buttons;
   - Windows answers caption only at the pixel the pointer rests on in the page's drag region, once the page answered it
@@ -218,7 +218,7 @@ How the tests are written (owner, 2026-11-27 and 2026-11-28; the macOS app follo
   usually runs N-1, which offers Restart to Update again; no network, a 404 and a bundle of another signer leave N-1,
   alone and without Restart to Update; removing the package keeps the data. Mutation-checked: no deferred registration
   (no Restart to Update), no `RegisterApplicationRestart` (the app is not started again), no check of the bundle's
-  identity (another signer's bundle staged); versions compared as text fail `A-Pi.Core.Tests`. Not caught end to end:
+  identity (another signer's bundle staged); versions compared as text fail `Pi.Core.Tests`. Not caught end to end:
   forgetting the last check once an update is staged (a fresh install has none to forget; the unit tests have it).
 - **By hand, at sign-off,** with a GPU: Snap Layouts on hover; F11 in and out; light and dark, the caption glyphs
   included; no flash and no jump while loading; 100, 150 and 200 % scaling and moving between screens; the text size
@@ -226,7 +226,7 @@ How the tests are written (owner, 2026-11-27 and 2026-11-28; the macOS app follo
 - **The page's side** of the bridge is A-Pi Roam's own, in the shared stand-in, exercised by the UI tests; A-Pi Roam's tests
   (`apps/roam/plugins/host-bridge/test/`) cover it.
 - **Not tested:** which failed loads mean the A-Pi is gone (`PageHost.Unreachable`, over WebView2's own error status,
-  which A-Pi.Core cannot name): the stand-in is never unreachable. A real channel comes with ERNDL-1088.
+  which Pi.Core cannot name): the stand-in is never unreachable. A real channel comes with ERNDL-1088.
 
 ## The package
 
@@ -239,7 +239,7 @@ manifest's `DisplayName` and the signer's CN; Start and Settings name the publis
 - `Package/variants.conf`: the two variants, each defined once (`PI_NAME_<variant>`, `PI_DISPLAY_NAME_<variant>`,
   `PI_ALIAS_<variant>`, `PI_LOGOS_<variant>`, `PI_ICON_<variant>`, `PI_FILE_<variant>`), read by `pack.ps1` and
   `verify.ps1` (through `Package/variant.ps1`), `tools/vm`, `Package/logos.sh` and `ci/` (through
-  `Package/variant.sh`), and the app (`A-Pi.Core/AppVariant.cs`, which embeds it).
+  `Package/variant.sh`), and the app (`Pi.Core/AppVariant.cs`, which embeds it).
 - `Package/AppxManifest.xml`: the manifest's template. `uap10:RuntimeBehavior="win32App"` with `mediumIL` and
   `runFullTrust`, so the app's writes to AppData and HKCU are real ones, its data in `%LocalAppData%\<its Name>` and
   not in the package's private folder, which an uninstall deletes; no `uap17:UpdateWhileInUse` (Windows would ignore
@@ -311,12 +311,12 @@ identity (its `Name` and `Publisher`, checked by the app and by Windows): A-Pi R
 A-Pi Roam to A-Pi Roam, never one to the other ("Variants", below).
 
 - **The feed** is the address in the `A-Pi.appinstaller` at the package's root (`AppInstaller/@Uri`; each channel's
-  build carries its own). The app reads the file at that address itself, within 30 s (`A-Pi.Core/UpdateFeed.cs`, as
+  build carries its own). The app reads the file at that address itself, within 30 s (`Pi.Core/UpdateFeed.cs`, as
   untrusted input: UTF-8, no DTD, at most 64 KB, App Installer's schema, its `MainBundle` this package's `Name` and
   `Publisher`, its own `Uri` the channel's, every address HTTPS, its version newer as four numbers, one `MainBundle`
   and nothing else): Windows' `CheckUpdateAvailabilityAsync` answers only for a package installed from an
   `.appinstaller`, and people install the bundle.
-- **The bundle's own identity** (`A-Pi.Core/BundleManifest.cs`; owner, 2026-12-07): before the download, the app reads
+- **The bundle's own identity** (`Pi.Core/BundleManifest.cs`; owner, 2026-12-07): before the download, the app reads
   the bundle's `AppxMetadata/AppxBundleManifest.xml` with three or four byte ranges (the file's last 64 KB, its
   central directory when they did not hold it, the manifest's entry) and downloads only a bundle that names this
   package's `Name` and `Publisher` at the feed's version: Windows installs any trusted bundle it is given, one of
@@ -324,7 +324,7 @@ A-Pi Roam to A-Pi Roam, never one to the other ("Variants", below).
   bundle and Windows' download with another; and a feed changed after the check, which App Installer reads again at
   Restart to Update (Windows then still requires the bundle to match that feed's `MainBundle`: measured, 0x8008020C).
   The app names itself to the host (`User-Agent: A-Pi/<version>`).
-- **When** (`A-Pi.Core/UpdateState.cs`): at launch when the last check is 4 h old or more, then every 4 h, one piece of
+- **When** (`Pi.Core/UpdateState.cs`): at launch when the last check is 4 h old or more, then every 4 h, one piece of
   work at a time (a Restart to Update asked during a check or a download waits for its end). The last check's time is
   `last-update-check` in the data folder, kept when a check ends with nothing to download; while an update is staged
   there is none, so every launch checks at once.
@@ -362,7 +362,7 @@ packaging, `tools/vm`, CI and the app read (as the macOS app's, its README's "Va
 | dl.earendil.com app and channels ("CI") | `a-pi-roam-windows-dev`: `nightly`, `test` | `a-pi-roam-windows`: `stable` |
 
 One build serves both: `dotnet publish` knows no variant, `pack.ps1 -Variant` packs it as one, and the running app
-knows its own by its package's `Name` (`A-Pi.Core/AppVariant.cs`, `A-Pi/AppPackage.cs`); every other package and an
+knows its own by its package's `Name` (`Pi.Core/AppVariant.cs`, `A-Pi/AppPackage.cs`); every other package and an
 unpackaged build are dev. Every local build is the dev variant: Debug builds, `tools/vm`'s packages and the tests'
 (`--variant public` packs A-Pi Roam). The test packages keep the test certificate's publisher (`O=Earendil Inc (test
 signing)`), so they are another identity than the signed ones of the same `Name`.
@@ -425,7 +425,7 @@ The decisions behind the jobs:
   nothing (owner, 2026-12-11: a test-signed package is another app to Windows, which never updates to a real one); its
   channel is `https://feed.invalid/a-pi-roam-windows-dev/unsigned/`, which never resolves. Pull requests run it (the dry
   run of the release's steps), and dispatches on other refs or with `channel=none`.
-- `sign` waits for the commit's scripts (`scripts`: shellcheck, shfmt, `ci/test.sh`) and tests (`test`: `A-Pi.Core.Tests`,
+- `sign` waits for the commit's scripts (`scripts`: shellcheck, shfmt, `ci/test.sh`) and tests (`test`: `Pi.Core.Tests`,
   `dotnet format --verify-no-changes`): a commit whose checks failed is never signed. `sign-test` waits for the build
   only, so a keyless run says what it built even when a test fails.
 - `channel-check`, after `scripts`, `test` and the build, asks the channel again (`ci/channel.sh`): `sign` and `symbols`
@@ -626,7 +626,7 @@ before the variants (`Earendil.PiDev`), which read its feed and get no update to
 
 ## How it is built
 
-- `A-Pi.Core/`: what the app decides without Windows (no Windows dependency): the safe areas (`SafeAreas.cs`), the host
+- `Pi.Core/`: what the app decides without Windows (no Windows dependency): the safe areas (`SafeAreas.cs`), the host
   bridge's app side (`HostBridge.cs`; the spec is ERNDL-1474, its wire format
   `apps/roam/plugins/host-bridge/spec/schemas.ts`), its calls into one web view through the web view's script runner
   (`WebViewBridge.cs`: the numbers, the scripts in order, the pointer's latest), the pointer as the page hears of it
@@ -653,7 +653,7 @@ before the variants (`Earendil.PiDev`), which read its feed and get no update to
   `CallDevToolsProtocolMethodAsync`; `PiWebView.cs` the web view's options (the A-Pi's profile), `WindowSubclass.cs` the
   app's hook into the window's procedure, `FirstFrame.cs` keeps the window cloaked until XAML drew its first frame,
   `FullScreenKey.cs` is F11, `PageCoverView.cs` the cover UI Automation sees, `App.xaml.cs` ends the app with one line
-  logged (`App.End`, also for work nobody awaits: `Unawaited` in A-Pi.Core, and work queued on the dispatcher:
+  logged (`App.End`, also for work nobody awaits: `Unawaited` in Pi.Core, and work queued on the dispatcher:
   `Queued.cs`), `PiDataDirectory.cs` an A-Pi's data directory by its real path (the key of an A-Pi on this PC's profile, the
   stand-in's for now), `StandInChannel.cs` the stand-in A-Pi (its pages: the shared stand-ins, the page and the page
   with no sign-in, linked into `StandIn/` by `A-Pi.csproj`), `AppPackage.cs` the package the app runs from (none
@@ -662,7 +662,7 @@ before the variants (`Earendil.PiDev`), which read its feed and get no update to
   leaves one line in `crash.log` in the app's data folder. A message of the page's that does not fit the bridge is
   reported to the debug output (`Trace`: a debugger or DebugView reads it), a fixed line naming its kind, never the
   page's text.
-- `A-Pi.UITests/`: the UI tests, their driver (`PiApp.cs`), their DevTools client (`DevTools.cs`), the stand-in page
+- `Pi.UITests/`: the UI tests, their driver (`PiApp.cs`), their DevTools client (`DevTools.cs`), the stand-in page
   as they read it (`StandIn.cs`) and the update tests' channel host (`FeedServer.cs`).
 - `tools/`: the dev loop (`vm`), what `setup` installs in Windows (`guest/`), the UI tests' run in the desktop session
   (`ui-test.ps1`) and the install of a test package (`install-package.ps1`), each holding the VM's lock while it runs

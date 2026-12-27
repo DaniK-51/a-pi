@@ -1,9 +1,9 @@
 // A stand-in Pi for the model's tests: the command channel (a HeldSocket answering a running Pi and a fresh owner link
-// on its port, which uses up the one before) and a server on 127.0.0.1. It takes the owner link's post as Pi Roam does
-// (a sign-in token for the current link's, a 403 for any other), answers `/_pi-roam/signed-in` as Pi Roam does (200 to
+// on its port, which uses up the one before) and a server on 127.0.0.1. It takes the owner link's post as A-Pi Roam does
+// (a sign-in token for the current link's, a 403 for any other), answers `/_pi-roam/signed-in` as A-Pi Roam does (200 to
 // a sign-in it gave and did not revoke, as `Bearer`; 401 otherwise, a document without one too), and answers every
-// other request with an empty document, as a Pi Roam server whose page has not rendered yet would look to the app,
-// which records the sign-in it read at its start (`window.signInAtStart`, as Pi Roam's page head reads it); and
+// other request with an empty document, as an A-Pi Roam server whose page has not rendered yet would look to the app,
+// which records the sign-in it read at its start (`window.signInAtStart`, as A-Pi Roam's page head reads it); and
 // (`/cut`: the start of one, then the connection reset; `/cut-once`: so the first time, then the empty document;
 // `/stall`: the start of one, never the rest; `/garbled`: the start of one, then what is no HTTP; `/redirect-loop`: a
 // redirect to itself; `/alert`: a document that alerts as it starts; `/attachment`: a file to save, `report.txt`;
@@ -13,7 +13,7 @@
 // `holdRedeems`, the owner links' posts, the first ones let through by `letRedeemsThrough`; `holdChecks`, a sign-in's
 // checks; `holdOwnerLinks`, the channel's owner links), its pages made unreachable (`resetPages`, all but the sign-in's
 // document), and its status said as a starting Pi's (`answerStarting`, which answers its commands so too). Its channel
-// answers other server commands, as the Radius plugin's, with what the test gives (`answer(_:with:)`), else as Pi Roam
+// answers other server commands, as the Radius plugin's, with what the test gives (`answer(_:with:)`), else as A-Pi Roam
 // answers a command it does not have (`unknown`). Once it acts as a Pi with the Radius plugin (`actAsRadiusPi`), it
 // answers the sign-in's commands as the plugin does: `radius-status` its sign-in, signed out until the test signs it in
 // (`approveRadiusSignIn`), as Radius would; `radius-logout` signed out.
@@ -56,7 +56,7 @@ final class TestPi: Sendable {
 		var cutOnce = false
 	}
 
-	/// Pi Roam's page that checks a sign-in (Pi Roam's `SIGNED_IN_PATH`), as Pi Roam names it: not the app's constant.
+	/// A-Pi Roam's page that checks a sign-in (A-Pi Roam's `SIGNED_IN_PATH`), as A-Pi Roam names it: not the app's constant.
 	static let signedIn = "/_pi-roam/signed-in"
 
 	/// The data directory the app is given.
@@ -86,7 +86,7 @@ final class TestPi: Sendable {
 					return
 						#"{"kind":"running","pid":4242,"workers":[],"port":\#(port),"version":"0.0.1","startedAt":1,"failing":[]}"#
 				}
-				// A command asked while the plugins load is answered with the status, as Pi Roam does.
+				// A command asked while the plugins load is answered with the status, as A-Pi Roam does.
 				if answers.starting.withLock({ $0 }) { return #"{"kind":"starting","pid":4242,"workers":[]}"# }
 				let name = TestPi.commandName(request)
 				if let name, let radius = answers.radiusAnswer(to: name) { return radius }
@@ -111,7 +111,7 @@ final class TestPi: Sendable {
 		answers.starting.withLock { $0 = on }
 	}
 
-	/// Has the channel answer the server command `name` with the line `answer` (none: as a command Pi Roam does not
+	/// Has the channel answer the server command `name` with the line `answer` (none: as a command A-Pi Roam does not
 	/// have).
 	func answer(_ name: String, with answer: String?) {
 		answers.commands.withLock { $0[name] = answer }
@@ -199,7 +199,7 @@ final class TestPi: Sendable {
 			}
 			if path == "/garbled" {
 				// The start of a document in a chunk, enough to commit, then a chunk that is none.
-				let start = "<!doctype html><title>Pi</title><div id=root></div>" + String(repeating: " ", count: 8192)
+				let start = "<!doctype html><title>A-Pi</title><div id=root></div>" + String(repeating: " ", count: 8192)
 				let head = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nTransfer-Encoding: chunked\r\n\r\n"
 				let chunk = String(start.utf8.count, radix: 16) + "\r\n" + start + "\r\n"
 				Loopback.write(Data((head + chunk).utf8), to: client)
@@ -247,7 +247,7 @@ final class TestPi: Sendable {
 	/// Answers with the start of a document, enough for it to commit, never the rest: after half a second it resets the
 	/// connection (`reset`), or it waits until the client closes it or the server stops.
 	private func start(_ client: Int32, reset: Bool) {
-		let start = "<!doctype html><title>Pi</title><div id=root></div>" + String(repeating: " ", count: 8192)
+		let start = "<!doctype html><title>A-Pi</title><div id=root></div>" + String(repeating: " ", count: 8192)
 		let head = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: \(start.utf8.count + 100_000)\r\n\r\n"
 		Loopback.write(Data((head + start).utf8), to: client)
 		guard reset else {
@@ -268,9 +268,9 @@ final class TestPi: Sendable {
 		setsockopt(client, SOL_SOCKET, SO_LINGER, &linger, socklen_t(MemoryLayout<linger>.size))
 	}
 
-	/// The empty document: it records the sign-in it read at its start, as Pi Roam's page head reads it.
+	/// The empty document: it records the sign-in it read at its start, as A-Pi Roam's page head reads it.
 	private static let emptyDocument = #"""
-		<!doctype html><title>Pi</title><script>
+		<!doctype html><title>A-Pi</title><script>
 		window.signInAtStart = localStorage.getItem("pi.sign-in");
 		</script><div id=root></div>
 		"""#
@@ -304,7 +304,7 @@ final class TestPi: Sendable {
 	var origin: URL { URL(string: "http://127.0.0.1:\(port)")! }
 
 	/// The owner link's post: reads its body, answers the sign-in token for the current link's token (`signIn(for:)`)
-	/// as Pi Roam does, 403 for any other.
+	/// as A-Pi Roam does, 403 for any other.
 	private func signIn(_ head: String, _ client: Int32) -> String {
 		// A body shorter than its Content-Length is refused, not read as far as it came.
 		let token = Loopback.body(after: head, from: client).flatMap {
@@ -359,7 +359,7 @@ final class TestPi: Sendable {
 		answers.silent.withLock { $0 += 1 }
 	}
 
-	/// Uses up the next owner link right after handing it out, as another `pi-roam` asking for one would.
+	/// Uses up the next owner link right after handing it out, as another `a-pi-roam` asking for one would.
 	func useUpNextLink() {
 		links.useUpNext()
 	}
@@ -412,7 +412,7 @@ final class TestPi: Sendable {
 		answers.holdingLinks.withLock { $0 = false }
 		// A wait that blocks a thread has a deadline of its own (README, "How the tests are written").
 		if listeners.wait(timeout: .now() + 10) == .timedOut {
-			Issue.record("the stand-in Pi's listeners did not stop")
+			Issue.record("the stand-in A-Pi's listeners did not stop")
 		}
 		channel.stopListening()
 	}
@@ -493,7 +493,7 @@ private final class ChannelAnswers: Sendable {
 	}
 }
 
-/// The owner links a TestPi hands out, as Pi Roam does: each one asked for makes the one before used up; a token is
+/// The owner links a TestPi hands out, as A-Pi Roam does: each one asked for makes the one before used up; a token is
 /// redeemed once.
 private final class Links: Sendable {
 	private let prefix: String
@@ -523,7 +523,7 @@ private final class Links: Sendable {
 	func next() -> String {
 		state.withLock { state in
 			let given = state.issue(prefix: prefix)
-			// Another `pi-roam` asking for a link right after the app: the app's is used up before it posts it.
+			// Another `a-pi-roam` asking for a link right after the app: the app's is used up before it posts it.
 			if state.toUseUp > 0 {
 				state.toUseUp -= 1
 				_ = state.issue(prefix: prefix)

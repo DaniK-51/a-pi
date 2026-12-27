@@ -1,10 +1,10 @@
-// The pi-roam command the app runs to list this Mac's Pis (PiRoamCommand.swift), on a payload the test makes
-// (StandInRuntime, Support/StandInRuntime.swift), whose stand-in Node acts as `pi-roam list --json`: a Release app runs
-// its runtime copy's pi-roam with the copy's Node, in the app's own environment, from the home folder, its output kept;
+// The a-pi-roam command the app runs to list this Mac's Pis (PiRoamCommand.swift), on a payload the test makes
+// (StandInRuntime, Support/StandInRuntime.swift), whose stand-in Node acts as `a-pi-roam list --json`: a Release app runs
+// its runtime copy's a-pi-roam with the copy's Node, in the app's own environment, from the home folder, its output kept;
 // a Debug build runs its checkout's `apps/roam/src/bin.ts` from source with the first Node on the login shell's `PATH`
 // (a folder or a socket named `node` is none, a link to one is), else Homebrew's, in that environment, read once; every
-// pi-roam runs with its home folder (the app's) as `HOME`; a checkout without Pi Roam fails, and so does no Node, which
-// is looked for again; with neither payload nor checkout there is no pi-roam; the app's pi-roam is its payload's, else
+// a-pi-roam runs with its home folder (the app's) as `HOME`; a checkout without A-Pi Roam fails, and so does no Node, which
+// is looked for again; with neither payload nor checkout there is no a-pi-roam; the app's a-pi-roam is its payload's, else
 // its Info.plist's `PiCheckout`, else none.
 
 import Darwin
@@ -20,7 +20,7 @@ import Testing
 		return home.hasSuffix("/") ? String(home.dropLast()) : home
 	}
 
-	/// A checkout in the folder of `fixture`, with Pi Roam's command if `withPiRoam`.
+	/// A checkout in the folder of `fixture`, with A-Pi Roam's command if `withPiRoam`.
 	private static func checkout(in fixture: StandInRuntime, withPiRoam: Bool = true) throws -> URL {
 		let checkout = fixture.folder.appending(path: "checkout", directoryHint: .isDirectory)
 		let src = checkout.appending(path: "apps/roam/src", directoryHint: .isDirectory)
@@ -73,8 +73,8 @@ import Testing
 	}
 
 	@Test func everyPiRoamRunsWithItsHomeFolderAsHome() async throws {
-		// The app finds the default Pi under its home folder (`CFFIXED_USER_HOME` moves it), Pi Roam under `HOME`: a
-		// login shell's HOME elsewhere is not Pi Roam's. A home of the test's own, for both programs: the one given,
+		// The app finds the default Pi under its home folder (`CFFIXED_USER_HOME` moves it), A-Pi Roam under `HOME`: a
+		// login shell's HOME elsewhere is not A-Pi Roam's. A home of the test's own, for both programs: the one given,
 		// not the app's.
 		let fixture = try StandInRuntime()
 		defer { fixture.done() }
@@ -233,21 +233,21 @@ import Testing
 		let checkout = try bundle("checkout", ["PiCheckout": "/Users/x/pi/apps/roam-mac/../.."])
 		let program = PiRoamCommand.forApp(payload: payload, copies: copies, bundle: checkout).program
 		guard case .runtime(let found, let foundCopies) = program else {
-			Issue.record("a payload's pi-roam is its copy's, not \(program)")
+			Issue.record("a payload's a-pi-roam is its copy's, not \(program)")
 			return
 		}
 		#expect(found == payload)
 		#expect(foundCopies === copies)
 		let fromCheckout = PiRoamCommand.forApp(payload: nil, copies: copies, bundle: checkout).program
 		guard case .checkout(let folder) = fromCheckout else {
-			Issue.record("a checkout's pi-roam is its checkout's, not \(fromCheckout)")
+			Issue.record("a checkout's a-pi-roam is its checkout's, not \(fromCheckout)")
 			return
 		}
 		#expect(folder.path(percentEncoded: false) == "/Users/x/pi/", "standardized")
 		for empty in [try bundle("empty", ["PiCheckout": ""]), try bundle("none", [:])] {
 			let program = PiRoamCommand.forApp(payload: nil, copies: copies, bundle: empty).program
 			guard case .none = program else {
-				Issue.record("no checkout named, no pi-roam, not \(program)")
+				Issue.record("no checkout named, no a-pi-roam, not \(program)")
 				continue
 			}
 		}

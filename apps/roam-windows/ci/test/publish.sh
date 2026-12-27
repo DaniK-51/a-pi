@@ -11,7 +11,7 @@
 
 sha="$(printf 'a%.0s' {1..40})"
 version=2026.1210.314.0
-bundle="Pi-Roam-Dev_$version.msixbundle"
+bundle="A-Pi-Roam-Dev_$version.msixbundle"
 # The stand-in's channel publish publishes to.
 channel_path=pi-roam-windows-dev/nightly
 # The release's publisher, which publish.sh is given; and the identity and publisher the channel's file names.
@@ -25,10 +25,10 @@ publish() {
 	local out="$scratch/out" channel="$dl/$channel_path" request=()
 	mkdir -p "$out"
 	echo "a bundle" >"$out/$bundle"
-	cat >"$out/Pi.appinstaller" <<-FEED
+	cat >"$out/A-Pi.appinstaller" <<-FEED
 		<?xml version="1.0" encoding="utf-8"?>
 		<AppInstaller xmlns="http://schemas.microsoft.com/appx/appinstaller/2021" Version="$version"
-		  Uri="$channel/Pi.appinstaller">
+		  Uri="$channel/A-Pi.appinstaller">
 		  <MainBundle Name="$feed_name"
 		    Publisher="$feed_publisher"
 		    Version="$version" Uri="$channel/files/$bundle" />
@@ -38,7 +38,7 @@ publish() {
 	[ "${1:-}" = "no token" ] ||
 		request=(ACTIONS_ID_TOKEN_REQUEST_URL="$dl/token?api-version=2.0" ACTIONS_ID_TOKEN_REQUEST_TOKEN=request)
 	env ${request[@]+"${request[@]}"} \
-		ci/publish.sh "$out/${2:-$bundle}" "$out/Pi.appinstaller" "$channel/Pi.appinstaller" "$sha" "$release_publisher"
+		ci/publish.sh "$out/${2:-$bundle}" "$out/A-Pi.appinstaller" "$channel/A-Pi.appinstaller" "$sha" "$release_publisher"
 }
 
 test_the_bundle_goes_first_then_the_feed_each_with_a_token_of_its_own_and_a_503_is_tried_again() {
@@ -48,7 +48,7 @@ test_the_bundle_goes_first_then_the_feed_each_with_a_token_of_its_own_and_a_503_
 	echo 503 >"$scratch/dl/failures/$bundle"
 	expect_success publish | grep -qF "has $sha, version $version" || fail "no publish confirmed"
 	[ "$(sed -n 's/^PUT \([^ ]*\) .*/\1/p' "$scratch/dl/log")" = "$(printf '%s\n' "$channel/files/$bundle" \
-		"$channel/files/$bundle" "$channel/Pi.appinstaller")" ] || fail "PUTs: $(cat "$scratch/dl/log")"
+		"$channel/files/$bundle" "$channel/A-Pi.appinstaller")" ] || fail "PUTs: $(cat "$scratch/dl/log")"
 	[ "$(sed -n 's/^PUT .* Bearer \([^ ]*\) .*/\1/p' "$scratch/dl/log" | sort -u | wc -l | tr -d ' ')" = 3 ] ||
 		fail "tokens reused: $(cat "$scratch/dl/log")"
 	[ "$(grep -c "^token $dl\$" "$scratch/dl/log")" = 3 ] || fail "tokens: $(cat "$scratch/dl/log")"
@@ -61,7 +61,7 @@ test_another_failure_fails_at_once_and_publishes_no_feed() {
 	mkdir -p "$scratch/dl/failures"
 	echo 409 >"$scratch/dl/failures/$bundle"
 	expect_failure "PUT $dl/pi-roam-windows-dev/nightly/files/$bundle: 409" publish
-	! grep -q Pi.appinstaller "$scratch/dl/log" || fail "a feed was published"
+	! grep -q A-Pi.appinstaller "$scratch/dl/log" || fail "a feed was published"
 }
 
 test_a_channel_another_run_moved_fails() {
@@ -75,7 +75,7 @@ test_a_channel_another_run_moved_fails() {
 test_a_feed_dl_serves_otherwise_than_published_fails() {
 	stand_in_dl
 	mkdir -p "$scratch/dl/pi-roam-windows-dev/nightly"
-	echo "<AppInstaller/>" >"$scratch/dl/pi-roam-windows-dev/nightly/Pi.appinstaller.serve"
+	echo "<AppInstaller/>" >"$scratch/dl/pi-roam-windows-dev/nightly/A-Pi.appinstaller.serve"
 	expect_failure "is not the file published" publish
 }
 
@@ -83,11 +83,11 @@ test_what_it_cannot_tie_to_this_bundle_or_run_is_refused_before_any_request() {
 	stand_in_dl
 	cp /dev/null "$scratch/dl/log"
 	mkdir -p "$scratch/out"
-	echo other >"$scratch/out/Pi-Roam-Dev_2026.1210.315.0.msixbundle"
-	expect_failure "does not name $dl/pi-roam-windows-dev/nightly/files/Pi-Roam-Dev_2026.1210.315.0.msixbundle" \
-		publish "" Pi-Roam-Dev_2026.1210.315.0.msixbundle
-	echo other >"$scratch/out/Pi-Roam-Dev.msixbundle"
-	expect_failure "is no dev bundle of pack.ps1's" publish "" Pi-Roam-Dev.msixbundle
+	echo other >"$scratch/out/A-Pi-Roam-Dev_2026.1210.315.0.msixbundle"
+	expect_failure "does not name $dl/pi-roam-windows-dev/nightly/files/A-Pi-Roam-Dev_2026.1210.315.0.msixbundle" \
+		publish "" A-Pi-Roam-Dev_2026.1210.315.0.msixbundle
+	echo other >"$scratch/out/A-Pi-Roam-Dev.msixbundle"
+	expect_failure "is no dev bundle of pack.ps1's" publish "" A-Pi-Roam-Dev.msixbundle
 	# The other variant's bundle, and a bundle of the earlier package's name.
 	echo other >"$scratch/out/Pi-Roam_$version.msixbundle"
 	expect_failure "is no dev bundle of pack.ps1's" publish "" "Pi-Roam_$version.msixbundle"

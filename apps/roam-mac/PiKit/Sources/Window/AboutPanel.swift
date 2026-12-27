@@ -1,4 +1,4 @@
-// The About Pi Roam panel (About Pi Roam in the app menu, AppCommands.swift): AppKit's standard About panel with a
+// The About A-Pi Roam panel (About A-Pi Roam in the app menu, AppCommands.swift): AppKit's standard About panel with a
 // License link to Pi's repository below the copyright (Info.plist's NSHumanReadableCopyright, "Earendil"). The standard
 // panel draws its credits above its copyright line, so the copyright goes into the credits, the link below it, and the
 // panel's own copyright line stays empty.

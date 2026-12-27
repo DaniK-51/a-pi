@@ -3,7 +3,7 @@
 # scripts/publish-cli.sh (ERNDL-1827), against a stand-in of dl and of GitHub's token endpoint
 # (scripts/test/stand-in-dl.py): every piece the manifest names, then the manifest, stored as published, with tokens
 # for dl's origin; any other answer than 2xx or 5xx fails at once and publishes no manifest; a manifest of another
-# commit, of format 1 (its Pi Roam piece `pieces.p4`, a build older than the piece's renaming) or of the format "2" (a
+# commit, of format 1 (its A-Pi Roam piece `pieces.p4`, a build older than the piece's renaming) or of the format "2" (a
 # string), or a piece missing or not as the manifest gives it, fails before anything is uploaded; a channel another run
 # moved fails it, and so does a manifest dl serves otherwise than published. The requests themselves (a token each, an
 # answer of 5xx tried again) are scripts/dl-request.sh's, which scripts/test/publish-app.sh tests.
@@ -20,7 +20,7 @@ piece_line() {
 }
 
 # A channel folder as `pieces:roam:local` writes it, in $scratch/out, for commit $1 (this test's by default), its
-# `format` the JSON $2 (2 by default; 1 names the Pi Roam piece `p4` and its file `p4-<build>.tar.gz`, ${pieces[0]}
+# `format` the JSON $2 (2 by default; 1 names the A-Pi Roam piece `p4` and its file `p4-<build>.tar.gz`, ${pieces[0]}
 # from then on).
 pieces_folder() {
 	local name format="${2:-2}" key=a-pi-roam
@@ -85,7 +85,7 @@ test_a_manifest_of_another_commit_fails_before_any_upload() {
 test_a_manifest_of_another_format_fails_before_any_upload() {
 	local format
 	stand_in_dl
-	# The string "2" first: format 1 renames the Pi Roam piece from then on.
+	# The string "2" first: format 1 renames the A-Pi Roam piece from then on.
 	for format in '"2"' 1; do
 		pieces_folder "$sha" "$format"
 		expect_failure "is of format $format, not 2" publish

@@ -1,6 +1,6 @@
 // The app target: only the entry point and the app's assets (the icon, the accent colour). Everything else is in the
 // PiKit package (PiKit/). Windows showing the page of a Pi, each on its Pi, its scene value, which SwiftUI restores at
-// relaunch: a new window shows the default Pi; File › New Window opens another (Pi Roam is a multi-window app), the
+// relaunch: a new window shows the default Pi; File › New Window opens another (A-Pi Roam is a multi-window app), the
 // windows of one Pi sharing its one sign-in. The menu bar item (PiKit's MenuBarItem.swift, made by the app's delegate)
 // lists the Pis with their switches, the default Pi's Radius sign-in, the updates and Quit; its sign-in opens the
 // person's browser (PiKit's BrowserSignIn.swift). At launch SwiftUI opens the default window unless it restored
@@ -37,7 +37,7 @@ struct PiApp: App {
 	}
 
 	var body: some Scene {
-		WindowGroup("Pi Roam", id: "pi", for: PiWindow.Value.self) { $value in
+		WindowGroup("A-Pi Roam", id: "pi", for: PiWindow.Value.self) { $value in
 			PiWindow(value: $value)
 				.environment(delegate.localPis)
 				.environment(delegate.appMove)

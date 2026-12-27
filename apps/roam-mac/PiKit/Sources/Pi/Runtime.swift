@@ -1,4 +1,4 @@
-// The copies of the app's payload the Pi runs from (ERNDL-1375): Node and Pi Roam, which the app carries in
+// The copies of the app's payload the Pi runs from (ERNDL-1375): Node and A-Pi Roam, which the app carries in
 // `Contents/Resources/runtime/`, never run from the bundle (ERNDL-1197, Q7: an update swaps the bundle while the Pi
 // runs). The payload is copied into `<root>/<key>/`, the key being the sha256 of its manifest (`MANIFEST`, written by
 // `scripts/sign-app.sh`: one line `<sha256> <size> <path>` per file), so an unchanged payload is never copied twice.
@@ -6,7 +6,7 @@
 // bundle makes a copy again); besides the copies it holds the lock below. A copy touches nothing there but its own
 // staging folders and its key's folder. The app's own updates (Sparkle) replace the bundle and use no copy.
 //
-// The copy is a clone of the payload's folder: one `clonefile`, under 1 s for Pi Roam's 28,000 files on an M2, where
+// The copy is a clone of the payload's folder: one `clonefile`, under 1 s for A-Pi Roam's 28,000 files on an M2, where
 // cloning them one by one took 12 s. Across volumes, where APFS cannot clone, it is copied file by file instead
 // (`copyItem`: 97 s from the app's mounted, compressed DMG on an M2, measured before the payload carried pi-env's
 // daemons), and then every file's hash is checked too: a copy file by file is no snapshot of a folder an update may
@@ -24,7 +24,7 @@ import Foundation
 /// Node's path in a payload.
 private let nodePath = "node/bin/node"
 
-/// The pi-roam command's path in a payload.
+/// The a-pi-roam command's path in a payload.
 private let piRoamPath = "a-pi-roam/node_modules/@danik-51/a-pi-roam/dist/a-pi-roam.js"
 
 /// A copy of the payload, ready to run.
@@ -41,13 +41,13 @@ struct RuntimeCopy: Sendable, Equatable {
 	/// The copy's Node.
 	var node: URL { directory.appending(path: nodePath, directoryHint: .notDirectory) }
 
-	/// The copy's pi-roam command, which the copy's Node runs.
+	/// The copy's a-pi-roam command, which the copy's Node runs.
 	var roam: URL { directory.appending(path: piRoamPath, directoryHint: .notDirectory) }
 }
 
 /// Which build a payload is, as `scripts/payload.sh` writes it into its `build.json`.
 struct RuntimeBuild: Sendable, Equatable, Decodable {
-	/// The commit the app and its Pi Roam were built from, with `-dirty` when the checkout had changes.
+	/// The commit the app and its A-Pi Roam were built from, with `-dirty` when the checkout had changes.
 	let commit: String
 	/// When that commit was made, UTC.
 	let committedAt: Date
@@ -62,7 +62,7 @@ enum RuntimeCopyError: Error, Equatable {
 	/// A line of the manifest is not `<sha256> <size> <path>` with a relative path inside the payload, listed once
 	/// (1-based).
 	case badManifest(line: Int)
-	/// The manifest does not list a file every copy needs: its build, Node or Pi Roam.
+	/// The manifest does not list a file every copy needs: its build, Node or A-Pi Roam.
 	case incompleteManifest(String)
 	/// The copy lacks a file the manifest lists.
 	case missing(String)
@@ -84,7 +84,7 @@ enum RuntimeCopyError: Error, Equatable {
 /// The copy of `payload` in `root`, made now unless it is there: `payload` is a folder with a `MANIFEST`, `root` the
 /// folder that keeps the copies (made when missing, and kept out of Time Machine).
 ///
-/// It blocks: about 1 s for Pi Roam's payload on an M2, and longer while another process copies; never call it on
+/// It blocks: about 1 s for A-Pi Roam's payload on an M2, and longer while another process copies; never call it on
 /// the main actor. Read whole, the manifest is a 4.3 MB block that malloc keeps dirty once freed (measured), so the key
 /// is hashed in pieces and the manifest is read whole only to make a copy.
 func copyRuntime(from payload: URL, into root: URL) throws -> RuntimeCopy {
@@ -165,7 +165,7 @@ private struct ManifestEntry {
 /// The manifest's files by path, relative to the payload.
 ///
 /// Each line is a lowercase hex sha256, a size and a path that is relative, stays inside the payload and is listed
-/// once; the build, Node and Pi Roam are among them. The manifest is the bundle's, sealed by its signature, but one
+/// once; the build, Node and A-Pi Roam are among them. The manifest is the bundle's, sealed by its signature, but one
 /// that could name a file elsewhere or run nothing is refused all the same.
 private func manifestEntries(_ manifest: Data) throws -> [String: ManifestEntry] {
 	var entries: [String: ManifestEntry] = [:]
@@ -210,7 +210,7 @@ private func clone(_ source: URL, to destination: URL) throws -> Bool {
 /// Checks that `copy` holds every file of `entries` with its size, and no other file or link besides the manifest;
 /// answers its executable files.
 private func check(_ copy: URL, against entries: [String: ManifestEntry]) throws -> [String] {
-	// The URL enumerator with its keys prefetched: 0.3 s for Pi Roam's 28,000 files, where the path enumerator's
+	// The URL enumerator with its keys prefetched: 0.3 s for A-Pi Roam's 28,000 files, where the path enumerator's
 	// attributes took 4 s.
 	let keys: Set<URLResourceKey> = [.isRegularFileKey, .isDirectoryKey, .fileSizeKey, .isExecutableKey]
 	guard
@@ -233,7 +233,7 @@ private func check(_ copy: URL, against entries: [String: ManifestEntry]) throws
 	return executables
 }
 
-/// Checks every file of `entries` in `copy` against its sha256: for a copy made file by file (6 s for Pi Roam's
+/// Checks every file of `entries` in `copy` against its sha256: for a copy made file by file (6 s for A-Pi Roam's
 /// payload).
 private func checkHashes(_ copy: URL, against entries: [String: ManifestEntry]) throws {
 	for (path, entry) in entries {

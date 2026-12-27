@@ -24,9 +24,9 @@ import Testing
 		static let bundleID = "com.earendil.pi-roam.dev"
 
 		/// A fixture of an app named `name`.
-		init(name: String = "Pi-\(UUID().uuidString).app") throws {
+		init(name: String = "A-Pi-\(UUID().uuidString).app") throws {
 			self.name = name
-			let binary = app.appending(path: "Contents/MacOS/Pi")
+			let binary = app.appending(path: "Contents/MacOS/A-Pi")
 			try FileManager.default.createDirectory(
 				at: binary.deletingLastPathComponent(), withIntermediateDirectories: true)
 			try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: true)
@@ -114,7 +114,7 @@ import Testing
 		let moved = try await fixture.move()
 		#expect(moved.standardizedFileURL == fixture.moved.standardizedFileURL)
 		#expect(fixture.destinationNames == [fixture.name], "no staging copy left")
-		let binary = moved.appending(path: "Contents/MacOS/Pi")
+		let binary = moved.appending(path: "Contents/MacOS/A-Pi")
 		#expect(try String(contentsOf: binary, encoding: .utf8) == "the app")
 		let carried = [moved, binary, fixture.app].map { isQuarantined($0.path(percentEncoded: false)) }
 		#expect(carried == [false, false, true], "the copy without its quarantine, the original as it was")
@@ -130,7 +130,7 @@ import Testing
 	}
 
 	// An app of another bundle id under this app's name never goes to the Trash: p2's, the other variant's, a nightly of
-	// dl's `pi-mac-dev` (`com.earendil.pi.dev`, installed as `Pi Roam.app`); nil: a folder of that name that is no app
+	// dl's `pi-mac-dev` (`com.earendil.pi.dev`, installed as `A-Pi Roam.app`); nil: a folder of that name that is no app
 	// (no Info.plist, no bundle id).
 	@Test(arguments: ["com.earendil.pi", "com.earendil.pi-roam", "com.earendil.pi.dev", nil] as [String?])
 	func anotherAppThereIsLeftAsItIsAndStopsTheMove(_ bundleID: String?) async throws {
@@ -147,13 +147,13 @@ import Testing
 
 	// The dev and the public app have names and bundle ids of their own, so either moves beside the other, which stays.
 	@Test func theOtherVariantBesideItStays() async throws {
-		let dev = try Fixture(name: "Pi Roam Dev.app")
+		let dev = try Fixture(name: "A-Pi Roam Dev.app")
 		defer { dev.done() }
-		let other = dev.destination.appending(path: "Pi Roam.app", directoryHint: .isDirectory)
+		let other = dev.destination.appending(path: "A-Pi Roam.app", directoryHint: .isDirectory)
 		try Fixture.info(at: other, bundleID: "com.earendil.pi-roam")
 		try Data("public".utf8).write(to: other.appending(path: "public"))
 		_ = try await dev.move()
-		#expect(Set(dev.destinationNames) == ["Pi Roam Dev.app", "Pi Roam.app"], "both side by side")
+		#expect(Set(dev.destinationNames) == ["A-Pi Roam Dev.app", "A-Pi Roam.app"], "both side by side")
 		#expect(
 			FileManager.default.fileExists(atPath: other.appending(path: "public").path(percentEncoded: false)),
 			"the other untouched")
@@ -224,7 +224,7 @@ import Testing
 	/// is said as given: AppMoveTests).
 	private static let reasons: [(error: AppMoveError, reason: String)] = [
 		(
-			.running(URL(filePath: "/Applications/Pi Roam.app", directoryHint: .isDirectory)),
+			.running(URL(filePath: "/Applications/A-Pi Roam.app", directoryHint: .isDirectory)),
 			"Quit the \(AppName.display) app in /Applications first."
 		)
 	]
@@ -236,16 +236,16 @@ import Testing
 
 	// The owner's words (2026-12-15): what is in the way, named as the Finder shows it, and what to do.
 	@Test func anotherAppInTheWayIsNamedAsTheFinderShowsItWithWhatToDo() throws {
-		// Another app under this app's name: "Pi Roam.app" in a folder "Applications", its extension hidden as the
+		// Another app under this app's name: "A-Pi Roam.app" in a folder "Applications", its extension hidden as the
 		// Finder hides an app's.
-		var other = fixture.destination.appending(path: "Pi Roam.app", directoryHint: .isDirectory)
+		var other = fixture.destination.appending(path: "A-Pi Roam.app", directoryHint: .isDirectory)
 		try FileManager.default.createDirectory(at: other, withIntermediateDirectories: true)
 		var hidden = URLResourceValues()
 		hidden.hasHiddenExtension = true
 		try other.setResourceValues(hidden)
 		#expect(
 			AppMoveError.otherApp(other, bundleID: "com.earendil.pi").localizedDescription
-				== "Another app named “Pi Roam” is already in Applications. Move it to the Trash or rename it, then open \(AppName.display) again."
+				== "Another app named “A-Pi Roam” is already in Applications. Move it to the Trash or rename it, then open \(AppName.display) again."
 		)
 	}
 }

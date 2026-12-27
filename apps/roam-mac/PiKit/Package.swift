@@ -1,5 +1,5 @@
 // swift-tools-version: 6.2
-// Everything of the macOS app but its app target: the window, the command channel to the running Pi Roam, the host
+// Everything of the macOS app but its app target: the window, the command channel to the running A-Pi Roam, the host
 // bridge, the safe areas and the strings. The Xcode project (../Pi.xcodeproj) has only the app and UI-test targets and
 // depends on this package's library. `swift build` and `swift test` work here without the project.
 

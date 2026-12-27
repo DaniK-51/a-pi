@@ -8,13 +8,13 @@
 # alone, WinUI found none of its own and the app crashed at start, measured).
 #   pack.ps1 -Publish <folder>[,<folder>...] [-Variant dev|public] -Version <YYYY.MMDD.HHMM.0> -Publisher <subject>
 #     -Out <folder> [-Channel https://dl.earendil.com/<dl app>/<channel>/]
-# Each folder's architecture is its Pi.exe's (its PE header). Variant is dev unless given. Publisher is the subject of
+# Each folder's architecture is its A-Pi.exe's (its PE header). Variant is dev unless given. Publisher is the subject of
 # the certificate sign.ps1 signs with: Windows refuses a package whose Publisher is not its signer's subject. Writes to
-# Out (emptied first), <file> the variant's PI_FILE (Pi-Roam-Dev, Pi-Roam):
+# Out (emptied first), <file> the variant's PI_FILE (A-Pi-Roam-Dev, A-Pi-Roam):
 #   <file>_<version>.msixbundle, packages\<file>_<version>_<arch>.msix
 # and prints each file's size; this script alone names the bundle. With a channel, the address of its folder (ending
-# in /), also Pi.appinstaller, the channel's App Installer file (Pi.appinstaller in this folder is its template), its
-# own address <Channel>Pi.appinstaller, naming this bundle at <Channel>files/<file>_<version>.msixbundle, published
+# in /), also A-Pi.appinstaller, the channel's App Installer file (A-Pi.appinstaller in this folder is its template), its
+# own address <Channel>A-Pi.appinstaller, naming this bundle at <Channel>files/<file>_<version>.msixbundle, published
 # after the bundle: dl.earendil.com's layout (ERNDL-1608). Every package carries the same file at its root, where the
 # app reads its channel's feed address (ERNDL-1388). Without a channel the packages name no feed: a development
 # package, which never updates.
@@ -82,10 +82,10 @@ function Manifest([string]$Architecture, [string]$Path) {
 $bundleName = "$($own.File)_$Version.msixbundle"
 
 # The channel's App Installer file: the template with the feed's address and this bundle's identity and address.
-$feed = Join-Path $work 'Pi.appinstaller'
+$feed = Join-Path $work 'A-Pi.appinstaller'
 if ($Channel) {
-  $installer = Template 'Pi.appinstaller'
-  $installer.AppInstaller.Uri = "${Channel}Pi.appinstaller"
+  $installer = Template 'A-Pi.appinstaller'
+  $installer.AppInstaller.Uri = "${Channel}A-Pi.appinstaller"
   $installer.AppInstaller.Version = $Version
   $main = $installer.AppInstaller.MainBundle
   $main.Name = $own.Name
@@ -99,7 +99,7 @@ if ($Channel) {
 RunSdkTool makepri @('createconfig', '/cf', "$work\priconfig.xml", '/dq', 'en-US', '/pv', '10.0.0', '/o')
 
 foreach ($folder in $Publish) {
-  $arch = Architecture (Join-Path $folder 'Pi.exe')
+  $arch = Architecture (Join-Path $folder 'A-Pi.exe')
   $layout = Join-Path $work $arch
   # A second folder of the same architecture would be copied into the first's layout.
   if (Test-Path -LiteralPath $layout) { throw "two publish folders for $arch" }

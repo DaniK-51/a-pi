@@ -111,7 +111,7 @@ import Testing
 			window.pi.refusals = 1
 			try await window.signIn()
 			#expect(window.pi.connection.links == 2 && window.pi.posts == 2 && window.pi.redeemed.count == 1)
-			#expect(!window.view.shown.contains(.waitingForPi), "a fresh link at once, not after the wait for a Pi")
+			#expect(!window.view.shown.contains(.waitingForPi), "a fresh link at once, not after the wait for an A-Pi")
 		}
 	}
 
@@ -159,7 +159,7 @@ import Testing
 	{
 		try await window { window in
 			window.pi.connection.answer = nil
-			try await until("waiting for the Pi") { window.state == .waitingForPi }
+			try await until("waiting for the A-Pi") { window.state == .waitingForPi }
 			let asks = window.pi.connection.asks
 			window.model.askAgain()
 			#expect(window.state == .connecting, "asking at once, not at the end of the wait's second")
@@ -167,7 +167,7 @@ import Testing
 			// The wait it ended counts no more: one wait between two asks, so four more take three seconds at least.
 			let since = ContinuousClock.now
 			try await until("four more asks") { window.pi.connection.asks >= asks + 5 }
-			#expect(ContinuousClock.now - since >= .milliseconds(2900), "one wait for the Pi at a time")
+			#expect(ContinuousClock.now - since >= .milliseconds(2900), "one wait for the A-Pi at a time")
 		}
 	}
 
@@ -175,7 +175,7 @@ import Testing
 		try await window { window in
 			window.pi.connection.waiting = .every(.seconds(2))
 			window.pi.connection.answer = nil
-			try await until("waiting for the Pi") { window.state == .waitingForPi }
+			try await until("waiting for the A-Pi") { window.state == .waitingForPi }
 			let asks = window.pi.connection.asks
 			let since = ContinuousClock.now
 			try await until("two more asks") { window.pi.connection.asks >= asks + 2 }
@@ -193,7 +193,7 @@ import Testing
 		window.run()
 		var failure: (any Error)?
 		do {
-			try await until("waiting for the Pi") { window.state == .waitingForPi && clock.sleeping == 1 }
+			try await until("waiting for the A-Pi") { window.state == .waitingForPi && clock.sleeping == 1 }
 			try await body(window, clock)
 		} catch {
 			failure = error
@@ -280,7 +280,7 @@ import Testing
 		window.run()
 		var failure: (any Error)?
 		do {
-			try await until("waiting for the Pi") { window.state == .waitingForPi && clock.sleeping == 1 }
+			try await until("waiting for the A-Pi") { window.state == .waitingForPi && clock.sleeping == 1 }
 			window.model.follow(watched: false)
 			let asks = window.pi.connection.asks
 			window.model.attended()
@@ -343,7 +343,7 @@ import Testing
 			window.start()
 			window.fail(.cannotConnectToHost)
 			#expect(window.state == .waitingForPi)
-			#expect(window.view.stoppedAnswering == 2, "asked again once the Pi answered and went")
+			#expect(window.view.stoppedAnswering == 2, "asked again once the A-Pi answered and went")
 		}
 	}
 
@@ -690,7 +690,7 @@ import Testing
 	@Test func `Reload while the window waits for the Pi asks it at once`() async throws {
 		try await window { window in
 			window.pi.connection.answer = nil
-			try await until("waiting for the Pi") { window.state == .waitingForPi }
+			try await until("waiting for the A-Pi") { window.state == .waitingForPi }
 			window.model.reload()
 			#expect(window.state == .connecting)
 		}
@@ -732,7 +732,7 @@ import Testing
 			#expect(window.state == .waitingForPi)
 			#expect(window.outbox.origin == nil, "the bridge trusts no document")
 			window.readyForAny()
-			#expect(!window.state.isShown, "the document of a Pi that went away is not shown")
+			#expect(!window.state.isShown, "the document of an A-Pi that went away is not shown")
 		}
 	}
 
@@ -1021,7 +1021,7 @@ import Testing
 	// MARK: - Runs
 
 	/// A window whose first run asked the Pi a question left unanswered and was given up, and whose second run
-	/// started: `body` gets the window, its question answered "no Pi" once `body` lets it go (`answerGivenUp`).
+	/// started: `body` gets the window, its question answered "no A-Pi" once `body` lets it go (`answerGivenUp`).
 	private func runGivenUp(
 		measured: Bool = true, _ body: (WindowUnderTest, _ answerGivenUp: () async -> Void) async throws -> Void
 	) async throws {

@@ -18,10 +18,10 @@
 # variant's identity (PI_NAME) and the release's publisher, the one argument names (the workflow's RELEASE_PUBLISHER):
 # a test package never reaches dl.
 #
-#   ci/publish.sh <<file name>_<version>.msixbundle> <Pi.appinstaller> <feed URL> <commit> <publisher>
+#   ci/publish.sh <<file name>_<version>.msixbundle> <A-Pi.appinstaller> <feed URL> <commit> <publisher>
 set -euo pipefail
 [ $# = 5 ] || {
-	echo "usage: publish.sh <bundle> <Pi.appinstaller> <feed URL> <commit> <publisher>" >&2
+	echo "usage: publish.sh <bundle> <A-Pi.appinstaller> <feed URL> <commit> <publisher>" >&2
 	exit 1
 }
 fail() {

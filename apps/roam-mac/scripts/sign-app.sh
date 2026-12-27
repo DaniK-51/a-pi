@@ -9,7 +9,7 @@
 #   - hold the pinned Node (scripts/pins/pins.env), the file that gets the JIT entitlements;
 #   - hold native code (Mach-O, ELF, PE, found by content) only where it belongs: the app's executable, Sparkle's
 #     framework, the payload's code of scripts/pins/payload-code.txt (each of its one architecture), and a-pi-env's
-#     daemons for the other systems, which Pi Roam sends to the machines it reaches.
+#     daemons for the other systems, which A-Pi Roam sends to the machines it reaches.
 #
 # Then it signs the payload's code (each with its identifier; Node with scripts/pins/node.entitlements), writes the
 # payload's MANIFEST (each file's sha256 and size, which the app's copy checks), signs Sparkle's parts

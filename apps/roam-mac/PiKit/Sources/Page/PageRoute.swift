@@ -1,26 +1,26 @@
 // Where a page of a Pi is: its route (the path, query and fragment of a page on the Pi's origin, as the window keeps it
-// and loads it again), the address a route has on the Pi's origin, and Pi Roam's own path the app signs in at
-// (`/_pi-roam/signed-in`). That page and every other one under Pi Roam's own prefixes, `/_pi-roam/` and the old
-// `/_p4/` (where Pi Roam serves every one of its own routes too), belong to the app's own steps, never a
+// and loads it again), the address a route has on the Pi's origin, and A-Pi Roam's own path the app signs in at
+// (`/_pi-roam/signed-in`). That page and every other one under A-Pi Roam's own prefixes, `/_pi-roam/` and the old
+// `/_p4/` (where A-Pi Roam serves every one of its own routes too), belong to the app's own steps, never a
 // route. Origins compare as a browser serializes them (Origin.swift: a missing port is the scheme's default).
 
 import Foundation
 
 /// The routes and addresses of a Pi's pages.
 enum PageRoute {
-	/// Pi Roam's page that answers 200 to a valid sign-in as `Bearer`, 401 otherwise (its `SIGNED_IN_PATH`).
+	/// A-Pi Roam's page that answers 200 to a valid sign-in as `Bearer`, 401 otherwise (its `SIGNED_IN_PATH`).
 	static let signedInPath = "/_pi-roam/signed-in"
 
-	/// The prefixes of Pi Roam's own routes: `/_pi-roam/`, and the old `/_p4/`, where it serves them too.
+	/// The prefixes of A-Pi Roam's own routes: `/_pi-roam/`, and the old `/_p4/`, where it serves them too.
 	static let ownPrefixes = ["/_pi-roam/", "/_p4/"]
 
 	/// Whether `route` (a path with its query and fragment) is the window's to keep and load again: one of the Pi's
-	/// pages, not one of the app's own steps under Pi Roam's own prefixes.
+	/// pages, not one of the app's own steps under A-Pi Roam's own prefixes.
 	static func isRoute(_ route: String) -> Bool {
 		!ownPrefixes.contains { route.hasPrefix($0) }
 	}
 
-	/// The route of `url`: its path, query and fragment, none under Pi Roam's own prefixes.
+	/// The route of `url`: its path, query and fragment, none under A-Pi Roam's own prefixes.
 	static func route(of url: URL) -> String? {
 		let path = url.path(percentEncoded: true)
 		let route =
@@ -52,7 +52,7 @@ enum PageRoute {
 		return Origin(url) == piOrigin
 	}
 
-	/// Whether `url` is a page of the Pi at `origin`: on that origin, not one of the app's own steps under Pi Roam's
+	/// Whether `url` is a page of the Pi at `origin`: on that origin, not one of the app's own steps under A-Pi Roam's
 	/// own prefixes.
 	static func isPage(_ url: URL, of origin: URL) -> Bool {
 		sameOrigin(url, origin) && route(of: url) != nil

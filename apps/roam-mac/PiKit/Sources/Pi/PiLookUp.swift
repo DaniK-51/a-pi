@@ -58,7 +58,7 @@ extension CommandChannel {
 		}
 		guard let gateway = answer.pi?.gateway, isRadiusGateway(gateway), let organization = answer.pi?.organization,
 			!organization.isEmpty, let server = answer.pi?.server, isRadiusServerID(server)
-		else { throw CommandChannelError.unexpected("pi-look-up named no Radius Pi") }
+		else { throw CommandChannelError.unexpected("pi-look-up named no Radius A-Pi") }
 		return .pi(.radius(gateway: gateway, organization: organization, server: server))
 	}
 }

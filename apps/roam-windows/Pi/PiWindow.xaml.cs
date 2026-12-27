@@ -18,10 +18,10 @@
 // tree; README.md, "Known limits"); the keyboard goes back to the page once it is inert no more, so the page's window
 // `focus` comes when it can take the focus.
 //
-// The window, its dialogs and its icon are its variant's (AppPackage.Variant, AppVariant in Pi.Core): "Pi Roam Dev" in
+// The window, its dialogs and its icon are its variant's (AppPackage.Variant, AppVariant in Pi.Core): "A-Pi Roam Dev" in
 // the dev app.
 //
-// A command line pi-roam would refuse (PiChoice in Pi.Core) starts no page: the window shows only its cover, without
+// A command line a-pi-roam would refuse (PiChoice in Pi.Core) starts no page: the window shows only its cover, without
 // the progress ring and the state, and over it a dialog saying why (`choice-refused`), as Restart to Update says its
 // failure; closing the dialog closes the window, and with it the app.
 using System.Runtime.InteropServices;
@@ -213,9 +213,9 @@ public sealed partial class PiWindow : Window
 	}
 
 	/// <summary>
-	/// The channel to the Pi: the Pi <paramref name="choice"/> names (<c>--pi</c> or <c>--dir</c>, PiChoice in
-	/// Pi.Core), else the default Pi on this PC once Pi Roam made its data directory (<c>pi-roam</c> started it once:
-	/// <c>%LOCALAPPDATA%\Pi\pis\default</c>, Pi Roam's <c>piDirsOn</c>), over its command channel (LocalPiChannel in
+	/// The channel to the Pi: the Pi <paramref name="choice"/> names (<c>--a-pi</c> or <c>--dir</c>, PiChoice in
+	/// Pi.Core), else the default Pi on this PC once A-Pi Roam made its data directory (<c>a-pi-roam</c> started it once:
+	/// <c>%LOCALAPPDATA%\Pi\pis\default</c>, A-Pi Roam's <c>piDirsOn</c>), over its command channel (LocalPiChannel in
 	/// Pi.Core), which needs nothing in the web view; else the stand-in, which serves its page there. A chosen Pi is
 	/// never the stand-in: the window waits for one that isn't running. The channel to a remote Pi comes beside them
 	/// (ERNDL-1227).
@@ -227,7 +227,7 @@ public sealed partial class PiWindow : Window
 		string data = chosen ?? Path.Combine(pis, "default");
 		if (chosen is not null || Directory.Exists(data))
 		{
-			// By its real path, as Pi Roam names its pipe and as the profile's key needs it.
+			// By its real path, as A-Pi Roam names its pipe and as the profile's key needs it.
 			string real = PiDataDirectory.RealPath(data);
 			return (new LocalPiChannel(real, PiDataDirectory.Key(real)), _ => { });
 		}

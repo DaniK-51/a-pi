@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds the app as it ships, locally (ERNDL-1375), in the variant PI_VARIANT names (scripts/variant.sh; dev by
-# default): this commit's Pi Roam build (`npm run pieces:roam:local`, as CI's build-a-pi-roam job makes it, without its
+# default): this commit's A-Pi Roam build (`npm run pieces:roam:local`, as CI's build-a-pi-roam job makes it, without its
 # trial), the payload assembled from it, the unsigned app, its signature from the inside out and the smoke test, one
 # script each, in the order CI's jobs run them (ERNDL-1089); then the app starting its own Pi end to end (the
 # PackagedApp test plan, AppTests/LaunchTests.swift's start test, ERNDL-1198, and its start of a named Pi picked in the

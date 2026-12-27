@@ -50,7 +50,7 @@ sealed partial class FeedServer : IDisposable
 	/// <summary>The body bytes sent since the last <see cref="Count"/>, and the count started anew.</summary>
 	public long Count() => Interlocked.Exchange(ref sent, 0);
 
-	/// <summary>Serves <paramref name="file"/> at <paramref name="path"/> (<c>/Pi.appinstaller</c>).</summary>
+	/// <summary>Serves <paramref name="file"/> at <paramref name="path"/> (<c>/A-Pi.appinstaller</c>).</summary>
 	public void Serve(string path, string file) => files[path] = file;
 
 	/// <summary>Serves nothing at <paramref name="path"/> any more: a 404.</summary>

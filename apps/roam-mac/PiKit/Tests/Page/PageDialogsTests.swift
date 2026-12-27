@@ -15,7 +15,7 @@ extension OnScreen {
 			let pi = Origin(URL(string: "http://127.0.0.1:8789")!)
 			let other = Origin(URL(string: "https://example.com")!)
 			#expect(PageDialogs.heading(isMainFrame: true, origin: pi, pi: pi) == nil)
-			#expect(PageDialogs.heading(isMainFrame: false, origin: pi, pi: pi) == nil, "a frame of the Pi's own")
+			#expect(PageDialogs.heading(isMainFrame: false, origin: pi, pi: pi) == nil, "a frame of the A-Pi's own")
 			#expect(
 				PageDialogs.heading(isMainFrame: false, origin: other, pi: pi)
 					== "An embedded page at https://example.com says:")
@@ -60,7 +60,7 @@ extension OnScreen {
 			var script: String {
 				switch self {
 				case .confirmOK, .confirmCancel: "return JSON.stringify(confirm('Sure?'))"
-				case .promptOK, .promptCancel: "return JSON.stringify(prompt('Name?', 'Pi'))"
+				case .promptOK, .promptCancel: "return JSON.stringify(prompt('Name?', 'A-Pi'))"
 				}
 			}
 
@@ -111,7 +111,7 @@ extension OnScreen {
 			case .promptOK, .promptCancel:
 				// Its default text in it.
 				try #require(fields.count == 1)
-				#expect(fields[0].stringValue == "Pi")
+				#expect(fields[0].stringValue == "A-Pi")
 				fields[0].stringValue = "typed"
 			}
 			try #require(sheet.descendants(NSButton.self).first { $0.title == answer.button }).performClick(nil)

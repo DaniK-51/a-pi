@@ -1,5 +1,5 @@
 // The window as a person uses it, on the stand-in Pi (PiApp.cs drives it; the page, the host bridge's shared stand-in,
-// is read through DevTools: StandIn.cs). Unpackaged, the app is the dev variant: its window is named Pi Roam Dev
+// is read through DevTools: StandIn.cs). Unpackaged, the app is the dev variant: its window is named A-Pi Roam Dev
 // (AppVariant in Pi.Core). The page loads through the channel and the cover goes once it is ready; the
 // values the page shows are those the app measured: the titlebar area from the leading edge to the caption buttons less
 // the gap, the top inset the bar's height, the caption buttons the `window-controls` region; the page's top bar stays
@@ -654,7 +654,7 @@ public sealed class WindowTests
 	[TestMethod]
 	public void TheWindowKeepsTheSignInItRedeemedAndNeverGoesBackToTheSignInsDocument()
 	{
-		// The launch's web view kept nothing: the window redeemed an owner link and keeps the sign-in Pi Roam answered.
+		// The launch's web view kept nothing: the window redeemed an owner link and keeps the sign-in A-Pi Roam answered.
 		StringAssert.StartsWith(Page.SignIn, "\"stand-in-");
 		Assert.AreEqual(1, Page.SignIns);
 		// Back from the root would land on the sign-in's document, the entry before it, which never says ready.
@@ -686,7 +686,7 @@ public sealed class WindowTests
 		Assert.AreNotEqual(signIn, again.SignIn);
 		string kept = again.SignIn.Trim('"');
 		// The app's own scripts, in a sign-in's document of the page's (a frame), against the stand-in, which answers as
-		// Pi Roam does (Astra, sign-in review round 2: the words were the model test's, the statuses raw): its own
+		// A-Pi Roam does (Astra, sign-in review round 2: the words were the model test's, the statuses raw): its own
 		// sign-in valid; one it never gave refused and forgotten; a token of no current owner link refused.
 		var pi = new Uri("https://pi-stand-in.example");
 		Assert.AreEqual("\"valid\"", InTheSignInsDocument(again, PageSignIn.Check(pi)));
@@ -812,7 +812,7 @@ public sealed class WindowTests
 	}
 
 	/// <summary>
-	/// Signs the page in <paramref name="devTools"/> out as Pi Roam's Sign out does: its sign-in ends (`POST
+	/// Signs the page in <paramref name="devTools"/> out as A-Pi Roam's Sign out does: its sign-in ends (`POST
 	/// /_pi-roam/sign-out`, which must end it), the page drops its token and goes to a page with no sign-in through
 	/// <paramref name="move"/>, a reload by default.
 	/// </summary>
@@ -929,7 +929,7 @@ public sealed class WindowTests
 		"location.origin === 'https://pi-stand-in.example'";
 
 	/// <summary>
-	/// Moves the page to <see cref="Route"/> as Pi Roam's history owner does (no load: the stand-in's link, then the
+	/// Moves the page to <see cref="Route"/> as A-Pi Roam's history owner does (no load: the stand-in's link, then the
 	/// query and fragment put in place), and marks its document.
 	/// </summary>
 	void OnTheStandInsRoute()

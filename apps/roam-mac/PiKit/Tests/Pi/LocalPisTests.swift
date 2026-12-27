@@ -1,9 +1,9 @@
 // The app's starts of this Mac's Pis (LocalPis.swift) over a payload the test makes (StandInRuntime): one start per Pi
-// of this Mac, kept, the default Pi's made at once; none for a Radius Pi or a name Pi Roam does not take. A named Pi
-// starts with `pi-roam --pi <name> start` from the same copy of the runtime as the default Pi (no second copy). A pick
+// of this Mac, kept, the default Pi's made at once; none for a Radius Pi or a name A-Pi Roam does not take. A named Pi
+// starts with `a-pi-roam --a-pi <name> start` from the same copy of the runtime as the default Pi (no second copy). A pick
 // in a menu starts a Pi of this Mac that the directory saw stopped, not answering or unknown, switching it on, never
 // one running or starting, a Radius Pi, or any Pi in a build without a runtime. A switch starts or stops its Pi
-// (`pi-roam --pi <name> stop`, plain `pi-roam stop` for the default Pi) and is remembered by name: the default Pi on,
+// (`a-pi-roam --a-pi <name> stop`, plain `a-pi-roam stop` for the default Pi) and is remembered by name: the default Pi on,
 // another off until switched; a launch starts the default Pi unless switched off (then stopped, for its cover), and at
 // login every Pi switched on. The Stop answer stops each Pi of This Mac it is given, the choices kept. A build without
 // a runtime switches nothing. Followers hear of every start's changes, a start made after they began too, with its Pi.
@@ -14,13 +14,13 @@ import Testing
 @testable import PiKit
 
 @Suite(.serialized, .timeLimit(.minutes(1))) @MainActor struct LocalPisTests {
-	/// The stand-in Node's runs of Pi Roam's `command`, in order, each as its command line: the program and its
+	/// The stand-in Node's runs of A-Pi Roam's `command`, in order, each as its command line: the program and its
 	/// arguments.
 	private func runs(_ fixture: StandInRuntime, _ command: String) -> [String] {
 		fixture.runs.map { $0.components(separatedBy: "|")[0] }.filter { $0.hasSuffix(" \(command)") }
 	}
 
-	/// The command line of the copy's Pi Roam with `arguments`, as the stand-in records it.
+	/// The command line of the copy's A-Pi Roam with `arguments`, as the stand-in records it.
 	private func roam(_ fixture: StandInRuntime, _ arguments: String) throws -> String {
 		let copy = fixture.root.appending(path: try #require(fixture.copies.first), directoryHint: .isDirectory)
 		let node = copy.appending(path: "node/bin/node").path(percentEncoded: false)
@@ -44,11 +44,11 @@ import Testing
 		defer { fixture.done() }
 		let pis = fixture.localPis()
 		pis.defaultPi.startAsked()
-		try await until("the default Pi started") { pis.defaultPi.state == .started }
+		try await until("the default A-Pi started") { pis.defaultPi.state == .started }
 		let dev = try #require(pis.start(of: .local(name: "dev")))
 		dev.startAsked()
 		try await until("dev started") { dev.state == .started }
-		#expect(runs(fixture, "start") == [try roam(fixture, "start"), try roam(fixture, "--pi dev start")])
+		#expect(runs(fixture, "start") == [try roam(fixture, "start"), try roam(fixture, "--a-pi dev start")])
 		#expect(fixture.copies.count == 1, "one copy for both")
 	}
 
@@ -66,7 +66,7 @@ import Testing
 			let start = try #require(pis.start(of: .local(name: name)))
 			try await until("\(name) started") { start.state == .started }
 		}
-		#expect(pis.start(of: .local(name: "up"))?.state == .idle, "a running or starting Pi is not started")
+		#expect(pis.start(of: .local(name: "up"))?.state == .idle, "a running or starting A-Pi is not started")
 		#expect(runs(fixture, "start").count == 3)
 	}
 
@@ -93,8 +93,8 @@ import Testing
 		#expect(dev.state == .stopping)
 		try await until("dev stopped") { dev.state == .stopped }
 		pis.switchOff(.defaultPi)
-		try await until("the default Pi stopped") { pis.defaultPi.state == .stopped }
-		#expect(runs(fixture, "stop") == [try roam(fixture, "--pi dev stop"), try roam(fixture, "stop")])
+		try await until("the default A-Pi stopped") { pis.defaultPi.state == .stopped }
+		#expect(runs(fixture, "stop") == [try roam(fixture, "--a-pi dev stop"), try roam(fixture, "stop")])
 		let again = fixture.localPis()
 		#expect(!again.isSwitchedOn("dev"), "kept")
 		#expect(!again.isSwitchedOn("default"), "kept")
@@ -119,8 +119,8 @@ import Testing
 		fixture.defaults.set(["dev": true, "old": false], forKey: LocalPis.switchedOnKey)
 		var pis = fixture.localPis()
 		pis.launched(login: false)
-		try await until("the default Pi started") { pis.defaultPi.state == .started }
-		#expect(runs(fixture, "start") == [try roam(fixture, "start")], "the default Pi alone")
+		try await until("the default A-Pi started") { pis.defaultPi.state == .started }
+		#expect(runs(fixture, "start") == [try roam(fixture, "start")], "the default A-Pi alone")
 		pis = fixture.localPis()
 		pis.launched(login: true)
 		let dev = try #require(pis.start(of: .local(name: "dev")))
@@ -130,7 +130,7 @@ import Testing
 		pis = fixture.localPis()
 		#expect(!pis.anySwitchedOn)
 		pis.launched(login: false)
-		#expect(pis.defaultPi.state == .stopped, "left off: its cover offers Start Pi")
+		#expect(pis.defaultPi.state == .stopped, "left off: its cover offers Start A-Pi")
 	}
 
 	@Test func theStopAnswerStopsEachPiOfThisMacGivenItsChoiceKept() async throws {
@@ -145,7 +145,7 @@ import Testing
 		await pis.stop([.standIn("default"), .standIn("dev"), radius])
 		#expect(pis.defaultPi.state == .stopped)
 		#expect(dev.state == .stopped)
-		#expect(Set(runs(fixture, "stop")) == [try roam(fixture, "stop"), try roam(fixture, "--pi dev stop")])
+		#expect(Set(runs(fixture, "stop")) == [try roam(fixture, "stop"), try roam(fixture, "--a-pi dev stop")])
 		#expect(pis.isSwitchedOn("dev"), "for now: the choice stays")
 	}
 

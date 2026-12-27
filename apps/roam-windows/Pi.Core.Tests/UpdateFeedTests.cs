@@ -14,10 +14,10 @@ public sealed class UpdateFeedTests
 	const string Channel = "https://dl.earendil.com/pi-roam-windows-dev/nightly/";
 
 	/// <summary>The bundle the channel offers, as pack.ps1 names it.</summary>
-	const string NewBundle = Channel + "files/Pi-Roam-Dev_2026.1208.1700.0.msixbundle";
+	const string NewBundle = Channel + "files/A-Pi-Roam-Dev_2026.1208.1700.0.msixbundle";
 
 	static readonly ChannelFeed Pi = new(
-		new(Channel + "Pi.appinstaller"),
+		new(Channel + "A-Pi.appinstaller"),
 		"Earendil.PiRoamDev",
 		"CN=Earendil Inc, O=Earendil Inc, L=Wilmington, S=Delaware, C=US");
 	static readonly PackageVersion Running = new(2026, 1208, 1614, 0);
@@ -28,7 +28,7 @@ public sealed class UpdateFeedTests
 		string name = "Earendil.PiRoamDev",
 		string publisher = "CN=Earendil Inc, O=Earendil Inc, L=Wilmington, S=Delaware, C=US",
 		string bundle = NewBundle,
-		string feed = Channel + "Pi.appinstaller",
+		string feed = Channel + "A-Pi.appinstaller",
 		string ns = "http://schemas.microsoft.com/appx/appinstaller/2021") => $"""
 		<?xml version="1.0" encoding="utf-8"?>
 		<AppInstaller xmlns="{ns}" Version="{version}" Uri="{feed}">
@@ -80,7 +80,7 @@ public sealed class UpdateFeedTests
 			Feed(ns: "http://example.com/appinstaller/2021"),
 			Feed(ns: "http://schemas.microsoft.com/appx/appinstaller/typo"),
 			Feed().Replace("2021\" Version=\"2026.1208.1700.0\"", "2021\"", StringComparison.Ordinal),
-			Feed().Replace($" Uri=\"{Channel}Pi.appinstaller\"", "", StringComparison.Ordinal),
+			Feed().Replace($" Uri=\"{Channel}A-Pi.appinstaller\"", "", StringComparison.Ordinal),
 			Feed().Replace("MainBundle", "MainPackage", StringComparison.Ordinal),
 			Feed().Replace("</AppInstaller>", Bundle() + "</AppInstaller>", StringComparison.Ordinal),
 			Feed().Replace(
@@ -130,8 +130,8 @@ public sealed class UpdateFeedTests
 	{
 		// App Installer reads the file again from its own address at Restart to Update: it must be the channel's.
 		var other = new FeedReading.Refused(FeedRefusal.OtherAddress);
-		Assert.AreEqual(other, Read(Feed(feed: "https://dl.earendil.com/pi-roam-windows-dev/stable/Pi.appinstaller")));
-		Assert.AreEqual(other, Read(Feed(feed: "https://example.com/pi-roam-windows-dev/nightly/Pi.appinstaller")));
+		Assert.AreEqual(other, Read(Feed(feed: "https://dl.earendil.com/pi-roam-windows-dev/stable/A-Pi.appinstaller")));
+		Assert.AreEqual(other, Read(Feed(feed: "https://example.com/pi-roam-windows-dev/nightly/A-Pi.appinstaller")));
 	}
 
 	[TestMethod]
@@ -140,10 +140,10 @@ public sealed class UpdateFeedTests
 		var notHttps = new FeedReading.Refused(FeedRefusal.NotHttps);
 		Assert.AreEqual(
 			notHttps,
-			Read(Feed(bundle: "http://dl.earendil.com/pi-roam-windows-dev/nightly/files/Pi-Roam-Dev.msixbundle")));
+			Read(Feed(bundle: "http://dl.earendil.com/pi-roam-windows-dev/nightly/files/A-Pi-Roam-Dev.msixbundle")));
 		Assert.AreEqual(notHttps, Read(Feed(bundle: "file:///C:/Pi.msixbundle")));
 		Assert.AreEqual(notHttps, Read(Feed(bundle: "Pi.msixbundle")), "relative");
-		Assert.AreEqual(notHttps, Read(Feed(feed: "http://dl.earendil.com/pi-roam-windows-dev/nightly/Pi.appinstaller")));
+		Assert.AreEqual(notHttps, Read(Feed(feed: "http://dl.earendil.com/pi-roam-windows-dev/nightly/A-Pi.appinstaller")));
 	}
 
 	[TestMethod]
@@ -160,9 +160,9 @@ public sealed class UpdateFeedTests
 	[TestMethod]
 	public void ThePackagesFeedNamesItsAddress()
 	{
-		Assert.AreEqual(new Uri(Channel + "Pi.appinstaller"), UpdateFeed.Address(Feed()));
+		Assert.AreEqual(new Uri(Channel + "A-Pi.appinstaller"), UpdateFeed.Address(Feed()));
 		Assert.IsNull(
-			UpdateFeed.Address(Feed(feed: "http://dl.earendil.com/pi-roam-windows-dev/nightly/Pi.appinstaller")));
+			UpdateFeed.Address(Feed(feed: "http://dl.earendil.com/pi-roam-windows-dev/nightly/A-Pi.appinstaller")));
 		Assert.IsNull(UpdateFeed.Address(Feed(ns: "http://example.com/appinstaller/2021")));
 		Assert.IsNull(UpdateFeed.Address("not xml"));
 	}

@@ -66,7 +66,7 @@ extension OnScreen {
 			#expect(directory.pi(restored) == one, "its Radius identity finds it")
 			let studio = Pi.ID.radius(
 				gateway: "https://radius.pi.dev", organization: "org", server: "1c6a3d4f-2b3c-4d4e-9fa0-b1c2d3e4f5a6")
-			#expect(directory.pi(studio)?.name == "studio", "one This Mac does not list is the Radius Pi")
+			#expect(directory.pi(studio)?.name == "studio", "one This Mac does not list is the Radius A-Pi")
 			dev.radiusServer = nil
 			thisMac.listing = .loaded([.standIn("default"), dev])
 			#expect(directory.pis(of: account).map(\.name) == ["dev at Radius", "studio"], "listed once more")
@@ -89,10 +89,10 @@ extension OnScreen {
 						shared: true),
 				]))
 			let directory = PiDirectory(sources: [thisMac, account])
-			#expect(directory.pis(of: account).map(\.name) == ["lab · Other"], "the shared Pi is not hidden")
+			#expect(directory.pis(of: account).map(\.name) == ["lab · Other"], "the shared A-Pi is not hidden")
 			#expect(directory.pi(own)?.id == .local(name: "dev"), "the account's own is This Mac's")
 			let found = try #require(directory.pi(shared))
-			#expect(found.id == shared, "the shared Pi opens itself, not This Mac's")
+			#expect(found.id == shared, "the shared A-Pi opens itself, not This Mac's")
 			#expect(found.routes == [shared.presumedRoute()])
 			// Before Radius lists it (a window restored on it first), the local Pi's own Radius identity is no Pi of
 			// This Mac's yet, and the shared one none either.

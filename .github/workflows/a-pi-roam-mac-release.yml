@@ -22,7 +22,7 @@
 #   build-app       the unsigned app, with the channel's feed and key in a run that publishes (artifact
 #                   <file name>-unsigned.zip)
 #   sign            the app and its DMG signed, notarized and stapled (artifact <file name>.dmg)
-#   verify          the DMG and its app as Gatekeeper sees them, the app's Pi run, the contents report (Pi-contents)
+#   verify          the DMG and its app as Gatekeeper sees them, the app's Pi run, the contents report (A-Pi-contents)
 #   verify-ad-hoc   in a run that publishes nothing: the app signed ad hoc, its Pi run, the DMG made
 #   publish-app     the channel's appcast and deltas, uploaded to dl
 #   publish-cli     the pieces and their manifest, uploaded to the same channel of dl's a-pi-roam (nightly and stable)
@@ -765,7 +765,7 @@ jobs:
       - name: Upload the contents report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Pi-contents
+          name: A-Pi-contents
           path: ${{ runner.temp }}/contents
           retention-days: 90
           if-no-files-found: error

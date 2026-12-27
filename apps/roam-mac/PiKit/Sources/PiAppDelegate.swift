@@ -58,7 +58,7 @@ public final class PiAppDelegate: NSObject, NSApplicationDelegate {
 
 	/// The delegate of the app: the starts of its Pis, its directory of This Mac's Pis and the default Pi's Radius
 	/// account's, its move to Applications, its updater, its background, its Radius account and its link opener (the
-	/// bundle identifier the scheme), of the main bundle; the starts and This Mac's pi-roam share one copy of the
+	/// bundle identifier the scheme), of the main bundle; the starts and This Mac's a-pi-roam share one copy of the
 	/// runtime.
 	public override convenience init() {
 		let copies = RuntimeCopies.forApp()

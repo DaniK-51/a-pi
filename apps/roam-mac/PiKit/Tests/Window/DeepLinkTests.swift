@@ -5,8 +5,8 @@
 // one too large to read), no path (a query or nothing right after the host), a missing or empty id, an id with other
 // characters (also an encoded one) or longer than 128 characters, a route starting `//`, one with a path segment that
 // does not decode or decodes to a `/`, `\` or NUL (also one a combining mark follows), one with a `.` or `..` segment
-// in its path (also encoded, in any case), one under Pi Roam's own `_pi-roam` or `_p4` (also encoded), and a URL longer
-// than the cap; dots that are no segment, ones in the query or fragment, and Pi Roam's names elsewhere or in another
+// in its path (also encoded, in any case), one under A-Pi Roam's own `_pi-roam` or `_p4` (also encoded), and a URL longer
+// than the cap; dots that are no segment, ones in the query or fragment, and A-Pi Roam's names elsewhere or in another
 // case are a page's, as are a `/`, `\`, NUL or bytes that do not decode in the query or the fragment.
 
 import Foundation
@@ -32,7 +32,7 @@ import Testing
 		("com.earendil.pi-roam.dev://open/\(id)?app=x", id, "/?app=x"),
 		("com.earendil.pi-roam.dev://open/\(id)#top", id, "/#top"),
 		("com.earendil.pi-roam.dev://open/\(id)/w/my%20ws?tab=2&x=%2F#end", id, "/w/my%20ws?tab=2&x=%2F#end"),
-		// Dots that are no segment of their own, a dot segment in the query or fragment, Pi Roam's names further down
+		// Dots that are no segment of their own, a dot segment in the query or fragment, A-Pi Roam's names further down
 		// or in another case: a page's.
 		("com.earendil.pi-roam.dev://open/\(id)/w/.a/a./...?x=..#..", id, "/w/.a/a./...?x=..#.."),
 		("com.earendil.pi-roam.dev://open/\(id)/w/_p4/_pi-roam", id, "/w/_p4/_pi-roam"),
@@ -71,17 +71,17 @@ import Testing
 		("com.earendil.pi-roam.dev://open", "not just open and its path"),
 		("com.earendil.pi-roam.dev://open?pi=\(id)", "not just open and its path"),
 		("com.earendil.pi-roam.dev://open#\(id)", "not just open and its path"),
-		("com.earendil.pi-roam.dev://open/", "no Pi id"),
-		("com.earendil.pi-roam.dev://open//w", "no Pi id"),
-		("com.earendil.pi-roam.dev://open/?app=x", "no Pi id"),
-		("com.earendil.pi-roam.dev://open/%30\(id.dropFirst())/w", "not a Pi id"),
-		("com.earendil.pi-roam.dev://open/a%2Fb/w", "not a Pi id"),
-		("com.earendil.pi-roam.dev://open/%FF/w", "not a Pi id"),
-		("com.earendil.pi-roam.dev://open/my%20pi/w", "not a Pi id"),
-		("com.earendil.pi-roam.dev://open/pi:1/w", "not a Pi id"),
-		("com.earendil.pi-roam.dev://open/pi~1/w", "not a Pi id"),
-		("com.earendil.pi-roam.dev://open/%C3%A9/w", "not a Pi id"),
-		("com.earendil.pi-roam.dev://open/\(String(repeating: "a", count: 129))", "not a Pi id"),
+		("com.earendil.pi-roam.dev://open/", "no A-Pi id"),
+		("com.earendil.pi-roam.dev://open//w", "no A-Pi id"),
+		("com.earendil.pi-roam.dev://open/?app=x", "no A-Pi id"),
+		("com.earendil.pi-roam.dev://open/%30\(id.dropFirst())/w", "not an A-Pi id"),
+		("com.earendil.pi-roam.dev://open/a%2Fb/w", "not an A-Pi id"),
+		("com.earendil.pi-roam.dev://open/%FF/w", "not an A-Pi id"),
+		("com.earendil.pi-roam.dev://open/my%20pi/w", "not an A-Pi id"),
+		("com.earendil.pi-roam.dev://open/pi:1/w", "not an A-Pi id"),
+		("com.earendil.pi-roam.dev://open/pi~1/w", "not an A-Pi id"),
+		("com.earendil.pi-roam.dev://open/%C3%A9/w", "not an A-Pi id"),
+		("com.earendil.pi-roam.dev://open/\(String(repeating: "a", count: 129))", "not an A-Pi id"),
 		("com.earendil.pi-roam.dev://open/\(id)//w", "not a route"),
 		("com.earendil.pi-roam.dev://open/\(id)//", "not a route"),
 		("com.earendil.pi-roam.dev://open/\(id)/.", "a dot segment"),
@@ -91,11 +91,11 @@ import Testing
 		("com.earendil.pi-roam.dev://open/\(id)/%2e%2E/x", "a dot segment"),
 		("com.earendil.pi-roam.dev://open/\(id)/w/%2E", "a dot segment"),
 		("com.earendil.pi-roam.dev://open/\(id)/.%2e/", "a dot segment"),
-		("com.earendil.pi-roam.dev://open/\(id)/_p4/signed-in", "Pi Roam's own route"),
-		("com.earendil.pi-roam.dev://open/\(id)/_pi-roam/x?y", "Pi Roam's own route"),
-		("com.earendil.pi-roam.dev://open/\(id)/_p4", "Pi Roam's own route"),
-		("com.earendil.pi-roam.dev://open/\(id)/%5Fp4/x", "Pi Roam's own route"),
-		("com.earendil.pi-roam.dev://open/\(id)/_pi%2Droam/x", "Pi Roam's own route"),
+		("com.earendil.pi-roam.dev://open/\(id)/_p4/signed-in", "A-Pi Roam's own route"),
+		("com.earendil.pi-roam.dev://open/\(id)/_pi-roam/x?y", "A-Pi Roam's own route"),
+		("com.earendil.pi-roam.dev://open/\(id)/_p4", "A-Pi Roam's own route"),
+		("com.earendil.pi-roam.dev://open/\(id)/%5Fp4/x", "A-Pi Roam's own route"),
+		("com.earendil.pi-roam.dev://open/\(id)/_pi%2Droam/x", "A-Pi Roam's own route"),
 		("com.earendil.pi-roam.dev://open/\(id)/%FF", "a segment that does not decode"),
 		("com.earendil.pi-roam.dev://open/\(id)/w/%C3", "a segment that does not decode"),
 		("com.earendil.pi-roam.dev://open/\(id)/w/a%E2%82/b", "a segment that does not decode"),

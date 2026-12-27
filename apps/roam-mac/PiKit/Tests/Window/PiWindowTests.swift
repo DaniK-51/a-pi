@@ -115,7 +115,7 @@ extension OnScreen {
 
 		/// The web view of the window's page, once it shows the committed root document of `pi`, loaded.
 		private func page(of pi: TestPi, in window: NSWindow) async throws -> WKWebView {
-			try await until("the Pi's root committed and loaded") {
+			try await until("the A-Pi's root committed and loaded") {
 				guard let page = window.contentView?.anyWebView else { return false }
 				return page.url?.port == pi.port && page.url?.path == "/" && !page.isLoading && pi.pages.contains("/")
 			}
@@ -135,7 +135,7 @@ extension OnScreen {
 				#expect(window.title == "two")
 				#expect(
 					after.configuration.websiteDataStore.identifier
-						== piDataStoreID(for: piDataDirectory(two.dataDirectory)), "the other Pi's own store")
+						== piDataStoreID(for: piDataDirectory(two.dataDirectory)), "the other A-Pi's own store")
 				#expect(!two.channel.requests.isEmpty, "its command channel")
 				#expect(after !== before)
 				try await until("the page before freed") { before == nil }
@@ -154,12 +154,12 @@ extension OnScreen {
 				// The page leaves the Pi's documents before the switch (it must not come back at its root).
 				_ = try await page.evaluateJavaScript("location.href = 'about:blank'; true;")
 				// By the history's entry: `url` names a load's destination before it committed.
-				try await until("the page left the Pi") {
+				try await until("the page left the A-Pi") {
 					page.backForwardList.currentItem?.url.absoluteString == "about:blank"
 				}
 				scene.value.pi = .local(name: "two")
 				let other = try await self.page(of: two, in: window)
-				#expect(two.pages.last == "/", "the other Pi had none: its root")
+				#expect(two.pages.last == "/", "the other A-Pi had none: its root")
 				_ = try await other.evaluateJavaScript("history.pushState(null, '', '/w/two'); true;")
 				try await until("the other page's address moved") { other.url?.path == "/w/two" }
 				// By the new page's history entry: a load from the store's cache may ask the Pi nothing.
@@ -183,13 +183,13 @@ extension OnScreen {
 			defer { two.close() }
 			one.silenceNextChannelRequest()
 			try await showing(one, two) { window, scene, _ in
-				try await until("asking the Pi") { one.channel.requests.count == 1 }
+				try await until("asking the A-Pi") { one.channel.requests.count == 1 }
 				weak var before = window.contentView?.anyWebView
 				scene.value.pi = .local(name: "two")
 				_ = try await page(of: two, in: window)
 				// Its question ends within its 5 s, its page with it.
 				try await until("the page before freed") { before == nil && window.contentView?.anyWebView != nil }
-				#expect(one.pages.isEmpty, "nothing loaded of the Pi left")
+				#expect(one.pages.isEmpty, "nothing loaded of the A-Pi left")
 			}
 		}
 
@@ -238,8 +238,8 @@ extension OnScreen {
 				scene.value.pi = Self.twosRadius
 				account.listing = .loaded([Self.twosOwn])
 				try await until("its value rewritten") { scene.value.pi == .local(name: "two") }
-				try await until("the other Pi asked") { two.pages.contains { $0 != TestPi.signedIn } }
-				#expect(two.pages.first { $0 != TestPi.signedIn } == "/", "its root, not the Pi before's route")
+				try await until("the other A-Pi asked") { two.pages.contains { $0 != TestPi.signedIn } }
+				#expect(two.pages.first { $0 != TestPi.signedIn } == "/", "its root, not the A-Pi before's route")
 			}
 		}
 
@@ -261,7 +261,7 @@ extension OnScreen {
 				_ = try await page(of: one, in: window)
 				scene.value.pi = Self.twosRadius
 				account.listing = .loaded([Self.twosOwn])
-				try await until("the route it showed of the local Pi loaded again") {
+				try await until("the route it showed of the local A-Pi loaded again") {
 					guard let url = window.contentView?.anyWebView?.backForwardList.currentItem?.url else {
 						return false
 					}
@@ -285,7 +285,7 @@ extension OnScreen {
 				#expect(scene.value.pi == Self.twosRadius)
 				account.listing = .loaded([Self.twosOwn])
 				try await until("its value rewritten") { scene.value.pi == .local(name: "two") }
-				try await until("the route loaded on the local Pi") { two.pages.contains("/w/linked") }
+				try await until("the route loaded on the local A-Pi") { two.pages.contains("/w/linked") }
 				#expect(!two.pages.contains("/"), "never the root")
 			}
 		}
@@ -375,7 +375,7 @@ extension OnScreen {
 				windows = open
 				try await until("it appeared") { open.values == [scene.value] }
 				scene.value.pi = .local(name: "two")
-				try await until("its new Pi") { open.values == [scene.value] }
+				try await until("its new A-Pi") { open.values == [scene.value] }
 				#expect(open.showing(.local(name: "one")) == nil)
 				value = scene.value
 			}

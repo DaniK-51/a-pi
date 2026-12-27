@@ -72,7 +72,7 @@ enum RadiusPis: Equatable, Sendable {
 		let name: String?
 		/// Its state: online is running, offline stopped.
 		let state: Pi.State
-		/// Whether its page speaks the host bridge (a p3 or a Pi Roam Pi): known only while it is online.
+		/// Whether its page speaks the host bridge (a p3 or an A-Pi Roam Pi): known only while it is online.
 		let hostBridge: Bool
 		/// Whose it is.
 		var whose = Whose.own
@@ -187,11 +187,11 @@ extension CommandChannel {
 		}
 		guard let gateway = answer.gateway, isRadiusGateway(gateway), let organization = answer.organization,
 			!organization.id.isEmpty, let pis = answer.pis
-		else { throw CommandChannelError.unexpected("radius-pis answered Pis without their account") }
+		else { throw CommandChannelError.unexpected("radius-pis answered A-Pis without their account") }
 		var seen: Set<RadiusPiKey> = []
 		let listed = pis.compactMap { pi -> RadiusPis.Listed? in
 			guard let server = pi.server, isRadiusServerID(server) else {
-				Logger.radius.error("Radius: radius-pis listed a Pi without a Radius server id: left out")
+				Logger.radius.error("Radius: radius-pis listed an A-Pi without a Radius server id: left out")
 				return nil
 			}
 			let whose: RadiusPis.Whose
@@ -199,7 +199,7 @@ extension CommandChannel {
 			case (true?, let organization?) where !organization.id.isEmpty:
 				whose = .shared(organization: organization.id, organizationName: organization.name)
 			case (true?, _):
-				Logger.radius.error("Radius: radius-pis listed a shared Pi without its organization: left out")
+				Logger.radius.error("Radius: radius-pis listed a shared A-Pi without its organization: left out")
 				return nil
 			case (false?, _), (nil, _):
 				whose = .own

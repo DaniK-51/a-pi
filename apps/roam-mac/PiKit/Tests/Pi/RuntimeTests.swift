@@ -89,9 +89,9 @@ import Testing
 			"build.json": #"{ "commit": "abc123", "committedAt": "2026-12-01T15:04:05Z", "node": "v26.13.1" }"#,
 			"node/bin/node": "a node",
 			"a-pi-roam/node_modules/@danik-51/a-pi-roam/dist/a-pi-roam.js": "the command",
-			"pi-roam/node_modules/with space/a file.js": "spaced",
+			"a-pi-roam/node_modules/with space/a file.js": "spaced",
 			// A dependency's own file of that name is a payload file like any other: only the root's is the manifest.
-			"pi-roam/node_modules/some-dependency/MANIFEST": "not ours",
+			"a-pi-roam/node_modules/some-dependency/MANIFEST": "not ours",
 		]
 	}
 
@@ -115,7 +115,7 @@ import Testing
 		#expect(copy.build.node == "v26.13.1")
 		#expect(try String(contentsOf: copy.node, encoding: .utf8) == "a node")
 		#expect(try String(contentsOf: copy.roam, encoding: .utf8) == "the command")
-		let spaced = copy.directory.appending(path: "pi-roam/node_modules/with space/a file.js")
+		let spaced = copy.directory.appending(path: "a-pi-roam/node_modules/with space/a file.js")
 		#expect(try String(contentsOf: spaced, encoding: .utf8) == "spaced")
 	}
 
@@ -125,15 +125,15 @@ import Testing
 
 		/// Damages the payload of `fixture`; answers the error its copy throws.
 		fileprivate func apply(to fixture: Fixture) throws -> RuntimeCopyError {
-			let spaced = "pi-roam/node_modules/with space/a file.js"
+			let spaced = "a-pi-roam/node_modules/with space/a file.js"
 			let file = fixture.payload.appending(path: spaced)
 			switch self {
 			case .fileOfAnotherSize:
 				try fixture.write("a longer node", at: "node/bin/node")
 				return .differs("node/bin/node")
 			case .unlistedFile:
-				try fixture.write("more", at: "pi-roam/extra.js")
-				return .unlisted("pi-roam/extra.js")
+				try fixture.write("more", at: "a-pi-roam/extra.js")
+				return .unlisted("a-pi-roam/extra.js")
 			case .linkInPlaceOfAFile:
 				// The link's own size is its target's length: 6, as the listed file's ("spaced").
 				try FileManager.default.removeItem(at: file)
@@ -165,10 +165,10 @@ import Testing
 	@Test(arguments: [
 		"not a line",
 		"\(String(repeating: "0", count: 64)) 1 /etc/passwd",
-		"\(String(repeating: "0", count: 64)) 1 pi-roam/../../outside",
-		"\(String(repeating: "0", count: 64)) 1 pi-roam//double",
+		"\(String(repeating: "0", count: 64)) 1 a-pi-roam/../../outside",
+		"\(String(repeating: "0", count: 64)) 1 a-pi-roam//double",
 		"\(String(repeating: "0", count: 64)) 6 node/bin/node",
-		"\(String(repeating: "g", count: 64)) 1 pi-roam/nonhex",
+		"\(String(repeating: "g", count: 64)) 1 a-pi-roam/nonhex",
 	])
 	func aManifestLineThatIsMalformedOrLeavesThePayloadIsRefusedByItsNumber(line: String) throws {
 		try fixture.appendToManifest(line + "\n")
@@ -212,7 +212,7 @@ import Testing
 	@Test func `The key of a manifest read in several pieces is its sha256, the name copies already have`() throws {
 		// Over a piece and no multiple of it: a last piece that is short.
 		var files = Fixture.files
-		for index in 0..<1_000 { files["pi-roam/node_modules/many/\(index).js"] = "\(index)" }
+		for index in 0..<1_000 { files["a-pi-roam/node_modules/many/\(index).js"] = "\(index)" }
 		try fixture.write(files)
 		let size = try #require(
 			try fixture.payload.appending(path: "MANIFEST").resourceValues(forKeys: [.fileSizeKey]).fileSize)
@@ -306,7 +306,7 @@ import Testing
 		// Enough files that the copies overlap: without the lock one removes the other's staging folder, or renames
 		// onto the folder the other just renamed into place.
 		var files = Fixture.files
-		for index in 0..<2_000 { files["pi-roam/node_modules/many/\(index).js"] = "\(index)" }
+		for index in 0..<2_000 { files["a-pi-roam/node_modules/many/\(index).js"] = "\(index)" }
 		try fixture.write(files)
 		let (payload, root) = (fixture.payload, fixture.root)
 		let results = Recorded<Result<RuntimeCopy, any Error>>()

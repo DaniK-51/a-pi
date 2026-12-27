@@ -302,7 +302,7 @@ The app comes in two variants, side by side on one Mac, each defined once, in `C
 | | dev | public |
 | -- | -- | -- |
 | App | `A-Pi Roam Dev.app`, named "A-Pi Roam Dev" | `A-Pi Roam.app`, named "A-Pi Roam" |
-| Bundle id and URL scheme | `com.earendil.a-pi-roam.dev` | `com.earendil.a-pi-roam` |
+| Bundle id and URL scheme | `com.earendil.pi-roam.dev` | `com.earendil.pi-roam` |
 | Icon | `App/AppIconDev.icon`: the A-Pi logo in colourless glass | `App/AppIcon.icon`: the A-Pi logo in colour |
 | Files (CI, dl) | `A-Pi-Roam-Dev.dmg`, `A-Pi-Roam-Dev-<version>.dmg` | `A-Pi-Roam.dmg`, `A-Pi-Roam-<version>.dmg` |
 | dl.earendil.com app and channels | `a-pi-roam-mac-dev`: `nightly`, `test` | `a-pi-roam-mac`: `stable` |
@@ -333,7 +333,7 @@ Allow … to Open at Login…, the menu bar item's VoiceOver name, the move to A
 
 Every local build is the dev variant: Xcode's, `make`'s, the tests'. A script builds, signs or checks the variant
 `PI_VARIANT` names (`dev`, the default, or `public`), `xcodebuild` builds it with `PI_VARIANT=public`. The tests' targets
-are the dev app's (`com.earendil.a-pi-roam.dev.apptests`, `com.earendil.a-pi-roam.dev.uitests`). Both variants have A-Pi
+are the dev app's (`com.earendil.pi-roam.dev.apptests`, `com.earendil.pi-roam.dev.uitests`). Both variants have A-Pi
 Roam's version (`apps/roam/package.json`) as their short version, and the commit's minute as `CFBundleVersion`. The
 workflow keeps each variant's dl app, environment and Sparkle public key (`DEV_*`, `PUBLIC_*`), and the signing
 environment both share (`SIGNING_ENVIRONMENT`, `a-pi-roam-mac-signing`), which `scripts/release-keys.sh` reads too. p2's
@@ -713,14 +713,14 @@ https://radius.earendil.com/artifact/01ma7cvk06epqb5yvrparh4jsq). A link either 
   A-Pi's windows on screen, a link that opens nothing leaves A-Pi in front, not the browser; a launch by a link that opens
   nothing leaves the app running with no window, in the Dock (a click there opens the default window, SwiftUI's own
   reopen).
-- **The scheme** is the app's bundle identifier (`com.earendil.a-pi-roam`, the dev app's `com.earendil.a-pi-roam.dev`), so
+- **The scheme** is the app's bundle identifier (`com.earendil.pi-roam`, the dev app's `com.earendil.pi-roam.dev`), so
   each variant opens the links of its own scheme, declared in `App/Info.plist`'s `CFBundleURLTypes` as
   `$(PRODUCT_BUNDLE_IDENTIFIER)` (role Editor; Xcode has no `INFOPLIST_KEY_` setting for it). `sign-app.sh` checks the
   bundle id and Sparkle's keys only, so the key passes it as it is.
 - **The offer** (planned, not built yet): "Open in A-Pi" beside a shared A-Pi's link, made by the Radius shell or by the
   radius plugin's page; either may offer the public app's scheme and the dev app's.
 - **The deep link**, the one URL form: `<bundle id>://open/<a-pi id>/<route>?<query>#<fragment>` (`DeepLink.swift`).
-  For example `com.earendil.a-pi-roam://open/01a27dfb-bc79-7167-abde-65baaf6a6e4f/at/w/ws?app=pi.coding.app` names the
+  For example `com.earendil.pi-roam://open/01a27dfb-bc79-7167-abde-65baaf6a6e4f/at/w/ws?app=pi.coding.app` names the
   A-Pi `01a27dfb-…` (a Radius server id) and the route `/at/w/ws?app=pi.coding.app`; `…://open/<id>` alone is the route
   `/`, `…://open/<id>?app=x` the route `/?app=x`; a fragment is the route's. It names the A-Pi by its id, not by a link
   to it (owner): the offer knows the A-Pi's id, while an address for it is a relay's own (a tunnel's host, which another
@@ -1108,8 +1108,8 @@ to an address of the A-Pi that answers a file to save (`Content-Disposition: att
   UI tests (`UITests/`) and the packaged app's tests (`AppTests/`). Swift Package Manager alone builds no app bundle
   and runs no UI tests. Its build settings are all in `Config/*.xcconfig`, its folders are synchronized with the disk,
   so adding a file never changes the project file.
-- The bundle identifier is the variant's ("Variants"): `com.earendil.a-pi-roam.dev` for every local build, so it never
-  collides with an installed public app (`com.earendil.a-pi-roam`) nor with p2's (`com.earendil.a-pi`).
+- The bundle identifier is the variant's ("Variants"): `com.earendil.pi-roam.dev` for every local build, so it never
+  collides with an installed public app (`com.earendil.pi-roam`) nor with p2's (`com.earendil.a-pi`).
 - Over a full-screen window the bar with the window buttons stays see-through: the page keeps its top bar in the bar's
   row, the app passes the clicks and scrolls there on to the page (`FullScreenClickForwarder.swift`); hiding the bar's
   background is the one use of a macOS internal, a view's class name (`FullScreenBackground.swift`).

@@ -1,5 +1,5 @@
 // The app's copies of its payload for this run (Runtime.swift's `copyRuntime`), which the start of the Pi
-// (LocalPi.swift) and the pi-roam This Mac's source runs (PiRoamCommand.swift) share: a payload is copied when first
+// (LocalPi.swift) and the a-pi-roam This Mac's source runs (PiRoamCommand.swift) share: a payload is copied when first
 // needed, once per run, and a second caller while it is copied waits for that copy. A failed copy is not kept: the next
 // caller (the cover's Try Again, the next refresh) copies again.
 //
@@ -30,7 +30,7 @@ final class RuntimeCopies {
 	/// The copies the app makes, in `~/Library/Application Support/Pi/runtime/`.
 	static func forApp() -> RuntimeCopies {
 		let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-		return RuntimeCopies(root: support.appending(path: "Pi/runtime", directoryHint: .isDirectory))
+		return RuntimeCopies(root: support.appending(path: "A-Pi/runtime", directoryHint: .isDirectory))
 	}
 
 	/// The payload the bundle carries (`Contents/Resources/runtime/` with its `MANIFEST`), if any: a Release build
@@ -59,8 +59,8 @@ final class RuntimeCopies {
 
 	/// Whether a process runs from an older copy: `pid` from one whose build was made before the one of `payload`.
 	///
-	/// No for a Pi Roam run from anywhere else (the command-line install, a checkout), which the app never replaces.
-	/// Asked of the process, not of Pi Roam: a server of any earlier version is told so too.
+	/// No for an A-Pi Roam run from anywhere else (the command-line install, a checkout), which the app never replaces.
+	/// Asked of the process, not of A-Pi Roam: a server of any earlier version is told so too.
 	@concurrent func runsOlder(_ pid: pid_t, than payload: URL) async -> Bool {
 		// `<root>/<key>/node/bin/node`, by real paths, as the system names a program.
 		guard let program = programOf(pid)?.resolvingSymlinksInPath().pathComponents, program.count > 4,

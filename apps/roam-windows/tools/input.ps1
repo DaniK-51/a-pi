@@ -1,4 +1,4 @@
-# Checks and drives the app's window (the Debug build's Pi.exe, PI_APP) with real Windows input, by hand from the Mac
+# Checks and drives the app's window (the Debug build's A-Pi.exe, PI_APP) with real Windows input, by hand from the Mac
 # (`tools/vm input`; the UI tests do the same in C#). Runs in the desktop session (tools/vm runs it through
 # desktop-run.ps1): SendMessage and SendInput cannot reach a window in another session.
 # Points are client coordinates in DIPs (the page's CSS pixels at the default text size).

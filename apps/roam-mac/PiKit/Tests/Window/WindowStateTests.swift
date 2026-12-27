@@ -18,7 +18,7 @@ import Testing
 		("/w/pi/s/1?tab=2#end", "/w/pi/s/1?tab=2#end"), (nil, "/"), ("/_pi-roam/sign-in/owner/x", "/"),
 		("/_p4/sign-in/radius/x", "/"),
 	])
-	func `signed in, the last known route loads, the root when there is none, never one under Pi Roam's own prefixes`(
+	func `signed in, the last known route loads, the root when there is none, never one under A-Pi Roam's own prefixes`(
 		route: String?, address: String
 	) {
 		var machine = WindowMachine(.checking(origin: origin), recovered: false, route: route)
@@ -27,7 +27,7 @@ import Testing
 	}
 
 	@Test(arguments: [("/_pi-roam/signed-in", "/w/pi"), ("/w/other", "/w/other"), (nil, "/w/pi")])
-	func `a route the window learns replaces it, one under Pi Roam's own prefixes leaves it`(
+	func `a route the window learns replaces it, one under A-Pi Roam's own prefixes leaves it`(
 		learned: String?, route: String
 	) {
 		var machine = WindowMachine(shown(.asked(4)), recovered: false, route: "/w/pi")
@@ -190,9 +190,9 @@ extension WindowStateTests {
 			Transition(
 				"the channel's origin opens the sign-in", .connecting, .connected(origin: origin),
 				.opening(origin: origin, document: false), [.open(origin: origin)]),
-			Transition("no Pi waits", .connecting, .noPi, .waitingForPi, [.wait], recoveredAfter: false),
+			Transition("no A-Pi waits", .connecting, .noPi, .waitingForPi, [.wait], recoveredAfter: false),
 			Transition(
-				"no Pi is no recovery: it spends nothing", .connecting, recovered: true, .noPi, .waitingForPi, [.wait],
+				"no A-Pi is no recovery: it spends nothing", .connecting, recovered: true, .noPi, .waitingForPi, [.wait],
 				recoveredAfter: true),
 			Transition("the wait is over", .waitingForPi, .waited, .connecting, [.ask], recoveredAfter: false),
 			Transition(
@@ -248,10 +248,10 @@ extension WindowStateTests {
 				"a page hello while measuring is owed its answer", .measuring(origin: origin), .hello,
 				.measuring(origin: origin, helloOwed: true)),
 			Transition(
-				"a commit of the Pi's document while measuring is owed its hello", .measuring(origin: origin),
+				"a commit of the A-Pi's document while measuring is owed its hello", .measuring(origin: origin),
 				.committed(document: true, settled: true), .measuring(origin: origin, helloOwed: true)),
 			Transition(
-				"another commit while measuring is no Pi's", .measuring(origin: origin),
+				"another commit while measuring is no A-Pi's", .measuring(origin: origin),
 				.committed(document: false, settled: true), .measuring(origin: origin)),
 			Transition(
 				"the hello owed goes once measured", .measuring(origin: origin, helloOwed: true), .measured,
@@ -427,7 +427,7 @@ extension WindowStateTests {
 					loading(document: false, navigating: true),
 					[.giveAgain, .reload(origin: origin, route: "/w/pi")], recoveredAfter: true),
 				Transition(
-					"the Pi lost waits once and signs in again: \(page)", page, .lost(route: "/w/pi/s/1"),
+					"the A-Pi lost waits once and signs in again: \(page)", page, .lost(route: "/w/pi/s/1"),
 					.waitingForPi, [.giveAgain, .wait], recoveredAfter: true, learns: "/w/pi/s/1"),
 			]
 		}
@@ -438,7 +438,7 @@ extension WindowStateTests {
 					"a second crash is the fallback: \(page)", page, recovered: true, .crashed,
 					fallback(.crashed, navigating: page.isNavigating), [.giveAgain], recoveredAfter: true),
 				Transition(
-					"the Pi lost again is the fallback over the document there: \(page)", page, recovered: true,
+					"the A-Pi lost again is the fallback over the document there: \(page)", page, recovered: true,
 					.lost(route: nil),
 					fallback(
 						.unreachable, document: page.page?.document ?? false, latestHello: page.awaitedNumber,
@@ -523,7 +523,7 @@ extension WindowStateTests {
 			"its failure gives a covered page the fallback", loading(.asking(4), retry: .asking), .scriptFailed,
 			fallback(.notReady, document: true, latestHello: 4)),
 		Transition(
-			"its failure with no document of the Pi", loading(document: false, retry: .asking),
+			"its failure with no document of the A-Pi", loading(document: false, retry: .asking),
 			.scriptFailed, fallback(.notReady)),
 		Transition(
 			"a bye covers, the retry kept", shown(.asked(4), retry: .asking), .bye, loading(retry: .asking),
@@ -581,7 +581,7 @@ extension WindowStateTests {
 		].flatMap { state in
 			[
 				Transition(
-					"a commit of the Pi's document: \(state)", state, .committed(document: true, settled: true),
+					"a commit of the A-Pi's document: \(state)", state, .committed(document: true, settled: true),
 					loading(), [.hello]),
 				Transition(
 					"a commit of an about: page counts for nothing: \(state)", state,
@@ -631,7 +631,7 @@ extension WindowStateTests {
 				"a page hello drops a ready kept", loading(.answered(4), navigating: true), .hello,
 				loading(.speaking(latestHello: 4), navigating: true), [.hello]),
 			Transition(
-				"a page hello with no document of the Pi", loading(document: false, navigating: true),
+				"a page hello with no document of the A-Pi", loading(document: false, navigating: true),
 				.hello, loading(document: false, navigating: true), [.hello]),
 			Transition(
 				"the answer's number is awaited", loading(navigating: true), .said(hello: 5),
@@ -688,13 +688,13 @@ extension WindowStateTests {
 	static let cutOffs: [Transition] = [
 		Transition("a document cut off", loading(.asking(5)), .cutOff, loading(.asking(5), cutOff: true)),
 		Transition(
-			"no document of the Pi", loading(document: false), .cutOff, loading(document: false)),
+			"no document of the A-Pi", loading(document: false), .cutOff, loading(document: false)),
 	]
 
 	/// What each state shows, offers and trusts.
 	static let facts: [Facts] = [
 		Facts(state: .connecting, line: "connecting", reload: nil, spinner: true, trusted: false, navigations: .none),
-		Facts(state: .waitingForPi, line: "waiting for Pi", reload: .askAgain, trusted: false, navigations: .none),
+		Facts(state: .waitingForPi, line: "waiting for A-Pi", reload: .askAgain, trusted: false, navigations: .none),
 		Facts(
 			state: .opening(origin: origin, document: false), line: "opening the sign-in", reload: nil, spinner: true,
 			trusted: false, navigations: .signInDocument(origin: origin)),

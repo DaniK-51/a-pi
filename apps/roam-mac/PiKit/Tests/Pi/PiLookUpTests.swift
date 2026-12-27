@@ -1,4 +1,4 @@
-// `pi-look-up` as the app reads it (PiLookUp.swift), against a socket the test holds (HeldSocket) answering as Pi Roam
+// `pi-look-up` as the app reads it (PiLookUp.swift), against a socket the test holds (HeldSocket) answering as A-Pi Roam
 // does: the request carries the Pi's id as `pi` and the route as `route`, and nothing else; a Radius Pi gives its
 // identity (gateway, organization, server id), extra fields ignored; another relay's answer (its Pi, reach or sign-in)
 // is that relay's alone; not claimed, and Radius out of reach and signed out are their own answers; refused, each for
@@ -67,18 +67,18 @@ import Testing
 		(#"{"kind":"noAccess","relay":"pi.radius"}"#, "pi-look-up answered noAccess"),
 		(#"{"kind":"pi","pi":{\#(fields)}}"#, "pi-look-up answered pi of no relay"),
 		(#"{"kind":"signedOut"}"#, "pi-look-up answered signedOut of no relay"),
-		(#"{"kind":"pi","relay":"pi.radius"}"#, "pi-look-up named no Radius Pi"),
+		(#"{"kind":"pi","relay":"pi.radius"}"#, "pi-look-up named no Radius A-Pi"),
 		(
 			named(#""gateway":"ftp://radius.pi.dev","organization":"org-1","server":"\#(server)""#),
-			"pi-look-up named no Radius Pi"
+			"pi-look-up named no Radius A-Pi"
 		),
 		(
 			named(#""gateway":"https://radius.pi.dev","organization":"","server":"\#(server)""#),
-			"pi-look-up named no Radius Pi"
+			"pi-look-up named no Radius A-Pi"
 		),
 		(
 			named(#""gateway":"https://radius.pi.dev","organization":"org-1","server":"abc""#),
-			"pi-look-up named no Radius Pi"
+			"pi-look-up named no Radius A-Pi"
 		),
 	])
 	func `an answer the app does not read is refused for its reason`(_ value: String, _ reason: String) async throws {

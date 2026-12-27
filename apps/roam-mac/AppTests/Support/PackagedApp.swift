@@ -3,17 +3,17 @@ import Foundation
 import Synchronization
 import XCTest
 
-/// The packaged app (`build/Pi Roam Dev.app`, else the one `PI_APP` names) in a home of its own, and the Pi it starts
+/// The packaged app (`build/A-Pi Roam Dev.app`, else the one `PI_APP` names) in a home of its own, and the Pi it starts
 /// there, which end with the test runner.
 ///
 /// A temporary home and a free port, so the test can't start the person's Pi or take 8799, the port theirs listens on.
 /// The app launches with `CFFIXED_USER_HOME` set to the home (the root), so its runtime copy, its WebKit data and its
-/// default Pi go there: every Pi Roam the app runs gets the root as `HOME` and starts the root's default Pi, whose
+/// default Pi go there: every A-Pi Roam the app runs gets the root as `HOME` and starts the root's default Pi, whose
 /// config, written before the first launch, names a free port. The root is short, `/private/tmp/pi-roam-app-XXXX`, as a
 /// socket's path has at most 103 bytes, and `/tmp`'s real path, as `proc_pidpath`, which `server()` compares, gives
-/// real paths. The app names it without `/private` (Foundation drops it): what it runs from the copy (`pi-roam start`,
-/// `pi-roam list`, Node's first run) has `/tmp/…` as its first argument; what those start (the Pi's supervisor, server
-/// and workers, esbuild) and the test's own `pi-roam status` have `/private/tmp/…`.
+/// real paths. The app names it without `/private` (Foundation drops it): what it runs from the copy (`a-pi-roam start`,
+/// `a-pi-roam list`, Node's first run) has `/tmp/…` as its first argument; what those start (the Pi's supervisor, server
+/// and workers, esbuild) and the test's own `a-pi-roam status` have `/private/tmp/…`.
 ///
 /// A bash wrapper whose stdin the runner holds ends them: when the runner closes the pipe or ends in any way, SIGKILL
 /// included, the wrapper kills the root's own processes and removes the root. Those are the processes whose first
@@ -55,11 +55,11 @@ final class PackagedApp {
 	/// - Throws: `Failure` when the app under test has no executable or bundle id, the runner is sandboxed, or the root
 	///   or the wrapper cannot be made.
 	static func make() throws -> PackagedApp {
-		// `PI_APP` (to xcodebuild: `TEST_RUNNER_PI_APP`), else this checkout's `build/Pi Roam Dev.app`, the dev
+		// `PI_APP` (to xcodebuild: `TEST_RUNNER_PI_APP`), else this checkout's `build/A-Pi Roam Dev.app`, the dev
 		// variant's, which scripts/package-app.sh builds by default.
 		let url = URL(
 			filePath: ProcessInfo.processInfo.environment["PI_APP"]
-				?? URL(filePath: #filePath).appending(path: "../../../build/Pi Roam Dev.app").standardized.path,
+				?? URL(filePath: #filePath).appending(path: "../../../build/A-Pi Roam Dev.app").standardized.path,
 			directoryHint: .isDirectory)
 		// Either variant: its executable and bundle id read from the bundle.
 		guard let bundle = Bundle(url: url), let appExecutable = bundle.executableURL else {
@@ -180,24 +180,24 @@ final class PackagedApp {
 		try FileManager.default.removeItem(at: aside)
 	}
 
-	/// Makes a Pi of the root named `name` that started once and is stopped, as Pi Roam left it: its data directory
-	/// with the `server/` folder a start makes (Pi Roam lists a stopped Pi only once it started) and its config, a free
+	/// Makes a Pi of the root named `name` that started once and is stopped, as A-Pi Roam left it: its data directory
+	/// with the `server/` folder a start makes (A-Pi Roam lists a stopped Pi only once it started) and its config, a free
 	/// port of its own in it.
 	func stoppedPi(_ name: String) throws {
 		let data = root.appending(
-			path: "Library/Application Support/Pi/pis/\(name)/server", directoryHint: .isDirectory)
+			path: "Library/Application Support/A-Pi/pis/\(name)/server", directoryHint: .isDirectory)
 		try FileManager.default.createDirectory(
 			at: data, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
 		try keepFreePort(of: name)
 	}
 
 	/// Writes the config of the Pi `name` (the default Pi unless given) in the root with a free port of 127.0.0.1:
-	/// else the default Pi would keep Pi Roam's 8799, the person's own default Pi's.
+	/// else the default Pi would keep A-Pi Roam's 8799, the person's own default Pi's.
 	private func keepFreePort(of name: String = "default") throws {
 		let config = root.appending(path: ".config/pi/server/\(name)", directoryHint: .isDirectory)
 		try FileManager.default.createDirectory(
 			at: config, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
-		// Private, as Pi Roam writes it.
+		// Private, as A-Pi Roam writes it.
 		let file = config.appending(path: "pi.json").path
 		let contents = Data(#"{"port":\#(try Self.freePort())}"#.utf8)
 		guard FileManager.default.createFile(atPath: file, contents: contents, attributes: [.posixPermissions: 0o600])
@@ -263,10 +263,10 @@ final class PackagedApp {
 	/// The server pid of the root's Pi `name` (the default Pi unless given), once both it and its supervisor run the
 	/// Node of the runtime copy in the root.
 	///
-	/// - Throws: `Failure` when there is no copy, `pi-roam status` fails or names no supervisor, or one of them runs
+	/// - Throws: `Failure` when there is no copy, `a-pi-roam status` fails or names no supervisor, or one of them runs
 	///   another executable; `Process.run()`'s error when the copy's Node does not start.
 	func server(of name: String = "default") throws -> pid_t {
-		let runtime = root.appending(path: "Library/Application Support/Pi/runtime", directoryHint: .isDirectory)
+		let runtime = root.appending(path: "Library/Application Support/A-Pi/runtime", directoryHint: .isDirectory)
 		let keys = (try? FileManager.default.contentsOfDirectory(atPath: runtime.path)) ?? []
 		guard let key = keys.first(where: { !$0.hasPrefix(".") }) else {
 			throw Failure("no runtime copy in \(root.path)")
@@ -275,10 +275,10 @@ final class PackagedApp {
 		let node = copy.appending(path: "node/bin/node")
 		let status = Process()
 		status.executableURL = node
-		// The root's Pi, as the app's Pi Roam finds it.
+		// The root's Pi, as the app's A-Pi Roam finds it.
 		status.arguments =
 			[copy.appending(path: "a-pi-roam/node_modules/@danik-51/a-pi-roam/dist/a-pi-roam.js").path, "status"]
-			+ (name == "default" ? [] : ["--pi", name])
+			+ (name == "default" ? [] : ["--a-pi", name])
 		status.environment = ["HOME": root.path, "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"]
 		let pipe = Pipe()
 		status.standardOutput = pipe
@@ -286,7 +286,7 @@ final class PackagedApp {
 		try status.run()
 		let output = String(decoding: pipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
 		status.waitUntilExit()
-		guard status.terminationStatus == 0 else { throw Failure("pi-roam status: \(output)") }
+		guard status.terminationStatus == 0 else { throw Failure("a-pi-roam status: \(output)") }
 		var pids: [String: pid_t] = [:]
 		for line in output.split(separator: "\n") {
 			let fields = line.split(separator: " ")
@@ -299,13 +299,13 @@ final class PackagedApp {
 			}
 			pids[String(fields[0])] = pid
 		}
-		guard let server = pids["pid"], pids["supervisor"] != nil else { throw Failure("pi-roam status: \(output)") }
+		guard let server = pids["pid"], pids["supervisor"] != nil else { throw Failure("a-pi-roam status: \(output)") }
 		return server
 	}
 
 	/// The Pi's server log, if it wrote one.
 	var serverLog: String? {
-		try? String(contentsOf: root.appending(path: "Library/Logs/Pi/pis/default/logs/server.log"), encoding: .utf8)
+		try? String(contentsOf: root.appending(path: "Library/Logs/A-Pi/pis/default/logs/server.log"), encoding: .utf8)
 	}
 
 	/// Ends every process of the root and returns once the wrapper removed it, the person's choices put back; what is
@@ -333,9 +333,9 @@ final class PackagedApp {
 }
 
 extension XCUIApplication {
-	/// Whether the app shows Pi Roam's page within `seconds` (in the accessibility tree only once the cover went).
+	/// Whether the app shows A-Pi Roam's page within `seconds` (in the accessibility tree only once the cover went).
 	func showsPage(within seconds: TimeInterval) -> Bool {
-		windows.firstMatch.webViews["Pi Roam"].waitForExistence(timeout: seconds)
+		windows.firstMatch.webViews["A-Pi Roam"].waitForExistence(timeout: seconds)
 	}
 }
 

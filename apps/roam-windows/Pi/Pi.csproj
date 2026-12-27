@@ -8,7 +8,7 @@
     <TargetPlatformMinVersion>10.0.22000.0</TargetPlatformMinVersion>
     <SupportedOSPlatformVersion>10.0.22000.0</SupportedOSPlatformVersion>
     <RootNamespace>Pi</RootNamespace>
-    <AssemblyName>Pi</AssemblyName>
+    <AssemblyName>A-Pi</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!-- The program's own icon, which Explorer shows: the public variant's (Package/variants.conf, PI_ICON_public).
          One build serves both variants. -->

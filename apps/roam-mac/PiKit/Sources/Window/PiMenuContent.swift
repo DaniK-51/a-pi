@@ -69,8 +69,8 @@ struct PiMenuContent: View {
 		let pis = directory.pis(of: source)
 		Section(source.title) {
 			switch source.listing {
-			case .loading: Text("Looking for Pis…", bundle: .module)
-			case .failed: Text("Couldn't list the Pis.", bundle: .module)
+			case .loading: Text("Looking for A-Pis…", bundle: .module)
+			case .failed: Text("Couldn't list the A-Pis.", bundle: .module)
 			case .signedOut(let signIn):
 				Button(String(localized: "Sign In to \(source.title)…", bundle: .module)) { BrowserSignIn.app(signIn) }
 			case .loaded, .notEnabled, .unavailable: EmptyView()
@@ -154,7 +154,7 @@ struct PiMenuLabel: View {
 				PiStateDot(state: pi.state)
 			}
 			.labelStyle(.titleAndIcon)
-			if !pi.showable { Text("This app can't show this Pi.", bundle: .module) }
+			if !pi.showable { Text("This app can't show this A-Pi.", bundle: .module) }
 		case .subtitle:
 			Text(verbatim: pi.name)
 				// The item's help (its tooltip, measured), which VoiceOver reads: the state of a running Pi too, which
@@ -169,14 +169,14 @@ struct PiMenuLabel: View {
 	///
 	/// A Pi the app cannot show runs (Radius knows its page only while it is online): its line is that one.
 	static func line(of pi: Pi) -> LocalizedStringResource? {
-		guard pi.showable else { return LocalizedStringResource("This app can't show this Pi.", bundle: #bundle) }
+		guard pi.showable else { return LocalizedStringResource("This app can't show this A-Pi.", bundle: #bundle) }
 		switch pi.state {
 		case .running, .unknown: return nil
 		// A key of its own: "Starting" is the state's word, which would make the same symbol.
 		case .starting:
 			return LocalizedStringResource(
 				"Starting line", defaultValue: "Starting…", bundle: #bundle,
-				comment: "The line under a starting Pi's name in the Dock's menu")
+				comment: "The line under a starting A-Pi's name in the Dock's menu")
 		case .stopped: return LocalizedStringResource("Not running", bundle: #bundle)
 		case .notAnswering: return LocalizedStringResource("Not answering", bundle: #bundle)
 		}

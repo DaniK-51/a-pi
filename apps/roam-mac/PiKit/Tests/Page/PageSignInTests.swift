@@ -1,5 +1,5 @@
 // The sign-in's steps in the Pi's document (PageSignIn.swift), each a script in a real WebPage on `/_pi-roam/signed-in`
-// of a server standing in for Pi Roam. (The window model's tests sign in against a stand-in Pi:
+// of a server standing in for A-Pi Roam. (The window model's tests sign in against a stand-in Pi:
 // PiWindowModelTests.swift.)
 
 import Foundation
@@ -9,7 +9,7 @@ import WebKit
 @testable import PiKit
 
 @Suite(.serialized, .timeLimit(.minutes(1)), .app) @MainActor struct PageSignInTests {
-	/// To the link's own address, under either of Pi Roam's own prefixes (it serves its routes under the old `/_p4/`
+	/// To the link's own address, under either of A-Pi Roam's own prefixes (it serves its routes under the old `/_p4/`
 	/// too).
 	@Test(arguments: ["/_pi-roam/sign-in/owner/", "/_p4/sign-in/owner/"])
 	func aRedeemedLinksTokenIsPostedFromTheDocumentAndPiRoamsSignInKept(_ path: String) async throws {
@@ -20,7 +20,7 @@ import WebKit
 		#expect(try await Self.kept(in: page) == "signed-in")
 		let post = try #require(pi.requests.first { $0.hasPrefix("POST ") })
 		#expect(post.hasPrefix("POST \(path) "))
-		#expect(post.hasSuffix(#"{"token":"secret-token"}"#), "the link's token, posted as Pi Roam's link page does")
+		#expect(post.hasSuffix(#"{"token":"secret-token"}"#), "the link's token, posted as A-Pi Roam's link page does")
 		#expect(Self.header("user-agent", of: post)?.contains("AppleWebKit") == true, "the web view's: \(post)")
 	}
 
@@ -170,7 +170,7 @@ import WebKit
 		#expect(await PageSignIn.keep("handed-token", over: "kept-token", on: Self.origin(pi), in: page) == .failed)
 		#expect(await PageSignIn.check("handed-token", on: Self.origin(pi), in: page) == .failed)
 		#expect(pi.requests.isEmpty && other.requests.count == 1, "\(pi.requests), \(other.requests)")
-		#expect(try await Self.kept(in: page) == "kept-token", "no other Pi's sign-in kept here")
+		#expect(try await Self.kept(in: page) == "kept-token", "no other A-Pi's sign-in kept here")
 	}
 
 	/// The origin of the Pi `pi` stands in for.
@@ -192,12 +192,12 @@ import WebKit
 		return page
 	}
 
-	/// The sign-in kept in the document of `page`, as Pi Roam's page reads it.
+	/// The sign-in kept in the document of `page`, as A-Pi Roam's page reads it.
 	private static func kept(in page: WebPage) async throws -> String? {
 		try await page.callJavaScript("return localStorage.getItem('pi.sign-in')") as? String
 	}
 
-	/// What Pi Roam answers: `/_pi-roam/signed-in` as a document (no sign-in: 401), any other document empty, and every
+	/// What A-Pi Roam answers: `/_pi-roam/signed-in` as a document (no sign-in: 401), any other document empty, and every
 	/// request the page's scripts make with `answer`.
 	private nonisolated static func roam(
 		_ answer: @escaping @Sendable (String) -> String
@@ -210,7 +210,7 @@ import WebKit
 					"HTTP/1.1 401 Unauthorized\r\nContent-Type: text/plain\r\n"
 					+ "Content-Length: 12\r\nConnection: close\r\n\r\nUnauthorized"
 			}
-			let body = "<!doctype html><title>Pi</title>"
+			let body = "<!doctype html><title>A-Pi</title>"
 			return
 				"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n"
 				+ "Content-Length: \(body.utf8.count)\r\nConnection: close\r\n\r\n\(body)"

@@ -1,6 +1,6 @@
 // The window's model (PiWindowModel.swift) with its real WebPage against a stand-in Pi (TestPi.swift): what the page
 // model's own tests (PageModelTests.swift, SignInGroupTests.swift) cannot show without WebKit and a window. The app
-// signs the web view in itself in Pi Roam's `/_pi-roam/signed-in` with the real scripts and opens the Pi's root, which
+// signs the web view in itself in A-Pi Roam's `/_pi-roam/signed-in` with the real scripts and opens the Pi's root, which
 // starts with the sign-in, and a second sign-in reuses it; two windows on one Pi share its one store and sign-in; each
 // Pi has a data store of its own; a start of the Pi that ended ends the window's wait at once. WebKit's navigations as
 // the model derives the table's events from them: a provisional navigation away keeps the document covered, a
@@ -23,7 +23,7 @@
 // document) and a navigation to a file the Pi answers (an attachment, bytes WebKit cannot show) are saved under their
 // names, the page staying, the app's taker in front of `WebPage`'s own delegate; one a frame of another site asks for
 // is none, and with the web view in no window, a file the Pi answers is none, the page staying. No test needs WebKit to
-// paint: the tests answer for the page's bridge (`ready`) themselves. The tests name Pi Roam's path and key as Pi Roam
+// paint: the tests answer for the page's bridge (`ready`) themselves. The tests name A-Pi Roam's path and key as A-Pi Roam
 // does (`/_pi-roam/signed-in`, `pi.sign-in`), not by the app's constants.
 
 import AppKit
@@ -121,7 +121,7 @@ extension OnScreen {
 				let id = piDataStoreID(for: piDataDirectory(pi.dataDirectory))
 				#expect(
 					await WKWebsiteDataStore.allDataStoreIdentifiers.contains(id),
-					"the model used the Pi's own persistent store")
+					"the model used the A-Pi's own persistent store")
 			}
 		}
 
@@ -138,7 +138,7 @@ extension OnScreen {
 			model.state.awaitedNumber
 		}
 
-		/// What Pi Roam's page does once the values of the app's latest `hello` are on screen: `ready` with their
+		/// What A-Pi Roam's page does once the values of the app's latest `hello` are on screen: `ready` with their
 		/// number, in `version`.
 		///
 		/// The test's empty document has no bridge: the test answers for it.
@@ -166,12 +166,12 @@ extension OnScreen {
 				messages.map { "window.webkit.messageHandlers.piHost.postMessage(\($0));" }.joined())
 		}
 
-		/// The sign-in the page's document reads, as Pi Roam's page does.
+		/// The sign-in the page's document reads, as A-Pi Roam's page does.
 		private func signIn(of model: PiWindowModel) async throws -> String? {
 			try await model.page.callJavaScript("return localStorage.getItem('pi.sign-in')") as? String
 		}
 
-		/// The sign-in the Pi's empty document read at its start, as Pi Roam's page head reads it.
+		/// The sign-in the Pi's empty document read at its start, as A-Pi Roam's page head reads it.
 		private func signInAtStart(of model: PiWindowModel) async throws -> String? {
 			try await model.page.callJavaScript("return window.signInAtStart") as? String
 		}
@@ -222,7 +222,7 @@ extension OnScreen {
 		private func loaded(_ model: PiWindowModel, _ pi: TestPi) async throws {
 			// The model's committed document too: WebKit names a load's address, and may say it loads nothing, before
 			// the load starts (a test went on before the root committed, under load).
-			try await until("the Pi's page loaded") {
+			try await until("the A-Pi's page loaded") {
 				!model.page.isLoading && model.page.url?.port == pi.port && model.page.url?.path() != TestPi.signedIn
 					&& model.state.page?.document == true
 			}
@@ -291,7 +291,7 @@ extension OnScreen {
 
 		@Test func eachPiHasADataStoreOfItsOwnAndItsPageReadsItsOwnSignIn() async throws {
 			// Owner, 2026-11-28: a store per Pi. The reason given then, cookies (a browser shares them between the
-			// ports of one host), is p3's: Pi Roam keeps its sign-in in local storage, which is the origin's, port
+			// ports of one host), is p3's: A-Pi Roam keeps its sign-in in local storage, which is the origin's, port
 			// included. The decision stands: cookies any page sets are still shared per host, and each Pi's data goes
 			// with its store.
 			let first = try TestPi()
@@ -309,7 +309,7 @@ extension OnScreen {
 					let secondToken = try #require(second.redeemed.first)
 					#expect(try await signIn(of: other) == TestPi.signIn(for: secondToken))
 					for try await _ in one.page.reload() {}
-					#expect(try await signIn(of: one) == TestPi.signIn(for: firstToken), "not the second Pi's")
+					#expect(try await signIn(of: one) == TestPi.signIn(for: firstToken), "not the second A-Pi's")
 				}
 			}
 		}
@@ -319,14 +319,14 @@ extension OnScreen {
 			defer { pi.close() }
 			let runtime = try StandInRuntime()
 			defer { runtime.done() }
-			// A Pi that is starting is no Pi to the window, and left to `pi-roam start`, which waits here until told.
+			// A Pi that is starting is no Pi to the window, and left to `a-pi-roam start`, which waits here until told.
 			pi.answerStarting(true)
 			runtime.touch(runtime.hold)
 			let localPi = runtime.localPi(pi.dataDirectory)
 			try await running(pi, localPi: localPi) { model, _ in
-				try await until("waiting for the Pi") { model.state == .waitingForPi }
+				try await until("waiting for the A-Pi") { model.state == .waitingForPi }
 				localPi.startAsked()
-				try await until("pi-roam start runs") { localPi.state == .starting }
+				try await until("a-pi-roam start runs") { localPi.state == .starting }
 				// Told after the window's model, in the same turn.
 				var atTheEnd: WindowState?
 				let follower = localPi.follow { if case .started = $0 { atTheEnd = model.state } }
@@ -335,7 +335,7 @@ extension OnScreen {
 				try FileManager.default.removeItem(at: runtime.hold)
 				try await until("the start ended") { localPi.state == .started }
 				#expect(atTheEnd == .connecting, "the window asks at once, not after its second's wait")
-				try await until("the Pi's page loaded") { !model.page.isLoading && model.page.url?.path() == "/" }
+				try await until("the A-Pi's page loaded") { !model.page.isLoading && model.page.url?.path() == "/" }
 			}
 		}
 
@@ -370,7 +370,7 @@ extension OnScreen {
 				// A move the page makes changes its address, which is followed.
 				_ = try await model.page.callJavaScript("history.pushState(null, '', '/w/a')")
 				try await until("Back to the root") { model.step(.back)?.path() == "/" }
-				// A traversal is told by the page's `route`, as Pi Roam's page tells it.
+				// A traversal is told by the page's `route`, as A-Pi Roam's page tells it.
 				model.go(.back)
 				try await told(model, "/")
 				#expect(model.step(.forward)?.path() == "/w/a")
@@ -424,7 +424,7 @@ extension OnScreen {
 			}
 		}
 
-		/// Waits until the page's history is at `key`, then tells its route, as Pi Roam's page does after a traversal.
+		/// Waits until the page's history is at `key`, then tells its route, as A-Pi Roam's page does after a traversal.
 		private func told(_ model: PiWindowModel, _ key: String) async throws {
 			try await until("at \(key)") { model.page.backForwardList.currentItem?.url.path() == key }
 			try await post(model, Self.route(key))
@@ -432,7 +432,7 @@ extension OnScreen {
 
 		/// The page's `route` at `key`, as its bridge tells a move of its history.
 		private static func route(_ key: String) -> String {
-			"{ kind: 'route', version: 1, key: '\(key)', title: 'Pi', entry: 'push' }"
+			"{ kind: 'route', version: 1, key: '\(key)', title: 'A-Pi', entry: 'push' }"
 		}
 
 		@Test func theAppsMessagesReachOnlyADocumentOnThePisOrigin() async throws {
@@ -460,7 +460,7 @@ extension OnScreen {
 				_ = try await model.page.callJavaScript(
 					"window.URL = function () { return { origin: location.origin } }; return true")
 				#expect(try await dispatched(other.origin) == 0, "another origin than the document's")
-				#expect(try await dispatched(pi.origin) == 1, "the Pi's")
+				#expect(try await dispatched(pi.origin) == 1, "the A-Pi's")
 				for try await _ in model.page.load(URL(string: "about:blank")!) {}
 				_ = try await model.page.callJavaScript(listen)
 				#expect(try await dispatched(pi.origin) == 0, "a document on no origin")
@@ -700,7 +700,7 @@ extension OnScreen {
 				try #require(window.begun == 1, "the current document's dialog comes to the window")
 				pi.stop()
 				do { for try await _ in model.page.reload() {} } catch {}
-				try await until("the Pi is gone") { model.state == .waitingForPi }
+				try await until("the A-Pi is gone") { model.state == .waitingForPi }
 				_ = try await model.page.callJavaScript("alert('connection lost'); return true")
 				#expect(window.begun == 1, "none over the cover from the document left behind")
 			}
@@ -768,7 +768,7 @@ extension OnScreen {
 				defer { pi.hold(false) }
 				_ = try await model.page.callJavaScript(
 					"void fetch('/pending').then(() => { alert('after'); window.answered = true; }); return true;")
-				try await until("the request reached the Pi") { pi.pages.contains("/pending") }
+				try await until("the request reached the A-Pi") { pi.pages.contains("/pending") }
 				window.close()
 				pi.hold(false)
 				try await until("the page's alert answered") {
@@ -849,7 +849,7 @@ extension OnScreen {
 				pi.hold(true)
 				defer { pi.hold(false) }
 				let away = Task { for try await _ in model.page.load(pi.origin.appending(path: "away")) {} }
-				try await until("the navigation away reached the Pi") { pi.pages.contains("/away") }
+				try await until("the navigation away reached the A-Pi") { pi.pages.contains("/away") }
 				_ = try? await stalled.value
 				pi.hold(false)
 				_ = try? await away.value
@@ -882,11 +882,11 @@ extension OnScreen {
 				pi.hold(true)
 				defer { pi.hold(false) }
 				let away = Task { for try await _ in model.page.load(pi.origin.appending(path: "away")) {} }
-				try await until("the navigation away reached the Pi") { pi.pages.contains("/away") }
+				try await until("the navigation away reached the A-Pi") { pi.pages.contains("/away") }
 				_ = try? await stalled.value
 				try #require(model.page.isLoading)
 				try await post(model, "{ kind: 'ready', version: 1, sequence: \(number) }")
-				#expect(!model.state.isShown, "the Pi still holds the navigation away")
+				#expect(!model.state.isShown, "the A-Pi still holds the navigation away")
 				model.page.stopLoading()
 				_ = try? await away.value
 				try await until("the document that stayed is shown") { model.state.isShown }
@@ -1219,7 +1219,7 @@ extension OnScreen {
 			}
 		}
 
-		/// A link a person follows in the Pi's page: in the window (no `target`) or for a new one (`_blank`, which
+		/// A link a person follows in the A-Pi's page: in the window (no `target`) or for a new one (`_blank`, which
 		/// reaches the navigation decider with no target frame), and where it goes.
 		enum FollowedLink: String, CaseIterable, Sendable {
 			case toAnotherSite, toAnotherSiteInANewWindow, toThePisOwnPageInANewWindow, toAMailInANewWindow
@@ -1227,7 +1227,7 @@ extension OnScreen {
 			/// The link's `target`, `nil` for none.
 			var target: String? { self == .toAnotherSite ? nil : "_blank" }
 
-			/// Where the link goes, for the Pi at `pi` and another site at `other`.
+			/// Where the link goes, for the A-Pi at `pi` and another site at `other`.
 			func href(pi: URL, other: URL) -> String {
 				switch self {
 				case .toAnotherSite, .toAnotherSiteInANewWindow: "\(other.absoluteString)/w/x"
@@ -1241,7 +1241,7 @@ extension OnScreen {
 		func aFollowedLinkOpensOutsideAScriptGoingElsewhereOrALinkToAnotherAppOpensNothingAndTheWindowStays(
 			_ link: FollowedLink
 		) async throws {
-			// A script's navigation: ERNDL-1085's review (opus), as the Windows app. A `_blank` link to the Pi's own
+			// A script's navigation: ERNDL-1085's review (opus), as the Windows app. A `_blank` link to the A-Pi's own
 			// pages opens outside too, until the app opens those in a window of its own (ERNDL-1207).
 			let pi = try TestPi()
 			defer { pi.close() }
@@ -1273,11 +1273,11 @@ extension OnScreen {
 			}
 		}
 
-		// MARK: - A Pi of the Radius account
+		// MARK: - An A-Pi of the Radius account
 
-		/// A model of a window showing the account's Pi on `origin` (a server id of its own, so a data store of its own),
-		/// reached through `pi` as the default Pi, in a window of its own (`body` gets both), running until `body` returns;
-		/// then the Pi's store is removed.
+		/// A model of a window showing the account's A-Pi on `origin` (a server id of its own, so a data store of its own),
+		/// reached through `pi` as the default A-Pi, in a window of its own (`body` gets both), running until `body` returns;
+		/// then the A-Pi's store is removed.
 		private func runningRadius(
 			_ pi: TestPi, _ origin: StandInRadiusOrigin, status: String = "online",
 			_ body: (PiWindowModel, NSWindow) async throws -> Void
@@ -1315,9 +1315,9 @@ extension OnScreen {
 			if let failure { throw failure }
 		}
 
-		/// Waits until the Radius Pi's page at `path` loaded.
+		/// Waits until the Radius A-Pi's page at `path` loaded.
 		private func loaded(_ model: PiWindowModel, _ origin: StandInRadiusOrigin, at path: String) async throws {
-			try await until("the Pi's page loaded") {
+			try await until("the A-Pi's page loaded") {
 				!model.page.isLoading && model.page.url?.port == origin.port && model.page.url?.path() == path
 					&& model.state.page?.document == true
 			}
@@ -1331,14 +1331,14 @@ extension OnScreen {
 			try await runningRadius(pi, origin) { model, _ in
 				try await loaded(model, origin, at: "/")
 				#expect(origin.grants.count == 1 && origin.cookies == 1)
-				// Every request carried the view cookie the app put into the Pi's store: none was sent to the forward.
+				// Every request carried the view cookie the app put into the A-Pi's store: none was sent to the forward.
 				#expect(origin.pages == ["/_pi-roam/signed-in", "/_pi-roam/sign-in/radius/", "/"])
 				#expect(origin.forwards.isEmpty)
 				#expect(
 					try await signInAtStart(of: model) == "radius-sign-in-1", "the root read the sign-in at its start")
 				try await ready(model)
 				#expect(model.state.isShown)
-				#expect(pi.counts.links == 0, "no owner link of the default Pi asked for")
+				#expect(pi.counts.links == 0, "no owner link of the default A-Pi asked for")
 			}
 		}
 
@@ -1385,8 +1385,8 @@ extension OnScreen {
 			let origin = try StandInRadiusOrigin()
 			defer { origin.close() }
 			try await runningRadius(pi, origin, status: "offline") { model, window in
-				try await until("waiting for the Pi") { model.state == .waitingForPi }
-				#expect(origin.grants.isEmpty, "no grant for a Pi offline")
+				try await until("waiting for the A-Pi") { model.state == .waitingForPi }
+				#expect(origin.grants.isEmpty, "no grant for an A-Pi offline")
 				let asks = pi.channel.requests.count
 				let since = ContinuousClock.now
 				// The next wait is 5 s: an ask before it is the key window's.
@@ -1417,7 +1417,7 @@ extension OnScreen {
 					try await loaded(model, pi)
 					try await ready(model)
 					let shown = model.state
-					// Links the page made and never put in its document, as Pi Roam's picture viewers and its keys'
+					// Links the page made and never put in its document, as A-Pi Roam's picture viewers and its keys'
 					// export do, each clicked once the one before was saved: a navigation asked for meanwhile replaces
 					// a download's that WebKit has not decided yet, as it replaces any navigation's.
 					_ = try await model.page.callJavaScript(
@@ -1437,7 +1437,7 @@ extension OnScreen {
 					#expect(Set(finished(downloads)) == ["picture.png", "pi-keys.json"])
 					#expect(
 						try String(contentsOf: folder.appending(path: "picture.png"), encoding: .utf8) == "a picture")
-					// Navigations to files the Pi answers: an attachment, then bytes WebKit cannot show.
+					// Navigations to files the A-Pi answers: an attachment, then bytes WebKit cannot show.
 					_ = try await model.page.callJavaScript("location.href = '/attachment'")
 					try await until("the attachment saved") { finished(downloads).count == 3 }
 					_ = try await model.page.callJavaScript("location.href = '/binary'")
@@ -1468,7 +1468,7 @@ extension OnScreen {
 					let shown = model.state
 					// The web view is in no window: the page's file is none, and the page stays.
 					_ = try await model.page.callJavaScript("location.href = '/attachment'")
-					try await until("the Pi answered the file") {
+					try await until("the A-Pi answered the file") {
 						pi.pages.contains("/attachment") && !model.page.isLoading
 					}
 					#expect(downloads.items.isEmpty)

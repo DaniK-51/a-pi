@@ -52,7 +52,7 @@ struct PiSwitcher: View {
 		}
 		.menuIndicator(.hidden)
 		.toolbarControl(.piSwitcher)
-		.accessibilityLabel(Text("Switch Pi", bundle: .module))
+		.accessibilityLabel(Text("Switch A-Pi", bundle: .module))
 		.accessibilityValue(Text(verbatim: Self.value(name, pi?.state ?? .unknown)))
 	}
 
@@ -60,8 +60,8 @@ struct PiSwitcher: View {
 	/// of a starting and a running Pi are both green).
 	static func value(_ name: String, _ state: Pi.State) -> String {
 		String(
-			localized: "Pi switcher's value", defaultValue: "\(name), \(state.words)", bundle: .module,
-			comment: "The Pi switcher's value: the Pi's name, its state")
+			localized: "A-Pi switcher's value", defaultValue: "\(name), \(state.words)", bundle: .module,
+			comment: "The A-Pi switcher's value: the A-Pi's name, its state")
 	}
 
 	/// What a pick does.

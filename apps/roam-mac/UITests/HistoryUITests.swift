@@ -1,4 +1,4 @@
-// Back, Forward and Home as a person uses them, against a Pi Roam server from this checkout the tests start for this
+// Back, Forward and Home as a person uses them, against an A-Pi Roam server from this checkout the tests start for this
 // class (`Support/PiRoam.swift`), through XCUIAutomation: Back and Forward the bar's first item, after the window
 // buttons and before Home and the Pi switcher; both disabled on the first page (the sign-in's document behind it is no
 // step), Back enabled once the page moved, and the page goes back and forward by the bar's buttons and by the History
@@ -6,7 +6,7 @@
 // history entry, and so does the bar's Home, the item before the switcher. Reload,
 // by ⌘R and by View › Reload, loads the settings over the page again as a new document, in place: Back stays enabled;
 // a held ⌘R reloads once, its repeats skipped, so none signs the covered page in again (Back still enabled).
-// Reload's test lives here as it asserts Back, and uses this class's helpers and its Pi Roam server (one per class).
+// Reload's test lives here as it asserts Back, and uses this class's helpers and its A-Pi Roam server (one per class).
 // Run with `xcodebuild test -testPlan UITests -only-testing:PiUITests/HistoryUITests`
 // (README "Test": it takes the screen).
 
@@ -18,7 +18,7 @@ final class HistoryUITests: XCTestCase {
 	/// The dev app's user defaults its runs write, as they were before the test.
 	private var kept: KeptDefaults?
 
-	/// The Pi Roam server this class's tests show: started by its first test, stopped after its last (the class's
+	/// The A-Pi Roam server this class's tests show: started by its first test, stopped after its last (the class's
 	/// `tearDown()`).
 	private static var roam: PiRoam?
 
@@ -57,7 +57,7 @@ final class HistoryUITests: XCTestCase {
 		XCTAssertTrue(window.waitForExistence(timeout: 10))
 		XCTAssertTrue(window.groups["loading"].waitForNonExistence(timeout: 60), "the page was never shown")
 		// The bar's order: the window buttons, Back and Forward, Home, the switcher.
-		let switcher = window.descendants(matching: .any)["Switch Pi"].firstMatch
+		let switcher = window.descendants(matching: .any)["Switch A-Pi"].firstMatch
 		XCTAssertTrue(back.waitForExistence(timeout: 10) && switcher.exists && home.exists)
 		XCTAssertLessThan(window.buttons[XCUIIdentifierCloseWindow].frame.maxX, back.frame.minX)
 		XCTAssertLessThan(back.frame.maxX, forward.frame.maxX)

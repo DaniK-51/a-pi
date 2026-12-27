@@ -19,7 +19,7 @@ enum LinkFailure: Error, Equatable {
 	case notRunning
 	/// The default Pi, started elsewhere (Terminal), still loads its plugins.
 	case starting
-	/// The default Pi has no `pi-look-up`: an older Pi Roam.
+	/// The default Pi has no `pi-look-up`: an older A-Pi Roam.
 	case outdated
 	/// The default Pi's answer is none the app reads, and why.
 	case unreadable(String)

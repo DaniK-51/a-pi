@@ -19,13 +19,13 @@
 #   tools/vm stop               stop the app (the Debug build)
 #   tools/vm publish [rid]      Release, Native AOT, to C:\dev\roam-windows-publish\<rid> (setup --native-aot)
 #   tools/vm package [--variant dev|public] [--feed <https://host/dir/>] [version]
-#                               publish x64 and ARM64, sign their Pi.exe and pack them into a bundle of the variant
+#                               publish x64 and ARM64, sign their A-Pi.exe and pack them into a bundle of the variant
 #                               (default dev; README, "Variants"; Package/pack.ps1) signed with the VM's test
 #                               certificate (made and trusted in the VM at the first run), in
 #                               C:\dev\roam-windows-package, and install it in the desktop session, for checking what
 #                               needs package identity; the version (YYYY.MMDD.HHMM.0) is HEAD's commit's UTC minute,
 #                               or now's when the app's files differ from HEAD's; with --feed, the package's channel
-#                               feed is <dir>Pi.appinstaller and its bundle <dir>files/<bundle>, as on dl.earendil.com
+#                               feed is <dir>A-Pi.appinstaller and its bundle <dir>files/<bundle>, as on dl.earendil.com
 #                               (the channel file is written beside the bundle), else it names none and never updates
 #   tools/vm package-test [--variant dev|public] [--feed <https://host/dir/> | --no-feed] [version]
 #                               stop the Debug build's Pi, package (with an address that never resolves unless --feed
@@ -33,7 +33,7 @@
 #                               (Pi.UITests, category Package), which install the bundle and remove it at their end
 #   tools/vm update-test [--variant dev|public] [filter]
 #                               two packages of the variant (default dev) and this VM's architecture whose feed is
-#                               https://localhost:8765/ (N-1, and N whose only changed file is Pi.exe), N's channel file
+#                               https://localhost:8765/ (N-1, and N whose only changed file is A-Pi.exe), N's channel file
 #                               and a bundle signed with another test certificate, in C:\dev\roam-windows-update; then
 #                               the update tests (Pi.UITests, category Update), which serve them, install N-1 and update
 #                               it
@@ -328,8 +328,8 @@ build() {
 if (\$LASTEXITCODE) { exit \$LASTEXITCODE }"
 }
 
-# The Debug build's Pi.exe for the VM's architecture (after $ARCH), as `build` makes it.
-EXE="'$REMOTE\\Pi\\bin\\' + \$platform + '\\Debug\\net10.0-windows10.0.26100.0\\' + \$rid + '\\Pi.exe'"
+# The Debug build's A-Pi.exe for the VM's architecture (after $ARCH), as `build` makes it.
+EXE="'$REMOTE\\Pi\\bin\\' + \$platform + '\\Debug\\net10.0-windows10.0.26100.0\\' + \$rid + '\\A-Pi.exe'"
 
 run() {
 	stop
@@ -445,7 +445,7 @@ publish_synced() {
 if ('${1:-}') { \$rid = '${1:-}' }
 \$target = if (\$rid -eq 'win-arm64') { 'ARM64' } else { 'x64' }
 \$folder = '$PUBLISH\\' + \$rid
-Get-Process Pi -ErrorAction SilentlyContinue | Where-Object { \$_.Path -eq (Join-Path \$folder 'Pi.exe') } |
+Get-Process Pi -ErrorAction SilentlyContinue | Where-Object { \$_.Path -eq (Join-Path \$folder 'A-Pi.exe') } |
 	ForEach-Object { Stop-Process -Force -InputObject \$_; \$_.WaitForExit() }
 # A file left from an earlier publish (one held open, say) is never packed or measured again: failing to remove it fails
 # the run.
@@ -518,7 +518,7 @@ package_version() {
 
 # Publishes both architectures and packs them into the variant's bundle (--variant, default dev),
 # $PACKAGE\<PI_FILE>_<version>.msixbundle, signed with the VM's test certificate; with --feed <dir>, the channel's feed
-# is <dir>Pi.appinstaller and the bundle <dir>files/<bundle>, dl.earendil.com's layout (ERNDL-1608). Leaves BUNDLE and
+# is <dir>A-Pi.appinstaller and the bundle <dir>files/<bundle>, dl.earendil.com's layout (ERNDL-1608). Leaves BUNDLE and
 # FEED (the directory, empty without one). Run while this run holds the lock.
 package() {
 	local version=''
@@ -556,7 +556,7 @@ datetime.datetime(year, day // 100, day % 100, minute // 100, minute % 100)' "$v
 		echo "package: a version is YYYY.MMDD.HHMM.0, its parts without leading zeros" >&2
 		exit 2
 	fi
-	echo "== $variant, version $version${FEED:+, feed ${FEED}Pi.appinstaller}"
+	echo "== $variant, version $version${FEED:+, feed ${FEED}A-Pi.appinstaller}"
 	sync
 	publish_synced win-arm64
 	publish_synced win-x64
@@ -567,7 +567,7 @@ datetime.datetime(year, day // 100, day % 100, minute // 100, minute % 100)' "$v
 	ps "$TEST_CERTIFICATE
 \$channel = @{}
 if ('$FEED') { \$channel = @{ Channel = '$FEED' } }
-& '$REMOTE\\Package\\sign.ps1' -Path '$PUBLISH\\win-arm64\\Pi.exe', '$PUBLISH\\win-x64\\Pi.exe' -Thumbprint \$cert.Thumbprint
+& '$REMOTE\\Package\\sign.ps1' -Path '$PUBLISH\\win-arm64\\A-Pi.exe', '$PUBLISH\\win-x64\\A-Pi.exe' -Thumbprint \$cert.Thumbprint
 & '$REMOTE\\Package\\pack.ps1' -Publish '$PUBLISH\\win-arm64', '$PUBLISH\\win-x64' -Variant $variant -Version '$version' -Publisher \$cert.Subject -Out '$PACKAGE' @channel
 \$bundles = @(Get-ChildItem '$PACKAGE' -Filter *.msixbundle -File)
 if (\$bundles.Count -ne 1) { throw ('pack.ps1 wrote ' + \$bundles.Count + ' bundles, not one') }
@@ -617,7 +617,7 @@ package_test() {
 }
 
 # The update tests' packages (ERNDL-1388) in $UPDATE, of this VM's architecture: N-1 and N, whose feed is the tests'
-# own host (FeedServer: https://localhost:8765/), N published again with another informational version so that Pi.exe
+# own host (FeedServer: https://localhost:8765/), N published again with another informational version so that A-Pi.exe
 # is its only changed file (the 3 MB test); N's channel file; and N packed for and signed with another test certificate
 # ("another signer", trusted as ours is). Their versions are the minutes before now and now (pack.ps1 takes only
 # YYYY.MMDD.HHMM.0). The feed's
@@ -670,7 +670,7 @@ Get-AppxPackage -AllUsers | Where-Object { \$_.Name -in $TEST_NAMES -and \$_.Pub
 	Remove-AppxPackage -AllUsers
 Remove-Item -Recurse -Force '$UPDATE' -ErrorAction SilentlyContinue
 New-Item -ItemType Directory '$UPDATE' | Out-Null
-# One publish per version: N's Pi.exe differs by its informational version alone.
+# One publish per version: N's A-Pi.exe differs by its informational version alone.
 function Publish([string]\$Name, [string]\$Informational) {
 	& '$DOTNET' publish Pi\\Pi.csproj -c Release -r \$rid -p:Platform=\$platform -p:InformationalVersion=\$Informational -o ('$UPDATE\\publish-' + \$Name) -v:minimal -nologo
 	if (\$LASTEXITCODE) { exit \$LASTEXITCODE }
@@ -685,7 +685,7 @@ function Pack([string]\$Name, [string]\$Version, \$Signer, [string]\$Out) {
 	\$bundle = \$bundles[0].FullName
 	& '$REMOTE\\Package\\sign.ps1' -Path \$bundle -Thumbprint \$Signer.Thumbprint
 	Move-Item \$bundle ('$UPDATE\\' + \$Out + '.msixbundle')
-	if (\$Out -eq 'new') { Move-Item (\$work + '\\Pi.appinstaller') '$UPDATE\\Pi.appinstaller' }
+	if (\$Out -eq 'new') { Move-Item (\$work + '\\A-Pi.appinstaller') '$UPDATE\\A-Pi.appinstaller' }
 	Remove-Item -Recurse -Force \$work
 }
 Publish old 'update-test-old'
@@ -717,7 +717,7 @@ measure() {
 	MEASURE_ID=$LOCK_ID
 	publish "$rid"
 	dir="$PUBLISH\\$rid"
-	exe="$dir\\Pi.exe"
+	exe="$dir\\A-Pi.exe"
 	page="$dir\\StandIn\\stand-in.html"
 	echo "== size: $dir"
 	ps "& '$REMOTE\\tools\\measure.ps1' size '$dir'"

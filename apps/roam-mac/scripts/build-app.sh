@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds the app as it ships, unsigned (ERNDL-1375), in the variant PI_VARIANT names (scripts/variant.sh; dev by
 # default): a Release build without code signing, with the payload (scripts/payload.sh, which runs first: Node and this
-# commit's Pi Roam) in Contents/Resources/runtime. This is CI's build job, which holds no key (ERNDL-1089);
+# commit's A-Pi Roam) in Contents/Resources/runtime. This is CI's build job, which holds no key (ERNDL-1089);
 # scripts/sign-app.sh signs the result. The artifact travels as an archive that keeps file modes
 # (scripts/app-zip.sh), not as loose files.
 #
@@ -11,10 +11,10 @@
 #
 # The version: CFBundleVersion is the commit's committer time in UTC to the minute (`202612100214`, ERNDL-1218,
 # ERNDL-1384), which Sparkle orders builds by; scripts/channel.sh makes the same version from GitHub's committer time,
-# so a change here changes it there too. The short version, the one people read, is Pi Roam's (apps/roam/package.json's
+# so a change here changes it there too. The short version, the one people read, is A-Pi Roam's (apps/roam/package.json's
 # `version`, `1.10.0`), which its releases raise.
 #
-#   ./scripts/build-app.sh   → build/<the variant's app> (build/Pi Roam Dev.app), unsigned; build/runtime must exist
+#   ./scripts/build-app.sh   → build/<the variant's app> (build/A-Pi Roam Dev.app), unsigned; build/runtime must exist
 set -euo pipefail
 unset CDPATH
 cd "$(dirname "$0")/.."

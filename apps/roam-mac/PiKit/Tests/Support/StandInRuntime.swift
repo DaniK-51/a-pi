@@ -1,6 +1,6 @@
-// A payload the tests make (StandInRuntime), shared by the start's, the runtime copies', Pi Roam's and This Mac's
-// tests: its Node a stand-in script that records how it is run and acts as `node --version`, `pi-roam start` and
-// `pi-roam list --json`.
+// A payload the tests make (StandInRuntime), shared by the start's, the runtime copies', A-Pi Roam's and This Mac's
+// tests: its Node a stand-in script that records how it is run and acts as `node --version`, `a-pi-roam start` and
+// `a-pi-roam list --json`.
 
 import CryptoKit
 import Darwin
@@ -12,8 +12,8 @@ import Testing
 /// A payload with a stand-in Node, a root for its copies and a data directory with no Pi, in a temporary folder removed
 /// by `done`.
 ///
-/// Its Node also acts as `pi-roam list --json` (the source's tests), with the pi-roam command anywhere before `list`
-/// (the copy's `pi-roam.js`, or a checkout's `bin.ts` after Node's flags): it records the run, prints `listing`, and
+/// Its Node also acts as `a-pi-roam list --json` (the source's tests), with the a-pi-roam command anywhere before `list`
+/// (the copy's `a-pi-roam.js`, or a checkout's `bin.ts` after Node's flags): it records the run, prints `listing`, and
 /// fails while `fail` exists.
 struct StandInRuntime {
 	let folder: URL
@@ -22,16 +22,16 @@ struct StandInRuntime {
 	var data: URL { folder.appending(path: "pi", directoryHint: .isDirectory) }
 	/// What the stand-in Node recorded, one line per run.
 	var record: URL { folder.appending(path: "record") }
-	/// While it exists, the stand-in `pi-roam start` waits.
+	/// While it exists, the stand-in `a-pi-roam start` waits.
 	var hold: URL { folder.appending(path: "hold") }
-	/// While it exists, the stand-in `pi-roam start` and `pi-roam list` fail.
+	/// While it exists, the stand-in `a-pi-roam start` and `a-pi-roam list` fail.
 	var fail: URL { folder.appending(path: "fail") }
-	/// What the stand-in `pi-roam list --json` prints.
+	/// What the stand-in `a-pi-roam list --json` prints.
 	var listing: URL { folder.appending(path: "listing") }
-	/// The `HOME` each `pi-roam list` and `pi-roam start` ran with, one line per run.
+	/// The `HOME` each `a-pi-roam list` and `a-pi-roam start` ran with, one line per run.
 	var homesRecord: URL { folder.appending(path: "homes") }
 
-	/// The pi-roam command's path in a payload.
+	/// The a-pi-roam command's path in a payload.
 	static let roam = "a-pi-roam/node_modules/@danik-51/a-pi-roam/dist/a-pi-roam.js"
 
 	init(differing: Bool = false) throws {
@@ -45,7 +45,7 @@ struct StandInRuntime {
 			echo "$HOME" >> '\(homesRecord.path)'
 			case " $* " in *" list --json ")
 				printf '%s|cwd=%s|mark=%s\\n' "$line" "$(pwd)" "$PI_TEST_MARK" >> '\(record.path)'
-				if [ -e '\(fail.path)' ]; then /bin/cat '\(listing.path)'; echo "pi-roam: the list failed" >&2; exit 1; fi
+				if [ -e '\(fail.path)' ]; then /bin/cat '\(listing.path)'; echo "a-pi-roam: the list failed" >&2; exit 1; fi
 				exec /bin/cat '\(listing.path)'
 				;;
 			esac
@@ -53,10 +53,10 @@ struct StandInRuntime {
 				>> '\(record.path)'
 			while [ -e '\(hold.path)' ]; do /bin/sleep 0.02; done
 			if [ -e '\(fail.path)' ]; then
-				echo "pi-roam: the server did not start: it exited; see /tmp/pi roam test/logs/server.log" >&2
+				echo "a-pi-roam: the server did not start: it exited; see /tmp/pi roam test/logs/server.log" >&2
 				exit 1
 			fi
-			echo "Pi Roam on x, port 1. Open http://127.0.0.1:1/_pi-roam/sign-in/owner/#secret"
+			echo "A-Pi Roam on x, port 1. Open http://127.0.0.1:1/_pi-roam/sign-in/owner/#secret"
 			"""
 		let files = [
 			"build.json": #"{ "commit": "abc123", "committedAt": "2026-12-01T15:04:05Z", "node": "v26.13.1" }"#,
@@ -77,7 +77,7 @@ struct StandInRuntime {
 		try Data(manifest.utf8).write(to: payload.appending(path: "MANIFEST"))
 	}
 
-	/// The start of the default Pi in `dataDirectory` (this fixture's without one), with `payload`, `pi-roam start` in
+	/// The start of the default Pi in `dataDirectory` (this fixture's without one), with `payload`, `a-pi-roam start` in
 	/// `environment` as the login shell's.
 	@MainActor func localPi(
 		_ dataDirectory: URL? = nil, payload: Bool = true, startDeadline: Duration = LocalPi.defaultStartDeadline,
@@ -90,7 +90,7 @@ struct StandInRuntime {
 	}
 
 	/// The starts of this fixture's Pis, from one copy of the runtime: the default Pi in this fixture's data directory
-	/// without one (else in `dataDirectory`), another `<name>` in `pis/<name>`; `pi-roam start` in `environment` as the
+	/// without one (else in `dataDirectory`), another `<name>` in `pis/<name>`; `a-pi-roam start` in `environment` as the
 	/// login shell's.
 	@MainActor func localPis(
 		_ dataDirectory: URL? = nil, payload: Bool = true,
@@ -122,7 +122,7 @@ struct StandInRuntime {
 		((try? String(contentsOf: record, encoding: .utf8)) ?? "").split(separator: "\n").map(String.init)
 	}
 
-	/// The `HOME` of each `pi-roam list` and `pi-roam start`, in order.
+	/// The `HOME` of each `a-pi-roam list` and `a-pi-roam start`, in order.
 	var homes: [String] {
 		((try? String(contentsOf: homesRecord, encoding: .utf8)) ?? "").split(separator: "\n").map(String.init)
 	}

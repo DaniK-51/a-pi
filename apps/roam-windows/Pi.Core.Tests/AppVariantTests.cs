@@ -13,13 +13,13 @@ public sealed class AppVariantTests
 	public void TheDevVariantIsPiRoamDev()
 	{
 		Assert.AreEqual(
-			new AppVariant("Earendil.PiRoamDev", "Pi Roam Dev", "pi-roam-dev-app", "PiDev.ico"), AppVariant.Dev);
+			new AppVariant("Earendil.PiRoamDev", "A-Pi Roam Dev", "pi-roam-dev-app", "PiDev.ico"), AppVariant.Dev);
 	}
 
 	[TestMethod]
 	public void ThePublicVariantIsPiRoam()
 	{
-		Assert.AreEqual(new AppVariant("Earendil.PiRoam", "Pi Roam", "pi-roam-app", "Pi.ico"), AppVariant.Public);
+		Assert.AreEqual(new AppVariant("Earendil.PiRoam", "A-Pi Roam", "pi-roam-app", "Pi.ico"), AppVariant.Public);
 	}
 
 	[TestMethod]

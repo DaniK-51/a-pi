@@ -31,7 +31,7 @@ stand_in_channel() {
 }
 
 # The app's name, and the name of minute $1's DMG: the dev variant's.
-app_name() { echo "Pi Roam Dev.app"; }
+app_name() { echo "A-Pi Roam Dev.app"; }
 dmg_name() { echo "Pi-Roam-Dev-$(version "$1").dmg"; }
 
 # Makes $scratch/stage-<version>/<app_name> of minute $1, for macOS $2 (26.2 by default), carrying the public key $3
@@ -59,7 +59,7 @@ dmg() {
 	rm -f "$dmg"
 	# hdiutil create fails now and then on CI's runner ("Resource busy"): tried again, its last answer said.
 	for attempt in 1 2 3 4 5; do
-		said="$(hdiutil create -volname "Pi Roam Dev" -srcfolder "$stage" -fs HFS+ -format ULFO "$dmg" 2>&1)" && break
+		said="$(hdiutil create -volname "A-Pi Roam Dev" -srcfolder "$stage" -fs HFS+ -format ULFO "$dmg" 2>&1)" && break
 		[ "$attempt" != 5 ] || fail "hdiutil create: $said"
 		rm -f "$dmg"
 		sleep 2
@@ -113,8 +113,8 @@ channel_with() {
 		fail "generate_appcast failed: $said"
 	# Its unmounts may still be running, and appcast.sh mounts copies of the same DMGs.
 	while hdiutil info | grep -q "image-path *: .*$(basename "$scratch")/"; do sleep 0.5; done
-	for delta in "$archives/Pi Roam Dev"*.delta; do
-		mv "$delta" "$archives/Pi-Roam-Dev${delta#"$archives/Pi Roam Dev"}"
+	for delta in "$archives/A-Pi Roam Dev"*.delta; do
+		mv "$delta" "$archives/Pi-Roam-Dev${delta#"$archives/A-Pi Roam Dev"}"
 	done
 	sed -i '' 's|/Pi%20Roam%20Dev|/Pi-Roam-Dev|g' "$archives/appcast.xml"
 	cp "$archives"/*.dmg "$archives"/*.delta "$channel/files/"

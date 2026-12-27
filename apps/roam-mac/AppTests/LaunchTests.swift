@@ -4,14 +4,14 @@
 // failed test attaches the Pi's server log and a screenshot.
 //
 // The start test, `testTheFirstLaunchStartsThePiAQuitKeepsItARelaunchAttaches()` (ERNDL-1198, part A): the first
-// launch copies the runtime there, starts Pi Roam from the copy (the server and its supervisor run the copy's Node) and
+// launch copies the runtime there, starts A-Pi Roam from the copy (the server and its supervisor run the copy's Node) and
 // shows the page; quitting the app (⌘Q) leaves the Pi running (Q5b); the next launch uses that Pi as it is: its log
 // says `attached`, never `starting`, and the server is the same. Prints how long the start's steps took; a failure
 // also attaches the app's log. The `PackagedApp` test plan, run by scripts/package-app.sh.
 //
 // The named start, `testAStoppedPiPickedInTheMenuBarItemStartsAndShowsItsPage()` (ERNDL-1220): with a Pi `dev` of the
 // home that started once and is stopped, a pick of it in the menu bar item's menu opens its window at once, starts it
-// from the runtime copy (`pi-roam --pi dev start`) and shows its page. In the `PackagedApp` plan too: only the packaged
+// from the runtime copy (`a-pi-roam --a-pi dev start`) and shows its page. In the `PackagedApp` plan too: only the packaged
 // app carries a runtime that starts Pis.
 //
 // `testLaunchPerformance()` measures the launch time and memory, as a person runs the app (S10): a first launch, not
@@ -66,24 +66,24 @@ final class LaunchTests: XCTestCase {
 		// The server's pid, once it and its supervisor are found running the Node of the copy in the root.
 		let server = try packaged.server()
 		print(
-			"launch: the app copied its runtime, started Pi Roam from it (server \(server)) and showed the page "
+			"launch: the app copied its runtime, started A-Pi Roam from it (server \(server)) and showed the page "
 				+ "\(seconds(firstShown.timeIntervalSince(firstLaunch))) after the launch")
 		printSteps(of: first, log)
 
 		app.typeKey("q", modifierFlags: .command)
 		XCTAssertTrue(app.wait(for: .notRunning, timeout: 30), "the app quit")
-		XCTAssertEqual(try packaged.server(), server, "the Pi outlived the app's quit")
+		XCTAssertEqual(try packaged.server(), server, "the A-Pi outlived the app's quit")
 
 		let secondLaunch = Date()
 		let second = try packaged.launch(app)
 		launched.insert(second)
 		let secondShown = try pageShown(in: app, by: second, within: 120, log)
-		// `pi-roam start` on a running Pi keeps its server too: the app's own log says it attached and started nothing.
-		XCTAssertTrue(log.logged("local Pi: attached", by: second), "the second launch attached")
-		XCTAssertFalse(log.logged("local Pi: starting", by: second), "the second launch started no Pi")
-		XCTAssertEqual(try packaged.server(), server, "the second launch used the running Pi")
+		// `a-pi-roam start` on a running Pi keeps its server too: the app's own log says it attached and started nothing.
+		XCTAssertTrue(log.logged("local A-Pi: attached", by: second), "the second launch attached")
+		XCTAssertFalse(log.logged("local A-Pi: starting", by: second), "the second launch started no A-Pi")
+		XCTAssertEqual(try packaged.server(), server, "the second launch used the running A-Pi")
 		print(
-			"launch: the second launch used the running Pi, the page shown "
+			"launch: the second launch used the running A-Pi, the page shown "
 				+ "\(seconds(secondShown.timeIntervalSince(secondLaunch))) after it")
 	}
 
@@ -108,7 +108,7 @@ final class LaunchTests: XCTestCase {
 		let window = app.windows["dev"]
 		XCTAssertTrue(window.waitForExistence(timeout: 10), "its window opened at once")
 		// A new Pi builds its page at its first request.
-		XCTAssertTrue(window.webViews["Pi Roam"].waitForExistence(timeout: 300), "dev started and its page shown")
+		XCTAssertTrue(window.webViews["A-Pi Roam"].waitForExistence(timeout: 300), "dev started and its page shown")
 		print(
 			"launch: dev started from the menu bar, its page shown \(seconds(Date().timeIntervalSince(picked))) after")
 		_ = try packaged.server(of: "dev")
@@ -141,7 +141,7 @@ final class LaunchTests: XCTestCase {
 			stopMeasuring()
 			app.terminate()
 		}
-		XCTAssertEqual(try packaged.server(), server, "the measured launches kept the Pi's server")
+		XCTAssertEqual(try packaged.server(), server, "the measured launches kept the A-Pi's server")
 	}
 
 	/// Waits until the instance `pid` shows the page, and returns when it logged that it did (`window: shown`), the
@@ -161,17 +161,17 @@ final class LaunchTests: XCTestCase {
 	}
 
 	/// Prints how long the start's steps took, from the log of the instance `pid`: the copy, Node's first run,
-	/// `pi-roam start`, and the page from its load to `ready`.
+	/// `a-pi-roam start`, and the page from its load to `ready`.
 	private func printSteps(of pid: pid_t, _ log: AppLog) {
 		let steps = [
-			"local Pi: copying", "local Pi: warming", "local Pi: starting", "local Pi: started", "window: loading",
+			"local A-Pi: copying", "local A-Pi: warming", "local A-Pi: starting", "local A-Pi: started", "window: loading",
 			"window: shown",
 		]
 		let times = steps.compactMap { log.time(of: $0, by: pid) }
 		guard times.count == steps.count else { return }
 		let took = { (from: Int, to: Int) in seconds(times[to].timeIntervalSince(times[from])) }
 		print(
-			"launch: copy \(took(0, 1)), Node's first run \(took(1, 2)), pi-roam start \(took(2, 3)); the page from its load "
+			"launch: copy \(took(0, 1)), Node's first run \(took(1, 2)), a-pi-roam start \(took(2, 3)); the page from its load "
 				+ "to ready \(took(4, 5))")
 	}
 }

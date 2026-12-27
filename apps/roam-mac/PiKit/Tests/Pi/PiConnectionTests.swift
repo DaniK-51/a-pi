@@ -50,7 +50,7 @@ import Testing
 		let radius = try #require(connection as? RadiusConnection)
 		#expect(radius.channel.dataDirectory == folder && radius.server == server)
 		#expect(radius.gateway == "https://radius.pi.dev" && radius.organization == "org")
-		#expect((radius.cookies as? DataStoreCookies)?.id == store, "its view cookie goes into the Pi's own store")
+		#expect((radius.cookies as? DataStoreCookies)?.id == store, "its view cookie goes into the A-Pi's own store")
 		#expect(store == piDataStoreID(gateway: "https://radius.pi.dev", organization: "org", server: server))
 		#expect(store == route("org", server).connection().dataStoreID, "the same in every run")
 		#expect(store != route("other", server).connection().dataStoreID)

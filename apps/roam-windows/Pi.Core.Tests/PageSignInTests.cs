@@ -15,7 +15,7 @@ public sealed class PageSignInTests
 {
 	static readonly Uri Pi = new("http://127.0.0.1:8789");
 
-	/// <summary>The owner's route as Pi Roam names it.</summary>
+	/// <summary>The owner's route as A-Pi Roam names it.</summary>
 	const string OwnerPath = "/_pi-roam/sign-in/owner/";
 
 	[TestMethod]
@@ -49,7 +49,7 @@ public sealed class PageSignInTests
 	[TestMethod]
 	public void AnOwnerLinksTokenIsItsFragmentAsWrittenAndOnlyOnThePisOrigin()
 	{
-		// As Pi Roam's link page reads it (`location.hash.slice(1)`): escapes kept (Opus, review round 5 of the
+		// As A-Pi Roam's link page reads it (`location.hash.slice(1)`): escapes kept (Opus, review round 5 of the
 		// migration: the link's display form undid some).
 		Assert.AreEqual("a%2Bb%3D%26c%20d",
 			PageSignIn.Token(new Uri("http://127.0.0.1:8789/_pi-roam/sign-in/owner/#a%2Bb%3D%26c%20d"), Pi));
@@ -62,7 +62,7 @@ public sealed class PageSignInTests
 		Assert.IsNull(
 			PageSignIn.Token(new Uri("http://127.0.0.1:8789/_pi-roam/sign-in/invite/#t"), Pi), "an invite link");
 		Assert.IsNull(PageSignIn.Token(new Uri("http://127.0.0.1:8789/_pi-roam/sign-in/owner/#"), Pi), "an empty one");
-		// Pi Roam serves its routes under the old `/_p4/` too: either is the owner's route.
+		// A-Pi Roam serves its routes under the old `/_p4/` too: either is the owner's route.
 		Assert.AreEqual("t", PageSignIn.Token(new Uri("http://127.0.0.1:8789/_p4/sign-in/owner/#t"), Pi));
 		Assert.IsNull(PageSignIn.Token(new Uri("http://127.0.0.1:8789/_p4/sign-in/invite/#t"), Pi), "an invite link");
 	}
