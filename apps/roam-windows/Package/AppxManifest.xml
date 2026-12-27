@@ -26,7 +26,7 @@
   </Resources>
   <Applications>
     <!-- The Id is the AUMID's second half (`<package family>!Pi`), its name before the A-Pi rename; the schema's
-         pattern takes no hyphen, so it is not the A-Pi brand name (the visible names below carry that). -->
+         pattern takes no hyphen, so it is not the A-Pi brand name (the display names and the alias carry that). -->
     <Application Id="Pi" Executable="A-Pi.exe" uap10:RuntimeBehavior="win32App" uap10:TrustLevel="mediumIL">
       <uap:VisualElements DisplayName="set by pack.ps1" Description="set by pack.ps1" BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
