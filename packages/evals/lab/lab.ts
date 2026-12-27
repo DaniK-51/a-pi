@@ -22,7 +22,7 @@ const OAUTH_PROVIDERS = new Set(["anthropic", "openai-codex", "github-copilot"])
 const USAGE = `Usage: node lab.ts <command> ...
 
   run <scenario> [--model provider/id] [--thinking level] [--reps N] [--parallel N] [--tag name]
-                 [--presentation declared|none|hint|pointer|typed|compact|rule|feedback|unwrap] [--pi-root dir] [--force] [-- extra pi args]
+                 [--presentation declared|none|hint|pointer|typed|compact|rule|feedback|unwrap] [--a-pi-root dir] [--force] [-- extra a-pi args]
       Runs a scenario (scenarios/<name>.ts) N times through pi, records each run in results/.
       --presentation: what the model reads about directly offered tools in scripts (extension.ts).
   report [results dirs...]          Summarizes runs (default: every results dir), one line per dir.
@@ -70,7 +70,7 @@ async function run(args: string[]): Promise<void> {
 			parallel: { type: "string", default: "1" },
 			tag: { type: "string" },
 			presentation: { type: "string", default: "declared" },
-			"pi-root": { type: "string", default: DEFAULT_PI_ROOT },
+			"a-pi-root": { type: "string", default: DEFAULT_PI_ROOT },
 			force: { type: "boolean", default: false },
 		},
 	});
@@ -140,7 +140,7 @@ async function run(args: string[]): Promise<void> {
 		while (next <= reps) {
 			const index = next++;
 			const env = { ...process.env, LAB_SCENARIO: path, LAB_PRESENTATION: values.presentation };
-			const record = await runOnce(index, dir, cwd, join(values["pi-root"], "pi-test.sh"), piArgs, env, scenario);
+			const record = await runOnce(index, dir, cwd, join(values["a-pi-root"], "a-pi-test.sh"), piArgs, env, scenario);
 			records.push(record);
 			console.log(line(record));
 		}

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Release script for pi-mono
+ * Release script for a-pi
  *
  * Usage:
  *   node scripts/release.mjs <major|minor|patch>
@@ -204,7 +204,7 @@ function bumpOrSetVersion(target) {
 	removeStaleWorkspaceLockEntries();
 	run("npm install --package-lock-only --ignore-scripts");
 	run("npm ci --ignore-scripts");
-	// sync-versions gave Pi Roam the new version: its example plugin (the scaffold's output) pins it.
+	// sync-versions gave A-Pi Roam the new version: its example plugin (the scaffold's output) pins it.
 	run("npm run examples:write --workspace apps/roam");
 	return getVersion();
 }
