@@ -2,9 +2,9 @@
 # architecture from its `dotnet publish` folder, then one bundle of them, all unsigned (sign.ps1 signs the bundle; the
 # packages in it need no signatures of their own). One publish serves both variants: the variant is the package's
 # (its manifest, its logos), and the app knows its own by its package's Name. A package holds the folder as published,
-# less its .pdb files, plus the manifest, the variant's logos (logos.sh) and a resources.pri in place of Pi.pri: the
+# less its .pdb files, plus the manifest, the variant's logos (logos.sh) and a resources.pri in place of A-Pi.pri: the
 # app's resources and the logos in one index. Windows picks the logos' sizes through the package's resources.pri, and
-# the app reads its own resources from resources.pri once there is one (with Pi.pri beside a resources.pri of the logos
+# the app reads its own resources from resources.pri once there is one (with A-Pi.pri beside a resources.pri of the logos
 # alone, WinUI found none of its own and the app crashed at start, measured).
 #   pack.ps1 -Publish <folder>[,<folder>...] [-Variant dev|public] -Version <YYYY.MMDD.HHMM.0> -Publisher <subject>
 #     -Out <folder> [-Channel https://dl.earendil.com/<dl app>/<channel>/]
@@ -95,7 +95,7 @@ if ($Channel) {
   $installer.Save($feed)
 }
 
-# MakePri's default configuration: the folder indexer takes the logos with their qualifiers, the PRI indexer Pi.pri.
+# MakePri's default configuration: the folder indexer takes the logos with their qualifiers, the PRI indexer A-Pi.pri.
 RunSdkTool makepri @('createconfig', '/cf', "$work\priconfig.xml", '/dq', 'en-US', '/pv', '10.0.0', '/o')
 
 foreach ($folder in $Publish) {
@@ -119,7 +119,7 @@ foreach ($folder in $Publish) {
   # resources of the package.
   $index = New-Item -ItemType Directory (Join-Path $work "index-$arch")
   Copy-Item -Recurse (Join-Path $own.Logos '*') (New-Item -ItemType Directory "$index\Assets")
-  Move-Item -LiteralPath "$layout\Pi.pri" $index
+  Move-Item -LiteralPath "$layout\A-Pi.pri" $index
   RunSdkTool makepri @('new', '/pr', $index, '/cf', "$work\priconfig.xml", '/mn', "$layout\AppxManifest.xml",
     '/of', "$layout\resources.pri", '/o')
   $package = Join-Path $packages "$($own.File)_$($Version)_$arch.msix"

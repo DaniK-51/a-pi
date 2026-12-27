@@ -138,7 +138,7 @@ first may not be the base's (`_pi-roam`, `_p4`); the query and fragment may hold
 answering plugin's declared name; a plugin naming another relay is its own responsibility (plugins are the owner's
 code).
 
-The host bridge's server command `pi-look-up` asks it. Its arguments are exactly `{ "a-pi": "<id>", "route": "<route>" }`:
+The host bridge's server command `pi-look-up` asks it. Its arguments are exactly `{ "pi": "<id>", "route": "<route>" }`:
 the id of letters, digits, `.`, `_` and `-`, 1 to 128 characters; the route a path from `/` (no second `/` after it, no
 space), with its query and fragment, at most 8192 characters. It answers, as JSON (the app opens an A-Pi at the route
 it asked with):

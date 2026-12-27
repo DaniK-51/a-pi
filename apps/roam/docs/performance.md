@@ -109,7 +109,7 @@ reads about twice as much, so only the release bench checks it (`WORKER_BUDGET_M
 - A package that adds to the worker states its measured cost in the commit that adds it. Code mode's cost is `bench/codemode.ts`'s rows.
 - What keeps the worker small: a bundle per process (a worker loads none of the server's code), providers loaded on
   first use (`loadProvider`), `WORKER_V8_FLAGS` (`src/install.ts`, `--liftoff-only` among them), images collected
-  after a burst (a-pi-images' `onDropped` in `open`, `src/worker.ts`).
+  after a burst (pi-images' `onDropped` in `open`, `src/worker.ts`).
 
 ## Profiling
 

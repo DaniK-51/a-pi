@@ -390,7 +390,7 @@ describe("the where line", () => {
 		opensWith: null,
 	});
 	const session = step("s1", "pi.sessions.session", "Fix deploy");
-	const pi = step("pi", "pi.things.a-pi", "A-Pi");
+	const pi = step("pi", "pi.things.pi", "A-Pi");
 	it("names the session and its parent by their kinds' words and ids, never their names, or in no workspace; then what may be made", () => {
 		const where = (path: PathRow[], makeable: readonly string[] = []) =>
 			whereText({ kind: "ready", placement: "workspace", path, row: path.at(-1)! }, makeable);

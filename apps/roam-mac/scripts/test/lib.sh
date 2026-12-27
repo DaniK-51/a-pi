@@ -40,7 +40,7 @@ expect_success_saying() {
 	grep -qF -- "$message" <<<"$said" || fail "did not say: $message"$'\n'"$said"
 }
 
-# A A-Pi Roam Dev.app at $1 holding Sparkle.framework as the Release build embeds it (Sparkle's package artifact, without
+# An A-Pi Roam Dev.app at $1 holding Sparkle.framework as the Release build embeds it (Sparkle's package artifact, without
 # Headers, Modules and PrivateHeaders) and the checkout's Info.plist with the channel's feed and key and the app's
 # bundle id and executable, the dev variant's.
 sparkle_app() {

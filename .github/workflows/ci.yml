@@ -93,7 +93,7 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Pi Roam repository checks
+      - name: A-Pi Roam repository checks
         working-directory: apps/roam
         run: >-
           node --conditions=source --disable-warning=ExperimentalWarning --test --test-concurrency=1

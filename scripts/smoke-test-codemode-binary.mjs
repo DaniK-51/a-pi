@@ -51,7 +51,7 @@ function toolResultContainsMarker(body) {
 async function main() {
 	const binaryArg = process.argv[2];
 	if (!binaryArg || process.argv.length !== 3) {
-		throw new Error("Usage: node scripts/smoke-test-codemode-binary.mjs <pi-binary>");
+		throw new Error("Usage: node scripts/smoke-test-codemode-binary.mjs <a-pi-binary>");
 	}
 	const binary = resolve(binaryArg);
 	const tempDir = await mkdtemp(join(tmpdir(), "a-pi-codemode-binary-smoke-"));

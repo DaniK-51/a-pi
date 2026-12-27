@@ -127,7 +127,7 @@ public sealed class PackageTests
 	/// <summary>
 	/// Packed with a feed, the installed package carries the channel's file naming the feed and this bundle (verify.ps1
 	/// checks that both architectures' packages carry the channel's very file). Packed without one, neither architecture's
-	/// package carries a A-Pi.appinstaller, read from the bundle: a development package names no feed and never updates.
+	/// package carries an A-Pi.appinstaller, read from the bundle: a development package names no feed and never updates.
 	/// </summary>
 	[TestMethod]
 	public void ThePackageCarriesItsChannelsAppInstallerFileNamingThisBundleOrNoneWithoutAFeed()

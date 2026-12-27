@@ -59,6 +59,6 @@ test_a_zip_with_a_name_outside_the_app_is_refused() {
 
 test_an_app_of_another_name_is_not_packed() {
 	mkdir -p "$scratch/A-Pi Roam.app/Contents"
-	expect_failure "is not a A-Pi Roam Dev.app" scripts/app-zip.sh pack "$scratch/A-Pi Roam.app" "$scratch/Pi-Roam.zip"
+	expect_failure "is not an A-Pi Roam Dev.app" scripts/app-zip.sh pack "$scratch/A-Pi Roam.app" "$scratch/Pi-Roam.zip"
 	[ ! -e "$scratch/Pi-Roam.zip" ] || fail "wrote a zip"
 }

@@ -8,7 +8,7 @@
 unset GITHUB_STEP_SUMMARY
 modules=Contents/Resources/runtime/a-pi-roam/node_modules
 
-# A A-Pi Roam Dev.app at $1 with package `a` at version $2 and package `@s/b` 1.0.0.
+# An A-Pi Roam Dev.app at $1 with package `a` at version $2 and package `@s/b` 1.0.0.
 contents_app() {
 	local runtime="$1/Contents/Resources/runtime"
 	mkdir -p "$1/Contents/MacOS" "$runtime"

@@ -7,9 +7,9 @@
 #   - the bundle is the variant's (variants.conf): named <PI_FILE>_<Version>.msixbundle as pack.ps1 names it, its
 #     identity PI_NAME at Version for Publisher; it holds exactly two packages, x64 and ARM64, of the same identity, at
 #     most 30 MB each (ERNDL-1219's target), the bundle at most 100 MB (dl.earendil.com's upload limit);
-#   - in each package: its manifest's identity, and display names and app execution alias the variant's; a A-Pi.exe for
+#   - in each package: its manifest's identity, and display names and app execution alias the variant's; an A-Pi.exe for
 #     its architecture, signed by Publisher and timestamped, and every other program Microsoft's (code.ps1); no .pdb;
-#     the merged resources.pri and no Pi.pri (pack.ps1); and at its root the very bytes of the channel's App Installer
+#     the merged resources.pri and no A-Pi.pri (pack.ps1); and at its root the very bytes of the channel's App Installer
 #     file.
 # Prints the sizes. Throws at the first failure.
 #   verify.ps1 -Bundle <<file>_<version>.msixbundle> -Installer <A-Pi.appinstaller> -Variant <dev|public>
@@ -168,7 +168,7 @@ try {
     $pdbs = @(Get-ChildItem -LiteralPath $layout -Recurse -File -Filter *.pdb)
     if ($pdbs) { throw "the $arch package holds $($pdbs[0].Name)" }
     if (-not (Test-Path -LiteralPath "$layout\resources.pri")) { throw "the $arch package has no resources.pri" }
-    if (Test-Path -LiteralPath "$layout\Pi.pri") { throw "the $arch package holds Pi.pri beside resources.pri" }
+    if (Test-Path -LiteralPath "$layout\A-Pi.pri") { throw "the $arch package holds A-Pi.pri beside resources.pri" }
     $carried = "$layout\A-Pi.appinstaller"
     if (-not (Test-Path -LiteralPath $carried)) { throw "the $arch package carries no A-Pi.appinstaller" }
     if ((Get-FileHash -Algorithm SHA256 -LiteralPath $carried).Hash -cne $installerHash) {

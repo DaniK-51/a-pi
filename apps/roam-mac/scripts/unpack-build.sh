@@ -1,5 +1,5 @@
 #!/bin/bash
-# Unpacks a A-Pi Roam build's tar, `a-pi-roam-build.tar` (a-pi-roam-mac-release.yml's build-a-pi-roam: the folder
+# Unpacks an A-Pi Roam build's tar, `a-pi-roam-build.tar` (a-pi-roam-mac-release.yml's build-a-pi-roam: the folder
 # `npm run pieces:roam:local` writes, `manifest.json` and `files/<piece>`), as a job unpacks another job's artifact. First
 # its sha256, the one the building job gave; then that it is a tar (the ustar magic, which GNU tar and bsdtar both
 # write) whose entries are exactly one regular `manifest.json`, one folder `files/` and one or more regular pieces in

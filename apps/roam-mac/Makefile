@@ -1,4 +1,4 @@
-# Builds the Debug A-Pi Roam Dev.app (the dev variant) and runs it in the foreground against a A-Pi Roam server from this
+# Builds the Debug A-Pi Roam Dev.app (the dev variant) and runs it in the foreground against an A-Pi Roam server from this
 # checkout. See README.md.
 #
 #   make run          start the default Pi in the background unless it runs, then the app (Ctrl-C quits the app)

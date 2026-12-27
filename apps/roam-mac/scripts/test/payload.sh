@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # shellcheck disable=SC2154 # lib.sh's $scratch: test-scripts.sh sources it first
-# scripts/payload.sh on a small build laid out as `pieces:roam:local` writes it (a manifest, a A-Pi Roam piece with its five
+# scripts/payload.sh on a small build laid out as `pieces:roam:local` writes it (a manifest, an A-Pi Roam piece with its five
 # links, two platforms' Node pieces, two a-pi-env pieces): the runtime is the darwin-arm64 Node, the A-Pi Roam piece's
 # node_modules with its links made what they name and the other platform's esbuild left out, and build.json, with the
 # modes the app's copy keeps under any umask, also with CDPATH set. A call without a build folder or with "" for one

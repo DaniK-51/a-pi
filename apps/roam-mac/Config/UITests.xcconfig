@@ -1,4 +1,4 @@
-// The UI-test target: XCUIAutomation against the app (UITests/), with a A-Pi Roam server the tests start
+// The UI-test target: XCUIAutomation against the app (UITests/), with an A-Pi Roam server the tests start
 // (UITests/Support/PiRoam.swift).
 #include "Shared.xcconfig"
 
