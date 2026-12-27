@@ -73,7 +73,7 @@ describe("the page's host packages", () => {
 		);
 		if (built.kind === "failed") assert.fail(`the probe does not build:\n${built.errors.join("\n")}`);
 		const required = [...built.source.matchAll(/require\("([^"]+)"\)/g)].map(([, specifier]) => specifier);
-		assert.deepEqual(required.sort(), IMPORTED, "each package the probe imports is left to the page");
+		assert.deepEqual(required.toSorted(), IMPORTED.toSorted(), "each package the probe imports is left to the page");
 	});
 
 	it("the page kit is the page's: a server or worker facet importing it is refused, as `/v1/web` is", async (t) => {

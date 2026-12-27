@@ -60,7 +60,7 @@ describe("a local release's output directory", () => {
 		for (const force of [true, false]) {
 			await assert.rejects(prepareOutput(out, force), /holds something else than a release of this script/);
 		}
-		assert.deepEqual((await readdir(out)).sort(), ["install", "notes.txt"]);
+		assert.deepEqual((await readdir(out)).toSorted(), ["install", "notes.txt"].toSorted());
 	});
 
 	it("replaces a previous release only with --force, and removes only what the script made there", async (t) => {
@@ -72,7 +72,7 @@ describe("a local release's output directory", () => {
 		await assert.rejects(prepareOutput(out, false), /holds a release \(pass --force to replace it\)/);
 		assert.deepEqual(await readdir(join(out, "install")), ["old"]);
 		await prepareOutput(out, true);
-		assert.deepEqual((await readdir(out)).sort(), [".a-pi-roam-release", "kept"]);
+		assert.deepEqual((await readdir(out)).toSorted(), [".a-pi-roam-release", "kept"].toSorted());
 	});
 
 	it("replaces a release from before the rename with --force, its command's link `p4` with it", async (t) => {
@@ -92,7 +92,7 @@ describe("a local release's output directory", () => {
 		await writeFile(join(out, "a-pi-roam", "notes.txt"), "mine");
 		await symlink("elsewhere", join(out, "p4"));
 		await prepareOutput(out, true);
-		assert.deepEqual((await readdir(out)).sort(), [".a-pi-roam-release", "p4", "a-pi-roam"]);
+		assert.deepEqual((await readdir(out)).toSorted(), [".a-pi-roam-release", "p4", "a-pi-roam"].toSorted());
 		assert.deepEqual(await readdir(join(out, "a-pi-roam")), ["notes.txt"]);
 	});
 });
