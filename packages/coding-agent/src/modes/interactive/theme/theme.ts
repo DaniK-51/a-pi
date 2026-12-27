@@ -646,7 +646,12 @@ export function getTerminalTheme(): TerminalTheme {
 
 // Use globalThis to share theme across module loaders (node + jiti in dev mode)
 const THEME_KEY = Symbol.for("@danik-51/a-pi-coding-agent:theme");
-const THEME_KEY_OLD = Symbol.for("@mariozechner/a-pi-coding-agent:theme");
+// The keys older generations of this module used as their own THEME_KEY: written too, so a bundled copy of an older
+// pi-coding-agent in the same process sees the theme this module set.
+const THEME_KEYS_OLD = [
+	Symbol.for("@earendil-works/pi-coding-agent:theme"),
+	Symbol.for("@mariozechner/pi-coding-agent:theme"),
+];
 
 // Export theme as a getter that reads from globalThis
 // This ensures all module instances (node, jiti) see the same theme
@@ -665,7 +670,7 @@ function getGlobalTheme(): Theme | undefined {
 
 function setGlobalTheme(t: Theme): void {
 	(globalThis as Record<symbol, Theme>)[THEME_KEY] = t;
-	(globalThis as Record<symbol, Theme>)[THEME_KEY_OLD] = t;
+	for (const key of THEME_KEYS_OLD) (globalThis as Record<symbol, Theme>)[key] = t;
 }
 
 let currentThemeName: string | undefined;

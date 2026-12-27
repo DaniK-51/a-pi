@@ -52,7 +52,7 @@ test("pins published and private dependencies without touching registry aliases,
 			private: true,
 			dependencies: {
 				"@danik-51/a-pi-coding-agent": "^1.0.0",
-				"@mariozechner/a-pi-ai": "npm:@danik-51/a-pi-ai@1.0.0",
+				"@mariozechner/pi-ai": "npm:@danik-51/a-pi-ai@1.0.0",
 			},
 		});
 		await writeManifest(root, "apps/example", {
@@ -88,7 +88,7 @@ test("pins published and private dependencies without touching registry aliases,
 		}
 		const evalsManifest = await readManifest(root, "packages/evals");
 		assert.equal(evalsManifest.dependencies["@danik-51/a-pi-coding-agent"], "2.0.0");
-		assert.equal(evalsManifest.dependencies["@mariozechner/a-pi-ai"], "npm:@danik-51/a-pi-ai@1.0.0");
+		assert.equal(evalsManifest.dependencies["@mariozechner/pi-ai"], "npm:@danik-51/a-pi-ai@1.0.0");
 		const appManifest = await readManifest(root, "apps/example");
 		assert.equal(appManifest.dependencies["@danik-51/a-pi-ai"], "2.0.0");
 		assert.equal(appManifest.version, "0.0.1");
