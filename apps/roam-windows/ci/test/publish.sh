@@ -88,10 +88,12 @@ test_what_it_cannot_tie_to_this_bundle_or_run_is_refused_before_any_request() {
 		publish "" A-Pi-Roam-Dev_2026.1210.315.0.msixbundle
 	echo other >"$scratch/out/A-Pi-Roam-Dev.msixbundle"
 	expect_failure "is no dev bundle of pack.ps1's" publish "" A-Pi-Roam-Dev.msixbundle
-	# The other variant's bundle, and a bundle of the earlier package's name.
+	# The other variant's bundle, and a bundle of the earlier packages' names.
+	echo other >"$scratch/out/A-Pi-Roam_$version.msixbundle"
+	expect_failure "is no dev bundle of pack.ps1's" publish "" "A-Pi-Roam_$version.msixbundle"
+	channel_path=pi-roam-windows/stable PI_VARIANT=public expect_failure "is no public bundle of pack.ps1's" publish
 	echo other >"$scratch/out/Pi-Roam_$version.msixbundle"
 	expect_failure "is no dev bundle of pack.ps1's" publish "" "Pi-Roam_$version.msixbundle"
-	channel_path=pi-roam-windows/stable PI_VARIANT=public expect_failure "is no public bundle of pack.ps1's" publish
 	echo other >"$scratch/out/Pi_$version.msixbundle"
 	expect_failure "is no dev bundle of pack.ps1's" publish "" "Pi_$version.msixbundle"
 	PI_VARIANT=stable expect_failure "variant: stable is not dev or public" publish
@@ -100,7 +102,7 @@ test_what_it_cannot_tie_to_this_bundle_or_run_is_refused_before_any_request() {
 }
 
 test_a_public_bundle_publishes_to_the_stable_channel_as_the_public_variant() {
-	local bundle="Pi-Roam_$version.msixbundle" channel_path=pi-roam-windows/stable feed_name=Earendil.PiRoam
+	local bundle="A-Pi-Roam_$version.msixbundle" channel_path=pi-roam-windows/stable feed_name=Earendil.PiRoam
 	stand_in_dl
 	PI_VARIANT=public expect_success publish | grep -qF "publish: $bundle (" || fail "the public bundle not published"
 	[ -s "$scratch/dl/$channel_path/files/$bundle" ] || fail "no bundle stored: $(cat "$scratch/dl/log")"
@@ -115,7 +117,7 @@ test_a_channel_of_the_other_variant_or_app_is_refused_before_any_request() {
 		expect_failure "pi-roam-windows-dev/stable is no channel of the dev variant" publish
 	channel_path=pi-windows-dev/nightly \
 		expect_failure "pi-windows-dev/nightly is no channel of the dev variant" publish
-	local bundle="Pi-Roam_$version.msixbundle"
+	local bundle="A-Pi-Roam_$version.msixbundle"
 	channel_path=pi-roam-windows-dev/nightly PI_VARIANT=public \
 		expect_failure "pi-roam-windows-dev/nightly is no channel of the public variant" publish
 	channel_path=pi-roam-windows/nightly PI_VARIANT=public \
@@ -130,7 +132,7 @@ test_a_channel_file_of_a_test_package_or_another_identity_is_refused_before_any_
 		expect_failure "does not name the publisher $release_publisher" publish
 	feed_name=Earendil.PiDev expect_failure "does not name the dev variant's Earendil.PiRoamDev" publish
 	feed_name=Earendil.PiRoam expect_failure "does not name the dev variant's Earendil.PiRoamDev" publish
-	local bundle="Pi-Roam_$version.msixbundle"
+	local bundle="A-Pi-Roam_$version.msixbundle"
 	channel_path=pi-roam-windows/stable PI_VARIANT=public \
 		expect_failure "does not name the public variant's Earendil.PiRoam" publish
 	[ ! -s "$scratch/dl/log" ] || fail "requests: $(cat "$scratch/dl/log")"
