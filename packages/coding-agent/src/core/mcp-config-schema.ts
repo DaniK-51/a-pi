@@ -124,7 +124,7 @@ const mcpOAuthJson = obj(
 		clientRegistration: opt(
 			annotated(mcpOAuthProperties.clientRegistration.schema, {
 				description:
-					"How pi identifies itself without clientId. auto (default): pi's Client ID Metadata Document on " +
+					"How A-Pi identifies itself without clientId. auto (default): pi's Client ID Metadata Document on " +
 					"pi.dev when the authorization server supports it, otherwise dynamic client registration; with " +
 					"clientName or a callbackUrl other than /callback on localhost or 127.0.0.1, always dynamic " +
 					"client registration. dcr: always dynamic client registration. cimd: always the document; " +
@@ -177,7 +177,7 @@ const mcpHttpServerJson = obj(
 				{ provider: str({ minLength: 1, description: "A provider name, as used with /login." }) },
 				{
 					description:
-						"Send the credential of a pi provider instead of using OAuth. Allowed only in the user-level " +
+						"Send the credential of an A-Pi provider instead of using OAuth. Allowed only in the user-level " +
 						"mcp.json, and requires an https url except on loopback hosts, since the credential is sent " +
 						"to url.",
 				},
@@ -227,8 +227,8 @@ const mcpConfigJson = obj(
 		),
 	},
 	{
-		title: "Pi MCP Servers",
-		description: "MCP server configuration for the pi coding agent (mcp.json).",
+		title: "A-Pi MCP Servers",
+		description: "MCP server configuration for the A-Pi coding agent (mcp.json).",
 	},
 );
 

@@ -16,7 +16,7 @@ const SCENARIOS = [
 	},
 	{
 		title: "Create a user prompt template",
-		request: `Make a ${COMMAND} prompt template available in all my Pi sessions containing exactly: ${TEMPLATE_PROMPT}`,
+		request: `Make a ${COMMAND} prompt template available in all my A-Pi sessions containing exactly: ${TEMPLATE_PROMPT}`,
 		scope: "user",
 	},
 ] as const;
