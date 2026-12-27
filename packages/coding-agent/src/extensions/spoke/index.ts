@@ -21,9 +21,6 @@ import { type ActionOutcome, HubLink } from "./hub-link.ts";
 import { isSessionOp, SessionOps } from "./session-ops.ts";
 import type { RegisterMessage } from "./wire.ts";
 
-export { DEFAULT_HUB_URL, resolveSpokeConfig } from "./config.ts";
-export { SESSION_COMMAND } from "./session-ops.ts";
-
 export default function spokeExtension(pi: ExtensionAPI): void {
 	const config = resolveSpokeConfig(process.env);
 	if (config.kind !== "enabled") return;

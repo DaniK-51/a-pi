@@ -24,6 +24,7 @@ import { SessionManager } from "../src/core/session-manager.ts";
 import spokeExtension from "../src/extensions/spoke/index.ts";
 import { type Theme, theme } from "../src/modes/interactive/theme/theme.ts";
 import { type FakeHub, startFakeHub } from "./spoke-test-hub.ts";
+import { allowNetwork } from "./test-network-env.ts";
 
 /** The environment contract names: neutralized so ambient values (this repo runs sessions as
  * spokes) cannot leak into a test, then set per test. */
@@ -54,6 +55,7 @@ function testUiContext(): ExtensionUIContext {
 		setFooter: () => {},
 		setHeader: () => {},
 		setTitle: () => {},
+		// The dialog methods never resolve to a value here, mirroring the runner's noOpUIContext.
 		custom: async () => undefined as never,
 		pasteToEditor: () => {},
 		setEditorText: () => {},
@@ -99,7 +101,7 @@ export interface SpokeTestSessionOptions {
 export async function createSpokeTestSession(options: SpokeTestSessionOptions = {}): Promise<SpokeTestSession> {
 	// The suite runs offline by default (PI_OFFLINE=1 in vitest.config.ts): a spoke test is a
 	// local network test, and the factory reads the environment when it loads.
-	vi.stubEnv("PI_OFFLINE", undefined);
+	allowNetwork();
 	for (const name of CONTRACT_ENV) vi.stubEnv(name, undefined);
 	for (const [name, value] of Object.entries(options.env ?? {})) vi.stubEnv(name, value);
 
@@ -114,94 +116,102 @@ export async function createSpokeTestSession(options: SpokeTestSessionOptions = 
 
 	const faux = registerFauxProvider({ models: [{ id: "faux-1" }, { id: "faux-2" }] });
 	faux.setResponses((options.responses ?? ["ok"]).map((text) => fauxAssistantMessage(text)));
-
-	const authStorage = AuthStorage.inMemory();
-	await authStorage.modify(faux.getModel().provider, async () => ({ type: "api_key", key: "faux-key" }));
-	const modelRuntime = await ModelRuntime.create({
-		credentials: authStorage,
-		modelsPath: join(tempDir, "models.json"),
-	});
-	const model = faux.getModel();
-	modelRuntime.registerProvider(model.provider, {
-		baseUrl: model.baseUrl,
-		api: model.api,
-		models: faux.models.map((fauxModel) => ({
-			id: fauxModel.id,
-			name: fauxModel.name,
-			api: fauxModel.api,
-			reasoning: fauxModel.reasoning,
-			input: fauxModel.input,
-			cost: fauxModel.cost,
-			contextWindow: fauxModel.contextWindow,
-			maxTokens: fauxModel.maxTokens,
-			baseUrl: fauxModel.baseUrl,
-		})),
-	});
-
-	const runtimeOptions = {
-		agentDir: tempDir,
-		modelRuntime,
-		model,
-		resourceLoaderOptions: {
-			extensionFactories: [spokeExtension, ...(options.extensionFactories ?? [])],
-			noSkills: true,
-			noPromptTemplates: true,
-			noThemes: true,
-		},
-	};
-	const createRuntime: CreateAgentSessionRuntimeFactory = async ({ cwd, sessionManager, sessionStartEvent }) => {
-		const services = await createAgentSessionServices({ ...runtimeOptions, cwd });
-		return {
-			...(await createAgentSessionFromServices({ services, sessionManager, sessionStartEvent, model })),
-			services,
-			diagnostics: services.diagnostics,
-		};
-	};
-	const runtimeHost = await createAgentSessionRuntime(createRuntime, {
-		cwd: tempDir,
-		agentDir: tempDir,
-		sessionManager: SessionManager.create(tempDir),
-	});
-	const extensionErrors: string[] = [];
-
-	// Bind like the RPC mode: command context actions give extension commands session control,
-	// and a replaced session rebinds so its session_start reaches the new extension instance.
-	const bind = () =>
-		runtimeHost.session.bindExtensions({
-			uiContext: testUiContext(),
-			mode: "rpc",
-			onError: (error) => {
-				extensionErrors.push(`${error.extensionPath} ${error.event}: ${error.error}`);
-			},
-			commandContextActions: {
-				waitForIdle: () => runtimeHost.session.waitForIdle(),
-				newSession: (newSessionOptions) => runtimeHost.newSession(newSessionOptions),
-				fork: async (entryId, forkOptions) => {
-					const result = await runtimeHost.fork(entryId, forkOptions);
-					return { cancelled: result.cancelled };
-				},
-				navigateTree: (targetId, navigateOptions) => runtimeHost.session.navigateTree(targetId, navigateOptions),
-				switchSession: (sessionPath, switchOptions) => runtimeHost.switchSession(sessionPath, switchOptions),
-				reload: () => runtimeHost.session.reload(),
-			},
+	try {
+		const authStorage = AuthStorage.inMemory();
+		await authStorage.modify(faux.getModel().provider, async () => ({ type: "api_key", key: "faux-key" }));
+		const modelRuntime = await ModelRuntime.create({
+			credentials: authStorage,
+			modelsPath: join(tempDir, "models.json"),
 		});
-	runtimeHost.setRebindSession(async () => {
-		await bind();
-	});
-	await bind();
+		const model = faux.getModel();
+		modelRuntime.registerProvider(model.provider, {
+			baseUrl: model.baseUrl,
+			api: model.api,
+			models: faux.models.map((fauxModel) => ({
+				id: fauxModel.id,
+				name: fauxModel.name,
+				api: fauxModel.api,
+				reasoning: fauxModel.reasoning,
+				input: fauxModel.input,
+				cost: fauxModel.cost,
+				contextWindow: fauxModel.contextWindow,
+				maxTokens: fauxModel.maxTokens,
+				baseUrl: fauxModel.baseUrl,
+			})),
+		});
 
-	return {
-		hub,
-		runtimeHost,
-		extensionErrors,
-		async waitRegistered(index) {
-			return hub.waitFor(() => hub.registers[index], `register #${index + 1}`);
-		},
-		async cleanup() {
-			await runtimeHost.dispose();
-			faux.unregister();
-			await hub.close();
-			if (existsSync(tempDir)) rmSync(tempDir, { recursive: true, force: true });
-		},
-	};
+		const runtimeOptions = {
+			agentDir: tempDir,
+			modelRuntime,
+			model,
+			resourceLoaderOptions: {
+				extensionFactories: [spokeExtension, ...(options.extensionFactories ?? [])],
+				noSkills: true,
+				noPromptTemplates: true,
+				noThemes: true,
+			},
+		};
+		const createRuntime: CreateAgentSessionRuntimeFactory = async ({ cwd, sessionManager, sessionStartEvent }) => {
+			const services = await createAgentSessionServices({ ...runtimeOptions, cwd });
+			return {
+				...(await createAgentSessionFromServices({ services, sessionManager, sessionStartEvent, model })),
+				services,
+				diagnostics: services.diagnostics,
+			};
+		};
+		const runtimeHost = await createAgentSessionRuntime(createRuntime, {
+			cwd: tempDir,
+			agentDir: tempDir,
+			sessionManager: SessionManager.create(tempDir),
+		});
+		const extensionErrors: string[] = [];
+
+		// Bind like the RPC mode: command context actions give extension commands session control,
+		// and a replaced session rebinds so its session_start reaches the new extension instance.
+		const bind = () =>
+			runtimeHost.session.bindExtensions({
+				uiContext: testUiContext(),
+				mode: "rpc",
+				onError: (error) => {
+					extensionErrors.push(`${error.extensionPath} ${error.event}: ${error.error}`);
+				},
+				commandContextActions: {
+					waitForIdle: () => runtimeHost.session.waitForIdle(),
+					newSession: (newSessionOptions) => runtimeHost.newSession(newSessionOptions),
+					fork: async (entryId, forkOptions) => {
+						const result = await runtimeHost.fork(entryId, forkOptions);
+						return { cancelled: result.cancelled };
+					},
+					navigateTree: (targetId, navigateOptions) => runtimeHost.session.navigateTree(targetId, navigateOptions),
+					switchSession: (sessionPath, switchOptions) => runtimeHost.switchSession(sessionPath, switchOptions),
+					reload: () => runtimeHost.session.reload(),
+				},
+			});
+		runtimeHost.setRebindSession(async () => {
+			await bind();
+		});
+		await bind();
+
+		return {
+			hub,
+			runtimeHost,
+			extensionErrors,
+			async waitRegistered(index) {
+				return hub.waitFor(() => hub.registers[index], `register #${index + 1}`);
+			},
+			async cleanup() {
+				await runtimeHost.dispose();
+				faux.unregister();
+				await hub.close();
+				if (existsSync(tempDir)) rmSync(tempDir, { recursive: true, force: true });
+			},
+		};
+	} catch (error) {
+		// A setup failure must not leak the global faux registration or the hub's sockets
+		// into the next test file of the shared worker.
+		faux.unregister();
+		await hub.close();
+		if (existsSync(tempDir)) rmSync(tempDir, { recursive: true, force: true });
+		throw error;
+	}
 }

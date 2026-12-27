@@ -14,6 +14,8 @@ const WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
 export interface FakeHubConnection {
 	/** JSON messages received on this connection, in order. */
 	messages: unknown[];
+	/** True once the socket has closed (from either side). */
+	closed: boolean;
 	send(message: unknown): void;
 	close(): void;
 }
@@ -69,6 +71,7 @@ export async function startFakeHub(options: FakeHubOptions = {}): Promise<FakeHu
 	const makeConnection = (socket: Socket): FakeHubConnection => {
 		const connection: FakeHubConnection = {
 			messages: [],
+			closed: false,
 			send(message: unknown) {
 				writeFrame(socket, 0x1, Buffer.from(JSON.stringify(message)));
 			},
@@ -77,6 +80,9 @@ export async function startFakeHub(options: FakeHubOptions = {}): Promise<FakeHu
 				socket.end();
 			},
 		};
+		socket.on("close", () => {
+			connection.closed = true;
+		});
 		let buffer = Buffer.alloc(0);
 		socket.on("data", (chunk) => {
 			buffer = Buffer.concat([buffer, chunk]);
@@ -151,8 +157,13 @@ export async function startFakeHub(options: FakeHubOptions = {}): Promise<FakeHu
 		registers,
 		request(connection, action, params) {
 			const aid = randomUUID();
-			return new Promise((resolve) => {
-				acks.set(aid, resolve);
+			return new Promise((resolve, reject) => {
+				const timeout = setTimeout(() => reject(new Error(`no ack for ${action} (aid ${aid})`)), 10_000);
+				timeout.unref?.();
+				acks.set(aid, (result) => {
+					clearTimeout(timeout);
+					resolve(result);
+				});
 				connection.send({ kind: "action", aid, action, params });
 			});
 		},

@@ -17,7 +17,7 @@ import { randomUUID } from "node:crypto";
 import type { ExtensionAPI, ExtensionCommandContext, ReplacedSessionContext } from "../../core/extensions/types.ts";
 
 export const SESSION_COMMAND = "pi-spoke-session";
-export const SESSION_OP_TIMEOUT_MS = 30000;
+const SESSION_OP_TIMEOUT_MS = 30000;
 
 export type SessionOp = "new_session" | "switch_session" | "fork";
 
@@ -60,7 +60,7 @@ export class SessionOps {
 		this.pi.registerCommand(SESSION_COMMAND, {
 			description: "Internal spoke session control (used by hub new_session/switch_session/fork actions)",
 			handler: async (args: string, commandCtx: ExtensionCommandContext) => {
-				const opId = typeof args === "string" ? args.trim() : "";
+				const opId = args.trim();
 				const pending = opId ? this.pending.get(opId) : undefined;
 				if (!pending || pending.started) return;
 				pending.started = true;
@@ -71,7 +71,6 @@ export class SessionOps {
 				} finally {
 					clearTimeout(pending.timer);
 					this.pending.delete(opId);
-					this.inFlight = false;
 				}
 			},
 		});
@@ -95,7 +94,12 @@ export class SessionOps {
 		this.inFlight = true;
 		const opId = randomUUID();
 		return new Promise((resolve) => {
+			// Settle once: a timeout may resolve an operation whose command handler still runs,
+			// and its late resolve must not clear the flag of an operation started since.
+			let settled = false;
 			const finish = (outcome: SessionOpOutcome) => {
+				if (settled) return;
+				settled = true;
 				this.inFlight = false;
 				resolve(outcome);
 			};
@@ -145,7 +149,6 @@ export class SessionOps {
 			clearTimeout(pending.timer);
 			pending.resolve({ ok: false, error: `session_shutdown (${reason}) interrupted ${pending.op}` });
 		}
-		this.inFlight = false;
 	}
 
 	/** Execute in the command handler, where pi provides the real command context. */

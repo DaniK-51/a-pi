@@ -28,7 +28,7 @@ function eventFrames(test: SpokeTestSession): Array<Record<string, unknown>> {
 }
 
 describe("spoke activation", () => {
-	it("registers the internal session command and dials the hub by default", async () => {
+	it("registers the internal session command by default (dialing needs a session_start)", async () => {
 		vi.stubEnv("PI_OFFLINE", undefined);
 		const extension = await loadExtensionFromFactory(
 			spokeExtension,

@@ -116,8 +116,9 @@ describe("HubLink", () => {
 		const result = await hub.request(connection, "new_session", {});
 		expect(result).toEqual({ ok: true });
 		expect(retired).toBe(true);
-		// The socket ends after the ack: no reconnect registers afterwards.
-		await new Promise((resolve) => setTimeout(resolve, 200));
+		// The socket ends right after the ack: no reconnect follows (wantConnect is off).
+		await vi.waitFor(() => expect(connection.closed).toBe(true));
+		await new Promise((resolve) => setTimeout(resolve, 3500));
 		expect(hub.registers).toHaveLength(1);
 	});
 
@@ -131,8 +132,10 @@ describe("HubLink", () => {
 		});
 		const connection = await hub.waitFor(() => hub?.connections[0], "connection");
 		await hub.request(connection, "get_state", {});
-		await new Promise((resolve) => setTimeout(resolve, 200));
-		expect(hub.connections).toHaveLength(1);
+		expect(connection.closed).toBe(false);
+		// The same connection still round-trips actions.
+		expect(await hub.request(connection, "get_state", {})).toEqual({ ok: true });
+		expect(connection.closed).toBe(false);
 	});
 
 	it("answers hub pings with pongs", async () => {

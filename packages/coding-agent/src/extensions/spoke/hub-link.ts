@@ -136,7 +136,10 @@ export class HubLink {
 	}
 
 	private send(message: SpokeToHubMessage): void {
-		const socket = this.socket;
+		this.sendOn(this.socket, message);
+	}
+
+	private sendOn(socket: WebSocketLike | null, message: SpokeToHubMessage): void {
 		if (!socket || socket.readyState !== 1) return;
 		try {
 			socket.send(JSON.stringify(message));
@@ -238,20 +241,14 @@ export class HubLink {
 				return;
 			case "action": {
 				const outcome = await this.hooks.onAction(msg.action, msg.params);
-				this.send({ kind: "ack", aid: msg.aid, result: outcome.result });
-				if (outcome.kind === "retire" && this.socket === socket && this.retirePending) {
-					// The session was replaced by our own operation and this socket carried its
-					// ack: the replacement registers on its own socket.
-					this.retirePending = false;
-					this.wantConnect = false;
-					this.clearReconnect();
-					this.clearHeartbeat();
-					this.socket = null;
-					try {
-						socket.close();
-					} catch {
-						/* ignore */
-					}
+				// The ack goes to the connection the action arrived on: that is where the hub
+				// awaits the aid, even when the link has reconnected while the action ran.
+				this.sendOn(socket, { kind: "ack", aid: msg.aid, result: outcome.result });
+				if (outcome.kind === "retire" && this.retirePending) {
+					// The session was replaced by our own operation and this ack completed it:
+					// the link's life ends here, on whichever socket it holds now (the receiving
+					// one may have dropped and been replaced mid-operation).
+					this.stop();
 				}
 				return;
 			}

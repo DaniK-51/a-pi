@@ -205,7 +205,10 @@ export function buildEventPayload(event: ForwardedSpokeEvent): SpokeEventPayload
 		else if (v === null || typeof v === "number" || typeof v === "boolean") out[k] = v;
 		else out[k] = clipForTransport(v, 1000);
 	}
-	if (message) out.message = summarizeMessage(message as AgentMessage);
+	if (message) {
+		// The record projection erased the event union's typing; the field is the event's message.
+		out.message = summarizeMessage(message as AgentMessage);
+	}
 	if (rest.args !== undefined) out.args = clipForTransport(rest.args, 2000);
 	if (rest.result !== undefined) out.result = clipForTransport(rest.result, 2000);
 	return out;
