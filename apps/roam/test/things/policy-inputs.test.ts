@@ -24,7 +24,7 @@ const SERVER: KindFacts = {
 	withholds: undefined,
 };
 
-const SOURCE = { kind: "file", path: "/etc/pi/pi.json" } as const;
+const SOURCE = { kind: "file", path: "/etc/a-pi/pi.json" } as const;
 
 const read = (value: AdminPiConfig): LayerRead<AdminPiConfig> => ({
 	kind: "read",

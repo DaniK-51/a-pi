@@ -31,11 +31,11 @@ import { BY } from "../../../test/things/kind-server.ts";
 import { matchingSkills, offeredSkills } from "../found-search.ts";
 import type { FoundSkills, Skill } from "../skills-list.ts";
 
-/** A skill found in a project's `.pi/skills` (`project`) or a home's (`user`). */
+/** A skill found in a project's `.a-pi/skills` (`project`) or a home's (`user`). */
 const skill = (name: string, description: string, source: Skill["source"] = "project"): Skill => ({
 	name,
 	description,
-	path: `/work/.pi/skills/${name}/SKILL.md`,
+	path: `/work/.a-pi/skills/${name}/SKILL.md`,
 	source,
 	disableModelInvocation: false,
 });
@@ -77,7 +77,7 @@ describe("which skills `@` lists", () => {
 	it("offers the user's skill of a name the project has too while the project switch is off", () => {
 		const both = found(skill("review", "The project's review."), {
 			...skill("review", "The user's review.", "user"),
-			path: "/home/.config/pi/skills/review/SKILL.md",
+			path: "/home/.config/a-pi/skills/review/SKILL.md",
 		});
 		const hints = matchingSkills(offeredSkills(both.skills, { user: true, project: false }), "").map(
 			({ label, hint }) => [label, hint],
@@ -121,9 +121,9 @@ async function mentionWorld(
 ): Promise<MentionWorld> {
 	const work = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-skill-mention-")));
 	// Its folder named apart from it: the files' source would find a folder named like the query, and might be first.
-	await mkdir(join(work, ".pi/skills/rv"), { recursive: true });
+	await mkdir(join(work, ".a-pi/skills/rv"), { recursive: true });
 	await writeFile(
-		join(work, ".pi/skills/rv/SKILL.md"),
+		join(work, ".a-pi/skills/rv/SKILL.md"),
 		"---\nname: review\ndescription: Reviews code for bugs.\n---\n",
 	);
 	const made = { path: [] as WorkspaceId[] };

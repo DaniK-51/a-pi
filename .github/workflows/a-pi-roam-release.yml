@@ -17,7 +17,7 @@
 #            (artifacts lose it), then release:roam:local, which builds Pi Roam and the workspace packages it ships,
 #            installs the tarballs in a temporary folder and, unless `skip-test`, runs the release test against it, its
 #            device policy case included (`PI_ROAM_RELEASE_ETC_PI=1`: the runner's passwordless sudo writes a bad
-#            /etc/pi/pi.json for that case alone and the case removes it; a step after the test removes it again
+#            /etc/a-pi/pi.json for that case alone and the case removes it; a step after the test removes it again
 #            whatever happened, only if the case marked it as its own).
 #
 # No triggers of its own but a dispatch for now; which pushes and pull requests run it, and a nightly, is Pi Roam's
@@ -156,7 +156,7 @@ jobs:
       - name: Remove the test's /etc/pi
         if: ${{ always() }}
         timeout-minutes: 1
-        run: if [ -e /etc/pi/.a-pi-roam-release-test ]; then sudo -n rm -rf /etc/pi; fi
+        run: if [ -e /etc/a-pi/.a-pi-roam-release-test ]; then sudo -n rm -rf /etc/pi; fi
 
       # The tarball installed, as it is: what an npm release of Pi Roam publishes (build-binaries.yml).
       - name: Keep Pi Roam's tarball

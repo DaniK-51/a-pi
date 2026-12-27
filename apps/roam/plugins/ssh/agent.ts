@@ -20,7 +20,7 @@ export type AgentPaths = { readonly pidFile: string; readonly dir: string; reado
 
 /** The agent's paths for the Pi whose data directory is `dataDir`: the same for every server of that Pi. */
 export async function agentPaths(dataDir: string): Promise<AgentPaths> {
-	const name = `pi-ssh-agent-${createHash("sha256").update(dataDir).digest("hex").slice(0, 16)}`;
+	const name = `a-pi-ssh-agent-${createHash("sha256").update(dataDir).digest("hex").slice(0, 16)}`;
 	const dir = await socketFolder(name, "/agent.sock".length);
 	return { pidFile: join(dataDir, "ssh", "agent.pid"), dir, socket: join(dir, "agent.sock") };
 }

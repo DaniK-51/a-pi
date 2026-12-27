@@ -85,7 +85,7 @@ beforeEach(async () => {
 	home = process.env.HOME;
 	// This device resolves `~` with the home of the process (Node's `homedir()`, a daemon started from it).
 	process.env.HOME = join(folder, "home");
-	await mkdir(join(folder, "home/.config/pi"), { recursive: true });
+	await mkdir(join(folder, "home/.config/a-pi"), { recursive: true });
 	pids = join(folder, "pids");
 	await mkdir(pids);
 	await mkdir(join(folder, "work"));
@@ -127,7 +127,7 @@ function fake(more: readonly string[] = []): object {
 
 /** Writes the machine's file with `servers`. */
 async function machineFile(servers: Record<string, object>): Promise<void> {
-	await writeFile(join(folder, "home/.config/pi/mcp.json"), JSON.stringify({ mcpServers: servers }));
+	await writeFile(join(folder, "home/.config/a-pi/mcp.json"), JSON.stringify({ mcpServers: servers }));
 }
 
 /** The process ids of the fake servers still running. */
@@ -390,8 +390,8 @@ describe("a session following changes to Pi's MCP files thing", () => {
 	beforeEach(async () => startSession(await startPi()));
 
 	it("runs the project's file's servers with Pi's MCP files' project switch on", async () => {
-		await mkdir(join(location.folder, ".pi"));
-		await writeFile(join(location.folder, ".pi/mcp.json"), JSON.stringify({ mcpServers: { local: fake() } }));
+		await mkdir(join(location.folder, ".a-pi"));
+		await writeFile(join(location.folder, ".a-pi/mcp.json"), JSON.stringify({ mcpServers: { local: fake() } }));
 		await echo();
 		const one = await t.host.get(OneThing, { kind: McpFilesKind.name }, context);
 		// The seeded thing of the MCP files kind.

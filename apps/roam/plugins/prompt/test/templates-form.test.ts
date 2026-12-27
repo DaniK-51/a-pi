@@ -56,7 +56,7 @@ async function put(path: string, text: string): Promise<string> {
 async function templatesWorld(viewport: Viewport): Promise<TemplatesWorld> {
 	const work = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-templates-form-")));
 	const review = await put(
-		join(work, ".pi/prompts/review.md"),
+		join(work, ".a-pi/prompts/review.md"),
 		'---\ndescription: Reviews code.\nargument-hint: "[focus]"\n---\nReview.\n',
 	);
 	const made = { path: [] as WorkspaceId[] };
@@ -105,8 +105,8 @@ async function templatesWorld(viewport: Viewport): Promise<TemplatesWorld> {
 		},
 		context,
 	);
-	const commit = await put(join(page.server.home, ".config/pi/prompts/commit.md"), "Writes commits.\n");
-	const taken = await put(join(page.server.home, ".config/pi/prompts/review.md"), "The user's review.\n");
+	const commit = await put(join(page.server.home, ".config/a-pi/prompts/commit.md"), "Writes commits.\n");
+	const taken = await put(join(page.server.home, ".config/a-pi/prompts/review.md"), "The user's review.\n");
 	const one = await page.server.host.get(OneThing, { kind: TemplatesKind.name }, context);
 	// The seeded thing of the prompt templates kind.
 	const thing = (await until(one.thing, (id) => id !== "", within("Pi's prompt templates", context))) as TemplatesId;

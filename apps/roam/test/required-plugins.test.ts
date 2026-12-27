@@ -35,11 +35,11 @@ import { REQUIRED_BUILT_INS } from "./support.ts";
 /** The roots of the cases: Pi's shipped plugins, the sources' links, the owner's folder, a test's own. */
 const SHIPPED = "/opt/pi/plugins";
 const LINKS = "/data/plugin-sources";
-const OWN = "/home/ana/.config/pi/plugins";
+const OWN = "/home/ana/.config/a-pi/plugins";
 const TESTED = "/tmp/tested";
 
 /** The device policy's file. */
-const ADMIN: ConfigSource = { kind: "file", path: "/etc/pi/pi.json" };
+const ADMIN: ConfigSource = { kind: "file", path: "/etc/a-pi/pi.json" };
 
 /** An admin's source as the root set names it. */
 const TOOLS: PluginSource = { kind: "admin", source: "npm:@acme/tools", origin: ADMIN };
@@ -214,7 +214,7 @@ describe("the required set's seeds", () => {
 				}),
 				"an owner's copy of an admin's required name counts as missing",
 			);
-			assert.deepEqual(problems, ["acme.tools (required by /etc/pi/pi.json), which isn't installed"]);
+			assert.deepEqual(problems, ["acme.tools (required by /etc/a-pi/pi.json), which isn't installed"]);
 		}
 	});
 
@@ -238,8 +238,8 @@ describe("the required set's seeds", () => {
 			"an admin source's refused folder or problem refuses the discovery",
 		);
 		assert.deepEqual(problems, [
-			"acme.tools from npm:@acme/tools (/etc/pi/pi.json): plugin.json: bad title",
-			`npm:@acme/tools (/etc/pi/pi.json): ${LINKS}/broken/package.json: not JSON`,
+			"acme.tools from npm:@acme/tools (/etc/a-pi/pi.json): plugin.json: bad title",
+			`npm:@acme/tools (/etc/a-pi/pi.json): ${LINKS}/broken/package.json: not JSON`,
 		]);
 	});
 
@@ -256,7 +256,7 @@ describe("the required set's seeds", () => {
 	it("refuses an admin source whose link leads nowhere, naming it; an owner's dangling link is only absent", () => {
 		const expected = [{ entry: "tools", source: "npm:@acme/tools", origin: ADMIN }];
 		assert.deepEqual(refused(verdictOf(base(), { expected }), "a dangling admin link is refused"), [
-			"npm:@acme/tools, which /etc/pi/pi.json loads, supplied no plugin (its link leads nowhere)",
+			"npm:@acme/tools, which /etc/a-pi/pi.json loads, supplied no plugin (its link leads nowhere)",
 		]);
 		accepted(
 			verdictOf([...base(), folder("tools/tools", "acme.tools", { root: LINKS })], {
@@ -268,7 +268,7 @@ describe("the required set's seeds", () => {
 		for (const root of [OWN, LINKS])
 			assert.deepEqual(
 				refused(verdictOf([...base(), folder("tools", "acme.other", { root })], { expected }), "masked"),
-				["npm:@acme/tools, which /etc/pi/pi.json loads, supplied no plugin (its link leads nowhere)"],
+				["npm:@acme/tools, which /etc/a-pi/pi.json loads, supplied no plugin (its link leads nowhere)"],
 			);
 	});
 });
@@ -301,7 +301,7 @@ describe("the closure over requires", () => {
 		assert.deepEqual(
 			refused(verdictOf(verdicts, { policy: policy({ required: ["acme.a"] }) }), "a missing requirement is refused"),
 			[
-				'acme.a (required by /etc/pi/pi.json) requires acme.b, which requires acme.c, which is refused: plugin.json: "acme.c" is also claimed by c2',
+				'acme.a (required by /etc/a-pi/pi.json) requires acme.b, which requires acme.c, which is refused: plugin.json: "acme.c" is also claimed by c2',
 			],
 		);
 		assert.deepEqual(refused(verdictOf(base().slice(1)), "a missing base plugin is refused"), [
@@ -320,7 +320,7 @@ describe("the closure over requires", () => {
 				verdictOf(verdicts, { policy: policy({ required: ["acme.tools"], deny: ["pi.files"] }) }),
 				"a denied requirement is refused",
 			),
-			["acme.tools (required by /etc/pi/pi.json) requires pi.files, which /etc/pi/pi.json denies"],
+			["acme.tools (required by /etc/a-pi/pi.json) requires pi.files, which /etc/a-pi/pi.json denies"],
 		);
 	});
 

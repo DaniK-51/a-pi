@@ -19,7 +19,7 @@ import {
 
 const FAILURE: StartFailure = {
 	code: "config",
-	problems: [{ path: "/etc/pi/pi.json", at: "line 3, column 17", text: "not valid JSON" }, { text: "nowhere" }],
+	problems: [{ path: "/etc/a-pi/pi.json", at: "line 3, column 17", text: "not valid JSON" }, { text: "nowhere" }],
 };
 
 describe("a failed start's result", () => {
@@ -58,6 +58,6 @@ describe("a failed start's result", () => {
 	});
 
 	it("says each problem with its file and place", () => {
-		assert.deepEqual(startFailureLines(FAILURE), ["/etc/pi/pi.json line 3, column 17: not valid JSON", "nowhere"]);
+		assert.deepEqual(startFailureLines(FAILURE), ["/etc/a-pi/pi.json line 3, column 17: not valid JSON", "nowhere"]);
 	});
 });

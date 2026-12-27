@@ -1,6 +1,6 @@
 // The OS policy stores that carry a device policy's `pi.json` (key `Policy`, the same JSON): macOS's managed
 // preferences (a plist root writes, read as a file source and converted by `plutil` from its checked bytes on stdin,
-// never by path) and Windows' registry (`HKLM\SOFTWARE\Policies\Pi`, value `Policy`, a REG_SZ, read by PowerShell at
+// never by path) and Windows' registry (`HKLM\SOFTWARE\Policies\A-Pi`, value `Policy`, a REG_SZ, read by PowerShell at
 // its absolute path). Each program runs at most `STORE_MS`; any failure is unreadable, no program's text is shown.
 
 import { join } from "node:path";

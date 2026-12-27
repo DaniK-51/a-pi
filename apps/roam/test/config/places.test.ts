@@ -6,15 +6,15 @@ import { describe, it } from "node:test";
 import { adminPlacesOn, privateGroup } from "../../src/config/places.ts";
 
 describe("the config's places", () => {
-	it("are /etc/pi on Linux, Application Support and managed preferences on macOS, the registry on Windows", () => {
+	it("are /etc/a-pi on Linux, Application Support and managed preferences on macOS, the registry on Windows", () => {
 		assert.deepEqual(adminPlacesOn("linux"), {
 			kind: "system",
-			folder: "/etc/pi",
+			folder: "/etc/a-pi",
 			store: { kind: "none" },
 			rules: { kind: "posix", owners: [0], groups: [0] },
 		});
 		const mac = adminPlacesOn("darwin");
-		assert.equal(mac.kind === "system" && mac.folder, "/Library/Application Support/Pi");
+		assert.equal(mac.kind === "system" && mac.folder, "/Library/Application Support/A-Pi");
 		assert.deepEqual(mac.kind === "system" && mac.store, {
 			kind: "managed-preferences",
 			plist: "/Library/Managed Preferences/com.earendil.pi.plist",
@@ -23,7 +23,7 @@ describe("the config's places", () => {
 		const windows = adminPlacesOn("win32");
 		assert.deepEqual(windows.kind === "system" && windows.store, {
 			kind: "registry",
-			key: "HKLM\\SOFTWARE\\Policies\\Pi",
+			key: "HKLM\\SOFTWARE\\Policies\\A-Pi",
 		});
 	});
 

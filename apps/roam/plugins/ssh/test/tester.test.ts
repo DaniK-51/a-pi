@@ -37,7 +37,7 @@ before(async () => {
 	if (SSHD_SKIP !== false) return;
 	sshd = await startSshd();
 	// The runtime's folder in the server: a socket folder, or the master's and the agents' socket paths would not fit.
-	dir = await socketFolder(`pi-ssh-tester-${randomBytes(4).toString("hex")}`, SOCKET_BYTES);
+	dir = await socketFolder(`a-pi-ssh-tester-${randomBytes(4).toString("hex")}`, SOCKET_BYTES);
 	await mkdir(dir, { mode: 0o700 });
 	broker = await AskpassBroker.start(dir);
 	plain = newKey("");

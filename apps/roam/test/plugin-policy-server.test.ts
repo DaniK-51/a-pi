@@ -147,7 +147,7 @@ describe("the owner's plugin roots on a running server", () => {
 		const root = join(own, "plugins");
 		await mkdir(root);
 		await chmod(root, 0o777);
-		const origin = { kind: "file", path: "/etc/pi/pi.json" } as const;
+		const origin = { kind: "file", path: "/etc/a-pi/pi.json" } as const;
 		const server = await started(t, own, { ...NO_PLUGIN_POLICY, ownFolder: { on: false, origin } });
 		assert.deepEqual(server.runtime.plugins.rows().all, []);
 	});
@@ -534,7 +534,7 @@ describe("the owner's plugin roots on a running server", () => {
 		await plugin(join(family!, "shared"), "acme.shared");
 		// The Pi's own root's folder is the user's and writable: a root the policy loaded would be made there.
 		await mkdir(dirs.config, { recursive: true, mode: 0o700 });
-		const origin = { kind: "file", path: "/etc/pi/pi.json" } as const;
+		const origin = { kind: "file", path: "/etc/a-pi/pi.json" } as const;
 		const server = await started(t, own, { ...NO_PLUGIN_POLICY, ownFolder: { on: false, origin } }, dirs);
 		assert.deepEqual(server.runtime.plugins.rows().all, [], "nothing of the family's root");
 		await assert.rejects(stat(mine!), { code: "ENOENT" }, "the Pi's own root not made");

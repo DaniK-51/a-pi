@@ -86,8 +86,8 @@ async function filesWorld(
 	homeBefore = process.env.HOME;
 	// This device resolves `~` with the home of the process (the worker inherits it).
 	process.env.HOME = home;
-	await mkdir(join(home, ".config/pi"), { recursive: true });
-	await writeFile(join(home, ".config/pi/mcp.json"), JSON.stringify({ mcpServers: servers }));
+	await mkdir(join(home, ".config/a-pi"), { recursive: true });
+	await writeFile(join(home, ".config/a-pi/mcp.json"), JSON.stringify({ mcpServers: servers }));
 	const work = join(folder, "work");
 	await mkdir(work, { recursive: true });
 	const made = { path: [] as WorkspaceId[] };
@@ -291,8 +291,8 @@ describe("the MCP files seen from a session", { skip: BROWSER_SKIP }, () => {
 	it("says the project's file is there but unread while its switch is off", async () => {
 		const w = await filesWorld(DESKTOP, { fake: fake() });
 		try {
-			await mkdir(join(w.work, ".pi"));
-			await writeFile(join(w.work, ".pi/mcp.json"), JSON.stringify({ mcpServers: { local: fake() } }));
+			await mkdir(join(w.work, ".a-pi"));
+			await writeFile(join(w.work, ".a-pi/mcp.json"), JSON.stringify({ mcpServers: { local: fake() } }));
 			await openFromSettings(w, 2);
 			await shows(w, '[data-mcp-file-off="project"]');
 			assert.match(

@@ -84,7 +84,7 @@ describe("a password host's master", { skip: SSHD_SKIP }, () => {
 
 describe("the runtime's folder", { skip: process.platform === "win32" }, () => {
 	it("binds a master's socket with ssh's suffix, also under a TMPDIR too long for it (macOS)", async () => {
-		const long = await longTemp("/pi-ssh-0123abcd/askpass.sock");
+		const long = await longTemp("/a-pi-ssh-0123abcd/askpass.sock");
 		const usual = process.env.TMPDIR;
 		process.env.TMPDIR = long;
 		let started: HostRuntime | undefined;

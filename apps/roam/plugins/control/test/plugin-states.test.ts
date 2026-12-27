@@ -108,13 +108,13 @@ const POLICY: PluginsPolicy = { ownFolder: { on: true, origin: null }, change: {
 /** The device policy's file changed what a restart would load. */
 const POLICY_CHANGED: PluginsPolicy = {
 	...POLICY,
-	change: { kind: "changed", fields: ["deny"], origins: ["/etc/pi/pi.json"] },
+	change: { kind: "changed", fields: ["deny"], origins: ["/etc/a-pi/pi.json"] },
 };
 
 /** The device policy's file has a problem the next start would refuse. */
 const POLICY_INVALID: PluginsPolicy = {
 	...POLICY,
-	change: { kind: "invalid", problems: ["/etc/pi/pi.json /plugins/deny/0: pi.ssh is both required and denied"] },
+	change: { kind: "invalid", problems: ["/etc/a-pi/pi.json /plugins/deny/0: pi.ssh is both required and denied"] },
 };
 
 describe("the chip's status", () => {

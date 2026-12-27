@@ -48,7 +48,7 @@ function manifest(name: string): PluginManifest {
 }
 
 /** Today's plugin `chord` in `root`, claiming `name`. */
-function today(chord: string, name: string, root = "/home/ana/.config/pi/plugins"): CandidateRead {
+function today(chord: string, name: string, root = "/home/ana/.config/a-pi/plugins"): CandidateRead {
 	return {
 		plugin: plugin(chord, root),
 		root: { origin: "yours", required: false, layer: "own" },

@@ -10,7 +10,7 @@ import { join } from "node:path";
 const BETWEEN = 105;
 
 /**
- * Makes a folder in the temporary folder in which a socket at `below` (`/pi-ssh-0123abcd/askpass.sock`) has a path macOS
+ * Makes a folder in the temporary folder in which a socket at `below` (`/a-pi-ssh-0123abcd/askpass.sock`) has a path macOS
  * can't bind: by far on macOS; elsewhere by two bytes, so that Linux binds it. The caller removes it.
  */
 export function longTemp(below: string): Promise<string> {

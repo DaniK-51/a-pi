@@ -64,7 +64,7 @@ export class HostRuntime {
 		await mkdir(pids, { recursive: true, mode: 0o700 });
 		for (const name of await readdir(pids)) await stopStale(join(pids, name), "ssh");
 		const dir = await socketFolder(
-			`pi-ssh-${createHash("sha256").update(dataDir).digest("hex").slice(0, 8)}`,
+			`a-pi-ssh-${createHash("sha256").update(dataDir).digest("hex").slice(0, 8)}`,
 			SOCKET_BYTES,
 		);
 		await rm(dir, { recursive: true, force: true });

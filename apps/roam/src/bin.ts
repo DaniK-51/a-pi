@@ -1,8 +1,8 @@
 // The `a-pi-roam` command (its usage below), asking the server and its supervisor over their sockets in the data
-// directory. One that holds its socket but does not answer is hung, never taken for gone. `restore` starts a new Pi and
-// restores it through the backup plugin's commands, as a new Pi's first start does from its page.
+// directory. One that holds its socket but does not answer is hung, never taken for gone. `restore` starts a new A-Pi and
+// restores it through the backup plugin's commands, as a new A-Pi's first start does from its page.
 
-// First: a Node too old for Pi Roam ends here, before any other module runs.
+// First: a Node too old for A-Pi Roam ends here, before any other module runs.
 import "./minimum-node.ts";
 import { spawn } from "node:child_process";
 import { closeSync } from "node:fs";
@@ -89,58 +89,58 @@ import { commandStartCheck } from "./start-check.ts";
 import { lastStartFailure, START_FILE, type StartFailure, startFailureLines } from "./start-result.ts";
 import { terminalMenu } from "./terminal-menu.ts";
 
-const USAGE = `Usage: a-pi-roam [command] [--pi <name> | --dir <path>] [--port <n>] [--host <address>] [--public-host <name>] [--wait <s>] [--replacing <pid>] [--json]
+const USAGE = `Usage: a-pi-roam [command] [--a-pi <name> | --dir <path>] [--port <n>] [--host <address>] [--public-host <name>] [--wait <s>] [--replacing <pid>] [--json]
                [--radius | --link | --from <folder>] [--device <id>]
 
-A Pi (--pi <name>; without it the Pi named "default") keeps its files where this system puts each kind: its config
-(pi.json, plugins/), its data, its log and its cache. On macOS its config is in ~/.config/pi/server/<name>, the rest
-in ~/Library (Application Support/Pi/pis/<name>, Logs/Pi/pis/<name>, Caches/Pi/pis/<name>); on Linux its config in
-pi/server/<name> of XDG_CONFIG_HOME, the rest in pi/pis/<name> of XDG_DATA_HOME, XDG_STATE_HOME and XDG_CACHE_HOME
-(by default ~/.config, ~/.local/share, ~/.local/state, ~/.cache). Every Pi also loads the plugins of plugins/ in the
-config's family folder (~/.config/pi on macOS, pi of XDG_CONFIG_HOME on Linux); of two with one name, its own.
-a-pi-roam paths says where. --dir keeps all of a Pi in one directory, its plugins too.
+An A-Pi (--a-pi <name>; without it the A-Pi named "default") keeps its files where this system puts each kind: its config
+(pi.json, plugins/), its data, its log and its cache. On macOS its config is in ~/.config/a-pi/server/<name>, the rest
+in ~/Library (Application Support/A-Pi/pis/<name>, Logs/A-Pi/pis/<name>, Caches/A-Pi/pis/<name>); on Linux its config in
+a-pi/server/<name> of XDG_CONFIG_HOME, the rest in a-pi/pis/<name> of XDG_DATA_HOME, XDG_STATE_HOME and XDG_CACHE_HOME
+(by default ~/.config, ~/.local/share, ~/.local/state, ~/.cache). Every A-Pi also loads the plugins of plugins/ in the
+config's family folder (~/.config/a-pi on macOS, a-pi of XDG_CONFIG_HOME on Linux); of two with one name, its own.
+a-pi-roam paths says where. --dir keeps all of an A-Pi in one directory, its plugins too.
 
 Commands:
-  (none)     Start the Pi's server in the background unless it runs; print its port and, with a sign-in plugin, an
+  (none)     Start the A-Pi's server in the background unless it runs; print its port and, with a sign-in plugin, an
              owner link (also: start)
-  login      Get into the Pi, as often as you like; starts it unless it runs. Asks how, unless told. --radius: sign it in
+  login      Get into the A-Pi, as often as you like; starts it unless it runs. Asks how, unless told. --radius: sign it in
              to Radius and turn on remote access, so it opens from any browser: shows a code to approve, as a QR code
              too, and a new one when it runs out. Signed in already, it asks whether to keep that account, which shows
-             the Pi's address, or to sign in again. --link: a fresh owner link, which opens on this machine, once, for
+             the A-Pi's address, or to sign in again. --link: a fresh owner link, which opens on this machine, once, for
              10 minutes
-  logout     Sign the running Pi out of Radius: its Radius models, tools, machines and remote access stop until the next
-             login. Browsers signed in to the Pi itself stay signed in
-  server     Run the Pi's server in the foreground
-  status     Say whether the Pi's server runs: its port, pid, supervisor, data directory, version, build and start time
-  stop       Stop the Pi's server; returns once it is gone
+  logout     Sign the running A-Pi out of Radius: its Radius models, tools, machines and remote access stop until the next
+             login. Browsers signed in to the A-Pi itself stay signed in
+  server     Run the A-Pi's server in the foreground
+  status     Say whether the A-Pi's server runs: its port, pid, supervisor, data directory, version, build and start time
+  stop       Stop the A-Pi's server; returns once it is gone
   restart    Stop, then start this build in the background, listening as before unless --port, --host or --public-host
-             is given: then only as they say. Works from inside the Pi too, such as from its agent's shell
+             is given: then only as they say. Works from inside the A-Pi too, such as from its agent's shell
   apply      Build the plugins changed since the server started or last applied, and roll them out to it and its workers
   list       The Pis on this machine and their state
-  paths      Where the Pi keeps its files: config, its plugin roots (its own first), data, state (its log), cache
+  paths      Where the A-Pi keeps its files: config, its plugin roots (its own first), data, state (its log), cache
   config [check] [--json]
-             The Pi's config files: each layer's sources (the device policy's and the Pi's own) and the parts they may
+             The A-Pi's config files: each layer's sources (the device policy's and the A-Pi's own) and the parts they may
              show, their problems, and what each file's owner did with each entry. check reads everything again and
              waits for the owners' reports; exit 1 on a problem, an entry not applied or held, or an owner not heard.
              Without a running server: pi.json in full, the other files' sources and syntax
   plugin new <folder> --name <name> --description <text> [--title <text>] [--release <release folder>]
              Make a plugin repository in a new folder (outside every plugin root): a starter counter kind with a view
-             and its tests, plugin.json, README, CHANGELOG, the tsconfig and Biome config. With the Pi running it is
-             added as a plugin source and rolled out; else start the Pi, then a-pi-roam plugin install <folder>.
+             and its tests, plugin.json, README, CHANGELOG, the tsconfig and Biome config. With the A-Pi running it is
+             added as a plugin source and rolled out; else start the A-Pi, then a-pi-roam plugin install <folder>.
              --release: depend on a local release (npm run release:roam:local) instead of @danik-51/a-pi-roam from
              npm; exit 1 when it wasn't made, or its install failed
   plugin check [<folder>] [--json]
-             Check a plugin's repository (the working folder by default) as Pi Roam would load it: one line per
+             Check a plugin's repository (the working folder by default) as A-Pi Roam would load it: one line per
              finding, or the findings as JSON; exit 1 on an error
   plugin off|on <names…> [--only]
-             Turn plugins off or on in the running Pi (only its server writes its switches; a stopped Pi takes
+             Turn plugins off or on in the running A-Pi (only its server writes its switches; a stopped A-Pi takes
              pi.json's plugins.off and plugins.on): refused with why when another plugin needs one turned off or one
              turned on needs another (name them too, or --only to switch the named ones alone); exit 1 when refused
              or not done on every host yet
   plugin list [--json]
-             The running Pi's plugins: where each comes from, its name, whether it is on, what locks it, how it stands
+             The running A-Pi's plugins: where each comes from, its name, whether it is on, what locks it, how it stands
   plugin install <source> [--yes]
-             Install a plugin source on the running Pi: npm:<package>[@<version|range|tag>], git:<host>/<path>[@<ref>],
+             Install a plugin source on the running A-Pi: npm:<package>[@<version|range|tag>], git:<host>/<path>[@<ref>],
              a git URL, or a folder. It shows what it found and asks first (--yes: doesn't; without a terminal --yes
              is needed); exit 1 when it didn't install and roll out
   plugin remove <source> | update [<source>] | retry <source>
@@ -149,38 +149,38 @@ Commands:
   plugin check-updates | sources [--json]
              Every plugin source with its version and state; check-updates asks each source's registry or remote
              first (reads only)
-  restore    Make a new Pi from a backup and start it, as plain a-pi-roam does (its port and the restored owner's sign-in
-             link). Without --from it starts the new Pi and asks: a folder on this computer, your Radius account
-             (--radius: without asking; signs this Pi in to Radius, printing a code to approve, when it isn't), or a
-             folder on a machine (your Radius machines once the Pi signs in to Radius; another one is connected in
-             the new Pi's page, its link printed); then whose backup (--device: that one). --from <folder>: a folder
-             on this computer, without asking, into a Pi not made yet
+  restore    Make a new A-Pi from a backup and start it, as plain a-pi-roam does (its port and the restored owner's sign-in
+             link). Without --from it starts the new A-Pi and asks: a folder on this computer, your Radius account
+             (--radius: without asking; signs this A-Pi in to Radius, printing a code to approve, when it isn't), or a
+             folder on a machine (your Radius machines once the A-Pi signs in to Radius; another one is connected in
+             the new A-Pi's page, its link printed); then whose backup (--device: that one). --from <folder>: a folder
+             on this computer, without asking, into an A-Pi not made yet
   migrate [--dry-run]
-             Convert a stopped Pi's data from before Pi Roam's first release (its stores' versions reset to 1): a
+             Convert a stopped A-Pi's data from before A-Pi Roam's first release (its stores' versions reset to 1): a
              converted copy is checked, then takes the data directory's place, the old one kept beside it as
              <data>.pre-reset-<time>. Refused, changing nothing, for data it does not know. --dry-run converts and
              checks the copy, prints what would change, and removes it
 
 Options:
-  --pi <name>   The Pi of that name (lower case letters, digits, - and _); "default" is the default Pi
-  --dir <path>  A Pi in any directory
+  --a-pi <name>  The A-Pi of that name (lower case letters, digits, - and _); "default" is the default A-Pi
+  --dir <path>  An A-Pi in any directory
   --port <n>    The port for this start and its restarts, until a-pi-roam stop or a restart with other flags (also
-                restore's; 0: a free one). Without it a Pi listens on its own port: ${DEFAULT_PORT} for the
-                default Pi, else a free one taken at its first start and kept
+                restore's; 0: a free one). Without it an A-Pi listens on its own port: ${DEFAULT_PORT} for the
+                default A-Pi, else a free one taken at its first start and kept
   --host <address>
                 For this start and its restarts, until a-pi-roam stop or a restart with other flags (also restore's):
                 127.0.0.1 (the default) or 0.0.0.0, every IPv4 interface, for a reverse proxy on another machine or
-                outside a container (pi.json's "host" keeps it). On another address Pi
+                outside a container (pi.json's "host" keeps it). On another address A-Pi
                 admits only its host names (Public address, --public-host) and treats them as https, unable to tell
                 whether TLS was used: the hop from the proxy is clear text (tokens included), so keep it on a private
                 network or a tunnel, and firewall the port to the proxy (anyone reaching it skips what the proxy checks)
   --public-host <name>
-                For this start and its restarts, until a-pi-roam stop or a restart with other flags: one more host name Pi
+                For this start and its restarts, until a-pi-roam stop or a restart with other flags: one more host name A-Pi
                 admits (pi.example.com, a port if the proxy's isn't 443), so the first sign-in works through the proxy;
                 the start prints the owner link there too. Add it under Public address to keep it
   --wait <s>    For stop and restart: how long the server gets to stop before it is killed (at least 1; default 10)
   --replacing <pid>
-                For restart: only while this process runs the Pi (its pid as a-pi-roam status says it), and never starting
+                For restart: only while this process runs the A-Pi (its pid as a-pi-roam status says it), and never starting
                 a stopped one
   --json        For paths, list, plugin check, plugin list, plugin check-updates and plugin sources: print JSON
   --only        For plugin off|on: switch the named plugins alone, none that needs them or that they need
@@ -193,7 +193,7 @@ Options:
   --link        For login: a link that opens on this machine
   --device <id> For restore: whose backup, when the folder holds several Pis'
   --dry-run     For migrate: convert and check a copy, change nothing
-  --version     Print Pi Roam's version
+  --version     Print A-Pi Roam's version
   --help        Print this help`;
 
 /**
@@ -233,7 +233,7 @@ type From = { kind: "radius" } | { kind: "folder"; path: string; machine?: strin
 const RADIUS: From = { kind: "radius" };
 
 /**
- * How long the command waits for the owner's Radius machines to come to a Pi that just signed in (an owner with none
+ * How long the command waits for the owner's Radius machines to come to an A-Pi that just signed in (an owner with none
  * waits it out once; "connect another…" lists them again later).
  */
 const MACHINES_MS = 30_000;
@@ -241,20 +241,20 @@ const MACHINES_MS = 30_000;
 /** No holder of a socket (also for a data directory that does not exist). */
 const NONE = { kind: "none" } as const;
 
-/** What the text says for each state of a listed Pi (`ListedPi`), free to change; the JSON gives the codes. */
+/** What the text says for each state of a listed A-Pi (`ListedPi`), free to change; the JSON gives the codes. */
 const STATE_LABELS = {
 	running: "running",
 	starting: "starting",
 	stopped: "stopped",
 	notAnswering: "not answering",
 	supervisorNotAnswering: "supervisor not answering",
-	unproven: "held by a process that could not prove it is this Pi's server",
-	supervisorUnproven: "supervisor's pipe held by a process that could not prove it is this Pi's",
+	unproven: "held by a process that could not prove it is this A-Pi's server",
+	supervisorUnproven: "supervisor's pipe held by a process that could not prove it is this A-Pi's",
 	unknown: "unknown",
 } as const satisfies Readonly<Record<ListedPi["state"], string>>;
 
 /**
- * The variable a background start hands its supervisor the Pi's opened directories in (JSON, `PiDirs`): each start of
+ * The variable a background start hands its supervisor the A-Pi's opened directories in (JSON, `PiDirs`): each start of
  * its server, also after a crash, opens the directories this command resolved, whatever a link or a variable says by
  * then. The server reads and removes it, so its workers and their tools never see it.
  */
@@ -270,13 +270,13 @@ const HAND_OVER = "PI_ROAM_HAND_OVER";
 const RESTART_TURN_MS = 60_000;
 
 /**
- * What every command says on Windows first. Its words "Pi Roam on Windows is in progress" are in every refusal
+ * What every command says on Windows first. Its words "A-Pi Roam on Windows is in progress" are in every refusal
  * of what Windows does not have yet (the ssh plugin's SSH hosts), so a search for them finds all of it. The built-in
  * key vault works there, its key protected only by the profile's access list (`WINDOWS_KEY_FILES` in the secrets
  * plugin's `file-vault.ts`), which this warning says.
  */
 const WINDOWS_IN_PROGRESS =
-	"a-pi-roam: Pi Roam on Windows is in progress (ERNDL-1059): a stop that has to kill ends each process at once, with no clean close, SSH hosts aren't available yet, and the built-in key vault keeps its key unencrypted beside the data directory, protected only by your profile's access list";
+	"a-pi-roam: A-Pi Roam on Windows is in progress (ERNDL-1059): a stop that has to kill ends each process at once, with no clean close, SSH hosts aren't available yet, and the built-in key vault keeps its key unencrypted beside the data directory, protected only by your profile's access list";
 
 /** The command line's flags. */
 type Flags = {
@@ -309,12 +309,12 @@ if (values.help === true) console.log(USAGE);
 else if (values.version === true) console.log(version());
 else await run(positionals, values);
 
-/** The command line, parsed; one that names an unknown option is refused. */
+/** The command line, parsed; one that names an unknown option is refused. `--a-pi`'s name is the concept's, `pi`. */
 function commandLine() {
 	try {
-		return parseArgs({
+		const { positionals, values } = parseArgs({
 			options: {
-				pi: { type: "string" },
+				"a-pi": { type: "string" },
 				dir: { type: "string" },
 				port: { type: "string" },
 				host: { type: "string" },
@@ -338,6 +338,8 @@ function commandLine() {
 			},
 			allowPositionals: true,
 		});
+		const { "a-pi": pi, ...rest } = values;
+		return { positionals, values: { ...rest, pi } };
 	} catch {
 		return usage();
 	}
@@ -358,7 +360,7 @@ function publicHostOf(text: string): string | undefined {
 	return loopback || name === "0.0.0.0" ? undefined : host;
 }
 
-/** Runs `command` (plain `a-pi-roam` is `start`) on the Pi `flags` names; a failure is one line and exit 1. */
+/** Runs `command` (plain `a-pi-roam` is `start`) on the A-Pi `flags` names; a failure is one line and exit 1. */
 async function run([command = "start", ...rest]: readonly string[], flags: Flags): Promise<void> {
 	if (process.platform === "win32") console.error(WINDOWS_IN_PROGRESS);
 	// A trust boundary: the command line.
@@ -435,7 +437,7 @@ async function run([command = "start", ...rest]: readonly string[], flags: Flags
 }
 
 /**
- * Converts the stopped Pi's data directory `dataDir` from before Pi Roam's first release (`migrate/migrate.ts`),
+ * Converts the stopped A-Pi's data directory `dataDir` from before A-Pi Roam's first release (`migrate/migrate.ts`),
  * printing what each store's conversion did; a refusal prints its reasons, nothing changed.
  */
 async function migrate(dataDir: string, dryRun: boolean): Promise<void> {
@@ -453,7 +455,7 @@ async function migrate(dataDir: string, dryRun: boolean): Promise<void> {
 
 /**
  * Refuses a restart that would not start (`start-check.ts`): this command's own checkout, which the start runs, not
- * installed, built or loading; or the Pi's config as it is now, which the start would refuse (the device policy's file:
+ * installed, built or loading; or the A-Pi's config as it is now, which the start would refuse (the device policy's file:
  * unreadable, or its plugins section with a problem). The server keeps running.
  */
 async function startable(dirs: PiDirs): Promise<void> {
@@ -476,7 +478,7 @@ async function startable(dirs: PiDirs): Promise<void> {
 	}
 }
 
-/** Why a start now would refuse the config of the Pi with `dirs`, as `serve` reads and compiles it; none when it wouldn't. */
+/** Why a start now would refuse the config of the A-Pi with `dirs`, as `serve` reads and compiles it; none when it wouldn't. */
 async function configRefusal(dirs: PiDirs): Promise<StartFailure | undefined> {
 	let config: Awaited<ReturnType<typeof openConfig>>;
 	try {
@@ -504,7 +506,7 @@ function failedStarts(): readonly FailedStart[] {
 	const text = process.env[FAILED_STARTS];
 	delete process.env[FAILED_STARTS];
 	if (text === undefined) return [];
-	// A trust boundary: the environment (set by this Pi's supervisor).
+	// A trust boundary: the environment (set by this A-Pi's supervisor).
 	const starts = JSON.parse(text) as unknown;
 	if (isFailedStarts(starts)) return starts;
 	throw new Error(`a-pi-roam: ${FAILED_STARTS} names no failed starts`);
@@ -518,10 +520,10 @@ function pinnedDirs(): PiDirs | undefined {
 	// A trust boundary: the environment (set by this command's background start).
 	const dirs = JSON.parse(text) as unknown;
 	if (isPiDirs(dirs)) return dirs;
-	throw new Error(`a-pi-roam: ${PINNED_DIRS} names no directories of a Pi`);
+	throw new Error(`a-pi-roam: ${PINNED_DIRS} names no directories of an A-Pi`);
 }
 
-/** Whether `value`, read from the environment, is the directories of a Pi, each an absolute path. */
+/** Whether `value`, read from the environment, is the directories of an A-Pi, each an absolute path. */
 function isPiDirs(value: unknown): value is PiDirs {
 	const dirs = (typeof value === "object" && value !== null ? value : {}) as {
 		readonly [kind in keyof PiDirs]?: unknown;
@@ -561,12 +563,12 @@ async function serve(resolved: PiDirs, listen: StartListen): Promise<void> {
 	watchStalls((ms) => reportError("a-pi-roam", `the event loop was blocked for ${(ms / 1000).toFixed(1)} s`, context));
 	// A supervisor hears that the server listens; its log gets no owner link (`a-pi-roam` prints a fresh one).
 	const link = supervised ? "" : await opening(server.dataDir, listen.publicHost);
-	console.log(`Pi Roam on ${server.dataDir}, port ${server.port}${everyInterface(server.host)}${link}`);
+	console.log(`A-Pi Roam on ${server.dataDir}, port ${server.port}${everyInterface(server.host)}${link}`);
 	process.send?.({ kind: "listening", port: server.port });
 }
 
 /**
- * The server of the Pi with the directories `resolved`, started: its directories opened, its config read before
+ * The server of the A-Pi with the directories `resolved`, started: its directories opened, its config read before
  * anything starts (a device policy that can't be read, or a config others may change, refuses), its port chosen.
  */
 async function startedServer(
@@ -594,7 +596,7 @@ async function startedServer(
 			dirs,
 			config,
 			policy,
-			// Pi Roam's own plugins; a release's change only by an upgrade, which restarts: installed. The rest of the
+			// A-Pi Roam's own plugins; a release's change only by an upgrade, which restarts: installed. The rest of the
 			// roots (the device policy's, the sources', the owner's two, `PiDirs.plugins`) come from the policy and the
 			// dirs.
 			shipped: [{ path: PLUGINS }],
@@ -684,8 +686,8 @@ function startFailureOf(error: unknown): StartFailure {
 }
 
 /**
- * The port a start listens on, the first that applies: `--port` (this start only, nothing kept), the Pi's `pi.json`
- * (`pi`, its layer at the start), the port the Pi picked before (`<data>/port.json`), else 8799 for the default Pi and
+ * The port a start listens on, the first that applies: `--port` (this start only, nothing kept), the A-Pi's `pi.json`
+ * (`pi`, its layer at the start), the port the A-Pi picked before (`<data>/port.json`), else 8799 for the default A-Pi and
  * a free one for others, then kept (`keep`).
  */
 async function portOf(
@@ -728,7 +730,7 @@ function exitCodeOf(end: ServerEnd): number {
 }
 
 /**
- * Starts the server of the Pi with the directories `resolved` in the background under its supervisor unless it runs,
+ * Starts the server of the A-Pi with the directories `resolved` in the background under its supervisor unless it runs,
  * and prints its port, an owner link and, on a terminal, the command that makes the next one.
  */
 async function start(resolved: PiDirs, listen: StartListen, flags: Flags): Promise<void> {
@@ -748,7 +750,7 @@ async function sayRunning(
 	flags: Flags,
 ): Promise<void> {
 	const link = await opening(dataDir, publicHost);
-	console.log(`Pi Roam on ${dataDir}, port ${running.port}${everyInterface(running.host)}${link}`);
+	console.log(`A-Pi Roam on ${dataDir}, port ${running.port}${everyInterface(running.host)}${link}`);
 	failingLine(running, stateDir);
 	// For a person alone: a program reads the line above.
 	if (process.stdout.isTTY) console.log(`A new link, or a way in from any browser: a-pi-roam login${whichPi(flags)}`);
@@ -760,17 +762,17 @@ type Restart = {
 	readonly listen: StartListen;
 	/** How long the old server gets to stop. */
 	readonly waitMs: number;
-	/** The processes that ran the Pi as the restart was asked (`holdersOf`): the only ones it replaces. */
+	/** The processes that ran the A-Pi as the restart was asked (`holdersOf`): the only ones it replaces. */
 	readonly target: readonly number[];
 };
 
 /**
  * `a-pi-roam restart`: replaces the running server, of whatever build, by this one's, through a helper of its own
- * (`hand-over.ts`), and prints what a start prints. With no listen flag it listens as it did (`listenBefore`). A Pi that
+ * (`hand-over.ts`), and prints what a start prints. With no listen flag it listens as it did (`listenBefore`). An A-Pi that
  * does not run is started, unless `replacing` names the server to replace. Refused, the server running on, where the
- * start would not start (`startable`), where nothing says who runs the Pi, or where `replacing` runs it no more.
+ * start would not start (`startable`), where nothing says who runs the A-Pi, or where `replacing` runs it no more.
  *
- * It follows the Pi, not the helper alone: the steps of a long start are said, and a helper no one reaps (a container
+ * It follows the A-Pi, not the helper alone: the steps of a long start are said, and a helper no one reaps (a container
  * without an init) is not waited for forever. Another restart may have come first: its server is as good when it is this
  * build's and listens as asked, else that is the error.
  */
@@ -784,9 +786,9 @@ async function restart(
 	await startable(resolved);
 	const dataDir = await existingDataDir(resolved.data);
 	const holders = dataDir === undefined ? [] : await holdersOf(dataDir);
-	if (holders === null) throw new Error(`a-pi-roam: not restarted: what runs the Pi on ${dataDir} does not answer`);
+	if (holders === null) throw new Error(`a-pi-roam: not restarted: what runs the A-Pi on ${dataDir} does not answer`);
 	if (replacing !== undefined && !holders.includes(replacing))
-		throw new Error(`a-pi-roam: not restarted: process ${replacing} does not run the Pi any more`);
+		throw new Error(`a-pi-roam: not restarted: process ${replacing} does not run the A-Pi any more`);
 	if (dataDir === undefined || holders.length === 0) {
 		console.log("not running");
 		return start(resolved, listen, flags);
@@ -804,7 +806,7 @@ async function restart(
 		await sleep(50);
 	}
 	const running = await untilRunning({ ...resolved, data: dataDir }, () => alive(helper));
-	const other = (what: string): Error => new Error(`a-pi-roam: another start came first: the Pi runs ${what}`);
+	const other = (what: string): Error => new Error(`a-pi-roam: another start came first: the A-Pi runs ${what}`);
 	if (running.build !== build()) throw other(`build ${running.build ?? running.version}, not ${build() ?? version()}`);
 	const differs = listenDiffers(asked, running);
 	if (differs !== undefined) throw other(differs);
@@ -815,7 +817,7 @@ async function restart(
 }
 
 /**
- * The processes that run the Pi on `dataDir`: its supervisor and its server (a hung one as its supervisor names it),
+ * The processes that run the A-Pi on `dataDir`: its supervisor and its server (a hung one as its supervisor names it),
  * either alone when the other is gone; none, or `null` when what holds its sockets does not say who it is.
  */
 async function holdersOf(dataDir: string): Promise<readonly number[] | null> {
@@ -829,7 +831,7 @@ async function holdersOf(dataDir: string): Promise<readonly number[] | null> {
 	return pids.length === 0 && (supervisor.kind !== "none" || server.kind !== "none") ? null : pids;
 }
 
-/** Whether one process is in both: the same run of the Pi, also once its server crashed or lost its supervisor. */
+/** Whether one process is in both: the same run of the A-Pi, also once its server crashed or lost its supervisor. */
 function sharesOne(now: readonly number[], target: readonly number[]): boolean {
 	return now.some((pid) => target.includes(pid));
 }
@@ -892,9 +894,9 @@ function handedRestart(): Restart | undefined {
 }
 
 /**
- * The helper's work: stops its target and starts this build; what it prints goes to the server's log. One helper of a Pi
+ * The helper's work: stops its target and starts this build; what it prints goes to the server's log. One helper of an A-Pi
  * at a time, and only its own target: of two restarts asked at once the second finds the first's server and leaves it,
- * and a Pi stopped meanwhile stays stopped.
+ * and an A-Pi stopped meanwhile stays stopped.
  */
 async function restartHere({ dirs, listen, waitMs, target }: Restart): Promise<void> {
 	const dataDir = (await existingDataDir(dirs.data)) ?? dirs.data;
@@ -923,13 +925,13 @@ function alive(pid: number): boolean {
 	}
 }
 
-/** The flags naming the Pi `flags` name, as a person types them after a command; empty for the default Pi. */
+/** The flags naming the A-Pi `flags` name, as a person types them after a command; empty for the default A-Pi. */
 function whichPi({ pi, dir }: Flags): string {
-	return pi !== undefined ? ` --pi ${pi}` : dir !== undefined ? ` --dir ${JSON.stringify(dir)}` : "";
+	return pi !== undefined ? ` --a-pi ${pi}` : dir !== undefined ? ` --dir ${JSON.stringify(dir)}` : "";
 }
 
 /**
- * `a-pi-roam login`: starts the Pi with the directories `resolved` unless it runs, then gets the person into it as
+ * `a-pi-roam login`: starts the A-Pi with the directories `resolved` unless it runs, then gets the person into it as
  * `flags` say (`login-command.ts`).
  */
 async function login(resolved: PiDirs, listen: StartListen, flags: Flags): Promise<void> {
@@ -938,7 +940,7 @@ async function login(resolved: PiDirs, listen: StartListen, flags: Flags): Promi
 	await loginCommand(way, { ...loginPi(dataDir, flags), publicHost: listen.publicHost });
 }
 
-/** `a-pi-roam logout`: signs the running Pi with the directories `dirs` out of Radius; a stopped one is not started for it. */
+/** `a-pi-roam logout`: signs the running A-Pi with the directories `dirs` out of Radius; a stopped one is not started for it. */
 async function logout(dirs: PiDirs, flags: Flags): Promise<void> {
 	const dataDir = await existingDataDir(dirs.data);
 	const server = dataDir === undefined ? NONE : await serverOn(dataDir);
@@ -953,7 +955,7 @@ async function pick(question: string, options: readonly string[]): Promise<numbe
 	return (await terminalMenu(question, options, process.stdin, process.stdout)) ?? process.exit(130);
 }
 
-/** How a sign-in reaches the server on `dataDir`, the Pi `flags` name, and the person at this terminal. */
+/** How a sign-in reaches the server on `dataDir`, the A-Pi `flags` name, and the person at this terminal. */
 function loginPi(dataDir: string, flags: Flags): LoginPi {
 	return {
 		which: whichPi(flags),
@@ -977,7 +979,7 @@ function failingLine(running: Running, stateDir: string): void {
 	console.log(`failing: ${running.failing.join(", ")} (the Plugins page, or ${serverLog(stateDir)})`);
 }
 
-/** The server of the Pi with the directories `resolved`, started in the background under its supervisor unless it runs. */
+/** The server of the A-Pi with the directories `resolved`, started in the background under its supervisor unless it runs. */
 async function startedOn(
 	resolved: PiDirs,
 	listen: StartListen,
@@ -1011,7 +1013,7 @@ async function startedOn(
 	}
 	const running = await untilRunning(dirs, () => supervised);
 	const differs = listenDiffers(listen, running);
-	if (differs !== undefined) throw new Error(`a-pi-roam: the Pi on ${dataDir} runs already ${differs}`);
+	if (differs !== undefined) throw new Error(`a-pi-roam: the A-Pi on ${dataDir} runs already ${differs}`);
 	return { dataDir, running };
 }
 
@@ -1030,7 +1032,7 @@ function listenDiffers(listen: StartListen, running: Running): string | undefine
 }
 
 /**
- * The server of the Pi with the directories `dirs` once it runs, each new step of its start printed. Fails at once when
+ * The server of the A-Pi with the directories `dirs` once it runs, each new step of its start printed. Fails at once when
  * nothing holds the data directory's sockets while nothing of this command's can still take them (`starting`: the
  * supervisor it spawned, or a restart's helper, still runs), saying why from the failure the supervisor kept
  * (`start.json`: each problem's file, place and reason), else that it exited. A supervisor of another `a-pi-roam` started
@@ -1062,7 +1064,7 @@ async function untilRunning(dirs: PiDirs, starting: () => boolean): Promise<Runn
 	}
 }
 
-/** Why the start of the Pi with the state folder `stateDir` failed: its kept failure's problems, else that it exited. */
+/** Why the start of the A-Pi with the state folder `stateDir` failed: its kept failure's problems, else that it exited. */
 async function whyNotStarted(stateDir: string, log: string): Promise<string> {
 	const kept = await lastStartFailure(stateDir);
 	if (kept === undefined) return `a-pi-roam: the server did not start: it exited; see ${log}`;
@@ -1226,13 +1228,13 @@ async function apply(path: string): Promise<void> {
 /** One verb of `a-pi-roam plugin`: the words it takes after it, the flags it takes, and its body. */
 type PluginVerb = {
 	readonly args: { readonly min: number; readonly max: number };
-	/** The flags it takes besides none (`--pi` and `--dir` only where it asks a Pi). */
+	/** The flags it takes besides none (`--a-pi` and `--dir` only where it asks an A-Pi). */
 	readonly flags: readonly (keyof Flags)[];
 	run(args: readonly string[], flags: Flags): Promise<CommandRun>;
 };
 
 /**
- * `a-pi-roam plugin`'s verb `name`, or `undefined` for none Pi Roam has. A function, not a table: the command runs at
+ * `a-pi-roam plugin`'s verb `name`, or `undefined` for none A-Pi Roam has. A function, not a table: the command runs at
  * this module's top, before a constant below it is made.
  */
 function pluginVerb(name: string | undefined): PluginVerb | undefined {
@@ -1302,7 +1304,7 @@ function pluginVerb(name: string | undefined): PluginVerb | undefined {
 }
 
 /**
- * `a-pi-roam plugin on|off <names…> [--only]`: the switch through the Pi's server (only the server writes its store),
+ * `a-pi-roam plugin on|off <names…> [--only]`: the switch through the A-Pi's server (only the server writes its store),
  * what it answered printed; exit 1 when refused, not delivered everywhere, or no server runs. A name that is no plugin
  * name is refused before anything is asked.
  */
@@ -1325,7 +1327,7 @@ async function pluginSwitch(names: readonly string[], on: boolean, flags: Flags)
 }
 
 /**
- * `a-pi-roam plugin list [--json]`: the Pi's plugins as its server lists them; `--json` one object for programs, version
+ * `a-pi-roam plugin list [--json]`: the A-Pi's plugins as its server lists them; `--json` one object for programs, version
  * 1.
  */
 async function pluginList(flags: Flags): Promise<CommandRun> {
@@ -1340,7 +1342,7 @@ async function pluginList(flags: Flags): Promise<CommandRun> {
 }
 
 /**
- * Asks the server of the Pi `flags` names to run the control plugin's command `name` with `args`: its answer, or
+ * Asks the server of the A-Pi `flags` names to run the control plugin's command `name` with `args`: its answer, or
  * `none` when no server runs there; any other reply fails the command saying why.
  */
 async function askPlugins(
@@ -1365,7 +1367,7 @@ function lines(texts: readonly string[]): string {
 
 /**
  * `a-pi-roam plugin <verb> [words…]`: the verb's body with its words, its output printed and its exit code taken. A verb
- * Pi Roam doesn't have, a word count or a flag it doesn't take is refused with the usage.
+ * A-Pi Roam doesn't have, a word count or a flag it doesn't take is refused with the usage.
  */
 async function pluginCommand([verb, ...args]: readonly string[], flags: Flags): Promise<void> {
 	const known = pluginVerb(verb);
@@ -1377,7 +1379,7 @@ async function pluginCommand([verb, ...args]: readonly string[], flags: Flags): 
 	process.exitCode = code;
 }
 
-/** How `a-pi-roam plugin new` reaches the Pi `flags` names and this machine. */
+/** How `a-pi-roam plugin new` reaches the A-Pi `flags` names and this machine. */
 async function newPi(flags: Flags): Promise<NewCommandPi> {
 	const dirs = dirsOf(flags);
 	return {
@@ -1392,7 +1394,7 @@ async function newPi(flags: Flags): Promise<NewCommandPi> {
 	};
 }
 
-/** The device policy over plugins of the Pi with `dirs`, as its start compiles it; throws as a start would refuse. */
+/** The device policy over plugins of the A-Pi with `dirs`, as its start compiles it; throws as a start would refuse. */
 async function policyOf(dirs: PiDirs, ctx: Context): Promise<PluginPolicy> {
 	const config = await openConfig(await configPlaces(dirs.config), ctx);
 	try {
@@ -1402,7 +1404,7 @@ async function policyOf(dirs: PiDirs, ctx: Context): Promise<PluginPolicy> {
 	}
 }
 
-/** How the source verbs reach the Pi `flags` names and the person at this terminal. */
+/** How the source verbs reach the A-Pi `flags` names and the person at this terminal. */
 async function sourcePi(flags: Flags): Promise<SourcePi> {
 	return {
 		dataDir: await existingDataDir(dirsOf(flags).data),
@@ -1487,16 +1489,16 @@ async function configOnline(dataDir: string, check: boolean): Promise<ConfigChec
 	}
 }
 
-/** What `a-pi-roam config` reads itself with no server: the Pi's config at this machine's places (`offlineReports`). */
+/** What `a-pi-roam config` reads itself with no server: the A-Pi's config at this machine's places (`offlineReports`). */
 async function configOffline(dirs: PiDirs): Promise<readonly ConfigFileReport[]> {
-	// With `--dir` the config is the data folder: Pi Roam's own files there are no config.
+	// With `--dir` the config is the data folder: A-Pi Roam's own files there are no config.
 	const skip = dirs.config === dirs.data ? new Set([PICKED_PORT_FILE, START_FILE, CARRY_OVER]) : new Set<string>();
 	return offlineReports(await configPlaces(dirs.config), skip, context);
 }
 
 /**
- * Prints where the Pi with the directories `dirs` keeps its files, by kind, its plugin roots and its log file: one per
- * line (a line per plugin root), or one JSON object (`json`). Makes and checks nothing: a Pi that never started has its
+ * Prints where the A-Pi with the directories `dirs` keeps its files, by kind, its plugin roots and its log file: one per
+ * line (a line per plugin root), or one JSON object (`json`). Makes and checks nothing: an A-Pi that never started has its
  * paths too.
  */
 function paths(dirs: PiDirs, json: boolean): void {
@@ -1508,16 +1510,16 @@ function paths(dirs: PiDirs, json: boolean): void {
 }
 
 /**
- * Fails unless the data directory `dataDir` is missing or empty: `restore --from` makes a new Pi, never one over a Pi
- * that holds anything (a Pi with no session yet may hold projects, notes, people and settings). The other restores
- * ask on the new Pi, whose page tells a new Pi by its sessions.
+ * Fails unless the data directory `dataDir` is missing or empty: `restore --from` makes a new A-Pi, never one over an A-Pi
+ * that holds anything (an A-Pi with no session yet may hold projects, notes, people and settings). The other restores
+ * ask on the new A-Pi, whose page tells a new A-Pi by its sessions.
  */
 async function requireMissingOrEmpty(dataDir: string): Promise<void> {
 	const there = await readdir(dataDir).catch((error: NodeJS.ErrnoException) => {
 		if (error.code === "ENOENT") return [];
 		throw error;
 	});
-	if (there.length > 0) throw new Error(`a-pi-roam: ${dataDir} is not empty: restore --from makes a new Pi only`);
+	if (there.length > 0) throw new Error(`a-pi-roam: ${dataDir} is not empty: restore --from makes a new A-Pi only`);
 }
 
 /** Where `--from` or `--radius` says the backup is; `undefined`: neither, so `restore` asks. */
@@ -1527,15 +1529,15 @@ function fromFlags(flags: Flags): From | undefined {
 }
 
 /**
- * `a-pi-roam restore`: starts the new Pi (or uses the one running) and restores it through its backup plugin's commands,
+ * `a-pi-roam restore`: starts the new A-Pi (or uses the one running) and restores it through its backup plugin's commands,
  * as its page's restore card does: where the backup is (`from`, else asked: a folder on this computer, the owner's
- * Radius account, this Pi signed in to Radius first when it isn't, or a folder on a machine), then whose (`device`,
- * else the only one, else asked). The server restarts into the restored Pi; its port and owner link are printed.
+ * Radius account, this A-Pi signed in to Radius first when it isn't, or a folder on a machine), then whose (`device`,
+ * else the only one, else asked). The server restarts into the restored A-Pi; its port and owner link are printed.
  */
 async function restore(resolved: PiDirs, listen: StartListen, flags: Flags): Promise<void> {
 	const { device } = flags;
 	const { dataDir, running } = await startedOn(resolved, listen);
-	console.log(`a-pi-roam: a new Pi on port ${running.port}`);
+	console.log(`a-pi-roam: a new A-Pi on port ${running.port}`);
 	const prompts = answers();
 	try {
 		const pi = loginPi(dataDir, flags);
@@ -1543,20 +1545,20 @@ async function restore(resolved: PiDirs, listen: StartListen, flags: Flags): Pro
 		if (from.kind === "radius") await radiusFor(pi);
 		const listed = await commandOn(dataDir, "backup-list", { from });
 		const backups = backupsOf(listed);
-		if (backups.length === 0) throw new Error("a-pi-roam: there is no Pi's backup there");
+		if (backups.length === 0) throw new Error("a-pi-roam: there is no A-Pi's backup there");
 		const whose =
 			device ??
 			(backups.length === 1
 				? backups[0]!.device
 				: backups[await choose(prompts, "Restore which", backups.map(backupLine))]!.device);
 		refusedIn(await commandOn(dataDir, "backup-restore", { from, device: whose }));
-		console.log("a-pi-roam: restoring… the Pi restarts as the restored one");
+		console.log("a-pi-roam: restoring… the A-Pi restarts as the restored one");
 	} finally {
 		prompts.close();
 	}
 	const restarted = await untilRestarted({ ...resolved, data: dataDir }, running.startedAt);
 	const link = await opening(dataDir, listen.publicHost);
-	console.log(`Pi Roam on ${dataDir}, port ${restarted.port}${everyInterface(restarted.host)}${link}`);
+	console.log(`A-Pi Roam on ${dataDir}, port ${restarted.port}${everyInterface(restarted.host)}${link}`);
 	failingLine(restarted, resolved.state);
 }
 
@@ -1575,13 +1577,13 @@ async function whereFrom(dataDir: string, pi: LoginPi, prompts: Answers): Promis
 }
 
 /**
- * A machine the owner may use in this Pi, as the person picks it. The Pi is offered a Radius sign-in first when it has
- * none (the owner's Radius machines come to it then). Connecting another one is the new Pi's page's (an SSH host's
+ * A machine the owner may use in this A-Pi, as the person picks it. The A-Pi is offered a Radius sign-in first when it has
+ * none (the owner's Radius machines come to it then). Connecting another one is the new A-Pi's page's (an SSH host's
  * make form tests and installs it): the command prints the owner link, waits for Enter and lists them again.
  */
 async function machineOf(dataDir: string, pi: LoginPi, prompts: Answers): Promise<string> {
 	if ((await radiusOf(pi)).signedIn === null) {
-		const yes = await prompts.ask("Sign this Pi in to Radius, to use your Radius machines? [Y/n] ");
+		const yes = await prompts.ask("Sign this A-Pi in to Radius, to use your Radius machines? [Y/n] ");
 		if (yes.toLowerCase() !== "n") {
 			const before = machinesOf(await commandOn(dataDir, "backup-machines")).length;
 			await radiusFor(pi);
@@ -1593,12 +1595,12 @@ async function machineOf(dataDir: string, pi: LoginPi, prompts: Answers): Promis
 		const picked = await choose(prompts, "Which machine", [...machines.map(({ name }) => name), "connect another…"]);
 		const machine = machines[picked];
 		if (machine !== undefined) return machine.machine;
-		console.log(`Connect it in the new Pi: open ${await ownerLink(dataDir)}, then + New, SSH host`);
+		console.log(`Connect it in the new A-Pi: open ${await ownerLink(dataDir)}, then + New, SSH host`);
 		await prompts.ask("Press Enter once it is connected… ");
 	}
 }
 
-/** Waits until the owner's Radius machines came to the Pi on `dataDir` (more than `before`) or `MACHINES_MS` passed. */
+/** Waits until the owner's Radius machines came to the A-Pi on `dataDir` (more than `before`) or `MACHINES_MS` passed. */
 async function radiusMachines(dataDir: string, before: number): Promise<void> {
 	const deadline = Date.now() + MACHINES_MS;
 	while (Date.now() < deadline) {
@@ -1617,7 +1619,7 @@ function machinesOf(answer: unknown): readonly { readonly machine: string; reado
 /** Command `name` of the server on `dataDir` with `args`: its answer; fails when it has none. */
 async function commandOn(dataDir: string, name: string, args?: JsonValue): Promise<unknown> {
 	const answer = await commandIfThere(dataDir, name, args, RESTORE_MS);
-	if (answer === undefined) throw new Error(`a-pi-roam: the Pi has no ${name} command`);
+	if (answer === undefined) throw new Error(`a-pi-roam: the A-Pi has no ${name} command`);
 	return answer;
 }
 
@@ -1637,7 +1639,7 @@ async function commandIfThere(
 	throw new Error(`a-pi-roam: ${name} on ${dataDir}: ${described(reply)}`);
 }
 
-/** A Pi's backup as a `backup-list` answer names it (the backup plugin's `PiBackup`). */
+/** An A-Pi's backup as a `backup-list` answer names it (the backup plugin's `PiBackup`). */
 type ListedBackup = {
 	readonly device: string;
 	readonly name: string | null;
@@ -1661,7 +1663,7 @@ function backupLine({ device, name, backedUpAt, sessions }: ListedBackup): strin
 		backedUpAt === null
 			? "last backup not known"
 			: `last backed up ${new Date(backedUpAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}`;
-	return `${name ?? "A Pi"} · ${when} · ${sessions === 1 ? "1 session" : `${sessions} sessions`} · ${device}`;
+	return `${name ?? "An A-Pi"} · ${when} · ${sessions === 1 ? "1 session" : `${sessions} sessions`} · ${device}`;
 }
 
 /** Fails with a backup command's refusal text, if `answer` is one. */
@@ -1671,7 +1673,7 @@ function refusedIn(answer: unknown): void {
 	if (refused.kind === "refused") throw new Error(`a-pi-roam: ${refused.text}`);
 }
 
-/** Signs the Pi `pi` reaches in to Radius for a restore, unless it is: no remote access asked for, none turned on. */
+/** Signs the A-Pi `pi` reaches in to Radius for a restore, unless it is: no remote access asked for, none turned on. */
 async function radiusFor(pi: LoginPi): Promise<void> {
 	if ((await radiusOf(pi)).signedIn !== null) return;
 	await radiusSignIn(false, pi);
@@ -1706,7 +1708,7 @@ async function choose(prompts: Answers, question: string, options: readonly stri
 }
 
 /**
- * The server on `dirs.data` once it runs again after a start at `before`: a restart into the restored Pi. Waited for
+ * The server on `dirs.data` once it runs again after a start at `before`: a restart into the restored A-Pi. Waited for
  * as `untilRunning` waits: while a server answers, as long as it takes; 30 s without an answer is still starting; its
  * supervisor gone, the failure it kept.
  */
@@ -1726,7 +1728,7 @@ async function untilRestarted(dirs: PiDirs, before: number): Promise<Running> {
 }
 
 /**
- * A Pi's server as `status` and `list` find it (`stateOf`): a code, stable in `list --json` (programs match it), and
+ * An A-Pi's server as `status` and `list` find it (`stateOf`): a code, stable in `list --json` (programs match it), and
  * its label (`STATE_LABELS`) for people, free to change.
  */
 type PiState =
@@ -1739,10 +1741,10 @@ type PiState =
 	| "supervisorUnproven";
 
 /**
- * A Pi as `list` lists it. One value prints as text and as `list --json`, so the two never disagree. Tagged by
- * `state` because a Pi the command could not ask has nothing to report but why. `port` may be missing: a stopped Pi's
+ * An A-Pi as `list` lists it. One value prints as text and as `list --json`, so the two never disagree. Tagged by
+ * `state` because an A-Pi the command could not ask has nothing to report but why. `port` may be missing: a stopped A-Pi's
  * port is its config's, and a start with `--port` keeps none, or the config is another shell's. `dataDir` is the real
- * path once `existingDataDir` accepted it, the directory the Pi's server and channels use, so a program that keys a Pi
+ * path once `existingDataDir` accepted it, the directory the A-Pi's server and channels use, so a program that keys an A-Pi
  * by it gets one key whatever links lead there; a refused one has none, so it is the path as built, its error naming
  * the real one.
  */
@@ -1764,7 +1766,7 @@ async function list(json: boolean): Promise<void> {
 	else printListed(listed);
 }
 
-/** The Pi `name` as listed; `undefined` before its first start. */
+/** The A-Pi `name` as listed; `undefined` before its first start. */
 async function listedOf(name: string, dirs: PiDirs): Promise<ListedPi | undefined> {
 	let found: string | undefined;
 	try {
@@ -1777,13 +1779,13 @@ async function listedOf(name: string, dirs: PiDirs): Promise<ListedPi | undefine
 }
 
 /**
- * The Pi `name` whose data directory `dataDir` exists, as its server and supervisor say; `undefined` before its first
+ * The A-Pi `name` whose data directory `dataDir` exists, as its server and supervisor say; `undefined` before its first
  * start.
  */
 async function asked(name: string, configDir: string, dataDir: string): Promise<ListedPi | undefined> {
 	const server = await serverOn(dataDir);
 	const state = await stateOf(dataDir, server);
-	// A Pi is there once it started (its data folder holds `server/` then), and while anything holds its sockets.
+	// An A-Pi is there once it started (its data folder holds `server/` then), and while anything holds its sockets.
 	const started = await stat(join(dataDir, "server")).then(
 		(stats) => stats.isDirectory(),
 		() => false,
@@ -1797,7 +1799,7 @@ async function asked(name: string, configDir: string, dataDir: string): Promise<
 }
 
 /**
- * The port the Pi's `pi.json` in `configDir` declares, as its next start would take it: read by the config reader once
+ * The port the A-Pi's `pi.json` in `configDir` declares, as its next start would take it: read by the config reader once
  * (its walk, ownership, schema and rules: a file it refuses whole declares none), for `a-pi-roam list` alone.
  */
 async function declaredPort(configDir: string): Promise<number | undefined> {
@@ -1811,7 +1813,7 @@ async function declaredPort(configDir: string): Promise<number | undefined> {
 }
 
 /**
- * The Pi `name` that the command could not ask, failing with `error`. The error is made well formed: a socket's answer
+ * The A-Pi `name` that the command could not ask, failing with `error`. The error is made well formed: a socket's answer
  * quoted in it is cut at a length (`local-socket.ts`), which can split a character, and JSON with a lone surrogate is
  * not valid I-JSON (RFC 7493; RFC 8259 leaves its reading unpredictable). The other strings come whole: a name
  * `isPiName` checked, a state of ours, a path decoded from the file system.
@@ -1823,7 +1825,7 @@ function notAsked(name: string, dataDir: string, error: unknown): ListedPi {
 
 /** Prints the Pis as aligned columns (an error where the data directory goes), or that there is none. */
 function printListed(listed: readonly ListedPi[]): void {
-	if (listed.length === 0) console.log(`no Pi yet: \`a-pi-roam\` starts the default one (${DEFAULT_PI})`);
+	if (listed.length === 0) console.log(`no A-Pi yet: \`a-pi-roam\` starts the default one (${DEFAULT_PI})`);
 	const rows = listed.map((pi) =>
 		pi.state === "unknown"
 			? [pi.name, STATE_LABELS[pi.state], "-", pi.error]
@@ -1902,19 +1904,19 @@ function described(reply: Reply<ServerAnswer | SupervisorAnswer>): string {
 		case "silent":
 			return "it does not answer";
 		case "unproven":
-			return "its pipe's holder could not prove it is this Pi's";
+			return "its pipe's holder could not prove it is this A-Pi's";
 		case "answered":
 			return JSON.stringify(reply.answer).slice(0, 200);
 	}
 }
 
 /**
- * The error for a channel at socket path `path` whose holder could not prove it is this Pi's (Windows, `local-pipe.ts`):
+ * The error for a channel at socket path `path` whose holder could not prove it is this A-Pi's (Windows, `local-pipe.ts`):
  * nothing it says is believed, and no process of its is signalled. It says what is known, not more: most likely another
- * process holds the pipe's name, but this Pi's own server whose key can't be read fails the proof too.
+ * process holds the pipe's name, but this A-Pi's own server whose key can't be read fails the proof too.
  */
 function unprovenHolder(path: string): string {
-	return `a-pi-roam: ${channelName(path)} is held by a process that could not prove it is this Pi's; if this Pi isn't running, stop that process, then start the Pi again`;
+	return `a-pi-roam: ${channelName(path)} is held by a process that could not prove it is this A-Pi's; if this A-Pi isn't running, stop that process, then start the A-Pi again`;
 }
 
 /**
@@ -1929,7 +1931,7 @@ function signal(pid: number, name: NodeJS.Signals): void {
 	}
 }
 
-/** A command line Pi Roam does not understand: the usage, exit code 2. */
+/** A command line A-Pi Roam does not understand: the usage, exit code 2. */
 function usage(): never {
 	console.error(USAGE);
 	process.exit(2);

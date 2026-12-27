@@ -15,7 +15,7 @@ import { FollowedValue, type ReadonlyJson } from "../src/followed-value.ts";
 import { NO_PLUGIN_POLICY, type PluginPolicy, type PluginsConfigState, pluginPolicyOf } from "../src/plugin-policy.ts";
 import { PluginsPolicyView } from "../src/plugin-policy-view.ts";
 
-const ADMIN: ConfigSource = { kind: "file", path: "/etc/pi/pi.json" };
+const ADMIN: ConfigSource = { kind: "file", path: "/etc/a-pi/pi.json" };
 
 /** pi.json's state at `generation`, the admin layer's plugins section `plugins` (none: no admin file). */
 function stateOf(generation: number, plugins?: AdminPluginsSection): PluginsConfigState {
@@ -83,7 +83,7 @@ describe("the pending change", () => {
 		const policy = await pluginPolicyOf(stateOf(1, { ownFolder: false }), NO_ADMIN, "/home/ana", context);
 		const { reported, now, view } = await viewOf(policy, stateOf(1, { ownFolder: false }));
 		await reported(1);
-		assert.deepEqual(now(), { ownFolder: { on: false, origin: "/etc/pi/pi.json" }, change: { kind: "same" } });
+		assert.deepEqual(now(), { ownFolder: { on: false, origin: "/etc/a-pi/pi.json" }, change: { kind: "same" } });
 		view.close();
 	});
 
@@ -97,8 +97,8 @@ describe("the pending change", () => {
 		assert.deepEqual(
 			shown.map(({ change }) => change),
 			[
-				{ kind: "changed", fields: ["deny"], origins: ["/etc/pi/pi.json"] },
-				{ kind: "invalid", problems: ["/etc/pi/pi.json /plugins/deny/0: pi.ssh is both required and denied"] },
+				{ kind: "changed", fields: ["deny"], origins: ["/etc/a-pi/pi.json"] },
+				{ kind: "invalid", problems: ["/etc/a-pi/pi.json /plugins/deny/0: pi.ssh is both required and denied"] },
 			],
 		);
 		view.close();

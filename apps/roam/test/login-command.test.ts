@@ -56,7 +56,7 @@ function standIn(answers: Readonly<Record<string, readonly unknown[]>>, fields: 
 	let attempt = "";
 	const left = new Map(Object.entries(answers).map(([name, each]) => [name, [...each]]));
 	const pi: LoginPi = {
-		which: " --pi dev",
+		which: " --a-pi dev",
 		publicHost: undefined,
 		run: async (name, given) => {
 			if (name !== "radius-status") {
@@ -141,7 +141,7 @@ describe("a-pi-roam login through Radius", () => {
 		const { pi } = standIn({ "radius-status": [{ ...ANN, remote: offline }] }, { choose: undefined });
 		await assert.rejects(
 			loginCommand("radius", pi),
-			/as Ann \(Acme\), but .* online there yet: Not enabled.*\n.*`a-pi-roam login --pi dev --link`/,
+			/as Ann \(Acme\), but .* online there yet: Not enabled.*\n.*`a-pi-roam login --a-pi dev --link`/,
 		);
 	});
 
@@ -167,7 +167,7 @@ describe("a-pi-roam login through Radius", () => {
 
 	it("says to restart this Pi when its server is older than the command", async () => {
 		const { pi } = standIn({ "radius-status": [{ status: "signedOut", problem: null }] });
-		await assert.rejects(loginCommand("radius", pi), /older than this command: `a-pi-roam restart --pi dev`/);
+		await assert.rejects(loginCommand("radius", pi), /older than this command: `a-pi-roam restart --a-pi dev`/);
 	});
 
 	it("prints the code's address as a QR code where the terminal holds it", async () => {
@@ -287,7 +287,7 @@ describe("a-pi-roam login by a link", () => {
 		const { pi, said } = standIn({ "owner-link": [LINK], "radius-status": [new Error("Radius hangs")] });
 		await loginCommand("link", pi);
 		assert.equal(said[0], `Open ${LINK}`);
-		assert.match(said[1]!, /`a-pi-roam login --pi dev` makes a new one/);
+		assert.match(said[1]!, /`a-pi-roam login --a-pi dev` makes a new one/);
 	});
 
 	it("is the one way without the Radius plugin, asked for by no question; Radius is refused saying so", async () => {

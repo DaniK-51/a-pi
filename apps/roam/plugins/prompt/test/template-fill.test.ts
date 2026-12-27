@@ -97,15 +97,15 @@ async function startSession(): Promise<void> {
 	);
 }
 
-/** Writes template `name` with `text` in `folder`: the working folder's `.pi/prompts` unless given. */
-async function putTemplate(name: string, text: string, folder = join(work, ".pi/prompts")): Promise<void> {
+/** Writes template `name` with `text` in `folder`: the working folder's `.a-pi/prompts` unless given. */
+async function putTemplate(name: string, text: string, folder = join(work, ".a-pi/prompts")): Promise<void> {
 	await mkdir(folder, { recursive: true });
 	await writeFile(join(folder, `${name}.md`), text);
 }
 
-/** Writes project skill `name` in the working folder's `.pi/skills` with `body`. */
+/** Writes project skill `name` in the working folder's `.a-pi/skills` with `body`. */
 async function putSkill(name: string, body: string): Promise<void> {
-	const folder = join(work, ".pi/skills", name);
+	const folder = join(work, ".a-pi/skills", name);
 	await mkdir(folder, { recursive: true });
 	await writeFile(join(folder, "SKILL.md"), `---\ndescription: Does ${name}.\n---\n${body}`);
 }
@@ -259,7 +259,7 @@ describe("which templates a send may use with Pi's switches changed", () => {
 
 	it("the user's template of a name the project has too, once the project switch is off", async () => {
 		await putTemplate("review", "The project's review of $1.");
-		await putTemplate("review", "The user's review of $1.", join(t!.home, ".config/pi/prompts"));
+		await putTemplate("review", "The user's review of $1.", join(t!.home, ".config/a-pi/prompts"));
 		assert.equal(said(await send(["/review auth.ts"])), "The project's review of auth.ts.", "the project's first");
 		const thing = await pis();
 		await (await t!.host.get(TemplatesStore, {}, context)).set({ thing, switches: { project: false } }, context);

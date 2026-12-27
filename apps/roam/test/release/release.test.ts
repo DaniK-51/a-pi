@@ -86,12 +86,12 @@ for (const { topic } of SHIPPED_DOCS) {
 }`;
 
 /** The device policy's folder on Linux, which the installed Pi Roam reads at every start. */
-const ETC_PI = "/etc/pi";
+const ETC_PI = "/etc/a-pi";
 
 /** The mark of a device policy folder this test made (a dot file: no config file the reader looks for). */
 const ETC_PI_MARK = ".a-pi-roam-release-test";
 
-/** Why the device policy's case is skipped here, if it is: it writes `/etc/pi` as root. */
+/** Why the device policy's case is skipped here, if it is: it writes `/etc/a-pi` as root. */
 const ETC_PI_SKIP =
 	process.platform !== "linux"
 		? "the device policy's case writes /etc/pi, Linux's place"

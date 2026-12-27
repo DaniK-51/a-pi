@@ -1,9 +1,9 @@
-//! Where pi-env keeps its files on each platform (docs/paths.md, the one statement of the layout of every Pi tool):
+//! Where a-pi-env keeps its files on each platform (docs/paths.md, the one statement of the layout of every A-Pi tool):
 //! its data (enrollment, credentials, the installed binary), its state (`agent.log`, `status.json`) and the Tools
 //! folder a deployment over SSH puts the binary in. The function is pure, of the platform, the home and the
 //! environment, so the tests check every platform's case of the shared fixture on any host.
 //!
-//! On Linux and Android pi-env reads no `XDG_*` variable: its files are found by every command from every shell,
+//! On Linux and Android a-pi-env reads no `XDG_*` variable: its files are found by every command from every shell,
 //! service manager and `ssh` command, whose variables differ, so they are where the defaults put them. A variable that
 //! would put them elsewhere is named in a warning (`ignored_variables`).
 
@@ -29,36 +29,36 @@ impl Platform {
     }
 }
 
-/// pi-env's folders, in the platform's own spelling.
+/// a-pi-env's folders, in the platform's own spelling.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Dirs {
     /// The enrollment, the credentials, the port forwards and the installed binary.
     pub data: String,
     /// The agent's log and the status it reports.
     pub state: String,
-    /// The pi-env binaries a deployment over SSH puts on this machine.
+    /// The a-pi-env binaries a deployment over SSH puts on this machine.
     pub tools: String,
 }
 
-/// pi-env's folders on `platform` for the user whose home is `home`; `var` reads the environment. Only Windows reads a
+/// a-pi-env's folders on `platform` for the user whose home is `home`; `var` reads the environment. Only Windows reads a
 /// variable (`LOCALAPPDATA`, when it is an absolute path): it is the user's own, the same in every process.
 pub fn dirs(platform: Platform, home: &str, var: &dyn Fn(&str) -> Option<String>) -> Dirs {
     let home = trim(platform, home);
     // Only the family folders differ by system: the names below them are lower case everywhere (docs/paths.md).
     let (data, logs) = match platform {
         Platform::MacOs => (
-            format!("{home}/Library/Application Support/Pi"),
-            format!("{home}/Library/Logs/Pi"),
+            format!("{home}/Library/Application Support/A-Pi"),
+            format!("{home}/Library/Logs/A-Pi"),
         ),
         Platform::Windows => {
             let local = base(platform, var("LOCALAPPDATA"), || {
                 format!("{home}\\AppData\\Local")
             });
-            (format!("{local}\\Pi"), format!("{local}\\Pi\\logs"))
+            (format!("{local}\\A-Pi"), format!("{local}\\A-Pi\\logs"))
         }
         Platform::Posix => {
             let [(_, data), (_, state)] = defaults(home);
-            (format!("{data}/pi"), format!("{state}/pi"))
+            (format!("{data}/a-pi"), format!("{state}/a-pi"))
         }
     };
     let separator = separator(platform);
@@ -69,23 +69,23 @@ pub fn dirs(platform: Platform, home: &str, var: &dyn Fn(&str) -> Option<String>
     }
 }
 
-/// pi-env's folders on this machine, for this user.
+/// a-pi-env's folders on this machine, for this user.
 pub fn this_machine() -> Dirs {
     dirs(Platform::current(), &crate::sys::home(), &|name| {
         std::env::var(name).ok()
     })
 }
 
-/// Warnings for this machine's `XDG_*` variables pi-env does not follow (`ignored_variables`).
+/// Warnings for this machine's `XDG_*` variables a-pi-env does not follow (`ignored_variables`).
 pub fn this_machine_warnings() -> Vec<String> {
     ignored_variables(Platform::current(), &crate::sys::home(), &|name| {
         std::env::var(name).ok()
     })
 }
 
-/// A warning for each `XDG_*` variable on `platform` that would move a folder of pi-env's away from where it is (an
+/// A warning for each `XDG_*` variable on `platform` that would move a folder of a-pi-env's away from where it is (an
 /// absolute path other than its default): on POSIX systems but macOS, where the XDG base directories apply to every
-/// other Pi tool. pi-env reads none, so a variable set in one shell but not another never splits its files.
+/// other A-Pi tool. a-pi-env reads none, so a variable set in one shell but not another never splits its files.
 pub fn ignored_variables(
     platform: Platform,
     home: &str,
@@ -107,7 +107,7 @@ pub fn ignored_variables(
         .collect()
 }
 
-/// The XDG base directories of pi-env's data and state on POSIX systems but macOS, as their variables' defaults:
+/// The XDG base directories of a-pi-env's data and state on POSIX systems but macOS, as their variables' defaults:
 /// `~/.local/share` (`XDG_DATA_HOME`) and `~/.local/state` (`XDG_STATE_HOME`).
 fn defaults(home: &str) -> [(&'static str, String); 2] {
     [
@@ -125,7 +125,7 @@ fn base(platform: Platform, value: Option<String>, default: impl FnOnce() -> Str
     }
 }
 
-/// Whether `path` is absolute, as Node's `path.posix.isAbsolute` and `path.win32.isAbsolute` decide (Pi Roam uses
+/// Whether `path` is absolute, as Node's `path.posix.isAbsolute` and `path.win32.isAbsolute` decide (A-Pi Roam uses
 /// them): on Windows a leading separator or a drive letter, a colon and a separator.
 fn absolute(platform: Platform, path: &str) -> bool {
     let bytes = path.as_bytes();
@@ -162,7 +162,7 @@ mod tests {
     use super::*;
     use serde_json::Value;
 
-    /// The layout's shared fixture, which Pi Roam's and pi-env's TypeScript tests check too.
+    /// The layout's shared fixture, which A-Pi Roam's and a-pi-env's TypeScript tests check too.
     const FIXTURE: &str = include_str!("../../docs/platform-paths.json");
 
     #[test]
@@ -203,12 +203,12 @@ mod tests {
             (
                 "Windows: LOCALAPPDATA",
                 dirs(Platform::Windows, "C:\\Users\\ada", &windows).data,
-                "D:\\Local\\Pi\\env",
+                "D:\\Local\\A-Pi\\env",
             ),
             (
                 "Linux: the home",
                 dirs(Platform::Posix, "/home/ada/", &none).state,
-                "/home/ada/.local/state/pi/env",
+                "/home/ada/.local/state/a-pi/env",
             ),
         ] {
             assert_eq!(folder, expected, "{name}");

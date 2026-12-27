@@ -25,7 +25,7 @@ type Step = "link" | "keep" | "signIn";
 
 /** How the command reaches the running Pi and the person. */
 export type LoginPi = {
-	/** The flags naming this Pi, as typed after a command this one prints (` --pi dev`; empty for the default Pi). */
+	/** The flags naming this Pi, as typed after a command this one prints (` --a-pi dev`; empty for the default Pi). */
 	readonly which: string;
 	/** The host name a proxy forwards to this Pi (`--public-host`), when the command was given one. */
 	readonly publicHost: string | undefined;

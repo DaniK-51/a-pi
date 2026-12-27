@@ -257,12 +257,12 @@ describe("writing", () => {
 		assert.deepEqual((await readdir(dir)).sort(), ["empty", "file", "full", "link"]);
 	});
 
-	it("refuses a target holding a plugin root not made yet (~/.config/pi below a home with no Pi), writing nothing", async (t) => {
+	it("refuses a target holding a plugin root not made yet (~/.config/a-pi below a home with no Pi), writing nothing", async (t) => {
 		const dir = await scratch(t);
 		await mkdir(join(dir, ".config"));
-		const roots = [join(dir, ".config", "pi", "plugins")];
+		const roots = [join(dir, ".config", "a-pi", "plugins")];
 		assert.match(
-			await refusal(() => scaffoldPlugin(request(join(dir, ".config", "pi")), dir, ROAM, roots, context)),
+			await refusal(() => scaffoldPlugin(request(join(dir, ".config", "a-pi")), dir, ROAM, roots, context)),
 			/holds the plugin root/,
 		);
 		assert.deepEqual(await readdir(join(dir, ".config")), []);

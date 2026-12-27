@@ -63,7 +63,7 @@ describe("a watch plan", () => {
 			"pi.json",
 			looked(
 				found([
-					element("/etc/pi", "traversed", 0, 0o755),
+					element("/etc/a-pi", "traversed", 0, 0o755),
 					store,
 					element("/nix/store/h-pi.json", "file", 0, 0o444),
 				]),

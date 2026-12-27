@@ -1,5 +1,5 @@
-// Where Pi's tools keep their files on each platform (docs/paths.md, the one statement of the layout): the family
-// folders of each kind (`piFoldersOn`, which Pi Roam builds its Pis' folders on), and the folders found through a-pi-env
+// Where A-Pi's tools keep their files on each platform (docs/paths.md, the one statement of the layout): the family
+// folders of each kind (`piFoldersOn`, which A-Pi Roam builds its Pis' folders on), and the folders found through a-pi-env
 // below them: its data (enrollment, credentials, the installed binary), its state (`agent.log`, `status.json`), the
 // Tools folder a deployment over SSH puts the binary in, and the uploads folder of the sessions working on the machine.
 // The daemon computes a-pi-env's the same way (`daemon/src/paths.rs`); both are checked against the shared fixture
@@ -9,7 +9,7 @@ import { posix, win32 } from "node:path";
 import type { RemoteInfo } from "./connection.ts";
 import type { RemotePlatform } from "./ssh.ts";
 
-/** The family folder of Pi's tools for each kind of file, in the platform's own spelling. */
+/** The family folder of A-Pi's tools for each kind of file, in the platform's own spelling. */
 export type PiFolders = {
 	/** What a person writes and may share between machines. */
 	readonly config: string;
@@ -30,16 +30,16 @@ export type EnvPaths = {
 	/** The a-pi-env binaries a deployment over SSH puts there. */
 	readonly tools: string;
 	/**
-	 * Pi Roam's uploads: the files people attach and the agents make, one folder per session (or workspace) working on
-	 * the machine, whichever Pi it belongs to.
+	 * A-Pi Roam's uploads: the files people attach and the agents make, one folder per session (or workspace) working on
+	 * the machine, whichever A-Pi it belongs to.
 	 */
 	readonly uploads: string;
 };
 
 /**
  * The family folders on `platform` (Node's names) for the user whose home is `home`, the environment being `env`:
- * Apple's folders on macOS, which reads no variable, and its config in `~/.config/pi`; on Windows the config in
- * `<home>\.config\pi` too and the rest in `%LOCALAPPDATA%\Pi` (its state in `logs` and its cache in `cache` below it);
+ * Apple's folders on macOS, which reads no variable, and its config in `~/.config/a-pi`; on Windows the config in
+ * `<home>\.config\a-pi` too and the rest in `%LOCALAPPDATA%\A-Pi` (its state in `logs` and its cache in `cache` below it);
  * the XDG base directories elsewhere. A variable counts only when it is an absolute path; paths are joined with the
  * platform's separator, whatever the host's.
  */
@@ -47,23 +47,23 @@ export function piFoldersOn(platform: NodeJS.Platform, env: NodeJS.ProcessEnv, h
 	if (platform === "darwin") {
 		const library = posix.join(home, "Library");
 		return {
-			config: posix.join(home, ".config", "pi"),
-			data: posix.join(library, "Application Support", "Pi"),
-			state: posix.join(library, "Logs", "Pi"),
-			cache: posix.join(library, "Caches", "Pi"),
+			config: posix.join(home, ".config", "a-pi"),
+			data: posix.join(library, "Application Support", "A-Pi"),
+			state: posix.join(library, "Logs", "A-Pi"),
+			cache: posix.join(library, "Caches", "A-Pi"),
 		};
 	}
 	if (platform === "win32") {
-		const local = win32.join(absoluteOr(win32, env.LOCALAPPDATA, win32.join(home, "AppData", "Local")), "Pi");
+		const local = win32.join(absoluteOr(win32, env.LOCALAPPDATA, win32.join(home, "AppData", "Local")), "A-Pi");
 		return {
-			config: win32.join(home, ".config", "pi"),
+			config: win32.join(home, ".config", "a-pi"),
 			data: local,
 			state: win32.join(local, "logs"),
 			cache: win32.join(local, "cache"),
 		};
 	}
 	const base = (variable: string | undefined, fallback: string): string =>
-		posix.join(absoluteOr(posix, variable, posix.join(home, fallback)), "pi");
+		posix.join(absoluteOr(posix, variable, posix.join(home, fallback)), "a-pi");
 	return {
 		config: base(env.XDG_CONFIG_HOME, ".config"),
 		data: base(env.XDG_DATA_HOME, ".local/share"),

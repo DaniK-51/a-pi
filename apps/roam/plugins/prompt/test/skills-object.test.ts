@@ -93,8 +93,8 @@ afterEach(async () => {
 	}
 });
 
-/** Writes a skill `name` with `description` at `folder`'s skills folder `skills` (`.pi/skills`), answering its path. */
-async function putSkill(folder: string, name: string, description = `The ${name} skill.`, skills = ".pi/skills") {
+/** Writes a skill `name` with `description` at `folder`'s skills folder `skills` (`.a-pi/skills`), answering its path. */
+async function putSkill(folder: string, name: string, description = `The ${name} skill.`, skills = ".a-pi/skills") {
 	const path = join(folder, skills, name, "SKILL.md");
 	await mkdir(dirname(path), { recursive: true });
 	await writeFile(path, `---\ndescription: ${description}\n---\nDo it.\n`);
@@ -123,7 +123,7 @@ const names = (found: FoundSkills) => found.skills.map(({ name }) => name);
 describe("the skills a location gives", () => {
 	it("lists project and user skills, each with its source and its file's full path", async () => {
 		const project = await putSkill(w!.work, "review");
-		const user = await putSkill(w!.t.home, "commit", "Writes commits.", ".config/pi/skills");
+		const user = await putSkill(w!.t.home, "commit", "Writes commits.", ".config/a-pi/skills");
 		const found = await listed(held(), (value) => value.skills.length === 2, "both skills");
 		assert.deepEqual(found.skills, [
 			{
@@ -139,7 +139,7 @@ describe("the skills a location gives", () => {
 	});
 
 	it("lists a skill file left out with why", async () => {
-		const bare = join(w!.work, ".pi/skills/bare/SKILL.md");
+		const bare = join(w!.work, ".a-pi/skills/bare/SKILL.md");
 		await mkdir(dirname(bare), { recursive: true });
 		await writeFile(bare, "# No frontmatter\n");
 		const found = await listed(held(), (value) => value.skipped.length > 0, "the file left out");
@@ -158,7 +158,7 @@ describe("the skills a location gives", () => {
 		await putSkill(w!.work, "review");
 		const ref = held();
 		await listed(ref, (value) => names(value).includes("review"), "the first look");
-		await rm(join(w!.work, ".pi/skills/review"), { recursive: true });
+		await rm(join(w!.work, ".a-pi/skills/review"), { recursive: true });
 		await listed(ref, (value) => value.skills.length === 0, "the skill gone");
 		assert.deepEqual(w!.t.errors, []);
 	});
@@ -238,8 +238,8 @@ describe("the look of a location's skills, as one value", () => {
 			);
 		}
 		await putSkill(w!.folder, "lint");
-		await rename(join(w!.folder, ".pi/skills/lint"), join(w!.work, ".pi/skills/lint"));
-		const path = join(w!.work, ".pi/skills/lint/SKILL.md");
+		await rename(join(w!.folder, ".a-pi/skills/lint"), join(w!.work, ".a-pi/skills/lint"));
+		const path = join(w!.work, ".a-pi/skills/lint/SKILL.md");
 		await listed(ref, (found) => found.skills.length === 3, "the skill added");
 		const lint = {
 			name: "lint",
@@ -274,7 +274,7 @@ describe("who may see the skills a location gives", () => {
 
 	it("shows a session's participant only the session folder's skills, and nothing of another folder", async () => {
 		await putSkill(w!.work, "review");
-		await putSkill(w!.t.home, "commit", "Writes commits.", ".config/pi/skills");
+		await putSkill(w!.t.home, "commit", "Writes commits.", ".config/a-pi/skills");
 		const ben = await person(w!.t, { name: "Ben", in: [w!.session], role: "participant" }, context);
 		const client = await w!.t.client(ben, context);
 		const at = (folder: string) =>

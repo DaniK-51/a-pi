@@ -25,7 +25,7 @@ import { recording } from "./observer.ts";
 import { onlyBuiltIns } from "./support.ts";
 
 /** The Pi's file. */
-const PI_JSON: ConfigSource = { kind: "file", path: "/home/ana/.config/pi/server/default/pi.json" };
+const PI_JSON: ConfigSource = { kind: "file", path: "/home/ana/.config/a-pi/server/default/pi.json" };
 
 /** No switch set anywhere. */
 const NO_INPUTS: SelectionInputs = { denied: new Map(), file: { off: new Map(), on: new Map() }, switches: new Map() };

@@ -24,10 +24,10 @@ import { listedAt, NO_ROUTE, promptPage, rowLines, seeded, setsOf, thisDevice, t
 
 /** The templates' files below This device's home: the working folder's review and one the composer's `/compact` takes the
  * name of; the user's commit and their review of the same name. */
-const REVIEW = `${WORK}/.pi/prompts/review.md`;
-const COMPACT = `${WORK}/.pi/prompts/compact.md`;
-const COMMIT = ".config/pi/prompts/commit.md";
-const TAKEN = ".config/pi/prompts/review.md";
+const REVIEW = `${WORK}/.a-pi/prompts/review.md`;
+const COMPACT = `${WORK}/.a-pi/prompts/compact.md`;
+const COMMIT = ".config/a-pi/prompts/commit.md";
+const TAKEN = ".config/a-pi/prompts/review.md";
 const FILES = {
 	[REVIEW]: '---\ndescription: Reviews code.\nargument-hint: "[focus]"\n---\nReview it.\n',
 	[COMPACT]: "---\ndescription: Summarizes.\n---\nSummarize it.\n",

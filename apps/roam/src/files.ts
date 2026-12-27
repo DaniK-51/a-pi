@@ -1,12 +1,12 @@
-// The base's files: which Pi a command line names, where it keeps its files by kind and its plugin roots, private
-// files and stores. A Pi's directories and stores are made private at every open (directories 0700, files 0600): the
+// The base's files: which A-Pi a command line names, where it keeps its files by kind and its plugin roots, private
+// files and stores. An A-Pi's directories and stores are made private at every open (directories 0700, files 0600): the
 // data directory holds the sign-ins and the sockets, the state directory the server's log, the cache directory code
 // Node runs. The plugin roots and the folders holding them hold plugin code the server runs: checked, never changed
 // (the family folder is the person's own).
 //
-// Where each kind goes is the platform's convention, stated once for every Pi tool in a-pi-env's `docs/paths.md`. On
+// Where each kind goes is the platform's convention, stated once for every A-Pi tool in a-pi-env's `docs/paths.md`. On
 // macOS no variable is read: an app started from Finder does not see a shell's variables, and the command and the Mac
-// app must find one Pi in one place.
+// app must find one A-Pi in one place.
 
 import { randomBytes } from "node:crypto";
 import { fchmodSync, openSync, type Stats } from "node:fs";
@@ -23,27 +23,27 @@ import { piOwners, userPrivateGroup } from "./config/places.ts";
 import { distrust } from "./config/trust.ts";
 import { checkSocketPaths } from "./local-socket.ts";
 
-/** Which Pi a command line names: `--pi <name>`, `--dir <path>`, or neither (the default Pi). */
+/** Which A-Pi a command line names: `--a-pi <name>`, `--dir <path>`, or neither (the default A-Pi). */
 export type PiChoice = { readonly pi?: string; readonly dir?: string };
 
-/** The kinds of a Pi's files, each in the folder its platform puts that kind (`PiDirs`). */
+/** The kinds of an A-Pi's files, each in the folder its platform puts that kind (`PiDirs`). */
 export type FileKind = "config" | "data" | "state" | "cache";
 
 /**
- * Where a Pi keeps its files, by kind, and the plugin roots it loads. `--dir` puts them all in one directory
+ * Where an A-Pi keeps its files, by kind, and the plugin roots it loads. `--dir` puts them all in one directory
  * (`inOneDirectory`).
  */
 export type PiDirs = {
 	/**
-	 * What a person writes for this Pi: `pi.json`, its other config files and the plugin root `plugins/`. A logical path
+	 * What a person writes for this A-Pi: `pi.json`, its other config files and the plugin root `plugins/`. A logical path
 	 * (never made real: a folder that is a link into a store is read through its chain at each read), never made or
-	 * changed by Pi Roam.
+	 * changed by A-Pi Roam.
 	 */
 	readonly config: string;
 	/**
-	 * The plugin roots the Pi loads, most specific first: its own config's `plugins/`, then the family folder's, which
-	 * every Pi of this machine loads (`~/.config/pi/plugins`); with `--dir` its own alone. Chord takes a plugin of one
-	 * name from the first root that has it, so of two the Pi's own loads.
+	 * The plugin roots the A-Pi loads, most specific first: its own config's `plugins/`, then the family folder's, which
+	 * every A-Pi of this machine loads (`~/.config/a-pi/plugins`); with `--dir` its own alone. Chord takes a plugin of one
+	 * name from the first root that has it, so of two the A-Pi's own loads.
 	 */
 	readonly plugins: readonly string[];
 	/** The stores, the sign-ins and the sockets: the machine's own, private. */
@@ -62,46 +62,46 @@ export const XDG_VARIABLES: Readonly<Record<FileKind, string>> = {
 	cache: "XDG_CACHE_HOME",
 };
 
-/** The default Pi's name. */
+/** The default A-Pi's name. */
 export const DEFAULT_PI = "default";
 
-/** The default Pi's port. Every other Pi takes a free one at its first start and keeps it. */
+/** The default A-Pi's port. Every other A-Pi takes a free one at its first start and keeps it. */
 export const DEFAULT_PORT = 8799;
 
-/** Whether `name` can name a Pi: lower case letters, digits, `-` and `_`, at most 32. */
+/** Whether `name` can name an A-Pi: lower case letters, digits, `-` and `_`, at most 32. */
 export function isPiName(name: string): boolean {
 	return /^[a-z0-9][a-z0-9_-]{0,31}$/.test(name);
 }
 
-/** The directories of the Pi `choice` names on this machine (`piDirsOn`), or the one directory of `--dir`. */
+/** The directories of the A-Pi `choice` names on this machine (`piDirsOn`), or the one directory of `--dir`. */
 export function dirsOf(choice: PiChoice): PiDirs {
 	if (choice.dir !== undefined) return inOneDirectory(resolve(choice.dir));
 	return piDirsOn(process.platform, process.env, homedir(), choice.pi ?? DEFAULT_PI);
 }
 
 /**
- * The plugin sources' folders in the Pi's data directory `dataDir`: the root of one link per source (a plugin root),
+ * The plugin sources' folders in the A-Pi's data directory `dataDir`: the root of one link per source (a plugin root),
  * and the copies outside every root. Private, not in a backup (a restore fetches what its records name).
  */
 export function sourceDirs(dataDir: string): { readonly sources: string; readonly copies: string } {
 	return { sources: join(dataDir, "plugin-sources"), copies: join(dataDir, "plugin-copies") };
 }
 
-/** The background server's log in the Pi's state directory `stateDir`. */
+/** The background server's log in the A-Pi's state directory `stateDir`. */
 export function serverLog(stateDir: string): string {
 	return join(stateDir, "logs", "server.log");
 }
 
 /**
- * A Pi kept in the one directory `dir` (`--dir`, a test's server): its log in `logs/`, its cache in `cache/`, its own
- * plugin root alone (a Pi in one directory is self-contained).
+ * An A-Pi kept in the one directory `dir` (`--dir`, a test's server): its log in `logs/`, its cache in `cache/`, its own
+ * plugin root alone (an A-Pi in one directory is self-contained).
  */
 export function inOneDirectory(dir: string): PiDirs {
 	return { config: dir, plugins: [join(dir, "plugins")], data: dir, state: dir, cache: join(dir, "cache") };
 }
 
 /**
- * The directories of the Pi named `name` on `platform` for the user whose home is `home`: `<pisDirsOn>/<name>`, and its
+ * The directories of the A-Pi named `name` on `platform` for the user whose home is `home`: `<pisDirsOn>/<name>`, and its
  * plugin roots: its config's, then the family folder's (`piFoldersOn`).
  */
 export function piDirsOn(platform: NodeJS.Platform, env: NodeJS.ProcessEnv, home: string, name: string): PiDirs {
@@ -138,8 +138,8 @@ export function pisDirsOn(
 }
 
 /**
- * The Pis of this machine: every directory with a Pi's name in the Pis' data folder, by name, with its directories.
- * No folder is no Pi; a folder Pi Roam cannot read fails, never taken for no Pi.
+ * The Pis of this machine: every directory with an A-Pi's name in the Pis' data folder, by name, with its directories.
+ * No folder is no A-Pi; a folder A-Pi Roam cannot read fails, never taken for no A-Pi.
  */
 export async function pis(): Promise<{ readonly name: string; readonly dirs: PiDirs }[]> {
 	const root = pisDirsOn(process.platform, process.env, homedir()).data;
@@ -153,11 +153,11 @@ export async function pis(): Promise<{ readonly name: string; readonly dirs: PiD
 		.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-/** The file in the data directory that keeps the port a Pi picked (outside `server/`, which a restore replaces). */
+/** The file in the data directory that keeps the port an A-Pi picked (outside `server/`, which a restore replaces). */
 export const PICKED_PORT_FILE = "port.json";
 
 /**
- * The port the Pi with the data directory `dataDir` picked at its first start without a declared one
+ * The port the A-Pi with the data directory `dataDir` picked at its first start without a declared one
  * (`<data>/port.json`); `undefined` before.
  */
 export async function pickedPort(dataDir: string): Promise<number | undefined> {
@@ -175,14 +175,14 @@ export async function pickedPort(dataDir: string): Promise<number | undefined> {
 	return port;
 }
 
-/** Keeps `port` as the port the Pi with the data directory `dataDir` picked, before the server says it listens. */
+/** Keeps `port` as the port the A-Pi with the data directory `dataDir` picked, before the server says it listens. */
 export async function keepPickedPort(dataDir: string, port: number): Promise<void> {
 	await writePrivate(join(dataDir, PICKED_PORT_FILE), JSON.stringify({ port }, null, "\t"));
 }
 
 /**
- * The port a Pi with the opened data directory `dataDir` listens on when nothing declares one: its picked port, else
- * 8799 for the default Pi and 0 (a free one, then kept) for others. The default Pi is known by its data directory's real
+ * The port an A-Pi with the opened data directory `dataDir` listens on when nothing declares one: its picked port, else
+ * 8799 for the default A-Pi and 0 (a free one, then kept) for others. The default A-Pi is known by its data directory's real
  * path: a home reached through a link is still the home.
  */
 export async function undeclaredPort(dataDir: string): Promise<{ readonly port: number; readonly picked: boolean }> {
@@ -194,13 +194,13 @@ export async function undeclaredPort(dataDir: string): Promise<{ readonly port: 
 }
 
 /**
- * How a Pi's directories are made the owner's alone on this system, chosen once (`POSIX_DIRS`, `WINDOWS_DIRS`): the
+ * How an A-Pi's directories are made the owner's alone on this system, chosen once (`POSIX_DIRS`, `WINDOWS_DIRS`): the
  * three ways a command opens or checks them go through it, and nothing else in this file asks which system it is.
  */
 type DirRules = {
 	/**
-	 * The real paths of the Pi's directories `dirs`, made when missing, made and checked the owner's; the plugin roots
-	 * `roots` (those the Pi loads) checked first.
+	 * The real paths of the A-Pi's directories `dirs`, made when missing, made and checked the owner's; the plugin roots
+	 * `roots` (those the A-Pi loads) checked first.
 	 */
 	readonly open: (dirs: PiDirs, roots: readonly string[]) => Promise<PiDirs>;
 	/** The real path of the data directory `path`, made when missing, made and checked the owner's. */
@@ -210,7 +210,7 @@ type DirRules = {
 };
 
 /**
- * The real paths of the Pi's directories `dirs`, made when missing, and refused as `openDataDir` refuses a data
+ * The real paths of the A-Pi's directories `dirs`, made when missing, and refused as `openDataDir` refuses a data
  * directory, by this system's rules (`POSIX_DIRS`, `WINDOWS_DIRS`); of its plugin roots, those in `roots` (the ones it
  * loads: none the device policy leaves out) are checked before anything is made (`checkPluginRoots`).
  */
@@ -246,16 +246,16 @@ export async function existingDataDir(path: string): Promise<string | undefined>
 	return dataDir;
 }
 
-/** This system's rules for a Pi's directories. */
+/** This system's rules for an A-Pi's directories. */
 function dirRules(): DirRules {
 	return process.platform === "win32" ? WINDOWS_DIRS : POSIX_DIRS;
 }
 
-/** Throws when the real path `dir` is the home directory or a file system's root: a Pi's directory is Pi Roam's own. */
+/** Throws when the real path `dir` is the home directory or a file system's root: an A-Pi's directory is A-Pi Roam's own. */
 async function checkOwnPlace(dir: string): Promise<void> {
 	const home = await realpath(homedir());
 	if (dir === home || dir === parse(dir).root) {
-		throw new Error(`a-pi-roam: the directory ${dir} must be a directory of Pi Roam's own`);
+		throw new Error(`a-pi-roam: the directory ${dir} must be a directory of A-Pi Roam's own`);
 	}
 }
 
@@ -265,7 +265,7 @@ async function checkOwnPlace(dir: string): Promise<void> {
  * through a short link (`checkSocketPaths`). The config directory, the plugin roots and the folders holding them hold
  * what the server reads and runs: they are the person's own (a read-only folder Nix made, a dotfiles repository), so
  * nothing there is made or changed, and one others (or a shared group) may write to is refused (`checkConfigDir`,
- * `checkPluginRoots`); the cache directory holds code Node runs, and Pi Roam's own entries of such a cache are removed
+ * `checkPluginRoots`); the cache directory holds code Node runs, and A-Pi Roam's own entries of such a cache are removed
  * (`openCacheDir`). An existing data directory that is not 0700 is refused.
  */
 const POSIX_DIRS: DirRules = {
@@ -288,7 +288,7 @@ const POSIX_DIRS: DirRules = {
 		if ((mode & 0o077) !== 0) {
 			const shown = (mode & 0o777).toString(8);
 			throw new Error(
-				`a-pi-roam: the data directory ${dataDir} is not private (mode ${shown}; Pi Roam makes it 0700 at every start)`,
+				`a-pi-roam: the data directory ${dataDir} is not private (mode ${shown}; A-Pi Roam makes it 0700 at every start)`,
 			);
 		}
 	},
@@ -301,7 +301,7 @@ async function openPosixDataDir(path: string): Promise<string> {
 	return dataDir;
 }
 
-/** The real path of the Pi's directory `path`, made private and made when missing; refused as `checkOwnDir` says. */
+/** The real path of the A-Pi's directory `path`, made private and made when missing; refused as `checkOwnDir` says. */
 async function openPrivateDir(path: string): Promise<string> {
 	const { dir } = await ownDir(path);
 	await chmod(dir, 0o700);
@@ -314,10 +314,10 @@ function othersWrite(mode: number): boolean {
 }
 
 /**
- * Throws unless the Pi's config folder `path` may hold what the server reads and runs (its `pi.json`, its keys, its
+ * Throws unless the A-Pi's config folder `path` may hold what the server reads and runs (its `pi.json`, its keys, its
  * plugin sources): where it exists (through a link too), the user's or root's (a folder Nix made), not writable by
  * others, by its group only when that is the user's private group (`codeDirProblem`). Absent is fine: nothing is
- * loaded from it. Makes and changes nothing: Pi Roam never writes into the config folder.
+ * loaded from it. Makes and changes nothing: A-Pi Roam never writes into the config folder.
  */
 export async function checkConfigDir(path: string): Promise<void> {
 	if (process.platform === "win32") return;
@@ -348,7 +348,7 @@ export async function checkPluginRoots(roots: readonly string[]): Promise<void> 
 
 /**
  * Why the folder `dir` (stats `stats`) may not hold what the server reads or runs, by the config reader's rule for
- * the Pi's own (`trust.ts`, `piOwners`): another user's (root's is fine), others may write to it, or a group may that
+ * the A-Pi's own (`trust.ts`, `piOwners`): another user's (root's is fine), others may write to it, or a group may that
  * is not the user's private group (`group`); `undefined` when it may.
  */
 function codeDirProblem(dir: string, stats: Stats, group: number | undefined): UntrustedFolder | undefined {
@@ -363,7 +363,7 @@ export class UntrustedFolder extends Error {
 	readonly reason: string;
 
 	constructor(path: string, reason: string) {
-		super(`a-pi-roam: ${path} holds what Pi Roam reads and runs: ${reason}`);
+		super(`a-pi-roam: ${path} holds what A-Pi Roam reads and runs: ${reason}`);
 		this.name = "UntrustedFolder";
 		this.path = path;
 		this.reason = reason;
@@ -371,7 +371,7 @@ export class UntrustedFolder extends Error {
 }
 
 /**
- * The code Pi Roam runs from a Pi's cache directory: Node's compile cache for the workers (the runner's
+ * The code A-Pi Roam runs from an A-Pi's cache directory: Node's compile cache for the workers (the runner's
  * `worker-process.ts`) and the facets' compiled code (`server.ts`). With `--dir` the cache is `<dir>/cache`, a name the
  * owner may use too, so nothing else in it is touched.
  */
@@ -379,7 +379,7 @@ const CACHE_ENTRIES = ["workers", "v8"] as const;
 
 /**
  * The real path of the cache directory `path`, opened as `openPrivateDir` opens one; when others may write to it
- * (`othersWrite`), Pi Roam's own entries in it (`CACHE_ENTRIES`) are removed, since others may have changed them, and
+ * (`othersWrite`), A-Pi Roam's own entries in it (`CACHE_ENTRIES`) are removed, since others may have changed them, and
  * nothing else, unless `path` is a link: what it leads to may be another folder of the owner's, never touched.
  */
 async function openCacheDir(path: string): Promise<string> {
@@ -387,7 +387,7 @@ async function openCacheDir(path: string): Promise<string> {
 	if (othersWrite(mode)) {
 		if ((await lstat(path)).isSymbolicLink()) {
 			throw new Error(
-				`a-pi-roam: the cache directory ${path} is a link to ${dir}, which others may write to; remove the link (Pi Roam makes its cache again)`,
+				`a-pi-roam: the cache directory ${path} is a link to ${dir}, which others may write to; remove the link (A-Pi Roam makes its cache again)`,
 			);
 		}
 		for (const entry of CACHE_ENTRIES) await rm(join(dir, entry), { recursive: true, force: true });
@@ -396,7 +396,7 @@ async function openCacheDir(path: string): Promise<string> {
 	return dir;
 }
 
-/** The real path of the Pi's directory `path`, made when missing (0700), and its mode; refused as `checkOwnDir` says. */
+/** The real path of the A-Pi's directory `path`, made when missing (0700), and its mode; refused as `checkOwnDir` says. */
 async function ownDir(path: string): Promise<{ readonly dir: string; readonly mode: number }> {
 	await mkdir(path, { recursive: true, mode: 0o700 });
 	const dir = await realpath(path);
@@ -405,7 +405,7 @@ async function ownDir(path: string): Promise<{ readonly dir: string; readonly mo
 }
 
 /**
- * Throws unless the real path `dir` can be a directory of a Pi's on POSIX: Pi Roam's own place (`checkOwnPlace`), this
+ * Throws unless the real path `dir` can be a directory of an A-Pi's on POSIX: A-Pi Roam's own place (`checkOwnPlace`), this
  * user's, in a parent others may not change (`checkParent`); its mode.
  */
 async function checkOwnDir(dir: string): Promise<{ readonly mode: number }> {
@@ -418,7 +418,7 @@ async function checkOwnDir(dir: string): Promise<{ readonly mode: number }> {
 }
 
 /**
- * Throws when the immediate parent of the Pi's directory `dir` is another user's (not root's), or every user may write
+ * Throws when the immediate parent of the A-Pi's directory `dir` is another user's (not root's), or every user may write
  * to it without the sticky bit: another user could rename the directory away after its checks and put one of theirs in
  * its place. Only that parent is checked: an ancestor further up that others may change, or a parent its group may
  * write to (most systems give each user a group of their own, not all), is not refused.
@@ -433,9 +433,9 @@ async function checkParent(dir: string, own: number): Promise<void> {
 
 /**
  * Windows: no owner or mode Node can read or set (`stat` answers 0o666 for every file, `chmod` only flips read-only),
- * so a Pi's directories are the owner's through the profile's access list, which keeps everything under `%USERPROFILE%`
- * to the user, SYSTEM and Administrators, as Pi Roam's default directories are (`<home>\.config\pi`, `%LOCALAPPDATA%`).
- * Each is made when missing (missing parents in the same make) and refused as Pi Roam's own place (`checkOwnPlace`); a
+ * so an A-Pi's directories are the owner's through the profile's access list, which keeps everything under `%USERPROFILE%`
+ * to the user, SYSTEM and Administrators, as A-Pi Roam's default directories are (`<home>\.config\a-pi`, `%LOCALAPPDATA%`).
+ * Each is made when missing (missing parents in the same make) and refused as A-Pi Roam's own place (`checkOwnPlace`); a
  * data directory outside the profile is warned about, not refused (`warnOutsideProfile`): the owner may have restricted
  * it. The channels need no path check: a pipe's name is a hash (`local-pipe.ts`).
  */
@@ -461,7 +461,7 @@ async function openWindowsDataDir(path: string): Promise<string> {
 	return dataDir;
 }
 
-/** The real path of the Pi's directory `path`, made when missing; refused as `checkOwnPlace` says. */
+/** The real path of the A-Pi's directory `path`, made when missing; refused as `checkOwnPlace` says. */
 async function madeOwnDir(path: string): Promise<string> {
 	await mkdir(path, { recursive: true });
 	const dir = await realpath(path);
@@ -478,7 +478,7 @@ async function warnOutsideProfile(dataDir: string): Promise<void> {
 	const profile = await realpath(homedir());
 	if (insideFolder(dataDir, profile)) return;
 	console.error(
-		`a-pi-roam: the data directory ${dataDir} is outside your profile (${profile}); Windows may let other users read it, the keys that prove this Pi's server and the key of its saved values beside it included; keep it in your profile, or restrict it yourself (icacls)`,
+		`a-pi-roam: the data directory ${dataDir} is outside your profile (${profile}); Windows may let other users read it, the keys that prove this A-Pi's server and the key of its saved values beside it included; keep it in your profile, or restrict it yourself (icacls)`,
 	);
 }
 
@@ -551,7 +551,7 @@ export function isFailedStarts(value: unknown): value is readonly FailedStart[] 
 export const FAILED_STARTS = "PI_ROAM_FAILED_STARTS";
 
 /**
- * Where data staged to replace this Pi's lies (`staged/` in the data directory), each entry under its name in the data
+ * Where data staged to replace this A-Pi's lies (`staged/` in the data directory), each entry under its name in the data
  * directory (`server/`, `workers/`, a restore's carry-over file `restore-carry-over.json`). It replaces them at the
  * server's next start (`takeStaged`) once marked complete (`completeStaged`): staging cut off leaves no mark, and its
  * data is dropped.

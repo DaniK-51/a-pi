@@ -285,7 +285,7 @@ export async function launch(
 }
 
 /**
- * Launches `a-pi-roam server` as `launch` does, on the Pi named `name` (`--pi`) of the home in `env`, whose data
+ * Launches `a-pi-roam server` as `launch` does, on the Pi named `name` (`--a-pi`) of the home in `env`, whose data
  * directory is `dataDir`.
  */
 export function launchPi(
@@ -294,7 +294,7 @@ export function launchPi(
 	dataDir: string,
 	env: NodeJS.ProcessEnv,
 ): Promise<Launched> {
-	return launchWith(command, ["--pi", name], dataDir, env, {});
+	return launchWith(command, ["--a-pi", name], dataDir, env, {});
 }
 
 /**

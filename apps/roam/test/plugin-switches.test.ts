@@ -25,10 +25,10 @@ import {
 } from "../src/plugin-switches.ts";
 
 /** The Pi's file. */
-const PI_JSON: ConfigSource = { kind: "file", path: "/home/ana/.config/pi/server/default/pi.json" };
+const PI_JSON: ConfigSource = { kind: "file", path: "/home/ana/.config/a-pi/server/default/pi.json" };
 
 /** The device policy's file. */
-const POLICY: ConfigSource = { kind: "file", path: "/etc/pi/pi.json" };
+const POLICY: ConfigSource = { kind: "file", path: "/etc/a-pi/pi.json" };
 
 /** No input but the manifests. */
 const NOTHING: SwitchInputs = {

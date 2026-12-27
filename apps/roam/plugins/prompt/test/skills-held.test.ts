@@ -50,7 +50,7 @@ const FOUND: FoundSkills = {
 		{
 			name: "review",
 			description: "Reviews code.",
-			path: "/work/.pi/skills/review/SKILL.md",
+			path: "/work/.a-pi/skills/review/SKILL.md",
 			source: "project",
 			disableModelInvocation: false,
 		},

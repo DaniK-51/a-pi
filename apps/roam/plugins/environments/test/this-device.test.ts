@@ -124,7 +124,7 @@ describe("This device's host", () => {
 		const profile = "C:\\Users\\Ann";
 		const env = { LOCALAPPDATA: "D:\\Local" };
 		const uploads = deviceUploads("win32", env, "C:\\test\\home", profile);
-		assert.equal(scratchRootOf({ uploads }), "C:\\test\\home\\AppData\\Local\\Pi\\scratch");
+		assert.equal(scratchRootOf({ uploads }), "C:\\test\\home\\AppData\\Local\\A-Pi\\scratch");
 		assert.equal(deviceUploads("win32", env, profile, profile), "D:\\Local\\Pi\\uploads");
 	});
 

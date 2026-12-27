@@ -416,7 +416,7 @@ export type TestServerOptions = {
 	 */
 	readonly admin?: { readonly folder: string };
 	/**
-	 * A shared plugin root of the test's own, the family folder's `plugins/` (`~/.config/pi/plugins`) every Pi of a
+	 * A shared plugin root of the test's own, the family folder's `plugins/` (`~/.config/a-pi/plugins`) every Pi of a
 	 * machine loads: given, it and the Pi's own root (`userRoot`) are one stack, the Pi's own first, as `a-pi-roam server`
 	 * lays them out (of two copies of a plugin's name, the Pi's own loads and the shared one is shadowed); none by
 	 * default.

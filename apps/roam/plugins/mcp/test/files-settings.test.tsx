@@ -169,8 +169,8 @@ describe("the MCP files' sheets", () => {
 
 	it("two refusals with the same name expand independently, without a sheet or history step", async () => {
 		const both = [
-			{ path: "/home/anna/.config/pi/mcp.json", server: "x" },
-			{ path: "/work/.pi/mcp.json", server: "x" },
+			{ path: "/home/anna/.config/a-pi/mcp.json", server: "x" },
+			{ path: "/work/.a-pi/mcp.json", server: "x" },
 		];
 		const world = await opened();
 		const { page, files, session } = world;
@@ -202,7 +202,7 @@ describe("the MCP files' sheets", () => {
 	});
 
 	it("follows a focused refusal to its server row but leaves focus elsewhere alone", async () => {
-		const path = "/work/.pi/mcp.json";
+		const path = "/work/.a-pi/mcp.json";
 		const world = await opened();
 		const { page, files, session } = world;
 		await world.reports(
@@ -469,8 +469,8 @@ describe("the mcp.json sources", () => {
 		);
 		const home = await page.screen.findByRole("checkbox", { name: "The machine's file" });
 		const local = await page.screen.findByRole("checkbox", { name: "The project's file" });
-		assert.ok(home.closest("label")?.textContent?.includes("~/.config/pi/mcp.json"));
-		assert.ok(local.closest("label")?.textContent?.includes(".pi/mcp.json"));
+		assert.ok(home.closest("label")?.textContent?.includes("~/.config/a-pi/mcp.json"));
+		assert.ok(local.closest("label")?.textContent?.includes(".a-pi/mcp.json"));
 		assert.deepEqual(states.at(-1), { kind: "ready", input: { machineFile: true, projectFile: false } });
 		await page.user.click(home);
 		await page.user.click(local);
