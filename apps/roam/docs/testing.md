@@ -92,7 +92,7 @@ It fails when the rule is broken, and only then.
 Node 26.15.1 or newer. In a fresh worktree run `npm ci --ignore-scripts`, then once at the root
 `npm run hydrate:model-data` (generated model data the tests need) and `npm run build` (some tests load built packages).
 **On your machine run only the tests of what you change**, and a few fast ones before you land:
-[process.md](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/process.md) "Check" says which. The whole
+[process.md](https://pi.dev/blob/main/apps/roam/docs/process.md) "Check" says which. The whole
 suite runs on GitHub after each push to main; wait for it there ("Running the suite").
 
 In `apps/roam`:
@@ -568,6 +568,6 @@ once it was told" passes with the rule broken: give the case an observer that ne
 
 ## Where to read next
 
-[performance.md](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/performance.md) has the benches, the
+[performance.md](https://pi.dev/blob/main/apps/roam/docs/performance.md) has the benches, the
 profiles and the 55 MiB a worker may use. `npm run check` only type-checks the benches; a change about cost runs its
 bench against main. The testing code itself is in `src/api/v1/testing.ts` and `src/api/v1/testing/`.

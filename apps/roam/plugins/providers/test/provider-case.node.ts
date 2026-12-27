@@ -155,7 +155,7 @@ export async function storedUnchecked(provider: ProviderId, connection: object):
 	if (changes !== 1) throw new Error(`${provider} has no stored configuration`);
 }
 
-/** Has github.com/DaniK-51/a-pi answer every provider's live catalog with models of these names, or fail (`catalog-service.ts`). */
+/** Has pi.dev answer every provider's live catalog with models of these names, or fail (`catalog-service.ts`). */
 export async function liveCatalogs(models: readonly string[] | "down"): Promise<void> {
 	const stand = await catalogs();
 	const headers = { "last-modified": "Tue, 01 Dec 2099 12:00:00 GMT", etag: '"one"' };

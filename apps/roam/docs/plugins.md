@@ -62,7 +62,7 @@ sources (`allowSources`), require plugins by name and deny them (target §28, "T
 
 ```json
 {
-	"$schema": "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-plugin.schema.json",
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "acme.polls",
 	"version": "1.2.0",
 	"title": "Polls",
@@ -153,7 +153,7 @@ acme-tools/                          apps/roam/plugins/      (the root is one re
   "needs install" for every plugin using a `package.json` that changed; one install of it serves them all. A-Pi Roam
   never runs npm in your folder: run `npm install` there, then Apply, which takes that install as done once npm's
   lockfiles show it and rebuilds them; a `package.json` whose install top lists `chord.external` packages needs a
-  restart of A-Pi instead ([base.md](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/base.md) "Plugin sources" holds the rule).
+  restart of A-Pi instead ([base.md](https://pi.dev/blob/main/apps/roam/docs/base.md) "Plugin sources" holds the rule).
 - **A plugin repository's `package.json`** lists `@danik-51/a-pi-roam` as a peer and a dev dependency (types and tests;
   the running A-Pi's instance is the one the plugin gets), never in `dependencies`; nor React, React DOM, Elanor or
   the other host packages (target §2, "Host packages"). Its `name` plays no role in A-Pi Roam. Its `tsconfig.json` extends

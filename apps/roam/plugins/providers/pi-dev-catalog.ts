@@ -1,6 +1,6 @@
-// Fetching github.com/DaniK-51/a-pi's model catalog of one a-pi-ai provider (`fetchPiDevCatalog`), its answer as a tagged result.
+// Fetching pi.dev's model catalog of one a-pi-ai provider (`fetchPiDevCatalog`), its answer as a tagged result.
 // Network trouble is a result, never thrown; only an abort throws. An empty list is a catalog with no models; a list
-// none of whose models is usable is a failure. github.com/DaniK-51/a-pi serves the newest catalog published for a minimum version at or
+// none of whose models is usable is a failure. pi.dev serves the newest catalog published for a minimum version at or
 // below `?pi-version=`: the coding agent's protocol (`scripts/model-catalog-protocol.ts`).
 
 import { type AnyModel, formatUserAgent, type ModelsStoreEntry, PI_AI_VERSION } from "@danik-51/a-pi-roam/v1/server";
@@ -38,29 +38,28 @@ export async function fetchPiDevCatalog(
 		// Its name only: a fetch's message may hold the address.
 		return {
 			kind: "unreached",
-			reason: `github.com/DaniK-51/a-pi not reached (${error instanceof Error ? error.name : "an error"})`,
+			reason: `pi.dev not reached (${error instanceof Error ? error.name : "an error"})`,
 		};
 	}
 	const checkedAt = Date.now();
 	if (response.status === 304 && saved !== undefined) return { kind: "unchanged", entry: { ...saved, checkedAt } };
 	if (response.status === 404 || response.status === 501) {
-		// No catalog for this provider, as of now: the models go, and the shown time moves (github.com/DaniK-51/a-pi answered).
+		// No catalog for this provider, as of now: the models go, and the shown time moves (pi.dev answered).
 		return { kind: "absent", entry: { models: [], lastModified: checkedAt, checkedAt } };
 	}
 	if (!response.ok) {
 		await response.body?.cancel();
-		return { kind: "failed", reason: `github.com/DaniK-51/a-pi answered ${response.status}` };
+		return { kind: "failed", reason: `pi.dev answered ${response.status}` };
 	}
 	let body: unknown;
 	try {
 		body = await response.json();
 	} catch (error) {
 		if (signal.aborted) throw error;
-		return { kind: "failed", reason: "github.com/DaniK-51/a-pi's answer is no JSON" };
+		return { kind: "failed", reason: "pi.dev's answer is no JSON" };
 	}
 	const models = catalogModels(providerType, body);
-	if (models === undefined)
-		return { kind: "failed", reason: "github.com/DaniK-51/a-pi's answer holds no usable model" };
+	if (models === undefined) return { kind: "failed", reason: "pi.dev's answer holds no usable model" };
 	const lastModified = Date.parse(response.headers.get("last-modified") ?? "");
 	return {
 		kind: "catalog",
@@ -93,7 +92,7 @@ const RETRIED_STATUSES = new Set([408, 425, 429, 500, 502, 503, 504]);
 async function requestWithRetry(url: URL, validator: string | undefined, signal: AbortSignal): Promise<Response> {
 	const headers: Record<string, string> = {
 		accept: "application/json",
-		// A-Pi Roam pins a-pi-ai to its own release version; the User-Agent identifies this app to github.com/DaniK-51/a-pi.
+		// A-Pi Roam pins a-pi-ai to its own release version; the User-Agent identifies this app to pi.dev.
 		"user-agent": formatUserAgent({ client: "a-pi-roam", version: PI_AI_VERSION }),
 	};
 	if (validator !== undefined) headers["if-none-match"] = validator;
@@ -113,7 +112,7 @@ async function requestWithRetry(url: URL, validator: string | undefined, signal:
 }
 
 /**
- * The usable models of a catalog's body (a trust boundary: github.com/DaniK-51/a-pi's answer): an array, `{ models }` or an object by id,
+ * The usable models of a catalog's body (a trust boundary: pi.dev's answer): an array, `{ models }` or an object by id,
  * each named as `providerType`'s; none for an empty list (a catalog with no models). `undefined` when the body is no
  * list, or none of its models is usable: an answer of no use.
  */
@@ -126,7 +125,7 @@ export function catalogModels(providerType: ProviderTypeId, body: unknown): AnyM
 				? Object.values(body)
 				: undefined;
 	if (entries === undefined) return undefined;
-	const models = usableModels(entries, `github.com/DaniK-51/a-pi's catalog of ${providerType}`);
+	const models = usableModels(entries, `pi.dev's catalog of ${providerType}`);
 	if (entries.length > 0 && models.length === 0) return undefined;
 	return models.map((model) => ({ ...model, provider: providerType }));
 }

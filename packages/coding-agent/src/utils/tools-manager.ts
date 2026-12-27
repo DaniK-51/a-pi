@@ -100,7 +100,7 @@ export async function getLatestVersion(repo: string): Promise<string> {
 	const response = await fetchWithRetry(
 		`https://github.com/${repo}/releases/latest`,
 		{
-			// GitHub gets pi's version and platform, not the client token only github.com/DaniK-51/a-pi requests carry.
+			// GitHub gets pi's version and platform, not the client token only pi.dev requests carry.
 			headers: { "User-Agent": formatUserAgent({ userAgent: "detailed", version: VERSION, client: "" }) },
 			redirect: "manual",
 		},

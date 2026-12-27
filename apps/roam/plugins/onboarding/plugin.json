@@ -1,5 +1,5 @@
 {
-	"$schema": "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-plugin.schema.json",
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "pi.onboarding",
 	"title": "Build your A-Pi",
 	"description": "A walk through your real A-Pi for its owners: Global's things, a session and its agent, what it makes, and your A-Pi on your phone. Show me around opens it from Home or from a new session in Coding.",

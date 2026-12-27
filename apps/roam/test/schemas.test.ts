@@ -38,7 +38,7 @@ describe("the published schemas", () => {
 		const own = compile(await published("a-pi-roam.schema.json"));
 		assert.ok(
 			own.check({
-				$schema: "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam.schema.json",
+				$schema: "https://pi.dev/schemas/pi-roam.schema.json",
 				port: 9000,
 				plugins: { off: ["pi.ssh"] },
 			}),
@@ -66,7 +66,7 @@ describe("the published schemas", () => {
 		const plugin = compile(await published("a-pi-roam-plugin.schema.json"));
 		const base = { name: "acme.polls", version: "1.2.0", title: "Polls", description: "Polls and votes." };
 		const samples: readonly Record<string, unknown>[] = [
-			{ ...base, $schema: "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-plugin.schema.json" },
+			{ ...base, $schema: "https://pi.dev/schemas/pi-roam-plugin.schema.json" },
 			{ ...base, icon: "how_to_vote", requires: ["pi.notes", "acme.votes"], default: "off" },
 			...["Acme", "pi", "mcp", "mcp.tools", "acme..polls", "acme.-polls", "a".repeat(129)].map((name) => ({
 				...base,
@@ -115,7 +115,7 @@ describe("the published schemas", () => {
 		const entry = { add: ["mod+k", { key: "mod+j", args: { session: "s1" } }], remove: ["mod+t"] };
 		assert.ok(
 			keys.check({
-				$schema: "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-keys.schema.json",
+				$schema: "https://pi.dev/schemas/pi-roam-keys.schema.json",
 				"pi.commands.open": entry,
 			}),
 		);

@@ -1,4 +1,4 @@
-// The saved github.com/DaniK-51/a-pi catalogs in the server's cache directory (`CatalogCache`, a-pi-ai's `ModelsStore`), one per provider.
+// The saved pi.dev catalogs in the server's cache directory (`CatalogCache`, a-pi-ai's `ModelsStore`), one per provider.
 // Written to a file beside it, then renamed over it, so a reader never sees half a file; the server is the only writer
 // (one `ProviderCatalog` per provider). A file that can't be read or isn't an entry counts as missing: the cache is
 // what can be made again, by fetching.
@@ -51,7 +51,7 @@ export class CatalogCache implements ModelsStore {
 
 /**
  * A saved file's entry (a trust boundary: a file anyone may have changed), `undefined` when it holds none; its models
- * checked as github.com/DaniK-51/a-pi's answer is (`usableModels`).
+ * checked as pi.dev's answer is (`usableModels`).
  */
 function entryOf(text: string, providerId: string): ModelsStoreEntry | undefined {
 	let value: unknown;

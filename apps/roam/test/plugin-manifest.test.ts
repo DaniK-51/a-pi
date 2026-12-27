@@ -56,7 +56,7 @@ describe("readManifest", () => {
 		for (const schema of ["a-pi-roam-plugin.schema.json", "p4-plugin.schema.json"]) {
 			const read = readManifest(
 				manifest({
-					$schema: `https://github.com/DaniK-51/a-pi/schemas/${schema}`,
+					$schema: `https://pi.dev/schemas/${schema}`,
 					icon: "how_to_vote",
 					requires: ["pi.markdown-documents", "acme.tools"],
 					default: "off",

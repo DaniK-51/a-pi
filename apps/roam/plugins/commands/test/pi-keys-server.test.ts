@@ -99,7 +99,7 @@ describe("keybindings.json through the config reader", () => {
 		const body = JSON.stringify(ANNAS, null, 2).replace(/}\n}$/, "},\n}");
 		await writeFile(
 			join(t.dataDir, FILE),
-			`// Anna's keys\n{ "$schema": "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-keys.schema.json",\n${body.slice(1)}`,
+			`// Anna's keys\n{ "$schema": "https://pi.dev/schemas/pi-roam-keys.schema.json",\n${body.slice(1)}`,
 		);
 		await keysAre(leo, { keys: ANNAS, admin: {} });
 		assert.deepEqual(t.errors, []);

@@ -12,8 +12,8 @@ Linux first, then Windows.
 ## The two modes
 
 ```sh
-curl -fsSL https://github.com/DaniK-51/a-pi/roam/install.sh | sh                                          # both: the server and its machine
-curl -fsSL https://github.com/DaniK-51/a-pi/roam/install.sh | PI_ENV_CODE=CODE sh -s -- --machine --gateway URL   # the machine only
+curl -fsSL https://pi.dev/roam/install.sh | sh                                          # both: the server and its machine
+curl -fsSL https://pi.dev/roam/install.sh | PI_ENV_CODE=CODE sh -s -- --machine --gateway URL   # the machine only
 ```
 
 - **Machine only** (`--machine`): this machine's a-pi-env daemon, then `a-pi-env install` with the options it takes
@@ -28,7 +28,7 @@ curl -fsSL https://github.com/DaniK-51/a-pi/roam/install.sh | PI_ENV_CODE=CODE s
 The gateway defaults to production's, `https://radius.pi.dev`; Radius's commands always name theirs, so staging's
 enroll with staging. `PI_INSTALLER_DL_BASE` points the installer at another dl origin, for tests.
 
-The installer is a POSIX `sh` script served by github.com/DaniK-51/a-pi (`public/roam/install.sh` in the github.com/DaniK-51/a-pi repository), and a
+The installer is a POSIX `sh` script served by pi.dev (`public/roam/install.sh` in the pi.dev repository), and a
 PowerShell script beside it (`install.ps1`), the server first on Windows. They download only from `dl.earendil.com`.
 
 ## The pieces
@@ -160,7 +160,7 @@ installer reads. Any other reader parses it as JSON.
 `format` changes when a reader must know: format 1 named the build's piece `p4` (`p4-<build>.tar.gz`), format 2 names it
 `a-pi-roam`. Format 1 is no longer published: the channel holds a build of format 2, and a commit CI publishes is newer
 than the channel's, so `publish-cli.sh` and `build-a-pi-roam` read only format 2 (`publish-cli.sh` refuses any
-other). The installer, in github.com/DaniK-51/a-pi's repository, still reads both (the key by the format) and refuses any other with "run
+other). The installer, in pi.dev's repository, still reads both (the key by the format) and refuses any other with "run
 the current one"; dl still takes both.
 
 ## dl.earendil.com
@@ -257,9 +257,9 @@ install/
 ```
 
 - **The `a-pi-roam` command** is a link in `~/.local/bin` to `current/bin/a-pi-roam` (the installer offers to add the
-  folder to `PATH` in the shell's profile, as github.com/DaniK-51/a-pi's coding agent installer does). The installer removes an older
+  folder to `PATH` in the shell's profile, as pi.dev's coding agent installer does). The installer removes an older
   install's `~/.local/bin/p4`, the command's name before the rename, when it links into the install folder, never
-  another file; while a build still has `bin/p4` (an older install's, or a nightly's from before the rename, as github.com/DaniK-51/a-pi
+  another file; while a build still has `bin/p4` (an older install's, or a nightly's from before the rename, as pi.dev
   ships the installer first), `a-pi-roam` links to that. The launcher, a small `sh` script, follows
   the links to its own path once, so it runs the build `current` named when it started: that build's `node/bin/node`
   on `node_modules/@danik-51/a-pi-roam/dist/a-pi-roam.js`. It sets no variable: A-Pi Roam finds the daemons and esbuild's
@@ -289,14 +289,14 @@ install/
 
 ## What this replaces
 
-Radius's control plane serves a-pi-env's installers today (`radius/packages/control-plane/src/web/views/a-pi/install.ts`,
-`install-sh.ts`, `install-ps1.ts` at `/a-pi-env/install.sh` and `/a-pi-env/install.ps1`): they download the whole
-`@danik-51/a-pi-env` package (every system's daemon) from npm, check its integrity, take one daemon out and run
+Radius's control plane serves a-pi-env's installers today (`radius/packages/control-plane/src/web/views/pi/install.ts`,
+`install-sh.ts`, `install-ps1.ts` at `/pi-env/install.sh` and `/pi-env/install.ps1`): they download the whole
+`@earendil-works/pi-env` package (every system's daemon) from npm, check its integrity, take one daemon out and run
 `a-pi-env install`. The switch:
 
-1. `mintPiServerEnrollment` (`radius/packages/control-plane/src/pi-servers.ts`) gives github.com/DaniK-51/a-pi's commands: done for `sh`
-   (`curl -fsSL https://github.com/DaniK-51/a-pi/roam/install.sh | PI_ENV_CODE=CODE sh -s -- --machine --gateway URL`); the PowerShell
-   command stays Radius's `/a-pi-env/install.ps1`, shown as experimental in A-Pi and in Radius, until github.com/DaniK-51/a-pi has
+1. `mintPiServerEnrollment` (`radius/packages/control-plane/src/pi-servers.ts`) gives pi.dev's commands: done for `sh`
+   (`curl -fsSL https://pi.dev/roam/install.sh | PI_ENV_CODE=CODE sh -s -- --machine --gateway URL`); the PowerShell
+   command stays Radius's `/pi-env/install.ps1`, shown as experimental in A-Pi and in Radius, until pi.dev has
    machine mode in `install.ps1`;
 2. once both scripts support machine mode, Radius's two routes redirect to them (`curl -L` and `irm` follow redirects, so
    commands already shown keep working);
@@ -312,10 +312,10 @@ or `openssl`, and the enrollment code on standard input, never on a command line
 - **Signing the manifest.** The trust is TLS to dl and the SHA-256 the manifest gives, as Radius's script trusts
   npm. An Ed25519 signature of the manifest is checked by `a-pi-roam upgrade` in Node easily; in `sh` only with OpenSSL
   3, which macOS lacks.
-- **Names:** the URL on github.com/DaniK-51/a-pi.
+- **Names:** the URL on pi.dev.
 - **a-pi-env per system for the server:** "both" downloads all eight daemons; fetching a remote system's daemon from
   dl when an SSH host first needs it would leave seven out.
-- **Analytics** (ERNDL-1795): github.com/DaniK-51/a-pi counts the script's downloads; dl's downloads do not reach github.com/DaniK-51/a-pi.
+- **Analytics** (ERNDL-1795): pi.dev counts the script's downloads; dl's downloads do not reach pi.dev.
 - **The old prefix `/_p4/`.** The base's routes live under `/_pi-roam/`, and the links the server makes name it (the
   owner link `/_pi-roam/sign-in/owner/#<token>`, invite links, the device link, Radius's `join_prefix`); the macOS and
   Windows apps ask there (`/_pi-roam/signed-in`, a Radius A-Pi's `/_pi-roam/sign-in/radius/`) and take an owner link or

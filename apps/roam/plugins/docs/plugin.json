@@ -1,5 +1,5 @@
 {
-	"$schema": "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-plugin.schema.json",
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "pi.docs",
 	"title": "Docs",
 	"description": "Tells every agent what A-Pi and A-Pi Roam are, and lets it read A-Pi Roam's docs and every plugin's.",

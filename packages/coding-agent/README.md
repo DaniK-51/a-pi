@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://github.com/DaniK-51/a-pi">
-    <img alt="A-Pi logo" src="https://github.com/DaniK-51/a-pi/logo-auto.svg" width="128">
+    <img alt="A-Pi logo" src="https://pi.dev/logo-auto.svg" width="128">
   </a>
 </p>
 <p align="center">
@@ -25,13 +25,13 @@ Use A-Pi [interactively](docs/usage.md), automate it in [print or JSON mode](doc
 Install the command-line interface:
 
 ```bash
-curl -fsSL https://github.com/DaniK-51/a-pi/install.sh | sh
+curl -fsSL https://pi.dev/install.sh | sh
 ```
 
 On Windows:
 
 ```shell
-powershell -c "irm https://github.com/DaniK-51/a-pi/install.ps1 | iex"
+powershell -c "irm https://pi.dev/install.ps1 | iex"
 ```
 
 The installer pins all dependencies and updates A-Pi with `a-pi update`. Alternatively, install directly with npm, which does not pin transitive dependencies:

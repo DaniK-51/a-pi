@@ -261,7 +261,7 @@ describe("a Radius login", () => {
 });
 
 describe("when a login's list is fetched again", () => {
-	it("fetches at once when OpenRouter's github.com/DaniK-51/a-pi catalog is another than the one its list was built from", async () => {
+	it("fetches at once when OpenRouter's pi.dev catalog is another than the one its list was built from", async () => {
 		const ids = await started({ modelCatalogOrigin: stand.origin });
 		const fresh = { ...(await definitionOf(ids[0]!)), id: "x/new", name: "x/new" };
 		let piDev: CatalogAnswer = { status: 404 };
@@ -284,7 +284,7 @@ describe("when a login's list is fetched again", () => {
 			assert.ok(idsOf(rows).includes(own.model("x/new")), "the new model the key may use");
 		});
 	});
-	it("fetches again when OpenRouter's github.com/DaniK-51/a-pi catalog changed during a fetch", async () => {
+	it("fetches again when OpenRouter's pi.dev catalog changed during a fetch", async () => {
 		const ids = await started({ modelCatalogOrigin: stand.origin });
 		const fresh = { ...(await definitionOf(ids[0]!)), id: "x/new", name: "x/new" };
 		const held = Promise.withResolvers<void>();
@@ -375,7 +375,7 @@ describe("a list built from another catalog", () => {
 		});
 	});
 
-	it("is built from the new github.com/DaniK-51/a-pi catalog when a Refresh's caller leaves during its github.com/DaniK-51/a-pi step", async () => {
+	it("is built from the new pi.dev catalog when a Refresh's caller leaves during its pi.dev step", async () => {
 		const ids = await started({ modelCatalogOrigin: stand.origin });
 		const fresh = { ...(await definitionOf(ids[0]!)), id: "x/new", name: "x/new" };
 		const asked = Promise.withResolvers<void>();
@@ -405,7 +405,7 @@ describe("a list built from another catalog", () => {
 			const before = keyLists();
 			caller.cancel();
 			await new Promise((resolve) => setTimeout(resolve, 50));
-			assert.equal(keyLists(), before, "the key's list waits for github.com/DaniK-51/a-pi's catalog");
+			assert.equal(keyLists(), before, "the key's list waits for pi.dev's catalog");
 			held.resolve();
 			const rows = await accountModelsOf(s!, thing, "openrouter", (rows) => rows.length === 2);
 			assert.ok(idsOf(rows).includes(own.model("x/new")), "built from the new catalog");
@@ -525,7 +525,7 @@ describe("a Radius login's list of another gateway", () => {
 	});
 });
 
-/** OpenRouter's shipped definition of model `id` (plain JSON), to make a github.com/DaniK-51/a-pi catalog's model of. */
+/** OpenRouter's shipped definition of model `id` (plain JSON), to make a pi.dev catalog's model of. */
 async function definitionOf(id: string): Promise<Record<string, unknown>> {
 	const catalog = await s!.host.get(ProviderCatalog, { providerType: own.providerType("openrouter") }, context);
 	const now = catalog.models.value;

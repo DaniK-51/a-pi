@@ -496,7 +496,7 @@ jobs:
       - name: Verify AWS CLI
         run: aws --version
 
-      - name: Announce verified release on github.com/DaniK-51/a-pi
+      - name: Announce verified release on pi.dev
         run: |
           node scripts/publish-release-announcement.mjs \
             --version "${RELEASE_TAG#v}" \

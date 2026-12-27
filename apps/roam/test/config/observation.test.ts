@@ -70,7 +70,7 @@ describe("an observation", () => {
 
 	it("drops a file's $schema, also one naming a schema by its name from before the rename", async (t) => {
 		const { root, admin, at } = await places(t);
-		const schema = (name: string) => `https://github.com/DaniK-51/a-pi/schemas/${name}`;
+		const schema = (name: string) => `https://pi.dev/schemas/${name}`;
 		await writeFile(
 			join(root, "config", "pi.json"),
 			JSON.stringify({ $schema: schema("p4.schema.json"), port: 9000 }),

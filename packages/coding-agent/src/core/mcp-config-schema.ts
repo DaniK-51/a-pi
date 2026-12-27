@@ -1,5 +1,5 @@
 /**
- * Source of the published `mcp.json` schema (https://github.com/DaniK-51/a-pi/schemas/mcp.schema.json).
+ * Source of the published `mcp.json` schema (https://pi.dev/schemas/mcp.schema.json).
  *
  * The shared `mcpServers` fields come from a-pi-mcp's `config-schema`, the owner of that shape. This
  * file re-annotates some of them with pi's behavior (`${NAME}` and `!cmd` values, the session working
@@ -125,7 +125,7 @@ const mcpOAuthJson = obj(
 			annotated(mcpOAuthProperties.clientRegistration.schema, {
 				description:
 					"How pi identifies itself without clientId. auto (default): pi's Client ID Metadata Document on " +
-					"github.com/DaniK-51/a-pi when the authorization server supports it, otherwise dynamic client registration; with " +
+					"pi.dev when the authorization server supports it, otherwise dynamic client registration; with " +
 					"clientName or a callbackUrl other than /callback on localhost or 127.0.0.1, always dynamic " +
 					"client registration. dcr: always dynamic client registration. cimd: always the document; " +
 					"cannot be combined with clientId or clientName, and callbackUrl must be /callback on " +

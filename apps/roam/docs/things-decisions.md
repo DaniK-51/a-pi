@@ -591,16 +591,16 @@ problem and recommendation.
      machines (this device first, SSH later) and providers (logins; built-in providers, compatible endpoints).
 118. DECIDED (main session, Mario: "you do you", 2026-11-26 evening): **models**. (a) A server object
      `SessionModels { session }`, admitted by the session's answer: computed once per session from the logins the
-     session's agent may Use, each login's catalog (shipped + newer from github.com/DaniK-51/a-pi, cut to the account) and the nearest
+     session's agent may Use, each login's catalog (shipped + newer from pi.dev, cut to the account) and the nearest
      model settings things; members `models` (slim, per login group, for the picker) and `catalog` (a-pi-ai's full
      definitions, a flag only the session's worker gets). The worker builds its registry from `catalog` and holds
      logins only for `authorize`; the login kind no longer gives `catalog`. Per-login arrays keep identity while that
      login is unchanged. (b) A **model settings** kind (overrides: name, cost, context window, output limit, thinking
      levels, input limits, hidden) layered on all logins, stacking nearest-wins per field, Configure-able by agents;
-     logins keep only the endpoint (baseUrl, headers, api, key). (c) The **github.com/DaniK-51/a-pi catalog** refreshed on the server
+     logins keep only the endpoint (baseUrl, headers, api, key). (c) The **pi.dev catalog** refreshed on the server
      per provider type (withRemoteCatalog moved from coding-agent into a-pi-ai; p3 sends the bundled a-pi-ai version).
      (d) Until the secret kind (open item 40) is decided, agents may Configure model settings, not endpoints.
-119. DECIDED (Mario, 2026-11-26 night): the github.com/DaniK-51/a-pi catalog code is **copied** into p3's providers plugin (the
+119. DECIDED (Mario, 2026-11-26 night): the pi.dev catalog code is **copied** into p3's providers plugin (the
      built-in provider type), not moved into a-pi-ai. The provider type decides when it refreshes (its own loop); p3
      gives it storage and network access; every registered type runs its loop. Logins build their models from the
      stored entry (pure overlay), never from a closure.

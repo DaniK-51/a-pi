@@ -22,7 +22,7 @@ carries out. Nothing for agents; in a browser tab it does nothing.
   names (`<bundle id>://open/<a-pi id>/<route>`), so an app opens it in its own window. It answers `a-pi`, `notClaimed`,
   `signedOut` or `unreachable`; a route that is no page's (under `/_pi-roam/` or `/_p4/`, or with a path segment a page can't load at) is
   `notClaimed`. Its arguments and answers:
-  [radius-sharing.md](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/radius-sharing.md), "Which A-Pi a
+  [radius-sharing.md](https://pi.dev/blob/main/apps/roam/docs/radius-sharing.md), "Which A-Pi a
   link opens".
 - **Files dragged out** (the apps): dragging a file's mention (its row in the Files pane, its chip) out of the page to
   the desktop or another app carries the file itself, downloaded once the drop asks for it.

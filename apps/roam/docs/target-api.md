@@ -4,7 +4,7 @@ For plugin and app authors: the API A-Pi Roam is built to. Everything here is to
 order, section 26 maps main's names to the new ones. **OPEN** marks a point still to decide, with whom. Code mode
 follows [ERNDL-724 Code mode and tools](https://linear.app/earendil/issue/ERNDL-724).
 
-**Area docs:** the docs in this folder ([README](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/README.md)) describe what is built and send you
+**Area docs:** the docs in this folder ([README](https://pi.dev/blob/main/apps/roam/docs/README.md)) describe what is built and send you
 here by section; read this document by section, never whole.
 
 **Marks.** A decided part not built yet is marked "(ERNDL-NNNN, planned)", naming the item that builds it; where
@@ -3027,7 +3027,7 @@ promptCache, set }` (`/v1/web/providers`), which holds those tiers and shows not
 retention  Short (5 minutes) ›" (each tier named as a-pi-ai names it, with the lifetimes its models give it) and the
 "Keep cache warm" switch, changed at once with Manage; the built-in kinds' part and Radius's render it. A built-in kind's live catalog is its a-pi-ai provider's
 (`ProviderCatalog { providerType }`, the providers plugin's own, `plugins/providers/provider-catalog.ts`, shared by
-every account of the provider): a-pi-ai's shipped models with github.com/DaniK-51/a-pi's catalog of the provider over them
+every account of the provider): a-pi-ai's shipped models with pi.dev's catalog of the provider over them
 (`/api/models/providers/<id>` at `ServerRuntime.modelCatalogOrigin`, `?types=` and a-pi-ai's `?a-pi-version=`), used only
 when it is newer than the shipped models (its `Last-Modified` after a-pi-ai's `getBuiltinModelDataGeneratedAt()`), saved
 in `<cacheDir>/models/<providerType>.json` (a-pi-ai's `ModelsStoreEntry`; written by rename, the server the only writer;
@@ -3035,13 +3035,13 @@ an unreadable file counts as missing) and read from there when the object activa
 refresh is older than 4 h, then every 4 h while held (nothing refreshes a provider nobody holds), and at once by a
 Refresh: a new catalog (an empty list is one with no models), or its absence (404, 501), replaces the models at once;
 the time moves once the file holds the answer; a failed check (an error, a body that is no list or a non-empty list
-with no usable model, github.com/DaniK-51/a-pi not reached, a file not written) keeps the file and the time and is tried again after a
+with no usable model, pi.dev not reached, a file not written) keeps the file and the time and is tried again after a
 quarter of an hour while there is no catalog at all, else after 4 h, a background one reported. Models A-Pi Roam can't use
-(no id, no summary: `ModelInfo`'s fields, or a malformed `thinkingLevelMap`) are left out of github.com/DaniK-51/a-pi's answer and of the
+(no id, no summary: `ModelInfo`'s fields, or a malformed `thinkingLevelMap`) are left out of pi.dev's answer and of the
 file, each id listed once. A provider that cuts an account's models (`filterModels`, Copilot's) cuts them from the live
-catalog at sign-in and at a token's rotation. Radius's provider has no github.com/DaniK-51/a-pi catalog (its gateway lists its models);
+catalog at sign-in and at a token's rotation. Radius's provider has no pi.dev catalog (its gateway lists its models);
 with `modelCatalogOrigin`
-`null` no github.com/DaniK-51/a-pi catalog is fetched or refreshed, the models are the shipped ones and the saved catalog (a login's own
+`null` no pi.dev catalog is fetched or refreshed, the models are the shipped ones and the saved catalog (a login's own
 list below is fetched still). An OpenRouter or Radius login has a catalog of its
 own (`plugins/providers/account-catalog.ts`, on its account), saved in the store's table `account-catalogs` (one row
 per login: the secret it was fetched with and an `AccountCatalog`; never read with the login's row, which a request's
@@ -3055,7 +3055,7 @@ the one it was fetched with, and shown only while it does, so after a sign-in ag
 none and fetches at once; it is fetched at the credential's own endpoint, else the provider's configured address (a row left behind goes as the store opens, and with its login); a rotation
 keeps it. Fetched while the account is held: at once without one, 4 h after
 its last check, at once when OpenRouter's catalog is another than the one it was built from (`catalogAt`,
-`ProviderCatalog.catalogAt`), and by a Refresh (OpenRouter: github.com/DaniK-51/a-pi's catalog first, then the key's list whatever github.com/DaniK-51/a-pi
+`ProviderCatalog.catalogAt`), and by a Refresh (OpenRouter: pi.dev's catalog first, then the key's list whatever pi.dev
 answered); paused while the login must sign in again (its list kept and shown, `modelsRefreshedAt` `none`, Refresh
 refused; until its own list was fetched once, `modelsRefreshedAt` is `never`, its provider's catalog shown meanwhile).
 The credential comes through the store's `authorize`; a fetch's request has up to 30 s from its credential on
@@ -3136,7 +3136,7 @@ the part runs the refresh in an action of its own and shows its failure where it
 it field by field.
 `CheckSchedule` (`/v1/server/providers`) is a background check's timer: `dueAt(at)`, `dueIn(ms)`, `pause()`,
 `resume()` and `run(check, ctx)`, the loop that runs `check` whenever it is due and not paused, woken when either
-changes, until `ctx` ends; its owner keeps when a check is due, what it does and that one runs at a time (github.com/DaniK-51/a-pi's
+changes, until `ctx` ends; its owner keeps when a check is due, what it does and that one runs at a time (pi.dev's
 catalogs, a login's own catalog and Radius's models use it). `redactedAnswer(text, key)` (`/v1/server/providers`) is
 a provider's answer as a log or an error may show it: without the key (whole) and without the value of any `Bearer …`
 or `authorization` field it echoed, also one cut off inside the key; a bare key echoed elsewhere and cut off by a-pi-ai's
@@ -4623,7 +4623,7 @@ action.run((ctx) => rename.renamePerson({ name: "Leonardo" }, ctx));
 - **`Workspace.invite({ target?, role, uses, expires?, note?, group? })`** (Share) answers `{ url }` at the A-Pi's best
   public address (`PublicAddresses`, `/v1/server`: one contribution of each kind, best first, `PublicAddress` a tagged
   union): a relay's (`{ kind: "relay", base, joinUrl }`, the Radius plugin's while remote access is on,
-  [`radius-sharing.md`](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/radius-sharing.md)),
+  [`radius-sharing.md`](https://pi.dev/blob/main/apps/roam/docs/radius-sharing.md)),
   `<joinUrl>/<id>.<secret>` with the token in the path; else a host name's (`{ kind: "host", origin }`, the public
   address plugin's first host name as https), `<origin>/_pi-roam/invite/#<id>.<secret>`; else the base's invite
   address (`INVITE_PATH`, `/_pi-roam/invite/`, `/v1`) with the link's secret after `#` (the page adds its origin);
@@ -4922,7 +4922,7 @@ action.run((ctx) => rename.renamePerson({ name: "Leonardo" }, ctx));
   routes), served under `/_pi-roam/sign-in/<name>/` (a base path, as `/_pi-roam/sign-out` is, also under the old
   `/_p4/sign-in/<name>/`, as every base route is: a page asked there names its addresses there), public. A URL token rides in `?a-pi-roam-token=`.
   `RelayedIdentities` (`/v1/server/sign-in`, one value per relay by its name,
-  [`radius-sharing.md`](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/radius-sharing.md)) says who stands
+  [`radius-sharing.md`](https://pi.dev/blob/main/apps/roam/docs/radius-sharing.md)) says who stands
   behind a request a relay (Chord's `HttpRelay`) verified: the owner, an identity (`provider`, `subject`), an admission
   (an identity that lasts as long as its sign-ins) or one that may only join (`RelayedIdentity`), with the name of the
   relay's sign-in route, the path a page signed out leaves to and `joined`, told of a redemption for a joining identity
@@ -6174,7 +6174,7 @@ and clears the returned buffer in `finally`; a caller that uses `get` directly c
   use. A changed identity, an ended session or another gateway asks for a fresh sign-in (`account`, `AccountState`,
   `SignInAgainWhy`). The plugin and a-pi-ai share `radiusGateway` (`/v1/server`: `PI_ROAM_RADIUS_GATEWAY`'s origin,
   `https:` or a loopback `http:`, else Radius's own). `PI_ROAM_MODEL_CATALOG` names, by the same rule, where the server
-  fetches live model catalogs (`ServerRuntime.modelCatalogOrigin`, github.com/DaniK-51/a-pi otherwise; a bad value is reported, naming the
+  fetches live model catalogs (`ServerRuntime.modelCatalogOrigin`, pi.dev otherwise; a bad value is reported, naming the
   variable, and turns them off instead of stopping the server). A credential is bound to the gateway that issued it:
   a-pi-ai refuses a different one before request auth, credential refresh or catalog refresh. A non-default gateway lists
   Radius's models once its `/v1/config` answered (below: a-pi-ai ships Radius's models for Radius's own gateway only).
@@ -6209,7 +6209,7 @@ and clears the returned buffer in `finally`; a caller that uses `get` directly c
   /v1/pi/servers/{organization}/{server}/open`, the organization the sign-in's own unless the arguments name a shared
   A-Pi's), `notFound` or `notEnabled`. Both answer `signedOut` while the A-Pi isn't signed in. The plugin also says which A-Pi
   a Radius server id names (`PiRelays`, `pi-relay.ts`) for the host bridge's command `pi-look-up`
-  ([`radius-sharing.md`](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/radius-sharing.md), "Which A-Pi a
+  ([`radius-sharing.md`](https://pi.dev/blob/main/apps/roam/docs/radius-sharing.md), "Which A-Pi a
   link opens").
 - **Add Radius models to A-Pi** (`models`, `setModels`, on by default) keeps one thing of Radius's models in A-Pi
   (`RadiusModels`, `pi.radius.models`, a kind of the plugin's implementing `ModelProvider`; its prompt cache settings
@@ -6270,7 +6270,7 @@ and clears the returned buffer in `finally`; a caller that uses `get` directly c
   `join_prefix=/_pi-roam/invite/`, `replace=1` unless another host replaced it; the upgrade's answer names the A-Pi's
   origin and join URL at Radius, kept with the registration and contributed as `PublicAddresses`' `relay` address while
   the switch is on,
-  [`radius-sharing.md`](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/radius-sharing.md)); the thing shows
+  [`radius-sharing.md`](https://pi.dev/blob/main/apps/roam/docs/radius-sharing.md)); the thing shows
   how it stands (`remoteStatus`, `RemoteStatus`: off, connecting, online with the A-Pi's page in the Radius shell, offline
   and trying again, and why). The server id is a UUID kept in the plugin's store, new only when another account or
   gateway signs in (the sign-in's verified principal and organization, `RadiusAccess`; Radius derives the A-Pi's origin
@@ -7499,7 +7499,7 @@ their folders' paths; no registration checks whose name it declares: section 2, 
 | server | `PublicAddresses` (`pi.things.public-addresses`, `/v1/server`) | where others reach this A-Pi and where its invite links start, best first (`PublicAddress`: a relay's `{ kind: "relay", base, joinUrl }`, `base` where a copied address starts, then a host name's `{ kind: "host", origin }`), one contribution of each kind (a second is reported): the Radius plugin's relay address while remote access is on, the public address plugin's first host name (new) | |
 | web | `ShareParts` (`pi.things.share-parts`, `/v1/web/things`) | what plugins say where people are given access, a place registry's entries `{ slot, part, order, component }` by `order`, each given `{ workspace, thing? }`: `share`, atop a place's or a thing's Share; `invite`, in an invite link's sheet (`SharePartsAt` draws a slot; the agent to agent plugin's note on its agent network) | |
 | web | `PublicAddressParts` (`pi.things.public-address-parts`, `/v1/web/things`) | what plugins show where a link would work only on this device, a place registry's entries `{ slot, part, order, component }` by `order`: `invite`, under an invite link on a loopback page with no public address; `device`, in "Sign in another device" while the A-Pi has no host name (Radius 10: its address or its offer of remote access, for owners; Public address 20: adding a host name, for its editors); `PublicAddressPartsAt { slot }` draws a slot (new) | |
-| server | `PiRelays` (`pi.things.pi-relays`, `/v1/server`) | the relays A-Pis are reached through: each relay plugin's `PiRelay` (`{ lookUp(pi, context) }`, given the A-Pi's id alone, answering a `PiLookUp` but `notClaimed`, or `undefined` for an id it doesn't know; opening an A-Pi and listing its A-Pis join it later), its answer's `relay` the plugin's own declared name; every contribution kept, composed as Chord's `Authenticators` into one `lookUp(pi, route, context): Promise<PiLookUp>`: the first answer in plugin order (a relay that throws, also before it makes its promise, reported and skipped; none started once the context is aborted), `notClaimed` when none answers or the route is no page's (no relay asked then: its path segments decoded, a dot segment, one with `/`, `\` or NUL, one that doesn't decode, or a first one `_pi-roam` or `_p4`). `PiLookUp`: `notClaimed`, `pi`, `signedOut`, `unreachable`, their shapes in [`radius-sharing.md`](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/radius-sharing.md), "Which A-Pi a link opens". Contributor: the Radius plugin (its server ids); consumer: the host bridge's command `pi-look-up`, which the desktop apps ask which A-Pi a deep link opens (new) | |
+| server | `PiRelays` (`pi.things.pi-relays`, `/v1/server`) | the relays A-Pis are reached through: each relay plugin's `PiRelay` (`{ lookUp(pi, context) }`, given the A-Pi's id alone, answering a `PiLookUp` but `notClaimed`, or `undefined` for an id it doesn't know; opening an A-Pi and listing its A-Pis join it later), its answer's `relay` the plugin's own declared name; every contribution kept, composed as Chord's `Authenticators` into one `lookUp(pi, route, context): Promise<PiLookUp>`: the first answer in plugin order (a relay that throws, also before it makes its promise, reported and skipped; none started once the context is aborted), `notClaimed` when none answers or the route is no page's (no relay asked then: its path segments decoded, a dot segment, one with `/`, `\` or NUL, one that doesn't decode, or a first one `_pi-roam` or `_p4`). `PiLookUp`: `notClaimed`, `pi`, `signedOut`, `unreachable`, their shapes in [`radius-sharing.md`](https://pi.dev/blob/main/apps/roam/docs/radius-sharing.md), "Which A-Pi a link opens". Contributor: the Radius plugin (its server ids); consumer: the host bridge's command `pi-look-up`, which the desktop apps ask which A-Pi a deep link opens (new) | |
 | server | `RelayedIdentities` (`pi.sign-in.relayed-identities`, the sign-in plugin's, `/v1/server/sign-in`) | a relay's identities: who stands behind a request it verified, its sign-in route, where a page signed out leaves to, and `joined` (section 10) (new) | |
 | server | `SignInProviders` (`pi.sign-in.providers`, the sign-in plugin's) | a sign-in provider: its name, title and routes under `/_pi-roam/sign-in/<name>/` (new) | |
 | server | `Authenticators` (`chord.http.authenticators`) | how a request is signed in; the sign-in plugin's reads its tokens | kept |
@@ -7548,7 +7548,7 @@ their folders' paths; no registration checks whose name it declares: section 2, 
 | any | an app's own registries | `<plugin>Plugin.registry` in the app's contract: what other plugins contribute to the app, used as the app decides. The coding app's (section 20; in its web contract, `/v1/web/coding`, with their entry types, so any plugin contributes): `CodingRailSections` (`pi.coding.rail-sections`: the rail's header controls and groups, `{ slot, part, order, component }`, by order within their slot, each holding what it draws), `CodingRailRows` (`pi.coding.rail-rows`: a kind's rows' icon, line and menu items, the first in plugin order winning a kind), `CodingRailActions` (`pi.coding.rail-actions`: menu items on rows of any kind); each facet one array, a repeated part or id reported and the first kept; the session frame's parts are not the coding app's own but the transcript plugin's `SessionParts` (section 18); a contribution to an app's registry needs that app's plugin installed: without it, it is reported (`registry_undeclared`) and ignored | |
 
 The base's own registries for plugins (`/v1/server`, `/v1/worker`): `pi.server-runtime` (`ServerRuntime`; its
-`modelCatalogOrigin` is where the server fetches live model catalogs: `PI_ROAM_MODEL_CATALOG`'s origin, else github.com/DaniK-51/a-pi;
+`modelCatalogOrigin` is where the server fetches live model catalogs: `PI_ROAM_MODEL_CATALOG`'s origin, else pi.dev;
 `null` fetches none, `testServer`'s by default, its option `modelCatalogOrigin` a test's stand-in; `startCheck`
 (which may answer `policy`, a device policy the start would refuse), `failedStarts` and `log` are the restart's,
 section 21 "Plugins"; `config`, the config reader, section 28 (a plugin reads its config file through `configFile`);
@@ -9168,7 +9168,7 @@ order), so Home names none of them: the onboarding
 plugin adds Show me around there. Before all of this, a new A-Pi's first start opens
 with the A-Pi Roam intro (`intro.tsx`):
 when home opens for A-Pi's owner present in A-Pi while that same list is complete and lists no provider (the first run will
-show), github.com/DaniK-51/a-pi's block logo is built from the corners into "A-Pi" at its old size and place (about 2.2 seconds), takes the
+show), pi.dev's block logo is built from the corners into "A-Pi" at its old size and place (about 2.2 seconds), takes the
 A-Pi symbol's colors, then glides and shrinks onto the first run's hero symbol (750 ms), where the hero's own symbol takes
 over; "ROAM" appears a letter at a time as the hero's own wordmark (the brand's lettering, outlines drawn from path data
 in the logo tokens' colors, no font), and the first run's entrance follows (the hero waits in the middle of the view
@@ -10789,7 +10789,7 @@ checked):
 ```jsonc
 // ~/.config/a-pi/server/default/pi.json: open where the base owns a section; an unknown key is dropped and reported,
 // a restriction ("make", "allow", "deny", "ownFolder", "allowSources", "required") is "only device policy may restrict"
-{ "$schema": "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam.schema.json", "port": 9000, "host": "127.0.0.1",
+{ "$schema": "https://pi.dev/schemas/pi-roam.schema.json", "port": 9000, "host": "127.0.0.1",
   "plugins": { "sources": [], "off": ["pi.ssh"], "on": [], "updateChecks": true },
   "kinds": { "pi.tools.coding": { "value": { "disabled": ["bash"] }, "lock": true } } }
 // /etc/a-pi/pi.json: closed (a typo refuses the start), validated whole on every read
@@ -10882,7 +10882,7 @@ the device policy's files now would change at the next start: `same`, `changed` 
   check waits for every one. `check` exits 1 for a problem, an entry not applied or held, or an owner not heard.
   `--json`: `{ "v": 1, "files": ConfigFileReport[], "checked", "pending" }`, stable. The agents read the same through
   `pi__control__plugins__config` (section 6).
-- **Published schemas** (`apps/roam/schemas/`, generated by `npm run generate:schemas`, shipped, served by github.com/DaniK-51/a-pi):
+- **Published schemas** (`apps/roam/schemas/`, generated by `npm run generate:schemas`, shipped, served by pi.dev):
   `a-pi-roam.schema.json` (an A-Pi's `pi.json`), `a-pi-roam-admin.schema.json` (the device policy's) and
   `a-pi-roam-keys.schema.json` (a `keybindings.json` of either layer, the strict shape of its entries), each taking
   `$schema`; `a-pi-roam-plugin.schema.json`, a plugin's `plugin.json` as written (`PluginManifestFile` in

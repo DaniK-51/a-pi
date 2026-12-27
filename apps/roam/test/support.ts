@@ -514,7 +514,7 @@ export async function starting(
 			onStop: (end) => void ends.push(end),
 			supervised: false,
 			failedStarts: [],
-			// No case reaches github.com/DaniK-51/a-pi.
+			// No case reaches pi.dev.
 			modelCatalogOrigin: null,
 			onError: (error) => void errors.push(error),
 		},

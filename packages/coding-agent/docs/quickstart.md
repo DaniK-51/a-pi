@@ -9,11 +9,11 @@ For native Windows setup, read [Windows Setup](windows.md). For Android, read [T
 Install A-Pi with the installer on macOS, Linux, or Windows:
 
 ```bash tab="macOS / Linux"
-curl -fsSL https://github.com/DaniK-51/a-pi/install.sh | sh
+curl -fsSL https://pi.dev/install.sh | sh
 ```
 
 ```powershell tab="Windows"
-powershell -c "irm https://github.com/DaniK-51/a-pi/install.ps1 | iex"
+powershell -c "irm https://pi.dev/install.ps1 | iex"
 ```
 
 Both installers pin all dependencies and update A-Pi with `a-pi update`. Alternatively, install A-Pi from npm, which does not pin transitive dependencies. This requires Node.js 22.19 or newer:
@@ -128,7 +128,7 @@ npm uninstall -g @danik-51/a-pi-coding-agent
 If you used the installer, run it again and choose **Uninstall A-Pi**:
 
 ```bash
-curl -fsSL https://github.com/DaniK-51/a-pi/install.sh | sh
+curl -fsSL https://pi.dev/install.sh | sh
 ```
 
 If you installed A-Pi with Nix, run:

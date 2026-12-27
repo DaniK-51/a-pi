@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://github.com/DaniK-51/a-pi">
-    <img alt="a-pi logo" src="https://github.com/DaniK-51/a-pi/logo-auto.svg" width="128">
+    <img alt="a-pi logo" src="https://pi.dev/logo-auto.svg" width="128">
   </a>
 </p>
 <p align="center">
@@ -25,13 +25,13 @@ Use A-Pi [interactively](packages/coding-agent/docs/usage.md), automate it in [p
 Install the command-line interface:
 
 ```bash
-curl -fsSL https://github.com/DaniK-51/a-pi/install.sh | sh
+curl -fsSL https://pi.dev/install.sh | sh
 ```
 
 On Windows:
 
 ```shell
-powershell -c "irm https://github.com/DaniK-51/a-pi/install.ps1 | iex"
+powershell -c "irm https://pi.dev/install.ps1 | iex"
 ```
 
 The installer pins all dependencies and updates A-Pi with `a-pi update`. Alternatively, install directly with npm, which does not pin transitive dependencies:
@@ -51,7 +51,7 @@ a-pi
 
 For a built-in AI provider, run `/login` inside A-Pi to connect a subscription or API key. Then give A-Pi a task.
 
-See the [documentation](https://github.com/DaniK-51/a-pi/docs/latest) for full setup and usage instructions, or [visit github.com/DaniK-51/a-pi](https://github.com/DaniK-51/a-pi) for demos.
+See the [documentation](https://pi.dev/docs/latest) for full setup and usage instructions, or [visit pi.dev](https://pi.dev) for demos.
 
 ## Run with Nix
 
@@ -63,7 +63,7 @@ nix run github:DaniK-51/a-pi/stable
 
 Supports ARM64 and x86-64 on Linux and macOS. Use `nix build .` or `nix run .` to build or run your checkout.
 
-Nix builds are offline, so the bundled model data comes from a github.com/DaniK-51/a-pi model catalog revision pinned in `nix/model-catalog.json`. At runtime, A-Pi still overlays newer catalog data from github.com/DaniK-51/a-pi as usual. The Nix workflow replaces the pin on `main` when it no longer matches the checkout, for example after a provider is added or gains a new model type. To refresh it by hand:
+Nix builds are offline, so the bundled model data comes from a pi.dev model catalog revision pinned in `nix/model-catalog.json`. At runtime, A-Pi still overlays newer catalog data from pi.dev as usual. The Nix workflow replaces the pin on `main` when it no longer matches the checkout, for example after a provider is added or gains a new model type. To refresh it by hand:
 
 ```bash
 npm run update:model-catalog-pin
@@ -173,7 +173,7 @@ We treat npm dependency changes as reviewed code changes.
 - `.npmrc` sets `save-exact=true` and `min-release-age=2` to avoid same-day dependency releases during npm resolution.
 - `package-lock.json` is the dependency ground truth. Pre-commit blocks accidental lockfile commits unless `PI_ALLOW_LOCKFILE_CHANGE=1` is set.
 - `npm run check` verifies pinned direct deps, native TypeScript import compatibility, and the generated coding-agent install lock.
-- The github.com/DaniK-51/a-pi installer installs from `packages/coding-agent/install-lock/`, generated from the root lockfile, to pin transitive deps. The npm package does not pin transitive deps.
+- The pi.dev installer installs from `packages/coding-agent/install-lock/`, generated from the root lockfile, to pin transitive deps. The npm package does not pin transitive deps.
 - Local release smoke tests and npm publication use the same tarball packer; npm publishes the validated tarballs rather than repacking workspace directories.
 - Local release installs, documented npm installs, and `a-pi update --self` use `--ignore-scripts` where supported.
 - CI installs with `npm ci --ignore-scripts`, and a scheduled GitHub workflow runs `npm audit --omit=dev` plus `npm audit signatures --omit=dev`.
@@ -204,7 +204,7 @@ MIT
 a-pi's Google AI Ultra plan sign-in uses a Google OAuth client that Google approved for a-pi only (`PI_GOOGLE_AI_ULTRA_CLIENT` in [`packages/coding-agent/src/core/client-identity.ts`](packages/coding-agent/src/core/client-identity.ts)). Forks and other apps built on a-pi's packages must register their own Google OAuth client and replace a-pi's. `@danik-51/a-pi-ai` ships no client; see "OAuth Providers" in [`packages/ai/README.md`](packages/ai/README.md#oauth-providers).
 
 <p align="center">
-  <a href="https://github.com/DaniK-51/a-pi">github.com/DaniK-51/a-pi</a> domain graciously donated by
+  <a href="https://pi.dev">pi.dev</a> domain graciously donated by
   <br /><br />
   <a href="https://exe.dev"><img src="packages/coding-agent/docs/images/exy.png" alt="Exy mascot" width="48" /><br />exe.dev</a>
 </p>

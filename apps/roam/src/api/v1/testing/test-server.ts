@@ -407,7 +407,7 @@ export type TestServerOptions = {
 	readonly idleMs?: number;
 	/**
 	 * Where its server fetches live model catalogs (`ServerRuntime.modelCatalogOrigin`: a test's stand-in); none by
-	 * default, so no test reaches github.com/DaniK-51/a-pi: a provider's models are its shipped ones and its saved catalog.
+	 * default, so no test reaches pi.dev: a provider's models are its shipped ones and its saved catalog.
 	 */
 	readonly modelCatalogOrigin?: string;
 	/**

@@ -126,7 +126,7 @@ function readme({ title, description }: NewPluginNames): string {
 /** `plugin.json`: the manifest, its version the package's. */
 function manifest({ name, title, description }: NewPluginNames): string {
 	const fields = {
-		$schema: "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-plugin.schema.json",
+		$schema: "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 		name,
 		version: "0.1.0",
 		title,

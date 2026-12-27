@@ -36,7 +36,7 @@ export const LEGACY_CELLS: { readonly [column: string]: Migrate } = {
 		const v2 = from === 1 ? withHere(old) : old;
 		return v2 === null ? null : { ...asObj(v2), placeAtLeast: null };
 	},
-	// Version 2: an `AccountCatalog`; github.com/DaniK-51/a-pi's `lastModified` and `etag` go.
+	// Version 2: an `AccountCatalog`; pi.dev's `lastModified` and `etag` go.
 	"pi.radius.models-lists.entry": (old) => {
 		const v1 = asObj(old);
 		return { models: v1.models!, checkedAt: v1.checkedAt ?? 0, source: v1.source! };

@@ -384,14 +384,14 @@ export type ProviderCatalogModels = Static<typeof ProviderCatalogModels>;
 
 /**
  * The models of a-pi-ai's provider `providerType`, the same for every account of it (`models`): none while no
- * plugin contributes the provider; listed: its chat models and apart its image and classifier models (a-pi-ai's shipped ones with github.com/DaniK-51/a-pi's newer catalog of it over
+ * plugin contributes the provider; listed: its chat models and apart its image and classifier models (a-pi-ai's shipped ones with pi.dev's newer catalog of it over
  * them, as given: read only), each with its summary; or failed while its provider's module won't load (told as data,
  * `ModelCatalog`'s failed: `message` in the reader's words, `details` the error's own text). Live once its provider's
- * load settled and its saved catalog was read; changes when a refresh brings another catalog. When github.com/DaniK-51/a-pi's catalog
- * was last refreshed (`refreshedAt`, `ModelsRefreshedAt`: `none` for a provider github.com/DaniK-51/a-pi keeps none of, or while the
+ * load settled and its saved catalog was read; changes when a refresh brings another catalog. When pi.dev's catalog
+ * was last refreshed (`refreshedAt`, `ModelsRefreshedAt`: `none` for a provider pi.dev keeps none of, or while the
  * server fetches no catalog), apart, so a refresh that brings nothing new changes no models; and `refresh`, a check
  * now whatever the last one's time (refused where there is no catalog, and when the check fails). Which catalog the
- * models are (`catalogAt`: github.com/DaniK-51/a-pi's `Last-Modified`; when none is in use, the shipped models' generation time), so an
+ * models are (`catalogAt`: pi.dev's `Last-Modified`; when none is in use, the shipped models' generation time), so an
  * account's own catalog built from it (OpenRouter's) knows when it is built from another. Server code of this plugin
  * only (`provider-catalog.ts`).
  */

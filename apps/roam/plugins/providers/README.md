@@ -93,7 +93,7 @@ await tools.pi__sessions__session__configure({ model: { provider, model: models[
 - **Keys never leave the server:** keys and header values are resolved on the server for each request and go only to
   the session's worker as that request's auth, in memory; `a-pi-roam config`, Settings, the reports and the agents see
   only that a key or a header is set. Credentials are kept in Secrets.
-- **Models' catalogs:** a built-in provider's models are a-pi-ai's shipped list, with github.com/DaniK-51/a-pi's newer catalog of the
+- **Models' catalogs:** a built-in provider's models are a-pi-ai's shipped list, with pi.dev's newer catalog of the
   provider over them, checked every 4 hours while held and at a Refresh; an OpenRouter or Radius login lists its own
   account's models. A compatible endpoint has no catalog.
 - **Prompt cache:** `retention` is the tier the agents' requests ask for (`short` by default); "Keep cache warm" (on by
@@ -152,7 +152,7 @@ wins over the A-Pi's of the same name. The file is read live, with comments.
 "kinds": { "pi.providers.model-provider": { "make": "none" }, "pi.providers.radius": { "make": "kind" } }
 ```
 
-**`PI_ROAM_MODEL_CATALOG`** names where the server fetches live model catalogs (github.com/DaniK-51/a-pi otherwise; `https:` or a loopback
+**`PI_ROAM_MODEL_CATALOG`** names where the server fetches live model catalogs (pi.dev otherwise; `https:` or a loopback
 `http:`); a bad value is reported and turns them off instead of stopping the server. The fetched catalogs are saved in
 the server's cache folder (`models/<provider>.json`).
 

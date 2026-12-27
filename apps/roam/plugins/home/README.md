@@ -8,7 +8,7 @@ apps and the A-Pi's models, laid out as the first run left them. It is the A-Pi'
 
 - **The home app** (`pi.home.app`, titled "Home"): a global app drawing the same page wherever it is opened. Its server
   offers it as the A-Pi's default app at each start, which takes only while no default is set.
-- **The A-Pi Roam intro**: github.com/DaniK-51/a-pi's block logo assembling, then settling into the page's own lockup ("A-Pi ROAM" with
+- **The A-Pi Roam intro**: pi.dev's block logo assembling, then settling into the page's own lockup ("A-Pi ROAM" with
   "Craft anything, with anyone, anywhere"), before the first run.
 - **The first run**: one screen, the choice open from the start: the app tiles (Coding, Show me around), Coding
   asking, Global's things around an empty slot and the model provider choice beside them (Radius and OpenRouter first,

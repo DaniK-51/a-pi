@@ -91,7 +91,7 @@ export type ProvidersServer = {
 	/** Opens the same stores and file vault on a fresh server host. */
 	restart(): Promise<ProvidersServer>;
 	close(): Promise<void>;
-	/** The server's cache directory (github.com/DaniK-51/a-pi's catalogs are saved in its `models` folder). */
+	/** The server's cache directory (pi.dev's catalogs are saved in its `models` folder). */
 	readonly cacheDir: string;
 };
 
