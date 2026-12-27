@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- **Built-in spoke**: a plain `a-pi` run registers itself with the session manager hub as a spoke (WebSocket), so hub clients see the transcript and live events and can drive the session (prompts, steer, follow-up, abort, compact, rename, model/thinking/tools, new/switch/fork session, state and transcript reads) through the same API the TUI uses. On by default and non-invasive: without a hub it works like plain pi with silent reconnects (`ws://127.0.0.1:8788/spoke` by default). The hub sends `A_PI_HUB_URL`, `A_PI_HUB_TOKEN`, and `A_PI_SPOKE_NAME`; the legacy `PIHUB_URL`, `PI_SPOKE_TOKEN`, and `PI_SPOKE_NAME` work as fallbacks. Off with `A_PI_SPOKE=off`, an empty `A_PI_HUB_URL`, `PI_OFFLINE`/`--offline`, or `-builtin:spoke` in the `extensions` setting. A standalone pi-spoke extension that registers the internal `pi-spoke-session` command replaces the built-in one
+
 ## [1.11.2] - 2026-12-27
 
 ### Changed
