@@ -261,7 +261,7 @@ import Testing
 /// home: a Pi that started once and stopped (its data folder holds `server/`, as A-Pi Roam lists it), one running, and a
 /// folder of one never started (left out).
 @Suite(.timeLimit(.minutes(3))) @MainActor struct ThisMacSourceRealPiRoamTests {
-	/// The list's deadline: a a-pi-roam from source (its TypeScript stripped as it loads) on a loaded CI runner outlasts
+	/// The list's deadline: an a-pi-roam from source (its TypeScript stripped as it loads) on a loaded CI runner outlasts
 	/// the app's 10 s.
 	private static let deadline = Duration.seconds(60)
 

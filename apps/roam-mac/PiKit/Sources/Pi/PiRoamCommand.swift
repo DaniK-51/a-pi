@@ -148,7 +148,7 @@ final class PiRoamCommand {
 }
 
 /// `environment` with `HOME` the home folder `home` (the app's, `URL.homeDirectory`), without its trailing slash, for
-/// a a-pi-roam the app runs: a-pi-roam finds this Mac's Pis under `HOME`, the app under its home folder.
+/// an a-pi-roam the app runs: a-pi-roam finds this Mac's Pis under `HOME`, the app under its home folder.
 func piRoamEnvironment(_ environment: [String: String], home: URL = .homeDirectory) -> [String: String] {
 	var path = home.path(percentEncoded: false)
 	while path.count > 1, path.hasSuffix("/") { path.removeLast() }
