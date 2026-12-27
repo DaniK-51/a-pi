@@ -311,7 +311,7 @@ function sayNotRun(): void {
 		? "ask for them with PI_ROAM_BROWSER_TESTS=1"
 		: "this machine has no Chrome or Chromium. Install one (`npx playwright install chromium`) or name its binary in " +
 			`CHROMIUM_BIN${browserFiles.length === 0 ? "" : ", and ask for the browser cases with PI_ROAM_BROWSER_TESTS=1"}`;
-	console.log(`\nPi Roam tests: NOT RUN: ${what.join(" and ")}: ${how}.`);
+	console.log(`\nA-Pi Roam tests: NOT RUN: ${what.join(" and ")}: ${how}.`);
 }
 
 /**
