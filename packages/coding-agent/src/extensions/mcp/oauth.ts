@@ -162,7 +162,6 @@ const PI_CLIENT_METADATA_DOCUMENTS: McpClientMetadataDocuments = {
 	listsRedirectUrl: isClientMetadataDocumentCallback,
 };
 
-/** pi's client identity for sign-in and refresh. */
 /** pi's client identity for sign-in and refresh: a distribution's own name, else the wire name `pi`. */
 const CLIENT_NAME = DISTRIBUTION_NAME ?? "pi";
 const PI_CLIENT = { clientName: CLIENT_NAME, clientMetadataDocuments: PI_CLIENT_METADATA_DOCUMENTS };
