@@ -92,7 +92,7 @@ describe("a local release's output directory", () => {
 		await writeFile(join(out, "a-pi-roam", "notes.txt"), "mine");
 		await symlink("elsewhere", join(out, "p4"));
 		await prepareOutput(out, true);
-		assert.deepEqual((await readdir(out)).sort(), [".a-pi-roam-release", "p4", "a-pi-roam"]);
+		assert.deepEqual((await readdir(out)).toSorted(), [".a-pi-roam-release", "p4", "a-pi-roam"].toSorted());
 		assert.deepEqual(await readdir(join(out, "a-pi-roam")), ["notes.txt"]);
 	});
 });

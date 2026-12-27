@@ -377,8 +377,8 @@ describe("install and activate", () => {
 		await sw.caches.open("another-app");
 		await sw.activate();
 		assert.deepEqual(
-			(await sw.caches.keys()).sort(),
-			["another-app", "a-pi-roam-app-bundle-v1", "a-pi-roam-app-shell"],
+			(await sw.caches.keys()).toSorted(),
+			["another-app", "a-pi-roam-app-bundle-v1", "a-pi-roam-app-shell"].toSorted(),
 			"the old caches gone, the current ones and another app's kept",
 		);
 	});
