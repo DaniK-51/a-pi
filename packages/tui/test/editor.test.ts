@@ -4787,7 +4787,7 @@ describe("Editor component", () => {
 	});
 
 	describe("Layout cache", () => {
-		// Regression test for https://pi.dev/issues/8029: every key wrapped the whole text
+		// Regression test for https://github.com/DaniK-51/a-pi/issues/8029: every key wrapped the whole text
 		// several times, so one Up press in a 7,000-line prompt took over two seconds.
 		it("moves the cursor through a large prompt without wrapping every line again", () => {
 			const editor = new Editor(createTestTUI(), defaultEditorTheme);

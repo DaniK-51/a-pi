@@ -826,7 +826,7 @@ Paths under `apps/roam/plugins/`.
 - A gate a person answers (a request raised from the call, woken by `RequestSettled`): `docs/recipes/rc-approvals/worker.ts`.
 - A part with `env` and a prompt section: `environments/worker.ts` (`machinePart`, `whereSection`).
 - An always-installed extension whose tools call a server object for one call, one of them a replay-safe write that
-  outlives a restart: `control/worker.ts` (the agents' apply and restart, [developing.md](https://pi.dev/blob/main/apps/roam/docs/developing.md)).
+  outlives a restart: `control/worker.ts` (the agents' apply and restart, [developing.md](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/developing.md)).
 - A plugin's own request type raised from a kind's tool, with its form: `mcp/sign-in-request.ts` (`workerRaise`),
   `mcp/agent-tools.ts` (`ask_sign_in`, `raiseAsAgents`), `mcp/sign-in-form.tsx` (`requestForm`'s form).
 - Testing a part over real references: `environments/test/worker.test.ts` (`giving`); testing a kind's tools:

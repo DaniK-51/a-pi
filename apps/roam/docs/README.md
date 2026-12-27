@@ -203,7 +203,7 @@ The task's path above, `process.md` "Review", the diff and its commit messages; 
 `testing.md`, `data.md`, `harness.md`, `page.md`, `apps.md`, `ui-extension-points.md`, and by section `things.md`,
 `sessions.md`, `target-api.md`. They ship in A-Pi Roam's package and must stand alone: a link between them names another shipped doc
 (`[plugins.md](plugins.md)`, read as `pi:plugins`) or a recipe's file; a link to any other doc of this folder is its
-repository address (`https://pi.dev/blob/main/apps/roam/docs/process.md`).
+repository address (`https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/process.md`).
 `test/shipped-docs.test.ts` holds both on the packed files.
 
 ### The code

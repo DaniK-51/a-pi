@@ -4,7 +4,7 @@ For plugin and app authors: the API A-Pi Roam is built to. Everything here is to
 order, section 26 maps main's names to the new ones. **OPEN** marks a point still to decide, with whom. Code mode
 follows [ERNDL-724 Code mode and tools](https://linear.app/earendil/issue/ERNDL-724).
 
-**Area docs:** the docs in this folder ([README](https://pi.dev/blob/main/apps/roam/docs/README.md)) describe what is built and send you
+**Area docs:** the docs in this folder ([README](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/README.md)) describe what is built and send you
 here by section; read this document by section, never whole.
 
 **Marks.** A decided part not built yet is marked "(ERNDL-NNNN, planned)", naming the item that builds it; where
@@ -4623,7 +4623,7 @@ action.run((ctx) => rename.renamePerson({ name: "Leonardo" }, ctx));
 - **`Workspace.invite({ target?, role, uses, expires?, note?, group? })`** (Share) answers `{ url }` at the A-Pi's best
   public address (`PublicAddresses`, `/v1/server`: one contribution of each kind, best first, `PublicAddress` a tagged
   union): a relay's (`{ kind: "relay", base, joinUrl }`, the Radius plugin's while remote access is on,
-  [`radius-sharing.md`](https://pi.dev/blob/main/apps/roam/docs/radius-sharing.md)),
+  [`radius-sharing.md`](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/radius-sharing.md)),
   `<joinUrl>/<id>.<secret>` with the token in the path; else a host name's (`{ kind: "host", origin }`, the public
   address plugin's first host name as https), `<origin>/_pi-roam/invite/#<id>.<secret>`; else the base's invite
   address (`INVITE_PATH`, `/_pi-roam/invite/`, `/v1`) with the link's secret after `#` (the page adds its origin);
@@ -4922,7 +4922,7 @@ action.run((ctx) => rename.renamePerson({ name: "Leonardo" }, ctx));
   routes), served under `/_pi-roam/sign-in/<name>/` (a base path, as `/_pi-roam/sign-out` is, also under the old
   `/_p4/sign-in/<name>/`, as every base route is: a page asked there names its addresses there), public. A URL token rides in `?a-pi-roam-token=`.
   `RelayedIdentities` (`/v1/server/sign-in`, one value per relay by its name,
-  [`radius-sharing.md`](https://pi.dev/blob/main/apps/roam/docs/radius-sharing.md)) says who stands
+  [`radius-sharing.md`](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/radius-sharing.md)) says who stands
   behind a request a relay (Chord's `HttpRelay`) verified: the owner, an identity (`provider`, `subject`), an admission
   (an identity that lasts as long as its sign-ins) or one that may only join (`RelayedIdentity`), with the name of the
   relay's sign-in route, the path a page signed out leaves to and `joined`, told of a redemption for a joining identity
@@ -6209,7 +6209,7 @@ and clears the returned buffer in `finally`; a caller that uses `get` directly c
   /v1/pi/servers/{organization}/{server}/open`, the organization the sign-in's own unless the arguments name a shared
   A-Pi's), `notFound` or `notEnabled`. Both answer `signedOut` while the A-Pi isn't signed in. The plugin also says which A-Pi
   a Radius server id names (`PiRelays`, `pi-relay.ts`) for the host bridge's command `pi-look-up`
-  ([`radius-sharing.md`](https://pi.dev/blob/main/apps/roam/docs/radius-sharing.md), "Which A-Pi a
+  ([`radius-sharing.md`](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/radius-sharing.md), "Which A-Pi a
   link opens").
 - **Add Radius models to A-Pi** (`models`, `setModels`, on by default) keeps one thing of Radius's models in A-Pi
   (`RadiusModels`, `pi.radius.models`, a kind of the plugin's implementing `ModelProvider`; its prompt cache settings
@@ -6270,7 +6270,7 @@ and clears the returned buffer in `finally`; a caller that uses `get` directly c
   `join_prefix=/_pi-roam/invite/`, `replace=1` unless another host replaced it; the upgrade's answer names the A-Pi's
   origin and join URL at Radius, kept with the registration and contributed as `PublicAddresses`' `relay` address while
   the switch is on,
-  [`radius-sharing.md`](https://pi.dev/blob/main/apps/roam/docs/radius-sharing.md)); the thing shows
+  [`radius-sharing.md`](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/radius-sharing.md)); the thing shows
   how it stands (`remoteStatus`, `RemoteStatus`: off, connecting, online with the A-Pi's page in the Radius shell, offline
   and trying again, and why). The server id is a UUID kept in the plugin's store, new only when another account or
   gateway signs in (the sign-in's verified principal and organization, `RadiusAccess`; Radius derives the A-Pi's origin
@@ -7499,7 +7499,7 @@ their folders' paths; no registration checks whose name it declares: section 2, 
 | server | `PublicAddresses` (`pi.things.public-addresses`, `/v1/server`) | where others reach this A-Pi and where its invite links start, best first (`PublicAddress`: a relay's `{ kind: "relay", base, joinUrl }`, `base` where a copied address starts, then a host name's `{ kind: "host", origin }`), one contribution of each kind (a second is reported): the Radius plugin's relay address while remote access is on, the public address plugin's first host name (new) | |
 | web | `ShareParts` (`pi.things.share-parts`, `/v1/web/things`) | what plugins say where people are given access, a place registry's entries `{ slot, part, order, component }` by `order`, each given `{ workspace, thing? }`: `share`, atop a place's or a thing's Share; `invite`, in an invite link's sheet (`SharePartsAt` draws a slot; the agent to agent plugin's note on its agent network) | |
 | web | `PublicAddressParts` (`pi.things.public-address-parts`, `/v1/web/things`) | what plugins show where a link would work only on this device, a place registry's entries `{ slot, part, order, component }` by `order`: `invite`, under an invite link on a loopback page with no public address; `device`, in "Sign in another device" while the A-Pi has no host name (Radius 10: its address or its offer of remote access, for owners; Public address 20: adding a host name, for its editors); `PublicAddressPartsAt { slot }` draws a slot (new) | |
-| server | `PiRelays` (`pi.things.pi-relays`, `/v1/server`) | the relays A-Pis are reached through: each relay plugin's `PiRelay` (`{ lookUp(pi, context) }`, given the A-Pi's id alone, answering a `PiLookUp` but `notClaimed`, or `undefined` for an id it doesn't know; opening an A-Pi and listing its A-Pis join it later), its answer's `relay` the plugin's own declared name; every contribution kept, composed as Chord's `Authenticators` into one `lookUp(pi, route, context): Promise<PiLookUp>`: the first answer in plugin order (a relay that throws, also before it makes its promise, reported and skipped; none started once the context is aborted), `notClaimed` when none answers or the route is no page's (no relay asked then: its path segments decoded, a dot segment, one with `/`, `\` or NUL, one that doesn't decode, or a first one `_pi-roam` or `_p4`). `PiLookUp`: `notClaimed`, `pi`, `signedOut`, `unreachable`, their shapes in [`radius-sharing.md`](https://pi.dev/blob/main/apps/roam/docs/radius-sharing.md), "Which A-Pi a link opens". Contributor: the Radius plugin (its server ids); consumer: the host bridge's command `pi-look-up`, which the desktop apps ask which A-Pi a deep link opens (new) | |
+| server | `PiRelays` (`pi.things.pi-relays`, `/v1/server`) | the relays A-Pis are reached through: each relay plugin's `PiRelay` (`{ lookUp(pi, context) }`, given the A-Pi's id alone, answering a `PiLookUp` but `notClaimed`, or `undefined` for an id it doesn't know; opening an A-Pi and listing its A-Pis join it later), its answer's `relay` the plugin's own declared name; every contribution kept, composed as Chord's `Authenticators` into one `lookUp(pi, route, context): Promise<PiLookUp>`: the first answer in plugin order (a relay that throws, also before it makes its promise, reported and skipped; none started once the context is aborted), `notClaimed` when none answers or the route is no page's (no relay asked then: its path segments decoded, a dot segment, one with `/`, `\` or NUL, one that doesn't decode, or a first one `_pi-roam` or `_p4`). `PiLookUp`: `notClaimed`, `pi`, `signedOut`, `unreachable`, their shapes in [`radius-sharing.md`](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/radius-sharing.md), "Which A-Pi a link opens". Contributor: the Radius plugin (its server ids); consumer: the host bridge's command `pi-look-up`, which the desktop apps ask which A-Pi a deep link opens (new) | |
 | server | `RelayedIdentities` (`pi.sign-in.relayed-identities`, the sign-in plugin's, `/v1/server/sign-in`) | a relay's identities: who stands behind a request it verified, its sign-in route, where a page signed out leaves to, and `joined` (section 10) (new) | |
 | server | `SignInProviders` (`pi.sign-in.providers`, the sign-in plugin's) | a sign-in provider: its name, title and routes under `/_pi-roam/sign-in/<name>/` (new) | |
 | server | `Authenticators` (`chord.http.authenticators`) | how a request is signed in; the sign-in plugin's reads its tokens | kept |

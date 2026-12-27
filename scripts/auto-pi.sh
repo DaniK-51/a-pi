@@ -8,7 +8,7 @@ set -euo pipefail
 #
 # From the repository root, install with:
 #   mkdir -p "$HOME/.local/bin"
-#   ln -s "$PWD/scripts/auto-pi.sh" "/.local/bin/a-pi"
+#   ln -s "$PWD/scripts/auto-pi.sh" "$HOME/.local/bin/a-pi"
 #
 # ~/.local/bin must appear before the stable a-pi installation on PATH.
 
@@ -33,7 +33,7 @@ find_stable_pi() {
 	IFS=: read -r -a path_entries <<< "${PATH:-}"
 	for path_entry in "${path_entries[@]}"; do
 		[[ -n "$path_entry" ]] || path_entry=.
-		candidate="/a-pi"
+		candidate="$path_entry/a-pi"
 		[[ -x "$candidate" && ! -d "$candidate" ]] || continue
 		[[ "$candidate" -ef "$script_path" ]] && continue
 		candidate_dir="$(cd -P "$(dirname "$candidate")" && pwd)" || continue

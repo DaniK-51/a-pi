@@ -250,7 +250,7 @@ the rest are [testing.md](testing.md)'s.
   a kind an admin may restrict"): a thing the installed policy blocks gives no answer to anyone (server code too, but
   for a lock's blocks), a thing whose change of what it runs is marked is closed until settled, and a policy change
   judges again by key only the rows of the kinds and things it changed
-  ([things-decisions.md](https://pi.dev/blob/main/apps/roam/docs/things-decisions.md) 271).
+  ([things-decisions.md](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/things-decisions.md) 271).
 - **A seeded kind's values and locks** (`policy-values.ts`, `policy-push.ts`, `policy-locks.ts`, `policy-records.ts`;
   target §4 "Device policy: a seeded kind's values and locks"): a pusher per seeded kind with a value hook pushes what
   the files set, per field, when the file's field changes (a push answered after its kind's plugin went is still
@@ -258,7 +258,7 @@ the rest are [testing.md](testing.md)'s.
   person's later edit; one still unanswered a minute after its pusher ended is given up, its root cancelled so its
   write can't land, and pushed again: with a server stopping mid-push, the only pushes made twice); a lock is checked
   in every store write's commit and gates the seed until the store reads the locked values
-  ([things-decisions.md](https://pi.dev/blob/main/apps/roam/docs/things-decisions.md) 272).
+  ([things-decisions.md](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/things-decisions.md) 272).
 - **Kinds by their registration:** after a plugin reload the World reads the new kinds, with the policy installed over
   them first (a locked kind's new registration is gated from its first answer, never offered or answered ungated
   between); holds catch up; a make that started under the old registration is refused.
@@ -450,7 +450,7 @@ Not built, things-layer parts only (the other planned items are their area docs'
 
 ## Where to read next
 
-- target-api §3, §4, §7, §8, §10, §11, §13, §14, §22; [things-decisions.md](https://pi.dev/blob/main/apps/roam/docs/things-decisions.md) by item
+- target-api §3, §4, §7, §8, §10, §11, §13, §14, §22; [things-decisions.md](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/things-decisions.md) by item
   number, when a head cites one.
 - Chord: design §10 "Cached tables" and plugin-authoring "Tables in memory: cached tables" (caches,
   `subscribeCommit`, `tx.check`); design §15 (jobs), §17 (registries); `src/lists.ts` (ordered sources, splices).

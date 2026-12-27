@@ -25,7 +25,7 @@ cleanup() {
 	trap - EXIT
 
 	case "$test_root" in
-		""/a-pi-test.*)
+		"$temp_parent"/a-pi-test.*)
 			if [[ -d "$test_root" && ! -L "$test_root" && -f "$test_root/.a-pi-test-owned" ]]; then
 				rm -rf -- "$test_root"
 			else

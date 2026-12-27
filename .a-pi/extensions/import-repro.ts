@@ -11,7 +11,7 @@
  *   /ir b4d100022aefb12f25dd2d8485e0a82a
  *   /ir https://gist.github.com/mitsuhiko/b4d100022aefb12f25dd2d8485e0a82a
  *   /ir https://pi.dev/session/#b4d100022aefb12f25dd2d8485e0a82a
- *   /ir https://pi.dev/issues/123
+ *   /ir https://github.com/DaniK-51/a-pi/issues/123
  *   /ir https://example.com/path/session.jsonl
  *
  *   pi "/ir <gist-id>"

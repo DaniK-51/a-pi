@@ -30,7 +30,7 @@ type TaskOutcomeError = { message: string; detail?: JsonValue };
 ```
 
 Durable targets the transcript `SystemMessage` contract from a-pi-ai PR
-[#9548](https://pi.dev/pull/9548). `Message` includes that
+[#9548](https://github.com/DaniK-51/a-pi/pull/9548). `Message` includes that
 type once the PR lands.
 
 The core rule is:

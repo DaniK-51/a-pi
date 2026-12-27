@@ -735,7 +735,7 @@ describe("durable tools", () => {
 			expect(slow.error.message).toBe("Command timed out after 0.01 seconds");
 		});
 
-		// Regression test for https://pi.dev/issues/11613
+		// Regression test for https://github.com/DaniK-51/a-pi/issues/11613
 		it("gives the shell's exit code on a timeout that hit after the shell exited", async () => {
 			const env = new ExitedBeforeTimeoutEnv({ cwd: createTempDir() });
 			const failed = await runFailing(createBashTool(), { command: "anything", timeout: 1 }, env);
