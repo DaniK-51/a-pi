@@ -94,12 +94,12 @@ await tools.pi__sessions__session__configure({ location: { machine: box.thing, f
   a daemon the server refuses to start. Without the flag This device runs on Node, using the daemon only to list files
   where one is found.
 - `PI_ROAM_PI_ENV_DAEMONS`: a folder laid out as a-pi-env's `bin/`, the only place the daemons are found when set
-  (`a-pi:testing`).
+  (`pi:testing`).
 
 ## More
-The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
 
-`a-pi:target-api` ("7. Interfaces: one contract, many kinds", "Interface-wide consumers"), `a-pi:harness` ("Models and
-environments", "Prompt sections"), `a-pi:sessions` ("The session workspace", "Models and locations"), `a-pi:a-pi-roam`
+`pi:target-api` ("7. Interfaces: one contract, many kinds", "Interface-wide consumers"), `pi:harness` ("Models and
+environments", "Prompt sections"), `pi:sessions` ("The session workspace", "Models and locations"), `pi:a-pi-roam`
 ("Sessions and agents"). Related plugins: `pi.ssh`, `pi.radius` (the other machine kinds), `pi.sessions`, `pi.tools`,
 `pi.terminals`, `pi.files`, `pi.ports`, `pi.home`.

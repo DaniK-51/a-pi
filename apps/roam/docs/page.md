@@ -1056,9 +1056,9 @@ by the chrome's frame, named by the address's last query field, one at a time, o
 "Modal routes"):
 
 ```text
-/w/<a-pi>/<webshop>/<deploy-fix>?app=pi.coding.app                                  the session
-/w/<a-pi>/<webshop>/<deploy-fix>?app=pi.coding.app&modal=pi.chrome.me               the account over it: a step
-/w/<a-pi>/<webshop>/<deploy-fix>?app=pi.coding.app&modal=pi.chrome.me/sign-ins      a section chosen: in place
+/w/<pi>/<webshop>/<deploy-fix>?app=pi.coding.app                                  the session
+/w/<pi>/<webshop>/<deploy-fix>?app=pi.coding.app&modal=pi.chrome.me               the account over it: a step
+/w/<pi>/<webshop>/<deploy-fix>?app=pi.coding.app&modal=pi.chrome.me/sign-ins      a section chosen: in place
 Back, the close button or Escape                                                  the session, as it was
 Forward                                                                           the modal route again, at Sign-ins
 ```
@@ -1112,14 +1112,14 @@ Escape closes the innermost first.
 ## The address and links
 
 ```text
-/w/<a-pi>/<…>/<ws>[/t/<thing> | /p/<person> | /g/<group>][/settings][/-/<piece>][?app=<app> | ?view=<view>]
+/w/<pi>/<…>/<ws>[/t/<thing> | /p/<person> | /g/<group>][/settings][/-/<piece>][?app=<app> | ?view=<view>]
 /at/w/<ws>[/t/<thing> | /p/<person> | /g/<group>][/settings][/-/<piece>][?from=<app> | ?app=<app> | ?view=<view>]
 …[?|&]modal=<id>[/<segment>…]                 after either (and home's), last: a modal route over that page
 ```
 
 The first is the full address: `?app=` names the app drawing the main area (target §21), `?view=` a view and no app;
 the path is every workspace id from A-Pi down, any other path is "Not available" (never `/w/<id>` for anything below
-A-Pi; `/w/<a-pi>` is A-Pi's own path). `/settings` is the generic Settings face, whatever app the path picks. The second is
+A-Pi; `/w/<pi>` is A-Pi's own path). `/settings` is the generic Settings face, whatever app the path picks. The second is
 a target's **arrival address**: its ids alone, what a link names. The page holds the target's `Locate` (the one it
 holds for any address of the target), and once it answers it replaces the arrival address in place with the full one
 (one history step for the click; the same `Locate`, never a second): "Not available" at the arrival address where it
@@ -1131,7 +1131,7 @@ is denied, Back returning.
 const links = useLinks(); // one object while the drawing app, the link base and the nearest view host stay
 <a href={links.href({ kind: "workspace", workspace: row.workspace })}>{row.name}</a>; // /at/w/<id>?from=<app>, no read
 <a href={links.href(space, { kind: "piece", piece: herdRoute.format({ kind: "space", tab }) })}>{name}</a>; // pins Herd
-<Button onClick={() => links.open(a-pi, { kind: "settings" })}>Settings</Button>; // a move, the same rule
+<Button onClick={() => links.open(pi, { kind: "settings" })}>Settings</Button>; // a move, the same rule
 ```
 
 | `to` | Where it goes |
@@ -1277,7 +1277,7 @@ places itself between them); everywhere else entries come in plugin order. The p
 view of its area, `side`), `ComposerParts` (`/v1/web/transcript`: buttons at `controls`, `footer` and `below`, how files
 upload at `attach`; completions at `suggestions` with fields of their own instead of a `component`), `HomeParts`
 (`/v1/web/home`: a `tile` after Coding), `ProfileRows` (`/v1/web/preferences`: a row of the person's `profile`),
-`PiSettings` (`/v1/web`: a row of A-Pi's Settings face in `this-a-pi`, its owners' This A-Pi, the chrome's Plugins 10 and
+`PiSettings` (`/v1/web`: a row of A-Pi's Settings face in `this-pi`, its owners' This A-Pi, the chrome's Plugins 10 and
 Policy 11 among them, or in `things`, after A-Pi's things), `MachineSettingsParts` (`/v1/web/environments`: the `end` of
 every machine's Settings part) and `PublicAddressParts` (`/v1/web/things`: where a link would work only on this device,
 under an invite link at `invite`, drawn by the things plugin's invite sheet, and in "Sign in another device" at

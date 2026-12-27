@@ -84,5 +84,5 @@ and its catalog file's name); `test/catalogs.test.ts` holds each language to it:
 `messages.ts` listed.
 
 ## More
-`a-pi:target-api` §16 ("Preferences", Language); `a-pi:plugins` §5 ("Messages, refusals, routes") for a plugin's texts
+`pi:target-api` §16 ("Preferences", Language); `pi:plugins` §5 ("Messages, refusals, routes") for a plugin's texts
 and their translations. Related plugins: `pi.chrome` (the Language preference).

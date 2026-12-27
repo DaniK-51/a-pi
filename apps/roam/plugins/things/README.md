@@ -88,9 +88,9 @@ or withdraw requests. The same roles decide for them as for people on these page
 - The owners' overviews and a person's management are owners' only; the machine's owner always stays an owner.
 
 ## More
-The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
 
-`a-pi:things`, `a-pi:target-api` ("10. People: persons, groups, invites", "11. Roles: who may", "A place's Settings",
-"13. Requests and the Inbox"), `a-pi:apps` ("Settings screens"), `a-pi:names` (the words); related plugins: `pi.harness`
+`pi:things`, `pi:target-api` ("10. People: persons, groups, invites", "11. Roles: who may", "A place's Settings",
+"13. Requests and the Inbox"), `pi:apps` ("Settings screens"), `pi:names` (the words); related plugins: `pi.harness`
 (the agents' workspace tools), `pi.chrome` (your settings), `pi.coding`, `pi.sign-in`, `pi.radius` (a public address
 and rosters).

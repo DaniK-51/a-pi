@@ -120,8 +120,8 @@ up, where, how a restore works and who may manage it.
 
 ## More
 
-`a-pi:target-api` sections "15. Secrets: the vault" (the vault over a restore, a restore's carry-over) and "Device
+`pi:target-api` sections "15. Secrets: the vault" (the vault over a restore, a restore's carry-over) and "Device
 policy: a seeded kind's values and locks";
-`a-pi:recipes` sections "I want to give the backup a target" and "Secrets and the backup" (the recovery key, the vault);
-`a-pi:data` (stored data and migrations). Related: `pi.secrets` (the vault and the recovery key), `pi.environments`
+`pi:recipes` sections "I want to give the backup a target" and "Secrets and the backup" (the recovery key, the vault);
+`pi:data` (stored data and migrations). Related: `pi.secrets` (the vault and the recovery key), `pi.environments`
 (the machines a folder is on), `pi.radius` (the Radius target), `pi.sessions`.

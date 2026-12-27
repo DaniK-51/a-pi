@@ -77,11 +77,11 @@ First match (`pickApp`):
    only).
 
 ```text
-/w/<a-pi>/<project>/<deploy-fix>?app=pi.coding.app                        the coding app on Deploy fix
-/w/<a-pi>/<project>/<deploy-fix>/-/~settings?app=pi.coding.app             the app's piece: Deploy fix's Settings face
-/w/<a-pi>/<project>/<deploy-fix>?app=acme.board.app                       Board, from Switch app there
-/w/<a-pi>/<project>/<deploy-fix>?view=pi.transcript.session                the session's own view, no app
-/w/<a-pi>/<project>/<deploy-fix>/settings                                  the generic Settings face, no app
+/w/<pi>/<project>/<deploy-fix>?app=pi.coding.app                        the coding app on Deploy fix
+/w/<pi>/<project>/<deploy-fix>/-/~settings?app=pi.coding.app             the app's piece: Deploy fix's Settings face
+/w/<pi>/<project>/<deploy-fix>?app=acme.board.app                       Board, from Switch app there
+/w/<pi>/<project>/<deploy-fix>?view=pi.transcript.session                the session's own view, no app
+/w/<pi>/<project>/<deploy-fix>/settings                                  the generic Settings face, no app
 ```
 
 The page host writes its pick into the address in place (no history step). Inert rows count: Kim, a guest of Deploy
@@ -478,7 +478,7 @@ Disabled here); it then applies, and Override here starts from it.
 
 **The coding app's settings are extended through kinds, not sections.** A plugin's setting is a thing kind with a
 Settings part: it shows on a place's face like any other (recipes.md, "I want my plugin's settings on a place's
-Settings face"). Install-wide settings use `PiSettings` in This A-Pi (`slot: "this-a-pi"`), or in A-Pi's Things section
+Settings face"). Install-wide settings use `PiSettings` in This A-Pi (`slot: "this-pi"`), or in A-Pi's Things section
 (`slot: "things"`).
 
 ### Built so the look can change

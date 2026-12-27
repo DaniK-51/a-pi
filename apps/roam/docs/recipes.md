@@ -192,9 +192,9 @@ afterEach(() => k.close());
 
 it("increments for a Participant (Write)", async () => {
   const ann = await k.person("Ann");
-  const counter = await k.thingIn(k.a-pi);
-  await k.role(k.a-pi, counter, { kind: "person", person: ann.person }, "participant");
-  await k.holding(ann, k.a-pi, counter, async (ref, ctx) => {
+  const counter = await k.thingIn(k.pi);
+  await k.role(k.pi, counter, { kind: "person", person: ann.person }, "participant");
+  await k.holding(ann, k.pi, counter, async (ref, ctx) => {
     await ref.increment!(ctx);
     await ref.increment!(ctx);
     await until(ref.count!, (count) => count === 2, within("the count", ctx));
@@ -203,9 +203,9 @@ it("increments for a Participant (Write)", async () => {
 
 it("lets a Viewer read the count, not increment it", async () => {
   const ann = await k.person("Ann");
-  const counter = await k.thingIn(k.a-pi);
-  await k.role(k.a-pi, counter, { kind: "person", person: ann.person }, "viewer");
-  await k.holding(ann, k.a-pi, counter, async (ref, ctx) => {
+  const counter = await k.thingIn(k.pi);
+  await k.role(k.pi, counter, { kind: "person", person: ann.person }, "viewer");
+  await k.holding(ann, k.pi, counter, async (ref, ctx) => {
     assert.equal(ref.increment, undefined);
     await until(ref.count!, (count) => count === 0, within("the count", ctx));
   });
@@ -562,7 +562,7 @@ import { TallyKind } from "../contract.ts";
     const ann = await k.person("Ann");
     const tally = await k.host.root(
       async (ctx) => {
-        const a-pi = await ctx.get(Workspace, { workspace: k.a-pi });
+        const pi = await ctx.get(Workspace, { workspace: k.pi });
         await until(pi.state, () => pi.makeThing !== undefined, within("Make in A-Pi", ctx));
         const input = { start: 10 };
         return (await pi.makeThing!({ kind: TallyKind.name, name: "Pushups", input }, ctx)).thing;
@@ -570,7 +570,7 @@ import { TallyKind } from "../contract.ts";
       context,
       { principal: ann },
     );
-    await k.holding(ann, k.a-pi, tally, async (ref, ctx) => {
+    await k.holding(ann, k.pi, tally, async (ref, ctx) => {
       await until(ref.count!, (count) => count === 10, within("the start", ctx));
     });
   });
@@ -843,8 +843,8 @@ import { it } from "node:test";
 
   it("fires counted after the add, to a reader", async () => {
     const ann = await k.person("Ann");
-    const tally = await k.thingIn(k.a-pi);
-    await k.holding(ann, k.a-pi, tally, async (ref, ctx) => {
+    const tally = await k.thingIn(k.pi);
+    await k.holding(ann, k.pi, tally, async (ref, ctx) => {
       const heard = Promise.withResolvers<number>();
       await ref.counted!.on(({ value }) => heard.resolve(value.count), ctx);
       await ref.add!({ by: 3 }, ctx);
@@ -1465,7 +1465,7 @@ export function MotdSettings({ held, readOnly }: ThingSettingsProps<typeof MotdK
 - A Settings face can show in a pane (a session's area shows a kind with no view of its own by its face): a row that
   opens a sheet or another page is a button or a link (`onChoose`, `href`), so a press on it there is that open alone.
 - An install-wide setting uses `PiSettings` (`/v1/web`), owners only: `self.contribute(PiSettings, [{ slot:
-  "this-a-pi", part: "acme.sync.account", order: 20, component: SyncAccountRow }])`, in This A-Pi (`slot: "this-a-pi"`,
+  "this-pi", part: "acme.sync.account", order: 20, component: SyncAccountRow }])`, in This A-Pi (`slot: "this-pi"`,
   after the chrome's Plugins 10 and Policy 11 by `order`) or after A-Pi's things (`slot: "things"`).
 
 **Example: Coding tools.** Give the kind one body for Global and Session Settings. The hosts supply the title,
@@ -1627,7 +1627,7 @@ See: target [§20](target-api.md#20-writing-an-app-the-coding-app) ("The coding 
 ### I want to make a workspace and things in it from server code
 
 Server code is trusted: `makeWorkspace(things, Kind, { workspace, name, input, by }, ctx)` makes a workspace right
-below one, `makeThing(things, Kind, ...)` a thing in any workspace, both typed by the kind's input; `things.a-pi()` is
+below one, `makeThing(things, Kind, ...)` a thing in any workspace, both typed by the kind's input; `things.pi()` is
 A-Pi's id. `by` names whom it is for: a person (its maker: Admin of what is made) or the plugin (an automated source,
 cleaned up with it). Such code lives in a
 plugin's server facet (`server.ts`, or a file it imports): an object's method or a hook calls it with `Things` from
@@ -1647,10 +1647,10 @@ export async function setUpHome(
   { owner, folder }: { owner: PersonId; folder: FolderPath },
   ctx: Context,
 ): Promise<{ readonly home: WorkspaceId; readonly document: DocumentId }> {
-  const a-pi = await things.a-pi({}, ctx);
+  const pi = await things.pi({}, ctx);
   const by = { kind: "person", person: owner } as const; // made for them: their maker's row makes them its Admin
   const input = { folder }; // the project's sessions start there, on this device
-  const { workspace: home } = await makeWorkspace(things, Project, { workspace: a-pi, name: "Home", input, by }, ctx);
+  const { workspace: home } = await makeWorkspace(things, Project, { workspace: pi, name: "Home", input, by }, ctx);
   const { thing: document } = await makeThing(
     things,
     DocumentKind,
@@ -2039,8 +2039,8 @@ import { makeWorkspace, Things } from "@danik-51/a-pi-roam/v1/server";
     const away = await asServer(async (ctx) => {
       const things = await ctx.get(Things, {});
       const by = { kind: "person", person: owner.person } as const;
-      const a-pi = await things.a-pi({}, ctx);
-      return (await makeWorkspace(things, Project, { workspace: a-pi, name: "Away", input: { folder }, by }, ctx)).workspace;
+      const pi = await things.pi({}, ctx);
+      return (await makeWorkspace(things, Project, { workspace: pi, name: "Away", input: { folder }, by }, ctx)).workspace;
     });
     const parent = await as(owner, async (ctx) => {
       // The report, live while held (Move on the parent); nothing written.
@@ -3009,8 +3009,8 @@ describe("the backup", () => {
   it("is given a folder on this device as its target by the owner", async () => {
     const folder = await mkdtemp(join(tmpdir(), "a-pi-roam-recipe-backup-"));
     try {
-      const [a-pi, machine, backup] = await asServer(async (ctx) => [
-        await (await ctx.get(Things, {})).a-pi({}, ctx),
+      const [pi, machine, backup] = await asServer(async (ctx) => [
+        await (await ctx.get(Things, {})).pi({}, ctx),
         await until(
           (await ctx.get(OneThing, { kind: ThisDevice.name })).thing,
           (id) => id !== "",
@@ -3023,7 +3023,7 @@ describe("the backup", () => {
         ),
       ]);
       const target = await as(owner, async (ctx) => {
-        const manage = withTicks(await ctx.get(BackupKind.contract, { workspace: a-pi, thing: backup }), "manage")!;
+        const manage = withTicks(await ctx.get(BackupKind.contract, { workspace: pi, thing: backup }), "manage")!;
         await manage.setTarget({ type: "folder", settings: { machine, path: folder } }, ctx); // opened once, or refused
         return until(manage.target, (chosen) => chosen !== null, within("the target", ctx));
       });
@@ -3463,7 +3463,7 @@ call, usually with no views and a Settings part:
   });
 ```
 
-Left out, a registered kind counts as content (`a-pi:plugins` §2, "Configuration or content").
+Left out, a registered kind counts as content (`pi:plugins` §2, "Configuration or content").
 ```ts
 // rc-tally/tally-route.ts
 import type { RouteShape } from "@danik-51/a-pi-roam/v1/web";
@@ -4242,8 +4242,8 @@ import { within } from "@danik-51/a-pi-roam/v1/testing";
 describe("counting", () => {
   it("counts up for Count and shows the count to Read", async () => {
     const ann = await k.person("Ann");
-    const tally = await k.thingIn(k.a-pi);
-    await k.holding(ann, k.a-pi, tally, async (ref, ctx) => {
+    const tally = await k.thingIn(k.pi);
+    await k.holding(ann, k.pi, tally, async (ref, ctx) => {
       assert.equal(await ref.add!({ by: 2 }, ctx), 2);
       await until(ref.count!, (count) => count === 2, within("the count", ctx));
     });

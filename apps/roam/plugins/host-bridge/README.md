@@ -17,7 +17,7 @@ carries out. Nothing for agents; in a browser tab it does nothing.
   again whenever it shows signed out).
 - **Links under the host** (the Radius shell): a link's address is the shell's page of it, so Copy Link and opening a
   link in a new tab open the shell; a plain click moves the page in place.
-- **Which A-Pi a link opens** (server, the apps): the server command `a-pi-look-up` (the owner's, over the data
+- **Which A-Pi a link opens** (server, the apps): the server command `pi-look-up` (the owner's, over the data
   directory's socket) asks the relay plugins (`PiRelays`; the Radius plugin knows its server ids) which A-Pi a deep link
   names (`<bundle id>://open/<a-pi id>/<route>`), so an app opens it in its own window. It answers `a-pi`, `notClaimed`,
   `signedOut` or `unreachable`; a route that is no page's (under `/_pi-roam/` or `/_p4/`, or with a path segment a page can't load at) is
@@ -48,6 +48,6 @@ dragged out of A-Pi lands as the file. The app is told the theme you chose in yo
 ## More
 
 The plugin's `spec/README.md` (the messages, the handshake, the capabilities `pointer`, `route`, `signIn` and
-`fileDrag`, the transports), `a-pi:page` ("Phone and desktop": the window's zones), `a-pi:target-api` ("16. Preferences":
+`fileDrag`, the transports), `pi:page` ("Phone and desktop": the window's zones), `pi:target-api` ("16. Preferences":
 the theme). Related plugins: `pi.chrome` (required: the page's frame and its sign-in), `pi.mentions` (what a drag
 carries), `pi.files`, `pi.radius`.

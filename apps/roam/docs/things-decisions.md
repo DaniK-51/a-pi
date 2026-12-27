@@ -1016,7 +1016,7 @@ problem and recommendation.
      reviewers; the main session's on the archived lists):
      - **No launcher; Super Admin is home and A-Pi's view** (Mario: "don't think we need the launcher, just the super
        admin view. full tree on the left, whatever is selected on the right, itself a panel grid"): `/` shows the base's
-       home view (`homeView`, Super Admin) over the person's topmost workspaces, for everyone; `things.a-pi` names the
+       home view (`homeView`, Super Admin) over the person's topmost workspaces, for everyone; `things.pi` names the
        family-wide `things.admin` as its own view. Super Admin's right side is a pane grid of tabs, one per target,
        closed only by hand; it is also the developer's view (the owner's Plugins node, tab and chip over
        `control.plugins`, Mario).
@@ -1043,7 +1043,7 @@ problem and recommendation.
        optional `expect` and its `removed`/`deleted` answer, `onlyHere` (Mario), `fixed` on every thing row,
        `useWorkspacePeople` (the reviewers), `useLocate`, the lists' `archived` filter without counts and one tagged
        `archived` shape (the main session; the archived property itself is [ERNDL-1246 p4: The workspace family and its
-       members things.a-pi, things.plain, sessions.session](https://linear.app/earendil/issue/ERNDL-1246)'s item). A
+       members things.pi, things.plain, sessions.session](https://linear.app/earendil/issue/ERNDL-1246)'s item). A
        Super Admin tab is keyed by its target, its face and pieces its state. No counts anywhere a reader could learn of
        what they may not open; a denied target's name never reaches the DOM.
      - **Start in applies only to a page load at `/`** (the reviewers); the remembered choice and Start in are built
@@ -1303,7 +1303,7 @@ problem and recommendation.
        prepared, and again in the commit; for every caller, the commit checks the kind's hooks and the family member's
        registration are the ones the make started with (a reload, uninstall or reinstall of their plugin refuses it;
        another plugin's reload doesn't: compared by the contributions), the parent and every workspace above it stand,
-       and the tree's structural rules (a leaf holds no workspaces, `madeIn`, `things.a-pi` never made, one `stacking:
+       and the tree's structural rules (a leaf holds no workspaces, `madeIn`, `things.pi` never made, one `stacking:
        "nearest"` thing per workspace). `makers` and Make ticks bind wire callers only; the structural rules bind server
        code too.
      - **Cleanup after `making`:** a throw or a refused commit runs the `deleted` of the parts whose `making` started
@@ -1941,7 +1941,7 @@ builds it.
        whole main area for a path and a focus; `root: Coding` anchors it to a workspace kind, without it it is global
        (Super Admin). Which kind roots which app is the page's data: `app` leaves `defineWorkspace`, `info.app` goes,
        and with them the app registry the base read (`AppRegistry`, `shows`, `Pane`, the `open` segment).
-     - **The address** names the full path of workspace ids from A-Pi: `/w/<a-pi>/<…>/<ws>[/t/<thing>][/settings][/-/
+     - **The address** names the full path of workspace ids from A-Pi: `/w/<pi>/<…>/<ws>[/t/<thing>][/settings][/-/
        <piece>]` with `?app=` or `?view=`; the piece follows a `-` segment (Mario: "a"), home is `/[-/<piece>]`. A path
        that isn't the target's real path for the reader is not available: no rewriting, no old links (Mario: "no old
        link support, no backward compat"); code holding only ids resolves the path when it navigates.
@@ -2581,7 +2581,7 @@ builds it.
      - **Two global files** (Armin and Mario): the server's, read by the worker on its own machine; the hands', read
        through the request's environment (`absolutePath("~…")` resolves on that machine). The hands' file is read only
        when the hands are another machine: on This device it is the server's file, and `serverGlobal` alone decides.
-     - **Global files at `~/.a-pi/p4/AGENTS.md`, temporary:** no tool shares a global location (`~/.codex`,
+     - **Global files at `~/.pi/p4/AGENTS.md`, temporary:** no tool shares a global location (`~/.codex`,
        `~/.config/opencode`, `~/.a-pi/agent`, ...), so p4 has its own. To move when p4 moves to XDG
        ([ERNDL-1538](https://linear.app/earendil/issue/ERNDL-1538)), to what that issue decides.
      - **The walk and the names:** from `/` down to the working folder, as a-pi; in each folder `AGENTS.override.md`, else
@@ -3164,7 +3164,7 @@ builds it.
      - **The kind:** `pi.prompt.skills` (`SkillsKind`, in the prompt plugin's contract, `/v1/prompt`, beside
        `AgentsFilesKind`), an `override` kind seeded in A-Pi, as AGENTS.md files: two switches, user skills and project
        skills, each on by default. It replaces the planned kind with one `folder` per thing.
-     - **From the session's machine only** (Mario, 2026-12-07: skills come from the env): `~/.a-pi/p4/skills` and
+     - **From the session's machine only** (Mario, 2026-12-07: skills come from the env): `~/.pi/p4/skills` and
        `~/.agents/skills` there; the working folder's `.a-pi/skills` and `.agents/skills` from it up to the git root. a-pi's
        own `~/.a-pi/agent/skills`, other agents' folders, settings' paths and packages are not read, and no trust is
        asked. a-pi's discovery and frontmatter rules; project skills win a name, as in a-pi, but only among those the
@@ -3196,7 +3196,7 @@ builds it.
      - **The kind:** `pi.prompt.templates` (`TemplatesKind`, `/v1/prompt`), an `override` kind seeded in A-Pi ("Prompt
        templates"), two switches (user, project), each on by default; its store and server are the skills' own code
        (`switches-store.ts`: one store per kind, both kinds served by the same function).
-     - **From the session's machine only:** `~/.a-pi/p4/prompts` and the working folder's `.a-pi/prompts`; a-pi's rules
+     - **From the session's machine only:** `~/.pi/p4/prompts` and the working folder's `.a-pi/prompts`; a-pi's rules
        (direct `.md` children, the file's name, `description` else the first line, `argument-hint`); project templates
        win a name among those the switches turn on, settled by the holder after the switches, as for skills (257).
        Other agents' command folders are not read.

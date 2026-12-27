@@ -442,8 +442,8 @@ afterEach(() => n.close());
 it("denies Leo once his None row on the document lands: live on the same hold", async () => {
 	const leo = await n.person("Leo");
 	const document = await documentIn();
-	await n.holding(leo, n.a-pi, document, async (ref, ctx) => {
-		await n.role(n.a-pi, document, { kind: "person", person: leo.person }, "none");
+	await n.holding(leo, n.pi, document, async (ref, ctx) => {
+		await n.role(n.pi, document, { kind: "person", person: leo.person }, "none");
 		await until(
 			ref.state,
 			(state) => state.kind === "failed" && state.cause.kind === "denied",

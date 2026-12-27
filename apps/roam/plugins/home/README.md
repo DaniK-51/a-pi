@@ -73,8 +73,8 @@ Home is what `/` shows while it is the A-Pi's default app, and an app among the 
   without any, Coding stands alone.
 
 ## More
-The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
 
-`a-pi:target-api` ("Home"), `a-pi:apps` ("Which app draws"); related plugins: `pi.chrome` (the app tiles, Start app),
+`pi:target-api` ("Home"), `pi:apps` ("Which app draws"); related plugins: `pi.chrome` (the app tiles, Start app),
 `pi.providers` (provider marks, the model picker), `pi.auth` (sign-in presses), `pi.radius`, `pi.backup` (restore), `pi.public-address`,
 `pi.onboarding` (Build your A-Pi).

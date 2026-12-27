@@ -91,7 +91,7 @@ check` reports each value and the lock.
 
 ## More
 
-`a-pi:target-api` ("Device policy: a seeded kind's values and locks", "Built-in kinds an app makes"), `a-pi:harness`,
-`a-pi:plugins` ("2. A kind: `<plugin>Plugin.thing`", its `override`), `a-pi:apps` ("Settings screens", a quiet place).
+`pi:target-api` ("Device policy: a seeded kind's values and locks", "Built-in kinds an app makes"), `pi:harness`,
+`pi:plugins` ("2. A kind: `<plugin>Plugin.thing`", its `override`), `pi:apps` ("Settings screens", a quiet place).
 Related: `pi.model-tools` (the same switches over image and classifier models), `pi.environments` (the machines and
 folders the tools act on), `pi.terminals`.

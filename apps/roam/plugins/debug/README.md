@@ -51,6 +51,6 @@ On by default. An owner turns it off on the Plugins page, or with `a-pi-roam plu
 (`pi.json`'s `plugins.off` for a stopped one).
 
 ## More
-`a-pi:sessions` and `a-pi:harness` ("What runs where": a session's worker, Durable, the prompt and extensions),
-`a-pi:target-api` §9 ("Sessions and the agent thing"). Related plugins: `pi.sessions`, `pi.transcript` (the session view
+`pi:sessions` and `pi:harness` ("What runs where": a session's worker, Durable, the prompt and extensions),
+`pi:target-api` §9 ("Sessions and the agent thing"). Related plugins: `pi.sessions`, `pi.transcript` (the session view
 the pane sits beside), `pi.harness`.

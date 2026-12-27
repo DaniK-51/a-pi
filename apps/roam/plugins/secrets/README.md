@@ -68,5 +68,5 @@ and checks is later work.
 
 ## More
 
-`a-pi:target-api` ("15. Secrets: the vault"). Related: `pi.backup` (backups and restore),
+`pi:target-api` ("15. Secrets: the vault"). Related: `pi.backup` (backups and restore),
 `pi.providers`, `pi.mcp`, `pi.radius` (the things whose credentials live here).

@@ -329,7 +329,7 @@ or `openssl`, and the enrollment code on standard input, never on a command line
   `owner.ts`, `device-link.ts`, `providers.ts`, `sign-out.ts`) and its tests' cases for `/_p4/` (`base-routes.test.ts`,
   `invite.test.ts`, `owner.test.ts`, `providers.test.ts`, `sign-out.test.ts`), the boot test's and the Radius
   plugin's (`OLD_SIGN_IN_ROUTE` in `test/remote-world.ts`); the `_p4` segment
-  `src/things/a-pi-relays.ts` refuses (`BASE_SEGMENTS`, with its cases in `test/things/a-pi-relays.test.ts`); the host
+  `src/things/pi-relays.ts` refuses (`BASE_SEGMENTS`, with its cases in `test/things/pi-relays.test.ts`); the host
   bridge's rule (`known` in `plugins/host-bridge/spec/reference-window.ts`) and its conformance case for `/_p4/`; and
   `/_p4/` in the apps' own prefixes (`PageRoute.ownPrefixes` in the macOS app, `PageSignIn.OwnPrefixes` in the
   Windows app) and the macOS app's deep link refusal (`DeepLink.swift`).

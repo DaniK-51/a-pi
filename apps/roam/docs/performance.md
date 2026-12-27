@@ -168,7 +168,7 @@ one action, through `count(name)` of `kindServer`, `world` (`test/things/world.t
 		for (let i = 0; i < 40; i++) things.push(await board(a-pi));
 		const [attaches, runs] = [w.count(thingsPlugin.id("world-attaches")), w.count("chord.query.runs")];
 		await as(ada, async (ctx) => {
-			for (const thing of things) await ctx.get(Board.contract, { workspace: a-pi, thing });
+			for (const thing of things) await ctx.get(Board.contract, { workspace: pi, thing });
 		});
 		assert.equal(w.count(thingsPlugin.id("world-attaches")) - attaches, 1);
 		assert.equal(w.count("chord.query.runs") - runs, 0);

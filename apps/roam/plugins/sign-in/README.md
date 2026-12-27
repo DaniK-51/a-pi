@@ -85,6 +85,6 @@ lets a new person join. A person sees and ends their own sign-ins; the owners en
 - `a-pi-roam --a-pi <name>` and `a-pi-roam --dir <path>` choose the A-Pi whose link is printed.
 
 ## More
-`a-pi:target-api` §10 ("Signing in", "The sign-in plugin") and §20 ("A place's Settings": This A-Pi); `a-pi:names`
+`pi:target-api` §10 ("Signing in", "The sign-in plugin") and §20 ("A place's Settings": This A-Pi); `pi:names`
 (person, owner, sign-in, invite). Related plugins: `pi.things` (people, groups, invites, Share), `pi.chrome` (Your
 settings), `pi.radius` (sharing through Radius), `pi.auth` (signing in to outside services, a different thing).

@@ -157,10 +157,10 @@ wins over the A-Pi's of the same name. The file is read live, with comments.
 the server's cache folder (`models/<provider>.json`).
 
 ## More
-The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
 
-`a-pi:target-api` (by section: "The interfaces and their kinds: model providers, models.json" holds the model provider
+`pi:target-api` (by section: "The interfaces and their kinds: model providers, models.json" holds the model provider
 interface, its kinds, `models.json` and the compatible endpoint; "Selections" the model picker and session models;
-"Mentions" model mentions), `a-pi:sessions` (a session's model), `a-pi:harness`. Related: `pi.model-tools` (image and
+"Mentions" model mentions), `pi:sessions` (a session's model), `pi:harness`. Related: `pi.model-tools` (image and
 classifier models), `pi.radius` (Radius's models), `pi.secrets` (where credentials are kept), `pi.sessions` (session
 defaults).

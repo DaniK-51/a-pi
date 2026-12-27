@@ -198,11 +198,11 @@ The task's path above, `process.md` "Review", the diff and its commit messages; 
 | `radius-sharing.md` | 6.7k | sharing an A-Pi through Radius: links at its Radius address, Radius accounts, the access report |
 | `a-pi-roam.md` | 1.5k | what A-Pi and A-Pi Roam are, for agents in every A-Pi: the overview the docs tools start with |
 
-**Docs agents read.** An A-Pi's agents read the shipped docs through the docs plugin's tools as `a-pi:<topic>` (the list is
+**Docs agents read.** An A-Pi's agents read the shipped docs through the docs plugin's tools as `pi:<topic>` (the list is
 `SHIPPED_DOCS` in `src/shipped-docs.ts`): `a-pi-roam.md`, `writing-plugins.md`, `plugins.md`, `recipes.md` (with `recipes/`), `names.md`,
 `testing.md`, `data.md`, `harness.md`, `page.md`, `apps.md`, `ui-extension-points.md`, and by section `things.md`,
 `sessions.md`, `target-api.md`. They ship in A-Pi Roam's package and must stand alone: a link between them names another shipped doc
-(`[plugins.md](plugins.md)`, read as `a-pi:plugins`) or a recipe's file; a link to any other doc of this folder is its
+(`[plugins.md](plugins.md)`, read as `pi:plugins`) or a recipe's file; a link to any other doc of this folder is its
 repository address (`https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/process.md`).
 `test/shipped-docs.test.ts` holds both on the packed files.
 

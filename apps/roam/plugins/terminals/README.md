@@ -91,6 +91,6 @@ A call that opens a terminal shows its card in the transcript, even inside a scr
 - Window numbers are reused once a terminal closed; the agents' reads follow the terminal by its id.
 
 ## More
-`a-pi:sessions` ("The transcript"), `a-pi:target-api` ("The pane grid"; `SessionParts` and `sidePart` in "18. Reusing
-built-ins"), `a-pi:harness` ("Tools").
+`pi:sessions` ("The transcript"), `pi:target-api` ("The pane grid"; `SessionParts` and `sidePart` in "18. Reusing
+built-ins"), `pi:harness` ("Tools").
 Related plugins: `pi.environments` (machines, the machine rule), `pi.files`, `pi.coding` (the session's area).

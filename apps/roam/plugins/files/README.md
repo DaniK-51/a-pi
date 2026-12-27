@@ -107,8 +107,8 @@ the transcript about other folders those people can't open.
   otherwise shows at the next read.
 
 ## More
-The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
-`a-pi:target-api` ("Mentions" and "Mentions on the page": the `file` mention type; "18. Reusing built-ins":
-`FileViewers`, `FileTypes`, the pickers), `a-pi:recipes` ("I want files of a type shown my way"), `a-pi:sessions` ("The
+The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
+`pi:target-api` ("Mentions" and "Mentions on the page": the `file` mention type; "18. Reusing built-ins":
+`FileViewers`, `FileTypes`, the pickers), `pi:recipes` ("I want files of a type shown my way"), `pi:sessions` ("The
 transcript": attachments and chips). Related plugins: `pi.environments` (machines, the machine rule), `pi.terminals`,
 `pi.mentions`, `pi.transcript`.

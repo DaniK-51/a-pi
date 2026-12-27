@@ -52,5 +52,5 @@ A message result names its session and the session's place, and opens the transc
 
 ## More
 
-`a-pi:sessions` ("Searching transcripts", "The search index"); related plugins: `pi.context` (the agents' history
+`pi:sessions` ("Searching transcripts", "The search index"); related plugins: `pi.context` (the agents' history
 tools), `pi.commands` (the command menu), `pi.transcript` (entry link contract), `pi.sessions`.

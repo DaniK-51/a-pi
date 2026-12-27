@@ -104,7 +104,7 @@ listens.
 
 **Config files** (`pi.json`, and the files plugins declare: `mcp.json`, `models.json`, `keybindings.json`) are read
 from the A-Pi's config folder and from the machine's device policy: `/etc/a-pi/<file>` then `/etc/a-pi/<stem>.d/*.json` on
-Linux, `/Library/Application Support/A-Pi/…` and the managed preferences `com.earendil.a-pi` (key `Policy`, for
+Linux, `/Library/Application Support/A-Pi/…` and the managed preferences `com.earendil.pi` (key `Policy`, for
 `pi.json`) on macOS, the registry value `HKLM\SOFTWARE\Policies\A-Pi\Policy` on Windows. Device policy files must be
 root's (macOS: also the `admin` group's) and writable by nobody else, every link and folder on the way included. A
 device policy `pi.json` that doesn't read or validate refuses the start, with the file, the place in it and why. Its
@@ -120,11 +120,11 @@ trailing commas.
 A session that names no folder works in This device's home folder: the server user's home (`os.homedir()`, so `$HOME`
 on POSIX systems, `%USERPROFILE%` on Windows). Folders keep their machine's spelling (`/home/anna`, `C:\Users\anna`).
 
-An A-Pi of the earlier layout (`~/.a-pi/p4/<name>`) is not moved for you: stop it, then move `pi.json` and `plugins/` to its
-config directory, `logs/` to its state directory, the vault's key folders (`~/.a-pi/p4/.<name>.secrets-key-*`) beside
+An A-Pi of the earlier layout (`~/.pi/p4/<name>`) is not moved for you: stop it, then move `pi.json` and `plugins/` to its
+config directory, `logs/` to its state directory, the vault's key folders (`~/.pi/p4/.<name>.secrets-key-*`) beside
 its data directory, and the rest to its data directory itself, as `a-pi-roam paths --a-pi <name>` names them; its cache can
 go. The Mac app then signs in once more (it keeps its website data per data directory). The agents' files in
-`~/.a-pi/p4` (`AGENTS.md`, `mcp.json`, `skills/`, `prompts/`) move by hand too, to `~/.config/a-pi` on each machine the
+`~/.pi/p4` (`AGENTS.md`, `mcp.json`, `skills/`, `prompts/`) move by hand too, to `~/.config/a-pi` on each machine the
 agents work on.
 
 The command talks to its A-Pi's server over a socket in the data directory (`server.sock`; the directory is private),
@@ -219,7 +219,7 @@ first apply; a release records none, its code changes by an upgrade).
   prompt templates: the templates on the session's machine a person picks, by two switches, one seeded in A-Pi; Settings
   lists the files, the skills and the templates at the place);
   `docs` (the agents' `identity` section, what A-Pi and A-Pi Roam are, and their `pi__docs__tools__list` and `pi__docs__tools__read` tools over
-  A-Pi Roam's shipped docs, `a-pi:<topic>`, and every plugin's README and `docs/`);
+  A-Pi Roam's shipped docs, `pi:<topic>`, and every plugin's README and `docs/`);
   `environments` (the machine interface, This device, the machine rule, the keeper of machine connections, HTTP
   requests sent from a machine); `ssh` (the SSH host machine kind: its connections, keys, the owners' ssh aliases);
   `mcp` (the MCP server kind: a Model Context Protocol server A-Pi's server connects to over HTTP or as a program on This

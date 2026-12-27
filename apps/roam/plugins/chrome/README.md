@@ -95,8 +95,8 @@ In this A-Pi's `pi.json`, under `plugins`:
 The device policy may require, deny or restrict plugins and sources; the Plugins page names it where it does.
 
 ## More
-The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
 
-`a-pi:target-api` ("The chrome", "Plugins", "Plugin sources", "Modal routes", "16. Preferences"), `a-pi:apps` ("Switching
-apps", "The chrome around an app"), `a-pi:page` ("Modal routes"); related plugins: `pi.control` (plugins, apply,
+`pi:target-api` ("The chrome", "Plugins", "Plugin sources", "Modal routes", "16. Preferences"), `pi:apps` ("Switching
+apps", "The chrome around an app"), `pi:page` ("Modal routes"); related plugins: `pi.control` (plugins, apply,
 restart, and its agent tools), `pi.preferences`, `pi.home`, `pi.commands`, `pi.sign-in`.

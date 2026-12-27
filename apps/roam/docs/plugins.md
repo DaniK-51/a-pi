@@ -902,7 +902,7 @@ self.contribute(ConfigFiles, [AcmeFile]);
 contribute(host, acmePlugin.id("keeper"), (own) => {
   const file = configFile(own, AcmeFile);              // in the factory
   own.on(own.follow(file.attach), ({ value: state }) => {
-    // state.layers.admin / .a-pi: read (value, sources), absent, or unreadable (held: the last value read)
+    // state.layers.admin / .pi: read (value, sources), absent, or unreadable (held: the last value read)
     file.report({ generation: state.generation, reporter: acmePlugin.id("keeper"), entries: problemsOf(state) });
   });
 });
@@ -917,7 +917,7 @@ contribute(host, acmePlugin.id("keeper"), (own) => {
 - Keys apply per layer where that is the format's meaning (the commands plugin's keys); merge the layers yourself:
   only the owner knows how.
 - A working example: the commands plugin's `keybindings.json` (`plugins/commands/own.server.ts` declares it with a
-  display function that labels a key without its args; `a-pi-keys-server.ts` follows it, checks each layer's entries,
+  display function that labels a key without its args; `pi-keys-server.ts` follows it, checks each layer's entries,
   reports them and serves the keys).
 
 ## 12. Don't copy
