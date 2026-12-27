@@ -10,8 +10,8 @@
 // variant, and its data lands in the real %LocalAppData%\<its package's Name> (Earendil.PiRoamDev for the dev
 // variant), not in the package's private folder: the manifest's win32App (packagedClassicApp redirects the folders the
 // app creates under AppData to the package's LocalCache, which an uninstall deletes; ERNDL-1219, "What MSIX imposes";
-// the mutation fails the test, measured). Started through its variant's app execution alias (pi-roam-dev-app.exe,
-// pi-roam-app.exe), it gets its command line, so `--dir` chooses its Pi (PiChoice in Pi.Core). Only packages of the
+// the mutation fails the test, measured). Started through its variant's app execution alias (a-pi-roam-dev-app.exe,
+// a-pi-roam-app.exe), it gets its command line, so `--dir` chooses its Pi (PiChoice in Pi.Core). Only packages of the
 // bundle's family (its name and signer) are touched: any installed before goes first, the bundle's once the tests end;
 // a release-signed package of the variant stays. The app's data stays, as after any uninstall; the person's data
 // folder, moved aside for the test, is put back, also by the next run after a killed one.

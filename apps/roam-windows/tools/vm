@@ -445,7 +445,7 @@ publish_synced() {
 if ('${1:-}') { \$rid = '${1:-}' }
 \$target = if (\$rid -eq 'win-arm64') { 'ARM64' } else { 'x64' }
 \$folder = '$PUBLISH\\' + \$rid
-Get-Process Pi -ErrorAction SilentlyContinue | Where-Object { \$_.Path -eq (Join-Path \$folder 'A-Pi.exe') } |
+Get-Process A-Pi -ErrorAction SilentlyContinue | Where-Object { \$_.Path -eq (Join-Path \$folder 'A-Pi.exe') } |
 	ForEach-Object { Stop-Process -Force -InputObject \$_; \$_.WaitForExit() }
 # A file left from an earlier publish (one held open, say) is never packed or measured again: failing to remove it fails
 # the run.

@@ -257,7 +257,7 @@ public sealed class UpdateTests
 
 	/// <summary>The Pi process running from the package of <paramref name="version"/>, if any.</summary>
 	static Process? PiProcess(PackageVersion version) =>
-		Process.GetProcessesByName("Pi").FirstOrDefault(process =>
+		Process.GetProcessesByName("A-Pi").FirstOrDefault(process =>
 		{
 			try
 			{

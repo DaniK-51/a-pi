@@ -12,7 +12,7 @@
 // written), as the macOS app expands a `~`; a relative one is taken from the working directory, as a-pi-roam takes it.
 //
 // The packaged app (MSIX) gets no command line from Start or the taskbar; its variant's app execution alias
-// (Package/variants.conf, AppVariant) starts it with one: `pi-roam-dev-app --a-pi dev`, `pi-roam-app --a-pi dev`. Restart
+// (Package/variants.conf, AppVariant) starts it with one: `a-pi-roam-dev-app --a-pi dev`, `a-pi-roam-app --a-pi dev`. Restart
 // to Update starts it again with the same choice (Arguments).
 //
 // TODO: decide whether a choice outlives one launch (the macOS app's `defaults write … PiDataDirectory`: a stored
