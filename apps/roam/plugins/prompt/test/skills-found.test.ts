@@ -214,7 +214,7 @@ describe("what a watch of the skills must cover", () => {
 		const target = await put("elsewhere/review/SKILL.md", skill({ description: "Reviews." }));
 		await mkdir(join(folder, "repo/app/.a-pi/skills"), { recursive: true });
 		await symlink(dirname(target), join(folder, "repo/app/.a-pi/skills/review"));
-		await symlink(join(folder, "repo/app/.pi"), join(folder, "repo/app/.a-pi/skills/loop"));
+		await symlink(join(folder, "repo/app/.a-pi"), join(folder, "repo/app/.a-pi/skills/loop"));
 		const found = await foundSkills(where(), context);
 		assert.deepEqual(
 			found.skills.map(({ name }) => name),

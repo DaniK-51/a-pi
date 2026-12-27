@@ -83,7 +83,7 @@ describe("where prompt templates are found", () => {
 	});
 
 	it("doesn't read pi's own prompts folder or the folders above the working folder", async () => {
-		await put("home/.pi/agent/prompts/pi.md");
+		await put("home/.a-pi/agent/prompts/pi.md");
 		await put(".a-pi/prompts/above.md");
 		assert.deepEqual(await listed(), []);
 	});
