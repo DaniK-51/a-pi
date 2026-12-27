@@ -137,7 +137,7 @@ describe("accessHere", () => {
 	});
 
 	it("lets a locked kind's seeded thing down through a quiet place and its own hide, its hide quieting nothing", () => {
-		// Defaults locked: Pi's (`d`) is its seed.
+		// Defaults locked: A-Pi's (`d`) is its seed.
 		const locked = {
 			...KINDS,
 			lockedSeed: (kind: ReturnType<typeof ids.kind>) => (kind === DEFAULTS ? ids.thing("d") : undefined),
@@ -241,7 +241,7 @@ describe("ticksThrough", () => {
 	it("adds the here ticks of the role at the place to the capped role's ticks", () => {
 		// A project's Editor: Participant on the thing from above (capped), Editor at the project: Use there.
 		assert.deepEqual(ticksThrough(table, role("participant"), role("editor"), "people"), ["read", "use"]);
-		// Admin at Pi: Admin on the thing, whatever the place.
+		// Admin at A-Pi: Admin on the thing, whatever the place.
 		assert.deepEqual(ticksThrough(table, role("admin"), role("admin"), "people"), ["read", "use"]);
 	});
 

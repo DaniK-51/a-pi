@@ -130,7 +130,7 @@ export const catalog = {
 		changedMeanwhile: "編集中に変更されました。再読み込みしてください。",
 		signInAtAddress: "このアドレス用に、設定でサインインしてください。",
 		checkModelId: (model: string) => `モデルのIDは${model}である必要があります。`,
-		keptField: (file: string) => `このPiの${file}で設定されています。変更するにはファイルを編集してください。`,
+		keptField: (file: string) => `このA-Piの${file}で設定されています。変更するにはファイルを編集してください。`,
 		keyInFile: (file: string) => `キーは${file}で設定されています。ここでのサインインは不要です。`,
 		keeperWaiting: "現在プロバイダーを読み込めません。元の状態のまま保持しています。",
 		keptPending: "models.jsonの項目は現在有効ではありません。`a-pi-roam config check`で確認してください。",

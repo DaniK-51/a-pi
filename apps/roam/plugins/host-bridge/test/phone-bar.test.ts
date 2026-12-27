@@ -1,6 +1,6 @@
 // The cross-origin shell's shared phone bar: navigation within the frame, both drawers at large text sizes,
 // the fold in the room the host gives it, and both statuses while offline. Each case opens a fresh document;
-// questions are withdrawn after each case. The disconnect stops its own Pi, so the others can run in any order.
+// questions are withdrawn after each case. The disconnect stops its own A-Pi, so the others can run in any order.
 
 import assert from "node:assert/strict";
 import { appendFile } from "node:fs/promises";

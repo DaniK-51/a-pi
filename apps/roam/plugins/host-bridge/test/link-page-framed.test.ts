@@ -35,7 +35,7 @@ describe("an invite link's page in the Radius shell", { skip: BROWSER_SKIP }, ()
 		assert.deepEqual(await shell.order(), ["frame hello", "shell hello 1", "frame ready"]);
 	});
 
-	/** A several-use link into a new place under Pi, made by the owner. */
+	/** A several-use link into a new place under A-Pi, made by the owner. */
 	const invite = (name: string) =>
 		pi.server.host.root(async (ctx) => {
 			const store = await thingsStore(pi.server.host, ctx);

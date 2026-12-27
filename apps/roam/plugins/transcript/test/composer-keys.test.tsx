@@ -20,7 +20,7 @@ import { onPlatform } from "../../../test/platform.ts";
 import { MessageComposer } from "../composer.tsx";
 import type { ComposerProps } from "../contract.web.ts";
 
-/** The case's Pi. */
+/** The case's A-Pi. */
 let pi: WorkspaceId;
 
 /** Anna's changes: Send on Ctrl+Enter in place of Enter, Stop on Ctrl+. in place of Escape. */
@@ -164,13 +164,13 @@ describe("the composer's keys", () => {
 			);
 		await page!.user.keyboard("{Enter}");
 		await waitFor(() => assert.deepEqual(seen.to, ["people"]));
-		await write("Pi, sum it up", "{Control>}{Enter}{/Control}");
+		await write("A-Pi, sum it up", "{Control>}{Enter}{/Control}");
 		await waitFor(() => assert.deepEqual(seen.to, ["people", "agent"]));
 		assert.equal(seen.sent[1]![1], "steer", "Send other steers");
 		await page!.user.keyboard("{Control>}{Shift>}{Enter}{/Shift}{/Control}");
 		await waitFor(() => assert.equal(mode(), "off"));
 		assert.equal(field().textContent, "", "switching sends nothing");
-		await write("to Pi", "{Enter}");
+		await write("to A-Pi", "{Enter}");
 		await write("to people", "{Control>}{Enter}{/Control}");
 		await waitFor(() => assert.deepEqual(seen.to, ["people", "agent", "agent", "people"]));
 		await page!.user.click(document.querySelector<HTMLElement>("[data-composer-chat-mode]")!);

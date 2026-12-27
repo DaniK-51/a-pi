@@ -1,6 +1,6 @@
 // This Mac's Pis (ThisMacSource.swift). The source runs on a payload the test makes (Support/StandInRuntime.swift),
-// whose Node acts as `pi-roam list --json`; a running Pi answers `radius-status` as a stand-in Pi (TestPi.swift). The
-// real Pi Roam of this checkout lists the Pis of a temporary home once (ThisMacSourceRealPiRoamTests).
+// whose Node acts as `a-pi-roam list --json`; a running Pi answers `radius-status` as a stand-in Pi (TestPi.swift). The
+// real A-Pi Roam of this checkout lists the Pis of a temporary home once (ThisMacSourceRealPiRoamTests).
 
 import Darwin
 import Foundation
@@ -45,7 +45,7 @@ import Testing
 	@Test func aStatePiRoamHasNoCodeForIsUnknownItsTextsWordsToo() async throws {
 		let answer = Self.answer(
 			#"{"name":"dev","state":"sleeping","port":1,"dataDir":"/pis/dev"}"#,
-			#"{"name":"test","port":null,"dataDir":"/pis/test","error":"pi-roam: it failed"}"#,
+			#"{"name":"test","port":null,"dataDir":"/pis/test","error":"a-pi-roam: it failed"}"#,
 			#"{"name":"words","state":"not answering","port":1,"dataDir":"/pis/words"}"#)
 		#expect(
 			try await Self.read(answer) == [
@@ -54,7 +54,7 @@ import Testing
 	}
 
 	@Test func aPiWithoutANamePiRoamTakesOrAnAbsoluteDataDirectoryIsLeftOut() async throws {
-		// A name Pi Roam does not take would go into the cover's command.
+		// A name A-Pi Roam does not take would go into the cover's command.
 		let answer = Self.answer(
 			#"{"name":"dev","state":"running","port":1}"#,
 			#"{"name":"rel","state":"running","port":1,"dataDir":"pis/rel"}"#,
@@ -76,7 +76,7 @@ import Testing
 	}
 
 	@Test func anAnswerThatIsNoJSONObjectOrLacksItsPisIsRefused() async throws {
-		for answer in ["", "pi-roam: no", "[]", #"{"v":1}"#, #"{"v":1,"pis":{}}"#, #"{"v":1,"pis":[1]}"#] {
+		for answer in ["", "a-pi-roam: no", "[]", #"{"v":1}"#, #"{"v":1,"pis":{}}"#, #"{"v":1,"pis":[1]}"#] {
 			await #expect(throws: ThisMacSource.ListFailure.badAnswer, "\(answer)") { try await Self.read(answer) }
 		}
 	}
@@ -84,7 +84,7 @@ import Testing
 	/// The home folder the tests give the source: its default Pi is in `/home/Library/Application Support/Pi/pis`.
 	private static let home = URL(filePath: "/home", directoryHint: .isDirectory)
 
-	/// The pi-roam of the payload of `fixture`.
+	/// The a-pi-roam of the payload of `fixture`.
 	private static func roam(_ fixture: StandInRuntime) -> PiRoamCommand {
 		PiRoamCommand(.runtime(payload: fixture.payload, copies: RuntimeCopies(root: fixture.root)))
 	}
@@ -101,11 +101,11 @@ import Testing
 			routes: [
 				.socket(
 					dataDirectory: URL(
-						filePath: "/home/Library/Application Support/Pi/pis/default", directoryHint: .isDirectory))
+						filePath: "/home/Library/Application Support/A-Pi/pis/default", directoryHint: .isDirectory))
 			])
 	}
 
-	/// Has the stand-in pi-roam list `pis`.
+	/// Has the stand-in a-pi-roam list `pis`.
 	private static func list(_ fixture: StandInRuntime, _ pis: String...) throws {
 		try Data((#"{"v":1,"pis":["# + pis.joined(separator: ",") + "]}").utf8).write(to: fixture.listing)
 	}
@@ -187,7 +187,7 @@ import Testing
 		let server = "0b5f2c3e-1a2b-4c3d-8e9f-a0b1c2d3e4f5"
 		pi.answer("radius-status", with: Self.status(#""\#(server)""#))
 		let directory = pi.dataDirectory.path(percentEncoded: false)
-		/// The listing's `dev` once Pi Roam lists it in `state`.
+		/// The listing's `dev` once A-Pi Roam lists it in `state`.
 		func dev(_ state: String) async throws -> Pi? {
 			try Self.list(fixture, #"{"name":"dev","state":"\#(state)","port":5,"dataDir":"\#(directory)"}"#)
 			let source = ThisMacSource(roam: Self.roam(fixture), home: Self.home, defaults: defaults.defaults)
@@ -197,7 +197,7 @@ import Testing
 		#expect(try await dev("running")?.radiusServer == server)
 		#expect(pi.channel.requests == [#"{"kind":"command","name":"radius-status"}"#])
 		#expect(try await dev("stopped")?.radiusServer == server, "kept for it once stopped, in a new source too")
-		#expect(pi.channel.requests.count == 1, "a stopped Pi is not asked")
+		#expect(pi.channel.requests.count == 1, "a stopped A-Pi is not asked")
 		pi.stop()
 		#expect(try await dev("running")?.radiusServer == server, "one that could not say keeps what was kept")
 	}
@@ -232,7 +232,7 @@ import Testing
 		defer { pi.close() }
 		let directory = pi.dataDirectory.path(percentEncoded: false)
 		let source = ThisMacSource(roam: Self.roam(fixture), home: Self.home, defaults: defaults.defaults)
-		/// The name of the listing's `dev` once Pi Roam lists it in `state`.
+		/// The name of the listing's `dev` once A-Pi Roam lists it in `state`.
 		func dev(_ state: String) async throws -> String? {
 			try Self.list(fixture, #"{"name":"dev","state":"\#(state)","port":5,"dataDir":"\#(directory)"}"#)
 			await source.refresh()
@@ -246,7 +246,7 @@ import Testing
 		#expect(try await dev("running") == "Desk")
 		pi.answer("radius-status", with: nil)
 		#expect(try await dev("running") == "Desk", "one that could not say keeps its name")
-		#expect(try await dev("stopped") == "dev", "a Pi that does not run: its local name")
+		#expect(try await dev("stopped") == "dev", "an A-Pi that does not run: its local name")
 		#expect(try await dev("running") == "dev", "dropped once it stopped")
 	}
 
@@ -257,17 +257,17 @@ import Testing
 	}
 }
 
-/// The real Pi Roam of this checkout, from source with `PI_ROAM_NODE`, else the login shell's Node, on a temporary
-/// home: a Pi that started once and stopped (its data folder holds `server/`, as Pi Roam lists it), one running, and a
+/// The real A-Pi Roam of this checkout, from source with `PI_ROAM_NODE`, else the login shell's Node, on a temporary
+/// home: a Pi that started once and stopped (its data folder holds `server/`, as A-Pi Roam lists it), one running, and a
 /// folder of one never started (left out).
 @Suite(.timeLimit(.minutes(3))) @MainActor struct ThisMacSourceRealPiRoamTests {
-	/// The list's deadline: a pi-roam from source (its TypeScript stripped as it loads) on a loaded CI runner outlasts
+	/// The list's deadline: an a-pi-roam from source (its TypeScript stripped as it loads) on a loaded CI runner outlasts
 	/// the app's 10 s.
 	private static let deadline = Duration.seconds(60)
 
-	/// The environment Pi Roam runs in, with the folder of `PI_ROAM_NODE` first on its `PATH` when that is set.
+	/// The environment A-Pi Roam runs in, with the folder of `PI_ROAM_NODE` first on its `PATH` when that is set.
 	///
-	/// CI sets `PI_ROAM_NODE` to its pinned Node, which Pi Roam accepts, as the UI tests take theirs; without it, the
+	/// CI sets `PI_ROAM_NODE` to its pinned Node, which A-Pi Roam accepts, as the UI tests take theirs; without it, the
 	/// login shell's environment, as a Debug build reads it.
 	private static let environment: @Sendable () async -> [String: String] = {
 		var environment = ProcessInfo.processInfo.environment
@@ -281,7 +281,7 @@ import Testing
 		let home = try temporaryDirectory()
 		defer { try? FileManager.default.removeItem(at: home) }
 		let pis = Pi.pisFolder(home: home)
-		/// The data directory of the Pi `name`, made private as Pi Roam makes it.
+		/// The data directory of the Pi `name`, made private as A-Pi Roam makes it.
 		func data(_ name: String) throws -> URL {
 			let folder = pis.appending(path: name, directoryHint: .isDirectory)
 			try FileManager.default.createDirectory(
@@ -301,15 +301,15 @@ import Testing
 			command: nil, in: try data("live"))
 		defer { held.close() }
 		let roam = PiRoamCommand(.checkout(Checkout.root), home: home, environment: Self.environment)
-		// Pi Roam's first start from source reads its whole module graph from a cold disk: on a CI runner that alone
+		// A-Pi Roam's first start from source reads its whole module graph from a cold disk: on a CI runner that alone
 		// can outlast the list's deadline (`deadline`). One start first, unbounded by it, so the list's own run is what
 		// that deadline bounds.
 		let warm = try await roam.run(["--version"], deadline: .seconds(90))
-		#expect(warm.end == .exited(0), "pi-roam --version: \(warm.end), \(warm.lastErrorLine ?? "")")
+		#expect(warm.end == .exited(0), "a-pi-roam --version: \(warm.end), \(warm.lastErrorLine ?? "")")
 		let source = ThisMacSource(roam: roam, home: home, deadline: Self.deadline)
 		await source.refresh()
 		guard case .loaded(let listed) = source.listing else {
-			Issue.record("pi-roam list --json answered: \(source.listing)")
+			Issue.record("a-pi-roam list --json answered: \(source.listing)")
 			return
 		}
 		#expect(listed.map(\.id) == [.defaultPi, .local(name: "dev"), .local(name: "live")])

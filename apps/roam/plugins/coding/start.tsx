@@ -1,5 +1,5 @@
 // The coding app's start: the main area at the rail's root with no other focus, or when "new session" asked for it.
-// The place is the Where pill already, Pi's Settings the rail foot's ⚙, a place's its row's ⋯.
+// The place is the Where pill already, A-Pi's Settings the rail foot's ⚙, a place's its row's ⋯.
 
 import type { KindName, WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";

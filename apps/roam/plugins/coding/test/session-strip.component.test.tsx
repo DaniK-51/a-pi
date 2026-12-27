@@ -69,7 +69,7 @@ const FACETS = [
 ];
 
 /**
- * Deploy fix on a phone, a Participant's of Pi: they write in it, and make nothing there (no New… in the "+"); with
+ * Deploy fix on a phone, a Participant's of A-Pi: they write in it, and make nothing there (no New… in the "+"); with
  * `card`, Plan in it. Opened at `piece`.
  */
 async function deployFix(

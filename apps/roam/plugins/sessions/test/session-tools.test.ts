@@ -89,7 +89,7 @@ after(async () => {
 /** The session's agents as a party. */
 const agents = (): Party => ({ kind: "agent", session: sessionOf(h.workspace) });
 
-/** A workspace below Pi where the session's agents have `role` (none: no row). */
+/** A workspace below A-Pi where the session's agents have `role` (none: no row). */
 async function place(name: string, role?: Role): Promise<WorkspaceId> {
 	const workspace = await t.host.root(
 		async (ctx) =>

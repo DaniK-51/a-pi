@@ -14,7 +14,7 @@ import type { SshHostId } from "./contract.ts";
 import { messages } from "./messages.ts";
 import type { DraftOf } from "./own.ts";
 
-/** A staged secret: a password, or a private key (Pi's own or pasted) with its public key and passphrase. */
+/** A staged secret: a password, or a private key (A-Pi's own or pasted) with its public key and passphrase. */
 export type Staged =
 	| { readonly kind: "password"; readonly password: Buffer }
 	| {
@@ -27,7 +27,7 @@ export type Staged =
 
 /**
  * What a staged secret is for: its draft (the make's or a host's Settings) and its use there (the sign-in's password,
- * the password installing Pi's key, a pasted key, Pi's key). A draft keeps one secret per use: staging again replaces
+ * the password installing A-Pi's key, a pasted key, A-Pi's key). A draft keeps one secret per use: staging again replaces
  * it, so a form opened and closed again never piles up secrets. `carried`: a restore's carried sign-in, of no draft,
  * so it never replaces a secret staged through a page (nor one another): its make takes it or its caller drops it.
  */

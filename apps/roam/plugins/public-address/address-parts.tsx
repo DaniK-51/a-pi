@@ -1,6 +1,6 @@
 // The public address plugin's part where a link would work only on this device (`PublicAddressParts`, at `invite` and
-// `device`), for whoever may change the host names (Edit on the public address: an Admin of Pi): that a name a proxy or
-// tunnel forwards to this Pi gives it an address other devices reach, with a link opening the public address's
+// `device`), for whoever may change the host names (Edit on the public address: an Admin of A-Pi): that a name a proxy or
+// tunnel forwards to this A-Pi gives it an address other devices reach, with a link opening the public address's
 // Settings, where it is added. Nothing for anyone else, or while what they read loads, nor inside those Settings
 // (`InAddressSettings`), where it would lead to the page it is on.
 
@@ -23,10 +23,10 @@ export function HostNameOffer() {
 	return pi === undefined ? null : <InPi pi={pi} />;
 }
 
-/** What the offer reads of Pi: its info (its id, once present). */
+/** What the offer reads of A-Pi: its info (its id, once present). */
 const INFO = ["info"] as const;
 
-/** The offer once Pi `pi` lists its public address, for a holder with Edit on it. */
+/** The offer once A-Pi `pi` lists its public address, for a holder with Edit on it. */
 function InPi({ pi }: { readonly pi: WorkspaceId }) {
 	const { t } = useMessages(messages);
 	const links = useLinks();

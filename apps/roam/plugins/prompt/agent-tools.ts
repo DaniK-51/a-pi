@@ -135,7 +135,7 @@ function makeAgentsFiles(here: SessionObjects["here"]) {
 	return defineTool({
 		name: "make",
 		description:
-			`${MAKE_SWITCHES("AGENTS.md files")} Switches: \`serverGlobal\` (the global file on Pi's server's machine), ` +
+			`${MAKE_SWITCHES("AGENTS.md files")} Switches: \`serverGlobal\` (the global file on A-Pi's server's machine), ` +
 			"`machineGlobal` (the global file on the session's machine), `workingFolder` (the files from / down to the " +
 			"working folder). Answers `{ agentsFiles }`.",
 		parameters: obj({ workspace: opt(WorkspaceId), switches: opt(SomeSwitches) }),
@@ -214,8 +214,8 @@ function userProject(read: UserProjectRead) {
 /** The skills switches, as the tools' descriptions say them. */
 const SKILLS_NOTE = USER_PROJECT(
 	"skills",
-	"~/.config/pi/skills and ~/.agents/skills",
-	"the working folder's .pi/skills and .agents/skills up to the git root",
+	"~/.config/a-pi/skills and ~/.agents/skills",
+	"the working folder's .a-pi/skills and .agents/skills up to the git root",
 );
 
 /** `make`: skills at a place, from those in effect there. */
@@ -269,7 +269,7 @@ function setSkills() {
 }
 
 /** The templates switches, as the tools' descriptions say them. */
-const TEMPLATES_NOTE = USER_PROJECT("prompt templates", "~/.config/pi/prompts", "the working folder's .pi/prompts");
+const TEMPLATES_NOTE = USER_PROJECT("prompt templates", "~/.config/a-pi/prompts", "the working folder's .a-pi/prompts");
 
 /** `make`: prompt templates at a place, from those in effect there. */
 function makeTemplates(here: SessionObjects["here"]) {

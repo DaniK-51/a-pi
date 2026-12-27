@@ -2,7 +2,7 @@
 // the switch, and `disabled`, the switches off besides it) and methods (`set`, `switchTool`); its ticks: Read (for
 // all, Viewer: `enabled`, `disabled`), Use (the agents', Viewer: Read, the `subagent` tool while on) and Edit (for all:
 // Read, `set` and `switchTool`, a person's at Editor, the agents' at Admin); made by people at Editor and agents at
-// Admin (Override here), overriding, seeded in Pi, the switches left out on. What these settings do (who is let in,
+// Admin (Override here), overriding, seeded in A-Pi, the switches left out on. What these settings do (who is let in,
 // hiding, stacking, seeding) is the things layer's, tested there.
 
 import assert from "node:assert/strict";
@@ -40,7 +40,7 @@ describe("the subagent tools kind", () => {
 		);
 	});
 
-	it("is made by people at Editor and agents at Admin (Override here), overrides, and is seeded in Pi", () => {
+	it("is made by people at Editor and agents at Admin (Override here), overrides, and is seeded in A-Pi", () => {
 		const { info } = SubagentToolsKind;
 		assert.deepEqual(
 			[info.make, info.override, info.seed],

@@ -5,7 +5,7 @@
 // (a failure is reported; the next write, or the next activation, tries again). Before it goes live, every secret of a
 // server the store no longer selects is removed, an interrupted sign-in's included. A server signed in through a
 // sign-in source is made only by the source's plugin, at the source's address; any other is made with its transport
-// (`make`: a person's in Settings, the keeper's of this Pi's mcp.json). Server code of this plugin only: the server kind
+// (`make`: a person's in Settings, the keeper's of this A-Pi's mcp.json). Server code of this plugin only: the server kind
 // checks who may.
 
 import {

@@ -1,7 +1,7 @@
 // One observation of a config file (`src/config/observation.ts`) on real folders: a drop-in's source keeps its logical
 // path (the drop-in folder as written) when the folder is a link, its real path where the chain ends; a drop-in folder
 // that can't be listed, the same at the recheck, is a stable observation with that folder unreadable, never a file that
-// keeps changing; a file's `$schema` is dropped whatever it names, the schemas' names from before the rename to Pi Roam
+// keeps changing; a file's `$schema` is dropped whatever it names, the schemas' names from before the rename to A-Pi Roam
 // too.
 
 import assert from "node:assert/strict";
@@ -17,7 +17,7 @@ import { NODE_IO } from "../../src/config/walk.ts";
 
 const FILE = PiConfigFile[CONFIG_FILE];
 
-/** A case's folders: the Pi's config and a device policy folder, ownership unchecked. */
+/** A case's folders: the A-Pi's config and a device policy folder, ownership unchecked. */
 async function places(
 	t: TestContext,
 ): Promise<{ readonly root: string; readonly admin: string; readonly at: ConfigPlaces }> {
@@ -70,7 +70,7 @@ describe("an observation", () => {
 
 	it("drops a file's $schema, also one naming a schema by its name from before the rename", async (t) => {
 		const { root, admin, at } = await places(t);
-		const schema = (name: string) => `https://github.com/DaniK-51/a-pi/schemas/${name}`;
+		const schema = (name: string) => `https://pi.dev/schemas/${name}`;
 		await writeFile(
 			join(root, "config", "pi.json"),
 			JSON.stringify({ $schema: schema("p4.schema.json"), port: 9000 }),
@@ -80,7 +80,7 @@ describe("an observation", () => {
 		assert.equal(seen.kind, "stable");
 		if (seen.kind !== "stable") return;
 		const [own] = seen.layers.pi.sources;
-		assert.deepEqual(own?.outcome.kind === "good" && own.outcome.value, { port: 9000 }, "the Pi's");
+		assert.deepEqual(own?.outcome.kind === "good" && own.outcome.value, { port: 9000 }, "the A-Pi's");
 		const [policy] = seen.layers.admin.sources;
 		assert.deepEqual(policy?.outcome.kind === "good" && policy.outcome.value, {}, "the device policy's");
 	});

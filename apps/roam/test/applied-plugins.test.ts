@@ -42,7 +42,7 @@ function script(each: Plugin, kind: string, built: "script" | "failed" = "script
 /** Each folder's name: `acme.<Chord name>`. */
 const nameOf: NameOf = (each) => `acme.${each.name}` as PluginName;
 
-/** The steps' kinds by name, as Pi Roam's apply has them. */
+/** The steps' kinds by name, as A-Pi Roam's apply has them. */
 const KINDS = new Map([
 	["server", ["server"]],
 	["workers", ["worker"]],

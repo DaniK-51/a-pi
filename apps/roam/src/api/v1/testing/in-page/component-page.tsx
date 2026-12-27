@@ -1,5 +1,5 @@
 // A component test's page (`componentPage`), in the browser: the page the test file runs in, with a page host of the
-// case's own linked to the real server as a person of the case's own, every page facet it names loaded as a Pi's page
+// case's own linked to the real server as a person of the case's own, every page facet it names loaded as an A-Pi's page
 // loads them, and the component rendered under what the page's entry puts around it. The document is the case's alone
 // (`stage.ts`): what closes at its end does so for what it reports as it closes.
 
@@ -54,7 +54,7 @@ setWaitsUp();
 
 export type Move = { readonly kind: "push" | "replace" | "traverse"; readonly to: string };
 
-/** The case's world on the server, made for it: a workspace Team below Pi and the person the page is signed in as. */
+/** The case's world on the server, made for it: a workspace Team below A-Pi and the person the page is signed in as. */
 export type CaseWorld = {
 	readonly pi: WorkspaceId;
 	readonly team: WorkspaceId;
@@ -71,7 +71,7 @@ export type ComponentPageOptions = {
 	readonly colorScheme?: "light" | "dark";
 	/** The device's language, English by default. */
 	readonly language?: string;
-	/** The built-in plugins whose page facets load; every one by default, as on a Pi's page. */
+	/** The built-in plugins whose page facets load; every one by default, as on an A-Pi's page. */
 	readonly builtIns?: readonly string[];
 	/** The test's own page facets. */
 	readonly facets?: readonly PluginFacet<PiRoamPrincipal>[];

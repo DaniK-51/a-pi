@@ -1,4 +1,4 @@
-// Pi Roam's test runner (`npm test`, `npm run test:page`; testing.md "Running the suite"): every test file of apps/roam
+// A-Pi Roam's test runner (`npm test`, `npm run test:page`; testing.md "Running the suite"): every test file of apps/roam
 // in processes of their own, as many at once as the machine takes, planned by `test-plan.ts` from the recorded timings
 // (`test/timings.json`, else estimated from each file's source): longest first, the slow cases in a lane of
 // their own from the start, the component tests grouped a few files per process, the heavy
@@ -32,7 +32,7 @@
 //   `concurrencyFor` picks from this machine's CPUs (as this process may use them) and memory.
 // - --shard: the i-th of n parts of the files (from 1), each file in one part: a run spread over n machines.
 // - --changed (with browser tests asked for): run the browser files the change needs (`test-changes.ts`): every one
-//   for the base, Chord, Durable, browser harness, runner or Pi Roam's dependencies, else
+//   for the base, Chord, Durable, browser harness, runner or A-Pi Roam's dependencies, else
 //   changed files, a changed plugin's own files and those importing a changed plugin or test helper.
 //   The three hot-swap lanes run only for a change to hot swap. A browser file left out
 //   still runs its other cases. The change: --range <a..b>, else the merge base with origin/main to the working tree.
@@ -109,7 +109,7 @@ function fullPath(file: string): string {
 // Tests over other packages than package-lock.json's fail one by one, late, and say something else.
 const [notInstalled] = (await installedProblems(join(ROAM, "..", ".."))).problems;
 if (notInstalled !== undefined) {
-	console.error(`Pi Roam tests: ${notInstalled}`);
+	console.error(`A-Pi Roam tests: ${notInstalled}`);
 	process.exit(1);
 }
 
@@ -144,13 +144,13 @@ const { values, positionals } = parseArgs({
 });
 
 if (values.record && values.name.length > 0) {
-	console.error("Pi Roam tests: --record times whole files, not the cases --name chooses");
+	console.error("A-Pi Roam tests: --record times whole files, not the cases --name chooses");
 	process.exit(2);
 }
 
 if (values["slow-pages"] !== undefined) {
 	if (!(Number(values["slow-pages"]) >= 1)) {
-		console.error(`Pi Roam tests: --slow-pages takes how many times slower (6), not ${values["slow-pages"]}`);
+		console.error(`A-Pi Roam tests: --slow-pages takes how many times slower (6), not ${values["slow-pages"]}`);
 		process.exit(2);
 	}
 	process.env.PI_ROAM_PAGE_SLOWDOWN = values["slow-pages"];
@@ -200,7 +200,7 @@ const slowPool = slowJobs(slowUnits, secondsOf);
 const each = values.ungrouped || values.serial ? 0 : Number(values["component-seconds"]);
 if (!Number.isFinite(each) || each < 0 || values["component-seconds"].trim() === "") {
 	console.error(
-		`Pi Roam tests: --component-seconds takes seconds (0: a file each), not ${values["component-seconds"]}`,
+		`A-Pi Roam tests: --component-seconds takes seconds (0: a file each), not ${values["component-seconds"]}`,
 	);
 	process.exit(2);
 }
@@ -223,7 +223,9 @@ if (
 	unplanned.length > 0 ||
 	(positionals.length > 0 && values.shard === undefined && !values.changed && planned.size === 0)
 ) {
-	console.error(`Pi Roam tests: no job runs ${unplanned.length > 0 ? unplanned.join(", ") : positionals.join(", ")}`);
+	console.error(
+		`A-Pi Roam tests: no job runs ${unplanned.length > 0 ? unplanned.join(", ") : positionals.join(", ")}`,
+	);
 	process.exit(2);
 }
 /** How many jobs a file runs as when it is more than one (its slow cases and the rest): recorded once all passed. */
@@ -233,7 +235,7 @@ for (const job of [...pool, ...slowPool]) {
 }
 
 console.log(
-	`Pi Roam tests: ${files.length + browserFiles.length} files (${slow.size} with slow cases), ${componentFiles.length} component files; ` +
+	`A-Pi Roam tests: ${files.length + browserFiles.length} files (${slow.size} with slow cases), ${componentFiles.length} component files; ` +
 		`${concurrency.files} at once (browser ${concurrency.browser}, heavy ${concurrency.heavy}); ` +
 		`logs in ${logs}`,
 );
@@ -257,7 +259,7 @@ let jobCount = 0;
 const runTemp = setTestTemp(() => {
 	for (const child of running) signal(child, "SIGTERM");
 });
-// Session workers start with a Pi's own compile cache. A test may share just that cache across its fresh servers
+// Session workers start with an A-Pi's own compile cache. A test may share just that cache across its fresh servers
 // (`warmWorkers` in test/worker-cache.ts). A nested run, too, gets its own, removed with its temporary folder.
 process.env.PI_ROAM_TEST_WORKER_CACHE = join(runTemp, "worker-cache");
 mkdirSync(process.env.PI_ROAM_TEST_WORKER_CACHE, { mode: 0o700 });
@@ -309,7 +311,7 @@ function sayNotRun(): void {
 		? "ask for them with PI_ROAM_BROWSER_TESTS=1"
 		: "this machine has no Chrome or Chromium. Install one (`npx playwright install chromium`) or name its binary in " +
 			`CHROMIUM_BIN${browserFiles.length === 0 ? "" : ", and ask for the browser cases with PI_ROAM_BROWSER_TESTS=1"}`;
-	console.log(`\nPi Roam tests: NOT RUN: ${what.join(" and ")}: ${how}.`);
+	console.log(`\nA-Pi Roam tests: NOT RUN: ${what.join(" and ")}: ${how}.`);
 }
 
 /**
@@ -324,7 +326,7 @@ function placeDaemon(): void {
 	const built = spawnSync(process.execPath, [join(env, "scripts", "build-daemon.mjs")], { encoding: "utf8" });
 	if (built.status === 0) return;
 	const why = `${built.stderr}`.trim().split("\n").at(-1) ?? "";
-	console.log(`Pi Roam tests: no a-pi-env daemon (${why}): the files that need one fail`);
+	console.log(`A-Pi Roam tests: no a-pi-env daemon (${why}): the files that need one fail`);
 }
 
 /** The recorded timings at `path`; none when it is missing (every file then counts as unknown: first). */
@@ -368,7 +370,7 @@ function sharded(files: string[]): string[] {
 	if (values.shard === undefined) return files;
 	const [, index, count] = /^(\d+)\/(\d+)$/.exec(values.shard) ?? [];
 	if (index === undefined || Number(index) < 1 || Number(index) > Number(count)) {
-		console.error(`Pi Roam tests: --shard takes <i>/<n>, i from 1 to n, not ${values.shard}`);
+		console.error(`A-Pi Roam tests: --shard takes <i>/<n>, i from 1 to n, not ${values.shard}`);
 		process.exit(2);
 	}
 	return shardOf(files, secondsOf, Number(index), Number(count));
@@ -444,7 +446,7 @@ function needed(names: readonly string[], kind: string): ReadonlySet<string> {
 		}
 	};
 	const { files, allExceptLanes } = browserSelection(changedFiles(values.range), names, read);
-	console.log(`Pi Roam tests: ${files.size} of ${names.length} ${kind} files:`);
+	console.log(`A-Pi Roam tests: ${files.size} of ${names.length} ${kind} files:`);
 	if (allExceptLanes !== undefined) console.log(`  all ordinary ${kind} files: ${allExceptLanes}`);
 	for (const [file, why] of files) {
 		if (why !== allExceptLanes) console.log(`  ${file}: ${why}`);
@@ -560,7 +562,7 @@ async function runJob(job: Job): Promise<void> {
 		const kill = setTimeout(() => signal(child, "SIGKILL"), fileTimeoutMs + 10_000);
 		// A process that could not start (its `close` follows, with a code that fails the job) says why in its log.
 		child.on("error", (error) =>
-			appendFileSync(log, `✖ Pi Roam tests: the job's process failed: ${error.message}\n`),
+			appendFileSync(log, `✖ A-Pi Roam tests: the job's process failed: ${error.message}\n`),
 		);
 		child.on("close", (code, exitSignal) => {
 			clearTimeout(term);
@@ -568,7 +570,7 @@ async function runJob(job: Job): Promise<void> {
 			running.delete(child);
 			const seconds = (performance.now() - start) / 1000;
 			if (timedOut) {
-				appendFileSync(log, `\n✖ Pi Roam tests: the job ran past ${fileTimeoutMs / 1000} s and was stopped\n`);
+				appendFileSync(log, `\n✖ A-Pi Roam tests: the job ran past ${fileTimeoutMs / 1000} s and was stopped\n`);
 				endLeftovers(marker, log);
 			}
 			const ok = code === 0 && !timedOut;
@@ -599,7 +601,7 @@ function endLeftovers(marker: string, log: string): void {
 	setTimeout(escalate, GRACE_MS).unref();
 	if (leftovers.sent === 0) return;
 	const sent = `${leftovers.sent} process${leftovers.sent === 1 ? "" : "es"}`;
-	appendFileSync(log, `✖ Pi Roam tests: sent SIGTERM to ${sent} the job left running\n`);
+	appendFileSync(log, `✖ A-Pi Roam tests: sent SIGTERM to ${sent} the job left running\n`);
 }
 
 /** Adds the spec reporter's totals. Without a report (a file that exits itself), count the file as `node --test` does. */
@@ -645,7 +647,7 @@ function writeTimings(path: string): void {
 	const sorted = Object.fromEntries(Object.entries(merged).sort(([a], [b]) => (a < b ? -1 : 1)));
 	writeFileSync(`${path}.tmp`, `${JSON.stringify(sorted, null, "\t")}\n`);
 	renameSync(`${path}.tmp`, path);
-	console.log(`Pi Roam tests: recorded ${Object.keys(recorded).length} files' timings in ${path}`);
+	console.log(`A-Pi Roam tests: recorded ${Object.keys(recorded).length} files' timings in ${path}`);
 }
 
 /** A job's log file. */

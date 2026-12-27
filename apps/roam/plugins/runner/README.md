@@ -32,5 +32,5 @@ Nothing here for agents or people to call; this doc says when a session's worker
 
 ## More
 
-`a-pi:target-api` ("Plugins": the base's required plugins, `pi.runner` among them), `a-pi:sessions` ("Reaching the
+`pi:target-api` ("Plugins": the base's required plugins, `pi.runner` among them), `pi:sessions` ("Reaching the
 worker"). Related plugins: `pi.sessions` (the session workspace), `pi.control` (applies, the Plugins page).

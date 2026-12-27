@@ -1,6 +1,6 @@
-// Radius's models in Pi (`RadiusModels`), kept by the Radius thing's models switch: made in Global under a key, so
+// Radius's models in A-Pi (`RadiusModels`), kept by the Radius thing's models switch: made in Global under a key, so
 // turning the switch back on restores its id and saved model choices work again. Neither turning it off nor deleting
-// it by hand touches the Pi's sign-in or a Radius model provider with its own sign-in.
+// it by hand touches the A-Pi's sign-in or a Radius model provider with its own sign-in.
 
 import { bool, contribute, type FacetHost, method, obj, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
 import { ProviderId } from "@danik-51/a-pi-roam/v1/providers";
@@ -10,7 +10,7 @@ import { FIRST_KEPT, Kept, keepOne } from "./kept-thing.ts";
 import { radiusPlugin } from "./plugin.ts";
 
 /**
- * The switch of Radius's models in Pi (`setOn` answered once Pi follows it, `writeSwitch` once written), and their
+ * The switch of Radius's models in A-Pi (`setOn` answered once A-Pi follows it, `writeSwitch` once written), and their
  * deletion.
  */
 export const ProviderSync = radiusPlugin.local("provider-sync", {

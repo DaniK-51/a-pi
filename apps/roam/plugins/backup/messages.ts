@@ -14,7 +14,7 @@ export const messages = backupPlugin.messages({
 	en: {
 		kindTitle: "Backup",
 		tickManage: "Manage",
-		enabled: "Back up this Pi",
+		enabled: "Back up this A-Pi",
 		// Under the switch while backups are off: they can't be turned on yet.
 		enabledSoon: "Coming soon: backups can't be turned on yet.",
 		where: "Where backups go",
@@ -35,11 +35,11 @@ export const messages = backupPlugin.messages({
 		// One session's state, under its name in that sheet.
 		sessionSynced: "Backed up",
 		sessionStoppedWhy: (error: string) => `Stopped: ${error}`,
-		// This Pi's own state, under the backup's name.
+		// This A-Pi's own state, under the backup's name.
 		piSynced: "Backed up",
 		piStoppedWhy: (error: string) => `Stopped: ${error}`,
 		uploading: "Uploading",
-		// A session's or this Pi's state (one text for either subject).
+		// A session's or this A-Pi's state (one text for either subject).
 		retryingWhy: (error: string) => `Retrying: ${error}`,
 		pausedOff: "Paused: backup is off",
 		pausedNoTarget: "Paused: no place chosen",
@@ -59,17 +59,17 @@ export const messages = backupPlugin.messages({
 		useRadius: "Back up to your Radius account",
 		radiusSetup: "Sign in under Global → Radius connection to back up here.",
 		radiusOwner: "An owner must sign in under Global → Radius connection to back up here.",
-		restoreWhy: "Restore a Pi from its backup",
+		restoreWhy: "Restore an A-Pi from its backup",
 		restoreFolder: "A folder",
 		restoreOnMachine:
-			"A backup folder is on one of this Pi's machines. If it's on a machine you skipped, add that machine first.",
+			"A backup folder is on one of this A-Pi's machines. If it's on a machine you skipped, add that machine first.",
 		restoreOnlyThisDevice:
 			"Only this device is connected. If the backup is on another computer, add it first with Add a machine.",
 		restoreMachineReady: "Ready",
 		restoreMachineUnavailable: "Unavailable",
 		restoreAddMachine: "Add a machine",
 		restoreWhose: "Whose backup?",
-		restoreNone: "There is no Pi's backup there.",
+		restoreNone: "There is no A-Pi's backup there.",
 		/** Below the machine: when it last backed up (`days` before today, in the reader's zone) and its sessions. */
 		restoreDetails: (at: number | null, days: number, sessions: number) =>
 			`${
@@ -81,48 +81,48 @@ export const messages = backupPlugin.messages({
 							? `Last backed up yesterday ${formatTime(at, CLOCK)}`
 							: `Last backed up ${formatTime(at, WHEN)}`
 			} · ${sessions === 1 ? "1 session" : `${formatNumber(sessions)} sessions`}`,
-		restoreUnnamed: "A Pi",
+		restoreUnnamed: "An A-Pi",
 		restoreKey: "Recovery key",
-		restoreKeyNote: "Optional: the old Pi's recovery key keeps its logins. Without it, you sign in to each again.",
+		restoreKeyNote: "Optional: the old A-Pi's recovery key keeps its logins. Without it, you sign in to each again.",
 		restoreKeyShow: "Show",
 		restoreKeyHide: "Hide",
-		restoreKeyWrong: "That key doesn't open this backup's logins. Nothing changed: this Pi is still new.",
+		restoreKeyWrong: "That key doesn't open this backup's logins. Nothing changed: this A-Pi is still new.",
 		restoreBack: "Back",
-		restoreDone: "Restoring your Pi… This page reloads once it's ready.",
-		radiusSignedOut: "This Pi isn't signed in to Radius now.",
-		radiusOtherOrganization: "This Pi is signed in to another Radius organization than the one its backups are in.",
+		restoreDone: "Restoring your A-Pi… This page reloads once it's ready.",
+		radiusSignedOut: "This A-Pi isn't signed in to Radius now.",
+		radiusOtherOrganization: "This A-Pi is signed in to another Radius organization than the one its backups are in.",
 		noTargetType: (type: string) => `There is no backup target of type ${type} here.`,
 		badTargetSettings: (reason: string) => `These settings don't fit the backup target: ${reason}`,
 		machineUnavailable: "The machine of this folder isn't reachable now.",
 		folderMissing: (path: string) => `The folder ${path} isn't there now (a drive or share not connected?).`,
 		notAFolder: (path: string) => `${path} isn't a folder.`,
-		noAccess: (path: string) => `Pi may not write in ${path}.`,
+		noAccess: (path: string) => `A-Pi may not write in ${path}.`,
 		notAbsolute: (path: string) => `${path} isn't a full path: start it at the top of the machine's file system.`,
-		insidePiData: "A backup may not go inside Pi's own data folder.",
+		insidePiData: "A backup may not go inside A-Pi's own data folder.",
 		noTarget: "Choose where backups go first.",
-		notNewPi: "This Pi isn't new: a restore would replace what is in it.",
+		notNewPi: "This A-Pi isn't new: a restore would replace what is in it.",
 		noBackupThere: (device: string) => `There is no backup of ${device} here.`,
 		restoring: "A restore is already under way.",
 		uploadFailed: "The upload failed.",
-		stoppedDiverged: "Another Pi continued this session first: the backup's history isn't this session's.",
+		stoppedDiverged: "Another A-Pi continued this session first: the backup's history isn't this session's.",
 		stoppedBehind: "This session lost changes its backup already holds.",
 		stoppedRefused: "The backup target refused an upload.",
 		invalidTarget: "The backup target can't be used until you change it.",
 		catchUpFailed: "This session couldn't be backed up for 7 days. Opening it tries again.",
-		restoreCancelled: "The restore was canceled. Nothing changed: this Pi is still new.",
-		restoreFailed: "The restore failed. Nothing changed: this Pi is still new.",
-		restoreStaged: "The restore is done: Pi restarts into it.",
-		restoreReloaded: "The restore stopped: the backup plugin was reloaded. Nothing changed: this Pi is still new.",
+		restoreCancelled: "The restore was canceled. Nothing changed: this A-Pi is still new.",
+		restoreFailed: "The restore failed. Nothing changed: this A-Pi is still new.",
+		restoreStaged: "The restore is done: A-Pi restarts into it.",
+		restoreReloaded: "The restore stopped: the backup plugin was reloaded. Nothing changed: this A-Pi is still new.",
 		restoreStuck:
-			"The restore failed after marking the restored Pi, and the mark couldn't be removed. Pi takes no changes now, and its next start may become the restored Pi.",
+			"The restore failed after marking the restored A-Pi, and the mark couldn't be removed. A-Pi takes no changes now, and its next start may become the restored A-Pi.",
 		restorePulling: (done: number, total: number) =>
 			total === 0
-				? "Restoring your Pi…"
-				: `Restoring your Pi… ${formatNumber(done)} of ${formatNumber(total)} sessions`,
+				? "Restoring your A-Pi…"
+				: `Restoring your A-Pi… ${formatNumber(done)} of ${formatNumber(total)} sessions`,
 		restoreElsewhere: "Changes made elsewhere during the restore aren't kept.",
 		restoreCancel: "Cancel",
 		notSupervised:
-			"Nothing would start this Pi again after the restore: it runs in the foreground (a-pi-roam server). Start it with a-pi-roam start, then restore.",
+			"Nothing would start this A-Pi again after the restore: it runs in the foreground (a-pi-roam server). Start it with a-pi-roam start, then restore.",
 	},
 });
 

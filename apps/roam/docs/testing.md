@@ -198,7 +198,7 @@ What each helper sets up. Its options and what it answers are in its doc comment
 
 | Helper | From | What is real |
 | --- | --- | --- |
-| `testPlugin(root, { kind: "server" } \| { kind: "worker", session }, ctx)` | `/v1/testing` | one facet, built as a A-Pi builds it, beside the base's core; other plugins as `stubs` |
+| `testPlugin(root, { kind: "server" } \| { kind: "worker", session }, ctx)` | `/v1/testing` | one facet, built as an A-Pi builds it, beside the base's core; other plugins as `stubs` |
 | `kindServer(plugin, Kind, ctx, beside?)` | `/v1/testing` | a kind's server part beside the things layer (places, things, roles) on SQLite |
 | `testServer(options, ctx)` | `/v1/testing` | a whole A-Pi in the test's process, with real workers, `apply`, `restart` and clients |
 | `testHarness(server, { plugins }, ctx)` | `/v1/testing` | a session's worker with a faux model the test drives (`respond`) and reads (`results`, `sections`) |
@@ -280,7 +280,7 @@ What the tests of a plugin cover, and how. Other files cite these by number.
 9. **Serial and loaded.** The suite passes with `--serial`, and with two runs at once.
 10. **No leaks.** A failed case still closes what it opened (`afterEach`, `finally`). A folder goes only after the
     server in it closed: `t.after` runs the earliest step first, so give a case's steps to `atEnd` (`test/case-end.ts`),
-    which runs the newest first; `caseFolder` there makes a folder with its removal, and a A-Pi of your own data directory
+    which runs the newest first; `caseFolder` there makes a folder with its removal, and an A-Pi of your own data directory
     gets `compiledCodeApart` (it writes compiled code even once closed). A terminal outlives its server: end the test's
     own with `closeTerminalTest` (`plugins/terminals/test/kept-terminals.ts`).
 11. **A reviewer's reproduction becomes a test.**
@@ -442,8 +442,8 @@ afterEach(() => n.close());
 it("denies Leo once his None row on the document lands: live on the same hold", async () => {
 	const leo = await n.person("Leo");
 	const document = await documentIn();
-	await n.holding(leo, n.a-pi, document, async (ref, ctx) => {
-		await n.role(n.a-pi, document, { kind: "person", person: leo.person }, "none");
+	await n.holding(leo, n.pi, document, async (ref, ctx) => {
+		await n.role(n.pi, document, { kind: "person", person: leo.person }, "none");
 		await until(
 			ref.state,
 			(state) => state.kind === "failed" && state.cause.kind === "denied",

@@ -84,8 +84,8 @@ describe.skipIf(sshd === undefined)("SSH bootstrap", () => {
 	const dataHome = join(root, "share");
 	const tools =
 		process.platform === "darwin"
-			? join(home, "Library", "Application Support", "Pi", "tools")
-			: join(home, ".local", "share", "pi", "tools");
+			? join(home, "Library", "Application Support", "A-Pi", "tools")
+			: join(home, ".local", "share", "a-pi", "tools");
 	let server: ChildProcess | undefined;
 	let target: SshTarget;
 

@@ -1,4 +1,4 @@
-// Undoes each preference storage rule in a copy of Pi Roam; the contract tests must catch it.
+// Undoes each preference storage rule in a copy of A-Pi Roam; the contract tests must catch it.
 
 import { mutate } from "../../../test/mutate.ts";
 

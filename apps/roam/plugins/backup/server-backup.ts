@@ -1,6 +1,6 @@
 // The server's own store backed up (the session index and the rest of its data), by the server straight to the target.
-// Its outbox turns on once the Pi is backed up and never off again (off would drop the commits it recorded). Its name
-// at the target is `server-<device id>`: two Pis backing up to one account never meet. Its status stays in memory:
+// Its outbox turns on once the A-Pi is backed up and never off again (off would drop the commits it recorded). Its name
+// at the target is `server-<device id>`: two A-Pis backing up to one account never meet. Its status stays in memory:
 // stored, every upload would be a commit, and that commit another upload. Paused or stopped, the 30-day drop of
 // `pause.ts` holds here too.
 //

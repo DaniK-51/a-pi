@@ -67,7 +67,7 @@ at each call:
   (plugin.json, a starter kind with a view and two tests, README, CHANGELOG, tsconfig and Biome config) and installs it
   as a folder source, as `a-pi-roam plugin new`. Answers `{ kind: "made", folder, files, install, lines, failed }`, or
   `{ kind: "replaced", folder }` when the control object was replaced before it answered (the folder may have been
-  made: check it, never make it again). Read `pi__docs__tools__read({ doc: "a-pi:writing-plugins" })` first.
+  made: check it, never make it again). Read `pi__docs__tools__read({ doc: "pi:writing-plugins" })` first.
 
 ```ts
 // after editing a plugin's files
@@ -122,6 +122,6 @@ one again); on Windows the first time from a terminal outside the A-Pi (`docs/ba
 
 ## More
 
-`a-pi:target-api` sections "The control plugin's tools: apply, restart, config and plugin sources", "Plugins" and
-"Plugin sources"; `a-pi:plugins` (where plugins come from, on and off); `a-pi:writing-plugins` (a new plugin). Related:
+`pi:target-api` sections "The control plugin's tools: apply, restart, config and plugin sources", "Plugins" and
+"Plugin sources"; `pi:plugins` (where plugins come from, on and off); `pi:writing-plugins` (a new plugin). Related:
 `pi.docs` (the plugins' docs and states), `pi.chrome` (the Plugins page).

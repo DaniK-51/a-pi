@@ -1,5 +1,5 @@
 // The agent to agent plugin's server tests' world: the sessions plugin on a kind server (`sessionsServer`) with this
-// plugin's server facet beside it, so its seeded thing is in Pi and real sessions, places, overrides, hides, roles and
+// plugin's server facet beside it, so its seeded thing is in A-Pi and real sessions, places, overrides, hides, roles and
 // Private make the networks; and the calls as a session's agents make them (holding the thing in effect as the
 // session's worker), or as a person; a session's inbox as either holds it.
 
@@ -28,11 +28,11 @@ export type Messages = Reference<(typeof MessagesKind)["contract"]>;
 /** The test world (see the file's head). */
 export type A2AWorld = {
 	readonly s: SessionsServer;
-	/** The seeded thing in Pi: the outer network. */
+	/** The seeded thing in A-Pi: the outer network. */
 	readonly global: MessagesId;
-	/** Makes place `name` below `parent` (Pi by default). */
+	/** Makes place `name` below `parent` (A-Pi by default). */
 	place(name: string, parent?: WorkspaceId): Promise<WorkspaceId>;
-	/** Makes session `name` below `parent` (Pi by default), Private when `private`. */
+	/** Makes session `name` below `parent` (A-Pi by default), Private when `private`. */
 	session(name: string, parent?: WorkspaceId, options?: { readonly private?: boolean }): Promise<SessionId>;
 	/** Makes an agent to agent thing at `place` (Override here), its switches in `disabled` off. */
 	override(place: WorkspaceId, disabled?: readonly string[]): Promise<MessagesId>;

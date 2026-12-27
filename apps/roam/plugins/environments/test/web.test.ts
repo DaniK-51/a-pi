@@ -1,5 +1,5 @@
 // The environments plugin's page side (`web.tsx`, `contract.web.ts`) in a browser on the real store: at a phone's
-// width, This device, seeded fixed in Pi by the plugin, shows in Pi's Settings (its Here rows) with its title and icon;
+// width, This device, seeded fixed in A-Pi by the plugin, shows in A-Pi's Settings (its Here rows) with its title and icon;
 // its own Settings face has no Share (a machine is shared through its place: the machines' interface face) and its 🔒
 // line under the head; `useMachines` answers the machines the person is let in on where they are present, by name,
 // nothing where they are not. The desktop's run of This device, in a page of the component alone: `web.component.test.tsx`. Skipped
@@ -30,11 +30,11 @@ function thisDevice(w: PageWorld): Promise<string> {
 }
 
 describe("the environments plugin's page side", { skip: BROWSER_SKIP }, () => {
-	it("This device in Pi's Settings and its own (phone)", async () => {
+	it("This device in A-Pi's Settings and its own (phone)", async () => {
 		const w = await pageWorld({ plugins: [THINGS_PROBE], as: "owner", viewport: PHONE });
 		try {
 			const device = await thisDevice(w);
-			// Pi's Settings face: its Here rows (one machine: the thing's own row).
+			// A-Pi's Settings face: its Here rows (one machine: the thing's own row).
 			await w.probe("settings", { w: w.pi });
 			await w.shows(`[data-things-row="${device}"]`);
 			const row = await w.page.browser.evaluate(

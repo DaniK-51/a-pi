@@ -65,14 +65,14 @@ afterEach(async () => {
 });
 
 /**
- * Writes skill `name` with `frontmatter`'s lines and `body` in `skills`, the working folder's `.pi/skills` unless given;
+ * Writes skill `name` with `frontmatter`'s lines and `body` in `skills`, the working folder's `.a-pi/skills` unless given;
  * its file's path.
  */
 async function putSkill(
 	name: string,
 	frontmatter: string,
 	body = "Do it.\n",
-	skills = join(work, ".pi/skills"),
+	skills = join(work, ".a-pi/skills"),
 ): Promise<string> {
 	const path = join(skills, name, "SKILL.md");
 	await mkdir(dirname(path), { recursive: true });
@@ -125,11 +125,16 @@ describe("a mentioned skill", () => {
 
 	it("expands the user's skill of a name the project has too while the project switch is off", async () => {
 		await putSkill("review", "description: The project's review.", "The project's.\n");
-		await putSkill("review", "description: The user's review.", "The user's.\n", join(t!.home, ".config/pi/skills"));
+		await putSkill(
+			"review",
+			"description: The user's review.",
+			"The user's.\n",
+			join(t!.home, ".config/a-pi/skills"),
+		);
 		assert.match(textOf(await expanded("review")), /The project's\./, "the project's first");
 		const one = await t!.host.get(OneThing, { kind: SkillsKind.name }, context);
 		// The seeded thing of the skills kind.
-		const thing = (await until(one.thing, (id) => id !== "", within("Pi's skills", context))) as SkillsId;
+		const thing = (await until(one.thing, (id) => id !== "", within("A-Pi's skills", context))) as SkillsId;
 		await (await t!.host.get(SkillsStore, {}, context)).set({ thing, switches: { project: false } }, context);
 		await eventually(
 			async () => textOf(await expanded("review")),

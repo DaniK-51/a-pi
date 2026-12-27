@@ -1,4 +1,4 @@
-// Pi Roam's API v1 for web facets (`@danik-51/a-pi-roam/v1/web`, target §18-§21): what a plugin's pages use, one
+// A-Pi Roam's API v1 for web facets (`@danik-51/a-pi-roam/v1/web`, target §18-§21): what a plugin's pages use, one
 // instance per page. What only the base's component implementations and the page host use is `/v1/web/kit`. Browser
 // only.
 
@@ -24,11 +24,11 @@ export type { ConversationView, EntryRecord, LiveState } from "@danik-51/a-pi-du
 // Durable's client-side transcript (run time: a page facet can't import Durable): what a page holds of a conversation,
 // every view merged into it and earlier pages and gaps loaded through it (the transcript plugin's rows read its items).
 export { ConversationTranscript, type EntryLoader, type TranscriptItem } from "@danik-51/a-pi-durable";
-// Chord's React bindings a page uses beside Pi Roam's holds: the host, member watches and events, registries, messages.
+// Chord's React bindings a page uses beside A-Pi Roam's holds: the host, member watches and events, registries, messages.
 // Chord's `useHold`, `useLive`, `useRefState` and `usePageState` are not the page's: a page holds through `useHeld`
 // (a `Hold`), and keeps state across a plugin reload in a page slot (`pageSlot`).
 export { useEvents, useHost, useMessages, useRegistry, useWatch } from "@danik-51/chord/react";
-// The icons Pi Roam offers web facets, by name: Elanor's whole set would weigh 695 KB gzipped in every page, so a
+// The icons A-Pi Roam offers web facets, by name: Elanor's whole set would weigh 695 KB gzipped in every page, so a
 // plugin imports icons from here (one outside the set fails its type check) and a new one is an API addition.
 export { AddIcon } from "@earendil-works/elanor-icons-react/add";
 export { AppsIcon } from "@earendil-works/elanor-icons-react/apps";
@@ -263,7 +263,7 @@ export {
 	slotOf,
 	usePageSlot,
 } from "./web/page-slot.ts";
-// The Pi mark, the pixel π: Home in the corner button's menu and the apps sheet, and the coding app's start.
+// The A-Pi mark, the pixel π: Home in the corner button's menu and the apps sheet, and the coding app's start.
 export { PiMark } from "./web/pi-mark.ts";
 export { type Popup, usePopup } from "./web/popup.ts";
 export {

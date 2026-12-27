@@ -144,7 +144,7 @@ afterEach(async () => {
 	await k.close();
 });
 
-/** A tally in Pi, Ann a Participant on it. */
+/** A tally in A-Pi, Ann a Participant on it. */
 async function tallyOfAnn(): Promise<ThingId> {
 	const thing = await k.thingIn(k.pi);
 	await k.role(k.pi, thing, { kind: "person", person: ann.person }, "participant");
@@ -369,14 +369,14 @@ async function runningIncrement(
 	return { go: go.resolve, refused };
 }
 
-/** A score in Pi, Ann a Viewer on it. */
+/** A score in A-Pi, Ann a Viewer on it. */
 async function scoreOfAnn(): Promise<ThingId> {
 	const score = await k.things.make({ kind: Score.name, name: "Score", workspace: k.pi, input: {}, by: BY }, context);
 	await k.role(k.pi, score, { kind: "person", person: ann.person }, "viewer");
 	return score;
 }
 
-/** Runs `fn` with Ann holding score `score` in Pi. */
+/** Runs `fn` with Ann holding score `score` in A-Pi. */
 function holdingScore<T>(
 	score: ThingId,
 	fn: (ref: Reference<typeof Score.contract>, ctx: Ctx<PiRoamPrincipal>) => Promise<T>,

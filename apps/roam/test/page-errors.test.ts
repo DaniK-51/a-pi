@@ -1,4 +1,4 @@
-// The errors Pi's page hits while it runs (`src/web/page-errors.ts`, `src/page-errors-store.ts`) in a browser, with a
+// The errors A-Pi's page hits while it runs (`src/web/page-errors.ts`, `src/page-errors-store.ts`) in a browser, with a
 // probe plugin in the user root (`probeSource`: a page hold that renders nothing, and on the window's
 // `page-errors-probe` event throws while rendering, throws in the handler, rejects a promise nobody awaits, or
 // reports through `reportError`): each reaches the plugins view's `pageErrors` under the probe, at its file and line,

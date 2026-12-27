@@ -1,4 +1,4 @@
-// A key Pi makes (`managed-key.ts`): OpenSSH reads its private key (`ssh-keygen -y` derives the same public key from
+// A key A-Pi makes (`managed-key.ts`): OpenSSH reads its private key (`ssh-keygen -y` derives the same public key from
 // it), its public key is an `authorized_keys` line with the comment, and each make is a new key.
 
 import assert from "node:assert/strict";
@@ -10,7 +10,7 @@ import { describe, it } from "node:test";
 import "@danik-51/a-pi-roam/v1";
 import { makeManagedKey } from "../managed-key.ts";
 
-describe("a key Pi makes", () => {
+describe("a key A-Pi makes", () => {
 	it("is an ed25519 key OpenSSH reads, its public key an authorized_keys line, new each time", async () => {
 		const key = makeManagedKey("a-pi-roam-ssh-test");
 		assert.match(key.publicKey, /^ssh-ed25519 [A-Za-z0-9+/]+=* a-pi-roam-ssh-test$/);

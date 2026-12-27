@@ -1,11 +1,11 @@
 // Discovery's choice of which plugins load (`src/selection-hook.ts`): each chosen row's switch from the rule and its
 // choice for Chord (a selected plugin loads, required when its switch is; any other is excluded with why); a refused
-// row is excluded with its refusal, a copy the Pi's own shadows with what shadows it, and a copy Chord shadowed gets
-// no choice; a refused folder of a root required as a whole refuses the discovery, but for Pi's own plugins, whose
+// row is excluded with its refusal, a copy the A-Pi's own shadows with what shadows it, and a copy Chord shadowed gets
+// no choice; a refused folder of a root required as a whole refuses the discovery, but for A-Pi's own plugins, whose
 // refused folder the required set judges; the required set, while no step gives one, is a required root's chosen
 // plugins; the steps' places run in order; the judgement is found again by the choices Chord installed; a discovery that can't be judged
-// is refused before Chord installs it. Then on Pi Roam's real server: a plugin off by its manifest's default is listed
-// off and never loaded, and one on loads; a shared copy of a folder the Pi's own root has too is listed shadowed by it.
+// is refused before Chord installs it. Then on A-Pi Roam's real server: a plugin off by its manifest's default is listed
+// off and never loaded, and one on loads; a shared copy of a folder the A-Pi's own root has too is listed shadowed by it.
 
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
@@ -24,8 +24,8 @@ import { PluginStateStore } from "../src/selection-store.ts";
 import { recording } from "./observer.ts";
 import { onlyBuiltIns } from "./support.ts";
 
-/** The Pi's file. */
-const PI_JSON: ConfigSource = { kind: "file", path: "/home/ana/.config/pi/server/default/pi.json" };
+/** The A-Pi's file. */
+const PI_JSON: ConfigSource = { kind: "file", path: "/home/ana/.config/a-pi/server/default/pi.json" };
 
 /** No switch set anywhere. */
 const NO_INPUTS: SelectionInputs = { denied: new Map(), file: { off: new Map(), on: new Map() }, switches: new Map() };
@@ -76,7 +76,7 @@ describe("which discovered plugins load", () => {
 		);
 	});
 
-	it("refuses a discovery with a refused folder of a root required as a whole but Pi's own: it runs every folder or none", async () => {
+	it("refuses a discovery with a refused folder of a root required as a whole but A-Pi's own: it runs every folder or none", async () => {
 		const rows = [
 			row("chrome", "pi.chrome", { rootRequired: true }),
 			row("copy", "acme.copy", { rootRequired: true, refused: true }),
@@ -87,7 +87,7 @@ describe("which discovered plugins load", () => {
 		);
 	});
 
-	it("leaves a refused folder of Pi's own plugins to the required set: excluded with why, the discovery kept", async () => {
+	it("leaves a refused folder of A-Pi's own plugins to the required set: excluded with why, the discovery kept", async () => {
 		const shipped: PluginRow = {
 			...row("copy", "pi.copy", { rootRequired: true, refused: true }),
 			origin: "earendil",
@@ -99,7 +99,7 @@ describe("which discovered plugins load", () => {
 		assert.deepEqual(choices.get("copy"), { kind: "exclude", reason: "plugin.json: refused" });
 	});
 
-	it("excludes a folder shadowed by the Pi's own copy of its name, saying by which", async () => {
+	it("excludes a folder shadowed by the A-Pi's own copy of its name, saying by which", async () => {
 		const shared: PluginRow = {
 			...row("polls-shared", "acme.polls"),
 			verdict: { kind: "shadowed", by: { kind: "row", plugin: ids.pluginPath("polls"), root: "/own" } },
@@ -179,7 +179,7 @@ describe("which discovered plugins load", () => {
 	});
 });
 
-describe("which plugins load on Pi Roam's server", () => {
+describe("which plugins load on A-Pi Roam's server", () => {
 	it("a plugin off by its manifest's default is listed off and never loaded; one on loads", async (t) => {
 		const server = await testServer({ plugins: [], leaveOut: onlyBuiltIns(), bases: "installed" }, context);
 		t.after(() => server.close(context));
@@ -261,7 +261,7 @@ describe("which plugins load on Pi Roam's server", () => {
 		);
 	});
 
-	it("lists the shared copy of a folder the Pi's own root has too, shadowed by the Pi's own row", async (t) => {
+	it("lists the shared copy of a folder the A-Pi's own root has too, shadowed by the A-Pi's own row", async (t) => {
 		const sharedRoot = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-shared-")));
 		t.after(() => rm(sharedRoot, { recursive: true, force: true }));
 		const server = await testServer(
@@ -282,7 +282,7 @@ describe("which plugins load on Pi Roam's server", () => {
 				[sharedRoot, { kind: "shadowed", by: { kind: "row", plugin: "polls", root: own } }, "acme.polls"],
 			],
 		);
-		assert.equal(view.rows().byPath(ids.pluginPath("polls"))?.root, own, "the Chord name's row is the Pi's own");
+		assert.equal(view.rows().byPath(ids.pluginPath("polls"))?.root, own, "the Chord name's row is the A-Pi's own");
 		assert.equal(view.rows().byName(ids.plugin("acme.polls")), undefined, "a shadowed copy holds no name");
 	});
 

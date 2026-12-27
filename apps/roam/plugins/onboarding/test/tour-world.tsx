@@ -1,4 +1,4 @@
-// The tour's component tests' world: the owner's real Pi as a first start seeds it (Session defaults, coding tools,
+// The tour's component tests' world: the owner's real A-Pi as a first start seeds it (Session defaults, coding tools,
 // AGENTS.md files, skills, This device, a backup), a test model provider in Global where a case wants one, its first
 // model Session defaults' unless said. A file on it names the provider's plugin:
 // `// roam-test: plugins src/api/v1/testing/faux-model-provider`.
@@ -25,7 +25,7 @@ export const modelOf = (provider: ProviderId, model: "faux-1" | "faux-thinking" 
 	thinking: model === "faux-1" ? "off" : "low",
 });
 
-/** The Pi's thing of `Kind` its first start made. */
+/** The A-Pi's thing of `Kind` its first start made. */
 export async function seeded<K extends AnyKind>(page: ComponentPage, Kind: K): Promise<IdOf<K>> {
 	const row = (await page.things.placesIn(page.pi)).find(({ kind }) => kind === Kind.name);
 	if (row === undefined) throw new Error(`no ${Kind.name} in Global`);

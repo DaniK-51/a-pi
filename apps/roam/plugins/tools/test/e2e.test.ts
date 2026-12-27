@@ -3,8 +3,8 @@
 // edit and bash directly, writes a file, edits it, reads it and runs a command on it, and the files change on disk; a
 // script calls `tools.read` and gets its value; `read` of a 3000x2000 PNG answers it fitted (the worker's image
 // processor); Bash switched off (the thing's `disabled`), the next request offers no `bash` and the others stay, and on
-// again it comes back; no coding tools held, none is offered (code mode stays: Pi's code mode thing is held throughout); a nearer coding tools thing (a session's own, only Read
-// on) replaces Pi's whole, and Pi's come back without it. The held things are the fixture's, as the sessions
+// again it comes back; no coding tools held, none is offered (code mode stays: A-Pi's code mode thing is held throughout); a nearer coding tools thing (a session's own, only Read
+// on) replaces A-Pi's whole, and A-Pi's come back without it. The held things are the fixture's, as the sessions
 // plugin's holding publishes them, their references stand-ins with a live state, Use granted and a `disabled` the test
 // sets.
 
@@ -61,7 +61,7 @@ const DEVICE_HELD = {
 	granted: new Set(["work"]),
 } as unknown as HeldThing;
 
-/** The machine part's slot: the holding's machines for the environments plugin's part, named as a Pi names it. */
+/** The machine part's slot: the holding's machines for the environments plugin's part, named as an A-Pi names it. */
 const MACHINES_SLOT = interfaceSlot(Machine.name, "environments");
 
 /** What the agents' Use grants on a coding tools thing: Use, the Read it gives, and the switches. */
@@ -89,7 +89,7 @@ const toolsHeld = (thing: CodingToolsId, disabled: Writable<readonly CodingTool[
 		granted: USE,
 	}) as unknown as HeldThing;
 
-/** Pi's code mode as the holding gives it, on with Durable's budget, Use granted: scripts can call the tools. */
+/** A-Pi's code mode as the holding gives it, on with Durable's budget, Use granted: scripts can call the tools. */
 const CODEMODE_HELD = {
 	thing: ids.thing("codemode-pi", CodemodeKind),
 	workspace: ids.workspace("w1"),
@@ -131,7 +131,7 @@ function holdTools(world: HarnessWorld, tools: readonly HeldThing[]): void {
 	);
 }
 
-/** Pi's coding tools thing, from above. */
+/** A-Pi's coding tools thing, from above. */
 const PI_TOOLS = ids.thing("coding-tools-pi", CodingToolsKind);
 
 let world: HarnessWorld | undefined;
@@ -144,7 +144,7 @@ afterEach(async () => {
 	folder = undefined;
 });
 
-/** A world holding Pi's coding tools (`switches[0]`, every tool on), working in a fresh folder on This device. */
+/** A world holding A-Pi's coding tools (`switches[0]`, every tool on), working in a fresh folder on This device. */
 async function codingWorld(): Promise<{ world: HarnessWorld; harness: OpenHarness; folder: string }> {
 	folder = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-tools-e2e-")));
 	world = await harnessWorld(context, {
@@ -243,7 +243,7 @@ describe("the coding tools in the harness", () => {
 		assert.deepEqual(world.errors, []);
 	});
 
-	it("gives the nearest coding tools' tools alone: a session's own with only read on, then Pi's four again", async () => {
+	it("gives the nearest coding tools' tools alone: a session's own with only read on, then A-Pi's four again", async () => {
 		const { harness, folder, world } = await codingWorld();
 		switches[1]!.set(["write", "edit", "bash"]);
 		holdTools(world, [

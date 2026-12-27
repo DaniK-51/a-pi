@@ -28,7 +28,7 @@ import { InterfaceHeadings, ThingPages, WorkspacePages, workspacePage } from "./
 import { serveViewRegistries } from "./views.ts";
 import { Pi } from "./workspace.ts";
 
-/** The things layer on the page, a core facet of the base's page: its registries, texts and Pi's look. */
+/** The things layer on the page, a core facet of the base's page: its registries, texts and A-Pi's look. */
 export const thingsPageFacet = defineFacet((host, self) => {
 	servePageRegistries(host, self);
 	pageHold(self, DefaultAppHold);

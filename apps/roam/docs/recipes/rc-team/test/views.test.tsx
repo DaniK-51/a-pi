@@ -1,4 +1,4 @@
-// The team's board, sessions and documents views in a page of a real browser on a real Pi, each drawn as its host draws it
+// The team's board, sessions and documents views in a page of a real browser on a real A-Pi, each drawn as its host draws it
 // (the team held): a list whose hold failed shows the failure's own words, never Not available; the documents say where
 // each one is, a hidden team's too. The team's rows offer Move to only where the reader has Move on the team. Run with
 // `node --import @danik-51/a-pi-roam/v1/testing/register --test ./test/views.test.tsx`.

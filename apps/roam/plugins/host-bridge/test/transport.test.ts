@@ -1,6 +1,6 @@
 // The transports (`transport.ts`): their own rules in Node on a fake page (`fake-page.ts`), framed (a parent of another
 // origin standing in for the shell's window) and an app's channel; and in Chromium (only when asked:
-// `PI_ROAM_BROWSER_TESTS=1` with `CHROMIUM_BIN`), on Pi Roam's real server, who is a host, what a framed page takes,
+// `PI_ROAM_BROWSER_TESTS=1` with `CHROMIUM_BIN`), on A-Pi Roam's real server, who is a host, what a framed page takes,
 // and its `bye`.
 
 import assert from "node:assert/strict";
@@ -50,7 +50,7 @@ class Port {
 function message(kind: "hello" | "bye" | "route" | "ready"): PageMessage {
 	switch (kind) {
 		case "route":
-			return { kind, version: VERSION, key: "/w/pi/settings", title: "Pi Roam", entry: "replace" };
+			return { kind, version: VERSION, key: "/w/pi/settings", title: "A-Pi Roam", entry: "replace" };
 		case "hello":
 			return { kind, version: VERSION, appearance: "system" };
 		case "ready":
@@ -349,7 +349,7 @@ describe("the transports in a browser", { skip: BROWSER_SKIP }, () => {
 		});
 
 		it("gives a parent of the page's own origin nothing", async () => {
-			// Pi Roam's page framing Pi Roam's page: the parent records what its frame posts.
+			// A-Pi Roam's page framing A-Pi Roam's page: the parent records what its frame posts.
 			await browser.open(`${pi.origin}${pi.page}`);
 			await browser.evaluate(`(() => {
 				window.__fromFrame = [];

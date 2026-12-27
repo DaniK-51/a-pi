@@ -1,4 +1,4 @@
-// The Pi's own Radius credential (`RadiusCredential`): the Secrets token the Pi signed in to Radius with, and one
+// The A-Pi's own Radius credential (`RadiusCredential`): the Secrets token the A-Pi signed in to Radius with, and one
 // request's auth from it, refreshed through a-pi-ai under the row's lease as a model provider's is.
 // The sign-in serializes its choices and gives each a fresh `signIn` id: only that choice's authorization is answered.
 // As it opens, every secret of the Radius thing but the selected one goes (a replacement or an interrupted sign-in put
@@ -41,7 +41,7 @@ import { Secrets, valueUnavailable, withSecret } from "@danik-51/a-pi-roam/v1/se
 import { radiusPlugin } from "./plugin.ts";
 import { radiusProviderLoader } from "./radius-provider.ts";
 
-/** The Pi's Radius credential, server-only: see the file's head. */
+/** The A-Pi's Radius credential, server-only: see the file's head. */
 export const RadiusCredential = radiusPlugin.local("credential", {
 	version: 1,
 	params: {},
@@ -58,7 +58,7 @@ export const RadiusCredential = radiusPlugin.local("credential", {
 		settle: method(obj({ token: str(), change: CredentialChange }), bool()),
 		/**
 		 * Sign-in `signIn`'s a-pi-ai credential, plaintext, for a restore's carry-over (`restore-carry-over.ts`); `null`
-		 * once it is not current or its secret can't be read here (a restored Pi's, sealed with the old machine's key).
+		 * once it is not current or its secret can't be read here (a restored A-Pi's, sealed with the old machine's key).
 		 */
 		credential: method(obj({ signIn: str({ min: 1 }) }), union([unknown(), nul()])),
 		/**
@@ -236,7 +236,7 @@ export function serveCredential(host: FacetHost<PiRoamPrincipal>): void {
 	);
 }
 
-/** Whether `error` says the credential's secret can't be read on this Pi (`valueUnavailable`), or is not JSON. */
+/** Whether `error` says the credential's secret can't be read on this A-Pi (`valueUnavailable`), or is not JSON. */
 function unreadable(error: unknown): boolean {
 	return error instanceof SyntaxError || valueUnavailable(error);
 }

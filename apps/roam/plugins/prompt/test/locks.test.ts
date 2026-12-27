@@ -1,6 +1,6 @@
-// Pi's prompt switches locked from the Pi's own `pi.json` through the real prompt plugin (its server facet beside the
+// A-Pi's prompt switches locked from the A-Pi's own `pi.json` through the real prompt plugin (its server facet beside the
 // things plugin's, a real config reader): AGENTS.md files, skills and prompt templates each locked with one switch off
-// come in force; a reload of the prompt plugin while an Editor holds Pi's AGENTS.md files gates each kind's new
+// come in force; a reload of the prompt plugin while an Editor holds A-Pi's AGENTS.md files gates each kind's new
 // registration and puts it in force again, the holder reading the locked switch without Edit throughout and server
 // code's divergent write refused after.
 
@@ -24,7 +24,7 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 /** The three locked kinds. */
 const LOCKED = [AgentsFilesKind.name, SkillsKind.name, TemplatesKind.name];
 
-/** The Pi's own `pi.json`: each kind locked with one switch off. */
+/** The A-Pi's own `pi.json`: each kind locked with one switch off. */
 const PI_JSON = {
 	kinds: {
 		[AgentsFilesKind.name]: { value: { workingFolder: false }, lock: true },
@@ -60,11 +60,11 @@ afterEach(async () => {
 	await rm(admin, { recursive: true, force: true });
 });
 
-describe("Pi's prompt switches locked from the files", () => {
-	it("stay locked across a reload of the prompt plugin while an Editor holds Pi's AGENTS.md files", async () => {
+describe("A-Pi's prompt switches locked from the files", () => {
+	it("stay locked across a reload of the prompt plugin while an Editor holds A-Pi's AGENTS.md files", async () => {
 		const one = await n.host.get(OneThing, { kind: AgentsFilesKind.name }, context);
 		const files = ids.thing(
-			await until(one.thing, (id) => id !== "", within("Pi's AGENTS.md files", context)),
+			await until(one.thing, (id) => id !== "", within("A-Pi's AGENTS.md files", context)),
 			AgentsFilesKind,
 		);
 		one.release();

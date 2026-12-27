@@ -138,7 +138,7 @@ The missing piece is a way for the outside world to hand a value to a task that 
 function defineSignal<S extends object>(definition: {
   readonly name: string; // unique like a task kind; no "/"
   readonly version: number;
-  readonly schema: S; // a a-pi-schema schema of a JSON value (no bigint(), no bytes()); the value type is Static<S>
+  readonly schema: S; // an a-pi-schema schema of a JSON value (no bigint(), no bytes()); the value type is Static<S>
   readonly migrate?: (value: JsonValue, fromVersion: number) => Static<S>;
 }): SignalToken<Static<S>>;
 
@@ -881,7 +881,7 @@ format (faux provider, memory storage, printed results), after `37-harness-regis
 |---|---|
 | `TaskState` | `sleeping`: `until?`, `signals?`; `waiting`: `policy: "any"`; `pending`/`running`: `wake?` |
 | `WakeReason` | `time` \| `expired` \| `signal` (name, key) \| `tasks` (ended); the existing `Wake` is unchanged |
-| signals | `defineSignal({ name, version, schema, migrate? })` over a a-pi-schema schema; `token.key(key)` |
+| signals | `defineSignal({ name, version, schema, migrate? })` over an a-pi-schema schema; `token.key(key)` |
 | delivery | `harness.signal(taskId, token, key, value, context)`, `tx.signal(taskId, token, key, value)`: `delivered` \| `duplicate` \| `invalid` \| `closed` \| `not_found` |
 | reading | `readSignal(token, key, context)` on `TaskRuntime`, `HookApi`, `ToolExecutionApi`: `{ value }` \| `{ expired: true }` \| undefined |
 | tools | `execute()` may return `{ sleep }` or `{ wait }`; `api.wake`, `api.checkpoint`; `cancel?(args, api, context)`; `defineTool<TParameters, TDetails, C>` |

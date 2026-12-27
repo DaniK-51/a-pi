@@ -1,6 +1,6 @@
 // The ports plugin on the server (`ports-kind.ts`, `forwards-on.ts`, `machine-carrier.ts`, `owner.ts`) on a test
 // server with the test carrier (`test/plugins/ports-carrier`: a box machine it carries, a bare one none carries): the one
-// port forwards thing in Pi; an owner opens, makes public and closes a forward through it, recorded as theirs, an Admin
+// port forwards thing in A-Pi; an owner opens, makes public and closes a forward through it, recorded as theirs, an Admin
 // who is no owner is refused; a machine's forwards show live to a reader with Read who sees the machine, and stop once
 // their Read on port forwards goes; a machine whose kind carries no forwards shows none and refuses an open, saying so;
 // the carrier's unavailable status is shown as it says it.
@@ -66,7 +66,7 @@ afterEach(async () => {
 	assert.deepEqual(errors, []);
 });
 
-/** A machine of `kind` made in Pi. */
+/** A machine of `kind` made in A-Pi. */
 async function machine(kind: KindName): Promise<MachineId> {
 	// The make made a machine of that kind.
 	return (await things.make(
@@ -85,7 +85,7 @@ async function refusedAs(promise: Promise<unknown>, key: string, what: string): 
 	await assert.rejects(promise, (error) => keyOf(error) === key, what);
 }
 
-/** Runs `fn` with port forwards held in Pi as `as`. */
+/** Runs `fn` with port forwards held in A-Pi as `as`. */
 function holding<T>(
 	as: PiRoamPrincipal,
 	fn: (held: Awaited<ReturnType<typeof hold>>, ctx: Ctx<PiRoamPrincipal>) => Promise<T>,
@@ -93,7 +93,7 @@ function holding<T>(
 	return t.host.root(async (ctx) => fn(await hold(ctx), ctx), context, { principal: as });
 }
 
-/** Port forwards in Pi, as `ctx`'s principal. */
+/** Port forwards in A-Pi, as `ctx`'s principal. */
 function hold(ctx: Ctx<PiRoamPrincipal>) {
 	return ctx.get(PortsKind.contract, { workspace: things.pi, thing: ports });
 }

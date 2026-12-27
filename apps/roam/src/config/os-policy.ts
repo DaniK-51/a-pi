@@ -1,6 +1,6 @@
 // The OS policy stores that carry a device policy's `pi.json` (key `Policy`, the same JSON): macOS's managed
 // preferences (a plist root writes, read as a file source and converted by `plutil` from its checked bytes on stdin,
-// never by path) and Windows' registry (`HKLM\SOFTWARE\Policies\Pi`, value `Policy`, a REG_SZ, read by PowerShell at
+// never by path) and Windows' registry (`HKLM\SOFTWARE\Policies\A-Pi`, value `Policy`, a REG_SZ, read by PowerShell at
 // its absolute path). Each program runs at most `STORE_MS`; any failure is unreadable, no program's text is shown.
 
 import { join } from "node:path";
@@ -122,7 +122,7 @@ function decodeEntities(text: string): string {
 const REGISTRY_SCRIPT = [
 	"$ErrorActionPreference = 'Stop'",
 	"[Console]::OutputEncoding = [System.Text.Encoding]::UTF8",
-	"$key = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey('SOFTWARE\\Policies\\Pi')",
+	"$key = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey('SOFTWARE\\Policies\\A-Pi')",
 	"if ($null -eq $key) { '{\"key\":false}'; exit 0 }",
 	"$names = $key.GetValueNames()",
 	"if (-not ($names -contains 'Policy')) { '{\"value\":false}'; exit 0 }",

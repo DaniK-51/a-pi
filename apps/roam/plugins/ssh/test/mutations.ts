@@ -3,7 +3,7 @@
 // Work an agent has no answer on it at all), staged secrets (their person's, used once), a new host needing newly
 // trusted keys, a replaced sign-in leaving the vault, the trusted keys written and forgotten, one write at a time, the
 // owner's own setup, a new sign-in reconnecting, Test connection's findings, the askpass broker, the worker's
-// connections, Pi's agent, the route, and another system's daemon. The end-to-end and tester
+// connections, A-Pi's agent, the route, and another system's daemon. The end-to-end and tester
 // cases need an sshd and `PI_ROAM_PI_ENV_DAEMONS` (a copy has no cargo build).
 // Run by hand, not by `npm test`:
 //   node --conditions=source --disable-warning=ExperimentalWarning plugins/ssh/test/mutations.ts
@@ -85,7 +85,7 @@ const MUTATIONS: readonly Mutation[] = [
 		find: "\t\t\t\tawait secrets.remove({ thing: machine, token }, ctx);\n",
 		replace: "",
 		tests: SERVER,
-		fails: "Pi's key is gone from the vault",
+		fails: "A-Pi's key is gone from the vault",
 	},
 	{
 		rule: "a make pins its trusted keys at once",
@@ -144,7 +144,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "the sign-in's ssh exited before the run resolved",
 	},
 	{
-		rule: "a run ended while Pi starts on the host resolves only once its ssh exited",
+		rule: "a run ended while A-Pi starts on the host resolves only once its ssh exited",
 		file: `${S}/tester.ts`,
 		find: "await connection.close();",
 		replace: "void connection.close();",

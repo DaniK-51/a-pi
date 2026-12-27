@@ -25,8 +25,8 @@ const FILES_FROM = `\`files\` from ${agentTool(Workspace.name, "things")} or a m
 
 /** What the switches mean, as the tools' descriptions say it. */
 const SWITCHES_NOTE =
-	"Switches: `machineFile` (the machine's own ~/.config/pi/mcp.json), `projectFile` (the working folder's " +
-	".pi/mcp.json: its programs start as soon as a session works there).";
+	"Switches: `machineFile` (the machine's own ~/.config/a-pi/mcp.json), `projectFile` (the working folder's " +
+	".a-pi/mcp.json: its programs start as soon as a session works there).";
 
 /** The MCP files kind's tools for the agents, as `thingTools` takes them. */
 export const FILES_TOOLS: KindToolsDeclaration = {

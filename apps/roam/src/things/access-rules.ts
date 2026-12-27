@@ -5,7 +5,7 @@
 // World asks it over the caches as adopted, with its memos (`world.ts`: what a workspace has available, and each
 // caller's role per workspace); a write's step check asks it over the caches through its step (`tx.check`'s `read`: the
 // group's earlier steps laid over them), with memos that live for that one check (`stepAccess`), never the World's
-// (they follow adopted commits only). A role is a walk of keyed reads from the workspace up to Pi (3 to 5 in practice,
+// (they follow adopted commits only). A role is a walk of keyed reads from the workspace up to A-Pi (3 to 5 in practice,
 // target §11), never a read of what is below.
 
 import type {
@@ -318,7 +318,7 @@ export class AccessRules implements Asks {
 	/**
 	 * `who`'s role at `workspace` (target §11, `roleAt`): the server's Admin; none where it doesn't exist or a line above
 	 * is cut; the parent's where the workspace isn't Private and holds no row of their parties (the walk from it would
-	 * read nothing more: a session under a project costs its own keyed reads); else the walk up to Pi (counted:
+	 * read nothing more: a session under a project costs its own keyed reads); else the walk up to A-Pi (counted:
 	 * `WORLD_ROLE_WALKS`). Memoized where the memo keeps it.
 	 */
 	roleAt(who: Who, workspace: WorkspaceId): RoleAnswer {
@@ -589,7 +589,7 @@ export class AccessRules implements Asks {
 	}
 
 	/**
-	 * The walk from `workspace` up to Pi (each line's Private flag); `undefined` where `workspace` doesn't exist or a line
+	 * The walk from `workspace` up to A-Pi (each line's Private flag); `undefined` where `workspace` doesn't exist or a line
 	 * above is gone (a removal under way: nothing counts below a cut line).
 	 */
 	walkOf(workspace: WorkspaceId): WalkStep[] | undefined {

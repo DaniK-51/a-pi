@@ -18,7 +18,7 @@ import { HOST_KEY, OTHER_KEY, UNREACHED, worldOfSsh } from "./ssh-page.tsx";
 /** The host, what its Settings show of it, and its page; `Settings`: the part, held as its host holds it. */
 type Opened = Awaited<ReturnType<typeof opened>>;
 
-/** The page of a host Anna made in Team, signing in by a password or by Pi's key (`way`). */
+/** The page of a host Anna made in Team, signing in by a password or by A-Pi's key (`way`). */
 async function opened({ way = "password" }: { readonly way?: "password" | "managed" } = {}) {
 	return worldOfSsh({ as: "editor" }, ({ person, team }) =>
 		buildBox({ person, workspace: team }, { address: UNREACHED, hostKey: HOST_KEY, way }),
@@ -81,7 +81,7 @@ describe("an SSH host's Settings, its sections", () => {
 		assert.equal(
 			document.querySelector("[data-ssh-sign-in-section] [data-ssh-public-key]")?.textContent,
 			publicKey,
-			"Pi's public key",
+			"A-Pi's public key",
 		);
 		assert.equal((await control("[data-ssh-save-address]")).disabled, true, "Save waits for a change");
 		await saveUser(page, "root");
@@ -101,7 +101,7 @@ describe("an SSH host's Settings, its sections", () => {
 		await page.loaded();
 		assert.deepEqual(sections(), SECTIONS, "every section");
 		assert.equal(document.querySelector("[data-ssh-address-host]")?.textContent, `Host: ${UNREACHED.host}`);
-		assert.equal(document.querySelector("[data-ssh-public-key]")?.textContent, publicKey, "Pi's public key");
+		assert.equal(document.querySelector("[data-ssh-public-key]")?.textContent, publicKey, "A-Pi's public key");
 		for (const absent of [
 			"[data-ssh-host]",
 			"[data-ssh-test-run]",
@@ -201,7 +201,7 @@ describe("an SSH host's Settings, its draft refused", () => {
 });
 
 describe("an SSH host's Settings, moving it", () => {
-	it("checks a moved Pi's-key host's key alone: its saved sign-in never goes to the new host", async () => {
+	it("checks a moved A-Pi's-key host's key alone: its saved sign-in never goes to the new host", async () => {
 		const of = await opened({ way: "managed" });
 		const { page } = of;
 		await drawn(of);
@@ -456,7 +456,7 @@ describe("an SSH host's Settings, its sign-in", () => {
 		assert.ok(document.activeElement === elsewhere);
 	});
 
-	it("Replace key on a Pi's-key host stages Pi's key at once, so its public key shows", async () => {
+	it("Replace key on an A-Pi's-key host stages A-Pi's key at once, so its public key shows", async () => {
 		const of = await opened({ way: "managed" });
 		const { page, publicKey } = of;
 		await drawn(of);

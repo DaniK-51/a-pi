@@ -1,5 +1,5 @@
-// The machines' numbers (target §7, §14 "Machine picker"): a team below Pi where the person gets answers for 200 things
-// (boards linked in the team) beside This device (in Pi) and 3 boxes (another machine kind's, in the team). Measured:
+// The machines' numbers (target §7, §14 "Machine picker"): a team below A-Pi where the person gets answers for 200 things
+// (boards linked in the team) beside This device (in A-Pi) and 3 boxes (another machine kind's, in the team). Measured:
 // `Machines { workspace }`'s first value as the person; one role change (the person's Editor row in the team lowered to
 // Viewer, below This device's Use, then raised back) until an open picker shows it; the heap an open picker holds (100
 // of them, one per person, after full collections, per picker); the work a role change costs (Chord's query runs,
@@ -80,7 +80,7 @@ async function heap(): Promise<number> {
 	return process.memoryUsage().heapUsed;
 }
 
-/** A seeded world: Pi with This device, a team with the boards and boxes, and `persons` put into the team. */
+/** A seeded world: A-Pi with This device, a team with the boards and boxes, and `persons` put into the team. */
 type Seeded = {
 	readonly w: World;
 	readonly team: WorkspaceId;
@@ -117,7 +117,7 @@ async function seeded(recording: Recording, persons: number): Promise<Seeded> {
 	return { w, team, device, persons: people };
 }
 
-/** Sets `person`'s role in the team: Viewer is below This device's Use (it comes down from Pi), Editor reaches it. */
+/** Sets `person`'s role in the team: Viewer is below This device's Use (it comes down from A-Pi), Editor reaches it. */
 async function roleOf(s: Seeded, person: PiRoamPrincipal, role: "viewer" | "editor"): Promise<void> {
 	if (person.kind !== "person") throw new Error("a person's role");
 	const store = await s.w.host.get(ThingsStore, {}, context);
@@ -279,7 +279,7 @@ for (let round = 0; round < ROUNDS; round++) {
 results.time("a reach of This device on its kept connection, per call", reaches);
 await kept.w.close(context);
 
-// The heap one kept connection holds in the keeper: boxes in Pi on the stand-in connector (a host of two small objects),
+// The heap one kept connection holds in the keeper: boxes in A-Pi on the stand-in connector (a host of two small objects),
 // each reached once, against the heap before.
 const boxed = await world(context, [ENVIRONMENTS, connectedBoxes(new BoxConnects())]);
 const boxThings = await boxed.host.get(Things, {}, context);

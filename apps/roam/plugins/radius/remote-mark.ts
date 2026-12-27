@@ -1,4 +1,4 @@
-// How Pi Roam tells the host link's loopback requests from everyone else's: each carries the remote object's secret.
+// How A-Pi Roam tells the host link's loopback requests from everyone else's: each carries the remote object's secret.
 // The secret is random, never stored, and compared in constant time; with it come the channel's public origin, the
 // shell that may frame the page (only Radius's own) and the principal that opened it, tagged (the owner, a Radius
 // user, an admission, a joiner by link, a Radius user joining). Whatever the browser sent under these names is dropped,
@@ -26,7 +26,7 @@ const PRINCIPAL = `${PREFIX}principal`;
 /** The principal's id: a Radius user's or an admission's (none for the owner). */
 const SUBJECT = `${PREFIX}subject`;
 
-/** The header in which cortex names the shell that frames the Pi's page (it drops one a browser sent). */
+/** The header in which cortex names the shell that frames the A-Pi's page (it drops one a browser sent). */
 const SHELL_ORIGIN = "x-radius-shell-origin";
 
 /**
@@ -58,7 +58,7 @@ const DROPPED: ReadonlySet<string> = new Set([
 export type ChannelMarks = { readonly publicOrigin: string; readonly principal: MarkedPrincipal };
 
 /**
- * A principal a relayed request was opened by: the Pi's registered owner; a Radius user (`user`, their Radius user
+ * A principal a relayed request was opened by: the A-Pi's registered owner; a Radius user (`user`, their Radius user
  * id); an admission (`admission`, its id); an anonymous request under the join prefix (`joining`, the admission it may
  * become); a Radius user with a join grant (`joiningUser`).
  */
@@ -76,7 +76,7 @@ export class RemoteMark {
 	readonly relay: HttpRelay = { name: RELAY, verify: (request) => this.#verify(request.headers) };
 
 	/**
-	 * The loopback request's headers for `head`, a channel `marks` describes, to Pi Roam at `host` (`127.0.0.1:<port>`):
+	 * The loopback request's headers for `head`, a channel `marks` describes, to A-Pi Roam at `host` (`127.0.0.1:<port>`):
 	 * the browser's without the dropped ones, forwarded ones and any mark, in their order (a repeated header stays
 	 * repeated); then the forwarded host (so Chord asks the relays) and the marks, the shell only when cortex named
 	 * `shell`, the one expected (`undefined`: none may frame the page).

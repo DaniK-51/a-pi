@@ -1,5 +1,5 @@
 // The secrets server facet: Vault's owner and the built-in file vault's make-time provisioning and custody; the file
-// vault, the kind's one thing, is fixed in Pi (target §3's `one`).
+// vault, the kind's one thing, is fixed in A-Pi (target §3's `one`).
 
 import assert from "node:assert/strict";
 import { lstat, mkdir, mkdtemp, rm } from "node:fs/promises";
@@ -77,7 +77,7 @@ describe("the secrets server facet", () => {
 		const vault = await until(one.thing, (thing) => thing !== "", within("the file vault", context));
 		one.release();
 
-		// Every committed file vault has an owner-only key file outside the Pi data directory.
+		// Every committed file vault has an owner-only key file outside the A-Pi data directory.
 		const keyFile = await lstat(fileVaultKeyPath(dataDir, vault));
 		assert.ok(keyFile.isFile());
 		assert.equal(keyFile.mode & 0o7777, 0o600);
@@ -168,7 +168,7 @@ describe("the secrets server facet", () => {
 		}
 	});
 
-	it("keeps the file vault fixed in Pi: it can't be removed, so it and its key stay", async (t) => {
+	it("keeps the file vault fixed in A-Pi: it can't be removed, so it and its key stay", async (t) => {
 		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-secrets-server-"));
 		const dataDir = join(root, "data");
 		await mkdir(dataDir, { mode: 0o700 });
@@ -178,7 +178,7 @@ describe("the secrets server facet", () => {
 		const vault = await until(one.thing, (thing) => thing !== "", within("the file vault", context));
 		const things = await thingsStore(running.host, context);
 		const pi = things.pi;
-		// A kind's one thing is a fixed thing of Pi: nothing removes or deletes it, server code included.
+		// A kind's one thing is a fixed thing of A-Pi: nothing removes or deletes it, server code included.
 		await refused(things.remove({ workspace: pi, thing: vault }, context), "invalid", "fixedStays");
 		assert.equal(one.thing.value, vault);
 		one.release();

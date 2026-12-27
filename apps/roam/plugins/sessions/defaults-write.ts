@@ -28,7 +28,7 @@ export type Defaults = {
 
 /**
  * The nearest defaults, their list read at `listed` and their thing held at `at` (`useNearestDefaultsAt`: both the
- * place, or Global's list by `PI_WORKSPACE` and its thing by Pi's id once known), and their write (see the file's
+ * place, or Global's list by `PI_WORKSPACE` and its thing by A-Pi's id once known), and their write (see the file's
  * head); none: no write.
  */
 export function useDefaults(listed: WorkspaceId, at: WorkspaceId | undefined): Defaults {

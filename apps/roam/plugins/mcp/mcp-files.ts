@@ -1,10 +1,10 @@
 // The MCP files kind on the server (`thingServer`: the things layer admits every caller), over its store's documents: a
 // caller's object pins its thing's switches and sign-ins and reads them live, `set` writes the switches given, a make's
-// input the first ones, gone with the thing (the plugin's one thing in Pi is fixed; nearer ones people make can go).
+// input the first ones, gone with the thing (the plugin's one thing in A-Pi is fixed; nearer ones people make can go).
 // The sign-ins of the servers its files name by URL (`file-credentials.ts`): `startSignIn` starts the caller's sign-in
 // of the MCP files flow (`sign-in-flow.ts`) for the server named, once the machine rule lets them use the machine whose
 // requests it sends in the place shown (`checkMachine`: a person's Use there, as Files and Terminals ask); `signIn`
-// keeps their finished one, under the key its own target gives; `signOut` drops one by its key. Pi's switches may come
+// keeps their finished one, under the key its own target gives; `signOut` drops one by its key. A-Pi's switches may come
 // from the files, and a lock there withholds Edit (`policy`, target §4 "Policy").
 
 import type { FacetHost, PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
@@ -72,7 +72,7 @@ export function serveMcpFiles(host: FacetHost<PiRoamPrincipal>): void {
 		deleted: async (thing, ctx) => {
 			await (await ctx.get(McpFilesStore, {})).clear({ thing }, ctx);
 		},
-		// Pi's switches from the files: booleans, as stored; one store write sets those given.
+		// A-Pi's switches from the files: booleans, as stored; one store write sets those given.
 		policy: {
 			value: {
 				fields: SWITCHES,

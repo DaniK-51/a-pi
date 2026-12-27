@@ -6,10 +6,10 @@
 # artifacts stay across its attempts: a re-run that checked keyless where its first attempt signed holds that attempt's
 # report, but its publish job was skipped; and a publish job that found the channel moved on succeeds with its step
 # Publish skipped. Neither published that build. Each variant's report has a name of its own
-# (Pi-contents-dev, Pi-contents-public: the workflow's verify job), so a run of the other variant holds none and is
+# (A-Pi-contents-dev, A-Pi-contents-public: the workflow's verify job), so a run of the other variant holds none and is
 # passed over: a dev build is compared with the newest dev build of either of its channels, nightly or test. Prints that
 # run's id; nothing when there is none (the first report, or none kept in 90 days). A failed query fails the script.
-# The workflow's keyless runs ask too, for their diff; their test-signed reports are Pi-contents-test, never a
+# The workflow's keyless runs ask too, for their diff; their test-signed reports are A-Pi-contents-test, never a
 # baseline, also from a keyless dispatch on main.
 #
 #   GH_TOKEN=<token with actions: read> ci/previous-contents.sh <name> <folder>   (the folder must not exist)

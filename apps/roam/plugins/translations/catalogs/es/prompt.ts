@@ -19,7 +19,7 @@ export const catalog = {
 		saved: "Guardado",
 		agentsFilesTitle: "Archivos AGENTS.md",
 		agentsFilesNote:
-			"Pi añade los archivos al prompt en este orden: ~/.config/pi una vez por equipo y después las carpetas superiores, bajando hasta la carpeta de trabajo.",
+			"A-Pi añade los archivos al prompt en este orden: ~/.config/a-pi una vez por equipo y después las carpetas superiores, bajando hasta la carpeta de trabajo.",
 		agentsFilesReading: "Leyendo…",
 		agentsFilesNone: "Aquí no se aplica ningún archivo AGENTS.md.",
 		agentsFilesFailed: "No se pudieron leer los archivos AGENTS.md.",
@@ -28,7 +28,7 @@ export const catalog = {
 		agentsFilesNowhere: "Esta sesión no trabaja en ningún equipo.",
 		agentsFilesSession: "Archivos de esta sesión",
 		agentsFilesNew: "Archivos para las sesiones nuevas",
-		serverGlobal: "Carpeta personal en el equipo de este Pi",
+		serverGlobal: "Carpeta personal en el equipo de este A-Pi",
 		machineGlobal: "Carpeta personal en el equipo de la sesión",
 		workingFolder: "Carpeta de trabajo y carpetas superiores",
 		skillsTitle: "Habilidades",

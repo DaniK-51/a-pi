@@ -1,13 +1,13 @@
 // The website data store of the Pi a window shows: each Pi has its own, persistent (owner, 2026-11-28). The reason
 // given then was p3's sign-in cookie: with one store, the local Pi and a teammate's remote Pi would each get the
-// other's cookie on every request, since a browser shares cookies between the ports of one host. Pi Roam keeps its
+// other's cookie on every request, since a browser shares cookies between the ports of one host. A-Pi Roam keeps its
 // sign-in in local storage instead, which is the origin's, port included. The decision stands, for two reasons that
 // still hold: cookies any page of a Pi sets are still shared per host, and each Pi's data (its sign-in, what its page
 // keeps) goes with its store when the store is removed. The
 // store's identifier is a UUID made of the first 16 bytes of SHA-256 of `pi-roam:<key>`.
 //
 // The key is the Pi's id once the app can read it without opening the Pi's store (ERNDL-1088, "What the commands need
-// underneath", 1: the id in `pi.json`). Until then it is the Pi's data directory, by its real path as Pi Roam knows a
+// underneath", 1: the id in `pi.json`). Until then it is the Pi's data directory, by its real path as A-Pi Roam knows a
 // Pi (`apps/roam/src/files.ts`), else as given while there is no directory yet; the window's command channel uses the
 // same directory, so the store and the Pi it signs in to never part. A directory moved, or first seen through a link
 // before it existed, gets a new store: the app signs in again by itself, and the Pi's data is untouched, but what the

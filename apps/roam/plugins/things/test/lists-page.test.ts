@@ -94,7 +94,7 @@ async function shows(page: OpenedPage, done: string): Promise<void> {
 	);
 }
 
-/** A document's row of the things lists, as a reader let in on it sees it, from a workspace at `level` (Pi 0). */
+/** A document's row of the things lists, as a reader let in on it sees it, from a workspace at `level` (A-Pi 0). */
 const documentRow = (thing: string, name: string, level: number, from: string | null = null, shares = false) => ({
 	thing,
 	kind: DocumentKind.name,
@@ -266,7 +266,7 @@ describe("the list hooks", { skip: BROWSER_SKIP }, () => {
 				const found = rows.find((shown) => keyOf(shown) === keyOf(row));
 				assert.deepEqual(found, "archivedAt" in row ? { ...row, archivedAt: found?.archivedAt } : row, probe);
 			}
-			// Team's hold: present, its info's parent Pi's id, Sub among its children, `makes` given.
+			// Team's hold: present, its info's parent A-Pi's id, Sub among its children, `makes` given.
 			await w.probe("children");
 			await shows(w.page, `a.kind === "ready" && a.children?.length === 1`);
 			const held = await answer(w.page);

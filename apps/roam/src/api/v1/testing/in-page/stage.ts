@@ -406,7 +406,7 @@ export class Stage {
 		this.#viewport = viewport;
 	}
 
-	/** The case's own: Team below Pi, its person with role `as` there, and a sign-in of theirs. */
+	/** The case's own: Team below A-Pi, its person with role `as` there, and a sign-in of theirs. */
 	async #world(as: string, ctx: Parameters<Parameters<TestServer["host"]["root"]>[0]>[0]) {
 		const things = this.#things;
 		const { pi } = things;

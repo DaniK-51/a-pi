@@ -11,7 +11,7 @@ what the app shows: the rail, the start screen, a session's area, Settings and t
   thing, its **Session defaults** (`pi.sessions.defaults`), holding that folder, machine and model, so a session made in
   the project starts there.
 - **Coding app** (`pi.coding.app`): a global app drawing the rail beside the main area. At the plugin's first start
-  in a A-Pi, A-Pi's Opens with is set to it if it is still empty, so Global and every place below open in it unless a
+  in an A-Pi, A-Pi's Opens with is set to it if it is still empty, so Global and every place below open in it unless a
   place opens with another app; an owner's later choice is never undone.
 - **Project view** (`pi.coding.project`): a project's own view, the start composer at the project.
 - **Pinned** (mark `pi.coding.pinned`, a person's own value on a session) and the Selection of a person's pinned
@@ -20,7 +20,7 @@ what the app shows: the rail, the start screen, a session's area, Settings and t
   Pin session, Unpin session, Rename project…, Archive project, Delete project…, Restore project…, Show sidebar,
   Hide sidebar, Hide things, Show content, Show all things, Close side panel and Open row menu (Shift+F10 or the ContextMenu key on
   a focused rail row).
-- **Extension points** for other plugins' pages (`/v1/web/coding`; all of A-Pi Roam's: `a-pi:ui-extension-points`): rail
+- **Extension points** for other plugins' pages (`/v1/web/coding`; all of A-Pi Roam's: `pi:ui-extension-points`): rail
   sections (use `slot: "header"` for a labelled action below New and `slot: "body"` for a group), row looks and menu items
   (`CodingRailSections`, `CodingRailRows`, `CodingRailActions`), and the component tokens `RailView`, `RailRowView`,
   `RailFootView` (the rail's foot over its model), `SessionStripView` (a session's tabs on a phone, over
@@ -124,8 +124,8 @@ return workspace;
 - The rail orders projects by name; there is no manual order.
 
 ## More
-The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
-`a-pi:apps` (the coding app, "Settings screens", "Searching sessions and messages from the rail", "Opening the
-conversation from the Inbox", "The rail's extension points"), `a-pi:target-api` ("20. Writing an app: the coding app",
-"8. Workspaces and their workspace kinds"), `a-pi:sessions`. Related plugins: `pi.sessions` (sessions, session
+The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
+`pi:apps` (the coding app, "Settings screens", "Searching sessions and messages from the rail", "Opening the
+conversation from the Inbox", "The rail's extension points"), `pi:target-api` ("20. Writing an app: the coding app",
+"8. Workspaces and their workspace kinds"), `pi:sessions`. Related plugins: `pi.sessions` (sessions, session
 defaults), `pi.layout` (the pane grid), `pi.transcript`, `pi.files`, `pi.terminals`, `pi.search`.

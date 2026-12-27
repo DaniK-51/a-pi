@@ -1,5 +1,5 @@
 // The coding rail's model (`rail-model.ts`) over its fixtures (`fixtures/rail.ts`): levels (sessions newest first, then
-// places by name; a fresh Pi's one session; a level answered again keeps its rows), things (here, then from above, each
+// places by name; a fresh A-Pi's one session; a level answered again keeps its rows), things (here, then from above, each
 // in groups by kind as a place's Settings face groups them: override kinds first, the kinds of one interface under its
 // heading, a group's rows by name; how many come from above; the hidden ones apart, by name; loading, also while the
 // grouping isn't known; kept per listing and grouping), sections (by `order`, ties in plugin order), the things switch,
@@ -172,7 +172,7 @@ describe("the rail model's levels", () => {
 		assert.equal(idsOf("tree", RAIL.webshop).length, 0);
 	});
 
-	it("a fresh Pi with one session: that row alone, once", () => {
+	it("a fresh A-Pi with one session: that row alone, once", () => {
 		assert.deepEqual(idsOf("freshPi", RAIL.pi), [RAIL.loose]);
 	});
 
@@ -232,7 +232,7 @@ describe("the rail model's things", () => {
 	it("of an override kind from above, lists only the one in effect: a nearer one overrides those above", () => {
 		const { fixture, model } = stateOf("overridden");
 		const ids = (list: readonly ThingGroup[]) => rowsIn(list).map((row) => row.thing);
-		// The project's own session defaults override Pi's: Pi's isn't inherited there; an additive or lone kind still
+		// The project's own session defaults override A-Pi's: A-Pi's isn't inherited there; an additive or lone kind still
 		// is.
 		const project = readyThings(model, fixture, RAIL.project);
 		assert.deepEqual(ids(project.here), [RAIL.defaults, RAIL.plan]);
@@ -248,7 +248,7 @@ describe("the rail model's things", () => {
 		const { fixture, model } = stateOf("overridden");
 		const kinds = (things: LevelThings & { readonly kind: "ready" }) =>
 			[...rowsIn(things.here), ...rowsIn(things.above)].map((row) => [row.thing, row.kindTitle]);
-		// The project's document "coding Tools" and Pi's "Coding tools": each says its kind (in any case); the rest
+		// The project's document "coding Tools" and A-Pi's "Coding tools": each says its kind (in any case); the rest
 		// nothing.
 		assert.deepEqual(kinds(readyThings(model, fixture, RAIL.project)), [
 			[RAIL.defaults, undefined],

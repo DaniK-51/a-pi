@@ -152,7 +152,7 @@ describe("the pi.json fence", () => {
 		let reread: Promise<void> | undefined;
 		const { sources } = await standIn(
 			{
-				// pi.json changes as the staging reads the running Pi, once it began.
+				// pi.json changes as the staging reads the running A-Pi, once it began.
 				onStaging: () => {
 					writeFileSync(
 						join(server.dataDir, "pi.json"),

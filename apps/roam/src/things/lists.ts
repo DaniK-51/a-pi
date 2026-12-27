@@ -60,7 +60,7 @@ export const Query = str({ max: QUERY_MAX });
 /**
  * A thing as a list shows it to the caller: its id, kind and the interface the kind implements (`""`: none), its name,
  * the view it opens with (`null`: none), the workspace it comes from (`null`: living here; else the workspace above, on
- * the caller's own path, whose name their crumbs show) and that workspace's `level` (its depth on the path: Pi 0, the
+ * the caller's own path, whose name their crumbs show) and that workspace's `level` (its depth on the path: A-Pi 0, the
  * list's own workspace the deepest; what the things lists are ordered by, nearest last), whether it is hidden here
  * (only a Hide holder sees such a row), whether its kind's plugin is installed (`available`), whether the caller is let
  * in on it (`letIn`: `false` only in the management listing, a row a manager opens in its Settings face, never marked),
@@ -164,7 +164,7 @@ export type RolePlaceActivity = Static<typeof RolePlaceActivity>;
 
 /**
  * A workspace where the caller has a role (present), as `RolePlaces` shows it: its id, workspace kind and name, the
- * caller's rung there (`roleAt`), its path from Pi down to it, each workspace on it with its name (the reader's own
+ * caller's rung there (`roleAt`), its path from A-Pi down to it, each workspace on it with its name (the reader's own
  * path: its names theirs to see, target §8), and, when the list asks for it, its activity.
  */
 export const RolePlaceRow = obj({
@@ -241,7 +241,7 @@ export type ShareElevation = Static<typeof ShareElevation>;
  * its page opens for the reader here (`opens`: as `Locate` admits it, by its own row on the path or, for a person,
  * through a group whose members the reader may see; never a session's agents), the plugin roles its own row on the
  * target adds (`extrasHere`, none without one: what a rung change there keeps, `Workspace.setRole`, and the roles
- * `setRoleExtra` takes there besides those offered), whether it is an owner (`owner`: the locked Admin row at Pi,
+ * `setRoleExtra` takes there besides those offered), whether it is an owner (`owner`: the locked Admin row at A-Pi,
  * listed for every reader), and its elevation on the path (`elevation`, target §11 "Elevations": the nearest, at the
  * target's workspace or above it, `null` for none).
  */
@@ -303,17 +303,17 @@ export const LinkRow = obj({
 export type LinkRow = Static<typeof LinkRow>;
 
 /**
- * An open invite link anywhere in the Pi, as the owners' All invite links lists it (target §10, §20 "This Pi"): a
+ * An open invite link anywhere in the A-Pi, as the owners' All invite links lists it (target §10, §20 "This A-Pi"): a
  * workspace's `LinkRow` as its Share shows it to an owner (`link`; its id also the row's key, `invite`), with the
  * workspace it was made in and that workspace's name.
  */
 export const PiLinkRow = obj({ invite: str<InviteId>(), link: LinkRow, workspace: WorkspaceId, place: str() });
 
-/** An open invite link anywhere in the Pi (see `PiLinkRow`). */
+/** An open invite link anywhere in the A-Pi (see `PiLinkRow`). */
 export type PiLinkRow = Static<typeof PiLinkRow>;
 
 /**
- * A group of the Pi, as the owners' All groups lists it (target §10, §20 "This Pi"): its id, name, who manages it
+ * A group of the A-Pi, as the owners' All groups lists it (target §10, §20 "This A-Pi"): its id, name, who manages it
  * (`ManagedBy`), the managing workspace's name (`""` for a group the owners, a provider or a plugin manage) and how
  * many members it has.
  */
@@ -325,7 +325,7 @@ export const PiGroupRow = obj({
 	members: int({ min: 0 }),
 });
 
-/** A group of the Pi (see `PiGroupRow`). */
+/** A group of the A-Pi (see `PiGroupRow`). */
 export type PiGroupRow = Static<typeof PiGroupRow>;
 
 /**
@@ -346,7 +346,7 @@ export const PersonRoleRow = obj({
 export type PersonRoleRow = Static<typeof PersonRoleRow>;
 
 /**
- * A person of the Pi, as the owners' All people lists them (target §10, §14, §20 "This Pi"): their id, name, whether
+ * A person of the A-Pi, as the owners' All people lists them (target §10, §14, §20 "This A-Pi"): their id, name, whether
  * they are an owner and whether they are the machine's owner (`machineOwner`: the person the owner link signs in as,
  * who stays an owner), and a summary of the role rows naming them at a live place: the first by place name, then
  * thing name (`firstRole`, `null`: none; `comparePersonRoles`, the person's sheet's order, folded and with no locale)
@@ -362,7 +362,7 @@ export const PiPersonRow = obj({
 	roster: opt(obj({ plugin: PluginName, hasDirectGrants: bool() })),
 });
 
-/** A person of the Pi (see `PiPersonRow`). */
+/** A person of the A-Pi (see `PiPersonRow`). */
 export type PiPersonRow = Static<typeof PiPersonRow>;
 
 /**
@@ -444,7 +444,7 @@ export type AgentElevation = Static<typeof AgentElevation>;
 /**
  * A person an open invite link brought (target §10, `InviteLink`): whose role rows or memberships it wrote, or whom it
  * made; whether their page opens for the reader here (`opens`) and whether a revoke taking its people removes them from
- * the Pi (`goes`).
+ * the A-Pi (`goes`).
  */
 export const LinkPerson = obj({ person: PersonId, name: str(), opens: bool(), goes: bool() });
 
@@ -492,8 +492,8 @@ const From = oneOf("", "here", "above");
  * Things living in `workspace` or coming down to it, that the caller is let in on (target §14, `useThings`), nearest
  * last as the World keeps them (the direction of the harness's held things): those coming down from the farthest
  * workspace above first, then down the path, those living here last, ties by key (the page sorts them by name to show
- * them). `workspace` `""` (`PI_WORKSPACE`) is Pi, whatever its id, as `Workspace`'s: a page lists Pi's things with its
- * first holds, before Pi's id answers.
+ * them). `workspace` `""` (`PI_WORKSPACE`) is A-Pi, whatever its id, as `Workspace`'s: a page lists A-Pi's things with its
+ * first holds, before A-Pi's id answers.
  */
 export const ThingsList = thingsPlugin.remote("things-list", {
 	version: 1,
@@ -517,13 +517,13 @@ export const ManagedThingsList = thingsPlugin.remote("managed-things-list", {
 });
 
 /**
- * Every live workspace at or below `under` (`PI_WORKSPACE`: Pi) where the caller is present (a rung other than none),
+ * Every live workspace at or below `under` (`PI_WORKSPACE`: A-Pi) where the caller is present (a rung other than none),
  * of workspace kind `kind` (`""`: every kind), with `containers` only those of a registered kind holding workspaces
  * (the server's catalog decides, live as kinds come and go), and with `makes` (a kind's name; `""`: none asked) only
  * where the caller may make that kind (`mayMakeKind` over their role there, inherited or their own: the make commit's
  * rule but the one-here check, which the make itself answers), whole and live, by key (a reader orders them by their
  * paths); for a caller present or inert at `under` (target §14). Found from the caller's own role rows (the places they
- * give a role at, the topmost of those below `under`), never by a walk from Pi or from above `under`: what a session's
+ * give a role at, the topmost of those below `under`), never by a walk from A-Pi or from above `under`: what a session's
  * agents and a person may reach, each with their role and path; with `activity` each with its activity too, kept live as
  * row facts change (for a reader that wants it: every turn of a session below changes it).
  */
@@ -537,7 +537,7 @@ export const RolePlaces = thingsPlugin.remote("role-places", {
 
 /**
  * The parties with a role at `workspace`, and on `thing` there when one is asked (`""`: none), for anyone present
- * there (target §11, §14, `usePeople`; Share's list): whole, one row per party with a row on the path from Pi (or on
+ * there (target §11, §14, `usePeople`; Share's list): whole, one row per party with a row on the path from A-Pi (or on
  * the thing) that is present there, the owners always among them; kept live as rows, groups, names and Private change.
  */
 export const ShareList = thingsPlugin.remote("share-list", {
@@ -652,7 +652,7 @@ export const PersonRoles = thingsPlugin.remote("person-roles", {
 });
 
 /**
- * Every open invite link in the Pi, for its owners (target §10, §20 "This Pi": All invite links): whole and live, each
+ * Every open invite link in the A-Pi, for its owners (target §10, §20 "This A-Pi": All invite links): whole and live, each
  * as its workspace's Share lists it, with where it was made; a link leaves it when it is revoked, used up or expired.
  */
 export const AllInviteLinks = thingsPlugin.remote("all-invite-links", {
@@ -664,7 +664,7 @@ export const AllInviteLinks = thingsPlugin.remote("all-invite-links", {
 });
 
 /**
- * Every group in the Pi, for its owners (target §10, §20 "This Pi": All groups): whole and live, each with who manages
+ * Every group in the A-Pi, for its owners (target §10, §20 "This A-Pi": All groups): whole and live, each with who manages
  * it and how many members it has.
  */
 export const AllGroups = thingsPlugin.remote("all-groups", {
@@ -676,7 +676,7 @@ export const AllGroups = thingsPlugin.remote("all-groups", {
 });
 
 /**
- * Every person in the Pi, for its owners (target §10, §20 "This Pi": All people): whole and live, each with their
+ * Every person in the A-Pi, for its owners (target §10, §20 "This A-Pi": All people): whole and live, each with their
  * roles by place and their groups (sign-ins are the sign-in plugin's: `PeopleSignIns`, which ends them too); and the
  * owners' removal of a person who is no owner (the caller included: an owner is never removed here) and their giving
  * or taking the owner flag, each checked again at the write's turn. It is this object's, not `Person`'s: removing a
@@ -690,7 +690,7 @@ export const AllPeople = thingsPlugin.remote("all-people", {
 	state: { list: listOf(PiPersonRow) },
 	methods: {
 		/**
-		 * Removes `person` from the Pi in one commit: every role row and group membership naming them, their marks and the
+		 * Removes `person` from the A-Pi in one commit: every role row and group membership naming them, their marks and the
 		 * invite links they made go with them, and their sign-ins end; the rows they set for others, the things and
 		 * sessions they made and whom they brought in stay.
 		 */
@@ -698,7 +698,7 @@ export const AllPeople = thingsPlugin.remote("all-people", {
 		/** Removes a roster-created non-owner's direct grants. Group grants and explicit denials stay in place. */
 		revokeDirectAccess: method(obj({ person: PersonId })),
 		/**
-		 * Makes `person` an owner (`owner: true`), with the Admin role in Pi that comes with it, or removes them as one,
+		 * Makes `person` an owner (`owner: true`), with the Admin role in A-Pi that comes with it, or removes them as one,
 		 * that role going too (their other roles stay), in one commit; refused for the machine's owner, whom the owner link
 		 * signs in as.
 		 */
@@ -752,7 +752,7 @@ export const ArchivedList = thingsPlugin.remote("archived-list", {
 
 /**
  * One screen's list of a registered Selection (`useSelection`; target §14, "Selections"): `selection` its registered
- * name, `workspace` the workspace it runs under (`PI_WORKSPACE`: Pi), `screen` whose paging window it is (never whose
+ * name, `workspace` the workspace it runs under (`PI_WORKSPACE`: A-Pi), `screen` whose paging window it is (never whose
  * eyes: the viewer is the caller), paged. The viewer is a person present in `workspace` (shown the workspaces they have a
  * role at and the things on which their role gives a tick), or the server (present everywhere, every row, no marks); an
  * unknown name is denied.

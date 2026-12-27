@@ -1,6 +1,6 @@
 // Whether the session's agents get code mode, and a script's default output budget, as the nearest code mode thing
 // held gives it (target §6): on, with its budget, only while that thing's reference gives the agents Use and switches
-// code mode on; none held (a quiet place, or Pi's hidden), no Use, or its reference gone: off. A reference only
+// code mode on; none held (a quiet place, or A-Pi's hidden), no Use, or its reference gone: off. A reference only
 // `loading` (a link down a moment, a reload) keeps its last values. Read at each use (each request's selection, each
 // script's start), so a flip applies from the next request.
 

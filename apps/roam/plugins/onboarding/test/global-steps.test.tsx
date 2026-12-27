@@ -1,5 +1,5 @@
 // The Global steps (`strip.tsx`, `global-stage.tsx`, `provider.tsx`, `defaults.tsx`, `switches.tsx`,
-// `global-thing.tsx`) on the owner's real Pi (`tour-world.tsx`), Home's squares and choice and the providers' and
+// `global-thing.tsx`) on the owner's real A-Pi (`tour-world.tsx`), Home's squares and choice and the providers' and
 // sessions' pickers drawn by parts of the case's own that show what they were given: Global's box holds the person's own things the walk reached (each once its step is past or its thing
 // placed), lights on `places`, holds the slot while no provider is connected; the provider step shows the
 // choice, keeps it until a provider signed in here landed (the slot holding its place), places it then (at once when one

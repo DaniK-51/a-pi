@@ -166,7 +166,7 @@ describe("whom the picker offers", () => {
 		const stranger = await person("Stranger", other);
 		await give(family, ann.party, "admin");
 		await picking(ann.principal, { workspace: family }, async (held) => {
-			// The machine's owner ("Ann", after the machine's user) is offered everywhere: their Admin row at Pi.
+			// The machine's owner ("Ann", after the machine's user) is offered everywhere: their Admin row at A-Pi.
 			assert.deepEqual(labels(held.rows()), ["Ann", "Ann", "Kim Ärger", "leo"]);
 			// Each offered party may be given a role (Ann's own row left as it is: she stays the Admin).
 			for (const { party } of held.rows()) {
@@ -1006,7 +1006,7 @@ describe("what a people offer costs", () => {
 				w.count(thingsPlugin.id("world-computes")),
 			];
 			await picking(ann.principal, { workspace: team }, async (held) => {
-				// The owner too (their Admin row at Pi).
+				// The owner too (their Admin row at A-Pi).
 				assert.equal(held.rows().length, 10);
 			});
 			samples.push({

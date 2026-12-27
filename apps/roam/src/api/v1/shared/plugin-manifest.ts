@@ -6,13 +6,13 @@ import { arr, int, lit, nul, obj, oneOf, type Static, str, union } from "@danik-
 import { PluginName } from "./ids.ts";
 import { pluginNameMax } from "./plugin.ts";
 
-/** A plugin's manifest as the base read it (`plugin.json`): defaults applied, a shipped plugin's version Pi Roam's. */
+/** A plugin's manifest as the base read it (`plugin.json`): defaults applied, a shipped plugin's version A-Pi Roam's. */
 export const PluginManifest = obj({
 	name: PluginName,
 	version: str(),
 	title: str(),
 	description: str(),
-	// A name of Pi Roam's icon set, or null (none, or an unknown name: a warning).
+	// A name of A-Pi Roam's icon set, or null (none, or an unknown name: a warning).
 	icon: union([str(), nul()]),
 	requires: arr(PluginName),
 	default: oneOf("on", "off"),
@@ -36,7 +36,7 @@ export const MANIFEST_BOUNDS = {
 	version: 256,
 } as const;
 
-/** Where a plugin comes from: by the root Pi Roam found it in, never by its file. */
+/** Where a plugin comes from: by the root A-Pi Roam found it in, never by its file. */
 export const PluginOrigin = oneOf("earendil", "installed", "yours");
 
 /** Where a plugin comes from (see `PluginOrigin`). */

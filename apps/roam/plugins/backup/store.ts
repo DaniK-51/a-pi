@@ -1,7 +1,7 @@
-// The backup plugin's store, once per server, and the only writer of its data: the Pi's backup and sessions' states.
+// The backup plugin's store, once per server, and the only writer of its data: the A-Pi's backup and sessions' states.
 // A session's state belongs to one target: a state reported for another target, or before another one was chosen, says
 // nothing of this one (a new target's sessions are not backed up there yet), so it is neither counted nor listed, and a
-// late report of the target before is dropped. The Pi's switch and target may be locked by the config files: each write
+// late report of the target before is dropped. The A-Pi's switch and target may be locked by the config files: each write
 // of them is checked at its commit (`checkLocks`).
 
 import {
@@ -50,16 +50,16 @@ import { backupPlugin } from "./plugin.ts";
 import { BackupTargets, type BackupTargetType, openChoice } from "./targets.ts";
 
 /**
- * The backup's store, once per server: whether the Pi is backed up, where backups go, and each session's backup
+ * The backup's store, once per server: whether the A-Pi is backed up, where backups go, and each session's backup
  * state at the chosen target.
  */
 export const BackupStore = backupPlugin.local("store", {
 	version: 1,
 	params: {},
 	members: {
-		/** Whether the Pi is backed up: every session and the server's own store. */
+		/** Whether the A-Pi is backed up: every session and the server's own store. */
 		enabled: bool(),
-		/** Turns the Pi's backup on or off. */
+		/** Turns the A-Pi's backup on or off. */
 		setEnabled: method(bool()),
 		/** Where backups go, with its id; `null` until the owner chose. */
 		target: union([ChosenTarget, nul()]),
@@ -80,7 +80,7 @@ export const BackupStore = backupPlugin.local("store", {
 		 * one that is no longer the chosen target is dropped. Nothing is kept while no target is chosen.
 		 */
 		report: method(obj({ session: SessionId, status: BackupStatus, target: opt(BackupTargetId) })),
-		/** Whether session `session` has a row here: this Pi began backing it up (`track` made the row). */
+		/** Whether session `session` has a row here: this A-Pi began backing it up (`track` made the row). */
 		has: method(obj({ session: SessionId }), bool()),
 		/**
 		 * Records that session `session`'s upload begins: a row with no state yet, when it has none. Before anything of
@@ -92,7 +92,7 @@ export const BackupStore = backupPlugin.local("store", {
 	},
 });
 
-/** Whether the Pi is backed up: off until the owner turns it on. */
+/** Whether the A-Pi is backed up: off until the owner turns it on. */
 const Settings = backupPlugin.document("settings", {
 	schema: obj({ enabled: bool() }),
 	version: 1,
@@ -187,8 +187,8 @@ export function serveStore(host: FacetHost<PiRoamPrincipal>): void {
 		// after this factory ran.
 		const picksSaved = self.document(TargetPicks);
 		let picksAsked: number | undefined;
-		// The files may lock the Pi's backup (`enabled`, `target`): each write is checked at its commit against the
-		// installed policy, on the Pi's backup thing (the kind's seeded one).
+		// The files may lock the A-Pi's backup (`enabled`, `target`): each write is checked at its commit against the
+		// installed policy, on the A-Pi's backup thing (the kind's seeded one).
 		const policy = policySnapshot(self);
 		const seed = self.get(OneThing, { kind: BackupKind.name });
 		/**

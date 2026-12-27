@@ -1,5 +1,5 @@
 // Runs This Mac's `pi-env agent` for its LaunchAgent, which `pi-env install` writes (packages/env/docs/agent.md,
-// "Services"): `Pi Roam --pi-env-agent <pi-env> agent …`. macOS's privacy system counts a launchd job as the program
+// "Services"): `A-Pi Roam --pi-env-agent <pi-env> agent …`. macOS's privacy system counts a launchd job as the program
 // launchd started, also after an exec, so pi-env and what it runs have the app's permissions.
 
 import Darwin

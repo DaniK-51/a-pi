@@ -160,7 +160,7 @@ Gondolin requires Node.js 23.6 or newer and QEMU installed through your operatin
 
 ### Install the extension
 
-From a A-Pi source checkout:
+From an A-Pi source checkout:
 
 ```bash
 mkdir -p ~/.a-pi/agent/extensions

@@ -146,7 +146,7 @@ describe("making a link (`Workspace.invite`, Share)", () => {
 			await assert.rejects(ref.invite!({ note: "Leo", role: "editor", group: owners }, ctx), /may not add people/);
 			await assert.rejects(ref.invite!({ note: "Leo", role: "editor", group: clubbers }, ctx), /may not add people/);
 		});
-		// An owner passes a people-managed group's manager check (and is Admin from Pi down).
+		// An owner passes a people-managed group's manager check (and is Admin from A-Pi down).
 		const owner = await store.machineOwner({}, context);
 		await asManager({ kind: "person", person: owner.person, name: owner.name }, ws, (ref, ctx) =>
 			ref.invite!({ note: "Leo", role: "editor", group: owners }, ctx),
@@ -276,7 +276,7 @@ describe("redeeming a link", () => {
 			ref.invite!({ note: "Leo", role: "editor", group: kids }, ctx),
 		);
 		const link = linkOf(url);
-		// Where the page opens it: the workspace's ids from Pi down.
+		// Where the page opens it: the workspace's ids from A-Pi down.
 		assert.deepEqual(await store.redeemInvite({ link, person: ids.person(leo.id) }, context), {
 			kind: "joined",
 			workspace: ws,

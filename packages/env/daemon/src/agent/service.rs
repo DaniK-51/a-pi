@@ -25,7 +25,7 @@ const SCHTASKS: &str = "schtasks";
 #[cfg(target_os = "android")]
 const TERMUX: &str = "termux";
 
-/// Install and start the service running `<data>/bin/pi-env agent` (`agent_args`), replacing one of the same name.
+/// Install and start the service running `<data>/bin/a-pi-env agent` (`agent_args`), replacing one of the same name.
 /// `name` is its label, unit, task or script name (default `dev.pi.env` for launchd, else `pi-env`).
 pub fn install(state: &State, name: Option<&str>) -> Result<Installed, String> {
     platform::install(state, name)
@@ -204,7 +204,7 @@ fn write(path: &Path, text: &[u8]) -> Result<(), String> {
 #[cfg(target_os = "macos")]
 mod platform {
     //! A LaunchAgent in `~/Library/LaunchAgents`, loaded into the user's GUI domain (or the user domain without a
-    //! GUI session, as over SSH). With the Pi Roam app installed it starts the app's executable, which execs the agent:
+    //! GUI session, as over SSH). With the A-Pi Roam app installed it starts the app's executable, which execs the agent:
     //! macOS's privacy system counts a job as the program launchd started, so the agent has the app's permissions.
 
     use super::*;
@@ -214,7 +214,7 @@ mod platform {
     pub const DEFAULT_NAME: &str = "dev.pi.env";
 
     /// The app's names: the release's, then the dev build's.
-    const APPS: [&str; 2] = ["Pi Roam", "Pi Roam Dev"];
+    const APPS: [&str; 2] = ["A-Pi Roam", "A-Pi Roam Dev"];
 
     pub fn install(state: &State, name: Option<&str>) -> Result<Installed, String> {
         let label = name.unwrap_or(DEFAULT_NAME).to_string();
@@ -376,11 +376,11 @@ mod platform {
             let runs = "<key>PiEnvAgent</key><true/>";
             assert_eq!(app(&folders), None);
             // An older app has no such key.
-            add_app(&folders[0], "Pi Roam", "");
+            add_app(&folders[0], "A-Pi Roam", "");
             assert_eq!(app(&folders), None);
-            let dev = add_app(&folders[1], "Pi Roam Dev", runs);
+            let dev = add_app(&folders[1], "A-Pi Roam Dev", runs);
             assert_eq!(app(&folders), Some(dev));
-            let release = add_app(&folders[1], "Pi Roam", runs);
+            let release = add_app(&folders[1], "A-Pi Roam", runs);
             assert_eq!(app(&folders), Some(release.clone()));
             std::fs::remove_file(release).unwrap();
             assert_eq!(app(&folders), None);

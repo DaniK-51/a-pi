@@ -1,5 +1,5 @@
 // The backup plugin on a session's worker: the store's outbox and its uploads through the server to the owner's target.
-// The outbox turns on once the Pi is backed up and is never turned off: turning backup off only pauses the session, the
+// The outbox turns on once the A-Pi is backed up and is never turned off: turning backup off only pauses the session, the
 // outbox keeping the commits it recorded, so turning backup on again uploads only those. Turning the outbox off would
 // drop them, and the next upload would have to be a full copy. A pause past 30 days drops the pending commits instead
 // (`pause.ts`); resuming then uploads a full copy.

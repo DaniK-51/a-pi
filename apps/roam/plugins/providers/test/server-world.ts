@@ -58,12 +58,12 @@ export type ProvidersServer = {
 	readonly w: World;
 	readonly host: Host<PiRoamPrincipal>;
 	readonly things: TestThings;
-	/** Pi's workspace, the root. */
+	/** A-Pi's workspace, the root. */
 	readonly pi: WorkspaceId;
-	/** Makes person `name`, put into `workspace` (Pi by default); their principal. */
+	/** Makes person `name`, put into `workspace` (A-Pi by default); their principal. */
 	person(name: string, workspace?: WorkspaceId): Promise<Person>;
 	/**
-	 * A session named `name` under `parent` (Pi), made by the sessions plugin's session kind (its agent thing and its
+	 * A session named `name` under `parent` (A-Pi), made by the sessions plugin's session kind (its agent thing and its
 	 * own agents' row in its make's commit): what a worker's harness needs, the session's objects; its id.
 	 */
 	session(name: string, parent?: WorkspaceId): Promise<SessionId>;
@@ -86,12 +86,12 @@ export type ProvidersServer = {
 	signIn(person: Person, flow: FlowName, method: string, answer?: string): Promise<AttemptId>;
 	/** `person` makes a model provider of kind `Kind` named `name` in `workspace`, signing in first (an API key). */
 	make(person: Person, workspace: WorkspaceId, Kind: { readonly name: KindName }, name?: string): Promise<ProviderId>;
-	/** An ordinary Thing in Pi, for store tests that don't need a sign-in or provider kind: their model provider. */
+	/** An ordinary Thing in A-Pi, for store tests that don't need a sign-in or provider kind: their model provider. */
 	thing(): Promise<ProviderId>;
 	/** Opens the same stores and file vault on a fresh server host. */
 	restart(): Promise<ProvidersServer>;
 	close(): Promise<void>;
-	/** The server's cache directory (github.com/DaniK-51/a-pi's catalogs are saved in its `models` folder). */
+	/** The server's cache directory (pi.dev's catalogs are saved in its `models` folder). */
 	readonly cacheDir: string;
 };
 
@@ -288,7 +288,7 @@ export function signInLabels(provider: Provider): SignInLabels {
 	};
 }
 
-/** Answers every prompt of a a-pi-ai login with `answer` (for flows run outside an attempt). */
+/** Answers every prompt of an a-pi-ai login with `answer` (for flows run outside an attempt). */
 export function answering(answer: string) {
 	return async (_prompt: AuthPrompt) => answer;
 }

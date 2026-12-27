@@ -1,4 +1,4 @@
-// The prompt plugin's component tests' world on the real server: This device's home with the case's files; the Pi as its
+// The prompt plugin's component tests' world on the real server: This device's home with the case's files; the A-Pi as its
 // first start seeds it (its AGENTS.md files, skills and prompt templates, Session defaults with no location: a scratch
 // folder on This device, whose files are its home's); the project "webshop" below it, in the home's folder `WORK`, where
 // its new sessions start; the session "Fix" below that, working there. Drawn by the case: a kind's Settings part as a
@@ -35,7 +35,7 @@ export type PromptPlaces = {
 
 /**
  * The page of a case, nothing drawn yet, over `files` (each by its path below This device's home): its owner's, or an
- * Editor's of the Pi (`as: "outsider"`); `tree` makes the case's own rows.
+ * Editor's of the A-Pi (`as: "outsider"`); `tree` makes the case's own rows.
  */
 export async function promptPage<T extends object>(
 	{
@@ -56,7 +56,7 @@ export async function promptPage<T extends object>(
 	return { ...rows, ...places, page };
 }
 
-/** The Pi's thing of `Kind` its first start made. */
+/** The A-Pi's thing of `Kind` its first start made. */
 export async function seeded<K extends AnyKind>(page: ComponentPage, Kind: K): Promise<IdOf<K>> {
 	const row = (await page.things.placesIn(page.pi)).find(({ kind }) => kind === Kind.name);
 	if (row === undefined) throw new Error(`no ${Kind.name} in Global`);
@@ -89,7 +89,7 @@ export const reads = (selector: string, text: string) =>
 /** The session's address in a composer: its workspace and session. */
 const whereOf = (session: WorkspaceId) => ({ workspace: session, session: sessionOf(session) });
 
-/** Turns switch `name` of the Pi's thing of `Kind` there, as another page of its owner's does. */
+/** Turns switch `name` of the A-Pi's thing of `Kind` there, as another page of its owner's does. */
 export async function turned(
 	page: ComponentPage,
 	Kind: typeof SkillsKind | typeof TemplatesKind | typeof AgentsFilesKind,

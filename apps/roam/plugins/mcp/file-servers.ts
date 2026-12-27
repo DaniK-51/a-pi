@@ -628,7 +628,7 @@ class Place {
 		await this.#unbind();
 		const own = this.#scope.context;
 		const machine = await env.absolutePath(MACHINE_FILE, own);
-		const project = await env.joinPath([this.location.folder, ".pi", "mcp.json"], own);
+		const project = await env.joinPath([this.location.folder, ".a-pi", "mcp.json"], own);
 		const binding: Binding = {
 			fileSystemId: env.id,
 			paths: { machine: machine.ok ? machine.value : MACHINE_FILE, project: project.ok ? project.value : "" },
@@ -675,7 +675,7 @@ const OFF: PlaceState = { kind: "off" };
 const NO_MACHINE: PlaceState = { kind: "noMachine" };
 
 /** The machine's own file, before `~` is resolved there (the AGENTS.md files' global folder). */
-const MACHINE_FILE = "~/.config/pi/mcp.json";
+const MACHINE_FILE = "~/.config/a-pi/mcp.json";
 
 /** The largest file read: an `mcp.json` file is a few entries; a larger one is refused, never read whole. */
 const MAX_FILE_BYTES = 256 * 1024;

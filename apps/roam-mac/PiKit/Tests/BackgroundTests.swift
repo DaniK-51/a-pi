@@ -30,7 +30,7 @@ import Testing
 		stand.answer(keepRunning: false, askAgain: false)
 		#expect(defaults.defaults.object(forKey: Background.askKey) as? Bool == false)
 		#expect(defaults.defaults.object(forKey: Background.answerKey) as? Bool == false)
-		try await until("the Pis' stop asked") { stand.happened.last == "stopPis" }
+		try await until("the A-Pis' stop asked") { stand.happened.last == "stopPis" }
 		stand.endStop()
 		background = Background(actions: stand.actions, defaults: defaults.defaults)
 		#expect(background.machine == BackgroundMachine(question: .answered(keepRunning: false)))
@@ -72,7 +72,7 @@ import Testing
 		#expect(stand.loginItem.set == [true])
 		stand.answer = (keepRunning: false, askAgain: true)
 		background.quitChosen()
-		try await until("the Pis' stop asked") { stand.happened.last == "stopPis" }
+		try await until("the A-Pis' stop asked") { stand.happened.last == "stopPis" }
 		#expect(stand.happened.suffix(2) == ["ask", "stopPis"])
 		#expect(stand.loginItem.set == [true, false])
 		stand.endStop()
@@ -128,7 +128,7 @@ import Testing
 
 	@Test func theQuestionsAlertHasKeepRunningFirstThenStopAndTheCheckbox() {
 		let alert = BackgroundAlert.alert()
-		#expect(alert.messageText == "Keep Pi servers running?")
+		#expect(alert.messageText == "Keep A-Pi servers running?")
 		#expect(alert.buttons.map(\.title) == ["Keep Running", "Stop"])
 		#expect(alert.showsSuppressionButton)
 		#expect(alert.suppressionButton?.title == "Don't ask again")

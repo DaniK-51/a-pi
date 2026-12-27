@@ -35,7 +35,7 @@ export const TargetCommands = plugin(thingsPlugin.name).component<{ readonly tar
 
 /**
  * `text` as a QR code a phone scans (dark on light in every theme), named `label` for a screen reader: the invite sheet's
- * link, and a Pi's address to open on a phone (the onboarding's).
+ * link, and an A-Pi's address to open on a phone (the onboarding's).
  */
 export const QrCode = plugin(thingsPlugin.name).component<{ readonly text: string; readonly label: string }>("qr-code");
 

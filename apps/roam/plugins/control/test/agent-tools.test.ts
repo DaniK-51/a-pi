@@ -12,7 +12,7 @@
 // page errors (its page script stays, so do they); the plugin source tools install a
 // folder source and list it, behind the same Work; `new` makes a plugin repository in a new folder (`~/` in the server's
 // home) and installs it as a folder source, its plugin loaded, and refuses a folder that exists, a name a plugin of the
-// Pi has and a folder in a plugin root. An agent of a session on a worker of the server's runner turning off the
+// A-Pi has and a folder in a plugin root. An agent of a session on a worker of the server's runner turning off the
 // harness it runs on: its call ends interrupted (an error result, the switch its one call), is never run again once the
 // harness is back and claims nothing, and the owner's `plugin-list` says off meanwhile (last: it switches the server's
 // plugins, and switches them back). A supervised server's restart end to end is `agent-e2e.test.ts`'s.
@@ -349,7 +349,7 @@ describe("the agents' apply, restart and config", () => {
 		);
 		assert.equal((await lastCall("pi__control__plugins__new"))?.status, "error", "the last call, refused");
 		assert.match(String(made.again), /already exists: new makes a new folder/);
-		assert.match(String(made.taken), /ana\.made is a plugin of this Pi already/);
+		assert.match(String(made.taken), /ana\.made is a plugin of this A-Pi already/);
 		assert.match(
 			String(made.root),
 			/is in or holds the plugin root .*: new makes a plugin as a source in a folder of its own/,
@@ -422,7 +422,7 @@ describe("the agents' apply, restart and config", () => {
 		);
 	});
 
-	it("reads this Pi's mcp.json through its display: each server's name present, the keeper's records value-free", async () => {
+	it("reads this A-Pi's mcp.json through its display: each server's name present, the keeper's records value-free", async () => {
 		const marker = "SECRET-MARKER-mcp";
 		await writeFile(
 			join(t.dataDir, "mcp.json"),

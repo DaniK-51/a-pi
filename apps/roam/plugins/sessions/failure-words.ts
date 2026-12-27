@@ -27,7 +27,7 @@ const WORDLESS: ReadonlySet<string> = new Set(["orphaned", "turn_limit"]);
 
 /**
  * The words of `failure` for a person; `undefined` for none, and for one without a detail whose reason is none of
- * Durable's (a list's own words, a reason a later Pi stored): the caller says what it shows then.
+ * Durable's (a list's own words, a reason a later A-Pi stored): the caller says what it shows then.
  */
 export function useFailureWords(failure: RunFailed | undefined): string | undefined {
 	const { t } = useMessages(messages);

@@ -365,7 +365,7 @@ export const FileShown = filesPlugin.remote("file", {
 /**
  * A file type a name says: an extension (lower case, no dot) and the MIME type of files named so (`text/x-rust` for
  * `rs`): what the File pane's foot says, and what the download route types the file by (on the server: a plugin adds
- * there from its server facet). A download is an attachment, never shown on Pi's origin, so no type makes it run
+ * there from its server facet). A download is an attachment, never shown on A-Pi's origin, so no type makes it run
  * there; how a file shows is its viewers' (`FileViewers`).
  */
 export type FileType = { readonly extension: string; readonly type: string };

@@ -39,7 +39,7 @@ function as<T>(principal: PiRoamPrincipal, fn: (onboarding: Held) => Promise<T>)
 /** How many owners the file made: each case's own get a number of their own. */
 let owners = 0;
 
-/** A new owner of the test Pi. */
+/** A new owner of the test A-Pi. */
 async function newOwner(): Promise<PiRoamPrincipal> {
 	const made = await person(t, { name: `Owner ${++owners}` }, context);
 	if (made.kind !== "person") throw new Error("a person");

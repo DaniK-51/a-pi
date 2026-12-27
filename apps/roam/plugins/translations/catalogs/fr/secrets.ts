@@ -14,11 +14,11 @@ export const catalog = {
 		vaultFailed: "Impossible d’accéder à la valeur enregistrée. Réessayez.",
 		recoveryKeyWrong: "Cette clé n’ouvre pas les identifiants de cette sauvegarde.",
 		noRecoveryKey:
-			"Les identifiants de ce Pi sont conservés dans un coffre doté de sa propre clé : il n’y a aucune clé de récupération à afficher.",
+			"Les identifiants de ce A-Pi sont conservés dans un coffre doté de sa propre clé : il n’y a aucune clé de récupération à afficher.",
 		recoveryKey: "Clé de récupération",
 		recoveryKeyShow: "Afficher",
 		recoveryKeyWhy:
-			"Vos identifiants sont chiffrés avec cette clé, qui ne figure jamais dans une sauvegarde. Conservez-la en lieu sûr : la restauration de ce Pi en a besoin pour récupérer vos identifiants.",
+			"Vos identifiants sont chiffrés avec cette clé, qui ne figure jamais dans une sauvegarde. Conservez-la en lieu sûr : la restauration de ce A-Pi en a besoin pour récupérer vos identifiants.",
 		recoveryKeyCopy: "Copier",
 		recoveryKeyCopied: "Copié",
 		vault: "Coffre",
@@ -35,18 +35,18 @@ export const catalog = {
 		currentVault: "Coffre actuel",
 		fileVault: "Coffre fichier",
 		macKeychainVault: "Trousseau macOS",
-		macKeychainPrompt: "Si macOS demande l’accès, répondez sur le Mac où Pi s’exécute.",
+		macKeychainPrompt: "Si macOS demande l’accès, répondez sur le Mac où A-Pi s’exécute.",
 		macKeychainUnavailable: "Ce serveur ne peut pas lire le trousseau macOS qui contient la clé de ce coffre.",
 		restoreNeedsFileVault:
-			"Terminez tout changement de coffre et faites passer ce Pi au coffre fichier avant de restaurer une sauvegarde.",
+			"Terminez tout changement de coffre et faites passer ce A-Pi au coffre fichier avant de restaurer une sauvegarde.",
 		vaultUnavailable: "Le coffre actuel est indisponible.",
 		vaultLoading: "Chargement des paramètres du coffre…",
 		vaultChanged: "Le coffre a changé dans une autre fenêtre. Vérifiez le coffre actuel et réessayez.",
-		vaultPluginHelp: "Créez un plugin de coffre compatible et rechargez ce Pi pour le voir ici.",
+		vaultPluginHelp: "Créez un plugin de coffre compatible et rechargez ce A-Pi pour le voir ici.",
 		vaultChangeNotice: (destination: string) =>
-			`Pi va créer une nouvelle clé dans ${destination} et chiffrer à nouveau tous les secrets enregistrés. Conservez l’ancienne clé pour les sauvegardes existantes.`,
+			`A-Pi va créer une nouvelle clé dans ${destination} et chiffrer à nouveau tous les secrets enregistrés. Conservez l’ancienne clé pour les sauvegardes existantes.`,
 		keychainChangeNotice: (destination: string) =>
-			`Pi va créer une nouvelle clé dans ${destination} et chiffrer à nouveau tous les secrets enregistrés. Conservez l’ancienne clé pour les sauvegardes existantes et l’élément du trousseau pour les restaurations futures.`,
+			`A-Pi va créer une nouvelle clé dans ${destination} et chiffrer à nouveau tous les secrets enregistrés. Conservez l’ancienne clé pour les sauvegardes existantes et l’élément du trousseau pour les restaurations futures.`,
 		migrateQuestion: "Migrer le coffre ?",
 		rotateQuestion: "Renouveler la clé ?",
 		migrate: "Migrer le coffre",

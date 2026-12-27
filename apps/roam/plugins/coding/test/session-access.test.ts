@@ -1,5 +1,5 @@
 // A place's own access on the coding app's screens (`access.ts`, `rail-access.tsx`, `session-here.tsx`), at the
-// phone's width (400 px) and a desktop's (1300 px), on the coding world (Pi > p3 > Deploy fix, Loose ends at Pi) with
+// phone's width (400 px) and a desktop's (1300 px), on the coding world (A-Pi > p3 > Deploy fix, Loose ends at A-Pi) with
 // Ann an Editor of p3, Team infra (a group) and Kim given roles in Deploy fix, and a Private session, Secret, in p3 with
 // Kim in it. The rail marks p3 and Deploy fix with people (shared there) and Secret with a lock, Loose ends nothing.
 // Deploy fix's chip: nobody here, "2 with access"; Kim and Ann here (Ann from p3, not the session's), "Ann and Kim".

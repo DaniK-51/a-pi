@@ -1,10 +1,10 @@
 // The backup plugin's page side (`web.tsx`, `backup-settings.tsx`) in a browser on the real store, on a phone: the
 // owner opens the backup thing's Settings (its Settings part in the generic Settings view, as any app's settings screen
-// embeds it; a fixed thing of Pi, so no Remove or Delete), finds its switch read only while off (backups are coming
-// soon), and with the Pi's backup on (as a config file or an earlier version turned it on) picks a folder of This
+// embeds it; a fixed thing of A-Pi, so no Remove or Delete), finds its switch read only while off (backups are coming
+// soon), and with the A-Pi's backup on (as a config file or an earlier version turned it on) picks a folder of This
 // device in the folder picker (Browse… and a subfolder), the pick saved at once; a folder that does not open (gone between the
 // listing and the pick) is refused with why (a notice), nothing chosen; the counts by state show, a state folds open its
-// sessions, each by its name, Back closing them; Clear chooses nowhere. Read only (seen from a place below Pi) is a
+// sessions, each by its name, Back closing them; Clear chooses nowhere. Read only (seen from a place below A-Pi) is a
 // component test's (`backup-settings.test.tsx`, ERNDL-1768). Skipped without `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 
 import assert from "node:assert/strict";
@@ -41,7 +41,7 @@ import { BackupStore } from "../store.ts";
 /** The where-backups-go row's picker. */
 const PICKER = "[data-backup-target] [data-sessions-location]";
 
-/** The one thing of `kind` in the page's Pi, once made. */
+/** The one thing of `kind` in the page's A-Pi, once made. */
 async function one(page: OpenedPage, kind: KindName): Promise<ThingId> {
 	const ref = await page.server.host.get(OneThing, { kind }, context);
 	return until(ref.thing, (id) => id !== "", within(`the one ${kind}`, context));
@@ -84,7 +84,7 @@ describe("the backup plugin's page side", { skip: BROWSER_SKIP }, () => {
 			const store = await w.page.server.host.get(BackupStore, {}, context);
 			await w.probe("settings-thing", { w: w.pi, t: backup });
 			await w.shows("[data-backup-settings]");
-			// A fixed thing of Pi: no Remove or Delete in its Settings, the things layer's line saying why.
+			// A fixed thing of A-Pi: no Remove or Delete in its Settings, the things layer's line saying why.
 			await w.shows("[data-things-fixed-line]");
 			assert.equal(await w.gone("[data-things-delete]"), true);
 			// Coming soon: the switch read only while off, saying why.

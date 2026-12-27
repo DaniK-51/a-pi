@@ -1,6 +1,6 @@
-// The keeper of this Pi's mcp.json (`pi-file.ts`) on a test host with the mcp, secrets and environments plugins,
+// The keeper of this A-Pi's mcp.json (`pi-file.ts`) on a test host with the mcp, secrets and environments plugins,
 // against fake MCP servers, its file's states published by the test (a config reader's stand-in: `ServerRuntime.config`
-// for `mcp.json`, every other file absent): a kept HTTP server connects after its first make; on a fresh Pi a stdio
+// for `mcp.json`, every other file absent): a kept HTTP server connects after its first make; on a fresh A-Pi a stdio
 // entry waits for This device while an HTTP one applies, and applies once This device is made, with no edit of the
 // file; an address changed and changed back (A → B → A) whose B write meets the newer state at its commit is refused
 // there, the sign-in at A kept; a change of a server whose stored data is missing is reported not applied.
@@ -54,7 +54,7 @@ const FILE = {
 	onCurrent: undefined as ((generation: number) => void) | undefined,
 };
 
-/** Publishes the file's next state: this Pi's layer with `servers` as its `mcpServers`, the admin's absent. */
+/** Publishes the file's next state: this A-Pi's layer with `servers` as its `mcpServers`, the admin's absent. */
 function publish(servers: Readonly<Record<string, JsonValue>>): number {
 	const generation = (FILE.state?.generation ?? 0) + 1;
 	FILE.state = {
@@ -156,7 +156,7 @@ function runtime(): PluginFacet<PiRoamPrincipal> {
 const environments = () => pluginFacet(builtInPlugin("environments"), "server", context);
 
 /**
- * Starts the test host; with `fresh`, the environments plugin loaded without its code (a fresh Pi whose This device
+ * Starts the test host; with `fresh`, the environments plugin loaded without its code (a fresh A-Pi whose This device
  * isn't made yet: no kind registered, nothing seeded) until a reload gives it.
  */
 async function start(fresh = false): Promise<KindServer<typeof McpServerKind>> {
@@ -172,7 +172,7 @@ async function start(fresh = false): Promise<KindServer<typeof McpServerKind>> {
 /** The kept server of `name`. */
 const idOf = (name: string) => thingIdFor(k!.pi, McpServerKind, name);
 
-describe("this Pi's mcp.json, kept", () => {
+describe("this A-Pi's mcp.json, kept", () => {
 	it("connects a kept HTTP server after its first make", async () => {
 		const k = await start();
 		const g = publish({ web: { url: http.url } });
@@ -236,7 +236,7 @@ describe("this Pi's mcp.json, kept", () => {
 		);
 	});
 
-	it("on a fresh Pi a stdio entry waits for This device while an HTTP one applies; This device made, it applies", async () => {
+	it("on a fresh A-Pi a stdio entry waits for This device while an HTTP one applies; This device made, it applies", async () => {
 		const k = await start(true);
 		const g = publish({
 			web: { url: http.url },

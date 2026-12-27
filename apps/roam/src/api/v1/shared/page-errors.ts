@@ -1,4 +1,4 @@
-// Errors Pi's own page hit while it ran (target §21, "Plugins"), as data: what a page's code threw while rendering,
+// Errors A-Pi's own page hit while it ran (target §21, "Plugins"), as data: what a page's code threw while rendering,
 // in an event handler or a promise nobody awaited, and what it reported (`reportError`), each attributed on the server
 // to the plugin whose script threw it. The base keeps them (`ServerRuntime.plugins.pageErrors`); the control plugin
 // shows them to the owner and its agents.

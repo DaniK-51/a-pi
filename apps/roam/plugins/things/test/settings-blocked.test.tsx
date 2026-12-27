@@ -1,7 +1,7 @@
 // A thing device policy holds back (target §4, "Device policy") in a page (`things-page.tsx`: the things probe; an MCP
-// server of Pi and an AGENTS.md files thing of Team, the administrator's `pi.json` a real one), at both widths: a manager
+// server of A-Pi and an AGENTS.md files thing of Team, the administrator's `pi.json` a real one), at both widths: a manager
 // isn't let in on it, so its Settings face is the bare one, its line saying why (not allowed by device policy, being
-// checked, not applied here), and its row on Pi's face offers Delete. The phone sheet repeats the reason beside the
+// checked, not applied here), and its row on A-Pi's face offers Delete. The phone sheet repeats the reason beside the
 // action. Nothing gives an organization's policy yet, so its words are read from the line alone.
 
 import assert from "node:assert/strict";
@@ -33,7 +33,7 @@ const POLICY = {
 };
 
 /**
- * Docs' Settings face at Pi, an MCP server there, for an Editor of Pi (Rename, Move, Hide), once the policy is in force;
+ * Docs' Settings face at A-Pi, an MCP server there, for an Editor of A-Pi (Rename, Move, Hide), once the policy is in force;
  * Team has AGENTS.md files of its own, which the policy's lock holds back.
  */
 const opened = async (viewport: Viewport) => {
@@ -77,7 +77,7 @@ describe("a blocked thing", () => {
 		it(`offers Delete on the row and explains the policy (${form})`, async () => {
 			const { page, go, docs } = await opened(viewport);
 			await go({ probe: "settings", w: page.pi });
-			// Its kind's one thing: its row stands alone on Pi's face, no group to unfold.
+			// Its kind's one thing: its row stands alone on A-Pi's face, no group to unfold.
 			const actions = viewport.phone ? `[data-things-thing-sheet="${docs}"]` : `[data-things-row-menu="${docs}"]`;
 			await page.user.click(await present(`${FACE} [data-things-row-more="${docs}"]`));
 			await present(`${actions} [data-things-row-delete="${docs}"]`);

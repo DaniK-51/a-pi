@@ -1,5 +1,5 @@
 // Chord backup and a-pi-roam restore across the file custodian migration, with keys installed separately; and the mixed
-// backup restored onto a machine with only its source key, where the vault's carry-over adopts the new Pi's vault and
+// backup restored onto a machine with only its source key, where the vault's carry-over adopts the new A-Pi's vault and
 // keeps the readable source values for `finish` to move.
 
 import assert from "node:assert/strict";
@@ -128,14 +128,14 @@ it("restores source, mixed and completed backups only with their exact file keys
 				}
 			}
 
-			// The mixed backup on another machine: only the source key is here, and a new Pi's vault is carried.
+			// The mixed backup on another machine: only the source key is here, and a new A-Pi's vault is carried.
 			const freshPi = await testServer({}, context);
 			try {
 				const freshVault = await freshPi.host.get(OneThing, { kind: FileVaultKind.name }, context);
 				const newVault = await until(
 					freshVault.thing,
 					(value) => value !== "",
-					within("the new Pi's vault", context),
+					within("the new A-Pi's vault", context),
 				);
 				const carryOver = async (on: TestServer) => {
 					const found = (await on.host.registry(RestoreCarryOvers, context)).value.get(secretsPlugin.id("vault"));

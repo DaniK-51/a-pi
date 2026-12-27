@@ -158,7 +158,7 @@ export const ThingRow = obj({
 /** A thing as `things` answers it (see `ThingRow`). */
 export type ThingRow = Static<typeof ThingRow>;
 
-/** A place's path from Pi down to it, as a `workspaces` row gives it. */
+/** A place's path from A-Pi down to it, as a `workspaces` row gives it. */
 const PlacePath = described(arr(Place), "The places from the root down to it, itself last, each with its id and name.");
 
 /** A place's id, as a `workspaces` row gives it. */
@@ -169,7 +169,7 @@ const PlaceId = described(
 
 /**
  * A workspace as `workspaces` answers it: a place where the agents have a role (its workspace kind's agent form, the
- * rung), or one on the way to such a place where they have none (`inert`); each with its path from Pi.
+ * rung), or one on the way to such a place where they have none (`inert`); each with its path from A-Pi.
  */
 export const PlaceRow = union([
 	obj({
@@ -439,7 +439,7 @@ export function marked(rows: readonly ThingListRow[], at: WorkspaceId, facts: Ro
 }
 
 /**
- * The rows of `workspaces` at or below `under` (Pi when left out) of the workspace kind `kind` names, by path; without
+ * The rows of `workspaces` at or below `under` (A-Pi when left out) of the workspace kind `kind` names, by path; without
  * `kind`, with the inert ancestors of those places (`withInert`).
  */
 async function placesBelow(
@@ -502,7 +502,7 @@ async function workspaceKindNamed(form: string, ctx: Ctx<PiRoamPrincipal>): Prom
 }
 
 /**
- * Rows (by key, as `RolePlaces` has them, the inert ones after) ordered by path: the ids from Pi joined, so a parent
+ * Rows (by key, as `RolePlaces` has them, the inert ones after) ordered by path: the ids from A-Pi joined, so a parent
  * comes before its children and siblings in a fixed order.
  */
 export function byPath<R extends { readonly path: readonly { readonly workspace: WorkspaceId }[] }>(

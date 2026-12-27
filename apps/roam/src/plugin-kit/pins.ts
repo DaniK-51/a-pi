@@ -1,5 +1,5 @@
-// What a repository `a-pi-roam plugin new` writes pins: the tools Pi Roam itself is checked and tested with (the checkout
-// root's and `apps/roam`'s `package.json`), so a plugin's check and tests run as Pi Roam's do, and the Node Pi Roam
+// What a repository `a-pi-roam plugin new` writes pins: the tools A-Pi Roam itself is checked and tested with (the checkout
+// root's and `apps/roam`'s `package.json`), so a plugin's check and tests run as A-Pi Roam's do, and the Node A-Pi Roam
 // needs. `test/plugin-kit.test.ts` keeps them equal to those files.
 
 /**
@@ -13,5 +13,5 @@ export const TOOL_PINS = {
 	typescript: "7.1.1-rc",
 } as const;
 
-/** The Node the repository needs: Pi Roam's `engines.node`. */
+/** The Node the repository needs: A-Pi Roam's `engines.node`. */
 export const NODE_ENGINE = ">=26.15.1";

@@ -79,13 +79,13 @@ const RAN = defineTool({
 	execute: async () => answered({}),
 });
 
-/** Switches Pi's subagent tools on or off, as a new Editor of Pi. */
+/** Switches A-Pi's subagent tools on or off, as a new Editor of A-Pi. */
 async function switchTo(enabled: boolean): Promise<void> {
 	const kim = await n.person("Kim");
 	await n.holding(kim, n.pi, pi, (ref, ctx) => withTicks(ref, "edit")!.set({ enabled }, ctx));
 }
 
-/** Runs `fn` with Pi's subagent tools held as s1's worker, as the holding hands them to the part. */
+/** Runs `fn` with A-Pi's subagent tools held as s1's worker, as the holding hands them to the part. */
 function holding<T>(fn: (held: HeldSubagentTools, ctx: Ctx<PiRoamPrincipal>) => Promise<T>): Promise<T> {
 	return n.holding(WORKER, s1, pi, (ref, ctx) => {
 		// A kind's contract is remote, so its reference has `granted`, as the holding reads it.

@@ -1,6 +1,6 @@
-// The coding app in a component test's page, on its real server (what `coding-world.ts` is for the page tests): Pi, opening
+// The coding app in a component test's page, on its real server (what `coding-world.ts` is for the page tests): A-Pi, opening
 // with the coding app, > p3, a project with a real folder, > the session Deploy fix; and the session Loose ends right in
-// Pi, all as their owner sees them unless said; the chrome drawing the page. A case adds its own rows, and writes a
+// A-Pi, all as their owner sees them unless said; the chrome drawing the page. A case adds its own rows, and writes a
 // session's conversation as an agent would (`written`), through the session's own worker; what only the session's agents
 // may do to it, name a subagent or make a conversation main, is `asAgent`'s (`component-world.node.ts`).
 //
@@ -50,7 +50,7 @@ const AROUND: readonly ComponentEntry[] = [
 /** The built-in plugins whose page facets the app's frame draws or asks. */
 const FRAME = ["chrome", "coding", "things", "layout", "preferences", "transcript", "mentions", "commands"] as const;
 
-/** The address of `path`, Pi down to its workspace, in the coding app. */
+/** The address of `path`, A-Pi down to its workspace, in the coding app. */
 export const at = (path: readonly WorkspaceId[]): string => `/w/${path.join("/")}?app=${CodingApp}`;
 
 /**
@@ -86,7 +86,7 @@ export async function codingPage<
 			const { things, place, pi, team } = world;
 			const session = async (name: string, workspace: WorkspaceId = pi) =>
 				sessionOf(await place(name, workspace, SessionWorkspace));
-			// The app's lists are of Pi's places: this world's alone.
+			// The app's lists are of A-Pi's places: this world's alone.
 			await things.removeWorkspace({ workspace: team });
 			await things.setOpensWith({ workspace: pi, opensWith: { kind: "app", app: CodingApp } });
 			const p3 = await place("p3", pi, Project, { folder: await homeFolder("p3") });

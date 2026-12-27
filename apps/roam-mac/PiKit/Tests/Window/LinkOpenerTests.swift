@@ -95,7 +95,7 @@ import Testing
 		#expect(fixture.links.did.isEmpty)
 		fixture.defaultPi.startAsked()
 		fixture.directory.launched()
-		try await until("handled") { fixture.links.did == [.openedNothing(.refused("not a Pi id"))] }
+		try await until("handled") { fixture.links.did == [.openedNothing(.refused("not an A-Pi id"))] }
 		// Then a link of a Pi: its page opens, asked about by its id and route.
 		#expect(try await fixture.outcome() == .opened(Self.page))
 		#expect(
@@ -110,7 +110,7 @@ import Testing
 		fixture.defaultPi.startAsked()
 		#expect(
 			try await fixture.outcome(of: Self.malformed)
-				== .openedNothing(.refused("not a Pi id")))
+				== .openedNothing(.refused("not an A-Pi id")))
 		#expect(Self.lookUps(pi).isEmpty)
 	}
 
@@ -214,9 +214,9 @@ import Testing
 		defer { try? FileManager.default.removeItem(at: folder) }
 		let fixture = Fixture(asking: folder, runtime: runtime)
 		fixture.defaultPi.startAsked()
-		try await until("pi-roam start runs") { fixture.defaultPi.state == .starting }
+		try await until("a-pi-roam start runs") { fixture.defaultPi.state == .starting }
 		fixture.opener.receive([Self.url()])
-		// The default Pi comes while the start runs, as `pi-roam start` would bring it.
+		// The default Pi comes while the start runs, as `a-pi-roam start` would bring it.
 		let answer = TestPi.answered(Self.found)
 		let held = try HeldSocket(in: folder) { _ in answer }
 		defer { held.close() }
@@ -235,7 +235,7 @@ import Testing
 		defer { try? FileManager.default.removeItem(at: folder) }
 		let fixture = Fixture(asking: folder, runtime: runtime)
 		fixture.defaultPi.startAsked()
-		try await until("pi-roam start runs") { fixture.defaultPi.state == .starting }
+		try await until("a-pi-roam start runs") { fixture.defaultPi.state == .starting }
 		fixture.opener.receive([Self.url()])
 		try FileManager.default.removeItem(at: runtime.hold)
 		try await until("handled") { fixture.links.did == [.openedNothing(.notRunning)] }

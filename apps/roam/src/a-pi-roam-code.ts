@@ -1,8 +1,8 @@
-// Where Pi Roam's code is on this machine, for agents writing a plugin (the docs plugin names it in their prompt and
-// its list): the built-in plugins and the API as source in Pi Roam's package folder, and the type declarations of
+// Where A-Pi Roam's code is on this machine, for agents writing a plugin (the docs plugin names it in their prompt and
+// its list): the built-in plugins and the API as source in A-Pi Roam's package folder, and the type declarations of
 // Chord, Durable and a-pi-ai, each package found as Node finds it from that folder (a checkout's workspace link followed
 // to the package's own folder). Resolved once at load, alike in every process of an install: the server's and its
-// workers'. Pi Roam's folder is the one of the manifest nearest above this module, wherever it lies (a checkout's
+// workers'. A-Pi Roam's folder is the one of the manifest nearest above this module, wherever it lies (a checkout's
 // `src/`, a bundle in `dist/`, the API compiled into `dist/src/`), not `install.ts`'s: that one is the command's
 // bundle's alone.
 
@@ -10,9 +10,9 @@ import { readFileSync, realpathSync } from "node:fs";
 import { findPackageJSON } from "node:module";
 import { dirname, join } from "node:path";
 
-/** Pi Roam's code on this machine, each a folder's full path. */
+/** A-Pi Roam's code on this machine, each a folder's full path. */
 export type PiRoamCode = {
-	/** Pi Roam's package folder: a checkout's `apps/roam`, or the installed package. */
+	/** A-Pi Roam's package folder: a checkout's `apps/roam`, or the installed package. */
 	readonly root: string;
 	/** The built-in plugins, as source. */
 	readonly plugins: string;
@@ -30,18 +30,18 @@ export type PiRoamCode = {
 	readonly ai: string;
 };
 
-/** Pi Roam's code on this machine, from Pi Roam's package folder: the one holding this module. */
+/** A-Pi Roam's code on this machine, from A-Pi Roam's package folder: the one holding this module. */
 export const PI_ROAM_CODE: PiRoamCode = piRoamCodeAt(ownFolder());
 
-/** Pi Roam's package folder, its real path: the folder of the manifest nearest above this module. */
+/** A-Pi Roam's package folder, its real path: the folder of the manifest nearest above this module. */
 function ownFolder(): string {
 	const manifest = findPackageJSON(import.meta.url);
-	// This module ships inside Pi Roam's package, so a manifest is always above it.
-	if (manifest === undefined) throw new Error("a-pi-roam: no package.json above Pi Roam's own module");
+	// This module ships inside A-Pi Roam's package, so a manifest is always above it.
+	if (manifest === undefined) throw new Error("a-pi-roam: no package.json above A-Pi Roam's own module");
 	return realpathSync(dirname(manifest));
 }
 
-/** The code of the Pi Roam package at `root` (its real path), its packages resolved from there. */
+/** The code of the A-Pi Roam package at `root` (its real path), its packages resolved from there. */
 export function piRoamCodeAt(root: string): PiRoamCode {
 	const from = join(root, "package.json");
 	const chord = packageFolder("@danik-51/chord", from);
@@ -60,7 +60,7 @@ export function piRoamCodeAt(root: string): PiRoamCode {
 /** Package `name`'s folder as Node resolves it from file `from`, its links followed. */
 function packageFolder(name: string, from: string): string {
 	const manifest = findPackageJSON(name, from);
-	// Pi Roam depends on each of them: a missing one is a broken install, which fails the start here.
+	// A-Pi Roam depends on each of them: a missing one is a broken install, which fails the start here.
 	if (manifest === undefined) throw new Error(`a-pi-roam: ${name} is not installed beside ${dirname(from)}`);
 	return realpathSync(dirname(manifest));
 }

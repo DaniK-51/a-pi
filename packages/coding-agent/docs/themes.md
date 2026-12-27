@@ -58,7 +58,7 @@ See [CLI resources](cli.md#resources) for the command-line option.
 
 ## Create a custom theme
 
-Copy one of the [built-in themes](https://github.com/DaniK-51/a-pi/tree/main/packages/coding-agent/src/modes/interactive/theme) or create a new JSON file conforming to the [schema](https://github.com/DaniK-51/a-pi/schemas/theme.schema.json). The built-in themes use OKHSL colors, with variables for colors that several roles share, so you can adjust a hue, saturation, or lightness directly.
+Copy one of the [built-in themes](https://github.com/DaniK-51/a-pi/tree/main/packages/coding-agent/src/modes/interactive/theme) or create a new JSON file conforming to the [schema](https://pi.dev/schemas/theme.schema.json). The built-in themes use OKHSL colors, with variables for colors that several roles share, so you can adjust a hue, saturation, or lightness directly.
 
 1. Save the file as `<agent-dir>/themes/my-theme.json`. The agent directory defaults to `~/.a-pi/agent`.
 2. Set its `name` to `my-theme`.
@@ -95,7 +95,7 @@ Terminal default colors render as the terminal's own colors. Where A-Pi needs a 
 
 A-Pi resolves chained variable references. A missing variable or circular reference makes the theme invalid. A-Pi uses truecolor when available, gamut-maps OKLCH to sRGB, and approximates colors for 256-color terminals. HTML exports convert OKHSL values to hexadecimal because CSS does not support them. If colors differ from their source values, check your terminal's truecolor detection and contrast settings. See [Configure Your Terminal](terminal-setup.md#override-detected-capabilities).
 
-Use the [theme JSON schema](https://github.com/DaniK-51/a-pi/schemas/theme.schema.json) for the exact properties, required colors, and accepted value types.
+Use the [theme JSON schema](https://pi.dev/schemas/theme.schema.json) for the exact properties, required colors, and accepted value types.
 
 A-Pi reports invalid theme files during startup and `/reload`.
 
@@ -133,6 +133,6 @@ If `export` colors are omitted, A-Pi derives HTML page and panel backgrounds fro
 
 Place a project theme in `.a-pi/themes/`. Project themes load only after [project trust](security.md#understand-project-trust) is granted.
 
-You can also load theme files and directories through the `themes` setting or distribute them in a A-Pi package. See [Configuration](configuration.md), [Settings](settings.md#resources), and [A-Pi Packages](packages.md).
+You can also load theme files and directories through the `themes` setting or distribute them in an A-Pi package. See [Configuration](configuration.md), [Settings](settings.md#resources), and [A-Pi Packages](packages.md).
 
 Each loaded theme must have a unique name. A-Pi reports duplicate names as resource collisions.

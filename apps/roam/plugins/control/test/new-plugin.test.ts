@@ -1,7 +1,7 @@
 // A new plugin on the server (`new-plugin.ts`): `makeAndInstall`'s answer for each way the install can go (installed
 // and applied, owed, a pending outcome, refused, an install whose answer was lost: `not_known`), the made folder in
 // every one and the make never tried again; and the control plugin's command `plugin-new` on a real server whose device
-// policy turned the owner's plugin folders off (`ownFolder: false`): a target in the Pi's own root, the shared root and
+// policy turned the owner's plugin folders off (`ownFolder: false`): a target in the A-Pi's own root, the shared root and
 // the sources root still refused, nothing written, and a new folder made whose install the policy refuses, kept.
 
 import assert from "node:assert/strict";

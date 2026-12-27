@@ -1,5 +1,5 @@
 // The MCP files' Settings part seen from a session (`files-settings.tsx`) in a browser, in the coding app: opened from
-// the session's Settings, Pi's MCP files show their two switches (the machine's file on, the project's off) and below
+// the session's Settings, A-Pi's MCP files show their two switches (the machine's file on, the project's off) and below
 // them the session's folder with the machine's file's server, its status line Connected with its tool, a press opening
 // its sheet with the tool it lists; an entry the file left out (a server by URL naming a credential of its own) is a
 // warning "Not loaded", a press expanding its reason and path in place; a server by URL asking for a sign-in says so,
@@ -52,12 +52,12 @@ import { oauthMcp } from "./oauth-server.ts";
 /** The fake server as a program. */
 const PROGRAM = fileURLToPath(new URL("./stdio-server.ts", import.meta.url));
 
-/** A page on a Pi whose project's session works in `work`, the machine's `mcp.json` giving `servers`. */
+/** A page on an A-Pi whose project's session works in `work`, the machine's `mcp.json` giving `servers`. */
 type FilesWorld = {
 	readonly page: OpenedPage;
-	/** Pi, the project, the session. */
+	/** A-Pi, the project, the session. */
 	readonly path: readonly WorkspaceId[];
-	/** Pi's MCP files. */
+	/** A-Pi's MCP files. */
 	readonly thing: McpFilesId;
 	readonly work: string;
 	/** Starts the session's worker, as the start pass does, and keeps it running until `stop` or the world's close. */
@@ -86,8 +86,8 @@ async function filesWorld(
 	homeBefore = process.env.HOME;
 	// This device resolves `~` with the home of the process (the worker inherits it).
 	process.env.HOME = home;
-	await mkdir(join(home, ".config/pi"), { recursive: true });
-	await writeFile(join(home, ".config/pi/mcp.json"), JSON.stringify({ mcpServers: servers }));
+	await mkdir(join(home, ".config/a-pi"), { recursive: true });
+	await writeFile(join(home, ".config/a-pi/mcp.json"), JSON.stringify({ mcpServers: servers }));
 	const work = join(folder, "work");
 	await mkdir(work, { recursive: true });
 	const made = { path: [] as WorkspaceId[] };
@@ -121,7 +121,7 @@ async function filesWorld(
 	);
 	const one = await page.server.host.get(OneThing, { kind: McpFilesKind.name }, context);
 	// The seeded thing of the MCP files kind.
-	const thing = (await until(one.thing, (id) => id !== "", within("Pi's MCP files", context))) as McpFilesId;
+	const thing = (await until(one.thing, (id) => id !== "", within("A-Pi's MCP files", context))) as McpFilesId;
 	const session = sessionOf(made.path[2]!);
 	let worker: { release(): void } | undefined;
 	const world: FilesWorld = {
@@ -159,7 +159,7 @@ function fake(more: readonly string[] = []): object {
 	return { command: process.execPath, args: [PROGRAM, ...more] };
 }
 
-/** Opens the Settings of the place at `depth` on `w`'s path, then Pi's MCP files from its row there. */
+/** Opens the Settings of the place at `depth` on `w`'s path, then A-Pi's MCP files from its row there. */
 async function openFromSettings(w: FilesWorld, depth: number): Promise<void> {
 	await w.page.open(address(w.path.slice(0, depth + 1), ["~settings"]));
 	const row = `[data-things-row="${w.thing}"]`;
@@ -291,8 +291,8 @@ describe("the MCP files seen from a session", { skip: BROWSER_SKIP }, () => {
 	it("says the project's file is there but unread while its switch is off", async () => {
 		const w = await filesWorld(DESKTOP, { fake: fake() });
 		try {
-			await mkdir(join(w.work, ".pi"));
-			await writeFile(join(w.work, ".pi/mcp.json"), JSON.stringify({ mcpServers: { local: fake() } }));
+			await mkdir(join(w.work, ".a-pi"));
+			await writeFile(join(w.work, ".a-pi/mcp.json"), JSON.stringify({ mcpServers: { local: fake() } }));
 			await openFromSettings(w, 2);
 			await shows(w, '[data-mcp-file-off="project"]');
 			assert.match(

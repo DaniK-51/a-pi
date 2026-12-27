@@ -1,4 +1,4 @@
-// The Pi's backup in a component test, in the test process: where it goes and whether it is on, written as the plugin's own
+// The A-Pi's backup in a component test, in the test process: where it goes and whether it is on, written as the plugin's own
 // store takes them, and the states sessions' workers report, said by the case in their place.
 
 import { mkdir, realpath } from "node:fs/promises";
@@ -12,7 +12,7 @@ import { lockedOn } from "../../../test/things/kind-server.ts";
 import { BackupKind, type BackupState } from "../contract.ts";
 import { BackupStore } from "../store.ts";
 
-/** Makes the folder `backups` in This device's home and has the Pi's backup go there: the folder's path. */
+/** Makes the folder `backups` in This device's home and has the A-Pi's backup go there: the folder's path. */
 export async function backsUpTo(machine: MachineId): Promise<string> {
 	const path = join(await realpath(caseServer().home), "backups");
 	await mkdir(path, { recursive: true });
@@ -21,7 +21,7 @@ export async function backsUpTo(machine: MachineId): Promise<string> {
 	return path;
 }
 
-/** Turns the Pi's backup on, as one that was on before backups were coming soon. */
+/** Turns the A-Pi's backup on, as one that was on before backups were coming soon. */
 export async function turnedOn(): Promise<void> {
 	await (await caseServer().host.get(BackupStore, {}, context)).setEnabled(true, context);
 }

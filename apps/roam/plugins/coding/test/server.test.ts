@@ -1,5 +1,5 @@
-// The coding plugin on the server (target §8, §20): no Coding workspace kind (the coding app is global and Pi opens
-// with it); projects and sessions are made right in Pi, where Pi's seeded coding tools reach them from above; the
+// The coding plugin on the server (target §8, §20): no Coding workspace kind (the coding app is global and A-Pi opens
+// with it); projects and sessions are made right in A-Pi, where A-Pi's seeded coding tools reach them from above; the
 // app's pins: its mark served, its Selection listing the sessions its reader pinned below the root by newest
 // activity, moving each on a report and dropping it once unpinned.
 
@@ -33,7 +33,7 @@ beforeEach(async () => {
 afterEach(() => s.close());
 
 describe("the coding plugin's server", () => {
-	it("serves no Coding kind; projects and sessions are made right in Pi, below Pi's coding tools", async () => {
+	it("serves no Coding kind; projects and sessions are made right in A-Pi, below A-Pi's coding tools", async () => {
 		const refused = await s.n.things
 			.makeWorkspace(
 				{ kind: ids.kind("pi.coding.coding"), workspace: s.n.pi, name: "Coding", input: {}, by: BY },
@@ -50,7 +50,7 @@ describe("the coding plugin's server", () => {
 		}
 		const below = s.n.world.rows("workspaces").filter((row) => row.parent === s.n.pi);
 		assert.deepEqual(below.map((row) => row.kind).sort(), [SessionWorkspace.name, Project.name].sort());
-		// Pi's seeded coding tools live in Pi, so every session below gets them from above (seeded after the start, by a
+		// A-Pi's seeded coding tools live in A-Pi, so every session below gets them from above (seeded after the start, by a
 		// job of the things layer: waited for, as no watchable shows the rows read here).
 		await eventually(
 			() =>

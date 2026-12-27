@@ -4,7 +4,7 @@
 import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { CHROME, Root } from "./chrome-world.tsx";
 
-/** The page of the Pi's owner, or of an Editor who is none. */
+/** The page of the A-Pi's owner, or of an Editor who is none. */
 export async function commandsPage(owner = true): Promise<ComponentPage> {
 	const page = await componentPage({ as: owner ? "owner" : "editor", builtIns: [...CHROME, "commands"] });
 	page.render(<Root />);

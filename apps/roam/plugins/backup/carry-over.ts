@@ -1,9 +1,9 @@
-// A restore's carry-over (`RestoreCarryOvers`, the registry in `contract.server.ts`): what the new Pi's first start set
-// up comes back on top of the restored Pi. As the restore's first step, before it pulls anything, every contributed
+// A restore's carry-over (`RestoreCarryOvers`, the registry in `contract.server.ts`): what the new A-Pi's first start set
+// up comes back on top of the restored A-Pi. As the restore's first step, before it pulls anything, every contributed
 // carry-over exports its record (JSON of its schema, or the restore is refused: `carriedJson`), sealed with the new
-// Pi's vault key in chunks of at most one secret's size (`Secrets.seal`, `exportCarryOver`); once the old Pi is pulled
+// A-Pi's vault key in chunks of at most one secret's size (`Secrets.seal`, `exportCarryOver`); once the old A-Pi is pulled
 // into the staging folder, the records go into one file there (`stageCarryOver`); the base's start moves it into the
-// data directory with the restored stores. Once live, the restored Pi applies each record in stage order
+// data directory with the restored stores. Once live, the restored A-Pi applies each record in stage order
 // (`applyCarryOver`), opened with that same key, which lives outside the data directory and so survived the restore
 // (`Secrets.unseal`), checked against its carry-over's schema, and drops it from the file once applied; a record whose
 // carry-over cleans up after the rest (`finish`) stays marked applied until every record applied, then is replaced by
@@ -43,7 +43,7 @@ type CarriedRecord = CarryOverFile["records"][number];
 /** A cleanup still to run: whose, and its checkpoint (`CarryOverFile`'s). */
 type Cleanup = NonNullable<CarryOverFile["cleanups"]>[number];
 
-/** Serves `RestoreCarryOvers` on `host`, and applies a carried file once the restored Pi is live. */
+/** Serves `RestoreCarryOvers` on `host`, and applies a carried file once the restored A-Pi is live. */
 export function serveCarryOvers(host: FacetHost<PiRoamPrincipal>): void {
 	host.serve(RestoreCarryOvers, {
 		compose: (table, { report }) => carryOversByName(table, report),
@@ -87,24 +87,24 @@ export function carryOversByName(
 	return keyedEntries(filed, (byName) => byName, report);
 }
 
-/** Whether carry-over `carryOver`, keyed `name`, files as the restored Pi reads: its own name, valid, and its stage. */
+/** Whether carry-over `carryOver`, keyed `name`, files as the restored A-Pi reads: its own name, valid, and its stage. */
 function validFiling(name: string, carryOver: RestoreCarryOver): boolean {
 	return carryOver.name === name && checkValue(CarriedFiling, { name, stage: carryOver.stage }) === undefined;
 }
 
 /**
- * Exports every carry-over's record on the new Pi, each sealed: the restore's first step, before anything is pulled
+ * Exports every carry-over's record on the new A-Pi, each sealed: the restore's first step, before anything is pulled
  * (`undefined`: nothing to carry). A carry-over that throws refuses the restore, nothing staged yet; so does a file the
- * restored Pi would not read (a carry-over's name empty, its stage none of `CARRY_OVER_STAGES`).
+ * restored A-Pi would not read (a carry-over's name empty, its stage none of `CARRY_OVER_STAGES`).
  */
 export async function exportCarryOver(
 	carryOvers: ReadonlyMap<string, TableItem<RestoreCarryOver>>,
 	ctx: Ctx<PiRoamPrincipal>,
 ): Promise<CarryOverFile | undefined> {
 	const records: CarriedRecord[] = [];
-	// Held only once there is something to seal: a Pi with nothing to carry needs no vault.
+	// Held only once there is something to seal: an A-Pi with nothing to carry needs no vault.
 	let secrets: Reference<typeof Secrets> | undefined;
-	// Every filing checked before any carry-over exports or anything is sealed: the restored Pi drops a file it would
+	// Every filing checked before any carry-over exports or anything is sealed: the restored A-Pi drops a file it would
 	// not read, whole.
 	for (const [name, { value: carryOver, plugin }] of carryOvers) {
 		if (!validFiling(name, carryOver)) {
@@ -168,20 +168,20 @@ async function sealedRecord(
 	}
 }
 
-/** The carry-over file of `records`, thrown for one the restored Pi would not read (`readCarryOverFile`) and drop. */
+/** The carry-over file of `records`, thrown for one the restored A-Pi would not read (`readCarryOverFile`) and drop. */
 function checkedFile(records: CarriedRecord[]): CarryOverFile {
 	const file: CarryOverFile = { version: 1, records };
 	if (checkValue(CarryOverFile, file) !== undefined) {
-		throw new Error("backup: the carry-over file would not be one the restored Pi reads");
+		throw new Error("backup: the carry-over file would not be one the restored A-Pi reads");
 	}
 	return file;
 }
 
 /**
  * `record`'s JSON, as carry-over `name` exported it: thrown (refusing the restore, nothing staged) for one the file
- * can't carry, so the restored Pi never drops it, or the whole file, after the Pi was replaced. The record must be JSON:
+ * can't carry, so the restored A-Pi never drops it, or the whole file, after the A-Pi was replaced. The record must be JSON:
  * `null`, booleans, finite numbers, strings, arrays and plain objects of these (an `undefined` property is left out,
- * as JSON does), and of `carryOver`'s schema once through JSON, as the restored Pi checks it. The error names the
+ * as JSON does), and of `carryOver`'s schema once through JSON, as the restored A-Pi checks it. The error names the
  * carry-over and a fixed reason, never where in the record: its keys may be secrets too.
  */
 function carriedJson(name: string, carryOver: RestoreCarryOver, record: unknown): string {
@@ -216,7 +216,7 @@ function notJson(value: unknown): string | undefined {
 	return undefined;
 }
 
-/** Writes the exported carry-over `file` into staging folder `staged`, once the restore pulled the old Pi there. */
+/** Writes the exported carry-over `file` into staging folder `staged`, once the restore pulled the old A-Pi there. */
 export async function stageCarryOver(staged: string, file: CarryOverFile | undefined): Promise<void> {
 	if (file !== undefined) await writeCarried(join(staged, CARRY_OVER_FILE), file);
 }

@@ -1,6 +1,6 @@
 // Opening a Pi's page in the app from a link (a deep link of the app's scheme naming the Pi's id and a route,
 // DeepLink.swift). A shared Pi's link opens in the browser; the person may open its page in the app instead. Planned,
-// not built yet: the "Open in Pi" offer beside the link, made by the Radius shell or by the radius plugin's page,
+// not built yet: the "Open in A-Pi" offer beside the link, made by the Radius shell or by the radius plugin's page,
 // either offering the release's scheme and the dev build's. The app is a host: it never resolves the id. It asks the
 // default Pi which Pi the id names (`pi-look-up`, PiLookUp.swift) and opens a fresh page of that Pi at the link's route
 // (`LinkedPage`) through SwiftUI's `openWindow`, as the menu bar item opens a Pi (`OpenPiAction`, `existingOrNew`, the

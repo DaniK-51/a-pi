@@ -1,7 +1,7 @@
 // The machines' declarations (`contract.ts`, target §7): the interface `pi.environments.machine` has a
 // plain status and three ticks giving no member: Read (people, Viewer), Use (people, Editor, read at the place the
 // machine is opened through) and Work (agents, Viewer); This device implements it with no tick and no data of its
-// own, made only by its plugin as its one thing in Pi; another plugin's machine kind adds its own tick beside the
+// own, made only by its plugin as its one thing in A-Pi; another plugin's machine kind adds its own tick beside the
 // interface's. The machine picker's list and the keeper change their declaration only with their version.
 
 import assert from "node:assert/strict";
@@ -53,7 +53,7 @@ describe("This device", () => {
 		assert.deepEqual(memberNames(ThisDevice.contract).methods, []);
 	});
 
-	it("is made only by its plugin, as its seeded thing in Pi", () => {
+	it("is made only by its plugin, as its seeded thing in A-Pi", () => {
 		assert.equal(ThisDevice.info.make, undefined);
 		assert.deepEqual(ThisDevice.info.seed, { name: "This device", input: {} });
 	});

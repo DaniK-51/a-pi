@@ -1,5 +1,5 @@
 // The Radius plugin's commands as the app reads them (RadiusCommands.swift), against a socket the test holds
-// (HeldSocket) answering as Pi Roam's Radius plugin does (`apps/roam/plugins/radius/commands.ts`): `radius-status`
+// (HeldSocket) answering as A-Pi Roam's Radius plugin does (`apps/roam/plugins/radius/commands.ts`): `radius-status`
 // gives the server id (none before the first link), one that is no lowercase UUID refused, and the name an owner gave
 // the Pi (none while none is given, an empty one or an older Pi's that does not say), a name that is no text refused;
 // `radius-pis` gives signed out, not enabled, or the account and its Pis, each state by its code (one without a code
@@ -59,7 +59,7 @@ import Testing
 				== RadiusStatus(server: Self.server, name: nil), "an empty name none")
 		#expect(
 			try await Self.status(#"{"status":"signedOut","server":"\#(Self.server)"}"#)
-				== RadiusStatus(server: Self.server, name: nil), "an older Pi's none")
+				== RadiusStatus(server: Self.server, name: nil), "an older A-Pi's none")
 		#expect(try await Self.status(#"{"status":"signedOut"}"#) == RadiusStatus(server: nil, name: nil))
 	}
 
@@ -174,7 +174,7 @@ import Testing
 			return
 		}
 		#expect(
-			listed.map(\.name) == ["own", "beta's", "ours", "not shared"], "one id in two organizations is two Pis")
+			listed.map(\.name) == ["own", "beta's", "ours", "not shared"], "one id in two organizations is two A-Pis")
 		#expect(
 			listed.map(\.whose) == [
 				.own, .shared(organization: "org-2", organizationName: "Beta"),
@@ -220,7 +220,7 @@ import Testing
 		#expect(
 			try await Self.open(#"{"kind":"notFound"}"#, in: "org-2").1
 				== #"{"args":{"organization":"org-2","path":"/","server":"\#(Self.server)"},"kind":"command","#
-				+ #""name":"radius-open"}"#, "a shared Pi's organization")
+				+ #""name":"radius-open"}"#, "a shared A-Pi's organization")
 	}
 
 	@Test(arguments: [

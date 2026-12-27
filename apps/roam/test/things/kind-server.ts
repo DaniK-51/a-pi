@@ -1,7 +1,7 @@
 // A kind's tests' helpers only built-ins use, beside `/v1/testing`'s `kindServer`: the kind server's maker (`BY`) and a
 // person it makes an Editor (`editorIn`), its variant with the whole test host and a choice of telemetry
 // (`kindServerOn`), a person's principal, a refusal's message key, the session's objects a shaping part gets on
-// this tier, a seeded kind's value hooks as registered (`valueHooksOf`, what Pi's pushes call), and waits for a lock
+// this tier, a seeded kind's value hooks as registered (`valueHooksOf`, what A-Pi's pushes call), and waits for a lock
 // on a kind to be in force (`lockedOn`), held closed (`heldClosedOn`), or in force again for a new registration after a
 // reload (`lockedAnewOn`, with `lockRegistration`).
 

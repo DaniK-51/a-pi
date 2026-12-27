@@ -1,7 +1,7 @@
 // Here ticks in the answers (`access-rules.ts` `#ticksOn`, `rules.ts` `ticksThrough`; target §11, "A thing from
-// above"): a lathe living at Pi (Pi › P › S, and R beside P), its Operate at Editor read at the place it is opened
+// above"): a lathe living at A-Pi (A-Pi › P › S, and R beside P), its Operate at Editor read at the place it is opened
 // through. Through a place below its own a caller gets the capped role's ticks and the here ticks of their role at that
-// place: Admin at Pi operates and tunes everywhere; a project's Editor operates through the project and its places; a
+// place: Admin at A-Pi operates and tunes everywhere; a project's Editor operates through the project and its places; a
 // place's Participant only watches; an Editor of one place alone operates there; at its own place nothing changes. A
 // None row on the thing, no presence at the place, or a Private place cutting the rows from above give nothing; a
 // here tick for agents reaches a new session's own agents (Editor of it).
@@ -101,17 +101,17 @@ async function ticksAt(workspace: WorkspaceId, caller: Caller): Promise<readonly
 }
 
 describe("here ticks: read by the role at the place a thing is opened through", () => {
-	it("Admin at Pi operates and tunes, at the lathe's place and through every place below", async () => {
+	it("Admin at A-Pi operates and tunes, at the lathe's place and through every place below", async () => {
 		const ann = await person("Ann", pi, "admin");
 		for (const at of [pi, p, s])
 			assert.deepEqual(await ticksAt(at, ann), ["operate", "tune", "watch"], "Ann's ticks everywhere");
 	});
 
-	it("a project's Editor with no row at Pi operates through the project and the places below it", async () => {
+	it("a project's Editor with no row at A-Pi operates through the project and the places below it", async () => {
 		const anna = await person("Anna", p, "editor");
 		assert.deepEqual(await ticksAt(p, anna), ["operate", "watch"], "Anna operates through P");
 		assert.deepEqual(await ticksAt(s, anna), ["operate", "watch"], "Anna operates through S");
-		assert.equal(await ticksAt(pi, anna), undefined, "Anna isn't present at Pi: nothing there");
+		assert.equal(await ticksAt(pi, anna), undefined, "Anna isn't present at A-Pi: nothing there");
 	});
 
 	it("a place's Participant only watches; an Editor of that place alone operates there", async () => {
@@ -121,7 +121,7 @@ describe("here ticks: read by the role at the place a thing is opened through", 
 		assert.deepEqual(await ticksAt(s, eve), ["operate", "watch"], "Eve operates through S");
 	});
 
-	it("changes nothing at the thing's own place: a Participant at Pi watches, there and through P", async () => {
+	it("changes nothing at the thing's own place: a Participant at A-Pi watches, there and through P", async () => {
 		const pat = await person("Pat", pi, participant);
 		assert.deepEqual(await ticksAt(pi, pat), ["watch"], "Pat at the lathe's place");
 		assert.deepEqual(await ticksAt(p, pat), ["watch"], "Pat through P");

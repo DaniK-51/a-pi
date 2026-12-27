@@ -1,20 +1,20 @@
-// The host link: this Pi as a server at Radius's relay (relay protocol v6), one outbound WebSocket at a time.
+// The host link: this A-Pi as a server at Radius's relay (relay protocol v6), one outbound WebSocket at a time.
 // The owner's bearer is fresh at each connect.
 //
 // It connects with `replace=1`: the relay keeps a lost host until its own heartbeat expires, and refuses another
 // meanwhile. After another host with this server id replaced it (1012) it connects without, and replaces again only
-// once it held the server itself, so two Pis of one registration never take it from each other in turn, and the one
+// once it held the server itself, so two A-Pis of one registration never take it from each other in turn, and the one
 // started last keeps it.
 //
 // Its heartbeat runs on the wall clock, so a machine that slept finds its socket stale at once.
 //
-// Channels: the owner's, a Radius user's and an admission's to Pi Roam's own page, an anonymous joiner's and a joining
+// Channels: the owner's, a Radius user's and an admission's to A-Pi Roam's own page, an anonymous joiner's and a joining
 // Radius user's (a join grant) only under the join prefix, each marked as relayed with its principal (`remote-mark.ts`;
-// Pi Roam decides what each may reach); Pi Roam's answer to a joiner's channel admits its admission (`x-radius-admit`,
-// `remote-http.ts`) once Pi Roam signed it in; one naming a forward of this device to that forward's program,
+// A-Pi Roam decides what each may reach); A-Pi Roam's answer to a joiner's channel admits its admission (`x-radius-admit`,
+// `remote-http.ts`) once A-Pi Roam signed it in; one naming a forward of this device to that forward's program,
 // a visitor's ended once the forward is closed or private; every other is refused with 1008 (the browser sees 403). `channel_tickets=1` asks for a single-use ticket on each WebSocket channel, so
 // pairing it need not authenticate the owner again. `join_prefix` names the base's invite address, where Radius sends
-// a link's visitor with the link's token after it. The upgrade's answer names the Pi's addresses at Radius
+// a link's visitor with the link's token after it. The upgrade's answer names the A-Pi's addresses at Radius
 // (`relay-origins.ts`), kept by the remote object across reconnects.
 
 import { setTimeout as sleep } from "node:timers/promises";
@@ -63,11 +63,11 @@ export type LinkParts = {
 	readonly mark: RemoteMark;
 	/** The Radius shell that may frame the page (`undefined`: none). */
 	readonly shell: string | undefined;
-	/** The Pi's name at Radius now, read at each connect (`""`: none, Radius keeps the one it has). */
+	/** The A-Pi's name at Radius now, read at each connect (`""`: none, Radius keeps the one it has). */
 	name(): string;
-	/** Pi Roam's port once it listens. */
+	/** A-Pi Roam's port once it listens. */
 	port(): number | undefined;
-	/** The server id this Pi is registered as for `owner` at the access's gateway. */
+	/** The server id this A-Pi is registered as for `owner` at the access's gateway. */
 	serverOf(owner: Principal, context: Context): Promise<string>;
 	/** Shows how remote access stands. */
 	show(status: RemoteStatus): void;
@@ -75,11 +75,11 @@ export type LinkParts = {
 	readonly forwards: Watchable<readonly StoredForward[]>;
 	/** Takes the forwards' origins the relay named at a connect. */
 	origins(origins: RemoteOrigins): void;
-	/** Takes the Pi's addresses at Radius the relay named at a connect (none named: none taken). */
+	/** Takes the A-Pi's addresses at Radius the relay named at a connect (none named: none taken). */
 	addresses(addresses: RadiusAddresses): void;
 	/** Told at each connect, once the host socket is open, with the server id it connected as and the name it carried. */
 	connected(server: string, name: string): void;
-	/** The admissions Pi Roam signed in, which its answer to a joining channel of that id takes. */
+	/** The admissions A-Pi Roam signed in, which its answer to a joining channel of that id takes. */
 	readonly admitted: Admitted;
 };
 
@@ -245,7 +245,7 @@ class HostLink implements ChannelSink {
 				if (body.length < 500) body += chunk.toString("utf8");
 			});
 			response.on("end", () => {
-				console.warn(`radius: Radius refused this Pi's link (${status}): ${redacted(body, connected.bearer)}`);
+				console.warn(`radius: Radius refused this A-Pi's link (${status}): ${redacted(body, connected.bearer)}`);
 				this.#why = refusal(status);
 				if (status === 429) this.#waitMs = retryAfterMs(retryAfter);
 				socket.terminate();
@@ -352,8 +352,8 @@ class HostLink implements ChannelSink {
 	}
 
 	/**
-	 * Opens the owner's or a Radius user's channel to Pi Roam's own page, or a forward's (`#openForward`); refuses every
-	 * other with 1008, one Pi Roam can't take now with 1011.
+	 * Opens the owner's or a Radius user's channel to A-Pi Roam's own page, or a forward's (`#openForward`); refuses every
+	 * other with 1008, one A-Pi Roam can't take now with 1011.
 	 */
 	#open(message: ChannelOpen): void {
 		const id = message.connection_id;
@@ -500,8 +500,8 @@ class HostLink implements ChannelSink {
 	}
 
 	/**
-	 * The mark of a channel to Pi Roam's page at `path` opened by `principal`: the owner, a Radius user (by their id
-	 * alone: the organization Radius names is the Pi's), an admission (a guest), an anonymous joiner and a Radius user
+	 * The mark of a channel to A-Pi Roam's page at `path` opened by `principal`: the owner, a Radius user (by their id
+	 * alone: the organization Radius names is the A-Pi's), an admission (a guest), an anonymous joiner and a Radius user
 	 * with a join grant only under the join prefix (`INVITE_PATH`: the invite page, its files and its post), or
 	 * `undefined` for anyone else (refused).
 	 */
@@ -547,7 +547,7 @@ class HostLink implements ChannelSink {
 		this.#channels.clear();
 	}
 
-	/** The Pi's page in the Radius shell, `null` without one. */
+	/** The A-Pi's page in the Radius shell, `null` without one. */
 	#shellUrl(): string | null {
 		const shell = this.#parts.shell;
 		const { owner, server } = this.#connected;
@@ -572,7 +572,7 @@ type ForwardOpen = {
 /** An open channel naming a forward: which, its kind, and whether a visitor's. */
 type Forwarded = { readonly forward: string; readonly kind: "http" | "ws"; readonly visitor: boolean };
 
-/** How Pi Roam's page's responses pass on. */
+/** How A-Pi Roam's page's responses pass on. */
 const PAGE: ResponsePass = { kind: "page" };
 
 /** The relay's window of an HTTP channel when its `connection_open` names none: Radius's default. */

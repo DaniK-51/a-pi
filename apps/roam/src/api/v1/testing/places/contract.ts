@@ -1,5 +1,5 @@
 // A place (`/v1/testing`'s `Place`): the workspace kind tests make where they need a workspace that holds things,
-// people and workspaces (Pi Roam has no generic one: target §8, "The built-in workspace kinds").
+// people and workspaces (A-Pi Roam has no generic one: target §8, "The built-in workspace kinds").
 
 import { bool, editor, obj, opt } from "@danik-51/a-pi-roam/v1";
 import { placesPlugin } from "./plugin.ts";

@@ -14,7 +14,7 @@ import { authPlugin } from "../plugin.ts";
 /** Where a loopback-only login has the browser come back to: this page's browser reaches it, as the page is loopback too. */
 export const NEAR = "http://localhost:53692/callback";
 
-/** The path Pi itself takes the browser back at (`OAUTH_CALLBACK_PATH`, server code's). */
+/** The path A-Pi itself takes the browser back at (`OAUTH_CALLBACK_PATH`, server code's). */
 export const CALLBACK = authPlugin.route("callback");
 
 /** Where a login started on another machine's page has it come back to: this page's browser can't. */

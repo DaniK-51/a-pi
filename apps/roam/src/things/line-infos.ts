@@ -27,7 +27,7 @@ import type { WorkspaceActivity } from "./workspace.ts";
 import { sameValue } from "./world-rows.ts";
 
 /**
- * A workspace's line as `Workspace.info` shows it: its name, workspace kind and parent (`null`: Pi), what it opens
+ * A workspace's line as `Workspace.info` shows it: its name, workspace kind and parent (`null`: A-Pi), what it opens
  * with (a view or an app, `null`: none), whether things from above show there by default and whether it is Private.
  */
 export const LineInfo = obj({

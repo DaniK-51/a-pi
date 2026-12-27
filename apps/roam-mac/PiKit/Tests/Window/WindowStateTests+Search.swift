@@ -78,7 +78,7 @@ extension WindowStateTests.Search {
 		/// waits, opening loads, checking checks, redeeming redeems).
 		case enteringASignInStepAsksItsEffect
 		/// The page's effects (`hello`, `load`, `reload`) only with a page of the signed-in Pi, never while signing in
-		/// (`page`: "the page of the signed-in Pi, loading or shown"; the fallback follows it), or a `hello` into
+		/// (`page`: "the page of the signed-in A-Pi, loading or shown"; the fallback follows it), or a `hello` into
 		/// `signedOut` (`theSignedOutHelloExactly`).
 		case pageEffectsOnlyWithAPage
 		/// A navigation's settled end that applies a `signedOut` kept meanwhile with a retry owed asks exactly that
@@ -233,7 +233,7 @@ extension WindowStateTests.Search {
 		// MARK: Recovery
 
 		/// The recovery is spent only by a crash, the Pi lost, or a sign-in step that could not reach the Pi
-		/// (ERNDL-1185; `Event.noPi`'s row: "waiting for the local Pi's socket is not a recovery").
+		/// (ERNDL-1185; `Event.noPi`'s row: "waiting for the local A-Pi's socket is not a recovery").
 		case recoveryIsSpentOnlyByAFailure
 		/// The recovery comes back only with a page shown or a sign-in (ERNDL-1185: cleared when a page is shown or
 		/// the person reloads or signs in).

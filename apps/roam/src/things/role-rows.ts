@@ -1,11 +1,11 @@
 // Role rows as the store writes them, inside its transactions (target §11): one row per party and place or thing, put
-// or removed; the rows the system writes, by one function (`systemRow`: the owner's `(Pi, owner, Admin)` with the owner
+// or removed; the rows the system writes, by one function (`systemRow`: the owner's `(A-Pi, owner, Admin)` with the owner
 // flag, a person maker's `(W or T, maker, Admin)` in the make's commit (agents get none: their power is their role rows
 // and elevations, never left behind by a make), a session's own agents' `(S, agent:S, Editor)`); and a
 // setup agent's session made Private in the same commit when `agent:S` gets a role outside S, or a thing it has a row
 // on moves out of S (whoever may send to S's agent could act through that role), and kept so while such a row stands
 // (`openRefusal`). And where a party may be named (decision 162): a workspace-managed group only on what lives at or
-// below its managing workspace; never the owner's own row at Pi, which only the flag changes. None checks a caller: a
+// below its managing workspace; never the owner's own row at A-Pi, which only the flag changes. None checks a caller: a
 // checked write's check is the store's (`checks.ts`); the refusals read the caches by key at the write's turn and throw
 // `invalid` with a message people see.
 
@@ -60,7 +60,7 @@ export type RoleRowArgs = {
 };
 
 /**
- * A row the system writes (`systemRow`): the owner's at Pi (with the owner flag), a maker's of what they made (a person
+ * A row the system writes (`systemRow`): the owner's at A-Pi (with the owner flag), a maker's of what they made (a person
  * only; a session's agents, a plugin or the server get none), a session's own agents'.
  */
 export type SystemRowOf =
@@ -215,7 +215,7 @@ export type RowAt =
 
 /**
  * Throws why `party` may not be given a row `at` a workspace or on a thing: a workspace-managed group outside its
- * subtree (decision 162; a thing's place is where it lives, wherever it is shared from); the owner's own row at Pi
+ * subtree (decision 162; a thing's place is where it lives, wherever it is shared from); the owner's own row at A-Pi
  * (only the owner flag changes it).
  */
 export function roleRowRefusal(
@@ -234,7 +234,7 @@ export function roleRowRefusal(
 		c.persons.get({ person: party.person })?.owner === 1 &&
 		c.workspaces.get({ workspace: at.workspace })?.parent === NO_PARENT
 	) {
-		throw invalid("args", `things: ${partyKey(party)}'s role in Pi is the owner's`, {
+		throw invalid("args", `things: ${partyKey(party)}'s role in A-Pi is the owner's`, {
 			message: messages.message("ownerRow"),
 		});
 	}

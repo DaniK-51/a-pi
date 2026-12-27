@@ -3,8 +3,8 @@
 // Node binds only named pipes on Windows, and a pipe's name lives in one machine-wide namespace any local user may take
 // while nobody holds it. So a channel's pipe has a fixed name (a hash of its socket path) and is its lock: the first
 // listener holds it and the kernel frees the name when it exits, so nothing is stale and no take guard is needed.
-// Another user who takes the name first keeps Pi Roam from starting (a denial of service, as the UI's port allows on
-// every system) but cannot answer as Pi Roam: after it listens, the holder writes a new key into the data directory,
+// Another user who takes the name first keeps A-Pi Roam from starting (a denial of service, as the UI's port allows on
+// every system) but cannot answer as A-Pi Roam: after it listens, the holder writes a new key into the data directory,
 // private by its profile's access list, and proves it holds that key before the client sends its request. Other users
 // may open the pipe (its default access list lets everyone read) but cannot write to it, and the holder writes nothing
 // before a client's nonce.

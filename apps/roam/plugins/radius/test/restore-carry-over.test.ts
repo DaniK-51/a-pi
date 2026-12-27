@@ -1,14 +1,14 @@
-// The Radius sign-in's carry-over of a restore (`restore-carry-over.ts`), on Pi Roam's real servers against the
-// stand-in Radius's sign-in side: a signed-in Pi exports its sign-in with its credential, a signed-out one nothing;
-// applied on another Pi (the restored one), it signs that Pi's Radius thing in as the same person, with the carried
+// The Radius sign-in's carry-over of a restore (`restore-carry-over.ts`), on A-Pi Roam's real servers against the
+// stand-in Radius's sign-in side: a signed-in A-Pi exports its sign-in with its credential, a signed-out one nothing;
+// applied on another A-Pi (the restored one), it signs that A-Pi's Radius thing in as the same person, with the carried
 // credential's access token and its vault holding one credential, also when applied again or over a sign-in the
-// restored Pi had (of another person, or of the same one with a grant revoked since) and never over a sign-out or
+// restored A-Pi had (of another person, or of the same one with a grant revoked since) and never over a sign-out or
 // another sign-in made after it; a sign-in of another gateway is reported and dropped, the restore going on; a carried
-// access token that expired is refreshed, and a refresh naming another organization than the carried pin leaves the Pi
+// access token that expired is refreshed, and a refresh naming another organization than the carried pin leaves the A-Pi
 // asking for a sign-in again; a record this plugin did not export fails its schema (the backup plugin drops it).
 //
-// The two cases that sign nothing in share one server: they only read a signed-out Pi's carry-over. Every other case
-// signs a Pi's one Radius thing in (and changes the stand-in's grants), so it starts its own Radius and Pis.
+// The two cases that sign nothing in share one server: they only read a signed-out A-Pi's carry-over. Every other case
+// signs an A-Pi's one Radius thing in (and changes the stand-in's grants), so it starts its own Radius and A-Pis.
 
 import assert from "node:assert/strict";
 import { after, afterEach, before, beforeEach, describe, it, mock } from "node:test";
@@ -41,14 +41,14 @@ import { RadiusAccess, type RadiusAccessValue } from "../contract.server.ts";
 import { type AccountState, RadiusAccount } from "../contract.ts";
 import { RADIUS_BUILT_INS } from "./radius-world.ts";
 
-/** Both Pis run Radius and its dependencies, including the backup plugin's real carry-over registry. */
+/** Both A-Pis run Radius and its dependencies, including the backup plugin's real carry-over registry. */
 const leaveOut = onlyBuiltIns(...RADIUS_BUILT_INS);
 
 /** The secrets plugin's records' owner on the things store: its name. */
 const SECRETS_OWNER = ids.plugin("pi.secrets");
 
 let radius: StandInRadius;
-/** The new Pi, whose first start signed in, and the restored one. */
+/** The new A-Pi, whose first start signed in, and the restored one. */
 let fresh: TestServer;
 let restored: TestServer;
 
@@ -104,7 +104,7 @@ async function carryOver(t: TestServer): Promise<RestoreCarryOver> {
 /** What `t` exports. */
 const exported = async (t: TestServer) => t.host.root(async (ctx) => (await carryOver(t)).exported(ctx), context);
 
-/** Applies `record` on `t`, once its vault is seeded (as the `vault` stage's carry-over comes first on a restored Pi). */
+/** Applies `record` on `t`, once its vault is seeded (as the `vault` stage's carry-over comes first on a restored A-Pi). */
 async function apply(t: TestServer, record: unknown): Promise<void> {
 	await vaultSeeded(t.host, context);
 	await t.host.root(async (ctx) => (await carryOver(t)).apply(record, ctx), context);
@@ -123,8 +123,8 @@ async function credentials(t: TestServer): Promise<number> {
 	}, context);
 }
 
-describe("the Radius sign-in's carry-over on a Pi never signed in", () => {
-	/** The one Pi of these cases, which none signs in. */
+describe("the Radius sign-in's carry-over on an A-Pi never signed in", () => {
+	/** The one A-Pi of these cases, which none signs in. */
 	let t: TestServer;
 
 	before(async () => {
@@ -172,12 +172,12 @@ describe("the Radius sign-in carried over a restore", () => {
 		assert.deepEqual(errors, []);
 	});
 
-	it("signs the restored Pi in as the same person, with the carried credential, once also when applied again", async () => {
+	it("signs the restored A-Pi in as the same person, with the carried credential, once also when applied again", async () => {
 		await signIn(fresh);
 		const record = await exported(fresh);
-		assert.notEqual(record, null, "a signed-in Pi carries its sign-in");
+		assert.notEqual(record, null, "a signed-in A-Pi carries its sign-in");
 		await apply(restored, record!);
-		const account = await accountUntil(restored, (a) => a.status === "signedIn", "the restored Pi signed in");
+		const account = await accountUntil(restored, (a) => a.status === "signedIn", "the restored A-Pi signed in");
 		assert.deepEqual(account, {
 			status: "signedIn",
 			gateway: radius.gateway,
@@ -193,7 +193,7 @@ describe("the Radius sign-in carried over a restore", () => {
 		assert.equal(await credentials(restored), 1, "the vault keeps the one credential kept");
 	});
 
-	it("replaces a sign-in the restored Pi had, of another person", async () => {
+	it("replaces a sign-in the restored A-Pi had, of another person", async () => {
 		radius.oauth.principal = "principal-0";
 		await signIn(restored);
 		const before = await accessOf(restored);
@@ -201,20 +201,20 @@ describe("the Radius sign-in carried over a restore", () => {
 		await signIn(fresh);
 		await apply(restored, (await exported(fresh))!);
 		const access = await accessOtherThan(restored, before);
-		assert.equal(await access.token(context), "access-2", "the fresh Pi's credential, the second one issued");
+		assert.equal(await access.token(context), "access-2", "the fresh A-Pi's credential, the second one issued");
 		assert.equal(await credentials(restored), 1, "the restored sign-in's credential left the vault");
 	});
 
-	it("replaces a sign-in of the same account the restored Pi can read, its grant revoked since", async () => {
+	it("replaces a sign-in of the same account the restored A-Pi can read, its grant revoked since", async () => {
 		await signIn(restored);
 		const before = await accessOf(restored);
-		assert.equal(await before.token(context), "access-1", "the restored Pi's own grant");
+		assert.equal(await before.token(context), "access-1", "the restored A-Pi's own grant");
 		await signIn(fresh);
 		radius.oauth.valid.delete("access-1");
 		const record = (await exported(fresh))!;
 		await apply(restored, record);
 		const access = await accessOtherThan(restored, before);
-		assert.equal(await access.token(context), "access-2", "the fresh Pi's working grant, not the revoked one");
+		assert.equal(await access.token(context), "access-2", "the fresh A-Pi's working grant, not the revoked one");
 		assert.equal(await credentials(restored), 1, "the revoked grant left the vault");
 		await apply(restored, record);
 		assert.equal((await restored.host.registry(RadiusAccess, context)).value, access, "applied again: kept as it is");
@@ -225,7 +225,7 @@ describe("the Radius sign-in carried over a restore", () => {
 		await signIn(fresh);
 		const record = (await exported(fresh))!;
 		await apply(restored, record);
-		await accountUntil(restored, (a) => a.status === "signedIn", "the restored Pi signed in");
+		await accountUntil(restored, (a) => a.status === "signedIn", "the restored A-Pi signed in");
 		await asOwner(restored, (account, ctx) => account.signOut({}, ctx));
 		await apply(restored, record);
 		assert.deepEqual(await accountUntil(restored, () => true, "the account"), { status: "signedOut" });
@@ -245,7 +245,7 @@ describe("the Radius sign-in carried over a restore", () => {
 		assert.equal((await restored.host.registry(RadiusAccess, context)).value, chosen, "the chosen sign-in stays");
 	});
 
-	it("carries the grant as a refresh during the restore's pull left it: the restored Pi uses it, no sign-in again", async () => {
+	it("carries the grant as a refresh during the restore's pull left it: the restored A-Pi uses it, no sign-in again", async () => {
 		radius.oauth.expiresIn = 0;
 		await signIn(fresh);
 		const record = (await exported(fresh))!;
@@ -257,7 +257,7 @@ describe("the Radius sign-in carried over a restore", () => {
 		assert.notDeepEqual(last, record);
 		radius.oauth.expiresIn = 3600;
 		await apply(restored, last);
-		await accountUntil(restored, (a) => a.status === "signedIn", "the restored Pi signed in");
+		await accountUntil(restored, (a) => a.status === "signedIn", "the restored A-Pi signed in");
 		assert.match(await (await accessOf(restored)).token(context), /^access-/, "a working bearer");
 		assert.equal(radius.oauth.refreshes(), refreshes + 1, "refreshed with the carried, newest refresh token");
 	});
@@ -266,7 +266,7 @@ describe("the Radius sign-in carried over a restore", () => {
 		await signIn(fresh);
 		const record = expired((await exported(fresh))!);
 		await apply(restored, record);
-		await accountUntil(restored, (a) => a.status === "signedIn", "the restored Pi signed in");
+		await accountUntil(restored, (a) => a.status === "signedIn", "the restored A-Pi signed in");
 		assert.equal(await (await accessOf(restored)).token(context), "access-2", "the refreshed access token");
 		assert.equal(radius.oauth.refreshes(), 1);
 	});
@@ -276,7 +276,7 @@ describe("the Radius sign-in carried over a restore", () => {
 		const record = expired((await exported(fresh))!);
 		radius.oauth.organization = "org-2";
 		await apply(restored, record);
-		const account = await accountUntil(restored, (a) => a.status !== "signedOut", "the restored Pi's sign-in");
+		const account = await accountUntil(restored, (a) => a.status !== "signedOut", "the restored A-Pi's sign-in");
 		assert.deepEqual(account, {
 			status: "signInAgain",
 			why: "otherAccount",
@@ -287,7 +287,7 @@ describe("the Radius sign-in carried over a restore", () => {
 		assert.equal((await restored.host.registry(RadiusAccess, context)).value, undefined, "no access");
 	});
 
-	it("drops, reported, a carried sign-in of another gateway than the restored Pi's, without failing the restore", async () => {
+	it("drops, reported, a carried sign-in of another gateway than the restored A-Pi's, without failing the restore", async () => {
 		await signIn(fresh);
 		const record = (await exported(fresh))!;
 		const logged = mock.method(console, "error", () => {});
@@ -301,7 +301,9 @@ describe("the Radius sign-in carried over a restore", () => {
 			lines.some((line) => line.includes("another gateway")),
 			"reported",
 		);
-		assert.deepEqual(await accountUntil(restored, () => true, "the restored Pi's account"), { status: "signedOut" });
+		assert.deepEqual(await accountUntil(restored, () => true, "the restored A-Pi's account"), {
+			status: "signedOut",
+		});
 		assert.equal(await credentials(restored), 0, "nothing kept");
 	});
 });

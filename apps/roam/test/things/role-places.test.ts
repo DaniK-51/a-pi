@@ -257,7 +257,7 @@ describe("RolePlaces, held", () => {
 				"under renamed",
 				() => write((tx) => tx.update(tables.workspaces, { workspace: id("top") }, { name: "Top" })),
 			],
-			["Pi renamed", () => write((tx) => tx.update(tables.workspaces, { workspace: id("pi") }, { name: "Pi" }))],
+			["A-Pi renamed", () => write((tx) => tx.update(tables.workspaces, { workspace: id("pi") }, { name: "A-Pi" }))],
 			["a1 moved out of the root", () => write((tx) => put.move(tx, id("a1"), id("h")))],
 			["a1 moved back in", () => write((tx) => put.move(tx, id("a1"), id("a")))],
 			["an ancestor above under moved", () => write((tx) => put.move(tx, id("g"), id("h")))],
@@ -274,7 +274,7 @@ describe("RolePlaces, held", () => {
 			await same(what);
 		}
 		assert.ok(view.rows().every((row) => !row.startsWith("other:")));
-		assert.ok(view.rows().every((row) => row.includes("pi=Pi/h=h/g=g/top=Top")));
+		assert.ok(view.rows().every((row) => row.includes("pi=A-Pi/h=h/g=g/top=Top")));
 		view.detach();
 	});
 
@@ -302,7 +302,7 @@ describe("RolePlaces, held", () => {
 		assert.deepEqual([grants, lines], [201, 2], "201 grants read, R's two lines");
 		assert.deepEqual(underQ.rows(), ["r:viewer pi=pi/q=q/r=r", "r1:viewer pi=pi/q=q/r=r/r1=r1"]);
 		underQ.detach();
-		// Two roots under Pi, P and Q: a role change at P builds P's two lines again, none of Q's four.
+		// Two roots under A-Pi, P and Q: a role change at P builds P's two lines again, none of Q's four.
 		await role("p", ADA, "editor");
 		await role("q", ADA, "viewer");
 		const underPi = await held("pi");
@@ -597,7 +597,7 @@ describe("RolePlaces, the object", () => {
 			context,
 			{ principal },
 		);
-		// Pi itself, for a person present only below it: inert there, admitted.
+		// A-Pi itself, for a person present only below it: inert there, admitted.
 		const rows = await w.host.root(
 			async (ctx) => {
 				const ref = await ctx.get(

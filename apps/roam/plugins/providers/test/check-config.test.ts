@@ -60,7 +60,7 @@ describe("a file's entry", () => {
 		);
 	});
 
-	it("takes a literal key from the Pi's file, a reference only from the admin's", () => {
+	it("takes a literal key from the A-Pi's file, a reference only from the admin's", () => {
 		assert.equal(checkConfig(ANTHROPIC, { apiKey: SENTINEL }, PI).kind, "ok");
 		assert.equal(refusal(checkConfig(ANTHROPIC, { apiKey: SENTINEL }, ADMIN)), "checkAdminLiteral");
 		assert.equal(checkConfig(ANTHROPIC, { apiKey: "!cat /run/key" }, ADMIN).kind, "ok");

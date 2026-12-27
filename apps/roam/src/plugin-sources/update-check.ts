@@ -1,5 +1,5 @@
 // A plugin source's update check (target §21, "Plugin sources"; base.md "Plugin sources"): what its registry or remote
-// offers beyond its running artifact, judged against this Pi Roam. Reads only: nothing is fetched or installed.
+// offers beyond its running artifact, judged against this A-Pi Roam. Reads only: nothing is fetched or installed.
 
 import type { Artifact, UpdateCheck } from "@danik-51/a-pi-roam/v1";
 import type { Context } from "@danik-51/chord/context";
@@ -8,7 +8,7 @@ import type { SourceSpec } from "./source.ts";
 import { npmUpdate } from "./versions.ts";
 
 /**
- * What `spec`'s registry or remote offers beyond `running`, judged against this Pi Roam (`pi.version`): npm's newest
+ * What `spec`'s registry or remote offers beyond `running`, judged against this A-Pi Roam (`pi.version`): npm's newest
  * version within the want whose peer fits, git's commit at the recorded ref. Throws `CommandFailed` when npm or git
  * fails.
  */
@@ -19,7 +19,7 @@ export async function sourceUpdate(
 	context: Context,
 ): Promise<UpdateCheck> {
 	if (spec.kind === "npm" && running.kind === "npm") {
-		if (pi.npm === undefined) return { kind: "failed", why: "npm isn't available to this Pi" };
+		if (pi.npm === undefined) return { kind: "failed", why: "npm isn't available to this A-Pi" };
 		const offers = await npmView(pi.npm, spec.name, spec.want, pi.copies, context);
 		if (offers.kind === "failed") return offers;
 		return npmUpdate(offers.offers, running, spec.want, pi.version);

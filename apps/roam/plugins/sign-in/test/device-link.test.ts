@@ -1,9 +1,9 @@
 // Signing in another device (`device-link.ts`, `MySignIns.linkDevice`): a person makes a link for themself at their
-// page's origin (or the Pi's host name, its `PublicAddresses` host address, never a relay's); its page posts the fragment; the post signs
+// page's origin (or the A-Pi's host name, its `PublicAddresses` host address, never a relay's); its page posts the fragment; the post signs
 // one browser in as that person (a token the page keeps, no cookie) once, the sign-in listed as theirs with the
 // provider's title; it is valid 10 minutes; a newer one replaces the person's previous one and leaves others' alone;
 // a token naming one person with another's secret signs in no one; a removed person's link signs in no one; a page a
-// relay serves gets none while the Pi has no host name, its previous link kept; a worker and the server are refused.
+// relay serves gets none while the A-Pi has no host name, its previous link kept; a worker and the server are refused.
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it, type TestContext } from "node:test";
@@ -36,7 +36,7 @@ afterEach(async () => {
 const LOCAL = "http://127.0.0.1:4242";
 
 /**
- * A plugin allowing the host names `hosts` besides loopback and naming the first the Pi's public address (as https), as
+ * A plugin allowing the host names `hosts` besides loopback and naming the first the A-Pi's public address (as https), as
  * the public address does.
  */
 function allowing(...hosts: string[]) {
@@ -69,7 +69,7 @@ function relaying() {
 	};
 }
 
-/** A person of the Pi named `name`, as their page's principal. */
+/** A person of the A-Pi named `name`, as their page's principal. */
 async function someone(at: SignInWorld, name: string): Promise<PiRoamPrincipal> {
 	const { person: id } = await person(at, { name }, context);
 	return { kind: "person", person: id, name };
@@ -213,7 +213,7 @@ describe("a device link", () => {
 });
 
 describe("a device link's address", () => {
-	it("is the Pi's host name, as https, for a page on loopback or a relay's, also while a relay ranks first", async () => {
+	it("is the A-Pi's host name, as https, for a page on loopback or a relay's, also while a relay ranks first", async () => {
 		w = await signInWorld(context, [allowing("pi.example.com", "other.example.com"), relaying()]);
 		const ada = await someone(w, "Ada");
 		for (const origin of [LOCAL, "https://relay.example.net"]) {
@@ -222,13 +222,13 @@ describe("a device link's address", () => {
 		}
 	});
 
-	it("is the page's own where the page is on one of the Pi's host names", async () => {
+	it("is the page's own where the page is on one of the A-Pi's host names", async () => {
 		w = await signInWorld(context, [allowing("pi.example.com", "other.example.com")]);
 		const { url } = await linkOf(w, await someone(w, "Ada"), "https://other.example.com");
 		assert.ok(url.startsWith(`https://other.example.com${LINK_PATH}#`), url);
 	});
 
-	it("is refused, with the words why, on a relay's page while the Pi has no host name: the previous link stays", async () => {
+	it("is refused, with the words why, on a relay's page while the A-Pi has no host name: the previous link stays", async () => {
 		w = await signInWorld(context);
 		const ada = await someone(w, "Ada");
 		const { url } = await linkOf(w, ada);

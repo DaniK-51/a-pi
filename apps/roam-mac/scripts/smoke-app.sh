@@ -1,18 +1,18 @@
 #!/bin/bash
-# Checks that a packaged app runs its own Pi (ERNDL-1375). Every Pi Roam process runs in a bare environment
+# Checks that a packaged app runs its own Pi (ERNDL-1375). Every A-Pi Roam process runs in a bare environment
 # (`env -i`: no Node, npm or tools of the builder on the PATH, a throwaway home). It needs `swiftc`, perl and a checkout
 # of the app's own commit, installed (`npm ci --ignore-scripts`; no build): the app's copy code (Runtime.swift), Pi
 # Roam's test probe and its socket client run from source, so a checkout of another commit (by build.json) is refused.
 #
 #   1. the payload is copied out of the bundle by the app's own code (Runtime.swift's `copyRuntime`, compiled here), and
 #      the copy is checked against every hash of its manifest;
-#   2. the copy's Node starts the copy's Pi Roam in the background on a throwaway data directory, twice (cold and
+#   2. the copy's Node starts the copy's A-Pi Roam in the background on a throwaway data directory, twice (cold and
 #      warm): `a-pi-roam status` says its server and its supervisor run on the copy's Node, the owner link it prints
 #      signs in, the page answers, `a-pi-roam stop` stops it;
-#   3. a session's worker of that Pi (Pi Roam's test probe, a plugin of the Pi's user root) runs the release's worker
+#   3. a session's worker of that Pi (A-Pi Roam's test probe, a plugin of the Pi's user root) runs the release's worker
 #      bundle on the copy's Node, fits an image and runs a code-mode script.
 #
-#   ./scripts/smoke-app.sh "build/Pi Roam Dev.app"
+#   ./scripts/smoke-app.sh "build/A-Pi Roam Dev.app"
 #
 # Exit 0 when every check passed; otherwise non-zero, most failures with "smoke: …" on stderr (a tool's own status
 # where it fails by itself), and 124 when a step ran past its scripts/bounded deadline.
@@ -42,7 +42,7 @@ fail() {
 	echo "smoke: $*" >&2
 	exit 1
 }
-# What runs Pi Roam, its processes or the network has a hard deadline: a hang fails the test (scripts/bounded; curl's
+# What runs A-Pi Roam, its processes or the network has a hard deadline: a hang fails the test (scripts/bounded; curl's
 # own --max-time). The copy's checks (shasum) have none.
 bounded() { "$scripts/bounded" "$@"; }
 # The copy's a-pi-roam command, in the bare environment, bounded.
@@ -61,7 +61,7 @@ cleanup() {
 	[ -n "$kept" ] || rm -rf "$work"
 }
 trap cleanup EXIT
-# Pi Roam asked on 127.0.0.1 only: no proxy and no curlrc of the builder's sees a token, and no answer is waited for
+# A-Pi Roam asked on 127.0.0.1 only: no proxy and no curlrc of the builder's sees a token, and no answer is waited for
 # long.
 local_curl() { "${bare[@]}" curl -q --noproxy '*' --max-time 30 -sS "$@"; }
 
@@ -80,7 +80,7 @@ pi_roam_js="$copy/a-pi-roam/node_modules/@danik-51/a-pi-roam/dist/a-pi-roam.js"
 echo "smoke: copied as the app copies in $(echo "$copied" | sed -n 3p) ms, every hash checked" \
 	"($(echo "$copied" | head -1))"
 
-# 2. The copy's Pi Roam, started twice: the first start after the copy is the cold one.
+# 2. The copy's A-Pi Roam, started twice: the first start after the copy is the cold one.
 milliseconds() { perl -MTime::HiRes=time -e 'printf "%d\n", time * 1000'; }
 # The server and its supervisor (`a-pi-roam start` runs one) of the Pi on $1 each run on the copy's Node, never the
 # bundle's or one on a PATH.
@@ -110,7 +110,7 @@ for start in cold warm; do
 	port="$(echo "$out" | sed -n 's/.*port \([0-9][0-9]*\)\..*/\1/p' | head -1)"
 	[ -n "$port" ] || fail "a-pi-roam start printed no port"
 	on_the_copy "$data"
-	# The owner link as Pi Roam printed it (the app asks the command channel for one like it): on this Pi's own origin,
+	# The owner link as A-Pi Roam printed it (the app asks the command channel for one like it): on this Pi's own origin,
 	# its token in the fragment.
 	link="$(echo "$out" | sed -n 's|.* Open \(http://[^[:space:]]*\)$|\1|p' | head -1)"
 	page="${link%%#*}"
@@ -132,10 +132,10 @@ for start in cold warm; do
 		"http://127.0.0.1:$port/_pi-roam/sign-out")" = 204 ] || fail "the sign-out failed"
 	[ "$(signed_in "$signin")" = 401 ] || fail "the sign-in outlived its sign-out"
 	[ "$(pi_roam stop --dir "$data")" = stopped ] || fail "a-pi-roam stop did not stop it"
-	echo "smoke: Pi Roam started ($start) in $took ms on port $port, on the copy's Node; signed in with its owner link; stopped"
+	echo "smoke: A-Pi Roam started ($start) in $took ms on port $port, on the copy's Node; signed in with its owner link; stopped"
 done
 
-# 3. A session's worker, through Pi Roam's test probe (apps/roam/test/plugins/probe) in a second Pi's user root, asked over
+# 3. A session's worker, through A-Pi Roam's test probe (apps/roam/test/plugins/probe) in a second Pi's user root, asked over
 # the Pi's socket as `a-pi-roam` asks it: `probe.start` makes a session and holds its worker, which must run the release's
 # worker bundle on the copy's Node; `probe.image` and `probe.script` have that worker fit an image (pi-images' wasm,
 # found from the bundle) and run a code-mode script (quickjs-wasi's wasm, in a thread of the shipped
@@ -146,7 +146,7 @@ ditto "$roam_dir/test/plugins/probe" "$probed/plugins/probe"
 started+=("$probed")
 pi_roam start --dir "$probed" >/dev/null
 on_the_copy "$probed"
-# Asks the command $1 over the Pi's socket with Pi Roam's own client (`askServer`, the checkout's) and prints its
+# Asks the command $1 over the Pi's socket with A-Pi Roam's own client (`askServer`, the checkout's) and prints its
 # answer's value; with $2, fails unless the value equals that JSON.
 ask_script=$(
 	cat <<'JS'

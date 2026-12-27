@@ -13,7 +13,7 @@
 // locked field left out (by the lock's layer or a stronger one: a weaker layer's stays frozen) or not pushed; still
 // gated while a locked field waits on a seed. A hook that throws is settled and reported like a failed field before the
 // step throws. A third routine gives a gated lock its deadline: `STEP_DEADLINE` after its attempt began it fails the
-// lock with the reason the step last found (the Pi's own lock released, a stronger layer's held closed); a lock gated
+// lock with the reason the step last found (the A-Pi's own lock released, a stronger layer's held closed); a lock gated
 // again begins a new attempt, and a read made before the release is read again under it.
 //
 // The seeded things it waits on count only while their kind is registered (the store keeps a seed's id after its

@@ -1,4 +1,4 @@
-// The installed release: Pi Roam as `npm run release:roam:local` built, packed and installed it outside the repository.
+// The installed release: A-Pi Roam as `npm run release:roam:local` built, packed and installed it outside the repository.
 // `PI_ROAM_RELEASE` names the install directory; the release script sets it. Not part of `npm test`: it needs that install.
 // It checks what the package holds (the test model provider `/v1/testing` names among it), the command, this machine's
 // a-pi-env daemon found in the installed a-pi-env's `bin/` (a start under `PI_ROAM_LOCAL_PI_ENV=1` needs it), a session's
@@ -11,7 +11,7 @@
 // not scanned: one broken after the start stays unnoticed), and a third-party plugin written against nothing but the
 // installed API: type-checked, its own tests run on the installed `/v1/testing` (the plugin tier, end to end: the
 // installed server with its workers forked from the release's bundle, and its tool called from a script by an agent on
-// a faux model through `testHarness`), loaded from the Pi's user root, and asked over the data directory's socket; a
+// a faux model through `testHarness`), loaded from the A-Pi's user root, and asked over the data directory's socket; a
 // plugin made by the installed `a-pi-roam plugin new --release <release>`, installed from the release's tarballs, formatted,
 // checked and tested as an author does after a publish, a test of it importing another package's contract from npm; a
 // third party's web facet (JSX, the page's host packages, `/v1/web`'s icons) type-checked against the install's
@@ -61,13 +61,13 @@ const TSC = fileURLToPath(new URL("../../../../node_modules/typescript/bin/tsc",
 /**
  * A temporary directory of the run's, removed afterwards, as a real path: the compiler prints a file through a linked
  * `TMPDIR` (macOS's `/var` is `/private/var`) by a path the web facet's check does not expect (Astra, ERNDL-1391 round
- * 2: a `TMPDIR` through a link failed a good install), and short enough for the sockets of a Pi in a home there
+ * 2: a `TMPDIR` through a link failed a good install), and short enough for the sockets of an A-Pi in a home there
  * (`temporaryHome`).
  */
 const root = await temporaryHome("a-pi-roam-release-test-");
 after(() => rm(root, { recursive: true, force: true }));
 
-/** Prints this machine's daemon as the installed Pi Roam finds it, then the version it answers with when started. */
+/** Prints this machine's daemon as the installed A-Pi Roam finds it, then the version it answers with when started. */
 const DAEMON_PROBE = `import { Connection, piEnvDaemons } from "@danik-51/a-pi-roam/v1/server";
 const { local } = piEnvDaemons();
 const connection = new Connection({ command: [local] });
@@ -85,13 +85,13 @@ for (const { topic } of SHIPPED_DOCS) {
 	console.log(topic + " " + read.kind + " " + (read.kind === "text" ? read.text.split("\\n")[0] : ""));
 }`;
 
-/** The device policy's folder on Linux, which the installed Pi Roam reads at every start. */
-const ETC_PI = "/etc/pi";
+/** The device policy's folder on Linux, which the installed A-Pi Roam reads at every start. */
+const ETC_PI = "/etc/a-pi";
 
 /** The mark of a device policy folder this test made (a dot file: no config file the reader looks for). */
 const ETC_PI_MARK = ".a-pi-roam-release-test";
 
-/** Why the device policy's case is skipped here, if it is: it writes `/etc/pi` as root. */
+/** Why the device policy's case is skipped here, if it is: it writes `/etc/a-pi` as root. */
 const ETC_PI_SKIP =
 	process.platform !== "linux"
 		? "the device policy's case writes /etc/pi, Linux's place"
@@ -152,7 +152,7 @@ describe("the installed release", () => {
 		});
 		const lines = read.stdout.trim().split("\n");
 		assert.ok(lines.length > 1 && lines.every((line) => / text # /.test(line)), read.stdout);
-		assert.ok(lines.includes("a-pi-roam text # Pi Roam"), read.stdout);
+		assert.ok(lines.includes("a-pi-roam text # A-Pi Roam"), read.stdout);
 		assert.ok((await readdir(join(PACKAGE, "docs", "recipes"))).length > 0, "the recipes ship with the docs");
 	});
 
@@ -170,7 +170,7 @@ describe("the installed release", () => {
 			// The start line ends with a fresh owner link: the release ships the sign-in plugin, which offers it.
 			assert.match(
 				started.stdout,
-				/^Pi Roam on .*, port \d+\. Open http:\/\/127\.0\.0\.1:\d+\/_pi-roam\/sign-in\/owner\/#\S+$/m,
+				/^A-Pi Roam on .*, port \d+\. Open http:\/\/127\.0\.0\.1:\d+\/_pi-roam\/sign-in\/owner\/#\S+$/m,
 			);
 			assert.match((await roam("status")).stdout, /running/);
 			assert.equal((await roam("stop")).stdout.trim(), "stopped");
@@ -241,13 +241,13 @@ describe("the installed release", () => {
 			run(process.execPath, [...ROAM, ...args], {
 				env: withoutXdg({ ...env, HOME: home, PI_ROAM_LOCAL_PI_ENV: "1" }),
 			});
-		assert.match((await roam("--port", "0")).stdout, /^Pi Roam on /m);
+		assert.match((await roam("--port", "0")).stdout, /^A-Pi Roam on /m);
 		assert.equal((await roam("stop")).stdout.trim(), "stopped");
 	});
 
 	it("forks a session's worker from the release's own bundle, which fits an image, collects after it and runs a script", async (t) => {
 		const dataDir = join(root, "workers");
-		// The probe from the Pi's user root: its command starts a session's worker as the server.
+		// The probe from the A-Pi's user root: its command starts a session's worker as the server.
 		await mkdir(dataDir, { mode: 0o700 });
 		await cp(PROBE, join(dataDir, "plugins", "probe"), { recursive: true });
 		const server = await launch(ROAM, dataDir, await homeEnv(t));
@@ -282,13 +282,13 @@ describe("the installed release", () => {
 
 	// Astra, ERNDL-1252 review round 1: npm hoisted quickjs-wasi, and pi-images since ERNDL-1340; a nested install left
 	// the bundle's wasm unresolved.
-	it("fits an image and runs a script under a nested install too: each wasm is Pi Roam's own dependency", async (t) => {
+	it("fits an image and runs a script under a nested install too: each wasm is A-Pi Roam's own dependency", async (t) => {
 		const nested = join(root, "nested");
 		await mkdir(nested);
 		await cp(join(PI_ROAM_RELEASE, "package.json"), join(nested, "package.json"));
 		const flags = ["--install-strategy=nested", "--omit=dev", "--prefer-offline", "--no-audit", "--no-fund"];
 		await run("npm", ["install", ...flags], { cwd: nested, timeout: 300_000 });
-		// Nothing hoisted: Pi Roam's own copies are the ones the bundle can resolve.
+		// Nothing hoisted: A-Pi Roam's own copies are the ones the bundle can resolve.
 		const modules = join(nested, "node_modules");
 		assert.deepEqual(
 			(await readdir(modules)).filter((name) => !name.startsWith(".")),
@@ -425,7 +425,7 @@ describe("the installed release", () => {
 		}
 	});
 
-	// Network: the repository's tools (TypeScript, Biome, Testing Library) come from the registry, Pi Roam and
+	// Network: the repository's tools (TypeScript, Biome, Testing Library) come from the registry, A-Pi Roam and
 	// its workspace packages from the release's tarballs: `PI_ROAM_RELEASE` is `release:roam:local`'s `install/`, its
 	// folder the release `--release` takes (the pieces' trial and the Mac app's smoke have neither, and skip it).
 	it("makes a plugin with the release's own `a-pi-roam plugin new --release`, which installs, formats, checks and tests as after a publish", async (t) => {
@@ -502,7 +502,7 @@ describe("the installed release", () => {
 				.filter((file) => file !== "" && !file.startsWith(`${real}/`) && !TS_LIBRARY.test(file)),
 			[],
 		);
-		// Installed as a folder source of the installed Pi, its plugin loaded.
+		// Installed as a folder source of the installed A-Pi, its plugin loaded.
 		const dataDir = join(dir, "pi");
 		const server = await launch(ROAM, dataDir, env);
 		try {
@@ -519,7 +519,7 @@ describe("the installed release", () => {
 			const { plugins } = listed.answer.value as { readonly plugins: readonly { readonly name: string }[] };
 			assert.ok(
 				plugins.some(({ name }) => name === "acme.hello"),
-				"the scaffolded plugin loads in the installed Pi",
+				"the scaffolded plugin loads in the installed A-Pi",
 			);
 		} finally {
 			await server.stop();
@@ -698,7 +698,7 @@ const HELLO = {
 		'		const client = await t.client({ kind: "person", person: ids.person("o"), name: "Olga" }, context);',
 		'		const hello = await client.get(Hello, { tone: "plain" }, context);',
 		'		assert.equal(await hello.greet({ name: "p4" }, context), "hello, p4");',
-		"		// A session made in Pi, as the server, whose worker the server reaches.",
+		"		// A session made in A-Pi, as the server, whose worker the server reaches.",
 		"		const session = await t.host.root(async (ctx) => {",
 		"			const things = await ctx.get(Things, {});",
 		'			const by = { kind: "plugin", plugin: ids.plugin("someone.hello") } as const;',

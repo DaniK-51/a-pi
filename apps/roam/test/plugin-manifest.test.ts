@@ -1,5 +1,5 @@
 // The manifest's reader (`src/plugin-manifest.ts`): `readManifest` judges `plugin.json`'s text field by field against
-// its bounds (refused, never cut), answers the name even when another field is refused, takes Pi Roam's version for a
+// its bounds (refused, never cut), answers the name even when another field is refused, takes A-Pi Roam's version for a
 // shipped plugin and warns on an unknown icon or field, quoting what it echoes within the name bound; `pluginTsName`
 // reads the one `plugin("…")` declaration of a maker in the repo's form (the formatter's line breaks, comments between
 // tokens), never one in a comment or in text, and declines what it can't judge; `reservedName` and `pluginNameProblem`
@@ -56,7 +56,7 @@ describe("readManifest", () => {
 		for (const schema of ["a-pi-roam-plugin.schema.json", "p4-plugin.schema.json"]) {
 			const read = readManifest(
 				manifest({
-					$schema: `https://github.com/DaniK-51/a-pi/schemas/${schema}`,
+					$schema: `https://pi.dev/schemas/${schema}`,
 					icon: "how_to_vote",
 					requires: ["pi.markdown-documents", "acme.tools"],
 					default: "off",
@@ -94,7 +94,7 @@ describe("readManifest", () => {
 
 	it("refuses each field that is missing, of the wrong type or empty, naming it", () => {
 		const cases: [Record<string, unknown>, string][] = [
-			[{ version: undefined }, "version: missing (every plugin outside Pi Roam's own has one)"],
+			[{ version: undefined }, "version: missing (every plugin outside A-Pi Roam's own has one)"],
 			[{ version: 1 }, "version: not a string"],
 			[{ title: undefined }, "title: missing"],
 			[{ title: " " }, "title: empty"],
@@ -144,7 +144,7 @@ describe("readManifest", () => {
 		);
 	});
 
-	it("takes Pi Roam's version for a shipped plugin: none written is fine, a written one warns", () => {
+	it("takes A-Pi Roam's version for a shipped plugin: none written is fine, a written one warns", () => {
 		const shipped = JSON.stringify({
 			name: "pi.markdown-documents",
 			title: "Markdown documents",
@@ -156,11 +156,11 @@ describe("readManifest", () => {
 		const written = readManifest(JSON.stringify({ ...JSON.parse(shipped), version: "1.0.0" }), "earendil", ROAM);
 		assert.equal(written.kind === "read" && written.manifest.version, ROAM);
 		assert.deepEqual(written.kind === "read" && written.warnings, [
-			"version: a shipped plugin's version is Pi Roam's; leave it out",
+			"version: a shipped plugin's version is A-Pi Roam's; leave it out",
 		]);
 		assert.equal(
 			refusal(shipped, "yours").error,
-			"plugin.json: version: missing (every plugin outside Pi Roam's own has one)",
+			"plugin.json: version: missing (every plugin outside A-Pi Roam's own has one)",
 		);
 		assert.equal(
 			refusal(shipped, "yours").name,
@@ -175,7 +175,7 @@ describe("readManifest", () => {
 		if (read.kind !== "read") return;
 		assert.equal(read.manifest.icon, null);
 		assert.deepEqual(read.warnings, [
-			'icon: "rocket_launch" is no icon of Pi Roam\'s set; the default icon shows',
+			'icon: "rocket_launch" is no icon of A-Pi Roam\'s set; the default icon shows',
 			'unknown field "homepage"',
 		]);
 		const schema = readManifest(manifest({ $schema: 3 }), "yours", ROAM);
@@ -191,7 +191,7 @@ describe("quoted", () => {
 		const icon = `${"a".repeat(64)}b`;
 		const read = readManifest(manifest({ icon }), "yours", ROAM);
 		assert.deepEqual(read.kind === "read" && read.warnings, [
-			`icon: "${icon}" is no icon of Pi Roam's set; the default icon shows`,
+			`icon: "${icon}" is no icon of A-Pi Roam's set; the default icon shows`,
 		]);
 	});
 });

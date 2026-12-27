@@ -53,7 +53,7 @@ export function appOfLink(from: AppChoice, target: Target, own: OpensWith, apps:
 
 /**
  * The full address's route an arrival address `at` resolves to (target §21, "The address"), once its target's path
- * rows `rows` are in (Pi down to the target's workspace, as `Locate` answers them for this reader), among `apps`:
+ * rows `rows` are in (A-Pi down to the target's workspace, as `Locate` answers them for this reader), among `apps`:
  * - `?from=` with no face: the app `appOfLink` names from it (a workspace's own Opens with's app, else `from`); a
  *   `from` no plugin registers names none, so the page resolves it by the target's defaults;
  * - `?from=` with the Settings face: `from`'s declared Settings piece, in `from`; else the generic Settings face;

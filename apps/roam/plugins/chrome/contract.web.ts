@@ -128,7 +128,7 @@ export type TitleBarEntry = { readonly id: string | undefined; readonly node: Re
  * tree order, folding into ⋯ what doesn't fit), `title` (the place the page's `TitleBarTitle` shows in: placed, or left
  * out for no title), and the chrome's own end pieces: `plugins` (the owner's Plugins chip, `null` for no status or no
  * owner), `connection` (the page's connection, empty while connected) and `account` (the person's account; in a phone
- * bar shared with the host, the menu of Home, Profile and the app's row); and at its start `home`, the Pi mark, a link to
+ * bar shared with the host, the menu of Home, Profile and the app's row); and at its start `home`, the A-Pi mark, a link to
  * Home (`null` where the app draws its own way there: an app sharing the top row or the phone bar, the coding app's
  * rail; and in a host, the Radius shell or the macOS and Windows apps, which draws its own Home button). `BuiltIn` is
  * the built-in view: a replacement may render it with a model of its own (items left out or placed elsewhere, a piece
@@ -186,7 +186,7 @@ export const PersonInitial = chromeWeb.component<{
 
 /**
  * The owner's Plugins app (target §21, "Plugins"): the chrome's own, unlisted (no Switch app, tile or Opens with
- * offers it), reached by the Plugins chip, Pi's Settings, the command menu and the corner button; its page the status,
+ * offers it), reached by the Plugins chip, A-Pi's Settings, the command menu and the corner button; its page the status,
  * Apply, Restart needed and one row per plugin. Nothing for anyone but an owner.
  */
 export const PluginsApp = chromeWeb.app("plugins");

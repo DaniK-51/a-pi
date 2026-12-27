@@ -1,4 +1,4 @@
-// What the things components' tests do to a case's server beside its things: the Pi's own config files, a change of
+// What the things components' tests do to a case's server beside its things: the A-Pi's own config files, a change of
 // what a thing runs, and a plugin switched off. The administrator's files: `devicePolicy` (`../component-world.node.ts`).
 
 import { writeFile } from "node:fs/promises";
@@ -7,7 +7,7 @@ import { BACKGROUND_CONTEXT as context, type PluginName, type ThingId } from "@d
 import { ServerRuntime, Things } from "@danik-51/a-pi-roam/v1/server";
 import { caseServer } from "../../src/api/v1/testing/in-page/case-server.ts";
 
-/** Writes this Pi's config file `file` (`pi.json`, `mcp.json`), as its owner does; in force once the server read it. */
+/** Writes this A-Pi's config file `file` (`pi.json`, `mcp.json`), as its owner does; in force once the server read it. */
 export async function piFile(file: string, content: object): Promise<void> {
 	await writeFile(join(caseServer().dataDir, file), JSON.stringify(content), { mode: 0o600 });
 }

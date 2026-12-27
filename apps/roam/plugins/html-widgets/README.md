@@ -108,6 +108,6 @@ In the widget's script:
 
 ## More
 
-`a-pi:target-api` section "HTML widgets: what the agents make for a person" (state, presence, open frames, `run`,
-`pi.send` and errors in full); `a-pi:harness` (a kind's tools). Related: `pi.markdown-documents` (text a person keeps),
+`pi:target-api` section "HTML widgets: what the agents make for a person" (state, presence, open frames, `run`,
+`pi.send` and errors in full); `pi:harness` (a kind's tools). Related: `pi.markdown-documents` (text a person keeps),
 `pi.canvas` (a board to sketch on), `pi.mentions`.

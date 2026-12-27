@@ -1,10 +1,10 @@
 // Kept things (`kept.ts`, target §4 and §8 "Kept things"): a keyed thing a plugin keeps from a config file. A kept make
 // writes its keeper, layer and file in its first commit and gives its kind's `making` the same (`null` for any other
-// make); it is refused without a key, fixed, with a caller or outside Pi. Every write a keeper decides from a state of
+// make); it is refused without a key, fixed, with a caller or outside A-Pi. Every write a keeper decides from a state of
 // its file is fenced by that state's generation at its commit (`ServerRuntime.config.current`): the make, the live
 // step's layer write, the removal. The live step writes nothing for an unchanged layer and makes the thing fresh when a
 // delete won the race. People and agents can't remove it (`keptStays`), nobody moves it; renames, roles and switches
-// below Pi work as for any thing. `kept.ofKeeper` lists one keeper's things from one file; lists and Locate carry
+// below A-Pi work as for any thing. `kept.ofKeeper` lists one keeper's things from one file; lists and Locate carry
 // `kept`, a layer change patching them; `restoring` follows a restore under way.
 
 import assert from "node:assert/strict";
@@ -144,7 +144,7 @@ describe("a kept make", () => {
 		assert.equal(await things.keptOf({ thing: plain }, context), null);
 	});
 
-	it("is refused without a key, fixed, with a caller or outside Pi; a kept removal with a caller too", async () => {
+	it("is refused without a key, fixed, with a caller or outside A-Pi; a kept removal with a caller too", async () => {
 		const owner = await store.machineOwner({}, context);
 		const caller = { kind: "person", person: owner.person } as const;
 		const area = await store.makeWorkspace(
@@ -377,7 +377,7 @@ describe("people, agents and moves", () => {
 		return { kind: "person", person } as const;
 	};
 
-	it("a person with Move at Pi gets `keptStays` with the layer's words; the server's caller removes it", async () => {
+	it("a person with Move at A-Pi gets `keptStays` with the layer's words; the server's caller removes it", async () => {
 		const thing = await keep(1);
 		const owner = await store.machineOwner({}, context);
 		const caller = { kind: "person", person: owner.person } as const;
@@ -416,7 +416,7 @@ describe("people, agents and moves", () => {
 		);
 	});
 
-	it("is renamed, shared and switched off below Pi as any thing", async () => {
+	it("is renamed, shared and switched off below A-Pi as any thing", async () => {
 		const thing = await keep(1);
 		const area = await store.makeWorkspace(
 			{ kind: TestArea.name, workspace: pi, name: "A", input: {}, by: BY },

@@ -90,7 +90,7 @@ export type LevelFacts = {
 };
 
 /**
- * A level the rail draws open: Pi down to it, whether the reader is present there (its things show only then), and its
+ * A level the rail draws open: A-Pi down to it, whether the reader is present there (its things show only then), and its
  * children (none while they load). Only what an open level draws: a change of the level's other facts (what the reader
  * may make there) answers the same object, so its rows aren't sorted again.
  */
@@ -132,7 +132,7 @@ export type LevelSource = {
 	usePathLevel(workspace: WorkspaceId, path: readonly WorkspaceId[]): LevelAnswer<HeldLevel>;
 	/** A workspace's own facts (`undefined`: holds nothing, loading for good). */
 	useFacts(workspace: WorkspaceId | undefined): LevelAnswer<LevelFacts>;
-	/** A place's name as the reader reads it (Pi's: its word), nothing else of it read: an inherited thing's origin. */
+	/** A place's name as the reader reads it (A-Pi's: its word), nothing else of it read: an inherited thing's origin. */
 	useName(workspace: WorkspaceId): LevelAnswer<string>;
 	/** A level's management listing, whole and live. */
 	useThings(workspace: WorkspaceId): WholeHold<ManagedRow>;
@@ -184,7 +184,7 @@ export type RailActs = {
 /** What the model is computed from: the composed registries, the page's lookups, the frame's state and calls. */
 export type RailInputs = {
 	readonly root: WorkspaceId;
-	/** Pi down to the root. */
+	/** A-Pi down to the root. */
 	readonly rootPath: readonly WorkspaceId[];
 	readonly sections: readonly CodingRailSection[];
 	readonly rows: ReadonlyMap<KindName, CodingRailRow>;
@@ -213,7 +213,7 @@ export type RailInputs = {
 	readonly source: LevelSource;
 	readonly act: RailActs;
 	/**
-	 * A link's `href` as the full address a drag of its row carries: at the Pi's public base once the page knows it
+	 * A link's `href` as the full address a drag of its row carries: at the A-Pi's public base once the page knows it
 	 * (`usePublicHref`), the page's own meanwhile (a drag is never held back); one function while the origin stays.
 	 */
 	readonly address: (href: string) => string;
@@ -224,7 +224,7 @@ export type RailInputs = {
 /** The rail's model (see the file's head). */
 export type RailModel = {
 	readonly root: WorkspaceId;
-	/** Pi down to the root: the root level's path. */
+	/** A-Pi down to the root: the root level's path. */
 	readonly rootPath: readonly WorkspaceId[];
 	readonly sections: readonly CodingRailSection[];
 	/** Which things the rail shows (see `RailThings`). */
@@ -236,7 +236,7 @@ export type RailModel = {
 	readonly source: LevelSource;
 	/** All rows of a held level, including sessions also listed by a section. */
 	level(held: HeldLevel): LevelModel;
-	/** The things of level `workspace` (Pi down to it: `path`) from its listing and the grouping. */
+	/** The things of level `workspace` (A-Pi down to it: `path`) from its listing and the grouping. */
 	things(
 		workspace: WorkspaceId,
 		path: readonly WorkspaceId[],
@@ -244,7 +244,7 @@ export type RailModel = {
 		grouping: KindGrouping | undefined,
 	): LevelThings;
 	/**
-	 * The things living in session `workspace` (Pi down to it: `path`) but its fixed ones, by group (`here` only), from
+	 * The things living in session `workspace` (A-Pi down to it: `path`) but its fixed ones, by group (`here` only), from
 	 * its listing: what its header's Things · N lists, its rows opening in the session's area.
 	 */
 	sessionThings(

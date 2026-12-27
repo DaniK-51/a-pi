@@ -21,7 +21,7 @@ function Frame() {
 	return <PageView current={true} page={usePageView()} />;
 }
 
-/** The page of an Admin of the test app's place `App` in Pi (opening with its app), at the address `at` makes. */
+/** The page of an Admin of the test app's place `App` in A-Pi (opening with its app), at the address `at` makes. */
 async function opened(at: (pi: WorkspaceId, app: WorkspaceId) => string) {
 	const { page, pi, app } = await worldPage(
 		{ as: "outsider", builtIns: ["things", "layout"], facets: [{ name: "test-app", facet: testApp }] },

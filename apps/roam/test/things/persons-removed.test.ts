@@ -37,7 +37,7 @@ beforeEach(async () => {
 
 afterEach(() => w.close(context));
 
-/** A person `share` made and put into Pi, then removed with everything `share` wrote: their id. */
+/** A person `share` made and put into A-Pi, then removed with everything `share` wrote: their id. */
 async function removedGuest() {
 	const guest = await store.createPerson({ name: "Guest", madeBy: share }, context);
 	await store.setRole(

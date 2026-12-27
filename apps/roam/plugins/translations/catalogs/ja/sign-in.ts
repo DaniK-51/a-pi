@@ -17,8 +17,8 @@ export const catalog = {
 		linkUsed: "このリンクは使用済みか、有効期限が切れています。",
 		stillSignedIn: (name: string) => `すでに${name}としてサインインしています。`,
 		nextTime: (address: string) =>
-			`次回からは${address}でPiを開いてください。このブラウザーはサインインしたままです。`,
-		continueToPi: "Piに進む",
+			`次回からは${address}でA-Piを開いてください。このブラウザーはサインインしたままです。`,
+		continueToPi: "A-Piに進む",
 		yourName: "名前",
 		yourNameHint: "ここにいる他のユーザーに表示される名前です。",
 		join: "参加",
@@ -31,14 +31,14 @@ export const catalog = {
 			"このリンクで追加されるはずのグループはもうありません。送ってくれた人に新しいリンクを依頼してください。",
 		linkFailed: "問題が発生しました。ページを再読み込みして、もう一度お試しください。",
 		ownerNotSignedOut: "オーナーはここではサインアウトできません。",
-		noAccess: (owner: string) => `このPiへのアクセス権がありません。${owner}に共有を依頼してください。`,
-		relayedSignInFailed: "このPiにサインインできませんでした。再読み込みして、もう一度お試しください。",
+		noAccess: (owner: string) => `このA-Piへのアクセス権がありません。${owner}に共有を依頼してください。`,
+		relayedSignInFailed: "このA-Piにサインインできませんでした。再読み込みして、もう一度お試しください。",
 		signInAnotherDevice: "別のデバイスでサインイン",
 		signInAnotherBrowser: "このデバイスの別のブラウザーでサインイン",
 		deviceLinkHint:
 			"1回限りのリンクで、別のブラウザーやデバイスを1つ、自分としてサインインさせます。そこでリンクを開くか、QRコードをスキャンしてください。",
 		deviceLinkHere:
-			"1回限りのリンクで、別のブラウザーを1つ、自分としてサインインさせます。このPiには他のデバイスからアクセスできるホスト名がないため、このデバイス上のブラウザーに限られます。",
+			"1回限りのリンクで、別のブラウザーを1つ、自分としてサインインさせます。このA-Piには他のデバイスからアクセスできるホスト名がないため、このデバイス上のブラウザーに限られます。",
 		newDeviceLink: "新しいリンクを作成",
 		deviceLinkOpen: (until: number) =>
 			`${formatTime(until, UNTIL)}までに、もう一方のデバイスでこのリンクを開いてください。リンクは1回だけ使え、新しいリンクを作成すると置き換えられます。`,
@@ -49,6 +49,6 @@ export const catalog = {
 		deviceLinkExpired: "リンクの有効期限が切れました。新しいリンクを作成してください。",
 		copy: "コピー",
 		linkNoAddress:
-			"サインインリンクにはこのPi自身のアドレスが必要ですが、このページはリレー経由で表示されています。Piに公開アドレスを設定するか、Piが動作している場所でリンクを作成してください。",
+			"サインインリンクにはこのA-Pi自身のアドレスが必要ですが、このページはリレー経由で表示されています。A-Piに公開アドレスを設定するか、A-Piが動作している場所でリンクを作成してください。",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

@@ -2,7 +2,7 @@
 // the editor's search (⋯): the person's entries as JSON, in `keybindings.json`'s shape. Edit as JSON (a sheet with the
 // entries as text, checked on save: a JSON object of `{ add, remove }` per command, every key one that reads; the whole
 // value replaced), Import (a file read and checked, then a sheet saying what changes per command before Replace),
-// Export (a download of the entries, a link), Copy as JSON (to the clipboard, to start or extend the Pi's file). Each
+// Export (a download of the entries, a link), Copy as JSON (to the clipboard, to start or extend the A-Pi's file). Each
 // write replaces the person's whole value: it is theirs alone. A file that can't be read, or a copy that fails, says so
 // under the search.
 
@@ -27,7 +27,7 @@ import styles from "./keys-editor.module.css";
 import { messages } from "./messages.ts";
 
 /** The schema a file names (`keybindings.json`'s and an export's). */
-const SCHEMA = "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-keys.schema.json";
+const SCHEMA = "https://pi.dev/schemas/pi-roam-keys.schema.json";
 
 /** The tools' menu, the failure of a read or a copy, and their sheets while open. */
 export function KeysJson({

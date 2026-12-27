@@ -44,7 +44,7 @@ export const catalog = {
 		running: "En cours d’exécution",
 		watching: "Lecture seule",
 		watchingWhy: "Seules les personnes autorisées à modifier cette session peuvent écrire dans ses terminaux.",
-		noKept: "Aucun terminal de ce Pi ne s’exécute sur cette machine.",
+		noKept: "Aucun terminal de ce A-Pi ne s’exécute sur cette machine.",
 		keptInSessions: "Terminaux dans des sessions",
 		keptLost: "Terminaux hors session",
 		keptUnnamed: "Un terminal",

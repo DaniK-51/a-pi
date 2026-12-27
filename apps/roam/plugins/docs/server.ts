@@ -1,4 +1,4 @@
-// The docs plugin on the server: `Docs`, Pi Roam's docs and its plugins' for any session's agents (`docs-found.ts`),
+// The docs plugin on the server: `Docs`, A-Pi Roam's docs and its plugins' for any session's agents (`docs-found.ts`),
 // read at each call over the last judged discovery's rows. A read or an outline takes the rows alone: one doc by its
 // name, nothing of the Plugins page's state. A list reads that state once, by the control plugin's one rule
 // (`entryState`) over the plugins view's marks, failures, applied folders, owed changes and switch projection as they

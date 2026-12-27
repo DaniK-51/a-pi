@@ -1,11 +1,11 @@
 // The start's table (LocalPiState.swift): a start asks the socket; a running Pi is used as it is; with none the runtime
-// is copied and the login environment read, the copy's Node run once, then `pi-roam start` in that environment, each
-// step's failure ending the start with it, said in the cover's words or Pi Roam's; a bundle without a payload starts
+// is copied and the login environment read, the copy's Node run once, then `a-pi-roam start` in that environment, each
+// step's failure ending the start with it, said in the cover's words or A-Pi Roam's; a bundle without a payload starts
 // nothing; a start runs in the states listed, is asked for anew from every settled state, and is the same start while
-// one runs; every other event in every state changes nothing. A stop runs `pi-roam stop` from every settled state of a
+// one runs; every other event in every state changes nothing. A stop runs `a-pi-roam stop` from every settled state of a
 // bundle with a payload and ends stopped whatever it said; neither a start nor a stop is asked anew while one runs; a
 // Pi left switched off is stopped from the launch. A running Pi is compared with the bundle's build; an older one is
-// outdated and restarted, by `pi-roam restart` through the start's steps, only when asked.
+// outdated and restarted, by `a-pi-roam restart` through the start's steps, only when asked.
 
 import Foundation
 import Testing
@@ -21,7 +21,7 @@ import Testing
 			from: Data(#"{"commit":"c","committedAt":"2026-12-09T00:00:00Z","node":"v26.13.1"}"#.utf8)))
 
 	private static let payload = URL(
-		filePath: "/Applications/Pi Roam.app/Contents/Resources/runtime", directoryHint: .isDirectory)
+		filePath: "/Applications/A-Pi Roam.app/Contents/Resources/runtime", directoryHint: .isDirectory)
 
 	private static let environment = ["PATH": "/opt/tools/bin:/usr/bin"]
 
@@ -179,7 +179,7 @@ import Testing
 	@Test func eachStepsFailureEndsTheStartWithIt() {
 		let failures: [LocalPiFailure] = [
 			.copy, .node, .notSpawned, .timedOut, .notAnswering,
-			.roam(line: "pi-roam: it exited; see /tmp/server.log", log: URL(filePath: "/tmp/server.log")),
+			.roam(line: "a-pi-roam: it exited; see /tmp/server.log", log: URL(filePath: "/tmp/server.log")),
 		]
 		for (state, events, payload, starting) in Self.states where starting && state != .checking {
 			for failure in failures {
@@ -192,16 +192,16 @@ import Testing
 
 	/// Every failure of the start, and the reason the cover says for it.
 	private static let reasons: [(failure: LocalPiFailure, reason: String)] = [
-		(.copy, "Pi's files couldn't be set up."),
-		(.node, "Pi's Node couldn't run."),
-		(.notSpawned, "Pi's start command couldn't be run."),
-		(.timedOut, "Pi took too long to start."),
-		(.notAnswering, "Pi isn't answering."),
+		(.copy, "A-Pi's files couldn't be set up."),
+		(.node, "A-Pi's Node couldn't run."),
+		(.notSpawned, "A-Pi's start command couldn't be run."),
+		(.timedOut, "A-Pi took too long to start."),
+		(.notAnswering, "A-Pi isn't answering."),
 		(
-			.roam(line: "pi-roam: it exited; see /tmp/server.log", log: URL(filePath: "/tmp/server.log")),
-			"pi-roam: it exited; see /tmp/server.log"
+			.roam(line: "a-pi-roam: it exited; see /tmp/server.log", log: URL(filePath: "/tmp/server.log")),
+			"a-pi-roam: it exited; see /tmp/server.log"
 		),
-		(.roam(line: nil, log: nil), "Pi stopped while starting, without saying why."),
+		(.roam(line: nil, log: nil), "A-Pi stopped while starting, without saying why."),
 	]
 
 	@Test(arguments: reasons)

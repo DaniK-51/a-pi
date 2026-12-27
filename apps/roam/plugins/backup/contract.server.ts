@@ -1,8 +1,8 @@
 // The backup plugin's contract for server code (`@danik-51/a-pi-roam/v1/server/backup`): what a plugin carries over a
-// restore (`RestoreCarryOvers`, a registry plugins contribute to). A restore replaces the new Pi whole: what its first
+// restore (`RestoreCarryOvers`, a registry plugins contribute to). A restore replaces the new A-Pi whole: what its first
 // start set up before "Restore from a backup?" (a provider's login, the Radius sign-in, a machine, the owner's browser
 // sign-in) would be gone after the restart. Each plugin with such a step exports what it set up before the restore is
-// staged, and applies it on top of the restored Pi after the restart (`carry-over.ts`).
+// staged, and applies it on top of the restored A-Pi after the restart (`carry-over.ts`).
 
 import type { Ctx, JsonValue, PiRoamPrincipal, Schema, Static, TableItem } from "@danik-51/a-pi-roam/v1";
 import { type CARRY_OVER_STAGES, readCarryOverFile } from "./own.server.ts";
@@ -13,7 +13,7 @@ export { CARRY_OVER_FILE } from "./own.server.ts";
 
 /**
  * When a carried record applies after the restart, in this order: `browser` (the owner's browser sign-ins, first so the
- * owner's browser is signed in again as soon as the restored Pi is live), `vault` (the secrets plugin's key custody,
+ * owner's browser is signed in again as soon as the restored A-Pi is live), `vault` (the secrets plugin's key custody,
  * decided at the restore, so the rest can keep secrets), `sign-ins` (accounts and logins: Radius, model providers),
  * then `machines` (what may need a sign-in to reach). Nothing waits for anyone after the restart.
  */
@@ -21,21 +21,21 @@ export type CarryOverStage = (typeof CARRY_OVER_STAGES)[number];
 
 /**
  * One plugin's part of a restore's carry-over (made with `restoreCarryOver`): its name (unique: what the record is
- * filed under, `<plugin>.<short>`), its stage, its record's schema, and its two halves. `exported` runs on the new Pi
+ * filed under, `<plugin>.<short>`), its stage, its record's schema, and its two halves. `exported` runs on the new A-Pi
  * before the restore is staged and answers what its step set up (`null`: nothing to carry); a throw refuses the restore,
  * nothing staged. The record is JSON (`null`, booleans, finite numbers, strings, arrays and plain objects of these; no
  * bytes, `undefined` or class instance) and of `schema` once through JSON: one that isn't refuses the restore at the
- * export, nothing staged, never dropped after the Pi was replaced. The record may hold secrets and has no size bound:
- * it is sealed with the new Pi's vault key and kept in the data directory, never uploaded. `apply` runs on the
- * restored Pi after the restart, once per record, given the record checked against `schema` (one that fails is
+ * export, nothing staged, never dropped after the A-Pi was replaced. The record may hold secrets and has no size bound:
+ * it is sealed with the new A-Pi's vault key and kept in the data directory, never uploaded. `apply` runs on the
+ * restored A-Pi after the restart, once per record, given the record checked against `schema` (one that fails is
  * reported and dropped, as a damaged one is), and puts it on top of what was restored: it matches what is there first
  * (the restored model provider of the same type and account, the host at the same address) and changes that, adding
  * only what has no match, so it may run again after a crash with the same result. A throw leaves the record for the
  * next try; a record waits until its carry-over is contributed, and the records after it with it. `refreshed`
- * (optional) is for a record the restore's own pull can make stale (a refreshing token): it runs on the new Pi once the
+ * (optional) is for a record the restore's own pull can make stale (a refreshing token): it runs on the new A-Pi once the
  * pull is done, for a carry-over that exported a record, and its record, checked as the export's, replaces the exported
  * one (`null`: the exported one stays); the export still runs first, before the pull. A throw refuses the restore,
- * nothing marked. `finish` (optional) is cleanup that must wait for every other record (the vault's: the new Pi's key,
+ * nothing marked. `finish` (optional) is cleanup that must wait for every other record (the vault's: the new A-Pi's key,
  * which opens every record, removed once unused), once every carried record applied (`CarryOverFinish`).
  */
 export type RestoreCarryOver<S extends Schema = Schema> = {

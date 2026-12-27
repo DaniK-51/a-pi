@@ -15,7 +15,7 @@
 //   `FolderPath` is minted only by `placedFolder`, and a column stores `FolderColumn`.
 // Tests are left out: they spell the paths they check, and so is `full-paths.ts`, the rules themselves. A line that is
 // none of these (a plugin's folder name, a URL's path, a worker's own data folder on the server's machine) says why in
-// a comment holding `machine-paths:`, on it or right above it. With no folder named it checks Pi Roam itself (its
+// a comment holding `machine-paths:`, on it or right above it. With no folder named it checks A-Pi Roam itself (its
 // `plugins/` and `src/`); a folder named is an app (its `plugins/`, and `src/` if it has one), a plugin root or one
 // plugin's folder, whose facets' relative imports outside it (a repository's shared code) are read for the facets'
 // rule too.
@@ -66,10 +66,10 @@ const OS_FILE_SYSTEM = {
 /** One finding: where, which rule, the line. */
 type Finding = { readonly file: string; readonly line: number; readonly rule: string; readonly text: string };
 
-/** Pi Roam's own folder: what the guard checks when no folder is named. */
+/** A-Pi Roam's own folder: what the guard checks when no folder is named. */
 const ROAM = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-/** The folders named, or Pi Roam's own. */
+/** The folders named, or A-Pi Roam's own. */
 const FOLDERS = process.argv.length > 2 ? process.argv.slice(2).map((folder) => resolve(folder)) : [ROAM];
 
 const findings: Finding[] = [];

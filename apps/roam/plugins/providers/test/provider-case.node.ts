@@ -1,5 +1,5 @@
 // What the model providers' component tests do in the test process: a provider a person made and signed in to, its
-// configuration as its Admin or an owner set it before the case, a sign-in finished again, and the Pi's own models.json.
+// configuration as its Admin or an owner set it before the case, a sign-in finished again, and the A-Pi's own models.json.
 
 import { rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -119,8 +119,8 @@ export async function requested(provider: ProviderId, kind: KindName, model: str
 }
 
 /**
- * Writes the Pi's models.json with `providers` (`undefined`: no such file), and waits until the keeper applied it: each
- * entry named as a built-in provider is that provider, kept, in Pi. Answers entry `name`'s provider.
+ * Writes the A-Pi's models.json with `providers` (`undefined`: no such file), and waits until the keeper applied it: each
+ * entry named as a built-in provider is that provider, kept, in A-Pi. Answers entry `name`'s provider.
  */
 export async function modelsJson(providers: object | undefined, name: string): Promise<ProviderId> {
 	const { host, dataDir } = caseServer();
@@ -143,7 +143,7 @@ export async function revisionOf(provider: ProviderId): Promise<ConfigRevision> 
 }
 
 /**
- * Puts `connection` in `provider`'s stored configuration unchecked, as an older Pi may have left one that no longer fits:
+ * Puts `connection` in `provider`'s stored configuration unchecked, as an older A-Pi may have left one that no longer fits:
  * before anything holds the provider, which reads its row then.
  */
 export async function storedUnchecked(provider: ProviderId, connection: object): Promise<void> {
@@ -155,7 +155,7 @@ export async function storedUnchecked(provider: ProviderId, connection: object):
 	if (changes !== 1) throw new Error(`${provider} has no stored configuration`);
 }
 
-/** Has github.com/DaniK-51/a-pi answer every provider's live catalog with models of these names, or fail (`catalog-service.ts`). */
+/** Has pi.dev answer every provider's live catalog with models of these names, or fail (`catalog-service.ts`). */
 export async function liveCatalogs(models: readonly string[] | "down"): Promise<void> {
 	const stand = await catalogs();
 	const headers = { "last-modified": "Tue, 01 Dec 2099 12:00:00 GMT", etag: '"one"' };

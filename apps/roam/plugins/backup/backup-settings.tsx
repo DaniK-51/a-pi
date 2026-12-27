@@ -1,8 +1,8 @@
 // The backup thing's Settings part (target §5, §20 "Flat settings screens"): what the owner reads and sets about the
-// Pi's backup, embeddable in any app's settings screen. One column on a phone and a desktop alike.
+// A-Pi's backup, embeddable in any app's settings screen. One column on a phone and a desktop alike.
 // Nothing without Manage: the part's reads are Manage's (its registration's `read`), so the page host draws a failed
 // hold and leaves out a refused one.
-// While backups are on, for Pi's owner, a note to keep the recovery key, with the secrets plugin's row showing it
+// While backups are on, for A-Pi's owner, a note to keep the recovery key, with the secrets plugin's row showing it
 // (`RecoveryKeyRow`). A field a lock from the config files fixes (`useLockedFields`) is read only, the lock's words
 // below: the switch, or the target with its Radius and Clear rows; nothing either while what the files fix loads.
 // Backups are coming soon: while off, the switch is read only and says so; one already on stays on and may be turned
@@ -174,7 +174,7 @@ export function BackupSettings({
 	);
 }
 
-/** Only the owner can sign the Pi in. A delegated manager can still choose a signed-in target. */
+/** Only the owner can sign the A-Pi in. A delegated manager can still choose a signed-in target. */
 function RadiusTarget({
 	workspace,
 	pending,
@@ -222,7 +222,7 @@ function RadiusTarget({
 }
 
 /**
- * While backups are on, for Pi's owner: keep the recovery key (a backup never holds it, and restoring this Pi needs it
+ * While backups are on, for A-Pi's owner: keep the recovery key (a backup never holds it, and restoring this A-Pi needs it
  * to bring the logins back), with the secrets plugin's row showing it. Nothing for anyone else: only the owner can read
  * the key.
  */
@@ -283,7 +283,7 @@ function Sessions({ counts, ...place }: Place & { readonly counts: Counts }) {
 	);
 }
 
-/** The status line under the backup's name: how this Pi's own data stands. */
+/** The status line under the backup's name: how this A-Pi's own data stands. */
 export function BackupStatusLine({ held }: ThingSettingsProps<typeof BackupKind, typeof STATUS_READ>) {
 	const { t } = useMessages(messages);
 	const { server } = held.data;
@@ -388,8 +388,8 @@ function NowText({ now }: { readonly now: BackupNow }) {
 }
 
 /**
- * The keys of the state texts that agree with their subject, one session or this Pi (in French a session is feminine,
- * the Pi masculine).
+ * The keys of the state texts that agree with their subject, one session or this A-Pi (in French a session is feminine,
+ * the A-Pi masculine).
  */
 const SUBJECT_KEYS = {
 	session: { synced: "sessionSynced", stoppedWhy: "sessionStoppedWhy" },

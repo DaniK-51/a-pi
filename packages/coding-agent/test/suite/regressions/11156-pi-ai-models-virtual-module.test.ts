@@ -12,6 +12,6 @@ describe("a-pi-ai/models virtual module", () => {
 	});
 
 	it("exposes the same module under the legacy @mariozechner scope", () => {
-		expect(VIRTUAL_MODULES["@mariozechner/a-pi-ai/models"]).toBe(VIRTUAL_MODULES["@danik-51/a-pi-ai/models"]);
+		expect(VIRTUAL_MODULES["@mariozechner/pi-ai/models"]).toBe(VIRTUAL_MODULES["@danik-51/a-pi-ai/models"]);
 	});
 });

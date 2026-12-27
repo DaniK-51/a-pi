@@ -1,4 +1,4 @@
-// The counter's view in a real page on a real Pi: +1 counts for those with Write; with Read alone there is no +1; a
+// The counter's view in a real page on a real A-Pi: +1 counts for those with Write; with Read alone there is no +1; a
 // refused +1 says why. Run with `npm run test:page`.
 import assert from "node:assert/strict";
 import { it } from "node:test";

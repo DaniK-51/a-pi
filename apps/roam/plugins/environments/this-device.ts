@@ -1,5 +1,5 @@
 // This device's connector on the server (`MachineHosts`, target §7): the server's own file system from `/`.
-// Pi's data and state directories are hidden (the log can carry what failed; the config, the owner's plugins, is not),
+// A-Pi's data and state directories are hidden (the log can carry what failed; the config, the owner's plugins, is not),
 // placed at each connect as the paths compared with them are. Where its commands go through the daemon (Windows, wholly
 // through it under the flag), a connect waits for its `hello`, so a daemon that can't start makes This device
 // unavailable. Its HTTP requests are the server's own, the
@@ -25,7 +25,7 @@ import { plainFetch, ThisDevice } from "./contract.ts";
 import { keptTerminals } from "./kept-terminals.ts";
 import { type LocalMode, thisDeviceEnvs } from "./local-mode.ts";
 
-/** The server's values This device's host takes: Pi's data and state directories (hidden) and the home folder. */
+/** The server's values This device's host takes: A-Pi's data and state directories (hidden) and the home folder. */
 type DevicePaths = Pick<ServerRuntime, "dataDir" | "stateDir" | "home">;
 
 /**
@@ -69,7 +69,7 @@ async function connectThisDevice(
 	const env = envs.at(ROOT);
 	let hidden: readonly string[];
 	try {
-		// Placed, as the folders compared with them are: an 8.3 name or a link of Pi's data folder is no way past it.
+		// Placed, as the folders compared with them are: an 8.3 name or a link of A-Pi's data folder is no way past it.
 		hidden = await Promise.all([dataDir, stateDir].map(async (folder) => placedHidden(env, folder, context)));
 	} catch (error) {
 		envs.close();
@@ -99,7 +99,7 @@ export function deviceUploads(
 }
 
 /**
- * Pi's own folder `folder` as This device spells it (`placedFolder`); as given while it isn't there (nothing is inside
+ * A-Pi's own folder `folder` as This device spells it (`placedFolder`); as given while it isn't there (nothing is inside
  * it to hide); refused for any other failure.
  */
 async function placedHidden(env: ExecutionEnv, folder: string, context: Context): Promise<string> {

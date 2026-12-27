@@ -15,7 +15,7 @@ export type PluginSource =
 	| { readonly kind: "shipped" }
 	/** `source`: the source's label; `origin`: where the admin's `sources` field was set. */
 	| { readonly kind: "admin"; readonly source: string; readonly origin: ConfigSource }
-	/** A source of the Pi's `pi.json` or the app's list: its label. */
+	/** A source of the A-Pi's `pi.json` or the app's list: its label. */
 	| { readonly kind: "owner"; readonly source: string }
 	/** One of the owner's plugin roots (`PiDirs.plugins`). */
 	| { readonly kind: "own_folder"; readonly root: string }
@@ -56,7 +56,7 @@ export type SetRoot = {
 	readonly stack?: "owner";
 };
 
-/** A shipped root: Pi Roam's own plugins, or a test's copy of them, kept links or `shipped: [dir]` root. */
+/** A shipped root: A-Pi Roam's own plugins, or a test's copy of them, kept links or `shipped: [dir]` root. */
 export type ShippedRoot = { readonly path: string; readonly only?: readonly string[] };
 
 /** The roots of this start, and where each plugin in them comes from. */
@@ -106,7 +106,7 @@ export class RootMoved extends Error {
 	}
 }
 
-/** What the root set is made of: every path real already but the owner's roots, as the Pi names them. */
+/** What the root set is made of: every path real already but the owner's roots, as the A-Pi names them. */
 export type RootSetInput = {
 	readonly policy: PluginPolicy;
 	readonly shipped: readonly ShippedRoot[];
@@ -114,7 +114,7 @@ export type RootSetInput = {
 	readonly installed: boolean;
 	/** A test server's own roots (`plugins: [dir]`); none in production. */
 	readonly tested: readonly string[];
-	/** `PiDirs.plugins`: the Pi's own, then the family's (`--dir`: its own only); a test server's `userRoot`. */
+	/** `PiDirs.plugins`: the A-Pi's own, then the family's (`--dir`: its own only); a test server's `userRoot`. */
 	readonly ownRoots: readonly string[];
 	/** The sources root (`<data>/plugin-sources`), whose links the sources' list names. */
 	readonly sourcesRoot: string;
@@ -164,14 +164,14 @@ export function rootSetOf(input: RootSetInput): RootSet {
 	add({ path: input.sourcesRoot, origin: "per_plugin", required: false }, { kind: "sources" });
 	for (const path of input.tested) add({ path, origin: "yours", required: true }, { kind: "source", source: TESTED });
 	ownRootsOf(policy, input.ownRoots).forEach((root, at) => {
-		// The Pi's own root first, then the family's: in one stack, the Pi's own copy of a name shadows the shared one.
+		// The A-Pi's own root first, then the family's: in one stack, the A-Pi's own copy of a name shadows the shared one.
 		const layer = at === 0 ? "own" : "shared";
 		const source: PluginSource = { kind: "own_folder", root };
 		add({ path: root, origin: "yours", required: false, layer, stack: "owner" }, { kind: "source", source });
 	});
 	const kindOf = (root: string): RootKind => {
 		const kind = kinds.get(root);
-		if (kind === undefined) throw new Error(`a-pi-roam: ${root} is no plugin root of this start: restart the Pi`);
+		if (kind === undefined) throw new Error(`a-pi-roam: ${root} is no plugin root of this start: restart the A-Pi`);
 		return kind;
 	};
 	const linked = (link: string): PluginSource => {
@@ -192,7 +192,7 @@ export function rootSetOf(input: RootSetInput): RootSet {
 				pathOf.set(real, path);
 				return;
 			}
-			// The owner's two roots at one folder are one stack's: the Pi's own (the earlier) shadows the shared one.
+			// The owner's two roots at one folder are one stack's: the A-Pi's own (the earlier) shadows the shared one.
 			if (!(ownFolder(earlier) && ownFolder(kind))) throw sameFolder(path, pathOf.get(real)!);
 		});
 		return { paths: resolved, now };

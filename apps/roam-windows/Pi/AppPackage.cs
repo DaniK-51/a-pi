@@ -1,5 +1,5 @@
 // The MSIX package the app runs from (ERNDL-1387), or none: a development build runs unpackaged. From it come the
-// app's variant (AppVariant in Pi.Core: Pi Roam for the public variant's package, else Pi Roam Dev; README,
+// app's variant (AppVariant in Pi.Core: A-Pi Roam for the public variant's package, else A-Pi Roam Dev; README,
 // "Variants"), the app's data folder's name (the package's Name: `Earendil.PiRoamDev` or `Earendil.PiRoam`; the dev
 // variant's unpackaged) and the updater (Updater.cs, only for a packaged app). The data folder is the real
 // `%LocalAppData%\<name>`: the package's `win32App` runtime behaviour keeps the app's writes out of the package's

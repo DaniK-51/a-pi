@@ -1,5 +1,5 @@
 // The agent tools (target §6, §18): every kind that gives the agents a set of tools implements the agent tools
-// interface, so a place's Settings shows them all under its one heading, "Agent tools"; and each is seeded in Pi, so
+// interface, so a place's Settings shows them all under its one heading, "Agent tools"; and each is seeded in A-Pi, so
 // every session gets its tools until a place hides or overrides it.
 
 import assert from "node:assert/strict";
@@ -38,7 +38,7 @@ describe("the agent tools", () => {
 		);
 	});
 
-	it("are seeded in Pi", () => {
+	it("are seeded in A-Pi", () => {
 		assert.deepEqual(
 			KINDS.filter(({ info }) => info.seed === undefined).map(({ name }) => name),
 			[],

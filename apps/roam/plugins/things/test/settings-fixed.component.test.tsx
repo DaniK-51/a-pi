@@ -25,7 +25,7 @@ describe("a fixed thing's Settings", () => {
 			const { page, go, crew, bare } = await thingsPage(
 				{ viewport, facets: [{ name: "fixed-probe", facet: fixedProbe }] },
 				async ({ pi, things, place, role }) => {
-					/** A workspace of `kind` in Pi, the reader an Editor there (Rename, Move, Hide); and its fixed badge. */
+					/** A workspace of `kind` in A-Pi, the reader an Editor there (Rename, Move, Hide); and its fixed badge. */
 					const made = async (kind: typeof Crew | typeof Bare, name: string) => {
 						const w = await place(name, pi, kind);
 						await role(w, "editor");

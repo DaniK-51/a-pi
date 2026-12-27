@@ -1,6 +1,6 @@
-// The Radius thing's machines in its Settings part, below its connection, while the Pi is connected: the sync's switch,
+// The Radius thing's machines in its Settings part, below its connection, while the A-Pi is connected: the sync's switch,
 // This device's own agent (`device-agent-rows.tsx`) and the machines Radius lists, This device's agent's
-// row among them saying so. Its switches and actions are an owner's; anyone else reads them. A machine deleted in Pi
+// row among them saying so. Its switches and actions are an owner's; anyone else reads them. A machine deleted in A-Pi
 // stays out until added back.
 // Each opening of "Add a machine" asks for a fresh code: a code works once. One column on a phone and a desktop alike.
 
@@ -112,7 +112,7 @@ export function AccountMachines({
 	);
 }
 
-/** What a row says of where its machine is in Pi, by `inPi`. */
+/** What a row says of where its machine is in A-Pi, by `inPi`. */
 const WHERE = {
 	made: "inPi",
 	deleted: "deletedByHand",
@@ -124,7 +124,7 @@ const WHERE = {
 const ENROLL = "enroll";
 
 /**
- * One machine Radius lists: its name over its state and where it is in Pi; `manage` adds one not in Pi (an owner's,
+ * One machine Radius lists: its name over its state and where it is in A-Pi; `manage` adds one not in A-Pi (an owner's,
  * none for anyone else), never This device's agent. A change to another machine leaves this row alone.
  */
 const MachineRow = memo(function MachineRow({

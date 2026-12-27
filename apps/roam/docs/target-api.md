@@ -152,12 +152,12 @@ options, the stylesheet modules' types; no `customConditions`: types come from A
 | Entry point | Holds |
 |---|---|
 | `@danik-51/a-pi-roam/v1` (shared) | every host: `plugin()` (the one way a plugin makes a name, "Names" below; no raw definer), `defineFacet` typed with A-Pi Roam's principals, the host kinds and typed ids, the things layer's shared names (kinds, interfaces, workspaces, roles and ticks, marks, Selections, the lists and objects it serves: sections 3 to 14), the page's sign-in constants and the base's addresses, the helpers for plugins (`withTicks` for server, worker and test code, never a page component, which reads `held.can`: `test/api-surface.test.ts`; `BACKGROUND_CONTEXT` likewise never in page code, which calls through `useAction`'s run: the same test, over every file a plugin's page facet reaches; `checkValue`, `described`, `contribute`, `until`, `reportError`, its context optional for page code; full paths by their machine's system, POSIX or Windows: `full-paths.ts`). Re-exported: Chord's root less its raw definers (`local`, `remote`, `defineRegistry`, `defineTable`, `defineDocument`, `defineJob`, `defineMessages`, `defineColumns`, `hostKind`) and the page's reload state (`reloadState`: Chord's reader hooks and the base's held store settle after a plugin apply by themselves), a-pi-schema's root whole (its `obj` in place of Chord's: `obj(fields)` closed, `obj(fields, { open: true })` open), a-pi-ai's provider and auth types, a-pi-ai's schemas of a model's configuration (models.json's parts: `ModelCostSchema`, `ModelInputLimitsSchema`, `ModelInputModalitySchema`, `ModelPromptCacheSchema`, `ProviderCompatSchema`, `ThinkingLevelMapSchema`, and its `openObject` builder), Durable's typed entry kinds. Its own names: `admin`, `advertisedKinds`, `AgentElevation`, `agentKind`, `AgentPickRow`, `AgentsPicker`, `AgentsThing`, `agentTool`, `allOf`, `AllPeople`, `AnchorRange`, `anyOf`, `appendedPath`, `AppliedHost`, `ApplyRecord`, `ArchivedList`, `ArchivedPlace`, `ArchivedRow`, `Artifact`, `AssistantEntry`, `ATTENTION`, `attention`, `awaitWithContext`, `BACKGROUND_CONTEXT`, `BaseComparison`, `Caller`, `CallerKey`, `callerKeyOf`, `changelogSince`, `checkValue`, `ChildPresence`, `ChildRow`, `collect`, `collectedByKey`, `collectedByPlugin`, `CompactionEntry`, `compareNames`, `CONFIG_LAYERS`, `ConfigFileReport`, `ConfigLayer`, `ConfigProblem`, `configReportLines`, `ConfigSource`, `configSourceText`, `contribute`, `covers`, `custom`, `dashedNameWarning`, `DefaultApp`, `defineSummary`, `described`, `editor`, `EpochMs`, `epochNow`, `epochOf`, `epochPlus`, `everyone`, `evolveInterface`, `FailedPlugin`, `fileUrlPath`, `first`, `FolderColumn`, `FolderPath`, `foldName`, `forgetSignIn`, `formatBytes`, `fromHome`, `FULL_PATH_PATTERN`, `Group`, `GroupId`, `GroupMember`, `GroupView`, `groupRosterPlugin`, `HostFailures`, `hostNameOf`, `idOf`, `InheritedRole`, `INVITE_PATH`, `InviteAgents`, `InviteExpires`, `InviteId`, `InviteLink`, `InviteLinks`, `InviteUses`, `isFullPath`, `isLoopback`, `isPlainStep`, `ItemKey`, `KeptClaim`, `KeptFrom`, `KeptRemoval`, `KeyCap`, `KeyModifiers`, `KeyStep`, `KeySteps`, `keyText`, `KindName`, `kindNameOf`, `kindOfAgent`, `KindView`, `lastName`, `lastSeparator`, `LINK_PROTOCOL`, `LinkPerson`, `LinkRow`, `Locate`, `LocateAnswer`, `MadePlugin`, `majority`, `MANIFEST_BOUNDS`, `ManagedBy`, `ManagedByKey`, `ManagedRow`, `ManagedThingsList`, `manifestFields`, `marked`, `matches`, `matchesWords`, `mayMake`, `Me`, `MovePreview`, `MoveReport`, `MyMarks`, `NAME_MAX`, `NamedThing`, `NEEDS_RUNG`, `namedThing`, `NewPluginArgs`, `NO_KIND`, `NO_THING`, `NO_TIME`, `NO_WORKSPACE`, `NOT_ASKED`, `OffPlugins`, `OpensWith`, `PiRoamPrincipal`, `PAGE_SIGN_IN_STORAGE`, `pageBinding`, `parentPath`, `ParsedKey`, `parseKey`, `participant`, `Party`, `PartyInherited`, `PartyKey`, `partyKey`, `pathBelow`, `pathOf`, `PathParts`, `pathParts`, `PathRow`, `PathRules`, `pathSegments`, `Person`, `PersonGroup`, `PersonId`, `PersonRoleRow`, `PersonView`, `A-Pi`, `PI_WORKSPACE`, `PickerList`, `PickerRow`, `PiGroupRow`, `PiLinkRow`, `PiPersonRow`, `PLACED_PATH_PATTERN`, `plugin`, `PluginInfo`, `PluginInfoRow`, `PluginManifest`, `PluginManifestFields`, `PluginMarks`, `PluginName`, `PluginOrigin`, `PluginPath`, `pluginPathOf`, `PlaceNeeds`, `pluginRolesOf`, `PluginRow`, `PluginRowKey`, `PluginSourceKey`, `PluginSwitch`, `PluginsPolicy`, `PluginText`, `PluginVerdict`, `PrivateLeaving`, `PrivatePreview`, `Problem`, `ProblemRow`, `PublicBase`, `QUERY_MAX`, `quorum`, `reaches`, `RecheckAnswer`, `reportError`, `RequestDeclaration`, `RequestType`, `RequiredWhy`, `ResetEntry`, `resolvedPath`, `Role`, `RolePlaceRow`, `RolePlaces`, `RoleValue`, `Rollout`, `RowAccess`, `Rung`, `RUNGS`, `RunningHost`, `segmentsPath`, `selectBinding`, `SelectionList`, `SelectionRow`, `SelectionRowKey`, `SelectionSpec`, `Server`, `ServerBase`, `Session`, `SessionElevations`, `SessionId`, `sessionOf`, `SetTextOptions`, `ShadowedBy`, `shadowedInStack`, `ShareElevation`, `ShareList`, `ShareRow`, `ShareSetter`, `shownVersion`, `SIGN_IN_STORAGE`, `SIGN_OUT_PATH`, `SOURCE_TEXT_MAX`, `SignInId`, `Source`, `SourceKey`, `sourceKey`, `SourceLayer`, `SourceOutcome`, `stepText`, `switchedOff`, `SwitchLock`, `SystemEntry`, `TextAnchor`, `TextMembers`, `TextQuote`, `TextReplacement`, `TextWritten`, `ThingByKey`, `ThingId`, `ThingKindsView`, `ThingListRow`, `ThingOrWorkspaceId`, `ThingPlace`, `ThingsList`, `thingsMessages`, `ThingText`, `ThingTextAt`, `ThingTextOptions`, `TOKEN_PROTOCOL`, `toolOfAgent`, `ToolResultEntry`, `touchedWithin`, `TypedPath`, `UNINSTALLED`, `UnshownWhy`, `unread`, `until`, `UpdateCheck`, `UserEntry`, `VIEW_ID_PATTERN`, `viewer`, `ViewId`, `withAbortSignal`, `withCancel`, `withTicks`, `wordsOf`, `Workspace`, `WorkspaceId`, `WorkspacePath`. |
-| `/v1/server` | server only: the things layer's server side (`thingServer`, `workspaceServer` and their hooks, `Things`, `People`, `OneThing`, `ThingRecords`, `ThingCleanups`, `PersonsRemoved`, `makeThing`, the owner check), the registries the base serves (`ServerRuntime`, `ServerCommands`, ...), the route to session workers (`SessionAccess`), the base's plugin state (read only, section 21), the runner's control messages, the token helpers, the one reader of a plugin's own files (`statPluginFile`, `readPluginFile`, `listPluginTopics`, `pluginTopicNames`: its README, CHANGELOG and `docs/` topics at a location the base gives, never a path), the base's docs agents read (`SHIPPED_DOCS`, `shownValue`, `statShippedDoc`, `readShippedDoc`: `a-pi:<topic>`, section 6), where A-Pi Roam's code is on this machine (`PI_ROAM_CODE`: section 6, "Who the agent is, and the docs"), a plugin's own config file (`defineConfigFile`, `ConfigFiles`, `configFile`, `shownValue` and their types, section 28). Re-exported: Chord's HTTP surface whole, its sync layer, process locks and SQLite opener, Chord Delta's `assertValidOp` and `Op` as `assertDeltaOp` and `DeltaOp` (a store taking changes as ops: the HTML widgets' state); Durable's and a-pi-ai's roots whole (but a-pi-ai's `uuidv7`: `/v1`'s, Chord's, takes its place), Durable's environments; a-pi-env's and a-pi-mcp's clients (a-pi-mcp's with its check of an `mcpServers` entry, for this A-Pi's mcp.json); `ws`'s WebSocket. Its own names: `abortWhenLost`, `acceptHostKey`, `admitOwner`, `AppliedFolder` (a type), `AppliedIdentity` (a type), `attachTerminal`, `callerKey`, `callerOf`, `callerOfPrincipal`, `checkValue`, `closeTerminal`, `completeMcpSignIn`, `completeStaged`, `ConfigFiles`, `configFile`, `Connection`, `connectionFetch` (a-pi-env's `http` mode: a machine host's `fetch`), `createMcpAuthProvider`, `crossed`, `crossedReport`, `DaemonCommandsExecutionEnv`, `defineConfigFile`, `documentSource`, `FileError`, `FileStat` (a type), `FileSyncStateStore`, `FileSystemSyncRemote`, `FlushScheduler`, `forgetHostKey`, `getBuiltinModelDataGeneratedAt`, `Gives`, `givesTo`, `hashToken`, `HasWorkspaceOfKind`, `isJsonValue`, `KeepSpec` (a type), `keepThingsFrom`, `KeptClaim`, `KeptDeclaration`, `KeptEntry` (a type), `keptEntry`, `KeptFrom`, `KeptRemoval`, `KeptRow`, `KeptState` (a type), `keyedThingId`, `LayerEntry` (a type), `LayerValue` (a type), `LinkOpened`, `listenForLoopbackSignIn`, `listPluginTopics`, `listTerminals`, `loadProvider`, `LocalExecutionEnv`, `LOG_START`, `makeThing`, `makeWorkspace`, `Marked` (marked's parser, `new Marked()`: Markdown's blocks as the page reads them; with its `Tokens` types), `matchesHash`, `McpAuthRequiredError`, `McpClient`, `McpConnectionClosedError`, `McpError`, `McpHttpError`, `McpInitializeRejectedError`, `McpOAuthAuthorizationRequiredError`, `McpSessionExpiredError`, `McpSignInCancelledError`, `McpTimeoutError`, `mcpNamespace`, `NameScope` (a type), `NEW_AGENTS`, `newToken`, `NodeExecutionEnv`, `OAuthError`, `OneThing`, `openNodeSqliteDatabase`, `openProcess`, `openTerminal`, `OwnerAccess`, `parseWwwAuthenticate`, `People`, `personalizeOpenRouterCatalog`, `PersonsRemoved`, `PI_ROAM_CODE`, `piEnvDaemons`, `PiLookUp` (a type), `PiRelay` (a type), `PiRelays`, `PiRoamCode` (a type), `placedFolder`, `PluginFile` (a type), `PluginGroupSource` (a type), `PluginGroupSources`, `PluginLocation` (a type), `PluginRosterScope`, `PluginRows` (a type), `pluginTopicNames`, `processLock`, `PublicAddress`, `PublicAddresses`, `pullSession`, `radiusGateway`, `raiseAsServer`, `readPluginFile`, `readPluginFileAt`, `readShippedDoc`, `readShippedDocAt`, `Redeemed`, `RefusalReason`, `RemoteExecutionEnv`, `RequestOutcomeOf`, `RestoreId`, `RolePersons`, `runsAll`, `sameStart`, `scanHostKey`, `serveMarks`, `ServerCommands`, `ServerRuntime`, `serveRequestTypes`, `serveSelections`, `serveThingReferences`, `SessionAccess`, `setRowFacts`, `SHIPPED_DOCS`, `ShippedDoc` (a type), `PageHeadScripts`, `SourceArgs`, `SourceEdits`, `Spent`, `sshArguments`, `sshConnection`, `stagedDir`, `staleConfig`, `startMcpSignIn`, `startSetOf`, `statPluginFile`, `statShippedDoc`, `STATELESS_PROTOCOL_VERSION`, `StdioTransport`, `StreamableHttpTransport`, `SYNC_PROTOCOL`, `TextSource`, `TextStoreHandle`, `thingAs`, `ThingCleanups`, `thingIdFor`, `thingInterface`, `ThingInterfaces`, `ThingKinds`, `ThingMaking`, `ThingRecordRow`, `ThingRecords`, `Things`, `thingServer`, `TopicEntry` (a type), `uncrossed`, `uncrossedReport`, `unmarkStaged`, `uploadSession`, `validateMcpServerConfig`, `waitForLoopbackSignIn`, `WebSocket`, `workerControl`, `workerMessage`, `WorkerRunners`, `WorkerRunnerWraps`, `WorkspaceKindOf`, `workspaceServer`. |
+| `/v1/server` | server only: the things layer's server side (`thingServer`, `workspaceServer` and their hooks, `Things`, `People`, `OneThing`, `ThingRecords`, `ThingCleanups`, `PersonsRemoved`, `makeThing`, the owner check), the registries the base serves (`ServerRuntime`, `ServerCommands`, ...), the route to session workers (`SessionAccess`), the base's plugin state (read only, section 21), the runner's control messages, the token helpers, the one reader of a plugin's own files (`statPluginFile`, `readPluginFile`, `listPluginTopics`, `pluginTopicNames`: its README, CHANGELOG and `docs/` topics at a location the base gives, never a path), the base's docs agents read (`SHIPPED_DOCS`, `shownValue`, `statShippedDoc`, `readShippedDoc`: `pi:<topic>`, section 6), where A-Pi Roam's code is on this machine (`PI_ROAM_CODE`: section 6, "Who the agent is, and the docs"), a plugin's own config file (`defineConfigFile`, `ConfigFiles`, `configFile`, `shownValue` and their types, section 28). Re-exported: Chord's HTTP surface whole, its sync layer, process locks and SQLite opener, Chord Delta's `assertValidOp` and `Op` as `assertDeltaOp` and `DeltaOp` (a store taking changes as ops: the HTML widgets' state); Durable's and a-pi-ai's roots whole (but a-pi-ai's `uuidv7`: `/v1`'s, Chord's, takes its place), Durable's environments; a-pi-env's and a-pi-mcp's clients (a-pi-mcp's with its check of an `mcpServers` entry, for this A-Pi's mcp.json); `ws`'s WebSocket. Its own names: `abortWhenLost`, `acceptHostKey`, `admitOwner`, `AppliedFolder` (a type), `AppliedIdentity` (a type), `attachTerminal`, `callerKey`, `callerOf`, `callerOfPrincipal`, `checkValue`, `closeTerminal`, `completeMcpSignIn`, `completeStaged`, `ConfigFiles`, `configFile`, `Connection`, `connectionFetch` (a-pi-env's `http` mode: a machine host's `fetch`), `createMcpAuthProvider`, `crossed`, `crossedReport`, `DaemonCommandsExecutionEnv`, `defineConfigFile`, `documentSource`, `FileError`, `FileStat` (a type), `FileSyncStateStore`, `FileSystemSyncRemote`, `FlushScheduler`, `forgetHostKey`, `getBuiltinModelDataGeneratedAt`, `Gives`, `givesTo`, `hashToken`, `HasWorkspaceOfKind`, `isJsonValue`, `KeepSpec` (a type), `keepThingsFrom`, `KeptClaim`, `KeptDeclaration`, `KeptEntry` (a type), `keptEntry`, `KeptFrom`, `KeptRemoval`, `KeptRow`, `KeptState` (a type), `keyedThingId`, `LayerEntry` (a type), `LayerValue` (a type), `LinkOpened`, `listenForLoopbackSignIn`, `listPluginTopics`, `listTerminals`, `loadProvider`, `LocalExecutionEnv`, `LOG_START`, `makeThing`, `makeWorkspace`, `Marked` (marked's parser, `new Marked()`: Markdown's blocks as the page reads them; with its `Tokens` types), `matchesHash`, `McpAuthRequiredError`, `McpClient`, `McpConnectionClosedError`, `McpError`, `McpHttpError`, `McpInitializeRejectedError`, `McpOAuthAuthorizationRequiredError`, `McpSessionExpiredError`, `McpSignInCancelledError`, `McpTimeoutError`, `mcpNamespace`, `NameScope` (a type), `NEW_AGENTS`, `newToken`, `NodeExecutionEnv`, `OAuthError`, `OneThing`, `openNodeSqliteDatabase`, `openProcess`, `openTerminal`, `OwnerAccess`, `parseWwwAuthenticate`, `People`, `personalizeOpenRouterCatalog`, `PersonsRemoved`, `PI_ROAM_CODE`, `piEnvDaemons`, `PiLookUp` (a type), `PiRelay` (a type), `PiRelays`, `PiRoamCode` (a type), `placedFolder`, `PluginFile` (a type), `PluginGroupSource` (a type), `PluginGroupSources`, `PluginLocation` (a type), `PluginRosterScope`, `PluginRows` (a type), `pluginTopicNames`, `processLock`, `PublicAddress`, `PublicAddresses`, `pullSession`, `radiusGateway`, `raiseAsServer`, `readPluginFile`, `readPluginFileAt`, `readShippedDoc`, `readShippedDocAt`, `Redeemed`, `RefusalReason`, `RemoteExecutionEnv`, `RequestOutcomeOf`, `RestoreId`, `RolePersons`, `runsAll`, `sameStart`, `scanHostKey`, `serveMarks`, `ServerCommands`, `ServerRuntime`, `serveRequestTypes`, `serveSelections`, `serveThingReferences`, `SessionAccess`, `setRowFacts`, `SHIPPED_DOCS`, `ShippedDoc` (a type), `PageHeadScripts`, `SourceArgs`, `SourceEdits`, `Spent`, `sshArguments`, `sshConnection`, `stagedDir`, `staleConfig`, `startMcpSignIn`, `startSetOf`, `statPluginFile`, `statShippedDoc`, `STATELESS_PROTOCOL_VERSION`, `StdioTransport`, `StreamableHttpTransport`, `SYNC_PROTOCOL`, `TextSource`, `TextStoreHandle`, `thingAs`, `ThingCleanups`, `thingIdFor`, `thingInterface`, `ThingInterfaces`, `ThingKinds`, `ThingMaking`, `ThingRecordRow`, `ThingRecords`, `Things`, `thingServer`, `TopicEntry` (a type), `uncrossed`, `uncrossedReport`, `unmarkStaged`, `uploadSession`, `validateMcpServerConfig`, `waitForLoopbackSignIn`, `WebSocket`, `workerControl`, `workerMessage`, `WorkerRunners`, `WorkerRunnerWraps`, `WorkspaceKindOf`, `workspaceServer`. |
 | `/v1/worker` | worker only: the worker's process values (`WorkerRuntime`) and what keeps it alive (`WorkerBusy`), `chord` and `hold` (a tool's Chord scope, section 6), `admitBySessionAccess`, `loadProvider`, `piEnvDaemons`, `placedFolder` (the server's placing, for a worker's make that takes a placed folder), `PI_ROAM_CODE` (where A-Pi Roam's code is on this machine, as `/v1/server`'s). Re-exported: Durable's and a-pi-ai's roots whole (but a-pi-ai's `uuidv7`: `/v1`'s, Chord's, takes its place) with Durable's store storage, environments, image fitting and code mode, a-pi-codemode's sandbox, a-pi-env's client, a-pi-mcp's tool helpers, its client over a program's pipes and over HTTP (the servers of `mcp.json` files: a program, or an address reached through the machine's fetch with tokens from the server) and its check of an `mcpServers` entry, Chord's sync uploads, a-pi-ai's lazy request code of the APIs a compatible endpoint
 speaks. Its own names: `admitBySessionAccess`, `anthropicMessagesApi`, `chord`, `CODEMODE_TOOL_NAME`, `CodemodeSandbox`, `Connection`, `connectionFetch`, `createCodemodeExtension`, `createCodingTools`, `createFitImagesExtension`, `createMcpResultSchema`, `createMcpToolName`, `DaemonCommandsExecutionEnv`, `FileSyncStateStore`, `fitImages`, `FlushScheduler`, `googleGenerativeAIApi`, `hold`, `imageLimits`, `isMcpServerOverride`, `loadProvider`, `LocalExecutionEnv`, `McpAuthRequiredError`, `McpClient`, `McpConnectionClosedError`, `McpError`, `McpHttpError`, `McpInitializeRejectedError`, `McpAuthProvider` (a type), `mcpNamespace`, `McpOAuthAuthorizationRequiredError`, `mcpServerSummary`, `McpSessionExpiredError`, `McpTimeoutError`, `mistralConversationsApi`, `namespacesOf`, `NodeExecutionEnv`, `normalizeMcpInputSchema`, `openAICompletionsApi`, `openAIResponsesApi`, `openProcess`, `PI_ROAM_CODE`, `piEnvDaemons`, `PipeTransport`, `PiRoamCode` (a type), `placedFolder`, `RemoteExecutionEnv`, `sshConnection`, `STATELESS_PROTOCOL_VERSION`, `StoreStorage`, `StreamableHttpTransport`, `toCodemodeIdentifier`, `toMcpModelContent`, `uploadSession`, `validateMcpServerConfig`, `withChordHost`, `WorkerBusy`, `WorkerRuntime`. |
 | `/v1/web` | page only, what a plugin's pages use (the page host's own parts are `/v1/web/kit`'s): component tokens (`plugin(...).component`, `Components`, `useComponent`), page slots (`plugin(...).pageSlot`, `usePageSlot`, `slotOf`), named contexts (`namedContext`: one context per name, whichever copy of a contract asks; its fallback data, `JsonValue` or `undefined`), the page's address (`homePath`, `navigate`, `ViewRoute`, `RouteShape`, ...), links and moves to a target (`useLinks`), the things layer's page side (`thingPage`, `workspacePage`, `appView` with `frame`, the view host, the hooks, the row components and sheets of section 18), sheets, popups (Elanor's `Menu`, `ContextMenu` and `Popover` with the page's rules), commands and their keys (section 21, "Commands and keys"), the viewport, code colored by its language, a translated sentence with parts of the page among its words (`slot(index)` as a message's value, `Sentence { text, slots }` putting each part in its slot's place, `sentenceParts` cutting the text into words and slots), a shared text's session and editor (`useCollabText`, `TextEditor`) and the icon set. Re-exported: Chord's React bindings a page uses (`useWatch`, `useEvents`, `useHost`, `useRegistry`, `useMessages`; no raw-reference hooks; their host provider is the base's own; not `useSettled`: Chord's reader hooks and the base's held store settle after a plugin apply by themselves, and the page mounts its UI anew at each apply's end, section 21 "Plugins"), React DOM's `createPortal`, the transcript's message types and Durable's client-side transcript (types). Its own names (icons left out): `Access`, `Action`, `ActionRow`, `AddThing`, `AppCannotShow`, `AppProps`, `Apps`, `appView`, `CheckRow`, `ChoiceRow`, `CodeColors`, `codeLanguage`, `CodeLines`, `CodeText`, `CollabText`, `Command`, `command`, `CommandResult`, `CommandScope`, `componentOf`, `Components`, `ConfirmPopover`, `ConfirmSheet`, `ContextMenu`, `Destination`, `ErrorLine`, `GroupedRows`, `groupRows`, `groupView`, `GroupViewProps`, `Held`, `HereRows`, `Hold`, `homePath`, `HostedView`, `inEffectOf`, `InputRow`, `InterfaceHeading`, `interfaceHeading`, `Invite`, `KeyBinding`, `KindGrouping`, `kindGrouping`, `LinkBase`, `Links`, `locatedThing`, `MakeElsewhere`, `MakeProps`, `MakeState`, `ManageDialog`, `Menu`, `messageOf`, `MoveDialog`, `MoveOfferArgs`, `MoveOption`, `moveOption`, `namedContext`, `Names`, `navigate`, `NotAvailable`, `OnPiece`, `OverriddenStart`, `overrideStateOf`, `Owned`, `PageConnection`, `PagedHold`, `pageHold`, `PageSlot`, `PageSlotOptions`, `PageView`, `PersonDetails`, `personView`, `PersonViewProps`, `PickerShell`, `PickRow`, `PiMark`, `PiSetting`, `PiSettings`, `PlainAccess`, `plugin`, `PluginTexts`, `PluginTextsEntry`, `Popover`, `Popup`, `PopupRootProps`, `PreHold`, `preHoldLocate`, `PrivateChoice`, `Read`, `ReadData`, `Recommended`, `redirect`, `RegisteredApp`, `RegisteredApps`, `Result`, `RouteShape`, `RowHeading`, `RowList`, `RowNote`, `RowSheet`, `SearchField`, `Sentence`, `SentencePart`, `sentenceParts`, `SentenceProps`, `Settings`, `SettingsManage`, `SettingsTarget`, `Share`, `Sheet`, `SheetFrame`, `ShownLines`, `SidePartToken`, `slot`, `SlotHandle`, `slotOf`, `SlotStorage`, `SlotValue`, `StoredSlotValue`, `SwitchRow`, `Target`, `TargetNamesAnswer`, `TextEditor`, `TextEditorProps`, `TextRow`, `thingPage`, `ThingPart`, `ThingSettingsProps`, `ThingViewProps`, `TitleRow`, `useAction`, `useArchived`, `useCodeColors`, `useCollabText`, `useCommand`, `useCommandKeys`, `useCommandTakes`, `useComponent`, `useErrorText`, `useHeld`, `useHeldEach`, `useHostedRoute`, `useKeyMatch`, `useKindGrouping`, `useKindIcon`, `useLinkHref`, `useLinks`, `useLocate`, `useMakeIn`, `useMakeState`, `useManagedThings`, `useMe`, `useMessageText`, `useNames`, `useNarrowViewport`, `useOverriddenStart`, `usePageCommands`, `usePageSlot`, `usePageView`, `usePreHold`, `usePeople`, `usePerson`, `usePopup`, `usePublicHref`, `useRolePlaces`, `useScreenId`, `useSelection`, `useSheet`, `useTargetNames`, `useThing`, `useThings`, `useWarmCodeColors`, `useWorkspace`, `ValueOf`, `ValueRow`, `ViewHost`, `ViewHostProvider`, `ViewRoute`, `WebPlugin`, `WholeHold`, `workspacePage`, `workspaceView`, `WorkspaceViewProps`. |
 | `/v1/web/kit` | page only, beside `/v1/web` (one instance per page): what only the base's component implementations and the page host use (the things and chrome plugins, coding's Settings face, a third party replacing a token): the registries of kinds' pages, faces and headings, the page host's parts (`PageRoot`, `PageShown`, `usePageStep`, ...), the modal routes and their host's parts (`modalRouteView`, `useModalRouteView`, `useModalRouteHref`, `openModalRoute`, `closeModalRoute`), the view order, the pickers' and the owners' lists, the things plugin's own dialogs and moves. A plugin drawing its own pages never needs it. Its own names: `ActionRowProps`, `Added`, `AppChoice`, `appleDevice`, `Bindings`, `bindingsOf`, `BoundKey`, `CheckRowProps`, `ChoiceRowProps`, `closeModalRoute`, `CommandMenu`, `CommandMenuValue`, `Commands`, `commandsAt`, `CommandScopeMark`, `CommandScopeProvider`, `comparePersonRoles`, `ComponentEntry`, `ComponentToken`, `ConfirmPopoverProps`, `ConfirmSheetProps`, `DeclaredCommands`, `ElementCommandScope`, `EVERY_MANAGE`, `FromLabel`, `HandledCommand`, `Handler`, `headingOf`, `HostedViewProps`, `IndexedKey`, `InHostedView`, `InputRowProps`, `InterfaceHeadings`, `isConfiguration`, `isModifierKey`, `isTextField`, `KeyChange`, `KeyDecision`, `keyLabel`, `KeyLayer`, `KeyLog`, `KeyLogValue`, `KeyPress`, `KeyProblem`, `KeyRules`, `KeyRulesValue`, `KindGroup`, `KindMake`, `ListKind`, `MakeElsewhereEntry`, `ManifestWords`, `ModalRouteProps`, `ModalRoutes`, `ModalRouteShown`, `modalRouteView`, `ModalRouteView`, `More`, `Move`, `MoveDialogProps`, `MoveOffer`, `MoveRead`, `NamedCommandScope`, `openModalRoute`, `PageContent`, `PageCurrent`, `PageHolds`, `pageOf`, `PageRoot`, `PageShown`, `Pending`, `PersonName`, `PickerShellProps`, `PickOption`, `PickRowProps`, `pluginIcon`, `PluginTextsIndex`, `Pressed`, `pressedOf`, `pressedStep`, `qrCode`, `recommendedAt`, `Refusal`, `RegisteredModalRoute`, `RegisteredModalRouteProps`, `Route`, `RowData`, `RowListProps`, `RowNoteProps`, `RowSheetProps`, `runCommand`, `Scope`, `ScopeKind`, `SearchFieldProps`, `SheetFrameProps`, `Shown`, `ShownPlugin`, `stepIndexKey`, `stepParts`, `StepParts`, `SwitchRowProps`, `takeResult`, `targetKey`, `TextRowProps`, `thingFaceOf`, `ThingFaceShown`, `ThingPages`, `TitleRowProps`, `useAgentsPicker`, `useAllGroups`, `useAllInviteLinks`, `useAllPeople`, `useCommandScopeMark`, `useCommandsVersion`, `useDefaultCommandScope`, `useDialog`, `useDrawingApp`, `useDrawnPage`, `useHostedView`, `useInviteLink`, `useInviteLinks`, `useKeyedCommandScopes`, `useMainCommandScope`, `useModalRouteHref`, `useModalRouteView`, `useMove`, `useMoveRead`, `useOpensWith`, `useOpenThing`, `useOverlayCommandScope`, `usePageStep`, `usePersonRoles`, `usePicker`, `usePlaceAt`, `usePluginInfo`, `usePluginWords`, `usePrivatePreview`, `useRoute`, `useThingFaces`, `useViewChoices`, `useViewOrder`, `ValueRowProps`, `ViewChoice`, `ViewPick`, `workspaceFaceOf`, `WorkspaceFaceShown`, `WorkspacePages`. |
-| `/v1/testing` | a plugin's tests (tests never reload, so this entry may run built-in plugins' code): `testPlugin`, `testServer`, `workerScripts`, `testHarness`, `testModelProvider` with `TEST_MODEL_PROVIDER`, `person`, `owner`, `openPage` with `Browser`, `ids`, `within` (a named wait), a kind's server tier (`kindServer` with `refused`, `runTool`, `toolNames`), the things layer as server code (`thingsStore`: `TestThings` and its rows), a page test's world (`pageWorld`), an open request of a session's agent (`agentAsks`), the places test plugin (`Place`, `TEST_PLACES`), another plugin's facet built as a A-Pi builds it (`pluginFacet`, `builtInPlugin`), the contract test kits of the interfaces plugins implement (`machineConnectorCases`, `modelProviderCases`, `vaultBackendCases`: cases a plugin's test runs against its own implementation), and the hot-swap probe (`hotSwapProbe`: a plugin applied again and again on a real server, worker and page, every replaced generation collected, a retained one reported with what holds it; testing.md "Hot swap"), the agents' places and things tools as a worker makes them (`placesTools`, for a test world assembling a harness), and the base's policy registry (`PolicySnapshots`, for a host served without the things plugin's facet). Its own names: `agentAsks`, `Browser`, `BROWSER_SKIP`, `builtInPlugin`, `callAnswer`, `callsAnswer`, `DESKTOP`, `HotSwapProbeOptions`, `hotSwapProbe`, `HotSwapReport`, `ids`, `kindServer`, `machineConnectorCases`, `modelProviderCases`, `openPage`, `owner`, `pageWorld`, `person`, `PHONE`, `Place`, `placesTools`, `pluginFacet`, `PolicySnapshots`, `refused`, `ROOT_CONVERSATION`, `runTool`, `SHOTS`, `TEST_MODEL_PROVIDER`, `TEST_PLACES`, `testHarness`, `testModelProvider`, `testPlugin`, `testServer`, `thingsStore`, `toolNames`, `vaultBackendCases`, `within`, `workerScripts`. |
+| `/v1/testing` | a plugin's tests (tests never reload, so this entry may run built-in plugins' code): `testPlugin`, `testServer`, `workerScripts`, `testHarness`, `testModelProvider` with `TEST_MODEL_PROVIDER`, `person`, `owner`, `openPage` with `Browser`, `ids`, `within` (a named wait), a kind's server tier (`kindServer` with `refused`, `runTool`, `toolNames`), the things layer as server code (`thingsStore`: `TestThings` and its rows), a page test's world (`pageWorld`), an open request of a session's agent (`agentAsks`), the places test plugin (`Place`, `TEST_PLACES`), another plugin's facet built as an A-Pi builds it (`pluginFacet`, `builtInPlugin`), the contract test kits of the interfaces plugins implement (`machineConnectorCases`, `modelProviderCases`, `vaultBackendCases`: cases a plugin's test runs against its own implementation), and the hot-swap probe (`hotSwapProbe`: a plugin applied again and again on a real server, worker and page, every replaced generation collected, a retained one reported with what holds it; testing.md "Hot swap"), the agents' places and things tools as a worker makes them (`placesTools`, for a test world assembling a harness), and the base's policy registry (`PolicySnapshots`, for a host served without the things plugin's facet). Its own names: `agentAsks`, `Browser`, `BROWSER_SKIP`, `builtInPlugin`, `callAnswer`, `callsAnswer`, `DESKTOP`, `HotSwapProbeOptions`, `hotSwapProbe`, `HotSwapReport`, `ids`, `kindServer`, `machineConnectorCases`, `modelProviderCases`, `openPage`, `owner`, `pageWorld`, `person`, `PHONE`, `Place`, `placesTools`, `pluginFacet`, `PolicySnapshots`, `refused`, `ROOT_CONVERSATION`, `runTool`, `SHOTS`, `TEST_MODEL_PROVIDER`, `TEST_PLACES`, `testHarness`, `testModelProvider`, `testPlugin`, `testServer`, `thingsStore`, `toolNames`, `vaultBackendCases`, `within`, `workerScripts`. |
 | `/v1/testing/component` | a plugin's component tests (`*.test.tsx`, run with the register, `node --import @danik-51/a-pi-roam/v1/testing/register --test "test/*.test.tsx"`): the plugin's own components and every `/v1/web` hook in a page of a real Chromium on a real test server with the plugin loaded, each case a page and a person of its own (testing.md, "Component tests in a browser"). The page is under React's StrictMode with React's development build: every mount replayed, what React warns of an error of the page. `componentPage(options)` answers it: the server's things layer to make rows with, the person's role in Team, `render`, `show`, `loaded`, Testing Library's queries (`screen`), the person's own mouse and keys (`user`), the moves, calls and frames the page made, any of them held back or refused, and the renders by component. Only a `.tsx` test file, or a helper of one, imports it. Re-exported: none. Its own names: `componentPage`, `closePage`, `CaseWorld`, `ComponentPage`, `ComponentPageOptions`, `HeldCall`, `MouseButton`, `Move`, `PageCall`, `PageCalls`, `PageFrames`, `Point`, `Remote`, `SentFrame`, `SentHold`, `User` (the runtime ones `closePage`, `componentPage`; the rest types). |
 | `/v1/testing/register` | a plugin's tests, loaded first (`node --import @danik-51/a-pi-roam/v1/testing/register --test …`): a load hook that strips the types of an ESM TypeScript file under a `node_modules` folder (a `.mts`, or a `.ts` of a `type: module` package) with Node's `stripTypeScriptTypes`, which Node refuses there by itself, so a test can import another plugin's contract installed from npm (plugins ship as source). CommonJS TypeScript, JavaScript and files outside `node_modules` go to Node's loader unchanged. Re-exported: none. Its own names: none. |
 
@@ -246,7 +246,7 @@ A plugin, a third party's too, uses the exact versions A-Pi Roam pins, and their
 gets the page's instance at run time (the build leaves the specifier to the page), but its type check then runs against
 its own copy, which may not be what runs. The versions are the `dependencies` of the installed A-Pi Roam's `package.json`
 (`node_modules/@danik-51/a-pi-roam/package.json`), which `npm ls --depth=1` lists under `@danik-51/a-pi-roam` where
-A-Pi Roam is installed; a A-Pi Roam upgrade can move them. Another Base UI part (`@base-ui/react/menu`, the bare
+A-Pi Roam is installed; an A-Pi Roam upgrade can move them. Another Base UI part (`@base-ui/react/menu`, the bare
 `@base-ui/react`) or another entry point of React DOM is never a plugin's own dependency either: bundled, it would be a
 second copy, so a build refuses it (`"@base-ui/react/menu": not a host package; the app shares ...`, wherever it is
 imported, a dependency's file too), and sharing it on request is a base change. Any other package is
@@ -1952,14 +1952,14 @@ if (applied.kind === "applied" && applied.record.restartNeeded.length > 0)
 
 ### Who the agent is, and the docs
 
-Problem: an agent in a A-Pi doesn't know what it is or where A-Pi Roam's docs are; asked to build a plugin, models read
+Problem: an agent in an A-Pi doesn't know what it is or where A-Pi Roam's docs are; asked to build a plugin, models read
 built-in sources with bash instead. Rule: the docs plugin (`pi.docs`, `plugins/docs/`) installs one always-installed
 extension (`HarnessPlugins`) in every conversation, its section, and gives its tools through the docs tools thing in
 effect (`pi.docs.tools`, an agent tools kind: `list` and `read` each while its switch is on, harness.md "Agent tools"):
 
 - **The `identity` section**, English text changing only with what it names (about 110 tokens, so one system entry
   for the conversation): "You are A-Pi, the agent of A-Pi Roam, an experimental agentic operating system and platform by
-  Earendil Inc. …"; it says to read the docs (`pi__docs__tools` namespace, start with `a-pi:a-pi-roam`) instead of
+  Earendil Inc. …"; it says to read the docs (`pi__docs__tools` namespace, start with `pi:a-pi-roam`) instead of
   guessing, only while the agent has code mode and `read` is on; and where A-Pi Roam's code is on this machine (the built-in plugins and the API as source,
   the `.d.ts` of Chord, Durable and a-pi-ai, Chord's docs: `PI_ROAM_CODE`, `/v1/server` and `/v1/worker`, resolved once
   at the start from A-Pi Roam's package folder, each dependency as Node resolves it from there), only while the agents
@@ -1969,13 +1969,13 @@ effect (`pi.docs.tools`, an agent tools kind: `list` and `read` each while its s
 
 ```ts
 const listed = await tools.pi__docs__tools__list({});         // { base: DocRow[], plugins: { plugin, title, description, state, folder?, docs }[], root? }
-const outline = await tools.pi__docs__tools__read({ doc: "a-pi:recipes", outline: true });   // { headings: [{ key, level, title, own, span }], page, pages }
-const { text } = await tools.pi__docs__tools__read({ doc: "a-pi:recipes", section: "h12" }); // a section by key or heading text
-const piece = await tools.pi__docs__tools__read({ doc: "a-pi:recipes", part: 1 });           // { text, part, parts, chars }
+const outline = await tools.pi__docs__tools__read({ doc: "pi:recipes", outline: true });   // { headings: [{ key, level, title, own, span }], page, pages }
+const { text } = await tools.pi__docs__tools__read({ doc: "pi:recipes", section: "h12" }); // a section by key or heading text
+const piece = await tools.pi__docs__tools__read({ doc: "pi:recipes", part: 1 });           // { text, part, parts, chars }
 ```
 
-- **Docs and ids:** the base's shipped docs are `a-pi:<topic>` (`SHIPPED_DOCS`, `/v1/server`: the overview
-  `a-pi:a-pi-roam`, the plugin guides, the guides they link, and `a-pi:things`, `a-pi:sessions`, `a-pi:target-api` read by section
+- **Docs and ids:** the base's shipped docs are `pi:<topic>` (`SHIPPED_DOCS`, `/v1/server`: the overview
+  `pi:a-pi-roam`, the plugin guides, the guides they link, and `pi:things`, `pi:sessions`, `pi:target-api` read by section
   only, their title's key answering only their introduction); a plugin's `README.md` is its name and each
   `docs/<topic>.md` `<name>:<topic>`, listed with its manifest's title, description and the Plugins page's state
   (`entryState`, `/v1/server/control`), on or off; `prefix` narrows the plugins. Refused and shadowed folders aren't
@@ -2008,7 +2008,7 @@ session's logins. No `tool_search` is installed.
   `InternalError: out of memory`, the worker goes on. There is no CPU limit beyond the script's own `timeout_ms`: a
   script without one that computes forever runs until Stop.
 - **The fingerprint:** the heap cap is part of the VM's fingerprint, which Durable records when a script starts. A
-  changed cap, or a a-pi-codemode upgrade that changes its engine or prelude, ends every script a restart interrupted
+  changed cap, or an a-pi-codemode upgrade that changes its engine or prelude, ends every script a restart interrupted
   with "the sandbox changed" instead of resuming it.
 - **Restarts:** a script survives a restart by replay (Durable's journal): it runs again from its start data with the
   results it got before, finished calls are not run again, a call cut off follows its own `replay`.
@@ -2724,7 +2724,7 @@ which a watchdog kills when the worker dies without its close; on Windows only w
   listed them (a list read whole, and the listing's state) and enrolls one for an owner (`enroll`: a code with the
   install commands, beside `addMachine`); the owners' `RadiusMachines` (a machine's Settings: the same listing) removes
   one at Radius (with the sync on, its thing goes too); deleting the thing leaves the machine enrolled. Every channel
-  (`/v1/servers/<id>/connect`, `a-pi-server.client.v2`, the head `{ type: "a-pi-env", token }`, then a-pi-env's bytes) opens
+  (`/v1/servers/<id>/connect`, `pi-server.client.v2`, the head `{ type: "pi-env", token }`, then a-pi-env's bytes) opens
   on the server, through its relay socket (`<ticket> <token>` per connection): the connector's and each worker's
   (`RadiusTargets { workspace, machine }`, for the session's agent with Work there, answers the socket and its ticket),
   so workers never get the bearer. A refused upgrade says why from its own status (signed out, the session ended, the
@@ -2735,7 +2735,7 @@ which a watchdog kills when the worker dies without its close; on Windows only w
   thing the sync made of it before goes as one gone from Radius. An owner adds This device to Radius from the Radius
   thing (`device`, `setDevice`, `replaceDevice`) or This device's Settings (`RadiusThisDevice`): the plugin's
   `RadiusDeviceAgent`, which adopts an agent of the A-Pi's account installed by hand, installs it again at the server's
-  start when its version differs, and uninstalls one of the A-Pi's account Radius revoked that a A-Pi installed.
+  start when its version differs, and uninstalls one of the A-Pi's account Radius revoked that an A-Pi installed.
 - **Machine paths: one spelling, the machine's.** A path a person, an agent or a program typed (`C:/Users/ANNA/work/`,
   NFC `한글` where the disk keeps NFD, a link, an 8.3 name) is not the machine's spelling, and two spellings of one folder
   compared as text are two folders; case folding in JavaScript is not NTFS's either (`ς` and `σ`). So the machine
@@ -2964,7 +2964,7 @@ model has a revision a request binds to.
 `keepThingsFrom`): the A-Pi's own `models.json` (its config folder, `~/.config/a-pi/server/<name>/models.json`, never the
 config family folder) and the device policy's (`/etc/a-pi/models.json`, its drop-ins) in a-pi's format (`ModelsFile`,
 `jsonc`; only that an entry is set is ever shown) each keep one model provider per entry of `providers`, under the id
-its kind and the entry's name derive: an entry named as a a-pi-ai built-in provider (`anthropic`) is a provider of that
+its kind and the entry's name derive: an entry named as an a-pi-ai built-in provider (`anthropic`) is a provider of that
 built-in kind, any other (`ollama`) a compatible endpoint. Each entry is checked whole (`checkConfig`, from a file at
 its layer: a literal key in the device policy's file refused); a refused one is reported, value-free. The machine's
 owner makes them, with no sign-in (the make's `kept`); their declarations go to `KeptDeclarations`, so device policy
@@ -3027,7 +3027,7 @@ promptCache, set }` (`/v1/web/providers`), which holds those tiers and shows not
 retention  Short (5 minutes) ›" (each tier named as a-pi-ai names it, with the lifetimes its models give it) and the
 "Keep cache warm" switch, changed at once with Manage; the built-in kinds' part and Radius's render it. A built-in kind's live catalog is its a-pi-ai provider's
 (`ProviderCatalog { providerType }`, the providers plugin's own, `plugins/providers/provider-catalog.ts`, shared by
-every account of the provider): a-pi-ai's shipped models with github.com/DaniK-51/a-pi's catalog of the provider over them
+every account of the provider): a-pi-ai's shipped models with pi.dev's catalog of the provider over them
 (`/api/models/providers/<id>` at `ServerRuntime.modelCatalogOrigin`, `?types=` and a-pi-ai's `?a-pi-version=`), used only
 when it is newer than the shipped models (its `Last-Modified` after a-pi-ai's `getBuiltinModelDataGeneratedAt()`), saved
 in `<cacheDir>/models/<providerType>.json` (a-pi-ai's `ModelsStoreEntry`; written by rename, the server the only writer;
@@ -3035,13 +3035,13 @@ an unreadable file counts as missing) and read from there when the object activa
 refresh is older than 4 h, then every 4 h while held (nothing refreshes a provider nobody holds), and at once by a
 Refresh: a new catalog (an empty list is one with no models), or its absence (404, 501), replaces the models at once;
 the time moves once the file holds the answer; a failed check (an error, a body that is no list or a non-empty list
-with no usable model, github.com/DaniK-51/a-pi not reached, a file not written) keeps the file and the time and is tried again after a
+with no usable model, pi.dev not reached, a file not written) keeps the file and the time and is tried again after a
 quarter of an hour while there is no catalog at all, else after 4 h, a background one reported. Models A-Pi Roam can't use
-(no id, no summary: `ModelInfo`'s fields, or a malformed `thinkingLevelMap`) are left out of github.com/DaniK-51/a-pi's answer and of the
+(no id, no summary: `ModelInfo`'s fields, or a malformed `thinkingLevelMap`) are left out of pi.dev's answer and of the
 file, each id listed once. A provider that cuts an account's models (`filterModels`, Copilot's) cuts them from the live
-catalog at sign-in and at a token's rotation. Radius's provider has no github.com/DaniK-51/a-pi catalog (its gateway lists its models);
+catalog at sign-in and at a token's rotation. Radius's provider has no pi.dev catalog (its gateway lists its models);
 with `modelCatalogOrigin`
-`null` no github.com/DaniK-51/a-pi catalog is fetched or refreshed, the models are the shipped ones and the saved catalog (a login's own
+`null` no pi.dev catalog is fetched or refreshed, the models are the shipped ones and the saved catalog (a login's own
 list below is fetched still). An OpenRouter or Radius login has a catalog of its
 own (`plugins/providers/account-catalog.ts`, on its account), saved in the store's table `account-catalogs` (one row
 per login: the secret it was fetched with and an `AccountCatalog`; never read with the login's row, which a request's
@@ -3055,7 +3055,7 @@ the one it was fetched with, and shown only while it does, so after a sign-in ag
 none and fetches at once; it is fetched at the credential's own endpoint, else the provider's configured address (a row left behind goes as the store opens, and with its login); a rotation
 keeps it. Fetched while the account is held: at once without one, 4 h after
 its last check, at once when OpenRouter's catalog is another than the one it was built from (`catalogAt`,
-`ProviderCatalog.catalogAt`), and by a Refresh (OpenRouter: github.com/DaniK-51/a-pi's catalog first, then the key's list whatever github.com/DaniK-51/a-pi
+`ProviderCatalog.catalogAt`), and by a Refresh (OpenRouter: pi.dev's catalog first, then the key's list whatever pi.dev
 answered); paused while the login must sign in again (its list kept and shown, `modelsRefreshedAt` `none`, Refresh
 refused; until its own list was fetched once, `modelsRefreshedAt` is `never`, its provider's catalog shown meanwhile).
 The credential comes through the store's `authorize`; a fetch's request has up to 30 s from its credential on
@@ -3136,7 +3136,7 @@ the part runs the refresh in an action of its own and shows its failure where it
 it field by field.
 `CheckSchedule` (`/v1/server/providers`) is a background check's timer: `dueAt(at)`, `dueIn(ms)`, `pause()`,
 `resume()` and `run(check, ctx)`, the loop that runs `check` whenever it is due and not paused, woken when either
-changes, until `ctx` ends; its owner keeps when a check is due, what it does and that one runs at a time (github.com/DaniK-51/a-pi's
+changes, until `ctx` ends; its owner keeps when a check is due, what it does and that one runs at a time (pi.dev's
 catalogs, a login's own catalog and Radius's models use it). `redactedAnswer(text, key)` (`/v1/server/providers`) is
 a provider's answer as a log or an error may show it: without the key (whole) and without the value of any `Bearer …`
 or `authorization` field it echoed, also one cut off inside the key; a bare key echoed elsewhere and cut off by a-pi-ai's
@@ -3147,7 +3147,7 @@ attempts and unadopted credentials in memory; it does not make Things or grant a
 flow in `CredentialFlows` (`/v1/server/auth`; named as the kind, `flowOf`): `{ flow, methods, failures?,
 run(interaction, { method, thing, browserOrigin?, target? }, ctx) }`, its methods each with a label (a browser login, a device
 code, an API key), `run` asking and telling the person through `interaction` (a-pi-ai's prompts and events: a question, a
-secret, an address to open, a device code, progress) and answering the credential. A flow over a a-pi-ai provider's own
+secret, an address to open, a device code, progress) and answering the credential. A flow over an a-pi-ai provider's own
 login is `piAiFlow(flow, { oauth?, apiKey?, deviceCode? }, load)` (`/v1/server/providers`: the labels of the methods it
 offers, OAuth first, the provider loaded when a sign-in starts, a-pi-ai's failures), each model provider kind's and the
 A-Pi's Radius sign-in's (the page's form and the `radius-login` command run the same flow). `thing` is the thing this
@@ -3230,7 +3230,7 @@ No return is saved across reload.
 `AuthRedirectAccepts`, re-exported by `/v1`), so a-pi-ai's browser flows return the browser to A-Pi itself instead of
 listening on a loopback port of their own. Its address is Auth's callback on that origin (`GET /x/pi.auth/callback`); it
 catches only where the provider accepts that address: a `loopback` flow on a loopback `http:` origin with an explicit
-port (`localhost`, `127.0.0.1`: every page of a A-Pi a browser signs in from on this machine) and that path when the flow
+port (`localhost`, `127.0.0.1`: every page of an A-Pi a browser signs in from on this machine) and that path when the flow
 names one, an `any` flow there or on an `https:` origin, an `exact` address never (it is the flow's own; a desktop app's
 catcher is planned, [ERNDL-1689 OAuth redirects back to a remote A-Pi](https://linear.app/earendil/issue/ERNDL-1689)), and
 a flow sending no `state` never (the return is routed by it); else it answers undefined and the flow listens itself,
@@ -3346,8 +3346,8 @@ denied).
 
 ```ts
 // Kim, a guest of Deploy fix (A-Pi › Team › webshop › Deploy fix)
-useWorkspace(PI_WORKSPACE, ["info", "children"]) // A-Pi, inert: info { present: false, workspace: a-pi, name: "Root",
-                                               //   kind: "pi.things.a-pi", parent: null }
+useWorkspace(PI_WORKSPACE, ["info", "children"]) // A-Pi, inert: info { present: false, workspace: pi, name: "Root",
+                                               //   kind: "pi.things.pi", parent: null }
                                                //   children: [{ workspace: team, name: "Team", presence: { kind: "inert" } }]
 useWorkspace(webshop, ["children"])   // inert: children [{ workspace: deployFix, name: "Deploy fix", presence: { kind: "present" } }]
 useWorkspace(deployFix, ["info", "makes", "children"]) // present: full info, makes, children
@@ -3378,7 +3378,7 @@ function mayMake(makes: Makes, Kind: { readonly name: string }): boolean;
 here reaches (`make.atLeast`) and whose `make.for` covers the caller (a person, or a session's agents), without
 workspace kinds in a leaf, nor there kinds whose things only shape workspaces made below (`appliesOnlyBelow`, section 3:
 session defaults in a session would shape nothing), without kinds with no `make` (only their plugin makes them: This
-device, `pi.things.a-pi`), and without an `override` kind that has one here already ("Override here" offers one only where
+device, `pi.things.pi`), and without an `override` kind that has one here already ("Override here" offers one only where
 one comes from above and `makes` offers the kind, section 18). For an agent, `makes` also holds only kinds that give
 agents at least one tick (a tick `for: "agents"` or `"all"`): an agent never makes a thing it couldn't
 hold. A kind installed later is in `makes` wherever its `make` allows, with nothing to set. A thing kind, a workspace
@@ -3722,7 +3722,7 @@ it with `OneThing { kind }` (`/v1/server`): its `thing` is the id, `""` until it
 
 | Workspace kind | Leaf | The things it is made with | Views (and the app drawing it, section 21) |
 |---|---|---|---|
-| `pi.things.a-pi` (the root, never made) | no | none (kinds seed their things) | none: by the view order (its Settings), like any workspace; the coding app draws it (section 21) |
+| `pi.things.pi` (the root, never made) | no | none (kinds seed their things) | none: by the view order (its Settings), like any workspace; the coding app draws it (section 21) |
 | `pi.coding.project` | no | its Session defaults, from its make input (the start folder), fixed; nothing else | its own view, `ProjectView`; under A-Pi's Opens with (the coding app, set by the coding plugin's starter pass), the coding app draws it and hosts that view |
 | `pi.sessions.session` | yes | the agent thing | the transcript (with `?view=`, or where no app holds from above); under A-Pi's Opens with, the coding app |
 
@@ -4636,7 +4636,7 @@ action.run((ctx) => rename.renamePerson({ name: "Leonardo" }, ctx));
   `PublicBase` answered (loading, failed or unavailable), then a function making a link's `href` absolute (an absolute
   one, a framing host's, as it is; a path after the public base, at the page's own origin where the answer is `null`), so Copy
   link (the target command and the coding rail's item) is offered only once that function is there and never copies
-  the page's local address on a A-Pi that has a public one; a drag carrying a link (a rail row's, a sent chip's: section
+  the page's local address on an A-Pi that has a public one; a drag carrying a link (a rail row's, a sent chip's: section
   18, "Mentions on a drag") takes the public base once that function is there and the page's own address before,
   never held back; `target` is `{ thing }` for a role on one thing living or coming down here (left out: this workspace); `role`
   a rung (`"viewer"`, `"participant"`, `"editor"`, `"admin"`: an Admin link may be used more than once too, and everyone
@@ -4793,7 +4793,7 @@ action.run((ctx) => rename.renamePerson({ name: "Leonardo" }, ctx));
   set at, or the thing it is set on), `workspace` the workspace or the thing's place, with that place's name, `role` a
   rung or None, at a live place only (not below a removed workspace), live; their groups are `Person.groups`. Their sign-ins are the sign-in plugin's: `PeopleSignIns {}`
   (`/v1/sign-in`, owners only) answers `people`, a whole list of one `PersonSignIns { person, count, lastUsedAt }` per
-  person with sign-ins, by person id (counted over the sign-ins kept in memory, a A-Pi's people's devices: a sign-in used,
+  person with sign-ins, by person id (counted over the sign-ins kept in memory, an A-Pi's people's devices: a sign-in used,
   made or ended recounts its person's row alone), and the page joins the two by person.
   `AllPeople`'s methods are the owners' acts on a person, each refused at the write's turn unless the caller is an
   owner (`ownersOnly`) and the person exists. **`setOwner({ person, owner })`** makes them an owner (`owner: true`) or
@@ -4949,7 +4949,7 @@ action.run((ctx) => rename.renamePerson({ name: "Leonardo" }, ctx));
   and ended there. Its origin is the page's own when the page is at one of the A-Pi's host names besides loopback
   (`Http`'s `hosts`), else the A-Pi's host name (`PublicAddresses`' `host` address: the public address's first, as
   https), else the page's loopback origin; never a relay's, also when it ranks first for invites. A page that came
-  through a relay on a A-Pi with no host name is refused (`linkNoAddress`): a sign-in through a relay counts only as the
+  through a relay on an A-Pi with no host name is refused (`linkNoAddress`): a sign-in through a relay counts only as the
   identity the relay names (Rule 2 above), which a link's isn't. Without a host name (`PublicBase`'s `host`) the
   panel says a link opens only on this device (on a loopback page) and draws the parts plugins add at `device`
   (`PublicAddressParts`, `/v1/web/things`): the Radius plugin's, for an owner, the A-Pi's page in Radius to sign in at
@@ -6174,7 +6174,7 @@ and clears the returned buffer in `finally`; a caller that uses `get` directly c
   use. A changed identity, an ended session or another gateway asks for a fresh sign-in (`account`, `AccountState`,
   `SignInAgainWhy`). The plugin and a-pi-ai share `radiusGateway` (`/v1/server`: `PI_ROAM_RADIUS_GATEWAY`'s origin,
   `https:` or a loopback `http:`, else Radius's own). `PI_ROAM_MODEL_CATALOG` names, by the same rule, where the server
-  fetches live model catalogs (`ServerRuntime.modelCatalogOrigin`, github.com/DaniK-51/a-pi otherwise; a bad value is reported, naming the
+  fetches live model catalogs (`ServerRuntime.modelCatalogOrigin`, pi.dev otherwise; a bad value is reported, naming the
   variable, and turns them off instead of stopping the server). A credential is bound to the gateway that issued it:
   a-pi-ai refuses a different one before request auth, credential refresh or catalog refresh. A non-default gateway lists
   Radius's models once its `/v1/config` answered (below: a-pi-ai ships Radius's models for Radius's own gateway only).
@@ -6199,16 +6199,16 @@ and clears the returned buffer in `finally`; a caller that uses `get` directly c
   `{ id, outcome, reason }`, `outcome` `waiting`, `done`, `expired` or `failed`; `null` once another sign-in or a sign-out
   took its place) and remote access (`remote`: `{ on, status, reason }`, `status` a `RemoteStatus`); the reasons are in
   English for a terminal, `null` for none. For the desktop apps,
-  which list and open the owner's other Pis through this A-Pi's sign-in (the bearer never leaves the A-Pi):
-  `radius-pis` answers the owner's own Pis in the sign-in's organization and the Pis other people share with the owner
-  in any organization, as Radius lists them (`GET /v1/a-pi/servers`), each with its server id, name, status and
+  which list and open the owner's other A-Pis through this A-Pi's sign-in (the bearer never leaves the A-Pi):
+  `radius-pis` answers the owner's own A-Pis in the sign-in's organization and the A-Pis other people share with the owner
+  in any organization, as Radius lists them (`GET /v1/pi/servers`), each with its server id, name, status and
   `hostBridge` (its page speaks the host bridge, known while it is online), a shared one also with `shared: true` and
   its `organization` (`{ id, name }`), in which it opens; a person Radius doesn't offer A-Pi of their own gets the shared
   ones alone, or `notEnabled` while none is shared with them. `radius-open { server, path, organization? }` answers the
   one-minute grant Radius mints that opens `path` of that A-Pi on its Radius origin (`POST
-  /v1/a-pi/servers/{organization}/{server}/open`, the organization the sign-in's own unless the arguments name a shared
+  /v1/pi/servers/{organization}/{server}/open`, the organization the sign-in's own unless the arguments name a shared
   A-Pi's), `notFound` or `notEnabled`. Both answer `signedOut` while the A-Pi isn't signed in. The plugin also says which A-Pi
-  a Radius server id names (`PiRelays`, `a-pi-relay.ts`) for the host bridge's command `a-pi-look-up`
+  a Radius server id names (`PiRelays`, `pi-relay.ts`) for the host bridge's command `pi-look-up`
   ([`radius-sharing.md`](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/radius-sharing.md), "Which A-Pi a
   link opens").
 - **Add Radius models to A-Pi** (`models`, `setModels`, on by default) keeps one thing of Radius's models in A-Pi
@@ -6263,7 +6263,7 @@ and clears the returned buffer in `finally`; a caller that uses `get` directly c
 - **Remote access through Radius** (the Radius plugin, `remote.ts`): the switch "Remote access" in Settings
   → Radius (`remote`, `setRemote`; off until an owner turns it on: it opens the A-Pi to the owner's Radius account)
   keeps, while the A-Pi is signed in, one host link to Radius's relay (`wss://<gateway>/v1/servers/<server id>/connect`,
-  `a-pi-server.host.v6`, the sign-in's bearer fresh at each connect, `name` the A-Pi's name at Radius: the one an owner gave it
+  `pi-server.host.v6`, the sign-in's bearer fresh at each connect, `name` the A-Pi's name at Radius: the one an owner gave it
   in the same Settings (`remoteName`, `setRemoteName`: one line of at most 63 characters, emptied back to none), else
   the machine's host name; a rename while the link is up goes at once as `PUT /v1/servers/<server id>/name`, without
   a reconnect, one that fails or comes while the link is down with the next connect), `bridge=a-pi-host`,
@@ -6299,7 +6299,7 @@ and clears the returned buffer in `finally`; a caller that uses `get` directly c
   role, the owner's left out; the admissions with a live sign-in; `ReportedAccess`, followed only while the link is
   kept) at every connect and change; a failure is logged and repaired by the next. Turning the switch off stops the
   reports (one under way answered first), then reports no one; it, signing out or another account's sign-in closes the
-  link; Radius has no way for a A-Pi to remove its registration (it drops a A-Pi offline for 30 days). Signing out through
+  link; Radius has no way for an A-Pi to remove its registration (it drops an A-Pi offline for 30 days). Signing out through
   Radius leaves through `/__leave`.
 - **Backup separation:** ordinary Chord backup carries records, recovery metadata, authenticated ciphertext and key
   fingerprints, but no keys. Restoring saved secrets requires the original keys. Keep a file vault's recovery key or
@@ -7493,13 +7493,13 @@ their folders' paths; no registration checks whose name it declares: section 2, 
 | server | `Http` (`chord.http`) | HTTP routes and CSP (terminal attach, file transfers); a plugin's routes under `/x/<plugin>/` | kept |
 | server | `MachineHosts` (`pi.environments.hosts`) | a machine kind's connector to a machine's host (`{ kind, connect }`, answering `{ host, close }`), read only by the keeper | kept, fed by each machine kind's connector |
 | server | `MachineConnections` (`pi.environments.connections`) | the environments plugin's keeper alone (`MachineKeep`: a machine's kept host, its status), read through `reachMachine` by the backup's folder target, Files and Terminals, and through `machineStatus` by machine kinds (new) | |
-| server | `BackupTargets` (`pi.backup.targets`, the backup plugin's) | a backup target type: its name, its settings' schema, how to open a target with them, and whether two settings name the same place (another place is another target, its sessions uploaded whole); the folder first (its choice stores the folder placed, so a link to it and the folder are one place), one A-Pi's alone (two Pis never share a backup folder: a folder is on a machine's own disk, and a A-Pi restored on a new machine backs up to its own); the first in plugin order wins a name (not in the backup plugin's contract yet: a `contract.server.ts` exports it with its first other contributor) | kept |
+| server | `BackupTargets` (`pi.backup.targets`, the backup plugin's) | a backup target type: its name, its settings' schema, how to open a target with them, and whether two settings name the same place (another place is another target, its sessions uploaded whole); the folder first (its choice stores the folder placed, so a link to it and the folder are one place), one A-Pi's alone (two A-Pis never share a backup folder: a folder is on a machine's own disk, and an A-Pi restored on a new machine backs up to its own); the first in plugin order wins a name (not in the backup plugin's contract yet: a `contract.server.ts` exports it with its first other contributor) | kept |
 | server | `RestoreCarryOvers` (`pi.backup.restore-carry-overs`, the backup plugin's, `/v1/server/backup`) | what a plugin's first-start step set up, carried over a restore: its name, its stage (`browser`, `vault`, `sign-ins`, `machines`), its record's schema (checked once by the backup plugin; `restoreCarryOver` types both halves by it), `exported` (on the new A-Pi before the restore is staged, under its cancellation; a throw refuses the restore), `refreshed` (optional: read again once the pull is done, for a record the pull can make stale) `apply` (on the restored A-Pi after the restart, matching what was restored first; idempotent) and an optional `finish` (`CarryOverFinish`: a `checkpoint` with no secret, written for every finishing record once all applied, then `run` from it, again after a throw or a crash); the owner's browser sign-ins, then the secrets plugin's vault, then the sign-ins and logins, then the machines (section 15, "A restore's carry-over") (new) | |
 | web | `MachineSettingsParts` (`pi.environments.machine-settings-parts`) | what other plugins add at the end of every machine's Settings part, a place registry's entries `{ slot: "end", part, component }` in plugin order (`MachineSettingsExtras` draws them; the terminals plugin's running terminals) | new |
 | server | `PublicAddresses` (`pi.things.public-addresses`, `/v1/server`) | where others reach this A-Pi and where its invite links start, best first (`PublicAddress`: a relay's `{ kind: "relay", base, joinUrl }`, `base` where a copied address starts, then a host name's `{ kind: "host", origin }`), one contribution of each kind (a second is reported): the Radius plugin's relay address while remote access is on, the public address plugin's first host name (new) | |
 | web | `ShareParts` (`pi.things.share-parts`, `/v1/web/things`) | what plugins say where people are given access, a place registry's entries `{ slot, part, order, component }` by `order`, each given `{ workspace, thing? }`: `share`, atop a place's or a thing's Share; `invite`, in an invite link's sheet (`SharePartsAt` draws a slot; the agent to agent plugin's note on its agent network) | |
 | web | `PublicAddressParts` (`pi.things.public-address-parts`, `/v1/web/things`) | what plugins show where a link would work only on this device, a place registry's entries `{ slot, part, order, component }` by `order`: `invite`, under an invite link on a loopback page with no public address; `device`, in "Sign in another device" while the A-Pi has no host name (Radius 10: its address or its offer of remote access, for owners; Public address 20: adding a host name, for its editors); `PublicAddressPartsAt { slot }` draws a slot (new) | |
-| server | `PiRelays` (`pi.things.a-pi-relays`, `/v1/server`) | the relays Pis are reached through: each relay plugin's `PiRelay` (`{ lookUp(a-pi, context) }`, given the A-Pi's id alone, answering a `PiLookUp` but `notClaimed`, or `undefined` for an id it doesn't know; opening a A-Pi and listing its Pis join it later), its answer's `relay` the plugin's own declared name; every contribution kept, composed as Chord's `Authenticators` into one `lookUp(a-pi, route, context): Promise<PiLookUp>`: the first answer in plugin order (a relay that throws, also before it makes its promise, reported and skipped; none started once the context is aborted), `notClaimed` when none answers or the route is no page's (no relay asked then: its path segments decoded, a dot segment, one with `/`, `\` or NUL, one that doesn't decode, or a first one `_pi-roam` or `_p4`). `PiLookUp`: `notClaimed`, `a-pi`, `signedOut`, `unreachable`, their shapes in [`radius-sharing.md`](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/radius-sharing.md), "Which A-Pi a link opens". Contributor: the Radius plugin (its server ids); consumer: the host bridge's command `a-pi-look-up`, which the desktop apps ask which A-Pi a deep link opens (new) | |
+| server | `PiRelays` (`pi.things.pi-relays`, `/v1/server`) | the relays A-Pis are reached through: each relay plugin's `PiRelay` (`{ lookUp(pi, context) }`, given the A-Pi's id alone, answering a `PiLookUp` but `notClaimed`, or `undefined` for an id it doesn't know; opening an A-Pi and listing its A-Pis join it later), its answer's `relay` the plugin's own declared name; every contribution kept, composed as Chord's `Authenticators` into one `lookUp(pi, route, context): Promise<PiLookUp>`: the first answer in plugin order (a relay that throws, also before it makes its promise, reported and skipped; none started once the context is aborted), `notClaimed` when none answers or the route is no page's (no relay asked then: its path segments decoded, a dot segment, one with `/`, `\` or NUL, one that doesn't decode, or a first one `_pi-roam` or `_p4`). `PiLookUp`: `notClaimed`, `pi`, `signedOut`, `unreachable`, their shapes in [`radius-sharing.md`](https://github.com/DaniK-51/a-pi/blob/main/apps/roam/docs/radius-sharing.md), "Which A-Pi a link opens". Contributor: the Radius plugin (its server ids); consumer: the host bridge's command `pi-look-up`, which the desktop apps ask which A-Pi a deep link opens (new) | |
 | server | `RelayedIdentities` (`pi.sign-in.relayed-identities`, the sign-in plugin's, `/v1/server/sign-in`) | a relay's identities: who stands behind a request it verified, its sign-in route, where a page signed out leaves to, and `joined` (section 10) (new) | |
 | server | `SignInProviders` (`pi.sign-in.providers`, the sign-in plugin's) | a sign-in provider: its name, title and routes under `/_pi-roam/sign-in/<name>/` (new) | |
 | server | `Authenticators` (`chord.http.authenticators`) | how a request is signed in; the sign-in plugin's reads its tokens | kept |
@@ -7548,7 +7548,7 @@ their folders' paths; no registration checks whose name it declares: section 2, 
 | any | an app's own registries | `<plugin>Plugin.registry` in the app's contract: what other plugins contribute to the app, used as the app decides. The coding app's (section 20; in its web contract, `/v1/web/coding`, with their entry types, so any plugin contributes): `CodingRailSections` (`pi.coding.rail-sections`: the rail's header controls and groups, `{ slot, part, order, component }`, by order within their slot, each holding what it draws), `CodingRailRows` (`pi.coding.rail-rows`: a kind's rows' icon, line and menu items, the first in plugin order winning a kind), `CodingRailActions` (`pi.coding.rail-actions`: menu items on rows of any kind); each facet one array, a repeated part or id reported and the first kept; the session frame's parts are not the coding app's own but the transcript plugin's `SessionParts` (section 18); a contribution to an app's registry needs that app's plugin installed: without it, it is reported (`registry_undeclared`) and ignored | |
 
 The base's own registries for plugins (`/v1/server`, `/v1/worker`): `pi.server-runtime` (`ServerRuntime`; its
-`modelCatalogOrigin` is where the server fetches live model catalogs: `PI_ROAM_MODEL_CATALOG`'s origin, else github.com/DaniK-51/a-pi;
+`modelCatalogOrigin` is where the server fetches live model catalogs: `PI_ROAM_MODEL_CATALOG`'s origin, else pi.dev;
 `null` fetches none, `testServer`'s by default, its option `modelCatalogOrigin` a test's stand-in; `startCheck`
 (which may answer `policy`, a device policy the start would refuse), `failedStarts` and `log` are the restart's,
 section 21 "Plugins"; `config`, the config reader, section 28 (a plugin reads its config file through `configFile`);
@@ -7580,7 +7580,7 @@ its own registries. Its parts from several plugins come in Chord's plugin order 
   route: codingRoute })`, no `root`. There is no Coding workspace kind: the coding tools are seeded in A-Pi (section 18),
   so every session has them unless a place hides them (a quiet place) or overrides them (bash off by place). The
   coding plugin's starter pass sets A-Pi's Opens with to the coding app once per A-Pi, at the plugin's first start there (a
-  fresh A-Pi, or a A-Pi in use it is installed into: the same rule): no record of having decided yet, A-Pi's Opens with
+  fresh A-Pi, or an A-Pi in use it is installed into: the same rule): no record of having decided yet, A-Pi's Opens with
   `null` becomes `{ kind: "app", app: CodingApp }` (any other view or app, the owner's choice, is kept), then the
   record is written in every case, so a later change in A-Pi's Settings is never undone. So A-Pi and every place and
   session below draw in the coding app (an app Opens with holds below, section 21), unless a place opens with another
@@ -7849,7 +7849,7 @@ its own registries. Its parts from several plugins come in Chord's plugin order 
   (by time, pinned ones included; for the last session the one above), else to a neighbouring row. For that
   session, focus goes to Pinned if it appears there, otherwise to Places.
 
-  The rail's foot has a A-Pi mark on the left, a link to Home (`/`), beside the collapse control on desktop. On a phone the command
+  The rail's foot has an A-Pi mark on the left, a link to Home (`/`), beside the collapse control on desktop. On a phone the command
   menu (`KeyboardCommandKeyIcon`) starts the group on the right. Next come the things switch,
   an icon button turning through none, content and all, its icon Material's layers with one, two or three layers
   (`coding/rail-things-icons.tsx`; no pressed state),
@@ -8149,14 +8149,14 @@ A-Pi                      opens with the coding app; coding tools, Defaults (see
   A-Pi, written when the address arrives, in the coding app unless a place's own Opens with names another app
   (`appOfLink`, section 21), in the coding app for a thing or a Settings face, so
   Back steps through what was opened, a history entry each. A guest of Deploy fix
-  gets the app at `/w/<a-pi>/<webshop>/<deploy-fix>?app=pi.coding.app` with `root` A-Pi (inert on her path, its Opens with
+  gets the app at `/w/<pi>/<webshop>/<deploy-fix>?app=pi.coding.app` with `root` A-Pi (inert on her path, its Opens with
   carried), A-Pi and webshop inert path rows (named), and her session the focus; the app shows her only what she is
   present in.
 - **The app's piece** follows a `-` segment
-  (`/w/<a-pi>/<webshop>/<deploy-fix>/-/<checklist>?app=pi.coding.app`): the app declares its
+  (`/w/<pi>/<webshop>/<deploy-fix>/-/<checklist>?app=pi.coding.app`): the app declares its
   shape with `appView`'s `route` and hands what follows its own segments to the view it hosts.
 - **Settings stay in the app:** the coding app declares its Settings piece (`appView`'s `settingsPiece: SETTINGS`, section
-  21), so the focus's Settings face shows in its main area at `/w/<a-pi>/…/<deploy-fix>/-/~settings?app=pi.coding.app`
+  21), so the focus's Settings face shows in its main area at `/w/<pi>/…/<deploy-fix>/-/~settings?app=pi.coding.app`
   (a history entry, Back returns; "A place's Settings", below), a place's and a thing's alike: its gears, a rail row's
   Settings or Open settings, and any link or move to a target's Settings from the app (`useLinks().href` or `open`
   with `{ kind: "settings" }`: its arrival address replaced in place). A typed `/settings` address is the generic face.
@@ -8453,7 +8453,7 @@ Manage (`codingManage`: a thing has a rail row only with things shown, so its fa
    (`useManagedThings(place)`, section 14), as the rail reads it, and groups, counts and filters those rows on the
    page; if a place's things ever need paging, that is a things-layer item of its own.
 3. **This A-Pi** (at A-Pi, for its owners): the settings rows
-   plugins contribute at `slot: "this-a-pi"` (`PiSettings`, `/v1/web`, a place registry's entry `{ slot, part, order,
+   plugins contribute at `slot: "this-pi"` (`PiSettings`, `/v1/web`, a place registry's entry `{ slot, part, order,
    component }`, by `order`, ties in plugin order; the chrome's Plugins 10, opening the Plugins page, and Policy 11),
    then All people, All groups and All invite links, each a list in a sheet (section 10).
 4. **Share** as rows (section 18), where the workspace kind's face shows it (section 8, `face`; every built-in kind's
@@ -8477,7 +8477,7 @@ face like any other; the coding app keeps no settings registry of its own.
 <Settings manage={codingManage(target)} target={target} />
 // a plugin's row in A-Pi's This A-Pi group (the chrome's Plugins)
 self.contribute(PiSettings, [
-	{ slot: "this-a-pi", part: chromePlugin.id("plugins"), order: 10, component: PluginsSettingRow },
+	{ slot: "this-pi", part: chromePlugin.id("plugins"), order: 10, component: PluginsSettingRow },
 ]);
 ```
 
@@ -8579,7 +8579,7 @@ can't show, `AppCannotShow` (below).
 ### An app that can't show a place
 
 **Problem.** Any app may draw any place: Switch app's pick names it at the place the reader is at, and a place may
-open with it. Example: Kim at `/w/<a-pi>/<blog>/<S>` (a session under blog, which opens with Board): Board shows only
+open with it. Example: Kim at `/w/<pi>/<blog>/<S>` (a session under blog, which opens with Board): Board shows only
 its board places, not a session. **Rule:** each app decides what it handles in its own `component`, and for anything else
 renders the base's component in its main area (the things plugin's, a token in `/v1/web`):
 
@@ -8609,9 +8609,9 @@ export function HubAppView({ root, path, focus, route }: AppProps<HubMode>) {
 
 **Problem.** One target can be drawn by an app or shown by one of its views, and an app must be reachable for a guest
 who can't read the app's root. Example: Kim, a guest of Deploy fix only (a session in webshop in A-Pi), follows
-`/w/<a-pi>/<webshop>/<deploy-fix>`: A-Pi, an inert row of her path, opens with the coding app (inert rows carry their
+`/w/<pi>/<webshop>/<deploy-fix>`: A-Pi, an inert row of her path, opens with the coding app (inert rows carry their
 Opens with), so the coding app draws, with `root` A-Pi and her session the focus. Anna's
-`/w/<a-pi>/<webshop>/<deploy-fix>?view=pi.transcript.session` shows the session's own view, no
+`/w/<pi>/<webshop>/<deploy-fix>?view=pi.transcript.session` shows the session's own view, no
 app. **Rule,** first match wins (`app-order.ts`):
 - **`?view=`:** no app; the target's view by the order below (an asked view not offered is the order's pick, written
   in place);
@@ -8691,7 +8691,7 @@ function useLinks(): Links;   // one object while the drawing app, the link base
 const links = useLinks();
 <a href={links.href({ kind: "workspace", workspace: s })}>{name}</a>             // /at/w/<s>?from=herd.app
 <a href={links.href(space, { kind: "piece", piece: herdRoute.format(tab) })}>…</a> // /at/w/<space>/-/~space/tasks?app=herd.app
-links.open({ kind: "workspace", workspace: a-pi }, { kind: "settings" });          // the rail's ⚙, a move
+links.open({ kind: "workspace", workspace: pi }, { kind: "settings" });          // the rail's ⚙, a move
 ```
 
 | `to` | The arrival address | Where it lands |
@@ -8707,7 +8707,7 @@ links.open({ kind: "workspace", workspace: a-pi }, { kind: "settings" });       
 should go, never an address. With none, the page's host moves the page: where the target's workspace is on the path
 the page still draws, straight to the full address the rule above gives from those path rows (no read: the rail's ⚙
 to A-Pi), else to the arrival address. `replace` is `open` in place of the current entry, no history step: an app
-correcting an arriving address into its own form (Herd turning `/w/<a-pi>/<webshop>/<S1>?app=herd.app` into its piece's
+correcting an arriving address into its own form (Herd turning `/w/<pi>/<webshop>/<S1>?app=herd.app` into its piece's
 form) would leave a wrong Back step with a push; under a provider, which keeps no history of the page's, `replace` is
 the provider's `open`. A target denied at its arrival
 address shows "Not available" there, a history entry Back leaves, as a pasted link does; a click, a paste and a reload
@@ -8737,16 +8737,16 @@ history step, so Back never returns to it; where that leaves two entries in a ro
 the lower one, below). This holds for any target the page showed at that path in this document, also met again by Back
 or Forward; where neither the parent nor A-Pi is readable, the app shows it "Not available" in place. A cold link to an
 unreadable target, and an arrival address denied, are the page's "Not available" as above. Example: Anna
-deletes webshop's session Deploy fix while on it: the page replaces `/w/<a-pi>/<webshop>/<deploy-fix>?app=pi.coding.app`
-with `/w/<a-pi>/<webshop>?app=pi.coding.app`, and Back goes where she was before Deploy fix.
+deletes webshop's session Deploy fix while on it: the page replaces `/w/<pi>/<webshop>/<deploy-fix>?app=pi.coding.app`
+with `/w/<pi>/<webshop>?app=pi.coding.app`, and Back goes where she was before Deploy fix.
 
 An unregistered `?app=` is passed over as if absent. The Settings face (`/settings`) carries neither `?app=` nor
 `?view=` and is always the base's face, no app, whatever app the target's path picks: a Settings face in an app is that
-app's piece (`/w/<a-pi>/<webshop>/-/~settings?app=pi.coding.app`), where a link or a move made in the app lands
+app's piece (`/w/<pi>/<webshop>/-/~settings?app=pi.coding.app`), where a link or a move made in the app lands
 (`{ kind: "settings" }`, above). **Home** (`/`) is drawn by an
 app with no path and no focus: `?app=` naming a registered app (`root: null`), else the install's default (`DefaultApp`,
 below) where registered, else the first listed app in plugin order; with none registered, "nothing to show yet", and `/`
-stays as it is. A A-Pi's home is the home plugin's launcher (`pi.home.app`, "Home" below), the install's default from the
+stays as it is. An A-Pi's home is the home plugin's launcher (`pi.home.app`, "Home" below), the install's default from the
 plugin's first start. An app not listed has no tile: it draws at home only by its address (`?app=`).
 
 **The order, when no app draws:**
@@ -8776,7 +8776,7 @@ every piece, Back must step back through them, and the address pasted into anoth
 
 ```text
 /[-/<piece>][?app=<app>]                                    home: no path, no focus; the home app's piece
-/w/<a-pi>/<…>/<ws>[/t/<thing> | /p/<person> | /g/<group>][/settings][/-/<piece>][?app=<app> | ?view=<view>]
+/w/<pi>/<…>/<ws>[/t/<thing> | /p/<person> | /g/<group>][/settings][/-/<piece>][?app=<app> | ?view=<view>]
 /at/w/<ws>[/t/<thing> | /p/<person> | /g/<group>][/settings][/-/<piece>][?from=<app> | ?app=<app> | ?view=<view>]
 …[?|&]modal=<id>[/<segment>…]                              after any of them, last: a modal route over that page
 ```
@@ -8900,29 +8900,29 @@ without that app or view (not installed, not let in) falls back by the order.
 | home, the owner's Plugins app (the chrome's, unlisted) | `/?app=pi.chrome.plugins` |
 | the Plugins app's Policy page | `/-/policy?app=pi.chrome.plugins` |
 | the Plugins app, the view of plugin `acme.polls`, then its topic `getting-started` | `/-/plugin/acme.polls?app=pi.chrome.plugins`, `/-/plugin/acme.polls/topic/getting-started?app=pi.chrome.plugins` |
-| the coding app on Deploy fix, its checklist focused in its area | `/w/<a-pi>/<webshop>/<deploy-fix>/-/~thing/<checklist>?app=pi.coding.app` |
-| the coding app on Deploy fix, Files focused in its area at `src/app.ts` | `/w/<a-pi>/<webshop>/<deploy-fix>/-/~side/pi.files.pane/<machine>/home/anna/webshop/src/app.ts?app=pi.coding.app` |
-| the same, the pane showing subagent `2`'s files (a conversation's key before the spot; a piece without one is the view's conversation) | `/w/<a-pi>/<webshop>/<deploy-fix>/-/~side/pi.files.pane/2/<machine>/home/anna/worktrees/webshop-fix/src/app.ts?app=pi.coding.app` |
-| the coding app on Deploy fix, Changes focused, showing subagent `2`'s repository | `/w/<a-pi>/<webshop>/<deploy-fix>/-/~side/pi.vcs.changes/2?app=pi.coding.app` |
-| the same on a Windows machine, at `C:\Users\anna\webshop\src\app.ts` (its drive a segment of its own) | `/w/<a-pi>/<webshop>/<deploy-fix>/-/~side/pi.files.pane/<machine>/C:/Users/anna/webshop/src/app.ts?app=pi.coding.app` |
-| a file on a share, `\\nas\docs\100%\a.md` (its root a segment of its own; in a segment a `\` is `%5C` and a `%` `%25`, then percent-encoded as every segment is, so Chord's router takes it and a reload reads it back) | `/w/<a-pi>/<webshop>/<deploy-fix>/-/~side/pi.files.pane/<machine>/%255C%255Cnas%255Cdocs/100%2525/a.md?app=pi.coding.app` |
-| Deploy fix's own view, no app | `/w/<a-pi>/<webshop>/<deploy-fix>?view=pi.transcript.session` |
-| Kim's invite link to Deploy fix, after the page resolved what draws | `/w/<a-pi>/<webshop>/<deploy-fix>?app=pi.coding.app` |
-| Board from Switch app at Deploy fix | `/w/<a-pi>/<webshop>/<deploy-fix>?app=acme.board.app` |
-| Deploy fix's Settings face in the coding app | `/w/<a-pi>/<webshop>/<deploy-fix>/-/~settings?app=pi.coding.app` |
-| Deploy fix's Settings face where no app on its path declares a Settings piece | `/w/<a-pi>/<webshop>/<deploy-fix>/settings` |
-| the OpenAI login's Settings face in A-Pi | `/w/<a-pi>/t/<openai>/settings` |
-| Anna's own modal route at her sign-ins, over Deploy fix in the coding app | `/w/<a-pi>/<webshop>/<deploy-fix>?app=pi.coding.app&modal=pi.chrome.me/sign-ins` |
+| the coding app on Deploy fix, its checklist focused in its area | `/w/<pi>/<webshop>/<deploy-fix>/-/~thing/<checklist>?app=pi.coding.app` |
+| the coding app on Deploy fix, Files focused in its area at `src/app.ts` | `/w/<pi>/<webshop>/<deploy-fix>/-/~side/pi.files.pane/<machine>/home/anna/webshop/src/app.ts?app=pi.coding.app` |
+| the same, the pane showing subagent `2`'s files (a conversation's key before the spot; a piece without one is the view's conversation) | `/w/<pi>/<webshop>/<deploy-fix>/-/~side/pi.files.pane/2/<machine>/home/anna/worktrees/webshop-fix/src/app.ts?app=pi.coding.app` |
+| the coding app on Deploy fix, Changes focused, showing subagent `2`'s repository | `/w/<pi>/<webshop>/<deploy-fix>/-/~side/pi.vcs.changes/2?app=pi.coding.app` |
+| the same on a Windows machine, at `C:\Users\anna\webshop\src\app.ts` (its drive a segment of its own) | `/w/<pi>/<webshop>/<deploy-fix>/-/~side/pi.files.pane/<machine>/C:/Users/anna/webshop/src/app.ts?app=pi.coding.app` |
+| a file on a share, `\\nas\docs\100%\a.md` (its root a segment of its own; in a segment a `\` is `%5C` and a `%` `%25`, then percent-encoded as every segment is, so Chord's router takes it and a reload reads it back) | `/w/<pi>/<webshop>/<deploy-fix>/-/~side/pi.files.pane/<machine>/%255C%255Cnas%255Cdocs/100%2525/a.md?app=pi.coding.app` |
+| Deploy fix's own view, no app | `/w/<pi>/<webshop>/<deploy-fix>?view=pi.transcript.session` |
+| Kim's invite link to Deploy fix, after the page resolved what draws | `/w/<pi>/<webshop>/<deploy-fix>?app=pi.coding.app` |
+| Board from Switch app at Deploy fix | `/w/<pi>/<webshop>/<deploy-fix>?app=acme.board.app` |
+| Deploy fix's Settings face in the coding app | `/w/<pi>/<webshop>/<deploy-fix>/-/~settings?app=pi.coding.app` |
+| Deploy fix's Settings face where no app on its path declares a Settings piece | `/w/<pi>/<webshop>/<deploy-fix>/settings` |
+| the OpenAI login's Settings face in A-Pi | `/w/<pi>/t/<openai>/settings` |
+| Anna's own modal route at her sign-ins, over Deploy fix in the coding app | `/w/<pi>/<webshop>/<deploy-fix>?app=pi.coding.app&modal=pi.chrome.me/sign-ins` |
 
 The ids are the full names, as they are, in a query value and inside a path segment (section 2, "Names"): Board above
-reads `/w/<a-pi>/<webshop>/<deploy-fix>?app=acme.board.app`.
+reads `/w/<pi>/<webshop>/<deploy-fix>?app=acme.board.app`.
 
 ### Modal routes
 
 **Problem.** Some screens belong over whatever page shows, not in its place: the person's own settings (their profile,
 preferences and sign-ins), opened from the account, must not take Anna away from the session she was in, and a reload,
 Back and a copied link must still show them. Example: Anna on Deploy fix in the coding app picks her name: the address
-becomes `/w/<a-pi>/<webshop>/<deploy-fix>?app=pi.coding.app&modal=pi.chrome.me`, the session under it renders nothing
+becomes `/w/<pi>/<webshop>/<deploy-fix>?app=pi.coding.app&modal=pi.chrome.me`, the session under it renders nothing
 anew, its transcript keeps its place; she picks Sign-ins (in place), reloads (the same), and one Back leaves her on the
 session as it was.
 
@@ -9168,7 +9168,7 @@ order), so Home names none of them: the onboarding
 plugin adds Show me around there. Before all of this, a new A-Pi's first start opens
 with the A-Pi Roam intro (`intro.tsx`):
 when home opens for A-Pi's owner present in A-Pi while that same list is complete and lists no provider (the first run will
-show), github.com/DaniK-51/a-pi's block logo is built from the corners into "A-Pi" at its old size and place (about 2.2 seconds), takes the
+show), pi.dev's block logo is built from the corners into "A-Pi" at its old size and place (about 2.2 seconds), takes the
 A-Pi symbol's colors, then glides and shrinks onto the first run's hero symbol (750 ms), where the hero's own symbol takes
 over; "ROAM" appears a letter at a time as the hero's own wordmark (the brand's lettering, outlines drawn from path data
 in the logo tokens' colors, no font), and the first run's entrance follows (the hero waits in the middle of the view
@@ -10660,7 +10660,7 @@ What is still to decide, with whom, and the problem each decision solves.
 1. **The things layer:**
    - interfaces (`defineInterface`, `thingInterface`, `thingAs`, the interface-wide parts and headings) and kinds
      implementing them; workspace kinds (`defineWorkspace`) with workspaces out of `pi.things.things`;
-     the `pi.things.a-pi` and `pi.sessions.session` workspace kinds;
+     the `pi.things.pi` and `pi.sessions.session` workspace kinds;
    - the agent thing on the server owning the session's data, `SessionAccess`, the worker's route checks and fenced
      `OwnAgent` reports ([ERNDL-1250](https://linear.app/earendil/issue/ERNDL-1250));
    - workspace views and their choice; roles (section 11: rows, rungs, Private, Share); the
@@ -10696,7 +10696,7 @@ config file for its owner, so a plugin never finds, watches or parses its own.
 
 | Layer | Linux | macOS | Windows |
 | --- | --- | --- | --- |
-| `admin` (device policy) | `/etc/a-pi/<name>`, then `/etc/a-pi/<stem>.d/*.json` by name | `/Library/Application Support/A-Pi/<name>`, `…/<stem>.d/*.json`; for `pi.json` then managed preferences `com.earendil.a-pi`, key `Policy` | for `pi.json` only `HKLM\SOFTWARE\Policies\A-Pi`, value `Policy` (a REG_SZ), read at the start, each apply and `check` |
+| `admin` (device policy) | `/etc/a-pi/<name>`, then `/etc/a-pi/<stem>.d/*.json` by name | `/Library/Application Support/A-Pi/<name>`, `…/<stem>.d/*.json`; for `pi.json` then managed preferences `com.earendil.pi`, key `Policy` | for `pi.json` only `HKLM\SOFTWARE\Policies\A-Pi`, value `Policy` (a REG_SZ), read at the start, each apply and `check` |
 | `a-pi` | the A-Pi's config folder (`~/.config/a-pi/server/<name>/`, `--dir`'s folder) | same | same |
 
 `organization` (Radius's document, later) sits between them in `ConfigLayer`; nothing produces it yet. Within a layer a
@@ -10720,7 +10720,7 @@ trailing commas; `json` (a-pi's `mcp.json`) is plain. A BOM is dropped, an empty
 ```ts
 type ConfigState<T, A> = {
   name: string; generation: ConfigGeneration;
-  layers: { admin: LayerRead<A>; a-pi: LayerRead<T> };
+  layers: { admin: LayerRead<A>; pi: LayerRead<T> };
   problems: ConfigProblem[];            // value-free: source, pointer or line and column, kind, text, what was done
 };
 type LayerRead<T> =
@@ -10789,7 +10789,7 @@ checked):
 ```jsonc
 // ~/.config/a-pi/server/default/pi.json: open where the base owns a section; an unknown key is dropped and reported,
 // a restriction ("make", "allow", "deny", "ownFolder", "allowSources", "required") is "only device policy may restrict"
-{ "$schema": "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam.schema.json", "port": 9000, "host": "127.0.0.1",
+{ "$schema": "https://pi.dev/schemas/pi-roam.schema.json", "port": 9000, "host": "127.0.0.1",
   "plugins": { "sources": [], "off": ["pi.ssh"], "on": [], "updateChecks": true },
   "kinds": { "pi.tools.coding": { "value": { "disabled": ["bash"] }, "lock": true } } }
 // /etc/a-pi/pi.json: closed (a typo refuses the start), validated whole on every read
@@ -10882,8 +10882,8 @@ the device policy's files now would change at the next start: `same`, `changed` 
   check waits for every one. `check` exits 1 for a problem, an entry not applied or held, or an owner not heard.
   `--json`: `{ "v": 1, "files": ConfigFileReport[], "checked", "pending" }`, stable. The agents read the same through
   `pi__control__plugins__config` (section 6).
-- **Published schemas** (`apps/roam/schemas/`, generated by `npm run generate:schemas`, shipped, served by github.com/DaniK-51/a-pi):
-  `a-pi-roam.schema.json` (a A-Pi's `pi.json`), `a-pi-roam-admin.schema.json` (the device policy's) and
+- **Published schemas** (`apps/roam/schemas/`, generated by `npm run generate:schemas`, shipped, served by pi.dev):
+  `a-pi-roam.schema.json` (an A-Pi's `pi.json`), `a-pi-roam-admin.schema.json` (the device policy's) and
   `a-pi-roam-keys.schema.json` (a `keybindings.json` of either layer, the strict shape of its entries), each taking
   `$schema`; `a-pi-roam-plugin.schema.json`, a plugin's `plugin.json` as written (`PluginManifestFile` in
   `src/plugin-manifest.ts`): what the manifest's reader reads without a warning, but for what depends on where the file

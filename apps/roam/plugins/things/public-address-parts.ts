@@ -1,5 +1,5 @@
 // What other plugins show where a link would work only on this device (target §10): a place registry of parts, each a
-// way another device could still reach this Pi through its plugin (a relay's address, an offer to set one up), drawn
+// way another device could still reach this A-Pi through its plugin (a relay's address, an offer to set one up), drawn
 // by `order`. A part draws nothing for a reader who can't use or act on it.
 
 import { useRegistry } from "@danik-51/a-pi-roam/v1/web";
@@ -8,7 +8,7 @@ import { thingsPlugin } from "./plugin.ts";
 
 /**
  * A part (`PlacePart`): `invite`, under an invite link that works only on this device; `device`, in "Sign in another
- * device" while the Pi has no host name of its own.
+ * device" while the A-Pi has no host name of its own.
  */
 export type PublicAddressPart = PlacePart<"invite" | "device", NoProps>;
 

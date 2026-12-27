@@ -1,11 +1,11 @@
 // The test app's page tests' world (the things plugin's `page-view.test.ts`, `page-hosting.test.ts`, the chrome's
-// `chrome-page.ts`): a test server with the test app (`test/plugins/test-app/`), a tree below Pi of A (opening with the app `roam-test-app.app`,
+// `chrome-page.ts`): a test server with the test app (`test/plugins/test-app/`), a tree below A-Pi of A (opening with the app `roam-test-app.app`,
 // its kind's `making`), its children C (with a view of its own) and O (none), N below A (opening with the nested app)
 // with a child M, and Secret beside A that nobody is in; the persons Anna (in A), Kim (only in C) and Lea (only in O),
-// made in the things store before the page signs in as one of them. Pi opens with nothing (its owner's choice): where
-// the coding plugin is kept, its starter pass set Pi's Opens with to the coding app, and the tree is set back, so the
+// made in the things store before the page signs in as one of them. A-Pi opens with nothing (its owner's choice): where
+// the coding plugin is kept, its starter pass set A-Pi's Opens with to the coding app, and the tree is set back, so the
 // test apps decide what draws. What a case adds (things, people, ticks, a rename) it writes through the real store
-// (`StoreWrites`), which the World serves to the page's lists and `Locate` as in a Pi.
+// (`StoreWrites`), which the World serves to the page's lists and `Locate` as in an A-Pi.
 
 import assert from "node:assert/strict";
 import {
@@ -122,7 +122,7 @@ export async function paging(
 }
 
 /**
- * Waits until every registered kind's seeded thing is made in Pi (a seed is made a moment after its kind registers):
+ * Waits until every registered kind's seeded thing is made in A-Pi (a seed is made a moment after its kind registers):
  * a row that came later would move what a case presses.
  */
 async function seeded(page: OpenedPage): Promise<void> {
@@ -144,7 +144,7 @@ export function personOf(tree: Tree, who: Who) {
 }
 
 /**
- * Pi opening with nothing, once the coding plugin's starter pass (at its own start) set it to the coding app: so the
+ * A-Pi opening with nothing, once the coding plugin's starter pass (at its own start) set it to the coding app: so the
  * test apps decide what draws (see the file's head).
  */
 async function piOpensWithNothing(store: TestThings, ctx: Context): Promise<void> {

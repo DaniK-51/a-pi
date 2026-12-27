@@ -1,4 +1,4 @@
-// The access report (Rule 1, `docs/radius-sharing.md`): who may reach this Pi through Radius, computed here and sent
+// The access report (Rule 1, `docs/radius-sharing.md`): who may reach this A-Pi through Radius, computed here and sent
 // to Radius whole (`PUT /v1/servers/<server>/access`) at every connect and every change while the link is kept. A
 // failed report is repaired by the next change or connect; nothing retries on its own.
 //
@@ -58,7 +58,7 @@ export async function keepReported(
 		await putAccess(access, sent.connects.server, set, context).then(
 			() => committed(set),
 			(error: unknown) => {
-				if (!context.abortSignal?.aborted) reportError("radius: reporting who may reach this Pi", error, context);
+				if (!context.abortSignal?.aborted) reportError("radius: reporting who may reach this A-Pi", error, context);
 			},
 		);
 	}
@@ -73,7 +73,7 @@ export async function putAccess(
 ): Promise<void> {
 	if (set.users.length > USERS_MAX || set.admissions.length > ADMISSIONS_MAX) {
 		reportError(
-			"radius: more people may reach this Pi than Radius takes; the first are reported",
+			"radius: more people may reach this A-Pi than Radius takes; the first are reported",
 			new Error(`${set.users.length} users, ${set.admissions.length} admissions`),
 			context,
 		);

@@ -13,14 +13,14 @@ import { chatMentions, digestText, mentionsOwnAgent } from "../chat.ts";
 const SESSION = ids.session("robot");
 
 /** A mention of `type` naming `subject`, labelled `label`, at the said text's start. */
-function placed(type: string, subject: unknown, label = "Pi"): PlacedMention {
+function placed(type: string, subject: unknown, label = "A-Pi"): PlacedMention {
 	return { type: type as MentionTypeName, subject, label, at: 0, end: label.length + 1 };
 }
 
 describe("a chat message that mentions the session's own agent", () => {
 	it("goes to the agent; another session's agent, a person or a subject the type refuses does not", () => {
 		const own = placed(PartyMention.name, { kind: "agent", session: SESSION });
-		assert.equal(mentionsOwnAgent([own], SESSION), true, "@Pi of this session");
+		assert.equal(mentionsOwnAgent([own], SESSION), true, "@A-Pi of this session");
 		assert.equal(
 			mentionsOwnAgent([placed(PartyMention.name, { kind: "agent", session: ids.session("other") })], SESSION),
 			false,

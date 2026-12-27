@@ -60,8 +60,8 @@ export const MySignIns = signInPlugin.remote("mine", {
 		/**
 		 * A new device link for the caller, made on their page at `origin` (`location.origin`): `url`, which signs one
 		 * browser in as them once within 10 minutes (until `expiresAt`), replacing their previous unused one. At the
-		 * page's origin when it is one of the Pi's host names besides loopback (its public address), else at the first
-		 * of them, else at the page's loopback origin; refused (`linkNoAddress`) on a page a relay serves when the Pi
+		 * page's origin when it is one of the A-Pi's host names besides loopback (its public address), else at the first
+		 * of them, else at the page's loopback origin; refused (`linkNoAddress`) on a page a relay serves when the A-Pi
 		 * has no host name.
 		 */
 		linkDevice: method(obj({ origin: str({ min: 1 }) }), obj({ url: str(), expiresAt: EpochMs })),
@@ -75,7 +75,7 @@ export const PersonSignIns = obj({ person: PersonId, count: int({ min: 1 }), las
 export type PersonSignIns = Static<typeof PersonSignIns>;
 
 /**
- * Every person's sign-ins in a few words, for the owners (This Pi's All people, target §10): one row per person with
+ * Every person's sign-ins in a few words, for the owners (This A-Pi's All people, target §10): one row per person with
  * at least one sign-in, live, by person id (a person with none has no row), a whole list (a sign-in's use changes
  * its person's row alone); and ending a person's sign-ins. Owners only (`admitOwner`): any other caller is denied.
  */

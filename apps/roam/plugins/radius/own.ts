@@ -79,7 +79,7 @@ export const RadiusTargets = radiusPlugin.remote("targets", {
 	methods: { target: method(undefined, RadiusTarget) },
 });
 
-/** a-pi-ai's id of the Radius provider: the Pi's sign-in's, and the request code of Radius's models in Pi. */
+/** a-pi-ai's id of the Radius provider: the A-Pi's sign-in's, and the request code of Radius's models in A-Pi. */
 // a-pi-ai's provider id, written out here once: the brand is made here.
 export const RADIUS_PROVIDER = "radius" as ProviderTypeId;
 
@@ -93,8 +93,8 @@ export const LOGIN_FLOW = flowOf(RadiusAccount);
 export const SETTINGS = { kind: "settings" } as const;
 
 /**
- * The caller's own link to Radius: none, or linked (one of their identities is a Radius account at this Pi's gateway)
- * with the address of that account's settings at Radius (`null` where the Pi knows no Radius shell of its gateway).
+ * The caller's own link to Radius: none, or linked (one of their identities is a Radius account at this A-Pi's gateway)
+ * with the address of that account's settings at Radius (`null` where the A-Pi knows no Radius shell of its gateway).
  */
 export const RadiusLink = union([
 	obj({ kind: lit("none") }),

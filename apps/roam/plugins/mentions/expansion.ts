@@ -214,7 +214,8 @@ async function expandOne(
 	bound: Context,
 	send: Context,
 ): Promise<Expanded> {
-	if (entry === undefined) return { kind: "failed", reason: `this Pi has no mention type ${agentKind(mention.type)}` };
+	if (entry === undefined)
+		return { kind: "failed", reason: `this A-Pi has no mention type ${agentKind(mention.type)}` };
 	try {
 		// Checked against its type's schema (`expand`): a subject of the type's own.
 		const subject = mention.subject as JsonValue;

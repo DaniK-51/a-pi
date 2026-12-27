@@ -1,7 +1,7 @@
 // The docs plugin's switch reaches the prompt (`worker.ts`), end to end on a test server with a real session worker
 // routed by its runner and a faux model provider: the conversation's first request carries the `identity` section; the
 // docs plugin switched off (`ServerRuntime.plugins.change`, as the Plugins page's switch), the next request's system
-// entry removes it; switched on again, one entry adds it back. Its line naming Pi Roam's code follows the agents' Work on
+// entry removes it; switched on again, one entry adds it back. Its line naming A-Pi Roam's code follows the agents' Work on
 // This device: This device hidden in the session, the next request's entry gives the section without it; shown again,
 // with it. Read from the session's main conversation as its owner.
 //
@@ -132,7 +132,7 @@ async function showDevice(shown: boolean): Promise<void> {
 /** The section as the conversation's system entry carries it, the agents holding Work on This device. */
 const IDENTITY = `<identity>\n${IDENTITY_TEXT}\n\n${codeText(PI_ROAM_CODE)}\n</identity>`;
 
-/** The section without Pi Roam's code, the agents holding no Work on This device. */
+/** The section without A-Pi Roam's code, the agents holding no Work on This device. */
 const NO_CODE = `<identity>\n${IDENTITY_TEXT}\n</identity>`;
 
 describe("the docs plugin's switch", () => {
@@ -150,7 +150,7 @@ describe("the docs plugin's switch", () => {
 });
 
 describe("This device's Work", () => {
-	it("takes Pi Roam's code out of the section while the agents hold no Work there, and puts it back", async () => {
+	it("takes A-Pi Roam's code out of the section while the agents hold no Work there, and puts it back", async () => {
 		await showDevice(false);
 		assert.deepEqual(identityChanges(await ask("four", "Four.")).slice(3), [NO_CODE], "hidden: without the code");
 		await showDevice(true);

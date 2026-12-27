@@ -2,7 +2,7 @@
 // (`things-page.tsx`: the things probe), counted from the frames the page sends: each object it reads held once,
 // however many of its parts read it, a party's sheet over it too. And without the workspace's Rename (a Participant) its
 // name is text and Opens with read only. In a browser (`settings-manage.test.ts`, `settings-opens-with.test.ts`):
-// Delete and This Pi on the real store, and what Opens with offers and sets (ERNDL-1768).
+// Delete and This A-Pi on the real store, and what Opens with offers and sets (ERNDL-1768).
 // roam-test: plugins test/plugins/test-app
 
 import assert from "node:assert/strict";
@@ -13,7 +13,7 @@ import testApp from "../../../test/plugins/test-app/web.tsx";
 import { FACE, sheetOf } from "./share-selectors.ts";
 import { present, thingsPage } from "./things-page.tsx";
 
-/** Team's Settings for Anna with role `as` there, Team holding Plan; Lamp from Pi above, and an app to open with. */
+/** Team's Settings for Anna with role `as` there, Team holding Plan; Lamp from A-Pi above, and an app to open with. */
 const opened = (as: "editor" | "participant") =>
 	thingsPage({ as, facets: [{ name: "test-app", facet: testApp }] }, async ({ pi, thing }) => {
 		await thing(DocumentKind, "Lamp", pi);
@@ -33,7 +33,7 @@ const FACE_HOLDS: readonly string[] = [
 	"pi.things.locate",
 	// Things and Disabled here: the one listing.
 	"pi.things.managed-things-list",
-	// Whether the reader is an owner (This Pi).
+	// Whether the reader is an owner (This A-Pi).
 	"pi.things.me",
 	// Page-wide: the public base for Copy link.
 	"pi.things.public-base",

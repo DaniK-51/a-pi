@@ -58,7 +58,7 @@ import { BackupStore } from "./store.ts";
 
 /**
  * Every live session, in id order (no sort keys: the key's order, stable for paging): what the catch-up walks, held as
- * the server under Pi.
+ * the server under A-Pi.
  */
 const LiveSessions = backupPlugin.selection("live-sessions", {
 	kinds: [SessionWorkspace],
@@ -268,7 +268,7 @@ export function serveCatchUp(host: FacetHost<PiRoamPrincipal>): void {
 		const runtime = self.registry(ServerRuntime);
 		self.onLive(async (ctx) => {
 			let running: { readonly cancel: () => void } | undefined;
-			// Until a run after the server started went through, the sessions given up are tried once more: a Pi update
+			// Until a run after the server started went through, the sessions given up are tried once more: an A-Pi update
 			// may fix the cause. A run cancelled (both watches call back at the start) leaves them for the next.
 			let retriedGivenUp = false;
 			/** Starts a run anew: the one going on stops first (a new target, a default turned off). */
@@ -397,7 +397,7 @@ const CATCH_UP_SCREEN = backupPlugin.id("catch-up");
  * Walks `LiveSessions` as the server, a page at a time: holds its list for the walk, hands `page` the sessions after
  * the last page's (each once), reading the list again after each page (a session that became live meanwhile, after the
  * last one handed over, is the next page's), asks `more` only once no loaded row is left and the list says more follow;
- * ends when nothing is left, `page` answers false or `context` aborts, letting go of the list. A Pi without the
+ * ends when nothing is left, `page` answers false or `context` aborts, letting go of the list. An A-Pi without the
  * sessions plugin lists none.
  */
 export async function walkLiveSessions(

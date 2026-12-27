@@ -1,10 +1,10 @@
-// A a-pi-ai provider's live catalog (`provider-catalog.ts`): a-pi-ai's shipped models with github.com/DaniK-51/a-pi's catalog over them,
+// An a-pi-ai provider's live catalog (`provider-catalog.ts`): a-pi-ai's shipped models with pi.dev's catalog over them,
 // fetched from the server's catalog origin (a stand-in here: the provider's path, the types and a-pi-ai's version, its
 // User-Agent) when nothing is saved, saved in the cache directory and read from there when the object activates (no
-// fetch while the saved one is fresh), revalidated with its ETag once stale; a catalog github.com/DaniK-51/a-pi no longer has (404) gone
+// fetch while the saved one is fresh), revalidated with its ETag once stale; a catalog pi.dev no longer has (404) gone
 // at once, as an empty list (a catalog with no models) does; a failed check (an error, a non-empty answer with nothing
 // usable) keeps the last catalog, its file and its time, and waits a quarter of an hour while there is no catalog at
-// all, else four hours, also when only its save failed; models Pi Roam can't use left out of github.com/DaniK-51/a-pi's answer and of the
+// all, else four hours, also when only its save failed; models A-Pi Roam can't use left out of pi.dev's answer and of the
 // file, each id listed once; an unreadable file counts as missing; only built-in providers but Radius are fetched, and
 // nothing while the server fetches no catalog; an account's models follow the catalog live, and its cut (a provider
 // that cuts, as Copilot) is made from the live catalog at sign-in and at a token's rotation. A Refresh (`refresh`, a
@@ -60,7 +60,7 @@ afterEach(async () => {
 	await stand.close();
 });
 
-/** A chat model of github.com/DaniK-51/a-pi's catalog of Anthropic. */
+/** A chat model of pi.dev's catalog of Anthropic. */
 function remoteModel(id: string, name = id) {
 	return {
 		id,
@@ -136,7 +136,7 @@ const fresh = () => ({
 	etag: '"saved"',
 });
 
-/** Waits until `ref`'s catalog, never saved, was checked (github.com/DaniK-51/a-pi's 404 saved). */
+/** Waits until `ref`'s catalog, never saved, was checked (pi.dev's 404 saved). */
 async function checkedOnce(ref: Reference<typeof ProviderCatalog>): Promise<void> {
 	await until(ref.refreshedAt, ({ kind }) => kind === "refreshed", within("the first check", context));
 }
@@ -152,7 +152,7 @@ function refreshFailed(refresh: Promise<unknown>): Promise<void> {
 }
 
 describe("the catalog", () => {
-	it("fetches github.com/DaniK-51/a-pi's catalog when nothing is saved, and lays it over the shipped models", async () => {
+	it("fetches pi.dev's catalog when nothing is saved, and lays it over the shipped models", async () => {
 		stand.answer = () => catalog([remoteModel("claude-catalog-new")]);
 		await holdingCatalog(async (ref) => {
 			const shipped = idsOf(ref);
@@ -175,14 +175,10 @@ describe("the catalog", () => {
 			shipped = idsOf(ref);
 		});
 		const replaced = shipped[0]!;
-		stand.answer = () => catalog([remoteModel(replaced, "Renamed by github.com/DaniK-51/a-pi")], '"two"');
+		stand.answer = () => catalog([remoteModel(replaced, "Renamed by pi.dev")], '"two"');
 		await holdingCatalog(async (ref) => {
 			await ref.refresh({}, context);
-			assert.equal(
-				infosOf(ref.models.value)[0]?.name,
-				"Renamed by github.com/DaniK-51/a-pi",
-				"the renamed model in its place",
-			);
+			assert.equal(infosOf(ref.models.value)[0]?.name, "Renamed by pi.dev", "the renamed model in its place");
 			assert.deepEqual(idsOf(ref), shipped, "the same models in the same order");
 		});
 	});
@@ -235,7 +231,7 @@ describe("the catalog", () => {
 		assert.equal(stand.requests[0]?.headers["if-none-match"], '"saved"');
 	});
 
-	it("removes a catalog github.com/DaniK-51/a-pi no longer has (404) at once, and saves it as none", async () => {
+	it("removes a catalog pi.dev no longer has (404) at once, and saves it as none", async () => {
 		stand.answer = () => catalog([remoteModel("claude-catalog-new")]);
 		await holdingCatalog(async (ref) => {
 			await hasModel(ref, "claude-catalog-new");
@@ -246,7 +242,7 @@ describe("the catalog", () => {
 			const after = ref.refreshedAt.value;
 			assert.ok(
 				after.kind === "refreshed" && before.kind === "refreshed" && after.at >= before.at,
-				"github.com/DaniK-51/a-pi answered",
+				"pi.dev answered",
 			);
 		});
 		const file = (await saved()) as { models: unknown[]; etag?: string; lastModified?: number };
@@ -278,7 +274,7 @@ describe("the catalog", () => {
 			const after = ref.refreshedAt.value;
 			assert.ok(
 				after.kind === "refreshed" && before.kind === "refreshed" && after.at >= before.at,
-				"github.com/DaniK-51/a-pi answered",
+				"pi.dev answered",
 			);
 		});
 		const file = (await saved()) as { models: unknown[]; etag?: string; lastModified?: number };
@@ -299,7 +295,7 @@ describe("the catalog", () => {
 		assert.deepEqual(await saved(), entry, "nothing written");
 	});
 
-	it("waits before the next check when a check's save failed, using what github.com/DaniK-51/a-pi answered", async () => {
+	it("waits before the next check when a check's save failed, using what pi.dev answered", async () => {
 		const folder = join(s.cacheDir, "models");
 		await mkdir(folder, { recursive: true });
 		// Read-only: every save fails.
@@ -318,7 +314,7 @@ describe("the catalog", () => {
 		}
 	});
 
-	it("leaves out a model of github.com/DaniK-51/a-pi's answer that Pi Roam can't use, and lists each id once", async () => {
+	it("leaves out a model of pi.dev's answer that A-Pi Roam can't use, and lists each id once", async () => {
 		stand.answer = () =>
 			catalog([
 				remoteModel("claude-good", "First"),
@@ -362,7 +358,7 @@ describe("the catalog", () => {
 		});
 	});
 
-	it("leaves out a model of the saved file that Pi Roam can't use", async () => {
+	it("leaves out a model of the saved file that A-Pi Roam can't use", async () => {
 		await save({ ...fresh(), models: [remoteModel("claude-saved"), { id: "claude-broken" }, "no model"] });
 		await holdingCatalog(async (ref) => {
 			assert.ok(idsOf(ref).includes("claude-saved"), "the rest of the file used");
@@ -370,7 +366,7 @@ describe("the catalog", () => {
 		});
 	});
 
-	it("lists a model of a shipped id once, also when github.com/DaniK-51/a-pi lists it twice", async () => {
+	it("lists a model of a shipped id once, also when pi.dev lists it twice", async () => {
 		let shipped: string[] = [];
 		await holdingCatalog(async (ref) => {
 			shipped = idsOf(ref);
@@ -425,11 +421,7 @@ describe("a Refresh", () => {
 			const before = ref.refreshedAt.value;
 			await ref.refresh({}, context);
 			assert.equal(stand.requests.length, 1, "the Refresh's check alone");
-			assert.equal(
-				stand.requests[0]?.headers["if-none-match"],
-				'"saved"',
-				"the Refresh asked github.com/DaniK-51/a-pi",
-			);
+			assert.equal(stand.requests[0]?.headers["if-none-match"], '"saved"', "the Refresh asked pi.dev");
 			assert.ok(idsOf(ref).includes("claude-catalog-new"), "the new catalog at once");
 			const after = ref.refreshedAt.value;
 			assert.ok(after.kind === "refreshed" && before.kind === "refreshed" && after.at > before.at, "its time moved");
@@ -490,11 +482,7 @@ describe("an account", () => {
 			async (ctx) => {
 				const account = await ctx.get(ModelProviderAccount, { provider: thing, providerType: ANTHROPIC });
 				const model = own.model("claude-catalog-new");
-				assert.equal(
-					await account.definition({ model }, ctx),
-					null,
-					"the shipped models while github.com/DaniK-51/a-pi answers",
-				);
+				assert.equal(await account.definition({ model }, ctx), null, "the shipped models while pi.dev answers");
 				gate.resolve();
 				const ref = await ctx.get(Anthropic.contract, { workspace: s.pi, thing });
 				await modelListed(ref.models, "claude-catalog-new", ctx);
@@ -542,7 +530,7 @@ describe("an account's cut", () => {
 		),
 	};
 
-	/** github.com/DaniK-51/a-pi's catalog of Copilot: one model an account may use, one it may not. */
+	/** pi.dev's catalog of Copilot: one model an account may use, one it may not. */
 	const copilotCatalog = () =>
 		catalog([
 			{ ...remoteModel("allowed-new"), provider: "github-copilot" },
@@ -585,7 +573,7 @@ describe("an account's cut", () => {
 
 	it("is made again from the live catalog at a token's rotation", async () => {
 		const thing = await signedIn(EXPIRED);
-		assert.deepEqual(await cutOf(thing), ["allowed-shipped"], "github.com/DaniK-51/a-pi has no catalog yet");
+		assert.deepEqual(await cutOf(thing), ["allowed-shipped"], "pi.dev has no catalog yet");
 		stand.answer = copilotCatalog;
 		await holdingCatalog(async (ref) => {
 			await ref.refresh({}, context);

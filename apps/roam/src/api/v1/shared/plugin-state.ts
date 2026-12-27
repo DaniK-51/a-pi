@@ -31,10 +31,10 @@ export const AppliedHost = union([
 /** What one host of an apply did (see `AppliedHost`). */
 export type AppliedHost = Static<typeof AppliedHost>;
 
-/** Pi Roam's bases: the page's base bundle, the server's own code, the session workers' base. */
+/** A-Pi Roam's bases: the page's base bundle, the server's own code, the session workers' base. */
 export const ServerBase = oneOf("web", "server", "worker");
 
-/** Pi Roam's bases (see `ServerBase`). */
+/** A-Pi Roam's bases (see `ServerBase`). */
 export type ServerBase = Static<typeof ServerBase>;
 
 /**
@@ -80,7 +80,7 @@ export type ApplyScope = Static<typeof ApplyScope>;
  * the host that reported it), the step that stopped it, the base files that need a restart, whether every base was
  * compared, what it rolled out when it was targeted (`scope`; absent: Apply, every pending edit; a record from before
  * scopes reads so), and the folder plugins' installs Apply left marked (`installs`, by Chord name: `waiting` for the
- * author's `npm install`, which npm's lockfiles don't show yet; `restart`, which only a restart of Pi loads, their
+ * author's `npm install`, which npm's lockfiles don't show yet; `restart`, which only a restart of A-Pi loads, their
  * install top listing `chord.external` packages; absent for a targeted apply, which accepts no install).
  */
 export const ApplyRecord = obj({
@@ -172,7 +172,7 @@ export function switchedOff(current: PluginSwitch | null): boolean {
 }
 
 /**
- * What a shadowed folder is shadowed by: the Pi's own copy of its name as a row (its Chord name and root), or the more
+ * What a shadowed folder is shadowed by: the A-Pi's own copy of its name as a row (its Chord name and root), or the more
  * specific copy's discovery problem (its path: a broken repository, nothing to link).
  */
 export const ShadowedBy = union([
@@ -193,7 +193,7 @@ export function shadowedInStack(plugin: PluginPath, by: ShadowedBy): boolean {
 }
 
 /**
- * The selection's verdict on a folder's files: chosen; shadowed by the Pi's own copy of its name (a copy in the shared
+ * The selection's verdict on a folder's files: chosen; shadowed by the A-Pi's own copy of its name (a copy in the shared
  * plugin folder: no problem); or refused (why). On and off are the switch's.
  */
 export const PluginVerdict = union([
@@ -335,7 +335,7 @@ export const Artifact = union([
 /** What a plugin source resolved to (see `Artifact`). */
 export type Artifact = Static<typeof Artifact>;
 
-/** Where a plugin source is listed: the admin's file, the Pi's `pi.json`, or the app's own list. */
+/** Where a plugin source is listed: the admin's file, the A-Pi's `pi.json`, or the app's own list. */
 export const SourceLayer = oneOf("admin", "file", "app");
 
 /** Where a plugin source is listed (see `SourceLayer`). */
@@ -361,7 +361,7 @@ export function shownVersion(artifact: Artifact): string {
 
 /**
  * What a plugin source's last update check found: nothing newer, an update (and a newer version beside it that this
- * Pi can't run), only a newer version this Pi can't run (`needs`: the Pi Roam version range it asks for), or a failed
+ * A-Pi can't run), only a newer version this A-Pi can't run (`needs`: the A-Pi Roam version range it asks for), or a failed
  * check.
  */
 export const UpdateCheck = union([
@@ -446,7 +446,7 @@ export type PluginRowKey = Static<typeof PluginRowKey>;
 /**
  * Check again on one plugin folder, answered: applied (a targeted apply of that folder and the folders claiming its
  * name, its record's number), or refused, nothing built: the name moved to another folder since it was applied or
- * moved while it was checked, two folders claim it, only a copy the Pi's own shadows holds it, or the folder is no
+ * moved while it was checked, two folders claim it, only a copy the A-Pi's own shadows holds it, or the folder is no
  * longer listed. Each of those is a full Apply's.
  */
 export const RecheckAnswer = union([

@@ -2,7 +2,7 @@
 // against a fake MCP server with its own OAuth authorization server (`oauth-server.ts`). A server answering 401 waits
 // for a sign-in, started only through the server (Edit: not a Viewer, not a page naming it); the flow follows the
 // server's challenge, refuses clear text off this machine and a server without a web address, and is completed by the
-// browser's return to Pi's loopback address or by the address the person pastes, and stopped when the server's address
+// browser's return to A-Pi's loopback address or by the address the person pastes, and stopped when the server's address
 // changes while the person is at the authorization server; `signIn` keeps the credential in
 // Secrets and the connection sends its access token. A token run out is refreshed, the rotated tokens written back to
 // Secrets; a refresh refused asks to sign in again. `signIn` refuses an attempt for another server or another flow
@@ -67,7 +67,7 @@ beforeEach(async () => {
 	const runtime: PluginFacet<PiRoamPrincipal> = {
 		name: "pi.server",
 		facet: defineFacet((host) => {
-			// This Pi's mcp.json, absent (`standInConfig`): `McpStore` fences its keeper's writes by it.
+			// This A-Pi's mcp.json, absent (`standInConfig`): `McpStore` fences its keeper's writes by it.
 			serveConfigFiles(host);
 			host.serve(ServerRuntime, {
 				// The things plugin reads the machine, Secrets the data directory, the connection the home.
@@ -172,7 +172,7 @@ async function signInAs(
 	}
 }
 
-/** The browser returns to Pi's loopback address (the browser on Pi's machine). */
+/** The browser returns to A-Pi's loopback address (the browser on A-Pi's machine). */
 async function returning(authorization: string): Promise<void> {
 	await fetch(await browse(authorization));
 }
@@ -326,7 +326,7 @@ describe("signing in", () => {
 				context,
 			);
 			assert.equal(changed, "written");
-			// The browser comes back after the change: too late, whether Pi still listens or not.
+			// The browser comes back after the change: too late, whether A-Pi still listens or not.
 			await browse(authorization)
 				.then((back) => fetch(back))
 				.catch(() => undefined);

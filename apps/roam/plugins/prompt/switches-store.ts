@@ -1,7 +1,7 @@
 // The stores of the prompt plugin's kinds with a user and a project switch (skills, templates), and both kinds served.
 // Each thing's switches are one document keyed by the thing's id, all on until first written. Never listed, sorted or
 // searched, so a document, not a table. A store checks no caller (the things layer admits); each write passes the
-// lock check in its commit (the files may lock Pi's switches, `switches-policy.ts`). Server only.
+// lock check in its commit (the files may lock A-Pi's switches, `switches-policy.ts`). Server only.
 
 import {
 	type Ctx,

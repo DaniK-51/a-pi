@@ -99,13 +99,13 @@ export const catalog = {
 		hiddenHere: (count: number) => `ここでは無効（${formatNumber(count)}）`,
 		showHere: "有効化",
 		showHereNamed: (name: string, source: string) => `有効化：${name}（${source}）`,
-		thisPi: "このPi",
+		thisPi: "このA-Pi",
 		ownersOnly: "オーナーのみ",
 		noneFoundHere: "一致するものはありません。",
-		topFixed: "このPiの最上位です。移動やアーカイブはできません。",
+		topFixed: "このA-Piの最上位です。移動やアーカイブはできません。",
 		fixedLine: "このワークスペースの一部のため、外したり移動したりはできません。",
 		keptPi: (file: string) =>
-			`このPiの${file}で設定されています。変更または削除するには、このファイルを編集してください。`,
+			`このA-Piの${file}で設定されています。変更または削除するには、このファイルを編集してください。`,
 		keptAdmin: (file: string) => `このマシンの管理者が${file}で設定しています。`,
 		keptOrganization: (file: string) => `組織が${file}で設定しています。`,
 		blockedByPolicy: (by: string) =>
@@ -179,7 +179,7 @@ export const catalog = {
 		createLink: "リンクを作成",
 		inviteLinkAgain: "「リンクで共有」の行から再表示できます。",
 		inviteLinkLocal:
-			"このリンクはこのデバイスでのみ機能します。このPiには他のユーザーがアクセスできるアドレスがありません。",
+			"このリンクはこのデバイスでのみ機能します。このA-Piには他のユーザーがアクセスできるアドレスがありません。",
 		inviteLink: "招待リンク",
 		inviteLinkFor: (note: string) => `招待リンク（${note}）`,
 		copy: "コピー",
@@ -194,7 +194,7 @@ export const catalog = {
 		shareOf: (name: string) => `${name}を共有`,
 		peopleWithAccess: "アクセスできるユーザー",
 		shareByLink: "リンクで共有",
-		shareByLinkNote: "まだこのPiにいないユーザー向けです。リンクを持っている人は誰でも、そのロールで参加できます。",
+		shareByLinkNote: "まだこのA-Piにいないユーザー向けです。リンクを持っている人は誰でも、そのロールで参加できます。",
 		inviteByLink: (name: string) => (name === "" ? "新しいユーザーをリンクで招待" : `「${name}」をリンクで招待`),
 		newGroupNamed: (name: string) => (name === "" ? "新しいグループ" : `新しいグループ「${name}」`),
 		addPeople: "アクセス権を追加",
@@ -219,7 +219,7 @@ export const catalog = {
 		pickerAgentScope: "アクセス権はこのセッションのメインエージェントとサブエージェントに適用されます。",
 		clearRecipientSearch: "付与先の検索をクリア",
 		addAgentPrivate:
-			"エージェントの新しいアクセス権を使えるユーザーを制限するため、Piはこのセッションを非公開にします。継承されたアクセス権を保持するのは管理者のみです。",
+			"エージェントの新しいアクセス権を使えるユーザーを制限するため、A-Piはこのセッションを非公開にします。継承されたアクセス権を保持するのは管理者のみです。",
 		inviteLinkOpen: "招待リンク",
 		useInheritedFrom: (role: string, place: string) => `継承を使用（${place}の${role}）`,
 		useInheritedAbove: (role: string) => `継承を使用（${role}）`,
@@ -280,7 +280,7 @@ export const catalog = {
 		revokePeopleGroupLine: (names: readonly string[], group: string) =>
 			`${LIST.format(names)}は、このリンクで追加されたもの（そのロールと${group}のメンバーシップ）だけを失います。それ以外で持っているものはそのままです。`,
 		revokeGoesLine: (names: readonly string[]) =>
-			`${LIST.format(names)}はこのリンクだけで参加しているため、このPiから削除され、サインインも終了します。`,
+			`${LIST.format(names)}はこのリンクだけで参加しているため、このA-Piから削除され、サインインも終了します。`,
 		open: "開く",
 		hideHere: "ここで無効化",
 		kindLivesIn: (kind: string, place: string) => `${kind} · ${place}にあります`,
@@ -299,7 +299,7 @@ export const catalog = {
 		roleIn: (role: string, place: string) => `${place}の${role}`,
 		notHere: "ここでは除外",
 		removeNote: (name: string) =>
-			`ここでのロールを外します。${name}は他の場所で持っているものを保持したまま、Piに残ります。`,
+			`ここでのロールを外します。${name}は他の場所で持っているものを保持したまま、A-Piに残ります。`,
 		removeThingNote: (name: string) =>
 			`このアイテムでのロールを外します。${name}は他の場所で持っているものを保持します。`,
 		notHereNote: (name: string, place: string, from: string) =>
@@ -313,7 +313,7 @@ export const catalog = {
 		allLinksLine: "場所ごとの有効なリンク（期限が近い順）。",
 		noLinksYet: "有効な招待リンクはありません。「共有」で作成してください。",
 		allPeople: "すべてのユーザー",
-		allPeopleLine: "このPiのアクセス権とサインインを管理します。",
+		allPeopleLine: "このA-Piのアクセス権とサインインを管理します。",
 		noPeopleYet: "まだオーナー以外のユーザーはいません。",
 		noRoles: "ロールなし",
 		rolesCount: (role: string, count: number) => (count === 1 ? `${role}` : `${role} · +${formatNumber(count - 1)}`),
@@ -327,14 +327,14 @@ export const catalog = {
 		roleOnThing: (place: string, thing: string) => `${place}の${thing}`,
 		removeFromPlace: (name: string, place: string) => `${name}を${place}から外しますか？`,
 		removeFromPlaceText: (name: string) =>
-			`そこでのロールを外します。${name}は他の場所で持っているものを保持したまま、このPiに残ります。`,
+			`そこでのロールを外します。${name}は他の場所で持っているものを保持したまま、このA-Piに残ります。`,
 		endSignIns: "サインインを終了",
 		endSignInsTitle: (name: string) => `${name}のサインインを終了しますか？`,
 		endSignInsText: (name: string) =>
-			`${name}としてサインインしているすべてのデバイスが直ちにサインアウトされます。このユーザーはこのPiに残り、招待リンクから再びサインインできます。`,
+			`${name}としてサインインしているすべてのデバイスが直ちにサインアウトされます。このユーザーはこのA-Piに残り、招待リンクから再びサインインできます。`,
 		endSignInsAct: "サインインを終了",
-		removeFromPi: "このPiから削除",
-		removeFromPiTitle: (name: string) => `${name}をこのPiから削除しますか？`,
+		removeFromPi: "このA-Piから削除",
+		removeFromPiTitle: (name: string) => `${name}をこのA-Piから削除しますか？`,
 		removeFromPiText: (name: string) =>
 			`${name}のロールとグループのメンバーシップは削除され、有効な招待リンクは取り消され、サインインは終了します。作成したものや、他のユーザーに付与したロールはそのまま残ります。`,
 		removeAct: "削除",
@@ -342,7 +342,7 @@ export const catalog = {
 		revokeDirectAccess: "直接のアクセス権を取り消す",
 		revokeDirectAccessTitle: (name: string) => `${name}の直接のアクセス権を取り消しますか？`,
 		revokeDirectAccessText: (provider: string) =>
-			`このPi全体で、個々のアイテムのものも含め、直接与えられたロールを削除します。グループ経由のアクセス権は残る場合があります。同期されたメンバーシップは${provider}で管理してください。`,
+			`このA-Pi全体で、個々のアイテムのものも含め、直接与えられたロールを削除します。グループ経由のアクセス権は残る場合があります。同期されたメンバーシップは${provider}で管理してください。`,
 		managedRosterPerson: (provider: string) =>
 			`${provider}で管理されています。組織のメンバーシップはそちらで変更してください。`,
 		managedRosterGroup: (provider: string) =>
@@ -407,7 +407,7 @@ export const catalog = {
 		membersHidden: "このグループのメンバーは表示できません。",
 		addMember: "メンバーを追加",
 		deleteGroupText: (name: string, members: number) =>
-			`${members === 0 ? `${name}にはメンバーがいません。` : members === 1 ? `メンバーは${name}から外れ、このPiには残ります。` : `${formatNumber(members)}人のメンバーは${name}から外れ、このPiには残ります。`}${name}のロールと有効な招待リンクは削除されます。この操作は元に戻せません。`,
+			`${members === 0 ? `${name}にはメンバーがいません。` : members === 1 ? `メンバーは${name}から外れ、このA-Piには残ります。` : `${formatNumber(members)}人のメンバーは${name}から外れ、このA-Piには残ります。`}${name}のロールと有効な招待リンクは削除されます。この操作は元に戻せません。`,
 		account: "アカウント",
 		profile: "プロフィール",
 		preferences: "環境設定",

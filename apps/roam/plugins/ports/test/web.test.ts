@@ -1,6 +1,6 @@
 // The port forwards' Settings part (`forwards-settings.tsx`, `forward-sheet.tsx`, `open-sheet.tsx`) in a browser on the
 // real server with the test carrier (`test/plugins/ports-carrier`): at a phone's width, the owner forwards a port of a
-// box machine in Pi's Settings, opens its row's sheet (its address with Open and Copy link, how it was opened), makes
+// box machine in A-Pi's Settings, opens its row's sheet (its address with Open and Copy link, how it was opened), makes
 // it public (its public address shows) and closes it, a machine whose kind carries no forwards not shown; a session's
 // Settings lists only what its agents opened, read only. In component tests (`forwards-settings.test.tsx`): the owner's
 // run at a desktop's width, a machine that can't forward now saying why (the open sheet closed by Back), and an Admin
@@ -38,13 +38,13 @@ import { PortsKind } from "../contract.ts";
 
 const TEST_CARRIER = fileURLToPath(new URL("../../../test/plugins/ports-carrier", import.meta.url));
 
-/** The port forwards thing in `w`'s Pi. */
+/** The port forwards thing in `w`'s A-Pi. */
 async function portsOf(w: PageWorld): Promise<ThingId> {
 	const ref = await w.page.server.host.get(OneThing, { kind: PortsKind.name }, context);
 	return until(ref.thing, (id) => id !== "", within("port forwards", context));
 }
 
-/** A machine of `kind` made in `w`'s Pi. */
+/** A machine of `kind` made in `w`'s A-Pi. */
 async function machineIn(w: PageWorld, kind: KindName, name: string): Promise<MachineId> {
 	const thing = await w.store((store, ctx) => store.make({ kind, workspace: w.pi, name, input: {}, by: BY }, ctx));
 	// The make made a machine of that kind.

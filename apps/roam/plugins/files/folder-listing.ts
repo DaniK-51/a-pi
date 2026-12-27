@@ -50,11 +50,11 @@ import { hiddenName } from "./hidden-names.ts";
 import { failureOf, must, reached, realPathOn } from "./places.ts";
 import { filesPlugin } from "./plugin.ts";
 
-/** A machine's last change made through this Pi: its path, its folder, its number (0, with no path: none yet). */
+/** A machine's last change made through this A-Pi: its path, its folder, its number (0, with no path: none yet). */
 const Changed = obj({ path: str(), folder: str(), seq: int({ min: 0 }) });
 
 /**
- * A machine's changes made through this Pi that shown folders and files take (the upload route's landings): the last
+ * A machine's changes made through this A-Pi that shown folders and files take (the upload route's landings): the last
  * one, numbered, and `tell`, which the upload route calls after a landing.
  */
 export const FileChanges = filesPlugin.local("file-changes", {

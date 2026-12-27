@@ -1,13 +1,13 @@
 // The start's model (LocalPi.swift) with a payload the test makes, whose Node is a stand-in script: it records how it
-// is run and acts as `node --version` and as `pi-roam start` (holding, failing or succeeding as the test says). A
-// running Pi is used as it is, nothing copied or run; with none, the copy's Node runs once, then `pi-roam start` with
-// the copy's Pi Roam, the default Pi (no `--pi`), in the login environment the model is given with the app's home
+// is run and acts as `node --version` and as `a-pi-roam start` (holding, failing or succeeding as the test says). A
+// running Pi is used as it is, nothing copied or run; with none, the copy's Node runs once, then `a-pi-roam start` with
+// the copy's A-Pi Roam, the default Pi (no `--a-pi`), in the login environment the model is given with the app's home
 // folder as `HOME`, from the home folder, its standard output (an owner link) never read; the copy's Node, never the
-// payload's; a Pi that is only starting is left to `pi-roam start`; a `pi-roam start` that cannot be spawned fails as
-// not spawned; a failed start keeps Pi Roam's last line and the log it names, and Try Again starts anew; a start past
+// payload's; a Pi that is only starting is left to `a-pi-roam start`; a `a-pi-roam start` that cannot be spawned fails as
+// not spawned; a failed start keeps A-Pi Roam's last line and the log it names, and Try Again starts anew; a start past
 // its deadline is ended and fails; an ask while a start runs is that start; a payload that differs from its manifest
 // starts nothing; a bundle without a payload starts nothing; followers are told each change in the order they began. Pi
-// Roam runs on the default Pi plainly, on another with `--pi <name>`; a stop runs the copy's `pi-roam stop` in the
+// Roam runs on the default Pi plainly, on another with `--a-pi <name>`; a stop runs the copy's `a-pi-roam stop` in the
 // app's own environment and returns once it ended, after which the Pi starts again when asked.
 
 import Foundation
@@ -17,7 +17,7 @@ import Testing
 @testable import PiKit
 
 @Suite(.serialized, .timeLimit(.minutes(1))) @MainActor struct LocalPiTests {
-	/// How the stand-in records the copy's Node: its `--version`, and its `pi-roam start` of the copy's Pi Roam with
+	/// How the stand-in records the copy's Node: its `--version`, and its `a-pi-roam start` of the copy's A-Pi Roam with
 	/// `arguments`, from the home folder, in the login environment, its standard output on `/dev/null`.
 	private func runs(_ fixture: StandInRuntime, starting arguments: String) throws -> [String] {
 		let copy = fixture.root.appending(path: try #require(fixture.copies.first), directoryHint: .isDirectory)
@@ -125,7 +125,7 @@ import Testing
 		try await until("the older build found") { pi.state == .outdated }
 		fixture.touch(fixture.hold)
 		pi.restartAsked()
-		try await until("pi-roam restart runs") { fixture.runs.contains { $0.contains(" restart ") } }
+		try await until("a-pi-roam restart runs") { fixture.runs.contains { $0.contains(" restart ") } }
 		let stopping = Task { await pi.stop() }
 		try FileManager.default.removeItem(at: fixture.hold)
 		await stopping.value
@@ -146,7 +146,7 @@ import Testing
 	}
 
 	@Test func piRoamStartRunsWithTheAppsHomeFolderAsHome() async throws {
-		// The app finds the default Pi under its home folder (`CFFIXED_USER_HOME` moves it), Pi Roam under `HOME`.
+		// The app finds the default Pi under its home folder (`CFFIXED_USER_HOME` moves it), A-Pi Roam under `HOME`.
 		let fixture = try StandInRuntime()
 		defer { fixture.done() }
 		let pi = fixture.localPi(environment: ["PATH": "/usr/bin:/bin", "PI_TEST_MARK": "login", "HOME": "/elsewhere"])
@@ -165,7 +165,7 @@ import Testing
 		pi.startAsked()
 		try await settled(pi)
 		#expect(pi.state == .started)
-		#expect(fixture.runs.count == 2, "pi-roam start ran: it waits for a starting Pi itself")
+		#expect(fixture.runs.count == 2, "a-pi-roam start ran: it waits for a starting A-Pi itself")
 	}
 
 	@Test func aFailedStartShowsPiRoamsLineAndTheLogItNamesAndTryAgainStartsAnew() async throws {
@@ -179,7 +179,7 @@ import Testing
 			pi.state
 				== .failed(
 					.roam(
-						line: "pi-roam: the server did not start: it exited; see /tmp/pi roam test/logs/server.log",
+						line: "a-pi-roam: the server did not start: it exited; see /tmp/pi roam test/logs/server.log",
 						log: URL(filePath: "/tmp/pi roam test/logs/server.log"))))
 		try FileManager.default.removeItem(at: fixture.fail)
 		pi.startAsked()
@@ -210,7 +210,7 @@ import Testing
 		pi.startAsked()
 		try await settled(pi)
 		#expect(pi.state == .failed(.notSpawned))
-		#expect(fixture.runs.count == 1, "Node ran once, pi-roam start never")
+		#expect(fixture.runs.count == 1, "Node ran once, a-pi-roam start never")
 	}
 
 	@Test func anAskWhileAStartRunsIsThatStart() async throws {
@@ -220,7 +220,7 @@ import Testing
 		let pi = fixture.localPi()
 		pi.startAsked()
 		pi.startAsked()
-		try await until("pi-roam start runs") { fixture.runs.count == 2 }
+		try await until("a-pi-roam start runs") { fixture.runs.count == 2 }
 		pi.startAsked()
 		#expect(pi.state == .starting)
 		try FileManager.default.removeItem(at: fixture.hold)
@@ -258,7 +258,7 @@ import Testing
 		let roam = copy.roam.path(percentEncoded: false)
 		#expect(LocalPi.arguments(copy, "default", "start") == [roam, "start"])
 		#expect(LocalPi.arguments(copy, "default", "stop") == [roam, "stop"])
-		#expect(LocalPi.arguments(copy, "dev", "start") == [roam, "--pi", "dev", "start"])
+		#expect(LocalPi.arguments(copy, "dev", "start") == [roam, "--a-pi", "dev", "start"])
 	}
 
 	@Test func aStopRunsTheCopysPiRoamStopInTheAppsEnvironmentAndReturnsOnceItEnded() async throws {

@@ -1,6 +1,6 @@
 // The ssh plugin on a session's worker: the SSH host kind and its `MachineEnvs` entry, for the agent's tools on a host.
 // Each environment, program and request asks the server for the host's target first (`SshTargets`, admitted while the
-// session's agent has Work there; the server prepares the host's trusted keys and its key in Pi's agent), then runs on
+// session's agent has Work there; the server prepares the host's trusted keys and its key in A-Pi's agent), then runs on
 // the worker's own connection to the host, which the entry's object owns and closes at its end.
 
 import { contribute, defineFacet } from "@danik-51/a-pi-roam/v1";

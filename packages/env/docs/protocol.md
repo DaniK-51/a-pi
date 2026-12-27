@@ -4,7 +4,7 @@ Version 1. The client starts `a-pi-env serve --token <hex>` (over `ssh`, or dire
 process's stdin and stdout. stderr is diagnostic text for logs only.
 
 `a-pi-env agent` serves the same byte stream over a Radius env channel instead of stdio ([agent.md](agent.md)): the
-client's text head `{"type":"a-pi-env","token":"<hex>"}` takes the place of `--token`, the client's binary messages are
+client's text head `{"type":"pi-env","token":"<hex>"}` takes the place of `--token`, the client's binary messages are
 stdin and the agent's binary messages are stdout (message boundaries carry no meaning), and the end of the channel is
 the end of stdin. Everything below applies unchanged; only sessions of the agent have the `forwards` operations.
 
@@ -259,7 +259,7 @@ nobody closed exits on its own 24 hours after the end (`ENDED_LIFETIME` in `hold
 
 ### Where holders live
 
-Each holder has a metadata file in a private runtime folder, `<tmpdir>/a-pi-env-<user>` (`tmpdir` as in `hello`), and is
+Each holder has a metadata file in a private runtime folder, `<tmpdir>/pi-env-<user>` (`tmpdir` as in `hello`), and is
 reached through a Unix socket beside it or, on Windows, a named pipe. On macOS, when the holders' socket paths would not
 fit below `tmpdir` (a long `TMPDIR`, such as a Nix shell's), the runtime folder is in the per-user temporary folder
 instead (`confstr(_CS_DARWIN_USER_TEMP_DIR)`, what `TMPDIR` names by default): daemons with different `TMPDIR`s, too
@@ -281,7 +281,7 @@ The holder accepts connections only from processes of its own user (`SO_PEERCRED
 On Windows `<user>` is the first 12 hex digits of the SHA-256 of the user's SID. `tmpdir` (`TEMP`) is inside the user's
 profile, which only the user and administrators may enter, so the folders' own access lists are not checked; a link or
 junction is refused (`EACCES`). The scope folder holds only `<id>.json`. The holder listens on the named pipe
-`\\.\pipe\a-pi-env-<user>-<scope folder>-<id>`, whose access list admits only the user, with local clients only;
+`\\.\pipe\pi-env-<user>-<scope folder>-<id>`, whose access list admits only the user, with local clients only;
 the daemon connects with identification-level security (the holder cannot act as it), and each side checks that the
 other end's process runs as the user. The holder always keeps an instance of the pipe waiting, so `ptyList` and
 `ptyAttach` take a pipe that does not exist as a holder that is gone and remove its files. Since a pipe cannot be

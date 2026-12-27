@@ -47,13 +47,13 @@ export class HostRuntime {
 		this.#pids = pids;
 	}
 
-	/** Starts the runtime of the Pi whose data directory is `dataDir`, after stopping what a crashed server left. */
+	/** Starts the runtime of the A-Pi whose data directory is `dataDir`, after stopping what a crashed server left. */
 	static async start(dataDir: string): Promise<HostRuntime> {
 		if (process.platform === "win32") {
 			throw broken(
 				invalid(
 					"args",
-					"ssh: SSH hosts aren't available on Windows yet: Pi Roam on Windows is in progress (ERNDL-1059)",
+					"ssh: SSH hosts aren't available on Windows yet: A-Pi Roam on Windows is in progress (ERNDL-1059)",
 					{
 						message: messages.message("notOnWindows"),
 					},
@@ -64,7 +64,7 @@ export class HostRuntime {
 		await mkdir(pids, { recursive: true, mode: 0o700 });
 		for (const name of await readdir(pids)) await stopStale(join(pids, name), "ssh");
 		const dir = await socketFolder(
-			`pi-ssh-${createHash("sha256").update(dataDir).digest("hex").slice(0, 8)}`,
+			`a-pi-ssh-${createHash("sha256").update(dataDir).digest("hex").slice(0, 8)}`,
 			SOCKET_BYTES,
 		);
 		await rm(dir, { recursive: true, force: true });

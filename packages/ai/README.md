@@ -350,7 +350,7 @@ import {
 } from '@danik-51/a-pi-ai/providers/all';
 
 const model = getBuiltinModel('openai', 'gpt-4o-mini'); // typed Model<'openai-responses'>
-const radius = getBuiltinModel('radius', 'deepseek-v4.1-flash');   // typed Model<'a-pi-messages'>
+const radius = getBuiltinModel('radius', 'deepseek-v4.1-flash');   // typed Model<'pi-messages'>
 const flux = getBuiltinImageModel('openrouter', 'black-forest-labs/flux.2-pro');
 const jev = getBuiltinClassifierModel('typesafe', 'jev-latest');
 const providers = getBuiltinProviders();
@@ -447,15 +447,15 @@ const models = createModels({
 await models.completeSimple(model, context, { identity: { attribution: null } });
 ```
 
-- `userAgent`: `"detailed"` (default) sends `a-pi/<version> (<platform>; <runtime>; <arch>)`, `"short"` sends `a-pi`, and `{ custom: "..." }` sends the given value. On Bedrock the value is appended to the AWS SDK user agent.
+- `userAgent`: `"detailed"` (default) sends `pi/<version> (<platform>; <runtime>; <arch>)`, `"short"` sends `pi`, and `{ custom: "..." }` sends the given value. On Bedrock the value is appended to the AWS SDK user agent.
 - `version`: the version in the detailed `User-Agent`. Default: the a-pi-ai version.
-- `client`: trailing product token of `"detailed"` and `"short"` `User-Agent` values in first-party requests, to github.com/DaniK-51/a-pi and its subdomains (the model catalog, Radius): one token without spaces, optionally with a version (`my-app`, `my-app/1.2`). Second- and third-party requests (other providers) never carry it. `formatUserAgent()` appends it, for an app's own requests to github.com/DaniK-51/a-pi. An empty string appends none. Default: `"a-pi-ai"`.
+- `client`: trailing product token of `"detailed"` and `"short"` `User-Agent` values in first-party requests, to pi.dev and its subdomains (the model catalog, Radius): one token without spaces, optionally with a version (`my-app`, `my-app/1.2`). Second- and third-party requests (other providers) never carry it. `formatUserAgent()` appends it, for an app's own requests to pi.dev. An empty string appends none. Default: `"a-pi-ai"`.
 - `attribution`: provider attribution headers. Absent (default) or `null` sends none; `null` also turns off attribution from a merged identity. `{ name, url, categories? }` maps to each provider's headers:
   - OpenRouter: `HTTP-Referer: <url>` (the app's identity in OpenRouter's rankings, grouped by origin), `X-OpenRouter-Title: <name>`, and `X-OpenRouter-Categories` (comma-separated).
   - NVIDIA NIM: `X-BILLING-INVOKE-ORIGIN: <name>` with its first letter upper-cased.
   - OpenCode: `x-opencode-client: <name>`.
 
-  `PI_ATTRIBUTION` is a-pi's: `{ name: "a-pi", url: "https://github.com/DaniK-51/a-pi", categories: ["cli-agent"] }`.
+  `PI_ATTRIBUTION` is pi's: `{ name: "pi", url: "https://pi.dev", categories: ["cli-agent"] }`.
 
 Identity headers are defaults below provider, model, and request headers, so configured headers win and a `null` request header removes one. Providers that send a fixed client identity, such as GitHub Copilot and Anthropic OAuth, keep it. `withClientIdentity(models, identity)` returns a wrapper of a `Models` (or `MutableModels`) whose requests use `identity` over the one the `Models` was created with, for libraries that receive a `Models` from their host. `identity` is plain JSON, so it can be persisted with other request options.
 
@@ -891,13 +891,13 @@ console.log(model.output); // ['image'] or ['image', 'text']
 
 ### A-Pi Image
 
-The `a-pi-image` API sends a-pi's image-generation types directly to a backend without provider translation, analogous to `a-pi-messages` and `a-pi-decision`. Each call sends a single `POST` to `<baseUrl>/image` with bearer auth (`Authorization: Bearer <apiKey>`) and body `{ model, context: { input }, options? }` (`PiImageRequest`), where `options` may carry `aspectRatio`, `size`, `sessionId`, and `metadata`.
+The `pi-image` API sends a-pi's image-generation types directly to a backend without provider translation, analogous to `pi-messages` and `pi-decision`. Each call sends a single `POST` to `<baseUrl>/image` with bearer auth (`Authorization: Bearer <apiKey>`) and body `{ model, context: { input }, options? }` (`PiImageRequest`), where `options` may carry `aspectRatio`, `size`, `sessionId`, and `metadata`.
 
 A `200 OK` response returns `{ output, usage?, responseId? }` (`PiImageResponse`), where `output` is an array of `TextContent` and base64 `ImageContent` blocks. When `usage.cost.total` is present (including cost-only responses without token counts), a-pi trusts it as authoritative; otherwise a-pi computes cost from the model catalog. Non-2xx responses use the `{ error: { message, code?, details? } }` envelope. Requests with input images are rejected client-side if `model.input` does not include `"image"`.
 
 ```typescript
 import { createProvider, envApiKeyAuth } from '@danik-51/a-pi-ai';
-import { piImageApi } from '@danik-51/a-pi-ai/api/a-pi-image.lazy';
+import { piImageApi } from '@danik-51/a-pi-ai/api/pi-image.lazy';
 
 const gateway = createProvider({
   id: 'my-gateway',
@@ -908,7 +908,7 @@ const gateway = createProvider({
       type: 'image',
       id: 'gemini-2.5-flash-image',
       name: 'Gemini 2.5 Flash Image',
-      api: 'a-pi-image',
+      api: 'pi-image',
       provider: 'my-gateway',
       baseUrl: 'https://gateway.example/v1',
       input: ['text', 'image'],
@@ -916,7 +916,7 @@ const gateway = createProvider({
       cost: { input: 0.3, output: 2.5, cacheRead: 0.03, cacheWrite: 0.083333 },
     },
   ],
-  images: { 'a-pi-image': piImageApi() },
+  images: { 'pi-image': piImageApi() },
 });
 ```
 
@@ -929,7 +929,7 @@ const gateway = createProvider({
 - Some models accept image input, others are text-to-image only. Check `model.input`.
 - Like the streaming APIs, image generation supports options such as `apiKey`, `signal`, `headers`, `onPayload`, and `onResponse`, and results may include `stopReason`, `responseId`, and `usage`.
 - If you want a model to analyze images in a conversation or call tools, use the regular chat APIs with a model that supports image input.
-- Built-in image generation is available through OpenRouter and dynamically through Radius (via `a-pi-image`); custom providers can also register `a-pi-image` or custom image APIs.
+- Built-in image generation is available through OpenRouter and dynamically through Radius (via `pi-image`); custom providers can also register `pi-image` or custom image APIs.
 
 ## Classification
 
@@ -947,7 +947,7 @@ Decision models (model type `"classifier"`) consume structured JSON state, and o
 | `baseten` | `decision-models/baseten-bison-latest`, `decision-models/baseten-groundhog-latest`, `decision-models/baseten-elephant-9b-latest`, `decision-models/baseten-mammoth-27b-latest`, `decision-models/baseten-joey-2b-latest` | `BASETEN_API_KEY` |
 | `github-copilot` | `gpt-6-luna-decisions`, `microsoft-decision-1` | `COPILOT_GITHUB_TOKEN` or GitHub Copilot OAuth |
 
-GitHub Copilot OAuth credentials record the decision models in the account's Copilot model catalog, and `getAvailableOfType('classifier')` lists only those. Microsoft-Decision-1 is limited to Business and Enterprise plans. `gpt-6-luna-decisions` uses the `openai-decisions` API at the account's `/v1/decisions` endpoint. The `radius` provider also loads decision models dynamically from `/v1/config` via the `a-pi-decision` API.
+GitHub Copilot OAuth credentials record the decision models in the account's Copilot model catalog, and `getAvailableOfType('classifier')` lists only those. Microsoft-Decision-1 is limited to Business and Enterprise plans. `gpt-6-luna-decisions` uses the `openai-decisions` API at the account's `/v1/decisions` endpoint. The `radius` provider also loads decision models dynamically from `/v1/config` via the `pi-decision` API.
 
 ```typescript
 import { builtinModels } from '@danik-51/a-pi-ai/providers/all';
@@ -1011,13 +1011,13 @@ The endpoint needs an OpenAI API key; Sign in with ChatGPT credentials are rejec
 
 ### A-Pi Decision
 
-The `a-pi-decision` API sends a-pi's decision types directly to a backend without provider translation, analogous to `a-pi-messages`. Each call sends a single `POST` to `<baseUrl>/decision` with bearer auth (`Authorization: Bearer <apiKey>`) and body `{ model, context: { state, images?, questions }, options? }` (`PiDecisionRequest`), where `options` may carry `sessionId`.
+The `pi-decision` API sends a-pi's decision types directly to a backend without provider translation, analogous to `pi-messages`. Each call sends a single `POST` to `<baseUrl>/decision` with bearer auth (`Authorization: Bearer <apiKey>`) and body `{ model, context: { state, images?, questions }, options? }` (`PiDecisionRequest`), where `options` may carry `sessionId`.
 
 A `200 OK` response returns `{ answers, usage?, responseId? }` (`PiDecisionResponse`), where `answers` maps each question ID to a typed `ClassifierAnswer` (`choice`, `score`, or `bool`) validated against the requested criteria and probability bounds. When `usage.cost.total` is present, a-pi trusts it as authoritative; otherwise a-pi computes cost from the model catalog. Non-2xx responses use the `{ error: { message, code?, details? } }` envelope. Requests with `context.images` are rejected client-side if `model.input` does not include `"image"`.
 
 ```typescript
 import { createProvider, envApiKeyAuth } from '@danik-51/a-pi-ai';
-import { piDecisionApi } from '@danik-51/a-pi-ai/api/a-pi-decision.lazy';
+import { piDecisionApi } from '@danik-51/a-pi-ai/api/pi-decision.lazy';
 
 const gateway = createProvider({
   id: 'my-gateway',
@@ -1028,7 +1028,7 @@ const gateway = createProvider({
       type: 'classifier',
       id: 'jev',
       name: 'TypeSafe: Jev',
-      api: 'a-pi-decision',
+      api: 'pi-decision',
       provider: 'my-gateway',
       baseUrl: 'https://gateway.example/v1',
       input: ['text', 'image'],
@@ -1036,7 +1036,7 @@ const gateway = createProvider({
       contextWindow: 262144,
     },
   ],
-  classifiers: { 'a-pi-decision': piDecisionApi() },
+  classifiers: { 'pi-decision': piDecisionApi() },
 });
 ```
 

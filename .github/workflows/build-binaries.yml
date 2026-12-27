@@ -61,7 +61,7 @@ jobs:
           ./scripts/create-source-archive.sh \
             --version "${VERSION}" \
             --ref HEAD \
-            --out "release-assets/pi-${VERSION}-source.tar.gz"
+            --out "release-assets/a-pi-${VERSION}-source.tar.gz"
 
       - name: Build binaries from source archive
         run: |
@@ -70,8 +70,8 @@ jobs:
           VERSION="${RELEASE_TAG#v}"
           build_root="$(mktemp -d)"
           trap 'rm -rf "${build_root}"' EXIT
-          tar -xzf "release-assets/pi-${VERSION}-source.tar.gz" -C "${build_root}"
-          "${build_root}/pi-${VERSION}/scripts/build-binaries.sh" \
+          tar -xzf "release-assets/a-pi-${VERSION}-source.tar.gz" -C "${build_root}"
+          "${build_root}/a-pi-${VERSION}/scripts/build-binaries.sh" \
             --offline-model-data \
             --out "${GITHUB_WORKSPACE}/packages/coding-agent/binaries"
 
@@ -91,12 +91,12 @@ jobs:
           cd packages/coding-agent/binaries
 
           binary_assets=(
-            pi-darwin-arm64.tar.gz
-            pi-darwin-x64.tar.gz
-            pi-linux-x64.tar.gz
-            pi-linux-arm64.tar.gz
-            pi-windows-x64.zip
-            pi-windows-arm64.zip
+            a-pi-darwin-arm64.tar.gz
+            a-pi-darwin-x64.tar.gz
+            a-pi-linux-x64.tar.gz
+            a-pi-linux-arm64.tar.gz
+            a-pi-windows-x64.zip
+            a-pi-windows-arm64.zip
           )
 
           for asset in "${binary_assets[@]}"; do
@@ -106,15 +106,15 @@ jobs:
           cp "${binary_assets[@]}" "${GITHUB_WORKSPACE}/release-assets/"
 
           cd "${GITHUB_WORKSPACE}/release-assets"
-          source_asset="pi-${VERSION}-source.tar.gz"
+          source_asset="a-pi-${VERSION}-source.tar.gz"
           release_assets=(
             "${source_asset}"
-            pi-darwin-arm64.tar.gz
-            pi-darwin-x64.tar.gz
-            pi-linux-x64.tar.gz
-            pi-linux-arm64.tar.gz
-            pi-windows-x64.zip
-            pi-windows-arm64.zip
+            a-pi-darwin-arm64.tar.gz
+            a-pi-darwin-x64.tar.gz
+            a-pi-linux-x64.tar.gz
+            a-pi-linux-arm64.tar.gz
+            a-pi-windows-x64.zip
+            a-pi-windows-arm64.zip
             a-pi-coding-agent-install-package.json
             a-pi-coding-agent-install-package-lock.json
           )
@@ -168,21 +168,21 @@ jobs:
           case "${runtime_platform}" in
             darwin-arm64|darwin-x64|linux-arm64|linux-x64)
               platform="${runtime_platform}"
-              archive="release-assets/pi-${platform}.tar.gz"
-              root="extracted/pi"
-              binary="${root}/pi"
+              archive="release-assets/a-pi-${platform}.tar.gz"
+              root="extracted/a-pi"
+              binary="${root}/a-pi"
               ;;
             win32-arm64)
               platform="windows-arm64"
-              archive="release-assets/pi-${platform}.zip"
+              archive="release-assets/a-pi-${platform}.zip"
               root="extracted"
-              binary="${root}/pi.exe"
+              binary="${root}/a-pi.exe"
               ;;
             win32-x64)
               platform="windows-x64"
-              archive="release-assets/pi-${platform}.zip"
+              archive="release-assets/a-pi-${platform}.zip"
               root="extracted"
-              binary="${root}/pi.exe"
+              binary="${root}/a-pi.exe"
               ;;
             *)
               echo "::error::Unsupported runner platform ${runtime_platform}"
@@ -234,15 +234,15 @@ jobs:
           cd release-assets
 
           VERSION="${RELEASE_TAG#v}"
-          source_asset="pi-${VERSION}-source.tar.gz"
+          source_asset="a-pi-${VERSION}-source.tar.gz"
           expected_assets=(
             "${source_asset}"
-            pi-darwin-arm64.tar.gz
-            pi-darwin-x64.tar.gz
-            pi-linux-x64.tar.gz
-            pi-linux-arm64.tar.gz
-            pi-windows-x64.zip
-            pi-windows-arm64.zip
+            a-pi-darwin-arm64.tar.gz
+            a-pi-darwin-x64.tar.gz
+            a-pi-linux-x64.tar.gz
+            a-pi-linux-arm64.tar.gz
+            a-pi-windows-x64.zip
+            a-pi-windows-arm64.zip
             a-pi-coding-agent-install-package.json
             a-pi-coding-agent-install-package-lock.json
             SHA256SUMS
@@ -264,15 +264,15 @@ jobs:
           cd release-assets
 
           VERSION="${RELEASE_TAG#v}"
-          source_asset="pi-${VERSION}-source.tar.gz"
+          source_asset="a-pi-${VERSION}-source.tar.gz"
           release_assets=(
             "${source_asset}"
-            pi-darwin-arm64.tar.gz
-            pi-darwin-x64.tar.gz
-            pi-linux-x64.tar.gz
-            pi-linux-arm64.tar.gz
-            pi-windows-x64.zip
-            pi-windows-arm64.zip
+            a-pi-darwin-arm64.tar.gz
+            a-pi-darwin-x64.tar.gz
+            a-pi-linux-x64.tar.gz
+            a-pi-linux-arm64.tar.gz
+            a-pi-windows-x64.zip
+            a-pi-windows-arm64.zip
             a-pi-coding-agent-install-package.json
             a-pi-coding-agent-install-package-lock.json
             SHA256SUMS
@@ -496,7 +496,7 @@ jobs:
       - name: Verify AWS CLI
         run: aws --version
 
-      - name: Announce verified release on github.com/DaniK-51/a-pi
+      - name: Announce verified release on pi.dev
         run: |
           node scripts/publish-release-announcement.mjs \
             --version "${RELEASE_TAG#v}" \

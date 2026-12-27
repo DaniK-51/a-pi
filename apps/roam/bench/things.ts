@@ -1,20 +1,20 @@
 // The things layer's numbers (ERNDL-1244, performance.md and the access index) at main's scenario
-// S2: Pi > Org > 5 teams > 20 projects > 2,000 sessions; 30 things in Pi, 3 per team, 2 per project, 3 per session; 50
+// S2: A-Pi > Org > 5 teams > 20 projects > 2,000 sessions; 30 things in A-Pi, 3 per team, 2 per project, 3 per session; 50
 // persons, 10 groups, two given a role in each team; each session's agents given Editor there. 100 sessions' agents hold every board
 // their session gives them, 30 persons 15 each, every hold over an in-memory link from a client host of its own, as a
 // worker's and a page's do. Sides, each in a process of its own, alternated over 20 rounds (10 in a quick run):
-// - `p4`: Pi Roam's things layer (`admitThing` over `Gives` and the index);
+// - `p4`: A-Pi Roam's things layer (`admitThing` over `Gives` and the index);
 // - `p4-baseline`: the same holds of a bare kind (the board's members and ticks under another name) admitted by a
-// derive over one shared local per thing, granted Read as every Pi Roam holder of the seed is (each side asserts every
+// derive over one shared local per thing, granted Read as every A-Pi Roam holder of the seed is (each side asserts every
 // hold's grant): Chord's own cost of an admitted hold with the same granted members, no access model; what "over
 // Chord's own" is measured against. Heap and times run with no-op telemetry (the in-memory recorder keeps a record per
 // add, a false leak); counted work (reads, the write's wait, commit and adopt) runs once more per side with the
 // recorder, apart. After the seed the things plugin is reloaded, so the holds start cold. Measured: the heap per held
 // thing; the holds' start and the index's reads for them; one worker's holds starting (its first question cold); a
-// change at the root reaching the last of its agent holders (one of Pi's boards hidden at the Org, and shown again),
+// change at the root reaching the last of its agent holders (one of A-Pi's boards hidden at the Org, and shown again),
 // and one at a leaf (a session's agents' row on its board lowered to Viewer, and removed); a workspace made by server
 // code; a removal's first commit; a source's cleanup with 50 persons it made; a rename reaching 1,000 holders (reads
-// and time); the picker of a person in Pi holding Share there (an Admin) and the owner's (its list held and read to its
+// and time); the picker of a person in A-Pi holding Share there (an Admin) and the owner's (its list held and read to its
 // end: the offer computed whole), a leaf commit while that person holds 15 groups (their views asked by it), and a leaf
 // commit asking 30 group views that all look at it; a kind implementing an interface (ERNDL-1346): the heap per holder
 // of a remote device (1,000 session agents holding one) beside the same holds of a plain kind with the device's merged
@@ -206,8 +206,8 @@ const METRICS: readonly MetricOf[] = [
 	{ key: "renameWriteMs", name: "a rename: its write", unit: "ms" },
 	{ key: "renameLastMs", name: "a rename: to its last holder", unit: "ms" },
 	{ key: "renameReads", name: "a rename: index reads", unit: "count", recorded: true },
-	{ key: "pickerPersonMs", name: "the picker of a person in Pi", unit: "ms" },
-	{ key: "pickerPersonOffered", name: "the picker of a person in Pi: rows offered", unit: "count" },
+	{ key: "pickerPersonMs", name: "the picker of a person in A-Pi", unit: "ms" },
+	{ key: "pickerPersonOffered", name: "the picker of a person in A-Pi: rows offered", unit: "count" },
 	{ key: "pickerOwnerMs", name: "the owner's picker", unit: "ms" },
 	{ key: "pickerOwnerOffered", name: "the owner's picker: rows offered", unit: "count" },
 	{ key: "leafGroupViewsLastMs", name: "a leaf commit with a person's group views", unit: "ms" },
@@ -501,7 +501,7 @@ const areaFacetOf = (installed: boolean) =>
 		if (installed) workspaceServer(host, BenchArea, {});
 	});
 
-/** Pi Roam's things layer with its test board (and the baseline's bare kind) on a host of its own. */
+/** A-Pi Roam's things layer with its test board (and the baseline's bare kind) on a host of its own. */
 async function piRoamSide(telemetry: TelemetryContext): Promise<BenchSide> {
 	const store = await openStore(sqliteBackend(await openNodeSqliteDatabase(":memory:")), context);
 	const host = createHost<PiRoamPrincipal>({
@@ -664,7 +664,7 @@ async function clientOf(server: Host<PiRoamPrincipal>, principal: PiRoamPrincipa
 	return client;
 }
 
-/** How many parties Pi Roam's picker (`PickerList`) offers `person` in `workspace`: held from a client, whole. */
+/** How many parties A-Pi Roam's picker (`PickerList`) offers `person` in `workspace`: held from a client, whole. */
 async function pickerOffered(server: Host<PiRoamPrincipal>, workspace: WorkspaceId, person: PersonId): Promise<number> {
 	const client = await clientOf(server, { kind: "person", person: person, name: person });
 	const ref = client.hold(PickerList, { workspace, purpose: "people" }, context);
@@ -804,7 +804,7 @@ async function changes(
 	const affected = held
 		.filter(({ principal, thing }) => principal.kind === "worker" && thing === target)
 		.map(({ ref }) => ref);
-	// The root change: Pi's first board hidden at the Org (every session below loses it) and shown again.
+	// The root change: A-Pi's first board hidden at the Org (every session below loses it) and shown again.
 	const org = await side.parentOf(await side.parentOf(await side.parentOf(sessions[0]!.id)));
 	const roots: Record<string, number>[] = [];
 	for (let round = 0; round < 10; round++) {
@@ -890,7 +890,7 @@ async function changes(
 }
 
 /**
- * The people rows: the picker of a person put into Pi and the owner's (medians of 10, with how many they offer), and a
+ * The people rows: the picker of a person put into A-Pi and the owner's (medians of 10, with how many they offer), and a
  * leaf commit reaching its holder while that person holds 15 groups (the 10 put into the teams, 5 put nowhere), each a
  * group view the commit may ask.
  */
@@ -903,7 +903,7 @@ async function people(
 ): Promise<Samples> {
 	const { pi } = side;
 	const pia = await side.person("Pia", BY);
-	// The picker is a Share holder's (an Admin's: Pi Roam's list admits no one else).
+	// The picker is a Share holder's (an Admin's: A-Pi Roam's list admits no one else).
 	await side.setRole(pi, { kind: "person", person: pia }, "admin", BY);
 	const owner = await side.owner();
 	const pickers = async (person: PersonId) => {
@@ -918,7 +918,7 @@ async function people(
 	};
 	const person = await pickers(pia);
 	const owners = await pickers(owner);
-	// Pia holds 15 groups: the 10 put into the teams (she sees them, present in Pi) and 5 put nowhere (denied).
+	// Pia holds 15 groups: the 10 put into the teams (she sees them, present in A-Pi) and 5 put nowhere (denied).
 	const nowhere: string[] = [];
 	for (let i = 0; i < 5; i++) nowhere.push(await side.group(`nowhere${i}`, { kind: "people" }));
 	const client = await clientOf(side.host, { kind: "person", person: pia, name: "Pia" });
@@ -1326,7 +1326,7 @@ async function kindReinstall(
 	};
 }
 
-/** A rename reaching 1,000 holders of one of Pi's things (as session agents). */
+/** A rename reaching 1,000 holders of one of A-Pi's things (as session agents). */
 async function renameReach(
 	side: BenchSide,
 	contract: Contract,

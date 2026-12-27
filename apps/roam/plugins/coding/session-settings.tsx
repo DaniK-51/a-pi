@@ -28,7 +28,7 @@ import {
 } from "./session-settings-route.ts";
 import { codingManage } from "./settings-route.tsx";
 
-/** Pi-wide controls live on Global's Settings face. */
+/** A-Pi-wide controls live on Global's Settings face. */
 const GLOBAL_KINDS: ReadonlySet<KindName> = new Set([BackupKind.name, RadiusAccount.name, VaultSettingsKind.name]);
 const DETAIL = "detail";
 

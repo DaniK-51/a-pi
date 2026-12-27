@@ -1,6 +1,6 @@
 // The published schemas of `pi.json`, `keybindings.json` and `plugin.json` (`scripts/generate-schemas.ts`): the
 // committed files are what the script renders; an editor checking against them flags what the config reader refuses in
-// device policy (the port, the Pi's own plugins keys, a Radius pin), takes its plugins section, while a Pi's own file with `$schema` passes, flags a keys
+// device policy (the port, the A-Pi's own plugins keys, a Radius pin), takes its plugins section, while an A-Pi's own file with `$schema` passes, flags a keys
 // entry the commands plugin skips, and flags in a manifest what the manifest's reader refuses or warns on but for what
 // depends on where the file sits (`PluginManifestFile`), while every shipped plugin's, recipe's and the example's
 // manifest passes.
@@ -34,11 +34,11 @@ describe("the published schemas", () => {
 		}
 	});
 
-	it("take a Pi's own pi.json with $schema, and refuse in device policy what the reader refuses there", async () => {
+	it("take an A-Pi's own pi.json with $schema, and refuse in device policy what the reader refuses there", async () => {
 		const own = compile(await published("a-pi-roam.schema.json"));
 		assert.ok(
 			own.check({
-				$schema: "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam.schema.json",
+				$schema: "https://pi.dev/schemas/pi-roam.schema.json",
 				port: 9000,
 				plugins: { off: ["pi.ssh"] },
 			}),
@@ -66,7 +66,7 @@ describe("the published schemas", () => {
 		const plugin = compile(await published("a-pi-roam-plugin.schema.json"));
 		const base = { name: "acme.polls", version: "1.2.0", title: "Polls", description: "Polls and votes." };
 		const samples: readonly Record<string, unknown>[] = [
-			{ ...base, $schema: "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-plugin.schema.json" },
+			{ ...base, $schema: "https://pi.dev/schemas/pi-roam-plugin.schema.json" },
 			{ ...base, icon: "how_to_vote", requires: ["pi.notes", "acme.votes"], default: "off" },
 			...["Acme", "pi", "mcp", "mcp.tools", "acme..polls", "acme.-polls", "a".repeat(129)].map((name) => ({
 				...base,
@@ -115,7 +115,7 @@ describe("the published schemas", () => {
 		const entry = { add: ["mod+k", { key: "mod+j", args: { session: "s1" } }], remove: ["mod+t"] };
 		assert.ok(
 			keys.check({
-				$schema: "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-keys.schema.json",
+				$schema: "https://pi.dev/schemas/pi-roam-keys.schema.json",
 				"pi.commands.open": entry,
 			}),
 		);

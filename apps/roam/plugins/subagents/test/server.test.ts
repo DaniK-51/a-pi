@@ -1,8 +1,8 @@
-// The subagent tools on the server (`server.ts`, target §3, §4): the seeded one in Pi on, never written; a made one's
+// The subagent tools on the server (`server.ts`, target §3, §4): the seeded one in A-Pi on, never written; a made one's
 // switches from its input, on when it leaves them out; `set` by an Editor switching it in its commit, a Viewer reading
 // it and unable to switch; `manage` flipped alone by `switchTool`, a flip of each at once both holding; the switches
-// gone with their thing once its delete ran, and clearing again is safe. Pi's switch from the files (`policy.value`):
-// read as stored, written per field; with the Pi's own pi.json locking it, Edit withheld from the owner and a server
+// gone with their thing once its delete ran, and clearing again is safe. A-Pi's switch from the files (`policy.value`):
+// read as stored, written per field; with the A-Pi's own pi.json locking it, Edit withheld from the owner and a server
 // write of another value refused at its commit.
 
 import assert from "node:assert/strict";
@@ -41,7 +41,7 @@ function world() {
 	);
 }
 
-/** Pi's seeded subagent tools on `host`, once made. */
+/** A-Pi's seeded subagent tools on `host`, once made. */
 async function seeded({ host }: Pick<World, "host">): Promise<SubagentToolsId> {
 	const one = await host.get(OneThing, { kind: SubagentToolsKind.name }, context);
 	try {
@@ -74,9 +74,9 @@ describe("the subagent tools on the server", () => {
 		await n.close();
 	});
 
-	it("seeds Pi's on and never written; a made one's switch comes from its input, on when left out", async () => {
+	it("seeds A-Pi's on and never written; a made one's switch comes from its input, on when left out", async () => {
 		const pi = await seeded(n);
-		assert.equal(await stored(n, pi), undefined, "Pi's never written");
+		assert.equal(await stored(n, pi), undefined, "A-Pi's never written");
 		const kim = await n.person("Kim");
 		assert.equal(await n.holding(kim, n.pi, pi, async (ref) => withTicks(ref, "read")?.enabled.value), true);
 		const s1 = await n.workspace(ids.session("s1"));
@@ -137,7 +137,7 @@ describe("the subagent tools on the server", () => {
 		assert.equal(await stored(n, own), undefined);
 	});
 
-	it("reads Pi's switch as stored for the files, and writes it per field", async () => {
+	it("reads A-Pi's switch as stored for the files, and writes it per field", async () => {
 		const pi = await seeded(n);
 		const hooks = await valueHooksOf(n.host, SubagentToolsKind.name);
 		assert.deepEqual(await hooks.read(pi), { enabled: true });
@@ -147,7 +147,7 @@ describe("the subagent tools on the server", () => {
 	});
 });
 
-describe("Pi's subagent tools locked by the files", () => {
+describe("A-Pi's subagent tools locked by the files", () => {
 	it("withholds Edit from the owner and refuses a server write of another value at its commit", async () => {
 		const t = await testPlugin(ROOT, { kind: "server" }, context);
 		try {

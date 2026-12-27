@@ -16,7 +16,7 @@
 // expansion the old facet finishes it, one input, or the send is refused and its expansion cancelled when it never
 // ends: nothing placed, nothing left running); `check` answers per mention
 // for a holder of Send and refuses a reader, the session's own worker and the server. Thing kinds' mentions through
-// the real holding: `things-type.test.ts`. The worker loads the sessions plugin's worker facet as a Pi builds it (its
+// the real holding: `things-type.test.ts`. The worker loads the sessions plugin's worker facet as an A-Pi builds it (its
 // `AgentConversation`, its holding and its settings, followed from the agent thing), and a faux model under a test
 // model provider thing in the session, chosen as the agent's model.
 
@@ -520,7 +520,7 @@ describe("a send's mentions", () => {
 		assert.equal(inputMentions(input)[0]?.subject, null, "a subject nothing checked is not stored");
 		assert.equal(
 			blocks(input)[2],
-			'<mention n="1" type="test__gone" label="Gone" failed="this Pi has no mention type test__gone"/>',
+			'<mention n="1" type="test__gone" label="Gone" failed="this A-Pi has no mention type test__gone"/>',
 		);
 	});
 

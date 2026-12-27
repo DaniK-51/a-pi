@@ -63,7 +63,7 @@ export type Opened = Static<typeof Opened>;
 
 /**
  * A forward as everyone sees it: its id, the port it reaches, its name (`""`: none), whether anyone may open it
- * without signing in (`public`), how this Pi opened it (`null`: this Pi didn't, as one made on a machine by hand), its
+ * without signing in (`public`), how this A-Pi opened it (`null`: this A-Pi didn't, as one made on a machine by hand), its
  * address (`null` while its carrier doesn't know it yet) and its public address (`null` unless public and known).
  */
 export const Forward = obj({
@@ -111,7 +111,7 @@ export type PortsSwitch = Static<typeof PortsSwitch>;
 const Disabled = arr(PortsSwitch);
 
 /**
- * Port forwards: one seeded in Pi, an `override` kind (as the coding tools: the nearest in effect at a place applies;
+ * Port forwards: one seeded in A-Pi, an `override` kind (as the coding tools: the nearest in effect at a place applies;
  * people at Editor and agents at Admin make one nearer, Override here), one of the agent tools. Its ticks say who sees
  * the forwards of the machines at a place and the tools' switches (Read: `disabled`, and a flag `ForwardsOn` admits
  * by), who opens, makes public and closes them in Settings (Manage: people, an Admin's, and only an owner's, as the

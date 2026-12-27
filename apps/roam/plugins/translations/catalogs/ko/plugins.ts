@@ -14,11 +14,11 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.auth": {
 			title: "로그인 방법",
 			description:
-				"외부 서비스와의 로그인 과정: 로그인 시도와 그 양식, 그리고 Pi 자체 콜백으로 돌아오는 브라우저 요청 처리.",
+				"외부 서비스와의 로그인 과정: 로그인 시도와 그 양식, 그리고 A-Pi 자체 콜백으로 돌아오는 브라우저 요청 처리.",
 		},
 		"pi.backup": {
 			title: "백업",
-			description: "백업 대상, 업로드와 복원, 그리고 복원 시 복원된 Pi에 그대로 옮겨 오는 항목.",
+			description: "백업 대상, 업로드와 복원, 그리고 복원 시 복원된 A-Pi에 그대로 옮겨 오는 항목.",
 		},
 		"pi.canvas": {
 			title: "캔버스",
@@ -51,9 +51,9 @@ export const pluginTexts: PluginTextsEntry = {
 				"세션 정보: 세션을 디버깅하기 위한 보기로, 세션의 대화, 최종 프롬프트와 도구, 각 실행의 추적, Durable 태스크와 문서, 저장 위치를 보여 줍니다.",
 		},
 		"pi.docs": {
-			title: "Pi Roam 문서",
+			title: "A-Pi Roam 문서",
 			description:
-				"모든 에이전트에게 Pi와 Pi Roam이 무엇인지 알려 주고, Pi Roam과 모든 플러그인의 문서를 읽게 합니다.",
+				"모든 에이전트에게 A-Pi와 A-Pi Roam이 무엇인지 알려 주고, A-Pi Roam과 모든 플러그인의 문서를 읽게 합니다.",
 		},
 		"pi.environments": {
 			title: "머신",
@@ -70,7 +70,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.home": {
 			title: "홈",
 			description:
-				"홈 앱: Pi Roam 소개, 새 Pi의 첫 실행(전역의 항목 옆에서 모델 제공자 선택), 그리고 다시 찾았을 때의 홈(앱, 전역의 항목, 모델).",
+				"홈 앱: A-Pi Roam 소개, 새 A-Pi의 첫 실행(전역의 항목 옆에서 모델 제공자 선택), 그리고 다시 찾았을 때의 홈(앱, 전역의 항목, 모델).",
 		},
 		"pi.host-bridge": {
 			title: "데스크톱 앱 브리지",
@@ -91,7 +91,7 @@ export const pluginTexts: PluginTextsEntry = {
 		},
 		"pi.mcp": {
 			title: "MCP 서버",
-			description: "Pi가 연결하는 Model Context Protocol 서버와 그 로그인 및 도구, 그리고 mcp.json 파일의 서버.",
+			description: "A-Pi가 연결하는 Model Context Protocol 서버와 그 로그인 및 도구, 그리고 mcp.json 파일의 서버.",
 		},
 		"pi.mentions": {
 			title: "멘션",
@@ -103,9 +103,9 @@ export const pluginTexts: PluginTextsEntry = {
 			description: "모델 제공자가 제공하는 모델을 사용하는 에이전트의 이미지 생성 및 분류 도구.",
 		},
 		"pi.onboarding": {
-			title: "내 Pi 만들기",
+			title: "내 A-Pi 만들기",
 			description:
-				"소유자를 위해 내 실제 Pi를 둘러보는 투어: 전역의 항목, 세션과 에이전트, 에이전트가 만드는 것, 그리고 휴대폰에서 여는 Pi. 홈이나 코딩의 새 세션에서 둘러보기를 눌러 시작합니다.",
+				"소유자를 위해 내 실제 A-Pi를 둘러보는 투어: 전역의 항목, 세션과 에이전트, 에이전트가 만드는 것, 그리고 휴대폰에서 여는 A-Pi. 홈이나 코딩의 새 세션에서 둘러보기를 눌러 시작합니다.",
 		},
 		"pi.ports": {
 			title: "포트 포워딩",
@@ -125,11 +125,12 @@ export const pluginTexts: PluginTextsEntry = {
 		},
 		"pi.public-address": {
 			title: "공개 주소",
-			description: "이 Pi가 localhost 외에 응답하는 호스트 이름(예: 리버스 프록시나 터널이 이 Pi로 전달하는 이름).",
+			description:
+				"이 A-Pi가 localhost 외에 응답하는 호스트 이름(예: 리버스 프록시나 터널이 이 A-Pi로 전달하는 이름).",
 		},
 		"pi.radius": {
 			title: "Radius",
-			description: "Pi의 Radius 로그인: Radius를 통한 모델, MCP 서버, 머신, 원격 액세스.",
+			description: "A-Pi의 Radius 로그인: Radius를 통한 모델, MCP 서버, 머신, 원격 액세스.",
 		},
 		"pi.runner": {
 			title: "세션 러너",
@@ -137,7 +138,7 @@ export const pluginTexts: PluginTextsEntry = {
 		},
 		"pi.search": {
 			title: "세션 검색",
-			description: "Pi의 데이터 옆에 보관되는 색인을 사용한 세션 대화 기록 검색.",
+			description: "A-Pi의 데이터 옆에 보관되는 색인을 사용한 세션 대화 기록 검색.",
 		},
 		"pi.secrets": {
 			title: "시크릿",

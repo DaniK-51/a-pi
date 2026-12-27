@@ -527,7 +527,7 @@ describe("the providers chosen on this device", () => {
 		value: { [provider]: at } as Record<ProviderId, number>,
 	});
 
-	/** A page over a provider in Pi, one in Team and one in a place there, its storage seeded with `storage`. */
+	/** A page over a provider in A-Pi, one in Team and one in a place there, its storage seeded with `storage`. */
 	async function opened(storage: (person: PersonId, providers: readonly ProviderId[]) => Record<string, string>) {
 		const { page, inner, providers } = await worldPage(
 			{ builtIns: [] },

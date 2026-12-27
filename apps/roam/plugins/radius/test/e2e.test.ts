@@ -1,6 +1,6 @@
 // A Radius machine end to end, against a stand-in Radius serving each channel with a real `a-pi-env serve`: a real
-// Pi Roam server connected to it through the Radius plugin, and a session's worker in this process. The owner lists
-// their machines (`RadiusMachines`) and the sync makes one in Pi; Files' path reaches it (commands run there), it shows
+// A-Pi Roam server connected to it through the Radius plugin, and a session's worker in this process. The owner lists
+// their machines (`RadiusMachines`) and the sync makes one in A-Pi; Files' path reaches it (commands run there), it shows
 // ready, the machine picker lists it, and the session's worker runs commands and programs on it through the server's
 // relay, never holding the bearer.
 // When Radius drops the machine, gone offline, the next request is refused and the last problem says why; back
@@ -98,7 +98,7 @@ function asOwner<T>(fn: (ctx: Ctx<PiRoamPrincipal>) => Promise<T>): Promise<T> {
 }
 
 describe("a Radius machine", { skip: DAEMON_SKIP }, () => {
-	it("is listed, synced into Pi, reached by Files, listed by the picker and worked on by the session through the server", async () => {
+	it("is listed, synced into A-Pi, reached by Files, listed by the picker and worked on by the session through the server", async () => {
 		const server = radius.add("Build box");
 		// Added after the sync's first pass: a pass now lists it (the next unwoken one is a minute away).
 		await syncNow(t.host);

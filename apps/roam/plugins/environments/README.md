@@ -22,7 +22,7 @@ Read (watching), an agent Work.
 - **This device** (kind `pi.environments.this-device`): the machine A-Pi's server runs on, one per A-Pi, at Global, named
   "This device". The plugin makes it (again, if it is deleted); nobody else makes one. It has no ticks of its own. It
   may also be one of the owner's machines at Radius, through the computer's own Radius agent (`pi.radius`: "Add this
-  device to Radius" on its Settings): other Pis then reach it as a Radius machine, while this A-Pi keeps it as This
+  device to Radius" on its Settings): other A-Pis then reach it as a Radius machine, while this A-Pi keeps it as This
   device.
 - **The machine rule**: the one check every plugin asks before a machine is used (a session's location, a scratch
   folder, Files, terminals, port forwards): a person needs Use on the machine at the place, a session's agents Work,
@@ -94,12 +94,12 @@ await tools.pi__sessions__session__configure({ location: { machine: box.thing, f
   a daemon the server refuses to start. Without the flag This device runs on Node, using the daemon only to list files
   where one is found.
 - `PI_ROAM_PI_ENV_DAEMONS`: a folder laid out as a-pi-env's `bin/`, the only place the daemons are found when set
-  (`a-pi:testing`).
+  (`pi:testing`).
 
 ## More
-The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
 
-`a-pi:target-api` ("7. Interfaces: one contract, many kinds", "Interface-wide consumers"), `a-pi:harness` ("Models and
-environments", "Prompt sections"), `a-pi:sessions` ("The session workspace", "Models and locations"), `a-pi:a-pi-roam`
+`pi:target-api` ("7. Interfaces: one contract, many kinds", "Interface-wide consumers"), `pi:harness` ("Models and
+environments", "Prompt sections"), `pi:sessions` ("The session workspace", "Models and locations"), `pi:a-pi-roam`
 ("Sessions and agents"). Related plugins: `pi.ssh`, `pi.radius` (the other machine kinds), `pi.sessions`, `pi.tools`,
 `pi.terminals`, `pi.files`, `pi.ports`, `pi.home`.

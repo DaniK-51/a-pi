@@ -1,10 +1,10 @@
-// Managed MCP OAuth on Pi Roam's real server: an Editor's page on an admitted HTTPS origin starts it over its link (the
+// Managed MCP OAuth on A-Pi Roam's real server: an Editor's page on an admitted HTTPS origin starts it over its link (the
 // origin Chord admitted the link from, never the page's input) and the browser returns to Auth's callback there, a
 // navigation without credentials; a page on this machine's HTTP address signs in through a loopback listener. Bad
 // returns don't spend the attempt, and neither replay nor a callback after cancellation or reload is accepted. Agents
 // can call a tool after adoption and refresh; if the provider refuses HTTPS redirect registration, the explicit
 // loopback-and-paste option still works. Each case makes its own session, MCP thing, provider and people. They share
-// one Pi except for the reload case, which edits its own copies of MCP and Auth. No Radius: the MCP server uses
+// one A-Pi except for the reload case, which edits its own copies of MCP and Auth. No Radius: the MCP server uses
 // its own sign-in, without another plugin contributing a sign-in source.
 
 import assert from "node:assert/strict";
@@ -40,7 +40,7 @@ import { browse, oauthMcp } from "./oauth-server.ts";
 const ORIGIN = "https://pi.example.test";
 const OTHER_ORIGIN = "https://another.example.test";
 
-/** Admits the two Pi names as HTTPS in Chord; traffic still goes only to the test server's loopback listener. */
+/** Admits the two A-Pi names as HTTPS in Chord; traffic still goes only to the test server's loopback listener. */
 const HOSTS_PLUGIN = `import { defineFacet } from "@danik-51/a-pi-roam/v1";
 import { Http } from "@danik-51/a-pi-roam/v1/server";
 export default defineFacet((_host, self) => self.contribute(Http, {
@@ -188,7 +188,7 @@ async function pageEdit(w: World, who: Extract<PiRoamPrincipal, { kind: "person"
 	return withTicks(await page.get(McpServerKind.contract, w.params, context), "edit");
 }
 
-/** The Editor's start from a page on Pi's admitted HTTPS name, over its link: the attempt's id. */
+/** The Editor's start from a page on A-Pi's admitted HTTPS name, over its link: the attempt's id. */
 async function startHttps(w: World) {
 	const edit = await pageEdit(w, w.editor, new URL(ORIGIN).host);
 	assert.ok(edit, "the Editor's page holds Edit");
@@ -240,7 +240,7 @@ async function finished(sign: SignIns, id: string, ctx: Ctx<PiRoamPrincipal>) {
 }
 
 describe("managed MCP HTTPS sign-in", () => {
-	it("returns the browser to Pi only from an HTTPS page; an HTTP page's start listens on a loopback port", async (test) => {
+	it("returns the browser to A-Pi only from an HTTPS page; an HTTP page's start listens on a loopback port", async (test) => {
 		const w = await setup(test);
 		const viewer = await person(w.pi, { name: "Viewer", in: [w.params.workspace], role: "viewer" }, context);
 		assert.equal(await pageEdit(w, viewer, new URL(ORIGIN).host), undefined, "a start needs Edit");
@@ -252,7 +252,7 @@ describe("managed MCP HTTPS sign-in", () => {
 				const { redirect } = await authorize(w, sign, await edit.startSignIn({ method: OAUTH }, ctx), ctx);
 				const local = new URL(redirect);
 				assert.equal(local.hostname, "127.0.0.1");
-				assert.notEqual(local.port, String(w.pi.port), "the flow's own listener, not Pi's callback");
+				assert.notEqual(local.port, String(w.pi.port), "the flow's own listener, not A-Pi's callback");
 				const { redirect: https, attempt } = await authorize(w, sign, await startHttps(w), ctx);
 				assert.equal(https, `${ORIGIN}${CALLBACK}`);
 				await sign.cancel({ attempt }, ctx);
@@ -364,7 +364,7 @@ describe("managed MCP HTTPS sign-in", () => {
 		);
 	});
 
-	it("says Pi received the reply, not that it signed in, when the exchange after it fails", async (test) => {
+	it("says A-Pi received the reply, not that it signed in, when the exchange after it fails", async (test) => {
 		const w = await setup(test);
 		await w.pi.host.root(
 			async (ctx) => {
@@ -376,7 +376,7 @@ describe("managed MCP HTTPS sign-in", () => {
 				assert.equal(answer.status, 200);
 				assert.match(
 					answer.body,
-					/Pi received the reply\. You can close this tab and go back to Pi to finish signing in\./,
+					/A-Pi received the reply\. You can close this tab and go back to A-Pi to finish signing in\./,
 				);
 				assert.doesNotMatch(answer.body, /Signed in/);
 				const ended = await until(
@@ -447,7 +447,7 @@ describe("managed MCP HTTPS sign-in", () => {
 				assert.equal(w.fake.registrationRequests(), 1);
 				assert.equal(w.fake.registrations(), 0, "the HTTPS client could not register");
 
-				// The person's page on Pi's HTTPS name picks the loopback return.
+				// The person's page on A-Pi's HTTPS name picks the loopback return.
 				const page = await pageEdit(w, w.editor, new URL(ORIGIN).host);
 				assert.ok(page);
 				const attempt = await page.startSignIn({ method: OAUTH_LOOPBACK }, ctx);

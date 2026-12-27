@@ -28,11 +28,11 @@ import Testing
 		/// What happens, in order: the move's actions, and the Pi's start with the updater as it was then.
 		var happens: [String] {
 			switch self {
-			case .writable: ["Pi started, updater started"]
-			case .writableWithoutUpdater: ["Pi started, no updater"]
-			case .declined: ["offered", "Pi started, updater not started"]
-			case .moveFailed: ["offered", "told", "Pi started, updater not started"]
-			case .relaunchFailed: ["offered", "relaunched", "told", "Pi started, updater not started"]
+			case .writable: ["A-Pi started, updater started"]
+			case .writableWithoutUpdater: ["A-Pi started, no updater"]
+			case .declined: ["offered", "A-Pi started, updater not started"]
+			case .moveFailed: ["offered", "told", "A-Pi started, updater not started"]
+			case .relaunchFailed: ["offered", "relaunched", "told", "A-Pi started, updater not started"]
 			case .moved: ["offered", "relaunched", "quit"]
 			}
 		}
@@ -53,7 +53,7 @@ import Testing
 		let folder = FileManager.default.temporaryDirectory.appending(path: "launch-\(UUID().uuidString)")
 			.resolvingSymlinksInPath()
 		defer { try? FileManager.default.removeItem(at: folder) }
-		let app = folder.appending(path: "volume/Pi Roam.app", directoryHint: .isDirectory)
+		let app = folder.appending(path: "volume/A-Pi Roam.app", directoryHint: .isDirectory)
 		let applications = folder.appending(path: "Applications", directoryHint: .isDirectory)
 		try FileManager.default.createDirectory(at: app.appending(path: "Contents"), withIntermediateDirectories: true)
 		try FileManager.default.createDirectory(at: applications, withIntermediateDirectories: true)
@@ -92,16 +92,16 @@ import Testing
 			let defaults = TestDefaults()
 			defer { defaults.done() }
 			let follower = localPi.follow { _ in
-				guard !happened.contains(where: { $0.hasPrefix("Pi started") }) else { return }
+				guard !happened.contains(where: { $0.hasPrefix("A-Pi started") }) else { return }
 				let started = updater.map { $0.canCheckForUpdates ? "updater started" : "updater not started" }
-				happened.append("Pi started, \(started ?? "no updater")")
+				happened.append("A-Pi started, \(started ?? "no updater")")
 			}
 			defer { localPi.unfollow(follower) }
 			let delegate = PiAppDelegate.standIn(
 				localPis: localPis, directory: directory, appMove: move, updater: updater, defaults: defaults.defaults)
 			delegate.launch(app, readOnly: launch.readOnly)
 			try await until("the launch's steps ended") {
-				happened.last.map { $0.hasPrefix("Pi") || $0 == "quit" } == true
+				happened.last.map { $0.hasPrefix("A-Pi") || $0 == "quit" } == true
 			}
 			#expect(happened == launch.happens)
 			if launch == .moved {
@@ -156,7 +156,7 @@ import Testing
 		let delegate = PiAppDelegate.standIn(
 			localPis: localPis, directory: directory, appMove: AppMove(), updater: nil, defaults: defaults.defaults)
 		let menu = try #require(delegate.applicationDockMenu(NSApplication.shared))
-		try await until("the menu lists the Pis and the directory refreshed") {
+		try await until("the menu lists the A-Pis and the directory refreshed") {
 			menu.update()
 			return menu.items.map(\.title).filter { ["default", "dev"].contains($0) } == ["default", "dev"]
 				&& source.ended >= 2

@@ -16,8 +16,8 @@ export const catalog = {
 		signingIn: "로그인 중…",
 		linkUsed: "이미 사용되었거나 만료된 링크입니다.",
 		stillSignedIn: (name: string) => `이미 ${name}(으)로 로그인되어 있습니다.`,
-		nextTime: (address: string) => `다음부터는 ${address}에서 Pi를 여세요. 이 브라우저는 로그인 상태가 유지됩니다.`,
-		continueToPi: "Pi로 계속",
+		nextTime: (address: string) => `다음부터는 ${address}에서 A-Pi를 여세요. 이 브라우저는 로그인 상태가 유지됩니다.`,
+		continueToPi: "A-Pi로 계속",
 		yourName: "내 이름",
 		yourNameHint: "여기 있는 다른 사용자에게 보이는 이름입니다.",
 		join: "참여",
@@ -29,14 +29,14 @@ export const catalog = {
 		refusedGroupGone: "이 링크로 추가될 그룹이 더 이상 없습니다. 링크를 보낸 사람에게 새 링크를 요청하세요.",
 		linkFailed: "문제가 발생했습니다. 페이지를 새로 고쳐 다시 시도하세요.",
 		ownerNotSignedOut: "소유자는 여기서 로그아웃할 수 없습니다.",
-		noAccess: (owner: string) => `이 Pi에 접근할 권한이 없습니다. ${owner}에게 공유를 요청하세요.`,
-		relayedSignInFailed: "이 Pi에 로그인하지 못했습니다. 새로 고쳐 다시 시도하세요.",
+		noAccess: (owner: string) => `이 A-Pi에 접근할 권한이 없습니다. ${owner}에게 공유를 요청하세요.`,
+		relayedSignInFailed: "이 A-Pi에 로그인하지 못했습니다. 새로 고쳐 다시 시도하세요.",
 		signInAnotherDevice: "다른 기기에서 로그인",
 		signInAnotherBrowser: "이 기기의 다른 브라우저에서 로그인",
 		deviceLinkHint:
 			"일회용 링크로 다른 브라우저나 기기 하나를 내 계정으로 로그인시킬 수 있습니다. 그 기기에서 링크를 열거나 QR 코드를 스캔하세요.",
 		deviceLinkHere:
-			"일회용 링크로 이 기기의 다른 브라우저 하나만 내 계정으로 로그인시킬 수 있습니다. 이 Pi에는 다른 기기가 접속할 수 있는 호스트 이름이 없습니다.",
+			"일회용 링크로 이 기기의 다른 브라우저 하나만 내 계정으로 로그인시킬 수 있습니다. 이 A-Pi에는 다른 기기가 접속할 수 있는 호스트 이름이 없습니다.",
 		newDeviceLink: "새 링크 만들기",
 		deviceLinkOpen: (until: number) =>
 			`${formatTime(until, UNTIL)} 전에 다른 기기에서 이 링크를 여세요. 링크는 한 번만 작동하며, 새 링크를 만들면 대체됩니다.`,
@@ -47,6 +47,6 @@ export const catalog = {
 		deviceLinkExpired: "링크가 만료되었습니다. 새 링크를 만드세요.",
 		copy: "복사",
 		linkNoAddress:
-			"로그인 링크에는 이 Pi 자체의 주소가 필요한데, 이 페이지는 릴레이를 거쳐 열렸습니다. Pi에 공개 주소를 지정하거나 Pi가 실행되는 곳에서 링크를 만드세요.",
+			"로그인 링크에는 이 A-Pi 자체의 주소가 필요한데, 이 페이지는 릴레이를 거쳐 열렸습니다. A-Pi에 공개 주소를 지정하거나 A-Pi가 실행되는 곳에서 링크를 만드세요.",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

@@ -1,7 +1,7 @@
 // An app placing the coding app's start composer (`StartComposer`, a component token of `/v1/web/coding`), as another
 // app would: `roam-coding-start-probe.app` (not listed) draws it at the address's workspace with an `onStarted` that
 // marks the session its first message made (`data-test-started`), so a page test sees the session handed over and the
-// address left alone; and a link to the probe at Pi (`data-test-up`), so a test moves the composer's place in the page.
+// address left alone; and a link to the probe at A-Pi (`data-test-up`), so a test moves the composer's place in the page.
 
 import { defineFacet, plugin, type SessionId, Translations } from "@danik-51/a-pi-roam/v1";
 import { type AppProps, appView, FolderIcon, useLinks } from "@danik-51/a-pi-roam/v1/web";
@@ -30,7 +30,7 @@ function StartProbe({ path }: AppProps) {
 				data-test-up=""
 				href={links.href({ kind: "workspace", workspace: pi }, { kind: "app", app: StartProbeApp })}
 			>
-				Pi
+				A-Pi
 			</a>
 			<StartComposer onStarted={setStarted} place={place} />
 			{started === undefined ? null : <output data-test-started={started} />}

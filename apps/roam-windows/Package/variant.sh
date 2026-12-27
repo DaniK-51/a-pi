@@ -4,7 +4,7 @@
 # once; PowerShell reads it through variant.ps1. Sourced: . Package/variant.sh
 #
 #   variant    dev or public: PI_VARIANT's (unset: dev)
-#   file_name  `Pi-Roam-Dev`: the bundle's file name before `_<version>.msixbundle`, on dl.earendil.com too
+#   file_name  `A-Pi-Roam-Dev`: the bundle's file name before `_<version>.msixbundle`, on dl.earendil.com too
 
 # Prints variants.conf's value of PI_<key>_<variant> ($1, $2); fails, saying why, for a variant other than dev or
 # public, or a value variants.conf does not give.

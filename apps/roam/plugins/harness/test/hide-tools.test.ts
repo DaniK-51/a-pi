@@ -1,5 +1,5 @@
 // The agents' hide tools (`hide-tools.ts`) on a real session's worker with a faux model, called from scripts: at a
-// place where the agents are Admin, a document coming down from Pi is hidden there (`things` marks its row hidden) and
+// place where the agents are Admin, a document coming down from A-Pi is hidden there (`things` marks its row hidden) and
 // shown again, and another place made quiet (everything from above hidden) and shown again. Refused: hiding in their own
 // session (Editor of it: Hide is Admin's, for agents) and at a place where they are Editor. Mutation rules:
 // `test/things/mutations.ts` (`SHARE_TOOLS`: the tick a place gives, `place-with.ts`).

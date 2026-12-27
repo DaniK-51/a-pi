@@ -1,15 +1,15 @@
 // `a-pi-roam plugin install|remove|update|retry|check-updates|sources` (target §21, "Plugin sources"): the command's side
-// of the control plugin's source commands over the Pi's socket. An install asks first (its preview, then "Install?"),
+// of the control plugin's source commands over the A-Pi's socket. An install asks first (its preview, then "Install?"),
 // `--yes` skips the question, and without a terminal and without `--yes` it is refused. Only a running server installs:
-// a stopped Pi says how else to add a source. The exit is 1 when the answer says it failed (`sourceAnswer`'s rule).
+// a stopped A-Pi says how else to add a source. The exit is 1 when the answer says it failed (`sourceAnswer`'s rule).
 
 import type { Artifact, JsonValue } from "@danik-51/a-pi-roam/v1";
 import type { Reply, ServerAnswer, ServerRequest } from "./local-socket.ts";
 import type { CommandRun } from "./plugin-kit/commands.ts";
 
-/** How the source verbs reach the Pi and the person. */
+/** How the source verbs reach the A-Pi and the person. */
 export type SourcePi = {
-	/** The Pi's data directory, when it has one. */
+	/** The A-Pi's data directory, when it has one. */
 	readonly dataDir: string | undefined;
 	/** Asks the server on `dataDir` within `ms`. */
 	ask(dataDir: string, request: ServerRequest, ms: number): Promise<Reply<ServerAnswer>>;
@@ -30,13 +30,13 @@ const CHECK_MS = 10 * 60_000;
 /** How long reading the rows may take. */
 const LIST_MS = 60_000;
 
-/** What a stopped Pi says: only its server installs. */
+/** What a stopped A-Pi says: only its server installs. */
 const NOT_RUNNING = "not running: start it, or list the source in pi.json's plugins.sources";
 
 /** What an install without a terminal and without `--yes` says. */
 const NOT_INTERACTIVE = "not interactive: add --yes";
 
-/** What a server answered: the command's JSON, or what went wrong in Pi Roam's words. */
+/** What a server answered: the command's JSON, or what went wrong in A-Pi Roam's words. */
 type Answered =
 	| { readonly kind: "answer"; readonly value: unknown }
 	| { readonly kind: "failed"; readonly why: string };
@@ -95,22 +95,22 @@ export async function rowsCommand(check: boolean, json: boolean, pi: SourcePi): 
 	return { output: lines.length === 0 ? "no plugin sources\n" : `${lines.join("\n")}\n`, code: 0 };
 }
 
-/** Command `name` with `args` on the Pi: its answer, or why there is none. */
+/** Command `name` with `args` on the A-Pi: its answer, or why there is none. */
 async function command(pi: SourcePi, name: string, args: JsonValue, ms: number): Promise<Answered> {
 	if (pi.dataDir === undefined) return { kind: "failed", why: NOT_RUNNING };
 	const reply = await pi.ask(pi.dataDir, { kind: "command", name, args }, ms);
 	if (reply.kind === "none") return { kind: "failed", why: NOT_RUNNING };
-	if (reply.kind !== "answered") return { kind: "failed", why: `the Pi did not answer (${reply.kind})` };
+	if (reply.kind !== "answered") return { kind: "failed", why: `the A-Pi did not answer (${reply.kind})` };
 	const { answer } = reply;
 	switch (answer.kind) {
 		case "answer":
 			return answer;
 		case "unknown":
-			return { kind: "failed", why: `the Pi has no ${name} command: its control plugin is off or older` };
+			return { kind: "failed", why: `the A-Pi has no ${name} command: its control plugin is off or older` };
 		case "failed":
 			return { kind: "failed", why: answer.error };
 		default:
-			return { kind: "failed", why: `the Pi answered ${answer.kind}` };
+			return { kind: "failed", why: `the A-Pi answered ${answer.kind}` };
 	}
 }
 
@@ -155,6 +155,6 @@ function previewLines(preview: Extract<Preview, { kind: "ready" }>): string[] {
 			...plugin.requires.map(({ name, state }) => `  requires ${name} (${state})`),
 		]),
 		...preview.warnings.map((warning) => `warning: ${warning}`),
-		"Its server code runs on this computer with access to all of this Pi's data.",
+		"Its server code runs on this computer with access to all of this A-Pi's data.",
 	];
 }

@@ -12,7 +12,7 @@ import { SettingsSchema } from "../src/core/settings-schema.ts";
 import { loadMcpConfig, OVERRIDE_KEYS, updateMcpServerConfig } from "../src/extensions/mcp/config.ts";
 import { validateThemeJson } from "../src/modes/interactive/theme/theme-schema.ts";
 
-const schemaBaseUrl = "https://github.com/DaniK-51/a-pi/schemas";
+const schemaBaseUrl = "https://pi.dev/schemas";
 const temporaryDirectories: string[] = [];
 
 afterEach(() => {
@@ -54,8 +54,8 @@ describe("generated configuration schemas", () => {
 		const accent = schema.properties.colors.properties.accent;
 		const colorValue = accent.$ref ? schema.$defs.ColorValue : accent;
 		expect(schema).toMatchObject({
-			title: "Pi Coding Agent Theme",
-			description: "Theme schema for Pi coding agent",
+			title: "A-Pi Coding Agent Theme",
+			description: "Theme schema for A-Pi coding agent",
 			properties: {
 				colors: {
 					description: expect.stringContaining("use compatible fallbacks"),

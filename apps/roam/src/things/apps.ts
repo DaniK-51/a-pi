@@ -20,7 +20,7 @@ import { thingsPlugin } from "./plugin.ts";
 /**
  * What an app gets: its root on the path (the highest workspace of the run of path rows naming it in Opens with that
  * reaches down to the address's workspace; `null` with none, as at home or where only the address names it), the path
- * rows from Pi down to the address's workspace, the focus (`null` at home and at the app's start: the path ending at
+ * rows from A-Pi down to the address's workspace, the focus (`null` at home and at the app's start: the path ending at
  * its root with no thing, person or group), and its own piece of the address (after `-`), as views get theirs. Which
  * app it is, the app knows (its own id); its subtree reads it with `useDrawingApp`.
  */

@@ -180,7 +180,7 @@ describe("settling a request", () => {
 		assert.partialDeepStrictEqual((await closedInInbox(ada, request)).outcome, { kind: "closed", why: "withdrawn" });
 	});
 
-	it("refuses request writes during a Pi restore without closing the request", async () => {
+	it("refuses request writes during an A-Pi restore without closing the request", async () => {
 		const workspace = await place(store, "Restore gate");
 		const asker = await person(store, workspace, "Asker", "viewer");
 		const ada = await person(store, workspace, "Ada");

@@ -33,12 +33,12 @@ export function Overview({ workspace, held }: WorkspaceViewProps<typeof CHILDREN
 	);
 }
 
-/** Home (no path): the reader's topmost workspaces (Pi's children); elsewhere, the ones below the path's workspace. */
+/** Home (no path): the reader's topmost workspaces (A-Pi's children); elsewhere, the ones below the path's workspace. */
 export function TeamsHome({ path }: AppProps) {
 	return <Workspaces workspace={path.at(-1)?.workspace ?? PI_WORKSPACE} />;
 }
 
-/** The workspaces right below `workspace` (`PI_WORKSPACE`: Pi), held here with their states said. */
+/** The workspaces right below `workspace` (`PI_WORKSPACE`: A-Pi), held here with their states said. */
 function Workspaces({ workspace }: { readonly workspace: WorkspaceId }) {
 	const hold = useWorkspace(workspace, CHILDREN);
 	const { t } = useMessages(messages);

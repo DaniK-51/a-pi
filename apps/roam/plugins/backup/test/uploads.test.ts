@@ -33,7 +33,7 @@ import { BackupKind } from "../contract.ts";
 import { BackupStore } from "../store.ts";
 import { type BackupWorld, newSession, setEnabled, setTarget, withBackup } from "./backup-world.ts";
 
-/** Chooses the world's own folder as the target, and turns the Pi's backup on (an upload begins only then). */
+/** Chooses the world's own folder as the target, and turns the A-Pi's backup on (an upload begins only then). */
 const folderChosen = async (world: BackupWorld) => {
 	await setEnabled(world, true);
 	await setTarget(world, { type: "folder", settings: { machine: world.machine, path: world.folder } });

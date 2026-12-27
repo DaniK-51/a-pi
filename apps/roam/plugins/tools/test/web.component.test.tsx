@@ -1,12 +1,12 @@
-// The coding tools' page side (`switches.tsx`) in a page on a real server, Pi's coding tools (bash off where a case says) and
-// Team below it (the browser's `web.test.ts`, ERNDL-1768). The Settings part: a switch flipped by an Editor of Pi
+// The coding tools' page side (`switches.tsx`) in a page on a real server, A-Pi's coding tools (bash off where a case says) and
+// Team below it (the browser's `web.test.ts`, ERNDL-1768). The Settings part: a switch flipped by an Editor of A-Pi
 // switches its tool alone (`switchTool`), the switch then showing what the thing answers; a flip held back while
 // another person switches another tool shows both once it lands; shown read-only even the owner can't switch. The make
-// form in the add sheet at Team (the kind named in `ThingKindsView`): from the sheet's list it starts from Pi's
+// form in the add sheet at Team (the kind named in `ThingKindsView`): from the sheet's list it starts from A-Pi's
 // switches (the one in effect above), and Override here starts from the thing it overrides; write switched off too,
 // Make makes the kind with both off, also once the thing it overrides can't be read any more (the form keeps what it
 // read); all on when it can't be read from the start. Agents pick their own tools (`manage`) is the switches' last
-// row, flipped as a tool's switch in Settings and in the make form. At Team, Pi's coding tools' Settings face is read
+// row, flipped as a tool's switch in Settings and in the make form. At Team, A-Pi's coding tools' Settings face is read
 // only for the owner, an editor and a guest alike: a thing from above. The browser keeps one run each of the stored switch,
 // the concurrent flip, the makes and the face at Team, in the whole page.
 
@@ -32,16 +32,16 @@ import {
 const LINES = '[data-tools-limit="lines"] [role="combobox"]';
 const SIZE = '[data-tools-limit="bytes"] [role="combobox"]';
 
-/** The page's reader on Pi's coding tools: the machine's owner, or Anna with that role on them (`none`: she can't read them). */
+/** The page's reader on A-Pi's coding tools: the machine's owner, or Anna with that role on them (`none`: she can't read them). */
 type Reader = "owner" | "editor" | "viewer" | "none";
 
-/** The page, and Pi's coding tools. */
+/** The page, and A-Pi's coding tools. */
 type Opened = ComponentPage & { readonly tools: ThingId };
 
 /** The page the case opened. */
 let last: Opened | undefined;
 
-/** A page at `viewport` with Pi's coding tools switching off `off`, read by `reader`, an Editor of Team below Pi. */
+/** A page at `viewport` with A-Pi's coding tools switching off `off`, read by `reader`, an Editor of Team below A-Pi. */
 async function open(viewport: Viewport, off: CodingSwitch[], reader: Reader): Promise<Opened> {
 	const { page, tools } = await worldPage(
 		{
@@ -66,15 +66,15 @@ async function open(viewport: Viewport, off: CodingSwitch[], reader: Reader): Pr
 	return last;
 }
 
-/** Another person switches `tool` of Pi's coding tools off. */
+/** Another person switches `tool` of A-Pi's coding tools off. */
 const theirFlip = ({ pi, tools }: Pick<Opened, "pi" | "tools">, tool: CodingSwitch) =>
 	ownerCalls(CodingToolsKind.name, { workspace: pi, thing: tools }, "switchTool", { tool, on: false });
 
-/** Gives Anna `role` on Pi's coding tools, live. */
+/** Gives Anna `role` on A-Pi's coding tools, live. */
 const setRole = ({ things, pi, person, tools }: Opened, role: "editor" | "viewer" | "none") =>
 	things.setRole({ workspace: pi, thing: tools, party: { kind: "person", person }, role, source: BY, by: BY });
 
-/** Pi's coding tools' Settings part as the things layer's host draws it at Pi (`readOnly`: shown from above). */
+/** A-Pi's coding tools' Settings part as the things layer's host draws it at A-Pi (`readOnly`: shown from above). */
 function Part({ of, readOnly }: { readonly of: Opened; readonly readOnly: boolean }) {
 	return <ThingPart part="Settings" readOnly={readOnly} thing={of.tools} workspace={of.pi} />;
 }
@@ -125,7 +125,7 @@ const MANAGE_WORDS =
 const calls = (p: Opened, method: string) =>
 	p.calls.log.filter((call) => call.method === method).map(({ args }) => args[0]);
 
-/** The add sheet at Team: its list, or Override here of Pi's coding tools. */
+/** The add sheet at Team: its list, or Override here of A-Pi's coding tools. */
 function Sheet({ of, override }: { readonly of: Opened; readonly override: boolean }) {
 	return (
 		<AddThing
@@ -157,7 +157,7 @@ async function pick(p: Opened, trigger: string, value: number) {
 }
 
 describe("the coding tools' page side", () => {
-	// Pi's coding tools are the server's, not the case's: as they were, the server serves the next case too.
+	// A-Pi's coding tools are the server's, not the case's: as they were, the server serves the next case too.
 	afterEach(async () => {
 		if (last === undefined) return;
 		const thing = { workspace: last.pi, thing: last.tools };
@@ -221,7 +221,7 @@ describe("the coding tools' page side", () => {
 	});
 
 	// The phone's run stays in the browser: the switch stored on the real server.
-	it("an Editor of Pi switches bash off at once, by its switch alone (desktop)", async () => {
+	it("an Editor of A-Pi switches bash off at once, by its switch alone (desktop)", async () => {
 		const p = await open(DESKTOP, [], "editor");
 		p.render(<Part of={p} readOnly={false} />);
 		await switchesShown(true);
@@ -231,7 +231,7 @@ describe("the coding tools' page side", () => {
 		await switchesBecome(true, ["bash"]);
 	});
 
-	it("Agents pick their own tools is the switches' last row, and an Editor of Pi switches manage off by it alone", async () => {
+	it("Agents pick their own tools is the switches' last row, and an Editor of A-Pi switches manage off by it alone", async () => {
 		const p = await open(DESKTOP, [], "editor");
 		p.render(<Part of={p} readOnly={false} />);
 		await switchesShown(true);
@@ -306,7 +306,7 @@ describe("the coding tools' page side", () => {
 		});
 
 	// The phone's runs of the makes stay in the browser: the thing made stored on the real server.
-	it("the add sheet starts coding tools from Pi's (bash off) and makes them with what its form switched off (desktop)", async () => {
+	it("the add sheet starts coding tools from A-Pi's (bash off) and makes them with what its form switched off (desktop)", async () => {
 		const p = await open(DESKTOP, ["bash"], "viewer");
 		p.render(<Sheet of={p} override={false} />);
 		// The kinds of agent tools stand under their interface's row.
@@ -321,7 +321,7 @@ describe("the coding tools' page side", () => {
 		assert.deepEqual(
 			await make(p),
 			{ disabled: ["bash", "write"], ...LIMITS },
-			"made with Pi's bash off and write off",
+			"made with A-Pi's bash off and write off",
 		);
 	});
 
@@ -339,7 +339,7 @@ describe("the coding tools' page side", () => {
 		assert.deepEqual(
 			await make(p),
 			{ disabled: ["bash", "write"], ...LIMITS },
-			"made with Pi's bash off and write off",
+			"made with A-Pi's bash off and write off",
 		);
 	});
 
@@ -360,7 +360,7 @@ describe("the coding tools' page side", () => {
 		await switchesShown(true, ["bash"]);
 		await flip(p, "write");
 		await switchesBecome(true, ["bash", "write"]);
-		// Pi's coding tools not let in any more: the page's hold of them is denied.
+		// A-Pi's coding tools not let in any more: the page's hold of them is denied.
 		await setRole(p, "none");
 		await waitFor(() =>
 			assert.ok(document.querySelector('[data-tools-override-source="unavailable"]') !== null, "its source denied"),
@@ -378,7 +378,7 @@ describe("the coding tools' page side", () => {
 		["editor", "editor"],
 		["guest", "viewer"],
 	] as const)
-		it(`Pi's coding tools' Settings at Team are read only for the ${role}: a thing from above`, async () => {
+		it(`A-Pi's coding tools' Settings at Team are read only for the ${role}: a thing from above`, async () => {
 			const p = await open(DESKTOP, [], reader);
 			p.render(<Settings target={{ kind: "thing", workspace: p.team, thing: p.tools }} />);
 			await switchesShown(false);

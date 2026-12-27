@@ -1,4 +1,4 @@
-// The owner's recovery key row (`recovery-key-row.tsx`, `RecoveryKeyRowPart`, in Settings' This Pi) in a page of its own on the
+// The owner's recovery key row (`recovery-key-row.tsx`, `RecoveryKeyRowPart`, in Settings' This A-Pi) in a page of its own on the
 // real server:
 // - for the owner, the row opens its sheet, which reads the key from the server as it opens and shows it with Copy;
 // - nothing for anyone else, and nothing held for them.
@@ -17,7 +17,7 @@ function MeRead() {
 	return useMe() === undefined ? null : <span data-test-me="" />;
 }
 
-/** The row drawn for the Pi's owner, or for an Editor of Team. */
+/** The row drawn for the A-Pi's owner, or for an Editor of Team. */
 async function row(as: "owner" | "editor"): Promise<ComponentPage> {
 	const page = await componentPage({ as, builtIns: ["things", "secrets"] });
 	page.render(

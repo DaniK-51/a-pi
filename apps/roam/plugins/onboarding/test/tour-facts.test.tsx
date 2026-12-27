@@ -1,4 +1,4 @@
-// What the tour reads of the reader's Pi (`tour-facts.ts`, `useTourFacts`), on the owner's real Pi (`tour-world.tsx`): a
+// What the tour reads of the reader's A-Pi (`tour-facts.ts`, `useTourFacts`), on the owner's real A-Pi (`tour-world.tsx`): a
 // provider reaching new sessions and the defaults' model; no session made reads every session fact false; a live
 // session's agent; a session gone (removed) reads gone; a fact changes live (the agent come); and nothing read is left
 // unused (the page fails a case on such a warning).
@@ -26,7 +26,7 @@ function drawn(facts: TourFacts) {
 /** What the probe draws (see `drawn`). */
 type Drawn = ReturnType<typeof drawn>;
 
-/** The reader's facts at Pi `pi` for `tour` (its session), drawn into the page. */
+/** The reader's facts at A-Pi `pi` for `tour` (its session), drawn into the page. */
 function Probe({ pi, tour }: { readonly pi: WorkspaceId; readonly tour: WorkspaceId | null }) {
 	return <output data-facts={JSON.stringify(drawn(useTourFacts(pi, tour)))} />;
 }
@@ -58,7 +58,7 @@ const NO_SESSION = {
 	sessionFact: "none",
 };
 
-/** The page of a Pi with a provider and a model, and the tour's session (its agent made with it). */
+/** The page of an A-Pi with a provider and a model, and the tour's session (its agent made with it). */
 const withSession = () =>
 	tourPage({}, async ({ place, pi }) => ({ session: await place("My first session", pi, SessionWorkspace) }));
 

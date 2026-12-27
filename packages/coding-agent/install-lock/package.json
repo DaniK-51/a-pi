@@ -2,7 +2,7 @@
 	"name": "@danik-51/a-pi-coding-agent-install",
 	"version": "1.11.1",
 	"private": true,
-	"description": "Lockfile root used by the Pi installer and updater.",
+	"description": "Lockfile root used by the A-Pi installer and updater.",
 	"dependencies": {
 		"@danik-51/a-pi-coding-agent": "1.11.1"
 	},

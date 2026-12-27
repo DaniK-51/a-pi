@@ -1,5 +1,5 @@
-// The secrets plugin's contract (`@danik-51/a-pi-roam/v1/secrets`): the vault interface, Pi's built-in file-vault kind,
-// and the owner's recovery key (`VaultRecovery`: shown in Settings, typed on a new Pi's restore card).
+// The secrets plugin's contract (`@danik-51/a-pi-roam/v1/secrets`): the vault interface, A-Pi's built-in file-vault kind,
+// and the owner's recovery key (`VaultRecovery`: shown in Settings, typed on a new A-Pi's restore card).
 
 import { method, obj, Server, str } from "@danik-51/a-pi-roam/v1";
 import { secretsPlugin } from "./plugin.ts";
@@ -14,7 +14,7 @@ export const Vault = secretsPlugin.interface("vault", {
 	ticks: {},
 });
 
-/** File-backed custodians; Pi seeds its built-in key vault. */
+/** File-backed custodians; A-Pi seeds its built-in key vault. */
 export const FileVaultKind = secretsPlugin.thing("file", {
 	implements: Vault,
 	version: 1,
@@ -26,7 +26,7 @@ export const FileVaultKind = secretsPlugin.thing("file", {
 /**
  * The owner's recovery key, for the owner only (`admitOwner`): `recoveryKey()` answers the primary vault's key as text
  * (`recovery-key.ts`), read on the server at each call, never in state; refused with `no-recovery-key` for a vault that
- * keeps its own key (not the built-in file vault) or no vault. The owner types it on a new Pi's restore card, where the
+ * keeps its own key (not the built-in file vault) or no vault. The owner types it on a new A-Pi's restore card, where the
  * restore checks it before the restart (`Secrets.stageRecoveryKey`).
  */
 export const VaultRecovery = secretsPlugin.remote("recovery", {

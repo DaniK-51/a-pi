@@ -1,5 +1,5 @@
 // The host bridge's page facet (`web.tsx`) across an apply of the plugin, in Chromium (only when asked:
-// `PI_ROAM_BROWSER_TESTS=1` with `CHROMIUM_BIN`), on Pi Roam's real server with a copy of the built-in plugins the test
+// `PI_ROAM_BROWSER_TESTS=1` with `CHROMIUM_BIN`), on A-Pi Roam's real server with a copy of the built-in plugins the test
 // edits: the next code takes the values over, another version keeps the layout, a removal takes it off.
 
 import assert from "node:assert/strict";
@@ -180,7 +180,7 @@ describe("a removal of the plugin", { skip: BROWSER_SKIP }, () => {
 	let browser: Browser;
 	let app: AppPage;
 
-	// A Pi of its own: the plugin is gone afterwards.
+	// An A-Pi of its own: the plugin is gone afterwards.
 	before(async () => {
 		pi = await editedPi(context);
 		browser = pi.browser;

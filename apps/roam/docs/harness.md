@@ -572,22 +572,22 @@ word errors so they say the fix (`invalid(...)`).
 ### Reading docs in Code Mode
 
 The docs plugin's namespace `pi__docs__tools` (one line in the `codemode` section; `api("pi__docs__tools")` gives its instructions) serves
-A-Pi Roam's own docs, `a-pi:<topic>` (the base's `SHIPPED_DOCS`: `a-pi:a-pi-roam` first, the plugin guides, the references),
+A-Pi Roam's own docs, `pi:<topic>` (the base's `SHIPPED_DOCS`: `pi:a-pi-roam` first, the plugin guides, the references),
 and every plugin's: its `README.md` by its name (`pi.markdown-documents`), its `docs/<topic>.md` as `<name>:<topic>`, for every plugin the last discovery
 chose, on or off. `tools.pi__docs__tools__list({ prefix? })` lists each doc's id, title, summary and size, and each plugin's
 title, description and Plugins page state (`prefix`: only plugins whose name starts with it). `tools.pi__docs__tools__read({ doc })` answers the
 text whole within the script; `section` (an outline key `h<n>` or a heading's exact text) only that section, to the next
 heading of its level; `part` the n-th of `parts` pieces of at most 30,000 characters, which joined are the decoded text exactly (a byte order mark is no text)
 (a script's answer is cut past 40,000 characters, so return a part or what you searched out, not a whole doc);
-`outline: true` the headings with their keys and sizes, by `page`. `a-pi:target-api`, `a-pi:things` and `a-pi:sessions` are
+`outline: true` the headings with their keys and sizes, by `page`. `pi:target-api`, `pi:things` and `pi:sessions` are
 read by section only, their title's key answering only their introduction. Paths of the files come only to a session
 whose agents hold Work on This device, and so does the list's `root`: where A-Pi Roam's code is (`{ root, plugins, api,
 web, chord, chordDocs, durable, ai }`, each a full path).
 
 ```ts
-const outline = await tools.pi__docs__tools__read({ doc: "a-pi:recipes", outline: true });
+const outline = await tools.pi__docs__tools__read({ doc: "pi:recipes", outline: true });
 const tool = outline.headings.find((h) => h.title === "I want an agent tool for my kind");
-return (await tools.pi__docs__tools__read({ doc: "a-pi:recipes", section: tool.key })).text;
+return (await tools.pi__docs__tools__read({ doc: "pi:recipes", section: tool.key })).text;
 ```
 
 ### Reading history in Code Mode

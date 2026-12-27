@@ -1,7 +1,7 @@
-// a-pi-ai's Radius browser sign-in (the built-in `pi.providers.radius` model provider's flow) finishing through Pi's
+// a-pi-ai's Radius browser sign-in (the built-in `pi.providers.radius` model provider's flow) finishing through A-Pi's
 // redirect catcher, end to end on the real server against a stand-in Radius (`test/radius-stand-in.ts`): a person's
 // page starts it over its link from a loopback page, picks the browser, the provider's address sends the browser back
-// to Pi's own callback on the page's origin, and the code exchanged there finishes the attempt with Radius's tokens.
+// to A-Pi's own callback on the page's origin, and the code exchanged there finishes the attempt with Radius's tokens.
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
@@ -22,7 +22,7 @@ let gatewayBefore: string | undefined;
 
 beforeEach(async () => {
 	radius = await startOAuthRadius();
-	// The gateway the Pi's Radius provider signs in to (`src/api/v1/shared/providers.ts`), read when it loads.
+	// The gateway the A-Pi's Radius provider signs in to (`src/api/v1/shared/providers.ts`), read when it loads.
 	gatewayBefore = process.env.PI_ROAM_RADIUS_GATEWAY;
 	process.env.PI_ROAM_RADIUS_GATEWAY = radius.gateway;
 	pi = await testServer({ plugins: [], leaveOut: ["radius"] }, context);
@@ -47,8 +47,8 @@ function attemptOf(done: (attempt: Attempt | null) => boolean) {
 	}, context);
 }
 
-describe("Radius's browser sign-in through Pi's redirect catcher", () => {
-	it("returns the browser to Pi's callback on the page's origin and finishes with Radius's tokens", async () => {
+describe("Radius's browser sign-in through A-Pi's redirect catcher", () => {
+	it("returns the browser to A-Pi's callback on the page's origin and finishes with Radius's tokens", async () => {
 		const origin = `http://127.0.0.1:${pi.port}`;
 		const annsPage = await pi.client(ann, context);
 		// a-pi-ai's Radius flow asks how to sign in: the start answers it, the browser.
@@ -57,20 +57,20 @@ describe("Radius's browser sign-in through Pi's redirect catcher", () => {
 			context,
 		);
 
-		// The provider's address names Pi's own callback on the page's origin.
+		// The provider's address names A-Pi's own callback on the page's origin.
 		const shown = await attemptOf((a) => a?.notices.some(({ type }) => type === "auth_url") === true);
 		const notice = shown?.notices.find(({ type }) => type === "auth_url");
 		const authorize = new URL(notice?.type === "auth_url" ? notice.url : "");
 		assert.equal(authorize.searchParams.get("redirect_uri"), `${origin}${OAUTH_CALLBACK_PATH}`);
 
-		// The browser at Radius's page, sent back to Pi with the code.
+		// The browser at Radius's page, sent back to A-Pi with the code.
 		const approved = await fetch(authorize, { redirect: "manual" });
 		assert.equal(approved.status, 302);
 		const back = new URL(approved.headers.get("location") ?? "");
 		assert.equal(`${back.origin}${back.pathname}`, `${origin}${OAUTH_CALLBACK_PATH}`);
 		const page = await fetch(back);
 		assert.equal(page.status, 200);
-		assert.match(await page.text(), /Pi received the reply\. You can close this tab/);
+		assert.match(await page.text(), /A-Pi received the reply\. You can close this tab/);
 
 		await attemptOf((a) => a?.attempt === attempt && a.status === "done");
 		const credential = await pi.host.root(async (ctx) => {

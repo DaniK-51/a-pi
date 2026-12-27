@@ -90,7 +90,7 @@ afterEach(async () => {
 	await rm(dir, { recursive: true, force: true });
 });
 
-/** Makes a box named `name` in Pi. */
+/** Makes a box named `name` in A-Pi. */
 async function makeBox(name: string): Promise<MachineId> {
 	const things = await w.host.get(Things, {}, context);
 	const pi = await things.pi({}, context);
@@ -103,7 +103,7 @@ async function keep() {
 	return (await w.host.registry(MachineConnections, context)).value;
 }
 
-/** Reaches `machine` through the keeper as the server does (`reachMachine`, its kind from the server's answer in Pi). */
+/** Reaches `machine` through the keeper as the server does (`reachMachine`, its kind from the server's answer in A-Pi). */
 async function reachIn(machine: MachineId, ctx = context): Promise<MachineHost | undefined> {
 	const things = await w.host.get(Things, {}, context);
 	return reachMachine(things, await keep(), await things.pi({}, context), machine, ctx);
@@ -393,7 +393,7 @@ describe("a dropped connection", () => {
 });
 
 describe("a machine device policy holds back (its judgement, ThingBlocks)", () => {
-	/** A box in an area of Pi, and the area's archive or restore (an archived thing is gone to server code). */
+	/** A box in an area of A-Pi, and the area's archive or restore (an archived thing is gone to server code). */
 	async function boxInArea(): Promise<{ machine: MachineId; archived: (on: boolean) => Promise<unknown> }> {
 		const store = await thingsStore(w.host, context);
 		const things = await w.host.get(Things, {}, context);

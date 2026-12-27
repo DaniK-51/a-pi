@@ -1,5 +1,5 @@
 // The signed-in page's bridge (`signed-in.ts`) in Chromium (only when asked: `PI_ROAM_BROWSER_TESTS=1` with `CHROMIUM_BIN`),
-// on Pi Roam's real server: in an app (`app-page.ts`) and framed by the shell's stand-in (`shell-page.ts`). The
+// on A-Pi Roam's real server: in an app (`app-page.ts`) and framed by the shell's stand-in (`shell-page.ts`). The
 // handshake's rules are `handshake.test.ts`'s; here they run end to end, with the reader, the capabilities and the link
 // base; and the host keeps the page's sign-in, so the person's own modal route offers no Sign out (a browser tab's
 // does).
@@ -352,7 +352,7 @@ describe("the signed-in page's bridge", { skip: BROWSER_SKIP }, () => {
 
 		it("takes the shell's link base for the page's links, never one of another origin", async () => {
 			const base = `${shell.origin}/pi/acme/p1`;
-			// The account links to the person's own modal route over the page shown (Pi's Settings face).
+			// The account links to the person's own modal route over the page shown (A-Pi's Settings face).
 			const own = meOver(pi.page);
 			await browser.evaluate(`__hello(${JSON.stringify(base)})`);
 			await shell.posted(`m.kind === "ready"`);

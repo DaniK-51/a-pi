@@ -5,7 +5,7 @@
 # apps/roam-mac/scripts/release-keys.sh, but nothing secret passes through it: azure/login trades the job's GitHub OIDC
 # token for the identity's token (a federated credential per environment), so each environment holds three IDs and no
 # secret, and this script handles IDs and names only. The environments' names are the workflow's DEV_ENVIRONMENT
-# (pi-roam-windows-dev-release: Pi Roam Dev's nightly and test) and PUBLIC_ENVIRONMENT (pi-roam-windows-release: Pi
+# (pi-roam-windows-dev-release: A-Pi Roam Dev's nightly and test) and PUBLIC_ENVIRONMENT (pi-roam-windows-release: Pi
 # Roam's stable). Two people run it, in this order (README, "CI"):
 #
 #   1. someone who may register apps in the Azure tenant, once, where the signing identity of before the variants

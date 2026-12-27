@@ -1,5 +1,5 @@
-// The Radius account's Settings part under a lock from the Pi's own `pi.json` (`useLockedFields`) across a reload of
-// the Radius plugin's page facet while it shows (a copy of the plugin edited and applied; the Pi signed in to a
+// The Radius account's Settings part under a lock from the A-Pi's own `pi.json` (`useLockedFields`) across a reload of
+// the Radius plugin's page facet while it shows (a copy of the plugin edited and applied; the A-Pi signed in to a
 // stand-in Radius): remote access locked off, the owner on the account's Settings sees the lock's line; an edit of the
 // line's component applied (its element marked), the new code draws it with the same words, with no error on the page
 // or the server. Desktop. Skipped without `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
@@ -55,7 +55,7 @@ describe("the Radius account's lock line, across a reload of the Radius page fac
 			const one = await server.host.get(OneThing, { kind: RadiusAccount.name }, context);
 			const thing = await until(one.thing, (id) => id !== "", within("the Radius account", context));
 			one.release();
-			// The account's Settings face, from its row in Pi's Settings.
+			// The account's Settings face, from its row in A-Pi's Settings.
 			await page.open(await piSettings(page));
 			await press({ page }, `[data-things-list] [data-things-row="${thing}"]`);
 			const line = `document.querySelector('[data-radius-locked="pi"]')`;

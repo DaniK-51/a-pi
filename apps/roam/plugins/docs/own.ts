@@ -72,7 +72,7 @@ export const PluginDocs = obj({
 export type PluginDocs = Static<typeof PluginDocs>;
 
 /**
- * Where Pi Roam's code is on the server's machine (`PI_ROAM_CODE`, `/v1/server`), each a folder's full path: Pi Roam's
+ * Where A-Pi Roam's code is on the server's machine (`PI_ROAM_CODE`, `/v1/server`), each a folder's full path: A-Pi Roam's
  * package folder, the built-in plugins and the API (`src/api`, `src/web`) as source, the type declarations of Chord,
  * Durable and a-pi-ai, and Chord's docs.
  */
@@ -88,7 +88,7 @@ export const CodeRoot = obj({
 });
 
 /**
- * The docs: Pi Roam's own (`pi:<topic>`), in their reading order; then every chosen plugin's, by name; and where Pi
+ * The docs: A-Pi Roam's own (`pi:<topic>`), in their reading order; then every chosen plugin's, by name; and where A-Pi
  * Roam's code is (`root`, only for agents with Work on This device).
  */
 export const DocsList = obj({ base: arr(DocRow), plugins: arr(PluginDocs), root: opt(CodeRoot) });
@@ -133,7 +133,7 @@ export const DocOutline = obj({
 export type DocOutline = Static<typeof DocOutline>;
 
 /**
- * Pi Roam's docs and its plugins', for any session's agents (held by session workers only, admitted with their
+ * A-Pi Roam's docs and its plugins', for any session's agents (held by session workers only, admitted with their
  * session): `list` lists them, `read` answers one's text (or a section's, or a part of either), `outline` its headings
  * by page.
  */

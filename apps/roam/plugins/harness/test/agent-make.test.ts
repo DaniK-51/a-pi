@@ -229,14 +229,14 @@ describe("inEffectAt", () => {
 		await give(s1, agentsOf(s1), "admin");
 		await give(off, agentsOf(s1), "editor");
 		await give(quiet, agentsOf(s1), "editor");
-		const pis = await store.make({ kind: Defaults.name, workspace: pi, name: "Pi's", input: {}, by: BY }, context);
+		const pis = await store.make({ kind: Defaults.name, workspace: pi, name: "A-Pi's", input: {}, by: BY }, context);
 		const ps = await store.make({ kind: Defaults.name, workspace: p, name: "P's", input: {}, by: BY }, context);
-		// S1 quiet, Pi's shown again there: P's, nearer, hidden.
+		// S1 quiet, A-Pi's shown again there: P's, nearer, hidden.
 		await store.setDefaults({ workspace: s1, showsThings: false }, context);
 		await store.setSwitch({ workspace: s1, item: { kind: "thing", thing: pis }, shown: true }, context);
 		await store.setDefaults({ workspace: quiet, showsThings: false }, context);
 		const found = await asAgents(s1, async (here, ctx) => ({
-			// P's is hidden in S1 (quiet), Pi's shown again: Pi's applies there.
+			// P's is hidden in S1 (quiet), A-Pi's shown again: A-Pi's applies there.
 			s1: (await inEffectAt(here, undefined, Defaults, ctx))?.name.value,
 			// At an off-path place, opened there by rule (c), though the session doesn't have it.
 			off: (await inEffectAt(here, off, Defaults, ctx))?.name.value,
@@ -244,8 +244,8 @@ describe("inEffectAt", () => {
 			refused: await refused(inEffectAt(here, ids.workspace("nowhere"), Defaults, ctx)),
 		}));
 		assert.deepEqual(found, {
-			s1: "Pi's",
-			off: "Pi's",
+			s1: "A-Pi's",
+			off: "A-Pi's",
 			quiet: undefined,
 			refused:
 				"nowhere is no place you have a role in (pi__things__workspace__workspaces lists them; pi__things__workspace__ask_elevation asks for Admin for your session or a place above it)",

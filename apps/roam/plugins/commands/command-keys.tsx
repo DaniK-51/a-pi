@@ -1,13 +1,13 @@
 // One command's keys in the keys editor (target §21, "Commands and keys"), as a command's row on a desktop and its sheet
 // on a phone show them, on one grid so the acts stand in columns at the end: each key in effect a line, its key caps,
 // what it says besides (the value it hands, "→ 3"; where it comes from unless that is the plugin's default: From this
-// Pi, Yours) and ×, the first line ending with + (a key recorded by pressing it, or typed by name, with its args for a
+// A-Pi, Yours) and ×, the first line ending with + (a key recorded by pressing it, or typed by name, with its args for a
 // command taking them, `key-args.tsx`; "No key" and + the one line of a command with none); past three keys the rest
 // under "Show all N keys". Then the other commands a key is also on ("Also on: …", information: a key may run
 // different commands in different views); the keys the person removed, each with Restore at the end; why a change of
-// the Pi's (to owners) or the person's for it is skipped; Reset (the person's entry deleted) at the end of a line of its
+// the A-Pi's (to owners) or the person's for it is skipped; Reset (the person's entry deleted) at the end of a line of its
 // own while there is one. In a desktop's row, × and + show while the row is hovered or holds the focus (`.reveal`), so
-// the keys read clear. × on one of the person's takes it out of their `add`; on a default or one from this Pi it goes
+// the keys read clear. × on one of the person's takes it out of their `add`; on a default or one from this A-Pi it goes
 // into their `remove`. A key added with args the layers below have under the same text replaces theirs (it goes into
 // `remove` too). One write at a time per command.
 
@@ -48,7 +48,7 @@ export type KeysWrite = (change: (entries: KeyEntries) => KeyEntries, ctx: Conte
 export type CommandKeysProps = {
 	readonly row: Extract<EditorRow, { readonly kind: "declared" }>;
 	readonly apple: boolean;
-	/** Whether the reader is an owner: the Pi's file's problems are said to owners only. */
+	/** Whether the reader is an owner: the A-Pi's file's problems are said to owners only. */
 	readonly owner: boolean;
 	readonly titleOf: (command: string) => string;
 	readonly write: KeysWrite;

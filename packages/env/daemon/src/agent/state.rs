@@ -19,9 +19,9 @@ pub struct AgentConfig {
     pub public_origin: Option<String>,
     pub name: Option<String>,
     pub service: Option<ServiceRecord>,
-    /// Who installed the agent (`install --managed-by`, such as `pi-roam`); absent for an install by hand.
+    /// Who installed the agent (`install --managed-by`, such as `a-pi-roam`); absent for an install by hand.
     pub managed_by: Option<String>,
-    /// The version of the binary `install` put at `<data>/bin/pi-env`.
+    /// The version of the binary `install` put at `<data>/bin/a-pi-env`.
     pub version: Option<String>,
 }
 
@@ -102,9 +102,9 @@ impl State {
     /// The binary `install` copies itself to, which the service runs.
     pub fn binary(&self) -> PathBuf {
         self.dir.join("bin").join(if cfg!(windows) {
-            "pi-env.exe"
+            "a-pi-env.exe"
         } else {
-            "pi-env"
+            "a-pi-env"
         })
     }
 

@@ -3,7 +3,7 @@
 // protocol.md`: the sync line, then frames) with `hello` (its `features` naming `forwards` unless a case says the agent
 // is older) and the forward operations as the agent answers them (`agent.md`, "Forwards": `forwards`, `forwardSet` by
 // id or else by port and an equal tag, `forwardRemove` by id or tag), over the machine's own list, which outlives a
-// connection as `forwards.json` does and which a case changes freely (a forward made by hand, another Pi's); and the
+// connection as `forwards.json` does and which a case changes freely (a forward made by hand, another A-Pi's); and the
 // file operations a connect places its home with (`realpath`, `lstat`: its one folder). Everything else is refused as
 // unknown.
 

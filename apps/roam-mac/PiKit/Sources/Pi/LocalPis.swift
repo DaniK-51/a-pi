@@ -1,6 +1,6 @@
-// The app's starts of the Pis of this Mac (ERNDL-1220; owner-approved, reversing "the app starts only the default Pi"):
+// The app's starts of the Pis of this Mac (ERNDL-1220; owner-approved, reversing "the app starts only the default A-Pi"):
 // one start (LocalPi.swift) per Pi of This Mac, keyed by its identity, made when first needed and kept for the app's
-// run, all from one copy of the runtime (RuntimeCopies.swift, shared with the pi-roam that lists this Mac's Pis). The
+// run, all from one copy of the runtime (RuntimeCopies.swift, shared with the a-pi-roam that lists this Mac's Pis). The
 // default Pi's start is made with them: the app starts it at launch, and the Radius source and the menu bar's Radius
 // sign-in ask its command channel. Another Pi starts only when the person asks (a pick of a Pi that does not run in a
 // menu of Pis, `picked`: the switcher, File › New Window for Pi, the Dock's menu, the menu bar item; its switch; its
@@ -10,7 +10,7 @@
 //
 // The person switches each Pi of This Mac on and off (ERNDL-1220, the switches of the menu bar item's menu): on starts
 // it, as a pick of a Pi that does not run does (`switchOn`, also the cover's Start Pi and Try Again); off stops it
-// (`switchOff`: `pi-roam [--pi <name>] stop`). The app remembers each choice in the user defaults (`pisSwitchedOn`, by
+// (`switchOff`: `a-pi-roam [--a-pi <name>] stop`). The app remembers each choice in the user defaults (`pisSwitchedOn`, by
 // name): a launch starts the default Pi unless the person left it switched off, and a launch at login every Pi left
 // switched on (`launched`). The default Pi is on until the person switches it off; another Pi is off until they switch
 // it on. The Stop answer to the question whether to keep the Pis running stops every Pi of This Mac that runs (`stop`),
@@ -52,8 +52,8 @@ public final class LocalPis {
 		followStart(of: .defaultPi, defaultPi)
 	}
 
-	/// The starts of the Pis where Pi Roam keeps them in the app's home folder, from the bundle's payload `payload`,
-	/// its copies `copies` (the ones This Mac's pi-roam shares).
+	/// The starts of the Pis where A-Pi Roam keeps them in the app's home folder, from the bundle's payload `payload`,
+	/// its copies `copies` (the ones This Mac's a-pi-roam shares).
 	static func forApp(payload: URL?, copies: RuntimeCopies) -> LocalPis {
 		LocalPis(defaults: .standard) { name in
 			LocalPi(
@@ -67,7 +67,7 @@ public final class LocalPis {
 
 	/// The start of the Pi `id` names, made now if it was not.
 	///
-	/// One for a Pi of this Mac with a name Pi Roam takes; none for a Radius Pi, which the app never starts.
+	/// One for a Pi of this Mac with a name A-Pi Roam takes; none for a Radius Pi, which the app never starts.
 	func start(of id: Pi.ID) -> LocalPi? {
 		if let start = starts[id] { return start }
 		guard case .local(let name) = id, Pi.isPiName(name) else { return nil }

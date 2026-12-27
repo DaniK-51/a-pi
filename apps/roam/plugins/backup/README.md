@@ -37,7 +37,7 @@ up, where, how a restore works and who may manage it.
   only, with the lock's words.
 - **Recovery key**: while backups are on, the owner sees a note to save it, with the secrets plugin's row showing it. A
   backup never holds the vault's key: restoring the logins needs the recovery key.
-- **Restore a A-Pi** (Home, on a new A-Pi only, the owner's): "Restore a A-Pi from its backup" with **A folder** (on one of
+- **Restore an A-Pi** (Home, on a new A-Pi only, the owner's): "Restore an A-Pi from its backup" with **A folder** (on one of
   the A-Pi's machines; **Add a machine** for a folder on a machine not added yet) or **Your Radius account** (once the
   A-Pi is signed in to Radius). "Whose backup?": the old A-Pi's recovery key (optional: without it, you sign in to each
   login again), then one outlined button per backup, newest first. Each shows the machine above the time of its last
@@ -64,7 +64,7 @@ up, where, how a restore works and who may manage it.
 - **A target is opened when chosen**: a choice that doesn't open now is refused with why. The same place chosen again
   resumes where its sessions were; another place, also of the same type, starts from a full copy. A folder's path is
   placed when stored (a link to a folder and the folder are one target), never inside A-Pi's own data folder, never
-  made. Two Pis never share a backup folder. A Radius choice opens only while the A-Pi's Radius sign-in is to that
+  made. Two A-Pis never share a backup folder. A Radius choice opens only while the A-Pi's Radius sign-in is to that
   organization.
 - **Deleting a session** deletes its backup at the target (retried until it succeeds); another A-Pi restored from that
   backup keeps the session and uploads it whole again.
@@ -114,14 +114,14 @@ up, where, how a restore works and who may manage it.
   target is chosen.
 - **`a-pi-roam restore [--from <folder> | --radius] [--device <id>]`** makes a new A-Pi from a backup through the A-Pi itself,
   as its page does: it starts the new A-Pi (or uses the one running), asks where the backup is unless `--from` (a folder
-  on this computer) or `--radius` says it, lists the Pis there newest first, takes whose (`--device`, else the only one,
+  on this computer) or `--radius` says it, lists the A-Pis there newest first, takes whose (`--device`, else the only one,
   else it asks), restores it and prints the restored owner's link. With `--from` it first refuses a data directory that
   holds anything.
 
 ## More
 
-`a-pi:target-api` sections "15. Secrets: the vault" (the vault over a restore, a restore's carry-over) and "Device
+`pi:target-api` sections "15. Secrets: the vault" (the vault over a restore, a restore's carry-over) and "Device
 policy: a seeded kind's values and locks";
-`a-pi:recipes` sections "I want to give the backup a target" and "Secrets and the backup" (the recovery key, the vault);
-`a-pi:data` (stored data and migrations). Related: `pi.secrets` (the vault and the recovery key), `pi.environments`
+`pi:recipes` sections "I want to give the backup a target" and "Secrets and the backup" (the recovery key, the vault);
+`pi:data` (stored data and migrations). Related: `pi.secrets` (the vault and the recovery key), `pi.environments`
 (the machines a folder is on), `pi.radius` (the Radius target), `pi.sessions`.

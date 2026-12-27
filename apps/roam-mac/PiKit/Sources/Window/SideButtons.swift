@@ -1,6 +1,6 @@
 // The mouse's side buttons over a window, as a browser's on other systems: the fourth (AppKit's number 3) Back, the fifth
 // (4) Forward through the window's page history (PageHistory.swift), on the press; press and release are taken, so the
-// page no longer gets them as its own mouse events, which Pi Roam's page has no use for. Also over the full-screen bar,
+// page no longer gets them as its own mouse events, which A-Pi Roam's page has no use for. Also over the full-screen bar,
 // a window of its own whose clicks on the page's part go on to the page (FullScreenClickForwarder.swift), but for
 // these.
 //

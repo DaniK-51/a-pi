@@ -1,7 +1,7 @@
-// The addresses Radius names in the relay's answer to the host link's upgrade, Pi Roam never making a host name or a
-// Radius URL itself: templates of a forward's origins, which Pi Roam fills in with the forward's id; and the Pi's own
+// The addresses Radius names in the relay's answer to the host link's upgrade, A-Pi Roam never making a host name or a
+// Radius URL itself: templates of a forward's origins, which A-Pi Roam fills in with the forward's id; and the A-Pi's own
 // origin at Radius with the start of its invite links (`x-radius-origin`, `x-radius-join-url`). The headers are wire
-// input: a template is taken only when it makes an origin, the Pi's addresses only when both are an http(s) origin and
+// input: a template is taken only when it makes an origin, the A-Pi's addresses only when both are an http(s) origin and
 // URL.
 
 import { nul, obj, type Static, str, union } from "@danik-51/a-pi-roam/v1";
@@ -36,11 +36,11 @@ export function originFor(template: string | null, forward: string): string | nu
 	return template === null ? null : template.replace(PLACEHOLDER, forward);
 }
 
-/** The Pi's addresses at Radius: its origin there and where its invite links start (no trailing `/`). */
+/** The A-Pi's addresses at Radius: its origin there and where its invite links start (no trailing `/`). */
 export type RadiusAddresses = { readonly origin: string; readonly joinUrl: string };
 
 /**
- * The Pi's addresses the upgrade answer's `headers` name: its origin at Radius and its join URL (no query or fragment,
+ * The A-Pi's addresses the upgrade answer's `headers` name: its origin at Radius and its join URL (no query or fragment,
  * its trailing `/` dropped); `null` unless both are there and well formed.
  */
 export function addressesOf(headers: Readonly<Record<string, string | string[] | undefined>>): RadiusAddresses | null {

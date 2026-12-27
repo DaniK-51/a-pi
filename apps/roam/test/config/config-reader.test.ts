@@ -1,5 +1,5 @@
 // The config reader (`src/config/config-reader.ts`) on real files: the start's read of `pi.json` and its refusals (a
-// device policy that doesn't parse, leads nowhere, isn't trusted or pins Radius; a Pi config a shared group may
+// device policy that doesn't parse, leads nowhere, isn't trusted or pins Radius; an A-Pi config a shared group may
 // write), live edits through the watcher, a reconciliation that finds what watching can't (a `chmod`), the base's
 // report of `pi.json`, its reporters that only a running server reports (offline each answered empty and what it covers
 // said unchecked; a running reader's check waits for them), and declarations: the incumbent keeps a name, a newcomer's
@@ -84,7 +84,7 @@ function followed(start: ConfigCandidates): {
 // Windows has no uid: the module still loads there.
 const ME = { kind: "posix", owners: [process.getuid?.() ?? -1, 0], groups: [process.getgid?.() ?? -1, 0] } as const;
 
-/** A case's folders: the Pi's config and a device policy folder of its own, trusted when the test's user owns them. */
+/** A case's folders: the A-Pi's config and a device policy folder of its own, trusted when the test's user owns them. */
 async function places(t: TestContext): Promise<{ places: ConfigPlaces; config: string; admin: string }> {
 	const root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-config-")));
 	t.after(() => rm(root, { recursive: true, force: true }));
@@ -111,7 +111,7 @@ describe("the start's read of pi.json", () => {
 		assert.equal(boot.layers.pi.kind, "absent");
 	});
 
-	it("reads both layers in one state: the device policy validated, the Pi's unknown keys dropped and reported", async (t) => {
+	it("reads both layers in one state: the device policy validated, the A-Pi's unknown keys dropped and reported", async (t) => {
 		const { places: at, config, admin } = await places(t);
 		await writeFile(
 			join(admin, "pi.json"),
@@ -133,7 +133,7 @@ describe("the start's read of pi.json", () => {
 				["/port", "applied", "the port"],
 			],
 		);
-		// A reader alone: the reports a running server gives (the plugin sources', the things store's two, the Pi's plugins
+		// A reader alone: the reports a running server gives (the plugin sources', the things store's two, the A-Pi's plugins
 		// on and off, the device policy's plugins section's) are pending.
 		assert.deepEqual(report?.pending, [
 			SOURCES_REPORTER,
@@ -181,9 +181,9 @@ describe("the start's read of pi.json", () => {
 		await writeFile(join(admin, "pi.json"), '{ "radius": { "org": "x" } }');
 		await assert.rejects(openConfig(at, context), /the Radius pin isn't supported yet: remove `radius` from/);
 		await writeFile(join(admin, "pi.json"), '{ "port": 1 }');
-		await assert.rejects(openConfig(at, context), /\/port: unknown key: the port is per Pi/);
+		await assert.rejects(openConfig(at, context), /\/port: unknown key: the port is per A-Pi/);
 		await writeFile(join(admin, "pi.json"), '{ "host": "0.0.0.0" }');
-		await assert.rejects(openConfig(at, context), /\/host: unknown key: the listen address is per Pi/);
+		await assert.rejects(openConfig(at, context), /\/host: unknown key: the listen address is per A-Pi/);
 		await writeFile(join(admin, "pi.json"), '{ "plugins": { "off": ["pi.ssh"] } }');
 		await assert.rejects(openConfig(at, context), /\/plugins\/off: unknown key: use deny \(never loads\)/);
 	});
@@ -215,7 +215,7 @@ describe("the start's read of pi.json", () => {
 	});
 
 	it(
-		"refuses a Pi config folder a shared group may write to",
+		"refuses an A-Pi config folder a shared group may write to",
 		{
 			skip:
 				process.platform === "win32"
@@ -307,11 +307,11 @@ describe("a running reader", () => {
 			},
 		]);
 		assert.equal(lines.filter((line) => /device policy/.test(line)).length, 1);
-		assert.equal(lines.filter((line) => /this Pi/.test(line)).length, 1);
+		assert.equal(lines.filter((line) => /this A-Pi/.test(line)).length, 1);
 	});
 
-	// Astra, code review: the Pi's owners (the user's private group) were judged once, at the reader's start.
-	it("judges who may own the Pi's config again at each full reconciliation", async (t) => {
+	// Astra, code review: the A-Pi's owners (the user's private group) were judged once, at the reader's start.
+	it("judges who may own the A-Pi's config again at each full reconciliation", async (t) => {
 		const { places: at, config } = await places(t);
 		await writeFile(join(config, "pi.json"), "{}");
 		let asked = 0;
@@ -328,7 +328,7 @@ describe("a running reader", () => {
 	});
 
 	// Astra, code review round 2: `check` read every file again with the owners the reader started with.
-	it("judges who may own the Pi's config again at a check, as at an apply", async (t) => {
+	it("judges who may own the A-Pi's config again at a check, as at an apply", async (t) => {
 		const { places: at, config } = await places(t);
 		await writeFile(join(config, "pi.json"), '{ "port": 9000 }');
 		await chmod(join(config, "pi.json"), 0o660);
@@ -404,7 +404,7 @@ describe("the reporters only a running server reports", () => {
 		);
 		assert.equal(
 			report?.unchecked,
-			"not checked offline: pi.json's /kinds/acme.k (pi.things.policy-values), /kinds/acme.k/allow (pi.things.policy), /plugins/sources (pi.plugin-sources), /plugins/off (pi.plugin-state): start the Pi",
+			"not checked offline: pi.json's /kinds/acme.k (pi.things.policy-values), /kinds/acme.k/allow (pi.things.policy), /plugins/sources (pi.plugin-sources), /plugins/off (pi.plugin-state): start the A-Pi",
 		);
 	});
 
@@ -514,7 +514,7 @@ describe("the reads", () => {
 		const registry = {
 			kind: "system",
 			folder: undefined,
-			store: { kind: "registry", key: "HKLM\\SOFTWARE\\Policies\\Pi" },
+			store: { kind: "registry", key: "HKLM\\SOFTWARE\\Policies\\A-Pi" },
 			rules: ME,
 		} as const;
 		await offlineReports({ ...at, admin: registry }, new Set(), context, {

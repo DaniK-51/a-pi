@@ -1,6 +1,6 @@
 // The harness core's numbers (ERNDL-1265), in two parts, every number a metric of the result format
 // (`support/result.ts`).
-// - Applying a holding, in this process, through Pi Roam's agent parts (`plugins/harness/agent-parts.ts`), with 10
+// - Applying a holding, in this process, through A-Pi Roam's agent parts (`plugins/harness/agent-parts.ts`), with 10
 //   kinds each holding one thing whose part gives one tool per granted tick: a grant change of one kind (3 ticks, then
 //   2, alternating) timed from the holding's value to its extension installed, the registry's publications per apply,
 //   the heap's growth after GC per apply over 1,000 such applies, and the heap one installed part keeps (1,000 kinds
@@ -63,7 +63,7 @@ const ROAM =
 		? COMMAND
 		: [join(release, "install", "node_modules", "@danik-51", "a-pi-roam", "dist", "a-pi-roam.js")];
 console.log(
-	`Pi Roam from ${release === undefined ? "source" : `the release in ${release}`}, Node ${process.versions.node}`,
+	`A-Pi Roam from ${release === undefined ? "source" : `the release in ${release}`}, Node ${process.versions.node}`,
 );
 
 const results = benchResults("harness");

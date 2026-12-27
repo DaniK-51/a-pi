@@ -7,7 +7,7 @@
 // user's once the project switch is off; a template changed on disk is read again at the next send; the first
 // message of a new session can use a template.
 // Each case has its own working folder, session and worker. They can share a server (hiding a thing is local
-// to the session), except the two that change Pi's seeded switches and can write the user's templates.
+// to the session), except the two that change A-Pi's seeded switches and can write the user's templates.
 
 // biome-ignore-all lint/suspicious/noTemplateCurlyInString: `${…}` here is a template's placeholder, not JavaScript's.
 
@@ -97,15 +97,15 @@ async function startSession(): Promise<void> {
 	);
 }
 
-/** Writes template `name` with `text` in `folder`: the working folder's `.pi/prompts` unless given. */
-async function putTemplate(name: string, text: string, folder = join(work, ".pi/prompts")): Promise<void> {
+/** Writes template `name` with `text` in `folder`: the working folder's `.a-pi/prompts` unless given. */
+async function putTemplate(name: string, text: string, folder = join(work, ".a-pi/prompts")): Promise<void> {
 	await mkdir(folder, { recursive: true });
 	await writeFile(join(folder, `${name}.md`), text);
 }
 
-/** Writes project skill `name` in the working folder's `.pi/skills` with `body`. */
+/** Writes project skill `name` in the working folder's `.a-pi/skills` with `body`. */
 async function putSkill(name: string, body: string): Promise<void> {
-	const folder = join(work, ".pi/skills", name);
+	const folder = join(work, ".a-pi/skills", name);
 	await mkdir(folder, { recursive: true });
 	await writeFile(join(folder, "SKILL.md"), `---\ndescription: Does ${name}.\n---\n${body}`);
 }
@@ -154,11 +154,11 @@ async function send(parts: readonly Part[]): Promise<EntryRecord> {
 /** The text of `entry`'s said text block, which the model reads after the sender block. */
 const said = (entry: EntryRecord) => (entry.model![0]!.content as readonly { text?: string }[])[1]!.text;
 
-/** Pi's prompt templates thing, which the prompt plugin seeds. */
+/** A-Pi's prompt templates thing, which the prompt plugin seeds. */
 async function pis(): Promise<TemplatesId> {
 	const one = await t!.host.get(OneThing, { kind: TemplatesKind.name }, context);
 	// The seeded thing of the prompt templates kind.
-	return (await until(one.thing, (thing) => thing !== "", within("Pi's templates", context))) as TemplatesId;
+	return (await until(one.thing, (thing) => thing !== "", within("A-Pi's templates", context))) as TemplatesId;
 }
 
 describe("a message starting with a template's name", () => {
@@ -242,7 +242,7 @@ describe("which templates a send may use", () => {
 	});
 });
 
-describe("which templates a send may use with Pi's switches changed", () => {
+describe("which templates a send may use with A-Pi's switches changed", () => {
 	beforeEach(async () => newFolder(await server()));
 	beforeEach(startSession);
 
@@ -259,7 +259,7 @@ describe("which templates a send may use with Pi's switches changed", () => {
 
 	it("the user's template of a name the project has too, once the project switch is off", async () => {
 		await putTemplate("review", "The project's review of $1.");
-		await putTemplate("review", "The user's review of $1.", join(t!.home, ".config/pi/prompts"));
+		await putTemplate("review", "The user's review of $1.", join(t!.home, ".config/a-pi/prompts"));
 		assert.equal(said(await send(["/review auth.ts"])), "The project's review of auth.ts.", "the project's first");
 		const thing = await pis();
 		await (await t!.host.get(TemplatesStore, {}, context)).set({ thing, switches: { project: false } }, context);

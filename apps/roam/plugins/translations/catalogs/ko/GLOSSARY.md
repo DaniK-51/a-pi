@@ -105,7 +105,7 @@ goes.
 | sign-in (a signed-in browser or device); Sign-ins; Other sign-ins | 로그인; 로그인; 다른 로그인 | |
 | Not signed in; Not set up | 로그인 안 됨; 설정 안 됨 | state labels |
 | Here now (presence mark) | 지금 여기 | |
-| Show / Hide; Show less | 보기 / 숨기기; 간략히 보기 | 표시 only for displaying in a setting (`…을 Pi에 표시`) |
+| Show / Hide; Show less | 보기 / 숨기기; 간략히 보기 | 표시 only for displaying in a setting (`…을 A-Pi에 표시`) |
 | Open in tab | 새 탭에서 열기 | |
 | Stop / Stopped; interrupted, aborted | 중지 / 중지됨; 중단됨 | |
 | Clear (a field, a search, a value); Clear (a board) | 지우기; 비우기 | 비우기 empties a container |

@@ -1,9 +1,9 @@
-// The secrets plugin's tests' restore, on Pi Roam's real servers: an old Pi keeps a secret (and, during a migration, a
+// The secrets plugin's tests' restore, on A-Pi Roam's real servers: an old A-Pi keeps a secret (and, during a migration, a
 // second one in the vault it switched to) and backs its server store up (`backUp`, one per file's kind of backup: the
-// cases only read it); per case a new Pi of its own exports its vault record, seals a value, and is handed the backup's
+// cases only read it); per case a new A-Pi of its own exports its vault record, seals a value, and is handed the backup's
 // server store in a staging folder of the case's, as the backup plugin's restore pulls it (`stage`: where the owner's
 // recovery key is checked and written, `Secrets.stageRecoveryKey`; `withStaged` ends there); then (`withRestore`) it
-// stops, its server store is replaced by the old Pi's (with the staged decision on the key), and it starts again,
+// stops, its server store is replaced by the old A-Pi's (with the staged decision on the key), and it starts again,
 // restored. With the helpers its cases share.
 
 import assert from "node:assert/strict";
@@ -35,13 +35,13 @@ import { VaultMigration } from "../vault-migration.ts";
 /** The vault carry-over's name. */
 export const VAULT = secretsPlugin.id("vault");
 
-/** The old Pi's secret. */
+/** The old A-Pi's secret. */
 export const OLD_VALUE = Uint8Array.of(41, 19, 12);
 
 /** The secret kept after a migration's switch, in the vault switched to. */
 export const MIGRATED_VALUE = Uint8Array.of(7, 7);
 
-/** The old Pi: its thing and its secret's token, its vault, its data directory and the recovery key it showed. */
+/** The old A-Pi: its thing and its secret's token, its vault, its data directory and the recovery key it showed. */
 export type OldPi = {
 	readonly thing: ThingId;
 	readonly token: string;
@@ -55,20 +55,20 @@ export type OldPi = {
 	readonly migrated?: { readonly vault: ThingId; readonly token: string; readonly recoveryKey: string };
 };
 
-/** What a case gets: the restored Pi and what came before it. */
+/** What a case gets: the restored A-Pi and what came before it. */
 export type Restored = {
-	/** The restored Pi, on the new Pi's data directory. */
+	/** The restored A-Pi, on the new A-Pi's data directory. */
 	readonly server: TestServer;
 	readonly old: OldPi;
-	/** The new Pi's exported vault record and a value it sealed, both from before the restore. */
+	/** The new A-Pi's exported vault record and a value it sealed, both from before the restore. */
 	readonly carried: JsonValue;
 	readonly sealed: Sealed;
 };
 
-/** The old Pi's backup a file's cases share (`backUp`): the old Pi and the sync remote holding its server store. */
+/** The old A-Pi's backup a file's cases share (`backUp`): the old A-Pi and the sync remote holding its server store. */
 export type Backup = {
 	readonly old: OldPi;
-	/** Removes the backup: stops the old Pi, removes the remote. */
+	/** Removes the backup: stops the old A-Pi, removes the remote. */
 	close(): Promise<void>;
 	/** A scratch folder of the backup's: each case's staging folder is made in it. */
 	readonly root: string;
@@ -78,15 +78,15 @@ export type Backup = {
 
 /** How a restore is set up (see `withRestore`). */
 export type RestoreOptions = {
-	/** Runs on the new Pi, still the new one, with the backup's server store staged in `staged`. */
+	/** Runs on the new A-Pi, still the new one, with the backup's server store staged in `staged`. */
 	readonly stage?: (newPi: TestServer, staged: string, old: OldPi) => Promise<unknown>;
-	/** Runs before the restored Pi starts, on the old and new data directories. */
+	/** Runs before the restored A-Pi starts, on the old and new data directories. */
 	readonly beforeStart?: (old: OldPi, newDataDir: string) => Promise<void>;
 };
 
 /**
- * Starts the old Pi, keeps its secret (`midMigration`: switches to a second file vault and keeps a second secret there)
- * and backs its server store up. The cases using it only read it: each restores it into a new Pi of its own.
+ * Starts the old A-Pi, keeps its secret (`midMigration`: switches to a second file vault and keeps a second secret there)
+ * and backs its server store up. The cases using it only read it: each restores it into a new A-Pi of its own.
  */
 export async function backUp({ midMigration = false }: { readonly midMigration?: boolean } = {}): Promise<Backup> {
 	// Leave room for the servers' Unix sockets on macOS.
@@ -105,7 +105,7 @@ export async function backUp({ midMigration = false }: { readonly midMigration?:
 			context,
 		);
 		const one = await oldPi.host.get(OneThing, { kind: FileVaultKind.name }, context);
-		const vault = await until(one.thing, (value) => value !== "", within("the old Pi's vault", context));
+		const vault = await until(one.thing, (value) => value !== "", within("the old A-Pi's vault", context));
 		const token = await (await oldPi.host.get(Secrets, {}, context)).put({ thing, value: OLD_VALUE }, context);
 		const recoveryKey = await recoveryKeyOf(oldPi);
 		const migrated = midMigration ? await switchVault(oldPi, thing) : undefined;
@@ -145,7 +145,7 @@ export async function backUp({ midMigration = false }: { readonly midMigration?:
 }
 
 /**
- * A new Pi of the case's own, before the restore: its vault record exported (this restore's attempt) and a value
+ * A new A-Pi of the case's own, before the restore: its vault record exported (this restore's attempt) and a value
  * sealed; with `stage`, the backup's server store staged in `staged` and `stage` run on it.
  */
 async function newPiStaged(
@@ -156,7 +156,7 @@ async function newPiStaged(
 	const newPi = await testServer({}, context);
 	try {
 		const seeded = await newPi.host.get(OneThing, { kind: FileVaultKind.name }, context);
-		await until(seeded.thing, (value) => value !== "", within("the new Pi's vault", context));
+		await until(seeded.thing, (value) => value !== "", within("the new A-Pi's vault", context));
 		const carryOver = await vaultCarryOver(newPi);
 		const { carried, sealed } = await newPi.host.root(async (ctx) => {
 			const secrets = await ctx.get(Secrets, {});
@@ -178,7 +178,7 @@ async function newPiStaged(
 	}
 }
 
-/** Runs `stage` on a new Pi of its own with `backup`'s server store staged, the new Pi still the new one. */
+/** Runs `stage` on a new A-Pi of its own with `backup`'s server store staged, the new A-Pi still the new one. */
 export async function withStaged(backup: Backup, stage: NonNullable<RestoreOptions["stage"]>): Promise<void> {
 	const staged = await mkdtemp(join(backup.root, "staged-"));
 	try {
@@ -189,7 +189,7 @@ export async function withStaged(backup: Backup, stage: NonNullable<RestoreOptio
 	}
 }
 
-/** Runs `test` on `backup` restored into a new Pi of its own, as `options` say (see the file's head). */
+/** Runs `test` on `backup` restored into a new A-Pi of its own, as `options` say (see the file's head). */
 export async function withRestore(
 	backup: Backup,
 	test: (restored: Restored) => Promise<void>,

@@ -1,5 +1,5 @@
-// An apply after an edit of Pi Roam's own code: each case launches the copy (`copied.ts`) as a fresh `a-pi-roam server`
-// for its first apply. It edits the copy as an owner editing Pi Roam does and asks the server to apply over its data
+// An apply after an edit of A-Pi Roam's own code: each case launches the copy (`copied.ts`) as a fresh `a-pi-roam server`
+// for its first apply. It edits the copy as an owner editing A-Pi Roam does and asks the server to apply over its data
 // directory's socket. Only the held worker case needs the probe (`probe.start`). A base file's edit answers "restart
 // needed" with the file (the workers' base, the page's, the server's own code with its start script; a file `/v1`
 // shares named once), nothing is restarted (the held worker keeps its pid), and a file removed counts as gone; a broken
@@ -7,7 +7,7 @@
 // restart takes the edit, after which it is no longer named. A page-base edit before the first apply is no change while
 // no page request built the page's base (that apply builds it from the edit), and a change once a page was served. The
 // answer's lines are what `a-pi-roam apply` prints.
-// roam-test: heavy (launches a copy of Pi Roam or applies with builds: a few at once, scripts/test-plan.ts)
+// roam-test: heavy (launches a copy of A-Pi Roam or applies with builds: a few at once, scripts/test-plan.ts)
 
 import assert from "node:assert/strict";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -48,7 +48,7 @@ let cases = 0;
  * makes a session and holds its worker, where sessions contributes to mentions and the harness.
  */
 async function launched(t: { after(fn: () => Promise<void>): void }, probe?: "probe.start"): Promise<Launched> {
-	// The plugins Pi can't run without, and those the probe's session needs.
+	// The plugins A-Pi can't run without, and those the probe's session needs.
 	const plugins = probe ? [...REQUIRED_BUILT_INS, "sessions", "harness", "mentions"] : [...REQUIRED_BUILT_INS];
 	await writeFile(file("plugins/package.json"), JSON.stringify({ type: "module", chord: { plugins } }));
 	const dataDir = join(tmpdir(), `a-pi-roam-apply-${process.pid}-${++cases}`);
@@ -110,7 +110,7 @@ async function edit(t: { after(fn: () => Promise<void>): void }, path: string, t
 	await writeFile(file(path), (originals.get(path) ?? "") + text);
 }
 
-describe("an apply after an edit of Pi Roam's own code", () => {
+describe("an apply after an edit of A-Pi Roam's own code", () => {
 	it("names a workers' base file and restarts nothing: the held worker keeps its pid", BUILDS, async (t) => {
 		const server = await launched(t, "probe.start");
 		const started = await askServer(server.dataDir, { kind: "command", name: "probe.start" }, ASK_MS);

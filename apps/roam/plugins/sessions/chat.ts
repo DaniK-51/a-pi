@@ -2,7 +2,7 @@
 // entry the agent doesn't act on (`ChatEntry`, a display-only write: it shows at once, also while the agent works),
 // and the next input a person sends the agent carries what was said since it last heard (`ChatDigest`). Whom a message
 // goes to is its sender's choice (`SendTo`), made on their page; a chat message mentioning the session's own agent
-// (`@Pi`) goes to the agent instead.
+// (`@A-Pi`) goes to the agent instead.
 //
 // What the agent hasn't heard is kept beside the entries (`ChatDoc`, written in the chat entry's own commit), so a
 // digest reads one document, never the transcript: a conversation's entries since its last input can be thousands of

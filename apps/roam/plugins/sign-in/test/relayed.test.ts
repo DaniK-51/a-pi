@@ -1,4 +1,4 @@
-// The relays' identities (`relayed.ts`, `RelayedIdentities`) on Pi Roam's real server, with a test relay that names
+// The relays' identities (`relayed.ts`, `RelayedIdentities`) on A-Pi Roam's real server, with a test relay that names
 // them (`test/plugins/relayed-probe`) and one that does not (`test/plugins/relay-probe`). The relay's route signs in
 // the owner, and the person with a relayed identity when they have a role; a known or unknown identity without one is
 // told whom to ask, a joining identity, no identity, a request not relayed or another relay's are refused. On a relayed
@@ -116,7 +116,7 @@ async function principal(via: Via, token: string): Promise<unknown> {
 	return response.status === 200 ? ((await response.json()) as { person?: string }).person : response.status;
 }
 
-/** Makes a person `name` with identity `subject` of the relay's provider, with a viewer role at Pi when `role`. */
+/** Makes a person `name` with identity `subject` of the relay's provider, with a viewer role at A-Pi when `role`. */
 async function enrolled(subject: string, name: string, role: boolean): Promise<PersonId> {
 	const flow = await t.host.get(SignInFlow, {}, context);
 	const source = { plugin: ids.plugin("roam-test-relayed-probe"), provider: PROVIDER, scope: subject };
@@ -221,7 +221,7 @@ describe("signing out through the relay", () => {
 });
 
 describe("redeeming an invite on a relayed request", () => {
-	/** A link to Pi for any number of uses, giving a viewer role, made by the owner: its token. */
+	/** A link to A-Pi for any number of uses, giving a viewer role, made by the owner: its token. */
 	async function link(): Promise<string> {
 		const store = await thingsStore(t.host, context);
 		const by = { kind: "person", person: (await owner(t, context)).person } as const;

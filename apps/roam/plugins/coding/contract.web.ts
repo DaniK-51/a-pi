@@ -53,7 +53,7 @@ export type RowPresence =
 /**
  * What a rail row is: a workspace (a level row or a session), or, in the things view, a thing listed at a level
  * (`workspace`: that level; `from`: where it comes from, `null` living there; `letIn: false` a row the reader only
- * manages; `path`: the ids from Pi down to the row's own workspace, or to its level for a thing; a session a Selection
+ * manages; `path`: the ids from A-Pi down to the row's own workspace, or to its level for a thing; a session a Selection
  * lists, which names only its parent, `[parent, session]`: what its menu reads, its level and Move's place).
  */
 export type RailRow =
@@ -113,7 +113,7 @@ export type CodingRailSection = {
 	readonly part: string;
 	/** Within its slot: Search 2 in the header, Pinned 10, Places 50, Archive 90 in the body. Ties in plugin order. */
 	readonly order: number;
-	/** Draws the part; `root` is the place the rail is drawn from (an Opens with's place, else Pi). */
+	/** Draws the part; `root` is the place the rail is drawn from (an Opens with's place, else A-Pi). */
 	readonly component: ComponentType<{ readonly root: WorkspaceId; readonly model: RailModel }>;
 } & ({ readonly slot: "header"; readonly title?: never } | { readonly slot: "body"; readonly title?: MessageData });
 
@@ -199,7 +199,7 @@ export const RailRowView = codingWeb.component<{ readonly row: RailRow; readonly
 
 /**
  * The rail's foot below the rail, the sidebar's or the phone drawer's, over its model (`RailFootModel`: where it is
- * drawn, Pi's Settings, Inbox, the things switch); the built-in draws the Pi mark, Collapse, Inbox, the things switch and ⚙.
+ * drawn, A-Pi's Settings, Inbox, the things switch); the built-in draws the A-Pi mark, Collapse, Inbox, the things switch and ⚙.
  */
 export const RailFootView = codingWeb.component<{ readonly model: RailFootModel }>("rail-foot-view");
 

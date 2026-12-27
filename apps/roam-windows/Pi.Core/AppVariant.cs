@@ -2,7 +2,7 @@
 // Both are defined once, in Package/variants.conf, which this assembly embeds (Pi.Core.csproj) and reads as pack.ps1
 // reads it. One build serves both: the running app knows its own by its package's Name (Pi/AppPackage.cs), and every
 // other package, the test packages and an unpackaged development build is dev, as every local build is. The app names
-// itself by its variant's display name wherever it says its own name (the window's title, its dialogs; "Pi Roam Dev"
+// itself by its variant's display name wherever it says its own name (the window's title, its dialogs; "A-Pi Roam Dev"
 // in the dev app) and shows its variant's window icon.
 namespace Pi.Core;
 
@@ -13,10 +13,10 @@ namespace Pi.Core;
 /// </summary>
 public sealed record AppVariant(string Name, string DisplayName, string Alias, string Icon)
 {
-	/// <summary>The dev variant: Pi Roam Dev.</summary>
+	/// <summary>The dev variant: A-Pi Roam Dev.</summary>
 	public static AppVariant Dev { get; }
 
-	/// <summary>The public variant: Pi Roam.</summary>
+	/// <summary>The public variant: A-Pi Roam.</summary>
 	public static AppVariant Public { get; }
 
 	/// <summary>Both variants, dev first.</summary>

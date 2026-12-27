@@ -1,10 +1,10 @@
-// The Radius plugin's part of a restore's carry-over (`RestoreCarryOvers`, stage `sign-ins`): the Pi's Radius sign-in.
-// Restoring from Radius needs the new Pi signed in first, and the restore replaces that sign-in with the old Pi's,
-// whose credential the restored Pi can't read (its vault key stayed on the old machine): the restored Pi would be
-// signed out of the account it was just restored from. So the new Pi's sign-in is carried, credential included (read
+// The Radius plugin's part of a restore's carry-over (`RestoreCarryOvers`, stage `sign-ins`): the A-Pi's Radius sign-in.
+// Restoring from Radius needs the new A-Pi signed in first, and the restore replaces that sign-in with the old A-Pi's,
+// whose credential the restored A-Pi can't read (its vault key stayed on the old machine): the restored A-Pi would be
+// signed out of the account it was just restored from. So the new A-Pi's sign-in is carried, credential included (read
 // again after the pull, which may have refreshed it, and held from refreshing again until the restart), and the
-// restored Pi signs in with it (`adopt`: the carried pin with its credential, kept under the Radius thing restored with
-// Pi, then verified as every bearer is), in place of whatever was restored, even a sign-in of the same account it can
+// restored A-Pi signs in with it (`adopt`: the carried pin with its credential, kept under the Radius thing restored with
+// A-Pi, then verified as every bearer is), in place of whatever was restored, even a sign-in of the same account it can
 // read (a restore may bring back a grant Radius revoked since); the same record (by its id) applied again changes
 // nothing, even after a sign-out or another sign-in. The Radius machines need nothing: the sync lists them from the
 // account once signed in, and makes each under its Radius server id, so the restored machines are the ones it finds.

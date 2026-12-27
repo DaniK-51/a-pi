@@ -4,7 +4,7 @@
 
 import SwiftUI
 
-/// Check for Updates… after About Pi Roam in the app menu, Restart to Update while an update waits, and Restart Pi to
+/// Check for Updates… after About A-Pi Roam in the app menu, Restart to Update while an update waits, and Restart Pi to
 /// Update while a Pi runs an older build than the app's.
 public struct UpdateCommands: Commands {
 	private let updater: Updater?
@@ -16,7 +16,7 @@ public struct UpdateCommands: Commands {
 		self.localPis = localPis
 	}
 
-	/// The updater's items, after About Pi Roam.
+	/// The updater's items, after About A-Pi Roam.
 	public var body: some Commands {
 		CommandGroup(after: .appInfo) {
 			if let updater { UpdateMenuItems(updater: updater) }
@@ -44,7 +44,7 @@ private struct RestartPiItem: View {
 
 	var body: some View {
 		if !localPis.outdated.isEmpty {
-			Button(String(localized: "Restart Pi to Update", bundle: .module)) { localPis.restartOutdated() }
+			Button(String(localized: "Restart A-Pi to Update", bundle: .module)) { localPis.restartOutdated() }
 		}
 	}
 }

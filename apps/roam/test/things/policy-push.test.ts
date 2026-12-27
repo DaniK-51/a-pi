@@ -3,7 +3,7 @@
 // pushed once, again only when the file's field changes (a person's later change stands until then); a field gone from
 // the files loses its record, so set again it is pushed again; a lock gates the seed until the store reads the locked
 // value, then is in force and refuses a divergent write, server code's too (a field the file doesn't set frozen at the
-// value read) and keeps the seed from being hidden below Pi; the records outlast a restart; the Pi's own lock that
+// value read) and keeps the seed from being hidden below A-Pi; the records outlast a restart; the A-Pi's own lock that
 // can't apply is released, device policy's held closed; a push that hangs past the deadline releases the lock, and its
 // late answer brings it in force only after a fresh read; nothing is pushed while a restore runs, and its end pushes
 // what came meanwhile; effects close while a lock is gated (`effectsOpen`).
@@ -19,8 +19,8 @@
 // recorded); a record that fails to write is kept and written later, the push never repeated; nothing counts as removed
 // while a layer can't be read; a delete a restore refused runs at its end; a removal is forgotten once nothing older
 // is left.
-// A lock on a seed not made yet: gated from a fresh Pi's start, bound to none, the seed's making waking the step with
-// no other file event (a value with no lock pushed then too); with the seed never made, the Pi's own lock released at
+// A lock on a seed not made yet: gated from a fresh A-Pi's start, bound to none, the seed's making waking the step with
+// no other file event (a value with no lock pushed then too); with the seed never made, the A-Pi's own lock released at
 // its deadline saying what it waits for, device policy's held closed, in force once the seed is made. Across a reload
 // of the kind's plugin: the old registration's push, stalled before its write, finishes once (never cancelled, never
 // repeated), and the new registration's step runs its own hooks and puts the lock in force for it.
@@ -271,11 +271,11 @@ let snapshot: { readonly value: PolicyNow | undefined };
 let lamp: SwitchId;
 let generation = 0;
 
-/** Writes `kinds` into the `pi.json` of `layer` (the Pi's own, or device policy's), and waits for its install. */
+/** Writes `kinds` into the `pi.json` of `layer` (the A-Pi's own, or device policy's), and waits for its install. */
 async function file(kinds: object, layer: "pi" | "admin" = "pi"): Promise<void> {
 	const folder = layer === "pi" ? w.configDir : admin;
 	const before = snapshot.value?.compiled.generation ?? 0;
-	// The Pi's own file takes a key the base doesn't read (`n`): a new content each time, so the reader publishes it;
+	// The A-Pi's own file takes a key the base doesn't read (`n`): a new content each time, so the reader publishes it;
 	// device policy's is closed, so a test changes its entries.
 	const content = layer === "pi" ? { kinds, n: ++generation } : { kinds };
 	await writeFile(join(folder, "pi.json"), JSON.stringify(content), { mode: 0o600 });
@@ -343,7 +343,7 @@ async function reported(field: string, state: string): Promise<void> {
 }
 
 /**
- * Starts a fresh Pi (a store of its own) in place of the case's, its `pi.json` (the Pi's own, or device policy's)
+ * Starts a fresh A-Pi (a store of its own) in place of the case's, its `pi.json` (the A-Pi's own, or device policy's)
  * holding `kinds` from the start and its light's making held: resolves once the making waits, with how to let it go.
  */
 async function freshPi(t: TestContext, kinds: object, layer: "pi" | "admin" = "pi"): Promise<() => void> {
@@ -539,7 +539,7 @@ describe("a lock", () => {
 		assert.deepEqual(pushes, [{ on: true }], "nothing pushed at the unlock: the record matches");
 	});
 
-	it("keeps the seed from being hidden below Pi while locked; unlocked, it may be hidden", async () => {
+	it("keeps the seed from being hidden below A-Pi while locked; unlocked, it may be hidden", async () => {
 		const things = await w.host.get(ThingsStore, {}, context);
 		const pi = (await things.workspaces.children.page({ parent: NO_PARENT }, 1, context)).items[0]!.workspace;
 		const by = { kind: "plugin", plugin: lights.name } as const;
@@ -560,7 +560,7 @@ describe("a lock", () => {
 		assert.equal(await hide(), "hidden");
 	});
 
-	it("releases the Pi's own lock that can't apply, and holds device policy's closed", async () => {
+	it("releases the A-Pi's own lock that can't apply, and holds device policy's closed", async () => {
 		await file({ "acme.lights.switch": { value: { mode: "dimmed" }, lock: true } });
 		await policyUntil((now) => !now.gates.has(Switch.name) && !now.locked.has(Switch.name), "released");
 		assert.equal(await write({ mode: "manual" }), undefined, "a released lock refuses nothing");
@@ -771,7 +771,7 @@ describe("a lock's states", () => {
 });
 
 describe("a lock on a seed not made yet", () => {
-	it("is gated from a fresh Pi's start; the seed's making wakes the step, with no other file event: in force", async (t) => {
+	it("is gated from a fresh A-Pi's start; the seed's making wakes the step, with no other file event: in force", async (t) => {
 		const made = await freshPi(t, { "acme.lights.switch": { value: { on: true }, lock: true } });
 		const gate = snapshot.value!.gates.get(Switch.name);
 		assert.deepEqual([gate?.kind, gate?.seed], ["applying", ""], "gated before the seed exists, bound to none");
@@ -785,7 +785,7 @@ describe("a lock on a seed not made yet", () => {
 		assert.equal((await stored()).on, true);
 	});
 
-	it("pushes a fresh Pi's value (no lock) once the seed is made: the seeds wake the step", async (t) => {
+	it("pushes a fresh A-Pi's value (no lock) once the seed is made: the seeds wake the step", async (t) => {
 		const made = await freshPi(t, { "acme.lights.switch": { value: { on: true } } });
 		assert.deepEqual({ conversions, pushes }, { conversions: 0, pushes: [] }, "nothing converted with no seed");
 		made();
@@ -794,7 +794,7 @@ describe("a lock on a seed not made yet", () => {
 		assert.deepEqual(pushes, [{ on: true }]);
 	});
 
-	it("releases the Pi's own lock at its deadline, saying what it waits for; device policy's is held closed; the seed made later puts it in force", async (t) => {
+	it("releases the A-Pi's own lock at its deadline, saying what it waits for; device policy's is held closed; the seed made later puts it in force", async (t) => {
 		const armed = deadlines(t);
 		const made = await freshPi(t, { "acme.lights.switch": { value: { on: true }, lock: true } });
 		/** Passes the newest lock deadline armed (a minute from its attempt; other waits arm their own timeouts). */

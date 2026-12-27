@@ -1,6 +1,6 @@
-// This Pi server's device id, as its backup slots name it (`BackupDevice`).
+// This A-Pi server's device id, as its backup slots name it (`BackupDevice`).
 // Per installation, in a private file of the data directory, not in the server's store, because that store is backed
-// up: a Pi restored onto another server names its new slots with its own device, so the history shows which server
+// up: an A-Pi restored onto another server names its new slots with its own device, so the history shows which server
 // continued a session, and a server finding another's slot where it expected its own knows another continued it.
 // Two servers on one account have two ids: the account says whose backup it is, the device which server wrote a slot.
 //
@@ -12,7 +12,7 @@ import { type ExecutionEnv, NodeExecutionEnv, ServerRuntime } from "@danik-51/a-
 import { DeviceId } from "./own.ts";
 import { backupPlugin } from "./plugin.ts";
 
-/** This Pi server's device id: read or made when the object starts, before it goes live. */
+/** This A-Pi server's device id: read or made when the object starts, before it goes live. */
 export const BackupDevice = backupPlugin.local("device", { version: 1, params: {}, members: { device: DeviceId } });
 
 /** Serves `BackupDevice` on `host`: a failure to read the id fails the object, and the next hold tries again. */
@@ -35,7 +35,7 @@ const NO_DEVICE = "" as DeviceId;
 const FILE = "backup-device.json";
 
 /**
- * This Pi's device id: read from the data directory `dataDir`, or made once and written there (flushed, renamed and
+ * This A-Pi's device id: read from the data directory `dataDir`, or made once and written there (flushed, renamed and
  * its directory flushed, so it survives a power loss). A missing file, or one holding no id (edited by hand, torn),
  * gets a new id: the slots made under the old one stay as they are. Any other failure to read it fails: a passing one
  * (out of file handles) must not replace a good id.

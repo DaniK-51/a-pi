@@ -1,4 +1,4 @@
-// The runner bench's server plugin, in a launched Pi's user root (no sign-in exists for a client): the command
+// The runner bench's server plugin, in a launched A-Pi's user root (no sign-in exists for a client): the command
 // `bench.start` starts the worker of a new session by holding its `BenchWorker` as the server (held until this object
 // ends), and `bench.versions` answers the version each held worker shows now.
 

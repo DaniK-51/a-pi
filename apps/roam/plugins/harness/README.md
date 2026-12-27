@@ -138,7 +138,7 @@ const { url, local } = await tools.pi__things__workspace__invite({ workspace: we
 
 ## More
 
-`a-pi:harness` (for plugin authors: tools on a kind, parts, prompt sections, hooks, code mode), `a-pi:target-api` ("What the
+`pi:harness` (for plugin authors: tools on a kind, parts, prompt sections, hooks, code mode), `pi:target-api` ("What the
 agent can reach: the harness's things tools", "Code mode", "Who sent an input"). Related plugins: `pi.sessions`,
 `pi.subagents`, `pi.docs` (`pi__docs__tools__list`, `pi__docs__tools__read`), `pi.context` (search, read, `handoff`), `pi.tools`,
 `pi.model-tools`, `pi.mentions`, `pi.prompt`.

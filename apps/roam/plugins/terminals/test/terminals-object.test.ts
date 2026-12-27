@@ -1,4 +1,4 @@
-// `Terminals { session }` (`terminals-object.ts`) and the attach socket (`attach.ts`), on Pi Roam's real server through
+// `Terminals { session }` (`terminals-object.ts`) and the attach socket (`attach.ts`), on A-Pi Roam's real server through
 // this machine's a-pi-env daemon. Pins: admission is presence in the session (an outsider is denied); opening, closing,
 // renaming, sizing and colouring need Use on the terminal's machine there, attaching Read (refused with the machine
 // rule's message); a person with Read alone watches: their keys never reach the program; every access withdrawn while

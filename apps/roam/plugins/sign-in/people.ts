@@ -13,7 +13,7 @@ export function servePeople(host: FacetHost<PiRoamPrincipal>): void {
 		(_params, _principal, _admitted, self) => {
 			const signIns = self.get(SignIns, {});
 			return {
-				// Whole: one row per person with a sign-in, a Pi's people.
+				// Whole: one row per person with a sign-in, an A-Pi's people.
 				people: self.list("people", signIns.people).value,
 				endSignIns: async ({ person }, ctx) => {
 					// A caller key reads the person's id alone (the name is no part of it).

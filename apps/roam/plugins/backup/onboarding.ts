@@ -1,19 +1,19 @@
-// Restoring a new Pi from a backup, the onboarding's "Restore from a backup" (target §20). Only on a new Pi (no session
-// anywhere, archived ones too), since a restore replaces the Pi whole.
+// Restoring a new A-Pi from a backup, the onboarding's "Restore from a backup" (target §20). Only on a new A-Pi (no session
+// anywhere, archived ones too), since a restore replaces the A-Pi whole.
 //
-// The server cannot replace its own open stores: the restore writes the Pi into the staging folder, marks it complete
+// The server cannot replace its own open stores: the restore writes the A-Pi into the staging folder, marks it complete
 // and restarts the server, which takes the staged data before it opens anything. A restore cut off leaves no mark, so
 // its staged data is dropped at the next start. One restore at a time, none once one is staged: the staging folder is
 // one. Only a supervised server (`a-pi-roam start`) restores: a foreground one would only stop at the restart.
 //
-// Nothing runs during a restore: it first puts the Pi in a restore (`Things.beginRestore`), so the things layer takes
-// no change, and only then checks the Pi is new: no session can be made after the check. It runs on its own lifetime,
+// Nothing runs during a restore: it first puts the A-Pi in a restore (`Things.beginRestore`), so the things layer takes
+// no change, and only then checks the A-Pi is new: no session can be made after the check. It runs on its own lifetime,
 // not the caller's, so a page going away stops waiting, never the restore. Cancel, a reload or the process ending stop
 // it before it is staged; its mark is written in a committing phase no stop reaches. One failed while or after its mark
-// was written takes the mark off durably first; if that fails it is stuck: the Pi stays held, as its next start may
-// take the staged Pi, and why is kept with the things layer's gate, so this plugin shows it even after a reload.
-// What the new Pi's first start set up is sealed before the pull and applied after the restart (`carry-over.ts`).
-// The old Pi's recovery key, typed on the restore card, is checked against the pulled Pi's primary vault and written
+// was written takes the mark off durably first; if that fails it is stuck: the A-Pi stays held, as its next start may
+// take the staged A-Pi, and why is kept with the things layer's gate, so this plugin shows it even after a reload.
+// What the new A-Pi's first start set up is sealed before the pull and applied after the restart (`carry-over.ts`).
+// The old A-Pi's recovery key, typed on the restore card, is checked against the pulled A-Pi's primary vault and written
 // beside the data directory as the last step before the mark, the decision staged with it (`stageKey`, the secrets
 // plugin's): its logins are kept; a key that does not open them refuses the restore; without one they are dropped
 // after the restart. A restore failed before its mark removes the key file it wrote; a stuck one keeps it.
@@ -68,14 +68,14 @@ export const Onboarding = backupPlugin.local("onboarding", {
 	version: 1,
 	params: {},
 	members: {
-		/** Whether this Pi is new: no session anywhere (see `used`). */
+		/** Whether this A-Pi is new: no session anywhere (see `used`). */
 		isNew: method(obj({}), bool()),
-		/** The Pis' backups in the target `choice`, newest first (`backupsAt`). */
+		/** The A-Pis' backups in the target `choice`, newest first (`backupsAt`). */
 		backupsIn: method(TargetChoice, arr(PiBackup)),
 		/** How the restore stands (see the file's head). */
 		restoring: RestoreProgress,
 		/**
-		 * Restores device `device`'s Pi from the target `target` into this new Pi, with the old Pi's recovery key `key`
+		 * Restores device `device`'s A-Pi from the target `target` into this new A-Pi, with the old A-Pi's recovery key `key`
 		 * when given, then restarts (see the file's head).
 		 */
 		restore: method(obj({ target: TargetChoice, device: str(), key: opt(str({ max: 200 })) })),
@@ -119,7 +119,7 @@ export function serveOnboarding(host: FacetHost<PiRoamPrincipal>): void {
 		};
 		// A reload of the plugin stops its restore still pulling, at the reload's start (the object's live context ends
 		// before its calls drain), so the restore's caller hears why (`restoreReloaded`). The new code knows nothing of
-		// it: it starts idle and may restore again once the stopped one let go of the Pi. One committing or staged goes
+		// it: it starts idle and may restore again once the stopped one let go of the A-Pi. One committing or staged goes
 		// on to the restart.
 		self.onLive(async (ctx) => {
 			try {
@@ -139,7 +139,7 @@ export function serveOnboarding(host: FacetHost<PiRoamPrincipal>): void {
 			restore: async ({ target, device, key }, ctx) => {
 				const { supervised, host: server, dataDir, restart } = runtime.value;
 				// The restore ends in a restart: without a supervisor the server would only stop, and the page wait for a
-				// Pi that never comes back. Refused before anything is staged.
+				// A-Pi that never comes back. Refused before anything is staged.
 				if (!supervised) {
 					throw invalid("args", "backup: no supervisor would start the server again", {
 						message: messages.message("notSupervised"),
@@ -205,7 +205,7 @@ function stop(running: Running | undefined, why: "cancel" | "reload"): void {
 /** What a restore works with: the targets and data directory read before it began, its state, and whom it tells. */
 type RestoreParts = {
 	readonly targets: ReadonlyMap<string, TableItem<BackupTargetType>>;
-	/** Exports the carry-overs read before it began (what the new Pi set up, carried over the restore) under `context`. */
+	/** Exports the carry-overs read before it began (what the new A-Pi set up, carried over the restore) under `context`. */
 	readonly exportCarried: (context: Context) => Promise<CarryOverFile | undefined>;
 	/** Reads again, once the pull is done, the exported records whose carry-overs refresh them (`refreshCarryOver`). */
 	readonly refreshCarried: (file: CarryOverFile | undefined, context: Context) => Promise<CarryOverFile | undefined>;
@@ -218,10 +218,10 @@ type RestoreParts = {
 };
 
 /**
- * Restores device `device`'s Pi from the target `target` through `things` (a reference of the restore's own; see the
- * file's head): the Pi held still first (a refusal there is only that), then the check that it is new, the carry-overs'
+ * Restores device `device`'s A-Pi from the target `target` through `things` (a reference of the restore's own; see the
+ * file's head): the A-Pi held still first (a refusal there is only that), then the check that it is new, the carry-overs'
  * export (under the restore's cancellation, told as the pull's start so its Cancel shows), the pull into staging with
- * the exported records beside it (those that refresh read again), the old Pi's recovery key `key` checked and written
+ * the exported records beside it (those that refresh read again), the old A-Pi's recovery key `key` checked and written
  * when given (`stageKey`, under `root`, the restore's own root context), and its mark, in a committing phase no stop
  * reaches. A failure or a stop ends in `failed` (`failedOn`); a mark written stands once it is in, whatever is told
  * after it.
@@ -233,11 +233,11 @@ async function restoreOn(
 	root: Ctx<PiRoamPrincipal>,
 ): Promise<void> {
 	const { own, dataDir } = parts;
-	// The old Pi's key file the restore wrote, once written: removed again if the restore fails before its mark.
+	// The old A-Pi's key file the restore wrote, once written: removed again if the restore fails before its mark.
 	let written: ThingId | null = null;
 	let gate: RestoreId;
 	try {
-		// The Pi takes no change from here: a session made before is seen by the check below, none after.
+		// The A-Pi takes no change from here: a session made before is seen by the check below, none after.
 		gate = (await things.beginRestore({ kind: BackupKind.name }, BACKGROUND_CONTEXT)).restore;
 	} catch (error) {
 		parts.ended();
@@ -247,11 +247,11 @@ async function restoreOn(
 		const context = withAbortSignal(own.cancel.signal, BACKGROUND_CONTEXT);
 		context.abortSignal?.throwIfAborted();
 		if (await used(things, context)) {
-			throw invalid("args", "backup: this Pi is not new", { message: messages.message("notNewPi") });
+			throw invalid("args", "backup: this A-Pi is not new", { message: messages.message("notNewPi") });
 		}
 		// Told first: the page shows the restore under way, with its Cancel, while the exporters run.
 		parts.tell({ kind: "pulling", done: 0, total: 0 });
-		// What the new Pi set up, read and sealed first: a carry-over that fails refuses the restore before any pull.
+		// What the new A-Pi set up, read and sealed first: a carry-over that fails refuses the restore before any pull.
 		const carried = await parts.exportCarried(context);
 		context.abortSignal?.throwIfAborted();
 		await pullStaged(target, device, parts.targets, dataDir, context, (done, total) =>
@@ -267,18 +267,18 @@ async function restoreOn(
 		context.abortSignal?.throwIfAborted();
 		own.phase = "committing";
 	} catch (error) {
-		// Nothing of this restore is marked: what it staged goes, and the Pi takes changes again.
+		// Nothing of this restore is marked: what it staged goes, and the A-Pi takes changes again.
 		await removeStaged(dataDir, written, root);
 		throw await failedOn(things, gate, parts, problemOf(error, own.stop), error);
 	}
 	try {
 		await completeStaged(dataDir);
 	} catch (error) {
-		// The mark may be in: taken off first (durably), else the Pi stays held, as the restart will take the staged Pi.
+		// The mark may be in: taken off first (durably), else the A-Pi stays held, as the restart will take the staged A-Pi.
 		try {
 			await unmarkStaged(dataDir);
 		} catch (unmarking) {
-			reportError("backup: a failed restore's staged Pi could not be unmarked", unmarking, BACKGROUND_CONTEXT);
+			reportError("backup: a failed restore's staged A-Pi could not be unmarked", unmarking, BACKGROUND_CONTEXT);
 			const problem = { message: messages.message("restoreStuck"), details: describe(error) };
 			// Kept with the gate, its one keeper: whichever code of this plugin runs now (one a reload ran since) shows it
 			// (`restoring`).
@@ -287,7 +287,7 @@ async function restoreOn(
 			} finally {
 				parts.ended();
 			}
-			throw invalid("args", `backup: the staged Pi could not be unmarked: ${describe(error)}`, problem);
+			throw invalid("args", `backup: the staged A-Pi could not be unmarked: ${describe(error)}`, problem);
 		}
 		await removeStaged(dataDir, written, root);
 		throw await failedOn(things, gate, parts, problemOf(error, undefined), error);
@@ -297,7 +297,7 @@ async function restoreOn(
 }
 
 /**
- * Checks the old Pi's recovery key `key` against the Pi staged in `dataDir` and writes it as its primary vault's key,
+ * Checks the old A-Pi's recovery key `key` against the A-Pi staged in `dataDir` and writes it as its primary vault's key,
  * with the decision staged beside it, through the secrets plugin (`Secrets.stageRecoveryKey`, held under `root`): the
  * old key is decided here, once, before the restart. One that opens none of the backup's logins refuses the restore,
  * in this plugin's words. Answers the vault whose key file it wrote (`null`: none), which a failure before the mark
@@ -322,7 +322,7 @@ async function stageKey(
 }
 
 /**
- * Removes what a restore staged in `dataDir`, unmarked, and the old Pi's key file it wrote (`written`, through the
+ * Removes what a restore staged in `dataDir`, unmarked, and the old A-Pi's key file it wrote (`written`, through the
  * secrets plugin, held under `root`); a failure is reported (the next start drops a leftover staging folder).
  */
 async function removeStaged(dataDir: string, written: ThingId | null, root: Ctx<PiRoamPrincipal>): Promise<void> {
@@ -338,7 +338,7 @@ async function removeStaged(dataDir: string, written: ThingId | null, root: Ctx<
 }
 
 /**
- * Ends a failed or stopped restore whose staged data is unmarked: lets the Pi take changes again (gate `gate`), lets go
+ * Ends a failed or stopped restore whose staged data is unmarked: lets the A-Pi take changes again (gate `gate`), lets go
  * of its object's state and tells why (`problem`); answers the error its caller hears (`error`, or the stop's).
  */
 async function failedOn(
@@ -375,13 +375,13 @@ function describe(error: unknown): string {
 	return error instanceof Error ? error.message : String(error);
 }
 
-/** Whether the Pi is used: it has a session anywhere, live or archived (one indexed read). */
+/** Whether the A-Pi is used: it has a session anywhere, live or archived (one indexed read). */
 function used(things: Reference<typeof Things>, context: Context): Promise<boolean> {
 	return things.hasWorkspaceOfKind({ kind: SessionWorkspace.name }, context);
 }
 
 /**
- * Pulls device `device`'s Pi from the target `choice` into the staging folder of data directory `dataDir`, emptied
+ * Pulls device `device`'s A-Pi from the target `choice` into the staging folder of data directory `dataDir`, emptied
  * first (what a restore cut off left there); `pulled` hears how far it is. Refused when the target holds no backup of
  * that device, or (`UNREACHABLE`, `INVALID_TARGET`) when it does not open. Its mark is the caller's to write.
  */

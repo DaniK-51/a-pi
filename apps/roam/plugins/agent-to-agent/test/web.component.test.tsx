@@ -1,9 +1,9 @@
 // The agent to agent page (`web.tsx`, `inbox-setting.tsx`, `network-note.tsx`) in a page of its own on the real server,
-// Pi's Agent to agent thing and a session below it: the Settings part words its tools as a person would (the note, one
+// A-Pi's Agent to agent thing and a session below it: the Settings part words its tools as a person would (the note, one
 // row per tool, then Agents pick their own tools), and at a session ends with its inbox (its default named, Private's
 // too) that a holder of Edit sets with a pick and anyone else reads, Not available where it is refused; none at a place.
 // The note on Share draws the agent network in effect as the server's `NetworkInEffect` shows it (the rules that decide
-// it are `network-object.test.ts`'s): named by its place in the reader's words (Pi as Global), in a session's words or a
+// it are `network-object.test.ts`'s): named by its place in the reader's words (A-Pi as Global), in a session's words or a
 // place's; nothing on a thing's Share or while it shows none (mounted so, it leaves no member read and unused), back as
 // it shows one; Not available where it or the place is refused, a failure in its words. The tools' steps in words: an
 // inbox's as a read or a set by its arguments. At both widths: `web.test.ts`.
@@ -32,7 +32,7 @@ type Seed = {
 	readonly before?: (at: Tree & { readonly network: MessagesId }) => Promise<void>;
 };
 
-/** Pi with its network thing, and webshop > deploy (a session) below it. */
+/** A-Pi with its network thing, and webshop > deploy (a session) below it. */
 async function open({ role, isPrivate = false, as = "outsider", before }: Seed = {}) {
 	const made = await worldPage(
 		{ as, builtIns: ["things", "preferences", "transcript", "harness", "agent-to-agent"] },

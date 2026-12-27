@@ -1,7 +1,7 @@
 # Public address
 
 The host names this A-Pi answers on besides localhost. A-Pi's HTTP server refuses a request whose `Host` is neither a
-loopback name nor a name a plugin allows (a guard against DNS rebinding), so a A-Pi behind a reverse proxy or a tunnel
+loopback name nor a name a plugin allows (a guard against DNS rebinding), so an A-Pi behind a reverse proxy or a tunnel
 (Caddy, nginx, a Cloudflare tunnel) needs the name the proxy forwards with (`p4.example.com`).
 
 The plugin seeds one **Public address** at A-Pi. Its Settings list the host names: everyone at Viewer reads them, an
@@ -23,6 +23,6 @@ everyone who sees the Settings: a one-time link that signs one more browser in a
 host name here (as https) unless the page is open on one of them; with none, at the page's own address
 (`plugins/sign-in/README.md`).
 
-Where a link would work only on this device (an invite link, or Sign in another device, on a A-Pi with no host name),
+Where a link would work only on this device (an invite link, or Sign in another device, on an A-Pi with no host name),
 whoever may change the host names sees why a host name helps and **Add a host name**, opening these Settings
 (`PublicAddressParts`).

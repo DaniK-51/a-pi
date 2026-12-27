@@ -94,7 +94,7 @@ export type ServerAnswer =
 export type SupervisorRequest =
 	| { readonly kind: "status" }
 	| { readonly kind: "stop" }
-	/** Start a restart's helper (`hand-over.ts`), which stops this supervisor and starts the Pi again. */
+	/** Start a restart's helper (`hand-over.ts`), which stops this supervisor and starts the A-Pi again. */
 	| { readonly kind: "hand-over"; readonly helper: HandOver };
 
 /** What the supervisor answers. */
@@ -116,7 +116,7 @@ export type SupervisorAnswer =
 
 /**
  * What asking a holder gave: no holder, a holder that did not answer in time (hung), on Windows a holder that could not
- * prove it is this Pi's (another process holds the pipe's name: `local-pipe.ts`), or its answer.
+ * prove it is this A-Pi's (another process holds the pipe's name: `local-pipe.ts`), or its answer.
  */
 export type Reply<A> =
 	| { readonly kind: "none" }
@@ -124,7 +124,7 @@ export type Reply<A> =
 	| { readonly kind: "unproven" }
 	| { readonly kind: "answered"; readonly answer: A };
 
-/** A reply that is no answer: no holder, a hung one, or one that could not prove it is this Pi's. */
+/** A reply that is no answer: no holder, a hung one, or one that could not prove it is this A-Pi's. */
 export type NoAnswer = Exclude<Reply<never>, { readonly kind: "answered" }>;
 
 /**
@@ -218,7 +218,7 @@ export const GUARD_MS = 10_000;
 export const ASK_MS = 5000;
 
 /**
- * Asks the server on `dataDir`; an answer of a shape Pi Roam does not know rejects. A running server of an earlier
+ * Asks the server on `dataDir`; an answer of a shape A-Pi Roam does not know rejects. A running server of an earlier
  * build answers its status without the fields added since (`applying`, `build`, `failedStarts`, `failing`, `host`,
  * `publicHosts`): it runs all the same, read as waiting on no apply, with no failed start and nothing failing, on
  * loopback with no host name of its start's, its build not known.
@@ -251,7 +251,7 @@ type Running = Extract<ServerStatus, { readonly kind: "running" }>;
 /** What a server answers, a running one's status perhaps an earlier build's (`AnsweredRunning`). */
 type AnsweredServer = Exclude<ServerAnswer, Running> | AnsweredRunning;
 
-/** Asks the supervisor on `dataDir`; an answer of a shape Pi Roam does not know rejects. */
+/** Asks the supervisor on `dataDir`; an answer of a shape A-Pi Roam does not know rejects. */
 export function askSupervisor(
 	dataDir: string,
 	request: SupervisorRequest,
@@ -284,7 +284,7 @@ export const MAX_SOCKET_PATH_BYTES = process.platform === "linux" || process.pla
  * Windows is a hash of fixed length.
  */
 export async function checkSocketPaths(dataDir: string): Promise<void> {
-	// The longest of a Pi's socket names, a take's temporary names (13 bytes) included.
+	// The longest of an A-Pi's socket names, a take's temporary names (13 bytes) included.
 	const path = supervisorSocket(dataDir);
 	const bytes = Buffer.byteLength(path);
 	if (bytes <= MAX_SOCKET_PATH_BYTES) return;
@@ -322,7 +322,7 @@ export async function shortLink(dir: string): Promise<string> {
 		// Something else there by that name: refused below.
 		if (error.code !== "EEXIST") throw error;
 	});
-	// Its parent is the user's alone: a folder there that is no directory of the user's was not made by Pi Roam.
+	// Its parent is the user's alone: a folder there that is no directory of the user's was not made by A-Pi Roam.
 	const found = await lstat(folder);
 	if (!found.isDirectory() || found.uid !== process.getuid!()) {
 		throw new Error(`a-pi-roam: ${folder} is not a directory of this user's; remove it`);
@@ -390,7 +390,7 @@ function darwinUserTemp(): Promise<string> {
 /**
  * Sends `request` to the holder at `path` and reads its answer, within `ms` from now (at least 1 ms): `none` when
  * nobody holds it (also a holder that went away before it answered), `silent` when it did not answer in time; on
- * Windows `unproven` when the holder could not prove it is this Pi's (`local-pipe.ts`).
+ * Windows `unproven` when the holder could not prove it is this A-Pi's (`local-pipe.ts`).
  */
 export function exchange(path: string, request: unknown, ms = ASK_MS): Promise<Reply<unknown>> {
 	return process.platform === "win32" ? exchangePipe(path, request, ms) : exchangeSocketFile(path, request, ms);
@@ -582,7 +582,7 @@ async function heldAt(path: string): Promise<boolean> {
 		throw error;
 	});
 	if (found === undefined) return false;
-	if (!found.isSocket()) throw new Error(`a-pi-roam: ${path} is not a socket; remove it if no Pi runs there`);
+	if (!found.isSocket()) throw new Error(`a-pi-roam: ${path} is not a socket; remove it if no A-Pi runs there`);
 	const address = await socketAddress(path);
 	return new Promise<boolean>((resolve, reject) => {
 		const socket = connect(address);

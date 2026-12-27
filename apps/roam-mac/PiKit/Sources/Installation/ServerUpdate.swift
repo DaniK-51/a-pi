@@ -1,5 +1,5 @@
 // The question after an update of the app that found a Pi running from the runtime before it (LocalPiState.swift's
-// `outdated`): "Restart Pi to finish updating?". Sparkle replaces the app and leaves the Pi server running, as it runs
+// `outdated`): "Restart A-Pi to finish updating?". Sparkle replaces the app and leaves the Pi server running, as it runs
 // from a copy of its own; until it restarts, its agents, page and fixes are the old version's.
 //
 // It is the person's decision: a restart ends a command an agent runs just then (a model's answer is asked for again,
@@ -48,9 +48,9 @@ enum ServerUpdateAlert {
 	/// The question's alert: Restart Now first (Return, as NSAlert gives its first button), Later second.
 	static func alert() -> NSAlert {
 		let alert = NSAlert()
-		alert.messageText = String(localized: "Restart Pi to finish updating?", bundle: .module)
+		alert.messageText = String(localized: "Restart A-Pi to finish updating?", bundle: .module)
 		alert.informativeText = String(
-			localized: "Pi still runs the previous version. Commands your agents are running may be interrupted.",
+			localized: "A-Pi still runs the previous version. Commands your agents are running may be interrupted.",
 			bundle: .module)
 		alert.addButton(withTitle: String(localized: "Restart Now", bundle: .module))
 		alert.addButton(withTitle: String(localized: "Later", bundle: .module)).keyEquivalent = "\u{1b}"

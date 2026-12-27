@@ -2,7 +2,7 @@
 
 Prompt templates turn Markdown files into reusable `/` commands. Use one when you want to reuse the same prompt without adding executable behavior or a larger set of supporting instructions.
 
-A template can accept arguments and appear in command completion. A-Pi can load templates from personal configuration, project configuration, an explicit path, or a A-Pi package. Project configuration loads only after project trust is granted.
+A template can accept arguments and appear in command completion. A-Pi can load templates from personal configuration, project configuration, an explicit path, or an A-Pi package. Project configuration loads only after project trust is granted.
 
 ## Create a template
 

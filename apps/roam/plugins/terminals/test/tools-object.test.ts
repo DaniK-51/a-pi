@@ -1,4 +1,4 @@
-// `TerminalTools { session }` (`tools-object.ts`, `output-wait.ts`), on Pi Roam's real server through this machine's
+// `TerminalTools { session }` (`tools-object.ts`, `output-wait.ts`), on A-Pi Roam's real server through this machine's
 // a-pi-env daemon, held as the session's own worker. Pins: only the session's own worker is admitted; a terminal opens
 // with its command typed once the prompt is out, read from its start; a keyed write is done once, also when its caller
 // gave up halfway (a worker's restart), and a rerun reads again; a read or a send reads from a given offset
@@ -8,7 +8,7 @@
 // with Work there; the agents' running terminals are bounded. Its declaration changes only with its version.
 //
 // One server for the file's cases: each case works in a session, project and folder of its own (its terminals, keys,
-// roles and bound are the session's), and none changes what they share (Pi, This device, the server's plugins).
+// roles and bound are the session's), and none changes what they share (A-Pi, This device, the server's plugins).
 
 import assert from "node:assert/strict";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";

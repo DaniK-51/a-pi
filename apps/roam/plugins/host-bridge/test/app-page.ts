@@ -1,6 +1,6 @@
 // The signed-in page in an app, for the browser suites (`signed-in.test.ts`, `safe-areas.test.ts`, `controls.test.ts`,
 // `route.test.ts`, `transport.test.ts`, `web.test.ts`): a script that stands in for the app before the page's own,
-// its messages, and the page's answers, on the Pi of `test-pi.ts`.
+// its messages, and the page's answers, on the A-Pi of `test-pi.ts`.
 
 import assert from "node:assert/strict";
 import { checkValue } from "@danik-51/a-pi-roam/v1";

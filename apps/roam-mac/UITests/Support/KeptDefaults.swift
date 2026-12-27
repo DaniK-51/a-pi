@@ -17,7 +17,7 @@ struct KeptDefaults {
 	/// The values of `keys` now.
 	init(
 		_ keys: [String] = [
-			"showsMenuBarItem", "NSStatusItem VisibleCC Pi", "NSStatusItem Preferred Position Pi",
+			"showsMenuBarItem", "NSStatusItem VisibleCC A-Pi", "NSStatusItem Preferred Position A-Pi",
 			"askToKeepPiRunning", "keepPiServersRunning", "pisSwitchedOn",
 		]
 	) {

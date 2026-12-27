@@ -1,7 +1,7 @@
 // What a change needs tested (`scripts/test.ts --changed`, the landing gates): from the files a git range changes,
-// which of Pi Roam's browser and component test files run, and whether Chord's suite runs, each with why. The others
+// which of A-Pi Roam's browser and component test files run, and whether Chord's suite runs, each with why. The others
 // always run.
-// - Browser files: all of them for a change to the base, Chord, Durable, the browser harness, the test runner or Pi Roam's dependencies; else a changed browser file, each changed plugin's own files
+// - Browser files: all of them for a change to the base, Chord, Durable, the browser harness, the test runner or A-Pi Roam's dependencies; else a changed browser file, each changed plugin's own files
 //   and every browser file importing a changed plugin or test helper (also through another file). Test plugins count by
 //   the folders a test loads as well as by imports. The three hot-swap lanes, instead,
 //   run only for a change to hot swap itself (testing.md "Hot swap").
@@ -145,7 +145,7 @@ function changedHelpers(changed: readonly string[]): Map<string, string> {
 }
 
 /**
- * Every file of Pi Roam's plugins and shared test code `file` imports, followed through theirs: relative imports,
+ * Every file of A-Pi Roam's plugins and shared test code `file` imports, followed through theirs: relative imports,
  * plugin contracts by package name, optionally the test plugins loaded by folder. The base isn't
  * followed: a change of it runs every ordinary browser file anyway. `direct` keeps each file's own imports across
  * calls.
@@ -218,7 +218,7 @@ const BASE_ENTRIES = new Set([
 
 /**
  * `specifier` imported by `from` (both of apps/roam) as a path of apps/roam, or undefined when it is no file of
- * Pi Roam's.
+ * A-Pi Roam's.
  */
 function resolveImport(from: string, specifier: string): string | undefined {
 	if (specifier.startsWith(".")) return posix.join(posix.dirname(from), specifier);

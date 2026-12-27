@@ -1,5 +1,5 @@
 // The code mode kind's value and its `manage` switch (`codemode-tools.ts`, the kind's server in `server.ts`) in a real
-// session (`testHarness`): Pi's seeded code mode gives the agents the kind's own tools (`make`, `config`, `switch`,
+// session (`testHarness`): A-Pi's seeded code mode gives the agents the kind's own tools (`make`, `config`, `switch`,
 // `configure`); a session's own, made with a budget and `manage` off, starts its value from that input, and the next
 // request lacks the kind's own tools while a call of one is refused; a person switching `manage` on gives them back, a
 // `configure` keeps the switches, and off again takes them away.
@@ -93,7 +93,7 @@ async function script(code: string): Promise<{ readonly text: string; readonly i
 }
 
 describe("the code mode kind's own tools", () => {
-	it("are given by Pi's seeded code mode", async () => {
+	it("are given by A-Pi's seeded code mode", async () => {
 		assert.deepEqual(await eventually(managing, (tools) => tools.length === 4), OWN_TOOLS);
 	});
 

@@ -84,9 +84,9 @@ describe("the rail's levels across a page load", () => {
 
 describe("the rail's other folds across a page load", () => {
 	const group = "[data-coding-things-group]";
-	/** The storage's keys of the root's Archive and of Pi's group of model providers. */
+	/** The storage's keys of the root's Archive and of A-Pi's group of model providers. */
 	const keys = (pi: WorkspaceId) => [`${pi}:archive`, `${pi}:${pi}:group:here:pi.test-model-provider.faux`] as const;
-	/** Two things of one kind in Pi: a group of its own in the rail. */
+	/** Two things of one kind in A-Pi: a group of its own in the rail. */
 	const twoProviders = async ({ pi, person }: CodingTree) => {
 		for (const name of ["one", "two"]) await modelProvider(pi, person, name);
 	};

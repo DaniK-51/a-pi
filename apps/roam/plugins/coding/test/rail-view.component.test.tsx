@@ -1,7 +1,7 @@
 // The rail's views (`rail-view.tsx`, `rail-row-view.tsx`, `rail-menu.tsx`, `rail-dialogs.tsx`) in the coding app on its
 // server (`codingPage`), with the exact history moves of each step: a place's Settings from its ⋯ in one step; a row's
 // name in a tooltip while it is clipped; a place's and a session's row dragged as their mentions, with their address
-// (at the Pi's public base once known, the page's own while it isn't, the drag never held back); a project's New… with
+// (at the A-Pi's public base once known, the page's own while it isn't, the drag never held back); a project's New… with
 // Session opening the start screen there, Back returning; Search below + New and Inbox in the foot, no headings, each
 // session once, sessions, places and things (on by the rail foot's things switch), then Archive; + New opens the start
 // screen, its ⋯ the add sheet, Back closing it; a place opening with another app: its icon labelled, a click on it
@@ -42,7 +42,7 @@ import testApp from "../../../test/plugins/test-app/web.tsx";
 import { absent, back, entries, gone, here, present } from "../../../test/world-page.tsx";
 import { itemsAt, openRail, pieceAt } from "./rail-page.tsx";
 
-/** The coding app at Pi. */
+/** The coding app at A-Pi. */
 const atPi = () => codingPage({}, ({ pi }) => ({ address: at([pi]) }));
 
 const PINS = [{ name: "coding-pins", facet: codingPins }];
@@ -74,7 +74,7 @@ async function dragged<T>(page: ComponentPage, selector: string, read: (data: Da
 }
 const addressIn = (data: DataTransfer) => [data.getData("text/uri-list"), data.getData("text/plain")];
 
-/** The relay's address of this Pi turned on: its public base. */
+/** The relay's address of this A-Pi turned on: its public base. */
 async function relayed({ host }: ComponentPage): Promise<void> {
 	const relay = await host.get(RelayAddress, {}, context);
 	await relay.turn({ on: true }, context);
@@ -133,7 +133,7 @@ describe("the rail", () => {
 		assert.deepEqual(session.dropped?.mentions, [mentionPart(SessionMention, { session: loose }, "Loose ends")]);
 	});
 
-	it("drags a row with its address at the Pi's public base", async () => {
+	it("drags a row with its address at the A-Pi's public base", async () => {
 		const { page, p3 } = await atPi();
 		const link = (await present(row(p3))) as HTMLAnchorElement;
 		await relayed(page);
@@ -169,7 +169,7 @@ for (const viewport of [DESKTOP, PHONE]) {
 		await openRail(opened.page, viewport);
 		return opened;
 	};
-	/** The coding app at Pi, the rail open. */
+	/** The coding app at A-Pi, the rail open. */
 	const railAtPi = async () => {
 		const opened = await codingPage({ viewport }, ({ pi }) => ({ address: at([pi]) }));
 		await openRail(opened.page, viewport);
@@ -232,7 +232,7 @@ for (const viewport of [DESKTOP, PHONE]) {
 			// The session once (no Active repeating it), before the place.
 			assert.equal(document.querySelectorAll(`${rail} ${row(loose)}`).length, 1);
 			assert.deepEqual(itemsAt(pi), [loose, p3]);
-			// All things (the rail foot's switch): Pi's own things after its sessions and places.
+			// All things (the rail foot's switch): A-Pi's own things after its sessions and places.
 			const own = new Set<string | undefined>((await page.things.placesIn(pi)).map(({ thing }) => thing));
 			await page.user.click(await present(`${foot} [data-coding-things-switch='content']`));
 			await present(`${foot} [data-coding-things-switch='all']`);
@@ -240,7 +240,7 @@ for (const viewport of [DESKTOP, PHONE]) {
 			await page.loaded();
 			const [first, second, ...things] = itemsAt(pi);
 			assert.deepEqual([first, second], [loose, p3]);
-			assert.ok(things.length > 5 && things.every((thing) => own.has(thing)), `Pi's own things: ${things}`);
+			assert.ok(things.length > 5 && things.every((thing) => own.has(thing)), `A-Pi's own things: ${things}`);
 			assert.ok(absent(`${rail} [data-things-from]`), "no from");
 		});
 
@@ -264,7 +264,7 @@ for (const viewport of [DESKTOP, PHONE]) {
 			await present(`${entry}[data-coding-new-entry='any']`);
 			await page.loaded();
 			const listed = [...document.querySelectorAll<HTMLElement>(entry)];
-			// Recommended at Pi in the coding app, as the reader may make them, then New Thing… last.
+			// Recommended at A-Pi in the coding app, as the reader may make them, then New Thing… last.
 			assert.deepEqual(
 				listed.map((e) => e.dataset.codingNewEntry),
 				["pi.sessions.session", "pi.coding.project", "any"],
@@ -343,7 +343,7 @@ describe("a place opening with another app in the rail", () => {
 
 describe("a level's sessions", () => {
 	/**
-	 * Six sessions in Pi, newest first, all of them newer than Loose ends. The second as it was made: a case opens it, and
+	 * Six sessions in A-Pi, newest first, all of them newer than Loose ends. The second as it was made: a case opens it, and
 	 * its worker then says when it was last active, which is that; another time would move the rows under a press.
 	 */
 	const six = async ({ session, things, loose }: CodingTree): Promise<readonly SessionId[]> => {
@@ -428,7 +428,7 @@ describe("a rail link before the place's own facts are in", () => {
 			await things.setOpensWith({ workspace: blog, opensWith: onBoard });
 			return { address: at([pi]), blog };
 		});
-		// Folded at Pi: open p3 with Blog's own hold held back.
+		// Folded at A-Pi: open p3 with Blog's own hold held back.
 		const fold = await present(`[data-coding-fold='${p3}'][aria-expanded='false']`);
 		await page.loaded();
 		page.frames.gate(blog);

@@ -285,6 +285,6 @@ trust_pi("readonly_noext", "--session", id, "-t", "read,grep,find,ls", "--no-ext
 trust_pi("work", "--agent-dir", "/home/you/.a-pi/work/agent", "--session-dir", "/home/you/.a-pi/work/agent/sessions", "--session", id)
 ```
 
-A A-Pi started with a combination no rule lists comes back as a plain shell, not without its flags.
+An A-Pi started with a combination no rule lists comes back as a plain shell, not without its flags.
 
 A-Pi removes `OSC7577_TOKEN` from its own environment at startup, so shells, editors, and extension processes it starts cannot replace its command or register commands of their own. Whether and when the terminal resumes a command is up to the terminal.

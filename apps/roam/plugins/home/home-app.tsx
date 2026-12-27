@@ -1,11 +1,11 @@
-// The home app (target §21, "Home"): a global app, the install's default, drawing home. A new Pi's owner gets the first
+// The home app (target §21, "Home"): a global app, the install's default, drawing home. A new A-Pi's owner gets the first
 // run (`FirstRun`: the hero, the apps with the model provider choice open beside Global's things, then into an app),
-// kept until they leave home, also once a provider reaches new sessions; everyone else present at Pi, and the owner
+// kept until they leave home, also once a provider reaches new sessions; everyone else present at A-Pi, and the owner
 // coming back, gets the returning Home: the same page in its returning mode (the welcome in the hero's room, the apps,
-// Models, drawn at once, nothing it shares with the connected state moved). A reader not present at Pi (a guest of a
+// Models, drawn at once, nothing it shares with the connected state moved). A reader not present at A-Pi (a guest of a
 // place below, or with no role anywhere) gets the guest Home (`GuestHome`: the greeting and the page's apps), since
-// what the other two draw lives in Pi, where they may read nothing. On a new Pi's first start
-// the Pi Roam intro plays on the first run once per person and device, landing on its hero. It reads no path or focus:
+// what the other two draw lives in A-Pi, where they may read nothing. On a new A-Pi's first start
+// the A-Pi Roam intro plays on the first run once per person and device, landing on its hero. It reads no path or focus:
 // at home both are empty, and named on a workspace it draws the same.
 
 import { bool, PI_WORKSPACE, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
@@ -46,12 +46,12 @@ const ENTRANCES: Readonly<Record<Intro["kind"], Entrance>> = {
 	skip: "none",
 };
 
-/** What home reads of Pi: whether the reader is present there. */
+/** What home reads of A-Pi: whether the reader is present there. */
 const INFO = ["info"] as const;
 
 /**
- * Home by how the reader stands at Pi: present, Pi's Home (`PiHome`); inert (a guest of places below) or refused (no
- * role anywhere), the guest Home; nothing while Pi's hold loads or after it failed.
+ * Home by how the reader stands at A-Pi: present, A-Pi's Home (`PiHome`); inert (a guest of places below) or refused (no
+ * role anywhere), the guest Home; nothing while A-Pi's hold loads or after it failed.
  */
 function HomeView({ entrance }: { readonly entrance: Entrance }) {
 	const held = useWorkspace(PI_WORKSPACE, INFO);
@@ -62,7 +62,7 @@ function HomeView({ entrance }: { readonly entrance: Entrance }) {
 }
 
 /**
- * The first run for a new Pi's owner, else the returning Home; nothing while that is not known yet. Once decided it
+ * The first run for a new A-Pi's owner, else the returning Home; nothing while that is not known yet. Once decided it
  * stays for as long as Home shows (a provider added during the first run leaves the person in it).
  */
 function PiHome({ entrance, pi }: { readonly entrance: Entrance; readonly pi: WorkspaceId }) {
@@ -110,7 +110,7 @@ const IntroSeen = homeWeb.pageSlot("intro-seen", { initial: false, stored: { ver
 
 /**
  * Whether the intro plays here: once per person and device (`IntroSeen`, so a reload or coming back to home skips it),
- * for Pi's owner present in Pi while no model provider reaches a new session there: the first run will show, and the
+ * for A-Pi's owner present in A-Pi while no model provider reaches a new session there: the first run will show, and the
  * intro lands on its hero.
  */
 function useIntro(): Intro {

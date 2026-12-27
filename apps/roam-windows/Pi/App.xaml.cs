@@ -1,5 +1,5 @@
 // The application: one window showing the Pi its command line chooses (PiWindow.xaml.cs, PiChoice in Pi.Core); for a
-// command line pi-roam would refuse, the window says why and closes, never showing another Pi. A failure nobody handles
+// command line a-pi-roam would refuse, the window says why and closes, never showing another Pi. A failure nobody handles
 // ends the app (`End`, Unawaited in Pi.Core): its one line goes to `crash.log` in the app's data folder first, so a
 // crash leaves a trace; one WinUI raises as unhandled is logged the same way before WinUI ends the app.
 using Microsoft.UI.Xaml;

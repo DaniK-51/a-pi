@@ -62,7 +62,7 @@ const KEY_MAX = 2_048;
 /** The most code points a route's title has. */
 export const TITLE_MAX = 256;
 
-/** A route's key: the path and query of a page of the Pi's own (`isRouteKey` checks the rest). */
+/** A route's key: the path and query of a page of the A-Pi's own (`isRouteKey` checks the rest). */
 const Key = str({ min: 1, max: KEY_MAX });
 
 /**

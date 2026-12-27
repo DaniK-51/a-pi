@@ -229,7 +229,7 @@ export class InviteWrites {
 
 	/**
 	 * Where a redemption of `row` opens: its workspace, or its thing at its home (where the newcomer's row on it lets
-	 * them in, wherever the link was made), with the ids from Pi down (a line's `pathText`: `<id>/` each). `undefined`
+	 * them in, wherever the link was made), with the ids from A-Pi down (a line's `pathText`: `<id>/` each). `undefined`
 	 * for a thing not live (archived): refused as `gone`, the link kept (a restore brings it back); one no longer
 	 * available at the link's workspace is refused so by the check (`targetHere`).
 	 */

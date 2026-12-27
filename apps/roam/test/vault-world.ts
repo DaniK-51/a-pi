@@ -1,7 +1,7 @@
 // A test host whose secrets plugin keeps a file vault, for the built-ins' tests of what uses it (the secrets plugin's
 // own, the providers plugin's): the things plugin's test host (`world`, its store a file in a data directory of its
 // own) with the base's runtime as far as those plugins read it (the machine, the data directory the file vault keeps its
-// key beside, the host once it is up, a home when a test names one) and the test's facets, started once Pi's file vault
+// key beside, the host once it is up, a home when a test names one) and the test's facets, started once A-Pi's file vault
 // is made; `stop` keeps the directory, so a next world on the same `root` is a restart on the same store and vault.
 
 import { mkdir, mkdtemp, rm } from "node:fs/promises";

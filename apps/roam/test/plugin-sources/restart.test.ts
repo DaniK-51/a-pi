@@ -2,7 +2,7 @@
 // `plugin-sources.ts`): a copy counts only whole (its repository there), a `pi.json` that can't be read at the start
 // changes none of its sources, an unshadowed app source brings back exactly its approved artifact (the file's copy
 // stops), a restored pending update keeps its committed target wanted, and a follow takes exactly the artifact its case
-// names; a copy asking for another Pi Roam is listed needs_pi_roam with the Pi Roam that runs; a pending update linked
+// names; a copy asking for another A-Pi Roam is listed needs_pi_roam with the A-Pi Roam that runs; a pending update linked
 // at the start whose plugins the selection would refuse goes back to the copy that ran; the sources' folders are
 // private. Git through `file://` bare repositories; no network. Each case its own server: every case changes the
 // sources and restarts.
@@ -54,15 +54,15 @@ describe("a copy counts only whole", () => {
 	});
 });
 
-describe("a copy asking for another Pi Roam", () => {
-	// Design §3.7: `needs_pi_roam` says the Pi Roam that runs beside the range (`runs`).
-	it("is listed needs_pi_roam with its range and the Pi Roam that runs, still linked", async () => {
+describe("a copy asking for another A-Pi Roam", () => {
+	// Design §3.7: `needs_pi_roam` says the A-Pi Roam that runs beside the range (`runs`).
+	it("is listed needs_pi_roam with its range and the A-Pi Roam that runs, still linked", async () => {
 		const folder = await temp();
 		await write(folder, plugin("ana.peer"));
 		const { server, sources } = await serve();
 		const first = staged(await sources.stage(folder, undefined, context));
 		await sources.submit([{ kind: "add", staged: first, turnOn: [] }], context);
-		// A Pi Roam upgrade later, or here its package asking for one far ahead.
+		// An A-Pi Roam upgrade later, or here its package asking for one far ahead.
 		await writeFile(
 			join(folder, "package.json"),
 			JSON.stringify({
@@ -136,7 +136,7 @@ describe("a restored pending update", () => {
 		await repository.commit(plugin("ana.pending", "2.0.0"));
 		const next = staged(await sources.stage(repository.source, undefined, context));
 		assert.equal(next.artifact.kind, "git");
-		// What a restore of a Pi whose Windows update to `next` waited for a restart leaves: the pending target committed,
+		// What a restore of an A-Pi whose Windows update to `next` waited for a restart leaves: the pending target committed,
 		// its copy not restored.
 		const store = await server.host.get(PluginStateStore, {}, context);
 		const before = await store.readSources({}, context);

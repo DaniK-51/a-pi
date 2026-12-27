@@ -1,7 +1,7 @@
 // The subagents plugin on the server: the subagent tools kind registered with the things layer (`thingServer`, target
 // §4) over its store. Each thing's switches are one document keyed by the thing's id: `enabled` (on until first
 // written) and the switches off besides it, `disabled` (`manage`, none until written); never listed, sorted or
-// searched, so a document, not a table (a thing value can't check a lock in its write's commit). Pi's `enabled` takes
+// searched, so a document, not a table (a thing value can't check a lock in its write's commit). A-Pi's `enabled` takes
 // its value from the files (`policy.value`, target §4 "Device policy"), and a lock there withholds Edit; every write of
 // `enabled` passes the lock check in its commit. A flip of `manage` switches it alone in its commit.
 

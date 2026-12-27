@@ -1,4 +1,4 @@
-// Where config files are read: the Pi's config folder, and the machine's device policy per system (`paths.md`, "The
+// Where config files are read: the A-Pi's config folder, and the machine's device policy per system (`paths.md`, "The
 // machine's device policy"). No variable moves an admin path (`XDG_*`, `ProgramData`): a person sets their own
 // variables. Who may own and write what a layer reads is part of the place, so tests inject their own uid and gid.
 
@@ -7,7 +7,7 @@ import { userInfo } from "node:os";
 
 /**
  * Who may own and write the elements a layer's chain goes through (`trust.ts`): POSIX owners and groups, or nothing
- * Node can read (Windows: no owner or mode in `stat`; the profile's access list keeps the Pi's folder the user's).
+ * Node can read (Windows: no owner or mode in `stat`; the profile's access list keeps the A-Pi's folder the user's).
  */
 export type Owners =
 	| {
@@ -30,26 +30,26 @@ export type AdminPlaces =
 	| { readonly kind: "none" }
 	| {
 			readonly kind: "system";
-			/** `/etc/pi`, `/Library/Application Support/Pi`; none on Windows (the registry only). */
+			/** `/etc/a-pi`, `/Library/Application Support/A-Pi`; none on Windows (the registry only). */
 			readonly folder: string | undefined;
 			readonly store: OsPolicyStore;
 			readonly rules: Owners;
 	  };
 
-/** Where a reader looks: the Pi's config folder (a logical path, never made real) with who may own it, and the admin's. */
+/** Where a reader looks: the A-Pi's config folder (a logical path, never made real) with who may own it, and the admin's. */
 export type ConfigPlaces = {
 	readonly configDir: string;
 	readonly pi: Owners;
 	readonly admin: AdminPlaces;
 	/**
-	 * Who may own the Pi's config, judged again (the user's private group read again) at each full reconciliation, as
+	 * Who may own the A-Pi's config, judged again (the user's private group read again) at each full reconciliation, as
 	 * the plugin roots are at each apply; none: `pi` stays (a test's).
 	 */
 	readonly piAgain?: () => Promise<Owners>;
 };
 
 /**
- * Where a Pi's config is read on this machine: its config folder `configDir` (owned by the user or root, group write
+ * Where an A-Pi's config is read on this machine: its config folder `configDir` (owned by the user or root, group write
  * by the user's private group only; unchecked on Windows) and the device policy's places on this system (`admin`:
  * a test's own, or none).
  */
@@ -81,7 +81,7 @@ export const NO_ADMIN: AdminPlaces = { kind: "none" };
 export const MANAGED_DOMAIN = "com.earendil.pi";
 
 /** The registry key Windows reads the device policy's `Policy` value from. */
-export const POLICY_KEY = "HKLM\\SOFTWARE\\Policies\\Pi";
+export const POLICY_KEY = "HKLM\\SOFTWARE\\Policies\\A-Pi";
 
 /** The device policy's places on `platform`: fixed paths, root's (macOS also the `admin` group, 80). */
 export function adminPlacesOn(platform: NodeJS.Platform): AdminPlaces {
@@ -91,7 +91,7 @@ export function adminPlacesOn(platform: NodeJS.Platform): AdminPlaces {
 	if (platform === "darwin") {
 		return {
 			kind: "system",
-			folder: "/Library/Application Support/Pi",
+			folder: "/Library/Application Support/A-Pi",
 			store: {
 				kind: "managed-preferences",
 				plist: `/Library/Managed Preferences/${MANAGED_DOMAIN}.plist`,
@@ -102,14 +102,14 @@ export function adminPlacesOn(platform: NodeJS.Platform): AdminPlaces {
 	}
 	return {
 		kind: "system",
-		folder: "/etc/pi",
+		folder: "/etc/a-pi",
 		store: { kind: "none" },
 		rules: { kind: "posix", owners: [0], groups: [0] },
 	};
 }
 
 /**
- * Who may own and write the Pi's own config: the user and root; group write only by the user's private group (a
+ * Who may own and write the A-Pi's own config: the user and root; group write only by the user's private group (a
  * group of the user's alone: `privateGroup`), so a file made under umask 002 on a system with user private groups
  * passes, a folder a shared group may write does not.
  */

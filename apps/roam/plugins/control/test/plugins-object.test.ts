@@ -306,10 +306,10 @@ describe("pi.control.plugins", () => {
 				assert.deepEqual(ref.status.value, { kind: "failed", count: 1 });
 				// The device policy over plugins, followed: a problem in its file is the chip's, below a failure.
 				const invalid: PluginsPolicy = {
-					ownFolder: { on: false, origin: "/etc/pi/pi.json" },
+					ownFolder: { on: false, origin: "/etc/a-pi/pi.json" },
 					change: {
 						kind: "invalid",
-						problems: ["/etc/pi/pi.json /plugins/deny/0: pi.ssh is both required and denied"],
+						problems: ["/etc/a-pi/pi.json /plugins/deny/0: pi.ssh is both required and denied"],
 					},
 				};
 				b.values.policy.set(invalid);
@@ -491,7 +491,7 @@ describe("pi.control.plugins", () => {
 	// Opus, ERNDL-1843 W1 review: a restart started into a start the device policy's file would refuse.
 	it("refuses a restart while the start would refuse the device policy's file, saying each problem; it keeps running", async () => {
 		await w.close(context);
-		const problem = "/etc/pi/pi.json /plugins/deny/0: pi.ssh is both required and denied";
+		const problem = "/etc/a-pi/pi.json /plugins/deny/0: pi.ssh is both required and denied";
 		b = base(true, { kind: "policy", problems: [problem] });
 		await start();
 		await w.host.root(

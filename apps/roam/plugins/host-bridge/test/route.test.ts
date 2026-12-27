@@ -3,7 +3,7 @@
 // shell's stand-in (`shell-page.ts`), its reports, the shell's `navigate` (taken as the address spells it) and the
 // history entries they make, Back off an entry at the same address among them; the shell's replace is exact, the page
 // and its modal route as the key gives them (one without the modal route closes it in place), and always answered, also
-// where its write leaves the key as it was. The page framed and moved through is the Pi's Settings face
+// where its write leaves the key as it was. The page framed and moved through is the A-Pi's Settings face
 // (`TestPi.page`): no app draws it and it never corrects its address, also with a query the router reads nothing of
 // (`?tab=1`).
 
@@ -53,7 +53,7 @@ describe("the page's route", { skip: BROWSER_SKIP }, () => {
 				kind: "route",
 				version: VERSION,
 				key: first.key,
-				title: "Pi Roam",
+				title: "A-Pi Roam",
 				entry: "replace",
 			});
 		});
@@ -73,7 +73,7 @@ describe("the page's route", { skip: BROWSER_SKIP }, () => {
 			await shell.posted(`m.kind === "route" && m.key === "${pi.page}?tab=1"`);
 			assert.equal(await shell.inFrame("location.pathname + location.search"), `${pi.page}?tab=1`);
 			assert.equal(await shell.inFrame("document.documentElement.dataset.marker"), "kept", "no reload");
-			// The page alone writes the joint history; the shell pushes nothing for a move in its Pi.
+			// The page alone writes the joint history; the shell pushes nothing for a move in its A-Pi.
 			assert.equal(await shell.inFrame("history.length"), length + 1, "one entry, the page's");
 			await shell.reported("named no route of the page's", consoleBefore);
 			await shell.inFrame("history.back()");
@@ -101,7 +101,7 @@ describe("the page's route", { skip: BROWSER_SKIP }, () => {
 				home.click();
 				home.remove();
 			})()`);
-			// Home names its app in place (the home app, a fresh Pi's default): a replace before Back.
+			// Home names its app in place (the home app, a fresh A-Pi's default): a replace before Back.
 			await shell.frameWait(`location.pathname + location.search === "/?app=pi.home.app"`);
 			await shell.inFrame("history.back()");
 			await shell.frameWait(`location.search === "?tab=1"`);

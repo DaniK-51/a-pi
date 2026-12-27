@@ -1,4 +1,4 @@
-// This Pi's public addresses (`PublicAddresses`, `public-address-object.ts`, target §10) as a relay that is no Radius
+// This A-Pi's public addresses (`PublicAddresses`, `public-address-object.ts`, target §10) as a relay that is no Radius
 // and a host name contribute them (test plugins): an invite link starts at the relay's join URL with its token in the
 // path, and the page's `PublicBase` answers the relay's base as `base`; a host name's alone starts the link at its own
 // invite page, the token after `#`, and its origin is `base` and `host`; with both, the relay's ranks first and the host
@@ -59,7 +59,7 @@ function contributor(
 	return { plugin, set: (value) => writable!.set(value) };
 }
 
-/** Pi's id and its first person, an Admin there. */
+/** A-Pi's id and its first person, an Admin there. */
 async function admin(): Promise<{ pi: WorkspaceId; principal: PiRoamPrincipal }> {
 	const store = await w!.host.get(ThingsStore, {}, context);
 	const pi = (await store.workspaces.children.page({ parent: NO_PARENT }, 1, context)).items[0]!.workspace;

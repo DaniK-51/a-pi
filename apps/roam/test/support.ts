@@ -6,8 +6,8 @@
 // server starting in the test's process with the server's own facets (`starting`) and a facet holding its start
 // (`held`), and for launched processes (the command's and the release's tests, the bench) a foreground `a-pi-roam server`
 // (`launch`, `launchPi`), a process's children (`childrenOf`), whether a process lives (`alive`) and when it started
-// (`startOf`, to kill only that one), a temporary home short enough for a Pi's sockets (`temporaryHome`) with an
-// environment for it (`homeEnv`, `envWithHome`, `withoutXdg`), the short link of a Pi's long socket paths removed
+// (`startOf`, to kill only that one), a temporary home short enough for an A-Pi's sockets (`temporaryHome`) with an
+// environment for it (`homeEnv`, `envWithHome`, `withoutXdg`), the short link of an A-Pi's long socket paths removed
 // (`removeShortLink`), and a file written with its folders (`written`).
 
 import assert from "node:assert/strict";
@@ -59,7 +59,7 @@ import { alive } from "./program.ts";
 export { alive };
 
 /**
- * A new temporary home (a real path) named `prefix…`, where a Pi's data directory leaves its sockets room without a
+ * A new temporary home (a real path) named `prefix…`, where an A-Pi's data directory leaves its sockets room without a
  * short link (`local-socket.ts`), which would stay in the user's link folder after the case: on macOS in `/tmp`, since
  * its own temporary folder (`/private/var/folders/…/T`, 57 bytes) leaves `supervisor.sock` too few of the 103 bytes a
  * socket path may have.
@@ -69,7 +69,7 @@ export async function temporaryHome(prefix: string): Promise<string> {
 }
 
 /**
- * Removes the short link a Pi with the data directory `dataDir` bound its sockets through (`local-socket.ts`), if its
+ * Removes the short link an A-Pi with the data directory `dataDir` bound its sockets through (`local-socket.ts`), if its
  * socket paths were too long for one; it would stay in the user's link folder after the case.
  */
 export async function removeShortLink(dataDir: string): Promise<void> {
@@ -77,12 +77,12 @@ export async function removeShortLink(dataDir: string): Promise<void> {
 		await rm(await shortLink(dataDir), { force: true });
 }
 
-/** The directories of the Pi `name` (the default one unless given) of a temporary home `home` on this platform. */
+/** The directories of the A-Pi `name` (the default one unless given) of a temporary home `home` on this platform. */
 export function piDirsIn(home: string, name = DEFAULT_PI): PiDirs {
 	return piDirsOn(process.platform, {}, home, name);
 }
 
-/** The folders the Pis of a temporary home `home` keep their files in on this platform. */
+/** The folders the A-Pis of a temporary home `home` keep their files in on this platform. */
 export function pisDirsIn(home: string): Readonly<Record<FileKind, string>> {
 	return pisDirsOn(process.platform, {}, home);
 }
@@ -96,8 +96,8 @@ export async function written(path: string, text: string): Promise<void> {
 /**
  * This process's environment with the home `home` and no `XDG_VARIABLES`, for `a-pi-roam` launched on a temporary home:
  * the machine's own XDG directories are never touched. On Windows the home is `USERPROFILE` (Node's `homedir()`), and a
- * Pi's folders other than its config are `LOCALAPPDATA`'s: it is dropped, so the folders are the home's own, as
- * `piDirsIn` has them (else a case would list, and stop, the person's own Pis). Windows reads a variable's name in any
+ * A-Pi's folders other than its config are `LOCALAPPDATA`'s: it is dropped, so the folders are the home's own, as
+ * `piDirsIn` has them (else a case would list, and stop, the person's own A-Pis). Windows reads a variable's name in any
  * case (`LocalAppData` is `LOCALAPPDATA` there): inherited ones go whatever their case.
  */
 export function envWithHome(home: string): NodeJS.ProcessEnv {
@@ -285,7 +285,7 @@ export async function launch(
 }
 
 /**
- * Launches `a-pi-roam server` as `launch` does, on the Pi named `name` (`--pi`) of the home in `env`, whose data
+ * Launches `a-pi-roam server` as `launch` does, on the A-Pi named `name` (`--a-pi`) of the home in `env`, whose data
  * directory is `dataDir`.
  */
 export function launchPi(
@@ -294,11 +294,11 @@ export function launchPi(
 	dataDir: string,
 	env: NodeJS.ProcessEnv,
 ): Promise<Launched> {
-	return launchWith(command, ["--pi", name], dataDir, env, {});
+	return launchWith(command, ["--a-pi", name], dataDir, env, {});
 }
 
 /**
- * Launches `a-pi-roam server` with the options `pi` that name the Pi whose data directory is `dataDir` (see `launch`).
+ * Launches `a-pi-roam server` with the options `pi` that name the A-Pi whose data directory is `dataDir` (see `launch`).
  */
 async function launchWith(
 	command: readonly string[],
@@ -467,7 +467,7 @@ export const OTHER_ADDRESS = Object.values(networkInterfaces())
 export type Facets = readonly { name: string; facet: ReturnType<typeof defineFacet> }[];
 
 /**
- * A server starting on a new data directory with the built-in plugins (`builtIn`: Pi Roam's own, or a copy a case
+ * A server starting on a new data directory with the built-in plugins (`builtIn`: A-Pi Roam's own, or a copy a case
  * edits), `facets`, and the data directory's user root (`plugins`, not required) holding `plugins`' files, listening on
  * `port` (0: a free one; at `options.host`, with `options.publicHosts` admitted), This device's home a folder of the
  * case's own; what its `onStop` and `onError` heard. Shares `testServer`'s page memo and facet cache, with the same
@@ -497,7 +497,7 @@ export async function starting(
 			config,
 			home,
 			policy: NO_PLUGIN_POLICY,
-			// The Pi's own plugin root is `inOneDirectory`'s (`root`).
+			// The A-Pi's own plugin root is `inOneDirectory`'s (`root`).
 			shipped: [await builtInRoot(builtIn, options.leaveOut, context)],
 			omitted: await omittedNames(builtIn, options.leaveOut ?? []),
 			bases: options.bases === "installed" ? { kind: "installed" } : { kind: "recorded", bootstrap: SERVER_MODULE },
@@ -514,7 +514,7 @@ export async function starting(
 			onStop: (end) => void ends.push(end),
 			supervised: false,
 			failedStarts: [],
-			// No case reaches github.com/DaniK-51/a-pi.
+			// No case reaches pi.dev.
 			modelCatalogOrigin: null,
 			onError: (error) => void errors.push(error),
 		},

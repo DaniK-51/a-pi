@@ -1,7 +1,7 @@
 // The things plugin's server facet (`server.ts`): every registered kind's data for workers and pages (`ThingKindsView`:
 // ticks with labels, whom each is for and what it gives, as the registered contract has them; the version, the default
 // ticks, the plugin that registered it), for a session's worker and a person alike; every registered workspace kind's
-// data (Pi, the things plugin's, and a test plugin's area); a kind implementing an interface with its interface's ticks
+// data (A-Pi, the things plugin's, and a test plugin's area); a kind implementing an interface with its interface's ticks
 // and its own, the interface named (a kind's plugin uninstalled gone from the list); a page's view of them over a link
 // runs no query on the server and follows, while held, the uninstall and reinstall of a kind with an interface and of
 // one without.
@@ -61,7 +61,7 @@ describe("the things plugin on the server", () => {
 		}
 	});
 
-	it("gives every workspace kind's data: Pi, the things plugin's, and a test plugin's area", async () => {
+	it("gives every workspace kind's data: A-Pi, the things plugin's, and a test plugin's area", async () => {
 		const view = await w.host.get(ThingKindsView, {}, context);
 		const table = await until(
 			view.workspaceKinds,

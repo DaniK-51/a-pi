@@ -1,6 +1,6 @@
 // The Radius plugin's offer of remote access in "Sign in another device" (`address-parts.tsx`) on the real server,
 // signed in through a fake relay as its gateway (`fake-relay.ts`): the owner's Turn on remote access in the person's
-// own modal route turns it on in place, the relay connects, and the section then gives the Pi's page in Radius to
+// own modal route turns it on in place, the relay connects, and the section then gives the A-Pi's page in Radius to
 // open on the other device, at both widths. Who gets what, and every state's part: the component tests'
 // (`address-parts.component.test.tsx`).
 
@@ -37,7 +37,7 @@ describe("Sign in another device with remote access off", { skip: BROWSER_SKIP }
 		["desktop", DESKTOP],
 		["phone", PHONE],
 	] as const) {
-		it(`turns remote access on in place, then gives the Pi's page in Radius (${width})`, async () => {
+		it(`turns remote access on in place, then gives the A-Pi's page in Radius (${width})`, async () => {
 			const page = await openPage(
 				{
 					plugins: [],

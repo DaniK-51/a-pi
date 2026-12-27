@@ -7,10 +7,10 @@ import { Connection } from "@danik-51/a-pi-roam/v1/server";
 import type { ComponentServer } from "../../../test/component-server.ts";
 import { closeTerminalTest } from "./kept-terminals.ts";
 
-/** The Pi whose terminals a case opened; none yet: nothing to close. */
+/** The A-Pi whose terminals a case opened; none yet: nothing to close. */
 let opener: WorkspaceId | undefined;
 
-/** Says that a case opens terminals in Pi `pi`. */
+/** Says that a case opens terminals in A-Pi `pi`. */
 export function opensIn(pi: WorkspaceId): void {
 	opener = pi;
 }

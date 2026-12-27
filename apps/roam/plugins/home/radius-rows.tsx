@@ -1,10 +1,10 @@
-// What a Radius sign-in gives beside the models (`RadiusRows`), under the returning Home's act: "Radius", whom the Pi is
+// What a Radius sign-in gives beside the models (`RadiusRows`), under the returning Home's act: "Radius", whom the A-Pi is
 // signed in as (the organization alone where Radius names nobody), and each thing's state. Every row is real: opening
-// this Pi from anywhere is the Radius thing's remote access, a switch (`setRemote`); backups of this Pi are the backup
+// this A-Pi from anywhere is the Radius thing's remote access, a switch (`setRemote`); backups of this A-Pi are the backup
 // thing's, on while it is on and goes to Radius, else coming soon (backups can't be turned on yet); machines are This
 // device and the owner's machines at Radius, the row opening the Radius thing's settings. The first run's Connected act
 // asks for remote access with that switch's row alone (`RemoteOffer`): a Radius sign-in leaves it off, as it opens the
-// Pi to the owner's Radius account, and without the ask a first run that goes straight on into Coding never meets it.
+// A-Pi to the owner's Radius account, and without the ask a first run that goes straight on into Coding never meets it.
 
 import { idOf, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import { BackupKind } from "@danik-51/a-pi-roam/v1/backup";
@@ -35,7 +35,7 @@ const RADIUS = ["account", "remote", "machines"] as const;
 /** What the rows read of the backup thing. */
 const BACKUP = ["enabled", "target"] as const;
 
-/** The rows (see the file's head); nothing while the Pi is not signed in to Radius. */
+/** The rows (see the file's head); nothing while the A-Pi is not signed in to Radius. */
 export function RadiusRows({ pi }: { readonly pi: WorkspaceId }) {
 	const { t } = useMessages(messages);
 	const links = useLinks();
@@ -52,7 +52,7 @@ export function RadiusRows({ pi }: { readonly pi: WorkspaceId }) {
 	const backupOn =
 		backupHeld !== undefined && [backupHeld.data.enabled, backupHeld.data.target?.type === "radius"].every(Boolean);
 	const remoteOn = radiusHeld?.data.remote === true;
-	// Machines at Radius not in Pi yet: This device's own agent is in Pi as This device.
+	// Machines at Radius not in A-Pi yet: This device's own agent is in A-Pi as This device.
 	const fromRadius =
 		radiusHeld?.data.machines.rows.filter((machine) => machine.inPi === "none" || machine.inPi === "deleted")
 			.length ?? 0;
@@ -107,7 +107,7 @@ const SETTINGS = { kind: "settings" } as const;
 /** What the offer reads of the Radius thing. */
 const OFFER = ["account", "remote"] as const;
 
-/** The first run's ask for remote access (see the file's head): nothing while the Pi is not signed in to Radius. */
+/** The first run's ask for remote access (see the file's head): nothing while the A-Pi is not signed in to Radius. */
 export function RemoteOffer({ pi }: { readonly pi: WorkspaceId }) {
 	const listed = useThings(pi, { from: "here" });
 	const radiusId =
@@ -125,7 +125,7 @@ export function RemoteOffer({ pi }: { readonly pi: WorkspaceId }) {
 }
 
 /**
- * Opening this Pi from anywhere: the switch turning the Radius thing's remote access on and off, read only without
+ * Opening this A-Pi from anywhere: the switch turning the Radius thing's remote access on and off, read only without
  * Manage's `setRemote`; its failure under the row. The row is the switch's label: a press anywhere on it turns it, and
  * a phone's sheet starts no swipe from a label (it takes the press from a bare switch).
  */

@@ -262,7 +262,7 @@ describe("a checked write at its turn", () => {
 		const plan = await board(pi, "plan");
 		const reads = countCheckReads(t, engine);
 		await store.move({ workspace: team, from: pi, thing: plan, caller }, context);
-		// Nothing below Team, no list of children: the path (Pi, Team), the thing, the caller's parties.
+		// Nothing below Team, no list of children: the path (A-Pi, Team), the thing, the caller's parties.
 		assert.deepEqual(
 			below.filter((child) => reads.some((one) => one.includes(child))),
 			[],

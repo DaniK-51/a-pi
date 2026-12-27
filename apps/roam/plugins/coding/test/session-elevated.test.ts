@@ -1,6 +1,6 @@
 // The agents' elevations on the coding app's screens (`session-elevated.tsx`, `rail-access.tsx`; target §11
-// "Elevations"), at the phone's width (400 px) and a desktop's (1300 px), on the coding world (Pi > p3 > Deploy fix)
-// read by its owner: Deploy fix's agents elevated at p3 (until taken back) and at Pi (until a time). The dock shows a
+// "Elevations"), at the phone's width (400 px) and a desktop's (1300 px), on the coding world (A-Pi > p3 > Deploy fix)
+// read by its owner: Deploy fix's agents elevated at p3 (until taken back) and at A-Pi (until a time). The dock shows a
 // bolt and 2 beside Share; its list (a popover on a desktop, a sheet on a phone) names each place, who gave it and
 // until when; Take back on p3 takes that one back (the count follows), and the rail's bolt on Deploy fix follows too.
 // In a component test: `session-elevated.component.test.tsx`.
@@ -58,7 +58,7 @@ for (const { name, viewport, phone } of LOOKS) {
 				);
 				assert.equal(rows.length, 2);
 				assert.match(rows.find((row) => row.startsWith("p3"))!, /until taken back/i, "p3 until taken back");
-				assert.match(rows.find((row) => !row.startsWith("p3"))!, /until /i, "Pi until its end");
+				assert.match(rows.find((row) => !row.startsWith("p3"))!, /until /i, "A-Pi until its end");
 				await browser.settled(phone ? "[data-sheet-frame]" : "[data-coding-elevated-popup]");
 				await browser.screenshot(join(SHOTS, `elevated-list-${name}.png`));
 				await browser.click(`[data-coding-elevated-take-back="${w.p3}"]`);

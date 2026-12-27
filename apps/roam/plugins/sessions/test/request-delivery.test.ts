@@ -259,7 +259,7 @@ it(
 );
 
 it(
-	"places a reply after model failure and leaves a reply queued when Pi Roam stopped that failed run",
+	"places a reply after model failure and leaves a reply queued when A-Pi Roam stopped that failed run",
 	{ timeout: 15_000 },
 	async (test) => {
 		const context = withAbortSignal(test.signal, background);

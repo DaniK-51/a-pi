@@ -1,11 +1,11 @@
-// The Pi's Radius sign-in (`RadiusAccountSignIn`): Global Radius owns the Pi's OAuth credential.
+// The A-Pi's Radius sign-in (`RadiusAccountSignIn`): Global Radius owns the A-Pi's OAuth credential.
 // Auth hands the same a-pi-ai login to a browser and the commands; Secrets binds it to the seeded Radius thing, and the
 // plugin's own store keeps and refreshes it (`credential.ts`).
 // A sign-in pins the gateway, principal and organization; every new bearer is checked against them before use.
 // The identity (a document) and the credential (a table, its refresh lease a row's) are two stores, joined by the
 // sign-in's fresh id: a start finds them disagreeing only after a stop between the two commits.
-// A restore carries the sign-in with its credential (`carried`) and the restored Pi adopts it once (`adopt`).
-// Every page of the owner showing their finished sign-in hands it over (two windows, a tab): one attempt signs the Pi
+// A restore carries the sign-in with its credential (`carried`) and the restored A-Pi adopts it once (`adopt`).
+// Every page of the owner showing their finished sign-in hands it over (two windows, a tab): one attempt signs the A-Pi
 // in once, and each hand-over gets that one's outcome.
 
 import { createHash } from "node:crypto";
@@ -108,11 +108,11 @@ export const RadiusAccountSignIn = radiusPlugin.local("account-sign-in", {
 		carried: method(obj({}), union([CarriedSignIn, nul()])),
 		/**
 		 * `carried` as the restore's last read, after its pull: the grant as the pull's refreshes left it, and no refresh
-		 * on this Pi for a while after it (`RadiusCredential.credentialHeld`), so the carried grant stays the newest.
+		 * on this A-Pi for a while after it (`RadiusCredential.credentialHeld`), so the carried grant stays the newest.
 		 */
 		carriedHeld: method(obj({}), union([CarriedSignIn, nul()])),
 		/**
-		 * Signs the Pi in with the carried sign-in as its owner, its pin (gateway, principal, organization) with its
+		 * Signs the A-Pi in with the carried sign-in as its owner, its pin (gateway, principal, organization) with its
 		 * credential, in place of the one it has, then verifies it as every bearer is; nothing when this record (by its
 		 * id) was adopted before, whatever was chosen since. One that names another account shows as such.
 		 */
@@ -146,7 +146,7 @@ type State = Static<typeof State>;
 
 /**
  * `consumed`: the id of the last carried record adopted (`CarriedSignIn.id`), kept through a sign-out or another
- * sign-in: a restore applying the same record again changes nothing. A credential the restored Pi can read under the
+ * sign-in: a restore applying the same record again changes nothing. A credential the restored A-Pi can read under the
  * same pin is no such mark: a restore may bring back a grant Radius revoked since.
  */
 const Kept = radiusPlugin.document("global-sign-in", {
@@ -157,12 +157,12 @@ const Kept = radiusPlugin.document("global-sign-in", {
 	checkpointWhen: () => true,
 });
 
-/** The OAuth method of a-pi-ai's Radius sign-in: the one way the Pi signs in, and its credential's type. */
+/** The OAuth method of a-pi-ai's Radius sign-in: the one way the A-Pi signs in, and its credential's type. */
 const OAUTH = "oauth";
 
 /**
- * The Pi's Radius sign-in flow, the page's form's and the commands': a-pi-ai's Radius OAuth (by browser or device code),
- * run as providers runs a a-pi-ai login (`piAiFlow`).
+ * The A-Pi's Radius sign-in flow, the page's form's and the commands': a-pi-ai's Radius OAuth (by browser or device code),
+ * run as providers runs an a-pi-ai login (`piAiFlow`).
  */
 export const RADIUS_SIGN_IN = piAiFlow(LOGIN_FLOW, { oauth: messages.message("signIn") }, loadRadius);
 
@@ -255,7 +255,7 @@ export function serveAccountSignIn(host: FacetHost<PiRoamPrincipal>): void {
 				live.resolve(ctx);
 			});
 			/**
-			 * The commands' browser way: the owner's attempt through Auth, as a page's, from the Pi's own origin (Auth's
+			 * The commands' browser way: the owner's attempt through Auth, as a page's, from the A-Pi's own origin (Auth's
 			 * callback there finishes it), Radius's address told, followed until it finished. The command's end cancels it
 			 * while it runs; a finished one is left to its hand-over (a page's may be under way). A page's start replacing
 			 * it, or a page cancelling it, ends the command as a page's choice.
@@ -265,7 +265,7 @@ export function serveAccountSignIn(host: FacetHost<PiRoamPrincipal>): void {
 				ctx: Ctx<PiRoamPrincipal>,
 			): Promise<CommandFinished> => {
 				const port = runtime.value.listening()?.port;
-				if (port === undefined) throw new Error("radius: the Pi does not listen yet");
+				if (port === undefined) throw new Error("radius: the A-Pi does not listen yet");
 				const person = await (await ctx.get(Things, {})).owner({}, ctx);
 				const signIns = await ctx.get(CredentialSignIns, { person });
 				const browserOrigin = `http://127.0.0.1:${port}`;
@@ -301,7 +301,7 @@ export function serveAccountSignIn(host: FacetHost<PiRoamPrincipal>): void {
 					interaction.signal.removeEventListener("abort", end);
 				}
 			};
-			/** Signs the Pi in with `person`'s finished `attempt` in the object's own context: a caller's end ends nothing. */
+			/** Signs the A-Pi in with `person`'s finished `attempt` in the object's own context: a caller's end ends nothing. */
 			const handOver = async (person: PersonId, attempt: AttemptId) =>
 				runtime.value.host.root(
 					async (ctx) => {
@@ -358,7 +358,7 @@ function isAddress(notice: Attempt["notices"][number]): boolean {
 	return notice.type === "auth_url";
 }
 
-/** An invalid gateway must not stop the rest of the Pi. */
+/** An invalid gateway must not stop the rest of the A-Pi. */
 function configuredGateway(): string | undefined {
 	try {
 		return radiusGateway();
@@ -373,9 +373,9 @@ function signInEnded() {
 	return invalid("args", "radius: that sign-in was used or has ended", { message: messages.message("signInEnded") });
 }
 
-/** A hand-over of a finished sign-in of another flow, or by another method than the Pi's OAuth. */
+/** A hand-over of a finished sign-in of another flow, or by another method than the A-Pi's OAuth. */
 function oauthOnly() {
-	return invalid("args", "radius: only a finished Radius sign-in by browser or code signs this Pi in", {
+	return invalid("args", "radius: only a finished Radius sign-in by browser or code signs this A-Pi in", {
 		message: messages.message("apiKey"),
 	});
 }
@@ -451,7 +451,7 @@ class SignInFlow {
 	 * Signs in with `carried`, once `stopCommand` stopped a command sign-in under way: its credential held by the owner,
 	 * its pin and credential committed unverified, then verified by `token` (a refresh when its access token expired,
 	 * `/v1/context` against the pin). A credential that names another account, or whose refresh is refused, leaves the
-	 * Pi asking for a sign-in again, as for any sign-in; one that can't be verified now is verified by the next use. One
+	 * A-Pi asking for a sign-in again, as for any sign-in; one that can't be verified now is verified by the next use. One
 	 * signed in at another gateway (it changed over the restart, or none is configured) is reported and dropped,
 	 * nothing changed: the owner signs in again by hand, and the restore's other carry-overs go on.
 	 */
@@ -459,8 +459,8 @@ class SignInFlow {
 		const { id, credential, ...pin } = carried;
 		const gateway = this.#gateway;
 		if (gateway === undefined || pin.gateway !== gateway) {
-			const why = new Error(`signed in at ${pin.gateway}; this Pi's gateway: ${gateway ?? "none"}`);
-			reportError("radius: the carried sign-in is of another gateway than this Pi's; it is dropped", why, ctx);
+			const why = new Error(`signed in at ${pin.gateway}; this A-Pi's gateway: ${gateway ?? "none"}`);
+			reportError("radius: the carried sign-in is of another gateway than this A-Pi's; it is dropped", why, ctx);
 			return;
 		}
 		stopCommand();

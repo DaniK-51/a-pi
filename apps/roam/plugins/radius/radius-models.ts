@@ -1,8 +1,8 @@
-// Radius's models in Pi on the server (`RadiusModels`, a model provider).
-// `authorize` gives the Pi's sign-in's own fresh bearer: one refresh and identity check for every consumer;
-// `signInAgain` is refused (the Pi signs in under Global → Radius). The models are the gateway's list for the current
+// Radius's models in A-Pi on the server (`RadiusModels`, a model provider).
+// `authorize` gives the A-Pi's sign-in's own fresh bearer: one refresh and identity check for every consumer;
+// `signInAgain` is refused (the A-Pi signs in under Global → Radius). The models are the gateway's list for the current
 // sign-in's organization (`GatewayModels`), a-pi-ai's shipped Radius list until the sign-in has one; none while signed out,
-// when `modelsRefreshedAt` is `none` and `refreshModels` refused: a gateway this Pi can't use loads nothing.
+// when `modelsRefreshedAt` is `none` and `refreshModels` refused: a gateway this A-Pi can't use loads nothing.
 // `authorize` is refused while the account's `models` switch is off or a lock on the account is being applied or held
 // closed (`effectsOpen`).
 
@@ -46,7 +46,7 @@ import { radiusError } from "./problems.ts";
 import { ProviderSync } from "./provider-sync.ts";
 
 /**
- * The models Radius's models in Pi offer now, while the Pi is signed in to Radius (none otherwise), as the gateway
+ * The models Radius's models in A-Pi offer now, while the A-Pi is signed in to Radius (none otherwise), as the gateway
  * lists them for the sign-in (a-pi-ai's shipped Radius list until it has a list): their summaries (`rows`, the rows the
  * kind's `models` list reads), whether they can be listed (`catalog`: failed while a-pi-ai's Radius provider can't be
  * read), its image and classifier models apart (`typed`), when the gateway's list was last fetched (`refreshedAt`: `never` while there is none yet, `none` without a
@@ -218,7 +218,7 @@ export function serveRadiusModels(host: FacetHost<PiRoamPrincipal>): void {
 	});
 }
 
-/** What the object shows: the listing of the sign-in in effect, while the Pi is signed in; `null` otherwise. */
+/** What the object shows: the listing of the sign-in in effect, while the A-Pi is signed in; `null` otherwise. */
 function shown(account: AccountState, access: AccountAccess, now: Listing): Exclude<Listing, { kind: "none" }> | null {
 	if (account.status !== "signedIn" || now.kind === "none" || now.signIn !== access?.signIn) return null;
 	return now;

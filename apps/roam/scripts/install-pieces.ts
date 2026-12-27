@@ -1,10 +1,10 @@
 // The pieces of the command-line install (docs/install.md "The pieces", "The manifest") for this checkout, written into
 // a folder laid out as a dl channel: `manifest.json` and `files/<file>`. The Node pieces come from nodejs.org's official
-// archives checked against apps/roam-mac/scripts/pins/pins.env, each with esbuild's binary of Pi Roam's version from
+// archives checked against apps/roam-mac/scripts/pins/pins.env, each with esbuild's binary of A-Pi Roam's version from
 // npm, checked against the repository's package-lock.json. Linux Node also gets its own libatomic (build needs ar and a
 // C++17 compiler). The a-pi-env pieces come from the daemons in packages/env/bin (CI builds them from the commit,
 // env-daemons.yml with `stamp`; their version, the host's daemon's, names the pieces). The
-// Pi Roam piece from `release:roam:local`'s install, built by the pinned Node, with what is not the same on every
+// A-Pi Roam piece from `release:roam:local`'s install, built by the pinned Node, with what is not the same on every
 // platform taken out and replaced by relative links into the build's folder (`a-pi-env`, `node`), which the installer
 // makes. Downloads are cached in the system's temporary folder and checked again at every use; every download and
 // command has a time limit. Run from the repository root (this machine must be a macOS or Linux host with unzip, and
@@ -28,7 +28,7 @@ const USAGE = `Usage: npm run pieces:roam:local -- --out <dir> [--force]
   --out <dir>   Where the channel goes, outside the repository: manifest.json and files/
   --force       Replace the manifest.json and files/ a previous run left in <dir>`;
 
-/** Platforms the sh installer serves: only these have esbuild links in the shared Pi Roam piece. */
+/** Platforms the sh installer serves: only these have esbuild links in the shared A-Pi Roam piece. */
 export const POSIX_NODE_PLATFORMS = ["darwin-arm64", "darwin-x64", "linux-x64", "linux-arm64"] as const;
 
 /** Every pinned platform gets a Node piece. */
@@ -163,7 +163,7 @@ export function daemonVersion(printed: string): string {
 }
 
 /**
- * The entries of the Pi Roam piece: `bin/a-pi-roam` (the launcher) and `node_modules/`, as docs/install.md lays it out.
+ * The entries of the A-Pi Roam piece: `bin/a-pi-roam` (the launcher) and `node_modules/`, as docs/install.md lays it out.
  */
 export async function piRoamEntries(
 	nodeModules: string,
@@ -176,7 +176,7 @@ export async function piRoamEntries(
 		{ kind: "folder", path: "node_modules" },
 	];
 	await walk(nodeModules, "node_modules", entries);
-	// Dangling until the installer makes the build's `a-pi-env` link: Pi Roam finds the daemons in a-pi-env's `bin/`
+	// Dangling until the installer makes the build's `a-pi-env` link: A-Pi Roam finds the daemons in a-pi-env's `bin/`
 	// (src/daemons.ts), through links.
 	entries.push({ kind: "link", path: "node_modules/@danik-51/a-pi-env/bin", target: "../../../a-pi-env" });
 	// On POSIX esbuild resolves @esbuild/<platform>/bin/esbuild through a link to the Node piece. PowerShell
@@ -209,7 +209,7 @@ async function walk(folder: string, path: string, entries: TarEntry[]): Promise<
 		const source = join(folder, name);
 		const found = await lstat(source);
 		if (found.isSymbolicLink())
-			throw new Error(`install-pieces: ${source} is a link; the Pi Roam piece holds none of npm's`);
+			throw new Error(`install-pieces: ${source} is a link; the A-Pi Roam piece holds none of npm's`);
 		if (found.isDirectory()) {
 			entries.push({ kind: "folder", path: at });
 			await walk(source, at, entries);
@@ -219,7 +219,7 @@ async function walk(folder: string, path: string, entries: TarEntry[]): Promise<
 	}
 }
 
-/** What the Pi Roam piece leaves out of the install's `node_modules`, besides every `.bin`. */
+/** What the A-Pi Roam piece leaves out of the install's `node_modules`, besides every `.bin`. */
 const LEFT_OUT = new Set([
 	"node_modules/.package-lock.json",
 	"node_modules/@danik-51/a-pi-env/bin",
@@ -227,7 +227,7 @@ const LEFT_OUT = new Set([
 ]);
 
 /**
- * The check of each file of the Pi Roam piece: refuses a native file (a `.node` addon, Mach-O, ELF or PE: one
+ * The check of each file of the A-Pi Roam piece: refuses a native file (a `.node` addon, Mach-O, ELF or PE: one
  * platform's) and a file naming one of `folders` (the release's folder: the install's lock names its temporary
  * tarballs).
  */
@@ -236,7 +236,7 @@ export function piRoamFileCheck(folders: readonly string[]): (entry: TarEntry, b
 	return (entry, bytes) => {
 		if (nativeFile(entry.path, bytes)) {
 			throw new Error(
-				`install-pieces: ${entry.path} is a native file; the Pi Roam piece is the same on every platform`,
+				`install-pieces: ${entry.path} is a native file; the A-Pi Roam piece is the same on every platform`,
 			);
 		}
 		if (named.some((folder) => bytes.includes(folder))) {
@@ -313,7 +313,7 @@ async function unpack(file: string, folder: string, members: readonly string[] =
 /** A package of the repository's lock: where npm got it and its integrity. */
 type Locked = { readonly version: string; readonly resolved: string; readonly integrity: string };
 
-/** The platform's esbuild package at Pi Roam's version, unpacked into `work` and checked against the lock. */
+/** The platform's esbuild package at A-Pi Roam's version, unpacked into `work` and checked against the lock. */
 export async function esbuildPackage(
 	platform: NodePlatform,
 	version: string,
@@ -323,7 +323,7 @@ export async function esbuildPackage(
 	const pkg = `@esbuild/${platform.replace("windows-", "win32-")}`;
 	const locked = lock[`node_modules/${pkg}`];
 	if (locked?.version !== version) {
-		throw new Error(`install-pieces: the lock has no ${pkg} ${version} (Pi Roam's esbuild)`);
+		throw new Error(`install-pieces: the lock has no ${pkg} ${version} (A-Pi Roam's esbuild)`);
 	}
 	const tgz = await cached(locked.resolved, `esbuild-${platform}-${version}.tgz`, (bytes) =>
 		hasIntegrity(bytes, locked.integrity),
@@ -502,7 +502,7 @@ async function piEnvPieces(bin: string, version: string, files: string): Promise
 }
 
 /**
- * The Pi Roam piece of `build`: `release:roam:local`'s install built by `host`'s pinned Node, made the same for every
+ * The A-Pi Roam piece of `build`: `release:roam:local`'s install built by `host`'s pinned Node, made the same for every
  * platform.
  */
 async function piRoamPiece(

@@ -56,7 +56,7 @@ export async function takeBack(server: TestServer, rows: ServerRows, context: Co
 	}, context);
 }
 
-/** Sets back the Session defaults that stay, Pi's own, as its owner does. */
+/** Sets back the Session defaults that stay, A-Pi's own, as its owner does. */
 async function setBackDefaults(server: TestServer, pi: WorkspaceId, rows: ServerRows, context: Context): Promise<void> {
 	const table = "pi.sessions.defaults";
 	const changed = rows.has(table) ? rows.lost(table) : [];
@@ -102,7 +102,7 @@ async function removeMade(store: Store, pi: WorkspaceId, rows: ServerRows, ctx: 
 	}
 }
 
-/** Sets back Pi's own line and the install's default app, and the names of the things and persons that stay. */
+/** Sets back A-Pi's own line and the install's default app, and the names of the things and persons that stay. */
 async function setBackPi(store: Store, pi: WorkspaceId, rows: ServerRows, ctx: Context): Promise<void> {
 	for (const row of rows.lost("pi.things.workspaces")) {
 		const workspace = text<WorkspaceId>(row, "workspace");

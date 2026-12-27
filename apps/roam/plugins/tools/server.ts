@@ -1,7 +1,7 @@
 // The tools plugin on the server: the coding tools kind registered with the things layer (`thingServer`, target §4).
 // Each thing's switches and values are one row of the plugin's own table keyed by the thing (`CodingToolsStore`),
 // written by its `making` before the commit that makes it and gone with the thing. The plugin makes no thing itself but through its
-// `seed`. Pi's coding tools take their switches off from the files (`policy.value`, target §4 "Policy"), `manage`'s
+// `seed`. A-Pi's coding tools take their switches off from the files (`policy.value`, target §4 "Policy"), `manage`'s
 // too, and a lock there withholds Edit; every write of `disabled` passes the lock check in its commit.
 
 import {

@@ -1,5 +1,5 @@
 // The AGENTS.md files' Settings part in a browser (`agents-files-form.tsx`), in the coding app, at the phone's and the
-// desktop's widths, Pi's AGENTS.md files opened from a session's Settings: the files the session's agent gets in one
+// desktop's widths, A-Pi's AGENTS.md files opened from a session's Settings: the files the session's agent gets in one
 // row under the switches, under "Files for this session", one full path a line, in prompt order, each path whole
 // and wrapped in the row (a long one too), the row as wide as the list; as the real server finds them, the session
 // working on This device in a folder of the case's own, the server's machine's home in a short folder of its own. A
@@ -34,12 +34,12 @@ import { press } from "../../../test/page-tools.ts";
 import { BY } from "../../../test/things/kind-server.ts";
 import { type AgentsFilesId, AgentsFilesKind } from "../contract.ts";
 
-/** A page on a Pi whose project's session works in `work`, a folder deep enough for a path longer than a phone's row. */
+/** A page on an A-Pi whose project's session works in `work`, a folder deep enough for a path longer than a phone's row. */
 type FilesWorld = {
 	readonly page: OpenedPage;
-	/** Pi, the project, the session. */
+	/** A-Pi, the project, the session. */
 	readonly path: readonly WorkspaceId[];
-	/** Pi's AGENTS.md files. */
+	/** A-Pi's AGENTS.md files. */
 	readonly thing: AgentsFilesId;
 	readonly global: string;
 	readonly work: string;
@@ -68,8 +68,8 @@ async function filesWorld(viewport: Viewport): Promise<FilesWorld> {
 	homeBefore = process.env.HOME;
 	// The server's machine's global file is read with Node's `homedir()`, which reads `HOME` (the worker inherits it).
 	process.env.HOME = home;
-	await mkdir(join(home, ".config/pi"), { recursive: true });
-	const global = join(home, ".config/pi/AGENTS.md");
+	await mkdir(join(home, ".config/a-pi"), { recursive: true });
+	const global = join(home, ".config/a-pi/AGENTS.md");
 	await writeFile(global, "Answer briefly.");
 	const work = join(
 		folder,
@@ -109,7 +109,11 @@ async function filesWorld(viewport: Viewport): Promise<FilesWorld> {
 	);
 	const one = await page.server.host.get(OneThing, { kind: AgentsFilesKind.name }, context);
 	// The seeded thing of the AGENTS.md files kind.
-	const thing = (await until(one.thing, (id) => id !== "", within("Pi's AGENTS.md files", context))) as AgentsFilesId;
+	const thing = (await until(
+		one.thing,
+		(id) => id !== "",
+		within("A-Pi's AGENTS.md files", context),
+	)) as AgentsFilesId;
 	return {
 		page,
 		path: made.path,
@@ -130,7 +134,7 @@ async function filesWorld(viewport: Viewport): Promise<FilesWorld> {
 	};
 }
 
-/** Opens the Settings of the place at `depth` on `w`'s path, then Pi's AGENTS.md files from its row there. */
+/** Opens the Settings of the place at `depth` on `w`'s path, then A-Pi's AGENTS.md files from its row there. */
 async function openFromSettings(w: FilesWorld, depth: number): Promise<void> {
 	await w.page.open(address(w.path.slice(0, depth + 1), ["~settings"]));
 	const row = `[data-things-row="${w.thing}"]`;

@@ -1,10 +1,10 @@
 // The Radius machine's forward carrier (`ForwardCarriers`, `/v1/server/ports`): a machine's forwards are its a-pi-env
-// agent's (`forwards.json`, which answers while this Pi is down).
+// agent's (`forwards.json`, which answers while this A-Pi is down).
 //
-// This Pi tags each forward it opens (`MachineTag`, versioned), so only its own count as opened by it; anyone else's
+// This A-Pi tags each forward it opens (`MachineTag`, versioned), so only its own count as opened by it; anyone else's
 // show with no opener. One forward per port: opening a port already forwarded changes that forward (its tag kept).
-// Forwards are asked when the first follower attaches, after each write this Pi makes, and when
-// the keeper's view of the machines or the sign-in to Radius changes; nothing else is polled, so another Pi's change
+// Forwards are asked when the first follower attaches, after each write this A-Pi makes, and when
+// the keeper's view of the machines or the sign-in to Radius changes; nothing else is polled, so another A-Pi's change
 // shows only at those moments. An answer that says what the followers have is sent to nobody; one that changes keeps
 // every unchanged forward's object and sends only what changed.
 
@@ -40,13 +40,13 @@ import { messages } from "./messages.ts";
 import { problemOf, radiusError, SIGNED_OUT_FIX } from "./problems.ts";
 import { open } from "./radius-api.ts";
 
-/** What the carrier works with: the keeper and the Radius access now, a machine's connection, this Pi's id. */
+/** What the carrier works with: the keeper and the Radius access now, a machine's connection, this A-Pi's id. */
 export type MachineForwardsParts = {
 	keep(): MachineKeep;
 	access(): RadiusAccessValue | undefined;
 	/** The a-pi-env connection behind `host`, as the connector made it. */
 	connectionOf(host: MachineHost): Connection | undefined;
-	/** This Pi's id (its root workspace's): what its tags carry. */
+	/** This A-Pi's id (its root workspace's): what its tags carry. */
 	pi(context: Context): Promise<WorkspaceId>;
 };
 
@@ -298,17 +298,17 @@ type AgentForward = Static<typeof AgentForward>;
 const AgentForwards = open(obj({ forwards: arr(AgentForward) }));
 
 /**
- * What this Pi keeps with each forward it opens on a machine (a-pi-env's `tag`), version 1: this Pi's id, so only its own
+ * What this A-Pi keeps with each forward it opens on a machine (a-pi-env's `tag`), version 1: this A-Pi's id, so only its own
  * count as its, and how it was opened. A later field (the forward's lifetime) is a version 2 with its migration.
  */
 const MachineTag = obj({ p4: lit(1), pi: WorkspaceId, opened: Opened });
 
-/** This Pi's tag for a forward `opened` opens. */
+/** This A-Pi's tag for a forward `opened` opens. */
 function tagOf(pi: WorkspaceId, opened: Opened): Static<typeof MachineTag> {
 	return { p4: 1, pi, opened };
 }
 
-/** `row` as everyone sees it: opened by whom its tag says when the tag is this Pi's (`pi`), else by none. */
+/** `row` as everyone sees it: opened by whom its tag says when the tag is this A-Pi's (`pi`), else by none. */
 function forwardOf(row: AgentForward, pi: WorkspaceId): Forward {
 	// Checked against `MachineTag` just before: the machine's data.
 	const tag = checkValue(MachineTag, row.tag) === undefined ? (row.tag as Static<typeof MachineTag>) : undefined;

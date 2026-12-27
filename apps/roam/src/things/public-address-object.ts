@@ -29,8 +29,8 @@ function baseOf(address: PublicAddress): string {
 	return address.kind === "relay" ? address.base : address.origin;
 }
 
-/** The kinds of address, best first: a relay reaches the Pi from anywhere, a host name where its name resolves. */
+/** The kinds of address, best first: a relay reaches the A-Pi from anywhere, a host name where its name resolves. */
 const RANK: readonly PublicAddress["kind"][] = ["relay", "host"];
 
-/** No public address: one value, so a Pi without any composes the same one every time. */
+/** No public address: one value, so an A-Pi without any composes the same one every time. */
 const NONE: readonly PublicAddress[] = [];

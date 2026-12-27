@@ -7,7 +7,7 @@ import { DocsToolsKind } from "./contract.ts";
 /** The tools' namespace: the docs tools kind's. */
 export const DOCS_TOOLS = agentKind(DocsToolsKind.name);
 
-/** `list`: Pi Roam's docs and every plugin's, each with its title, summary and size. */
+/** `list`: A-Pi Roam's docs and every plugin's, each with its title, summary and size. */
 export const DOCS_LIST = agentTool(DocsToolsKind.name, "list");
 
 /** `read`: one doc's text, a section of it, a part of either, or its outline. */

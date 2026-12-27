@@ -134,7 +134,7 @@ export const catalog = {
 		changedMeanwhile: "그사이 변경되었습니다. 다시 불러오세요.",
 		signInAtAddress: "설정에서 이 주소에 대해 로그인하세요.",
 		checkModelId: (model: string) => `모델 ID는 ${model}(이)어야 합니다.`,
-		keptField: (file: string) => `이 Pi의 ${file}에 설정되어 있습니다. 바꾸려면 파일을 편집하세요.`,
+		keptField: (file: string) => `이 A-Pi의 ${file}에 설정되어 있습니다. 바꾸려면 파일을 편집하세요.`,
 		keyInFile: (file: string) => `키가 ${file}에 설정되어 있습니다. 여기서는 로그인하지 않습니다.`,
 		keeperWaiting: "지금은 제공자를 불러올 수 없어 이전 상태로 유지합니다.",
 		keptPending: "models.json의 해당 정의는 지금 적용되지 않습니다. `a-pi-roam config check`를 확인하세요.",

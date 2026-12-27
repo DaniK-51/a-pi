@@ -444,7 +444,7 @@ describe("the built-in kinds' tables (ERNDL-1534)", () => {
 		});
 	});
 
-	it("where each may be: seeded in Pi, overriding", () => {
+	it("where each may be: seeded in A-Pi, overriding", () => {
 		const placed = [
 			DocumentKind,
 			AgentKind,

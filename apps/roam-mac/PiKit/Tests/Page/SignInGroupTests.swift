@@ -93,7 +93,7 @@ import Testing
 			Issue.record("waits: \(restarted)")
 			return
 		}
-		#expect(await Self.outcome(other) == .kept("other"), "another Pi's at once")
+		#expect(await Self.outcome(other) == .kept("other"), "another A-Pi's at once")
 		held.open.yield()
 		#expect(await before.value == .kept("token"))
 		let after = SignInGroup.flight(pi, to: URL(string: "http://127.0.0.1:8790")!) { .kept("restarted") }

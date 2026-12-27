@@ -1,7 +1,7 @@
-// Checks the entries of this Pi's `mcp.json` (`server/<name>/mcp.json`) and its administrator's, which the server keeps
+// Checks the entries of this A-Pi's `mcp.json` (`server/<name>/mcp.json`) and its administrator's, which the server keeps
 // as MCP server things (`pi-file.ts`): pi's format, each entry a raw subtree checked here one by one, so one bad entry
 // keeps the rest. An entry off (`"enabled": false`) is off whatever else it holds. Refused: what the server kind can't
-// hold yet (headers, OAuth settings, environment variables), credentials in an address, variables (Pi expands none), a
+// hold yet (headers, OAuth settings, environment variables), credentials in an address, variables (A-Pi expands none), a
 // stdio folder that isn't a full path. `timeout` and `protocol` are kept, reported as not applied. Reasons never quote a
 // value (`file-entries.ts`). Pure: placement on This device is `pi-file.ts`'s.
 
@@ -10,7 +10,7 @@ import { validateMcpServerConfig } from "@danik-51/a-pi-roam/v1/server";
 import { McpServerInput } from "./contract.ts";
 import { ADDRESS_CREDENTIALS, carriesCredentials, hasVariable, isObject, UNEXPANDED } from "./file-entries.ts";
 
-/** What this Pi's (or its administrator's) `mcp.json` says of one server, checked (see the file's head). */
+/** What this A-Pi's (or its administrator's) `mcp.json` says of one server, checked (see the file's head). */
 export type PiFileEntry =
 	/** A server to keep: its make's input (a stdio folder as typed), and the fields it has that the kind doesn't apply. */
 	| {
@@ -24,7 +24,7 @@ export type PiFileEntry =
 	| { readonly kind: "refused"; readonly reason: string };
 
 /** Why a field the server kind has no place for is refused. */
-const UNSUPPORTED = "headers, OAuth settings and environment variables aren't supported in this Pi's mcp.json yet";
+const UNSUPPORTED = "headers, OAuth settings and environment variables aren't supported in this A-Pi's mcp.json yet";
 
 /** Fields the server kind can't hold, and why each is refused. */
 const REFUSED_FIELDS: readonly (readonly [string, string])[] = [
@@ -32,8 +32,8 @@ const REFUSED_FIELDS: readonly (readonly [string, string])[] = [
 	["oauth", UNSUPPORTED],
 	["auth", UNSUPPORTED],
 	["env", UNSUPPORTED],
-	["runOn", "a server of this Pi's mcp.json runs on This device"],
-	["shared", "a server of this Pi's mcp.json is the Pi's: every session uses it"],
+	["runOn", "a server of this A-Pi's mcp.json runs on This device"],
+	["shared", "a server of this A-Pi's mcp.json is the A-Pi's: every session uses it"],
 ];
 
 /** The longest name a kept server's key takes (`Things.make`'s bound). */
@@ -63,7 +63,7 @@ function entryOf(name: string, raw: JsonValue): PiFileEntry {
 	if (transport.kind === "refused") return refused(transport.reason);
 	const input: McpServerInput = { transport: transport.transport };
 	const failed = checkValue(McpServerInput, input);
-	if (failed !== undefined) return refused(`not a server this Pi can keep (${failed})`);
+	if (failed !== undefined) return refused(`not a server this A-Pi can keep (${failed})`);
 	const notApplied = (["timeout", "protocol"] as const).filter((field) => raw[field] !== undefined);
 	return { kind: "server", input, notApplied };
 }

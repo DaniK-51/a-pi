@@ -1,7 +1,7 @@
 // The invite sheet's made link (`LinkToCopy`, `invite-dialog.tsx`) on a page at a host name instead of a loopback address:
 // the relative link completed with that page's origin, with no note that it works only on this device, nor a
-// plugin's part at `invite` (`PublicAddressParts`): both show on the same Pi's loopback address, looked at first. A full page, as a
-// component test's page is always at 127.0.0.1. The Pi answers a page at a host name through HTTPS alone, which something
+// plugin's part at `invite` (`PublicAddressParts`): both show on the same A-Pi's loopback address, looked at first. A full page, as a
+// component test's page is always at 127.0.0.1. The A-Pi answers a page at a host name through HTTPS alone, which something
 // before it ends (a proxy, a tunnel): here a TLS server in this process that passes each connection on. The name is
 // `pi.localhost`, which the browser takes to this machine itself. The note on a loopback address: `invite-sheet.test.ts`.
 

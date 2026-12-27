@@ -149,7 +149,7 @@ export function matchingSessions(
 	// Each score nudged below the one before it (by less than any two of `rankLabel`'s whole scores differ), so the
 	// group, which orders equal scores by label, keeps this order.
 	return found.slice(0, ITEMS_MAX).map(({ row: { session, name, path }, score }, at) => {
-		// Paths run from Pi to the session. Only show the immediate parent when it isn't Pi.
+		// Paths run from A-Pi to the session. Only show the immediate parent when it isn't A-Pi.
 		const hint = path && path.length > 2 ? path.at(-2)?.name : undefined;
 		return {
 			key: session,

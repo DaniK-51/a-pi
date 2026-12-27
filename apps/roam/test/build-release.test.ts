@@ -45,7 +45,7 @@ describe("the build's guards", () => {
 		);
 	});
 
-	it("refuse `src/install.ts` anywhere but in `main.js` alone: it finds Pi Roam's files from its own place", () => {
+	it("refuse `src/install.ts` anywhere but in `main.js` alone: it finds A-Pi Roam's files from its own place", () => {
 		const output = (...inputs: string[]) => ({
 			bytes: 1,
 			imports: [],
@@ -168,7 +168,7 @@ describe("the build's guards", () => {
 		);
 	});
 
-	it("refuse a dependency Pi Roam pins to another version than a workspace package it depends on", () => {
+	it("refuse a dependency A-Pi Roam pins to another version than a workspace package it depends on", () => {
 		const manifest = {
 			version: "0.0.1",
 			dependencies: { "@danik-51/a-pi-codemode": "1.7.0", "quickjs-wasi": "3.6.2" },
@@ -213,7 +213,7 @@ describe("the API's compile", () => {
 		}
 	});
 
-	it("resolves Pi Roam's own API by its package name to the sources package.json exports (tsconfig.build.json's paths)", async () => {
+	it("resolves A-Pi Roam's own API by its package name to the sources package.json exports (tsconfig.build.json's paths)", async () => {
 		const manifest = JSON.parse(await readFile(join(ROAM, "package.json"), "utf8")) as {
 			exports: Record<string, string | { readonly source: string }>;
 		};

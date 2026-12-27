@@ -17,7 +17,7 @@ function getValidator(schema: Tool["parameters"]): CoercingValidator {
 	return validator;
 }
 
-/** A a-pi-schema error path (a JSON Pointer) as the dotted path the model sees: `/edits/0/oldText` -> `edits.0.oldText`. */
+/** An a-pi-schema error path (a JSON Pointer) as the dotted path the model sees: `/edits/0/oldText` -> `edits.0.oldText`. */
 function formatValidationPath(pointer: string): string {
 	if (pointer === "") return "root";
 	return pointer

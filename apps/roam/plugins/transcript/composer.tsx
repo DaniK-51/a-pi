@@ -231,7 +231,7 @@ function PersonComposer(props: ComposerProps & { readonly person: PersonId }) {
 	const isSendOther = useKeyMatch(SendOther);
 	const isChatMode = useKeyMatch(ChatMode);
 	// The field's own keys, the person's to change: Queue queues, Send steers (not on a touch screen, where Enter adds a
-	// line and only the send button sends); with chat mode, Send other sends the other way (to Pi while it is on, to
+	// line and only the send button sends); with chat mode, Send other sends the other way (to A-Pi while it is on, to
 	// the people while it is off) and Chat mode switches it. Elanor's own key (`submitShortcut`, mod+Enter) is held
 	// back when it is none of them, so only the person's keys send; any other key goes on to Elanor's editor (a line, a
 	// chip's Backspace).

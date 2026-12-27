@@ -108,7 +108,7 @@ describe("FirstTimeSetupComponent", () => {
 		setKeybindings(KeybindingsManager.create());
 	});
 
-	it("renders the colored pi logo and analytics opt-in without a theme picker", () => {
+	it("renders the colored A-Pi logo and analytics opt-in without a theme picker", () => {
 		const component = new FirstTimeSetupComponent({
 			onSubmit: vi.fn(),
 			onCancel: vi.fn(),

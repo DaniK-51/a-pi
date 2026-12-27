@@ -1,5 +1,5 @@
 // Where one target sits, by id (target §14, "Locating a target by id"), shared through `/v1`: `Locate`, a keyed live
-// read as the caller, for an address or a tab that knows only ids. It answers the path rows of every workspace from Pi
+// read as the caller, for an address or a tab that knows only ids. It answers the path rows of every workspace from A-Pi
 // down to `workspace` (named, each saying whether the caller is present there: an address names this whole path) and
 // the target's row, tagged by where a list would show it (a group with no people row there at its home: the group
 // itself); or one identical `denied` for every case no list would show (not present, not let in, hidden from a
@@ -31,7 +31,7 @@ import { ManagedRow, ShareRow } from "./lists.ts";
 import { thingsPlugin } from "./plugin.ts";
 
 /**
- * A workspace on the path from Pi down to a target's workspace, as the reader sees it: its id, workspace kind and name
+ * A workspace on the path from A-Pi down to a target's workspace, as the reader sees it: its id, workspace kind and name
  * (shown also where the reader isn't present: workspace names on a reader's own path, target §8), whether the reader
  * is present there (`false`: an inert ancestor, which the page names but never opens), and what it opens with (an app
  * named on an inert ancestor still draws the page below it).
@@ -48,7 +48,7 @@ export const PathRow = obj({
 export type PathRow = Static<typeof PathRow>;
 
 /**
- * Where a target sits: `path`, the path rows from Pi down to `workspace` (the caller present at least there, but for a
+ * Where a target sits: `path`, the path rows from A-Pi down to `workspace` (the caller present at least there, but for a
  * thing they are let in on by a row on it alone or a group at its home: each row inert where they aren't; and present
  * at `under` when it is given); then, tagged by `placement`, a thing's row as the management listing has it (`here`,
  * `above`, `hidden`; a bare row, `letIn: false`, for a manager not let in), a person's or group's row as Share's list

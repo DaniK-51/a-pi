@@ -52,27 +52,27 @@ export const catalog = {
 		otherAddress:
 			"そのアドレスは別のページのものです。サインイン後にブラウザーが最後に表示したアドレスを貼り付けてください。",
 		portTaken: (provider: string) =>
-			`${provider}への別のサインインの試行が、このPiでまだ待機中です。それを完了するかキャンセルしてから、もう一度お試しください。`,
+			`${provider}への別のサインインの試行が、このA-Piでまだ待機中です。それを完了するかキャンセルしてから、もう一度お試しください。`,
 		notEnterprise:
 			"GitHub Enterpriseのアドレスではありません。company.ghe.comのようなアドレスでもう一度試すか、空のままにしてください。",
 		codeRanOut: "サインインする前にコードの有効期限が切れました。もう一度試して、新しいコードを取得してください。",
 		clockDrift: (provider: string) =>
-			`${provider}がサインインを確認する前にコードの有効期限が切れました。このPiの時計を確認してから、もう一度サインインしてください。`,
+			`${provider}がサインインを確認する前にコードの有効期限が切れました。このA-Piの時計を確認してから、もう一度サインインしてください。`,
 		declined: (provider: string) => `${provider}へのサインインが拒否されました。もう一度サインインしてください。`,
 		cancelled: "サインインはキャンセルされました。",
 		slowAnswer: (provider: string) => `${provider}の応答に時間がかかりすぎました。もう一度サインインしてください。`,
 		noCodeSignIn: (provider: string) =>
 			`${provider}では、ここからコードでサインインすることはできません。代わりにブラウザーでサインインしてください。`,
 		noApiKey: (provider: string) =>
-			`${provider}からPiにAPIキーが渡されませんでした。そこでアカウントの設定を完了してから、もう一度お試しください。`,
+			`${provider}からA-PiにAPIキーが渡されませんでした。そこでアカウントの設定を完了してから、もう一度お試しください。`,
 		notAccepted: (provider: string) => `${provider}でサインインできませんでした。もう一度サインインしてください。`,
 		notCompleted: (provider: string) =>
 			`${provider}へのサインインが完了しませんでした。もう一度サインインしてください。`,
 		refused: (provider: string) => `${provider}がサインインを拒否しました。`,
 		notUnderstood: (provider: string) =>
-			`${provider}からの応答をPiが理解できませんでした。しばらくしてから、もう一度お試しください。`,
+			`${provider}からの応答をA-Piが理解できませんでした。しばらくしてから、もう一度お試しください。`,
 		unreachable: (provider: string) =>
-			`Piが${provider}に接続できませんでした。このPiの接続を確認してから、もう一度お試しください。`,
+			`A-Piが${provider}に接続できませんでした。このA-Piの接続を確認してから、もう一度お試しください。`,
 		expired: "サインインに時間がかかりすぎました。",
 		stopped: "サインインが中断されました。もう一度サインインしてください。",
 		noAttempt:

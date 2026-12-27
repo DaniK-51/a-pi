@@ -6,7 +6,7 @@
 // it. The World sees the kinds as the snapshot the store installs at each registry change; a check reads the registries
 // now. Each kind's summary in use is judged synchronously (`summaries.ts`). Effects come after the commit: the
 // `deleted` hooks and the records' owners' steps for what it removed (`lifecycle.ts`), the plugins' steps for the
-// persons it removed (`persons-removed.ts`), a kind's seeded thing made again (`one.ts`). Pi and the machine owner's
+// persons it removed (`persons-removed.ts`), a kind's seeded thing made again (`one.ts`). A-Pi and the machine owner's
 // person are made at the first start. The writes themselves are the tree's (`tree.ts`), the role rows'
 // (`role-rows.ts`), the people's (`people.ts`), the cleanup's (`cleanup.ts`), the records plugins bind to things
 // (`thing-records.ts`) and the make path's (`make.ts`, a keyed make's claim and wait `keyed-make.ts`); the tables are
@@ -310,7 +310,7 @@ export function serveStore(host: FacetHost<PiRoamPrincipal>): void {
 		const restoring = self.writable(restores.value.active());
 		// The machine's user names the owner's person at the first start.
 		const runtime = self.registry(ServerRuntime);
-		// Pi's id, for a group row's home: the queries run once the store is live, when `open` has made the World.
+		// A-Pi's id, for a group row's home: the queries run once the store is live, when `open` has made the World.
 		const q = namedQueries(self, t, () => world!.pi);
 		const caches = openCaches(self, t);
 		const people = new PeopleWrites(t);
@@ -420,7 +420,7 @@ export function serveStore(host: FacetHost<PiRoamPrincipal>): void {
 		const snapshot = self.writable<PolicyNow | undefined>(undefined);
 		self.contribute(PolicySnapshots, snapshot);
 		const report = self.writable<PolicyReport | null>(null);
-		// Pi's id, set by `open` before the first install (keyed things' ids derive from it).
+		// A-Pi's id, set by `open` before the first install (keyed things' ids derive from it).
 		let piId: WorkspaceId | undefined;
 		const policy = new InstalledPolicy({
 			home: runtime.value.home,
@@ -600,7 +600,7 @@ export function serveStore(host: FacetHost<PiRoamPrincipal>): void {
 		let machineOwner: PersonId | undefined;
 		// Ends the store attempt's follow of `pi.json`'s state.
 		let detachConfig: (() => void) | undefined;
-		// Opened before the store goes live (its caches loaded): Pi and the owner's person are made once. The World
+		// Opened before the store goes live (its caches loaded): A-Pi and the owner's person are made once. The World
 		// works under the attempt's own context. Closed with the attempt: its watchers attach to the next World.
 		self.open(
 			async (ctx) => {
@@ -610,7 +610,7 @@ export function serveStore(host: FacetHost<PiRoamPrincipal>): void {
 					const pi = await tree.ensurePi(tx);
 					piId = pi;
 					const owner = await people.ensureOwner(tx, runtime.value.machine.user);
-					// The owner made at the first start holds Pi as Admin (target §11): the row the owner flag writes.
+					// The owner made at the first start holds A-Pi as Admin (target §11): the row the owner flag writes.
 					if (owner.kind === "made")
 						await roles.systemRow(tx, { kind: "owner", pi, person: { kind: "person", person: owner.person } });
 					// The records of pushed values, before the first install compares them with the files.
@@ -893,7 +893,7 @@ export function serveStore(host: FacetHost<PiRoamPrincipal>): void {
 			count: (name) => live!.telemetry.metrics?.counter(name).add(1),
 		});
 		const keyed = new KeyedMakes({
-			// A make runs once the store is live: Pi is there.
+			// A make runs once the store is live: A-Pi is there.
 			pi: () => world!.pi,
 			runs: [...pendingRun.runs, lifecycle.running],
 			standing: async (thing, ctx) => {
@@ -917,7 +917,7 @@ export function serveStore(host: FacetHost<PiRoamPrincipal>): void {
 		};
 		/**
 		 * A kept make's live step (`keyed-make.ts`, `kept.ts`): one server write whose body holds the store's line from its
-		 * start through its commit. The thing must be its keeper's from its file in Pi (else `keptOtherwise`); its layer
+		 * start through its commit. The thing must be its keeper's from its file in A-Pi (else `keptOtherwise`); its layer
 		 * is written only when the claim's differs, at the commit only while the claim's generation is current.
 		 */
 		const keptLive =
@@ -1236,13 +1236,13 @@ export function serveStore(host: FacetHost<PiRoamPrincipal>): void {
 			judgedRow: async ({ thing }) => runsFacts.judgedRow(thing),
 			make: ({ key, kept, ...args }, ctx) => {
 				if (args.fixed && (args.caller !== undefined || args.workspace !== world!.pi || key !== undefined))
-					throw invalid("args", "things: a fixed make requires server code, Pi as its workspace, and no key");
+					throw invalid("args", "things: a fixed make requires server code, A-Pi as its workspace, and no key");
 				if (args.prepared !== undefined && args.caller !== undefined)
 					throw invalid("args", "things: a prepared value is server code's, with no caller");
 				if (kept !== undefined && (args.caller !== undefined || args.workspace !== world!.pi || key === undefined))
 					throw invalid(
 						"args",
-						"things: a kept make requires server code, Pi as its workspace, and a key (a fixed one has none)",
+						"things: a kept make requires server code, A-Pi as its workspace, and a key (a fixed one has none)",
 					);
 				if (key === undefined) return make(makeStore, { ...args, makes: "thing" }, ctx);
 				// A keyed make claims its key before `make` runs: refused before the claim, as `make` refuses at its entry.
@@ -1694,7 +1694,7 @@ export function serveStore(host: FacetHost<PiRoamPrincipal>): void {
 						if (!(await people.setOwner(tx, { person, owner }))) return null;
 						const pi = world!.pi;
 						const party = { kind: "person", person } as const;
-						// The row at Pi comes and goes with the flag (target §11: only the flag changes it).
+						// The row at A-Pi comes and goes with the flag (target §11: only the flag changes it).
 						return owner
 							? roles.systemRow(tx, { kind: "owner", pi, person: party })
 							: roles.remove(tx, pi, party);
@@ -1824,7 +1824,7 @@ export function serveStore(host: FacetHost<PiRoamPrincipal>): void {
 				}
 				return found;
 			},
-			// Pi is made as the store opens (`ensurePi`), before it serves anything, and is never removed.
+			// A-Pi is made as the store opens (`ensurePi`), before it serves anything, and is never removed.
 			pi: async (_args, ctx) => (await self.tx((tx) => tree.root(tx), ctx))!,
 			setMark: ({ person, workspace, ...args }, ctx) => {
 				// The declaration the set is staged from: its check refuses it if another is declared by its turn.
@@ -1889,7 +1889,7 @@ const KIND_PAGE = 100;
 /**
  * Whether a workspace of workspace kind `kind` exists, live or archived, not removed (target §8): the kind's lines in
  * their index's order (`by_name`, led by the kind), a page at a time, each page's ancestors read by key (`standing`);
- * it stops at the first page with a line that stands. A Pi's lines of one kind under removed workspaces are few, so
+ * it stops at the first page with a line that stands. An A-Pi's lines of one kind under removed workspaces are few, so
  * this is one page and one read of its ancestors.
  */
 async function hasWorkspaceOfKind(q: ReturnType<typeof namedQueries>, kind: KindName, ctx: Context): Promise<boolean> {
@@ -1985,7 +1985,7 @@ const NO_SEED_ASKS: SeedAsks = { kinds: 0, restores: 0 };
 const NONE: DeleteOf = { kind: "none" };
 const WAIT: DeleteOf = { kind: "wait" };
 
-/** Every named query of the store, each with the index its condition and order search; `pi` answers Pi's id. */
+/** Every named query of the store, each with the index its condition and order search; `pi` answers A-Pi's id. */
 function namedQueries(self: StoreSelf<PiRoamPrincipal>, t: Tables, pi: () => WorkspaceId) {
 	return {
 		things: self.queries(
@@ -2197,7 +2197,7 @@ function namedQueries(self: StoreSelf<PiRoamPrincipal>, t: Tables, pi: () => Wor
 				// What `Person.groups` shows (the joined set is `GroupColumns`: its `name` and `managedByKey` are strings).
 				map: ({ group, source }, partner) => {
 					const managedBy = managedByOf(partner.managedByKey as ManagedByKey);
-					// Its home: its managing workspace, else Pi (target §14, `Locate`'s "group").
+					// Its home: its managing workspace, else A-Pi (target §14, `Locate`'s "group").
 					const home = managedBy.kind === "workspace" ? managedBy.workspace : pi();
 					return { group, name: partner.name as string, managedBy, home, source };
 				},

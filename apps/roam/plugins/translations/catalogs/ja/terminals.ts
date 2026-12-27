@@ -46,7 +46,7 @@ export const catalog = {
 		running: "実行中",
 		watching: "閲覧のみ",
 		watchingWhy: "このセッションのターミナルに入力できるのは、セッションを編集できるユーザーだけです。",
-		noKept: "このPiのターミナルはこのマシンで実行されていません。",
+		noKept: "このA-Piのターミナルはこのマシンで実行されていません。",
 		keptInSessions: "セッション内のターミナル",
 		keptLost: "セッションに属さないターミナル",
 		keptUnnamed: "ターミナル",

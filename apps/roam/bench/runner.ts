@@ -1,8 +1,8 @@
-// The runner's numbers with 20 session workers (ERNDL-1295), Pi Roam launched as its owner starts it from this
+// The runner's numbers with 20 session workers (ERNDL-1295), A-Pi Roam launched as its owner starts it from this
 // checkout's source, with a user-root plugin (`plugins/worker-start/`) whose worker object shows the version of its
-// script, in the order a Pi meets them:
+// script, in the order an A-Pi meets them:
 // - 20 workers started one after another, each until its object is live, the first (it builds the worker plugins)
-//   apart, by the plugin's command `bench.start` (the server holds the object; a launched Pi Roam server has no sign-in
+//   apart, by the plugin's command `bench.start` (the server holds the object; a launched A-Pi Roam server has no sign-in
 //   for a client);
 // - an apply after the worker plugin's script changed (`version.ts` rewritten, then 1 s for the server's watcher to
 //   mark it): it ships to all 20; checked: the workers step lists each of the 20 sessions reloaded with no plugin
@@ -38,7 +38,7 @@ import {
 } from "./support/memory.ts";
 import { benchResults } from "./support/result.ts";
 
-console.log(`Pi Roam from source, Node ${process.versions.node}`);
+console.log(`A-Pi Roam from source, Node ${process.versions.node}`);
 
 const results = benchResults("runner");
 

@@ -1,6 +1,6 @@
 // Who wins (`role-at.ts`, target §11): the ten rows of target §11's table, ERNDL-1503's extra rows and an elevation's
 // (ERNDL-1551: Admin at its place and below, through None and Private, on top of the role row, a group's for its
-// members), each `{ rows, elevations?, private?, who, at, expected }` over the tree Pi › P › S1 (Kim a member of groups
+// members), each `{ rows, elevations?, private?, who, at, expected }` over the tree A-Pi › P › S1 (Kim a member of groups
 // G and H), through the pure rule and through the World (the same table: role rows, elevations, Private flags and
 // memberships written to a store, the World's `AccessRules.roleAt` asked); then which row decided and the plugin roles
 // that add (none through an elevation).
@@ -34,8 +34,8 @@ type Case = {
 	readonly expected: Role;
 };
 
-/** Each place's parent: Pi › P › S1, and Q beside P. */
-const PARENT: Readonly<Record<string, string | null>> = { Pi: null, P: "Pi", Q: "Pi", S1: "P" };
+/** Each place's parent: A-Pi › P › S1, and Q beside P. */
+const PARENT: Readonly<Record<string, string | null>> = { "A-Pi": null, P: "A-Pi", Q: "A-Pi", S1: "P" };
 
 /** Kim counts as herself and her groups G and H; S1's agents as themselves. */
 const PARTIES: Readonly<Record<Case["who"], CallerParties>> = {
@@ -68,7 +68,7 @@ const ROLE_AT_CASES: readonly Case[] = [
 	{
 		name: "invited, then given a group",
 		rows: [
-			["Pi", "Kim", viewer],
+			["A-Pi", "Kim", viewer],
 			["P", "G", admin],
 		],
 		who: "Kim",
@@ -129,7 +129,7 @@ const ROLE_AT_CASES: readonly Case[] = [
 	{
 		name: "Admin from above passes None and Private",
 		rows: [
-			["Pi", "Kim", admin],
+			["A-Pi", "Kim", admin],
 			["S1", "Kim", "none"],
 		],
 		private: ["S1"],
@@ -148,7 +148,7 @@ const ROLE_AT_CASES: readonly Case[] = [
 	// ERNDL-1503's extra rows.
 	{ name: "no row: not present", rows: [], who: "Kim", at: "S1", expected: "none" },
 	{ name: "a row elsewhere: not present", rows: [["Q", "Kim", editor]], who: "Kim", at: "S1", expected: "none" },
-	{ name: "a row holds below", rows: [["Pi", "Kim", participant]], who: "Kim", at: "S1", expected: participant },
+	{ name: "a row holds below", rows: [["A-Pi", "Kim", participant]], who: "Kim", at: "S1", expected: participant },
 	{ name: "a row below doesn't hold above", rows: [["S1", "Kim", editor]], who: "Kim", at: "P", expected: "none" },
 	{
 		name: "own and a group at one place: own decides",
@@ -193,7 +193,7 @@ const ROLE_AT_CASES: readonly Case[] = [
 	{
 		name: "a person's None, a group farther up",
 		rows: [
-			["Pi", "G", editor],
+			["A-Pi", "G", editor],
 			["P", "Kim", "none"],
 		],
 		who: "Kim",
@@ -213,7 +213,7 @@ const ROLE_AT_CASES: readonly Case[] = [
 	{
 		name: "a group's None ends it above too",
 		rows: [
-			["Pi", "G", editor],
+			["A-Pi", "G", editor],
 			["S1", "G", "none"],
 		],
 		who: "Kim",
@@ -238,7 +238,7 @@ const ROLE_AT_CASES: readonly Case[] = [
 	},
 	{
 		name: "Private above: rows above it stop",
-		rows: [["Pi", "G", editor]],
+		rows: [["A-Pi", "G", editor]],
 		private: ["P"],
 		who: "Kim",
 		at: "S1",
@@ -246,7 +246,7 @@ const ROLE_AT_CASES: readonly Case[] = [
 	},
 	{
 		name: "a group's Admin passes Private",
-		rows: [["Pi", "G", admin]],
+		rows: [["A-Pi", "G", admin]],
 		private: ["S1"],
 		who: "Kim",
 		at: "S1",
@@ -255,7 +255,7 @@ const ROLE_AT_CASES: readonly Case[] = [
 	{
 		name: "own row above Private, a group below it",
 		rows: [
-			["Pi", "Kim", editor],
+			["A-Pi", "Kim", editor],
 			["S1", "G", viewer],
 		],
 		private: ["S1"],
@@ -339,7 +339,7 @@ const ROLE_AT_CASES: readonly Case[] = [
 	},
 ];
 
-/** The walk from `at` up to Pi with `privates` marked. */
+/** The walk from `at` up to A-Pi with `privates` marked. */
 function walkOf(at: string, privates: readonly string[] = []): WalkStep[] {
 	const walk: WalkStep[] = [];
 	for (let place: string | null = at; place !== null; place = PARENT[place]!) {

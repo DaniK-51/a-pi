@@ -1,6 +1,6 @@
 // A kind asking a rung at a place (`placeAtLeast`, target §3) on a place's Settings, in a page (the things probe) at the
 // desktop's width: Team with a guard (its kind asks Admin at a place to hide, show, move or remove one there:
-// `test/plugins/guard-probe`) living there, or one from Pi. An Editor of Team is offered no Delete on the one living
+// `test/plugins/guard-probe`) living there, or one from A-Pi. An Editor of Team is offered no Delete on the one living
 // there, no Disable here on the one from above, no Hide switch on its face, no Delete on the face of the one living there
 // and no Enable for one disabled here; once Admin there, each is offered. A Delete or Move dialog open when the offer
 // goes (a demotion) closes, and stays closed when the offer comes back. The move dialog asks the chosen destination
@@ -13,7 +13,7 @@ import { describe, it } from "node:test";
 import { GuardKind } from "../../../test/plugins/guard-probe/contract.ts";
 import { absent, gone, present, thingsPage } from "./things-page.tsx";
 
-/** Which guard a case has: one from Pi (hidden at Team or not), or one of Team's own. */
+/** Which guard a case has: one from A-Pi (hidden at Team or not), or one of Team's own. */
 type One = "above" | "hidden" | "here";
 
 /** The reader at Team: an Editor (lacking the guard's Admin there) or an Admin. */
@@ -21,7 +21,7 @@ type Standing = "editor" | "admin";
 
 /**
  * The probe `probe` at Team, with one guard, so Settings lists it as a row of its own, not a group of two; the reader at
- * Team at `standing`, Viewer at Pi, Editor at Other beside Team.
+ * Team at `standing`, Viewer at A-Pi, Editor at Other beside Team.
  */
 const opened = (probe: string, one: One, standing: Standing) =>
 	thingsPage({ as: standing }, async ({ pi, team, things, thing, place, role }) => {

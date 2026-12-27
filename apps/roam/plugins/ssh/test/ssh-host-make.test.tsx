@@ -1,4 +1,4 @@
-// The SSH host's make form (`ssh-host-make.tsx`) in a page, for Anna, an Editor of Team, her draft the server's own: Pi's
+// The SSH host's make form (`ssh-host-make.tsx`) in a page, for Anna, an Editor of Team, her draft the server's own: A-Pi's
 // key, the first choice, is staged once per form and stays the key shown (a draft hold that comes back, StrictMode's
 // second mount, stages no other); its staging and Save anyway never read as "Testing…", which only a test running says.
 // A test of a host nothing answers at fails for real. The real make against an sshd: `web.test.ts`.
@@ -63,7 +63,7 @@ function shownKey(): string | undefined {
 	return document.querySelector("[data-ssh-public-key]")?.textContent ?? undefined;
 }
 
-describe("Pi's key in the make form", () => {
+describe("A-Pi's key in the make form", () => {
 	it("is staged once and stays the key shown", async () => {
 		const page = await opened();
 		page.render(<Form page={page} />);
@@ -168,7 +168,7 @@ describe("Save anyway", () => {
 		);
 	});
 
-	it("isn't offered while Pi's key is to be installed with the password: only a test installs it", async () => {
+	it("isn't offered while A-Pi's key is to be installed with the password: only a test installs it", async () => {
 		const page = await opened();
 		page.render(<Alone page={page} states={[]} />);
 		await waitFor(() => assert.ok(document.querySelector("[data-ssh-public-key]") !== null));

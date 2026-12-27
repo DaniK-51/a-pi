@@ -10,7 +10,7 @@
 // root of links of its own, removed at its stop, and a start that failed leaves none (a child process with a `TMPDIR`
 // of its own: other test files make such roots too); a `builtIn` copy is discovered again by each server, and its
 // plugins build against its own contracts (an edit of one marks the plugins that import it); a test process whose kept
-// page base saw an input change fails at its exit (a child). `workerScripts`: a root's worker facets built as a Pi
+// page base saw an input change fails at its exit (a child). `workerScripts`: a root's worker facets built as an A-Pi
 // builds them, a failed build among them; a root discovery refuses rejects.
 
 import assert from "node:assert/strict";
@@ -437,7 +437,7 @@ describe("testServer", () => {
 });
 
 describe("workerScripts", () => {
-	it("builds a root's worker facets as a Pi does: each plugin's script, a failed build as it fails", async () => {
+	it("builds a root's worker facets as an A-Pi does: each plugin's script, a failed build as it fails", async () => {
 		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-worker-scripts-"));
 		after(() => rm(root, { recursive: true, force: true }));
 		await mkdir(join(root, "dir"));
@@ -455,7 +455,7 @@ describe("workerScripts", () => {
 		);
 	});
 
-	// Astra, final review of ERNDL-1838: a folder without a manifest was built here as a Pi never would.
+	// Astra, final review of ERNDL-1838: a folder without a manifest was built here as an A-Pi never would.
 	it("judges its root as a test server's tested root: a folder the manifest's rules refuse rejects, naming it", async () => {
 		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-worker-scripts-refused-"));
 		after(() => rm(root, { recursive: true, force: true }));

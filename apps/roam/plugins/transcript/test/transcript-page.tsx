@@ -1,4 +1,4 @@
-// The transcript probe's page in Chromium: Pi > Team > a session with its own agent and conversation. The case writes
+// The transcript probe's page in Chromium: A-Pi > Team > a session with its own agent and conversation. The case writes
 // through the worker's TranscriptProbe (test/plugins/transcript-probe) or `written` (test/plugins/transcript-answer).
 // Open before drawing: a case can put the first entry in the conversation, or hold the page's first frames back.
 

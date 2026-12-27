@@ -40,7 +40,7 @@ export async function setDevice(
 	return null;
 }
 
-/** Replaces This device's agent of another account or gateway with the Pi's, then a sync pass. The caller is an owner. */
+/** Replaces This device's agent of another account or gateway with the A-Pi's, then a sync pass. The caller is an owner. */
 export async function replaceDevice(
 	device: Reference<typeof RadiusDeviceAgent>,
 	sync: Reference<typeof RadiusSync>,

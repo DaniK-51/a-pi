@@ -1,8 +1,8 @@
-// Radius's models in Pi (`RadiusModels`) and the switch that keeps them: made at sign-in by default, a stable id even
+// Radius's models in A-Pi (`RadiusModels`) and the switch that keeps them: made at sign-in by default, a stable id even
 // after deletion by hand, a sign-in that belongs to Global Radius (never the provider's own, nor a Radius login's), a
 // deletion refused in an archived place leaving the switch on (the switch's store-only write, `writeSwitch`, answering
 // before that pass and its refusal, `setOn` with it), authorizing refused while a lock on the account is held closed,
-// and no models and no load with a gateway this Pi can't use.
+// and no models and no load with a gateway this A-Pi can't use.
 
 import assert from "node:assert/strict";
 import { mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
@@ -39,7 +39,7 @@ import { accessUntil, RADIUS_BUILT_INS, type RadiusWorld, radiusWorld } from "./
 /** a-pi-ai's Radius model provider kind (the providers plugin's): a Radius login, with a sign-in of its own. */
 const RadiusLogin = builtInKindOf(RADIUS_PROVIDER)!;
 
-// Each case gets its own Pi: the sign-in and the models it keeps are shared by the whole server.
+// Each case gets its own A-Pi: the sign-in and the models it keeps are shared by the whole server.
 const leaveOut = onlyBuiltIns(...RADIUS_BUILT_INS);
 let w: RadiusWorld;
 let thing: IdOf<typeof RadiusModels>;
@@ -65,7 +65,7 @@ function loginAttempt(host: Host<PiRoamPrincipal>, owner: Extract<PiRoamPrincipa
 	}, context);
 }
 
-describe("Radius's models in Pi", () => {
+describe("Radius's models in A-Pi", () => {
 	beforeEach(async () => {
 		w = await radiusWorld({ leaveOut });
 		thing = thingIdFor(w.pi, RadiusModels, MODELS_KEY);
@@ -77,7 +77,7 @@ describe("Radius's models in Pi", () => {
 		assert.deepEqual(errors, []);
 	});
 
-	it("are made at sign-in by default and use the Pi's sign-in", async () => {
+	it("are made at sign-in by default and use the A-Pi's sign-in", async () => {
 		assert.equal(await w.managing(async (account) => account.models.value), true, "models default on");
 		assert.deepEqual(await providers(), [], "none before sign-in");
 		await w.signIn();
@@ -296,7 +296,7 @@ describe("Radius's models under device policy", () => {
 	});
 });
 
-describe("Radius's models with a gateway this Pi can't use", () => {
+describe("Radius's models with a gateway this A-Pi can't use", () => {
 	let next: TestServer | undefined;
 
 	beforeEach(async () => {

@@ -1,4 +1,4 @@
-// The app as a person uses it, against a Pi Roam server from this checkout the tests start for this class
+// The app as a person uses it, against an A-Pi Roam server from this checkout the tests start for this class
 // (`Support/PiRoam.swift`), through XCUIAutomation: frames and elements are read through accessibility, clicks and
 // drags are the real pointer's. The page loads through the Pi's command channel and replaces the cover once the page is
 // ready (that the app waits for `ready` is pinned by PageModelTests, when the page says it by
@@ -32,10 +32,10 @@ final class PiUITests: XCTestCase {
 	private var app: XCUIApplication!
 	/// The dev app's user defaults its runs write, as they were before the test.
 	private var kept: KeptDefaults?
-	/// The home of this class's Pi Roam server, which the app is launched with.
+	/// The home of this class's A-Pi Roam server, which the app is launched with.
 	private var root: URL!
 
-	/// The Pi Roam server this class's tests show, the default Pi and `dev`: started by its first test, stopped after
+	/// The A-Pi Roam server this class's tests show, the default Pi and `dev`: started by its first test, stopped after
 	/// its last (the class's `tearDown()`).
 	///
 	/// A failed start is not kept: the next test starts it again.
@@ -58,7 +58,7 @@ final class PiUITests: XCTestCase {
 		super.tearDown()
 	}
 
-	/// Launches the app in Pi Roam's home, so it shows and lists Pi Roam's Pis (else in `home`), with `arguments` (user
+	/// Launches the app in A-Pi Roam's home, so it shows and lists A-Pi Roam's Pis (else in `home`), with `arguments` (user
 	/// defaults) too; unless they say otherwise, the question whether to keep Pi running is stopped.
 	private func launch(_ arguments: [String] = ["-askToKeepPiRunning", "NO"], home: URL? = nil) {
 		app = XCUIApplication()
@@ -83,7 +83,7 @@ final class PiUITests: XCTestCase {
 
 	/// The account in the page's top bar: a link named after the owner, this Mac's user, that opens their settings.
 	///
-	/// Pi Roam lays out its desktop top bar from 48rem on: a narrower window (macOS may tile it at half the screen) is
+	/// A-Pi Roam lays out its desktop top bar from 48rem on: a narrower window (macOS may tile it at half the screen) is
 	/// zoomed first (Astra, review round 37: the phone bar has the person's icon instead).
 	private func account() -> XCUIElement {
 		if window.frame.width < 800 {
@@ -94,18 +94,18 @@ final class PiUITests: XCTestCase {
 			}
 			XCTAssertGreaterThanOrEqual(window.frame.width, 800, "the window zoomed")
 		}
-		// Its name is the person's, then what it opens (Pi Roam's chrome, `account.tsx`).
+		// Its name is the person's, then what it opens (A-Pi Roam's chrome, `account.tsx`).
 		let account = page.links.matching(NSPredicate(format: "label ==[c] %@", "\(NSUserName()), your settings"))
 			.firstMatch
 		XCTAssertTrue(account.waitForExistence(timeout: 30), "no account in the top bar")
 		return account
 	}
 
-	/// Pi Roam's page in `window`, uncovered: the web view is out of the accessibility tree while covered, and its
-	/// label is the document's title, which Pi Roam's page always has (`<title>Pi Roam</title>`,
+	/// A-Pi Roam's page in `window`, uncovered: the web view is out of the accessibility tree while covered, and its
+	/// label is the document's title, which A-Pi Roam's page always has (`<title>A-Pi Roam</title>`,
 	/// apps/roam/src/server.ts).
 	private func piRoamPage(in window: XCUIElement) -> XCUIElement {
-		window.webViews["Pi Roam"]
+		window.webViews["A-Pi Roam"]
 	}
 
 	/// Clicks at `y` points below the window's top edge, at the horizontal centre of `element`.
@@ -127,7 +127,7 @@ final class PiUITests: XCTestCase {
 
 	func testThePageLoadsThroughTheSocketAndReplacesTheCoverOnceReady() throws {
 		pageShown()
-		XCTAssertTrue(piRoamPage(in: window).waitForExistence(timeout: 10), "Pi Roam's page")
+		XCTAssertTrue(piRoamPage(in: window).waitForExistence(timeout: 10), "A-Pi Roam's page")
 		addScreenshot("loaded")
 	}
 
@@ -139,10 +139,10 @@ final class PiUITests: XCTestCase {
 		launch(home: home)
 		XCTAssertTrue(window.waitForExistence(timeout: 10))
 		// The cover's debug line says the window's state (WindowState.swift).
-		XCTAssertTrue(window.groups["loading"].staticTexts["waiting for Pi"].waitForExistence(timeout: 10))
+		XCTAssertTrue(window.groups["loading"].staticTexts["waiting for A-Pi"].waitForExistence(timeout: 10))
 		// A Debug build carries no runtime: it starts no Pi, and its cover says how to start one (ERNDL-1198).
 		XCTAssertTrue(
-			window.groups["loading"].staticTexts["Start a Pi with pi-roam to see it here."].waitForExistence(
+			window.groups["loading"].staticTexts["Start an A-Pi with a-pi-roam to see it here."].waitForExistence(
 				timeout: 10))
 		// ERNDL-1185, D3: the covered web view is out of the accessibility tree.
 		XCTAssertFalse(page.exists, "the covered page is no accessibility target")
@@ -212,7 +212,7 @@ final class PiUITests: XCTestCase {
 	}
 
 	func testFileNewWindowOpensAnotherWindowShowingThePi() throws {
-		// Owner, 2026-12-02: Pi Roam is a multi-window app; it had one window and no File menu.
+		// Owner, 2026-12-02: A-Pi Roam is a multi-window app; it had one window and no File menu.
 		pageShown()
 		app.menuBars.menuBarItems["File"].click()
 		// On the front window's Pi.
@@ -222,13 +222,13 @@ final class PiUITests: XCTestCase {
 			let window = app.windows.element(boundBy: index)
 			XCTAssertTrue(
 				window.groups["loading"].waitForNonExistence(timeout: 60), "window \(index) never showed the page")
-			XCTAssertTrue(piRoamPage(in: window).waitForExistence(timeout: 10), "window \(index) shows Pi Roam's page")
+			XCTAssertTrue(piRoamPage(in: window).waitForExistence(timeout: 10), "window \(index) shows A-Pi Roam's page")
 		}
 	}
 
 	/// The app under test's bundle, beside the tests' runner.
 	private static var bundle: URL {
-		Bundle.main.bundleURL.deletingLastPathComponent().appending(path: "Pi Roam Dev.app")
+		Bundle.main.bundleURL.deletingLastPathComponent().appending(path: "A-Pi Roam Dev.app")
 	}
 
 	/// Opens a deep link naming a Pi id no relay knows with the app under test, with `configuration`: of the built
@@ -332,7 +332,7 @@ final class PiUITests: XCTestCase {
 		// A launch window the app opened itself through `openWindow` lost the menus' keys while its page had the focus
 		// (measured, 2026-12-17): the launch window is SwiftUI's own.
 		pageShown()
-		XCTAssertTrue(piRoamPage(in: window).waitForExistence(timeout: 10), "Pi Roam's page shown")
+		XCTAssertTrue(piRoamPage(in: window).waitForExistence(timeout: 10), "A-Pi Roam's page shown")
 		app.typeKey("n", modifierFlags: .command)
 		let opened = app.windows.element(boundBy: 1)
 		XCTAssertTrue(opened.waitForExistence(timeout: 10), "⌘N opened a second window")
@@ -348,10 +348,10 @@ final class PiUITests: XCTestCase {
 		// The window's Pi is the switcher's; ⌥ opens the pick in a new window.
 		pageShown()
 		XCTAssertEqual(window.title, "default")
-		let switcher = window.descendants(matching: .any)["Switch Pi"].firstMatch
+		let switcher = window.descendants(matching: .any)["Switch A-Pi"].firstMatch
 		XCTAssertTrue(switcher.waitForExistence(timeout: 10), "no switcher")
 		// Its value says the Pi's state with its name (a starting Pi's dot is as green as a running one's).
-		wait(until: "the switcher says the default Pi runs") { switcher.value as? String == "default, Running" }
+		wait(until: "the switcher says the default A-Pi runs") { switcher.value as? String == "default, Running" }
 		switcher.click()
 		// The switcher's own menu: the menu bar item's, closed, lists the Pis too.
 		let dev = switcher.menuItems["dev"].firstMatch
@@ -366,7 +366,7 @@ final class PiUITests: XCTestCase {
 		let pi = switcher.menuItems["default"].firstMatch
 		XCTAssertTrue(pi.waitForExistence(timeout: 10), "default not listed")
 		XCUIElement.perform(withKeyModifiers: .option) { pi.click() }
-		XCTAssertTrue(app.windows["default"].waitForExistence(timeout: 10), "a new window on the default Pi")
+		XCTAssertTrue(app.windows["default"].waitForExistence(timeout: 10), "a new window on the default A-Pi")
 		XCTAssertEqual(app.windows.count, 2)
 		XCTAssertTrue(app.windows["dev"].exists, "the window on dev stays")
 		XCTAssertTrue(
@@ -374,11 +374,11 @@ final class PiUITests: XCTestCase {
 	}
 
 	/// Makes a Pi of the home named `name` that started once and is stopped: its data directory with the `server/`
-	/// folder a start makes (Pi Roam lists a stopped Pi only once it started, apps/roam/src/bin.ts `asked`) and its
-	/// config, as Pi Roam left them; removed when the test ends.
+	/// folder a start makes (A-Pi Roam lists a stopped Pi only once it started, apps/roam/src/bin.ts `asked`) and its
+	/// config, as A-Pi Roam left them; removed when the test ends.
 	private func stoppedPi(_ name: String) throws {
 		let files = FileManager.default
-		let data = root.appending(path: "Library/Application Support/Pi/pis/\(name)", directoryHint: .isDirectory)
+		let data = root.appending(path: "Library/Application Support/A-Pi/pis/\(name)", directoryHint: .isDirectory)
 		let config = root.appending(path: ".config/pi/server/\(name)", directoryHint: .isDirectory)
 		addTeardownBlock { for folder in [data, config] { try? files.removeItem(at: folder) } }
 		for folder in [data, data.appending(path: "server", directoryHint: .isDirectory), config] {
@@ -392,12 +392,12 @@ final class PiUITests: XCTestCase {
 	}
 
 	func testAStoppedNamedPisCoverSaysSoWithTheCommandThatStartsItAndCopy() throws {
-		// A Debug build carries no runtime: a stopped named Pi's cover shows `pi-roam --pi`.
+		// A Debug build carries no runtime: a stopped named Pi's cover shows `a-pi-roam --a-pi`.
 		app.terminate()
 		try stoppedPi("idle")
 		launch()
 		pageShown()
-		let switcher = window.descendants(matching: .any)["Switch Pi"].firstMatch
+		let switcher = window.descendants(matching: .any)["Switch A-Pi"].firstMatch
 		XCTAssertTrue(switcher.waitForExistence(timeout: 10), "no switcher")
 		switcher.click()
 		let idle = switcher.menuItems["idle"].firstMatch
@@ -405,7 +405,7 @@ final class PiUITests: XCTestCase {
 		idle.click()
 		let cover = app.windows["idle"].groups["loading"]
 		XCTAssertTrue(cover.staticTexts["idle isn't running."].waitForExistence(timeout: 30), "the cover says so")
-		XCTAssertTrue(cover.staticTexts["pi-roam --pi idle"].exists, "the command that starts it")
+		XCTAssertTrue(cover.staticTexts["a-pi-roam --a-pi idle"].exists, "the command that starts it")
 		// Not pressed: it would write the person's clipboard.
 		XCTAssertTrue(cover.buttons["Copy"].exists, "Copy")
 	}
@@ -442,7 +442,7 @@ final class PiUITests: XCTestCase {
 		XCTAssertTrue(app.windows["dev"].waitForExistence(timeout: 10), "a window on dev")
 		XCTAssertEqual(app.windows.count, 2)
 		pickInMenuBarItem("default")
-		wait(until: "the default Pi's window in front") { [app] in app!.windows.firstMatch.title == "default" }
+		wait(until: "the default A-Pi's window in front") { [app] in app!.windows.firstMatch.title == "default" }
 		XCTAssertEqual(app.windows.count, 2, "brought forward, none opened")
 		XCTAssertTrue(
 			app.windows["dev"].groups["loading"].waitForNonExistence(timeout: 60), "dev's window shows its page")
@@ -458,8 +458,8 @@ final class PiUITests: XCTestCase {
 		let toggle = dev.switches["dev"]
 		XCTAssertTrue(toggle.exists, "dev's switch")
 		XCTAssertEqual(toggle.value as? Int, 1, "on: dev runs")
-		XCTAssertFalse(toggle.isEnabled, "a Debug build starts and stops no Pi")
-		XCTAssertTrue(menu.menuItems["Quit Pi Roam Dev"].exists, "the dev app names itself")
+		XCTAssertFalse(toggle.isEnabled, "a Debug build starts and stops no A-Pi")
+		XCTAssertTrue(menu.menuItems["Quit A-Pi Roam Dev"].exists, "the dev app names itself")
 		// The arrow keys move AppKit's highlight onto the row, Return opens its Pi.
 		dev.hover()
 		app.typeKey(.downArrow, modifierFlags: [])
@@ -482,10 +482,10 @@ final class PiUITests: XCTestCase {
 		app.typeKey(.escape, modifierFlags: [])
 		wait(until: "the menu closed") { dev.frame.isEmpty }
 		pickInMenuBarItem("default")
-		XCTAssertTrue(app.windows["default"].waitForExistence(timeout: 10), "a window on the default Pi")
+		XCTAssertTrue(app.windows["default"].waitForExistence(timeout: 10), "a window on the default A-Pi")
 		dev = clickSwitch("dev")
 		XCTAssertEqual(app.windows.count, 1, "no window opened")
-		XCTAssertEqual(app.windows.firstMatch.title, "default", "the default Pi's window still in front")
+		XCTAssertEqual(app.windows.firstMatch.title, "default", "the default A-Pi's window still in front")
 		// A click on the row's name, beside the switch, opens its Pi and closes the menu.
 		dev.buttons["dev"].click()
 		wait(until: "the menu closed") { dev.frame.isEmpty }
@@ -512,7 +512,7 @@ final class PiUITests: XCTestCase {
 		pickInMenuBarItem("idle")
 		let cover = app.windows["idle"].groups["loading"]
 		XCTAssertTrue(cover.staticTexts["idle isn't running."].waitForExistence(timeout: 30), "the cover says so")
-		XCTAssertTrue(cover.staticTexts["pi-roam --pi idle"].exists, "the command that starts it")
+		XCTAssertTrue(cover.staticTexts["a-pi-roam --a-pi idle"].exists, "the command that starts it")
 	}
 
 	func testClosingTheLastWindowKeepsPiInTheMenuBarAndAPickThereBringsItBack() throws {
@@ -524,7 +524,7 @@ final class PiUITests: XCTestCase {
 		wait(until: "no window") { [app] in app!.windows.count == 0 }
 		wait(until: "out of the Dock") { [self] in running?.activationPolicy == .accessory }
 		pickInMenuBarItem("default")
-		XCTAssertTrue(app.windows["default"].waitForExistence(timeout: 10), "a window on the default Pi")
+		XCTAssertTrue(app.windows["default"].waitForExistence(timeout: 10), "a window on the default A-Pi")
 		XCTAssertEqual(running?.activationPolicy, .regular, "back in the Dock")
 		// In front, its menus in the menu bar: not the menus of the app active before.
 		wait(until: "the app's menus in the menu bar") { [app] in app!.menuBars.menuBarItems["File"].isHittable }
@@ -533,13 +533,13 @@ final class PiUITests: XCTestCase {
 
 	func testClosingTheLastWindowAsksUnlessStoppedAndStopQuitsTheAnswerKept() throws {
 		// The answer goes into the dev app's user defaults, which `tearDown` puts back. A Debug build stops no Pi: this
-		// class's Pi Roam server runs on.
+		// class's A-Pi Roam server runs on.
 		app.terminate()
 		// Asked, whatever a person answered before (the arguments domain wins over theirs).
 		launch(["-askToKeepPiRunning", "YES"])
 		pageShown()
 		window.buttons[XCUIIdentifierCloseWindow].click()
-		let words = "Keep Pi servers running?"
+		let words = "Keep A-Pi servers running?"
 		let question = app.staticTexts.matching(NSPredicate(format: "value == %@ OR label == %@", words, words))
 			.firstMatch
 		XCTAssertTrue(question.waitForExistence(timeout: 10), "the question")
@@ -600,7 +600,7 @@ final class PiUITests: XCTestCase {
 		let bar = barHeight
 		app.menuBars.menuItems["Enter Full Screen"].click()
 		wait(until: "in full screen") { [window] in window.exists && window.frame.height > windowed.height + 50 }
-		let appMenu = app.menuBars.menuBarItems["Pi Roam Dev"]
+		let appMenu = app.menuBars.menuBarItems["A-Pi Roam Dev"]
 		// The pointer in the middle: the menu bar away, the window buttons hidden.
 		window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).hover()
 		wait(until: "the menu bar away") { !appMenu.isHittable }

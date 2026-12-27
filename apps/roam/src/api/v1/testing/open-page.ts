@@ -1,7 +1,7 @@
 // A page test's start (`/v1/testing`): a test server with the plugins under test and a browser signed in as one person.
 // Each page test stands alone: its server holds only what it makes, its browser context stores nothing, however the test
 // before ended (`kept-servers.ts`: a server of the same plugins serves the file's cases one after another). The page
-// signs in as Pi Roam's page does, by a sign-in token in its `localStorage` (no cookie), so the token is a real sign-in
+// signs in as A-Pi Roam's page does, by a sign-in token in its `localStorage` (no cookie), so the token is a real sign-in
 // of the sign-in plugin: the page's own check (`/_pi-roam/signed-in`) and its link accept it.
 
 import { readFileSync } from "node:fs";
@@ -20,12 +20,12 @@ export type PagePerson = Extract<PiRoamPrincipal, { readonly kind: "person" }>;
 export type OpenPageOptions = {
 	/** The plugins under test, as `testServer` takes them. */
 	readonly plugins: readonly string[];
-	/** Copies of built-in plugins loaded as Pi's own, as `testServer` takes them. */
+	/** Copies of built-in plugins loaded as A-Pi's own, as `testServer` takes them. */
 	readonly shipped?: readonly string[];
 	/** Built-in plugins left out, as `testServer` takes them: the chrome, for a test plugin with its own page root. */
 	readonly leaveOut?: readonly string[];
 	/**
-	 * A copy of the built-in plugins to run on, as `testServer` takes it (a page plugin beside them); Pi Roam's own by
+	 * A copy of the built-in plugins to run on, as `testServer` takes it (a page plugin beside them); A-Pi Roam's own by
 	 * default.
 	 */
 	readonly builtIn?: string;

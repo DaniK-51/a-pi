@@ -24,7 +24,7 @@ import { messages } from "../messages.ts";
 import { type DeviceId, INVALID_TARGET, NO_TARGET, SESSION_GONE, UNREACHABLE } from "../own.ts";
 import { BackupUploader } from "../uploader.ts";
 
-/** Two Pi servers' device ids: the backup's own brand, made here for the test. */
+/** Two A-Pi servers' device ids: the backup's own brand, made here for the test. */
 const DEV_A = "dev-a" as DeviceId;
 const DEV_B = "dev-b" as DeviceId;
 

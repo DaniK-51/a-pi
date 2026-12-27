@@ -34,7 +34,7 @@ export const question = (workspace: WorkspaceId, text = QUESTION, choices?: stri
 
 /**
  * The coding app at Deploy fix unless `tree` says an address; what `tree` answers comes back beside the page. Its person
- * is an Admin of Pi, or has `role` there, by a role someone gave them: an owner's own is only asked where nobody else is.
+ * is an Admin of A-Pi, or has `role` there, by a role someone gave them: an owner's own is only asked where nobody else is.
  */
 export const inboxPage = <T extends object>(
 	{ role = "admin", ...options }: Omit<Parameters<typeof codingPage>[0], "as"> & { readonly role?: Rung },

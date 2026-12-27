@@ -1,8 +1,8 @@
-# Builds the Debug Pi Roam Dev.app (the dev variant) and runs it in the foreground against a Pi Roam server from this
+# Builds the Debug A-Pi Roam Dev.app (the dev variant) and runs it in the foreground against an A-Pi Roam server from this
 # checkout. See README.md.
 #
 #   make run          start the default Pi in the background unless it runs, then the app (Ctrl-C quits the app)
-#   make run PI=...   the same for the Pi of that name (pi-roam --pi); the app lists it, pick it in the window's
+#   make run PI=...   the same for the Pi of that name (a-pi-roam --a-pi); the app lists it, pick it in the window's
 #                     switcher
 #   make start        only start the Pi;  make stop: stop it;  make status: whether it runs
 #
@@ -14,9 +14,9 @@ REPO_ROOT := $(abspath $(CHECKOUT)/../..)
 NODE ?= $(or $(PI_ROAM_NODE),$(wildcard /opt/homebrew/opt/node@26/bin/node),node)
 PI ?=
 
-APP_BIN := build/dd/Build/Products/Debug/Pi Roam Dev.app/Contents/MacOS/Pi Roam Dev
+APP_BIN := build/dd/Build/Products/Debug/A-Pi Roam Dev.app/Contents/MacOS/A-Pi Roam Dev
 PI_ROAM = cd "$(CHECKOUT)" && $(NODE) --conditions=source --disable-warning=ExperimentalWarning src/bin.ts
-PI_ARGS = $(if $(PI),--pi "$(PI)")
+PI_ARGS = $(if $(PI),--a-pi "$(PI)")
 
 .PHONY: build run start stop status checkout-ready clean
 
@@ -30,10 +30,10 @@ endif
 build:
 	xcodebuild -scheme Pi -destination 'platform=macOS,arch=arm64' -derivedDataPath build/dd -quiet build
 
-# Pi Roam needs Node 26.15.1 or newer and the checkout's dependencies; without them the Pi would never answer.
+# A-Pi Roam needs Node 26.15.1 or newer and the checkout's dependencies; without them the Pi would never answer.
 checkout-ready:
 	@$(NODE) -e 'const [a,b,c]=process.versions.node.split(".").map(Number);process.exit(a>26||(a===26&&(b>15||(b===15&&c>=1)))?0:1)' \
-		|| { echo "Pi Roam needs Node 26.15.1 or newer ($(NODE) is $$($(NODE) --version)); pass NODE=<path>"; exit 1; }
+		|| { echo "A-Pi Roam needs Node 26.15.1 or newer ($(NODE) is $$($(NODE) --version)); pass NODE=<path>"; exit 1; }
 	@test -d "$(REPO_ROOT)/node_modules" || { echo "Run in $(REPO_ROOT): npm ci --ignore-scripts"; exit 1; }
 
 start: checkout-ready

@@ -1,4 +1,4 @@
-// Pi Roam's API module (`src/api/v1/index.ts`): `contribute`, an object that only contributes, with what a facet's own
+// A-Pi Roam's API module (`src/api/v1/index.ts`): `contribute`, an object that only contributes, with what a facet's own
 // `self.contribute` cannot use; `until`, the first value of a watchable that passes; and `reportError`, which describes
 // any value it is given in one line and never throws. The API's module graphs: `/v1` holds no Node module (it bundles
 // for a browser, as a page does), and a session worker's never reaches `/v1/server` (the server's HTTP stack stays out
@@ -35,7 +35,7 @@ const Names = testNames.local("names", { version: 1, params: {}, members: { name
 
 const facet = defineFacet((host) => {
 	host.serve(Greetings, { compose: (table) => table.map(({ value }) => value) });
-	host.serve(Names, () => ({ name: constant("Pi") }));
+	host.serve(Names, () => ({ name: constant("A-Pi") }));
 	// The contribution follows another object's state: it needs a reference, so it needs an object.
 	contribute(host, "test.greeter", (self) => {
 		const names = self.get(Names, {});
@@ -51,7 +51,7 @@ describe("contribute", () => {
 		const host = createHost<PiRoamPrincipal>({ onError: () => {} });
 		await host.load([{ name: "@test/contribute", facet }], context);
 		const greetings = await host.registry(Greetings, context);
-		assert.deepEqual(greetings.value, ["hello Pi"]);
+		assert.deepEqual(greetings.value, ["hello A-Pi"]);
 		await host.close(context);
 	});
 });
@@ -132,7 +132,7 @@ describe("reportError", () => {
 		const lines: string[] = [];
 		const spy = mock.method(console, "error", (line: string) => void lines.push(line));
 		try {
-			reportError("Pi Roam test", error, context);
+			reportError("A-Pi Roam test", error, context);
 		} finally {
 			spy.mock.restore();
 		}
@@ -145,16 +145,16 @@ describe("reportError", () => {
 			{ code: "unavailable", reason: "storage_failed", message: "store: storage failed" },
 			{ cause: new Error("disk full") },
 		);
-		assert.match(printed(chord), /Pi Roam test: unavailable: store: storage failed \(cause: disk full\)$/);
-		assert.match(printed(new TypeError("bad")), /Pi Roam test: TypeError: bad\n\s+at /);
-		assert.match(printed("plain"), /Pi Roam test: plain$/);
+		assert.match(printed(chord), /A-Pi Roam test: unavailable: store: storage failed \(cause: disk full\)$/);
+		assert.match(printed(new TypeError("bad")), /A-Pi Roam test: TypeError: bad\n\s+at /);
+		assert.match(printed("plain"), /A-Pi Roam test: plain$/);
 	});
 
 	// A plugin's error fell through to its stack: its code and details were lost (piece B round 1).
 	it("prints a plugin's error by its code, message and details, also inside a report", () => {
 		const error = new PluginError("interface_version", "incompatible", { wanted: 2, has: 1 });
-		assert.match(printed(error), /Pi Roam test: interface_version: incompatible \{"wanted":2,"has":1\}$/);
-		assert.match(printed(new PluginError("gone", "no such thing")), /Pi Roam test: gone: no such thing$/);
+		assert.match(printed(error), /A-Pi Roam test: interface_version: incompatible \{"wanted":2,"has":1\}$/);
+		assert.match(printed(new PluginError("gone", "no such thing")), /A-Pi Roam test: gone: no such thing$/);
 		assert.match(printed({ failed: [{ plugin: "p", error }] }), /"error":"interface_version: incompatible \{/);
 	});
 
@@ -176,10 +176,10 @@ describe("reportError", () => {
 			},
 		};
 		assert.match(printed({ records: 1n }), /\{"records":"1n"\}$/);
-		assert.match(printed(1n), /Pi Roam test: 1$/);
+		assert.match(printed(1n), /A-Pi Roam test: 1$/);
 		assert.match(printed(cyclic), /\{"name":"loop","self":"\[cycle\]"\}$/);
-		assert.match(printed(throwing), /Pi Roam test: \[an unprintable object\]$/);
-		assert.match(printed(Object.create(null)), /Pi Roam test: \{\}$/);
+		assert.match(printed(throwing), /A-Pi Roam test: \[an unprintable object\]$/);
+		assert.match(printed(Object.create(null)), /A-Pi Roam test: \{\}$/);
 		const chord = new ChordError({ code: "invalid", reason: "args", message: "no" }, { cause: 2n });
 		assert.match(printed(chord), /invalid: no \(cause: 2\)$/);
 	});
@@ -195,7 +195,7 @@ describe("reportError", () => {
 				throw new Error("tag");
 			},
 		};
-		assert.match(printed(hostile), /Pi Roam test: \[an unprintable object\]$/);
+		assert.match(printed(hostile), /A-Pi Roam test: \[an unprintable object\]$/);
 	});
 
 	// Opus, review round 3 (N6): a value referenced twice was shown as a cycle.
@@ -210,7 +210,7 @@ describe("reportError", () => {
 	});
 });
 
-/** The files a Node bundle of `entry` reads of Pi Roam's own modules (its self-imports by the condition `source`). */
+/** The files a Node bundle of `entry` reads of A-Pi Roam's own modules (its self-imports by the condition `source`). */
 async function piRoamInputsOf(entry: string): Promise<Metafile["inputs"]> {
 	const result = await build({
 		entryPoints: [fileURLToPath(new URL(entry, import.meta.url))],
@@ -221,7 +221,7 @@ async function piRoamInputsOf(entry: string): Promise<Metafile["inputs"]> {
 		format: "esm",
 		conditions: ["source"],
 		logLevel: "silent",
-		// Only Pi Roam's own modules are followed: every other package stays an import, read by its specifier.
+		// Only A-Pi Roam's own modules are followed: every other package stays an import, read by its specifier.
 		plugins: [
 			{
 				name: "a-pi-roam-only",

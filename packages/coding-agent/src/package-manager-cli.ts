@@ -64,7 +64,7 @@ function getActiveManagedInstallRoot(): string | undefined {
 	const managedRoot = resolve(configuredRoot);
 	const releasesDir = canonicalizePath(join(managedRoot, "releases"));
 	// The launcher environment is inherited by child processes. Do not classify a
-	// source checkout or another Pi installation launched from managed Pi as managed.
+	// source checkout or another A-Pi installation launched from managed A-Pi as managed.
 	if (getCwdRelativePath(canonicalizePath(getPackageDir()), releasesDir) === undefined) return undefined;
 
 	const markerPath = join(managedRoot, MANAGED_INSTALL_MARKER);
@@ -78,7 +78,7 @@ function getActiveManagedInstallRoot(): string | undefined {
 		throw new Error(`Managed install marker is missing or invalid: ${markerPath}`);
 	}
 
-	// install.ps1 records a Windows entrypoint (C:\...\pi.cmd). WSL can run that install
+	// install.ps1 records a Windows entrypoint (C:\...\a-pi.cmd). WSL can run that install
 	// through its sh launcher on Linux Node, where an update would rebuild it with Linux npm.
 	const entrypointPath = marker.entrypoint?.path;
 	if (
@@ -121,7 +121,7 @@ async function runManagedNpmCi(stageDir: string): Promise<void> {
 
 /**
  * Environment for the managed release smoke test, with the Node.js running this update
- * first on PATH. On Windows the managed launcher runs Pi on the installer's standalone
+ * first on PATH. On Windows the managed launcher runs A-Pi on the installer's standalone
  * Node without changing PATH, so the release's `node_modules/.bin` shim may otherwise
  * run an older system Node that cannot load the new release.
  */
@@ -146,11 +146,11 @@ function verifyManagedRelease(releaseDir: string, expectedVersion: string): void
 	});
 	if (result.error || result.status !== 0) {
 		const reason = result.error?.message || result.stderr.trim() || `exit code ${result.status ?? "unknown"}`;
-		throw new Error(`Could not verify managed Pi ${expectedVersion}: ${reason}`);
+		throw new Error(`Could not verify managed A-Pi ${expectedVersion}: ${reason}`);
 	}
 	const installedVersion = result.stdout.trim();
 	if (installedVersion !== expectedVersion) {
-		throw new Error(`Managed Pi smoke test returned version ${installedVersion}; expected ${expectedVersion}.`);
+		throw new Error(`Managed A-Pi smoke test returned version ${installedVersion}; expected ${expectedVersion}.`);
 	}
 }
 
@@ -229,7 +229,7 @@ async function runManagedSelfUpdate(managedRoot: string, version: string): Promi
 		releaseLock = await lockfile.lock(join(managedRoot, "update"), { realpath: false });
 	} catch (error: unknown) {
 		if (error instanceof Error && "code" in error && error.code === "ELOCKED") {
-			throw new Error("Another managed Pi update is already running.");
+			throw new Error("Another managed A-Pi update is already running.");
 		}
 		throw error;
 	}
@@ -322,7 +322,7 @@ function getPackageCommandUsage(command: PackageCommand): string {
 		case "remove":
 			return `${APP_NAME} remove <source> [-l] [--approve|--no-approve]`;
 		case "update":
-			return `${APP_NAME} update [source|self|pi] [--self|--extensions|--models|--all] [--extension <source>] [--approve|--no-approve] [--force]`;
+			return `${APP_NAME} update [source|self|a-pi] [--self|--extensions|--models|--all] [--extension <source>] [--approve|--no-approve] [--force]`;
 		case "list":
 			return `${APP_NAME} list [--approve|--no-approve]`;
 	}
@@ -390,24 +390,24 @@ Examples:
 			console.log(`${chalk.bold("Usage:")}
   ${getPackageCommandUsage("update")}
 
-Update pi, installed packages, or model catalogs.
+Update a-pi, installed packages, or model catalogs.
 
 Options:
-  --self                  Update pi only (default when no target is given)
+  --self                  Update a-pi only (default when no target is given)
   --extensions            Update installed packages only
   --models                Refresh model catalogs only
-  --all                   Update pi and installed packages
+  --all                   Update a-pi and installed packages
   --extension <source>    Update one package only
   -a, --approve           Trust project-local files for this command
   -na, --no-approve       Ignore project-local files for this command
-  --force                 Reinstall pi even if the current version is latest
+  --force                 Reinstall a-pi even if the current version is latest
 
 Short forms:
-  ${APP_NAME} update                Update pi only
-  ${APP_NAME} update --all          Update pi and all extensions
+  ${APP_NAME} update                Update a-pi only
+  ${APP_NAME} update --all          Update a-pi and all extensions
   ${APP_NAME} update --models       Refresh model catalogs only
   ${APP_NAME} update <source>       Update one package
-  ${APP_NAME} update pi             Update pi only (self works as alias to pi)
+  ${APP_NAME} update a-pi           Update a-pi only (self works as alias to a-pi)
 `);
 			return;
 
@@ -584,7 +584,7 @@ function parsePackageCommand(args: string[]): PackageCommandOptions | undefined 
 			}
 			updateTarget = { type: "extensions", source: extensionFlagSource };
 		} else if (source) {
-			const sourceIsSelf = source === "self" || source === "pi";
+			const sourceIsSelf = source === "self" || source === "a-pi";
 			if (sourceIsSelf) {
 				updateTarget = extensionsFlag ? { type: "all" } : { type: "self" };
 			} else {
@@ -794,7 +794,7 @@ async function runConfiguredSelfUpdate(argv: string[], plan: SelfUpdatePlan): Pr
 		return;
 	}
 	// Exit code 0 does not prove an update. Wrappers such as mise or Nix install each version into a
-	// new directory and leave this installation untouched, so fall back to the pi on PATH.
+	// new directory and leave this installation untouched, so fall back to the a-pi on PATH.
 	const change = detectInstallChange();
 	const installedVersion =
 		change?.kind === "updated" && change.version === plan.version ? change.version : readVersionOnPath();
@@ -809,7 +809,7 @@ async function runConfiguredSelfUpdate(argv: string[], plan: SelfUpdatePlan): Pr
 	);
 }
 
-/** Version printed by `pi --version` as resolved from PATH, the pi the user runs next. */
+/** Version printed by `a-pi --version` as resolved from PATH, the a-pi the user runs next. */
 function readVersionOnPath(): string | undefined {
 	// PI_PACKAGE_DIR points at this installation and would make the new pi report the old version.
 	const { PI_PACKAGE_DIR: _, ...env } = process.env;
@@ -844,7 +844,7 @@ function getInstalledLauncherPath(packageName: string): string | undefined {
 }
 
 /**
- * The launcher's shebang when the user changed it to run pi on Bun (`#!/usr/bin/env bun`).
+ * The launcher's shebang when the user changed it to run a-pi on Bun (`#!/usr/bin/env bun`).
  * A Bun global install keeps the published `#!/usr/bin/env node`, so such users edit it, and
  * `bun install -g` replaces the file on every update.
  */

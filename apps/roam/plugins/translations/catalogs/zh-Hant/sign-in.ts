@@ -17,8 +17,8 @@ export const catalog = {
 		signingIn: "登入中…",
 		linkUsed: "此連結已用完或已過期。",
 		stillSignedIn: (name: string) => `您已經以${spaced(name)}的身分登入。`,
-		nextTime: (address: string) => `下次請在 ${address} 開啟 Pi：這個瀏覽器會保持登入。`,
-		continueToPi: "前往 Pi",
+		nextTime: (address: string) => `下次請在 ${address} 開啟 A-Pi：這個瀏覽器會保持登入。`,
+		continueToPi: "前往 A-Pi",
 		yourName: "您的名稱",
 		yourNameHint: "此處其他人會看到的名稱。",
 		join: "加入",
@@ -29,12 +29,13 @@ export const catalog = {
 		refusedGroupGone: "此連結要將您加入的群組已不存在。請向傳送連結的人索取新的連結。",
 		linkFailed: "發生錯誤。請重新載入頁面再試一次。",
 		ownerNotSignedOut: "無法在此登出擁有者。",
-		noAccess: (owner: string) => `您沒有此 Pi 的存取權。請向${spaced(owner)}要求共用此 Pi。`,
-		relayedSignInFailed: "無法讓您登入此 Pi。請重新載入再試一次。",
+		noAccess: (owner: string) => `您沒有此 A-Pi 的存取權。請向${spaced(owner)}要求共用此 A-Pi。`,
+		relayedSignInFailed: "無法讓您登入此 A-Pi。請重新載入再試一次。",
 		signInAnotherDevice: "登入另一部裝置",
 		signInAnotherBrowser: "登入這部裝置上的另一個瀏覽器",
 		deviceLinkHint: "一次性連結可讓另一個瀏覽器或裝置以您的身分登入。請在該處開啟連結，或掃描它的 QR 碼。",
-		deviceLinkHere: "一次性連結可讓另一個瀏覽器以您的身分登入，但僅限這部裝置：此 Pi 沒有其他裝置能連線的主機名稱。",
+		deviceLinkHere:
+			"一次性連結可讓另一個瀏覽器以您的身分登入，但僅限這部裝置：此 A-Pi 沒有其他裝置能連線的主機名稱。",
 		newDeviceLink: "建立新連結",
 		deviceLinkOpen: (until: number) =>
 			`請在 ${formatTime(until, UNTIL)} 之前於另一部裝置上開啟此連結。連結只能使用一次；建立新連結後，舊連結即失效。`,
@@ -45,6 +46,6 @@ export const catalog = {
 		deviceLinkExpired: "連結已過期。請建立新的連結。",
 		copy: "複製",
 		linkNoAddress:
-			"登入連結需要此 Pi 自己的網址，但此頁面是透過中繼連線的。請為 Pi 設定公開網址，或在 Pi 執行的地方建立連結。",
+			"登入連結需要此 A-Pi 自己的網址，但此頁面是透過中繼連線的。請為 A-Pi 設定公開網址，或在 A-Pi 執行的地方建立連結。",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

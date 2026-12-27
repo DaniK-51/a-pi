@@ -43,7 +43,7 @@ export type BackupUploaderOptions = {
 	readonly store: ChordStore;
 	/** Its store's name at the target: the session's id, or the server store's name (`server-backup.ts`). */
 	readonly name: string;
-	/** This Pi server's device (`SessionBackup.device`), the one its slots carry. */
+	/** This A-Pi server's device (`SessionBackup.device`), the one its slots carry. */
 	readonly device: DeviceId;
 	/** Where the store's slots are created: only `putBatch` (an upload never reads the target). */
 	readonly remote: SessionSyncUploader;
@@ -132,13 +132,13 @@ export class BackupUploader {
 		this.#report({ kind: "uploading" }, await this.#synced(name, context));
 		let result = await this.#upload(name, context);
 		if (result.type === "remote_empty") {
-			// The backup was deleted at the target, maybe while this Pi was offline, so nothing cleared the bookmark:
+			// The backup was deleted at the target, maybe while this A-Pi was offline, so nothing cleared the bookmark:
 			// start over, the whole store from the start.
 			await this.#state.delete(name, context);
 			result = await this.#upload(name, context);
 		}
 		if (result.type === "diverged" && name === this.#options.name) {
-			// Another Pi continued the session first: this store goes up whole as a copy, both histories kept.
+			// Another A-Pi continued the session first: this store goes up whole as a copy, both histories kept.
 			name = await this.#copy(context);
 			result = await this.#upload(name, context);
 		}
@@ -218,7 +218,7 @@ export class BackupUploader {
 	}
 
 	/**
-	 * Stops uploads until the worker starts again: retrying cannot fix it (another Pi wrote the history, the target
+	 * Stops uploads until the worker starts again: retrying cannot fix it (another A-Pi wrote the history, the target
 	 * refused a body for good or cannot work, the store lost what it uploaded). The commits stay in the outbox.
 	 */
 	#stop(state: BackupState, synced: number | undefined): void {

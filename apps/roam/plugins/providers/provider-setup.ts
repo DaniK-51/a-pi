@@ -49,7 +49,7 @@ export function serveProviderSetup(host: FacetHost<PiRoamPrincipal>): void {
 		const keeper = self.get(ModelsKeeper, {});
 		const config = self.liveQuery(store.configs.one, { provider }, { first: 1 });
 		const state = self.follow(configFile(self, ModelsFile).attach);
-		// Who keeps the thing and the Pi's id (its kept id's workspace), read once before the object is live.
+		// Who keeps the thing and the A-Pi's id (its kept id's workspace), read once before the object is live.
 		const opened = self.open(
 			async (context) => ({
 				kept: await things.keptOf({ thing: provider }, context),
@@ -105,7 +105,7 @@ export type KeptInputs = {
 export type FileSetup = Extract<EffectiveSetup, { kind: "file" }>;
 
 /**
- * Kept model provider `provider`'s setup in the Pi `pi` from `inputs`: its entry at its declaration's layer in the
+ * Kept model provider `provider`'s setup in the A-Pi `pi` from `inputs`: its entry at its declaration's layer in the
  * state now while the keeper's `settled` holds it (its entry still wins and was applied), else `pending`. Its revision
  * is `last`'s (the file setup made last) when the entry and its layer are the same, field by field, else a new one.
  */
@@ -140,7 +140,7 @@ const PENDING: EffectiveSetup = { kind: "pending", reason: messages.message("kep
 /** Each declarations array the keeper published, by the id of the thing each declaration keeps (made once per array). */
 const byThing = new WeakMap<readonly KeptDeclaration[], ReadonlyMap<ThingId, KeptDeclaration>>();
 
-/** The keeper's declarations `declarations` by the id of the thing each keeps in the Pi `pi`: one keyed read a provider. */
+/** The keeper's declarations `declarations` by the id of the thing each keeps in the A-Pi `pi`: one keyed read a provider. */
 function declaredBy(declarations: readonly KeptDeclaration[], pi: WorkspaceId): ReadonlyMap<ThingId, KeptDeclaration> {
 	let found = byThing.get(declarations);
 	if (found === undefined) {

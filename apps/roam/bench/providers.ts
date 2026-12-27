@@ -1,6 +1,6 @@
 // The model providers' numbers (ERNDL-1260, its description's "Numbers"), on the providers plugin's server facet over
 // the things plugin's test host (`plugins/providers/test/server-world.ts`), with a-pi-ai's real model lists: model
-// providers of built-in kinds (Anthropic, OpenAI, Google, OpenRouter, Groq) made in Pi by a person signing in with an
+// providers of built-in kinds (Anthropic, OpenAI, Google, OpenRouter, Groq) made in A-Pi by a person signing in with an
 // API key, so every session's agent below gets them (agents Use at Participant: what comes down to a session's
 // agents). Holds run on the server's host as each session's worker (a root scope with that principal), as the providers
 // plugin's tests hold them. Measured:
@@ -44,7 +44,7 @@ import { ModelProviderModels } from "../plugins/providers/own.ts";
 import { type Person, type ProvidersServer, providersServer } from "../plugins/providers/test/server-world.ts";
 import { benchResults } from "./support/result.ts";
 
-/** The kinds of the model providers made in Pi, in order: the 1-provider rows use the first. */
+/** The kinds of the model providers made in A-Pi, in order: the 1-provider rows use the first. */
 const KINDS = ["anthropic", "openai", "google", "openrouter", "groq"].map(
 	(id) => builtInModelProviders().find(({ name }) => name === `pi.providers.${id}`)!,
 );
@@ -115,7 +115,7 @@ async function main(): Promise<void> {
 	await results.write();
 }
 
-/** A providers server whose Pi has `count` model providers (the first `count` of `KINDS`), made by Ann. */
+/** A providers server whose A-Pi has `count` model providers (the first `count` of `KINDS`), made by Ann. */
 async function piWith(count: number): Promise<ProvidersServer & { readonly ann: Person; readonly made: ProviderId[] }> {
 	const s = await providersServer();
 	const ann = await s.person("Ann");

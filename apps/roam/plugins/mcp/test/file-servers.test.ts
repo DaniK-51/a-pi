@@ -21,7 +21,7 @@
 // made stale while it ran (its switch turned off) is dropped, never reused. A switch turned off (or the hold lost)
 // withdraws a place's servers at once, before any await: none listed, a call refused, also one waiting out a connect
 // or a tool's call waiting for its first listing; an attempt still finding its environment starts no program, nor does
-// a place that read under switches that went off while it found its environment. A lock on Pi's MCP files gating
+// a place that read under switches that went off while it found its environment. A lock on A-Pi's MCP files gating
 // it while a read is under way (the worker's hold lost): the held read, released, starts nothing; in force with the
 // machine file off, only the project's servers run.
 
@@ -85,7 +85,7 @@ beforeEach(async () => {
 	process.env.HOME = join(folder, "home");
 	pids = join(folder, "pids");
 	await mkdir(pids);
-	await mkdir(join(folder, "home/.config/pi"), { recursive: true });
+	await mkdir(join(folder, "home/.config/a-pi"), { recursive: true });
 	work = await workIn("work");
 	locations = { [ROOT_CONVERSATION]: work };
 	withdrawn = false;
@@ -176,13 +176,13 @@ function fake(more: readonly string[] = [], extra: object = {}): object {
 
 /** Writes the machine's file with `servers`. */
 async function machineFile(servers: Record<string, object>): Promise<void> {
-	await writeFile(join(folder, "home/.config/pi/mcp.json"), JSON.stringify({ mcpServers: servers }));
+	await writeFile(join(folder, "home/.config/a-pi/mcp.json"), JSON.stringify({ mcpServers: servers }));
 }
 
 /** Writes the project's file at `location` with `servers`. */
 async function projectFile(location: Location, servers: Record<string, object>): Promise<void> {
-	await mkdir(join(location.folder, ".pi"), { recursive: true });
-	await writeFile(join(location.folder, ".pi/mcp.json"), JSON.stringify({ mcpServers: servers }));
+	await mkdir(join(location.folder, ".a-pi"), { recursive: true });
+	await writeFile(join(location.folder, ".a-pi/mcp.json"), JSON.stringify({ mcpServers: servers }));
 }
 
 /** The process ids of the fake servers started so far. */
@@ -332,7 +332,7 @@ describe("a server of the machine's mcp.json", () => {
 		assert.deepEqual(files.runsAt(work), []);
 		await machineFile({ fake: fake() });
 		await connected("fake");
-		await rm(join(folder, "home/.config/pi/mcp.json"));
+		await rm(join(folder, "home/.config/a-pi/mcp.json"));
 		await running(0);
 		assert.deepEqual(files.runsAt(work), []);
 	});
@@ -353,7 +353,7 @@ describe("a server of the machine's mcp.json", () => {
 			read?.problems[0]?.reason ?? "",
 			/"headers" is refused: a file doesn't choose where a credential goes/,
 		);
-		await writeFile(join(folder, "home/.config/pi/mcp.json"), "{ not json");
+		await writeFile(join(folder, "home/.config/a-pi/mcp.json"), "{ not json");
 		const broken = await placeState(
 			work,
 			(now) => now.kind === "read" && now.files[0]?.problems[0]?.reason === "not valid JSON",
@@ -471,7 +471,7 @@ describe("a switch turned off", () => {
 	});
 });
 
-describe("a lock on Pi's MCP files", () => {
+describe("a lock on A-Pi's MCP files", () => {
 	it("drops a read held across its gate: released, it starts nothing; in force with the machine file off, only the project's run", async () => {
 		await machineFile({ fake: fake() });
 		await projectFile(work, { local: fake() });
@@ -483,7 +483,7 @@ describe("a lock on Pi's MCP files", () => {
 			(held) => held > 0,
 		);
 		holdReads = undefined;
-		// The lock requested: Pi's MCP files gated, the worker's hold on them lost while the read waits.
+		// The lock requested: A-Pi's MCP files gated, the worker's hold on them lost while the read waits.
 		files.want(undefined);
 		gate.resolve();
 		await placeState(work, (state) => state.kind === "off");

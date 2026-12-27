@@ -1,5 +1,5 @@
-// An address of the page's own as someone else reaches it (`usePublicHref`, target §10): under the Pi's public base when
-// a plugin names one (`PublicBase`: a relay's page of the Pi, a host name's origin), so an owner on a loopback address
+// An address of the page's own as someone else reaches it (`usePublicHref`, target §10): under the A-Pi's public base when
+// a plugin names one (`PublicBase`: a relay's page of the A-Pi, a host name's origin), so an owner on a loopback address
 // copies a link others can open.
 
 import { useHeld } from "@danik-51/a-pi-roam/v1/web";
@@ -8,9 +8,9 @@ import { PublicBase } from "./public-base.ts";
 
 /**
  * `href` (a link's, `useLinks().href`) as an absolute address to hand to someone else, as a function: an absolute one as
- * it is (under a framing host's link base); a path under the Pi's public base while one is named (after it, as a link
+ * it is (under a framing host's link base); a path under the A-Pi's public base while one is named (after it, as a link
  * base takes a path: `/` is the base itself), else at the page's origin. `undefined` until `PublicBase` answered
- * (loading, failed or unavailable): a path made then could name the page's local address on a Pi that has a public
+ * (loading, failed or unavailable): a path made then could name the page's local address on an A-Pi that has a public
  * one, so a caller offers no copy meanwhile. The function stays the same while the base does.
  */
 export function usePublicHref(): ((href: string) => string) | undefined {

@@ -1,7 +1,7 @@
 // The app's updater (ERNDL-1388; the design is ERNDL-1219, "Update"): runs the effects of its state machine
 // (UpdateState in Pi.Core) with Windows' package manager, on the window's dispatcher, one event at a time. Only a
 // packaged app updates (AppPackage): a development build runs unpackaged and has none, as does a package made without
-// a feed. The channel's feed is the address in the `Pi.appinstaller` the package carries: each channel's build carries
+// a feed. The channel's feed is the address in the `A-Pi.appinstaller` the package carries: each channel's build carries
 // its own channel file (Package/pack.ps1, ERNDL-1387).
 //
 // - Check: the app reads the feed itself, at most UpdateFeed.MaxLength bytes of it, all within 30 s: Windows'
@@ -16,7 +16,7 @@
 //   activated if the packages are currently in use", Microsoft's reference): Windows fetches the changed blocks, checks
 //   the signature and the hashes and stages the package, and registers it when the app next starts, so it installs on
 //   quit. Without the option, an update while the app runs fails 0x80073D02 (measured).
-// - Restart to Update: `RegisterApplicationRestart("--updated")`, with the Pi the app shows named again (`--pi` or
+// - Restart to Update: `RegisterApplicationRestart("--updated")`, with the Pi the app shows named again (`--a-pi` or
 //   `--dir`, PiChoice in Pi.Core), so the new version shows the same Pi (the reference: "if the application is being
 //   updated and requires a restart, the application is restarted automatically"; its "only ... if it has been running
 //   for a minimum of 60 seconds" does not hold for an update: measured, an app 12 s old was started again), then
@@ -90,7 +90,7 @@ sealed partial class Updater
 	public static Updater? Start(DispatcherQueue queue, Action<UpdateMachine> changed, PiChoice choice)
 	{
 		if (AppPackage.Current is not { } package ||
-			Bounded(Path.Combine(package.InstalledPath, "Pi.appinstaller"), UpdateFeed.MaxLength) is not { } text ||
+			Bounded(Path.Combine(package.InstalledPath, "A-Pi.appinstaller"), UpdateFeed.MaxLength) is not { } text ||
 			UpdateFeed.Address(text) is not { } feed)
 			return null;
 		var updater = new Updater(queue, changed, choice, package, feed);

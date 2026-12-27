@@ -171,21 +171,21 @@ const ArchivedRows = thingsPlugin.local("archived-rows", {
 	members: { rows: ArchivedRowOrder },
 });
 
-/** Every open invite link in the Pi, for one owner (`AllInviteLinks`). */
+/** Every open invite link in the A-Pi, for one owner (`AllInviteLinks`). */
 const PiLinkRows = thingsPlugin.local("pi-link-rows", {
 	version: 1,
 	params: { callerKey: CallerKey },
 	members: { rows: PiLinkRowOrder },
 });
 
-/** Every group in the Pi, for one owner (`AllGroups`). */
+/** Every group in the A-Pi, for one owner (`AllGroups`). */
 const PiGroupRows = thingsPlugin.local("pi-group-rows", {
 	version: 1,
 	params: { callerKey: CallerKey },
 	members: { rows: PiGroupRowOrder },
 });
 
-/** Every person in the Pi, for one owner (`AllPeople`). */
+/** Every person in the A-Pi, for one owner (`AllPeople`). */
 const PiPersonRows = thingsPlugin.local("pi-person-rows", {
 	version: 1,
 	params: { callerKey: CallerKey },
@@ -858,8 +858,8 @@ function admitPresent(
 }
 
 /**
- * `ThingsList`'s admission: `admitPresent`'s, where `""` (`PI_WORKSPACE`) is Pi, whatever its id, as `Workspace`'s
- * (the World resolves it for `Gives`, whose answer is keyed by Pi's id, and files the list's rows at Pi's).
+ * `ThingsList`'s admission: `admitPresent`'s, where `""` (`PI_WORKSPACE`) is A-Pi, whatever its id, as `Workspace`'s
+ * (the World resolves it for `Gives`, whose answer is keyed by A-Pi's id, and files the list's rows at A-Pi's).
  */
 function admitPresentAtHeld(
 	{ workspace }: { readonly workspace: WorkspaceId },

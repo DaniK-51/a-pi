@@ -18,7 +18,7 @@ export const catalog = {
 		loading: "불러오는 중…",
 		refresh: "새로 고침",
 		nowhere: "이 대화는 작업하는 폴더가 없어 보여 줄 변경 사항이 없습니다.",
-		noRepository: (folder: string) => `${folder}은(는) 이 Pi가 읽을 수 있는 저장소에 속하지 않습니다.`,
+		noRepository: (folder: string) => `${folder}은(는) 이 A-Pi가 읽을 수 있는 저장소에 속하지 않습니다.`,
 		noBackend: "켜진 버전 관리 플러그인이 없습니다. 플러그인에서 Git을 켜세요.",
 		branchBase: (base: string) => `→ ${base}`,
 		detached: "분리됨",

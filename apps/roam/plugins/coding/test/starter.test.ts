@@ -1,8 +1,8 @@
-// Pi opening with the coding app (`starter.ts`): at the coding plugin's first start in a Pi its pass sets Pi's Opens
+// A-Pi opening with the coding app (`starter.ts`): at the coding plugin's first start in an A-Pi its pass sets A-Pi's Opens
 // with to the coding app while it is `null`, keeps any other view or app (the owner's choice), and writes its record
-// either way, so a later start changes nothing: Pi's Opens with changed afterwards (in Pi's Settings) is kept across a
-// restart. A Pi in use the plugin is installed into gets the same rule. No workspace is made. On a fresh Pi's page
-// home's tiles list Coding, opening the app rooted at Pi.
+// either way, so a later start changes nothing: A-Pi's Opens with changed afterwards (in A-Pi's Settings) is kept across a
+// restart. An A-Pi in use the plugin is installed into gets the same rule. No workspace is made. On a fresh A-Pi's page
+// home's tiles list Coding, opening the app rooted at A-Pi.
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
@@ -34,7 +34,7 @@ import { StarterStore, starterPass } from "../starter.ts";
 /** The coding plugin's name. */
 const NAME = ids.plugin("pi.coding");
 
-/** The coding plugin's facet without its starter: its kind alone, as before the plugin first started in this Pi. */
+/** The coding plugin's facet without its starter: its kind alone, as before the plugin first started in this A-Pi. */
 const KINDS_ONLY: Facet<PiRoamPrincipal> = defineFacet((host) => serveProject(host));
 
 /** The coding app, as an Opens with names it. */
@@ -55,7 +55,7 @@ async function serverWith(facet: Facet<PiRoamPrincipal>): Promise<SessionsServer
 	return s;
 }
 
-/** Whether Pi's record is written. */
+/** Whether A-Pi's record is written. */
 async function decided(server: SessionsServer): Promise<boolean> {
 	const store = await server.n.host.get(StarterStore, {}, context);
 	return (await store.decided.one.page({ pi: server.n.pi }, 1, context)).items.length > 0;
@@ -67,13 +67,13 @@ async function startCoding(server: SessionsServer): Promise<void> {
 	await eventually(() => decided(server), Boolean);
 }
 
-/** Pi's Opens with now. */
+/** A-Pi's Opens with now. */
 function piOpensWith(server: SessionsServer): Promise<OpensWith | undefined> {
 	return opensWithOf(server.n.things, server.n.pi, context);
 }
 
-describe("Pi opening with the coding app", () => {
-	it("is set once on a fresh Pi, with the record, and no workspace is made", async () => {
+describe("A-Pi opening with the coding app", () => {
+	it("is set once on a fresh A-Pi, with the record, and no workspace is made", async () => {
 		const server = await serverWith(codingServer);
 		await starterOpensWith(server.n.things, server.n.pi, context);
 		await eventually(() => decided(server), Boolean);
@@ -94,14 +94,14 @@ describe("Pi opening with the coding app", () => {
 		assert.equal(await piOpensWith(server), null);
 	});
 
-	it("is set in a Pi in use the plugin is installed into, while Pi opens with nothing", async () => {
+	it("is set in an A-Pi in use the plugin is installed into, while A-Pi opens with nothing", async () => {
 		const server = await serverWith(KINDS_ONLY);
 		assert.equal(await piOpensWith(server), null);
 		await startCoding(server);
 		assert.deepEqual(await piOpensWith(server), CODING);
 	});
 
-	it("keeps another view or app a Pi in use opens with, the record written all the same", async () => {
+	it("keeps another view or app an A-Pi in use opens with, the record written all the same", async () => {
 		for (const mine of [
 			{ kind: "view", view: ids.view("pi.markdown-documents.document") },
 			{ kind: "app", app: ids.view("acme.board.app") },
@@ -116,10 +116,10 @@ describe("Pi opening with the coding app", () => {
 	});
 });
 
-describe("a fresh Pi's coding app on the page", { skip: BROWSER_SKIP }, () => {
+describe("a fresh A-Pi's coding app on the page", { skip: BROWSER_SKIP }, () => {
 	for (const viewport of [DESKTOP, PHONE]) {
 		const form = viewport.phone ? "phone" : "desktop";
-		it(`is among the owner's app tiles at home and opens rooted at Pi (${form})`, async () => {
+		it(`is among the owner's app tiles at home and opens rooted at A-Pi (${form})`, async () => {
 			let pi = "";
 			const page = await openPage(
 				{
@@ -144,7 +144,7 @@ describe("a fresh Pi's coding app on the page", { skip: BROWSER_SKIP }, () => {
 				await page.open("/");
 				const tile = `[data-home-app] [data-app-tile="coding"]`;
 				await browser.wait(`document.querySelector(${JSON.stringify(tile)}) !== null`);
-				// On a fresh Pi the tile asks for a provider before opening Coding (`plugins/home/test/home-app.test.ts`).
+				// On a fresh A-Pi the tile asks for a provider before opening Coding (`plugins/home/test/home-app.test.ts`).
 				assert.equal(await browser.text(tile), "Coding");
 				await page.open("/?app=pi.coding.app");
 				if (viewport.phone) {

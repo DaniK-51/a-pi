@@ -276,7 +276,7 @@ class Session {
 }
 
 /**
- * One connection to a a-pi-env daemon: started lazily on the first request and started again after it is lost. Requests
+ * One connection to an a-pi-env daemon: started lazily on the first request and started again after it is lost. Requests
  * in flight when it is lost fail with code `unknown`; for mutations their outcome is then unknown.
  */
 export class Connection {

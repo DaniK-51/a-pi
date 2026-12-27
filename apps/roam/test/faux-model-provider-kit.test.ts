@@ -1,6 +1,6 @@
 // The test model provider kind (`/v1/testing`'s `TEST_MODEL_PROVIDER`, `pi.test-model-provider.faux`) against
 // `ModelProvider`'s contract test kit (`modelProviderCases`): made by the owner in a session's place, held by the
-// owner (Manage), a Viewer of Pi and the session's agents; a person let in nowhere is refused. Its models have no live
+// owner (Manage), a Viewer of A-Pi and the session's agents; a person let in nowhere is refused. Its models have no live
 // catalog: `modelsRefreshedAt` `none`, `refreshModels` refused.
 
 import { BACKGROUND_CONTEXT as context, sessionOf } from "@danik-51/a-pi-roam/v1";

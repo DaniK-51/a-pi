@@ -1,4 +1,4 @@
-// Pi's session defaults from the Pi's own `pi.json` across a reload of the sessions plugin (a real edit and apply,
+// A-Pi's session defaults from the A-Pi's own `pi.json` across a reload of the sessions plugin (a real edit and apply,
 // `kindE2E`): a field pushed before the reload, then changed by a person, stands after it (its record outlasts the
 // reload, so the new registration's step pushes nothing again), and a field the file adds after the reload is pushed
 // through the new registration's hooks.
@@ -23,23 +23,23 @@ import { eventually } from "../../../test/until.ts";
  */
 const BUILDS = { timeout: 600_000 };
 
-describe("Pi's session defaults from the files, across a reload of the sessions plugin", () => {
+describe("A-Pi's session defaults from the files, across a reload of the sessions plugin", () => {
 	it("keep a person's change of a pushed field, and push a field the file adds after the reload", BUILDS, async () => {
 		const e = await kindE2E(["sessions"], context, [], { leaveOut: harnessBuiltIns(), bases: "installed" });
 		try {
 			const { t } = e;
 			const one = await t.host.get(OneThing, { kind: SessionDefaultsKind.name }, context);
 			const defaults = ids.thing(
-				await until(one.thing, (id) => id !== "", within("Pi's session defaults", context)),
+				await until(one.thing, (id) => id !== "", within("A-Pi's session defaults", context)),
 			);
 			one.release();
-			/** Pi's defaults as stored, read through the hooks registered now. */
+			/** A-Pi's defaults as stored, read through the hooks registered now. */
 			const stored = async () =>
 				(await (await valueHooksOf(t.host, SessionDefaultsKind.name)).read(defaults)) as {
 					readonly shared: boolean;
 					readonly location: unknown;
 				};
-			/** Writes the Pi's own `pi.json` with session defaults `value`. */
+			/** Writes the A-Pi's own `pi.json` with session defaults `value`. */
 			const file = (value: object) =>
 				writeFile(
 					join(t.dataDir, "pi.json"),

@@ -62,7 +62,7 @@ const CARD = '[data-transcript-entry="pi.things.request"]';
 const PLACEHOLDER = "Agent sent a request";
 const FORMS = [{ name: "request-types", facet: requestTypes }];
 
-/** Someone else who may answer: an Admin of Pi. */
+/** Someone else who may answer: an Admin of A-Pi. */
 async function admin({ pi, someone, role }: CodingTree, name: string) {
 	const person = await someone(name);
 	await role(pi, "admin", { person });
@@ -413,7 +413,7 @@ describe("a Role request, which elevations replaced", () => {
 });
 
 describe("an elevation asked for", () => {
-	/** Deploy fix's agents asking for Admin at p3, read by an Admin of Pi; Ben may approve it too. */
+	/** Deploy fix's agents asking for Admin at p3, read by an Admin of A-Pi; Ben may approve it too. */
 	const elevation = (options: Options = {}, more?: (world: CodingTree) => Promise<void>) =>
 		inboxPage({ conversations: true, ...options }, async (world) => {
 			const ben = await admin(world, "Ben");

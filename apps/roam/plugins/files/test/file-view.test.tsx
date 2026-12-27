@@ -1,6 +1,6 @@
 // The file card (`file-view.tsx`) in a page, over a `Files` of the test's own: Download saves through a download
 // link and leaves the page where it is; a Download answered after its card went saves nothing (page audit round 2, P5:
-// it navigated Pi to the address, a 404 replacing Pi); the size is in Pi's language, not the browser's (P7), beside
+// it navigated A-Pi to the address, a 404 replacing A-Pi); the size is in A-Pi's language, not the browser's (P7), beside
 // the type the name says (another plugin's too, `FileTypes`); a Markdown file is rendered first, its source the other
 // choice of its viewers' menu; a line asked (`AskedLines`) is marked in the file's text, a Markdown file showing its
 // source for it, and the ask is done once the mark showed (scrolled into sight: the browser's); the File pane's "…" menu
@@ -101,7 +101,7 @@ describe("the file card", () => {
 		assert.deepEqual(page.errors, []);
 	});
 
-	it("says the size in Pi's language", async () => {
+	it("says the size in A-Pi's language", async () => {
 		const { files } = machine();
 		page.render(<FileView entry={ENTRY} files={files} machine={MACHINE} />);
 		await page.screen.findByText("1.5 kB · text/plain");

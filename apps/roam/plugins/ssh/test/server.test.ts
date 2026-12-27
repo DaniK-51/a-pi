@@ -8,9 +8,9 @@
 // connection is refused to a person who may not make (or edit) the host, and this machine's setup to all but owners;
 // tests asked at once start in the order they came.
 // `SshTargets` admits only a session's agent with Work there, and its first connection after a start pins the host's
-// keys again (forgetting those a Pi before the rename to Pi Roam pinned under its old alias); without `ssh-agent` a
+// keys again (forgetting those an A-Pi before the rename to A-Pi Roam pinned under its old alias); without `ssh-agent` a
 // key can't be prepared, and the error says why. Deleting the host forgets its pins (those under its alias before the
-// rename to Pi Roam too), its key in the agent and its data. A host device policy holds back (the machines' interface
+// rename to A-Pi Roam too), its key in the agent and its data. A host device policy holds back (the machines' interface
 // may not be made) gives its agent no target and its Editor no Test, nor a new host's, until the policy relaxes.
 
 import assert from "node:assert/strict";
@@ -141,7 +141,7 @@ async function owner(): Promise<Extract<PiRoamPrincipal, { kind: "person" }>> {
 /** A reference to a person's `SshDraft`. */
 type Draft = Reference<typeof SshDraft>;
 
-/** Runs `fn` with `person`'s own `SshDraft` in `where` (Pi by default), of a make or of host `machine`'s Settings. */
+/** Runs `fn` with `person`'s own `SshDraft` in `where` (A-Pi by default), of a make or of host `machine`'s Settings. */
 function drafting<T>(
 	person: PiRoamPrincipal,
 	fn: (draft: Draft, ctx: Ctx<PiRoamPrincipal>) => Promise<T>,
@@ -212,7 +212,7 @@ function blobOf(publicKey: string): string {
 	return publicKey.split(" ").slice(0, 2).join(" ");
 }
 
-/** The pins Pi's known-hosts file holds for SSH host `box` (each as type and key). */
+/** The pins A-Pi's known-hosts file holds for SSH host `box` (each as type and key). */
 async function pins(box: SshHostId): Promise<string[]> {
 	const text = await readFile(join(dataDir, "ssh", "known_hosts"), "utf8").catch(() => "");
 	return text
@@ -231,7 +231,7 @@ async function vaulted(box: SshHostId, token: string): Promise<string | undefine
 }
 
 describe("secrets come staged", () => {
-	it("Pi's key: staged before the host exists, its private key into the vault at the make, only a handle in the input", async () => {
+	it("A-Pi's key: staged before the host exists, its private key into the vault at the make, only a handle in the input", async () => {
 		const ann = await k.person("Ann");
 		const staged = await drafting(ann, (draft, ctx) => draft.stageManagedKey(ctx));
 		assert.match(staged.publicKey, /^ssh-ed25519 /);
@@ -326,7 +326,7 @@ describe("this machine's SSH setup", () => {
 describe("Edit", () => {
 	it("gives an Editor the address, the sign-in and the fingerprints; a person with Use only gets none", async () => {
 		const ann = await k.person("Ann");
-		// Bob an Editor of a place below Pi alone: Use is read there (Editor), Edit capped (Participant from below).
+		// Bob an Editor of a place below A-Pi alone: Use is read there (Editor), Edit capped (Participant from below).
 		const place = await k.workspace(ids.session("s7"));
 		const bob = await k.person("Bob", place);
 		const handle = await drafting(ann, (draft, ctx) => draft.stagePassword({ password: "pw", use: "signIn" }, ctx));
@@ -342,7 +342,7 @@ describe("Edit", () => {
 
 	it("refuses a new host without newly trusted keys, replaces the pins at once with them", async () => {
 		const ann = await k.person("Ann");
-		// Pi's key signs a challenge and gives nothing away: it may go along to a new destination.
+		// A-Pi's key signs a challenge and gives nothing away: it may go along to a new destination.
 		const staged = await drafting(ann, (draft, ctx) => draft.stageManagedKey(ctx));
 		const box = await makeAs(ann, { kind: "managed", handle: staged.handle });
 		await k.holding(ann, k.pi, box, async (ref, ctx) => {
@@ -375,7 +375,7 @@ describe("Edit", () => {
 		const box = await makeAs(ann, { kind: "managed", handle: staged.handle }, workspace);
 		const before = (await stored(box))!;
 		const target = await targetOf(session, workspace, box);
-		assert.ok(agentKeys(target.identityAgent!).includes(blobOf(staged.publicKey)), "the agent holds Pi's key");
+		assert.ok(agentKeys(target.identityAgent!).includes(blobOf(staged.publicKey)), "the agent holds A-Pi's key");
 		const handle = await drafting(
 			ann,
 			(draft, ctx) => draft.stagePassword({ password: "pw", use: "signIn" }, ctx),
@@ -386,10 +386,10 @@ describe("Edit", () => {
 			await until(ref.signIn!, (signIn) => signIn.kind === "password", within("the new sign-in", ctx));
 		});
 		assert.ok(before.signIn.kind === "managed");
-		assert.equal(await vaulted(box, before.signIn.token), undefined, "Pi's key is gone from the vault");
+		assert.equal(await vaulted(box, before.signIn.token), undefined, "A-Pi's key is gone from the vault");
 		assert.ok(
 			!agentKeys(target.identityAgent!).includes(blobOf(staged.publicKey)),
-			"Pi's key is gone from the agent",
+			"A-Pi's key is gone from the agent",
 		);
 		assert.ok((await stored(box))!.revision > before.revision, "the revision rose");
 	});
@@ -509,9 +509,9 @@ describe("Test connection's rights", () => {
 		await stage(drafts[2]!, "signIn");
 	});
 
-	it("a draft keeps one secret per use: a form opened again finds Pi's key, staging again replaces", async () => {
+	it("a draft keeps one secret per use: a form opened again finds A-Pi's key, staging again replaces", async () => {
 		const ann = await k.person("Ann");
-		// Five forms opened and closed without a make leave one Pi's key waiting, handed out again to the sixth.
+		// Five forms opened and closed without a make leave one A-Pi's key waiting, handed out again to the sixth.
 		const keys = [];
 		for (let opened = 0; opened < 6; opened++)
 			keys.push(await drafting(ann, (draft, ctx) => draft.stageManagedKey(ctx)));
@@ -647,7 +647,7 @@ describe("the workers' targets", () => {
 			["build.example", "anna", 2222, hostKeyAlias(box)],
 		);
 		assert.equal(await readFile(target.identityFile!, "utf8"), `${staged.publicKey}\n`, "the public key file");
-		assert.equal(target.identityAgent, (await agentPaths(dataDir)).socket, "Pi's agent holds the key");
+		assert.equal(target.identityAgent, (await agentPaths(dataDir)).socket, "A-Pi's agent holds the key");
 		const hold = (principal: PiRoamPrincipal) =>
 			k.host.root(async (ctx) => (await ctx.get(SshTargets, { workspace, machine: box })).release(), context, {
 				principal,
@@ -664,7 +664,7 @@ describe("the workers' targets", () => {
 		const staged = await drafting(ann, (draft, ctx) => draft.stageManagedKey(ctx), workspace);
 		const box = await makeAs(ann, { kind: "managed", handle: staged.handle }, workspace);
 		const knownHosts = join(dataDir, "ssh", "known_hosts");
-		// The file as a Pi before the rename to Pi Roam left it: the host's pin under its old alias alone; then a start.
+		// The file as an A-Pi before the rename to A-Pi Roam left it: the host's pin under its old alias alone; then a start.
 		await writeFile(knownHosts, `p4-ssh-${box} ${OTHER_KEY}\n`);
 		assert.deepEqual(await pins(box), [], "nothing under the new alias yet");
 		await k.reload();
@@ -713,7 +713,7 @@ describe("an SSH host device policy holds back", () => {
 		const blocks = await k.host.get(ThingBlocks, { thing: box, kind: SshHost.name }, context);
 		await policy({ [Machine.name]: { make: "none" } });
 		await until(blocks.judged, ({ block }) => block?.reason === "noMake", within("held back", context));
-		// Its answer withheld: the agent's Work, the Editor's Edit and Pi's offer to make SSH hosts with it.
+		// Its answer withheld: the agent's Work, the Editor's Edit and A-Pi's offer to make SSH hosts with it.
 		await eventually(async () => {
 			const key = await refusal(targetOf(session, workspace, box));
 			if (key !== "notAgent") throw new Error(`the agent's target refused while held back: ${key}`);
@@ -732,7 +732,7 @@ describe("an SSH host device policy holds back", () => {
 	});
 });
 
-describe("Pi's agent", () => {
+describe("A-Pi's agent", () => {
 	it("missing on this machine, a key can't be prepared, and the error says so", async () => {
 		const session = ids.session("s1");
 		const workspace = await k.workspace(session);
@@ -808,7 +808,7 @@ describe("deleting", () => {
 		const box = await makeAs(ann, { kind: "managed", handle: staged.handle }, workspace);
 		const target = await targetOf(session, workspace, box);
 		assert.ok(agentKeys(target.identityAgent!).includes(blobOf(staged.publicKey)), "the agent holds the key");
-		// A pin a Pi before the rename to Pi Roam wrote, under the host's old alias.
+		// A pin an A-Pi before the rename to A-Pi Roam wrote, under the host's old alias.
 		await appendFile(target.knownHostsFile, `p4-ssh-${box} ${HOST_KEY}\n`);
 		await k.things.remove({ workspace, thing: box }, context);
 		await eventually(

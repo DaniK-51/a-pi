@@ -1,4 +1,4 @@
-// `MachineTerminals { workspace, machine }` (`machine-terminals.ts`), on Pi Roam's real server through this machine's
+// `MachineTerminals { workspace, machine }` (`machine-terminals.ts`), on A-Pi Roam's real server through this machine's
 // a-pi-env daemon. Pins: the machine rule admits (a person without Use on the machine, Read alone included, is denied,
 // and loses the hold once Use is withdrawn); a live session's terminal is listed as the session's (live), with its
 // number; a kept terminal no row holds is listed as lost, with what its tag says, and a kill ends it on the machine; a
@@ -34,7 +34,7 @@ beforeEach(async () => {
 
 afterEach(() => done(w));
 
-/** Runs `fn` with `MachineTerminals` of This device, reached from Pi, held as `who`. */
+/** Runs `fn` with `MachineTerminals` of This device, reached from A-Pi, held as `who`. */
 function onDevice<T>(
 	who: PiRoamPrincipal,
 	fn: (terminals: Reference<typeof MachineTerminals>, ctx: Ctx<PiRoamPrincipal>) => Promise<T>,
@@ -46,7 +46,7 @@ function onDevice<T>(
 	);
 }
 
-/** Gives `who` a row on This device in Pi: Editor (Use) or Participant (Read alone: they may only watch there). */
+/** Gives `who` a row on This device in A-Pi: Editor (Use) or Participant (Read alone: they may only watch there). */
 async function onDeviceRole(who: Person, role: "editor" | "participant"): Promise<void> {
 	await w.server.host.root(async (ctx) => {
 		const party = { kind: "person", person: who.person } as const;

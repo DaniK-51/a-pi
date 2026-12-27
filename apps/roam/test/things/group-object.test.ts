@@ -546,8 +546,8 @@ describe("a group view", () => {
 });
 
 describe("what a group view costs", () => {
-	it("computes, for a commit at a leaf, in proportion to that change, not to the tree a person in Pi is present in (Opus)", async () => {
-		// Pi > Org > 4 teams > 10 projects each. G has a row at Org; Pia, an Editor in Pi, has a None row at Org, so she is
+	it("computes, for a commit at a leaf, in proportion to that change, not to the tree a person in A-Pi is present in (Opus)", async () => {
+		// A-Pi > Org > 4 teams > 10 projects each. G has a row at Org; Pia, an Editor in A-Pi, has a None row at Org, so she is
 		// out there by her own None row, present nowhere G is: her view looks at Org's 45 workspaces and answers `none`.
 		const org = await plain(pi, "Org");
 		const projects: WorkspaceId[] = [];
@@ -596,8 +596,8 @@ describe("what a group view costs", () => {
 		assert.ok(perCommit <= 2, `a commit at one project computed ${perCommit} workspaces`);
 	});
 
-	it("computes, to attach and when its caller joins a group, where the caller and the group meet, not the tree a person in Pi is present in (cost audit)", async () => {
-		// Pi > Org > 4 teams > 10 projects each; Pia is put into Pi and is in 4 groups, one put into each team; G,
+	it("computes, to attach and when its caller joins a group, where the caller and the group meet, not the tree a person in A-Pi is present in (cost audit)", async () => {
+		// A-Pi > Org > 4 teams > 10 projects each; Pia is put into A-Pi and is in 4 groups, one put into each team; G,
 		// which she is not in, is put into team 2: they meet at team 2 only, where she sees it.
 		const org = await plain(pi, "Org");
 		const teams: WorkspaceId[] = [];
@@ -642,7 +642,7 @@ describe("what a group view costs", () => {
 		const joinRows = w.count(thingsPlugin.id("world-computes")) - joined;
 		kept.resolve();
 		await holds;
-		// The workspaces from Pi down to team 2, where she and G meet: none of the 45 below Org.
+		// The workspaces from A-Pi down to team 2, where she and G meet: none of the 45 below Org.
 		assert.ok(attachRows <= 4, `the attach computed ${attachRows} workspaces`);
 		assert.ok(joinRows <= 4, `a group joined computed ${joinRows} workspaces`);
 	});
@@ -664,7 +664,7 @@ describe("what a group view costs", () => {
 			{ principal: { kind: "server" } },
 		);
 		assert.equal(answer, "none");
-		// The group's row, Pia's person and groups, her lines and the group's (none): no workspace of Pi's 11 computed.
+		// The group's row, Pia's person and groups, her lines and the group's (none): no workspace of A-Pi's 11 computed.
 		assert.equal(w.count(thingsPlugin.id("world-computes")) - reads, 0);
 	});
 

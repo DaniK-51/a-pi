@@ -31,7 +31,7 @@ async function asOwner<T>(
 	});
 }
 
-/** The owner opens a terminal at `at` in `session` of Pi `pi`; its id. */
+/** The owner opens a terminal at `at` in `session` of A-Pi `pi`; its id. */
 export async function openTerminal(pi: WorkspaceId, session: SessionId, at: TerminalPlace): Promise<TerminalId> {
 	opensIn(pi);
 	return asOwner(session, async (terminals, ctx) => {

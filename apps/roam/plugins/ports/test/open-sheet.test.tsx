@@ -13,7 +13,7 @@ import { present, worldPage } from "../../../test/world-page.tsx";
 import { type PortsId, PortsKind } from "../contract.ts";
 import { OpenSheet } from "../open-sheet.tsx";
 
-/** The sheet over Pi's port forwards, as their Settings part opens it for an owner. */
+/** The sheet over A-Pi's port forwards, as their Settings part opens it for an owner. */
 function Sheet({
 	pi,
 	forwards,

@@ -140,7 +140,7 @@ describe("the view's drop zone", () => {
 	it("leaves mentions dragged from another origin to the field, which inserts the drag's text", async () => {
 		const { field, fieldDrops } = await drawn();
 		const data = dragData();
-		// The wire's type and shape (`mention-drag.ts`), as another Pi's page writes them.
+		// The wire's type and shape (`mention-drag.ts`), as another A-Pi's page writes them.
 		data.setData(
 			"application/x-pi-mentions+json",
 			JSON.stringify({ origin: "https://other.example", from: ids.workspace("s1"), mentions: [FILE] }),

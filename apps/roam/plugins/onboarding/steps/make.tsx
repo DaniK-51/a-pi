@@ -1,4 +1,4 @@
-// The make step: no control. The session stands alone, "With Pi Roam you can craft anything" over its composer, and the
+// The make step: no control. The session stands alone, "With A-Pi Roam you can craft anything" over its composer, and the
 // tip on the composer's Share (`TourShare`) goes on. A thing the agent opens (`open`: what it made) shows beside the
 // session, under the box (`SessionWidget`), as the coding app shows it beside the conversation.
 

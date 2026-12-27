@@ -1,4 +1,4 @@
-// `plugins-root.ts` for a Pi whose device policy leaves the owner's plugin folders out from its start (`// roam-test: server
+// `plugins-root.ts` for an A-Pi whose device policy leaves the owner's plugin folders out from its start (`// roam-test: server
 // plugins/chrome/test/plugins-root-own-folder-off.ts`).
 
 import type { ComponentServer } from "../../../test/component-server.ts";

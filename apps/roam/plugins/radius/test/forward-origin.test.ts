@@ -1,5 +1,5 @@
 // Which pages may use the owner's access to a forward (`forward-origin.ts`): a WebSocket only from the forward's own
-// origin or a sibling `fwd--` forward of this Pi; a post from anywhere but another page of Radius's domain; GET and
+// origin or a sibling `fwd--` forward of this A-Pi; a post from anywhere but another page of Radius's domain; GET and
 // HEAD from anywhere.
 
 import assert from "node:assert/strict";

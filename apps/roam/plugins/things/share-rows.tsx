@@ -7,10 +7,10 @@
 // workspace's Private. With `here` (who has the place open now), those first, marked "here now" (a dot on
 // their initial) and the reader's
 // own row named "(you)"; then by role, owners first, then by name (`hereFirst`, `shareOrder`). Each row has its kind's
-// icon, its name, its role and where it is set at the end ("Owner · from Pi", "Editor"); pressing it opens the party's
+// icon, its name, its role and where it is set at the end ("Owner · from A-Pi", "Editor"); pressing it opens the party's
 // sheet: its name (a link to its page where that admits the reader; on the reader's own row their account instead),
 // its role (the role dropdown for a Share holder, an owner's locked), where it is set, and why, its removal from here, and
-// for an owner reading another person's row Make owner or Remove as owner (`OwnerAct`) and Remove from this Pi
+// for an owner reading another person's row Make owner or Remove as owner (`OwnerAct`) and Remove from this A-Pi
 // (`RemovePersonAct`). Past `FILTER_FROM` parties a filter by name above
 // the list; the list scrolls in a box of its own.
 
@@ -329,7 +329,7 @@ function useHereMark(Mark: ComponentType, here: string | undefined): ComponentTy
 	);
 }
 
-/** A party's role in words, with where it is set when that is above (`from`): "Owner · from Pi", "Editor". */
+/** A party's role in words, with where it is set when that is above (`from`): "Owner · from A-Pi", "Editor". */
 function RoleLine({
 	row,
 	roles,
@@ -353,7 +353,7 @@ function RoleLine({
  * Role (a pick of the rungs, Use inherited where one comes from above; the plugin roles as check rows), why it has the
  * role, then the acts: for an owner reading another person's row Make owner or Remove as owner (`OwnerAct`), its
  * removal for a Share holder ("Remove from here" for a role set here, "Not here" for one from above: they stop coming in
- * here and keep it above; an owner's row has none, owners reach every place), and for that owner Remove from this Pi
+ * here and keep it above; an owner's row has none, owners reach every place), and for that owner Remove from this A-Pi
  * last (`RemovePersonAct`).
  */
 function PartySheet({
@@ -540,7 +540,7 @@ function PartySheet({
 /**
  * The acts on person `person` for an owner, from their row of All people (an owner's hold): Make owner or Remove as owner
  * (`OwnerAct`; the machine's owner's line instead on theirs), `removeHere` (the sheet's removal from this place, shown
- * also while All people loads), then Remove from this Pi (`RemovePersonAct`, nothing for an owner).
+ * also while All people loads), then Remove from this A-Pi (`RemovePersonAct`, nothing for an owner).
  */
 function PersonPiActs({ person, removeHere }: { readonly person: PersonId; readonly removeHere: ReactNode }) {
 	const listed = useAllPeople();

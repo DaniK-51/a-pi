@@ -16,8 +16,8 @@ export const catalog = {
 		signingIn: "Wird angemeldet…",
 		linkUsed: "Dieser Link ist aufgebraucht oder abgelaufen.",
 		stillSignedIn: (name: string) => `Du bist bereits als ${name} angemeldet.`,
-		nextTime: (address: string) => `Öffne Pi beim nächsten Mal unter ${address}: Dieser Browser bleibt angemeldet.`,
-		continueToPi: "Weiter zu Pi",
+		nextTime: (address: string) => `Öffne A-Pi beim nächsten Mal unter ${address}: Dieser Browser bleibt angemeldet.`,
+		continueToPi: "Weiter zu A-Pi",
 		yourName: "Dein Name",
 		yourNameHint: "Der Name, den andere hier sehen.",
 		join: "Beitreten",
@@ -30,15 +30,15 @@ export const catalog = {
 			"Die Gruppe, der du über diesen Link beitreten würdest, existiert nicht mehr. Frag die Person, die ihn gesendet hat, nach einem neuen Link.",
 		linkFailed: "Etwas ist schiefgelaufen. Lade die Seite neu, um es erneut zu versuchen.",
 		ownerNotSignedOut: "Eigentümer können hier nicht abgemeldet werden.",
-		noAccess: (owner: string) => `Du hast keinen Zugriff auf dieses Pi. Frag ${owner} nach Zugriff.`,
+		noAccess: (owner: string) => `Du hast keinen Zugriff auf dieses A-Pi. Frag ${owner} nach Zugriff.`,
 		relayedSignInFailed:
-			"Die Anmeldung bei diesem Pi hat nicht geklappt. Lade die Seite neu, um es erneut zu versuchen.",
+			"Die Anmeldung bei diesem A-Pi hat nicht geklappt. Lade die Seite neu, um es erneut zu versuchen.",
 		signInAnotherDevice: "Weiteres Gerät anmelden",
 		signInAnotherBrowser: "Weiteren Browser auf diesem Gerät anmelden",
 		deviceLinkHint:
 			"Ein einmaliger Link meldet einen weiteren Browser oder ein weiteres Gerät als dich an. Öffne ihn dort oder scanne seinen QR-Code.",
 		deviceLinkHere:
-			"Ein einmaliger Link meldet einen weiteren Browser als dich an, nur auf diesem Gerät: Dieses Pi hat keinen Hostnamen, den andere Geräte erreichen können.",
+			"Ein einmaliger Link meldet einen weiteren Browser als dich an, nur auf diesem Gerät: Dieses A-Pi hat keinen Hostnamen, den andere Geräte erreichen können.",
 		newDeviceLink: "Neuen Link erstellen",
 		deviceLinkOpen: (until: number) =>
 			`Öffne diesen Link vor ${formatTime(until, UNTIL)} auf dem anderen Gerät. Er funktioniert nur einmal; ein neuer Link ersetzt ihn.`,
@@ -49,6 +49,6 @@ export const catalog = {
 		deviceLinkExpired: "Der Link ist abgelaufen. Erstelle einen neuen.",
 		copy: "Kopieren",
 		linkNoAddress:
-			"Ein Anmeldelink braucht die eigene Adresse dieses Pi, aber diese Seite wird über ein Relay geladen. Gib dem Pi eine öffentliche Adresse oder erstelle den Link dort, wo Pi läuft.",
+			"Ein Anmeldelink braucht die eigene Adresse dieses A-Pi, aber diese Seite wird über ein Relay geladen. Gib dem A-Pi eine öffentliche Adresse oder erstelle den Link dort, wo A-Pi läuft.",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

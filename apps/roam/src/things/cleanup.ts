@@ -106,7 +106,7 @@ export class Cleanup {
 	}
 
 	/**
-	 * Removes people from the Pi (an owner's act or the end of enrollment). `#forget` takes what names them with them;
+	 * Removes people from the A-Pi (an owner's act or the end of enrollment). `#forget` takes what names them with them;
 	 * their sign-ins end after the commit. The rows they set for others, what they made and whom they brought in stay.
 	 */
 	async removePeople(tx: Tx, changes: Changes, persons: readonly PersonId[]): Promise<null> {

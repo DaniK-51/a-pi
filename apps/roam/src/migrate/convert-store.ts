@@ -3,7 +3,7 @@
 // converter doesn't know, or one behind its build, is a refusal and nothing is written), then the data steps the
 // reset build no longer runs, the values in an older shape brought to the newest pre-reset one (`legacy.ts`), and every
 // record of a reset definition renumbered to the reset manifest's (version 1, its fingerprint), renamed or dropped as
-// `reset-rules.ts` says. Pi Roam's leftovers (a `pi.*` table or document no pre-reset code declares) are dropped;
+// `reset-rules.ts` says. A-Pi Roam's leftovers (a `pi.*` table or document no pre-reset code declares) are dropped;
 // another plugin's records, and Durable's and Chord's own, are left as they are. The outbox is emptied: its writes
 // name pre-reset versions. The store schema's marker (Chord's entry 4) is the caller's, after the commit.
 
@@ -161,7 +161,7 @@ function planTables(db: DatabaseSync, { pre, target }: Manifests, reasons: strin
 			const older = entry.older[String(recorded.version)] === recorded.fingerprint;
 			reasons.push(
 				older && recorded.state === "ready"
-					? `table ${sql} is at version ${recorded.version}, behind the pre-reset build's ${entry.version}: start this Pi once with the pre-reset build (main at 4b44326bab, the last before the reset), then run the migration again`
+					? `table ${sql} is at version ${recorded.version}, behind the pre-reset build's ${entry.version}: start this A-Pi once with the pre-reset build (main at 4b44326bab, the last before the reset), then run the migration again`
 					: `table ${sql} is recorded at version ${recorded.version} (${recorded.state}, ${recorded.fingerprint}), which the pre-reset build does not have`,
 			);
 			continue;
@@ -524,7 +524,7 @@ function withPluginSources(value: JsonValue): JsonValue {
 /** The worker store's Durable tasks table, if this is one. */
 const TASKS = "pi.harness.durable:tasks";
 
-/** Judges Durable task records of Pi Roam's definitions: a live one below its pre-reset version has no code left. */
+/** Judges Durable task records of A-Pi Roam's definitions: a live one below its pre-reset version has no code left. */
 function judgeTasks(db: DatabaseSync, { pre }: Manifests, reasons: string[]): void {
 	if (!sqlTables(db).has(TASKS)) return;
 	for (const [kind, entry] of Object.entries(pre.durableTasks)) {
@@ -544,7 +544,7 @@ function judgeTasks(db: DatabaseSync, { pre }: Manifests, reasons: string[]): vo
 	}
 }
 
-/** Renumbers the Durable task records of Pi Roam's reset definitions (terminal ones of older versions too). */
+/** Renumbers the Durable task records of A-Pi Roam's reset definitions (terminal ones of older versions too). */
 function convertTasks(db: DatabaseSync, { pre, target }: Manifests): string[] {
 	if (!sqlTables(db).has(TASKS)) return [];
 	const lines: string[] = [];

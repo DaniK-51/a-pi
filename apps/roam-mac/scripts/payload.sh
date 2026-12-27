@@ -1,18 +1,18 @@
 #!/bin/bash
-# Assembles the payload the app carries (ERNDL-1375) in build/runtime/ from this commit's Pi Roam build, the one the
+# Assembles the payload the app carries (ERNDL-1375) in build/runtime/ from this commit's A-Pi Roam build, the one the
 # command-line install ships too: a folder as `npm run pieces:roam:local` writes it, `manifest.json` and `files/<piece>`
 # (apps/roam/docs/install.md, "The pieces", "The build"):
 #
 #   build.json                    which build this is: the commit, its time (UTC) and Node's version, so a runtime
 #                                 copy, named by the manifest's hash, can say which build it holds (ERNDL-1197)
 #   node/bin/node, node/LICENSE   the darwin-arm64 Node piece's: the official Node, checked against its pin by the build
-#   a-pi-roam/node_modules          the Pi Roam piece's (a-pi-roam in @danik-51/a-pi-roam/dist/a-pi-roam.js, its dependencies,
+#   a-pi-roam/node_modules          the A-Pi Roam piece's (a-pi-roam in @danik-51/a-pi-roam/dist/a-pi-roam.js, its dependencies,
 #                                 esbuild), its links made what they name: a-pi-env's bin/ a folder of every a-pi-env
 #                                 piece's daemon (bin/a-pi-env-<system>/), @esbuild/darwin-arm64's bin/esbuild the Node
 #                                 piece's binary; the other platforms' @esbuild packages are left out
 #
 # Each piece is checked against the manifest (its size and sha256) before it is unpacked, and the manifest must name
-# this checkout's commit, from which build-app.sh builds the app around the payload. The Pi Roam piece's launcher,
+# this checkout's commit, from which build-app.sh builds the app around the payload. The A-Pi Roam piece's launcher,
 # bin/a-pi-roam, is the command-line install's and stays out: the app starts a-pi-roam.js on its own Node (LocalPi.swift).
 # No link ships, as the app's copy takes files only; sign-app.sh checks Node against its pin and writes the manifest
 # after signing. The build itself left out what is one platform's or names its build
@@ -65,7 +65,7 @@ mv "$stage/node/bin/node" "$assembled/node/bin/node"
 mv "$stage/node/LICENSE" "$assembled/node/LICENSE"
 mv "$stage/a-pi-roam/node_modules" "$assembled/a-pi-roam/node_modules"
 
-# The Pi Roam piece's links, replaced by what they name (`rm` refuses a folder where the piece has a link).
+# The A-Pi Roam piece's links, replaced by what they name (`rm` refuses a folder where the piece has a link).
 modules="$assembled/a-pi-roam/node_modules"
 rm "$modules/@danik-51/a-pi-env/bin"
 mkdir "$modules/@danik-51/a-pi-env/bin"

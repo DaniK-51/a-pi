@@ -1,10 +1,10 @@
 // A version as the widget route serves it into its frame: the stored HTML after the bridge scripts, under its own CSP.
-// The sandbox gives it an origin of its own, so it reaches none of the Pi's sign-in, storage or objects; no forms,
+// The sandbox gives it an origin of its own, so it reaches none of the A-Pi's sign-in, storage or objects; no forms,
 // popups or top navigation. It may load https resources (a chart library from a CDN, a font). The bridge posts to the
 // view and takes from it, from its parent window only, code to run (`run`), the answers to the widget's sends
 // (`pi.send`) and the widget's state (`pi.state`). `pi.state`'s module (`state-bridge.ts`, 40 KB with Chord Delta) is
 // no part of the page: it is in the plugin's web bundle, which the browser caches, and the view posts its code into the
-// frame once the bridge listens (a script from the Pi's route would be another site's request from the frame's opaque
+// frame once the bridge listens (a script from the A-Pi's route would be another site's request from the frame's opaque
 // origin, and Chord serves no bytes to one). Until it runs, `pi.state` queues what the widget asks of it.
 
 import { ERROR_MAX, PRESENCE_MAX, SEND_MAX } from "./contract.ts";
@@ -136,7 +136,7 @@ const BRIDGE_SCRIPT = `(() => {
 
 /**
  * The widget route's CSP but who may frame it (`frameHeaders`): https resources and inline code (a widget is one file),
- * nothing from the Pi's origin, no frames, forms or plugins, and sandboxed with scripts and modals but without
+ * nothing from the A-Pi's origin, no frames, forms or plugins, and sandboxed with scripts and modals but without
  * `allow-same-origin`, which gives it an opaque origin of its own. `'unsafe-eval'` because charting and templating
  * libraries compile code at run time, and `pi.state`'s module runs from the code the view posts.
  */
@@ -157,8 +157,8 @@ export const FRAME_CSP = [
 ].join("; ");
 
 /**
- * What a framed version's answer adds: its CSP (the route's replaces the widget's), framed by the Pi's own page and by
- * the request's framer (the Radius shell around the Pi's page: `frame-ancestors` is checked against every ancestor).
+ * What a framed version's answer adds: its CSP (the route's replaces the widget's), framed by the A-Pi's own page and by
+ * the request's framer (the Radius shell around the A-Pi's page: `frame-ancestors` is checked against every ancestor).
  * With a framer, `frame-ancestors` alone speaks (`X-Frame-Options` names no origin); without one, `SAMEORIGIN`
  * replaces Chord's default `DENY`, as Files' page route does.
  */

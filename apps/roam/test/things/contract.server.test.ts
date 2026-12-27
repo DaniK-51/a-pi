@@ -60,7 +60,7 @@ beforeEach(async () => {
 
 afterEach(() => w.close(context));
 
-/** A person put into Pi: their principal and party. */
+/** A person put into A-Pi: their principal and party. */
 async function person(name: string): Promise<{ principal: PiRoamPrincipal; party: Party; key: CallerKey }> {
 	const id = await store.createPerson({ name, madeBy: BY }, context);
 	const party: Party = { kind: "person", person: id };
@@ -68,7 +68,7 @@ async function person(name: string): Promise<{ principal: PiRoamPrincipal; party
 	return { principal: { kind: "person", person: id, name }, party, key: callerKeyOf({ kind: "person", person: id }) };
 }
 
-/** Sets `party`'s row on `thing` in Pi to `role`. */
+/** Sets `party`'s row on `thing` in A-Pi to `role`. */
 const grant = (thing: ThingId, party: Party, role: Role) =>
 	store.setRole({ workspace: pi, thing, party, role, source: BY, by: BY }, context);
 

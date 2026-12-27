@@ -1,8 +1,8 @@
 // The bodies of `a-pi-roam plugin check` and `a-pi-roam plugin new`, which the command's `a-pi-roam plugin` dispatch
 // (`src/bin.ts`) calls with its arguments: what they print and their exit code, so the dispatch only writes them out.
 // `new` checks the folder as typed, makes it absolute, checks the target, then chooses how before anything is written:
-// through the running Pi (its control plugin's `plugin-new`: the scaffold and the install as the agents' tool runs
-// them), else in its own process (no Pi running, or `--release`), saying how to install it.
+// through the running A-Pi (its control plugin's `plugin-new`: the scaffold and the install as the agents' tool runs
+// them), else in its own process (no A-Pi running, or `--release`), saying how to install it.
 
 import { readFile, realpath } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -29,7 +29,7 @@ export type CommandRun = { readonly output: string; readonly code: number };
 
 /**
  * `a-pi-roam plugin check [<folder>] [--json]`: the repository in `folder` (the working folder's by default) checked
- * against Pi Roam `version`, one line per finding (`error  <path>: <text>`), or the findings as JSON; exit 1 on an
+ * against A-Pi Roam `version`, one line per finding (`error  <path>: <text>`), or the findings as JSON; exit 1 on an
  * error.
  */
 export async function pluginCheckCommand(
@@ -70,16 +70,16 @@ export type NewCommandArgs = {
 	readonly release?: string;
 };
 
-/** How `a-pi-roam plugin new` reaches the selected Pi and this machine. */
+/** How `a-pi-roam plugin new` reaches the selected A-Pi and this machine. */
 export type NewCommandPi = {
-	/** The selected Pi's folders: its plugin roots and data folder are avoided, its server asked. */
+	/** The selected A-Pi's folders: its plugin roots and data folder are avoided, its server asked. */
 	readonly dirs: PiDirs;
 	/** Its data directory, when it has one. */
 	readonly dataDir: string | undefined;
 	/** This machine's home (`~`) and the command's working folder (a relative folder's). */
 	readonly home: string;
 	readonly cwd: string;
-	/** Pi Roam's own files and version: what an offline scaffold reads its recipe from and depends on. */
+	/** A-Pi Roam's own files and version: what an offline scaffold reads its recipe from and depends on. */
 	readonly root: string;
 	readonly version: string;
 	/** Asks the server on `dataDir` within `ms`. */
@@ -96,9 +96,9 @@ const STATUS_MS = 5000;
 
 /**
  * `a-pi-roam plugin new <folder> --name <name> --description <text> [--title <text>] [--release <release>]`: the
- * repository made and, through a running Pi, installed as a folder source (`made <folder>`, then the install's lines;
- * exit 1 when it failed); with no Pi running, or `--release`, made here (`made <folder>` and how to install it). A
- * reply lost after the request was sent is never taken for no Pi: the folder may have been made, and nothing is asked
+ * repository made and, through a running A-Pi, installed as a folder source (`made <folder>`, then the install's lines;
+ * exit 1 when it failed); with no A-Pi running, or `--release`, made here (`made <folder>` and how to install it). A
+ * reply lost after the request was sent is never taken for no A-Pi: the folder may have been made, and nothing is asked
  * or written again.
  */
 export async function pluginNewCommand(args: NewCommandArgs, pi: NewCommandPi, context: Context): Promise<CommandRun> {
@@ -129,14 +129,15 @@ export async function pluginNewCommand(args: NewCommandArgs, pi: NewCommandPi, c
 		return offline(checked, { kind: "published", root: pi.root, version: pi.version }, avoid, pi, context);
 	if (running.kind !== "answered" || running.answer.kind !== "running")
 		return failed(
-			`the Pi isn't ready (${running.kind === "answered" ? running.answer.kind : running.kind}): try again`,
+			`the A-Pi isn't ready (${running.kind === "answered" ? running.answer.kind : running.kind}): try again`,
 		);
 	const reply = await pi.ask(pi.dataDir!, { kind: "command", name: "plugin-new", args: checked as JsonValue }, NEW_MS);
-	if (reply.kind !== "answered") return failed(`no answer from the Pi: the folder may have been made: ${folder}`);
+	if (reply.kind !== "answered") return failed(`no answer from the A-Pi: the folder may have been made: ${folder}`);
 	const { answer } = reply;
 	if (answer.kind === "failed") return failed(answer.error);
-	if (answer.kind === "unknown") return failed("the Pi has no plugin-new command: its control plugin is off or older");
-	if (answer.kind !== "answer") return failed(`the Pi answered ${answer.kind}`);
+	if (answer.kind === "unknown")
+		return failed("the A-Pi has no plugin-new command: its control plugin is off or older");
+	if (answer.kind !== "answer") return failed(`the A-Pi answered ${answer.kind}`);
 	// The control plugin's `NewPluginAnswer`, from this install's server on the owner's own socket.
 	const made = answer.value as {
 		readonly folder: string;
@@ -149,7 +150,7 @@ export async function pluginNewCommand(args: NewCommandArgs, pi: NewCommandPi, c
 	};
 }
 
-/** No Pi to ask: its data directory isn't there. */
+/** No A-Pi to ask: its data directory isn't there. */
 const NOT_RUNNING = { kind: "none" } as const;
 
 /** The repository made in this process, against `roam`, with how to install it. */
@@ -170,13 +171,13 @@ async function offline(
 	const lines = [
 		`made ${made.folder}`,
 		...(dashed === undefined ? [] : [`warning: ${dashed}`]),
-		`start the Pi, then: a-pi-roam plugin install ${made.folder}`,
+		`start the A-Pi, then: a-pi-roam plugin install ${made.folder}`,
 	];
 	return { output: lines.map((line) => `${line}\n`).join(""), code: 0 };
 }
 
 /**
- * Pi Roam as the local release in `release` ships it (`npm run release:roam:local`): this command's files and version
+ * A-Pi Roam as the local release in `release` ships it (`npm run release:roam:local`): this command's files and version
  * (the release's own command runs it), its tarball's spec and its workspace packages' as the release's consumer
  * manifest (`install/package.json`) names them, a trust boundary: a file on disk.
  */

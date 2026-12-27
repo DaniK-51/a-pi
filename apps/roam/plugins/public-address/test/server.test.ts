@@ -1,8 +1,8 @@
 // The public address on a test server (one server for the file: each case uses host names of its own and asserts only
-// those): one seeded in Pi; a Viewer of Pi reads its host names and can't change them, its Admin (the owner) does; a
+// those): one seeded in A-Pi; a Viewer of A-Pi reads its host names and can't change them, its Admin (the owner) does; a
 // change removes, then adds at the end, the others kept, and two changes at once both hold; a name no browser sends in
 // `Host` (`:443`, a port past 65535) and more than `HOSTS_MAX` names are refused with nothing written; the HTTP server answers a request for a name only while it is listed;
-// `others` names what another plugin allows; and the first name listed is the Pi's public address (`PublicAddresses`,
+// `others` names what another plugin allows; and the first name listed is the A-Pi's public address (`PublicAddresses`,
 // as https), none while none is listed.
 
 import assert from "node:assert/strict";
@@ -77,7 +77,7 @@ function statusFor(host: string): Promise<number> {
 }
 
 describe("who reads and changes it", () => {
-	it("lets a Viewer of Pi read the host names, and only its Admin change them", async () => {
+	it("lets a Viewer of A-Pi read the host names, and only its Admin change them", async () => {
 		const vera = await person(t, { name: "Vera", in: [pi], role: "viewer" }, context);
 		const hosts = await t.host.root(
 			async (ctx) => {
@@ -154,7 +154,7 @@ describe("the HTTP admission", () => {
 	});
 });
 
-describe("the Pi's public address", () => {
+describe("the A-Pi's public address", () => {
 	it("is the first host name listed, as https, and none while none is listed", async () => {
 		const addresses = await t.host.registry(PublicAddresses, context);
 		const listed = await editing(admin, async (edit) => edit.hosts.value);

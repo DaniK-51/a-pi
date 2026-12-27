@@ -1,5 +1,5 @@
 // One repository discovered on its own, as Chord's discovery finds it in a root: what a staged plugin source, a plugin
-// under test and a scaffolded plugin's check see before the repository is in any root of the Pi.
+// under test and a scaffolded plugin's check see before the repository is in any root of the A-Pi.
 
 import { mkdtemp, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";

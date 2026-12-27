@@ -134,7 +134,7 @@ export const ModelProviderRow = obj({
 /** A model provider as its many holders read it (see `ModelProviderRow`). */
 export type ModelProviderRow = Static<typeof ModelProviderRow>;
 
-/** This Pi's device id, which some providers' OAuth sign-ins send: made by the store at its first use. */
+/** This A-Pi's device id, which some providers' OAuth sign-ins send: made by the store at its first use. */
 export type DeviceId = Brand<string, "pi.providers.device">;
 
 export const DeviceId = str<DeviceId>();
@@ -167,7 +167,7 @@ export const CarriedLogin = obj({
 export type CarriedLogin = Static<typeof CarriedLogin>;
 
 /**
- * Where a carried login goes on a restored Pi (`ModelProviderStore.placeOf`): a model provider of its provider type that
+ * Where a carried login goes on a restored A-Pi (`ModelProviderStore.placeOf`): a model provider of its provider type that
  * holds it already (`holds`), one of that type whose stored credential can't be used and whose route is the login's
  * (`signInAgain`: the carried login goes there, signed in at its configuration's `revision`), or none (`none`: a new
  * model provider gets it, only for a login of the default route).
@@ -178,7 +178,7 @@ export const LoginPlace = union([
 	obj({ kind: lit("none") }),
 ]);
 
-/** Where a carried login goes on a restored Pi (see `LoginPlace`). */
+/** Where a carried login goes on a restored A-Pi (see `LoginPlace`). */
 export type LoginPlace = Static<typeof LoginPlace>;
 
 /**
@@ -202,7 +202,7 @@ export const ModelProviderStore = providersPlugin.local("model-providers", {
 		/**
 		 * The configuration setters (Configure): each changes model provider `provider`'s app-made configuration, checked
 		 * whole (`checkConfig`) before it commits, and answers it as committed (its revision new). `owner`: whether the
-		 * caller is one of the Pi's owners: a provider whose key or a header is an owner's value takes owners' changes
+		 * caller is one of the A-Pi's owners: a provider whose key or a header is an owner's value takes owners' changes
 		 * only (`pi.providers.owners-only`). A change of the route (the provider's or a
 		 * model's `baseUrl` or `api`) clears a stored credential: it was signed in for another destination.
 		 */
@@ -334,7 +334,7 @@ export const ModelProviderStore = providersPlugin.local("model-providers", {
 		saveCatalog: method(obj({ provider: ProviderId, token: str(), catalog: AccountCatalog }), bool()),
 		/** Changes metadata only while the row selects `expectedToken`; answers whether it did. */
 		settle: method(obj({ provider: ProviderId, expectedToken: str(), change: CredentialChange }), bool()),
-		/** This Pi's device id, made at its first use (an OAuth sign-in that sends one). */
+		/** This A-Pi's device id, made at its first use (an OAuth sign-in that sends one). */
 		device: method(obj({}), DeviceId),
 		/**
 		 * The login of every model provider among `among` whose credential can be read, plaintext: what a restore carries
@@ -342,7 +342,7 @@ export const ModelProviderStore = providersPlugin.local("model-providers", {
 		 */
 		logins: method(obj({ among: arr(ProviderId) }), arr(CarriedLogin)),
 		/**
-		 * Where a carried login of `providerType` goes among model providers `among` on this Pi, a restored one (see
+		 * Where a carried login of `providerType` goes among model providers `among` on this A-Pi, a restored one (see
 		 * `LoginPlace`): one already holding it first, then the first whose stored credential can't be used and whose route
 		 * is the login's. A working model provider with another key (a credential, an owner's key value), a kept one
 		 * and one of another route are never chosen.
@@ -384,14 +384,14 @@ export type ProviderCatalogModels = Static<typeof ProviderCatalogModels>;
 
 /**
  * The models of a-pi-ai's provider `providerType`, the same for every account of it (`models`): none while no
- * plugin contributes the provider; listed: its chat models and apart its image and classifier models (a-pi-ai's shipped ones with github.com/DaniK-51/a-pi's newer catalog of it over
+ * plugin contributes the provider; listed: its chat models and apart its image and classifier models (a-pi-ai's shipped ones with pi.dev's newer catalog of it over
  * them, as given: read only), each with its summary; or failed while its provider's module won't load (told as data,
  * `ModelCatalog`'s failed: `message` in the reader's words, `details` the error's own text). Live once its provider's
- * load settled and its saved catalog was read; changes when a refresh brings another catalog. When github.com/DaniK-51/a-pi's catalog
- * was last refreshed (`refreshedAt`, `ModelsRefreshedAt`: `none` for a provider github.com/DaniK-51/a-pi keeps none of, or while the
+ * load settled and its saved catalog was read; changes when a refresh brings another catalog. When pi.dev's catalog
+ * was last refreshed (`refreshedAt`, `ModelsRefreshedAt`: `none` for a provider pi.dev keeps none of, or while the
  * server fetches no catalog), apart, so a refresh that brings nothing new changes no models; and `refresh`, a check
  * now whatever the last one's time (refused where there is no catalog, and when the check fails). Which catalog the
- * models are (`catalogAt`: github.com/DaniK-51/a-pi's `Last-Modified`; when none is in use, the shipped models' generation time), so an
+ * models are (`catalogAt`: pi.dev's `Last-Modified`; when none is in use, the shipped models' generation time), so an
  * account's own catalog built from it (OpenRouter's) knows when it is built from another. Server code of this plugin
  * only (`provider-catalog.ts`).
  */

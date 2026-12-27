@@ -2,7 +2,7 @@ name: Nix
 
 # The flake builds with the model catalog revision pinned in
 # nix/model-catalog.json. This workflow keeps that pin usable independently of
-# releases: after github.com/DaniK-51/a-pi publishes a catalog from main, it replaces the pin with
+# releases: after pi.dev publishes a catalog from main, it replaces the pin with
 # the newest catalog only if the current one no longer hydrates main (for
 # example after a provider was added) or its provider/type/API model groups
 # differ from the newest catalog for one of main's providers (for example after
@@ -80,7 +80,7 @@ jobs:
           else
             echo "updated=true" >> "${GITHUB_OUTPUT}"
             if [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
-              echo "::warning::The model catalog pin on main is stale; this build uses ${revision}. The pin is refreshed on main after github.com/DaniK-51/a-pi publishes a catalog."
+              echo "::warning::The model catalog pin on main is stale; this build uses ${revision}. The pin is refreshed on main after pi.dev publishes a catalog."
             fi
           fi
 
@@ -127,10 +127,10 @@ jobs:
 
       - name: Smoke-test
         run: |
-          ./result/bin/pi --version
-          ./result/bin/pi --help > /dev/null
+          ./result/bin/a-pi --version
+          ./result/bin/a-pi --help > /dev/null
           if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
-            test "$(./result/bin/pi --version)" = "${GITHUB_REF_NAME#v}"
+            test "$(./result/bin/a-pi --version)" = "${GITHUB_REF_NAME#v}"
           fi
 
   update-stable:

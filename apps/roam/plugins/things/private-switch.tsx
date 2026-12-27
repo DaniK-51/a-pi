@@ -25,7 +25,7 @@ export function PrivateSwitch({ workspace, share }: { readonly workspace: Worksp
 	const [asking, setAsking] = useState(false);
 	if (held.kind !== "ready") return null;
 	const { info } = held.held.data;
-	// Pi has nothing above it to keep out.
+	// A-Pi has nothing above it to keep out.
 	if (!info.present || info.parent === null) return null;
 	return (
 		<>

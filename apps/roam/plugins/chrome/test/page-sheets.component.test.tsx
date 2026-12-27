@@ -1,6 +1,6 @@
 // The chrome's sheets on a phone, in a page of its own (`chrome-world.tsx`; the browser's `page-sheets.test.ts`,
 // ERNDL-1768): the apps sheet's app entries are links to their destinations (the place's arrival address in each app),
-// a tap going there; Pi is held by the frame, the apps sheet's open adding no hold.
+// a tap going there; A-Pi is held by the frame, the apps sheet's open adding no hold.
 // roam-test: plugins test/plugins/test-app test/plugins/test-home test/plugins/chrome-kinds
 
 import assert from "node:assert/strict";
@@ -14,7 +14,7 @@ import { chromePage, here, press } from "./chrome-world.tsx";
 const drawn = (selector: string, message = selector) =>
 	waitFor(() => assert.ok(document.querySelector(selector) !== null, message));
 
-/** Pi's holds as `useWorkspace(PI_WORKSPACE)` makes them (`""`). */
+/** A-Pi's holds as `useWorkspace(PI_WORKSPACE)` makes them (`""`). */
 const piHolds = (page: ComponentPage) =>
 	page.frames
 		.holds()
@@ -43,7 +43,7 @@ describe("the chrome's sheets on a phone", () => {
 		await waitFor(() => assert.equal(here(), `/w/${PI}/${A}/${C}?app=roam-test-home.launcher`, "the app"));
 	});
 
-	it("holds Pi by the frame: the apps sheet's open adds no hold", async () => {
+	it("holds A-Pi by the frame: the apps sheet's open adds no hold", async () => {
 		const { page } = await chromePage({
 			in: "C",
 			address: ({ PI, A, C }) => `/w/${PI}/${A}/${C}?view=roam-test-app.whole`,
@@ -52,10 +52,10 @@ describe("the chrome's sheets on a phone", () => {
 		});
 		await drawn('[data-corner-button="phone"]');
 		// By the frame, before the sheet opens.
-		await waitFor(() => assert.ok(piHolds(page) >= 1, "Pi held by the frame"));
+		await waitFor(() => assert.ok(piHolds(page) >= 1, "A-Pi held by the frame"));
 		const before = piHolds(page);
 		await press(page, '[data-corner-button="phone"]');
 		await drawn("[data-apps-sheet] [data-account-me]", "the apps sheet");
-		assert.equal(piHolds(page), before, "the apps sheet's open adds no hold of Pi");
+		assert.equal(piHolds(page), before, "the apps sheet's open adds no hold of A-Pi");
 	});
 });

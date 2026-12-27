@@ -2,15 +2,15 @@
 // the sign-in's id (`signIn`, from `RadiusAccountSignIn.access`), each in the providers plugin's shape of a login's
 // catalog (`AccountCatalog`: the models, when they were checked, the gateway's origin they came from). Owned and
 // written only by `RadiusModelsOffered` (`radius-models.ts`), through a-pi-ai's `ModelsStore` over one sign-in's row
-// (`SignInList`), which copies a-pi-ai's entry field by field, stamps it with Pi Roam's own clock as it saves it
-// (`checkedAt`, 0: never checked), and saves only the models Pi Roam can use,
-// each id once (`usableModels`, the providers plugin's check of a catalog): the rest are left out, as github.com/DaniK-51/a-pi's catalogs
+// (`SignInList`), which copies a-pi-ai's entry field by field, stamps it with A-Pi Roam's own clock as it saves it
+// (`checkedAt`, 0: never checked), and saves only the models A-Pi Roam can use,
+// each id once (`usableModels`, the providers plugin's check of a catalog): the rest are left out, as pi.dev's catalogs
 // leave them out, and a list none of whose models is usable is refused, nothing saved (an empty list is saved: the
 // organization has no models). What is shown is the saved list, never a-pi-ai's copy of the gateway's answer. Only the
 // current sign-in's row is ever shown; rows of other sign-ins are deleted when the sign-in changes and as the object
 // opens (`keepOnly`, `dropAll`).
 //
-// Not a column of the credential's row (`credential.ts`): the Radius thing, the Pi's credential and Radius's models are
+// Not a column of the credential's row (`credential.ts`): the Radius thing, the A-Pi's credential and Radius's models are
 // three objects, and the credential's row stays the secret and its refresh lease, written by the credential alone. (The
 // providers plugin keeps a login's own list in a table of its own too, `account-catalogs`, for its own reason: a
 // request's auth reads the login's row, which must not carry hundreds of models.)
@@ -103,7 +103,7 @@ export class SignInList implements ModelsStore {
 		if (entry.models.length > 0 && models.length === 0) {
 			throw new Error("radius: the gateway's list holds no usable model");
 		}
-		// By name: the check time is Pi Roam's clock at the save, not a-pi-ai's; a-pi-ai's `lastModified` and `etag` are github.com/DaniK-51/a-pi's
+		// By name: the check time is A-Pi Roam's clock at the save, not a-pi-ai's; a-pi-ai's `lastModified` and `etag` are pi.dev's
 		// validators, which the gateway's list has none of.
 		const catalog: AccountCatalog = { models, checkedAt: Date.now(), source: entry.source };
 		await this.#lists.write(this.#signIn, catalog, this.#context);

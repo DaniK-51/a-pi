@@ -4,7 +4,7 @@
 
 import { int, lit, obj, oneOf, opt, type Static, str, union } from "@danik-51/chord";
 
-/** A config layer, strongest first: the machine's device policy, the organization (later), the Pi's own file. */
+/** A config layer, strongest first: the machine's device policy, the organization (later), the A-Pi's own file. */
 export type ConfigLayer = "admin" | "organization" | "pi";
 
 /** A config layer (see the type); nothing produces `"organization"` until the organization's document is read. */

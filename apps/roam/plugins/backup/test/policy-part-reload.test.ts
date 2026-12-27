@@ -1,4 +1,4 @@
-// Backup's Settings part under a lock from the Pi's own `pi.json` (`useLockedFields`) across a reload of the backup
+// Backup's Settings part under a lock from the A-Pi's own `pi.json` (`useLockedFields`) across a reload of the backup
 // plugin's page facet while it shows (a copy of the plugin edited and applied): backup locked off, the owner on the
 // backup thing's Settings sees the lock's line; an edit of the line's component applied (its element marked), the new
 // code draws it with the same words, with no error on the page or the server. Desktop. Skipped without
@@ -36,7 +36,7 @@ describe("backup's lock line, across a reload of the backup page facet", { skip:
 			await writeFile(join(server.dataDir, "pi.json"), JSON.stringify({ kinds }), { mode: 0o600 });
 			await lockedOn(server.host, BackupKind.name, "in force");
 			const thing = await oneOf(server, BackupKind.name);
-			// The backup thing's Settings face, from its row in Pi's Settings.
+			// The backup thing's Settings face, from its row in A-Pi's Settings.
 			await page.open(await piSettings(page));
 			await press({ page }, `[data-things-list] [data-things-row="${thing}"]`);
 			const line = `document.querySelector('[data-backup-locked="pi"]')`;

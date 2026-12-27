@@ -100,8 +100,8 @@ prompt section: nothing comes back on its own.
 
 ## More
 
-`a-pi:target-api` section "Canvas: boards people and agents sketch on together" (the kind, its items, presence, motion,
-the send, the picture and the view in full); `a-pi:harness` (a kind's tools). Related: `pi.markdown-documents`,
+`pi:target-api` section "Canvas: boards people and agents sketch on together" (the kind, its items, presence, motion,
+the send, the picture and the view in full); `pi:harness` (a kind's tools). Related: `pi.markdown-documents`,
 `pi.html-widgets`, `pi.mentions`.
 
 The code: `contract.ts` the kind, its items, the motion events and the send; `store.ts`, `server.ts`, `here.ts`,

@@ -1,5 +1,5 @@
 // The Plugins page's plugin sources in a browser (`add-plugin.tsx`, `source-section.tsx`, `plugins-page.tsx`), on
-// Pi Roam's real `pi.control.plugins` and plugin sources: the owner adds a folder source from the page (Add plugin,
+// A-Pi Roam's real `pi.control.plugins` and plugin sources: the owner adds a folder source from the page (Add plugin,
 // its path, Look up, the preview, Install) and its plugin shows as a row; its view's Source section says it is added
 // here and offers Remove, which asks first, takes the plugin away and goes back to the list; Back closes Add plugin's
 // sheet.
@@ -43,7 +43,7 @@ describe("the Plugins page's plugin sources", { skip: BROWSER_SKIP }, () => {
 		it(`adds a folder source from the page, shows its plugin, removes it after asking (${width})`, async () => {
 			const page = await openPage({ plugins: [], as: owner, viewport }, context);
 			try {
-				// A plugin repository beside the Pi's data, in no plugin root.
+				// A plugin repository beside the A-Pi's data, in no plugin root.
 				const folder = join(page.server.dataDir, "..", `polls-${width}`);
 				await mkdir(folder, { recursive: true });
 				await writeFile(

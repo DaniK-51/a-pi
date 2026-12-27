@@ -15,7 +15,7 @@ export const catalog = {
 	messages: {
 		kindTitle: "Copia de seguridad",
 		tickManage: "Gestionar",
-		enabled: "Hacer copia de seguridad de este Pi",
+		enabled: "Hacer copia de seguridad de este A-Pi",
 		enabledSoon: "Próximamente: aún no se pueden activar las copias de seguridad.",
 		where: "Dónde se guardan las copias de seguridad",
 		saveRecoveryKey:
@@ -55,17 +55,17 @@ export const catalog = {
 		radiusSetup: "Inicia sesión en Global → Conexión con Radius para hacer aquí la copia de seguridad.",
 		radiusOwner:
 			"Un propietario debe iniciar sesión en Global → Conexión con Radius para hacer aquí la copia de seguridad.",
-		restoreWhy: "Restaurar un Pi desde su copia de seguridad",
+		restoreWhy: "Restaurar un A-Pi desde su copia de seguridad",
 		restoreFolder: "Una carpeta",
 		restoreOnMachine:
-			"La carpeta de una copia de seguridad está en uno de los equipos de este Pi. Si está en un equipo que omitiste, añade primero ese equipo.",
+			"La carpeta de una copia de seguridad está en uno de los equipos de este A-Pi. Si está en un equipo que omitiste, añade primero ese equipo.",
 		restoreOnlyThisDevice:
 			"Solo está conectado este dispositivo. Si la copia de seguridad está en otro equipo, añádelo primero con «Añadir un equipo».",
 		restoreMachineReady: "Listo",
 		restoreMachineUnavailable: "No disponible",
 		restoreAddMachine: "Añadir un equipo",
 		restoreWhose: "¿De quién es la copia de seguridad?",
-		restoreNone: "Ahí no hay ninguna copia de seguridad de un Pi.",
+		restoreNone: "Ahí no hay ninguna copia de seguridad de un A-Pi.",
 		restoreDetails: (at: number | null, days: number, sessions: number) =>
 			`${
 				at === null
@@ -76,19 +76,19 @@ export const catalog = {
 							? `Última copia de seguridad: ayer, ${formatTime(at, CLOCK)}`
 							: `Última copia de seguridad: ${formatTime(at, WHEN)}`
 			} · ${sessions === 1 ? "1 sesión" : `${formatNumber(sessions)} sesiones`}`,
-		restoreUnnamed: "Un Pi",
+		restoreUnnamed: "Un A-Pi",
 		restoreKey: "Clave de recuperación",
 		restoreKeyNote:
-			"Opcional: la clave de recuperación del Pi anterior conserva sus credenciales. Sin ella, tendrás que volver a iniciar sesión en cada una.",
+			"Opcional: la clave de recuperación del A-Pi anterior conserva sus credenciales. Sin ella, tendrás que volver a iniciar sesión en cada una.",
 		restoreKeyShow: "Mostrar",
 		restoreKeyHide: "Ocultar",
 		restoreKeyWrong:
-			"Esa clave no abre las credenciales de esta copia de seguridad. No ha cambiado nada: este Pi sigue siendo nuevo.",
+			"Esa clave no abre las credenciales de esta copia de seguridad. No ha cambiado nada: este A-Pi sigue siendo nuevo.",
 		restoreBack: "Atrás",
-		restoreDone: "Restaurando tu Pi… Esta página se recargará cuando esté listo.",
-		radiusSignedOut: "Este Pi no tiene ahora la sesión iniciada en Radius.",
+		restoreDone: "Restaurando tu A-Pi… Esta página se recargará cuando esté listo.",
+		radiusSignedOut: "Este A-Pi no tiene ahora la sesión iniciada en Radius.",
 		radiusOtherOrganization:
-			"Este Pi ha iniciado sesión en una organización de Radius distinta de la que contiene sus copias de seguridad.",
+			"Este A-Pi ha iniciado sesión en una organización de Radius distinta de la que contiene sus copias de seguridad.",
 		noTargetType: (type: string) => `Aquí no hay ningún destino de copia de seguridad de tipo ${type}.`,
 		badTargetSettings: (reason: string) =>
 			`Estos ajustes no son válidos para el destino de la copia de seguridad: ${reason}`,
@@ -96,36 +96,36 @@ export const catalog = {
 		folderMissing: (path: string) =>
 			`La carpeta ${path} no está disponible ahora (¿una unidad o un recurso compartido sin conectar?).`,
 		notAFolder: (path: string) => `${path} no es una carpeta.`,
-		noAccess: (path: string) => `Pi no tiene permiso para escribir en ${path}.`,
+		noAccess: (path: string) => `A-Pi no tiene permiso para escribir en ${path}.`,
 		notAbsolute: (path: string) =>
 			`${path} no es una ruta completa: empiézala en la raíz del sistema de archivos del equipo.`,
-		insidePiData: "Una copia de seguridad no puede ir dentro de la carpeta de datos del propio Pi.",
+		insidePiData: "Una copia de seguridad no puede ir dentro de la carpeta de datos del propio A-Pi.",
 		noTarget: "Elige primero dónde se guardan las copias de seguridad.",
-		notNewPi: "Este Pi no es nuevo: una restauración reemplazaría lo que contiene.",
+		notNewPi: "Este A-Pi no es nuevo: una restauración reemplazaría lo que contiene.",
 		noBackupThere: (device: string) => `Aquí no hay ninguna copia de seguridad de ${device}.`,
 		restoring: "Ya hay una restauración en curso.",
 		uploadFailed: "Error al subir.",
 		stoppedDiverged:
-			"Otro Pi continuó antes esta sesión: el historial de la copia de seguridad no es el de esta sesión.",
+			"Otro A-Pi continuó antes esta sesión: el historial de la copia de seguridad no es el de esta sesión.",
 		stoppedBehind: "Esta sesión perdió cambios que su copia de seguridad ya contiene.",
 		stoppedRefused: "El destino de la copia de seguridad rechazó una subida.",
 		invalidTarget: "El destino de la copia de seguridad no se puede usar hasta que lo cambies.",
 		catchUpFailed:
 			"Hace 7 días que no se puede hacer la copia de seguridad de esta sesión. Al abrirla se vuelve a intentar.",
-		restoreCancelled: "Se canceló la restauración. No ha cambiado nada: este Pi sigue siendo nuevo.",
-		restoreFailed: "La restauración falló. No ha cambiado nada: este Pi sigue siendo nuevo.",
-		restoreStaged: "La restauración terminó: Pi se reinicia con los datos restaurados.",
+		restoreCancelled: "Se canceló la restauración. No ha cambiado nada: este A-Pi sigue siendo nuevo.",
+		restoreFailed: "La restauración falló. No ha cambiado nada: este A-Pi sigue siendo nuevo.",
+		restoreStaged: "La restauración terminó: A-Pi se reinicia con los datos restaurados.",
 		restoreReloaded:
-			"La restauración se detuvo: se recargó el complemento de copia de seguridad. No ha cambiado nada: este Pi sigue siendo nuevo.",
+			"La restauración se detuvo: se recargó el complemento de copia de seguridad. No ha cambiado nada: este A-Pi sigue siendo nuevo.",
 		restoreStuck:
-			"La restauración falló después de marcar el Pi restaurado, y no se pudo quitar la marca. Pi no acepta cambios ahora, y su próximo arranque puede convertirlo en el Pi restaurado.",
+			"La restauración falló después de marcar el A-Pi restaurado, y no se pudo quitar la marca. A-Pi no acepta cambios ahora, y su próximo arranque puede convertirlo en el A-Pi restaurado.",
 		restorePulling: (done: number, total: number) =>
 			total === 0
-				? "Restaurando tu Pi…"
-				: `Restaurando tu Pi… ${formatNumber(done)} de ${formatNumber(total)} sesiones`,
+				? "Restaurando tu A-Pi…"
+				: `Restaurando tu A-Pi… ${formatNumber(done)} de ${formatNumber(total)} sesiones`,
 		restoreElsewhere: "Los cambios hechos en otro lugar durante la restauración no se conservan.",
 		restoreCancel: "Cancelar",
 		notSupervised:
-			"Nada volvería a iniciar este Pi después de la restauración: se ejecuta en primer plano (a-pi-roam server). Inícialo con a-pi-roam start y después restaura.",
+			"Nada volvería a iniciar este A-Pi después de la restauración: se ejecuta en primer plano (a-pi-roam server). Inícialo con a-pi-roam start y después restaura.",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

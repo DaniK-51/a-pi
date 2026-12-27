@@ -1,4 +1,4 @@
-// Key names as declarations, changes and the Pi's file write them (`src/api/v1/shared/key-names.ts`): read in any order
+// Key names as declarations, changes and the A-Pi's file write them (`src/api/v1/shared/key-names.ts`): read in any order
 // and case, written back in the order mod, ctrl, alt, shift, super with each key as listed (`pageUp`), physical keys by
 // their code, two steps one space apart; refused: an unknown key or modifier, a modifier twice, three steps, nothing; a
 // plain key is one without mod, ctrl, alt or super, and no function key.

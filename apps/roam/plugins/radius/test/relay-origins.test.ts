@@ -1,5 +1,5 @@
 // The addresses in the relay's upgrade answer (`relay-origins.ts`): a forward's origin template is taken only when it
-// holds `{forward}` once and makes an origin; none named leaves the addresses unknown. The Pi's own origin and join URL
+// holds `{forward}` once and makes an origin; none named leaves the addresses unknown. The A-Pi's own origin and join URL
 // are taken together, only when the origin is exactly one and the join URL an http(s) URL with no query or fragment.
 
 import assert from "node:assert/strict";
@@ -31,7 +31,7 @@ describe("the relay's origins", () => {
 	});
 });
 
-describe("the Pi's addresses at Radius", () => {
+describe("the A-Pi's addresses at Radius", () => {
 	const ORIGIN = "https://0123abcd.rdtun.com";
 
 	it("takes the origin and the join URL, the join URL without its trailing slash", () => {

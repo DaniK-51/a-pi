@@ -8,7 +8,7 @@ import { browserSelection, chordSuite, importsOf } from "../scripts/test-changes
 
 const CONTROLS = "test/hot-swap-controls.test.ts";
 
-/** A small Pi Roam: the files' sources by path. */
+/** A small A-Pi Roam: the files' sources by path. */
 const SOURCES: Readonly<Record<string, string>> = {
 	"plugins/markdown-documents/test/view.test.ts": 'import { openPage } from "@danik-51/a-pi-roam/v1/testing";',
 	"plugins/things/test/list.test.ts":
@@ -150,7 +150,7 @@ describe("the browser files a change runs", () => {
 		assert.deepEqual([...files], [[CONTROLS, "changed"]]);
 	});
 
-	it("are none for a change outside Pi Roam's code", () => {
+	it("are none for a change outside A-Pi Roam's code", () => {
 		const selection = browserSelection(["apps/roam/docs/testing.md", "scripts/x.mjs"], BROWSER, source);
 		assert.equal(selection.files.size, 0);
 	});

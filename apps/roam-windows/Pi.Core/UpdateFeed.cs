@@ -7,9 +7,9 @@
 // only decides whether to ask it to.
 //
 //   <AppInstaller xmlns="http://schemas.microsoft.com/appx/appinstaller/2021" Version="2026.1208.1614.0"
-//       Uri="https://dl.earendil.com/pi-roam-windows-dev/nightly/Pi.appinstaller">
+//       Uri="https://dl.earendil.com/pi-roam-windows-dev/nightly/A-Pi.appinstaller">
 //     <MainBundle Name="Earendil.PiRoamDev" Publisher="CN=…" Version="2026.1208.1614.0"
-//       Uri="https://dl.earendil.com/pi-roam-windows-dev/nightly/files/Pi-Roam-Dev_2026.1208.1614.0.msixbundle" />
+//       Uri="https://dl.earendil.com/pi-roam-windows-dev/nightly/files/A-Pi-Roam-Dev_2026.1208.1614.0.msixbundle" />
 //   </AppInstaller>
 using System.Text;
 using System.Xml;
@@ -19,7 +19,7 @@ namespace Pi.Core;
 
 /// <summary>
 /// The channel's feed as the running package knows it: its <paramref name="Address"/> (the package's own
-/// <c>Pi.appinstaller</c> names it) and the package it must name, <paramref name="Name"/> and
+/// <c>A-Pi.appinstaller</c> names it) and the package it must name, <paramref name="Name"/> and
 /// <paramref name="Publisher"/>.
 /// </summary>
 public sealed record ChannelFeed(Uri Address, string Name, string Publisher);
@@ -44,7 +44,7 @@ public static class UpdateFeed
 			(string?)root.Attribute("Version") is not { } rootVersion || PackageVersion.Parse(rootVersion) is null ||
 			(string?)root.Attribute("Uri") is not { } feedText)
 			return new FeedReading.Refused(FeedRefusal.Malformed);
-		// The shape the channel publishes (Package/Pi.appinstaller): one MainBundle and nothing else, so no update
+		// The shape the channel publishes (Package/A-Pi.appinstaller): one MainBundle and nothing else, so no update
 		// settings and no other package that Windows would take at Restart to Update, which hands it the whole file.
 		if (root.Elements().ToList() is not [var bundle] || bundle.Name != root.Name.Namespace + "MainBundle" ||
 			(string?)bundle.Attribute("Name") is not { } name ||
@@ -83,7 +83,7 @@ public static class UpdateFeed
 
 	/// <summary>
 	/// The feed's own address in <paramref name="text"/> (its <c>AppInstaller</c>'s <c>Uri</c>, HTTPS): read from the
-	/// channel's <c>Pi.appinstaller</c> the package carries, where the app checks for updates; null when there is none.
+	/// channel's <c>A-Pi.appinstaller</c> the package carries, where the app checks for updates; null when there is none.
 	/// </summary>
 	public static Uri? Address(string text) =>
 		Root(text) is { } root && (string?)root.Attribute("Uri") is { } address ? Https(address) : null;

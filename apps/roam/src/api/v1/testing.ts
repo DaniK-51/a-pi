@@ -1,4 +1,4 @@
-// Pi Roam's API v1 for plugin tests (`@danik-51/a-pi-roam/v1/testing`).
+// A-Pi Roam's API v1 for plugin tests (`@danik-51/a-pi-roam/v1/testing`).
 // A built-in and a third-party plugin test the same way, in the plugin's own `test/` folder: no plugin test imports
 // the base or another plugin's files.
 

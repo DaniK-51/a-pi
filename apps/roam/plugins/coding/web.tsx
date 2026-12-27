@@ -1,5 +1,5 @@
 // The coding plugin's web facet (target §5, §20): the project kind's look and the coding app, a global app, with its
-// rail's own sections (Search, Pinned, Places, Archive). Pi opens with the app from the plugin's starter pass.
+// rail's own sections (Search, Pinned, Places, Archive). A-Pi opens with the app from the plugin's starter pass.
 
 import { defineFacet, Pi, Translations } from "@danik-51/a-pi-roam/v1";
 import { DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-documents";
@@ -98,7 +98,7 @@ export default defineFacet((host, self) => {
 		componentOf(SessionStripView, SessionStripViewImpl),
 		componentOf(CodingScreenTitle, CodingScreenTitleImpl),
 	]);
-	// In the coding app, Pi puts sessions and projects first; a project, drawn by any app or its own view, puts sessions
+	// In the coding app, A-Pi puts sessions and projects first; a project, drawn by any app or its own view, puts sessions
 	// first (instructions join when the prompt plugin recommends them); a session, whose configuration kinds are folded,
 	// documents.
 	self.contribute(Recommended, [

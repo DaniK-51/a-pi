@@ -14,11 +14,11 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.auth": {
 			title: "サインイン方法",
 			description:
-				"外部サービスとのサインインの流れ：試行とそのフォーム、Pi自身のコールバックで受け取るブラウザーからの戻り。",
+				"外部サービスとのサインインの流れ：試行とそのフォーム、A-Pi自身のコールバックで受け取るブラウザーからの戻り。",
 		},
 		"pi.backup": {
 			title: "バックアップ",
-			description: "バックアップ先、アップロードと復元、そして復元時に復元されたPiへ上乗せして引き継がれるもの。",
+			description: "バックアップ先、アップロードと復元、そして復元時に復元されたA-Piへ上乗せして引き継がれるもの。",
 		},
 		"pi.canvas": {
 			title: "キャンバス",
@@ -55,7 +55,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.docs": {
 			title: "ドキュメント",
 			description:
-				"PiとPi Roamとは何かをすべてのエージェントに伝え、Pi Roamとすべてのプラグインのドキュメントを読めるようにします。",
+				"A-PiとA-Pi Roamとは何かをすべてのエージェントに伝え、A-Pi Roamとすべてのプラグインのドキュメントを読めるようにします。",
 		},
 		"pi.environments": {
 			title: "マシン",
@@ -75,7 +75,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.home": {
 			title: "ホーム",
 			description:
-				"ホームアプリ：Pi Roamの紹介、新しいPiの初回セットアップ（グローバルのアイテムの横でモデルプロバイダーを選択）、2回目以降のホーム（アプリ、グローバルのアイテム、モデル）。",
+				"ホームアプリ：A-Pi Roamの紹介、新しいA-Piの初回セットアップ（グローバルのアイテムの横でモデルプロバイダーを選択）、2回目以降のホーム（アプリ、グローバルのアイテム、モデル）。",
 		},
 		"pi.host-bridge": {
 			title: "デスクトップアプリ連携",
@@ -98,7 +98,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.mcp": {
 			title: "MCPサーバー",
 			description:
-				"Piが接続するModel Context Protocolサーバー、そのサインインとツール、mcp.jsonファイルのサーバー。",
+				"A-Piが接続するModel Context Protocolサーバー、そのサインインとツール、mcp.jsonファイルのサーバー。",
 		},
 		"pi.mentions": {
 			title: "メンション",
@@ -110,9 +110,9 @@ export const pluginTexts: PluginTextsEntry = {
 			description: "モデルプロバイダーが提供するモデルを使う、エージェントの画像生成ツールと分類ツール。",
 		},
 		"pi.onboarding": {
-			title: "Piを組み立てる",
+			title: "A-Piを組み立てる",
 			description:
-				"オーナー向けに実際のPiを案内するツアー：グローバルのアイテム、セッションとそのエージェント、エージェントが作るもの、スマートフォンからのPi。「ツアーを見る」でホームから、またはコーディングの新しいセッションから開きます。",
+				"オーナー向けに実際のA-Piを案内するツアー：グローバルのアイテム、セッションとそのエージェント、エージェントが作るもの、スマートフォンからのA-Pi。「ツアーを見る」でホームから、またはコーディングの新しいセッションから開きます。",
 		},
 		"pi.ports": {
 			title: "ポート転送",
@@ -134,11 +134,11 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.public-address": {
 			title: "公開アドレス",
 			description:
-				"このPiがlocalhost以外で応答するホスト名。リバースプロキシやトンネルがこのPiに転送するホスト名など。",
+				"このA-Piがlocalhost以外で応答するホスト名。リバースプロキシやトンネルがこのA-Piに転送するホスト名など。",
 		},
 		"pi.radius": {
 			title: "Radius",
-			description: "PiのRadiusへのサインイン：そのモデル、MCPサーバー、マシン、Radius経由のリモートアクセス。",
+			description: "A-PiのRadiusへのサインイン：そのモデル、MCPサーバー、マシン、Radius経由のリモートアクセス。",
 		},
 		"pi.runner": {
 			title: "セッションランナー",
@@ -146,7 +146,7 @@ export const pluginTexts: PluginTextsEntry = {
 		},
 		"pi.search": {
 			title: "セッション検索",
-			description: "Piのデータと一緒に保持するインデックスを使った、セッションのトランスクリプトの検索。",
+			description: "A-Piのデータと一緒に保持するインデックスを使った、セッションのトランスクリプトの検索。",
 		},
 		"pi.secrets": {
 			title: "シークレット",

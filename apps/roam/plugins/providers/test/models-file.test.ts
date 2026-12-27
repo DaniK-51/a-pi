@@ -1,13 +1,13 @@
-// models.json on a test server (`models-file.ts`, `models-keeper.ts`, `provider-setup.ts`): the Pi's own file (in the
+// models.json on a test server (`models-file.ts`, `models-keeper.ts`, `provider-setup.ts`): the A-Pi's own file (in the
 // test server's config folder, its data directory) read by the base's reader and kept by the keeper. An entry named as
 // a built-in provider is kept as a provider of that kind under its derived id, made by the machine's owner with no
 // sign-in: its setup is the entry, its account the catalog composed with it (the address over every model, an
 // override), its key the file's (shown as from the file, never its text), its configuration read only. An entry of
 // another name is a compatible endpoint with its models, its key a literal or a variable of the login shell. The
-// administrator's entry wins over the Pi's of the same name. An entry turned invalid is pending: its models gone, no
+// administrator's entry wins over the A-Pi's of the same name. An entry turned invalid is pending: its models gone, no
 // request; valid again, it is the same thing. A comment-only edit moves no revision. Removed, the thing goes; added
 // again, it has the same id. The keeper reports every generation, so `a-pi-roam config check` completes, an empty file
-// included; a report shows only that an entry is set. One server for the Pi's file (each case writes it whole), one
+// included; a report shows only that an entry is set. One server for the A-Pi's file (each case writes it whole), one
 // for the administrator's.
 
 import assert from "node:assert/strict";
@@ -62,7 +62,7 @@ after(() => t?.close(context));
 const reader = async () => (await t.host.registry(ServerRuntime, context)).value.config;
 
 /**
- * Writes the Pi's models.json (`undefined`: removes it), then has the reader read it and waits for every reporter's
+ * Writes the A-Pi's models.json (`undefined`: removes it), then has the reader read it and waits for every reporter's
  * report of the state it read: the keeper's pass for it has run.
  */
 async function writeModels(text: string | undefined): Promise<void> {
@@ -299,7 +299,7 @@ describe("the administrator's file", () => {
 		await rm(admin, { recursive: true, force: true });
 	});
 
-	it("wins over the Pi's by name: the provider is kept from its layer", async () => {
+	it("wins over the A-Pi's by name: the provider is kept from its layer", async () => {
 		await writeFile(
 			join(a.dataDir, "models.json"),
 			JSON.stringify({ providers: { anthropic: { baseUrl: "https://pi.example", apiKey: "sk-pi" } } }),

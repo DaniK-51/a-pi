@@ -14,11 +14,11 @@ export const catalog = {
 		vaultFailed: "保存された値にアクセスできませんでした。もう一度お試しください。",
 		recoveryKeyWrong: "そのキーでは、このバックアップのログイン情報を開けません。",
 		noRecoveryKey:
-			"このPiのログイン情報は独自のキーを持つ保管庫に保存されているため、表示できる回復キーはありません。",
+			"このA-Piのログイン情報は独自のキーを持つ保管庫に保存されているため、表示できる回復キーはありません。",
 		recoveryKey: "回復キー",
 		recoveryKeyShow: "表示",
 		recoveryKeyWhy:
-			"ログイン情報はこのキーで暗号化されており、このキーはバックアップには含まれません。安全な場所に保管してください。このPiを復元してログイン情報を取り戻すには、このキーが必要です。",
+			"ログイン情報はこのキーで暗号化されており、このキーはバックアップには含まれません。安全な場所に保管してください。このA-Piを復元してログイン情報を取り戻すには、このキーが必要です。",
 		recoveryKeyCopy: "コピー",
 		recoveryKeyCopied: "コピーしました",
 		vault: "保管庫",
@@ -35,18 +35,18 @@ export const catalog = {
 		currentVault: "現在の保管庫",
 		fileVault: "ファイル保管庫",
 		macKeychainVault: "macOSキーチェーン",
-		macKeychainPrompt: "macOSがアクセスを求めた場合は、Piが動作しているMacで応答してください。",
+		macKeychainPrompt: "macOSがアクセスを求めた場合は、A-Piが動作しているMacで応答してください。",
 		macKeychainUnavailable: "このサーバーは、この保管庫のキーを保持するmacOSキーチェーンを読み取れません。",
 		restoreNeedsFileVault:
-			"バックアップを復元する前に、進行中の保管庫の変更を完了し、このPiをファイル保管庫に切り替えてください。",
+			"バックアップを復元する前に、進行中の保管庫の変更を完了し、このA-Piをファイル保管庫に切り替えてください。",
 		vaultUnavailable: "現在の保管庫は利用できません。",
 		vaultLoading: "保管庫の設定を読み込み中…",
 		vaultChanged: "別のウィンドウで保管庫が変更されました。現在の保管庫を確認して、もう一度お試しください。",
-		vaultPluginHelp: "互換性のある保管庫プラグインを作成し、このPiを再読み込みすると、ここに表示されます。",
+		vaultPluginHelp: "互換性のある保管庫プラグインを作成し、このA-Piを再読み込みすると、ここに表示されます。",
 		vaultChangeNotice: (destination: string) =>
-			`Piは${destination}に新しいキーを作成し、保存されたすべてのシークレットを再暗号化します。既存のバックアップ用に古いキーを保管しておいてください。`,
+			`A-Piは${destination}に新しいキーを作成し、保存されたすべてのシークレットを再暗号化します。既存のバックアップ用に古いキーを保管しておいてください。`,
 		keychainChangeNotice: (destination: string) =>
-			`Piは${destination}に新しいキーを作成し、保存されたすべてのシークレットを再暗号化します。既存のバックアップ用に古いキーを、今後の復元用にキーチェーンの項目を保管しておいてください。`,
+			`A-Piは${destination}に新しいキーを作成し、保存されたすべてのシークレットを再暗号化します。既存のバックアップ用に古いキーを、今後の復元用にキーチェーンの項目を保管しておいてください。`,
 		migrateQuestion: "保管庫を移行しますか？",
 		rotateQuestion: "キーをローテーションしますか？",
 		migrate: "保管庫を移行",

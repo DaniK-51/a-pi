@@ -310,7 +310,7 @@ export function serveModelProviderAccount(host: FacetHost<PiRoamPrincipal>): voi
 
 		/**
 		 * A person's Refresh of the login's own catalog of `ownKind` through `fetching`: refused while it must sign in again;
-		 * OpenRouter's github.com/DaniK-51/a-pi catalog first, then the login's list whatever github.com/DaniK-51/a-pi answered. Both steps run under the
+		 * OpenRouter's pi.dev catalog first, then the login's list whatever pi.dev answered. Both steps run under the
 		 * account's life, never its caller's: a caller that leaves can't have the list made from the catalog before.
 		 */
 		function refreshOf(ownKind: OwnCatalogKind, fetching: OwnCatalog, keyNow: Watchable<KeyNow>) {
@@ -471,7 +471,7 @@ function compose(
 	let config: ModelsConfig | null = null;
 	if (stored !== undefined) {
 		const entry = entryOf(stored);
-		// A stored configuration that no longer fits pi's entry (a a-pi-ai release changed it) composes nothing.
+		// A stored configuration that no longer fits pi's entry (an a-pi-ai release changed it) composes nothing.
 		if (schemaProblem(entry) !== undefined) {
 			return { ...of, result: { kind: "failed", reason: messages.message("configNoLongerFits") } };
 		}

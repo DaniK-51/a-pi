@@ -36,7 +36,7 @@ Register only the fields that should change. This keeps the provider's built-in 
 ```typescript
 import type { ExtensionAPI } from "@danik-51/a-pi-coding-agent";
 
-export default function (a-pi: ExtensionAPI) {
+export default function (pi: ExtensionAPI) {
   pi.registerProvider("anthropic", {
     baseUrl: "https://gateway.example.com/anthropic",
     headers: {
@@ -55,7 +55,7 @@ When a service implements a supported protocol but has its own model catalog, re
 ```typescript
 import type { ExtensionAPI } from "@danik-51/a-pi-coding-agent";
 
-export default function (a-pi: ExtensionAPI) {
+export default function (pi: ExtensionAPI) {
   pi.registerProvider("acme", {
     name: "Acme AI",
     baseUrl: "https://api.acme.example/v1",

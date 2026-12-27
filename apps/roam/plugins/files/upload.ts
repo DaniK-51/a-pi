@@ -112,7 +112,7 @@ async function told(
  * address, whose `secret` the request carries (its slot, used up now).
  */
 async function slotTaken(machine: MachineId, path: string, secret: string, ctx: Ctx): Promise<boolean> {
-	// Pi Roam's server signs requests in as its principals only.
+	// A-Pi Roam's server signs requests in as its principals only.
 	const person = ctx.principal as PiRoamPrincipal | undefined;
 	// `Files` let only a person in (the transfer holds it as the request's principal).
 	if (person?.kind !== "person") return false;

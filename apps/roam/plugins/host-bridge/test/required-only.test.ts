@@ -1,7 +1,7 @@
-// The host bridge on a Pi with only the built-ins the base can't run without (`REQUIRED_BUILT_INS`), in Chromium (only
+// The host bridge on an A-Pi with only the built-ins the base can't run without (`REQUIRED_BUILT_INS`), in Chromium (only
 // when asked: `PI_ROAM_BROWSER_TESTS=1` with `CHROMIUM_BIN`): an app's window uncovers with no optional plugin. Signed out,
 // the page's head carries the bridge's signed-out script, which says `signedOut` before `ready` to an app naming
-// `signIn` and `ready` alone to one that doesn't; signed in, the bridge says `hello` and `ready`. One Pi for the file:
+// `signIn` and `ready` alone to one that doesn't; signed in, the bridge says `hello` and `ready`. One A-Pi for the file:
 // each case opens a browser of its own.
 
 import assert from "node:assert/strict";
@@ -13,7 +13,7 @@ import { AppPage, areas } from "./app-page.ts";
 import { appBrowser } from "./fixture-pages.ts";
 import { BUILDS, type TestPi, testPi } from "./test-pi.ts";
 
-describe("the bridge with only the plugins Pi can't run without", { skip: BROWSER_SKIP }, () => {
+describe("the bridge with only the plugins A-Pi can't run without", { skip: BROWSER_SKIP }, () => {
 	// Signed in as the owner (its own browser), for the signed-in case.
 	let pi: TestPi;
 	// A browser with no sign-in, framed as an app's window, for the signed-out cases.

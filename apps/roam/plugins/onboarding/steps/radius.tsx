@@ -1,17 +1,17 @@
-// The tour's Radius: the Pi's Radius thing, found among Pi's things and read (`useRadius`). The anywhere step and
+// The tour's Radius: the A-Pi's Radius thing, found among A-Pi's things and read (`useRadius`). The anywhere step and
 // Share's tip read it.
 
 import { idOf, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import { RadiusAccount } from "@danik-51/a-pi-roam/v1/radius";
 import { type Held, type Read, useThing, useThings } from "@danik-51/a-pi-roam/v1/web";
 
-/** The Pi's Radius thing reading `R`: loading, none (its plugin off), or held. */
+/** The A-Pi's Radius thing reading `R`: loading, none (its plugin off), or held. */
 export type RadiusHold<R extends Read<typeof RadiusAccount.contract>> =
 	| { readonly kind: "loading" }
 	| { readonly kind: "none" }
 	| { readonly kind: "ready"; readonly held: Held<typeof RadiusAccount.contract, R> };
 
-/** Pi `pi`'s Radius thing, reading `read` (see the file's head). */
+/** A-Pi `pi`'s Radius thing, reading `read` (see the file's head). */
 export function useRadius<const R extends Read<typeof RadiusAccount.contract>>({
 	pi,
 	read,

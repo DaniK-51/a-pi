@@ -31,7 +31,7 @@ import {
 	waitForLoopbackSignIn,
 } from "@danik-51/a-pi-mcp/oauth";
 import lockfile from "proper-lockfile";
-import { APP_NAME, getAgentDir } from "../../config.ts";
+import { DISTRIBUTION_NAME, getAgentDir } from "../../config.ts";
 import { type AuthStorageBackend, FileAuthStorageBackend } from "../../core/auth-storage.ts";
 import { isClientMetadataDocumentCallback } from "../../core/mcp-servers.ts";
 
@@ -162,13 +162,14 @@ const PI_CLIENT_METADATA_DOCUMENTS: McpClientMetadataDocuments = {
 	listsRedirectUrl: isClientMetadataDocumentCallback,
 };
 
-/** pi's client identity for sign-in and refresh. */
-const PI_CLIENT = { clientName: APP_NAME, clientMetadataDocuments: PI_CLIENT_METADATA_DOCUMENTS };
+/** pi's client identity for sign-in and refresh: a distribution's own name, else the wire name `pi`. */
+const CLIENT_NAME = DISTRIBUTION_NAME ?? "pi";
+const PI_CLIENT = { clientName: CLIENT_NAME, clientMetadataDocuments: PI_CLIENT_METADATA_DOCUMENTS };
 
-/** `settings` for a-pi-mcp: a rebranded build would show up as pi with pi's documents, so `auto` registers. */
+/** `settings` for a-pi-mcp: a distribution's build would show up as pi with pi's documents, so `auto` registers. */
 function piSettings(settings: McpOAuthSettings): McpOAuthSettings {
 	const auto = (settings.clientRegistration ?? "auto") === "auto";
-	return auto && APP_NAME !== "pi" ? { ...settings, clientRegistration: "dcr" } : settings;
+	return auto && CLIENT_NAME !== "pi" ? { ...settings, clientRegistration: "dcr" } : settings;
 }
 
 /** a-pi-mcp's `createMcpAuthProvider` with pi's client identity. */

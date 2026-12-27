@@ -15,7 +15,7 @@
 // nothing usable) keeps the saved catalog and is tried again after a quarter of an hour, while the row selects the same
 // key source; one under a key source the login no longer uses is no failure. Until a login's own list was fetched once, its
 // time is `never` (it shows its provider's catalog meanwhile). One fetch at a time; the credential comes through the
-// store's `authorize`, under the row's lease, as a request's. Every fetch, a person's Refresh too (its github.com/DaniK-51/a-pi step
+// store's `authorize`, under the row's lease, as a request's. Every fetch, a person's Refresh too (its pi.dev step
 // included), stops at the account's end, saving and reporting nothing, and never with its caller. The fetched models
 // are checked with `usableModels` before they are saved: an unusable model is left out, the rest kept.
 
@@ -53,7 +53,7 @@ export function ownCatalogKindOf(providerType: ProviderTypeId): OwnCatalogKind |
 
 /**
  * A login's state as its account follows it: which secret its row selects (`token`), its saved catalog (`null`: none),
- * whether it must sign in again, and which github.com/DaniK-51/a-pi catalog its provider's models are now (`catalogAt`, OpenRouter's).
+ * whether it must sign in again, and which pi.dev catalog its provider's models are now (`catalogAt`, OpenRouter's).
  */
 export type OwnState = {
 	readonly token: string;
@@ -85,7 +85,7 @@ export type OwnCatalogSource = {
 	): Promise<{ readonly auth: RequestAuth; readonly keySource: string; readonly destination?: string }>;
 	/** Saves `catalog` while the row still selects `token`; whether it did. */
 	save(token: string, catalog: AccountCatalog, context: Context): Promise<boolean>;
-	/** The provider's live catalog's chat models now and which github.com/DaniK-51/a-pi catalog they are (OpenRouter's). */
+	/** The provider's live catalog's chat models now and which pi.dev catalog they are (OpenRouter's). */
 	providerModels(): { readonly models: readonly Model<Api>[]; readonly catalogAt: number };
 };
 
@@ -224,7 +224,7 @@ export class OwnCatalog {
 
 	/**
 	 * Sets the next fetch's time once a fetch with `token` ended (`saved`: the catalog it saved), from the state followed
-	 * now, never from the fetch alone: a newer secret or github.com/DaniK-51/a-pi catalog that came meanwhile keeps its own time. Its own
+	 * now, never from the fetch alone: a newer secret or pi.dev catalog that came meanwhile keeps its own time. Its own
 	 * save comes back through `follow` later; a save refused for a newer secret whose state hasn't come yet waits for it.
 	 */
 	#reschedule(token: string, saved: AccountCatalog | undefined): void {
@@ -264,7 +264,7 @@ export class OwnCatalog {
 
 /**
  * Where a catalog of `kind` that a login shows must come from (`undefined`: anywhere): a Radius catalog from the
- * gateway this Pi uses (its origin, as a-pi-ai's Radius provider names a catalog's source). Read once per account: the
+ * gateway this A-Pi uses (its origin, as a-pi-ai's Radius provider names a catalog's source). Read once per account: the
  * server's gateway doesn't change while it runs.
  */
 export function catalogSourceOf(kind: OwnCatalogKind): string | undefined {

@@ -1,5 +1,5 @@
-// Who may reach this Pi through Radius now (Rule 1, `docs/radius-sharing.md`): the set the access report sends
-// (`access-report.ts`), computed only while a host link holds it, so a Pi with remote access off follows no roles,
+// Who may reach this A-Pi through Radius now (Rule 1, `docs/radius-sharing.md`): the set the access report sends
+// (`access-report.ts`), computed only while a host link holds it, so an A-Pi with remote access off follows no roles,
 // identities or sign-ins for it.
 //
 // `users`: the Radius user ids of the persons with an identity of the gateway's provider who have a role at a live
@@ -24,7 +24,7 @@ import { radiusPlugin } from "./plugin.ts";
 import { ADMISSION_PROVIDER } from "./remote-identities.ts";
 
 /**
- * The set to report for the Pi whose Radius users' identities are of `provider` and whose owner is the Radius
+ * The set to report for the A-Pi whose Radius users' identities are of `provider` and whose owner is the Radius
  * principal `owner` (left out of it), live.
  */
 export const ReportedAccess = radiusPlugin.local("reported-access", {

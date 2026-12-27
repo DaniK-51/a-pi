@@ -8,9 +8,9 @@ import type { ReactNode } from "react";
 const backupWeb = plugin("pi.backup");
 
 /**
- * The owner's restore of a new Pi from a backup; nothing for anyone else, or once the Pi is in use. Unframed, with no
+ * The owner's restore of a new A-Pi from a backup; nothing for anyone else, or once the A-Pi is in use. Unframed, with no
  * title of its own: the place showing it gives both (Home's restore act). Given `entry` (the place's own way into the
- * restore, Home's "Restore it from a backup"), it draws that instead, under the same rule: only to Pi's owner while the
- * Pi is new (no session made yet: a restore can still replace it), nothing while that is read or a read failed.
+ * restore, Home's "Restore it from a backup"), it draws that instead, under the same rule: only to A-Pi's owner while the
+ * A-Pi is new (no session made yet: a restore can still replace it), nothing while that is read or a read failed.
  */
 export const RestoreBackup = backupWeb.component<{ readonly entry?: ReactNode }>("restore-backup");

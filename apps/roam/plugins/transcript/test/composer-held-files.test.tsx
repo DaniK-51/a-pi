@@ -93,7 +93,7 @@ describe("a composer outside a session holding files", () => {
 		/>
 	);
 
-	/** The composer at Pi. Only the reload case needs to unmount the page's hold. */
+	/** The composer at A-Pi. Only the reload case needs to unmount the page's hold. */
 	async function open(generation: "current" | "replaced" = "current"): Promise<void> {
 		probe = attachStandIn();
 		sent.length = 0;

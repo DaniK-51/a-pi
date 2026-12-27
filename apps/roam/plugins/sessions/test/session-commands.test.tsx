@@ -50,8 +50,8 @@ function SessionView({ team, shown }: { team: WorkspaceId; shown: WorkspaceId })
 	);
 }
 
-/** Pi > Team > Old one, New one, focused in New one. Editor has Move at Team and Rename in each session,
- * not Share. The archive (when asked): Gone one in Team, a place, then Fixed one in Pi. */
+/** A-Pi > Team > Old one, New one, focused in New one. Editor has Move at Team and Rename in each session,
+ * not Share. The archive (when asked): Gone one in Team, a place, then Fixed one in A-Pi. */
 async function opened(
 	options: { as?: "viewer" | "editor"; share?: true; keys?: StoredChanges; archive?: true; globalMove?: true } = {},
 ) {

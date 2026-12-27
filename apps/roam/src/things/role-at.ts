@@ -1,4 +1,4 @@
-// Who wins (target §11, "Who wins"): a party's rung at a place from the role rows and elevations on the walk up to Pi.
+// Who wins (target §11, "Who wins"): a party's rung at a place from the role rows and elevations on the walk up to A-Pi.
 // One pure function the World and a write's check both call. No state: rows are keyed reads of the World's caches. An
 // elevation (target §11, "Elevations") counts as an Admin row at its place in the Admin pass only: it passes None and
 // Private and gives no plugin role, and the role row beside it is read as it is.
@@ -40,7 +40,7 @@ export type RoleAnswer = {
 export const NO_ROLE: RoleAnswer = { role: "none", extras: [], decided: null };
 
 /**
- * `parties`' role at `walk[0]` (`walk` from there up to Pi), reading each step through `rows` (target §11's algorithm
+ * `parties`' role at `walk[0]` (`walk` from there up to A-Pi), reading each step through `rows` (target §11's algorithm
  * and its ten-row table).
  */
 export function roleAt(parties: CallerParties, walk: readonly WalkStep[], rows: WalkRows): RoleAnswer {

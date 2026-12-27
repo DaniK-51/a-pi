@@ -1,5 +1,5 @@
 // Who a bearer is at Radius (`GET /v1/context`): the principal, its organization and the person's name to show.
-// The Pi's sign-in reads it when set and checks it again for every new bearer. The answer is wire input, checked; a
+// The A-Pi's sign-in reads it when set and checks it again for every new bearer. The answer is wire input, checked; a
 // failure becomes a problem from its status alone (Radius's body is never read). Radius's context names no person
 // (only the principal's id, `usr_…`, which is never shown): their name is their member's at Radius
 // (`GET /v1/organizations/<organization>/members/<user>`, which every member may read of themselves).

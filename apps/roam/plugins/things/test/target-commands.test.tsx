@@ -1,7 +1,7 @@
 // The commands on a hosted view's target (`target-commands.tsx`) in a page: a hosted view of `C` (the test
 // app's child place, `HostedView` in a main area drawn as the chrome's frame draws it: with nothing focused a press goes
 // into the view), the commands plugin loaded, run from the command menu: Copy link copies the target's link,
-// absolute, at the Pi's public base when one is named (`PublicBase`), offered only once that base answered (the
+// absolute, at the A-Pi's public base when one is named (`PublicBase`), offered only once that base answered (the
 // menu open meanwhile offers it then, never copying the page's own address before); Share… opens the place's Share in its sheet once the menu closed, on an entry of its own, Back closing it;
 // Copy invite link… lists the roles a link may give, and a pick makes an invite link to the place (`Workspace.invite`)
 // and copies it, absolute; a reader without Share there isn't offered it; none of them where no view is shown. A refused
@@ -36,9 +36,9 @@ function Main({ children }: { readonly children: ReactNode }) {
 }
 
 /**
- * The page of a reader who is in Child alone (an Admin there, or an Editor, without Share), below an App in Pi: in the
+ * The page of a reader who is in Child alone (an Admin there, or an Editor, without Share), below an App in A-Pi: in the
  * main area `shown` (by default Child's hosted view; `"commands"`: Child's target commands alone, as
- * a host drawing a view itself renders them, holding nothing for a view); the Pi reached by a relay with `relay`.
+ * a host drawing a view itself renders them, holding nothing for a view); the A-Pi reached by a relay with `relay`.
  */
 async function opened(
 	options: {
@@ -101,7 +101,7 @@ describe("the commands on a hosted view's target", () => {
 	});
 
 	describe("Copy link", () => {
-		it("copies the shown target's link, absolute, at the page's origin where the Pi names no public one", async () => {
+		it("copies the shown target's link, absolute, at the page's origin where the A-Pi names no public one", async () => {
 			const { page, child } = await opened();
 			await openMenu(page, "Copy link");
 			await pickRow(page, "Copy link");
@@ -111,7 +111,7 @@ describe("the commands on a hosted view's target", () => {
 	});
 
 	describe("Copy link at a public base", () => {
-		it("copies the shown target's link at the Pi's public base", async () => {
+		it("copies the shown target's link at the A-Pi's public base", async () => {
 			const { page, child } = await opened({ relay: true });
 			await openMenu(page, "Copy link");
 			await pickRow(page, "Copy link");

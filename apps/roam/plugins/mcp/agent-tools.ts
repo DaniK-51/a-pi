@@ -58,7 +58,7 @@ const CHECK_CONNECTION =
 /** How a transport is written, as the tools' descriptions say it. */
 const TRANSPORT_NOTE =
 	'`transport` is `{ kind: "http", url }` (Streamable HTTP at an http or https address) or `{ kind: "stdio", ' +
-	"command, args, folder? }` (a program Pi's server starts on This device, `folder` a full path, its home folder " +
+	"command, args, folder? }` (a program A-Pi's server starts on This device, `folder` a full path, its home folder " +
 	"without one; needs Work on This device). Never put a secret in it: a server that needs a sign-in asks for one " +
 	`(status \`signIn\`), and a person signs in after ${agentTool(McpServerKind.name, "ask-sign-in")}.`;
 

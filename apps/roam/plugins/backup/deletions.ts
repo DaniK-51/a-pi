@@ -1,4 +1,4 @@
-// Deleting a session's backup at the target when the session is deleted on this Pi. Another Pi restored from this
+// Deleting a session's backup at the target when the session is deleted on this A-Pi. Another A-Pi restored from this
 // backup keeps the session, and its next upload finds the backup gone and uploads it whole.
 // Asked after the commit that removed the workspace, retried with backoff until it succeeds. The session's lane in
 // `Uploads` is drained first: an upload begun before the removal ends its write and no later `begin` passes, so nothing
@@ -28,7 +28,7 @@ export const Deletions = backupPlugin.local("deletions", {
 	version: 1,
 	params: {},
 	members: {
-		/** Deletes workspace `workspace`'s backup if it is a session this Pi backed up (see `deleteBackupOf`). */
+		/** Deletes workspace `workspace`'s backup if it is a session this A-Pi backed up (see `deleteBackupOf`). */
 		deleted: method(obj({ workspace: WorkspaceId })),
 	},
 });
@@ -42,7 +42,7 @@ export function serveDeletions(host: FacetHost<PiRoamPrincipal>): void {
 		const targets = self.registry(BackupTargets);
 		return {
 			deleted: async ({ workspace }, ctx) => {
-				// Any gone workspace is asked as a session: only one this Pi backed up has rows here.
+				// Any gone workspace is asked as a session: only one this A-Pi backed up has rows here.
 				await deleteBackupOf(sessionOf(workspace), { store, catchUp, uploads, targets: targets.value }, ctx);
 				return null;
 			},
@@ -62,7 +62,7 @@ export type Deleting = {
 
 /**
  * Deletes session `session`'s backup at the target, then its rows (its state, its count, its catch-up); nothing for one
- * this Pi backed up nothing for. A target that does not open rejects (the rows stay, the caller tries again); with none
+ * this A-Pi backed up nothing for. A target that does not open rejects (the rows stay, the caller tries again); with none
  * chosen the rows just go.
  */
 export async function deleteBackupOf(

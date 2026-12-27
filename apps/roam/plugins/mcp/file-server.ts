@@ -313,15 +313,15 @@ export class FileServerRun {
 		return there;
 	}
 
-	/** The client's options: Pi's name, and the file's timeout and protocol. */
+	/** The client's options: A-Pi's name, and the file's timeout and protocol. */
 	#clientOptions() {
 		const { timeoutMs, protocol } = this.server;
 		return { ...CLIENT, protocol, ...(timeoutMs === undefined ? {} : { requestTimeoutMs: timeoutMs }) };
 	}
 }
 
-/** How Pi names itself to MCP servers (`initialize`'s `clientInfo`), as on Pi's server. */
-const CLIENT = { name: "pi", title: "Pi", version: "1" };
+/** How A-Pi names itself to MCP servers (`initialize`'s `clientInfo`), as on A-Pi's server. */
+const CLIENT = { name: "pi", title: "A-Pi", version: "1" };
 
 /** How much of a program's error output the details keep (its end). */
 const STDERR_BYTES = 4_096;

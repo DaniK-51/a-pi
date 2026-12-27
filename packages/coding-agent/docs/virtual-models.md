@@ -33,7 +33,7 @@ Context usage uses the limits of the physical model that produced the latest res
 ```typescript
 import type { ExtensionAPI } from "@danik-51/a-pi-coding-agent";
 
-export default function (a-pi: ExtensionAPI) {
+export default function (pi: ExtensionAPI) {
   pi.registerVirtualModel({
     provider: "router",
     id: "auto",

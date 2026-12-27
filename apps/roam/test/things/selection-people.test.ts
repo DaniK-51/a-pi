@@ -69,7 +69,7 @@ let w: World;
 let engine: Engine;
 let store: Reference<typeof ThingsStore>;
 let pi: WorkspaceId;
-/** Team, below Pi; Project in it, holding a session; Desk in it, holding no workspace; Attic beside Team. */
+/** Team, below A-Pi; Project in it, holding a session; Desk in it, holding no workspace; Attic beside Team. */
 let team: WorkspaceId;
 let project: WorkspaceId;
 let session: WorkspaceId;
@@ -969,7 +969,7 @@ describe("what a person's Selection of things costs", () => {
 		assert.equal(open.hold.view.counts.passes, 1, "the cut's");
 	});
 
-	it("walks to Pi for a role no more than one of workspaces does, and once for each thing with a row of theirs", async () => {
+	it("walks to A-Pi for a role no more than one of workspaces does, and once for each thing with a row of theirs", async () => {
 		const pages: ThingId[] = [];
 		for (const at of [project, desk, session]) for (let i = 0; i < 8; i++) pages.push(await thing(at, `p${i}`));
 		await give(kim, "viewer", team);

@@ -43,7 +43,7 @@ import WebKit
 			bridge.outbox.origin = Origin(origin)
 			var heard: PageMessage?
 			bridge.onMessage = { heard = $0 }
-			for try await _ in page.load(simulatedRequest: URLRequest(url: origin), responseHTML: "<title>Pi</title>") {
+			for try await _ in page.load(simulatedRequest: URLRequest(url: origin), responseHTML: "<title>A-Pi</title>") {
 			}
 			_ = try await page.callJavaScript(
 				"""
@@ -68,7 +68,7 @@ import WebKit
 		var configuration = WebPage.Configuration()
 		configuration.websiteDataStore = .nonPersistent()
 		let page = WebPage(configuration: configuration)
-		for try await _ in page.load(simulatedRequest: URLRequest(url: url), responseHTML: "<title>Pi</title>") {}
+		for try await _ in page.load(simulatedRequest: URLRequest(url: url), responseHTML: "<title>A-Pi</title>") {}
 		_ = try await page.callJavaScript("window.seen = []; addEventListener('pi-host', (e) => seen.push(e.detail))")
 		let seen = { try await page.callJavaScript("return seen") as? [NSDictionary] }
 		let message = HostMessage.pointer(ask: 7, at: CGPoint(x: 10.5, y: 8))

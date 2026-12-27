@@ -1,5 +1,5 @@
-// The running Pi Roam's command channel: the socket in its data directory (`<data directory>/server.sock`), which only
-// the owner's OS user can reach (Pi Roam's `apps/roam/src/local-socket.ts`). One JSON line each way per connection. The
+// The running A-Pi Roam's command channel: the socket in its data directory (`<data directory>/server.sock`), which only
+// the owner's OS user can reach (A-Pi Roam's `apps/roam/src/local-socket.ts`). One JSON line each way per connection. The
 // app asks it two things, each one step of the window's sign-in (WindowState.swift): whether the Pi runs and on which
 // port (`status`: the effect `ask`), and a fresh one-time owner link (the sign-in plugin's command `owner-link`: the
 // effect `redeem`), which the app redeems to sign the Pi's data store in as the owner (PageSignIn.swift). The start's
@@ -19,13 +19,13 @@ enum CommandChannelError: Error, Equatable {
 	case noPi
 	/// The Pi is starting: it has no port yet, or its plugins (the owner link's among them) are not loaded yet.
 	case starting
-	/// The Pi has no server command of that name: a Pi Roam server without the plugin that contributes it.
+	/// The Pi has no server command of that name: an A-Pi Roam server without the plugin that contributes it.
 	case unknownCommand(String)
 	/// The holder did not answer in time.
 	case silent
 	/// The data directory or the process holding its socket is not this user's alone.
 	case notOwners
-	/// An answer the app cannot use: one Pi Roam does not give, or a refusal (`failed`: the command threw, as
+	/// An answer the app cannot use: one A-Pi Roam does not give, or a refusal (`failed`: the command threw, as
 	/// `owner-link` does while its server does not listen yet).
 	case unexpected(String)
 }
@@ -34,7 +34,7 @@ enum CommandChannelError: Error, Equatable {
 struct CommandChannel: Hashable {
 	let dataDirectory: URL
 
-	/// How long one question may take, connecting included: as long as `pi-roam` gives its server (`ASK_MS`).
+	/// How long one question may take, connecting included: as long as `a-pi-roam` gives its server (`ASK_MS`).
 	static let timeout = Duration.seconds(5)
 
 	/// Asks whether the Pi runs, and gives the origin of its page: `http://127.0.0.1:<port>`.
@@ -76,12 +76,12 @@ struct CommandChannel: Hashable {
 			throw CommandChannelError.unexpected("an owner-link answer without a link")
 		}
 		// The owner link's page on the Pi's own origin, with its token: the app redeems it there, from the Pi's
-		// document, and nowhere else. Under either of Pi Roam's own prefixes: it names it under `/_pi-roam/`, and
+		// document, and nowhere else. Under either of A-Pi Roam's own prefixes: it names it under `/_pi-roam/`, and
 		// serves its routes under the old `/_p4/` too.
 		guard link.scheme == "http", link.host() == "127.0.0.1", link.port == origin.port,
 			PageRoute.ownPrefixes.contains(where: { link.path() == "\($0)sign-in/owner/" }),
 			link.fragment()?.isEmpty == false
-		else { throw CommandChannelError.unexpected("an owner link that is not the Pi's") }
+		else { throw CommandChannelError.unexpected("an owner link that is not the A-Pi's") }
 		return link
 	}
 
@@ -102,7 +102,7 @@ struct CommandChannel: Hashable {
 		guard let kind = try? decoder.decode(AnswerKind.self, from: data) else {
 			throw CommandChannelError.unexpected("no JSON object")
 		}
-		// A command asked while the Pi's plugins load is answered with its status again (Pi Roam's `server.ts`).
+		// A command asked while the Pi's plugins load is answered with its status again (A-Pi Roam's `server.ts`).
 		if kind.kind == "starting" { throw CommandChannelError.starting }
 		if kind.kind == "unknown" { throw CommandChannelError.unknownCommand(name) }
 		guard kind.kind == "answer" else {

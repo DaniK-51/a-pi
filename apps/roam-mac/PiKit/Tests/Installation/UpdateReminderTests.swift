@@ -41,7 +41,7 @@ extension OnScreen {
 		{
 			try await asking(ReminderAlert()) { alert, answer in
 				#expect(alert.window.isVisible)
-				#expect(alert.window.level == .floating, "over Pi's windows")
+				#expect(alert.window.level == .floating, "over A-Pi's windows")
 				#expect(alert.window.hidesOnDeactivate, "never over another app's")
 				#expect(await Task { @MainActor in "ran" }.value == "ran", "the main actor runs other work meanwhile")
 				alert.buttons[button].performClick(nil)

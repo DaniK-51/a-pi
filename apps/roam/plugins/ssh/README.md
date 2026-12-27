@@ -84,10 +84,10 @@ Agents never see an address, a sign-in or a key: those are Edit's, a people's ti
   files), `routes/` (each host's own ssh configuration); the agent's and masters' pids, so a server starting after a
   crash stops what the crashed one left.
 - The server needs a-pi-env's daemon for each host's system: a release carries them; `PI_ROAM_PI_ENV_DAEMONS` names
-  another folder laid out as a-pi-env's `bin/` (`a-pi:testing`).
+  another folder laid out as a-pi-env's `bin/` (`pi:testing`).
 
 ## More
 
-`a-pi:target-api` ("The machine kinds and the mcp.json files": the SSH host), `a-pi:a-pi-roam` ("Sessions and agents").
+`pi:target-api` ("The machine kinds and the mcp.json files": the SSH host), `pi:a-pi-roam` ("Sessions and agents").
 Related plugins: `pi.environments` (machines, the machine rule), `pi.secrets` (the vault, required), `pi.sessions`,
 `pi.terminals`, `pi.backup` (restore).

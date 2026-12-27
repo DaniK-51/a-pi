@@ -2,7 +2,7 @@
 // A newcomer is made and put in in one commit. A one-use link is spent only after their sign-in is issued; until then
 // it stays marked with that person, so a failed sign-in spends nothing and a second post signs the same person in. Of
 // two completions racing, only the one that spends the link keeps its sign-in (the other's is revoked and refused). A
-// refusal for a browser signed in answers the person's name (`linkRefused`), so the page offers Pi instead of a fresh
+// refusal for a browser signed in answers the person's name (`linkRefused`), so the page offers A-Pi instead of a fresh
 // link.
 //
 // On a request a relay verified (`RelayedIdentities`), the redemption is for the identity the relay names: the person
@@ -233,7 +233,7 @@ async function spent(
 }
 
 /**
- * Where a redeemed link opens: the workspace's address, its full path of ids from Pi (`path`), or its thing's there
+ * Where a redeemed link opens: the workspace's address, its full path of ids from A-Pi (`path`), or its thing's there
  * (`/t/<thing>`), naming no app or view: the page host resolves what draws it.
  */
 function open({ path, thing }: { readonly path: readonly WorkspaceId[]; readonly thing: ThingId }): string {

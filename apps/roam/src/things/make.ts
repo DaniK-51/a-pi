@@ -93,7 +93,7 @@ export type MakeRequest<O extends "thing" | "workspace" = "thing" | "workspace">
 	readonly input: unknown;
 	readonly by: Source;
 	readonly caller?: Caller;
-	/** A server make in Pi with no derived id (`ThingsStore.make`). */
+	/** A server make in A-Pi with no derived id (`ThingsStore.make`). */
 	readonly fixed?: true;
 	/**
 	 * A kept make's claim (`ThingsStore.make`, target §8 "Kept things"): its keeper, layer and file written in its first

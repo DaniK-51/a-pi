@@ -1,4 +1,4 @@
-// A copied built-in, judged by the manifest's rules on Pi Roam's real server (plugins.md §1, "The manifest"; the
+// A copied built-in, judged by the manifest's rules on A-Pi Roam's real server (plugins.md §1, "The manifest"; the
 // design's trace): a copy of `plugins/shell-env` in the owner's folder, as it is (its maker with its doc comment, no
 // `version`), is refused for the reserved name; renamed in its manifest only, for its maker naming the other; its maker
 // renamed too, for the missing version; with one, Check again (`ServerRuntime.plugins.recheck`) ships it alone (another
@@ -6,7 +6,7 @@
 // listed is answered refused, nothing built; one of a folder that names a plugin now still running in another folder is
 // refused moved, nothing built, until a full Apply. A refused folder is never built or run on any kind (the applied
 // record holds it nowhere). A refused folder of a test's tested root (required as a whole) fails the start, naming it.
-// A broken repository in the Pi's own folder shadows the shared copy of its name, which says so by the broken folder's
+// A broken repository in the A-Pi's own folder shadows the shared copy of its name, which says so by the broken folder's
 // path.
 
 import assert from "node:assert/strict";
@@ -59,7 +59,7 @@ describe("a copied built-in", () => {
 
 	it("is refused rule by rule (reserved, maker, version) and never built until chosen", async () => {
 		let now = await applied();
-		assert.match(reason(now.row) ?? "", /"pi\.shell-env" is reserved for Pi Roam's shipped plugins/);
+		assert.match(reason(now.row) ?? "", /"pi\.shell-env" is reserved for A-Pi Roam's shipped plugins/);
 		assert.equal(now.runs, false, "a refused copy runs nowhere");
 		await edit("plugin.json", (text) => text.replace('"pi.shell-env"', '"ana.shell-env"'));
 		now = await applied();
@@ -129,7 +129,7 @@ describe("the owner's two plugin folders", () => {
 
 	after(() => rm(scratch, { recursive: true, force: true }));
 
-	it("lists the shared copy shadowed by the Pi's own broken repository of its name, by that folder's path", async (t) => {
+	it("lists the shared copy shadowed by the A-Pi's own broken repository of its name, by that folder's path", async (t) => {
 		const sharedRoot = join(scratch, "shared");
 		const polls = join(sharedRoot, "polls");
 		await mkdir(polls, { recursive: true });
@@ -143,7 +143,7 @@ describe("the owner's two plugin folders", () => {
 			context,
 		);
 		t.after(() => server.close(context));
-		// The Pi's own folder of that name: a repository whose package.json can't be read.
+		// The A-Pi's own folder of that name: a repository whose package.json can't be read.
 		const broken = join(server.userRoot, "polls");
 		await mkdir(broken, { recursive: true });
 		await writeFile(join(broken, "package.json"), "{ not json");

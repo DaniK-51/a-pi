@@ -1,13 +1,13 @@
-// The agents' apply and restart end to end (`worker.ts`, `agent-plugins.ts`; target §6): a copy of Pi Roam
+// The agents' apply and restart end to end (`worker.ts`, `agent-plugins.ts`; target §6): a copy of A-Pi Roam
 // (`test/copied.ts`) started as `a-pi-roam start`, under its supervisor, with the test model provider in its user root
-// and the test's plugin (`test/plugins/agent-restart/`) making one in Pi whose first answer is a script. The owner
+// and the test's plugin (`test/plugins/agent-restart/`) making one in A-Pi whose first answer is a script. The owner
 // signs in in a browser through the owner link and starts a session on the coding app's start screen; the session's
 // worker (a process of the launched server's runner) runs the script. Apply: a worker facet written into the user root
 // after the start is applied from the script (the apply reloads the very worker whose script asked for it) and named in
 // the answer. Restart: the server restarts (a new server pid) and the worker with it; the restart's call answers on the
 // next worker and the run goes on after it. In both the script's one call did not fail and the model's next answer
 // reaches the transcript. Skipped without `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
-// roam-test: heavy (launches a copy of Pi Roam or applies with builds: a few at once, scripts/test-plan.ts)
+// roam-test: heavy (launches a copy of A-Pi Roam or applies with builds: a few at once, scripts/test-plan.ts)
 
 import assert from "node:assert/strict";
 import { cp, mkdir, writeFile } from "node:fs/promises";
@@ -23,7 +23,7 @@ import { manifestOf, written } from "../../../test/support.ts";
 import { eventually } from "../../../test/until.ts";
 
 /**
- * The guard of the case, CPU-bound: a copied Pi Roam launched under its supervisor, its page built, a worker started,
+ * The guard of the case, CPU-bound: a copied A-Pi Roam launched under its supervisor, its page built, a worker started,
  * then the restart building and starting them again (ERNDL-1516; ERNDL-1515 would cut the work). A hang still fails it.
  */
 const BUILDS = { timeout: 600_000 };
@@ -31,7 +31,7 @@ const BUILDS = { timeout: 600_000 };
 /** How long a socket ask waits: as long as the case may (past its time an ask answers `silent`). */
 const ASK_MS = BUILDS.timeout;
 
-/** The test's plugin: its command makes the test model provider in Pi with the case's script. */
+/** The test's plugin: its command makes the test model provider in A-Pi with the case's script. */
 const AGENT_RESTART = fileURLToPath(new URL("../../../test/plugins/agent-restart/", import.meta.url));
 
 /** What the model says once the run goes on after the restart. */
@@ -59,13 +59,13 @@ after(async () => {
 	await copy.remove();
 });
 
-/** A case's run: its Pi, the server's pid before the turn, and the owner's browser on the session. */
+/** A case's run: its A-Pi, the server's pid before the turn, and the owner's browser on the session. */
 type Ran = { readonly pi: SupervisedPi; readonly before: number; readonly browser: Browser };
 
 /**
  * Starts the file's copy as `a-pi-roam start` (`supervisedPi`: its ordered teardown) on a data directory of the case's
  * own with the test model provider answering `script`; once it runs, writes `edits` into its user root (plugins the
- * turn applies); signs the owner in and starts a session on the coding app's start screen at Pi.
+ * turn applies); signs the owner in and starts a session on the coding app's start screen at A-Pi.
  */
 async function startedTurn(
 	t: { after(fn: () => Promise<void>): void },
@@ -76,7 +76,7 @@ async function startedTurn(
 	const dataDir = join(tmpdir(), `a-pi-roam-agent-${name}-${process.pid}`);
 	await mkdir(join(dataDir, "plugins"), { recursive: true, mode: 0o700 });
 	// The copy's own test model provider, one of its shipped plugins (it is named `pi.test-model-provider`, a name only
-	// Pi's own plugins take), and the test's plugin making one in Pi.
+	// A-Pi's own plugins take), and the test's plugin making one in A-Pi.
 	await cp(
 		join(copy.app, "src/api/v1/testing/faux-model-provider"),
 		join(copy.app, "plugins", "faux-model-provider"),
@@ -89,7 +89,7 @@ async function startedTurn(
 	const pi = await supervisedPi(t, copy.command, dataDir, ASK_MS);
 	const setup = await askServer(dataDir, { kind: "command", name: "agent-restart.setup" }, ASK_MS);
 	assert.ok(setup.kind === "answered" && setup.answer.kind === "answer", JSON.stringify(setup));
-	// The test plugin's answer: Pi's id.
+	// The test plugin's answer: A-Pi's id.
 	const { pi: piId } = setup.answer.value as { readonly pi: string };
 	const before = await pi.serverPid();
 	assert.ok(before !== undefined);

@@ -1,6 +1,6 @@
 // A configurable model provider's configuration in its Settings (`config-sheets.tsx`, `model-provider-settings.tsx`) on
 // real providers a person made (`provider-case.node.ts`): Configure shows the address, headers, Bearer header and Edit as
-// JSON, each change one call of its setter; without Configure none of it shows; a kept provider's (the Pi's models.json)
+// JSON, each change one call of its setter; without Configure none of it shows; a kept provider's (the A-Pi's models.json)
 // are read only (no change, no JSON editor) though its reader holds Configure; the headers sheet shows a plain header's
 // value, an owner's variables and a file's "Set", never a file's value; the JSON editor round-trips a custom model's plain
 // headers, refuses a key as typed and saves at the revision it opened at; the status line says the last request's
@@ -82,7 +82,7 @@ function Provider({ provider, workspace }: { readonly provider: ProviderId; read
 
 /**
  * The page of provider Proxy (Anthropic unless `kind` says), signed in to with a key, then `set`, drawn once all it asked
- * for is there, for its Admin in Team (`as`: who else); with `file`, instead the one the Pi's models.json keeps in Pi.
+ * for is there, for its Admin in Team (`as`: who else); with `file`, instead the one the A-Pi's models.json keeps in A-Pi.
  */
 async function opened({
 	as = "admin",

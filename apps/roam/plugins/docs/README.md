@@ -7,7 +7,7 @@ outline).
 ## What it adds
 
 - **The `identity` section**: one short section in every request of every conversation: what the agent is, where it
-  runs, and that the docs answer questions about A-Pi Roam (start with `a-pi:a-pi-roam`); while the agents hold Work on This
+  runs, and that the docs answer questions about A-Pi Roam (start with `pi:a-pi-roam`); while the agents hold Work on This
   device, also where A-Pi Roam's code is on this machine (the built-in plugins and the API as source, the `.d.ts` of
   Chord, Durable and a-pi-ai, Chord's docs). Its text changes only with those, so the provider's prompt cache keeps it.
   The rest costs nothing until it is read.
@@ -32,9 +32,9 @@ outline).
 
 ```ts
 const listed = await tools.pi__docs__tools__list({ prefix: "pi.canvas" });
-const outline = await tools.pi__docs__tools__read({ doc: "a-pi:recipes", outline: true }); // { headings, page, pages }
-const { text } = await tools.pi__docs__tools__read({ doc: "a-pi:recipes", section: "h12" }); // a section by key or heading text
-const piece = await tools.pi__docs__tools__read({ doc: "a-pi:recipes", part: 1 }); // { text, part, parts, chars }
+const outline = await tools.pi__docs__tools__read({ doc: "pi:recipes", outline: true }); // { headings, page, pages }
+const { text } = await tools.pi__docs__tools__read({ doc: "pi:recipes", section: "h12" }); // a section by key or heading text
+const piece = await tools.pi__docs__tools__read({ doc: "pi:recipes", part: 1 }); // { text, part, parts, chars }
 return text;
 ```
 
@@ -45,8 +45,8 @@ While `manage` is on, the kind's own tools are there too: `make({ workspace?, di
 
 The doc ids:
 
-- `a-pi:<topic>`: A-Pi Roam's own, shipped with it: the overview `a-pi:a-pi-roam`, the plugin guides (`a-pi:writing-plugins`,
-  `a-pi:plugins`, `a-pi:recipes`) and the references. `a-pi:target-api`, `a-pi:things` and `a-pi:sessions` are read by section
+- `pi:<topic>`: A-Pi Roam's own, shipped with it: the overview `pi:a-pi-roam`, the plugin guides (`pi:writing-plugins`,
+  `pi:plugins`, `pi:recipes`) and the references. `pi:target-api`, `pi:things` and `pi:sessions` are read by section
   only: reading one without a `section` is refused (its outline lists the sections), and its title's section answers
   only its introduction.
 - A plugin's `README.md` is its name (`pi.markdown-documents`), each of its `docs/<topic>.md` is `<name>:<topic>`.
@@ -71,5 +71,5 @@ them, none inside code. A README row takes its plugin manifest's title and descr
 
 ## More
 
-`a-pi:target-api` section "Who the agent is, and the docs"; `a-pi:a-pi-roam` (where to start); `a-pi:names` (how docs and
+`pi:target-api` section "Who the agent is, and the docs"; `pi:a-pi-roam` (where to start); `pi:names` (how docs and
 plugins are named). Related: `pi.control` (the plugins' states the listing shows).

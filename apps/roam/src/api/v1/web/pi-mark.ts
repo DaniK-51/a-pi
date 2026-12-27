@@ -1,4 +1,4 @@
-// The Pi mark (`/v1/web`): the pixel π in the brand colours, drawn inline (crisp at any size).
+// The A-Pi mark (`/v1/web`): the pixel π in the brand colours, drawn inline (crisp at any size).
 // Written with `createElement`: `/v1/web` loads as plain modules (Node strips types but runs no JSX).
 
 import { createElement } from "react";
@@ -12,7 +12,7 @@ const CELLS = [
 	["rgb(234 182 93)", 1, 2, 3, 2],
 ] as const;
 
-/** The Pi mark at `size` px; decorative (its control names it). */
+/** The A-Pi mark at `size` px; decorative (its control names it). */
 export function PiMark({ size }: { readonly size: number }) {
 	return createElement(
 		"svg",

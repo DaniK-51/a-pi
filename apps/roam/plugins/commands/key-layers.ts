@@ -1,5 +1,5 @@
 // What the keys editor builds on (target §21, "Commands and keys"): the declared commands (`Commands`), and the layers
-// it shows: the device policy's and the Pi's files' changes as the page has them in effect (`KeyRules`, the commands
+// it shows: the device policy's and the A-Pi's files' changes as the page has them in effect (`KeyRules`, the commands
 // plugin's merge), and the person's own entries as the editor holds them, so a change the editor writes shows at once,
 // also before the merge follows it.
 

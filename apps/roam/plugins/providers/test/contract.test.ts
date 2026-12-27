@@ -99,7 +99,7 @@ describe("provider and sign-in ids", () => {
 			const asProviders: DeviceId = backup;
 			// @ts-expect-error another plugin's brand is no model id
 			const model: ModelId = other;
-			// @ts-expect-error nor a a-pi-ai provider's id
+			// @ts-expect-error nor an a-pi-ai provider's id
 			const providerType: ProviderTypeId = other;
 			// @ts-expect-error nor an attempt's
 			const attempt: AttemptId = other;

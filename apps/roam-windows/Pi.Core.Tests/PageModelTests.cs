@@ -51,7 +51,7 @@ public sealed class PageModelTests
 	/// <summary>The route's document, as WebView2 gives its address.</summary>
 	static readonly string RoutePage = "https://pi-stand-in.example" + Route;
 
-	/// <summary>The owner link of the <paramref name="n"/>-th ask, in Pi Roam's form.</summary>
+	/// <summary>The owner link of the <paramref name="n"/>-th ask, in A-Pi Roam's form.</summary>
 	static Uri LinkOf(int n) => new($"https://pi-stand-in.example/_pi-roam/sign-in/owner/#{n}");
 
 	/// <summary>A navigation the page started (a script, or a link the page itself followed).</summary>
@@ -223,7 +223,7 @@ public sealed class PageModelTests
 		/// <summary>The Pi's origin for each ask.</summary>
 		public Func<CancellationToken, Task<Uri>> Answer { get; set; } = _ => Task.FromResult(Pi);
 
-		/// <summary>A fresh owner link for each ask, as Pi Roam's: the n-th one is <see cref="LinkOf"/>(n).</summary>
+		/// <summary>A fresh owner link for each ask, as A-Pi Roam's: the n-th one is <see cref="LinkOf"/>(n).</summary>
 		public Func<int, Task<Uri>> Link { get; set; } = n => Task.FromResult(LinkOf(n));
 
 		public int Asked => asked;
@@ -428,7 +428,7 @@ public sealed class PageModelTests
 	[TestMethod]
 	public void AnOwnerLinksTokenIsPostedToTheLinksOwnPath()
 	{
-		// The token goes where the link points, not to a fixed path: Pi Roam serves its owner's route under the old
+		// The token goes where the link points, not to a fixed path: A-Pi Roam serves its owner's route under the old
 		// `/_p4/` too.
 		channel.Link = _ => Task.FromResult(new Uri("https://pi-stand-in.example/_pi-roam/sign-in/owner/#t"));
 		view.Answer = script => Task.FromResult(script == PageSignIn.Check(Pi) ? "none" : "kept");
@@ -712,7 +712,7 @@ public sealed class PageModelTests
 	public void APageThatSaysSignedOutIsCoveredAndSignInSignsInAnew()
 	{
 		SignInAndShow();
-		// Signed out (Pi Roam's Sign out reloads the page with no sign-in): its hello, the app's, then signedOut and
+		// Signed out (A-Pi Roam's Sign out reloads the page with no sign-in): its hello, the app's, then signedOut and
 		// ready.
 		view.Answer = script => Task.FromResult(script == PageSignIn.Check(Pi) ? "none" : "kept");
 		model.NavigationStarting(2, Root, ByPage);
@@ -1409,7 +1409,7 @@ public sealed class PageModelTests
 	[TestMethod]
 	public void APageOfThePiUnderTheAppsOwnPathsIsShownAnyway() => TestThread.Run(thread =>
 	{
-		// Opus, Astra, the recovery's review round 10: offered over Pi Roam's invite page, Show anyway did nothing (the
+		// Opus, Astra, the recovery's review round 10: offered over A-Pi Roam's invite page, Show anyway did nothing (the
 		// check took it for no page of the Pi, as a route it is not).
 		SignInAndShow();
 		const string invite = "https://pi-stand-in.example/_pi-roam/sign-in/invite/x";

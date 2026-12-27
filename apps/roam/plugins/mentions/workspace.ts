@@ -64,7 +64,7 @@ export function workspaceExpander(self: FacetSelf): void {
 	});
 }
 
-/** Workspace `workspace`'s path from Pi as the agents see it; `undefined` where they have no role (or it is gone). */
+/** Workspace `workspace`'s path from A-Pi as the agents see it; `undefined` where they have no role (or it is gone). */
 async function pathTo(workspace: WorkspaceId, ctx: Ctx<PiRoamPrincipal>): Promise<readonly PathRow[] | undefined> {
 	try {
 		const { located } = await ctx.get(Locate, { ...NOT_ASKED, workspace });

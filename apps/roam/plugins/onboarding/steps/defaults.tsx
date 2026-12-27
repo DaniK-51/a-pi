@@ -61,7 +61,7 @@ export function DefaultsStep({ pi }: StepProps) {
 	);
 }
 
-/** What the model's rows take: Pi's id, and what goes above them, given the chosen model's name (`undefined`: none). */
+/** What the model's rows take: A-Pi's id, and what goes above them, given the chosen model's name (`undefined`: none). */
 export type DefaultsModelRowsProps = {
 	readonly pi: WorkspaceId;
 	readonly lead: (model: string | undefined) => ReactNode;

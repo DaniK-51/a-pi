@@ -1,4 +1,4 @@
-// a-pi-env's daemons as Pi Roam finds them (`src/daemons.ts`): a set variable is checked first (naming no directory, or
+// a-pi-env's daemons as A-Pi Roam finds them (`src/daemons.ts`): a set variable is checked first (naming no directory, or
 // empty, throws, also on a system a-pi-env ships none for) and is then the only place, its directory resolved through
 // links; without it, a checkout's cargo build (release, then debug), then the installed a-pi-env's `bin/`. A daemon is a
 // regular file, reached through valid links: a directory in its place or a broken link is none. A system a-pi-env ships

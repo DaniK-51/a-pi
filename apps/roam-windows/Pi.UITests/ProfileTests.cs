@@ -1,6 +1,6 @@
 // Each Pi has its own WebView2 profile (PiProfile in Pi.Core; owner, 2026-11-28), so no Pi receives another's cookies.
 // Two stand-in Pis on 127.0.0.1, on two ports, each sign their browser in with a cookie of their own (`pi-roam-<id>`) and
-// record the Pi Roam cookies every request carries: in one user data folder, as the app has it, each Pi's profile
+// record the A-Pi Roam cookies every request carries: in one user data folder, as the app has it, each Pi's profile
 // carries its own cookie back and never the other's, either way (a browser shares cookies between the ports of one
 // host: one profile for both would send both), and in a later run (a new browser process on the same folder) the key's
 // cookie is still there. The key is the data directory's real path in upper case (PiDataDirectory): a junction to a
@@ -185,7 +185,7 @@ public sealed class ProfileTests
 
 	/// <summary>
 	/// A stand-in Pi for the cookie test: an HTTP server on 127.0.0.1 that answers every request with its sign-in cookie
-	/// (<c>pi-roam-&lt;id&gt;</c>, a day long) and records the Pi Roam cookies each request for its page carried.
+	/// (<c>pi-roam-&lt;id&gt;</c>, a day long) and records the A-Pi Roam cookies each request for its page carried.
 	/// </summary>
 	sealed class CookiePi : IDisposable
 	{
@@ -206,7 +206,7 @@ public sealed class ProfileTests
 		/// <summary>The Pi's key, as a data directory's would be.</summary>
 		public string Key => $@"C:\STAND-INS\{id.ToUpperInvariant()}";
 
-		/// <summary>The Pi Roam cookies each request for the page carried, by name, in order ("" for none).</summary>
+		/// <summary>The A-Pi Roam cookies each request for the page carried, by name, in order ("" for none).</summary>
 		public string[] Carried
 		{
 			get

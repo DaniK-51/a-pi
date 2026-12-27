@@ -1,12 +1,12 @@
-// The restore of a Pi (`restorePi`): a whole Pi from a backup into an empty data directory, before its server starts.
+// The restore of an A-Pi (`restorePi`): a whole A-Pi from a backup into an empty data directory, before its server starts.
 // The server never restores itself: its own store is open while it runs, and a session's worker may start with it. So
-// whatever restores runs it on the machine the Pi will run on, then starts the Pi.
+// whatever restores runs it on the machine the A-Pi will run on, then starts the A-Pi.
 //
 // It restores the server store a device left (`server-<device>`), then every session whose latest slot that device
-// wrote: one another Pi continued since is that Pi's now, and a diverged copy (`<session>.<id>`) is another Pi's
-// version (this matters for a target several Pis share, never for a folder, which is one Pi's). Each session's sync
+// wrote: one another A-Pi continued since is that A-Pi's now, and a diverged copy (`<session>.<id>`) is another A-Pi's
+// version (this matters for a target several A-Pis share, never for a folder, which is one A-Pi's). Each session's sync
 // state is written where its worker's uploads look for it, so its uploads go on with the same history. The server
-// store's is not: the restored Pi gets a device of its own, and its server store uploads anew under that name. The
+// store's is not: the restored A-Pi gets a device of its own, and its server store uploads anew under that name. The
 // layout is the server's and the local runner's. Secrets' keys stay in the old machine's vault, so logins ask to sign
 // in again, unless the restore is given the recovery key (the onboarding's, checked and written by the secrets plugin
 // before the mark, `onboarding.ts`).
@@ -30,7 +30,7 @@ import { backupPlugin } from "./plugin.ts";
 import { bookmarksOf } from "./uploader.ts";
 
 /**
- * The Pis' backups at `remote`, newest first, each by what the target's listing says: the name its server store's
+ * The A-Pis' backups at `remote`, newest first, each by what the target's listing says: the name its server store's
  * description gives (the machine it ran on: `server-backup.ts`, `null` without one), when it last backed up (its
  * newest slot ending a store's history: its server store's or a session's), and its sessions: those whose history its
  * slot ends (`lastWriter`), the ones a restore takes (it reads each one's slots again as it pulls). A backup whose
@@ -39,7 +39,7 @@ import { bookmarksOf } from "./uploader.ts";
  */
 export async function backupsAt(remote: SessionSyncStore, context: Context): Promise<PiBackup[]> {
 	const stores = await storesAt(remote, context);
-	// Each Pi with its newest head slot's time and its sessions, filled in one pass over the sessions.
+	// Each A-Pi with its newest head slot's time and its sessions, filled in one pass over the sessions.
 	const found = new Map<string, { at: number | undefined; sessions: number }>();
 	for (const device of devicesIn(stores)) {
 		const backup: { at: number | undefined; sessions: number } = { at: undefined, sessions: 0 };
@@ -117,14 +117,14 @@ export class RestoreRefused extends Error {
 	}
 }
 
-/** How far a restore is: of the `total` sessions the target holds, `done` were looked at (pulled or not this Pi's). */
+/** How far a restore is: of the `total` sessions the target holds, `done` were looked at (pulled or not this A-Pi's). */
 export type Pulled = (done: number, total: number) => void;
 
 /**
- * Restores the Pi device `device` backed up to `remote` (any, when the target holds one Pi's backup only) into the
+ * Restores the A-Pi device `device` backed up to `remote` (any, when the target holds one A-Pi's backup only) into the
  * data directory `dataDir`, missing or empty, with `files` for its sync state; `progress` hears how far it is once the
  * server store is in, then after each session. Refused (`RestoreRefused`) when the data directory holds anything, when
- * the target holds no Pi's backup, or several and `device` names none of them.
+ * the target holds no A-Pi's backup, or several and `device` names none of them.
  */
 export async function restorePi(
 	dataDir: string,
@@ -134,17 +134,17 @@ export async function restorePi(
 	device?: string,
 	progress?: Pulled,
 ): Promise<Restored> {
-	// A restore writes a new Pi only, never over one: the data directory is missing or empty.
+	// A restore writes a new A-Pi only, never over one: the data directory is missing or empty.
 	const there = await readdir(dataDir).catch((error: NodeJS.ErrnoException) => {
 		if (error.code === "ENOENT") return [];
 		throw error;
 	});
 	if (there.length > 0)
-		throw new RestoreRefused(`a-pi-roam: ${dataDir} is not empty: a restore writes a new Pi only`, []);
+		throw new RestoreRefused(`a-pi-roam: ${dataDir} is not empty: a restore writes a new A-Pi only`, []);
 	const stores = await storesAt(remote, context);
 	const from = chosen(stores, device);
-	// Sync state no upload reads afterwards (the server store's: the new Pi uploads under its own device; every store's
-	// without a target chosen) goes outside the new Pi, gone with the restore.
+	// Sync state no upload reads afterwards (the server store's: the new A-Pi uploads under its own device; every store's
+	// without a target chosen) goes outside the new A-Pi, gone with the restore.
 	const scratch = await mkdtemp(join(tmpdir(), "a-pi-roam-restore-"));
 	try {
 		// The server store first: the sessions' sync state goes under the target's id, which it holds.
@@ -157,7 +157,7 @@ export async function restorePi(
 			new FileSyncStateStore(files, scratch),
 			context,
 		);
-		// Offered only with a published history, so an empty pull is a backup emptied meanwhile: no Pi to restore.
+		// Offered only with a published history, so an empty pull is a backup emptied meanwhile: no A-Pi to restore.
 		if (pulled === LOG_START) {
 			throw new RestoreRefused(`a-pi-roam: the backup of device ${from} holds nothing`, devicesIn(stores));
 		}
@@ -185,7 +185,7 @@ export async function restorePi(
 	}
 }
 
-/** A Pi's server store at a target is `server-<device>`. */
+/** An A-Pi's server store at a target is `server-<device>`. */
 const SERVER = "server-";
 
 /** Every store at the target, by name, with its summary as the listing told it last. */
@@ -200,7 +200,7 @@ async function storesAt(remote: SessionSyncStore, context: Context): Promise<Sto
 	}
 }
 
-/** The device whose backup is restored: `device` when given, else the only Pi's at the target. */
+/** The device whose backup is restored: `device` when given, else the only A-Pi's at the target. */
 function chosen(stores: Stores, device: string | undefined): string {
 	const devices = devicesIn(stores);
 	if (device !== undefined) {
@@ -210,16 +210,16 @@ function chosen(stores: Stores, device: string | undefined): string {
 	if (devices.length === 1) return devices[0]!;
 	throw new RestoreRefused(
 		devices.length === 0
-			? "a-pi-roam: no Pi's backup here"
-			: "a-pi-roam: several Pis' backups here: choose one with --device",
+			? "a-pi-roam: no A-Pi's backup here"
+			: "a-pi-roam: several A-Pis' backups here: choose one with --device",
 		devices,
 	);
 }
 
 /**
  * The devices whose server store is among `stores` with a published history: a first backup cut off before its first
- * slot leaves a store with nothing in it, which is no Pi's backup; and a copy of a server store
- * (`server-<device>.<id>`, another Pi's version of it) is none.
+ * slot leaves a store with nothing in it, which is no A-Pi's backup; and a copy of a server store
+ * (`server-<device>.<id>`, another A-Pi's version of it) is none.
  */
 function devicesIn(stores: Stores): string[] {
 	return [...stores]
@@ -228,7 +228,7 @@ function devicesIn(stores: Stores): string[] {
 }
 
 /**
- * The sessions among `stores` a restore may take: server stores, copies (`<session>.<id>`: another Pi's version of a
+ * The sessions among `stores` a restore may take: server stores, copies (`<session>.<id>`: another A-Pi's version of a
  * session) and stores with nothing published left out. Whose each is, its own listing tells (`lastSlot`).
  */
 function candidates(stores: Stores): string[] {
@@ -239,7 +239,7 @@ function candidates(stores: Stores): string[] {
 
 /**
  * The slot where `listing`'s history ends: the one with the greatest start (slots are made once per start and chain,
- * and a listing promises no order); none for an empty one. Its device is the Pi that backed the session up last.
+ * and a listing promises no order); none for an empty one. Its device is the A-Pi that backed the session up last.
  */
 function lastSlot(listing: RemoteListing): RemoteListing["batches"][number] | undefined {
 	let last: RemoteListing["batches"][number] | undefined;
@@ -276,7 +276,7 @@ async function pull(
 /**
  * The backup target's id in the restored server store: the one row of the backup plugin's
  * `pi.backup.target` (its plain column `target`); `undefined` when the target was cleared after the
- * last upload, or when the store has no such table (one this Pi's backup did not make: its server store goes up only
+ * last upload, or when the store has no such table (one this A-Pi's backup did not make: its server store goes up only
  * once a target was chosen, which writes the table). Read in SQL by Chord's naming of a plugin's tables (`<object
  * type>:<table>`), on the closed file, before any host opens it.
  */
@@ -290,7 +290,7 @@ function targetIdIn(serverStore: string): BackupTargetId | undefined {
 		// A cell this plugin wrote as a target's id (a trust boundary all the same: a file read back), read back as one.
 		return typeof row?.target === "string" ? (row.target as BackupTargetId) : undefined;
 	} catch (error) {
-		// No such table: a server store the backup plugin never wrote (not one this Pi's backup made); any other failure
+		// No such table: a server store the backup plugin never wrote (not one this A-Pi's backup made); any other failure
 		// is the file's and passes on.
 		if (error instanceof Error && /^no such table/.test(error.message)) return undefined;
 		throw error;

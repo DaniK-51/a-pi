@@ -1,4 +1,4 @@
-// A restore under way (`restores.ts`, `Things.beginRestore`, target §20 "The backup restores only a new Pi"): the things
+// A restore under way (`restores.ts`, `Things.beginRestore`, target §20 "The backup restores only a new A-Pi"): the things
 // layer takes no change until it ends. Every write of the things store (a make, before its `making` runs; a remove, a
 // rename, a move, an archive, a role, a person, a mark, facts, the records plugins bind to things) is refused with "a
 // restore is in progress", so is every method of a thing but those of the restoring kind (an older holder's
@@ -58,14 +58,14 @@ beforeEach(async () => {
 
 afterEach(() => w.close(context));
 
-/** A workspace of the test's area kind under Pi. */
+/** A workspace of the test's area kind under A-Pi. */
 const area = (name: string) =>
 	store.makeWorkspace({ kind: TestArea.name, workspace: pi, name, input: {}, by: BY }, context);
 
-/** A board in Pi, made by a plugin. */
+/** A board in A-Pi, made by a plugin. */
 const board = (name = "b") => store.make({ kind: Board.name, name, workspace: pi, input: {}, by: BY }, context);
 
-/** Runs `fn` with the board `thing` in Pi held by Pi's owner. */
+/** Runs `fn` with the board `thing` in A-Pi held by A-Pi's owner. */
 async function holdingBoard<T>(
 	thing: ThingId,
 	fn: (board: Reference<typeof Board.contract>, ctx: Ctx<PiRoamPrincipal>) => Promise<T>,

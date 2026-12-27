@@ -24,7 +24,7 @@ const SERVER: KindFacts = {
 	withholds: undefined,
 };
 
-const SOURCE = { kind: "file", path: "/etc/pi/pi.json" } as const;
+const SOURCE = { kind: "file", path: "/etc/a-pi/pi.json" } as const;
 
 const read = (value: AdminPiConfig): LayerRead<AdminPiConfig> => ({
 	kind: "read",
@@ -76,8 +76,8 @@ describe("a layer's read", () => {
 		assert.equal(compiled.restricts, true);
 	});
 
-	it("takes no restriction from the Pi's own file, only values and locks", () => {
-		// The Pi's entry is open: a restriction in it reads as the file has it (the config read reports it).
+	it("takes no restriction from the A-Pi's own file, only values and locks", () => {
+		// The A-Pi's entry is open: a restriction in it reads as the file has it (the config read reports it).
 		const pi = { kinds: { "pi.test.server": { value: { name: "x" }, make: "none" } } } as PiConfig;
 		const { input } = piInputOf({ kind: "read", value: pi, sources: [{ source: SOURCE, value: pi, kept: false }] });
 		assert.deepEqual(input.kinds, { "pi.test.server": { value: { name: "x" } } });

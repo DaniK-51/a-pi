@@ -48,7 +48,7 @@ beforeEach(async () => {
 afterEach(() => t?.close(context));
 
 /**
- * A session in Pi on model provider "Main"'s `faux-1`, answering `main(other)` (each request of a conversation answers
+ * A session in A-Pi on model provider "Main"'s `faux-1`, answering `main(other)` (each request of a conversation answers
  * the entry its count of answers names, the last repeated), and a second model provider, `other`, answering `script`:
  * the session's agents are offered both, and use only "Main"'s.
  */

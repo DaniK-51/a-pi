@@ -3,7 +3,7 @@
 // whole-page view it stands alone, no bar, a secondary button (it showed no background over a view's content), its
 // menu Home, the apps and the person's own modal route, Home going home where the bar is back; its apps every listed
 // app in plugin order, named by its title, on a desktop and a phone; a pick shows the place in that app, the path
-// kept, also where the place opens with another app; opening it holds nothing, Pi held once for the page; over a
+// kept, also where the place opens with another app; opening it holds nothing, A-Pi held once for the page; over a
 // thing's whole-page view too, an app picked showing the thing in it; on a phone it opens the apps sheet with the
 // person's own modal route, Back closing it where the page was.
 // roam-test: plugins test/plugins/test-app test/plugins/test-home test/plugins/chrome-kinds
@@ -88,7 +88,7 @@ describe("the corner button in a page", () => {
 			);
 		});
 
-	it("keeps the path for a pick, also where the place opens with another app; Pi held once, nothing on opening", async () => {
+	it("keeps the path for a pick, also where the place opens with another app; A-Pi held once, nothing on opening", async () => {
 		page = await opened({
 			address: ({ PI, A, C }) => `/w/${PI}/${A}/${C}?view=roam-test-app.whole`,
 			plugins: ["test-home"],
@@ -104,11 +104,11 @@ describe("the corner button in a page", () => {
 		await waitFor(() =>
 			assert.equal(document.querySelector<HTMLElement>('[data-app="roam-test-app.nested"]')?.dataset.root, ""),
 		);
-		// Pi held as `useWorkspace(PI_WORKSPACE)` does (`""`), once for the page.
+		// A-Pi held as `useWorkspace(PI_WORKSPACE)` does (`""`), once for the page.
 		const pis = page.frames
 			.holds()
 			.filter(({ contract, params }) => contract === "pi.things.workspace" && JSON.parse(params).workspace === "");
-		assert.equal(pis.length, 1, "Pi held once for the page");
+		assert.equal(pis.length, 1, "A-Pi held once for the page");
 	});
 
 	// keeper-p3, piece B's docs pass: test 5's thing view.

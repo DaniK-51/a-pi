@@ -8,15 +8,15 @@ source Package/variant.sh
 
 test_each_variant_has_its_file_name() {
 	PI_VARIANT=dev load_variant
-	[ "$variant $file_name" = "dev Pi-Roam-Dev" ] || fail "dev: $variant $file_name"
+	[ "$variant $file_name" = "dev A-Pi-Roam-Dev" ] || fail "dev: $variant $file_name"
 	PI_VARIANT=public load_variant
-	[ "$variant $file_name" = "public Pi-Roam" ] || fail "public: $variant $file_name"
+	[ "$variant $file_name" = "public A-Pi-Roam" ] || fail "public: $variant $file_name"
 }
 
 test_no_variant_is_dev() {
 	unset PI_VARIANT
 	load_variant
-	[ "$variant $file_name" = "dev Pi-Roam-Dev" ] || fail "unset: $variant $file_name"
+	[ "$variant $file_name" = "dev A-Pi-Roam-Dev" ] || fail "unset: $variant $file_name"
 }
 
 test_a_value_is_the_variants() {

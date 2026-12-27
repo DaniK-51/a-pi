@@ -11,7 +11,7 @@
 // page shown it is WebKit's reload in place, which the table follows as any navigation (a sign-in would leave
 // `/_pi-roam/signed-in` in the history, where Back stops); under the cover it is the cover's Reload.
 //
-// Signing in follows Pi Roam (owner, 2026-12-04): the Pi's data store keeps one sign-in per Pi in the origin's
+// Signing in follows A-Pi Roam (owner, 2026-12-04): the Pi's data store keeps one sign-in per Pi in the origin's
 // `localStorage["pi.sign-in"]`, shared by the Pi's windows as by a browser's tabs. A window opens `/_pi-roam/signed-in`
 // (`opening`), checks the kept sign-in there (`checking`), redeems an owner link only when none is kept or the kept one
 // is refused (`redeeming`), then measures the window and loads its last known route (`route`; the Pi's root when there
@@ -68,7 +68,7 @@ struct WindowMachine: Equatable {
 	private(set) var state = WindowState.connecting
 	/// An automatic recovery since the last page shown: a failure that finds it set goes to the fallback.
 	private(set) var recovered = false
-	/// The last known route: path, query and fragment of the Pi's page, never one under Pi Roam's own prefixes
+	/// The last known route: path, query and fragment of the Pi's page, never one under A-Pi Roam's own prefixes
 	/// (`/_pi-roam/`, `/_p4/`).
 	private(set) var route: String?
 
@@ -489,7 +489,7 @@ struct WindowMachine: Equatable {
 		return [asking ? .hello : .giveAgain]
 	}
 
-	/// Keeps `route` as the last known one if the window may load it after a sign-in: not under Pi Roam's own prefixes
+	/// Keeps `route` as the last known one if the window may load it after a sign-in: not under A-Pi Roam's own prefixes
 	/// (`PageRoute.ownPrefixes`), which only the app's own steps use.
 	private mutating func learn(_ route: String?) {
 		guard let route, PageRoute.isRoute(route) else { return }
@@ -664,9 +664,9 @@ enum WindowState: Equatable {
 
 	/// What the `redeem` effect did.
 	enum Redeemed: Equatable {
-		/// The sign-in Pi Roam answered with is kept; `measured`: the window's safe areas are there already.
+		/// The sign-in A-Pi Roam answered with is kept; `measured`: the window's safe areas are there already.
 		case kept(measured: Bool)
-		/// Pi Roam refused the link (403): used up or expired.
+		/// A-Pi Roam refused the link (403): used up or expired.
 		case refused
 		/// No link, another answer (a redirect included), or the document was not `/_pi-roam/signed-in` any more.
 		case failed
@@ -990,7 +990,7 @@ extension WindowState: CustomStringConvertible {
 	var description: String {
 		switch self {
 		case .connecting: "connecting"
-		case .waitingForPi: "waiting for Pi"
+		case .waitingForPi: "waiting for A-Pi"
 		case .opening: "opening the sign-in"
 		case .checking: "checking the sign-in"
 		case .redeeming: "redeeming an owner link"

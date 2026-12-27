@@ -1,7 +1,7 @@
 // The app's updates end to end (ERNDL-1388), on the packages `tools/vm update-test` makes in `PI_UPDATE` (test-signed,
 // this PC's architecture, a variant's, the dev one unless it is told another, their feed
-// `https://localhost:8765/Pi.appinstaller`), whose Name the tests read from the channel's file: `old.msixbundle` (N-1),
-// `new.msixbundle` (N, whose only changed file is Pi.exe), `Pi.appinstaller` (the channel's file naming N) and
+// `https://localhost:8765/A-Pi.appinstaller`), whose Name the tests read from the channel's file: `old.msixbundle` (N-1),
+// `new.msixbundle` (N, whose only changed file is A-Pi.exe), `A-Pi.appinstaller` (the channel's file naming N) and
 // `other.msixbundle` (signed with another certificate). FeedServer plays dl.earendil.com (ERNDL-1608). The suite runs
 // on a PC where Pi has no data (the data folder moved aside and put back at its end, or by the next run after a killed
 // one: DataAside.cs); each test installs N-1 as the person does, with no last check kept (so the app checks at
@@ -68,7 +68,7 @@ public sealed class UpdateTests
 		// A trust boundary: the environment `tools/vm update-test` sets.
 		folder = Environment.GetEnvironmentVariable("PI_UPDATE")
 			?? throw new InvalidOperationException("PI_UPDATE names no folder: run tools/vm update-test");
-		var bundle = XDocument.Load(Path.Combine(folder, "Pi.appinstaller")).Root!.Elements()
+		var bundle = XDocument.Load(Path.Combine(folder, "A-Pi.appinstaller")).Root!.Elements()
 			.Single(element => element.Name.LocalName == "MainBundle");
 		name = (string)bundle.Attribute("Name")!;
 		newVersion = PackageVersion.Parse((string)bundle.Attribute("Version")!)!.Value;
@@ -93,7 +93,7 @@ public sealed class UpdateTests
 		// The suite starts without the data folder; the app makes it at its first launch.
 		if (Directory.Exists(Data)) File.Delete(LastCheck);
 		server = new FeedServer(Port);
-		server.Serve("/Pi.appinstaller", Path.Combine(folder, "Pi.appinstaller"));
+		server.Serve("/A-Pi.appinstaller", Path.Combine(folder, "A-Pi.appinstaller"));
 		server.Serve(newBundlePath, Path.Combine(folder, "new.msixbundle"));
 	}
 
@@ -146,7 +146,7 @@ public sealed class UpdateTests
 		Assert.AreEqual(newVersion, Installed().Single());
 		// Staging and Restart to Update together: the restart reads the feed again and finds N staged.
 		long downloaded = staged + server.Count();
-		Assert.IsTrue(downloaded < 3_000_000, $"an update of Pi.exe alone downloaded {downloaded} bytes");
+		Assert.IsTrue(downloaded < 3_000_000, $"an update of A-Pi.exe alone downloaded {downloaded} bytes");
 		AssertKept(kept);
 	}
 
@@ -183,7 +183,7 @@ public sealed class UpdateTests
 		using var app = Launch();
 		WaitForUpdate(app);
 		// App Installer reads the feed again at Restart to Update: gone, the update fails and the app is not ended.
-		server!.Remove("/Pi.appinstaller");
+		server!.Remove("/A-Pi.appinstaller");
 		app.RestartToUpdate();
 		PiApp.Until(() => "the failure said", () => app.SaysUpdateFailed, Patience);
 		Assert.IsNotNull(PiProcess(oldVersion), "the old version no longer runs");
@@ -201,7 +201,7 @@ public sealed class UpdateTests
 	[TestMethod]
 	public void AMissingFeedLeavesTheOldVersion()
 	{
-		server!.Remove("/Pi.appinstaller");
+		server!.Remove("/A-Pi.appinstaller");
 		AssertStaysOld();
 	}
 
@@ -257,7 +257,7 @@ public sealed class UpdateTests
 
 	/// <summary>The Pi process running from the package of <paramref name="version"/>, if any.</summary>
 	static Process? PiProcess(PackageVersion version) =>
-		Process.GetProcessesByName("Pi").FirstOrDefault(process =>
+		Process.GetProcessesByName("A-Pi").FirstOrDefault(process =>
 		{
 			try
 			{

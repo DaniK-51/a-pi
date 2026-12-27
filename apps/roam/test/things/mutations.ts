@@ -614,12 +614,12 @@ const APPS: readonly Mutation[] = [
 		fails: "a roleless group is located at its home for its manager",
 	},
 	{
-		rule: "a group no workspace manages has its home at Pi",
+		rule: "a group no workspace manages has its home at A-Pi",
 		file: "src/things/list-rows.ts",
 		find: "?.parent === NO_PARENT;",
 		replace: "?.parent !== NO_PARENT;",
 		tests: ["test/things/locate.test.ts"],
-		fails: "a group no workspace manages is located at Pi",
+		fails: "a group no workspace manages is located at A-Pi",
 	},
 	{
 		rule: "a group at its home only for its manager, its members and the owners",
@@ -638,12 +638,12 @@ const APPS: readonly Mutation[] = [
 		fails: "a group's Share row opens where Locate places it",
 	},
 	{
-		rule: "a person's group row has its home: its managing workspace, else Pi",
+		rule: "a person's group row has its home: its managing workspace, else A-Pi",
 		file: "src/things/store.ts",
 		find: 'const home = managedBy.kind === "workspace" ? managedBy.workspace : pi();',
 		replace: "const home = pi();",
 		tests: ["test/things/person-object.test.ts"],
-		fails: "a group row's home is its managing workspace, else Pi",
+		fails: "a group row's home is its managing workspace, else A-Pi",
 	},
 	{
 		rule: "ERNDL-1409 Locate's path rows run root first",
@@ -1374,7 +1374,7 @@ const RESHAPED: Mutation[] = [
 		fails: "Zed an owner",
 	},
 	{
-		rule: 'target §8: `Workspace { workspace: "" }` is Pi',
+		rule: 'target §8: `Workspace { workspace: "" }` is A-Pi',
 		file: "src/things/world.ts",
 		find: 'return workspace === "" ? this.pi : workspace;',
 		replace: "return workspace;",
@@ -1461,7 +1461,7 @@ const RESHAPED: Mutation[] = [
 		tests: ["test/things/list-objects.test.ts"],
 	},
 	{
-		rule: "a thing row's level is its workspace's depth on the path (Pi 0)",
+		rule: "a thing row's level is its workspace's depth on the path (A-Pi 0)",
 		file: "src/things/list-rows.ts",
 		find: "level: here.depths.size - 1 - here.depths.get(at)!,",
 		replace: "level: here.depths.get(at)!,",
@@ -1907,7 +1907,7 @@ const NEWCOMER: readonly Mutation[] = [
 	},
 ];
 
-/** The owners in the people lists (ERNDL-1524): from Pi for every reader, patched in as they come and go. */
+/** The owners in the people lists (ERNDL-1524): from A-Pi for every reader, patched in as they come and go. */
 const OWNERS: readonly Mutation[] = [
 	{
 		rule: "ERNDL-1524 r1: a person's row reads the person once",
@@ -2843,7 +2843,7 @@ const SHARE: readonly Mutation[] = [
 		find: "([here, ...above]) => (here === undefined ? [] : [{ at: here.at, private: true }, ...above]),",
 		replace: "(walk) => walk,",
 		tests: ["test/things/list-objects.test.ts"],
-		fails: "Leo's row from Pi stops",
+		fails: "Leo's row from A-Pi stops",
 	},
 	{
 		rule: "ERNDL-1503 step 3: Use inherited only over a row of the party's own",
@@ -3695,28 +3695,28 @@ const PEOPLE: readonly Mutation[] = [
 		fails: "Missing expected rejection",
 	},
 	{
-		rule: "the owner flag given writes the owner's Admin row at Pi",
+		rule: "the owner flag given writes the owner's Admin row at A-Pi",
 		file: "src/things/store.ts",
 		find: '? roles.systemRow(tx, { kind: "owner", pi, person: party })',
 		replace: "? null",
 		tests: ["test/things/all-people.test.ts"],
-		fails: "their row at Pi replaced by the owner's",
+		fails: "their row at A-Pi replaced by the owner's",
 	},
 	{
-		rule: "the owner flag taken takes the owner's Admin row at Pi",
+		rule: "the owner flag taken takes the owner's Admin row at A-Pi",
 		file: "src/things/store.ts",
 		find: ": roles.remove(tx, pi, party);",
 		replace: ": null;",
 		tests: ["test/things/all-people.test.ts"],
-		fails: "the owner's row at Pi goes with the flag",
+		fails: "the owner's row at A-Pi goes with the flag",
 	},
 	{
-		rule: "a non-owner's own row at Pi stays when the flag they lack is taken",
+		rule: "a non-owner's own row at A-Pi stays when the flag they lack is taken",
 		file: "src/things/people.ts",
 		find: "if (row === undefined || row.owner === flag) return false;",
 		replace: "if (row === undefined) return false;",
 		tests: ["test/things/all-people.test.ts"],
-		fails: "not an owner: their row at Pi is theirs",
+		fails: "not an owner: their row at A-Pi is theirs",
 	},
 	{
 		rule: "a promotion of an owner writes nothing",
@@ -3736,12 +3736,12 @@ const PEOPLE: readonly Mutation[] = [
 		fails: "Missing expected rejection",
 	},
 	{
-		rule: "Share and Locate show an owner by their Pi row",
+		rule: "Share and Locate show an owner by their A-Pi row",
 		file: "src/things/list-rows.ts",
 		find: "const deciding = owner\n",
 		replace: "const deciding = false\n",
 		tests: ["test/things/list-objects.test.ts", "test/things/locate.test.ts"],
-		fails: "Ann, Team's maker, an owner from Pi",
+		fails: "Ann, Team's maker, an owner from A-Pi",
 	},
 	{
 		rule: "a group view's detach releases its caller",
@@ -3776,7 +3776,7 @@ const PEOPLE: readonly Mutation[] = [
 		fails: "an archived place's rows are left out, a thing's there too",
 	},
 	{
-		rule: "ERNDL-1607 All people is one of the World's Pi-wide lists",
+		rule: "ERNDL-1607 All people is one of the World's A-Pi-wide lists",
 		file: "src/things/world.ts",
 		find: '\t\t\tsource.list === "allPeople" ||\n',
 		replace: "",
@@ -3848,7 +3848,7 @@ const PEOPLE: readonly Mutation[] = [
 		fails: "each person's sign-ins counted",
 	},
 	{
-		rule: "ERNDL-1607 Revoke's question names who leaves the Pi with the link",
+		rule: "ERNDL-1607 Revoke's question names who leaves the A-Pi with the link",
 		file: "plugins/things/link-rows.tsx",
 		find: "{!remove || go.length === 0 ? null : (",
 		replace: "{true ? null : (",
@@ -3880,7 +3880,7 @@ const PEOPLE: readonly Mutation[] = [
 		fails: "an owner's roles remove nothing",
 	},
 	{
-		rule: "ERNDL-1592 a place's hold without an id holds nothing, not Pi (the Settings face's holds)",
+		rule: "ERNDL-1592 a place's hold without an id holds nothing, not A-Pi (the Settings face's holds)",
 		file: "src/things/thing-page.ts",
 		find: "useHeld<typeof Workspace, R>(Workspace, workspace === undefined ? undefined : { workspace }, read);",
 		replace: 'useHeld<typeof Workspace, R>(Workspace, { workspace: workspace ?? ("" as WorkspaceId) }, read);',
@@ -3895,12 +3895,12 @@ const PEOPLE: readonly Mutation[] = [
 		tests: ["plugins/things/test/settings-manage.test.ts"],
 	},
 	{
-		rule: "ERNDL-1592 Pi's This Pi is its owners' alone",
+		rule: "ERNDL-1592 A-Pi's This A-Pi is its owners' alone",
 		file: "plugins/things/workspace-settings.tsx",
 		find: "{pi && owner ? <ThisPi pi={workspace} /> : null}",
 		replace: "{pi ? <ThisPi pi={workspace} /> : null}",
 		tests: ["plugins/things/test/settings-manage.test.ts"],
-		fails: "This Pi is its owners'",
+		fails: "This A-Pi is its owners'",
 	},
 	{
 		rule: "ERNDL-1592 a fixed thing's row sheet offers no Delete",
@@ -4133,7 +4133,7 @@ const AGENT_TOOLS: readonly Mutation[] = [
 		tests: ["plugins/harness/test/agent-tools.test.ts"],
 	},
 	{
-		rule: "ERNDL-1547: a session right below Pi is said to be so",
+		rule: "ERNDL-1547: a session right below A-Pi is said to be so",
 		file: "plugins/harness/agent-tools.ts",
 		find: "parent === undefined || path.length === 2",
 		replace: "parent === undefined",
@@ -4480,12 +4480,12 @@ const RUNNING_CALLS: readonly Mutation[] = [
 		fails: "denied once its workspace is gone",
 	},
 	{
-		rule: "ERNDL-1251 a server reference held at Pi's alias is let in",
+		rule: "ERNDL-1251 a server reference held at A-Pi's alias is let in",
 		file: "src/things/admission.ts",
 		find: "\tif (workspace === PI_WORKSPACE) return constant(true);\n",
 		replace: "",
 		tests: ["test/things/admission.test.ts"],
-		fails: "a reference held at Pi's alias is admitted",
+		fails: "a reference held at A-Pi's alias is admitted",
 	},
 	{
 		rule: "ERNDL-1251 a stopped cleanup starts no run, the first too",
@@ -4521,7 +4521,7 @@ const KEPT: readonly Mutation[] = [
 		fails: "refusal: it was not refused",
 	},
 	{
-		rule: "a kept make needs a key, server code and Pi",
+		rule: "a kept make needs a key, server code and A-Pi",
 		file: "src/things/store.ts",
 		find: "(args.caller !== undefined || args.workspace !== world!.pi || key === undefined)",
 		replace: "(args.caller !== undefined || key === undefined)",
@@ -4577,7 +4577,7 @@ const KEPT: readonly Mutation[] = [
 		fails: "refusal: it was not refused",
 	},
 	{
-		rule: "a keeper's removal is one write in Pi: a thing gone meanwhile is no longer its",
+		rule: "a keeper's removal is one write in A-Pi: a thing gone meanwhile is no longer its",
 		file: "src/things/store.ts",
 		find: "if (row === undefined || row.keptBy !== kept.keeper || row.keptFile !== kept.file)",
 		replace: "if (row !== undefined && (row.keptBy !== kept.keeper || row.keptFile !== kept.file))",
@@ -5295,7 +5295,7 @@ const MUTATIONS: readonly Mutation[] = [
 		find: '\t\tif (r.rules.whenPrivateRole(parties, workspace, undefined).role !== "none") continue;\n',
 		replace: "",
 		tests: ["test/things/list-objects.test.ts"],
-		fails: "Kim's Viewer comes from Pi; the owners' Admin rows pass",
+		fails: "Kim's Viewer comes from A-Pi; the owners' Admin rows pass",
 	},
 	{
 		rule: "a place's plugin roles are its things' kinds', here and from above (page audit)",
@@ -8082,14 +8082,14 @@ const MUTATIONS: readonly Mutation[] = [
 		tests: ["test/open-request-waves.test.ts"],
 	},
 	{
-		rule: 'the World files a things list of `""` at Pi\'s id',
+		rule: 'the World files a things list of `""` at A-Pi\'s id',
 		file: "src/things/world.ts",
 		find: 'piWide || source.list === "things" ? { ...source, workspace: this.#resolved(source.workspace) } : source;',
 		replace: "piWide ? { ...source, workspace: this.#resolved(source.workspace) } : source;",
 		tests: ["test/things/list-objects.test.ts"],
 	},
 	{
-		rule: 'a things list of `""` admits one present in Pi',
+		rule: 'a things list of `""` admits one present in A-Pi',
 		file: "src/things/list-objects.ts",
 		find: "{ admit: admitPresentAtHeld }",
 		replace: "{ admit: admitPresent }",
@@ -8566,12 +8566,12 @@ const MUTATIONS: readonly Mutation[] = [
 	},
 	...WHERE_THEY_ARE,
 	{
-		rule: "a derived id is the UUIDv5 of Pi's id, the kind's name and the key",
+		rule: "a derived id is the UUIDv5 of A-Pi's id, the kind's name and the key",
 		file: "src/things/keyed-make.ts",
 		find: "[kind, key].join",
 		replace: "[key].join",
 		tests: [KEYED],
-		fails: "the derived id is the UUIDv5 of Pi's id, the kind's name and the key",
+		fails: "the derived id is the UUIDv5 of A-Pi's id, the kind's name and the key",
 	},
 	{
 		rule: "a keyed make of a live thing makes nothing",
@@ -8644,7 +8644,7 @@ const MUTATIONS: readonly Mutation[] = [
 		find: "\t\t\t\tendRestore(begun);\n",
 		replace: "",
 		tests: [RESTORES],
-		fails: "the Pi takes no changes until it is done",
+		fails: "the A-Pi takes no changes until it is done",
 	},
 	{
 		rule: "Q6: the records plugins bind to things take no write while a restore runs",
@@ -8671,7 +8671,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "eventually: false did not pass",
 	},
 	{
-		rule: "Q6: a staged Pi is unmarked durably",
+		rule: "Q6: a staged A-Pi is unmarked durably",
 		file: "src/files.ts",
 		find: "\t\tthrow error;\n\t}\n\tawait flushDir(staged);\n}",
 		replace: "\t\tthrow error;\n\t}\n}",
@@ -9529,7 +9529,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "the independent field pushed",
 	},
 	{
-		rule: "a link to share waits for the Pi's public base",
+		rule: "a link to share waits for the A-Pi's public base",
 		file: "src/things/public-href.ts",
 		find: 'const base = hold.kind === "ready" ? hold.held.data.base : undefined;',
 		replace: 'const base = hold.kind === "ready" ? hold.held.data.base : null;',

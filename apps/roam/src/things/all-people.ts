@@ -1,7 +1,7 @@
-// Every person in the Pi as the owners' All people lists them (target §10, §14, §20 "This Pi"; `AllPeople`): each
+// Every person in the A-Pi as the owners' All people lists them (target §10, §14, §20 "This A-Pi"; `AllPeople`): each
 // person with whether they are an owner (and the machine's owner) and a summary of the role rows naming them (at a live
 // workspace, or on a live thing at the workspace it lives in, below no removed workspace): the first by place name and
-// how many. Whole and live: one of the World's Pi-wide lists, asked again by any change of role rows, presence, names
+// how many. Whole and live: one of the World's A-Pi-wide lists, asked again by any change of role rows, presence, names
 // (persons made, renamed or gone) or workspaces (`world.ts`). Read from the caches: one pass over the persons and keyed
 // reads of each one's rows, no walk of anything else. One person's every row (`PersonRoles`, an owner's sheet of
 // them): the same rows, keyed by where each is set; their groups are `Person.groups`.
@@ -17,7 +17,7 @@ import type { Computed } from "./world-rows.ts";
 /** Which All people list: for whom (an owner; the object admits no one else). */
 export type AllPeopleSource = { readonly asker: Caller };
 
-/** Every person in the Pi with a summary of their roles (see the file's head). */
+/** Every person in the A-Pi with a summary of their roles (see the file's head). */
 export function allPeople(r: ListReads, _source: AllPeopleSource): Computed<PiPersonRow> {
 	const rows: PiPersonRow[] = [];
 	const machineOwner = r.machineOwner();

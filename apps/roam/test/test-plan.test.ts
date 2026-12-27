@@ -127,7 +127,7 @@ describe("the files' jobs", () => {
 
 	it("finds a file marked heavy by a line of its own", () => {
 		assert.equal(
-			isHeavy("// What it tests.\n// roam-test: heavy (launches a copy of Pi Roam)\nimport x from 'y';"),
+			isHeavy("// What it tests.\n// roam-test: heavy (launches a copy of A-Pi Roam)\nimport x from 'y';"),
 			true,
 		);
 		assert.equal(isHeavy("// What it tests.\nconst note = '// roam-test: heavy';"), false);
@@ -468,12 +468,15 @@ describe("the runner's look at the installed packages", () => {
 			assert.equal(none.status, 1, none.stderr);
 			assert.equal(
 				none.stderr,
-				`Pi Roam tests: nothing installed in ${root} (no node_modules/.package-lock.json): ${fix}`,
+				`A-Pi Roam tests: nothing installed in ${root} (no node_modules/.package-lock.json): ${fix}`,
 			);
 			writeFileSync(join(root, "node_modules", ".package-lock.json"), lock("1.0.0"));
 			const behind = run();
 			assert.equal(behind.status, 1, behind.stderr);
-			assert.equal(behind.stderr, `Pi Roam tests: the installed packages differ from package-lock.json (a): ${fix}`);
+			assert.equal(
+				behind.stderr,
+				`A-Pi Roam tests: the installed packages differ from package-lock.json (a): ${fix}`,
+			);
 			assert.equal(behind.stdout, "");
 			writeFileSync(join(root, "node_modules", ".package-lock.json"), lock("2.0.0"));
 			assert.match(run().stdout, /^✖ any\.test\.ts/m, "as listed: the run goes on");

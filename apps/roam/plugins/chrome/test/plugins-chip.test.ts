@@ -1,4 +1,4 @@
-// The owner's Plugins chip (`plugins-chip.tsx`) in a browser, on Pi Roam's real `pi.control.plugins`: a
+// The owner's Plugins chip (`plugins-chip.tsx`) in a browser, on A-Pi Roam's real `pi.control.plugins`: a
 // loaded plugin of the user root edited shows "1 plugin changed" to the owner, an apply that builds it clears the chip,
 // a failed build shows "1 plugin failed", its accessible name (a person who isn't an owner sees no chip and never holds
 // `pi.control.plugins`: `plugins-chip.component.test.tsx`, ERNDL-1768); a person made an owner sees it live on their open page, and it goes

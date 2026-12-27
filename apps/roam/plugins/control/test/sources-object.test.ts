@@ -653,7 +653,7 @@ describe("the update checks", () => {
 	});
 
 	it("their own runs can't be switched while pi.json sets them", async () => {
-		base.list([], { value: false, setIn: "/home/ana/.config/pi/server/default/pi.json" });
+		base.list([], { value: false, setIn: "/home/ana/.config/a-pi/server/default/pi.json" });
 		await withSources(async (sources, ctx) => {
 			await assert.rejects(sources.setAutomatic({ on: true }, ctx), /pi\.json sets the update checks/);
 		});

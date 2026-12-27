@@ -1,4 +1,4 @@
-// The sign-in flow over a a-pi-ai provider's own login (`piAiFlow`): the model providers' flows contributed to Auth.
+// The sign-in flow over an a-pi-ai provider's own login (`piAiFlow`): the model providers' flows contributed to Auth.
 // The provider is loaded when a sign-in starts. Its failures are a-pi-ai's (`failures: "a-pi-ai"`): Auth passes on
 // only what its table of them keeps, so a provider's answer never reaches the person's page.
 

@@ -84,13 +84,13 @@ A call that opens a terminal shows its card in the transcript, even inside a scr
 - The agents open terminals only on a machine one of the session's conversations works on, at most 8 of theirs
   running in a session at once.
 - A machine keeps terminals through its a-pi-env connection; one without it (This device on Node without a daemon), or
-  with a a-pi-env daemon too old, can't open any.
+  with an a-pi-env daemon too old, can't open any.
 - Archiving or removing a session kills its terminals' programs.
 - Closing kills the program. A person's close asks first while a job runs in front of the shell (on Windows the
   machine can't tell, so it always asks); the agents' close doesn't.
 - Window numbers are reused once a terminal closed; the agents' reads follow the terminal by its id.
 
 ## More
-`a-pi:sessions` ("The transcript"), `a-pi:target-api` ("The pane grid"; `SessionParts` and `sidePart` in "18. Reusing
-built-ins"), `a-pi:harness` ("Tools").
+`pi:sessions` ("The transcript"), `pi:target-api` ("The pane grid"; `SessionParts` and `sidePart` in "18. Reusing
+built-ins"), `pi:harness` ("Tools").
 Related plugins: `pi.environments` (machines, the machine rule), `pi.files`, `pi.coding` (the session's area).

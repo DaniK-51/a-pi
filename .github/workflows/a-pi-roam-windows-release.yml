@@ -32,11 +32,11 @@
 #   channel-check  when the run publishes, after scripts, test and build: the commit still newer than the channel's
 #                  build (ci/channel.sh), else the run fails before anything is signed or kept. No key.
 #   symbols        when the run publishes, after channel-check: every .pdb of the zip, kept as the artifact
-#                  Pi-symbols-<version> for 90 days. No key. Beside sign, so it never delays the signing; publish waits
+#                  A-Pi-symbols-<version> for 90 days. No key. Beside sign, so it never delays the signing; publish waits
 #                  for it.
 #   sign           when the run publishes, after scripts, test and channel-check, in the variant's environment:
 #                  azure/login through OIDC (no stored secret), the Artifact Signing dlib pinned by SHA-256,
-#                  ci/sign-pack.ps1 (Pi.exe signed in each folder, every other program checked to be Microsoft's, packed
+#                  ci/sign-pack.ps1 (A-Pi.exe signed in each folder, every other program checked to be Microsoft's, packed
 #                  as the variant with the channel's file, the bundle signed).
 #   sign-test      when the run does not publish, after build: sign's steps with a throwaway certificate of the test
 #                  subject made in the job (its key never leaves it) in place of Artifact Signing, packed as the dev
@@ -46,7 +46,7 @@
 #                  the channel's file, sizes), the package's tests; on x64 only, the contents report and its diff
 #                  against the variant's newest signed build. No key.
 #   publish        after sign, verify and symbols, in the variant's environment: the channel checked again under the
-#                  channel's lock, then ci/publish.sh: the bundle, then Pi.appinstaller.
+#                  channel's lock, then ci/publish.sh: the bundle, then A-Pi.appinstaller.
 # Between jobs the files travel as artifacts uploaded and downloaded as they are (`archive: false`, `skip-decompress`),
 # each checked by the SHA-256 its job printed before anything of it is used. Every upload overwrites an artifact of its
 # name (each names its artifact, the file's name for a file uploaded as it is): an artifact's name is taken once per
@@ -54,7 +54,7 @@
 # the same names. The SHA-256 its takers check is this attempt's. A run that published is never run again: plan,
 # channel-check and publish fail a re-run of it. channel-check needs every job sign and symbols need but plan, so it
 # runs again whenever one of them does (a re-run takes a job's dependents along, not its needs): a new build, never
-# the same bytes with Native AOT, cannot replace the symbols or the signed bundle of the Pi.exe a channel ships. Not
+# the same bytes with Native AOT, cannot replace the symbols or the signed bundle of the A-Pi.exe a channel ships. Not
 # covered: sign re-run alone after the run published signs the same build again and replaces the run's bundle
 # artifact (publish still refuses); symbols re-run alone keeps the same build's symbols again. A re-run of a run asked
 # to publish publishes or fails: plan never turns it keyless, as sign-test would replace the bundle an earlier
@@ -134,7 +134,7 @@ concurrency:
 
 env:
   # dl.earendil.com, which holds each variant's app: each of its channels is a folder of it, its feed
-  # <channel>/Pi.appinstaller, its files <channel>/files/, and the channel itself answers its current build as JSON.
+  # <channel>/A-Pi.appinstaller, its files <channel>/files/, and the channel itself answers its current build as JSON.
   DL: https://dl.earendil.com
   # Each variant's GitHub environment, which signs and publishes it (README, "CI"), as a-pi-roam-mac-release.yml keeps
   # them; its app on dl and its channels there are apps/roam-windows/Package/variants.conf's (PI_DL_APP, PI_CHANNELS).
@@ -450,7 +450,7 @@ jobs:
         id: zip
         run: |
           New-Item -ItemType Directory "$env:RUNNER_TEMP\out" | Out-Null
-          $sha256 = ci\publish-zip.ps1 -Pack "$env:RUNNER_TEMP\publish" -Zip "$env:RUNNER_TEMP\out\Pi-publish.zip"
+          $sha256 = ci\publish-zip.ps1 -Pack "$env:RUNNER_TEMP\publish" -Zip "$env:RUNNER_TEMP\out\A-Pi-publish.zip"
           Add-Content -Encoding ASCII $env:GITHUB_OUTPUT "sha256=$sha256"
 
       # `archive: false` names the artifact after the file and ignores `name`, but `overwrite` deletes the artifact
@@ -458,8 +458,8 @@ jobs:
       - name: Upload the publish folders
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Pi-publish.zip
-          path: ${{ runner.temp }}/out/Pi-publish.zip
+          name: A-Pi-publish.zip
+          path: ${{ runner.temp }}/out/A-Pi-publish.zip
           archive: false
           retention-days: ${{ needs.plan.outputs.publish == 'true' && 30 || 7 }}
           overwrite: true
@@ -502,8 +502,8 @@ jobs:
 
   # Keeps the build's debug symbols (owner, 2026-12-21): they never go into the app, but a crash dump of this build
   # becomes a full stack only with this build's very .pdb files, and a Native AOT build cannot be made again byte for
-  # byte. Every .pdb of the zip, under win-arm64\ and win-x64\ as published, in the artifact Pi-symbols-<version> for
-  # 90 days. They come from the build, not from what sign signed: signing Pi.exe leaves its debug identity (the GUID
+  # byte. Every .pdb of the zip, under win-arm64\ and win-x64\ as published, in the artifact A-Pi-symbols-<version> for
+  # 90 days. They come from the build, not from what sign signed: signing A-Pi.exe leaves its debug identity (the GUID
   # and age a debugger matches a .pdb by) as it was. It runs beside sign and holds no key; publish waits for it: a
   # failed upload fails the run before anything is published, since a published build without its symbols is what this
   # job prevents. A run that publishes nothing keeps none.
@@ -526,19 +526,19 @@ jobs:
       - name: Download the publish folders
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: Pi-publish.zip
+          name: A-Pi-publish.zip
           path: ${{ runner.temp }}/in
           skip-decompress: true
 
-      # Each folder's Pi.pdb at least: Pi.exe's, which a crash dump of the app needs.
+      # Each folder's A-Pi.pdb at least: A-Pi.exe's, which a crash dump of the app needs.
       - name: Take the symbols out
         env:
           SHA256: ${{ needs.build.outputs.sha256 }}
         run: |
-          ci\publish-zip.ps1 -Unpack "$env:RUNNER_TEMP\in\Pi-publish.zip" -Sha256 $env:SHA256 -Destination "$env:RUNNER_TEMP\publish"
+          ci\publish-zip.ps1 -Unpack "$env:RUNNER_TEMP\in\A-Pi-publish.zip" -Sha256 $env:SHA256 -Destination "$env:RUNNER_TEMP\publish"
           foreach ($runtime in 'win-arm64', 'win-x64') {
             $folder = "$env:RUNNER_TEMP\publish\$runtime"
-            if (-not (Test-Path -LiteralPath "$folder\Pi.pdb")) { throw "the $runtime build has no Pi.pdb" }
+            if (-not (Test-Path -LiteralPath "$folder\A-Pi.pdb")) { throw "the $runtime build has no A-Pi.pdb" }
             foreach ($file in Get-ChildItem -LiteralPath $folder -Recurse -File | Where-Object Extension -eq '.pdb') {
               $name = $runtime + $file.FullName.Substring($folder.Length)
               $target = New-Item -ItemType Directory -Force (Split-Path -Parent "$env:RUNNER_TEMP\symbols\$name")
@@ -550,7 +550,7 @@ jobs:
       - name: Upload the symbols
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Pi-symbols-${{ needs.plan.outputs.version }}
+          name: A-Pi-symbols-${{ needs.plan.outputs.version }}
           path: ${{ runner.temp }}/symbols
           retention-days: 90
           overwrite: true
@@ -594,7 +594,7 @@ jobs:
       - name: Download the publish folders
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: Pi-publish.zip
+          name: A-Pi-publish.zip
           path: ${{ runner.temp }}/in
           skip-decompress: true
 
@@ -641,7 +641,7 @@ jobs:
           CHANNEL_URL: ${{ needs.plan.outputs.channel-url }}
           PUBLISHER: ${{ needs.plan.outputs.publisher }}
         run: |
-          ci\sign-pack.ps1 -Zip "$env:RUNNER_TEMP\in\Pi-publish.zip" -Sha256 $env:SHA256 -Variant $env:VARIANT `
+          ci\sign-pack.ps1 -Zip "$env:RUNNER_TEMP\in\A-Pi-publish.zip" -Sha256 $env:SHA256 -Variant $env:VARIANT `
             -Version $env:VERSION -Publisher $env:PUBLISHER -Channel $env:CHANNEL_URL -Out "$env:RUNNER_TEMP\out" -Outputs $env:GITHUB_OUTPUT `
             -Metadata "$env:RUNNER_TEMP\metadata.json" -Dlib "$env:RUNNER_TEMP\artifact-signing\bin\x64\Azure.CodeSigning.Dlib.dll"
 
@@ -659,8 +659,8 @@ jobs:
       - name: Upload the channel's file
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Pi.appinstaller
-          path: ${{ runner.temp }}/out/Pi.appinstaller
+          name: A-Pi.appinstaller
+          path: ${{ runner.temp }}/out/A-Pi.appinstaller
           archive: false
           retention-days: 30
           overwrite: true
@@ -702,7 +702,7 @@ jobs:
       - name: Download the publish folders
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: Pi-publish.zip
+          name: A-Pi-publish.zip
           path: ${{ runner.temp }}/in
           skip-decompress: true
 
@@ -729,7 +729,7 @@ jobs:
           $public = "$env:RUNNER_TEMP\cer\Pi-test-signing.cer"
           Export-Certificate -Cert $certificate -FilePath $public | Out-Null
           Add-Content -Encoding ASCII $env:GITHUB_OUTPUT "certificate-sha256=$((Get-FileHash -Algorithm SHA256 $public).Hash.ToLowerInvariant())"
-          ci\sign-pack.ps1 -Zip "$env:RUNNER_TEMP\in\Pi-publish.zip" -Sha256 $env:SHA256 -Variant $env:VARIANT `
+          ci\sign-pack.ps1 -Zip "$env:RUNNER_TEMP\in\A-Pi-publish.zip" -Sha256 $env:SHA256 -Variant $env:VARIANT `
             -Version $env:VERSION -Publisher $env:PUBLISHER -Channel $env:CHANNEL_URL -Out "$env:RUNNER_TEMP\out" `
             -Outputs $env:GITHUB_OUTPUT -Thumbprint $certificate.Thumbprint
 
@@ -747,8 +747,8 @@ jobs:
       - name: Upload the channel's file
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Pi.appinstaller
-          path: ${{ runner.temp }}/out/Pi.appinstaller
+          name: A-Pi.appinstaller
+          path: ${{ runner.temp }}/out/A-Pi.appinstaller
           archive: false
           retention-days: 7
           overwrite: true
@@ -808,7 +808,7 @@ jobs:
       - name: Download the channel's file
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: Pi.appinstaller
+          name: A-Pi.appinstaller
           path: ${{ runner.temp }}/in
           skip-decompress: true
 
@@ -825,7 +825,7 @@ jobs:
         env:
           CERTIFICATE_SHA256: ${{ needs.sign-test.outputs.certificate-sha256 }}
         run: |
-          $expected = @{ $env:BUNDLE = $env:BUNDLE_SHA256; 'Pi.appinstaller' = $env:INSTALLER_SHA256 }
+          $expected = @{ $env:BUNDLE = $env:BUNDLE_SHA256; 'A-Pi.appinstaller' = $env:INSTALLER_SHA256 }
           if ($env:SIGNED -ne 'true') { $expected['Pi-test-signing.cer'] = $env:CERTIFICATE_SHA256 }
           foreach ($name in $expected.Keys) {
             $actual = (Get-FileHash -Algorithm SHA256 "$env:RUNNER_TEMP\in\$name").Hash.ToLowerInvariant()
@@ -851,13 +851,13 @@ jobs:
           VERSION: ${{ needs.plan.outputs.version }}
           CHANNEL_URL: ${{ needs.plan.outputs.channel-url }}
         run: |
-          Package\verify.ps1 -Bundle "$env:RUNNER_TEMP\in\$env:BUNDLE" -Installer "$env:RUNNER_TEMP\in\Pi.appinstaller" `
+          Package\verify.ps1 -Bundle "$env:RUNNER_TEMP\in\$env:BUNDLE" -Installer "$env:RUNNER_TEMP\in\A-Pi.appinstaller" `
             -Variant $env:VARIANT -Publisher $env:PUBLISHER -Version $env:VERSION -Channel $env:CHANNEL_URL
 
       # What each package holds and its diff against the report of the variant's newest signed build, in the job's
       # summary. Also after a failed check, so a failed run still says what it built. A signed build's report is
-      # Pi-contents-<variant>, kept 90 days: the variant's next build diffs against it (ci/previous-contents.sh), so
-      # each variant is compared with its own builds only. A test-signed build's is Pi-contents-test, which is never a
+      # A-Pi-contents-<variant>, kept 90 days: the variant's next build diffs against it (ci/previous-contents.sh), so
+      # each variant is compared with its own builds only. A test-signed build's is A-Pi-contents-test, which is never a
       # baseline. A report that cannot be fetched leaves a warning and no diff.
       - name: Get the variant's newest signed contents report
         id: previous
@@ -866,7 +866,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if run="$(ci/previous-contents.sh "Pi-contents-$VARIANT" "$RUNNER_TEMP/previous")"; then
+          if run="$(ci/previous-contents.sh "A-Pi-contents-$VARIANT" "$RUNNER_TEMP/previous")"; then
             echo "run=$run" >> "$GITHUB_OUTPUT"
           else
             echo "::warning title=Contents::the $VARIANT variant's newest signed contents report could not be fetched: no diff"
@@ -890,7 +890,7 @@ jobs:
         if: ${{ !cancelled() && steps.contents.outcome != 'skipped' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ${{ needs.plan.outputs.publish == 'true' && format('Pi-contents-{0}', needs.plan.outputs.variant) || 'Pi-contents-test' }}
+          name: ${{ needs.plan.outputs.publish == 'true' && format('A-Pi-contents-{0}', needs.plan.outputs.variant) || 'A-Pi-contents-test' }}
           path: ${{ runner.temp }}/contents
           retention-days: ${{ needs.plan.outputs.publish == 'true' && 90 || 30 }}
           overwrite: true
@@ -975,7 +975,7 @@ jobs:
         if: steps.channel.outputs.publish == 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: Pi.appinstaller
+          name: A-Pi.appinstaller
           path: ${{ runner.temp }}/in
           skip-decompress: true
 
@@ -989,7 +989,7 @@ jobs:
           SHA: ${{ needs.plan.outputs.sha }}
           PUBLISHER: ${{ needs.plan.outputs.publisher }}
         run: |
-          printf '%s  %s\n' "$BUNDLE_SHA256" "$RUNNER_TEMP/in/$BUNDLE" "$INSTALLER_SHA256" "$RUNNER_TEMP/in/Pi.appinstaller" |
+          printf '%s  %s\n' "$BUNDLE_SHA256" "$RUNNER_TEMP/in/$BUNDLE" "$INSTALLER_SHA256" "$RUNNER_TEMP/in/A-Pi.appinstaller" |
             sha256sum --check --strict -
-          ci/publish.sh "$RUNNER_TEMP/in/$BUNDLE" "$RUNNER_TEMP/in/Pi.appinstaller" "${CHANNEL_URL}Pi.appinstaller" "$SHA" \
+          ci/publish.sh "$RUNNER_TEMP/in/$BUNDLE" "$RUNNER_TEMP/in/A-Pi.appinstaller" "${CHANNEL_URL}A-Pi.appinstaller" "$SHA" \
             "$PUBLISHER"

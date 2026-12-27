@@ -1,5 +1,5 @@
 // The backup plugin on the server: its store and the doors to it (the backup thing and its remotes), and target types.
-// A restore carries what the new Pi's first start set up over on top of the restored Pi (`carry-over.ts`).
+// A restore carries what the new A-Pi's first start set up over on top of the restored A-Pi (`carry-over.ts`).
 
 import { allow, constant, defineFacet, deny } from "@danik-51/a-pi-roam/v1";
 import { callerOfPrincipal, effectsOpen, givesTo, thingServer } from "@danik-51/a-pi-roam/v1/server";
@@ -61,7 +61,7 @@ export default defineFacet((host) => {
 				cancelRestore: (args, ctx) => onboarding.cancelRestore(args, ctx),
 			};
 		},
-		// The Pi's backup from the config files (`backup-policy.ts`): a lock fixes the fields it names, no tick withheld.
+		// The A-Pi's backup from the config files (`backup-policy.ts`): a lock fixes the fields it names, no tick withheld.
 		policy: {
 			value: {
 				fields: BACKUP_FIELDS,
@@ -73,7 +73,7 @@ export default defineFacet((host) => {
 			},
 			lock: { withholds: [] },
 		},
-		// A gone workspace that is a session this Pi backed up: its backup at the target, then its rows (`deletions.ts`).
+		// A gone workspace that is a session this A-Pi backed up: its backup at the target, then its rows (`deletions.ts`).
 		workspaceGone: async (workspace, ctx) => {
 			await (await ctx.get(Deletions, {})).deleted({ workspace }, ctx);
 		},

@@ -2971,7 +2971,7 @@ function defineSignal<S extends object>(definition: {
   readonly name: string;
   /** A positive integer. */
   readonly version: number;
-  /** A a-pi-schema schema of a JSON value; the value type is `Static<S>`. */
+  /** An a-pi-schema schema of a JSON value; the value type is `Static<S>`. */
   readonly schema: S;
   /** A value stored by an older version, to the current shape. */
   readonly migrate?: (value: JsonValue, fromVersion: number) => Static<S>;
@@ -5386,7 +5386,7 @@ The initial implementation provides:
 | `pi.compaction` | select a transcript range, summarize, place a headed summary |
 
 Generation uses `HarnessOptions.models` without a Durable-specific model adapter. It
-resolves `models.getModel(ref.provider, ref.modelId)`, builds a a-pi-ai `Context`
+resolves `models.getModel(ref.provider, ref.modelId)`, builds an a-pi-ai `Context`
 from the prepared prompt/messages/tools, and calls `models.streamSimple()` with
 the task invocation's abort signal, the agent's thinking level, and the
 settings' stream options. Deferred

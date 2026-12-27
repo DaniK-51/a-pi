@@ -128,7 +128,7 @@ export function serveAgentConversation(host: FacetHost<PiRoamPrincipal>): void {
 					const { text, mentions } = said(parts);
 					const { harness, conversation: opened } = await open(ctx);
 					const request = `sessions:${author.person}:${requestId}`;
-					// Chat mode: words for the people here, unless they ask the session's own agent (`@Pi`).
+					// Chat mode: words for the people here, unless they ask the session's own agent (`@A-Pi`).
 					if (to === "people" && !mentionsOwnAgent(mentions, session)) {
 						const data = {
 							author,

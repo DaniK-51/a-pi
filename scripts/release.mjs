@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Release script for pi-mono
+ * Release script for a-pi
  *
  * Usage:
  *   node scripts/release.mjs <major|minor|patch>
@@ -17,7 +17,7 @@
  * 7. Commit and tag the release
  * 8. Add new [Unreleased] section to changelogs
  * 9. Commit next-cycle changelog updates
- * 10. Push main and the tag to trigger CI publication and verified github.com/DaniK-51/a-pi announcement
+ * 10. Push main and the tag to trigger CI publication and verified pi.dev announcement
  */
 
 import { execSync, spawnSync } from "node:child_process";
@@ -204,7 +204,7 @@ function bumpOrSetVersion(target) {
 	removeStaleWorkspaceLockEntries();
 	run("npm install --package-lock-only --ignore-scripts");
 	run("npm ci --ignore-scripts");
-	// sync-versions gave Pi Roam the new version: its example plugin (the scaffold's output) pins it.
+	// sync-versions gave A-Pi Roam the new version: its example plugin (the scaffold's output) pins it.
 	run("npm run examples:write --workspace apps/roam");
 	return getVersion();
 }
@@ -349,4 +349,4 @@ run("git push origin main");
 run(`git push origin v${version}`);
 console.log();
 
-console.log(`=== Prepared release v${version}; CI publication and github.com/DaniK-51/a-pi announcement start after the tag push ===`);
+console.log(`=== Prepared release v${version}; CI publication and pi.dev announcement start after the tag push ===`);

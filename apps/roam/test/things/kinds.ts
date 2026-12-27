@@ -142,7 +142,7 @@ export const TestLeaf = testNames.workspace("leaf", {
 });
 
 /**
- * A workspace kind holding workspaces, made by an Editor (people and agents): the tests' generic place (Pi Roam has
+ * A workspace kind holding workspaces, made by an Editor (people and agents): the tests' generic place (A-Pi Roam has
  * none of its own); `private`: people from above never see it, in its make's one commit.
  */
 export const TestArea = testNames.workspace("area", {

@@ -39,8 +39,8 @@ extension AppMoveError: LocalizedError {
 					"Quit the \(AppName.display) app in \(app.deletingLastPathComponent().standardizedFileURL.path) first.",
 				bundle: .module)
 		case .otherApp(let app, _):
-			// What to do, with the app and its folder named as the Finder shows them (owner, 2026-12-15): `Pi Roam.app`
-			// is "Pi Roam" in "Applications". Over 120 columns: the literal is the string catalog's key, kept whole.
+			// What to do, with the app and its folder named as the Finder shows them (owner, 2026-12-15): `A-Pi Roam.app`
+			// is "A-Pi Roam" in "Applications". Over 120 columns: the literal is the string catalog's key, kept whole.
 			String(
 				localized:
 					"Another app named “\(Self.finderName(of: app))” is already in \(Self.finderName(of: app.deletingLastPathComponent())). Move it to the Trash or rename it, then open \(AppName.display) again.",

@@ -1,16 +1,16 @@
-// The Radius plugin's commands for the desktop apps (`commands.ts`, `radius-api.ts`) on Pi Roam's real server signed in
-// through the real plugin to a stand-in Radius (`radius-world.ts`): `radius-pis` lists the owner's own Pis in the
-// sign-in's organization (never a machine or an own Pi of another organization) and the Pis other people share with
+// The Radius plugin's commands for the desktop apps (`commands.ts`, `radius-api.ts`) on A-Pi Roam's real server signed in
+// through the real plugin to a stand-in Radius (`radius-world.ts`): `radius-pis` lists the owner's own A-Pis in the
+// sign-in's organization (never a machine or an own A-Pi of another organization) and the A-Pis other people share with
 // the owner in any organization, each with its name, status and whether its page speaks the host bridge, a shared one
-// with `shared` and its organization; a person without Pi of their own gets the shared ones alone, and `notEnabled`
+// with `shared` and its organization; a person without A-Pi of their own gets the shared ones alone, and `notEnabled`
 // while none is shared with them; an answer of another shape fails without showing the bearer. `radius-open` gives
-// the grant Radius mints for an address of the owner's Pi, and of a Pi shared with them in the organization the
-// arguments name (the sign-in's own when they name none), `notFound` for any other Pi (an own one too, for a person
-// without Pi of their own), and refuses arguments that name no Pi, no address of its page or no organization before
-// asking Radius. Both answer `signedOut` while the Pi isn't signed in. `radius-status` names the address of the
+// the grant Radius mints for an address of the owner's A-Pi, and of an A-Pi shared with them in the organization the
+// arguments name (the sign-in's own when they name none), `notFound` for any other A-Pi (an own one too, for a person
+// without A-Pi of their own), and refuses arguments that name no A-Pi, no address of its page or no organization before
+// asking Radius. Both answer `signedOut` while the A-Pi isn't signed in. `radius-status` names the address of the
 // Radius thing's Settings face (its server id and name are `remote.test.ts`'s).
 //
-// One server for the file: each case signs in or out itself and sets the stand-in's Pis, its feature and its grants
+// One server for the file: each case signs in or out itself and sets the stand-in's A-Pis, its feature and its grants
 // anew, which is all the cases share.
 
 import assert from "node:assert/strict";
@@ -44,13 +44,13 @@ async function run(name: string, args?: JsonValue): Promise<unknown> {
 	return (await w.t.host.registry(ServerCommands, context)).value.get(name)!.run(context, args);
 }
 
-/** Signs the Pi out of Radius. */
+/** Signs the A-Pi out of Radius. */
 async function signOut(): Promise<void> {
 	await run("radius-logout");
 }
 
 describe("radius-pis", () => {
-	it("lists the owner's own Pis in the sign-in's organization and the Pis shared with them in any, with name, status and the host bridge", async () => {
+	it("lists the owner's own A-Pis in the sign-in's organization and the A-Pis shared with them in any, with name, status and the host bridge", async () => {
 		const online = uuidv7();
 		const offline = uuidv7();
 		const bobs = uuidv7();
@@ -58,7 +58,7 @@ describe("radius-pis", () => {
 		w.radius.pis.push(
 			{ serverId: online, name: "Ann's Mac", status: "online", bridge: "pi-host" },
 			{ serverId: offline, status: "offline" },
-			{ serverId: bobs, name: "Bob's Pi", status: "online", shared: true, bridge: "pi-host" },
+			{ serverId: bobs, name: "Bob's A-Pi", status: "online", shared: true, bridge: "pi-host" },
 			{ serverId: uuidv7(), name: "Other org", status: "online", organization: "org-2" },
 			{ serverId: betas, status: "offline", shared: true, organization: "org-2", organizationName: "Beta" },
 			{ serverId: "not-a-server-id", name: "Broken", status: "online" },
@@ -72,7 +72,7 @@ describe("radius-pis", () => {
 				{ server: offline, status: "offline", hostBridge: false },
 				{
 					server: bobs,
-					name: "Bob's Pi",
+					name: "Bob's A-Pi",
 					status: "online",
 					hostBridge: true,
 					shared: true,
@@ -89,12 +89,12 @@ describe("radius-pis", () => {
 		});
 	});
 
-	it("lists a person without Pi of their own the Pis shared with them alone, and says notEnabled while none is", async () => {
+	it("lists a person without A-Pi of their own the A-Pis shared with them alone, and says notEnabled while none is", async () => {
 		w.radius.piShell = false;
 		w.radius.pis.push({ serverId: uuidv7(), name: "Ann's Mac", status: "online", bridge: "pi-host" });
 		assert.deepEqual(await run("radius-pis"), { kind: "notEnabled" });
 		const bobs = uuidv7();
-		w.radius.pis.push({ serverId: bobs, name: "Bob's Pi", status: "offline", shared: true });
+		w.radius.pis.push({ serverId: bobs, name: "Bob's A-Pi", status: "offline", shared: true });
 		assert.deepEqual(await run("radius-pis"), {
 			kind: "pis",
 			gateway: w.radius.gateway,
@@ -102,7 +102,7 @@ describe("radius-pis", () => {
 			pis: [
 				{
 					server: bobs,
-					name: "Bob's Pi",
+					name: "Bob's A-Pi",
 					status: "offline",
 					hostBridge: false,
 					shared: true,
@@ -120,14 +120,14 @@ describe("radius-pis", () => {
 		});
 	});
 
-	it("answers signedOut while the Pi isn't signed in", async () => {
+	it("answers signedOut while the A-Pi isn't signed in", async () => {
 		await signOut();
 		assert.deepEqual(await run("radius-pis"), { kind: "signedOut" });
 	});
 });
 
 describe("radius-open", () => {
-	it("gives the grant Radius mints for an address of the owner's Pi", async () => {
+	it("gives the grant Radius mints for an address of the owner's A-Pi", async () => {
 		const server = uuidv7();
 		w.radius.pis.push({ serverId: server, status: "online", bridge: "pi-host" });
 		assert.deepEqual(await run("radius-open", { server, path: "/_pi-roam/signed-in" }), {
@@ -137,7 +137,7 @@ describe("radius-open", () => {
 		assert.deepEqual(w.radius.opens, [{ organization: ORGANIZATION, server, path: "/_pi-roam/signed-in" }]);
 	});
 
-	it("gives the grant for a Pi shared with the owner in the organization the arguments name", async () => {
+	it("gives the grant for an A-Pi shared with the owner in the organization the arguments name", async () => {
 		const shared = uuidv7();
 		w.radius.pis.push({ serverId: shared, status: "online", shared: true, organization: "org-2" });
 		assert.deepEqual(await run("radius-open", { server: shared, path: "/", organization: "org-2" }), {
@@ -152,14 +152,14 @@ describe("radius-open", () => {
 		);
 	});
 
-	it("answers notFound for a Pi the owner may not open", async () => {
+	it("answers notFound for an A-Pi the owner may not open", async () => {
 		const elsewhere = uuidv7();
 		w.radius.pis.push({ serverId: elsewhere, status: "online", organization: "org-2" });
 		assert.deepEqual(await run("radius-open", { server: elsewhere, path: "/" }), { kind: "notFound" });
 		assert.deepEqual(await run("radius-open", { server: uuidv7(), path: "/" }), { kind: "notFound" });
 	});
 
-	it("opens only the Pis shared with a person without Pi of their own", async () => {
+	it("opens only the A-Pis shared with a person without A-Pi of their own", async () => {
 		w.radius.piShell = false;
 		const own = uuidv7();
 		const shared = uuidv7();
@@ -172,7 +172,7 @@ describe("radius-open", () => {
 		);
 	});
 
-	it("refuses arguments that name no Pi or no address of its page, before asking Radius", async () => {
+	it("refuses arguments that name no A-Pi or no address of its page, before asking Radius", async () => {
 		const server = uuidv7();
 		const refused: (JsonValue | undefined)[] = [
 			undefined,
@@ -189,7 +189,7 @@ describe("radius-open", () => {
 		assert.deepEqual(w.radius.opens, [], "Radius was asked nothing");
 	});
 
-	it("answers signedOut while the Pi isn't signed in", async () => {
+	it("answers signedOut while the A-Pi isn't signed in", async () => {
 		await signOut();
 		assert.deepEqual(await run("radius-open", { server: uuidv7(), path: "/" }), { kind: "signedOut" });
 	});

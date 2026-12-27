@@ -1,5 +1,5 @@
 // Where something comes from (`from-label.tsx`; its words in a component test: `from-label.component.test.tsx`) in a
-// browser: one guest's page reading "from Global" for a row from Pi. Skipped without `PI_ROAM_BROWSER_TESTS=1` and
+// browser: one guest's page reading "from Global" for a row from A-Pi. Skipped without `PI_ROAM_BROWSER_TESTS=1` and
 // `CHROMIUM_BIN` (ERNDL-1768).
 
 import { describe } from "node:test";

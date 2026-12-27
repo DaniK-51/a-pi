@@ -3,7 +3,7 @@
 // any host. The order, each step a named place:
 //
 //   1. the manifest's rules (`PluginSelection.judge`, the selection's owner): each folder's verdict; a refused folder
-//      of a root required as a whole but Pi's own (a test's tested root, an admin's folder of repositories) refuses
+//      of a root required as a whole but A-Pi's own (a test's tested root, an admin's folder of repositories) refuses
 //      the discovery: no name says which of its plugins it was; a refused shipped folder is a row, the required set
 //      judges it;
 //   2. the plugin sources' verdict and reserved names (`sources`): ERNDL-1737's place;
@@ -13,7 +13,7 @@
 //      a target held or claimed otherwise now refuses the discovery;
 //   5. the switches (`selectionOf`): which listed plugins are on.
 //
-// A place nobody filled does nothing, as its doc says. Every refused folder and every copy shadowed by the Pi's own is
+// A place nobody filled does nothing, as its doc says. Every refused folder and every copy shadowed by the A-Pi's own is
 // excluded (`choicesOf`), so an off name never runs through a second copy either. The judgement is kept with the
 // choices it answered (Chord pairs them with the discovery it installs, `discovery.choices`), so the rows the base
 // publishes are the ones Chord ran.
@@ -48,7 +48,7 @@ import { RequiredRefused, type RequiredScope } from "./required-plugins.ts";
  */
 export const TARGETED_APPLY = createContextKey<(name: string) => boolean>("a-pi-roam.targeted-apply");
 
-/** What the switches read besides the required set: the device policy's deny, the Pi's file, the app's switches. */
+/** What the switches read besides the required set: the device policy's deny, the A-Pi's file, the app's switches. */
 export type SelectionInputs = Omit<SwitchInputs, "required">;
 
 /** The places other steps fill (the file's head); each one left out does what its doc says. */
@@ -76,7 +76,7 @@ export class SelectionHook {
 	readonly #selection: Pick<PluginSelection, "judge" | "adopt">;
 	readonly #steps: SelectionSteps;
 	/**
-	 * The switches' inputs: the device policy's deny as the start read it, the Pi's `pi.json` as the start read it and
+	 * The switches' inputs: the device policy's deny as the start read it, the A-Pi's `pi.json` as the start read it and
 	 * as each generation's turn since took it (`filed`), the app's switches as the start read them and as each switch
 	 * since wrote them (`switched`).
 	 */
@@ -107,7 +107,7 @@ export class SelectionHook {
 		return this.#inputs;
 	}
 
-	/** Takes `file` as the Pi's `pi.json` on and off lists now: the next discovery chooses by them. */
+	/** Takes `file` as the A-Pi's `pi.json` on and off lists now: the next discovery chooses by them. */
 	filed(file: FileSwitches): void {
 		this.#inputs = { ...this.#inputs, file };
 	}
@@ -126,7 +126,7 @@ export class SelectionHook {
 			throw unread(error);
 		});
 		// A test's own root runs every folder of it or none: a refused folder may hold no name the required set could
-		// name. Pi's own plugins are named, and an admin's folder of repositories is named by its source: the required set
+		// name. A-Pi's own plugins are named, and an admin's folder of repositories is named by its source: the required set
 		// (`required-plugins.ts`) judges a refused one, by its name or its source and the device policy's file.
 		const at = judged.rows.findIndex(
 			(row) => row.rootRequired && row.origin === "yours" && row.verdict.kind === "refused",
@@ -220,7 +220,7 @@ function withSwitch(row: PluginRow, switches: ReadonlyMap<PluginName, PluginSwit
  * Chord's choice for each row, by its Chord name: a chosen row's plugin loads when its switch selects it (required when
  * its switch is), else it is excluded with why (an off name's other claimants are refused or shadowed: excluded too, so
  * an off name never runs through a second copy); every refused row is excluded with its refusal, every row shadowed by
- * the Pi's own copy of its name with what shadows it. A copy Chord shadowed gets none (never handed to the hook). A
+ * the A-Pi's own copy of its name with what shadows it. A copy Chord shadowed gets none (never handed to the hook). A
  * chosen row's choice is never replaced by another row's of the same Chord name.
  */
 function choicesOf(rows: readonly PluginRow[]): ReadonlyMap<string, PluginChoice> {
@@ -244,7 +244,7 @@ function choicesOf(rows: readonly PluginRow[]): ReadonlyMap<string, PluginChoice
 	return choices;
 }
 
-/** Why a folder shadowed by the Pi's own copy of its name is excluded, in words. */
+/** Why a folder shadowed by the A-Pi's own copy of its name is excluded, in words. */
 function shadowedWhy(verdict: Extract<PluginVerdict, { kind: "shadowed" }>): string {
 	const { by } = verdict;
 	return `shadowed by ${by.kind === "row" ? (appendedPath(by.root, by.plugin) ?? by.plugin) : by.path}`;

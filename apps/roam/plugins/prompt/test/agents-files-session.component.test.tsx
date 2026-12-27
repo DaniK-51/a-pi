@@ -2,7 +2,7 @@
 // (`prompt-world.tsx`; the browser's `agents-files-session.test.ts`, ERNDL-1768), the holder's own rules running
 // (the switches choosing the files, the thing in effect chosen from the place's rows): from a session the files its
 // agent gets, a switch turned off taking its files out of the row; with no file at all the part says no AGENTS.md
-// files apply; with a nearer AGENTS.md files thing above the session, Pi's says a nearer setting applies; from a
+// files apply; with a nearer AGENTS.md files thing above the session, A-Pi's says a nearer setting applies; from a
 // project the files new sessions there get, where its defaults start them; from Global those of This device's home.
 // The browser keeps the row's look under the switches at both widths, as the real server finds the files.
 // roam-test: server plugins/prompt/test/home-service.ts
@@ -21,7 +21,7 @@ import { HOME_FOLDER } from "../listed-location.ts";
 import { writeServersOwn } from "./prompt-case.node.ts";
 import { listedAt, NO_ROUTE, promptPage, seeded, setsOf, thisDevice, turned, WORK } from "./prompt-world.tsx";
 
-/** Pi's AGENTS.md files' part as a place's Settings face draws it at `place` (read only below Pi). */
+/** A-Pi's AGENTS.md files' part as a place's Settings face draws it at `place` (read only below A-Pi). */
 function PartAt({
 	place,
 	files,
@@ -46,7 +46,7 @@ function PartAt({
 
 describe("the AGENTS.md files a place's Settings list, at each place", () => {
 	/**
-	 * The part drawn at `at` for the Pi's owner: the working folder's file, the global one of the
+	 * The part drawn at `at` for the A-Pi's owner: the working folder's file, the global one of the
 	 * server's machine unless `global` is false,
 	 * the switches in `off` turned off, a nearer thing at the project when `nearer`.
 	 */
@@ -95,7 +95,7 @@ describe("the AGENTS.md files a place's Settings list, at each place", () => {
 	const heading = async () => (await present("[data-agents-files-heading]")).textContent;
 
 	it("shows the session heading only with results and keeps inherited choices visible through a failed read", async () => {
-		// An Editor of the Pi, who may use This device.
+		// An Editor of the A-Pi, who may use This device.
 		const { page, pi, session, work, global } = await promptPage(
 			{ as: "outsider", viewport: PHONE, files: { [`${WORK}/AGENTS.md`]: "Use npm.\n" } },
 			async () => ({ global: await writeServersOwn("Answer briefly.\n") }),
@@ -120,7 +120,7 @@ describe("the AGENTS.md files a place's Settings list, at each place", () => {
 		const rows = page.screen.getAllByRole("switch");
 		assert.deepEqual(
 			rows.map((row) => row.closest("label")?.textContent),
-			["Home folder on this Pi's machine", "Home folder on the session's machine", "Working folder and parents"],
+			["Home folder on this A-Pi's machine", "Home folder on the session's machine", "Working folder and parents"],
 		);
 		assert.ok(rows.every((row) => row.hasAttribute("data-disabled") && row.hasAttribute("data-checked")));
 	});
@@ -174,7 +174,7 @@ describe("the AGENTS.md files a place's Settings list, at each place", () => {
 			assert.equal(await line("none"), "No AGENTS.md files apply here.", "the none line's words");
 		});
 
-		it(`says a nearer setting applies when one above the session overrides Pi's (${form})`, async () => {
+		it(`says a nearer setting applies when one above the session overrides A-Pi's (${form})`, async () => {
 			const { page } = await open("session", viewport, { nearer: true });
 			assert.equal(
 				await line("other"),

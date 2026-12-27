@@ -1,5 +1,5 @@
 // The policy part of the prompt plugin's switch kinds (AGENTS.md files, skills, prompt templates; target §4 "Policy"):
-// Pi's seeded thing takes its switches from the files, read and written through the kind's own store, and a lock there
+// A-Pi's seeded thing takes its switches from the files, read and written through the kind's own store, and a lock there
 // withholds Edit; each store write sets the switches given and hands the lock check what it changes. A switch's file
 // form is its stored one (a boolean), so nothing is converted.
 

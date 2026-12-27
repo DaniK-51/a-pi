@@ -202,7 +202,7 @@ async function writeKey(dataDir: string, vault: ThingId, key: Uint8Array): Promi
 
 const KEY_FILE_NAME = "key";
 
-/** Returns the path to the file vault's protected key file beside the Pi data directory and outside its backups. */
+/** Returns the path to the file vault's protected key file beside the A-Pi data directory and outside its backups. */
 export function fileVaultKeyPath(dataDir: string, vault: ThingId): string {
 	const scope = createHash("sha256").update(vault).digest("hex");
 	return join(dirname(dataDir), `.${basename(dataDir)}.secrets-key-${scope}`, KEY_FILE_NAME);
@@ -320,7 +320,7 @@ async function openVaultPath(path: string, flags: number) {
 
 /**
  * Windows: no owner or mode Node can read or set (`stat` answers fixed modes, `chmod` only flips read-only), and no
- * `O_NOFOLLOW`. The key is the owner's through the access list of the folder it is made in, as the Pi's directories
+ * `O_NOFOLLOW`. The key is the owner's through the access list of the folder it is made in, as the A-Pi's directories
  * are (`WINDOWS_DIRS` in `src/files.ts`: under the profile, the user's, SYSTEM's and the Administrators'); a data
  * directory outside the profile is warned about there, its key folder beside it included. What is checked is what
  * the file vault made: a real directory and a real file of the key's size, neither a link nor a junction, the same

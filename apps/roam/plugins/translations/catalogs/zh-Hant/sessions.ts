@@ -37,7 +37,7 @@ export const catalog = {
 		workEnded: "此工作階段的工作已結束：工作階段已封存或移除。",
 		noRecent: "只有使用者才有最近使用的資料夾。",
 		noModelYet: "請使用 ChatGPT、Claude、Copilot 或 API 金鑰登入，以開始工作階段。",
-		noModelMember: "尚無模型。需由此 Pi 的擁有者登入供應商。",
+		noModelMember: "尚無模型。需由此 A-Pi 的擁有者登入供應商。",
 		signIn: "登入",
 		defaultsNote: "新的工作階段會繼承這些預設值。現有的工作階段會保留原本的設定。",
 		folderRow: "資料夾",

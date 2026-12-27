@@ -1,4 +1,4 @@
-// The current Pi's shared Start app setting, offered in Preferences to its owners.
+// The current A-Pi's shared Start app setting, offered in Preferences to its owners.
 
 import { DefaultApp, type ViewId } from "@danik-51/a-pi-roam/v1";
 import {
@@ -16,7 +16,7 @@ import { PreferenceChoice } from "@danik-51/a-pi-roam/v1/web/preferences";
 import styles from "./me-sections.module.css";
 import { messages } from "./messages.ts";
 
-/** The current Pi's Start app row, only while the person has its live set tick. */
+/** The current A-Pi's Start app row, only while the person has its live set tick. */
 export function StartAppPreference() {
 	const me = useMe();
 	const hold = useHeld(DefaultApp, me?.kind === "person" && me.owner ? {} : undefined, APP);
@@ -51,5 +51,5 @@ export function StartAppPreference() {
 	);
 }
 
-/** The setting's single value on the current Pi. */
+/** The setting's single value on the current A-Pi. */
 const APP = ["app"] as const;

@@ -136,7 +136,7 @@ describe("one archive, one value", () => {
 		];
 		assert.ok(taken.length >= 10, `${taken.length} rows`);
 		assert.deepEqual(new Set(taken), new Set([at]));
-		// Shared stays: it lives in Pi, with its mark; Team and its own rows stay too.
+		// Shared stays: it lives in A-Pi, with its mark; Team and its own rows stay too.
 		assert.deepEqual(
 			valuesOf("things", (row) => row.thing === shared),
 			[0],
@@ -462,7 +462,7 @@ describe("a restore is one computation: a row of an archive it involves comes ba
 		assert.ok(samples[0]! > 0, `${samples}`);
 		assert.ok(samples[1]! <= 2.5 * samples[0]!, `${samples}`);
 	});
-	// Astra, round 10: n workspaces archived one by one from the deepest, the deepest restored through Pi: every read
+	// Astra, round 10: n workspaces archived one by one from the deepest, the deepest restored through A-Pi: every read
 	// names the n archives and the n workspaces once, never each archive with every workspace.
 	it("reads a restore through n archives with a number of keys bound linear in n", async (t) => {
 		const samples: number[] = [];
@@ -578,7 +578,7 @@ describe("whether a workspace of a kind exists, not removed", () => {
 		assert.equal(await store.hasWorkspaceOfKind({ kind: AgentContainer.name }, context), true);
 	});
 
-	// Page audit round 2, §5.9: followed, for a new Pi's onboarding (backup's restore offer), instead of asked once.
+	// Page audit round 2, §5.9: followed, for a new A-Pi's onboarding (backup's restore offer), instead of asked once.
 	it("follows it live: one made, archived, removed while archived, its parent removed before the sweep", async (t) => {
 		await w.host.root(async (ctx) => {
 			const kind = { kind: AgentContainer.name };

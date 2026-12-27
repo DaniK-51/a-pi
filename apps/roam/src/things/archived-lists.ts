@@ -38,7 +38,7 @@ import { type RoleRowView, roleAt, type WalkRows } from "./role-at.ts";
 import { Elevations, NOT_ARCHIVED, pathOf, Roles, type Tables, Workspaces } from "./tables.ts";
 
 /**
- * What is read, as a person or a session's agents: the archive list of a workspace (`below`; `""`: Pi's), or one
+ * What is read, as a person or a session's agents: the archive list of a workspace (`below`; `""`: A-Pi's), or one
  * archived workspace by its id (`one`: its row where an archive list would show it, else none).
  */
 export type ArchivedSource = {

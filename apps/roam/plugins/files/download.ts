@@ -6,7 +6,7 @@
 // elsewhere), opens the file without following its last
 // component, and reads it piece by piece as the browser pulls. Use withdrawn while it runs ends the hold and cuts the
 // reads; the request's end (a disconnect included) closes the file and releases the hold.
-// A download is an attachment: a navigation to it saves it, never shows it on Pi's origin (and every answer says
+// A download is an attachment: a navigation to it saves it, never shows it on A-Pi's origin (and every answer says
 // `nosniff`), so whatever its type nothing in it runs there. It is typed by its name (`FileTypes`: the extensions the
 // files plugin knows and any plugin's), so an `audio` or `video` element plays it in every browser; a name no type
 // names is `application/octet-stream`. A page is an HTML file (404 for any other) shown inline in a frame of the page's own

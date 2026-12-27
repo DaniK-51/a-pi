@@ -112,7 +112,7 @@ export type LayerEntry =
 	/** Waiting for something not there yet (a kind's plugin, This device's seed): why, value-free. */
 	| { readonly kind: "waiting"; readonly reason: string };
 
-/** One read layer's value: the admin's (its schema `A`) or the Pi's (`T`). */
+/** One read layer's value: the admin's (its schema `A`) or the A-Pi's (`T`). */
 export type LayerValue<T, A> =
 	| { readonly layer: "admin"; readonly value: A }
 	| { readonly layer: "pi"; readonly value: T };
@@ -127,7 +127,7 @@ export type KeepSpec<T, A> = {
 	/** What else its preparation depends on, as JSON watchables in the wake: a change runs a pass. */
 	readonly dependencies: readonly (Watchable<JsonValue> | NativeWatchable<JsonValue>)[];
 	/**
-	 * Who makes a new thing, read once per pass: the plugin, or the Pi's owner. `ctx` for `ctx.get` only; `context`
+	 * Who makes a new thing, read once per pass: the plugin, or the A-Pi's owner. `ctx` for `ctx.get` only; `context`
 	 * (cancelled by a newer wake) for every call that may wait.
 	 */
 	readonly by: (ctx: Ctx<PiRoamPrincipal>, context: Context) => Promise<Source>;
@@ -642,7 +642,7 @@ function layerName(layer: ConfigLayer): string {
 		case "organization":
 			return "the organization's file";
 		case "pi":
-			return "this Pi's file";
+			return "this A-Pi's file";
 	}
 }
 

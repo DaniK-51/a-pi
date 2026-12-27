@@ -61,7 +61,7 @@ const FILE_WORDS = {
 	workingFolder: { label: "agentsWorkingFolder", note: "agentsWorkingFolderNote" },
 } as const;
 
-/** The AGENTS.md files step's control: which AGENTS.md files Pi reads. */
+/** The AGENTS.md files step's control: which AGENTS.md files A-Pi reads. */
 export function AgentsStep({ pi }: StepProps) {
 	const { t } = useMessages(messages);
 	const hold = useGlobalThing(pi, AgentsFilesKind, FILES);
@@ -94,7 +94,7 @@ const SKILL_WORDS = {
 	project: { label: "skillsProject", note: "skillsProjectNote" },
 } as const;
 
-/** The skills step's control: where Pi looks for skills. */
+/** The skills step's control: where A-Pi looks for skills. */
 export function SkillsStep({ pi }: StepProps) {
 	const { t } = useMessages(messages);
 	const hold = useGlobalThing(pi, SkillsKind, SKILLS);

@@ -1,5 +1,5 @@
 // The session part of the walk (`steps/session.tsx` … `steps/anywhere.tsx`, `session-frame.tsx`, `tour-chat.tsx`) on
-// the owner's real Pi (`tour-world.tsx`), Home's squares, the transcript's parts, the who-is-here chip and the invite sheet
+// the owner's real A-Pi (`tour-world.tsx`), Home's squares, the transcript's parts, the who-is-here chip and the invite sheet
 // drawn by parts of the case's own that show what they were given: the session made on arrival once, made anew only on a press; nothing called before a press; the tour's Share
 // in the composer's footer opening the session's invite sheet, its tip going on by Not now or once the sheet closed;
 // the end's way on, finishing the track; the session's frame in Global's box with Global's copies flowing in, the
@@ -117,10 +117,10 @@ function movesOf(moved: Moved): TourMoves {
 	};
 }
 
-/** The tour's session live in Pi. */
+/** The tour's session live in A-Pi. */
 const live = ({ pi, session }: Made): SessionFact => ({ kind: "live", session, name: "My first session", parent: pi });
 
-/** Pi and the tour's session in it. */
+/** A-Pi and the tour's session in it. */
 type Made = { readonly pi: WorkspaceId; readonly session: WorkspaceId };
 
 /** Facts with a provider and a model, the session as given. */
@@ -199,7 +199,7 @@ const COPIES = ["This device", "Session defaults", "Coding tools", "AGENTS.md fi
 );
 
 describe("the session steps", () => {
-	/** The owner's page, no provider in Global, the tour's session made, the Pi signed in to Radius or not. */
+	/** The owner's page, no provider in Global, the tour's session made, the A-Pi signed in to Radius or not. */
 	async function opened({ radius = false } = {}) {
 		const { page, session } = await tourPage(
 			{
@@ -312,7 +312,7 @@ describe("the session steps", () => {
 			let done = 0;
 			page.render(<TourShare pi={pi} session={session} tip={{ onDone: () => done++ }} />);
 			const tip = await present("[data-tour-tip]");
-			assert.match(tip.textContent ?? "", /^Any session in Pi Roam can be shared with anyone\./);
+			assert.match(tip.textContent ?? "", /^Any session in A-Pi Roam can be shared with anyone\./);
 			await present("[data-tour-share-now]");
 			await page.loaded();
 			await page.user.click(await present("[data-tour-not-now]"));
@@ -343,7 +343,7 @@ describe("the session steps", () => {
 			assert.deepEqual([...drawn], ["with"], "its switch from its first drawing on");
 		});
 
-		it("offers Radius's sign-in while the Pi isn't signed in, and no switch", async () => {
+		it("offers Radius's sign-in while the A-Pi isn't signed in, and no switch", async () => {
 			const { page, pi } = await opened();
 			page.render(<AnywhereStep {...propsOf(pi, "anywhere", factsOf({ kind: "none" }), noMoves())} />);
 			await present("[data-tour-anywhere] p");

@@ -26,7 +26,7 @@ export const TestStepName = oneOf("reach", "hostKey", "signIn", "pi");
 
 /**
  * What a step found, each fact a field the page names in its own words: the address and port reached (Reach), the
- * host's system, home and round trip in milliseconds (Pi on the host).
+ * host's system, home and round trip in milliseconds (A-Pi on the host).
  */
 export const StepFacts = obj({
 	address: opt(str()),
@@ -68,7 +68,7 @@ export const HostKeyMatch = oneOf("trusted", "known", "new", "changed");
 
 /**
  * A Test connection's overall state: running; `checked`, the host key only, trusted (no sign-in was tested);
- * `attention`, a new key waiting for Trust; `failed`; `passed`, every step through Pi on the host.
+ * `attention`, a new key waiting for Trust; `failed`; `passed`, every step through A-Pi on the host.
  */
 export const RunStatus = oneOf("running", "checked", "attention", "failed", "passed");
 
@@ -104,7 +104,7 @@ export type KeptRun = Static<typeof KeptRun>;
 /**
  * What Test connection checks: the address, the host keys trusted for the test (in Settings, none: the host's own
  * while its host and port stay), the sign-in (in Settings `"saved"`: the host's own; none: the host key only), and
- * Pi's key to install with a staged password first. The host tested is the draft's own (its `machine`).
+ * A-Pi's key to install with a staged password first. The host tested is the draft's own (its `machine`).
  */
 export const TestArgs = obj({
 	address: SshAddress,
@@ -122,10 +122,10 @@ export const PHRASE_MAX = 1024;
 /** A pasted private key (OpenSSH or PEM) and its passphrase, if any. */
 const PastedKey = obj({ key: str({ min: 1, max: 32_768 }), passphrase: opt(str({ min: 1, max: PHRASE_MAX })) });
 
-/** A staged key's handle, and its public key's type and fingerprint (and, for Pi's key, the public key itself). */
+/** A staged key's handle, and its public key's type and fingerprint (and, for A-Pi's key, the public key itself). */
 export const StagedKey = obj({ handle: SecretHandle, publicKey: str(), type: str(), fingerprint: str() });
 
-/** What a staged password is for: the sign-in itself, or installing Pi's key once. */
+/** What a staged password is for: the sign-in itself, or installing A-Pi's key once. */
 export const PasswordUse = oneOf("signIn", "install");
 
 /** The last test's run as a draft shows it: its id, state and the host-key match (`null`: no finding yet). */
@@ -164,7 +164,7 @@ export const SshDraft = sshPlugin.remote("draft", {
 		stagePassword: method(obj({ password: str({ min: 1, max: PHRASE_MAX }), use: PasswordUse }), SecretHandle),
 		/** Stages a pasted private key with its passphrase, checked (it must open): its handle and public key. */
 		stageKey: method(PastedKey, StagedKey),
-		/** Pi's key for this draft, staged: the one staged already while it waits, else a new one. */
+		/** A-Pi's key for this draft, staged: the one staged already while it waits, else a new one. */
 		stageManagedKey: method(undefined, StagedKey),
 		/** Runs Test connection, replacing the person's last one; its run's id (follow `run`). */
 		test: method(TestArgs, str()),

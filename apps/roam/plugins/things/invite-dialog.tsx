@@ -8,8 +8,8 @@
 // `usePicker`'s `inviteGroup`, in a sheet). An Admin link used more than once says what it hands out. For a session,
 // the machines its own agents work on (`InviteAgents`), which a newcomer who may send to them reaches. Then one Create
 // link, and the link to copy (`Workspace.invite`), shown again from its row in Share by link (`LinkRows`). A
-// link the server answered relative (the Pi has no public address) is completed with the page's origin; on a loopback
-// address that link works only on this device, which the sheet says, with the ways other plugins offer to reach the Pi
+// link the server answered relative (the A-Pi has no public address) is completed with the page's origin; on a loopback
+// address that link works only on this device, which the sheet says, with the ways other plugins offer to reach the A-Pi
 // (`PublicAddressParts` at `invite`).
 
 import {
@@ -286,9 +286,9 @@ function GroupLine({
 }
 
 /**
- * Invite link `url` as the server answered it, to copy: completed with the page's origin when relative (the Pi has no
+ * Invite link `url` as the server answered it, to copy: completed with the page's origin when relative (the A-Pi has no
  * public address), the note that it works only on this device where the page is on a loopback address (with the
- * plugins' ways to reach the Pi), and its QR code. The invite sheet's made link and a link's Show link both.
+ * plugins' ways to reach the A-Pi), and its QR code. The invite sheet's made link and a link's Show link both.
  */
 export function LinkToCopy({ url, autoFocus = false }: { readonly url: string; readonly autoFocus?: boolean }) {
 	const { t } = useMessages(page);
@@ -308,7 +308,7 @@ export function LinkToCopy({ url, autoFocus = false }: { readonly url: string; r
 	);
 }
 
-/** Under a link that works only on this device: says so, then the plugins' ways to reach the Pi, if any. */
+/** Under a link that works only on this device: says so, then the plugins' ways to reach the A-Pi, if any. */
 function LocalOnly() {
 	const { t } = useMessages(page);
 	return (

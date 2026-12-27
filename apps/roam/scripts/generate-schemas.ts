@@ -1,10 +1,10 @@
-// The published schemas of Pi Roam's own files (target §28; `npm run generate:schemas`): `a-pi-roam.schema.json` for a
-// Pi's own `pi.json`, `a-pi-roam-admin.schema.json` for the device policy's, generated from the schemas the config reader
+// The published schemas of A-Pi Roam's own files (target §28; `npm run generate:schemas`): `a-pi-roam.schema.json` for
+// an A-Pi's own `pi.json`, `a-pi-roam-admin.schema.json` for the device policy's, generated from the schemas the config reader
 // checks with, `a-pi-roam-keys.schema.json` for a `keybindings.json` of either layer, from the commands plugin's strict
 // shape of its entries (the reader takes the entries raw and the plugin checks each, so one bad entry never drops the
 // file), and `a-pi-roam-plugin.schema.json` for a plugin's `plugin.json` (the manifest as written,
-// `src/plugin-manifest.ts`), as pi's own (`packages/coding-agent/scripts/generate-schemas.ts`): draft 2020-12, `$id` on
-// github.com/DaniK-51/a-pi, a "generated" comment. Committed in `schemas/` and shipped in the package; `test/schemas.test.ts` keeps them
+// `src/plugin-manifest.ts`), as the coding agent's own (`packages/coding-agent/scripts/generate-schemas.ts`): draft 2020-12, `$id` on
+// pi.dev, a "generated" comment. Committed in `schemas/` and shipped in the package; `test/schemas.test.ts` keeps them
 // equal to what this renders.
 
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -15,7 +15,7 @@ import { StoredChangesSchema } from "../plugins/commands/own.ts";
 import { AdminPiConfig, PiConfig } from "../src/config/pi-config.ts";
 import { PluginManifestFile } from "../src/plugin-manifest.ts";
 
-const SCHEMA_BASE = "https://github.com/DaniK-51/a-pi/schemas";
+const SCHEMA_BASE = "https://pi.dev/schemas";
 const DRAFT = "https://json-schema.org/draft/2020-12/schema";
 const GENERATED =
 	"This file is generated from TypeScript source. Do not edit it manually; run npm run generate:schemas.";
@@ -36,7 +36,13 @@ export function renderSchemas(): ReadonlyMap<string, string> {
 	const rendered = new Map<string, string>();
 	for (const [file, schema] of Object.entries(SCHEMAS)) {
 		const text = JSON.stringify(
-			{ $schema: DRAFT, $id: `${SCHEMA_BASE}/${file}`, $comment: GENERATED, ...schema },
+			{
+				$schema: DRAFT,
+				// The schemas' published name on pi.dev (`$id`): the original pi.dev names, while the files here carry ours.
+				$id: `${SCHEMA_BASE}/${file.replace(/^a-pi-roam/, "pi-roam")}`,
+				$comment: GENERATED,
+				...schema,
+			},
 			null,
 			2,
 		);

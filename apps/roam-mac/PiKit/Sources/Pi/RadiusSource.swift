@@ -52,16 +52,16 @@ final class RadiusSource: PiSource {
 			case .notEnabled:
 				organization = nil
 				listing = .notEnabled
-				Logger.radius.info("Radius: Pi not offered to the account")
+				Logger.radius.info("Radius: A-Pi not offered to the account")
 			case .pis(let account, let listed):
 				organization = account.organizationName.isEmpty ? nil : account.organizationName
 				listing = .loaded(listed.map { Self.pi($0, of: account, via: channel.dataDirectory) })
-				Logger.radius.info("Radius: \(listed.count, privacy: .public) Pis listed")
+				Logger.radius.info("Radius: \(listed.count, privacy: .public) A-Pis listed")
 			}
 		} catch CommandChannelError.unknownCommand(let name) {
 			organization = nil
 			listing = .unavailable
-			Logger.radius.info("Radius: the default Pi has no \(name, privacy: .public): an older version of Pi Roam")
+			Logger.radius.info("Radius: the default A-Pi has no \(name, privacy: .public): an older version of A-Pi Roam")
 		} catch {
 			let why = String(describing: error)
 			Logger.radius.error("Radius: radius-pis failed: \(why, privacy: .public)")

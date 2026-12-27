@@ -15,7 +15,7 @@ import { waitFor } from "@testing-library/dom";
 import { useState } from "react";
 import { BY, worldPage } from "./world-page.tsx";
 
-/** The owner's page with the option `facet`, on Parent (in Pi) > Moved, the place moved, and A and B to move it to. */
+/** The owner's page with the option `facet`, on Parent (in A-Pi) > Moved, the place moved, and A and B to move it to. */
 async function opened(facet: ReturnType<typeof defineFacet>) {
 	const { page, ...at } = await worldPage(
 		{ as: "owner", builtIns: [], facets: [{ name: "move-options", facet }] },

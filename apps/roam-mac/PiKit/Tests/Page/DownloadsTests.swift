@@ -85,17 +85,17 @@ import WebKit
 			let downloads = Downloads(folder: folder, finished: { finished.append($0) })
 			let view = WKWebView(frame: .zero, configuration: WKWebViewConfiguration())
 			await downloads.started(server.url("/report.txt"), in: view)
-			await downloads.started(server.url("/Pi.dmg"), in: view)
+			await downloads.started(server.url("/A-Pi.dmg"), in: view)
 			try await until("both finished") {
 				downloads.items.allSatisfy { if case .finished = $0.state { true } else { false } }
 			}
-			#expect(downloads.items.map(\.name) == ["Pi.dmg", "report.txt"], "newest first")
+			#expect(downloads.items.map(\.name) == ["A-Pi.dmg", "report.txt"], "newest first")
 			let report = folder.appending(path: "report.txt")
 			#expect(try String(contentsOf: report, encoding: .utf8) == "the file report.txt")
 			#expect(downloads.items.last?.file == report)
 			#expect(downloads.items.last?.state == .finished(size: Int64("the file report.txt".utf8.count)))
 			#expect(quarantine(of: report) != nil, "quarantined as downloaded")
-			#expect(Set(finished) == [report, folder.appending(path: "Pi.dmg")], "the system told each file")
+			#expect(Set(finished) == [report, folder.appending(path: "A-Pi.dmg")], "the system told each file")
 		}
 	}
 
@@ -212,7 +212,7 @@ import WebKit
 		#expect(name("a.txt", taken: ["a.txt"]) == "a 2.txt")
 		#expect(name("a.txt", taken: ["a.txt", "a 2.txt"]) == "a 3.txt")
 		#expect(name("a.tar.gz", taken: ["a.tar.gz"]) == "a 2.tar.gz")
-		#expect(name("Pi-2026.12.10.dmg", taken: ["Pi-2026.12.10.dmg"]) == "Pi-2026.12.10 2.dmg")
+		#expect(name("A-Pi-2026.12.10.dmg", taken: ["A-Pi-2026.12.10.dmg"]) == "A-Pi-2026.12.10 2.dmg")
 		#expect(name(".env", taken: [".env"]) == ".env 2")
 		#expect(name("README", taken: ["README"]) == "README 2")
 	}

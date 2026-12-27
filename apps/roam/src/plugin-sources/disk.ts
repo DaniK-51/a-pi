@@ -1,6 +1,6 @@
 // Plugin sources on disk (target §21, "Plugin sources"): the sources root holds one symlink per source (a directory
 // junction on Windows), each pointing at a fetched copy's repository or a folder source's folder; the copies live in
-// their own folder outside every root. Pi Roam deletes only what it owns: in the root a link with a reserved name, in
+// their own folder outside every root. A-Pi Roam deletes only what it owns: in the root a link with a reserved name, in
 // the copies folder a folder holding `.a-pi-roam-copy`; a folder source's folder is never touched.
 
 import type { Stats } from "node:fs";
@@ -11,7 +11,7 @@ import type { Context } from "@danik-51/chord/context";
 import { sameArtifact } from "./records.ts";
 import { reservedSourceName } from "./source.ts";
 
-/** The file marking a copy folder as Pi Roam's, written before any fetch. */
+/** The file marking a copy folder as A-Pi Roam's, written before any fetch. */
 export const COPY_MARK = ".a-pi-roam-copy";
 
 /** The file saying what a copy holds, written last: a copy without it is incomplete (an interrupted fetch). */
@@ -38,7 +38,7 @@ export type CopyRecord = Static<typeof CopyRecord>;
 
 /**
  * A copy's state as found: complete (its record whole and its repository there), incomplete (marked, but no record or no
- * repository: an interrupted fetch, or a repository deleted since), or not Pi Roam's.
+ * repository: an interrupted fetch, or a repository deleted since), or not A-Pi Roam's.
  */
 export type CopyState =
 	| { readonly kind: "complete"; readonly record: CopyRecord }
@@ -70,7 +70,7 @@ export async function copyState(copies: string, id: string): Promise<CopyState> 
 		: { kind: "incomplete" };
 }
 
-/** Every complete copy in `copies` with its record (an incomplete one, or a folder not Pi Roam's, is none). */
+/** Every complete copy in `copies` with its record (an incomplete one, or a folder not A-Pi Roam's, is none). */
 export async function completeCopies(
 	copies: string,
 ): Promise<readonly { readonly id: string; readonly record: CopyRecord }[]> {
@@ -132,7 +132,7 @@ export function copyPackage(copies: string, id: string): string {
 
 /**
  * What is at the source link `name` in `root`: nothing (only `ENOENT` says so), a link with its target (absolute), or
- * something else (never Pi Roam's to replace or remove). Any other failure to look throws: nothing is known then.
+ * something else (never A-Pi Roam's to replace or remove). Any other failure to look throws: nothing is known then.
  */
 export async function linkAt(
 	root: string,
@@ -158,10 +158,10 @@ export async function linkTarget(root: string, name: string): Promise<string | u
 	return at.kind === "link" ? at.target : undefined;
 }
 
-/** What publishing a link over something that is no link is refused with: Pi Roam replaces only its own links. */
+/** What publishing a link over something that is no link is refused with: A-Pi Roam replaces only its own links. */
 export class LinkOccupied extends Error {
 	constructor(path: string) {
-		super(`${path} is no link of Pi Roam's: move it away`);
+		super(`${path} is no link of A-Pi Roam's: move it away`);
 		this.name = "LinkOccupied";
 	}
 }
@@ -237,7 +237,7 @@ export type Swept = {
 };
 
 /**
- * Deletes every copy in `copies` Pi Roam owns (it holds `.a-pi-roam-copy`) that no link in `root` points at, except those
+ * Deletes every copy in `copies` A-Pi Roam owns (it holds `.a-pi-roam-copy`) that no link in `root` points at, except those
  * `keep` answers for (asked at each deletion: a staging copy made meanwhile, a copy a record names). A copy whose files
  * are busy (a process that outlived a crash, on Windows) is left for the next start. Nothing is deleted without the
  * whole inventory: a root or copies folder that can't be listed, or a link that can't be read, throws first.

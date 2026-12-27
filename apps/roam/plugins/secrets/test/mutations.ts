@@ -130,15 +130,15 @@ await mutate([
 		find: "fixed: request.fixed ?? false,",
 		replace: "fixed: false,",
 		tests: ["test/things/tree.test.ts"],
-		fails: "✖ makes a fixed thing in Pi through the server helper",
+		fails: "✖ makes a fixed thing in A-Pi through the server helper",
 	},
 	{
-		rule: "fixed makes are only in Pi",
+		rule: "fixed makes are only in A-Pi",
 		file: "src/things/store.ts",
 		find: "args.fixed && (args.caller !== undefined || args.workspace !== world!.pi || ",
 		replace: "args.fixed && (args.caller !== undefined || ",
 		tests: ["test/things/tree.test.ts"],
-		fails: "fixed outside Pi",
+		fails: "fixed outside A-Pi",
 	},
 	{
 		rule: "fixed makes do not reuse keyed Things",

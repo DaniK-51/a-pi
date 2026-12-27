@@ -83,5 +83,5 @@ one from above leaves the agents there and below with no context tools.
 
 ## More
 
-`a-pi:harness` ("Reading history in Code Mode", "Handing off to fresh context"), `a-pi:sessions` ("Searching
+`pi:harness` ("Reading history in Code Mode", "Handing off to fresh context"), `pi:sessions` ("Searching
 transcripts"). Related: `pi.search` (the index), `pi.tools` (the coding tools), `pi.harness` (code mode).

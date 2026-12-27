@@ -1,7 +1,7 @@
 // Composer mentions in a component test's page on its real server (what `mentions-world.ts` is for the page tests): Anna,
 // an Editor in Team, Leo beside her, a session "Deploy fix" in Team with its agent, a card in Team; the mentions plugin's
 // and the providers' page facets and the mention probes' (`test/plugins/mention-probe`, `-2`, `mention-kind`), under their
-// folders' names so the groups take the plugin order they take on a Pi's page. The session's models are those of the
+// folders' names so the groups take the plugin order they take on an A-Pi's page. The session's models are those of the
 // providers a case makes: none unless it does.
 //
 // A test file using it names the probes that have a server half: `// roam-test: plugins test/plugins/mention-probe

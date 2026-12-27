@@ -1,6 +1,6 @@
 // The reference model (the differential test's other side): the rules of the roles model (target §8, §11), deliberately
 // dumb. It reads the store's whole SQLite file for every question, through a connection of its own, and walks from the
-// asked place up to Pi with arrays and filters: no memory, no sharing, no index, no code of the plugin (it makes its own
+// asked place up to A-Pi with arrays and filters: no memory, no sharing, no index, no code of the plugin (it makes its own
 // key texts and its own rung tables from the kinds' declared reach). The differential test compares the things
 // plugin's answers with it. Every kind runs at version 1 there. An archived row (`archivedAt` not 0) is no row of the
 // model's: an archived workspace is no workspace until restored (target §8). A kind's lock (target §8 "Locked kinds"),
@@ -378,7 +378,7 @@ function roleOfParties(
 	return { role: rank(group.role) > rank(ownRow.role) ? group.role : ownRow.role, extras };
 }
 
-/** The walk from `workspace` up to Pi; none for a workspace that doesn't exist. */
+/** The walk from `workspace` up to A-Pi; none for a workspace that doesn't exist. */
 function walkOf(all: Everything, workspace: string): Step[] | undefined {
 	return wayUp(all, workspace)?.map((w) => ({ at: w.id, private: w.private }));
 }
@@ -676,7 +676,7 @@ export type ShareRowSeen = { readonly party: string; readonly role: string; read
 
 /**
  * `ShareList` (target §11, §14): for a caller present at `workspace` (on `thing`, `""` none: one available there they
- * are let in on or may share), each party with a row on the path from Pi to `workspace` (or on the thing) that has a
+ * are let in on or may share), each party with a row on the path from A-Pi to `workspace` (or on the thing) that has a
  * rung there (rule (c) on the thing), named: a person or a group that exists, a session's agents of a live session,
  * named only for a caller present in that session.
  */
@@ -791,7 +791,7 @@ export function linksFrom(all: Everything, kinds: KindTicks, workspace: string, 
 
 /**
  * `RolePlaces` (target §14): every live workspace at or below `under` where the caller has a rung, each as
- * `<id>:<rung> <path>` (the path from Pi down to it, each workspace as `<id>=<name>`, joined by `/`), sorted.
+ * `<id>:<rung> <path>` (the path from A-Pi down to it, each workspace as `<id>=<name>`, joined by `/`), sorted.
  */
 export function rolePlacesFrom(all: Everything, under: string, caller: Caller): string[] {
 	const rows: string[] = [];
@@ -868,8 +868,8 @@ export function selectionFrom(
 }
 
 /**
- * How a Selection orders `workspace` for `viewer`: from below Pi down to it, the workspaces they have a role at, each by
- * its folded name (none left: left out), and by its id after it where they have no role at the one right above it (Pi
+ * How a Selection orders `workspace` for `viewer`: from below A-Pi down to it, the workspaces they have a role at, each by
+ * its folded name (none left: left out), and by its id after it where they have no role at the one right above it (A-Pi
  * aside). One they have no role at is in no order: what is in it stands in the nearest above they have one at.
  */
 export function placeKeyFrom(all: Everything, viewer: Caller | "server", workspace: string): string {

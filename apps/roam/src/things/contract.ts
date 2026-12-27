@@ -45,7 +45,7 @@ import { ConfigLayer } from "../api/v1/shared/config-layer.ts";
 import type { InviteId } from "./people.ts";
 import { thingsPlugin } from "./plugin.ts";
 
-/** The things layer's name: the source of what it writes itself (Pi, the owner's person). */
+/** The things layer's name: the source of what it writes itself (A-Pi, the owner's person). */
 export const THINGS_PLUGIN: PluginName = thingsPlugin.name;
 
 /** The `Workspace` contract's name: what a workspace's own ticks are the ticks of (a workspace is no thing). */
@@ -130,7 +130,7 @@ export const OpensWith = union([
 /** What a workspace opens with (see `OpensWith`). */
 export type OpensWith = Static<typeof OpensWith>;
 
-/** Which row the system writes (target §11): the owner flag's at Pi, a maker's, a session's own agents'. */
+/** Which row the system writes (target §11): the owner flag's at A-Pi, a maker's, a session's own agents'. */
 export const SystemRow = oneOf("owner", "maker", "own-agents");
 
 /** Which row the system writes (see `SystemRow`). */
@@ -264,7 +264,7 @@ export const NO_GROUP = "" as GroupId;
 /** No thing: a param's when none is asked (`ShareList`'s and `PartyInherited`'s `thing`). */
 export const NO_THING = "" as ThingId;
 
-/** No workspace: a param's when none is asked (`TargetNames`' `at`); `Workspace`'s `""` is Pi (`PI_WORKSPACE`). */
+/** No workspace: a param's when none is asked (`TargetNames`' `at`); `Workspace`'s `""` is A-Pi (`PI_WORKSPACE`). */
 export const NO_WORKSPACE = "" as WorkspaceId;
 
 /** No person: an invite's `redeemedBy` while no new person waits on it, a list's asker that is no person. */
@@ -302,7 +302,7 @@ const KEPT_FROM = { keeper: PluginName, layer: ConfigLayer, file: KeptFile };
 
 /**
  * Who keeps a thing in step with a config file and from where (a row's `kept`, target §8 "Kept things"). People and
- * agents rename, share and sign in to such a thing; only server code removes it; nobody moves it out of Pi.
+ * agents rename, share and sign in to such a thing; only server code removes it; nobody moves it out of A-Pi.
  */
 export const KeptFrom = obj(KEPT_FROM);
 

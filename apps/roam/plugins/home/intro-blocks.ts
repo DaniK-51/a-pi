@@ -1,5 +1,5 @@
-// The Pi Roam intro's drawing (`intro.tsx` plays it): github.com/DaniK-51/a-pi's block logo built from the corners into the Pi symbol, on
-// github.com/DaniK-51/a-pi's board, with its pieces, timing, palette and bevels; then the symbol in the brand's colors, which the intro
+// The A-Pi Roam intro's drawing (`intro.tsx` plays it): pi.dev's block logo built from the corners into the A-Pi symbol, on
+// pi.dev's board, with its pieces, timing, palette and bevels; then the symbol in the brand's colors, which the intro
 // carries onto the hero's own symbol. "ROAM" is Marcellus's outlines as path data (no font), the hero's wordmark.
 // Pure drawing: a frame is cells, painted on a 2D canvas context. Its smooth version (the onboarding's building logo,
 // `building-logo.tsx`) plays the same as a function of time, blocks at fractional cells gliding instead of stepping a
@@ -7,11 +7,11 @@
 
 /**
  * A block's color: one of the falling pieces' four, the clear row's flash, the settled word's (`ink`: the page's
- * text), or one of the Pi symbol's three (`coral`, `blue`, `yellow`: the brand's logo tokens, flat).
+ * text), or one of the A-Pi symbol's three (`coral`, `blue`, `yellow`: the brand's logo tokens, flat).
  */
 export type BlockColor = "cyan" | "red" | "green" | "orange" | "flash" | "ink" | SymbolColor;
 
-/** The Pi symbol's colors. */
+/** The A-Pi symbol's colors. */
 export type SymbolColor = "coral" | "blue" | "yellow";
 
 /** The colors the page gives: its text and the symbol's three (the brand's logo tokens). */
@@ -34,7 +34,7 @@ const Y_OFFSET = 4;
 export const BOARD_W = 8 + 2 * X_OFFSET;
 export const BOARD_H = 9 + 2 * Y_OFFSET;
 
-/** The Pi symbol's lit cells on its 4 x 4 grid: row, column and color (the hero draws the same). */
+/** The A-Pi symbol's lit cells on its 4 x 4 grid: row, column and color (the hero draws the same). */
 export const SYMBOL: readonly (readonly [number, number, SymbolColor])[] = [
 	[0, 0, "coral"],
 	[0, 1, "coral"],
@@ -151,7 +151,7 @@ export function stageOf(width: number, height: number): Stage {
 export const SYMBOL_CELLS: Cells = word();
 
 /**
- * The assembly, github.com/DaniK-51/a-pi's frames as they always played (about 2.2 seconds): the pieces from the corners, the bottom row
+ * The assembly, pi.dev's frames as they always played (about 2.2 seconds): the pieces from the corners, the bottom row
  * flashing and clearing, the rest dropping in ink, then the symbol in its colors.
  */
 export function assembly(): Assembly {
@@ -165,7 +165,7 @@ export function assembly(): Assembly {
 	const settled = new Map<string, BlockColor>();
 	still(new Map(), 28);
 	PIECES.forEach((piece, index) => {
-		// github.com/DaniK-51/a-pi's timing: a flight lasts its base time plus a little per cell of distance past six, at most 392 ms.
+		// pi.dev's timing: a flight lasts its base time plus a little per cell of distance past six, at most 392 ms.
 		const distance = Math.max(Math.abs(piece.to[0] - piece.from[0]), Math.abs(piece.to[1] - piece.from[1]));
 		const ms = Math.min(392, (FLIGHT_MS[index] ?? 91) + Math.max(0, distance - 6) * 8);
 		const count = Math.max(Math.round(ms / frameMs), 7);
@@ -343,7 +343,7 @@ function easeInOutCubic(t: number): number {
 }
 
 /**
- * "ROAM" in the Pi logo's lettering, as path data in the lockup's units: Marcellus's outlines, scaled as the Pi
+ * "ROAM" in the A-Pi logo's lettering, as path data in the lockup's units: Marcellus's outlines, scaled as the A-Pi
  * lockup's "PI" (its cap height 569.6 units for the symbol's 560), tracked as its P and I are, the baseline at y 0
  * and each letter's origin from the first's. Made with fontTools from Marcellus Regular (SIL OFL 1.1, Brian J.
  * Bonislawsky), kerned with HarfBuzz.
@@ -399,7 +399,7 @@ type Box = { readonly left: number; readonly top: number; readonly width: number
 type Sides = { readonly top: boolean; readonly right: boolean; readonly bottom: boolean; readonly left: boolean };
 
 /**
- * One block as github.com/DaniK-51/a-pi draws it: its face, lighter above and darker below, and bevelled edges, fainter where it meets a
+ * One block as pi.dev draws it: its face, lighter above and darker below, and bevelled edges, fainter where it meets a
  * block of its own color. The flash, the word's color and the symbol's are flat.
  */
 function paintBlock(ctx: CanvasRenderingContext2D, box: Box, color: BlockColor, palette: Palette, same: Sides) {

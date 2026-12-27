@@ -1,6 +1,6 @@
 // The Radius target type (`radius.ts`), with a stand-in access and a stand-in fetch: a choice does not open while this
-// Pi is signed out of Radius (it may later: unreachable), nor while it is signed in to another organization (invalid);
-// signed in to its organization it opens, its slots named with this Pi's device; a session deleted here is deleted at
+// A-Pi is signed out of Radius (it may later: unreachable), nor while it is signed in to another organization (invalid);
+// signed in to its organization it opens, its slots named with this A-Pi's device; a session deleted here is deleted at
 // Radius; a choice from the page names no organization and is stored with the one signed in to, only when the next open
 // would take it (else refused, the target in force kept); two choices are the same place when they name the same
 // organization.
@@ -27,7 +27,7 @@ function access(organization: string): RadiusAccessValue {
 	};
 }
 
-/** The type with `now` as this Pi's access. */
+/** The type with `now` as this A-Pi's access. */
 const target = (now: RadiusAccessValue | undefined) =>
 	radiusTarget(
 		() => now,
@@ -41,7 +41,7 @@ describe("opening", () => {
 		assert.equal((await target(access("org_other")).open(settings, context)).kind, "invalid");
 	});
 
-	it("opens while signed in to its organization, its slots named with this Pi's device", async () => {
+	it("opens while signed in to its organization, its slots named with this A-Pi's device", async () => {
 		const opened = await target(access(ORGANIZATION)).open({ organization: ORGANIZATION }, context);
 		assert.ok(opened.kind === "open");
 		assert.equal(opened.target.device, DEVICE);
@@ -49,7 +49,7 @@ describe("opening", () => {
 });
 
 describe("a choice from the page", () => {
-	it("names no organization: its open answers the one this Pi is signed in to, to be stored; signed out, none", async () => {
+	it("names no organization: its open answers the one this A-Pi is signed in to, to be stored; signed out, none", async () => {
 		const open = await target(access(ORGANIZATION)).open({}, context);
 		assert.deepEqual(open.kind === "open" ? open.settings : open.kind, { organization: ORGANIZATION });
 		assert.equal((await target(undefined).open({}, context)).kind, "unreachable");
@@ -99,7 +99,7 @@ describe("a choice from the page", () => {
 		);
 	});
 
-	it("opens without an organization in the one this Pi is signed in to", async () => {
+	it("opens without an organization in the one this A-Pi is signed in to", async () => {
 		assert.equal((await target(access(ORGANIZATION)).open({}, context)).kind, "open");
 	});
 });

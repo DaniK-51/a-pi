@@ -74,7 +74,7 @@ export class TargetNamesView<S extends Schema> {
 		this.#reread = reread;
 		this.rows = new RowsSource(
 			{
-				// Filed by the World under its asks (`world.ts`), never under one workspace: the spec's is Pi's alias.
+				// Filed by the World under its asks (`world.ts`), never under one workspace: the spec's is A-Pi's alias.
 				workspace: PI_WORKSPACE,
 				asker: source.asker,
 				order: row.order,

@@ -4,7 +4,7 @@
 // set (`PI_ROAM_SSH_PASSWORD_PORT` optional), the password only in the environment, never in a file or a log. Test connection signs in through the server's master connection (the password through the askpass
 // broker) and passes every step; a wrong password is refused, naming the methods the host offers; a host made with the
 // password is reached by Files through the server's master, and the session's worker runs commands over that master
-// without the password. With `PI_ROAM_SSH_PASSWORD_INSTALL=1` also "Install it with the password": Pi's key is added to the
+// without the password. With `PI_ROAM_SSH_PASSWORD_INSTALL=1` also "Install it with the password": A-Pi's key is added to the
 // account's `~/.ssh/authorized_keys` (and taken out again at the end), and the key then signs in.
 
 import assert from "node:assert/strict";
@@ -85,7 +85,7 @@ describe("password sign-in", { skip: SKIP }, () => {
 	});
 
 	it(
-		"installs Pi's key with the password, then signs in with the key",
+		"installs A-Pi's key with the password, then signs in with the key",
 		{ skip: process.env.PI_ROAM_SSH_PASSWORD_INSTALL !== "1" },
 		async () => {
 			const hostKeys = await trustedKeys();
@@ -99,8 +99,8 @@ describe("password sign-in", { skip: SKIP }, () => {
 				signIn: { kind: "managed", handle: managed.handle },
 				install: { key: managed.handle, password },
 			});
-			assert.equal(run.status, "passed", "Pi's key signs in once installed");
-			// Pi's test key leaves the account again, through a host signed in with it.
+			assert.equal(run.status, "passed", "A-Pi's key signs in once installed");
+			// A-Pi's test key leaves the account again, through a host signed in with it.
 			const box = await w.make("Key box", {
 				address: address(),
 				hostKeys,

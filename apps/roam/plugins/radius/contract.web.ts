@@ -18,7 +18,7 @@ const radiusWeb = plugin("pi.radius");
  */
 export const RadiusMark = radiusWeb.component<Record<never, never>>("mark");
 
-/** What Radius's sign-in takes: the Pi it signs in, what follows once signed in, and the card it draws as the press stands. */
+/** What Radius's sign-in takes: the A-Pi it signs in, what follows once signed in, and the card it draws as the press stands. */
 export type RadiusSignInProps = {
 	readonly pi: WorkspaceId;
 	readonly onDone?: () => void;
@@ -26,15 +26,15 @@ export type RadiusSignInProps = {
 };
 
 /**
- * Radius's sign-in (`radius-sign-in.tsx`): Pi `pi`'s Radius sign-in, whose card the caller draws as Auth's sign-in press
+ * Radius's sign-in (`radius-sign-in.tsx`): A-Pi `pi`'s Radius sign-in, whose card the caller draws as Auth's sign-in press
  * stands, so a page offers Radius without driving the Radius thing itself. A failure says why under the card. While the
- * Radius thing loads, or for someone who can't manage it, the sign-in is loading; nothing with no Radius thing in the Pi.
+ * Radius thing loads, or for someone who can't manage it, the sign-in is loading; nothing with no Radius thing in the A-Pi.
  */
 export const RadiusSignIn = radiusWeb.component<RadiusSignInProps>("sign-in");
 
 /**
  * Radius's offer of remote access (`address-parts.tsx`), for a page saying that something needs it: for an owner, while
- * the Pi is signed in and remote access is off, what it does and Turn on remote access, in place; while it connects, a
+ * the A-Pi is signed in and remote access is off, what it does and Turn on remote access, in place; while it connects, a
  * line saying so; else the link to Global → Radius, which says why. Nothing for anyone else, nor while it loads.
  */
 export const RemoteAccessOffer = radiusWeb.component<Record<never, never>>("remote-offer");

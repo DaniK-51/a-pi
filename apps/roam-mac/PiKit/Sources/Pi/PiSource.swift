@@ -22,7 +22,7 @@ enum PiListing: Hashable, Sendable {
 	case signedOut(signIn: RadiusSignIn)
 	/// Its account is not offered Pis: it lists nothing, and the menus leave it out.
 	case notEnabled
-	/// It cannot list here (the default Pi has no Radius commands: an older Pi Roam): it lists nothing, and the menus
+	/// It cannot list here (the default Pi has no Radius commands: an older A-Pi Roam): it lists nothing, and the menus
 	/// leave it out.
 	case unavailable
 

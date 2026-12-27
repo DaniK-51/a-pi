@@ -1,4 +1,4 @@
-// Server code that sets a place up: a project (the coding plugin's workspace kind) below Pi for a person, with a
+// Server code that sets a place up: a project (the coding plugin's workspace kind) below A-Pi for a person, with a
 // document, and a session in a workspace with a model chosen. Trusted: it checks no caller (the things layer checks the
 // makes).
 import {
@@ -16,7 +16,7 @@ import { type DocumentId, DocumentKind } from "@danik-51/a-pi-roam/v1/markdown-d
 import { makeThing, makeWorkspace, type Things } from "@danik-51/a-pi-roam/v1/server";
 import { SessionWorkspace } from "@danik-51/a-pi-roam/v1/sessions";
 
-/** Makes the project "Home" below Pi for person `owner`, working in `folder`, with the document "Groceries"; their ids. */
+/** Makes the project "Home" below A-Pi for person `owner`, working in `folder`, with the document "Groceries"; their ids. */
 export async function setUpHome(
 	things: Reference<typeof Things>,
 	{ owner, folder }: { owner: PersonId; folder: FolderPath },

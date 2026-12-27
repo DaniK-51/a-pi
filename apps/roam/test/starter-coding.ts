@@ -1,11 +1,11 @@
-// Pi opening with the coding app (`starter.ts`), as the tests wait for it: the coding plugin's starter pass sets Pi's
+// A-Pi opening with the coding app (`starter.ts`), as the tests wait for it: the coding plugin's starter pass sets A-Pi's
 // Opens with at its own start, asynchronous to the test's.
 
 import type { Context, OpensWith, WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import type { TestThings } from "@danik-51/a-pi-roam/v1/testing";
 import { eventually } from "./until.ts";
 
-/** Pi's Opens with, as the store has it. */
+/** A-Pi's Opens with, as the store has it. */
 export async function opensWithOf(
 	store: TestThings,
 	pi: WorkspaceId,

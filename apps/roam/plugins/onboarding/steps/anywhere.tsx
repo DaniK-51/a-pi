@@ -1,5 +1,5 @@
 // The anywhere step's control, the tour's end: on the phone the session shrank into, under its sentence ("Any
-// session in Pi Roam can be accessed on any device with an internet browser."). The Pi opens on a phone through
+// session in A-Pi Roam can be accessed on any device with an internet browser."). The A-Pi opens on a phone through
 // Radius's remote access. Signed in to Radius: Remote sessions, a switch (an owner's `setRemote`, as Settings → Radius);
 // on and online, its address at Radius in a field to copy and take to a phone, and Show QR code to scan it; connecting,
 // a line; offline, the problem's words. Not signed in (another provider, or none): why Radius, free to try in alpha, and
@@ -90,7 +90,7 @@ function SignInButton({ press }: { readonly press: SignInPressState }) {
 	}
 }
 
-/** Signed in: Remote sessions, then how to reach the Pi while it is on (see the file's head). */
+/** Signed in: Remote sessions, then how to reach the A-Pi while it is on (see the file's head). */
 function Remote({ pi }: { readonly pi: StepProps["pi"] }) {
 	const { t } = useMessages(messages);
 	const radius = useRadius({ pi, read: REMOTE });
@@ -118,7 +118,7 @@ function Remote({ pi }: { readonly pi: StepProps["pi"] }) {
 	);
 }
 
-/** How to reach the Pi while remote access is on: connecting, its address to take to a phone, or the problem. */
+/** How to reach the A-Pi while remote access is on: connecting, its address to take to a phone, or the problem. */
 function Reach({ status }: { readonly status: RemoteStatus }) {
 	const { t } = useMessages(messages);
 	const text = useMessageText();
@@ -137,7 +137,7 @@ function Reach({ status }: { readonly status: RemoteStatus }) {
 }
 
 /**
- * The Pi's address at Radius, to take to a phone (opening it here, on the computer, would make no sense): the link in a
+ * The A-Pi's address at Radius, to take to a phone (opening it here, on the computer, would make no sense): the link in a
  * field, Copy under it, and Show QR code beside Copy to scan it.
  */
 function Address({ url }: { readonly url: string }) {

@@ -102,7 +102,7 @@ export type TestHarness = {
 	/** The worker's session: its id is the agent's workspace's. */
 	readonly session: SessionId;
 	/**
-	 * Where the agent is present: the session's workspace, a real session right below Pi made for it. What it is given
+	 * Where the agent is present: the session's workspace, a real session right below A-Pi made for it. What it is given
 	 * here, the worker holds (a thing made here: its own agents are Editors of their session).
 	 */
 	readonly workspace: WorkspaceId;
@@ -160,7 +160,7 @@ export type TestHarness = {
 
 /**
  * Starts session work for the plugins in `options.plugins` on `server` (a `testServer` loading them and
- * `TEST_MODEL_PROVIDER`): a real session right below Pi and a test model provider thing in it, and the
+ * `TEST_MODEL_PROVIDER`): a real session right below A-Pi and a test model provider thing in it, and the
  * session's worker in this process. Rejects, leaving no worker and no directory, when a plugin is not among the
  * server's, the worker's load fails or `context` is cancelled during the setup.
  */
@@ -282,7 +282,7 @@ async function abandon(worker: Worker | undefined, dir: string, error: unknown, 
 }
 
 /**
- * Makes the agent's place on `server`: a session right below Pi, made by `by` (the machine's owner) with no model of
+ * Makes the agent's place on `server`: a session right below A-Pi, made by `by` (the machine's owner) with no model of
  * its own (the fixture's settings choose the faux model) and `location` as its start folder (`null`: a scratch folder on
  * This device, as a session's make takes it); its workspace and its id.
  */
@@ -453,7 +453,7 @@ function fixtureFacet(
 	return defineFacet<PiRoamPrincipal>((host, self) => {
 		serveHolding(host);
 		// The sessions plugin's kinds' tools and its mention type, as its worker facet gives them (the fixture stands in
-		// for that facet). In a Pi the mentions plugin always runs beside it; here only when the test loads it: a
+		// for that facet). In an A-Pi the mentions plugin always runs beside it; here only when the test loads it: a
 		// contribution to a registry nothing serves is reported (`registry_undeclared`) as the worker's error.
 		sessionTools(host);
 		if (beside.mentions) sessionMentionWorker(self);

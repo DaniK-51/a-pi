@@ -71,7 +71,7 @@ const LIVE: Following = { kind: "live" };
 /** What `openConfig` gives: the reader, and `pi.json`'s first state (generation g₀), checked. */
 export type OpenedConfig = { readonly reader: ConfigReader; readonly boot: ConfigState<PiConfig, AdminPiConfig> };
 
-/** A start refused by the config: the device policy's `pi.json` unreadable, or the Pi's own config untrusted. */
+/** A start refused by the config: the device policy's `pi.json` unreadable, or the A-Pi's own config untrusted. */
 export class ConfigRefused extends Error {
 	readonly problems: readonly ConfigProblem[];
 
@@ -84,7 +84,7 @@ export class ConfigRefused extends Error {
 
 /**
  * Opens the config at `places`: reads `pi.json` once (settling once when it may be passing), and refuses (closing the
- * reader) when the device policy's layer is unreadable or the Pi's own is untrusted.
+ * reader) when the device policy's layer is unreadable or the A-Pi's own is untrusted.
  */
 export async function openConfig(
 	places: ConfigPlaces,
@@ -107,7 +107,7 @@ export async function openConfig(
 	}
 }
 
-/** The owners of pi's and Pi Roam's known files, which an offline check names as what it couldn't check. */
+/** The owners of pi's and A-Pi Roam's known files, which an offline check names as what it couldn't check. */
 const KNOWN_OWNERS: Readonly<Record<string, { readonly owner: string; readonly format: ConfigFormat }>> = {
 	"keybindings.json": { owner: "pi.commands", format: "jsonc" },
 	"mcp.json": { owner: "pi.mcp", format: "json" },
@@ -116,10 +116,10 @@ const KNOWN_OWNERS: Readonly<Record<string, { readonly owner: string; readonly f
 
 /**
  * What `a-pi-roam config` says with no server running: `pi.json` read and checked whole (its schemas, the device policy's
- * rules), and every other config file found (`*.json` in the Pi's config folder, in the device policy's folder, and
+ * rules), and every other config file found (`*.json` in the A-Pi's config folder, in the device policy's folder, and
  * each `<stem>.d/`'s file) read for its sources, chains, ownership and whether it parses, never a key or a value: no
  * display is known for it, and what only its owner checks is said not checked. `skip` names files in the config
- * folder that are no config (Pi Roam's own, where `--dir` puts the config and the data in one folder).
+ * folder that are no config (A-Pi Roam's own, where `--dir` puts the config and the data in one folder).
  */
 export async function offlineReports(
 	places: ConfigPlaces,
@@ -137,7 +137,7 @@ export async function offlineReports(
 			if (name === PiConfigFile.name) continue;
 			const known = KNOWN_OWNERS[name];
 			const owner = known?.owner ?? "its plugin";
-			unchecked.set(name, `not checked offline: ${name}'s entries (${owner}): start the Pi`);
+			unchecked.set(name, `not checked offline: ${name}'s entries (${owner}): start the A-Pi`);
 			// A name found on disk, any spelling: never a plugin's declaration, so never its naming rule.
 			reader.readAlso(
 				foundFile({
@@ -186,7 +186,7 @@ function serverReported(state: ConfigState<PiConfig, AdminPiConfig>, reader: Con
 		// The layer's value is the parsed file, JSON throughout (its type is the schema's view of it).
 		if (value !== undefined) coveredBy(servers, layer, value as JsonValue, [], file.display, covered);
 	}
-	return covered.size === 0 ? undefined : `not checked offline: pi.json's ${[...covered].join(", ")}: start the Pi`;
+	return covered.size === 0 ? undefined : `not checked offline: pi.json's ${[...covered].join(", ")}: start the A-Pi`;
 }
 
 /**
@@ -214,7 +214,7 @@ function coveredBy(
 }
 
 /**
- * The names of the config files at `places` (`*.json` in the Pi's folder and the device policy's, and drop-in folders'
+ * The names of the config files at `places` (`*.json` in the A-Pi's folder and the device policy's, and drop-in folders'
  * stems), and each folder that exists but couldn't be listed, as a problem (a missing folder holds nothing).
  */
 async function configNames(
@@ -402,7 +402,7 @@ export class ConfigReader implements ServerConfig {
 		await Promise.all([...this.#winners.values()].map(({ publisher }) => publisher.settled(context)));
 	}
 
-	/** Who may own the Pi's config, judged again (`piAgain`) before a full reconciliation reads every file. */
+	/** Who may own the A-Pi's config, judged again (`piAgain`) before a full reconciliation reads every file. */
 	async #ownersAgain(context: Context): Promise<void> {
 		const again = this.#places.piAgain;
 		if (again !== undefined) this.#places = { ...this.#places, pi: await awaitWithContext(again(), context) };

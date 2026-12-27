@@ -1,7 +1,7 @@
 // The agents' invite tools (`invite-tools.ts`) on a real session's worker with a faux model, called from scripts: at
 // a place where the agents are Admin they make a link (named, joining a group they made, a path on this machine: the
-// test Pi has no public address), find it among the place's open links, read its address again with the newcomer it
-// brought (whom a revoke with its people removes from the Pi), and revoke it so, after which it is neither listed nor
+// test A-Pi has no public address), find it among the place's open links, read its address again with the newcomer it
+// brought (whom a revoke with its people removes from the A-Pi), and revoke it so, after which it is neither listed nor
 // readable and the newcomer is gone; `preview_invite` names no machine outside a session. Refused: every invite
 // tool at a place where the agents are Editor (no Share). Mutation rules: `test/things/mutations.ts` (`SHARE_TOOLS`).
 

@@ -337,7 +337,7 @@ describe("person, group and thing targets", { skip: BROWSER_SKIP }, () => {
 		await paging("anna", async (page, tree, writes) => {
 			const { A, pi } = tree;
 			const anna = personOf(tree, "anna");
-			// Plans of Pi, hidden in A, where Anna (an Editor) holds Hide: located `hidden`, let in as if it were shown.
+			// Plans of A-Pi, hidden in A, where Anna (an Editor) holds Hide: located `hidden`, let in as if it were shown.
 			const plans = await writes.thing("Plans", { kind: DocumentKind.name, workspace: pi });
 			await writes.hide({ kind: "thing", thing: ids.thing(plans) });
 			await page.open(pathTo([pi, A], `/t/${plans}?view=gone.view`));

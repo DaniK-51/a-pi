@@ -37,7 +37,7 @@ export async function write(files: Readonly<Record<string, string | null>>): Pro
 
 /** Writes `text` as the AGENTS.md of the home the server runs in; `null` removes it. */
 export async function writeServersOwn(text: string | null): Promise<string> {
-	const path = join(homedir(), ".config/pi/AGENTS.md");
+	const path = join(homedir(), ".config/a-pi/AGENTS.md");
 	await put(path, text);
 	return path;
 }
@@ -53,7 +53,7 @@ async function put(path: string, text: string | null): Promise<void> {
 	await writeFile(path, text);
 }
 
-/** Sets switches of thing `thing` of `kind` in `workspace`, as another page of the Pi's owner does. */
+/** Sets switches of thing `thing` of `kind` in `workspace`, as another page of the A-Pi's owner does. */
 export async function turnedAt(
 	workspace: WorkspaceId,
 	kind: KindName,
@@ -82,7 +82,7 @@ export async function instructionsOf(thing: InstructionsId): Promise<string> {
 	}, context);
 }
 
-/** Writes `text` in instructions `thing` in `workspace`, as another page of the Pi's owner does. */
+/** Writes `text` in instructions `thing` in `workspace`, as another page of the A-Pi's owner does. */
 export async function instructed(workspace: WorkspaceId, thing: InstructionsId, text: string): Promise<void> {
 	const principal = await owner(caseServer(), context);
 	await caseServer().host.root(

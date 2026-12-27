@@ -1,7 +1,7 @@
 # Checks the programs in a publish folder or an unpacked package (ERNDL-1327, ERNDL-1710): every file that is a
 # program (a PE file: it starts with "MZ"; the .dll, .exe, .winmd and .mui files today) other than the app's own
-# Pi.exe at the folder's root is Microsoft's, its Authenticode signature valid on this PC and timestamped, by one of the
-# subjects below. So nothing unsigned or of another signer ships, and the sign job signs only Pi.exe: Earendil Inc.
+# A-Pi.exe at the folder's root is Microsoft's, its Authenticode signature valid on this PC and timestamped, by one of the
+# subjects below. So nothing unsigned or of another signer ships, and the sign job signs only A-Pi.exe: Earendil Inc.
 # never signs code that is not its own. A new program from a new dependency fails here until it is looked at; its
 # signer goes below only when it is a Microsoft one. Prints the number of programs checked.
 #   code.ps1 -Folder <folder>
@@ -18,8 +18,8 @@ $microsoft = @(
 )
 
 $root = (Resolve-Path -LiteralPath $Folder).ProviderPath.TrimEnd('\')
-$app = Join-Path $root 'Pi.exe'
-if (-not (Test-Path -LiteralPath $app)) { throw "no Pi.exe in $root" }
+$app = Join-Path $root 'A-Pi.exe'
+if (-not (Test-Path -LiteralPath $app)) { throw "no A-Pi.exe in $root" }
 $failures = @()
 $count = 0
 foreach ($file in Get-ChildItem -LiteralPath $root -Recurse -File) {
@@ -40,4 +40,4 @@ if ($failures) {
   $failures | Write-Host
   throw "$($failures.Count) programs in $root are not Microsoft's, validly signed and timestamped"
 }
-"$count programs in $root, Pi.exe and $($count - 1) of Microsoft's"
+"$count programs in $root, A-Pi.exe and $($count - 1) of Microsoft's"

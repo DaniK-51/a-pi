@@ -41,7 +41,7 @@ export type ChoiceCount = Static<typeof ChoiceCount>;
 
 /**
  * A party a move takes the workspace from, as the caller's share list at the parent shows it, but without `owner` (an
- * owner never loses a workspace: their Admin row at Pi holds everywhere).
+ * owner never loses a workspace: their Admin row at A-Pi holds everywhere).
  */
 export const LostParty = obj(shareRowFields());
 

@@ -3,7 +3,7 @@
 // (an Apply before it keeps the mark, also after a pull that brought package.json and package-lock.json together;
 // without a lockfile it is taken as done), whatever the watcher reported yet; never in a targeted apply (a switch,
 // Check again), which publishes nothing outside its scope; an install top listing `chord.external` packages (a
-// switched-off sharer's too) never, only a restart of Pi, judged on the package Apply reads; the Apply's record and
+// switched-off sharer's too) never, only a restart of A-Pi, judged on the package Apply reads; the Apply's record and
 // answer say what it left, and a failed worker build shows there though no session's worker runs.
 // Each case its own server: every case changes the sources, which the others would see.
 
@@ -213,7 +213,7 @@ describe("a targeted apply accepts no install", () => {
 	});
 });
 
-describe("chord.external: Apply never accepts the install, only a restart of Pi loads it", () => {
+describe("chord.external: Apply never accepts the install, only a restart of A-Pi loads it", () => {
 	/** A folder plugin depending on `lib` 1.0.0, external when `from`, then on 2.0.0, external when `to`; its row after Apply. */
 	async function judged(from: boolean, to: boolean, version: string) {
 		const folder = await temp();
@@ -327,7 +327,7 @@ describe("chord.external: Apply never accepts the install, only a restart of Pi 
 });
 
 describe("the Apply's record", () => {
-	it("an Apply that leaves an install says so in its record: waiting for npm install, needing a restart of Pi", async () => {
+	it("an Apply that leaves an install says so in its record: waiting for npm install, needing a restart of A-Pi", async () => {
 		const folder = await temp();
 		await write(folder, pair({ dependencies: { lib: "1.0.0" } }));
 		await write(folder, lib("1.0.0", true));

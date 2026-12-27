@@ -1,6 +1,6 @@
 // The environments plugin's page side (`web.tsx`) in a page (the things probe's `settings` and `settings-thing`,
-// `test/plugins/things-probe`) at a desktop's width, for Pi's owner, over This device as the plugin seeds it, fixed in Pi:
-// Pi's Settings lists it (its Here row) with its kind's title and icon; its own Settings face has no Share (a machine is
+// `test/plugins/things-probe`) at a desktop's width, for A-Pi's owner, over This device as the plugin seeds it, fixed in A-Pi:
+// A-Pi's Settings lists it (its Here row) with its kind's title and icon; its own Settings face has no Share (a machine is
 // shared through its place) and its 🔒 line under the head. In a browser (`web.test.ts`): the phone's run, and
 // `useMachines` (ERNDL-1768).
 
@@ -21,7 +21,7 @@ function Root() {
 	return Page === undefined ? null : <Page />;
 }
 
-/** The things probe's `probe` at Pi (of This device: `t`), the environments plugin's page facet loaded, all it asked for there. */
+/** The things probe's `probe` at A-Pi (of This device: `t`), the environments plugin's page facet loaded, all it asked for there. */
 async function probed(probe: string) {
 	const { page, device } = await worldPage(
 		{
@@ -42,7 +42,7 @@ async function probed(probe: string) {
 }
 
 describe("the environments plugin's page side (desktop)", () => {
-	it("This device in Pi's Settings, by its kind's title and icon", async () => {
+	it("This device in A-Pi's Settings, by its kind's title and icon", async () => {
 		const device = await probed("settings");
 		const row = await present(`[data-things-row="${device}"]`);
 		assert.deepEqual(

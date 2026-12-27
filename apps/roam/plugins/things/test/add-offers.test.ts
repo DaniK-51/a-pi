@@ -297,7 +297,7 @@ describe("makes as offers", () => {
 		);
 	});
 
-	it("row 6: Defaults with Pi's above reads Override here and carries Pi's for the form", () => {
+	it("row 6: Defaults with A-Pi's above reads Override here and carries A-Pi's for the form", () => {
 		const [made] = offersFrom([DEFAULTS], READ, undefined, rowsOf(piDefaults), title);
 		assert.equal(made?.overriding, true);
 		assert.equal(made?.overrides, piDefaults.thing);
@@ -317,7 +317,7 @@ describe("makes as offers", () => {
 		assert.equal(made?.overrides, undefined);
 	});
 
-	it("row 22: Pi's shown again in a quiet place: Override here, starting from Pi's, which applies", () => {
+	it("row 22: A-Pi's shown again in a quiet place: Override here, starting from A-Pi's, which applies", () => {
 		const rows = [piDefaults, defaults("d-w", "webshop", true)];
 		const [made] = offersFrom([DEFAULTS], READ, undefined, rowsOf(...rows), title);
 		assert.equal(made?.overriding, true);

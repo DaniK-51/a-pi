@@ -43,7 +43,7 @@ export const messages = sessionsPlugin.messages({
 		noRecent: "Only a person has recent folders.",
 		// The first-login ask (`first-login.tsx`).
 		noModelYet: "Sign in with ChatGPT, Claude, Copilot or an API key to start a session.",
-		noModelMember: "No model yet. An owner of this Pi signs in to a provider.",
+		noModelMember: "No model yet. An owner of this A-Pi signs in to a provider.",
 		signIn: "Sign in",
 		defaultsNote: "New sessions inherit these defaults. Existing sessions keep their settings.",
 		folderRow: "Folder",
@@ -67,7 +67,7 @@ export const messages = sessionsPlugin.messages({
 		scratchFolder: "Scratch folder",
 		/** The location page's group of a place's own folder, the way back to it. */
 		placeFolder: (name: string) => `${name}'s folder`,
-		/** A scratch folder in a sentence: "Work on Pi in a scratch folder at build-box". */
+		/** A scratch folder in a sentence: "Work on A-Pi in a scratch folder at build-box". */
 		aScratchFolder: "a scratch folder",
 		scratchHint: "New per session",
 		scratchNote: "A new empty folder, made for each session",
@@ -92,9 +92,9 @@ export const messages = sessionsPlugin.messages({
 		// Its conversation started a new context while it ran.
 		failedReset: "Its context was cleared before it answered",
 		failedFault: "An internal error ended it",
-		// The Pi no longer has the code its work was started with.
+		// The A-Pi no longer has the code its work was started with.
 		failedOrphaned: "Couldn't be continued",
-		// The Pi stopped meanwhile.
+		// The A-Pi stopped meanwhile.
 		failedInterrupted: "Interrupted while the model answered",
 		failedRestarts: "Interrupted too often",
 		failedNothing: "Nothing to answer",

@@ -73,7 +73,7 @@ const KINDS = new Map<KindName, TableItem<KindInfo & { readonly policy: KindFact
 	[Board, Login, Tools, Note, Ssh, Defaults].map((kind) => [kind.name, item(withFacts(kind.info))] as const),
 );
 
-/** The registered workspace kinds: Pi, the space, the leaf, the session, and more when asked. */
+/** The registered workspace kinds: A-Pi, the space, the leaf, the session, and more when asked. */
 function workspaceKinds(...more: { readonly name: KindName; readonly info: WorkspaceKindInfo }[]) {
 	return new Map([Pi, Space, TestLeaf, TestSession, ...more].map((kind) => [kind.name, item(kind.info)] as const));
 }
@@ -89,7 +89,7 @@ describe("what a caller may make", () => {
 		assert.deepEqual(makes("none", "people"), []);
 		assert.deepEqual(makes(viewer, "people"), []);
 		assert.deepEqual(makes(participant, "people"), [Note.name]);
-		// Sorted by name; Pi's and the tools' have no make (only their plugin's).
+		// Sorted by name; A-Pi's and the tools' have no make (only their plugin's).
 		assert.deepEqual(makes(editor, "people"), [
 			Board.name,
 			Defaults.name,

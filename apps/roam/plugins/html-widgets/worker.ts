@@ -101,7 +101,7 @@ const OPEN = agentTool(Workspace.name, "open");
 /** How to use the tools, on demand (`api("pi__html_widgets__widget")`). */
 const INSTRUCTIONS = [
 	"A widget is one whole HTML document (inline CSS and scripts; https resources from a CDN load too) in a sandboxed frame " +
-		"of its own: it has no access to Pi, its sign-in or its data. Put the data it shows into the HTML, or into its state.",
+		"of its own: it has no access to A-Pi, its sign-in or its data. Put the data it shows into the HTML, or into its state.",
 	"Its state (`pi.state` in its script) is one JSON object per widget, kept on the server across its versions and shared " +
 		"live between everyone who has it open and you (at most 1 MiB). Draw from `pi.state.watch((state, { pending }) => " +
 		"draw(state))` (called at once and after every change: yours, other people's, the agent's) and change it through " +
@@ -130,7 +130,7 @@ const INSTRUCTIONS = [
 		"never saved, gone when the frame closes; `null` clears it). Live, passing things go in presence; what must " +
 		"last (moves, scores, a drawing) goes in the state.",
 	"Pick a widget for a small tool, a form, a checklist, a game or a chart people use together, saved in its state. A plugin is " +
-		"for live Pi data, files or machines while open, or what needs more than one JSON object.",
+		"for live A-Pi data, files or machines while open, or what needs more than one JSON object.",
 	`Make one with make, then show it to the people viewing the session beside the transcript with ${OPEN}.`,
 	"Change it with edit (exact replacements in the newest version, each old text occurring exactly once), or write when " +
 		"most of it changes. Every version is kept; read reads one. state reads its state; change_state changes it (Chord " +

@@ -1,4 +1,4 @@
-// What Pi Roam's reset to version 1 (ERNDL-1192) changed besides the version numbers, as `a-pi-roam migrate` applies it:
+// What A-Pi Roam's reset to version 1 (ERNDL-1192) changed besides the version numbers, as `a-pi-roam migrate` applies it:
 // the renamed and dropped tables, the data steps the reset build no longer runs at its stores' open, the sign-in
 // providers' sources becoming plugins' named sources, and the requests whose older input needs no migration. Every
 // other difference between the pre-reset and the reset manifests is refused by the converter: a step for it belongs
@@ -6,11 +6,11 @@
 
 import type { DatabaseSync } from "node:sqlite";
 
-/** Pi Roam's tables the reset renamed: their rows move with them (the old name as Chord's table name). */
+/** A-Pi Roam's tables the reset renamed: their rows move with them (the old name as Chord's table name). */
 export const RENAMED_TABLES: { readonly [from: string]: string } = { "pi.things.secrets": "pi.things.records" };
 
 /**
- * Pi Roam's tables the reset dropped, each with what becomes of its rows: `drop` (they go, counted in the report), or
+ * A-Pi Roam's tables the reset dropped, each with what becomes of its rows: `drop` (they go, counted in the report), or
  * `pending-secrets` (moved into the records table first: version 1's secret writes not committed yet).
  */
 export const DROPPED_TABLES: { readonly [table: string]: "drop" | "pending-secrets" } = {

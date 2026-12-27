@@ -148,7 +148,7 @@ describe("a verified roster", () => {
 		assert.equal(kept.person, owner.person, "the historical owner sign-in token still works");
 	});
 
-	it("still uses a previously linked Pi person without renaming them", async () => {
+	it("still uses a previously linked A-Pi person without renaming them", async () => {
 		const person = await store.createPerson(
 			{ name: "Local name", madeBy: { kind: "plugin", plugin: source.plugin } },
 			context,

@@ -127,7 +127,7 @@ describe("the apply's answer", () => {
 		);
 	});
 
-	it("an Apply that leaves an install says so: one line for those waiting for npm install, one for a restart of Pi", () => {
+	it("an Apply that leaves an install says so: one line for those waiting for npm install, one for a restart of A-Pi", () => {
 		const named = (plugin: string) => `acme.${plugin} (${plugin})`;
 		const left = (waiting: string[], restart: string[]) =>
 			applyAnswer(
@@ -138,7 +138,10 @@ describe("the apply's answer", () => {
 		assert.deepEqual(
 			[left(["one", "two"], ["native"]), left([], [])],
 			[
-				["waiting for npm install: acme.one (one), acme.two (two)", "needs a restart of Pi: acme.native (native)"],
+				[
+					"waiting for npm install: acme.one (one), acme.two (two)",
+					"needs a restart of A-Pi: acme.native (native)",
+				],
 				[],
 			],
 		);

@@ -1,5 +1,5 @@
 // The checks every `mcp.json` file's entries share: the agents' files a session's worker reads (`file-config.ts`) and
-// this Pi's and its administrator's files the server keeps things from (`pi-file-config.ts`). Pi expands no variables
+// this A-Pi's and its administrator's files the server keeps things from (`pi-file-config.ts`). A-Pi expands no variables
 // (`${NAME}`), and a file never chooses where a credential goes. Their reasons never quote a value (a file holds
 // credentials, also in an address's query or a program's arguments): what reaches a report, a log or the agents is the
 // check that failed and where in the entry, never what the entry holds. Pure, no host's import.
@@ -7,13 +7,13 @@
 /** A variable reference, `${NAME}`. */
 const VARIABLE = /\$\{[^}]*\}/;
 
-/** Whether `text` holds a variable reference (`${NAME}`), which Pi never expands. */
+/** Whether `text` holds a variable reference (`${NAME}`), which A-Pi never expands. */
 export function hasVariable(text: string): boolean {
 	return VARIABLE.test(text);
 }
 
 /** Why a variable reference is refused. */
-export const UNEXPANDED = "Pi expands no variables in mcp.json";
+export const UNEXPANDED = "A-Pi expands no variables in mcp.json";
 
 /** Whether address `url` (an `http` or `https` URL that parses) carries credentials (`user@`, `user:password@`). */
 export function carriesCredentials(url: string): boolean {

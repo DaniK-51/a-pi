@@ -1,4 +1,4 @@
-// Where Pi Roam's code is on this machine (`src/a-pi-roam-code.ts`): in this checkout, `apps/roam` with its plugins and
+// Where A-Pi Roam's code is on this machine (`src/a-pi-roam-code.ts`): in this checkout, `apps/roam` with its plugins and
 // API as source, and Chord's, Durable's and a-pi-ai's type declarations through the workspace links to their packages'
 // own folders, Chord's docs beside them; in an installed build's layout (`@danik-51/a-pi-roam` and its dependencies
 // side by side in one `node_modules`), each package found as Node finds it from `@danik-51/a-pi-roam`'s folder, its
@@ -17,7 +17,7 @@ import { PI_ROAM_CODE, piRoamCodeAt } from "../src/a-pi-roam-code.ts";
 const ROAM = realpathSync(fileURLToPath(new URL("..", import.meta.url)));
 const REPOSITORY = join(ROAM, "..", "..");
 
-describe("Pi Roam's code", () => {
+describe("A-Pi Roam's code", () => {
 	it("is this checkout's apps/roam folder, and its dependencies' own packages through the workspace links", () => {
 		assert.deepEqual(PI_ROAM_CODE, {
 			root: ROAM,

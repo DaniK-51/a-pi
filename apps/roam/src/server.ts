@@ -1,4 +1,4 @@
-// The Pi Roam server's bootstrap: everything that must exist before plugins can load, and nothing else.
+// The A-Pi Roam server's bootstrap: everything that must exist before plugins can load, and nothing else.
 // `server.sock` is taken first: it is the server's lock; the close releases it last, after the store's close. A failed
 // store (`storage_failed`) ends the server: the host closed itself, so it exits non-zero for the supervisor to start it
 // again. The base's facet and the route's admission are exported for the test topology (`test/topology.ts`).
@@ -158,7 +158,7 @@ import { workerContracts } from "./worker-contracts.ts";
 
 /** What the server's start takes. */
 export type ServerOptions = {
-	/** The Pi's directories (`files.ts`): each opened private at the start; the server's own files in `data`. */
+	/** The A-Pi's directories (`files.ts`): each opened private at the start; the server's own files in `data`. */
 	readonly dirs: PiDirs;
 	/** This device's home folder (`~` there): `os.homedir()` unless given. */
 	readonly home?: string;
@@ -169,10 +169,10 @@ export type ServerOptions = {
 	 */
 	readonly policy: PluginPolicy;
 	/**
-	 * Pi Roam's shipped plugin roots (its own, or a test's copy, kept links or `shipped` root): first, required (a
-	 * plugin of them failing fails the start), Pi's own (`"earendil"`). The rest of the root set (`root-set.ts`) is the
+	 * A-Pi Roam's shipped plugin roots (its own, or a test's copy, kept links or `shipped` root): first, required (a
+	 * plugin of them failing fails the start), A-Pi's own (`"earendil"`). The rest of the root set (`root-set.ts`) is the
 	 * device policy's folders of repositories, the plugin sources' links, a test's own roots, then the owner's two roots
-	 * (`dirs.plugins`, the Pi's own then the family's, one stack: the Pi's own copy of a name shadows the shared one's).
+	 * (`dirs.plugins`, the A-Pi's own then the family's, one stack: the A-Pi's own copy of a name shadows the shared one's).
 	 */
 	readonly shipped: readonly ShippedRoot[];
 	/** Whether the shipped roots are an installed release's: listed once, never watched (Chord infers nothing). */
@@ -216,7 +216,7 @@ export type ServerOptions = {
 	readonly worker: { readonly entry: string; readonly execArgv: readonly string[] };
 	/** How long a worker idles before it stops itself: 5 minutes by default. */
 	readonly workerIdleMs?: number;
-	/** Pi Roam's version, for the command's `status`. */
+	/** A-Pi Roam's version, for the command's `status`. */
 	readonly version: string;
 	/** Which build of it runs, for the command's `status`; none in a checkout. */
 	readonly build?: string | null;
@@ -234,7 +234,7 @@ export type ServerOptions = {
 	 * builds every facet (Chord's decision "A facet build cache for test harnesses").
 	 */
 	readonly facetCache?: FacetCache;
-	/** The server facets' compiled code, shared by a test run. Without one, this Pi's own, as for its workers. */
+	/** The server facets' compiled code, shared by a test run. Without one, this A-Pi's own, as for its workers. */
 	readonly codeCache?: CodeCache;
 	/**
 	 * The host packages' names plugin builds check ES imports against (a test harness's, shared by its process's
@@ -374,7 +374,7 @@ export async function startServer(options: ServerOptions, context: Context): Pro
 	// No page may be waiting when a start fails: its rejection is then nobody's, and no unhandled one.
 	pageHeadScripts.promise.catch(() => {});
 	try {
-		// Data staged to replace this Pi's (a restore's) is taken before anything opens it.
+		// Data staged to replace this A-Pi's (a restore's) is taken before anything opens it.
 		startStep("taking staged data");
 		await takeStaged(dataDir);
 		// A pre-reset build's data would get the reset's store schema at its first open, and open in neither build.
@@ -384,11 +384,11 @@ export async function startServer(options: ServerOptions, context: Context): Pro
 		const sourcesRoot = sourceDirs(dataDir).sources;
 		// Shipped, the device policy's folders, the sources' links, a test's own, the owner's (target §21); each plugin's
 		// source and origin by its root, in the sources root by its link as the list names it now. The owner's roots as
-		// the Pi names them: discovery follows a link's target at each listing, and so does the root set (`resolve`).
+		// the A-Pi names them: discovery follows a link's target at each listing, and so does the root set (`resolve`).
 		const rootSet = rootSetOf({
 			policy,
 			// A shipped root that isn't there keeps its path: discovery reports it missing, and the required set refuses
-			// the start for it by name ("lists none of Pi's plugins").
+			// the start for it by name ("lists none of A-Pi's plugins").
 			shipped: await Promise.all(
 				options.shipped.map(async (root) => ({ ...root, path: await realpath(root.path).catch(() => root.path) })),
 			),
@@ -436,7 +436,7 @@ export async function startServer(options: ServerOptions, context: Context): Pro
 			(plugin) => rootSet.originOf(plugin),
 			options.version,
 		);
-		// The plugins Pi can't run without, and what they require: judged at each discovery; a refusal fails it.
+		// The plugins A-Pi can't run without, and what they require: judged at each discovery; a refusal fails it.
 		const required = requiredPlugins(policy, rootSet, options.omitted);
 		startStep("preparing the plugin sources");
 		const stored = readSelectionStore(storeFile);
@@ -504,7 +504,7 @@ export async function startServer(options: ServerOptions, context: Context): Pro
 				links: {
 					path: "/chord",
 					opened: (request, authenticated, closeLink) => {
-						// Chord's option is not generic in the principal; Pi Roam's authenticators answer `PiRoamPrincipal`s.
+						// Chord's option is not generic in the principal; A-Pi Roam's authenticators answer `PiRoamPrincipal`s.
 						const principal = authenticated as PiRoamPrincipal;
 						// A person's link carries its sign-in: recorded first, so a revoke from now on closes it. One
 						// without (no sign-in plugin issued it) could never be closed by a revoke: it is refused.
@@ -540,7 +540,7 @@ export async function startServer(options: ServerOptions, context: Context): Pro
 		const records = await ApplyRecords.open(dataDir, (error) => options.onError({ kind: "apply_record", error }));
 		closers.push(() => records.written());
 		// Which plugins load: judged at each discovery before Chord installs it. The switches as the start read them: the
-		// app's (the selection store), the Pi's pi.json, the device policy's deny.
+		// app's (the selection store), the A-Pi's pi.json, the device policy's deny.
 		// The root set follows the owner's roots' targets as discovery does: resolved again before each judgement.
 		const judged = {
 			judge: async (discovery: PluginsDiscovery, ctx: Context) => {
@@ -779,9 +779,9 @@ export async function startServer(options: ServerOptions, context: Context): Pro
 			log: serverLog(dirs.state),
 			closeLinks: (signIn) => signInLinks.close(signIn),
 			newPlugin: async (request, ctx) => {
-				// One name rule: a name any plugin of this Pi has, a source's, a root's or a built-in's, is taken.
+				// One name rule: a name any plugin of this A-Pi has, a source's, a root's or a built-in's, is taken.
 				if (plugins.rows().byName(request.name) !== undefined)
-					throw invalid("args", `${request.name} is a plugin of this Pi already: pick another name`);
+					throw invalid("args", `${request.name} is a plugin of this A-Pi already: pick another name`);
 				const avoid = await pluginRootsToAvoid(dirs, policy, ctx);
 				const roam = { kind: "published", root: ROOT, version: options.version } as const;
 				return scaffoldPlugin(request, home, roam, avoid, ctx);
@@ -1299,7 +1299,7 @@ function pageHtml(nonce: string, assets: PageAssets, head: string): string {
 		"<head>",
 		'<meta charset="utf-8">',
 		'<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">',
-		"<title>Pi Roam</title>",
+		"<title>A-Pi Roam</title>",
 		`<script nonce="${nonce}">${head}</script>`,
 		...INSTALLABLE_HEAD,
 		...PAGE_STYLESHEETS.map((href) => `<link rel="stylesheet" href="${href}">`),
@@ -1345,7 +1345,7 @@ function headScripts(scripts: readonly PageHeadScript[]): string {
 	].join("\n");
 }
 
-/** The stylesheets every page of Pi Roam links before its own: Elanor's Niphra fonts and the `pi` brand's tokens. */
+/** The stylesheets every page of A-Pi Roam links before its own: Elanor's Niphra fonts and the `pi` brand's tokens. */
 export const PAGE_STYLESHEETS = [
 	"/fonts/elanor/niphra-sans.css",
 	"/fonts/elanor/niphra-serif.css",
@@ -1374,9 +1374,9 @@ export type PageAsset = {
 /**
  * The page's stable files, read once at the start: Elanor's Niphra fonts at `/fonts/elanor/` (Sans, Serif and Mono:
  * their stylesheets, files and licenses; each family splits its files by script with `unicode-range`, so a page loads
- * only those its text uses; the package's DepartureMono is not Pi Roam's and stays out), each unchanged so their
+ * only those its text uses; the package's DepartureMono is not A-Pi Roam's and stays out), each unchanged so their
  * relative URLs hold, and the `pi` brand's tokens at `/tokens.css`, from the installed packages: stable URLs every page
- * links, the owner link's too, kept a day (they change only with an update of Pi Roam); then the installable app's
+ * links, the owner link's too, kept a day (they change only with an update of A-Pi Roam); then the installable app's
  * files (`installable.ts`). All public: fonts, colors, icons and the page's code are no secret. The fonts and the
  * tokens are served under the invite address (`INVITE_PATH`) as well, for the link pages there: a relay may let
  * requests under it through before anyone signed in, and nothing else.

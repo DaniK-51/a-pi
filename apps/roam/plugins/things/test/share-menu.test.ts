@@ -3,7 +3,7 @@
 // from above changed by writing one here; Use inherited; Remove from here (the owner's row locked and Use inherited
 // only with a row here: `share-menu.component.test.tsx`); for an owner reader Make owner and Remove as owner on a
 // person's sheet, the row turning Owner (owners first) and back, live, and nothing held for it on their own row; for
-// an owner reader Remove from this Pi last on a person's sheet, the person leaving the Pi. The
+// an owner reader Remove from this A-Pi last on a person's sheet, the person leaving the A-Pi. The
 // Role's writes at a phone's width (the desktop's in a component test).
 // Skipped without `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 
@@ -39,7 +39,7 @@ for (const [form, viewport] of [
 					await choose(w, leoKey, "participant");
 					await reads(w, leoKey, "Participant");
 					assert.equal(await rows(w, person(leo)), "pi editor, team participant");
-					// Use inherited: the row here goes, Editor from Pi again.
+					// Use inherited: the row here goes, Editor from A-Pi again.
 					await choose(w, leoKey, "inherit");
 					await reads(w, leoKey, "Editor · from Global");
 					assert.equal(await rows(w, person(leo)), "pi editor");
@@ -91,7 +91,7 @@ for (const [form, viewport] of [
 			}
 		});
 
-		it("offers an owner Remove from this Pi on a person's sheet, after Remove from here; the person leaves the Pi", async () => {
+		it("offers an owner Remove from this A-Pi on a person's sheet, after Remove from here; the person leaves the A-Pi", async () => {
 			const w = await pageWorld({ plugins: [THINGS_PROBE], as: "owner", viewport });
 			try {
 				const kim = await w.person("Kim", w.team);
@@ -102,16 +102,16 @@ for (const [form, viewport] of [
 				await openParty(w, kimKey);
 				const remove = `${sheetOf(kimKey)} [data-things-person-remove="${kim}"]`;
 				await w.shows(remove);
-				// The acts in order: Make owner, Remove from here, Remove from this Pi last.
+				// The acts in order: Make owner, Remove from here, Remove from this A-Pi last.
 				const acts = await w.page.browser.evaluate<string[]>(
 					`[...document.querySelectorAll(${JSON.stringify(`${sheetOf(kimKey)} [data-things-person-owner], ${sheetOf(kimKey)} [data-things-party-remove], ${remove}`)})].map((act) => act.textContent)`,
 				);
-				assert.deepEqual(acts, ["Make owner…", "Remove from here", "Remove from this Pi…"]);
+				assert.deepEqual(acts, ["Make owner…", "Remove from here", "Remove from this A-Pi…"]);
 				await press(w, remove);
 				await w.shows(`[data-things-remove-person="${kim}"]`);
 				await press(w, "[data-things-confirm-go]");
 				await w.page.browser.wait(`document.querySelector(${JSON.stringify(rowOf(w.team, kimKey))}) === null`);
-				// Gone from the Pi, not only from here: no role row left anywhere (Remove from here leaves a None row).
+				// Gone from the A-Pi, not only from here: no role row left anywhere (Remove from here leaves a None row).
 				assert.deepEqual(await w.store((store, ctx) => store.rolesOf(person(kim), ctx)), []);
 				assert.deepEqual(w.page.browser.errors, []);
 			} finally {
@@ -120,7 +120,7 @@ for (const [form, viewport] of [
 		});
 
 		it("holds no All people for an owner's own row, where no owner act is offered", async () => {
-			// Astra, ERNDL-1787 round 1: opening one's own row held the whole Pi's people for an act never offered.
+			// Astra, ERNDL-1787 round 1: opening one's own row held the whole A-Pi's people for an act never offered.
 			const w = await pageWorld({ plugins: [THINGS_PROBE], as: "owner", viewport });
 			try {
 				await w.recordFrames();

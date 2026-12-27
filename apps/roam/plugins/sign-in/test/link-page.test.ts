@@ -3,7 +3,7 @@
 // the brand's look (its stylesheets load, the field and the button at least 48 px high); the name typed joins as a new person of that name, signed in, at the
 // workspace; the link used up, the page says so; each refusal worded by its reason (no such link, a place gone).
 // A refused link (an owner link or an invite) in a browser still signed in says so too, naming the person (as text)
-// and Pi's own address for next time, with a Continue to Pi link (a phone's touch target) that opens Pi on that
+// and A-Pi's own address for next time, with a Continue to A-Pi link (a phone's touch target) that opens A-Pi on that
 // sign-in; a browser signed in as no one, or whose sign-in ended, sees only the refusal.
 
 import assert from "node:assert/strict";
@@ -42,7 +42,7 @@ afterEach(async () => {
 	}
 });
 
-/** Family under Pi and a one-use member link into it made by the owner, noted "for Leo". */
+/** Family under A-Pi and a one-use member link into it made by the owner, noted "for Leo". */
 async function invited(): Promise<{ readonly pi: WorkspaceId; readonly family: WorkspaceId; readonly link: string }> {
 	return server.host.root(async (ctx) => {
 		const store = await thingsStore(server.host, ctx);
@@ -80,11 +80,11 @@ async function reopen(link: string): Promise<void> {
 	await browser.open(link);
 }
 
-/** Whether the page shows `refusal`, then that the browser is signed in as `name`, Pi's address, and Continue to Pi. */
+/** Whether the page shows `refusal`, then that the browser is signed in as `name`, A-Pi's address, and Continue to A-Pi. */
 const stillSignedIn = (refusal: string, name: string) =>
 	`document.getElementById("status")?.textContent === ${JSON.stringify(refusal)} && ${drawn("#still")} && ` +
 	`document.getElementById("still").textContent.includes(${JSON.stringify(`You're already signed in as ${name}.`)}) && ` +
-	`document.getElementById("still").textContent.includes(${JSON.stringify(`Next time, open Pi at 127.0.0.1:${server.port}: this browser stays signed in.`)}) && ` +
+	`document.getElementById("still").textContent.includes(${JSON.stringify(`Next time, open A-Pi at 127.0.0.1:${server.port}: this browser stays signed in.`)}) && ` +
 	`document.getElementById("address").getAttribute("href") === "/" && ` +
 	`document.getElementById("who").textContent === ${JSON.stringify(name)} && ${drawn("#open")}`;
 
@@ -101,7 +101,7 @@ describe("a refused owner link's page", { skip: BROWSER_SKIP }, () => {
 		["phone", PHONE],
 		["desktop", DESKTOP],
 	] as const) {
-		it(`says the browser is signed in and where Pi is, and Continue to Pi opens Pi on that sign-in (${form})`, async () => {
+		it(`says the browser is signed in and where A-Pi is, and Continue to A-Pi opens A-Pi on that sign-in (${form})`, async () => {
 			await browser.size(viewport);
 			const link = await ownerLink();
 			const signedIn = await signInWith(link);
@@ -111,7 +111,7 @@ describe("a refused owner link's page", { skip: BROWSER_SKIP }, () => {
 			const height = await browser.evaluate<number>(
 				`document.getElementById("open").getBoundingClientRect().height`,
 			);
-			assert.ok(height >= 48, `Continue to Pi: ${height}`);
+			assert.ok(height >= 48, `Continue to A-Pi: ${height}`);
 			await browser.click("#open");
 			await browser.wait(`location.pathname === "/" && document.getElementById("still") === null`);
 			assert.equal(await kept(), signedIn, "the same sign-in, kept");

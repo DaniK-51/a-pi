@@ -1,4 +1,4 @@
-// Another plugin loaded as a plugin in a test (`pluginFacet`, `builtInPlugin`), its facet built as a Pi builds it,
+// Another plugin loaded as a plugin in a test (`pluginFacet`, `builtInPlugin`), its facet built as an A-Pi builds it,
 // never by importing that plugin's files: a test reaches another plugin only through its contracts, as production does.
 
 import { realpath } from "node:fs/promises";
@@ -22,12 +22,12 @@ export function builtInPlugin(name: string): string {
 	return join(PLUGINS, name);
 }
 
-/** Where `pluginFacet` discovers a plugin: the root a Pi's plugins root is for it (see `pluginFacet`). */
+/** Where `pluginFacet` discovers a plugin: the root an A-Pi's plugins root is for it (see `pluginFacet`). */
 export type PluginFacetOptions = { readonly root?: string };
 
 /**
- * The facet of `kind` of the plugin in `dir` (a relative one from the working directory), built and evaluated as a Pi
- * builds it, with the API modules that kind's process has, to load on a test's host. The plugin is discovered as a Pi
+ * The facet of `kind` of the plugin in `dir` (a relative one from the working directory), built and evaluated as an A-Pi
+ * builds it, with the API modules that kind's process has, to load on a test's host. The plugin is discovered as an A-Pi
  * discovers it in the root holding it, named and its imports bounded as there: `root` when the caller names it (as
  * `workerScripts(root)` finds it: a plugin of a repository named `<repository>/<plugin>`, a scoped one
  * `@scope/<repository>/<plugin>`, its files importing the repository's), the built-in plugins' root for a built-in

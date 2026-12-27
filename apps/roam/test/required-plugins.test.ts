@@ -1,9 +1,9 @@
-// The plugins Pi can't run without (`src/required-plugins.ts`), the verdict over judged discoveries built here: the
+// The plugins A-Pi can't run without (`src/required-plugins.ts`), the verdict over judged discoveries built here: the
 // seeds (the base's names, the admin's `required`, every plugin of an admin's source, a test's own), an admin's
 // `required` counted only from shipped or admin plugins, a source's refused folder, problem or missing link refused
 // naming the source, the closure over `requires` (a cycle ends, reasons flat, the chain rebuilt in the message),
 // promotion over a switch, a denied requirement, a missing name (a refused holder's reason), the shipped root listing
-// none of Pi's plugins, a base job's missing facet, `omitted`, and a targeted apply changing requiredness outside what
+// none of A-Pi's plugins, a base job's missing facet, `omitted`, and a targeted apply changing requiredness outside what
 // it takes (also one removed inside its scope). A shadowed copy never holds a name (the selection's rule): only the chosen
 // one counts. The base's six stay closed: the checkout's built-ins with their jobs' facets, requiring only each other;
 // every runtime import of another built-in by one of them is a hard edge (its `requires`) or a soft one (`SOFT`, why).
@@ -32,14 +32,14 @@ import {
 import type { PluginSource, RootSet } from "../src/root-set.ts";
 import { REQUIRED_BUILT_INS } from "./support.ts";
 
-/** The roots of the cases: Pi's shipped plugins, the sources' links, the owner's folder, a test's own. */
+/** The roots of the cases: A-Pi's shipped plugins, the sources' links, the owner's folder, a test's own. */
 const SHIPPED = "/opt/pi/plugins";
 const LINKS = "/data/plugin-sources";
-const OWN = "/home/ana/.config/pi/plugins";
+const OWN = "/home/ana/.config/a-pi/plugins";
 const TESTED = "/tmp/tested";
 
 /** The device policy's file. */
-const ADMIN: ConfigSource = { kind: "file", path: "/etc/pi/pi.json" };
+const ADMIN: ConfigSource = { kind: "file", path: "/etc/a-pi/pi.json" };
 
 /** An admin's source as the root set names it. */
 const TOOLS: PluginSource = { kind: "admin", source: "npm:@acme/tools", origin: ADMIN };
@@ -214,7 +214,7 @@ describe("the required set's seeds", () => {
 				}),
 				"an owner's copy of an admin's required name counts as missing",
 			);
-			assert.deepEqual(problems, ["acme.tools (required by /etc/pi/pi.json), which isn't installed"]);
+			assert.deepEqual(problems, ["acme.tools (required by /etc/a-pi/pi.json), which isn't installed"]);
 		}
 	});
 
@@ -238,8 +238,8 @@ describe("the required set's seeds", () => {
 			"an admin source's refused folder or problem refuses the discovery",
 		);
 		assert.deepEqual(problems, [
-			"acme.tools from npm:@acme/tools (/etc/pi/pi.json): plugin.json: bad title",
-			`npm:@acme/tools (/etc/pi/pi.json): ${LINKS}/broken/package.json: not JSON`,
+			"acme.tools from npm:@acme/tools (/etc/a-pi/pi.json): plugin.json: bad title",
+			`npm:@acme/tools (/etc/a-pi/pi.json): ${LINKS}/broken/package.json: not JSON`,
 		]);
 	});
 
@@ -256,7 +256,7 @@ describe("the required set's seeds", () => {
 	it("refuses an admin source whose link leads nowhere, naming it; an owner's dangling link is only absent", () => {
 		const expected = [{ entry: "tools", source: "npm:@acme/tools", origin: ADMIN }];
 		assert.deepEqual(refused(verdictOf(base(), { expected }), "a dangling admin link is refused"), [
-			"npm:@acme/tools, which /etc/pi/pi.json loads, supplied no plugin (its link leads nowhere)",
+			"npm:@acme/tools, which /etc/a-pi/pi.json loads, supplied no plugin (its link leads nowhere)",
 		]);
 		accepted(
 			verdictOf([...base(), folder("tools/tools", "acme.tools", { root: LINKS })], {
@@ -268,7 +268,7 @@ describe("the required set's seeds", () => {
 		for (const root of [OWN, LINKS])
 			assert.deepEqual(
 				refused(verdictOf([...base(), folder("tools", "acme.other", { root })], { expected }), "masked"),
-				["npm:@acme/tools, which /etc/pi/pi.json loads, supplied no plugin (its link leads nowhere)"],
+				["npm:@acme/tools, which /etc/a-pi/pi.json loads, supplied no plugin (its link leads nowhere)"],
 			);
 	});
 });
@@ -301,11 +301,11 @@ describe("the closure over requires", () => {
 		assert.deepEqual(
 			refused(verdictOf(verdicts, { policy: policy({ required: ["acme.a"] }) }), "a missing requirement is refused"),
 			[
-				'acme.a (required by /etc/pi/pi.json) requires acme.b, which requires acme.c, which is refused: plugin.json: "acme.c" is also claimed by c2',
+				'acme.a (required by /etc/a-pi/pi.json) requires acme.b, which requires acme.c, which is refused: plugin.json: "acme.c" is also claimed by c2',
 			],
 		);
 		assert.deepEqual(refused(verdictOf(base().slice(1)), "a missing base plugin is refused"), [
-			"Pi can't run without pi.sign-in (it authenticates every link and makes the owner link), which isn't installed",
+			"A-Pi can't run without pi.sign-in (it authenticates every link and makes the owner link), which isn't installed",
 		]);
 	});
 
@@ -320,7 +320,7 @@ describe("the closure over requires", () => {
 				verdictOf(verdicts, { policy: policy({ required: ["acme.tools"], deny: ["pi.files"] }) }),
 				"a denied requirement is refused",
 			),
-			["acme.tools (required by /etc/pi/pi.json) requires pi.files, which /etc/pi/pi.json denies"],
+			["acme.tools (required by /etc/a-pi/pi.json) requires pi.files, which /etc/a-pi/pi.json denies"],
 		);
 	});
 
@@ -334,14 +334,14 @@ describe("the closure over requires", () => {
 describe("the base's own checks", () => {
 	it("refuses a base plugin without a facet its job needs", () => {
 		assert.deepEqual(refused(verdictOf(base({ "pi.runner": ["server"] })), "a base job's missing facet is refused"), [
-			"pi.runner has no worker facet: Pi can't run without it (it starts every session's worker)",
+			"pi.runner has no worker facet: A-Pi can't run without it (it starts every session's worker)",
 		]);
 	});
 
-	it("says the shipped root lists none of Pi's plugins, with discovery's reason", () => {
+	it("says the shipped root lists none of A-Pi's plugins, with discovery's reason", () => {
 		const problem: DiscoveryProblem = { path: SHIPPED, error: "missing", root: SHIPPED, required: true };
 		assert.deepEqual(refused(verdictOf([], { problems: [problem] }), "an empty shipped root is refused"), [
-			`the built-in plugins folder ${SHIPPED} lists none of Pi's plugins: ${SHIPPED}: missing`,
+			`the built-in plugins folder ${SHIPPED} lists none of A-Pi's plugins: ${SHIPPED}: missing`,
 		]);
 	});
 });
@@ -436,7 +436,7 @@ const SOFT: ReadonlyMap<string, string> = new Map([
 	["pi.sign-in -> pi.backup", "the owner's sign-ins carried over a restore: a contribution and bundled helpers"],
 	[
 		"pi.sign-in -> pi.things",
-		"Sign in another device's QR code and the ways to reach the Pi: component tokens, nothing drawn without it",
+		"Sign in another device's QR code and the ways to reach the A-Pi: component tokens, nothing drawn without it",
 	],
 	["pi.things -> pi.auth", "sets SignInResume on Make requests without needing Auth to be loaded"],
 	["pi.things -> pi.environments", "Machine's name, data bundled into the invite dialog"],

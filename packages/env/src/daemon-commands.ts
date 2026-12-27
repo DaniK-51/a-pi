@@ -1,4 +1,4 @@
-// Commands run by a a-pi-env daemon (`exec`): `DaemonCommands`, which `RemoteExecutionEnv` and
+// Commands run by an a-pi-env daemon (`exec`): `DaemonCommands`, which `RemoteExecutionEnv` and
 // `DaemonCommandsExecutionEnv` share, and `DaemonCommandsExecutionEnv`, this machine's files on Node with its commands
 // in the daemon. The daemon starts each command in a process group (Unix) or a job object (Windows) of its own, so a
 // timeout, an abort, `cleanup()` or a lost connection ends everything the command started; on Windows Node can't

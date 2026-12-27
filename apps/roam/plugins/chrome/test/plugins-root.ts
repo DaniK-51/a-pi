@@ -1,11 +1,11 @@
 // The plugins the Plugins app's component tests find (`// roam-test: server plugins/chrome/test/plugins-root.ts`): a shared
-// root of this user's Pis, the case's server's own, written before the server starts, which loads what loads of it. A
+// root of this user's A-Pis, the case's server's own, written before the server starts, which loads what loads of it. A
 // case changes it, and adds to it before an apply, through `plugins-case.node.ts`. Each case has a server of its own.
 //
-// - `polls` (acme.polls 1.2.0): a README, a CHANGELOG, two topics, an icon Pi doesn't know, and it needs pi.files;
+// - `polls` (acme.polls 1.2.0): a README, a CHANGELOG, two topics, an icon A-Pi doesn't know, and it needs pi.files;
 // - `folders` (acme.folders), and `finder` (acme.finder), which needs it;
 // - `off` (acme.off): off by its manifest's default; `lost` (acme.lost), off too, which needs a plugin that isn't there;
-// - `tally` (acme.tally), which a case may shadow with a copy in the Pi's own root;
+// - `tally` (acme.tally), which a case may shadow with a copy in the A-Pi's own root;
 // - `broken`: refused, its manifest naming no version.
 
 import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";

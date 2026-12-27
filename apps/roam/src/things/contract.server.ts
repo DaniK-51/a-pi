@@ -149,10 +149,10 @@ export const PluginGroupSources = thingsPlugin.registry<
 >("plugin-group-sources", { version: 1 });
 
 /**
- * Where others reach this Pi, as a plugin names it. `relay`: through a plugin that relays it, `base` where a copied
- * address of a page starts, the page's path after it (the relay's page of the Pi, as a framing host's link base, or the
- * Pi's origin there; no trailing `/`), `joinUrl` where its invite links start (`<joinUrl>/<invite>.<secret>`, no
- * trailing `/`). `host`: a host name the Pi answers on itself, `origin` its address there (`https://<host>`), where the
+ * Where others reach this A-Pi, as a plugin names it. `relay`: through a plugin that relays it, `base` where a copied
+ * address of a page starts, the page's path after it (the relay's page of the A-Pi, as a framing host's link base, or the
+ * A-Pi's origin there; no trailing `/`), `joinUrl` where its invite links start (`<joinUrl>/<invite>.<secret>`, no
+ * trailing `/`). `host`: a host name the A-Pi answers on itself, `origin` its address there (`https://<host>`), where the
  * base's own addresses are (the invite page) and a copied address starts.
  */
 export type PublicAddress =
@@ -160,7 +160,7 @@ export type PublicAddress =
 	| { readonly kind: "host"; readonly origin: string };
 
 /**
- * This Pi's public addresses (target §10), best first: a relay's, then a host name's; one of each kind (`null`
+ * This A-Pi's public addresses (target §10), best first: a relay's, then a host name's; one of each kind (`null`
  * withdraws a contribution; a second of a kind is reported, the first kept), empty with none. The invite links and the
  * page's copied addresses take the first.
  */
@@ -170,10 +170,10 @@ export const PublicAddresses = thingsPlugin.registry<PublicAddress | null, reado
 );
 
 /**
- * What a relay says of a Pi id: `notClaimed`, no relay knows the id (or the route asked with it is no page's); else
+ * What a relay says of an A-Pi id: `notClaimed`, no relay knows the id (or the route asked with it is no page's); else
  * the answering relay (`relay`, the answering plugin's declared name: a plugin naming another relay is its own
- * responsibility, plugins being the owner's code): `pi`, a Pi this Pi's sign-in at the relay lists, named in the
- * relay's own terms (`pi`, each field a text the relay defines); `signedOut`, this Pi isn't signed in to the relay (or
+ * responsibility, plugins being the owner's code): `pi`, an A-Pi this A-Pi's sign-in at the relay lists, named in the
+ * relay's own terms (`pi`, each field a text the relay defines); `signedOut`, this A-Pi isn't signed in to the relay (or
  * must sign in again); `unreachable`, the relay could not be asked.
  */
 export type PiLookUp =
@@ -182,8 +182,8 @@ export type PiLookUp =
 	| { readonly kind: "signedOut" | "unreachable"; readonly relay: PluginName };
 
 /**
- * A relay plugin's side of the Pis reached through its relay. `lookUp`: what the relay says of Pi id `pi`,
- * `undefined` when it doesn't know the id (another relay may). Opening a Pi and listing the relay's Pis join this
+ * A relay plugin's side of the A-Pis reached through its relay. `lookUp`: what the relay says of A-Pi id `pi`,
+ * `undefined` when it doesn't know the id (another relay may). Opening an A-Pi and listing the relay's A-Pis join this
  * object later.
  */
 export type PiRelay = {
@@ -191,12 +191,12 @@ export type PiRelay = {
 };
 
 /**
- * The relays Pis are reached through: each relay plugin's `PiRelay`, composed as Chord's `Authenticators` into one
+ * The relays A-Pis are reached through: each relay plugin's `PiRelay`, composed as Chord's `Authenticators` into one
  * whose `lookUp` asks them in plugin order until one answers (a relay that throws reported and skipped, none started
- * once the context is aborted), and answers `notClaimed` when none does or the route the Pi is opened at is no page's
+ * once the context is aborted), and answers `notClaimed` when none does or the route the A-Pi is opened at is no page's
  * (a dot segment, or under the base's prefixes `/_pi-roam/` and `/_p4/`, its first segment decoded; then no relay is
  * asked). Contributors: the relay plugins; consumer: the host bridge's command `pi-look-up`, which the desktop apps ask
- * which Pi a deep link opens.
+ * which A-Pi a deep link opens.
  */
 export const PiRelays = thingsPlugin.registry<
 	PiRelay,
@@ -232,7 +232,7 @@ export type RefusalReason = Static<typeof RefusalReason>;
  * inviter's for a one-use link, else `""`); a person signed in already given the link's role (`joined`); a new person made with the
  * name they gave and given its role, or the one a one-use link made before whose sign-in is not issued yet (`made`;
  * `several`: the link is for more than one use, so there is nothing to spend). Both say where it opens: the link's
- * workspace (`thing` `""`), or its thing at the workspace it lives in, with the ids from Pi down to it (`path`).
+ * workspace (`thing` `""`), or its thing at the workspace it lives in, with the ids from A-Pi down to it (`path`).
  */
 export const Redeemed = union([
 	obj({ kind: lit("refused"), reason: RefusalReason }),
@@ -607,8 +607,8 @@ export const ThingsStore = thingsPlugin.local("store", {
 		 * (`Workspace.makeThing`'s, not the server), only a kind the caller's `makes` offers in `workspace` at the commit
 		 * (`mayNotMake`), the caller's own rung read there. With `key` (server code only, no `caller`), its id derives
 		 * from the key (`keyed-make.ts`): a live thing of that id is answered and nothing made. With `fixed: true`, only
-		 * server code, in Pi and without a key: a fresh thing fixed from its first commit. With `kept` (server code only,
-		 * in Pi, with a key, not fixed): a thing kept from a config file (see `Things.make`). Answers its id.
+		 * server code, in A-Pi and without a key: a fresh thing fixed from its first commit. With `kept` (server code only,
+		 * in A-Pi, with a key, not fixed): a thing kept from a config file (see `Things.make`). Answers its id.
 		 */
 		make: method(obj({ ...MAKE_FIELDS, ...SERVER_MAKE_OPTIONS, caller: opt(Caller) }), ThingId),
 		/**
@@ -704,7 +704,7 @@ export const ThingsStore = thingsPlugin.local("store", {
 		/**
 		 * Removes workspace `workspace` and everything below it: its line goes in one commit (the subtree gives nothing
 		 * from then on), the rest in background commits, one workspace each; each workspace's kinds are told
-		 * (`workspaceGone`). Pi stays. With `parent` (`Workspace.removeWorkspace`'s), refused unless its line, live or
+		 * (`workspaceGone`). A-Pi stays. With `parent` (`Workspace.removeWorkspace`'s), refused unless its line, live or
 		 * archived, still names `parent` at the write's turn (a move between the caller's look and the write), and with
 		 * `caller` unless Move there is theirs (checked first); without, server code removes it by id.
 		 */
@@ -730,7 +730,7 @@ export const ThingsStore = thingsPlugin.local("store", {
 		 * "Why?"). One row per party and place or thing, replaced: server code's. A row for a session's agents outside
 		 * their session makes that session Private in the same commit (target §11, "A setup agent"). With `caller`,
 		 * checked at the write's turn: Share there (Admin, and Admin on the thing for a thing's row), a party the pickers
-		 * offer, a workspace-managed group only in its subtree, never the owner's row at Pi.
+		 * offer, a workspace-managed group only in its subtree, never the owner's row at A-Pi.
 		 */
 		setRole: method(
 			obj({
@@ -801,7 +801,7 @@ export const ThingsStore = thingsPlugin.local("store", {
 		syncPluginPeople: method(PluginPeopleSnapshot, arr(obj({ subject: str(), person: PersonId }))),
 		syncPluginGroups: method(PluginGroupSnapshot),
 		/**
-		 * Removes person `person` from the Pi (`Person.removePerson`, an owner's; target §10), in one commit: their role
+		 * Removes person `person` from the A-Pi (`Person.removePerson`, an owner's; target §10), in one commit: their role
 		 * rows, group memberships, marks and the invite links they made go with their row, and their sign-ins end after
 		 * it; the rows they set for others and what they made stay. With `caller`, an owner removing someone not an owner,
 		 * checked at the write's turn.
@@ -811,7 +811,7 @@ export const ThingsStore = thingsPlugin.local("store", {
 		revokeDirectAccess: method(obj({ person: PersonId, caller: Caller })),
 		/**
 		 * Gives person `person` the owner flag (`owner: true`) or takes it (`AllPeople.setOwner`, an owner's; target §10,
-		 * §11), in one commit with their row at Pi: on, `(Pi, person, Admin)` written by the system as the owner,
+		 * §11), in one commit with their row at A-Pi: on, `(A-Pi, person, Admin)` written by the system as the owner,
 		 * replacing any row of theirs there; off, that row removed (their other rows stay). One already so writes nothing.
 		 * Taking it from the machine's owner is refused (`machineOwnerStays`). With `caller`, an owner, checked at the
 		 * write's turn.
@@ -926,7 +926,7 @@ export const ThingsStore = thingsPlugin.local("store", {
 		setFacts: method(RowFactsArgs),
 		/** The facts of each of `rows` the World holds (see `Things.factsOf`). */
 		factsOf: method(obj({ rows: arr(ThingOrWorkspaceId) }), arr(WorldFacts)),
-		/** Pi's id: the root workspace (see `Things.pi`). */
+		/** A-Pi's id: the root workspace (see `Things.pi`). */
 		pi: method(obj({}), WorkspaceId),
 		/**
 		 * Sets person `person`'s mark `mark` on row `row` to `value` (its fallback deletes it): checked against the
@@ -1019,19 +1019,19 @@ export const Things = thingsPlugin.local("things", {
 		/**
 		 * Makes a thing (see `ThingsStore.make`); answers its id. With `key`, its id derives from the key, so a thing
 		 * deleted and made again comes back under the same id; a live one is answered and nothing made. With
-		 * `fixed: true`, only in Pi and without a key: a fresh thing that cannot be moved or removed. With `kept` (in Pi,
+		 * `fixed: true`, only in A-Pi and without a key: a fresh thing that cannot be moved or removed. With `kept` (in A-Pi,
 		 * with a key, not fixed; target §8 "Kept things"): a thing kept in step with a config file, marked with its keeper,
 		 * layer and file in its first commit, which commits only while `kept.generation` is the file's current one (else
 		 * `staleConfig`, its `making`'s work undone); its kind's `making` gets `kept`. A live thing of the id is answered:
-		 * one kept by `kept.keeper` from `kept.file` in Pi gets the claim's layer (written only when it differs, fenced
-		 * the same way); any other (a plain keyed thing, one moved out of Pi) refuses (`keptOtherwise`).
+		 * one kept by `kept.keeper` from `kept.file` in A-Pi gets the claim's layer (written only when it differs, fenced
+		 * the same way); any other (a plain keyed thing, one moved out of A-Pi) refuses (`keptOtherwise`).
 		 */
 		make: method(obj({ ...MAKE_FIELDS, ...SERVER_MAKE_OPTIONS }), obj({ thing: ThingId })),
 		/** Makes a workspace (see `ThingsStore.makeWorkspace`); answers its id. */
 		makeWorkspace: method(MakeArgs, obj({ workspace: WorkspaceId })),
 		/**
 		 * Deletes `thing` wherever it lives now (see `ThingsStore.remove`: its kind's `deleted` runs; a fixed one is
-		 * refused); one gone already is left. Safe to repeat. With `kept`, a keeper's removal, one write in Pi: at its
+		 * refused); one gone already is left. Safe to repeat. With `kept`, a keeper's removal, one write in A-Pi: at its
 		 * commit the thing must still be kept by `kept.keeper` from `kept.file` (else `keptChanged`, a thing gone meanwhile
 		 * included) and `kept.generation` the file's current one (else `staleConfig`); either refusal removes nothing.
 		 */
@@ -1049,7 +1049,7 @@ export const Things = thingsPlugin.local("things", {
 		rename: method(obj({ thing: ThingId, name: str({ min: 1, max: 200 }) })),
 		/** `thing`'s name now; `null` once it is gone. */
 		nameOf: method(obj({ thing: ThingId }), union([str(), nul()])),
-		/** The machine's owner: the person this Pi is (`ThingsStore.machineOwner`). */
+		/** The machine's owner: the person this A-Pi is (`ThingsStore.machineOwner`). */
 		owner: method(obj({}), PersonId),
 		/**
 		 * The answer caller `caller` (`callerKey` of its principal) gets for `thing` in `workspace` now; `null`: none.
@@ -1067,14 +1067,14 @@ export const Things = thingsPlugin.local("things", {
 		 */
 		archivedOf: method(obj({ workspaces: arr(WorkspaceId) }), arr(ArchivedOf)),
 		/**
-		 * Whether a workspace of workspace kind `kind` exists in this Pi, live or archived, not removed (one below a
-		 * removed workspace counts as removed): a plugin's check before it makes the one workspace a fresh Pi comes with
+		 * Whether a workspace of workspace kind `kind` exists in this A-Pi, live or archived, not removed (one below a
+		 * removed workspace counts as removed): a plugin's check before it makes the one workspace a fresh A-Pi comes with
 		 * (target §8). Reads the kind's lines by its index, a page at a time, and their ancestors by key, stopping at the
 		 * first that stands: in practice one page and one read. Server code only.
 		 */
 		hasWorkspaceOfKind: method(obj({ kind: KindName }), bool()),
 		/**
-		 * Puts the Pi in a restore by the plugin of thing kind `kind` (target §20, "The backup restores only a new Pi"):
+		 * Puts the A-Pi in a restore by the plugin of thing kind `kind` (target §20, "The backup restores only a new A-Pi"):
 		 * until `endRestore`, the things layer refuses every write of the things store (makes, before anything of
 		 * theirs runs; removes, moves, renames, roles, people, marks, facts, the records plugins bind to things) and
 		 * every method of a thing but those of kind `kind`, one that only reads too, saying a restore is in progress.
@@ -1092,7 +1092,7 @@ export const Things = thingsPlugin.local("things", {
 		endRestore: method(obj({ restore: RestoreId })),
 		/**
 		 * Marks restore `restore` stuck, with why (`problem`, the restoring plugin's words): it failed in a way that
-		 * leaves the Pi as it can't be undone (the backup's staged Pi marked, the mark not removable), so it is never
+		 * leaves the A-Pi as it can't be undone (the backup's staged A-Pi marked, the mark not removable), so it is never
 		 * ended and its gate stays until the restart. Kept with the gate, in memory, for whichever code of the restoring
 		 * plugin runs now (one reloaded since included): `stuckRestore`. Refused for a restore not under way. Server
 		 * code only.
@@ -1119,7 +1119,7 @@ export const Things = thingsPlugin.local("things", {
 		 * derives at its start, publishing only those that differ (target §14).
 		 */
 		factsOf: method(obj({ rows: arr(ThingOrWorkspaceId) }), arr(WorldFacts)),
-		/** Pi's id: the root workspace, made at the store's first start (its id names the Pi). */
+		/** A-Pi's id: the root workspace, made at the store's first start (its id names the A-Pi). */
 		pi: method(obj({}), WorkspaceId),
 		/** The kind of thing `thing` now (a keyed read of its row); `null`: no such thing. */
 		kindOf: method(obj({ thing: ThingId }), union([KindName, nul()])),
@@ -1150,9 +1150,9 @@ export const RequestOutcomeOf = thingsPlugin.local("request-outcome", {
 });
 
 /**
- * Whether a workspace of workspace kind `kind` exists in this Pi, live or archived, not removed (one below a removed
+ * Whether a workspace of workspace kind `kind` exists in this A-Pi, live or archived, not removed (one below a removed
  * workspace counts as removed): `Things.hasWorkspaceOfKind`'s rule, live (target §20, "The backup restores only a new
- * Pi": the onboarding follows it while it offers a restore). Read again by the method's rule at each commit that may
+ * A-Pi": the onboarding follows it while it offers a restore). Read again by the method's rule at each commit that may
  * change it: a line of the kind made, archived or restored, any line removed (a cut) or an archived one. Server code
  * only.
  */
@@ -1218,7 +1218,7 @@ export const OnPath = thingsPlugin.local("on-path", {
 
 /**
  * The persons who have a role at a live place at or below `workspace` (directly, through a group, on a thing there;
- * `""`: Pi, anywhere) or are owners, by id, sorted, live, whole: whom a plugin that lets people in from elsewhere lets
+ * `""`: A-Pi, anywhere) or are owners, by id, sorted, live, whole: whom a plugin that lets people in from elsewhere lets
  * in. Server code only. Held, not host-lifetime: with no holder nothing computes it.
  */
 export const RolePersons = thingsPlugin.local("role-persons", {
@@ -1228,14 +1228,14 @@ export const RolePersons = thingsPlugin.local("role-persons", {
 });
 
 /**
- * Pi's id, for an object held as `""` (`Workspace`, `SelectionList`, `ThingsList`'s admission): one object for every holder, the World's (Pi is
+ * A-Pi's id, for an object held as `""` (`Workspace`, `SelectionList`, `ThingsList`'s admission): one object for every holder, the World's (A-Pi is
  * made before the World first opens and never goes, so its id is fixed for the store's life). Served with `Workspace`'s
  * sources (`workspace-object.ts`).
  */
 export const PiWorkspace = thingsPlugin.local("pi-workspace", { version: 1, params: {}, members: { pi: WorkspaceId } });
 
 /**
- * The id an object held for `workspace` (`Workspace`, `SelectionList`, `ThingsList`) is about: itself, or Pi's for
+ * The id an object held for `workspace` (`Workspace`, `SelectionList`, `ThingsList`) is about: itself, or A-Pi's for
  * `PI_WORKSPACE` (`useWorkspace(PI_WORKSPACE)`).
  */
 export function heldIdOf(workspace: WorkspaceId, self: Pick<AdmitSelf, "get">): Watchable<WorkspaceId> {
@@ -1398,7 +1398,7 @@ export type AccessHandle = {
 		observer: FollowObserver<unknown>,
 		context: Context,
 	): Promise<FollowAttachment<number> | undefined>;
-	/** Pi's id: fixed for the store's life (`Workspace { workspace: "" }` holds Pi). */
+	/** A-Pi's id: fixed for the store's life (`Workspace { workspace: "" }` holds A-Pi). */
 	pi(): WorkspaceId;
 	/** Attaches to `workspace`'s line as `Workspace.info` shows it (`null`: none); `undefined` once ended. */
 	line(
@@ -1576,7 +1576,7 @@ export const Selections = thingsPlugin.registry<Selection, ReadonlyMap<string, T
 });
 
 /**
- * A plugin's step for persons removed from the Pi (the cleanup of a source, an owner's removal): it clears what it
+ * A plugin's step for persons removed from the A-Pi (the cleanup of a source, an owner's removal): it clears what it
  * keeps of them (the sign-in plugin ends their sign-ins). The commit that removed them starts the things store's job
  * (`pi.things.sign-out`), whose run waits until at least one plugin contributed a step, then runs the step of each
  * contributor there at that moment, each looked up as it is called (a reloaded one runs its new code, one gone is
@@ -1659,7 +1659,7 @@ export const GroupAccess = thingsPlugin.local("group-access", {
 
 /**
  * The seeded thing of a kind (target §3's `seed`) for server code of any plugin: `thing` its id, live (`""` while it is
- * made). Deleted (its last link gone), it is made again in Pi at once and `thing` names the new one.
+ * made). Deleted (its last link gone), it is made again in A-Pi at once and `thing` names the new one.
  */
 export const OneThing = thingsPlugin.local("one", {
 	version: 1,

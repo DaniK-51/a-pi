@@ -1,6 +1,6 @@
 // The chrome's component tests' world on the real server: the test app's tree (`A`, opening with the test app, its
 // children `C` and `O`, `N` below `A`, opening with the nested app, with a child `M`; a place `Secret` beside them) seen
-// by Anna, an Editor in one place of it only (`A`, unless a case says otherwise), or by the Pi's owner, on a page whose
+// by Anna, an Editor in one place of it only (`A`, unless a case says otherwise), or by the A-Pi's owner, on a page whose
 // root is the chrome's (`PageRoot`), the test app's page facet, the test plugins a case names and its own facets beside
 // it. A file on it names the test plugins with a server half: `// roam-test: plugins test/plugins/test-app` (and
 // `chrome-kinds`, for a thing `inA`).
@@ -57,7 +57,7 @@ export function Root() {
 /** The chrome's page at an address of the case's tree, drawn. */
 export async function chromePage(options: {
 	readonly address: string | ((tree: Tree) => string);
-	/** The place the page's person is an Editor in, `A` by default; the Pi's owner is in every one. */
+	/** The place the page's person is an Editor in, `A` by default; the A-Pi's owner is in every one. */
 	readonly in?: "A" | "C" | "O" | "owner";
 	readonly plugins?: readonly (keyof typeof PLUGINS)[];
 	readonly viewport?: Viewport;

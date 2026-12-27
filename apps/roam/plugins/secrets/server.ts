@@ -211,7 +211,7 @@ export function serveSecrets(host: FacetHost<PiRoamPrincipal>, keychain: VaultBa
 					}));
 				},
 				// The key the sealed value names, through the file vault's path for one no thing here records (the new
-				// Pi's, once a restore replaced its store): only that exact key opens it.
+				// A-Pi's, once a restore replaced its store): only that exact key opens it.
 				unseal: ({ sealed }, context) =>
 					withVaultKey(backends.forKey(sealed.vault, context), sealed, context, (key) => unseal(sealed, key)),
 				stageRecoveryKey: ({ staged, key }, context) =>
@@ -228,7 +228,7 @@ export function serveSecrets(host: FacetHost<PiRoamPrincipal>, keychain: VaultBa
 						context,
 					),
 				unstageRecoveryKey: async ({ vault }, context) => {
-					// A vault this Pi uses or records is never one a failed restore wrote: the new Pi's own key stays.
+					// A vault this A-Pi uses or records is never one a failed restore wrote: the new A-Pi's own key stays.
 					const used = usesVault(await values.vaultSelection({}, context), vault);
 					if (used || (await backends.forVault(vault, context)) !== undefined) return null;
 					await fileVaultOf(backends.byKind(FileVaultKind.name)).removeKey(vault, context);

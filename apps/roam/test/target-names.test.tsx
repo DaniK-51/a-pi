@@ -107,7 +107,7 @@ describe("useTargetNames", () => {
 	});
 
 	it("names the places the person stands at and the things they are let in on, by id, none for the rest", async () => {
-		// Pi is on the way to where the person stands, no more; Hidden is private; Open is a thing they are let in on.
+		// A-Pi is on the way to where the person stands, no more; Hidden is private; Open is a thing they are let in on.
 		const { page, ...at } = await worldPage({ builtIns: [] }, async ({ pi, team, things, thing, place, role }) => {
 			const hidden = await place("Hidden", pi);
 			await things.setPrivate({ workspace: hidden, private: true });

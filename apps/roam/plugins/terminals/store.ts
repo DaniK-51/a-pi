@@ -208,7 +208,7 @@ export function serveStore(host: FacetHost<PiRoamPrincipal>): void {
 				{ map: (row) => row },
 				{
 					ofSession,
-					// The key: every terminal of every session (a Pi has a few running).
+					// The key: every terminal of every session (an A-Pi has a few running).
 					all: (_args: Record<never, never>) => query(Terminals),
 				},
 			),

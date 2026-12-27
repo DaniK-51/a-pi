@@ -114,7 +114,7 @@ describe("the subagents' list", () => {
 				failures.map(([, , words]) => words),
 			),
 		);
-		// One a later Pi reports, which this page has no words for.
+		// One a later A-Pi reports, which this page has no words for.
 		await writer.failed({ conversation: agents[0]!, reason: "a_new_reason" }, context);
 		await waitFor(() => assert.equal(said()[0], "Ended without an answer"));
 	});

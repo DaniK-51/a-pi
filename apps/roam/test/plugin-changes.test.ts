@@ -2,7 +2,7 @@
 // settlement; a caller aborted before its turn drops its change, one aborted later only stops waiting; turns start once
 // the plugins loaded, and none once the server closed; a publication's repositories owed until a rollout delivers them
 // (no step stopped; each of their facets it built a script that reached every host of its kind, also where no host of
-// it runs; each of their plugins it removed gone everywhere), paid by any later rollout. Then on Pi Roam's real server:
+// it runs; each of their plugins it removed gone everywhere), paid by any later rollout. Then on A-Pi Roam's real server:
 // a published plugin rolled out and delivered; one that fails on the server owed until an Apply delivers it; one whose
 // worker facet fails to build with no worker running owed.
 
@@ -62,7 +62,7 @@ const PUBLISHED: SourcePublished = {
 	],
 };
 
-/** The facet kinds of Pi Roam's rollout steps. */
+/** The facet kinds of A-Pi Roam's rollout steps. */
 const KINDS = new Map([
 	["server", ["server"]],
 	["workers", ["worker"]],
@@ -685,7 +685,7 @@ describe("a switch", () => {
 	});
 });
 
-describe("source changes on Pi Roam's server", () => {
+describe("source changes on A-Pi Roam's server", () => {
 	it("delivers a published plugin; one failing on the server stays owed until an Apply delivers it", async (t) => {
 		const server = await testServer({ plugins: [], leaveOut: onlyBuiltIns(), bases: "installed" }, context);
 		t.after(() => server.close(context));
@@ -795,7 +795,7 @@ describe("source changes on Pi Roam's server", () => {
 	});
 });
 
-describe("switches on Pi Roam's server", () => {
+describe("switches on A-Pi Roam's server", () => {
 	it("turns a plugin off and on: its code leaves and comes back, its row says so, and a restart keeps it off", async (t) => {
 		let server = await testServer({ plugins: [], leaveOut: onlyBuiltIns(), bases: "installed" }, context);
 		t.after(() => server.close(context));
@@ -991,7 +991,7 @@ export default defineFacet((host) => {
 		);
 	});
 
-	it("takes the Pi's pi.json plugins.off and plugins.on live: reported per generation, rolled out, locked rows", async (t) => {
+	it("takes the A-Pi's pi.json plugins.off and plugins.on live: reported per generation, rolled out, locked rows", async (t) => {
 		const { server, runtime } = await switchFixture(t, "server.ts", PINGING);
 		const commands = await server.host.registry(ServerCommands, context);
 		const reportOf = async (what: string) =>
@@ -1099,7 +1099,7 @@ export default defineFacet((host) => {
 		);
 	});
 
-	it("switches the Pi's own copy of a name both owner roots hold, the shared copy in its scope", async (t) => {
+	it("switches the A-Pi's own copy of a name both owner roots hold, the shared copy in its scope", async (t) => {
 		const shared = await mkdtemp(join(tmpdir(), "a-pi-roam-shared-"));
 		t.after(() => rm(shared, { recursive: true, force: true }));
 		let server = await testServer(

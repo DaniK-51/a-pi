@@ -1,4 +1,4 @@
-// Global → Radius: the Pi's sign-in and what uses it. Only an owner signs in, signs out or changes a switch;
+// Global → Radius: the A-Pi's sign-in and what uses it. Only an owner signs in, signs out or changes a switch;
 // other Admins and anyone seeing the inherited settings read the state. A switch a lock from the config files fixes
 // (`useLockedFields`) is read only for everyone, the lock's words below the switches; while that loads, none is
 // offered.

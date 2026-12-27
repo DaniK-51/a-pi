@@ -34,7 +34,7 @@ async function session(
 	return row;
 }
 
-/** Pi > Team > the five sessions, one per status (failed with and without a reason). */
+/** A-Pi > Team > the five sessions, one per status (failed with and without a reason). */
 function opened() {
 	return worldPage({ builtIns: [], components: [componentOf(SessionMark, SessionMarkView)] }, async (tree) => ({
 		failed: await session(tree, "Failed", {

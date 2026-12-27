@@ -1,6 +1,6 @@
 // Roles in the World (ERNDL-1503 step 2; target §11, §14): a caller's role at a place is memoized where kept, and a
 // role row at P walks again only the holders of its party at and below P, each told only when its rung changed (the
-// cost counted: `WORLD_ROLE_WALKS`); Private stops rows from above but an Admin's (an owner's at Pi too, live as the
+// cost counted: `WORLD_ROLE_WALKS`); Private stops rows from above but an Admin's (an owner's at A-Pi too, live as the
 // owner flag and its row come and go); a row for a session's agents outside their session makes the session Private in
 // the same commit (the setup agent's case); a session's agents hold a workspace's things list by their own rung, as a
 // person does; a None row on a thing takes its party out from every side, through a place below too (an Admin row from
@@ -84,7 +84,7 @@ describe("a role row's reach", () => {
 		before = walks();
 		await write((tx) => put.role(tx, place("p"), BOB, "viewer"));
 		assert.deepEqual([told(), walks() - before], [[], 0]);
-		// A row that leaves Ada's rung as it was (Editor at Q, as from Pi): walked there, nobody told.
+		// A row that leaves Ada's rung as it was (Editor at Q, as from A-Pi): walked there, nobody told.
 		before = walks();
 		await write((tx) => put.role(tx, place("q"), ADA, "editor"));
 		assert.deepEqual(told(), []);
@@ -155,7 +155,7 @@ describe("a role row's reach", () => {
 		const view = (await world.attach(s, ADA, counting().observer))!;
 		assert.ok(world.held().roles > 0);
 		view.detach();
-		// Pi holds workspaces: its memo may stay; the leaf's went with its hold.
+		// A-Pi holds workspaces: its memo may stay; the leaf's went with its hold.
 		const before = count(WORLD_ROLE_WALKS);
 		world.rules.roleAt(world.rules.who(ADA), s);
 		assert.equal(count(WORLD_ROLE_WALKS) - before, 1, "a leaf held by nobody is walked again");
@@ -289,7 +289,7 @@ describe("through the store", () => {
 		await w.host.root(
 			async (ctx) => {
 				const ref = await ctx.get(Workspace, { workspace: secret }, { readyTimeout: 500 });
-				assert.equal(ref.info.value.present, true, "an owner's Admin row at Pi passes Private");
+				assert.equal(ref.info.value.present, true, "an owner's Admin row at A-Pi passes Private");
 				await store.setOwner({ person: kim, owner: false }, context);
 				await until(
 					ref.state,
@@ -311,7 +311,7 @@ describe("through the store", () => {
 		// A row in its own session leaves it as it is.
 		await role(setup, agents, "editor");
 		assert.equal(await isPrivate(setup), false);
-		// Admin at Pi (the setup agent's): Private, so nobody but Admins from above drives it.
+		// Admin at A-Pi (the setup agent's): Private, so nobody but Admins from above drives it.
 		await role(pi, agents, "admin");
 		assert.equal(await isPrivate(setup), true);
 		assert.equal(await isPrivate(team), false);
@@ -368,7 +368,7 @@ describe("through the store", () => {
 		const owner = await store.machineOwner({}, context);
 		const asOwner: PiRoamPrincipal = { kind: "person", person: owner.person, name: owner.name };
 		const notes = await make(p, "Notes");
-		const pisDefaults = await make(pi, "Pi's Defaults", Defaults.name);
+		const pisDefaults = await make(pi, "A-Pi's Defaults", Defaults.name);
 		const tools = await make(pi, "Coding tools", Tools.name);
 		await store.setDefaults({ workspace: s, showsThings: false }, context);
 		// The owner holds Hide there: the hidden ones are rows of theirs too, marked hidden (Coding tools give people no
@@ -382,7 +382,7 @@ describe("through the store", () => {
 		assert.deepEqual(await shown(), [], "nothing from above shows");
 		assert.deepEqual(await hidden(), [notes, pisDefaults].sort());
 		assert.ok(tools !== undefined);
-		// Showing Pi's Defaults again (hiding one would bring back the one above; showing is choosing): allowed.
+		// Showing A-Pi's Defaults again (hiding one would bring back the one above; showing is choosing): allowed.
 		await store.setSwitch({ workspace: s, item: { kind: "thing", thing: pisDefaults }, shown: true }, context);
 		assert.deepEqual(await shown(), [pisDefaults]);
 		// S's own (Override here): the nearest shown, last.

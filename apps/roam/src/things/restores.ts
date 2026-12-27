@@ -1,5 +1,5 @@
-// A restore of the Pi under way (target §20): while it runs the things layer takes no change.
-// Refused: every write, and every method call but the restoring kind's (the backup thing's), so the Pi a restore
+// A restore of the A-Pi under way (target §20): while it runs the things layer takes no change.
+// Refused: every write, and every method call but the restoring kind's (the backup thing's), so the A-Pi a restore
 // replaces at its restart is the one it checked. State and lists stay readable; the store's own bookkeeping of what
 // plugins register and the cleanup of work begun before are not refused. One restore at a time, in memory: one that
 // ends in a restart never ends here. It begins on the store's transaction line, so every write before it has committed
@@ -75,7 +75,7 @@ export function isRestoreRefusal(error: unknown): boolean {
 function inProgress(): ChordError {
 	return new ChordError({
 		code: "unavailable",
-		message: "things: a restore is under way: the Pi takes no changes until it is done",
+		message: "things: a restore is under way: the A-Pi takes no changes until it is done",
 		details: { message: IN_PROGRESS },
 	});
 }

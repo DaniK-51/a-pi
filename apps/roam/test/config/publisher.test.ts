@@ -25,7 +25,7 @@ const FILE = declaredFile({
 
 const PI = "/config/acme.json";
 
-/** A source of the Pi's file: good with `value`, bad (`hash`), or unreadable. */
+/** A source of the A-Pi's file: good with `value`, bad (`hash`), or unreadable. */
 function source(outcome: SourceSeen["outcome"], key = PI): SourceSeen {
 	return { source: { kind: "file", path: key }, key, outcome, ownership: [] };
 }
@@ -89,7 +89,7 @@ function publisher(t: TestContext, seen: () => Observation) {
 
 const NO_PROBLEMS = [] as const;
 
-/** The Pi layer of `publisher`'s state now. */
+/** The A-Pi layer of `publisher`'s state now. */
 function piLayer(publisher: Publisher): AnyState["layers"]["pi"] {
 	return publisher.state!.layers.pi;
 }

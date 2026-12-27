@@ -1,5 +1,5 @@
 // A restore's carry-over (`carry-over.ts`):
-// - staging, on Pi Roam's real server (its Secrets seal): nothing staged when no carry-over has anything to carry; a
+// - staging, on A-Pi Roam's real server (its Secrets seal): nothing staged when no carry-over has anything to carry; a
 //   record per carry-over with one, sealed (its value never in the file);
 // - applying: records apply in stage order whatever order they were contributed in, each leaving the file once applied
 //   and the file going with the last; a record whose carry-over is not contributed waits, the ones after it with it,
@@ -117,7 +117,7 @@ describe("a restore's carry-over", () => {
 	let dir: string;
 	before(async () => {
 		server = await testServer({}, context);
-		// Sealing needs Pi's vault, made as the server starts.
+		// Sealing needs A-Pi's vault, made as the server starts.
 		const vault = await server.host.get(OneThing, { kind: FileVaultKind.name }, context);
 		await until(vault.thing, (thing) => thing !== "", within("the server's vault", context));
 	});
@@ -806,7 +806,7 @@ describe("a restore whose carry-over refreshes its record", () => {
 });
 
 describe("a restore whose carry-over's export blocks", () => {
-	it("shows its Cancel meanwhile, and its Cancel stops the export and lets the Pi take changes again", async (t) => {
+	it("shows its Cancel meanwhile, and its Cancel stops the export and lets the A-Pi take changes again", async (t) => {
 		await withBackup(
 			async (world) => {
 				const runtime = (await world.t.host.registry(ServerRuntime, context)).value;

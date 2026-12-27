@@ -1,4 +1,4 @@
-// `PlaceFoldersOf` (`place-folders.ts`): every place kind's folders source followed for a place, on Pi Roam's real
+// `PlaceFoldersOf` (`place-folders.ts`): every place kind's folders source followed for a place, on A-Pi Roam's real
 // server with a test plugin of two sources a case drives (`test/plugins/place-source`). Pins: a source contributed
 // after a person with Read was refused reaches them at once; a source that fails counts as none and its recovery with
 // the same folders is told; one source failing leaves another's changes told; a source whose watch ends counts as none;

@@ -4,7 +4,7 @@
 // app cannot show: their rows are disabled. A Pi of This Mac's switch: while the app's start runs it shows on, while
 // its stop runs off, and otherwise whether something runs the Pi as the directory saw it (running, starting, not
 // answering: on; stopped, unknown: off). In a build that starts no Pi its help is the command that switches it in
-// Terminal, `pi-roam [--pi <name>]` to start it and with `stop` to stop it; where the app starts Pis, it has none. And
+// Terminal, `a-pi-roam [--a-pi <name>]` to start it and with `stop` to stop it; where the app starts Pis, it has none. And
 // what a row and its switch say of its Pi, shown and read as VoiceOver reads them (below).
 
 import AppKit
@@ -71,9 +71,9 @@ import Testing
 	}
 
 	@Test func inABuildThatStartsNoPiTheHelpIsTheCommandThatSwitchesIt() {
-		#expect(PiSwitch.help(.local(name: "dev"), on: false, canStart: false) == "pi-roam --pi dev")
-		#expect(PiSwitch.help(.local(name: "dev"), on: true, canStart: false) == "pi-roam --pi dev stop")
-		#expect(PiSwitch.help(.defaultPi, on: true, canStart: false) == "pi-roam stop")
+		#expect(PiSwitch.help(.local(name: "dev"), on: false, canStart: false) == "a-pi-roam --a-pi dev")
+		#expect(PiSwitch.help(.local(name: "dev"), on: true, canStart: false) == "a-pi-roam --a-pi dev stop")
+		#expect(PiSwitch.help(.defaultPi, on: true, canStart: false) == "a-pi-roam stop")
 		#expect(PiSwitch.help(.defaultPi, on: false, canStart: true) == nil)
 	}
 }
@@ -119,7 +119,7 @@ extension OnScreen {
 				try await Self.read(radius, in: directory, localPis: localPis, elements: 1) == [
 					"Christian’s MacBook Air"
 				],
-				"a Radius Pi's as Radius names it, not its server id's")
+				"a Radius A-Pi's as Radius names it, not its server id's")
 			#expect(
 				try await Self.read(.local(name: "dev"), in: directory, localPis: localPis, elements: 2)
 					== ["Studio", "Studio"], "the row and its switch: the name its owner gave it")

@@ -5,7 +5,7 @@
 // sweep keeps its session's data (no order is needed: the sweep deletes only sessions with no agent thing's row); a
 // change of the runner abandons the pass under way, so a replaced runner's listing that never answers holds up
 // nothing; a pass that fails runs again; a report starts nothing; while no runner is contributed nothing starts. The
-// shared sessions server (`test/sessions-server.ts`) on this plugin as a Pi builds it records the starts too (the
+// shared sessions server (`test/sessions-server.ts`) on this plugin as an A-Pi builds it records the starts too (the
 // built plugin holds a copy of `SessionStart` of its own).
 
 import assert from "node:assert/strict";
@@ -109,7 +109,7 @@ async function baseWith(
 }
 
 describe("a runner appearing", () => {
-	it("starts a session at work on the shared sessions server, the plugin built as a Pi builds it", async () => {
+	it("starts a session at work on the shared sessions server, the plugin built as an A-Pi builds it", async () => {
 		const shared = await sharedServer(context);
 		try {
 			const session = await shared.session("Working");

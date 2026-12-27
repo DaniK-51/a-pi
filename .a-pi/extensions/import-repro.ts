@@ -10,7 +10,7 @@
  * Usage:
  *   /ir b4d100022aefb12f25dd2d8485e0a82a
  *   /ir https://gist.github.com/mitsuhiko/b4d100022aefb12f25dd2d8485e0a82a
- *   /ir https://github.com/DaniK-51/a-pi/session/#b4d100022aefb12f25dd2d8485e0a82a
+ *   /ir https://pi.dev/session/#b4d100022aefb12f25dd2d8485e0a82a
  *   /ir https://github.com/DaniK-51/a-pi/issues/123
  *   /ir https://example.com/path/session.jsonl
  *
@@ -83,7 +83,7 @@ function parseRef(
 	if (GIST_ID_RE.test(ref)) return { type: "gist", id: ref };
 
 	throw new Error(
-		`expected a gist ID, gist URL, github.com/DaniK-51/a-pi share URL, issue URL, .jsonl URL, .html file, or .jsonl file: ${ref}`,
+		`expected a gist ID, gist URL, pi.dev share URL, issue URL, .jsonl URL, .html file, or .jsonl file: ${ref}`,
 	);
 }
 
@@ -297,7 +297,7 @@ export default function (pi: ExtensionAPI) {
 		handler: async (args: string, ctx: ExtensionCommandContext) => {
 			const ref = args.trim();
 			if (!ref) {
-				ctx.ui.notify("Usage: /ir <gist-id | gist-url | github.com/DaniK-51/a-pi/session URL | issue URL | .jsonl URL>", "error");
+				ctx.ui.notify("Usage: /ir <gist-id | gist-url | pi.dev/session URL | issue URL | .jsonl URL>", "error");
 				return;
 			}
 

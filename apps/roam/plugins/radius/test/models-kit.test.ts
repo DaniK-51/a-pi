@@ -1,6 +1,6 @@
-// Radius's models in Pi (`RadiusModels`) against `ModelProvider`'s contract test kit (`modelProviderCases`,
+// Radius's models in A-Pi (`RadiusModels`) against `ModelProvider`'s contract test kit (`modelProviderCases`,
 // `/v1/testing`): what every model provider kind keeps, for the one the plugin made at the owner's sign-in, held in a
-// session's place below Pi by its owner (Manage), a Viewer of Pi and the session's agents; a person let in nowhere is
+// session's place below A-Pi by its owner (Manage), a Viewer of A-Pi and the session's agents; a person let in nowhere is
 // refused.
 
 import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";

@@ -54,13 +54,13 @@ export type TestPlan = {
 	readonly address: SshAddress;
 	readonly hostKeys: readonly string[];
 	readonly signIn: TestSignIn | undefined;
-	/** Pi's key, installed with this password before the sign-in is checked with the key. */
+	/** A-Pi's key, installed with this password before the sign-in is checked with the key. */
 	readonly install: { readonly publicKey: string; readonly password: Buffer } | undefined;
 };
 
 /**
  * What a test uses on the server: the askpass broker, a private folder (the runtime's: a socket folder for paths of
- * `SOCKET_BYTES`, `runtime.ts`), and the daemons Pi Roam finds.
+ * `SOCKET_BYTES`, `runtime.ts`), and the daemons A-Pi Roam finds.
  */
 export type TestTools = {
 	readonly broker: AskpassBroker;
@@ -148,7 +148,7 @@ export async function runTest(
 
 /**
  * The status of a run whose steps all ended: attention while a key waits for Trust, else passed when it signed in
- * (`signedIn`: a sign-in was tested, and Pi on the host with it), checked when it tested the host key only.
+ * (`signedIn`: a sign-in was tested, and A-Pi on the host with it), checked when it tested the host key only.
  */
 function finalStatus(run: TestRun, signedIn: boolean): TestRun["status"] {
 	if (run.steps.some(({ status }) => status === "attention")) return "attention";
@@ -215,7 +215,7 @@ async function steps(
 		return;
 	}
 	step("signIn", { status: "passed" });
-	// Pi on the host.
+	// A-Pi on the host.
 	step("pi", { status: "running" });
 	step("pi", await piOnHost(signedIn.target, tools, signal));
 }
@@ -348,7 +348,7 @@ type SignedIn =
 	| { readonly kind: "passed"; readonly target: PiEnvTarget }
 	| { readonly kind: "failed"; readonly problem: Problem };
 
-/** Signs in to `target` by `way` (installing Pi's key first, with the password, when `plan` asks). */
+/** Signs in to `target` by `way` (installing A-Pi's key first, with the password, when `plan` asks). */
 async function signIn(
 	plan: TestPlan,
 	way: TestSignIn,
@@ -461,7 +461,7 @@ function sshRun(target: PiEnvTarget, command: string, signal: AbortSignal): Prom
 	});
 }
 
-/** Starts Pi on the host over `target`: its system, home and round-trip time. */
+/** Starts A-Pi on the host over `target`: its system, home and round-trip time. */
 async function piOnHost(target: PiEnvTarget, tools: TestTools, signal: AbortSignal): Promise<StepOutcome> {
 	const { connection } = connectTo({ ...target, revision: 0 }, { sshConnection, piEnvDaemons: tools.daemons });
 	try {

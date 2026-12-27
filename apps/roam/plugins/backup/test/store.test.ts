@@ -48,7 +48,7 @@ import {
 	withBackup,
 } from "./backup-world.ts";
 
-/** Runs `test` with a folder chosen as where backups go and two sessions made in Pi. */
+/** Runs `test` with a folder chosen as where backups go and two sessions made in A-Pi. */
 async function withSessions(
 	test: (world: BackupWorld, sessions: [SessionId, SessionId]) => Promise<void>,
 ): Promise<void> {

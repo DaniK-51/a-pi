@@ -46,7 +46,7 @@ export type OAuthReturnHandler = {
 
 /**
  * The route the browser comes back to from a provider's sign-in page (`GET`, public): Auth's one callback, which
- * delivers every return an `OAuthReturnReceiver` expects; a flow returning the browser to Pi names it on the attempt's
+ * delivers every return an `OAuthReturnReceiver` expects; a flow returning the browser to A-Pi names it on the attempt's
  * `browserOrigin`.
  */
 export const OAUTH_CALLBACK_PATH = authPlugin.route("callback");
@@ -62,7 +62,7 @@ export const OAuthReturnReceiver = authPlugin.registry<OAuthReturnHandler, OAuth
 
 /**
  * What a flow asks and tells the person while it runs (a-pi-ai's login interaction). An attempt that knows the page's
- * origin (`browserOrigin`) also catches the browser's redirect (`catchRedirect`) on Pi's own callback route, where the
+ * origin (`browserOrigin`) also catches the browser's redirect (`catchRedirect`) on A-Pi's own callback route, where the
  * provider accepts that address: a-pi-ai's browser flows take it as they are.
  */
 export type CredentialInteraction = {

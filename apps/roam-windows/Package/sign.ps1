@@ -1,4 +1,4 @@
-# Signs files with signtool from sdk.ps1, timestamped by Microsoft's service: the app's Pi.exe in each publish folder
+# Signs files with signtool from sdk.ps1, timestamped by Microsoft's service: the app's A-Pi.exe in each publish folder
 # before pack.ps1 packs it, then the bundle pack.ps1 made (ERNDL-1327: the packages inside the bundle need no
 # signatures of their own; every other program in them is Microsoft's, code.ps1). One of two ways:
 #   sign.ps1 -Path <file>[,<file>...] -Thumbprint <SHA-1 of a code signing certificate in Cert:\CurrentUser\My>

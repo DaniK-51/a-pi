@@ -1,18 +1,18 @@
 # Checks a signed bundle and its channel's App Installer file as CI's verify job runs it (ERNDL-1710; ERNDL-1327, part
 # 6), before anything of them is installed or published:
-#   - the channel's file: at most 64 KiB, its own Uri <Channel>Pi.appinstaller and Version, one MainBundle naming the
+#   - the channel's file: at most 64 KiB, its own Uri <Channel>A-Pi.appinstaller and Version, one MainBundle naming the
 #     bundle's identity at <Channel>files/<the bundle's file name>, nothing else (what the app's UpdateFeed and dl's
 #     publish accept), Channel the address of the channel's folder, ending in / (pack.ps1's -Channel);
 #   - the bundle's signature is valid on this PC (signtool's default policy) and timestamped, by the subject Publisher;
 #   - the bundle is the variant's (variants.conf): named <PI_FILE>_<Version>.msixbundle as pack.ps1 names it, its
 #     identity PI_NAME at Version for Publisher; it holds exactly two packages, x64 and ARM64, of the same identity, at
 #     most 30 MB each (ERNDL-1219's target), the bundle at most 100 MB (dl.earendil.com's upload limit);
-#   - in each package: its manifest's identity, and display names and app execution alias the variant's; a Pi.exe for
+#   - in each package: its manifest's identity, and display names and app execution alias the variant's; an A-Pi.exe for
 #     its architecture, signed by Publisher and timestamped, and every other program Microsoft's (code.ps1); no .pdb;
-#     the merged resources.pri and no Pi.pri (pack.ps1); and at its root the very bytes of the channel's App Installer
+#     the merged resources.pri and no A-Pi.pri (pack.ps1); and at its root the very bytes of the channel's App Installer
 #     file.
 # Prints the sizes. Throws at the first failure.
-#   verify.ps1 -Bundle <<file>_<version>.msixbundle> -Installer <Pi.appinstaller> -Variant <dev|public>
+#   verify.ps1 -Bundle <<file>_<version>.msixbundle> -Installer <A-Pi.appinstaller> -Variant <dev|public>
 #     -Publisher <subject> -Version <version> -Channel <https://.../>
 param(
   [Parameter(Mandatory)] [string]$Bundle,
@@ -40,7 +40,7 @@ $installerXml = 'http://schemas.microsoft.com/appx/appinstaller/2021'
 $Bundle = (Resolve-Path -LiteralPath $Bundle).ProviderPath
 $Installer = (Resolve-Path -LiteralPath $Installer).ProviderPath
 $bundleName = Split-Path -Leaf $Bundle
-$FeedUri = "${Channel}Pi.appinstaller"
+$FeedUri = "${Channel}A-Pi.appinstaller"
 $BundleUri = "${Channel}files/$bundleName"
 
 # Fails unless Actual equals Expected, naming What.
@@ -162,17 +162,17 @@ try {
     $aliases = @($application.SelectNodes('f:Extensions/uap5:Extension/uap5:AppExecutionAlias/uap5:ExecutionAlias',
         $namespaces) | ForEach-Object { $_.GetAttribute('Alias') })
     Expect "the $arch package's app execution aliases" ($aliases -join ', ') "$($wanted.Alias).exe"
-    Expect "the $arch package's Pi.exe" (Architecture "$layout\Pi.exe") $arch
-    ExpectSigned "$layout\Pi.exe"
+    Expect "the $arch package's A-Pi.exe" (Architecture "$layout\A-Pi.exe") $arch
+    ExpectSigned "$layout\A-Pi.exe"
     & "$PSScriptRoot\code.ps1" -Folder $layout
     $pdbs = @(Get-ChildItem -LiteralPath $layout -Recurse -File -Filter *.pdb)
     if ($pdbs) { throw "the $arch package holds $($pdbs[0].Name)" }
     if (-not (Test-Path -LiteralPath "$layout\resources.pri")) { throw "the $arch package has no resources.pri" }
-    if (Test-Path -LiteralPath "$layout\Pi.pri") { throw "the $arch package holds Pi.pri beside resources.pri" }
-    $carried = "$layout\Pi.appinstaller"
-    if (-not (Test-Path -LiteralPath $carried)) { throw "the $arch package carries no Pi.appinstaller" }
+    if (Test-Path -LiteralPath "$layout\A-Pi.pri") { throw "the $arch package holds A-Pi.pri beside resources.pri" }
+    $carried = "$layout\A-Pi.appinstaller"
+    if (-not (Test-Path -LiteralPath $carried)) { throw "the $arch package carries no A-Pi.appinstaller" }
     if ((Get-FileHash -Algorithm SHA256 -LiteralPath $carried).Hash -cne $installerHash) {
-      throw "the $arch package's Pi.appinstaller is not the channel's"
+      throw "the $arch package's A-Pi.appinstaller is not the channel's"
     }
   }
 

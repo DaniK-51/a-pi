@@ -1,5 +1,5 @@
 // The providers plugin's contract for server code (`@danik-51/a-pi-roam/v1/server/providers`).
-// A a-pi-ai credential a plugin stores in Secrets is refreshed under its row's lease, as the built-in kinds keep theirs.
+// An a-pi-ai credential a plugin stores in Secrets is refreshed under its row's lease, as the built-in kinds keep theirs.
 
 import type {
 	Api,
@@ -31,7 +31,7 @@ export { setPromptCache } from "./prompt-cache.ts";
 export { authorizeStored, CredentialChange, redactedAnswer, settleStored } from "./stored-credential.ts";
 
 /**
- * A a-pi-ai credential stored in Secrets under thing `thing` at `token`, as the owner's row selecting it has it: how it
+ * An a-pi-ai credential stored in Secrets under thing `thing` at `token`, as the owner's row selecting it has it: how it
  * signs in, when it last needed a sign-in (0: it works), and which server host holds its refresh lease (`""`: none).
  */
 export type StoredCredential = {
@@ -69,7 +69,7 @@ export type CredentialRow = {
 };
 
 /**
- * A a-pi-ai provider the built-in kinds sign in, refresh and list models with: its id (`providerType`), its name, and
+ * An a-pi-ai provider the built-in kinds sign in, refresh and list models with: its id (`providerType`), its name, and
  * loading it (its module imported at the first call, the same provider answered after it), so the server holds only the
  * providers in use.
  */

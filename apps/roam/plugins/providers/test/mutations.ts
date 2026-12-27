@@ -27,7 +27,7 @@ const MUTATIONS: readonly Mutation[] = [
 		tests: [`${P}/test/account-catalog.test.ts`],
 	},
 	{
-		rule: "a saved fetch never delays a newer github.com/DaniK-51/a-pi catalog's fetch",
+		rule: "a saved fetch never delays a newer pi.dev catalog's fetch",
 		file: `${P}/account-catalog.ts`,
 		find: "else if (saved !== undefined) this.#schedule.dueAt(this.#dueAt({ ...now, catalog: saved }));",
 		replace: "else if (saved !== undefined) this.#schedule.dueAt(saved.checkedAt + OWN_REFRESH_MS);",
@@ -41,7 +41,7 @@ const MUTATIONS: readonly Mutation[] = [
 		tests: [`${P}/test/account-catalog.test.ts`],
 	},
 	{
-		rule: "OpenRouter's own catalog is fetched again when its github.com/DaniK-51/a-pi catalog is another",
+		rule: "OpenRouter's own catalog is fetched again when its pi.dev catalog is another",
 		file: `${P}/account-catalog.ts`,
 		find: 'if (this.#source.kind === "openrouter" && catalog.catalogAt !== state.catalogAt) return 0;',
 		replace: "",
@@ -71,7 +71,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "the old key's failure is none to report",
 	},
 	{
-		rule: "OpenRouter's list is built from the shipped models' time while no github.com/DaniK-51/a-pi catalog is in use",
+		rule: "OpenRouter's list is built from the shipped models' time while no pi.dev catalog is in use",
 		file: `${P}/provider-catalog.ts`,
 		find: "const NO_REMOTE: RemoteModels = { models: [], typed: [], catalogAt: SHIPPED_AT };",
 		replace: "const NO_REMOTE: RemoteModels = { models: [], typed: [], catalogAt: 0 };",
@@ -648,7 +648,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "fetched while the saved catalog is fresh",
 	},
 	{
-		rule: "a Refresh checks github.com/DaniK-51/a-pi however fresh the catalog is",
+		rule: "a Refresh checks pi.dev however fresh the catalog is",
 		file: `${P}/provider-catalog.ts`,
 		find: "const outcome = await piDev.check(ctx.abortSignal ?? NEVER);",
 		replace: "const outcome = DONE;",

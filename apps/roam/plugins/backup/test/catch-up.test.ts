@@ -9,7 +9,7 @@
 // - a session forgotten is due again; a synced report already stored commits nothing; a late report of the previous
 //   target ends no wait of this target's; a removed session's row never comes back (a hold failing, a report late);
 // - holding a worker: its settled state answered, `stopped` with why; one that does not start, or does not settle
-//   within its bound, failed (Pi Roam's route keeps retrying a start it cannot make, so the bound decides: the plugin
+//   within its bound, failed (A-Pi Roam's route keeps retrying a start it cannot make, so the bound decides: the plugin
 //   tier's case of p3 is this one); a cancel stays a cancel;
 // - a run: with backup on and a target, it waits for each due session's worker.
 
@@ -421,7 +421,7 @@ describe("holding a session's worker", () => {
 			context,
 		);
 		assert.deepEqual(refused, { kind: "failed", error: "Error: no runner" });
-		// The route keeps retrying a start it cannot make (Pi Roam's plugin tier, a runner gone): the bound ends the
+		// The route keeps retrying a start it cannot make (A-Pi Roam's plugin tier, a runner gone): the bound ends the
 		// hold.
 		const never = (ctx: Context) =>
 			new Promise((_resolve, reject) =>

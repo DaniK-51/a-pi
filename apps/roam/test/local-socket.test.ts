@@ -222,7 +222,7 @@ describe("asking a holder", () => {
 	});
 
 	// Astra, review round 2 (S6): the command signalled whatever pid an answer named.
-	it("refuses an answer of a shape Pi Roam does not know, and pids that name no single process", async () => {
+	it("refuses an answer of a shape A-Pi Roam does not know, and pids that name no single process", async () => {
 		const shapes = [
 			{ kind: "running", pid: 1, workers: [], port: 1, version: "v", startedAt: 0 },
 			{ kind: "running", pid: 0, workers: [], port: 1, version: "v", startedAt: 0 },
@@ -320,7 +320,7 @@ describe("a data directory's socket paths", () => {
 			process.env.XDG_RUNTIME_DIR = join(dir, "r");
 			await mkdir(process.env.XDG_RUNTIME_DIR, { mode: 0o700 });
 		}
-		// `<dataDir>/supervisor.sock`: 16 bytes after the directory, the longest of a Pi's socket paths.
+		// `<dataDir>/supervisor.sock`: 16 bytes after the directory, the longest of an A-Pi's socket paths.
 		const long = join(dir, "d".repeat(MAX_SOCKET_PATH_BYTES - 16 - dir.length - 1 + bytes));
 		await mkdir(long);
 		const real = await realpath(long);

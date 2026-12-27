@@ -159,7 +159,7 @@ const MUTATIONS: readonly Mutation[] = [
 		find: "await sleep(RESTART_WAIT_MS, context);",
 		replace: "",
 		tests: [`${C}/test/agent-e2e.test.ts`],
-		// The broken call fails at once: the case asserts the tool's row settled failed, its teardown stops the Pi.
+		// The broken call fails at once: the case asserts the tool's row settled failed, its teardown stops the A-Pi.
 		fails: "the tool's call failed",
 	},
 	{
@@ -168,7 +168,7 @@ const MUTATIONS: readonly Mutation[] = [
 		find: "if ((await api.memo(RESTART_FROM, now, context)) !== now)",
 		replace: "if (false)",
 		tests: [`${C}/test/agent-e2e.test.ts`],
-		// Each rerun restarts the server again: the case fails on the third server, its teardown stops the Pi.
+		// Each rerun restarts the server again: the case fails on the third server, its teardown stops the A-Pi.
 		fails: "the server restarted again",
 	},
 	{

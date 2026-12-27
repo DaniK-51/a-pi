@@ -1,6 +1,6 @@
 // Where a path is on a machine, as Files acts on it: the machine reached anew for each use, the path full and resolved.
 // No host is kept: one is valid only until the keeper drops its connection. The person's Use on the machine is the only
-// rule: any path its connection reaches is Files' to use (Pi's own data folder too).
+// rule: any path its connection reaches is Files' to use (A-Pi's own data folder too).
 //
 // A path is resolved when placed and read right after without following its last component (`noFollow`), so it reads
 // what was resolved, not what a link names meanwhile. A change of an earlier component between the two is a known

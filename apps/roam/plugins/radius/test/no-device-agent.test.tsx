@@ -1,5 +1,5 @@
 // This device's Radius agent where the platform has none (no a-pi-env daemon for this computer, as `relay-fixture.ts`
-// leaves it), in a page of its own on the real server, the Pi signed in: neither Global → Radius's machines
+// leaves it), in a page of its own on the real server, the A-Pi signed in: neither Global → Radius's machines
 // (`device-agent-rows.tsx`) nor This device's Settings (`this-device-part.tsx`) draw anything of it.
 // roam-test: server plugins/radius/test/relay-fixture.ts
 

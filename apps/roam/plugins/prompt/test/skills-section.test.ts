@@ -1,11 +1,11 @@
 // The skills part on a session's worker (`skills-section.ts` over `skills-held.ts`, wired in `worker.ts`) through a real
 // session (`testHarness`), working on This device in a folder of This device's home, its lists held from the server as
 // the session's agents. Pins: the `skills` section lists the skills found where the conversation works in pi's words
-// and format, from the first request; a skill created later reaches a later request; a switch of Pi's skills thing
+// and format, from the first request; a skill created later reaches a later request; a switch of A-Pi's skills thing
 // turned off drops its skills; of a name both the project and the user have, the project's, or the user's while the
 // project switch is off; a skill whose file keeps it from the model is left out; with no skill the section is
 // left out; the section comes after the AGENTS.md files' and the instructions'.
-// Project-only cases share a server: each has its own folder, session and worker. User skills and Pi's seeded
+// Project-only cases share a server: each has its own folder, session and worker. User skills and A-Pi's seeded
 // switches reach every session, so each case writing them has its own server and home.
 
 import assert from "node:assert/strict";
@@ -92,11 +92,11 @@ function sections(done: (sections: ReadonlyMap<string, string>) => boolean) {
 	}, done);
 }
 
-/** Pi's skills thing, which the prompt plugin seeds. */
+/** A-Pi's skills thing, which the prompt plugin seeds. */
 async function pis(): Promise<SkillsId> {
 	const one = await t!.host.get(OneThing, { kind: SkillsKind.name }, context);
 	// The seeded thing of the skills kind.
-	return (await until(one.thing, (thing) => thing !== "", within("Pi's skills", context))) as SkillsId;
+	return (await until(one.thing, (thing) => thing !== "", within("A-Pi's skills", context))) as SkillsId;
 }
 
 describe("the skills in the agent's prompt with user skills", () => {
@@ -105,7 +105,7 @@ describe("the skills in the agent's prompt with user skills", () => {
 	afterEach(() => closeSession().finally(closeServer));
 
 	it("lists the skills where the conversation works, in pi's words, from the first request", async () => {
-		const review = await putSkill(work, ".pi/skills", "review", "description: Reviews code.");
+		const review = await putSkill(work, ".a-pi/skills", "review", "description: Reviews code.");
 		const commit = await putSkill(t!.home, ".agents/skills", "commit", "name: commit\ndescription: Writes commits.");
 		h!.respond([fauxAssistantMessage("ok")]);
 		await h!.ask("hi", context);
@@ -133,8 +133,8 @@ describe("the skills in the agent's prompt with user skills", () => {
 	});
 
 	it("drops the user's skills once their switch is off", async () => {
-		await putSkill(work, ".pi/skills", "review", "description: Reviews code.");
-		await putSkill(t!.home, ".config/pi/skills", "commit", "description: Writes commits.");
+		await putSkill(work, ".a-pi/skills", "review", "description: Reviews code.");
+		await putSkill(t!.home, ".config/a-pi/skills", "commit", "description: Writes commits.");
 		await sections((now) => now.get("skills")?.includes("<name>commit</name>") === true);
 		await (await t!.host.get(SkillsStore, {}, context)).set(
 			{ thing: await pis(), switches: { user: false } },
@@ -145,16 +145,16 @@ describe("the skills in the agent's prompt with user skills", () => {
 	});
 
 	it("lists only the project's skill of a name the user has too", async () => {
-		const project = await putSkill(work, ".pi/skills", "review", "description: Reviews as the project does.");
-		await putSkill(t!.home, ".config/pi/skills", "review", "description: Reviews as the user does.");
+		const project = await putSkill(work, ".a-pi/skills", "review", "description: Reviews as the project does.");
+		await putSkill(t!.home, ".config/a-pi/skills", "review", "description: Reviews as the user does.");
 		const now = await sections((value) => value.get("skills") !== undefined);
 		assert.ok(now.get("skills")!.includes(`<location>${project}</location>`), "the project's file");
 		assert.doesNotMatch(now.get("skills")!, /Reviews as the user does/);
 	});
 
 	it("lists the user's skill of a name the project has too while the project switch is off", async () => {
-		await putSkill(work, ".pi/skills", "review", "description: Reviews as the project does.");
-		const user = await putSkill(t!.home, ".config/pi/skills", "review", "description: Reviews as the user does.");
+		await putSkill(work, ".a-pi/skills", "review", "description: Reviews as the project does.");
+		const user = await putSkill(t!.home, ".config/a-pi/skills", "review", "description: Reviews as the user does.");
 		await (await t!.host.get(SkillsStore, {}, context)).set(
 			{ thing: await pis(), switches: { project: false } },
 			context,
@@ -175,20 +175,20 @@ describe("the skills in the agent's prompt with project skills alone", () => {
 		h!.respond([fauxAssistantMessage("ok")]);
 		await h!.ask("hi", context);
 		assert.equal(h!.sections().get("skills"), undefined, "no skill, no section");
-		await putSkill(work, ".pi/skills", "review", "description: Reviews code.");
+		await putSkill(work, ".a-pi/skills", "review", "description: Reviews code.");
 		await sections((now) => now.get("skills")?.includes("<name>review</name>") === true);
 	});
 
 	it("leaves out a skill whose file keeps it from the model", async () => {
-		await putSkill(work, ".pi/skills", "review", "description: Reviews code.");
-		await putSkill(work, ".pi/skills", "deploy", "description: Deploys.\ndisable-model-invocation: true");
+		await putSkill(work, ".a-pi/skills", "review", "description: Reviews code.");
+		await putSkill(work, ".a-pi/skills", "deploy", "description: Deploys.\ndisable-model-invocation: true");
 		const now = await sections((value) => value.get("skills") !== undefined);
 		assert.doesNotMatch(now.get("skills")!, /deploy/);
 	});
 
 	it("comes after the AGENTS.md files and the instructions", async () => {
 		await writeFile(join(work, "AGENTS.md"), "Use npm.");
-		await putSkill(work, ".pi/skills", "review", "description: Reviews code.");
+		await putSkill(work, ".a-pi/skills", "review", "description: Reviews code.");
 		const { thing } = await t!.host.root(
 			async (ctx) =>
 				makeThing(

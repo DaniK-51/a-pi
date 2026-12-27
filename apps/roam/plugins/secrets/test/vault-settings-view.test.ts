@@ -1,4 +1,4 @@
-// Pi's Things section opens the owner's Vault settings page with saved things and the available vaults.
+// A-Pi's Things section opens the owner's Vault settings page with saved things and the available vaults.
 
 import assert from "node:assert/strict";
 import { join } from "node:path";

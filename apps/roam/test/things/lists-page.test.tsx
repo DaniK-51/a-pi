@@ -25,7 +25,7 @@ const facet = defineFacet((_host, self) => self.contribute(Translations, message
 /** Every answer the probe's picker gave, at each commit. */
 const answers: PagedHold<AgentPickRow>[] = [];
 
-/** The agents picker at Pi, its answer at each commit; a word in the page's language, to see the language change. */
+/** The agents picker at A-Pi, its answer at each commit; a word in the page's language, to see the language change. */
 function Probe({ pi }: { readonly pi: WorkspaceId }) {
 	const answer = useAgentsPicker(pi, { query: "" });
 	const { t } = useMessages(messages);
@@ -35,7 +35,7 @@ function Probe({ pi }: { readonly pi: WorkspaceId }) {
 	return <p data-probe="">{`${t("said")} ${answer.kind === "failed" ? answer.error : answer.kind}`}</p>;
 }
 
-/** The owner's page in German, a session Chat in Pi, whose agents the picker offers. */
+/** The owner's page in German, a session Chat in A-Pi, whose agents the picker offers. */
 const open = () =>
 	worldPage(
 		{ as: "owner", builtIns: [], language: "de", facets: [{ name: "roam-lists-page-probe", facet }] },
@@ -77,7 +77,7 @@ describe("useLocate", () => {
 	});
 });
 
-/** Pi's `Locate` answer, as words. */
+/** A-Pi's `Locate` answer, as words. */
 function Located({ pi }: { readonly pi: WorkspaceId }) {
 	const located = useLocate({ kind: "workspace", workspace: pi });
 	return <p data-located="">{located.kind === "failed" ? `failed: ${located.error}` : located.kind}</p>;

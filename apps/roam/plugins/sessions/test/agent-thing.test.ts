@@ -144,7 +144,7 @@ describe("reading it", () => {
 		const agent = await s.agentOf(session);
 		const ann = await s.n.person("Ann");
 		s.starts.length = 0;
-		// Made by server code with This device in Pi: its own folder there.
+		// Made by server code with This device in A-Pi: its own folder there.
 		const { location } = (await s.store.agents.one.page({ agentThing: agent }, 1, context)).items[0]!;
 		assert.ok(location !== null);
 		await s.n.holding(ann, session, agent, async (ref, ctx) => {

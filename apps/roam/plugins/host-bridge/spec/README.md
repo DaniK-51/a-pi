@@ -1,6 +1,6 @@
 # The host bridge
 
-A host (the macOS app, the Windows app, the Radius shell) shows a A-Pi's page and covers parts of it with its own
+A host (the macOS app, the Windows app, the Radius shell) shows an A-Pi's page and covers parts of it with its own
 controls. The bridge is their conversation: the host says where its controls are, and the page lays itself out around
 them and says when it is on screen, so the host can uncover it. Every host implements this spec; `schemas.ts` holds
 its schemas, `conformance.ts` its cases, and `fixture/` the pages hosts test against.

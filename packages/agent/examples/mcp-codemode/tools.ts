@@ -1,5 +1,5 @@
 /**
- * Adapters that give a a-pi-agent-core `Agent` MCP tools and a codemode tool, using
+ * Adapters that give an a-pi-agent-core `Agent` MCP tools and a codemode tool, using
  * `@danik-51/a-pi-mcp` and `@danik-51/a-pi-codemode`. See main.ts for how they fit together.
  */
 

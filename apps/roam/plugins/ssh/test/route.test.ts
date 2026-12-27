@@ -1,5 +1,5 @@
 // An SSH host's route (`route.ts`): the server user's configuration names the host (its host name, port, user) and
-// nothing else applies, so ssh (`ssh -G`) offers Pi's key alone even when that configuration names the server user's
+// nothing else applies, so ssh (`ssh -G`) offers A-Pi's key alone even when that configuration names the server user's
 // own keys; a host it reaches only through a jump host or a proxy command is refused for every sign-in but the owner's
 // own setup; and a password host's route turns every sign-in method off, so a worker's connection without the server's
 // master fails instead of trying the server user's keys or agent.
@@ -52,7 +52,7 @@ describe("a host's route", () => {
 		assert.doesNotMatch(
 			await readFile(route, "utf8"),
 			/Identity|Certificate/,
-			"offering Pi's key alone: no credentials",
+			"offering A-Pi's key alone: no credentials",
 		);
 		const options = effective(
 			sshArguments({
@@ -78,7 +78,7 @@ describe("a host's route", () => {
 				identityfile: [join(dir, "box.pub")],
 				certificatefile: undefined,
 			},
-			"routed as configured, offering Pi's key alone",
+			"routed as configured, offering A-Pi's key alone",
 		);
 	});
 

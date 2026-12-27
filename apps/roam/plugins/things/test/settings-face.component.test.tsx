@@ -72,7 +72,7 @@ describe("a managed thing's Settings face (phone)", () => {
 		assert.ok(absent("[data-things-move-open]"), "no Move without Share's check");
 	});
 
-	// An owner: Share at Pi; the kit lets no person in (its one tick is for agents).
+	// An owner: Share at A-Pi; the kit lets no person in (its one tick is for agents).
 	it("offers a Share holder of an agents-only kit from above its Share, no Delete or Move", async () => {
 		await thingsPage({ ...PAGE, as: "owner" }, async ({ pi, thing }) => ({
 			probe: "settings-thing",
@@ -85,9 +85,9 @@ describe("a managed thing's Settings face (phone)", () => {
 	});
 
 	it("offers a Hide holder exactly the Hide switch on a thing from above", async () => {
-		// An Editor of Team (Hide there), not let in on Pi's plan.
+		// An Editor of Team (Hide there), not let in on A-Pi's plan.
 		const { page, piPlan } = await thingsPage({ ...PAGE, as: "editor" }, async ({ pi, thing, role }) => {
-			const piPlan = await thing(DocumentKind, "Pi plan", pi);
+			const piPlan = await thing(DocumentKind, "A-Pi plan", pi);
 			await role(pi, "none", { thing: piPlan });
 			return { probe: "settings-thing", params: { t: piPlan }, piPlan };
 		});

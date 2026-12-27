@@ -36,7 +36,7 @@ export type LocateSource = {
 
 /**
  * Where `source`'s target sits for its asker, by key, O(depth) (O(groups × depth) through a group): the path rows of
- * every workspace from Pi down to `workspace`, each saying whether the asker is present there, then the thing's
+ * every workspace from A-Pi down to `workspace`, each saying whether the asker is present there, then the thing's
  * management row (placed `here`, `above` or `hidden`; bare for a manager not let in), the person's or group's share
  * row (`people`; a person present only through a group with a role here: their row through it, for a reader who may
  * see that group's members, `memberThrough`), or the workspace's own path row. A thing whose asker isn't present in
@@ -184,7 +184,7 @@ function infoOf({ group, name, managedBy }: GroupLine): Static<typeof GroupInfo>
 }
 
 /**
- * The path rows from Pi down to `workspace`, each with whether `who` is present there; its names are shown, inert ones
+ * The path rows from A-Pi down to `workspace`, each with whether `who` is present there; its names are shown, inert ones
  * too (workspace names on a reader's own path, target §8). `undefined` when `under` (`""`: none) isn't a workspace on
  * it the asker is present in.
  */

@@ -1,8 +1,8 @@
-// The device policy's plugins section on Pi Roam's real server (`src/plugin-policy.ts`, `src/root-set.ts`,
+// The device policy's plugins section on A-Pi Roam's real server (`src/plugin-policy.ts`, `src/root-set.ts`,
 // `src/required-plugins.ts`, target §28):
 // - `ownFolder: false` leaves the owner's plugin folders unlisted; an owner's folder linked to the device policy's own
 //   folder refuses the start, naming both;
-// - a denied plugin is listed, locked off with the file that denies it, whatever the Pi's own pi.json says; a denied
+// - a denied plugin is listed, locked off with the file that denies it, whatever the A-Pi's own pi.json says; a denied
 //   name no plugin has is reported, again once a plugin has it, and still while another name's edit is pending (through
 //   an edit, a discovery and a kinds-only edit, the same through check); no
 //   facet of a denied plugin runs on the server, a session's worker or the page;
@@ -24,7 +24,7 @@
 //   owner's folder source aliasing the device policy's folder is refused, and one installed before it is the owner's
 //   problem, in the sources root, the device policy's plugin loading;
 // - a bad folder in an admin's folder of repositories refuses the start naming the source and file; a restart is
-//   refused when the device policy goes bad during its checks; the Pi's own keys and a section that can't apply refuse
+//   refused when the device policy goes bad during its checks; the A-Pi's own keys and a section that can't apply refuse
 //   the start, as does a test's own folder that is no plugin, and every failed start closes its config reader; the
 //   last device policy file removed is reported as running until a restart.
 // None of the built-ins is loaded: each case starts a server of its own, on its own files.
@@ -68,7 +68,7 @@ async function plugin(dir: string, name: string, requires: readonly string[] = [
 	await writeFile(join(dir, "server.ts"), EMPTY_FACET);
 }
 
-/** A case's Pi: its data folder (its config too: `pi.json` and the owner's `plugins/`) and its device policy's folder. */
+/** A case's A-Pi: its data folder (its config too: `pi.json` and the owner's `plugins/`) and its device policy's folder. */
 async function pi(t: TestContext): Promise<{ readonly dataDir: string; readonly admin: string }> {
 	const dataDir = join(await caseFolder(t, "a-pi-roam-admin-pi-"), "data");
 	await mkdir(join(dataDir, "plugins"), { recursive: true, mode: 0o700 });
@@ -145,7 +145,7 @@ describe("an owner's plugin folder that is the device policy's", () => {
 });
 
 describe("deny", () => {
-	it("lists a denied plugin locked off with its file, whatever the Pi's own pi.json says", async (t) => {
+	it("lists a denied plugin locked off with its file, whatever the A-Pi's own pi.json says", async (t) => {
 		const at = await pi(t);
 		await plugin(join(at.dataDir, "plugins", "ssh"), "acme.ssh");
 		await writeFile(join(at.dataDir, "pi.json"), JSON.stringify({ plugins: { on: ["acme.ssh"] } }));
@@ -901,7 +901,7 @@ describe("the owner's sources", () => {
 
 describe("an owner's source the device policy doesn't admit", () => {
 	/**
-	 * A Pi running the admin's git source `acme.only` (v1, repository `name`: one per case, the addresses being the
+	 * An A-Pi running the admin's git source `acme.only` (v1, repository `name`: one per case, the addresses being the
 	 * process's) beside the owner's folder source `ana.helper`, then
 	 * `allowSources: []` with the admin's source at `request` (its head is v2, requiring `ana.helper`), restarted: the
 	 * server and v1's running copy.
@@ -1112,7 +1112,7 @@ describe("a restart", () => {
 });
 
 describe("the start's refusals", () => {
-	it("refuses the Pi's own keys in the device policy with a hint, as its published schema does", async (t) => {
+	it("refuses the A-Pi's own keys in the device policy with a hint, as its published schema does", async (t) => {
 		const at = await pi(t);
 		await policy(at.admin, { off: ["pi.ssh"] });
 		await assert.rejects(started(t, at), (error: unknown) => {

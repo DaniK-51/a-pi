@@ -1,5 +1,5 @@
-// The models of a catalog that Pi Roam uses (`usableModels`), and how a login's own catalog is stored
-// (`AccountCatalog`). One check for every trust boundary a catalog crosses: github.com/DaniK-51/a-pi's answer and the saved file, a
+// The models of a catalog that A-Pi Roam uses (`usableModels`), and how a login's own catalog is stored
+// (`AccountCatalog`). One check for every trust boundary a catalog crosses: pi.dev's answer and the saved file, a
 // login's catalog from its provider (OpenRouter's per-key list, a Radius gateway's) before it is stored. How many
 // models were left out is logged, never which: the rest of the catalog stays usable.
 
@@ -18,14 +18,14 @@ import {
 } from "@danik-51/a-pi-roam/v1";
 import type { AnyModel, ModelType } from "@danik-51/a-pi-roam/v1/server";
 
-/** The model types this a-pi-ai reads: github.com/DaniK-51/a-pi answers the typed catalog for them, the chat-only one without. */
+/** The model types this a-pi-ai reads: pi.dev answers the typed catalog for them, the chat-only one without. */
 export const CATALOG_MODEL_TYPES: readonly ModelType[] = ["chat", "image", "classifier"];
 
 /**
- * A login's model catalog as Pi Roam stores it (a `json(...)` cell's shape): its models (a-pi-ai's definitions, checked
- * with `usableModels` before they are stored), when it was last checked (Pi Roam's clock as it saves a check, never
- * a-pi-ai's time; 0: never, so due at once), the `Last-Modified` of the github.com/DaniK-51/a-pi catalog it was built from (OpenRouter's,
- * which follows github.com/DaniK-51/a-pi's), and where it came from (Radius: its gateway's origin). Pi Roam's own shape, not a-pi-ai's
+ * A login's model catalog as A-Pi Roam stores it (a `json(...)` cell's shape): its models (a-pi-ai's definitions, checked
+ * with `usableModels` before they are stored), when it was last checked (A-Pi Roam's clock as it saves a check, never
+ * a-pi-ai's time; 0: never, so due at once), the `Last-Modified` of the pi.dev catalog it was built from (OpenRouter's,
+ * which follows pi.dev's), and where it came from (Radius: its gateway's origin). A-Pi Roam's own shape, not a-pi-ai's
  * `ModelsStoreEntry`: an adapter copies each field by name, so a field a-pi-ai adds or changes is a type error there or
  * left out on purpose. Declared here and re-exported by the contract file: the plugin's own store imports it, and the
  * contract file imports the store through `piAiFlow`.
@@ -64,10 +64,10 @@ const CatalogChatModel = openObject({
 	cost: openObject({ input: num(), output: num(), cacheRead: num(), cacheWrite: num() }),
 });
 
-/** `entry` as a model when Pi Roam can use it (see the file's head). */
+/** `entry` as a model when A-Pi Roam can use it (see the file's head). */
 function usableModel(entry: unknown): AnyModel | undefined {
 	if (typeof entry !== "object" || entry === null) return undefined;
-	// A JSON object (parsed from github.com/DaniK-51/a-pi's answer or the file): its fields are checked below.
+	// A JSON object (parsed from pi.dev's answer or the file): its fields are checked below.
 	const fields = entry as Readonly<Record<string, unknown>>;
 	if (typeof fields.id !== "string") return undefined;
 	const { type } = fields;

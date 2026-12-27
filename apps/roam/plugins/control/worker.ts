@@ -132,7 +132,7 @@ export default defineFacet((host, self) => {
 			{
 				name: CONTROL_TOOLS,
 				description:
-					"Pi's plugins: list, install, update, remove, turn on and off, make one, apply your edits; restart " +
+					"A-Pi's plugins: list, install, update, remove, turn on and off, make one, apply your edits; restart " +
 					"the server; read config files and page errors; each needs Work on This device.",
 			},
 		);
@@ -156,7 +156,7 @@ function applyTool(session: SessionId) {
 			"added, changed or removed, those of them with page errors now (`pageErrors`; an apply that published a " +
 			"plugin's page code anew clears its own), and the apply's record (each step's hosts, what failed there with Chord's " +
 			"`file:line:column: text` lines or a page's `failed to load in a page: …`, the step that stopped it, and " +
-			`\`restartNeeded\`: the files of Pi's own code that changed, which only a restart loads: ${RESTART_TOOL}, ` +
+			`\`restartNeeded\`: the files of A-Pi's own code that changed, which only a restart loads: ${RESTART_TOOL}, ` +
 			"which first checks that the checkout is installed and built (`npm ci --ignore-scripts`, `npm run build`)). " +
 			'An apply that reloads the control plugin\'s own server code may answer only `{ kind: "replaced" }`: the ' +
 			"object answering it was replaced; check the Plugins page for the latest record and pending changes. Needs " +
@@ -201,7 +201,7 @@ function restartTool(session: SessionId) {
 	return defineTool({
 		name: RESTART_TOOL,
 		description:
-			"Restarts the server, which loads the changed files of Pi's own code (an apply's `restartNeeded`). First it " +
+			"Restarts the server, which loads the changed files of A-Pi's own code (an apply's `restartNeeded`). First it " +
 			"checks that the server would start on the checkout as it is now: its packages installed as " +
 			"package-lock.json says, its built files (`dist/`) not older than their sources, its code loading. If not, " +
 			"the restart is refused, the server keeps running, and the error says each problem and what to run " +
@@ -243,7 +243,7 @@ function restartTool(session: SessionId) {
 
 /**
  * `config`: the server's config files as `a-pi-roam config` prints them: each layer's sources (the device policy's, the
- * Pi's own), the parts they may show, problems, and each owner's entries; with `check` everything read again first and
+ * A-Pi's own), the parts they may show, problems, and each owner's entries; with `check` everything read again first and
  * the owners' reports waited for. Nothing of a credential is in it.
  */
 function configTool(session: SessionId) {
@@ -251,7 +251,7 @@ function configTool(session: SessionId) {
 		name: CONFIG_TOOL,
 		description:
 			"Reads the server's config files (pi.json, mcp.json, models.json, keybindings.json and the plugins' own), as " +
-			"`a-pi-roam config` prints them: per file its layers (device policy, this Pi), where each source's chain of links " +
+			"`a-pi-roam config` prints them: per file its layers (device policy, this A-Pi), where each source's chain of links " +
 			"ends, the values its file lets show (others as `(set)`), its problems (a file that doesn't parse, an owner " +
 			"or mode refused), and each owner's entries (applied, not applied, waiting, held, next start) with why. " +
 			"Answers why a setting is what it is (for example why `bash` is off: the coding tools' entry says). `check: " +
@@ -282,7 +282,7 @@ function errorsTool(session: SessionId) {
 	return defineTool({
 		name: ERRORS_TOOL,
 		description:
-			"Lists the errors people's pages of this Pi hit while they ran, the newest first: a component throwing " +
+			"Lists the errors people's pages of this A-Pi hit while they ran, the newest first: a component throwing " +
 			"while it renders (`render`), an event handler or timer throwing (`uncaught`), a promise nobody awaited " +
 			"rejecting (`rejection`), or page code reporting one (`reported`). Each names its `plugin` (the first " +
 			"frame in a plugin's page script; `null`: none was, the page's own), `where` it was thrown in that " +
@@ -314,7 +314,7 @@ function listTool(session: SessionId) {
 	return defineTool({
 		name: LIST_TOOL,
 		description:
-			"Lists Pi's plugins as `a-pi-roam plugin list --json` prints them: per plugin its `name`, `title`, `description`, " +
+			"Lists A-Pi's plugins as `a-pi-roam plugin list --json` prints them: per plugin its `name`, `title`, `description`, " +
 			"`origin` (earendil, installed, yours), its `switch` (`required`; `free` with `on` and whether the app or the " +
 			"manifest's default set it; `locked` with `on` and what locks it: pi.json, the device policy, or the base; " +
 			"`null` for a refused or shadowed folder), its `state` (off, off_pending: off but not removed everywhere " +
@@ -404,7 +404,7 @@ function sourceTools(session: SessionId) {
 		defineTool({
 			name: SOURCES_TOOL,
 			description:
-				"Lists Pi's plugin sources (npm packages, git repositories, folders it installed plugins from): each with " +
+				"Lists A-Pi's plugin sources (npm packages, git repositories, folders it installed plugins from): each with " +
 				"where it is listed (added here, pi.json, device policy), its version running, what it asks for when that " +
 				"differs, its plugins, its state (ready, failed and why, pending, missing) and its last update check. Needs " +
 				"Work on This device.",
@@ -430,7 +430,7 @@ function sourceTools(session: SessionId) {
 			description:
 				"Installs a plugin source and rolls its plugins out: `npm:<package>[@<version|range|tag>]`, " +
 				"`git:<host>/<path>[@<ref>]`, a git URL, or an absolute folder (or ~/…). Its server code runs on the " +
-				"server's machine with access to all of this Pi's data: install only what the person asked for. Answers " +
+				"server's machine with access to all of this A-Pi's data: install only what the person asked for. Answers " +
 				'`{ kind: "installed", source, label, outcome, plugins, rollout, switched, restartNeeded }`, `listed` (a ' +
 				"source already), or `refused`/`failed` with why (an error result, as a pending outcome or an owed " +
 				"rollout). `turnOn`: plugins the source's plugins require that are off, turned on after the install " +
@@ -489,7 +489,7 @@ type NewToolAnswer = Static<typeof NewToolAnswer>;
 const NEXT_STEPS =
 	"Next, in a shell in that folder: npm install --ignore-scripts, npm run format, npm run check, npm test, npm run " +
 	'test:page. Read the guide: pi__docs__tools__read({ doc: "pi:writing-plugins" }) (or the file docs/writing-plugins.md in ' +
-	`Pi Roam's folder). Edit, then ${APPLY_TOOL}.`;
+	`A-Pi Roam's folder). Edit, then ${APPLY_TOOL}.`;
 
 /**
  * `new`: a plugin repository in a new folder on the server's machine (`ServerRuntime.newPlugin`), added as a folder
@@ -500,12 +500,12 @@ function newTool(session: SessionId) {
 	return defineTool({
 		name: NEW_TOOL,
 		description:
-			"Creates a new Pi Roam plugin in a new folder on the server's machine and installs it as a plugin source: " +
+			"Creates a new A-Pi Roam plugin in a new folder on the server's machine and installs it as a plugin source: " +
 			"plugin.json, a starter counter kind with a view and two tests, README, CHANGELOG, tsconfig and Biome config, " +
 			"and package.json with the npm metadata people find it by (description, keyword a-pi-roam-plugin, license MIT; " +
 			"add repository once it has a remote, never make one up). " +
 			'Read the guide first: pi__docs__tools__read({ doc: "pi:writing-plugins" }) (or the file docs/writing-plugins.md in ' +
-			"Pi Roam's folder). Then in a shell there: npm install --ignore-scripts, npm run format, npm run check, npm test, " +
+			"A-Pi Roam's folder). Then in a shell there: npm install --ignore-scripts, npm run format, npm run check, npm test, " +
 			"npm run test:page. " +
 			"`folder` is a full path or ~/…, new and outside every plugin root; `name` dot-separated kebab-case parts " +
 			'(acme.reading-list). Answers `{ kind: "made", folder, files, install, lines, failed }`: the folder always, ' +

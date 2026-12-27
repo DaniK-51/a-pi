@@ -38,7 +38,7 @@ export const catalog = {
 		workEnded: "이 세션이 보관되었거나 제거되어 작업이 끝났습니다.",
 		noRecent: "최근 폴더는 사용자에게만 있습니다.",
 		noModelYet: "세션을 시작하려면 ChatGPT, Claude, Copilot 또는 API 키로 로그인하세요.",
-		noModelMember: "아직 모델이 없습니다. 이 Pi의 소유자가 제공자에 로그인해야 합니다.",
+		noModelMember: "아직 모델이 없습니다. 이 A-Pi의 소유자가 제공자에 로그인해야 합니다.",
 		signIn: "로그인",
 		defaultsNote: "새 세션은 이 기본값을 상속합니다. 기존 세션은 현재 설정을 유지합니다.",
 		folderRow: "폴더",

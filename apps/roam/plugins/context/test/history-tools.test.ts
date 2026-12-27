@@ -1,4 +1,4 @@
-// The context tools' history tools and handoff with the real search worker, SQLite and Code Mode, given by Pi's seeded
+// The context tools' history tools and handoff with the real search worker, SQLite and Code Mode, given by A-Pi's seeded
 // context tools: model-context boundaries, scope and incomplete indexing.
 
 import assert from "node:assert/strict";

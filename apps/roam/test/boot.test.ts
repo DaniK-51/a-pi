@@ -1,7 +1,7 @@
-// The boot smoke: a Pi launched as `a-pi-roam` launches it, on a fresh data directory. `a-pi-roam` prints the owner link;
+// The boot smoke: an A-Pi launched as `a-pi-roam` launches it, on a fresh data directory. `a-pi-roam` prints the owner link;
 // the link's page posts its fragment's token to the owner provider, which answers a sign-in token (no cookie set); a
 // client links with that token as its link's second subprotocol, as the page does; `Me` answers the owner's person; a
-// document made by server code in Pi (the boot plugin's command) is readable and writable by the owner. The base's
+// document made by server code in A-Pi (the boot plugin's command) is readable and writable by the owner. The base's
 // routes answer under `/_pi-roam/` and under the old prefix `/_p4/` alike (desktop apps released before the rename ask
 // there, Radius's shell opens `/_p4/sign-in/radius/`), and a sign-out there ends the sign-in.
 
@@ -37,10 +37,10 @@ const OWNER_PATH = "/_pi-roam/sign-in/owner/";
 /** The owner link's route under the base routes' old prefix, served as every base route is there. */
 const OLD_OWNER_PATH = "/_p4/sign-in/owner/";
 
-/** The boot plugin (`test/plugins/boot/`): its command makes a document in Pi by server code. */
+/** The boot plugin (`test/plugins/boot/`): its command makes a document in A-Pi by server code. */
 const BOOT = fileURLToPath(new URL("./plugins/boot/", import.meta.url));
 
-it("signs the owner in through the owner link of a fresh Pi, who reads and writes a document server code made in Pi", async (t) => {
+it("signs the owner in through the owner link of a fresh A-Pi, who reads and writes a document server code made in A-Pi", async (t) => {
 	const home = await temporaryHome("a-pi-roam-boot-");
 	const env = envWithHome(home);
 	const roam = async (...args: string[]) =>
@@ -53,7 +53,7 @@ it("signs the owner in through the owner link of a fresh Pi, who reads and write
 	await mkdir(configDir, { recursive: true, mode: 0o700 });
 	await cp(BOOT, join(configDir, "plugins", "boot"), { recursive: true });
 
-	// `a-pi-roam` starts the Pi and prints its owner link.
+	// `a-pi-roam` starts the A-Pi and prints its owner link.
 	const started = await roam("--port", "0");
 	const printed = /port (\d+)\. Open http:\/\/127\.0\.0\.1:\d+\/_pi-roam\/sign-in\/owner\/#(\S+)$/m.exec(started);
 	assert.ok(printed !== null, started);
@@ -92,7 +92,7 @@ it("signs the owner in through the owner link of a fresh Pi, who reads and write
 		assert.equal((await fetch(`${origin}${prefix}signed-in`, { headers: refused })).status, 401, prefix);
 	}
 
-	// A document made by server code in Pi (Pi's id read from the launched store, see the boot plugin).
+	// A document made by server code in A-Pi (A-Pi's id read from the launched store, see the boot plugin).
 	const store = new DatabaseSync(join(dataDir, "server", "store.sqlite"), { readOnly: true });
 	const pi = (
 		store.prepare(`SELECT workspace FROM "pi.things.store:pi.things.workspaces" WHERE parent = ''`).get() as {

@@ -34,7 +34,7 @@ afterEach(async () => {
 
 describe("a channel's pipe", () => {
 	it("is named by its socket path whatever the letters' case, one name per channel", () => {
-		const server = "C:\\Users\\ann\\AppData\\Local\\Pi\\pis\\default\\server.sock";
+		const server = "C:\\Users\\ann\\AppData\\Local\\A-Pi\\pis\\default\\server.sock";
 		assert.match(pipeOf(server), /^\\\\\.\\pipe\\a-pi-roam-[0-9a-f]{32}$/);
 		assert.equal(pipeOf(server), pipeOf(server.toUpperCase()), "Windows names a file whatever its case");
 		assert.notEqual(pipeOf(server), pipeOf(server.replace("server.sock", "supervisor.sock")));
@@ -90,7 +90,7 @@ describe("a proof", () => {
 		const nonce = newNonce();
 		assert.equal(isProof(proofOf(key, nonce), key, nonce), true);
 		assert.equal(isProof(proofOf(key, nonce), key, newNonce()), false, "another nonce: a replay");
-		assert.equal(isProof(proofOf("b".repeat(64), nonce), key, nonce), false, "another key: not this Pi's holder");
+		assert.equal(isProof(proofOf("b".repeat(64), nonce), key, nonce), false, "another key: not this A-Pi's holder");
 	});
 
 	it("is compared without a throw whatever the length of the line", () => {

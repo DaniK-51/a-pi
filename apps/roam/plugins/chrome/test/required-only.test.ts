@@ -1,8 +1,8 @@
-// A Pi with only the built-ins the base can't run without (`REQUIRED_BUILT_INS`: no app among them), in Chromium (only
+// An A-Pi with only the built-ins the base can't run without (`REQUIRED_BUILT_INS`: no app among them), in Chromium (only
 // when asked: `PI_ROAM_BROWSER_TESTS=1` with `CHROMIUM_BIN`), at the desktop's and the phone's widths: the owner link
 // `a-pi-roam` prints signs the browser in for real; the page then has no app to show and says so, offering its owner
 // "Open Plugins"; that opens the Plugins page with the plugins' rows, and Back returns to the screen with no app. The
-// page reports only the contributions of required plugins to registries of plugins left out. One Pi for the file: the
+// page reports only the contributions of required plugins to registries of plugins left out. One A-Pi for the file: the
 // cases share nothing but the server, each signing a browser of its own in with a fresh owner link.
 
 import assert from "node:assert/strict";
@@ -39,7 +39,7 @@ const REPORTS = [
 /** The screen with no app, with its owner's way to the Plugins page. */
 const NO_APP = present("[data-note='nothingToShow'] [data-open-plugins]");
 
-describe("a Pi with only the plugins it can't run without", { skip: BROWSER_SKIP }, () => {
+describe("an A-Pi with only the plugins it can't run without", { skip: BROWSER_SKIP }, () => {
 	let server: TestServer;
 
 	before(async () => {

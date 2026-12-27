@@ -1,8 +1,8 @@
 // The Preferences section of the person's own modal route: every preference's row (`PreferenceViews`) under its
 // group's heading, each group a list of the kit's rows as on a Settings face, the groups in the order they first come
 // (two plugins naming one group by the same text share it), the rows of no group last. The preference's own component
-// draws its row from its title and line, in a boundary of its own: a failing one leaves the others. The current Pi's
-// owner also sees Start app under This Pi.
+// draws its row from its title and line, in a boundary of its own: a failing one leaves the others. The current A-Pi's
+// owner also sees Start app under This A-Pi.
 
 import type { MessageData } from "@danik-51/a-pi-roam/v1";
 import { RowHeading, RowList, useMessages, useMessageText, useRegistry } from "@danik-51/a-pi-roam/v1/web";

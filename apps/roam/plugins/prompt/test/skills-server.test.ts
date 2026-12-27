@@ -1,8 +1,8 @@
 // The skills kind on the server (`server.ts`, `switches-store.ts`; `kindServer`: the prompt plugin's server facet
-// beside the things plugin's): made by people at Editor, by agents only at Admin; Pi's one, seeded by the plugin with
+// beside the things plugin's): made by people at Editor, by agents only at Admin; A-Pi's one, seeded by the plugin with
 // both switches on; who gets what by rung (a Viewer and the session's own agents Read, giving the switches; Edit adds
 // `set`, a person's at Editor); a make's input setting the switches given; a switch turned reaching every holder live,
-// the other kept; the switches gone with a nearer thing, and kept on disk. Pi's switches from the files
+// the other kept; the switches gone with a nearer thing, and kept on disk. A-Pi's switches from the files
 // (`policy.value`): read as stored, a write of one answered and the other kept.
 
 import assert from "node:assert/strict";
@@ -73,11 +73,11 @@ function makeAs(principal: PiRoamPrincipal, workspace: WorkspaceId): Promise<str
 	);
 }
 
-/** Pi's skills: the one the prompt plugin seeds, once the things layer made it. */
+/** A-Pi's skills: the one the prompt plugin seeds, once the things layer made it. */
 async function pis(): Promise<SkillsId> {
 	const one = await n.host.get(OneThing, { kind: SkillsKind.name }, context);
 	// The seeded thing of the skills kind.
-	return (await until(one.thing, (thing) => thing !== "", within("Pi's skills", context))) as SkillsId;
+	return (await until(one.thing, (thing) => thing !== "", within("A-Pi's skills", context))) as SkillsId;
 }
 
 describe("the skills kind", () => {
@@ -88,7 +88,7 @@ describe("the skills kind", () => {
 		assert.equal(await makeAs(AGENT, s1), "refused needsAdmin", "own agents make skills only at Admin");
 	});
 
-	it("Pi has one, made by the prompt plugin, with both switches on", async () => {
+	it("A-Pi has one, made by the prompt plugin, with both switches on", async () => {
 		const ann = await n.person("Ann");
 		const pi = await pis();
 		assert.equal(await (await n.host.get(Things, {}, context)).nameOf({ thing: pi }, context), "Skills");
@@ -160,7 +160,7 @@ describe("the skills switches", () => {
 	});
 });
 
-describe("Pi's skills switches from the files", () => {
+describe("A-Pi's skills switches from the files", () => {
 	it("read as stored; a write of one answers it and keeps the other", async () => {
 		const skills = await pis();
 		const hooks = await valueHooksOf(n.host, SkillsKind.name);

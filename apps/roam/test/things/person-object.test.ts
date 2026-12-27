@@ -2,7 +2,7 @@
 // (`renamePerson`), an owner holds anyone without it (live as the flag is given or taken), everyone else (another
 // member, a session's agent, the server) is denied; a removed person denies every holder, live. Its info follows the
 // person's row (a rename included); its groups come whole, one row per source in the one row shape (an outside group
-// too), each with its home (its managing workspace, else Pi), and follow memberships live.
+// too), each with its home (its managing workspace, else A-Pi), and follow memberships live.
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
@@ -206,8 +206,8 @@ describe("a person's groups", () => {
 		});
 	});
 
-	// Astra, ERNDL-1723 round 1 (must 3): a member present nowhere opens their group at its home, Pi's id included.
-	it("gives each group row its home: its managing workspace, else Pi's id", async () => {
+	// Astra, ERNDL-1723 round 1 (must 3): a member present nowhere opens their group at its home, A-Pi's id included.
+	it("gives each group row its home: its managing workspace, else A-Pi's id", async () => {
 		const leo = await person("Leo");
 		const pi = (await store.workspaces.children.page({ parent: NO_PARENT }, 1, context)).items[0]!.workspace;
 		const managers = [
@@ -225,7 +225,7 @@ describe("a person's groups", () => {
 			assert.deepEqual(
 				Object.fromEntries(ref.groups.value.rows.map((row) => [row.name, row.home])),
 				{ people: pi, workspace: ids.workspace("w1"), "plugin radius": pi, plugin: pi },
-				"a group row's home is its managing workspace, else Pi",
+				"a group row's home is its managing workspace, else A-Pi",
 			);
 		});
 	});

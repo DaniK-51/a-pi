@@ -3,7 +3,7 @@
 // their session) make none, refused with the fix; at Admin they make one, read its status and tools, and use its tools
 // in its namespace; `configure` sets its alias (its namespace follows) and moves it to another address; a server that
 // asks for a sign-in is asked of a person with `ask_sign_in` (a request of `McpSignInRequest` in the session, naming
-// the server and where the agents reached it: the session for one coming down from Pi, settled by a person's answer),
+// the server and where the agents reached it: the session for one coming down from A-Pi, settled by a person's answer),
 // refused for one that doesn't ask. `read` waits for the first connect of a server the agents hold nowhere (one made
 // at a place off the session's path), which connects only while a call holds it.
 
@@ -221,7 +221,7 @@ describe("asking for a sign-in", () => {
 		}
 	});
 
-	it("asks at a server coming down from Pi, naming the session as where it is held", async () => {
+	it("asks at a server coming down from A-Pi, naming the session as where it is held", async () => {
 		const guarded = await httpMcp();
 		try {
 			guarded.requireBearer("secret");

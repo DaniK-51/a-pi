@@ -133,7 +133,7 @@ export function previousStep(step: TourStep): TourStep | undefined {
 	return TOUR_STEPS[TOUR_STEPS.indexOf(step) - 1];
 }
 
-/** The tour's first step: what a Pi is made of, before its first thing. */
+/** The tour's first step: what an A-Pi is made of, before its first thing. */
 export const FIRST_STEP: TourStep = TOUR_STEPS[0];
 
 /** Whether Back shows on `step`: from the step after the first one on (the provider's). */

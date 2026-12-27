@@ -1,4 +1,4 @@
-// The `PiSettings` registry (target §20): plugin settings rows on Pi's Settings face, for owners. Page-only.
+// The `PiSettings` registry (target §20): plugin settings rows on A-Pi's Settings face, for owners. Page-only.
 
 import type { ComposeContext, RegistryTable } from "@danik-51/a-pi-roam/v1";
 import type { ComponentType } from "react";
@@ -6,8 +6,8 @@ import { collectedByKey } from "./collect.ts";
 import { thingsPlugin } from "./plugin.ts";
 
 /**
- * One settings row, a place registry's entry: its group (`this-pi`, the owners' This Pi; `things`, after Pi's things),
- * its name (`<plugin>.<name>`), its place in its group (the chrome's Plugins 10 and Policy 11 in This Pi; ties in
+ * One settings row, a place registry's entry: its group (`this-pi`, the owners' This A-Pi; `things`, after A-Pi's things),
+ * its name (`<plugin>.<name>`), its place in its group (the chrome's Plugins 10 and Policy 11 in This A-Pi; ties in
  * plugin order) and its component, which draws the row.
  */
 export type PiSetting = {

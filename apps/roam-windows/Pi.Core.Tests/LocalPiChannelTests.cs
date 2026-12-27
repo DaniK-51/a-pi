@@ -1,5 +1,5 @@
 // The channel to a Pi on this PC (LocalPiChannel.cs), against a holder of the server's pipe in the test's process that
-// speaks Pi Roam's lines: the pipe's name and the proof are Pi Roam's own (vectors from `apps/roam/src/local-pipe.ts`),
+// speaks A-Pi Roam's lines: the pipe's name and the proof are A-Pi Roam's own (vectors from `apps/roam/src/local-pipe.ts`),
 // whatever the path's letters' case; a holder that proves itself is asked and answers; one that cannot (a wrong proof,
 // no key written) gets no request; the Pi's origin is its status's port, a starting Pi says so, and an owner link must
 // be on that origin, at the owner's route under `/_pi-roam/` or the old `/_p4/`; no holder at all is no Pi, said at
@@ -23,7 +23,7 @@ public sealed class LocalPiChannelTests
 	[TestInitialize]
 	public void MakeDataDirectory()
 	{
-		directory = Path.Combine(Path.GetTempPath(), "pi-roam-local-pi-" + Guid.NewGuid().ToString("N"));
+		directory = Path.Combine(Path.GetTempPath(), "a-pi-roam-local-pi-" + Guid.NewGuid().ToString("N"));
 		Directory.CreateDirectory(directory);
 	}
 
@@ -34,13 +34,13 @@ public sealed class LocalPiChannelTests
 	public void ThePipesNameAndTheProofArePiRoamsWhateverThePathsCase()
 	{
 		Assert.AreEqual(
-			"pi-roam-8fdd03cec1a75aba3896a42cbe2085e2",
-			LocalPiChannel.PipeName(@"C:\Users\Ann\AppData\Local\Pi\pis\default"));
+			"a-pi-roam-7697262dac0158894efc7b8d04f934ee",
+			LocalPiChannel.PipeName(@"C:\Users\Ann\AppData\Local\A-Pi\pis\default"));
 		Assert.AreEqual(
-			"pi-roam-8fdd03cec1a75aba3896a42cbe2085e2",
-			LocalPiChannel.PipeName(@"c:\users\ann\appdata\local\pi\pis\DEFAULT"));
+			"a-pi-roam-7697262dac0158894efc7b8d04f934ee",
+			LocalPiChannel.PipeName(@"c:\users\ann\appdata\local\a-pi\pis\DEFAULT"));
 		Assert.AreEqual(
-			"94463ca6f8b6f20b1276af294b43b048027b198b48917df0b3b34785e7febc52",
+			"0e3ff62759cf058d8c658661863111622c2ff3c88ce27c2621498f852ce30a27",
 			LocalPiChannel.ProofOf(new string('a', 64), "00112233445566778899aabbccddeeff"));
 	}
 
@@ -119,7 +119,7 @@ public sealed class LocalPiChannelTests
 	[TestMethod]
 	public async Task AnOwnerLinkUnderEitherPrefixIsThePisAndNoOtherRoute()
 	{
-		// Pi Roam names its owner link under `/_pi-roam/`, and serves its routes under the old `/_p4/` too.
+		// A-Pi Roam names its owner link under `/_pi-roam/`, and serves its routes under the old `/_p4/` too.
 		await File.WriteAllTextAsync(Path.Join(directory, "server.key"), Key, TestContext.CancellationToken);
 		string link = "";
 		await using var holder = Holder.Start(directory, Key, request =>
@@ -147,7 +147,7 @@ public sealed class LocalPiChannelTests
 	}
 
 	/// <summary>
-	/// A holder of the pipe of the server on a data directory that speaks Pi Roam's lines: reads a nonce, writes its
+	/// A holder of the pipe of the server on a data directory that speaks A-Pi Roam's lines: reads a nonce, writes its
 	/// proof under its key, and answers each request with what <c>answer</c> gives; one connection after another.
 	/// </summary>
 	sealed class Holder : IAsyncDisposable
@@ -193,7 +193,7 @@ public sealed class LocalPiChannelTests
 					string? request = await reader.ReadLineAsync(stop.Token);
 					if (request is null) continue;
 					await pipe.WriteAsync(Encoding.UTF8.GetBytes(answer(request) + "\n"), stop.Token);
-					// Held until the client read its answer and closed, as Pi Roam's holder ends a connection.
+					// Held until the client read its answer and closed, as A-Pi Roam's holder ends a connection.
 					await reader.ReadLineAsync(stop.Token);
 				}
 			}

@@ -41,7 +41,7 @@ export type PublisherParts = {
 	extraProblems(): readonly ConfigProblem[];
 	/** Called after each publication. */
 	published(publisher: Publisher): void;
-	/** The Pi's own file of this declaration: what a problem about the whole file names. */
+	/** The A-Pi's own file of this declaration: what a problem about the whole file names. */
 	readonly piSource: ConfigSource;
 };
 
@@ -77,7 +77,7 @@ export class Publisher {
 	/** The first state's waiters; made again when an observation failed before it. */
 	#first = Promise.withResolvers<void>();
 	readonly #reports = new Map<string, ConfigReport>();
-	/** Keys the base dropped from the Pi layer at the current generation (`pi.json`'s reporter). */
+	/** Keys the base dropped from the A-Pi layer at the current generation (`pi.json`'s reporter). */
 	#dropped: readonly { readonly at: string; readonly text: string }[] = [];
 
 	constructor(file: ErasedConfigFile, parts: PublisherParts) {
@@ -97,7 +97,7 @@ export class Publisher {
 		return this.#published?.seen;
 	}
 
-	/** The keys dropped from the Pi layer at the current generation. */
+	/** The keys dropped from the A-Pi layer at the current generation. */
 	get dropped(): readonly { readonly at: string; readonly text: string }[] {
 		return this.#dropped;
 	}
@@ -274,7 +274,7 @@ export class Publisher {
 		const pi = this.#layer("pi", seen.layers.pi, problems);
 		this.#published = { seen, problems: extra };
 		this.#changing = false;
-		// The Pi's file's dropped keys: a good read's, the last good one's while it is kept, none once it is gone.
+		// The A-Pi's file's dropped keys: a good read's, the last good one's while it is kept, none once it is gone.
 		const piSource = seen.layers.pi.sources[0]?.outcome;
 		if (piSource === undefined) this.#dropped = [];
 		else if (piSource.kind === "good") this.#dropped = piSource.dropped;

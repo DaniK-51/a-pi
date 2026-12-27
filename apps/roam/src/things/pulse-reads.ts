@@ -1,6 +1,6 @@
 // A value read from the store again at each pulse of the World's: what the World can't keep itself.
 // One read out at a time. A read a pulse came during answers a moment already past, so its answer is dropped and the
-// value read again: a value is never a mix of two moments. Few are held at once (an open move dialog, a new Pi's
+// value read again: a value is never a mix of two moments. Few are held at once (an open move dialog, a new A-Pi's
 // onboarding).
 
 import type { Context, FollowAttachment, FollowObserver, JsonValue } from "@danik-51/a-pi-roam/v1";

@@ -77,8 +77,8 @@ their own entries and tool cards.
 - A pick and a send go out at once, unordered: a send right after a model pick may go to the previous model.
 
 ## More
-The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
 
-`a-pi:sessions` ("The transcript", "Read marks"), `a-pi:target-api` ("Tool cards", "Mentions on the page", "Commands and
+`pi:sessions` ("The transcript", "Read marks"), `pi:target-api` ("Tool cards", "Mentions on the page", "Commands and
 keys"). Related plugins: `pi.sessions` (the conversations it shows), `pi.subagents`, `pi.mentions` (`@`), `pi.prompt`
 (prompt templates), `pi.files` (uploads), `pi.coding` (the session frame).

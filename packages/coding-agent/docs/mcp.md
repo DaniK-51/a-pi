@@ -59,7 +59,7 @@ The format matches other MCP clients:
 }
 ```
 
-Add `"$schema": "https://github.com/DaniK-51/a-pi/schemas/mcp.schema.json"` to `mcp.json` for editor validation and completion. A-Pi keeps unknown fields at load time, so a mistyped field name changes behavior silently; the schema flags it in the editor.
+Add `"$schema": "https://pi.dev/schemas/mcp.schema.json"` to `mcp.json` for editor validation and completion. A-Pi keeps unknown fields at load time, so a mistyped field name changes behavior silently; the schema flags it in the editor.
 
 Stdio servers use `command`, `args`, `env`, and `cwd`. Relative `cwd` values resolve against the session directory. A leading `~/` in `command`, an argument, or `cwd` names the home directory.
 
@@ -172,7 +172,7 @@ A-Pi registers as `a-pi`. Some servers only accept registrations from known clie
 
 The name is only sent when A-Pi registers a client. To register again under a new name, sign out first.
 
-Without `clientId`, A-Pi identifies itself with its Client ID Metadata Document on github.com/DaniK-51/a-pi when the authorization server advertises support for documents and public clients. Otherwise it registers a client dynamically. A client registered before stays in use while its redirect URI matches, until you sign out. With the document, the client ID is `https://github.com/DaniK-51/a-pi/oauth/client.json` with the redirect URI `http://127.0.0.1:<port>/callback`. If the authorization server does not send the `iss` parameter in authorization responses (RFC 9207), A-Pi uses a document and redirect path specific to the MCP server instead: `https://github.com/DaniK-51/a-pi/oauth/<id>/client.json` with `http://127.0.0.1:<port>/callback/<id>`.
+Without `clientId`, A-Pi identifies itself with its Client ID Metadata Document on pi.dev when the authorization server advertises support for documents and public clients. Otherwise it registers a client dynamically. A client registered before stays in use while its redirect URI matches, until you sign out. With the document, the client ID is `https://pi.dev/oauth/client.json` with the redirect URI `http://127.0.0.1:<port>/callback`. If the authorization server does not send the `iss` parameter in authorization responses (RFC 9207), A-Pi uses a document and redirect path specific to the MCP server instead: `https://pi.dev/oauth/<id>/client.json` with `http://127.0.0.1:<port>/callback/<id>`.
 
 A-Pi registers instead of using the document when `clientName` is set or `callbackUrl` is not `/callback` on `localhost` or `127.0.0.1`. Set `clientRegistration` to choose the method: `auto` (default) as described, `dcr` to always register, or `cimd` to always use the document. With `cimd`, sign-in fails if the authorization server does not support documents for public clients. Use `dcr` when the authorization page reports an invalid client:
 
@@ -203,7 +203,7 @@ A-Pi uses that document instead of discovery and trusts it as configured, so onl
 
 ### Send a provider token instead of OAuth
 
-For a server that accepts the credential of a A-Pi [provider](providers.md) — one you sign into with `/login` or configure a key for — set `auth` instead of configuring OAuth:
+For a server that accepts the credential of an A-Pi [provider](providers.md) — one you sign into with `/login` or configure a key for — set `auth` instead of configuring OAuth:
 
 ```json
 {

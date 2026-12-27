@@ -128,7 +128,7 @@ machine running `a-pi-env agent`, reached through a relayed channel:
 const connection = new Connection({
 	transport: async (token, events) => {
 		const socket = await openChannel(); // anything carrying bytes both ways
-		socket.send(JSON.stringify({ type: "a-pi-env", token }));
+		socket.send(JSON.stringify({ type: "pi-env", token }));
 		socket.on("message", (bytes) => events.data(bytes));
 		socket.on("close", () => events.end("channel closed"));
 		return { write: (bytes) => socket.send(bytes), close: () => socket.close() };

@@ -45,7 +45,7 @@ const DEVICE_HELD = {
 	granted: new Set(["work"]),
 } as unknown as HeldThing;
 
-/** The machine part's slot: the holding's machines for the environments plugin's part, named as a Pi names it. */
+/** The machine part's slot: the holding's machines for the environments plugin's part, named as an A-Pi names it. */
 const MACHINES_SLOT = interfaceSlot(Machine.name, "environments");
 
 /** A holding of the fixture's model provider and This device while `held`. */

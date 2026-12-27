@@ -1,7 +1,7 @@
 // The key changes in effect on the page (target §21, "Commands and keys"): the commands plugin's contribution to the
-// base's `KeyRules`, the device policy's and the Pi's `keybindings.json` (`PiKeys`, from the server) and the person's
+// base's `KeyRules`, the device policy's and the A-Pi's `keybindings.json` (`PiKeys`, from the server) and the person's
 // preference `pi.commands.keys`, each per command id. All are followed live while the page runs; the base applies them
-// layer by layer (the plugins' defaults, the device policy's, the Pi's, the person's). Until they first answer, none:
+// layer by layer (the plugins' defaults, the device policy's, the A-Pi's, the person's). Until they first answer, none:
 // the defaults alone. A side that didn't change keeps its map, so a change of one never rebuilds the others.
 
 import { contribute, type FacetHost, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
@@ -16,7 +16,7 @@ export function contributeKeyRules(host: FacetHost<PiRoamPrincipal>): void {
 		const rules = self.writable<KeyRulesValue>(NO_RULES);
 		self.contribute(KeyRules, rules);
 		self.onLive(async (ctx) => {
-			// Both held at once: the Pi's file in the page's first wave, not in one of its own after the person's.
+			// Both held at once: the A-Pi's file in the page's first wave, not in one of its own after the person's.
 			const [mine, file] = await Promise.all([ctx.get(MyPreferences, { key: Keys.name }), ctx.get(PiKeys, {})]);
 			const person = await mine.current.watch(ctx);
 			const pi = await file.keys.watch(ctx);

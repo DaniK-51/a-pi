@@ -1,4 +1,4 @@
-// The tree's writes (`tree.ts`): Pi, the one root, from the first start; a workspace made by server code (its
+// The tree's writes (`tree.ts`): A-Pi, the one root, from the first start; a workspace made by server code (its
 // line with its kind, name and path, no thing row; its maker's Admin row there, a person's (none for agents); a session
 // kind's own agents' Editor row; a leaf parent refused); a thing made with its one place and its maker's Admin row;
 // moved, its place changes and nothing else; removed, it is deleted (its role rows and switches everywhere, then its
@@ -103,7 +103,7 @@ const placesOf = (thing: ThingId) =>
 		.map((row) => String(row.workspace));
 
 describe("the tree", () => {
-	it("starts with Pi, the one root; a workspace is made under one that exists", async () => {
+	it("starts with A-Pi, the one root; a workspace is made under one that exists", async () => {
 		const roots = (await store.workspaces.children.page({ parent: NO_PARENT }, 10, context)).items;
 		assert.deepEqual(
 			roots.map(({ workspace, kind, name }) => [workspace, kind, name]),
@@ -124,7 +124,7 @@ describe("the tree", () => {
 			archivedAt: ids.epochMs(0),
 		});
 		await assert.rejects(plain(ids.workspace("nowhere"), "x"), /no workspace nowhere/);
-		// After a reload of the plugin Pi is still the one root.
+		// After a reload of the plugin A-Pi is still the one root.
 		await w.reload("pi.things", context);
 		const again = await w.host.get(ThingsStore, {}, context);
 		assert.equal((await again.workspaces.children.page({ parent: NO_PARENT }, 10, context)).items.length, 1);
@@ -174,7 +174,7 @@ describe("making, moving and removing a thing", () => {
 		assert.deepEqual(HOOKS, [`making ${thing}`]);
 	});
 
-	it("makes a fixed thing in Pi through the server helper", async () => {
+	it("makes a fixed thing in A-Pi through the server helper", async () => {
 		const things = await w.host.get(Things, {}, context);
 		const made = await makeThing(
 			things,
@@ -185,17 +185,17 @@ describe("making, moving and removing a thing", () => {
 		assert.equal(await refusal(things.remove(made, context)), "invalid fixedStays");
 	});
 
-	it("refuses a fixed make outside Pi, with a key, or on behalf of a caller", async () => {
+	it("refuses a fixed make outside A-Pi, with a key, or on behalf of a caller", async () => {
 		const things = await w.host.get(Things, {}, context);
 		const team = await plain(pi, "Team");
 		const args = { kind: Board.name, workspace: pi, name: "Board", input: {}, by: BY };
 		const key = "kept";
 		await things.make({ ...args, key }, context);
-		const refused = /a fixed make requires server code, Pi as its workspace, and no key/;
+		const refused = /a fixed make requires server code, A-Pi as its workspace, and no key/;
 		await assert.rejects(
 			things.make({ ...args, workspace: team, fixed: true }, context),
 			refused,
-			"fixed outside Pi",
+			"fixed outside A-Pi",
 		);
 		await assert.rejects(things.make({ ...args, key, fixed: true }, context), refused, "fixed with a key");
 		const { person } = await store.machineOwner({}, context);

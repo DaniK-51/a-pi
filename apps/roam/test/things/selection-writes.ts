@@ -230,7 +230,7 @@ export class Writer {
 		const live = this.#live();
 		const { workspaces, containers, leaves, things, persons, groups } = live;
 		const most = this.#sizes;
-		// Pi is the first made: never moved, archived or removed.
+		// A-Pi is the first made: never moved, archived or removed.
 		const below = workspaces.filter((i) => i !== 0);
 		const leaving = persons.filter((i) => i >= most.staying);
 		const givers = things.filter((i) => this.#givers.has(i));

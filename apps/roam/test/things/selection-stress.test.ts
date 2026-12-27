@@ -1,5 +1,5 @@
 // People's Selections of things on a real server under a storm of writes (target §14, "Selections"): persons, each a
-// client over a WebSocket of its own as a page is, hold their lists under Pi whole while several writers at once give
+// client over a WebSocket of its own as a page is, hold their lists under A-Pi whole while several writers at once give
 // and take roles, move, archive and remove what is in them, as fast as the store takes it (`selection-writes.ts`). Now
 // and then the writers stop: every client's list then equals one a World made afresh would show that person, and a
 // person not present has none. At the end the lists are let go: the World holds nothing for them, the heap is back to
@@ -105,7 +105,7 @@ it(
 			for (let i = 0; i < setupsOf(SIZES); i++) await run(writes, writer.setup(i), NOTHING_OUTSIDE);
 			const people = writes.made.persons.slice(1, VIEWERS + 1);
 			assert.equal(people.length, VIEWERS);
-			/** Gives those not present at Pi, whose lists end there, a role again. */
+			/** Gives those not present at A-Pi, whose lists end there, a role again. */
 			const invite = async () => {
 				for (const person of people)
 					if (!present(engine, person)) {
@@ -219,7 +219,7 @@ it(
 	},
 );
 
-/** Whether `person` is present at Pi now: who may hold a list there. */
+/** Whether `person` is present at A-Pi now: who may hold a list there. */
 function present(engine: Engine, person: PersonId): boolean {
 	return engine.rules.presentAt(engine.pi, engine.rules.who({ kind: "person", person }));
 }

@@ -92,7 +92,7 @@ const RoleRow = obj({
 			"the place it is set at.",
 	),
 	here: described(bool(), "Whether they have a row of their own here: what `unset_role` removes."),
-	owner: described(bool(), "An owner of this Pi: Admin everywhere, which no tool changes."),
+	owner: described(bool(), "An owner of this A-Pi: Admin everywhere, which no tool changes."),
 });
 
 /** The plugin roles offered at a place or on a thing there, by name, for each audience. */

@@ -7,7 +7,7 @@
 // default Pi comes up (the app attached to it or started it), as the app becomes active (the person coming back from
 // the browser's sign-in) and as a menu opens: Sign In to Radius… while it is signed out (also while a sign-in is under
 // way, or the Pi must sign in again), "Signed in to Radius · <organization>" with Sign Out of Radius while it is signed
-// in, both disabled while the default Pi does not answer or has no Radius commands (an older Pi Roam), or before the
+// in, both disabled while the default Pi does not answer or has no Radius commands (an older A-Pi Roam), or before the
 // first answer. Sign In to Radius… is the browser's (BrowserSignIn.swift), no part of the table; Sign Out of Radius
 // runs `radius-logout` once the person confirmed it (the model's), its answer the account.
 //

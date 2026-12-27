@@ -113,7 +113,7 @@ switches it, nor `manage`, which keeps the value it had; no place hides or overr
   sent still arrive, and pending deliveries resume after a restart. A script's call after the switch is refused.
 
 ## More
-The page-side extension points of this plugin and every other, with code: `a-pi:ui-extension-points`.
+The page-side extension points of this plugin and every other, with code: `pi:ui-extension-points`.
 
-`a-pi:target-api` ("Subagents" in "9. Sessions and the agent thing"), `a-pi:sessions` ("Subagents on A"). Related plugins:
+`pi:target-api` ("Subagents" in "9. Sessions and the agent thing"), `pi:sessions` ("Subagents on A"). Related plugins:
 `pi.sessions` (the agent thing holding them), `pi.transcript` (their transcripts and composers), `pi.harness`.

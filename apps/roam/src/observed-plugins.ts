@@ -171,7 +171,7 @@ export class ObservedPlugins implements Plugins {
 
 	/** Starts the one watch of Chord's marks, each value given on with its base files compared. */
 	async #followMarks() {
-		// Chord's marks are `PluginMarks`' JSON (its plugin names the discovery's, entering Pi Roam here): its readonly
+		// Chord's marks are `PluginMarks`' JSON (its plugin names the discovery's, entering A-Pi Roam here): its readonly
 		// arrays are values never changed once given. Stopped at the close.
 		const watch = await (this.#inner.state as Watchable<ChordMarks>).watch(BACKGROUND_CONTEXT);
 		const value = new FollowedValue(await this.#withCodeChanges(watch.value));
@@ -524,7 +524,7 @@ function sameMarks(a: PluginMarks, b: PluginMarks): boolean {
 	);
 }
 
-/** Chord's marks, as `PluginMarks`' JSON has them: all but Pi Roam's `restart`. */
+/** Chord's marks, as `PluginMarks`' JSON has them: all but A-Pi Roam's `restart`. */
 type ChordMarks = Omit<PluginMarks, "restart">;
 
 /** The plugins whose install only a restart loads (`restartOnly`), by Chord name, and the discovery judged. */
@@ -622,7 +622,7 @@ function servedPlugins(scripts: readonly PluginScript[]): string[] {
 /** The plugins of `scripts` whose build failed, with its errors as the web step reports them. */
 function failedBuilds(scripts: readonly PluginScript[]): FailedPlugin[] {
 	return scripts.flatMap(({ plugin, built }) =>
-		// A script names the plugin it was built of: a plugin's name enters Pi Roam here.
+		// A script names the plugin it was built of: a plugin's name enters A-Pi Roam here.
 		built.kind === "failed" ? [{ plugin: plugin.name as PluginPath, lines: [...built.errors] }] : [],
 	);
 }

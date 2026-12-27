@@ -1,6 +1,6 @@
-// The terminals host (`host.ts`, `running.ts`), on Pi Roam's real server with This device in the mode the process's
+// The terminals host (`host.ts`, `running.ts`), on A-Pi Roam's real server with This device in the mode the process's
 // `PI_ROAM_LOCAL_PI_ENV` picks (both run it), through this machine's a-pi-env daemon. Pins: a terminal opens at the
-// session's location as a kept terminal of the Pi's scope, numbered in the session, its screen published; its output
+// session's location as a kept terminal of the A-Pi's scope, numbered in the session, its screen published; its output
 // reaches an attaching page as a snapshot, then live; a restart of the server keeps the program running and shows the
 // same screen, reattached from the start; a program that ended while the server was away keeps its exit code, one whose
 // kept terminal is gone ends with none; an ended program keeps its screen (its last title) until its row goes; a close
@@ -119,7 +119,7 @@ describe("opening", () => {
 	describe("on the file's server", () => {
 		onSharedServer();
 
-		it("starts a kept terminal of the Pi's scope at the session's location, numbered, its screen shown", async () => {
+		it("starts a kept terminal of the A-Pi's scope at the session's location, numbered, its screen shown", async () => {
 			const terminal = await open();
 			const [kept] = await keptIn(w);
 			assert.deepEqual(kept?.tag, {

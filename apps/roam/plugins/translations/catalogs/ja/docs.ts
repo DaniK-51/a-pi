@@ -8,7 +8,7 @@ export const catalog = {
 	locale: "ja",
 	messages: {
 		kindTitle: "ドキュメント",
-		toolsNote: "エージェントはPi Roamとそのプラグインのドキュメントを参照できます。",
+		toolsNote: "エージェントはA-Pi Roamとそのプラグインのドキュメントを参照できます。",
 		toolsHidden: "ここでは無効：ここと下位のエージェントにはドキュメントツールが提供されません。",
 		toolList: "ドキュメントと概要の一覧",
 		toolRead: "ドキュメントとセクションの読み取り",

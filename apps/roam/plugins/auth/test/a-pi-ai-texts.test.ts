@@ -90,7 +90,10 @@ describe("a-pi-ai's texts, site by site", () => {
 		assert.deepEqual(optionOf("Bearer token"), { kind: "theirs", text: "Bearer token" });
 		assert.deepEqual(noteOf("Finishing the sign-in…"), { kind: "theirs", text: "Finishing the sign-in…" });
 		assert.equal(
-			failureOf("Pi couldn't complete the server's sign-in. A pasted address must be the whole address.", "address"),
+			failureOf(
+				"A-Pi couldn't complete the server's sign-in. A pasted address must be the whole address.",
+				"address",
+			),
 			undefined,
 		);
 	});
@@ -173,7 +176,7 @@ describe("a failure's text leaving the server", () => {
 	});
 });
 
-describe("a a-pi-ai failure no rule takes, as it leaves the server", () => {
+describe("an a-pi-ai failure no rule takes, as it leaves the server", () => {
 	it("is general words with at most the status it held, never its text (Astra)", () => {
 		for (const [said, sent] of [
 			[`418 I'm a teapot ${SECRET}`, "HTTP 418"],

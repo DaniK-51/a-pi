@@ -27,15 +27,15 @@ after 1, 2, 4, 8 and 16 s, then it gives up), the
 | `stall-watch.ts` | `a-pi-roam server`'s watch on its own event loop: a check 5 s late or more is logged |
 | `renamed-env.ts` | the environment variables people set, by their names before the rename to A-Pi Roam (`P4_RADIUS_GATEWAY`, ...): no longer read; each one set gives a warning line at `a-pi-roam server`'s start naming the `PI_ROAM_*` variable that took its place, its value never read |
 | `local-socket.ts`, `local-pipe.ts` | `server.sock`, `supervisor.sock`: each a lock and the command's channel; the short link a socket path too long is bound and connected through (`socketAddress`, `shortLink`); on Windows each a named pipe whose holder proves itself (`local-pipe.ts`) |
-| `files.ts` | a A-Pi's directories by kind (`PiDirs`: config, data, state, cache where the platform puts each, `piDirsOn`, or `--dir`'s one), private modes, the config folder's and plugin roots' checks (`checkConfigDir`, `checkPluginRoots`), the port a A-Pi picked (`<data>/port.json`), `openPrivateStore`, `writePrivate`, the staged data a start takes (`takeStaged`) |
-| `config/` | the config reader (target §28): `openConfig` before the server starts, one publisher per declared file (`publisher.ts`: settle, generations, held values), each observation walking and reading every source (`observation.ts`, `walk.ts`, `trust.ts`, `formats.ts`, `os-policy.ts`), the watch plan on Chord's file watcher (`watch-plan.ts`), `pi.json`'s schemas and rules (`a-pi-config.ts`), what may be shown (`display.ts`), the declarations and `configFile` (`config-file.ts`, `/v1/server`), where a value came from (`config-origin.ts`) |
+| `files.ts` | an A-Pi's directories by kind (`PiDirs`: config, data, state, cache where the platform puts each, `piDirsOn`, or `--dir`'s one), private modes, the config folder's and plugin roots' checks (`checkConfigDir`, `checkPluginRoots`), the port an A-Pi picked (`<data>/port.json`), `openPrivateStore`, `writePrivate`, the staged data a start takes (`takeStaged`) |
+| `config/` | the config reader (target §28): `openConfig` before the server starts, one publisher per declared file (`publisher.ts`: settle, generations, held values), each observation walking and reading every source (`observation.ts`, `walk.ts`, `trust.ts`, `formats.ts`, `os-policy.ts`), the watch plan on Chord's file watcher (`watch-plan.ts`), `pi.json`'s schemas and rules (`pi-config.ts`), what may be shown (`display.ts`), the declarations and `configFile` (`config-file.ts`, `/v1/server`), where a value came from (`config-origin.ts`) |
 | `server.ts`, `worker.ts` | the bootstraps: socket or session lock, store, host, plugins, the route, `ServerRuntime`, `WorkerRuntime` |
 | `app.ts` | `PiRoamPrincipal`, `callerKey`, `API`, `KINDS` (facet kinds and their host packages), the base's addresses (`SIGN_OUT_PATH`, `INVITE_PATH`, under `BASE_PREFIX`; `OLD_BASE_PREFIX`, where every base route is served too, `src/base-routes.ts`, `install.md`, "Open") |
 | `things/` | the things layer: kinds, workspaces, people and groups, ticks, the World, lists, records bound to things, and the page's registries, view host and view order; the core facets `pi.things` on the server and the page ([things.md](things.md)) |
 | `api/v1/shared/ids.ts`, `api/v1/testing/test-ids.ts` | the typed ids (`WorkspaceId`, `SessionId`, `ThingId`, keys, `KindName`, `EpochMs` with `epochNow`, `epochPlus`, `epochOf` and `NO_TIME`, `FolderPath`, `WorkspacePath`, `ViewId`, `PI_WORKSPACE`; target §2) and the tests' `ids` (`/v1/testing`) |
 | `api/v1/shared/full-paths.ts` | full paths on a machine by its system's rules (POSIX's, Windows'), picked by a path's own spelling: the wire's patterns (`FULL_PATH_PATTERN`, a `TypedPath`'s; `PLACED_PATH_PATTERN`, a `FolderPath`'s: joined as its system joins one), taking a path apart and joining it, its folder, its names below a folder, its words from home, its segments in an address; the page, the server and the worker take paths apart alike |
 | `placed-folder.ts` (`placedFolder`, `/v1/server`), `api/v1/shared/ids.ts` (`mintedFolder`) | the one minting point of a placed folder: a typed path as its machine spells it, through its environment (`canonicalPath`, a folder there), joined; `FolderPath`'s only cast is `mintedFolder`'s (also the base's home, and `/v1/testing`'s `ids.folder`, a test's stand-in that asks no machine: a test realpaths its folder first); `scripts/check-machine-paths.ts` holds the code to it |
-| `shipped-docs.ts` (`SHIPPED_DOCS`, `statShippedDoc`, `readShippedDoc`, `/v1/server`) | the base's docs agents read, `a-pi:<topic>` (the docs plugin's tools): the overview `docs/a-pi-roam.md`, the plugin guides, the guides they link and the references (`target-api`, `things`, `sessions` read by section only); each file in `package.json`'s `files`, read through the plugin-file reader at A-Pi Roam's own folder (a doc answered whole within a plugin text's bound, `PLUGIN_TEXT_MAX`; a section-only one read as large as it is, `readOwnFile`, its sections each within that bound; `readShippedDocAt` and the reader's `readPluginFileAt` give the text with the path it was read at, from one open); a topic not in the list reads nothing. A shipped doc stands alone: its relative links name shipped files only, the rest are repository addresses (`test/shipped-docs.test.ts`) |
+| `shipped-docs.ts` (`SHIPPED_DOCS`, `statShippedDoc`, `readShippedDoc`, `/v1/server`) | the base's docs agents read, `pi:<topic>` (the docs plugin's tools): the overview `docs/a-pi-roam.md`, the plugin guides, the guides they link and the references (`target-api`, `things`, `sessions` read by section only); each file in `package.json`'s `files`, read through the plugin-file reader at A-Pi Roam's own folder (a doc answered whole within a plugin text's bound, `PLUGIN_TEXT_MAX`; a section-only one read as large as it is, `readOwnFile`, its sections each within that bound; `readShippedDocAt` and the reader's `readPluginFileAt` give the text with the path it was read at, from one open); a topic not in the list reads nothing. A shipped doc stands alone: its relative links name shipped files only, the rest are repository addresses (`test/shipped-docs.test.ts`) |
 | `applying.ts`, `apply-records.ts`, `base-code.ts`, `observed-plugins.ts`, `plugin-failures.ts` | the apply path, its record, base-change detection, the plugins view |
 | `page-plugins.ts`, `page-plugins-server.ts`, `web/page-plugins.ts` | the owner's pages' reports of web facets that failed to load there, into the plugins view's failures |
 | `page-errors.ts`, `page-errors-server.ts`, `page-errors-store.ts`, `web/page-errors.ts`, `api/v1/shared/report-sink.ts` | the errors signed-in people's pages hit while they run (render errors, uncaught errors and rejections, `reportError`): collected by the page's entry, mapped on the server to their plugins' files through the published scripts (Chord's `pagePosition`), kept in memory as the plugins view's `pageErrors` (target-api §21) |
@@ -53,12 +53,12 @@ person's phone and laptop are one caller. What someone may do, being the owner i
 The route to workers (`admitRoute`) lets the server in, never a worker, and a person by `SessionAccess`
 ([sessions.md](sessions.md)).
 
-## The command, its sockets, a A-Pi's directories
+## The command, its sockets, an A-Pi's directories
 
-- **A A-Pi's directories** (`files.ts`): config (`pi.json` and the other config files, read by the config reader and
+- **An A-Pi's directories** (`files.ts`): config (`pi.json` and the other config files, read by the config reader and
   never written, target §28, the commands plugin's `keybindings.json` among them; the owner's plugin root; a logical
   path, never made real or made), data (stores,
-  sign-ins, sockets, the port a A-Pi picked at its first start without a declared one, `port.json`:
+  sign-ins, sockets, the port an A-Pi picked at its first start without a declared one, `port.json`:
   `ServerRuntime.dataDir`), state (the log: `stateDir`), cache (`cacheDir`), each where the platform puts that kind
   (`piDirsOn`: Apple's folders on macOS, the XDG base directories elsewhere; the config in `a-pi/server/<name>`, the rest
   in `a-pi/pis/<name>`), or one directory with `--dir`, and its plugin roots, resolved once (`PiDirs.plugins`): its
@@ -81,7 +81,7 @@ The route to workers (`admitRoute`) lets the server in, never a worker, and a pe
   The layout is shared by every A-Pi tool and stated once in a-pi-env's `docs/paths.md`; its fixture
   `docs/platform-paths.json` pins `piDirsOn` (`test/files.test.ts`). On macOS no variable is read: the Mac app,
   started from Finder, would not see them. The supervisor's server opens the real paths the command resolved
-  (`PI_ROAM_PI_DIRS`), also after a crash. A A-Pi in `~/.a-pi/p4/<name>` is moved into this layout by hand (README).
+  (`PI_ROAM_PI_DIRS`), also after a crash. An A-Pi in `~/.pi/p4/<name>` is moved into this layout by hand (README).
 - **Private directories:** every open makes the data, state and cache directories 0700 (files 0600) and refuses the
   home directory, a root, another user's, a parent others may change, and for the data directory a path too long for
   its sockets even through a short link (`checkSocketPaths`). The config directory, the plugin roots and the folders
@@ -125,24 +125,24 @@ The route to workers (`admitRoute`) lets the server in, never a worker, and a pe
   when the plugin's longest socket path fits there, else on macOS the same name in the user's temporary folder (a Nix
   shell's `TMPDIR` is long), each plugin with a copy of it (`socketFolder`); `packages/env/docs/paths.md`, "Short paths
   for sockets", lists them.
-- **`a-pi-roam list`** lists the Pis of this machine (`pis()`: the folders with a A-Pi's name in the Pis' data folder) that
+- **`a-pi-roam list`** lists the A-Pis of this machine (`pis()`: the folders with an A-Pi's name in the A-Pis' data folder) that
   started once (their data folder holds `server/`) or whose sockets something holds, by name: state, port, data directory. Its states
   (`PiState`, `stateOf`) are `running`, `starting`, `stopped`, `notAnswering`, `supervisorNotAnswering`, `unproven` and
   `supervisorUnproven` (a process holding the server's or the supervisor's channel could not prove it is this A-Pi's),
-  and `unknown` for a A-Pi `a-pi-roam` could not ask (its data directory not private, an answer it does not understand: the
+  and `unknown` for an A-Pi `a-pi-roam` could not ask (its data directory not private, an answer it does not understand: the
   error where the directory goes). The text says each by its label (`STATE_LABELS`: "not answering", …), free to change.
-  `--json` prints the same Pis in the same order as one object for programs, version 1, its states the codes, stable: `{
-  "v": 1, "pis": [{ "name", "state", "port"?, "dataDir" }] }`, `port` left out while a A-Pi has none (the text's `-`); an
+  `--json` prints the same A-Pis in the same order as one object for programs, version 1, its states the codes, stable: `{
+  "v": 1, "pis": [{ "name", "state", "port"?, "dataDir" }] }`, `port` left out while an A-Pi has none (the text's `-`); an
   `unknown` A-Pi is `{ "name", "state": "unknown", "dataDir", "error" }`, its error made well formed (an answer quoted in
   it is cut at a length, which can split a character: valid JSON has no lone surrogate); no A-Pi, `"pis": []`. `dataDir`
-  is the data directory's real path once `existingDataDir` accepted it (also for a A-Pi that fails after, its picked port
+  is the data directory's real path once `existingDataDir` accepted it (also for an A-Pi that fails after, its picked port
   malformed), else the path as built from the name: a directory it resolved and then refused (not private), its error
-  naming the real path. No Pis' data folder is no A-Pi; one `a-pi-roam` cannot read fails the command (exit 1), as text and
+  naming the real path. No A-Pis' data folder is no A-Pi; one `a-pi-roam` cannot read fails the command (exit 1), as text and
   as JSON: an empty list would say every A-Pi is gone.
 - **`a-pi-roam stop`** asks `stop`; past `--wait` (10 s, `STOP_MS` in `src/bin.ts`) it kills the server, supervisor and
   workers still running. It asks the supervisor, which ends its server by `SIGTERM`; on Windows, where every signal ends
   a process at once, it asks a running server itself, whose clean exit ends the supervisor too.
-- **`a-pi-roam restart`** puts this command's build in place of whatever build runs: the one way a A-Pi moves to a new
+- **`a-pi-roam restart`** puts this command's build in place of whatever build runs: the one way an A-Pi moves to a new
   version, for the installers, the Mac app and a person alike. It checks first ("Apply and restart"), then hands the
   stop and the start to a **helper**, a detached process of this build (`src/hand-over.ts`), waits for it and prints
   what a start prints. Why a helper: an agent told to update A-Pi runs `a-pi-roam restart` in its own shell, the stop ends
@@ -154,7 +154,7 @@ The route to workers (`admitRoute`) lets the server in, never a worker, and a pe
   helper prints to the server's log. A restart replaces one server, the one that ran as it was asked (`holdersOf`: its
   supervisor's and its own pid; nobody who says who runs the A-Pi, no restart): helpers of one A-Pi take turns (a process
   lock), and one whose target is gone does nothing. So of two restarts at once the second's command takes the first's
-  server, or fails if that is another build's or listens elsewhere than it asked, and a A-Pi stopped meanwhile stays
+  server, or fails if that is another build's or listens elsewhere than it asked, and an A-Pi stopped meanwhile stays
   stopped. `--replacing <pid>` names the server, for a caller that looked at it first (the Mac app). With no listen flag
   the new server listens as the old one was told to (`--port`, `--host`, `--public-host`, from the supervisor's
   `command`; an earlier build's doesn't say); with one given, only as the flags say. The page's Restart and the agents'
@@ -163,15 +163,15 @@ The route to workers (`admitRoute`) lets the server in, never a worker, and a pe
   repository (`src/plugin-kit/`): the folder as typed checked, the target checked against every A-Pi's plugin roots, then,
   by the server's status, the running A-Pi's control plugin asked (`plugin-new`: `ServerRuntime.newPlugin`, then the
   sources' add), or made in the command's process when none runs (`--release`: always, against a local release's tarballs).
-  **`a-pi-roam plugin check [<folder>] [--json]`** checks a repository's files against the rules a A-Pi holds it to, no A-Pi
+  **`a-pi-roam plugin check [<folder>] [--json]`** checks a repository's files against the rules an A-Pi holds it to, no A-Pi
   asked (`checkPluginRepository`).
 - **`a-pi-roam migrate [--dry-run]`** converts a stopped A-Pi's data from the last build before the first release's reset
   to version 1 (main at `4b44326bab`): a checked copy swapped in, the old data kept as `<data>.pre-reset-<time>`
-  (`src/migrate/`, [migrate.md](migrate.md)). A start refuses a A-Pi still in that build's shape and names the command.
+  (`src/migrate/`, [migrate.md](migrate.md)). A start refuses an A-Pi still in that build's shape and names the command.
 - **`a-pi-roam login [--radius | --link]`** gets a person into the A-Pi, started unless it runs (`src/login-command.ts`). It
-  asks how on a terminal (`src/terminal-menu.ts`, the installer's keys) unless a flag says; a A-Pi signed in to Radius asks
+  asks how on a terminal (`src/terminal-menu.ts`, the installer's keys) unless a flag says; an A-Pi signed in to Radius asks
   whether to keep that account (the A-Pi's address, as a QR code too) or to sign in again. Without a terminal a flag is
-  needed, except for a A-Pi signed in already, which keeps its account. `--link` makes a fresh owner link (`owner-link`) and
+  needed, except for an A-Pi signed in already, which keeps its account. `--link` makes a fresh owner link (`owner-link`) and
   asks nothing about Radius. `--radius` signs in through the Radius plugin's `radius-login`, remote access included: the
   device code is printed with its address and, on a terminal wide enough, as a QR code (`src/terminal-qr.ts`), a new one
   when it runs out; then the A-Pi's address at Radius once it is online. The command gives each sign-in an id and follows
@@ -184,12 +184,12 @@ The route to workers (`admitRoute`) lets the server in, never a worker, and a pe
   `radius-status` and `radius-login`, the device code printed; or a folder on a machine: the owner's machines read by
   `backup-machines` as the owner's picker lists them, a Radius sign-in offered first so the owner's Radius machines
   come, and "connect another…" printing the owner link for the page's make form, an SSH host's test and install being
-  the SSH plugin's), lists the Pis there, newest first, each by its machine, when it last backed up, its sessions and
+  the SSH plugin's), lists the A-Pis there, newest first, each by its machine, when it last backed up, its sessions and
   its device id, and asks whose (`--device`, else the only one), then the backup plugin's
   `backup-list` and `backup-restore` (`plugins/backup/commands.ts`) restore it; the server restarts into it and the
   restored owner's link is printed. The command calls them by name over the A-Pi's socket (`ServerCommands`): the base
   imports no plugin's module. With `--from` the command first refuses a data directory that holds anything: it makes
-  a new A-Pi only (a A-Pi with no session yet may hold projects, documents, people and settings).
+  a new A-Pi only (an A-Pi with no session yet may hold projects, documents, people and settings).
 - **Failures:** one nobody awaits goes to `reportError` (stderr; `<state directory>/logs/server.log` for a background
   server).
   `storage_failed` closes the server, which exits non-zero; the supervisor starts it again.
@@ -786,7 +786,7 @@ Under `apps/roam/`:
 | an API name | `target-api.md` §2, `test/entry-points.test.ts`, `test/api.test.ts` |
 | release, worker flags | `src/install.ts`, `test/release/release.test.ts` |
 | what a release loads late (a-pi-ai's OAuth flows, Bedrock) | `src/api/v1/shared/providers.ts`, `test/plugins/probe/late-loads.ts`, `test/release/release.test.ts` |
-| where a a-pi-env daemon comes from | `src/daemons.ts`, `test/daemons.test.ts`, `scripts/release-local.ts` (`missingDaemons`) |
+| where an a-pi-env daemon comes from | `src/daemons.ts`, `test/daemons.test.ts`, `scripts/release-local.ts` (`missingDaemons`) |
 | the harness | `src/api/v1/testing.ts` and `src/api/v1/testing/`, `test/{topology,support,until,copied,mutate,mutations}.ts` |
 | component tests | `src/api/v1/testing-component.ts`, `src/api/v1/testing/in-page/` (`component-page.tsx`, then `stage.ts`, `run-in-page.ts`), `test/component-tests.test.ts` |
 | the page base | [page.md](page.md); `src/web/page.tsx`, `page-facet.ts`; `src/api/v1/web/{route,links,page-history,sheet,popup,viewport,held}.ts` |

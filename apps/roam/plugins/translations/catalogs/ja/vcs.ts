@@ -18,7 +18,7 @@ export const catalog = {
 		loading: "読み込み中…",
 		refresh: "更新",
 		nowhere: "この会話はどのフォルダーでも作業していないため、表示する変更はありません。",
-		noRepository: (folder: string) => `${folder}は、このPiが読み取れるリポジトリ内にありません。`,
+		noRepository: (folder: string) => `${folder}は、このA-Piが読み取れるリポジトリ内にありません。`,
 		noBackend: "バージョン管理のプラグインが有効になっていません。プラグインページでGitを有効にしてください。",
 		branchBase: (base: string) => `→ ${base}`,
 		detached: "デタッチ状態",

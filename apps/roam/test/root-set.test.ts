@@ -24,7 +24,7 @@ import { NO_PLUGIN_POLICY, type PluginPolicy } from "../src/plugin-policy.ts";
 import { type LinkedSource, type LinkedSources, RootMoved, type RootSetInput, rootSetOf } from "../src/root-set.ts";
 import { collected } from "./until.ts";
 
-const ADMIN_FILE: ConfigSource = { kind: "file", path: "/etc/pi/pi.json" };
+const ADMIN_FILE: ConfigSource = { kind: "file", path: "/etc/a-pi/pi.json" };
 
 const ACME: PluginPolicy = {
 	...NO_PLUGIN_POLICY,
@@ -67,7 +67,7 @@ function input(policy: PluginPolicy, links: () => LinkedSources, overrides: Part
 		shipped: [{ path: "/p4/plugins" }],
 		installed: false,
 		tested: [],
-		ownRoots: ["/home/ana/.config/pi/server/default/plugins", "/home/ana/.config/pi/plugins"],
+		ownRoots: ["/home/ana/.config/a-pi/server/default/plugins", "/home/ana/.config/a-pi/plugins"],
 		sourcesRoot: "/data/plugin-sources",
 		links,
 		...overrides,
@@ -106,13 +106,13 @@ describe("the roots", () => {
 			{ path: "/opt/acme/pi-plugins", origin: "installed", required: true },
 			{ path: "/data/plugin-sources", origin: "per_plugin", required: false },
 			{
-				path: "/home/ana/.config/pi/server/default/plugins",
+				path: "/home/ana/.config/a-pi/server/default/plugins",
 				origin: "yours",
 				required: false,
 				layer: "own",
 				stack: "owner",
 			},
-			{ path: "/home/ana/.config/pi/plugins", origin: "yours", required: false, layer: "shared", stack: "owner" },
+			{ path: "/home/ana/.config/a-pi/plugins", origin: "yours", required: false, layer: "shared", stack: "owner" },
 		]);
 	});
 
@@ -153,7 +153,7 @@ describe("the roots", () => {
 		]);
 	});
 
-	it("give a test server's one owner root the Pi's own layer", () => {
+	it("give a test server's one owner root the A-Pi's own layer", () => {
 		const { list } = sourcesList([]);
 		const set = rootSetOf(input(NO_PLUGIN_POLICY, list, { ownRoots: ["/data/plugins"] }));
 		assert.deepEqual(set.roots.at(-1), {
@@ -179,7 +179,7 @@ describe("sourceOf and originOf", () => {
 		});
 		assert.equal(set.originOf(plugin("/opt/acme/pi-plugins", "tools")), "installed");
 		assert.deepEqual(set.sourceOf(plugin("/t", "probe")), { kind: "tested" });
-		const own = "/home/ana/.config/pi/plugins";
+		const own = "/home/ana/.config/a-pi/plugins";
 		assert.deepEqual(set.sourceOf(plugin(own, "mine")), { kind: "own_folder", root: own });
 		assert.equal(set.originOf(plugin(own, "mine")), "yours");
 	});
@@ -229,9 +229,9 @@ describe("problemSource", () => {
 		assert.equal(set.problemSource(problem("/opt/acme/pi-plugins", "tools"))?.kind, "admin");
 		assert.equal(set.problemSource(problem("/data/plugin-sources", "npm-tools-aaaaaaaaaaaaa"))?.kind, "admin");
 		assert.equal(set.problemSource(problem("/data/plugin-sources")), undefined);
-		assert.deepEqual(set.problemSource(problem("/home/ana/.config/pi/plugins", "mine")), {
+		assert.deepEqual(set.problemSource(problem("/home/ana/.config/a-pi/plugins", "mine")), {
 			kind: "own_folder",
-			root: "/home/ana/.config/pi/plugins",
+			root: "/home/ana/.config/a-pi/plugins",
 		});
 		assert.equal(set.problemSource(problem("/elsewhere", "x")), undefined);
 		// After a flip the link names an owner's source.
@@ -360,7 +360,7 @@ describe("resolve", () => {
 		);
 	});
 
-	it("takes the owner's two roots at one folder as one stack's, the Pi's own first", async (t) => {
+	it("takes the owner's two roots at one folder as one stack's, the A-Pi's own first", async (t) => {
 		const own = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-root-set-")));
 		t.after(() => rm(own, { recursive: true, force: true }));
 		const shared = join(own, "shared");

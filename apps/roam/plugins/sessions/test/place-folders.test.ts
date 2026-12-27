@@ -150,6 +150,6 @@ describe("a session's folders", () => {
 	});
 
 	it("are none for a workspace that is no session", async () => {
-		await folders(await foldersOf(s.n.pi, device, held), [], "none at Pi");
+		await folders(await foldersOf(s.n.pi, device, held), [], "none at A-Pi");
 	});
 });

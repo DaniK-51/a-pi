@@ -3,7 +3,7 @@
 // those chosen before it, the file as they read it, the status each reported for this file (loading until it reports),
 // and Download, which asks `Files.download` for its single-use address and lets the browser save it through a download
 // link, only while the file that asked still shows: one gone meanwhile saves nothing, and an address that fails (the
-// file gone since) never navigates Pi away.
+// file gone since) never navigates A-Pi away.
 
 import type { Context } from "@danik-51/a-pi-roam/v1";
 import { useAction, useRegistry } from "@danik-51/a-pi-roam/v1/web";

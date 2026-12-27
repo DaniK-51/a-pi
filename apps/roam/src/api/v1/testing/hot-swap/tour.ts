@@ -14,10 +14,10 @@ import type { HotSwapMap } from "./plugin/web.tsx";
 /** One place the tour visits: its path (`/w/<pi>/…[/t/<thing> | /p/<person>]`), without query. */
 export type HotSwapTarget = { readonly path: string };
 
-/** The world a tour walks: Pi, the project and the session it made, and the targets beside them. */
+/** The world a tour walks: A-Pi, the project and the session it made, and the targets beside them. */
 export type TourWorld = {
 	readonly page: OpenedPage;
-	/** Pi's id, the project's and the session's, from Pi down. */
+	/** A-Pi's id, the project's and the session's, from A-Pi down. */
 	readonly session: readonly [WorkspaceId, WorkspaceId, WorkspaceId];
 	readonly targets: readonly HotSwapTarget[];
 };

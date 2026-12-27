@@ -1,4 +1,4 @@
-// A Pi a test case starts as a user does, `a-pi-roam start`: the server under its supervisor, detached, so nothing of it
+// An A-Pi a test case starts as a user does, `a-pi-roam start`: the server under its supervisor, detached, so nothing of it
 // ends with the test's process. Its teardown is one hook registered before the start, run in order: what the case asked
 // to close first (its browser), then `a-pi-roam stop` with the case's own HOME while the data directory and its sockets
 // are still there, then a check that the supervisor, every server it ran and their session workers are gone, and only
@@ -15,7 +15,7 @@ import { eventually } from "./until.ts";
 
 const run = promisify(execFile);
 
-/** A started Pi: where it listens, its owner link, and the command against its data directory. */
+/** A started A-Pi: where it listens, its owner link, and the command against its data directory. */
 export type SupervisedPi = {
 	readonly dataDir: string;
 	readonly origin: string;
@@ -25,14 +25,14 @@ export type SupervisedPi = {
 	roam(...args: string[]): Promise<string>;
 	/** The server's pid while one runs (`a-pi-roam status`), else `undefined`. */
 	serverPid(): Promise<number | undefined>;
-	/** Runs `close` first at the teardown, before the Pi stops (a browser on it). */
+	/** Runs `close` first at the teardown, before the A-Pi stops (a browser on it). */
 	closeFirst(close: () => Promise<void>): void;
 };
 
 /**
- * Starts the Pi on `dataDir` (made by the case, its plugins in it) with `command`, Node's arguments that run a
+ * Starts the A-Pi on `dataDir` (made by the case, its plugins in it) with `command`, Node's arguments that run a
  * `a-pi-roam` (a copy's), for case `t`, and registers its teardown before the start (see the file's head). No `--port`: a
- * free one, kept as the Pi's, so a restarted server listens on it again. `askMs` bounds each socket ask and command.
+ * free one, kept as the A-Pi's, so a restarted server listens on it again. `askMs` bounds each socket ask and command.
  */
 export async function supervisedPi(
 	t: { after(fn: () => Promise<void>): void },

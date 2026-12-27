@@ -1,5 +1,5 @@
-// The probe's server facet: a carry-over of a restore (`RestoreCarryOvers`) over one text the test sets on the new Pi
-// (`CarryProbe.set`): exported before the restore is staged, and applied on the restored Pi after the restart, where the
+// The probe's server facet: a carry-over of a restore (`RestoreCarryOvers`) over one text the test sets on the new A-Pi
+// (`CarryProbe.set`): exported before the restore is staged, and applied on the restored A-Pi after the restart, where the
 // test reads it (`CarryProbe.applied`).
 
 import { contribute, defineFacet, method, nul, obj, str, union } from "@danik-51/a-pi-roam/v1";

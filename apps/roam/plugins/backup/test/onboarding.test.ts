@@ -1,16 +1,16 @@
-// Restoring a new Pi from a backup through the backup thing (`onboarding.ts`):
-// - plugin tier, a folder on this device: a Pi is new until it has a session (anywhere, archived too), a workspace
-//   of another kind leaving it new; the backups in a folder are listed by device; a restore on a Pi that is not new is refused, nothing staged; one of a device the folder holds none of is refused, nothing staged, and a
-//   restore after it goes through; a restore writes the restored Pi into the staging folder, marked complete, the
-//   running Pi's own data untouched, then asks for the restart; a second restore is refused once one is staged; a
+// Restoring a new A-Pi from a backup through the backup thing (`onboarding.ts`):
+// - plugin tier, a folder on this device: an A-Pi is new until it has a session (anywhere, archived too), a workspace
+//   of another kind leaving it new; the backups in a folder are listed by device; a restore on an A-Pi that is not new is refused, nothing staged; one of a device the folder holds none of is refused, nothing staged, and a
+//   restore after it goes through; a restore writes the restored A-Pi into the staging folder, marked complete, the
+//   running A-Pi's own data untouched, then asks for the restart; a second restore is refused once one is staged; a
 //   server no supervisor runs is refused before anything is staged (its restart would only stop it); while a restore
-//   runs the Pi takes no change (a session made meanwhile is refused), its progress is followed, a cancel drops what it
-//   staged and lets changes in again, a staged one can't be cancelled, and a used Pi is refused once changes are held;
-// - end to end on Pi Roam's real server: a Pi backs up a session to a folder; a fresh Pi restores it through its backup
-//   thing, and once restarted (the base's `takeStaged`) it is that Pi, the session there; what the fresh Pi set up
+//   runs the A-Pi takes no change (a session made meanwhile is refused), its progress is followed, a cancel drops what it
+//   staged and lets changes in again, a staged one can't be cancelled, and a used A-Pi is refused once changes are held;
+// - end to end on A-Pi Roam's real server: an A-Pi backs up a session to a folder; a fresh A-Pi restores it through its backup
+//   thing, and once restarted (the base's `takeStaged`) it is that A-Pi, the session there; what the fresh A-Pi set up
 //   before the restore is carried over and applied once (`carry-over.ts`): the owner's browser, signed in on the fresh
-//   Pi, is signed in on the restored Pi. With the old Pi's recovery key typed (a wrong one first refuses the restore,
-//   nothing staged, the Pi still new; the right one with the mark's flush failing leaves no key file), its secrets are
+//   A-Pi, is signed in on the restored A-Pi. With the old A-Pi's recovery key typed (a wrong one first refuses the restore,
+//   nothing staged, the A-Pi still new; the right one with the mark's flush failing leaves no key file), its secrets are
 //   kept; without one they are dropped; new secrets are kept either
 //   way; nothing asks after the restart, no error reported.
 
@@ -103,8 +103,8 @@ import {
 } from "./backup-world.ts";
 
 /**
- * Backs up a Pi's server store as device `device` into the world's folder: a store of three commits, uploaded as
- * `server-<device>` (what a Pi's backup leaves there, here with no sessions).
+ * Backs up an A-Pi's server store as device `device` into the world's folder: a store of three commits, uploaded as
+ * `server-<device>` (what an A-Pi's backup leaves there, here with no sessions).
  */
 async function backedUp(world: BackupWorld, device: string): Promise<void> {
 	const opened = await storeWithWriter();
@@ -156,10 +156,10 @@ afterEach(() => {
 /** Whether anything is staged in the world's data directory. */
 const staged = (world: BackupWorld) => existsSync(stagedDir(world.dataDir));
 
-describe("whether a Pi is new", () => {
+describe("whether an A-Pi is new", () => {
 	it("is new with what its first start made", async () => {
 		await withBackup(async (world) => {
-			assert.equal(await isNew(world), true, "a fresh Pi is new");
+			assert.equal(await isNew(world), true, "a fresh A-Pi is new");
 		});
 	});
 
@@ -186,7 +186,7 @@ describe("whether a Pi is new", () => {
 	});
 });
 
-/** Whether the world's Pi is new, as its owner asks. */
+/** Whether the world's A-Pi is new, as its owner asks. */
 const isNew = (world: BackupWorld) => asOwner(world, (backup, ctx) => backup.isNew({}, ctx));
 
 describe("the backups in a folder", () => {
@@ -213,7 +213,7 @@ describe("the backups in a folder", () => {
 });
 
 describe("a restore", () => {
-	it("is refused on a Pi that is not new, nothing staged", async () => {
+	it("is refused on an A-Pi that is not new, nothing staged", async () => {
 		await withBackup(async (world) => {
 			await backedUp(world, "a");
 			await newSession(world, "one");
@@ -232,7 +232,7 @@ describe("a restore", () => {
 		});
 	});
 
-	it("writes the restored Pi into the staging folder, marked complete, the running Pi's data untouched, then restarts", async (t) => {
+	it("writes the restored A-Pi into the staging folder, marked complete, the running A-Pi's data untouched, then restarts", async (t) => {
 		await withBackup(async (world) => {
 			await backedUp(world, "a");
 			const runtime = (await world.t.host.registry(ServerRuntime, context)).value;
@@ -241,9 +241,9 @@ describe("a restore", () => {
 			const before = await entries();
 			await restore(world, "a");
 			const there = await readdir(stagedDir(world.dataDir));
-			assert.ok(there.includes(".complete"), "the staged Pi is marked complete");
+			assert.ok(there.includes(".complete"), "the staged A-Pi is marked complete");
 			assert.ok(existsSync(join(stagedDir(world.dataDir), "server", "store.sqlite")), "its server store is staged");
-			assert.deepEqual(await entries(), before, "the running Pi's own data is untouched");
+			assert.deepEqual(await entries(), before, "the running A-Pi's own data is untouched");
 			await eventually(
 				() => restart.mock.callCount(),
 				(calls) => calls === 1,
@@ -321,7 +321,7 @@ const restoringOf = (world: BackupWorld) =>
 	});
 
 describe("a restore under way", () => {
-	it("takes no change in Pi: a session made meanwhile is refused; cancelled, it drops what it staged and changes are taken again", async () => {
+	it("takes no change in A-Pi: a session made meanwhile is refused; cancelled, it drops what it staged and changes are taken again", async () => {
 		await withBackup(
 			async (world) => {
 				// Page audit round 2, Q6: a session made during a long restore was replaced at the restart.
@@ -333,7 +333,7 @@ describe("a restore under way", () => {
 					() => restoringOf(world),
 					(now) => now.kind === "pulling",
 				);
-				// A change of the things layer (a person here: one a refusal-free Pi makes at once), and a session.
+				// A change of the things layer (a person here: one a refusal-free A-Pi makes at once), and a session.
 				const store = await thingsStore(world.t.host, context);
 				await assert.rejects(
 					store.createPerson({ name: "Leo", madeBy: BY }, context),
@@ -370,7 +370,7 @@ describe("a restore under way", () => {
 		});
 	});
 
-	it("checks the Pi is new only once it takes no change: one used is refused, and changes are taken again", async () => {
+	it("checks the A-Pi is new only once it takes no change: one used is refused, and changes are taken again", async () => {
 		await withBackup(async (world) => {
 			await backedUp(world, "a");
 			await newSession(world, "one");
@@ -423,7 +423,7 @@ describe("a restore under way", () => {
 		});
 	});
 
-	it("outlives a caller cancelled while it takes the gate: the Pi takes changes again once it ends", async (t) => {
+	it("outlives a caller cancelled while it takes the gate: the A-Pi takes changes again once it ends", async (t) => {
 		// Astra's probe (Q6 r1, P505), at the plugin's level.
 		await withBackup(async (world) => {
 			await supervise(world.t.host);
@@ -437,7 +437,7 @@ describe("a restore under way", () => {
 			await assert.rejects(
 				asOwner(world, (backup) => backup.restore({ target: folderChoice(world), device: "a" }, caller.context)),
 			);
-			// The folder holds no backup of "a": the restore, on its own, fails and lets go of the Pi.
+			// The folder holds no backup of "a": the restore, on its own, fails and lets go of the A-Pi.
 			await eventually(
 				() => restoringOf(world),
 				(now) => now.kind === "failed",
@@ -501,7 +501,7 @@ describe("a restore under way", () => {
 			);
 			assert.ok(existsSync(held.mark), "the mark stands");
 			assert.equal(restart.mock.callCount(), 1, "the restart follows");
-			assert.equal(end.mock.callCount(), 0, "the Pi stays held");
+			assert.equal(end.mock.callCount(), 0, "the A-Pi stays held");
 		});
 	});
 
@@ -522,8 +522,8 @@ describe("a restore under way", () => {
 		});
 	});
 
-	it("says it is stuck, holding the Pi, when a mark that may be in can't be taken off", async (t) => {
-		// Astra's probe (Q6 r2): it said "Nothing changed" while a restart would take the staged Pi.
+	it("says it is stuck, holding the A-Pi, when a mark that may be in can't be taken off", async (t) => {
+		// Astra's probe (Q6 r2): it said "Nothing changed" while a restart would take the staged A-Pi.
 		await withBackup(async (world) => {
 			await backedUp(world, "a");
 			const dir = stagedDir(world.dataDir);
@@ -535,7 +535,7 @@ describe("a restore under way", () => {
 				held.resume.reject(new Error("mark sync failed"));
 				await refused(restoring, "invalid", "restoreStuck");
 				assert.ok(existsSync(held.mark), "the mark is still there");
-				await assert.rejects(newSession(world, "after"), isRestoreRefusal, "the Pi stays held");
+				await assert.rejects(newSession(world, "after"), isRestoreRefusal, "the A-Pi stays held");
 				assert.deepEqual(
 					await restoringOf(world),
 					{
@@ -551,7 +551,7 @@ describe("a restore under way", () => {
 	});
 
 	it("takes a cancel up to its mark: one while the target closes stages nothing", async (t) => {
-		// Astra's probe (Q6 r1): a cancel accepted while the target closed still swapped the Pi.
+		// Astra's probe (Q6 r1): a cancel accepted while the target closed still swapped the A-Pi.
 		const closing = Promise.withResolvers<void>();
 		const resume = Promise.withResolvers<void>();
 		let folder = "";
@@ -610,7 +610,7 @@ describe("a restore under way", () => {
 	});
 
 	it("leaves another restore's staging alone when it can't begin", async () => {
-		// Astra's probe (Q6 r1): a losing restore deleted the winner's staged Pi.
+		// Astra's probe (Q6 r1): a losing restore deleted the winner's staged A-Pi.
 		await withBackup(async (world) => {
 			const things = await world.t.host.get(Things, {}, context);
 			const other = await things.beginRestore({ kind: BackupKind.name }, context);
@@ -627,7 +627,7 @@ describe("a restore under way", () => {
 		});
 	});
 
-	it("lets the Pi take changes again when what it staged can't be removed", async () => {
+	it("lets the A-Pi take changes again when what it staged can't be removed", async () => {
 		// Astra's probe (Q6 r1): a failed cleanup left every write refused until the restart.
 		await withBackup(async (world) => {
 			await supervise(world.t.host);
@@ -645,8 +645,8 @@ describe("a restore under way", () => {
 		});
 	});
 
-	it("lets the Pi take changes again after a failure before the mark, even when staging can't be searched", async () => {
-		// Astra's probe (Q6 r2): it tried to unmark a mark it never wrote, failed, and kept the Pi held.
+	it("lets the A-Pi take changes again after a failure before the mark, even when staging can't be searched", async () => {
+		// Astra's probe (Q6 r2): it tried to unmark a mark it never wrote, failed, and kept the A-Pi held.
 		await withBackup(async (world) => {
 			await supervise(world.t.host);
 			const dir = stagedDir(world.dataDir);
@@ -681,7 +681,7 @@ describe("a restore under way", () => {
 				// Astra's probe (Q6 r3): the caller heard "replaced by a reload", with nothing saying why.
 				await refused(pulling, "invalid", "restoreReloaded");
 				assert.deepEqual(await restoringOf(world), { kind: "idle" }, "the new code starts idle");
-				// The cancelled restore let go of the Pi: the new code restores it.
+				// The cancelled restore let go of the A-Pi: the new code restores it.
 				await backedUp(world, "b");
 				const runtime = (await host.registry(ServerRuntime, context)).value;
 				t.mock.method(runtime, "restart", () => {});
@@ -692,8 +692,8 @@ describe("a restore under way", () => {
 		);
 	});
 
-	it("stays stuck across a reload of the backup plugin: the new code shows it while the Pi stays held", async (t) => {
-		// Astra's probe (Q6 r3): the new code read idle and offered the steps, the Pi still held and its mark in place.
+	it("stays stuck across a reload of the backup plugin: the new code shows it while the A-Pi stays held", async (t) => {
+		// Astra's probe (Q6 r3): the new code read idle and offered the steps, the A-Pi still held and its mark in place.
 		const caught = catchLoads(t);
 		await withBackup(async (world) => {
 			await backedUp(world, "a");
@@ -712,7 +712,7 @@ describe("a restore under way", () => {
 			await reloadBackup(world, caught);
 			assert.ok(existsSync(held.mark));
 			await assert.rejects(newSession(world, "after"), isRestoreRefusal);
-			assert.equal((await restoringOf(world)).kind, "stuck", "the new code still says why the Pi is held");
+			assert.equal((await restoringOf(world)).kind, "stuck", "the new code still says why the A-Pi is held");
 		});
 	});
 
@@ -872,13 +872,13 @@ async function holdMark(t: TestContext, dataDir: string) {
 /** The probe plugin: a session worker's writer. */
 const PROBE = fileURLToPath(new URL("../../../test/plugins/backup-probe/", import.meta.url));
 
-/** The other target's registry: even a Pi backing up to a folder loads the Radius target. */
+/** The other target's registry: even an A-Pi backing up to a folder loads the Radius target. */
 const RADIUS_ACCESS = fileURLToPath(new URL("../../../test/plugins/radius-access/", import.meta.url));
 
-/** Both Pis run the session worker's plugins, the folder target's machine, the vault and browser sign-ins. */
+/** Both A-Pis run the session worker's plugins, the folder target's machine, the vault and browser sign-ins. */
 const restoreServer = {
 	plugins: [PROBE, RADIUS_ACCESS],
-	// Sessions contributes to files (`PlaceFolders`): a real Pi always has files with sessions.
+	// Sessions contributes to files (`PlaceFolders`): a real A-Pi always has files with sessions.
 	leaveOut: onlyBuiltIns(
 		"backup",
 		"environments",
@@ -918,9 +918,9 @@ async function folderOn(t: TestServer, path: string): Promise<TargetChoice> {
 }
 
 /**
- * A Pi with a session and a secret backs up to a folder; a fresh Pi restores it through its backup thing, with the old
- * Pi's recovery key typed (`right`: first a wrong one, refused with nothing staged) or none (`none`), and restarts into
- * it; the case's checks of what the restored Pi keeps.
+ * An A-Pi with a session and a secret backs up to a folder; a fresh A-Pi restores it through its backup thing, with the old
+ * A-Pi's recovery key typed (`right`: first a wrong one, refused with nothing staged) or none (`none`), and restarts into
+ * it; the case's checks of what the restored A-Pi keeps.
  */
 async function restoredEndToEnd(t: TestContext, typed: "right" | "none"): Promise<void> {
 	{
@@ -945,7 +945,7 @@ async function restoredEndToEnd(t: TestContext, typed: "right" | "none"): Promis
 				return sessionOf((await makeWorkspace(things, SessionWorkspace, args, ctx)).workspace);
 			}, context);
 			await old.host.root(async (ctx) => (await ctx.get(BackupProbe, { session })).write(1, ctx), context);
-			// A secret in the old Pi's vault, and the recovery key its Settings shows its owner.
+			// A secret in the old A-Pi's vault, and the recovery key its Settings shows its owner.
 			const oldThing = await oneOf(old, BackupKind.name);
 			const oldToken = await (await old.host.get(Secrets, {}, context)).put(
 				{ thing: oldThing, value: OLD_SECRET },
@@ -979,8 +979,8 @@ async function restoredEndToEnd(t: TestContext, typed: "right" | "none"): Promis
 			fresh = await testServer(restoreServer, context);
 			// Its vault made, as the server starts: the restore seals what it carries with its key first.
 			const vault = await fresh.host.get(OneThing, { kind: FileVaultKind.name }, context);
-			await until(vault.thing, (thing) => thing !== "", within("the fresh Pi's vault", context));
-			// What the fresh Pi's first start set up, before the restore: the probe's text, and the owner's browser signed in.
+			await until(vault.thing, (thing) => thing !== "", within("the fresh A-Pi's vault", context));
+			// What the fresh A-Pi's first start set up, before the restore: the probe's text, and the owner's browser signed in.
 			await fresh.host.root(async (ctx) => (await ctx.get(CarryProbe, {})).set("first start", ctx), context);
 			const freshOwner = await machineOwner(fresh, context);
 			const browser = await fresh.host.root(
@@ -1000,22 +1000,22 @@ async function restoredEndToEnd(t: TestContext, typed: "right" | "none"): Promis
 			);
 			const target = await folderOn(fresh, folder);
 			await heldByOwner(fresh, async (backup) => {
-				assert.equal(await backup.isNew({}, context), true, "a fresh Pi is new");
+				assert.equal(await backup.isNew({}, context), true, "a fresh A-Pi is new");
 				const found = await backup.backupsIn(target, context);
 				assert.deepEqual(
 					found.map(({ device, name }) => ({ device, name })),
 					[{ device, name: hostname().replace(/\.local$/, "") }],
-					"the folder holds the old Pi's backup, named by the machine it ran on",
+					"the folder holds the old A-Pi's backup, named by the machine it ran on",
 				);
 				assert.equal(typeof found[0]?.backedUpAt, "number", "with when it last backed up");
 				assert.equal(found[0]?.sessions, 1, "and its session");
 				await supervise(fresh!.host);
 				if (typed === "right") {
-					// A key that opens none of the backup's secrets (the fresh Pi's own) refuses the restore, nothing staged.
+					// A key that opens none of the backup's secrets (the fresh A-Pi's own) refuses the restore, nothing staged.
 					const wrong = backup.restore({ target, device, key: await recoveryKeyOf(fresh!) }, context);
 					await assert.rejects(wrong, (error: unknown) => messageOf(error)?.key === "restoreKeyWrong");
 					assert.equal(existsSync(stagedDir(fresh!.dataDir)), false, "nothing staged");
-					assert.equal(await backup.isNew({}, context), true, "the Pi still new, and restores again");
+					assert.equal(await backup.isNew({}, context), true, "the A-Pi still new, and restores again");
 					// The right key written, then the mark's flush fails: the key file goes with what was staged.
 					const held = await holdMark(t, fresh!.dataDir);
 					const failing = backup.restore({ target, device, key: recoveryKey }, context);
@@ -1023,7 +1023,7 @@ async function restoredEndToEnd(t: TestContext, typed: "right" | "none"): Promis
 					held.resume.reject(new Error("mark sync failed"));
 					await assert.rejects(failing, /mark sync failed/);
 					assert.equal(existsSync(dirname(fileVaultKeyPath(fresh!.dataDir, oldVault))), false, "no key file left");
-					assert.equal(await backup.isNew({}, context), true, "the Pi still new");
+					assert.equal(await backup.isNew({}, context), true, "the A-Pi still new");
 				}
 				await backup.restore({ target, device, ...(typed === "right" ? { key: recoveryKey } : {}) }, context);
 			});
@@ -1033,11 +1033,11 @@ async function restoredEndToEnd(t: TestContext, typed: "right" | "none"): Promis
 			assert.deepEqual(
 				found.map(({ workspace, archived }) => `${workspace} ${archived}`),
 				[`${session} false`],
-				"the restarted Pi has the old Pi's session",
+				"the restarted A-Pi has the old A-Pi's session",
 			);
 			assert.equal(existsSync(stagedDir(fresh.dataDir)), false, "the staged data was taken");
 			const restored = fresh;
-			// The owner's browser, carried at the first stage, signs in on the restored Pi.
+			// The owner's browser, carried at the first stage, signs in on the restored A-Pi.
 			assert.equal(
 				await eventually(
 					async () =>
@@ -1049,7 +1049,7 @@ async function restoredEndToEnd(t: TestContext, typed: "right" | "none"): Promis
 					(status) => status === 200,
 				),
 				200,
-				"the browser's token signs in on the restored Pi",
+				"the browser's token signs in on the restored A-Pi",
 			);
 			assert.equal(
 				await eventually(
@@ -1057,7 +1057,7 @@ async function restoredEndToEnd(t: TestContext, typed: "right" | "none"): Promis
 					(applied) => applied !== null,
 				),
 				"first start",
-				"what the fresh Pi set up is applied on the restored Pi",
+				"what the fresh A-Pi set up is applied on the restored A-Pi",
 			);
 			await eventually(
 				() => existsSync(join(restored.dataDir, CARRY_OVER_FILE)),
@@ -1068,12 +1068,16 @@ async function restoredEndToEnd(t: TestContext, typed: "right" | "none"): Promis
 			const read = (token: string) =>
 				withSecret(secrets, { thing: oldThing, token }, (bytes) => [...bytes], context);
 			if (typed === "right") {
-				assert.deepEqual(await read(oldToken), [...OLD_SECRET], "the old Pi's secret is kept");
+				assert.deepEqual(await read(oldToken), [...OLD_SECRET], "the old A-Pi's secret is kept");
 			} else {
-				await assert.rejects(read(oldToken), { code: "pi.secrets.item-missing" }, "the old Pi's secret is dropped");
+				await assert.rejects(
+					read(oldToken),
+					{ code: "pi.secrets.item-missing" },
+					"the old A-Pi's secret is dropped",
+				);
 			}
 			const token = await secrets.put({ thing: oldThing, value: Uint8Array.of(7, 8, 9) }, context);
-			assert.deepEqual(await read(token), [7, 8, 9], "the restored Pi keeps new secrets");
+			assert.deepEqual(await read(token), [7, 8, 9], "the restored A-Pi keeps new secrets");
 			assert.deepEqual(restored.errors, [], "no error reported");
 		} finally {
 			await (fresh ?? old).close(context).catch(() => {});
@@ -1082,7 +1086,7 @@ async function restoredEndToEnd(t: TestContext, typed: "right" | "none"): Promis
 	}
 }
 
-/** The old Pi's secret, in the end-to-end case. */
+/** The old A-Pi's secret, in the end-to-end case. */
 const OLD_SECRET = Uint8Array.of(41, 19, 12);
 
 /** The recovery key `t`'s Settings shows its owner. */
@@ -1098,9 +1102,9 @@ function messageOf(error: unknown): { readonly key?: string } | undefined {
 	return (error as { details?: { message?: { key?: string } } } | null)?.details?.message;
 }
 
-describe("a new Pi restored and restarted", () => {
-	it("is the backed-up Pi, its session there, its secrets kept with the old Pi's recovery key", (t) =>
+describe("a new A-Pi restored and restarted", () => {
+	it("is the backed-up A-Pi, its session there, its secrets kept with the old A-Pi's recovery key", (t) =>
 		restoredEndToEnd(t, "right"));
 
-	it("drops the old Pi's secrets without its recovery key, and keeps new ones", (t) => restoredEndToEnd(t, "none"));
+	it("drops the old A-Pi's secrets without its recovery key, and keeps new ones", (t) => restoredEndToEnd(t, "none"));
 });

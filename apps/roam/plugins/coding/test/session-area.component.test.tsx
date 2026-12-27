@@ -112,7 +112,7 @@ for (const viewport of [PHONE, DESKTOP]) {
 	});
 }
 
-/** Deploy fix's page at `viewport` with the side entries and Plan, a card, in it, for its owner or a Participant of Pi. */
+/** Deploy fix's page at `viewport` with the side entries and Plan, a card, in it, for its owner or a Participant of A-Pi. */
 const withPlan = (viewport: Viewport, reader: "owner" | "participant" = "owner") =>
 	codingPage(
 		{

@@ -3,7 +3,7 @@
 // kind's `workspaceGone` is told for each, retried until it succeeds, also after a restart of the store; a kind
 // uninstalled meanwhile is not told later (the hooks registered when a workspace goes run, then its gone row
 // drops); each hook is looked up as it is called (a plugin reloaded while an earlier hook runs is told by its new
-// code); Pi is never removed.
+// code); A-Pi is never removed.
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
@@ -228,8 +228,8 @@ describe("a workspace's removal", () => {
 		);
 	});
 
-	it("refuses Pi", async () => {
-		await assert.rejects(store.removeWorkspace({ workspace: pi }, context), /Pi is never removed/);
+	it("refuses A-Pi", async () => {
+		await assert.rejects(store.removeWorkspace({ workspace: pi }, context), /A-Pi is never removed/);
 		assert.equal((await store.workspaces.one.page({ workspace: pi }, 1, context)).items.length, 1);
 	});
 });

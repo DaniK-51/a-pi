@@ -1,10 +1,10 @@
 // The port forwards' Settings part (`forwards-settings.tsx`, `forward-sheet.tsx`, `open-sheet.tsx`) in a page, over a build
-// box in Pi whose forwards the test carrier keeps (`test/plugins/ports-carrier`): a machine's forwards live by port under
+// box in A-Pi whose forwards the test carrier keeps (`test/plugins/ports-carrier`): a machine's forwards live by port under
 // its name, and a machine whose forwards can't be read keeps its section and says why (it dropped out without a word). At
 // a desktop's width: the owner forwards a port (the open sheet's call), opens its row's sheet (its address with Open and
 // Copy link), makes it public (its public address shows) and closes it, each through its call; a machine whose kind carries
 // no forwards isn't shown; one that can't forward now says why and offers no Forward a port, the open sheet closed by
-// Back; an Admin who is no owner reads the forwards with nothing to press; with remote access off, the owner of a Pi signed
+// Back; an Admin who is no owner reads the forwards with nothing to press; with remote access off, the owner of an A-Pi signed
 // in to Radius (a stand-in's) gets Radius's offer of it (turning it on in place) instead of the link to Global → Radius.
 // In the whole page (`web.test.ts`): the owner's forward at a phone's width, and a session's Settings listing what its
 // agents opened (ERNDL-1768).
@@ -61,7 +61,7 @@ type Opened = {
 };
 
 /**
- * The part at Team for the machine's owner, or for Anna, another owner or an Admin of Pi who is no owner; the box forwards port 5173 where
+ * The part at Team for the machine's owner, or for Anna, another owner or an Admin of A-Pi who is no owner; the box forwards port 5173 where
  * `forwards` says so, as the session's agents' where the part is a session's (`session`).
  */
 async function opened({
@@ -70,7 +70,7 @@ async function opened({
 	session = false,
 	refused,
 }: {
-	/** The machine's owner; another owner; an Admin of Pi. */
+	/** The machine's owner; another owner; an Admin of A-Pi. */
 	readonly reader?: "owner" | "second" | "admin";
 	readonly forwards?: boolean;
 	readonly session?: boolean;
@@ -120,7 +120,7 @@ async function opened({
 	return { page, called, ...world };
 }
 
-/** Gives the page's person `role` at Pi. */
+/** Gives the page's person `role` at A-Pi. */
 const roleAtPi = ({ things, pi, person }: ComponentPage, role: "admin" | "viewer") =>
 	things.setRole({ workspace: pi, party: { kind: "person", person }, role, source: BY, by: BY });
 

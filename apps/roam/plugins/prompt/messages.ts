@@ -19,7 +19,7 @@ export const messages = promptPlugin.messages({
 		saved: "Saved",
 		agentsFilesTitle: "AGENTS.md files",
 		agentsFilesNote:
-			"Pi adds files to the prompt in order: ~/.config/pi once per machine, then parent folders down to the working folder.",
+			"A-Pi adds files to the prompt in order: ~/.config/a-pi once per machine, then parent folders down to the working folder.",
 		agentsFilesReading: "Reading…",
 		agentsFilesNone: "No AGENTS.md files apply here.",
 		agentsFilesFailed: "The AGENTS.md files couldn't be read.",
@@ -28,8 +28,8 @@ export const messages = promptPlugin.messages({
 		agentsFilesNowhere: "This session works on no machine.",
 		agentsFilesSession: "Files for this session",
 		agentsFilesNew: "Files for new sessions",
-		// The home folder's file (~/.config/pi), on each machine: not "global", which names the top place.
-		serverGlobal: "Home folder on this Pi's machine",
+		// The home folder's file (~/.config/a-pi), on each machine: not "global", which names the top place.
+		serverGlobal: "Home folder on this A-Pi's machine",
 		machineGlobal: "Home folder on the session's machine",
 		workingFolder: "Working folder and parents",
 		skillsTitle: "Skills",

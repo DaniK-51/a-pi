@@ -16,7 +16,7 @@
 //   default Pi without the commands, the default Pi not running) or a refused exchange throw: the window waits for the
 //   Pi, as for a Pi of this Mac that does not answer, but backs off (`waiting`: each ask is two requests to Radius);
 //   its cover says what the directory knows of it (WindowCover.swift).
-// - `signInLink(for:)` (the effect `redeem`): Pi Roam's `radius` sign-in on the Pi's origin,
+// - `signInLink(for:)` (the effect `redeem`): A-Pi Roam's `radius` sign-in on the Pi's origin,
 //   `/_pi-roam/sign-in/radius/`, whose post signs in whom Radius vouches for (the plugin's `remote-identities.ts`): the
 //   owner, or on a Pi shared with the account the person it is shared with, who has a role there (measured with a
 //   shared Pi, 2026-12: signed in); `PageSignIn.redeem` posts to it from `/_pi-roam/signed-in` as to an owner link, and
@@ -101,12 +101,12 @@ struct RadiusConnection: PiConnection, Sendable {
 		return URL(string: Origin(grant)!.serialized)!
 	}
 
-	/// Pi Roam's `radius` sign-in on the Pi's origin `origin`.
+	/// A-Pi Roam's `radius` sign-in on the Pi's origin `origin`.
 	func signInLink(for origin: URL) async throws -> URL {
 		PageRoute.address(of: Self.signInPath, on: origin)
 	}
 
-	/// Pi Roam's `radius` sign-in provider's route (the plugin's `remote-sign-in.ts`).
+	/// A-Pi Roam's `radius` sign-in provider's route (the plugin's `remote-sign-in.ts`).
 	static let signInPath = "/_pi-roam/sign-in/radius/"
 
 	/// Renews the view cookie for the page's life: every `ViewCookie.renewEvery`, `ViewCookie.retryAfter` after a

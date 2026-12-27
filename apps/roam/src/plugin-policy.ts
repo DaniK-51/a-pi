@@ -121,7 +121,7 @@ export async function pluginPolicyOf(
 }
 
 /**
- * Whether `policy` admits an owner's source (the Pi's file or the app's) by its key; a refusal names the admin's file.
+ * Whether `policy` admits an owner's source (the A-Pi's file or the app's) by its key; a refusal names the admin's file.
  * With `allowSources` it is the patterns' say alone. Without, every source is admitted but an owner's folder while
  * `ownFolder` is `false`: a folder source is code the owner's agents may edit, as the owner's plugin folders are.
  */
@@ -343,7 +343,7 @@ function names(
 	return { names: named, origin };
 }
 
-/** Refuses a denied name that is also required, one Pi can't run without, or one the base keeps always on. */
+/** Refuses a denied name that is also required, one A-Pi can't run without, or one the base keeps always on. */
 function checkDenies(
 	denied: readonly string[],
 	required: ReadonlySet<PluginName>,
@@ -360,7 +360,7 @@ function checkDenies(
 			problems.push({
 				at,
 				source: origin,
-				text: `${name} can't be denied: Pi can't run without it (it ${base.job})`,
+				text: `${name} can't be denied: A-Pi can't run without it (it ${base.job})`,
 			});
 		else if (always !== undefined) problems.push({ at, source: origin, text: `${name} can't be denied: ${always}` });
 	});
@@ -392,7 +392,7 @@ async function adminSources(
 			continue;
 		}
 		if (parsed.kind === "dir" && origin.kind === "registry") {
-			refuse("folder sources need an admin file, which Pi Roam doesn't read on Windows yet (ERNDL-1059)");
+			refuse("folder sources need an admin file, which A-Pi Roam doesn't read on Windows yet (ERNDL-1059)");
 			continue;
 		}
 		const placed =

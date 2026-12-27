@@ -1,5 +1,5 @@
-// The Pi's backup from the config files (target §4 "Device policy: a seeded kind's values and locks"; the backup kind's
-// `policy.value`): `pi.json`'s `kinds["pi.backup.backup"]` sets whether the Pi is backed up and where to, field by
+// The A-Pi's backup from the config files (target §4 "Device policy: a seeded kind's values and locks"; the backup kind's
+// `policy.value`): `pi.json`'s `kinds["pi.backup.backup"]` sets whether the A-Pi is backed up and where to, field by
 // field, and may lock either (a lock withholds no tick: only the fields it names are fixed). A target is written in its
 // stored form (`{ type, settings }`): a folder's machine may be named by key (resolved to its id), a Radius target
 // must name its organization (else left out: what it would store can't be known without opening it). `enabled: true`

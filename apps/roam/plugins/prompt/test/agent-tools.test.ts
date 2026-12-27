@@ -1,7 +1,7 @@
 // The prompt kinds' tools for the agents (`agent-tools.ts`), run by a real session's agents on a faux model
 // (`testHarness`, the prompt plugin's worker facet). A session's own agents (Editor of their session) make no
 // instructions, refused with the fix; at Admin they make instructions in their session, whose text reaches their next
-// request, read them and replace the text with `write`. Skills made in the session start from those in effect (Pi's,
+// request, read them and replace the text with `write`. Skills made in the session start from those in effect (A-Pi's,
 // both on) with the switches given replacing theirs, and a second make there is refused (one per place); `set`
 // changes only the switches given, and two sets of one script at once both hold. AGENTS.md files and prompt templates
 // make and set the same way.

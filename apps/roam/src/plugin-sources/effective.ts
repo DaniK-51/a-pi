@@ -1,4 +1,4 @@
-// The effective list of plugin sources (target §21, "Plugin sources"): the admin's sources, the Pi's `pi.json`
+// The effective list of plugin sources (target §21, "Plugin sources"): the admin's sources, the A-Pi's `pi.json`
 // `plugins.sources` and the app's own list, merged by key (admin over file over app), each source with its record's
 // case: current, exact recovery of its running artifact, a changed request to resolve, the app's approved artifact
 // back after the file dropped it, or dropped. One answer for a plugin's source: `byLink`, by its link's name.
@@ -36,7 +36,7 @@ export function sourcesInput(policy: PluginPolicy): SourcesStartInput {
 }
 
 /**
- * The Pi file's `plugins.sources` as its layer reads now: its entries (a trust boundary: text from a file) with the file
+ * The A-Pi file's `plugins.sources` as its layer reads now: its entries (a trust boundary: text from a file) with the file
  * they came from (a relative folder resolves from its folder); no file; or a file that can't be read, with the value
  * last read while there was one (nothing about the file's sources changes without one).
  */
@@ -80,7 +80,7 @@ export type SourceView = EffectiveSource & {
 	readonly spec: SourceSpec;
 	/** Its effective request, lossless. */
 	readonly request: string;
-	/** The file listing it (the admin's or the Pi's), and the `pi.json` generation of a file entry. */
+	/** The file listing it (the admin's or the A-Pi's), and the `pi.json` generation of a file entry. */
 	readonly listedIn: string | undefined;
 	readonly generation: number | undefined;
 	/** The weaker layers listing it too. */
@@ -117,7 +117,7 @@ export type EffectiveSources = {
 export type SourceDisk = { complete(record: SourceRecordBootstrap): boolean };
 
 /**
- * The effective list now: the admin's sources, the Pi file's, the app's rows, merged by key (admin over file over app),
+ * The effective list now: the admin's sources, the A-Pi file's, the app's rows, merged by key (admin over file over app),
  * with each source's record and case. `root` is the sources root, `home` for labels.
  */
 export function effectiveSources(

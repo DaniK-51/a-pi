@@ -42,7 +42,7 @@ function PackageReport([string]$Path, [string]$Name, [string]$Work) {
   [pscustomobject]@{
     file = $Name
     size = (Get-Item -LiteralPath $Path).Length
-    architecture = Architecture (Join-Path $root 'Pi.exe')
+    architecture = Architecture (Join-Path $root 'A-Pi.exe')
     files = @($files)
   }
 }

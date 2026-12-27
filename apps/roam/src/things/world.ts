@@ -427,8 +427,8 @@ export class World {
 	 */
 	readonly #links = new Set<RowsSource>();
 	/**
-	 * The Pi-wide lists among them (the owners' `AllInviteLinks`, `AllGroups` and `AllPeople`; the server's
-	 * `RolePersons`), filed at Pi: asked again whole by any change of links, role rows, presence (groups and their
+	 * The A-Pi-wide lists among them (the owners' `AllInviteLinks`, `AllGroups` and `AllPeople`; the server's
+	 * `RolePersons`), filed at A-Pi: asked again whole by any change of links, role rows, presence (groups and their
 	 * members), names or workspaces anywhere.
 	 */
 	readonly #everywhere = new Set<AskedSource>();
@@ -509,7 +509,7 @@ export class World {
 	readonly #installedPolicy: () => PolicyNow;
 	/** The `ThingBlocks` watchers, by their thing. */
 	readonly #judged = new Map<ThingId, Set<JudgedWatch>>();
-	/** Pi's id, once read (`pi`). */
+	/** A-Pi's id, once read (`pi`). */
 	#pi: WorkspaceId | undefined;
 	#closed = false;
 
@@ -597,7 +597,7 @@ export class World {
 	}
 
 	/**
-	 * Attaches `observer` to what workspace `at` (`""`: Pi) gives `caller`: answers the answers now, and tells the
+	 * Attaches `observer` to what workspace `at` (`""`: A-Pi) gives `caller`: answers the answers now, and tells the
 	 * observer each changed value from then on, until `detach`. `undefined` once it closed.
 	 */
 	async attach(at: WorkspaceId, caller: Asker, observer: FollowObserver<unknown>): Promise<Attachment | undefined> {
@@ -680,7 +680,7 @@ export class World {
 	policyChanged(next: PolicyNow, change: PolicyChange): void {
 		this.#policy = next;
 		if (this.#closed) return;
-		// Every memo at and below Pi may hold the seed hidden or shown.
+		// Every memo at and below A-Pi may hold the seed hidden or shown.
 		if (change.access.size > 0) this.#accessAnew();
 		const pending = emptyPending();
 		for (const kind of change.kinds)
@@ -809,7 +809,7 @@ export class World {
 		if (!this.#views.has(view)) return;
 		const access = this.#accessOf(view.workspace);
 		const before = view.last;
-		// Only the things' answers read how far above each ancestor is: none to answer, no walk up to Pi.
+		// Only the things' answers read how far above each ancestor is: none to answer, no walk up to A-Pi.
 		const depths = things.length === 0 ? NO_DEPTHS : this.rules.depths(view.workspace);
 		const who = view.caller.kind === "new-agents" ? undefined : this.rules.who(view.caller);
 		const kinds = this.#kinds();
@@ -851,7 +851,7 @@ export class World {
 
 	/**
 	 * Attaches one screen's `observer` to the Selection `source` names, as its viewer sees it under its workspace (`""`:
-	 * Pi; the view of the same key shared, else opened: `Views.attach`); `undefined` once closed.
+	 * A-Pi; the view of the same key shared, else opened: `Views.attach`); `undefined` once closed.
 	 */
 	async attachView(source: ViewSource, observer: OrderedValueObserver<Ref>): Promise<ViewHold | undefined> {
 		if (!this.open) return undefined;
@@ -861,7 +861,7 @@ export class World {
 	}
 
 	/**
-	 * Attaches a `Workspace` hold's `observer` to the children of `source`'s workspace (`""`: Pi; `Workspace.children`):
+	 * Attaches a `Workspace` hold's `observer` to the children of `source`'s workspace (`""`: A-Pi; `Workspace.children`):
 	 * those its viewer is present in, and those leading toward where they are present (inert), every workspace kind, by
 	 * key; a view the World builds itself, shared by equal sources.
 	 */
@@ -872,7 +872,7 @@ export class World {
 	}
 
 	/**
-	 * Attaches `observer` to whether `workspace` (`""`: Pi) is on a path to where `asker` is present (`Workspace`'s
+	 * Attaches `observer` to whether `workspace` (`""`: A-Pi) is on a path to where `asker` is present (`Workspace`'s
 	 * inert admission, `presence-paths.ts`): answers it now, and tells each change in the commit that made it;
 	 * `undefined` once closed.
 	 */
@@ -895,7 +895,7 @@ export class World {
 	}
 
 	/**
-	 * Attaches `observer` to workspace `workspace`'s (`""`: Pi) line as `Workspace.info` shows it (`line-infos.ts`):
+	 * Attaches `observer` to workspace `workspace`'s (`""`: A-Pi) line as `Workspace.info` shows it (`line-infos.ts`):
 	 * answers it now (`null`: no such live workspace), and tells each change in the commit that made it; `undefined`
 	 * once closed.
 	 */
@@ -908,7 +908,7 @@ export class World {
 	}
 
 	/**
-	 * Attaches `observer` to workspace `workspace`'s (`""`: Pi) row facts as `Workspace.activity` shows them
+	 * Attaches `observer` to workspace `workspace`'s (`""`: A-Pi) row facts as `Workspace.activity` shows them
 	 * (`line-infos.ts`): answers them now (`null`: no such live workspace), and tells each change in the commit that made
 	 * it; `undefined` once closed.
 	 */
@@ -942,7 +942,7 @@ export class World {
 	}
 
 	/**
-	 * Attaches `observer` to archive list `source`, or one archived workspace's place (`archived-lists.ts`; `""`: Pi's):
+	 * Attaches `observer` to archive list `source`, or one archived workspace's place (`archived-lists.ts`; `""`: A-Pi's):
 	 * read at the store's turn now, and again after the batch of every commit that reaches it (a `self.tx` can't run
 	 * inside a commit's publication, Chord §10), told whole; reads queue on the store's line, so they finish in commit order and the last told is the newest.
 	 * Holds its reader's paths to presence while attached (where they are inert). `undefined` once closed.
@@ -956,7 +956,7 @@ export class World {
 		const workspace = kind === "below" ? this.#resolved(source.workspace) : source.workspace;
 		const paths = this.#paths.hold(caller);
 		const watch: ArchivedWatch = {
-			// One archived workspace's place is filed at Pi: an archive-family write anywhere may change it (held for a
+			// One archived workspace's place is filed at A-Pi: an archive-family write anywhere may change it (held for a
 			// call, never for long).
 			workspace: kind === "below" ? workspace : this.pi,
 			person: caller.kind === "person" ? caller.person : undefined,
@@ -1453,7 +1453,7 @@ export class World {
 		// `pending.roles` doesn't name): whether a revoke would remove them may have changed.
 		for (const party of pending.parties)
 			for (const list of this.#showing.get(party) ?? []) if (this.#showsLinks(list)) asked.add(list);
-		// The Pi-wide lists: anything they show may have changed anywhere.
+		// The A-Pi-wide lists: anything they show may have changed anywhere.
 		if (
 			pending.invites.size > 0 ||
 			pending.roles.length > 0 ||
@@ -1585,7 +1585,7 @@ export class World {
 		if (!this.#links.has(list)) return;
 		let next: number | undefined;
 		const now = this.#clock.now();
-		// A links list's rows are link rows (`InviteLinks`), the Pi's each with its link (`AllInviteLinks`). Only an
+		// A links list's rows are link rows (`InviteLinks`), the A-Pi's each with its link (`AllInviteLinks`). Only an
 		// expiry still ahead: a link expired already (kept while its people are here) has no expiry left to tell.
 		for (const row of list.rows as readonly (LinkRow | PiLinkRow)[]) {
 			const { expiresAt } = "link" in row ? row.link : row;
@@ -1652,7 +1652,7 @@ export class World {
 			source.list === "allGroups" ||
 			source.list === "allPeople" ||
 			source.list === "personRoles";
-		// A Pi-wide list, and a things list of `""` (`PI_WORKSPACE`), are filed at Pi's own id.
+		// An A-Pi-wide list, and a things list of `""` (`PI_WORKSPACE`), are filed at A-Pi's own id.
 		const filed =
 			piWide || source.list === "things" ? { ...source, workspace: this.#resolved(source.workspace) } : source;
 		const list = this.#fileList(new RowsSource(rowsSpecOf(this.listReads(), filed), observer));
@@ -1743,7 +1743,7 @@ export class World {
 
 	/**
 	 * Attaches the persons with a role at a live place at or below the source's workspace (`RolePersons`,
-	 * `rolePersons`), filed there and asked again as the Pi-wide lists are (`#everywhere`).
+	 * `rolePersons`), filed there and asked again as the A-Pi-wide lists are (`#everywhere`).
 	 */
 	#attachRolePersons(
 		source: KeyedSource & { readonly kind: "rolePersons" },
@@ -1778,7 +1778,7 @@ export class World {
 	}
 
 	/**
-	 * Attaches where `source`'s thing lives for its asker (`placedOf`), filed at its place (Pi while it has none) and
+	 * Attaches where `source`'s thing lives for its asker (`placedOf`), filed at its place (A-Pi while it has none) and
 	 * under its thing: asked there as a `Locate` of it is (a role row of the asker's parties at or above it or on the
 	 * thing, a line, the asker's groups, the kinds), and filed anew when its place row is made or moved.
 	 */
@@ -1831,7 +1831,7 @@ export class World {
 	}
 
 	/**
-	 * Attaches a `RolePlaces` view for `source` (`under` `""`: Pi) told through `observer` (`role-places.ts`): answers
+	 * Attaches a `RolePlaces` view for `source` (`under` `""`: A-Pi) told through `observer` (`role-places.ts`): answers
 	 * its rows now, and tells their changes from then on until `detach`; `undefined` once closed.
 	 */
 	async attachRolePlaces(
@@ -2652,17 +2652,17 @@ export class World {
 	}
 
 	/**
-	 * Pi's id: the one line without a parent, read at its first use (Pi is made before the World is first attached to
+	 * A-Pi's id: the one line without a parent, read at its first use (A-Pi is made before the World is first attached to
 	 * and never goes, so it is fixed for the World's life; none then is the store's bug, thrown).
 	 */
 	get pi(): WorkspaceId {
 		this.#pi ??= this.c.workspaces.index("children").get(NO_PARENT).values().next().value?.workspace;
-		if (this.#pi === undefined) throw new Error("things: the World has no Pi");
+		if (this.#pi === undefined) throw new Error("things: the World has no A-Pi");
 		return this.#pi;
 	}
 
 	/**
-	 * The workspace `workspace` names for `Workspace`'s, `ThingsList`'s and the Pi-wide lists' sources: itself, or Pi for
+	 * The workspace `workspace` names for `Workspace`'s, `ThingsList`'s and the A-Pi-wide lists' sources: itself, or A-Pi for
 	 * `""` (`PI_WORKSPACE`).
 	 */
 	#resolved(workspace: WorkspaceId): WorkspaceId {
@@ -2730,7 +2730,7 @@ export class World {
 
 	/**
 	 * Whether viewer `state` sees thing `row` at its place `workspace` (a view's admission of a thing): the server every
-	 * thing at a line it sees; an owner one whose kind gives people a tick (their Admin at Pi passes everything: no row
+	 * thing at a line it sees; an owner one whose kind gives people a tick (their Admin at A-Pi passes everything: no row
 	 * on the thing is read); anyone else one their role on it gives a tick of (`AccessRules.letInAtPlace`, what
 	 * `ThingPlace` answers by: also a row on the thing alone, in a place they aren't present in). Nobody one device
 	 * policy holds back (but the server where the block doesn't bind it; a view selects registered kinds alone, `#kindsOf`).

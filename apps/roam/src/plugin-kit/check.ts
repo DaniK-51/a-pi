@@ -1,5 +1,5 @@
-// `a-pi-roam plugin check`: a plugin repository's files against the rules a Pi and other plugins hold it to
-// (writing-plugins.md, steps 1 and 8), offline, reading files only. The repository is discovered as a Pi's root
+// `a-pi-roam plugin check`: a plugin repository's files against the rules an A-Pi and other plugins hold it to
+// (writing-plugins.md, steps 1 and 8), offline, reading files only. The repository is discovered as an A-Pi's root
 // discovers it (`discoverOneRepository`), then every effective package (each `package.json` a plugin's dependencies
 // come from) and every plugin is judged. An error is a definite violation, with its fix; what the check can't decide
 // is a warning.
@@ -21,7 +21,7 @@ import { PI_ROAM_KEYWORD } from "./templates.ts";
 /** One finding: how bad, where (relative to the repository, `/`-separated), what and the fix. */
 export type CheckFinding = { readonly level: "error" | "warning"; readonly path: string; readonly text: string };
 
-/** Checks the plugin repository in `folder` (a real path) against Pi Roam `version`, reading files only. */
+/** Checks the plugin repository in `folder` (a real path) against A-Pi Roam `version`, reading files only. */
 export async function checkPluginRepository(
 	folder: string,
 	version: string,
@@ -129,7 +129,7 @@ async function checkPlugin(
 	if (reservedName(name))
 		findings.error(
 			manifestPath,
-			`${name}: pi and earendil names are reserved for Pi Roam's shipped plugins: name it yours (acme.polls)`,
+			`${name}: pi and earendil names are reserved for A-Pi Roam's shipped plugins: name it yours (acme.polls)`,
 		);
 	await checkMaker(location, name, findings, context);
 	const dashed = dashedNameWarning(name);
@@ -204,7 +204,7 @@ function unread(
  * One effective package (`dir`, holding `plugins`): `package.json` (a trust boundary) parses and is `type: module`;
  * `@danik-51/a-pi-roam` a fitting peer and a dev dependency, no host package installed (there and at a workspace's
  * install top); its `exports` name files, expose no `own*.ts` and each plugin's contracts; a one-plugin package's
- * version is its manifest's (`only`); the metadata npm finds it by (`checkMetadata`); its tsconfig extends Pi Roam's
+ * version is its manifest's (`only`); the metadata npm finds it by (`checkMetadata`); its tsconfig extends A-Pi Roam's
  * tsconfig base.
  */
 async function checkPackage(
@@ -226,7 +226,7 @@ async function checkPackage(
 	else if (!peerRangeFits(range, version))
 		findings.error(
 			path,
-			`the ${PI_ROAM_PACKAGE} peer range ${range} doesn't admit Pi Roam ${version}: "^${version}"`,
+			`the ${PI_ROAM_PACKAGE} peer range ${range} doesn't admit A-Pi Roam ${version}: "^${version}"`,
 		);
 	hostDependencies(path, pkg, findings);
 	// A workspace's install top installs its own dependencies too: no host package there either.
@@ -260,7 +260,7 @@ function checkMetadata(
 ): void {
 	const keywords = Array.isArray(pkg.keywords) ? pkg.keywords : [];
 	if (!keywords.includes(PI_ROAM_KEYWORD))
-		findings.warning(path, `keywords has no "${PI_ROAM_KEYWORD}": npm's search finds Pi Roam plugins by it`);
+		findings.warning(path, `keywords has no "${PI_ROAM_KEYWORD}": npm's search finds A-Pi Roam plugins by it`);
 	if (pkg.license === undefined)
 		findings.warning(path, 'no "license": npm shows it, and nobody may reuse the code without one ("MIT")');
 	if (only !== undefined && pkg.description !== only.description)
@@ -288,7 +288,7 @@ function hostDependencies(path: string, pkg: Record<string, unknown>, findings: 
 	if (host !== undefined)
 		findings.error(
 			path,
-			`${host.name} in ${host.field} is the Pi's, never installed by a plugin: make it a peer (${PI_ROAM_PACKAGE}) or drop it (a host package)`,
+			`${host.name} in ${host.field} is the A-Pi's, never installed by a plugin: make it a peer (${PI_ROAM_PACKAGE}) or drop it (a host package)`,
 		);
 }
 
@@ -363,14 +363,14 @@ function packageFiles(dir: string, context: Context): PackageFiles {
 	};
 }
 
-/** Pi Roam's tsconfig base, as a repository's `tsconfig.json` extends it. */
+/** A-Pi Roam's tsconfig base, as a repository's `tsconfig.json` extends it. */
 const TSCONFIG_BASE = `${PI_ROAM_PACKAGE}/tsconfig.plugin.json`;
 
-/** The package's `tsconfig.json` extends Pi Roam's tsconfig base (JSON with comments: one it can't read is said). */
+/** The package's `tsconfig.json` extends A-Pi Roam's tsconfig base (JSON with comments: one it can't read is said). */
 async function checkTsconfig(dir: string, findings: Findings): Promise<void> {
 	const path = join(dir, "tsconfig.json");
 	const text = await readFile(path, "utf8").catch(() => undefined);
-	const advice = `extend "${TSCONFIG_BASE}": Pi Roam's compiler options, which other plugins' contracts are checked with`;
+	const advice = `extend "${TSCONFIG_BASE}": A-Pi Roam's compiler options, which other plugins' contracts are checked with`;
 	if (text === undefined) {
 		findings.warning(path, `missing: ${advice}`);
 		return;

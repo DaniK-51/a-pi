@@ -2,7 +2,7 @@
 // tree order with ⋯ for those that don't fit (`title-bar-fold.ts`, `title-bar-more.tsx`), the page's title where it
 // gives one (the latest mounted, taking only the room the items leave), then the chrome's end pieces (the statuses and
 // the account, never folded; on a phone the statuses grouped, the account or the shared bar's menu after them), and at
-// its start the Pi mark to Home where the model gives it. In
+// its start the A-Pi mark to Home where the model gives it. In
 // the row's form (an app sharing the window's top row) the same bar lies over the app's top across the titlebar area's
 // span, its slots alone at the row's right end: it places itself on the row (`SharedRow`) and its slots, the title's
 // too, are the chrome's region there (`useTitleRowRegion`), so the app keeps out of them. In a phone bar shared with the

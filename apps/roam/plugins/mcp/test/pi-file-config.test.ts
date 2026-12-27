@@ -1,4 +1,4 @@
-// This Pi's `mcp.json` entries checked (`pi-file-config.ts`): each row of what an entry may hold (an HTTP server, a
+// This A-Pi's `mcp.json` entries checked (`pi-file-config.ts`): each row of what an entry may hold (an HTTP server, a
 // stdio one with a full folder, `enabled: false` whatever else the entry holds, `timeout` and `protocol` kept but not
 // applied, `description` ignored) and every refusal (headers, OAuth settings, environment variables, an address with
 // credentials, a variable, a relative folder, a bad `enabled`, a name longer than a key, what a-pi-mcp or the kind's
@@ -20,7 +20,7 @@ function reason(entry: PiFileEntry | undefined): string {
 	return entry.kind === "refused" ? entry.reason : "";
 }
 
-describe("this Pi's mcp.json entries", () => {
+describe("this A-Pi's mcp.json entries", () => {
 	it("keeps an HTTP server, a stdio one without a folder and one with a full folder", () => {
 		const got = entries({
 			linear: { url: "https://mcp.linear.app/mcp", description: "ignored" },
@@ -74,7 +74,7 @@ describe("this Pi's mcp.json entries", () => {
 			kept: { url: "https://example.com/mcp" },
 		});
 		for (const name of ["headers", "oauth", "env"])
-			assert.match(reason(got[name]), /aren't supported in this Pi's mcp.json yet/);
+			assert.match(reason(got[name]), /aren't supported in this A-Pi's mcp.json yet/);
 		assert.match(reason(got.userinfo), /carries credentials/);
 		for (const name of ["variable", "argument"]) assert.match(reason(got[name]), /expands no variables/);
 		for (const name of ["relative", "home"]) assert.match(reason(got[name]), /full path/);

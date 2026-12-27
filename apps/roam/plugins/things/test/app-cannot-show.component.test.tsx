@@ -30,7 +30,7 @@ function Root() {
 	return Page === undefined ? null : <Page />;
 }
 
-/** The path to `place`, right below Pi. */
+/** The path to `place`, right below A-Pi. */
 const pathTo = (pi: WorkspaceId, place: WorkspaceId, rest = "") => `/w/${pi}/${place}${rest}`;
 
 /**

@@ -1,6 +1,6 @@
-// Pi Roam's judgement of the plugins discovery found (plugins.md §1, "The manifest" and "Names"): each folder's
+// A-Pi Roam's judgement of the plugins discovery found (plugins.md §1, "The manifest" and "Names"): each folder's
 // `plugin.json` and maker are read through the shared reader (`plugin-files.ts`), then judged at once by the rules, in
-// order: a single file, no manifest, a bad manifest, a reserved name, the Pi's own copy over the shared one
+// order: a single file, no manifest, a bad manifest, a reserved name, the A-Pi's own copy over the shared one
 // (shadowed), a name another folder claims, a maker naming another plugin, any other bad field; else chosen.
 //
 // Nobody takes a name silently: a folder whose manifest can't be read now keeps the name its last readable manifest
@@ -32,9 +32,9 @@ import {
 } from "./plugin-manifest.ts";
 
 /**
- * A plugin root as Pi Roam configured it: its real path, where its plugins come from (`per_plugin`: the plugin sources'
+ * A plugin root as A-Pi Roam configured it: its real path, where its plugins come from (`per_plugin`: the plugin sources'
  * root, each plugin's by its link), whether it is required as a whole (the shipped root, a test's tested root), its
- * layer when it is one of the two owner roots (the Pi's own, the shared one every Pi of the machine loads: the Pi's own
+ * layer when it is one of the two owner roots (the A-Pi's own, the shared one every A-Pi of the machine loads: the A-Pi's own
  * copy of a name shadows the shared one), and whether it is installed (a release's own plugins: changed only by an
  * upgrade, which restarts, so its files are read once).
  */
@@ -53,7 +53,7 @@ export type CandidateRoot = {
 	readonly layer: OwnerLayer | undefined;
 };
 
-/** Which of the two owner roots: the Pi's own, or the shared one. */
+/** Which of the two owner roots: the A-Pi's own, or the shared one. */
 export type OwnerLayer = "own" | "shared";
 
 /** A plugin as read, before any judgement: Chord's record, its root's facts, its files as the reader found them. */
@@ -108,7 +108,7 @@ export class PluginSelection {
 	readonly #installedReads = new WeakMap<Plugin, InstalledRead>();
 
 	/**
-	 * Over Pi Roam's configured `roots` (any order), `originOf` the origin of a plugin of the sources' root (by its
+	 * Over A-Pi Roam's configured `roots` (any order), `originOf` the origin of a plugin of the sources' root (by its
 	 * link), with `piRoamVersion` the shipped plugins' version.
 	 */
 	constructor(roots: readonly SelectionRoot[], originOf: (plugin: Plugin) => PluginOrigin, piRoamVersion: string) {
@@ -246,7 +246,7 @@ const MISSING = { kind: "missing" } as const;
 /** A maker past its bound: one value. */
 const MAKER_TOO_LARGE = { kind: "too_large" } as const;
 
-/** A root Pi Roam didn't configure: someone's own, not required, no layer, not installed. */
+/** A root A-Pi Roam didn't configure: someone's own, not required, no layer, not installed. */
 const UNKNOWN_ROOT: CandidateRoot & Pick<SelectionRoot, "installed"> = {
 	origin: "yours",
 	required: false,
@@ -282,7 +282,7 @@ export function judgeFolders(candidates: readonly CandidateRead[]): FolderVerdic
 	const shadowedBy = new Map<number, number>();
 	const duplicates = new Map<number, number[]>();
 	for (const holders of contenders.values()) {
-		// The Pi's own copies shadow the shared ones; every other pair of claimants is a duplicate.
+		// The A-Pi's own copies shadow the shared ones; every other pair of claimants is a duplicate.
 		const own = holders.filter((at) => candidates[at]!.root.layer === "own");
 		const rest = own.length === 0 ? holders : holders.filter((at) => candidates[at]!.root.layer !== "shared");
 		if (own.length > 0)
@@ -305,7 +305,7 @@ function claimOf(candidate: CandidateRead): PluginName | undefined {
 }
 
 /**
- * Whether the reserved rule refuses `candidate`'s `claim`: a name under `pi` or `earendil` outside Pi Roam's shipped
+ * Whether the reserved rule refuses `candidate`'s `claim`: a name under `pi` or `earendil` outside A-Pi Roam's shipped
  * plugins.
  */
 function reservedRefused(candidate: CandidateRead, claim: PluginName): boolean {
@@ -338,7 +338,7 @@ function verdictOf(
 		manifest.kind === "read" ? { manifest: manifest.manifest, warnings: manifest.warnings } : NOTHING_READ;
 	if (contending === undefined)
 		return refusedFor(
-			`plugin.json: ${quoted(name)} is reserved for Pi Roam's shipped plugins: name it after yourself (acme.${lastPart(name)})`,
+			`plugin.json: ${quoted(name)} is reserved for A-Pi Roam's shipped plugins: name it after yourself (acme.${lastPart(name)})`,
 			shown,
 		);
 	const winner = shadowedBy.get(at);
@@ -444,7 +444,7 @@ function lastPart(name: PluginName): string {
 function rowOf({ candidate, manifest, warnings, verdict }: FolderVerdict): PluginRow {
 	const { plugin, root, docs } = candidate;
 	return {
-		// The discovery names the plugins it found: a plugin's Chord name enters Pi Roam here.
+		// The discovery names the plugins it found: a plugin's Chord name enters A-Pi Roam here.
 		plugin: plugin.name as PluginPath,
 		root: plugin.root,
 		rootRequired: root.required,

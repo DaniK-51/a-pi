@@ -2,7 +2,7 @@
 // the connection and the models), its symbol for other plugins (`RadiusMark`: the providers' marks of the built-in
 // `radius` type), its sign-in for another plugin's card (`RadiusSignIn`), its offer of remote access for another
 // plugin's page (`RemoteAccessOffer`: the port forwards' setup), its parts where a link works only on this
-// device (`PublicAddressParts`: the invite sheet's offer of remote access, the Pi's Radius address in "Sign in another
+// device (`PublicAddressParts`: the invite sheet's offer of remote access, the A-Pi's Radius address in "Sign in another
 // device"), the Radius row of a person's own profile, and This device's Radius agent on This device's
 // Settings (`MachineSettingsParts`). Machines and models have no make form: the sync and the plugin make them.
 

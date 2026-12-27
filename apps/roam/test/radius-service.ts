@@ -1,6 +1,6 @@
 // The Radius a component test file's servers have for their gateway (`// roam-test: server test/radius-service.ts`): a
 // stand-in of its sign-in side (`radius-stand-in.ts`), one for the process while a server of it is up. A case signs its
-// Pi in through its `.node.ts` (`radius-case.node.ts`).
+// A-Pi in through its `.node.ts` (`radius-case.node.ts`).
 
 import type { ComponentServer } from "./component-server.ts";
 import { type StandInRadius, startOAuthRadius } from "./radius-stand-in.ts";
@@ -15,7 +15,7 @@ export async function server(): Promise<ComponentServer> {
 	const { gateway, close } = await mine.radius;
 	return {
 		env: { PI_ROAM_RADIUS_GATEWAY: gateway },
-		// It keeps the tokens it granted and nothing of a case; the Pi's sign-in is the server's own to take back.
+		// It keeps the tokens it granted and nothing of a case; the A-Pi's sign-in is the server's own to take back.
 		reset: () => {},
 		close: async () => {
 			mine.servers -= 1;

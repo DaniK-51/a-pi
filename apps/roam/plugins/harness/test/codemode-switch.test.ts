@@ -1,4 +1,4 @@
-// Code mode as the nearest code mode thing gives it (`codemode-choice.ts`, `settings.ts` `selection`): Pi's seeded
+// Code mode as the nearest code mode thing gives it (`codemode-choice.ts`, `settings.ts` `selection`): A-Pi's seeded
 // one, on, gives the `codemode` tool and its section; one switched off leaves both out of the next request, and the
 // tools behind it with them; on again, they come back; a script's default output budget is the thing's
 // `maxOutputTokens`.

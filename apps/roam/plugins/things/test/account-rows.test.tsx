@@ -1,7 +1,7 @@
 // The reader's account rows (`account-rows.tsx`) in a page (`things-page.tsx`: the things probe's
-// `settings` and `person`): Pi's Settings face opens with them under You (Profile with the reader's name and
+// `settings` and `person`): A-Pi's Settings face opens with them under You (Profile with the reader's name and
 // Preferences, no Sign-ins), each a link to the person's own modal route at that section over the face; a place below
-// Pi has none; the reader's own page shows them under Account with their Sign-ins after them; and in Share the reader's own party sheet leads to their account where
+// A-Pi has none; the reader's own page shows them under Account with their Sign-ins after them; and in Share the reader's own party sheet leads to their account where
 // another person's leads to that person's page.
 
 import assert from "node:assert/strict";
@@ -11,8 +11,8 @@ import { sheetOf } from "./share-selectors.ts";
 import { absent, gone, present, thingsPage } from "./things-page.tsx";
 
 /**
- * The probe `probe` at Pi or at Team for Anna, an Admin of Pi (Share there and in Team), and Kim an Editor of Pi: both
- * in Pi's Share and, from Pi, in Team's.
+ * The probe `probe` at A-Pi or at Team for Anna, an Admin of A-Pi (Share there and in Team), and Kim an Editor of A-Pi: both
+ * in A-Pi's Share and, from A-Pi, in Team's.
  */
 const opened = (probe: "settings" | "person", at: "pi" | "team") =>
 	thingsPage({ as: "outsider" }, async ({ pi, team, person, someone, role }) => {
@@ -31,7 +31,7 @@ async function hrefOf(selector: string): Promise<string> {
 }
 
 describe("the reader's account rows", () => {
-	it("open Pi's Settings face under You, each a link to the person's own modal route at its section", async () => {
+	it("open A-Pi's Settings face under You, each a link to the person's own modal route at its section", async () => {
 		await opened("settings", "pi");
 		const profile = await present('[data-things-account] [data-things-account-row="profile"]');
 		assert.match(profile.textContent ?? "", /Anna/);
@@ -42,7 +42,7 @@ describe("the reader's account rows", () => {
 			);
 	});
 
-	it("show on no place below Pi", async () => {
+	it("show on no place below A-Pi", async () => {
 		await opened("settings", "team");
 		await present("[data-things-workspace-settings] [data-things-head]");
 		assert.ok(absent("[data-things-account]"), "no account rows");
@@ -53,7 +53,7 @@ describe("the reader's account rows", () => {
 		assert.match(await hrefOf('[data-things-account-row="sign-ins"]'), /modal=pi\.chrome\.me\/sign-ins$/);
 	});
 
-	it("leave the sign-ins out of Pi's Settings face", async () => {
+	it("leave the sign-ins out of A-Pi's Settings face", async () => {
 		await opened("settings", "pi");
 		await present('[data-things-account] [data-things-account-row="preferences"]');
 		assert.ok(absent('[data-things-account-row="sign-ins"]'), "no Sign-ins row");

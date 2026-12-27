@@ -97,6 +97,6 @@ boolean; `lock: true` withholds Edit while it is in force.
 
 ## More
 
-`a-pi:target-api` ("Built-in kinds an app makes", "Mentions"), `a-pi:harness` ("Prompt sections"). Related plugins:
+`pi:target-api` ("Built-in kinds an app makes", "Mentions"), `pi:harness` ("Prompt sections"). Related plugins:
 `pi.harness` (the prompt's other sections), `pi.mentions` (`@`), `pi.transcript` (the composer), `pi.sessions` (where
 new sessions start), `pi.environments` (machines and the machine rule).

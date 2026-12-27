@@ -1,10 +1,10 @@
-// The Pi's own Radius sign-in against a stand-in gateway. The owner's OAuth sign-in, by the page's flow or the
+// The A-Pi's own Radius sign-in against a stand-in gateway. The owner's OAuth sign-in, by the page's flow or the
 // commands, gives RadiusAccess the verified bearer, even without a model provider. A new sign-in, a sign-out or a
 // change of gateway invalidates access. A refresh must still identify the same principal and organization. A later
 // choice beats a slow one, and neither a failed sign-in nor a reload loses the current sign-in.
 //
 // The two cases that only read (the flows registered, who gets Manage: a person and a session of their own) share one
-// server; every other case signs the Pi's one Radius thing in or out, so it starts its own (the reload's: kindE2E's).
+// server; every other case signs the A-Pi's one Radius thing in or out, so it starts its own (the reload's: kindE2E's).
 
 import assert from "node:assert/strict";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";
@@ -64,7 +64,7 @@ type Person = Extract<PiRoamPrincipal, { kind: "person" }>;
 let owner: Person;
 let pi: WorkspaceId;
 
-/** Starts the stand-in Radius and a Pi that uses it. */
+/** Starts the stand-in Radius and an A-Pi that uses it. */
 async function start(...beside: string[]): Promise<void> {
 	radius = await startOAuthRadius();
 	process.env.PI_ROAM_RADIUS_GATEWAY = radius.gateway;
@@ -104,7 +104,7 @@ function asManager<T>(
 	);
 }
 
-/** The one thing of `kind` in Pi, once made. */
+/** The one thing of `kind` in A-Pi, once made. */
 async function oneOf(kind: KindName, ctx: Ctx<PiRoamPrincipal>): Promise<ThingId> {
 	return until((await ctx.get(OneThing, { kind })).thing, (thing) => thing !== "", within(`the one ${kind}`, ctx));
 }
@@ -152,7 +152,7 @@ async function accessUntil(
 	return until(await t.host.registry(RadiusAccess, context), done, within(what, context));
 }
 
-/** Signs the Pi in with a new OAuth sign-in as the owner: the access then. */
+/** Signs the A-Pi in with a new OAuth sign-in as the owner: the access then. */
 async function signIn(): Promise<RadiusAccessValue> {
 	const attempt = await finishedSignIn("oauth");
 	await asManager((account, ctx) => account.signIn({ attempt }, ctx));
@@ -167,8 +167,8 @@ function saying(key: string) {
 /** a-pi-ai's Radius model provider kind: a Radius login, with a sign-in of its own. */
 const RadiusLogin = builtInKindOf("radius")!;
 
-describe("the Pi's Radius sign-in's flow and Manage", () => {
-	// Sessions contributes to files (`PlaceFolders`): a real Pi always has files with sessions.
+describe("the A-Pi's Radius sign-in's flow and Manage", () => {
+	// Sessions contributes to files (`PlaceFolders`): a real A-Pi always has files with sessions.
 	before(() => start("sessions", "files"));
 	after(close);
 	afterEach(() => {
@@ -185,7 +185,7 @@ describe("the Pi's Radius sign-in's flow and Manage", () => {
 		);
 	});
 
-	it("is Manage's only: an Editor of Pi and a session's agents are denied it", async () => {
+	it("is Manage's only: an Editor of A-Pi and a session's agents are denied it", async () => {
 		const ed = await person(t, { name: "Ed", in: [pi] }, context);
 		const session = await t.host.root(async (ctx) => {
 			const things = await ctx.get(Things, {});
@@ -209,7 +209,7 @@ describe("the Pi's Radius sign-in's flow and Manage", () => {
 	});
 });
 
-describe("the Pi's sign-in to Radius", () => {
+describe("the A-Pi's sign-in to Radius", () => {
 	beforeEach(() => start());
 	afterEach(close);
 
@@ -299,7 +299,7 @@ describe("the Pi's sign-in to Radius", () => {
 			asManager((account, ctx) => account.signIn({ attempt }, ctx), admin),
 			(error: { code?: string; details?: { message?: { key?: string } } }) =>
 				error.code === "forbidden" && error.details?.message?.key === "ownerOnly",
-			"only an owner signs the Pi in",
+			"only an owner signs the A-Pi in",
 		);
 		await signIn();
 		await assert.rejects(
@@ -370,7 +370,7 @@ describe("the Pi's sign-in to Radius", () => {
 		});
 	}
 
-	it("asks for a sign-in again after Radius changed for this Pi (another gateway), refusing the account as it is", async () => {
+	it("asks for a sign-in again after Radius changed for this A-Pi (another gateway), refusing the account as it is", async () => {
 		await signIn();
 		const other = await startOAuthRadius();
 		try {
@@ -390,7 +390,7 @@ describe("the Pi's sign-in to Radius", () => {
 	it("refuses a finished sign-in issued by another gateway without sending it anything", async () => {
 		const other = await startOAuthRadius();
 		try {
-			// Pi pins the destination at startup. a-pi-ai reads the environment again at login and at adoption.
+			// A-Pi pins the destination at startup. a-pi-ai reads the environment again at login and at adoption.
 			for (const atAdoption of [radius.gateway, other.gateway]) {
 				process.env.PI_ROAM_RADIUS_GATEWAY = other.gateway;
 				const attempt = await finishedSignIn("oauth");
@@ -405,7 +405,7 @@ describe("the Pi's sign-in to Radius", () => {
 			assert.deepEqual(
 				[radius.oauth.contexts(), radius.oauth.refreshes()],
 				[0, 0],
-				"nothing sent to this Pi's gateway",
+				"nothing sent to this A-Pi's gateway",
 			);
 		} finally {
 			process.env.PI_ROAM_RADIUS_GATEWAY = radius.gateway;
@@ -436,14 +436,14 @@ describe("the Pi's sign-in to Radius", () => {
 		assert.equal((await t.host.registry(RadiusAccess, context)).value, undefined);
 	});
 
-	it("signs the Pi in once when two pages hand over one finished sign-in at once, and once more it is a no-op", async () => {
+	it("signs the A-Pi in once when two pages hand over one finished sign-in at once, and once more it is a no-op", async () => {
 		const attempt = await finishedSignIn("oauth");
 		const handOver = () => asManager((account, ctx) => account.signIn({ attempt }, ctx));
 		const outcomes = await Promise.allSettled([handOver(), handOver()]);
 		assert.deepEqual(
 			outcomes.map(({ status }) => status),
 			["fulfilled", "fulfilled"],
-			"both pages' hand-overs sign the Pi in",
+			"both pages' hand-overs sign the A-Pi in",
 		);
 		assert.equal(radius.oauth.contexts(), 1, "one identity check");
 		await accountUntil((now) => now.status === "signedIn", "signed in");
@@ -452,7 +452,7 @@ describe("the Pi's sign-in to Radius", () => {
 		assert.equal(await access?.token(context), "access-1");
 	});
 
-	it("lets a page's hand-over coming while another page's checks the identity wait for it, and signs the Pi in", async () => {
+	it("lets a page's hand-over coming while another page's checks the identity wait for it, and signs the A-Pi in", async () => {
 		const attempt = await finishedSignIn("oauth");
 		const held = Promise.withResolvers<void>();
 		radius.oauth.holdContext = held.promise;
@@ -492,7 +492,7 @@ describe("the Pi's sign-in to Radius", () => {
 	it("refuses a token asked before a sign-out once the sign-out came", async () => {
 		radius.oauth.expiresIn = 0;
 		const access = await signIn();
-		// The next bearer is new (each one expires at once): its verification is held while the Pi signs out.
+		// The next bearer is new (each one expires at once): its verification is held while the A-Pi signs out.
 		let release = () => {};
 		radius.oauth.holdContext = new Promise<void>((resolve) => {
 			release = resolve;
@@ -512,7 +512,7 @@ describe("the Pi's sign-in to Radius", () => {
 	});
 
 	// ERNDL-1809: a sign-out wins over a refresh under way, whose bearer is never answered.
-	it("refuses a token whose refresh was under way when the Pi signed out, and stays signed out", async () => {
+	it("refuses a token whose refresh was under way when the A-Pi signed out, and stays signed out", async () => {
 		radius.oauth.expiresIn = 0;
 		const access = await signIn();
 		let release = () => {};
@@ -593,7 +593,7 @@ describe("the commands' sign-in", () => {
 	const run = async (name: string, args?: JsonValue) =>
 		signInOf(await (await t.host.registry(ServerCommands, context)).value.get(name)!.run(context, args));
 
-	it("signs in by the browser: Radius sends it back to the Pi's own callback, which finishes the sign-in", async () => {
+	it("signs in by the browser: Radius sends it back to the A-Pi's own callback, which finishes the sign-in", async () => {
 		const callback = `http://127.0.0.1:${t.port}${OAUTH_CALLBACK_PATH}`;
 		const started = await run("radius-login", { way: "browser" });
 		assert.equal(started.status, "signingIn");
@@ -602,14 +602,14 @@ describe("the commands' sign-in", () => {
 		assert.equal(authorize.searchParams.get("redirect_uri"), callback);
 		assert.deepEqual(await run("radius-status"), started, "the status shows the browser way under way");
 
-		// The system browser at Radius's page, sent back to the Pi with the code.
+		// The system browser at Radius's page, sent back to the A-Pi with the code.
 		const approved = await fetch(authorize, { redirect: "manual" });
 		assert.equal(approved.status, 302);
 		const back = new URL(approved.headers.get("location") ?? "");
 		assert.equal(`${back.origin}${back.pathname}`, callback);
 		const page = await fetch(back);
 		assert.equal(page.status, 200);
-		assert.match(await page.text(), /Pi received the reply/);
+		assert.match(await page.text(), /A-Pi received the reply/);
 
 		await eventually(
 			async () => (await run("radius-status")).status,
@@ -723,7 +723,7 @@ describe("the commands' sign-in", () => {
 });
 
 describe("a reload of the Radius plugin", () => {
-	// The case's own Pi is the reload's (kindE2E): only the stand-in Radius it signs in to.
+	// The case's own A-Pi is the reload's (kindE2E): only the stand-in Radius it signs in to.
 	beforeEach(async () => {
 		radius = await startOAuthRadius();
 		process.env.PI_ROAM_RADIUS_GATEWAY = radius.gateway;

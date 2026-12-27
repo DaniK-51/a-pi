@@ -1,6 +1,6 @@
-// The host link (`remote-link.ts`) on Pi Roam's real server against a fake relay (`remote-world.ts`): the owner's
-// channels to Pi Roam's page are opened (a user or service account by principal id and organization, not with a join
-// grant), a Radius user's and a guest's (Pi Roam decides what they reach), an anonymous joiner's and a join grant's
+// The host link (`remote-link.ts`) on A-Pi Roam's real server against a fake relay (`remote-world.ts`): the owner's
+// channels to A-Pi Roam's page are opened (a user or service account by principal id and organization, not with a join
+// grant), a Radius user's and a guest's (A-Pi Roam decides what they reach), an anonymous joiner's and a join grant's
 // under the join prefix, every other refused with 1008 (another service account, a joiner or a join grant elsewhere)
 // (forwards' channels: `remote-forward.test.ts`); replaced by another host (1012) it connects without `replace=1`
 // (refused with 409) until it is the host again, then replaces again; a refused handshake says why (401, 403, 429
@@ -30,7 +30,7 @@ function eachCase(): void {
 describe("whose channels", () => {
 	eachCase();
 
-	it("refuses no principal, another service account, a joiner outside the join prefix, a join grant, a stream and a Pi client's with 1008", async () => {
+	it("refuses no principal, another service account, a joiner outside the join prefix, a join grant, a stream and an A-Pi client's with 1008", async () => {
 		await w.online();
 		const opens: Readonly<Record<string, unknown>>[] = [
 			{ principal: undefined },
@@ -57,7 +57,7 @@ describe("whose channels", () => {
 			{ open: { principal: { ...OWNER, kind: "service_account" } } },
 		);
 		assert.equal(kind.kind === "response" && kind.status, 200, "the owner as a service account");
-		// A Radius user of any organization is let through to Pi Roam's page, which decides what they reach.
+		// A Radius user of any organization is let through to A-Pi Roam's page, which decides what they reach.
 		for (const organization_id of [ORGANIZATION, "org-other"]) {
 			const user = await w.relay.http(
 				{ method: "GET", path: "/" },

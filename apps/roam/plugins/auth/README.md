@@ -68,6 +68,6 @@ terms, shown with their link while signing in to the Google AI Ultra plan.
   for people (the MCP server's) is shown in its own words.
 
 ## More
-`a-pi:target-api` §7 ("External sign-ins", "The redirect catcher", "MCP OAuth in Settings") and §15 ("Secrets: the
-vault"); `a-pi:page` for links to a provider's page. Related plugins: `pi.providers`, `pi.mcp`, `pi.radius`,
+`pi:target-api` §7 ("External sign-ins", "The redirect catcher", "MCP OAuth in Settings") and §15 ("Secrets: the
+vault"); `pi:page` for links to a provider's page. Related plugins: `pi.providers`, `pi.mcp`, `pi.radius`,
 `pi.secrets`.

@@ -16,9 +16,9 @@
 //   Sign Out of Radius
 //   ─────
 //   Check for Updates…, Restart to Update (while an update waits), Restart Pi to Update (while a Pi runs an older build
-//     than the app's), Allow Pi Roam to Open at Login… (while macOS waits for the person's approval)
+//     than the app's), Allow A-Pi Roam to Open at Login… (while macOS waits for the person's approval)
 //   ─────
-//   Quit Pi Roam ⌘Q
+//   Quit A-Pi Roam ⌘Q
 //
 // The Pis are rows: SwiftUI views hosted as items' views (`NSMenuItem.view`), which AppKit highlights by the pointer
 // and the arrow keys as it does any item and tells the menu's delegate (`menu(_:willHighlight:)`), here passed on to
@@ -182,7 +182,7 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
 		}
 		if !models.localPis.outdated.isEmpty {
 			updates.append(
-				ActionItem(String(localized: "Restart Pi to Update", bundle: .module)) { [models] in
+				ActionItem(String(localized: "Restart A-Pi to Update", bundle: .module)) { [models] in
 					models.localPis.restartOutdated()
 				})
 		}
@@ -229,8 +229,8 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
 		var items: [NSMenuItem] = []
 		let line: String? =
 			switch source.listing {
-			case .loading: String(localized: "Looking for Pis…", bundle: .module)
-			case .failed: String(localized: "Couldn't list the Pis.", bundle: .module)
+			case .loading: String(localized: "Looking for A-Pis…", bundle: .module)
+			case .failed: String(localized: "Couldn't list the A-Pis.", bundle: .module)
 			case .loaded, .signedOut, .notEnabled, .unavailable: nil
 			}
 		if let line {

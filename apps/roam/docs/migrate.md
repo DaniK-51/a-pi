@@ -1,17 +1,17 @@
-# Migrating a A-Pi to A-Pi Roam's first release
+# Migrating an A-Pi to A-Pi Roam's first release
 
 A-Pi Roam's first release starts its stored data clean: every table, document and kind is declared once, at version 1
-([ERNDL-1192](https://linear.app/earendil/issue/ERNDL-1192)). A A-Pi made before that keeps its data, but converts it
+([ERNDL-1192](https://linear.app/earendil/issue/ERNDL-1192)). An A-Pi made before that keeps its data, but converts it
 once with `a-pi-roam migrate`. This page is the how-to, written so you or your agent can follow it step by step.
 
-A A-Pi made by the first release or later needs nothing.
+An A-Pi made by the first release or later needs nothing.
 
 ## Do you need it
 
 Start your A-Pi with the new build. If it says
 
 ```text
-a-pi-roam: <data directory> holds a A-Pi's data from before A-Pi Roam's first release: convert it first with a-pi-roam migrate
+a-pi-roam: <data directory> holds an A-Pi's data from before A-Pi Roam's first release: convert it first with a-pi-roam migrate
 ```
 
 this page is for you. Nothing was changed by that refused start.
@@ -71,7 +71,7 @@ and `a-pi-roam [--a-pi <name>] migrate`.
 
 The app carries its own A-Pi Roam; it puts no `a-pi-roam` on your PATH. Run the new app's own copy:
 
-1. Quit the old app. Answer **Stop** when it asks about the Pis, so none keeps running (check with the commands
+1. Quit the old app. Answer **Stop** when it asks about the A-Pis, so none keeps running (check with the commands
    below: `list` shows each A-Pi's state).
 2. Install the new app, but don't open it yet.
 3. Migrate each A-Pi:
@@ -88,7 +88,7 @@ The app carries its own A-Pi Roam; it puts no `a-pi-roam` on your PATH. Run the 
 
 ## With the Windows app
 
-The Windows app shows a A-Pi that `a-pi-roam` runs; it never starts one itself. Stop the A-Pi, update your `a-pi-roam`
+The Windows app shows an A-Pi that `a-pi-roam` runs; it never starts one itself. Stop the A-Pi, update your `a-pi-roam`
 (the command-line install or your checkout), migrate as above, then start it and open the app.
 
 ## If something goes wrong

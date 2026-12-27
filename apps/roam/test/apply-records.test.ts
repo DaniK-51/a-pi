@@ -1,5 +1,5 @@
 // The last apply's record in the data directory (`src/apply-records.ts`): none before the first; each record reaches
-// its followers at once and its file after the writes before it; a reopened Pi reads the last record and numbers the
+// its followers at once and its file after the writes before it; a reopened A-Pi reads the last record and numbers the
 // next one after it; a file that is no record is reported and read as none; a newer record is never replaced by an
 // older one's write.
 
@@ -24,7 +24,7 @@ beforeEach(async () => {
 
 afterEach(() => rm(dataDir, { recursive: true, force: true }));
 
-/** The records of the test's Pi. */
+/** The records of the test's A-Pi. */
 const open = () => ApplyRecords.open(dataDir, (error) => void reported.push(error));
 
 /** A clean record numbered `seq`. */
@@ -52,7 +52,7 @@ describe("the apply records", () => {
 		assert.deepEqual(reported, []);
 	});
 
-	it("give a record to its followers at once and write it; a reopened Pi reads it and numbers on", async () => {
+	it("give a record to its followers at once and write it; a reopened A-Pi reads it and numbers on", async () => {
 		const records = await open();
 		const observer = recording<ApplyRecord | null>();
 		await records.followed.attach(observer, context);

@@ -21,7 +21,7 @@ a-pi-roam stop            stop it; returns once it is gone (after --wait seconds
 a-pi-roam restart         stop, then start this build in the background, listening as before unless a listen flag is given
 a-pi-roam apply           build the plugins changed since the start or the last apply, roll them out, and name the base
                         files changed since the start ("restart needed": `a-pi-roam restart` applies them)
-a-pi-roam list            the Pis on this machine and their state (--json: as one JSON object, for the apps that read it)
+a-pi-roam list            the A-Pis on this machine and their state (--json: as one JSON object, for the apps that read it)
 a-pi-roam paths           where the A-Pi keeps its files (--json: as one JSON object)
 a-pi-roam config [check]  its config files: each layer's sources, what they may show, problems and what each owner did
                         with each entry; check reads everything again and waits for the owners (exit 1 on a problem);
@@ -45,7 +45,7 @@ a-pi-roam plugin check-updates|sources [--json]
                         every plugin source with its version and state; check-updates asks their registries first
 ```
 
-`--a-pi <name>` names a A-Pi; without an option it is the default A-Pi, named `default`, on port 8799. A A-Pi keeps each kind
+`--a-pi <name>` names an A-Pi; without an option it is the default A-Pi, named `default`, on port 8799. An A-Pi keeps each kind
 of file where its system puts it (the layout every A-Pi tool shares:
 [a-pi-env's docs/paths.md](../../packages/env/docs/paths.md)); `a-pi-roam paths [--a-pi <name>] [--json]` says where:
 
@@ -58,17 +58,17 @@ of file where its system puts it (the layout every A-Pi tool shares:
 
 On Linux (and every other POSIX system but macOS) an `XDG_*` variable that is an absolute path moves its kind; unset,
 its default is `~/.config`, `~/.local/share`, `~/.local/state` or `~/.cache`. On macOS no variable is read (an app
-started from Finder does not see a shell's variables, and the command and the Mac app must find a A-Pi in one place).
+started from Finder does not see a shell's variables, and the command and the Mac app must find an A-Pi in one place).
 Every A-Pi also loads the plugins of `~/.config/a-pi/plugins` (the config family folder, which every A-Pi tool may read);
 of two plugins with one name, the A-Pi's own loads and the other is listed as a problem on the Plugins page (Chord's
 discovery reports every copy it leaves out). The agents' files (`AGENTS.md`, `mcp.json`, `skills/`, `prompts/`) are in
 `~/.config/a-pi` in the home of every machine the agents work on, on Linux too (`%USERPROFILE%\.config\a-pi` on
-Windows). `--dir <path>` keeps all of a A-Pi in one directory (its log in `logs/`,
+Windows). `--dir <path>` keeps all of an A-Pi in one directory (its log in `logs/`,
 its cache in `cache/`), its plugins in `plugins/` there alone. An agent's tools on this device are told to leave the
 data and state directories alone; the config is not hidden, so an agent can work on your plugins (with `--dir` it is in
 the data directory, so hidden too).
 
-Every directory of a A-Pi but its config is made private at each start and refused when its parent is not the owner's
+Every directory of an A-Pi but its config is made private at each start and refused when its parent is not the owner's
 or root's, or writable by every user without the sticky bit (only that parent is checked, no ancestor above it:
 ERNDL-1059). The config is yours: A-Pi Roam reads it and never writes, makes or `chmod`s anything there (a read-only
 folder home-manager made is fine); the one thing it makes is a missing plugin root, 0700, under a folder of yours it may
@@ -77,11 +77,11 @@ group, is refused: it holds what the server reads and runs, so check what is in 
 socket path holds at most 103 bytes on macOS and 108 on Linux and Android; when the data
 directory's sockets (`<data directory>/supervisor.sock`, the longest) are longer, A-Pi Roam binds and connects them
 through a short link to the data directory, in the user's temporary folder on macOS and in `$XDG_RUNTIME_DIR` elsewhere
-(without it such a data directory is refused). A A-Pi listens on `pi.json`'s `port` when it names one; else every A-Pi but
+(without it such a data directory is refused). An A-Pi listens on `pi.json`'s `port` when it names one; else every A-Pi but
 the default takes a free port at its first start and keeps it in its data directory (`port.json`). `--port <n>` names
 the port for one start.
 
-By default a A-Pi listens on 127.0.0.1 alone. For a reverse proxy on another machine or outside a container, `--host 0.0.0.0` (one
+By default an A-Pi listens on 127.0.0.1 alone. For a reverse proxy on another machine or outside a container, `--host 0.0.0.0` (one
 start) or `pi.json`'s `"host": "0.0.0.0"` listens on every IPv4 interface, loopback included (no IPv6 listener yet).
 The admission is the same either way: a request on another address is admitted only for a host name the A-Pi allows
 (Public address's, `--public-host`), never as local, so `localhost` and an IP address you didn't list are refused.
@@ -104,7 +104,7 @@ listens.
 
 **Config files** (`pi.json`, and the files plugins declare: `mcp.json`, `models.json`, `keybindings.json`) are read
 from the A-Pi's config folder and from the machine's device policy: `/etc/a-pi/<file>` then `/etc/a-pi/<stem>.d/*.json` on
-Linux, `/Library/Application Support/A-Pi/…` and the managed preferences `com.earendil.a-pi` (key `Policy`, for
+Linux, `/Library/Application Support/A-Pi/…` and the managed preferences `com.earendil.pi` (key `Policy`, for
 `pi.json`) on macOS, the registry value `HKLM\SOFTWARE\Policies\A-Pi\Policy` on Windows. Device policy files must be
 root's (macOS: also the `admin` group's) and writable by nobody else, every link and folder on the way included. A
 device policy `pi.json` that doesn't read or validate refuses the start, with the file, the place in it and why. Its
@@ -120,18 +120,18 @@ trailing commas.
 A session that names no folder works in This device's home folder: the server user's home (`os.homedir()`, so `$HOME`
 on POSIX systems, `%USERPROFILE%` on Windows). Folders keep their machine's spelling (`/home/anna`, `C:\Users\anna`).
 
-A A-Pi of the earlier layout (`~/.a-pi/p4/<name>`) is not moved for you: stop it, then move `pi.json` and `plugins/` to its
-config directory, `logs/` to its state directory, the vault's key folders (`~/.a-pi/p4/.<name>.secrets-key-*`) beside
+An A-Pi of the earlier layout (`~/.pi/p4/<name>`) is not moved for you: stop it, then move `pi.json` and `plugins/` to its
+config directory, `logs/` to its state directory, the vault's key folders (`~/.pi/p4/.<name>.secrets-key-*`) beside
 its data directory, and the rest to its data directory itself, as `a-pi-roam paths --a-pi <name>` names them; its cache can
 go. The Mac app then signs in once more (it keeps its website data per data directory). The agents' files in
-`~/.a-pi/p4` (`AGENTS.md`, `mcp.json`, `skills/`, `prompts/`) move by hand too, to `~/.config/a-pi` on each machine the
+`~/.pi/p4` (`AGENTS.md`, `mcp.json`, `skills/`, `prompts/`) move by hand too, to `~/.config/a-pi` on each machine the
 agents work on.
 
 The command talks to its A-Pi's server over a socket in the data directory (`server.sock`; the directory is private),
 not over HTTP, and sends no token: the trust boundary is the OS user. Every process of the owner's user may stop or
 apply (the owner's programs, plugins, an agent's tools); no other user can. On Windows the socket is a named pipe,
 whose name any local user could take: there the server proves itself with a key in the data directory before the
-command asks, so another user can keep a A-Pi from starting but never answer as it. A-Pi Roam runs on Windows, and every
+command asks, so another user can keep an A-Pi from starting but never answer as it. A-Pi Roam runs on Windows, and every
 command says first that "A-Pi Roam on Windows is in progress (ERNDL-1059)": a stop that has to kill ends each process at
 once (no process groups, no graceful signals there), and SSH hosts refuse with those same words. The built-in key vault
 works there, its key unencrypted beside the data directory and protected only by the profile's access list, which the
@@ -163,7 +163,7 @@ its importer as a copy, so an edit of one is a reload; a web facet also the page
 (`docs/plugins.md`); its
 own tests also `/v1/testing` (`testPlugin`: one facet built as production builds it, on a host of its own; `testServer`:
 the real server with the built-in plugins and the plugins under test, workers as processes, clients signed in as any
-principal the test names; `workerScripts`: a root's worker scripts as a A-Pi builds them, for a runner's or a wrap's
+principal the test names; `workerScripts`: a root's worker scripts as an A-Pi builds them, for a runner's or a wrap's
 tests; `openPage`: a page test's server and headless browser, signed in as a person). The package ships the API's types
 and source, and the host packages' types, so a plugin outside this repository type-checks against an installed A-Pi Roam
 and runs its tests against it. `a-pi-roam apply` loads a changed plugin. An edit of the base (`src/`, the API's modules
@@ -172,10 +172,10 @@ first apply; a release records none, its code changes by an upgrade).
 
 ## In the repository
 
-- `docs/`: start at `docs/README.md`; how we work, `docs/process.md`; developing A-Pi Roam from a A-Pi that runs from your
+- `docs/`: start at `docs/README.md`; how we work, `docs/process.md`; developing A-Pi Roam from an A-Pi that runs from your
   checkout and changes it, `docs/developing.md`.
 - `src/`: base code (a restart changes it), only what must exist before plugins load: the process entries (`bin.ts`,
-  `server.ts`, `worker.ts`, `supervisor.ts`), the Pis and their data directories (`files.ts`), the sockets that are the
+  `server.ts`, `worker.ts`, `supervisor.ts`), the A-Pis and their data directories (`files.ts`), the sockets that are the
   locks and the command's channel (`local-socket.ts`), what A-Pi Roam is (`app.ts`: its API, kinds and principals), the
   API (`src/api/v1/`), and the things layer (`src/things/`: kinds, workspaces, people and groups, ticks, the World,
   the lists, and the page's registries, view host and view order, served by the core facets `pi.things`;
@@ -219,7 +219,7 @@ first apply; a release records none, its code changes by an upgrade).
   prompt templates: the templates on the session's machine a person picks, by two switches, one seeded in A-Pi; Settings
   lists the files, the skills and the templates at the place);
   `docs` (the agents' `identity` section, what A-Pi and A-Pi Roam are, and their `pi__docs__tools__list` and `pi__docs__tools__read` tools over
-  A-Pi Roam's shipped docs, `a-pi:<topic>`, and every plugin's README and `docs/`);
+  A-Pi Roam's shipped docs, `pi:<topic>`, and every plugin's README and `docs/`);
   `environments` (the machine interface, This device, the machine rule, the keeper of machine connections, HTTP
   requests sent from a machine); `ssh` (the SSH host machine kind: its connections, keys, the owners' ssh aliases);
   `mcp` (the MCP server kind: a Model Context Protocol server A-Pi's server connects to over HTTP or as a program on This
@@ -271,7 +271,7 @@ translations:english` prints the English texts (`-- --missing <locale>`: only th
 
 From this directory, with Node 26.15.1 or newer: `npm run check`, `npm test`, `npm run bench:compare`
 (`docs/testing.md`); `node --conditions=source --disable-warning=ExperimentalWarning src/bin.ts
-start --a-pi <name>` runs a A-Pi from source under its supervisor (`server` in the foreground), the loop of
+start --a-pi <name>` runs an A-Pi from source under its supervisor (`server` in the foreground), the loop of
 `docs/developing.md`. A local release
 (A-Pi Roam built, packed and installed outside the repository as it would ship, then tested): from the repository root,
 `npm run release:roam:local -- --out /tmp/a-pi-roam-release --force [--bench]`; the command is then

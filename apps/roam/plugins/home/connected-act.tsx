@@ -1,6 +1,6 @@
 // The act right after a provider connected in the first run (`ConnectedAct`), before Session defaults: Global's model
 // providers as rows in the order they came (the one just connected on top, any added since under it: its mark, its
-// name, how many models it offers); once the Pi is signed in to Radius, the ask to open this Pi from anywhere (its
+// name, how many models it offers); once the A-Pi is signed in to Radius, the ask to open this A-Pi from anywhere (its
 // remote access, `RemoteOffer`); Add more providers (All model providers' add sheet over the act, only for whoever may
 // make one) and Continue on to Session defaults.
 
@@ -61,7 +61,7 @@ export function ConnectedAct({
 	);
 }
 
-/** `providers` in the order they first showed here (Pi's list has its own order): the newest last. */
+/** `providers` in the order they first showed here (A-Pi's list has its own order): the newest last. */
 function useArrivalOrder(providers: readonly GlobalThing[]): readonly GlobalThing[] {
 	const seen = useRef<ThingId[]>([]);
 	for (const provider of providers) if (!seen.current.includes(provider.thing)) seen.current.push(provider.thing);

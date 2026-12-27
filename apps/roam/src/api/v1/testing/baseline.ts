@@ -174,7 +174,7 @@ async function filesOf(server: TestServer, databases: readonly string[]): Promis
 			// Gone since the listing: the next look says so.
 			const file = await stat(path).catch(() => undefined);
 			if (file === undefined || file.isSocket()) continue;
-			// The runner makes its folder at a Pi's first session and keeps it: what is in it counts, not that it is there.
+			// The runner makes its folder at an A-Pi's first session and keeps it: what is in it counts, not that it is there.
 			if (path === join(server.dataDir, "workers")) continue;
 			files.push(file.isDirectory() ? path : `${path} (${file.size} bytes, ${file.mtimeMs})`);
 		}

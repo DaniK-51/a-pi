@@ -1,7 +1,7 @@
 // A page test's world (`pageWorld`): a test server with the plugins under test, a workspace Team and the page's person.
 // The chrome and the home app (with the onboarding, which contributes Home's parts) are left out: a plugin of the test
 // brings the page's root. The data a case writes through the things layer as server code reaches the page through the
-// things layer's World, as in a Pi.
+// things layer's World, as in an A-Pi.
 
 import {
 	type Context,
@@ -34,7 +34,7 @@ export type PageWorldAs = "owner" | "guest" | Rung;
 
 /**
  * The writes a page test makes as server code, each through the real things store, which the World serves to the
- * page's lists and `Locate` as it serves them in a Pi; a write that names no workspace writes in the default one.
+ * page's lists and `Locate` as it serves them in an A-Pi; a write that names no workspace writes in the default one.
  */
 export type StoreWrites = {
 	/** Runs `write` with the things store, as the server. */
@@ -115,7 +115,7 @@ export type PageWorld = StoreWrites & {
 	readonly page: OpenedPage;
 	/** Team, the workspace the person is in. */
 	readonly team: WorkspaceId;
-	/** Pi, the root. */
+	/** A-Pi, the root. */
 	readonly pi: WorkspaceId;
 	/** The page's person as a party. */
 	readonly party: { readonly kind: "person"; readonly person: PersonId };
@@ -141,7 +141,7 @@ export type PageWorld = StoreWrites & {
 
 /**
  * A page test's world with `plugins` under test (one of them the page's root, a probe: see `PageWorld.probe`), whose
- * page is signed in `as` (an Editor of Team by default): the owner (Admin at Pi), a person `name` (Anna by default)
+ * page is signed in `as` (an Editor of Team by default): the owner (Admin at A-Pi), a person `name` (Anna by default)
  * with that role in Team, or a guest of Team (redeeming a Viewer invite); at `viewport` (desktop by default) and
  * `colorScheme`.
  */

@@ -1,4 +1,4 @@
-// The sessions plugin's page side (`web.tsx`, `defaults-form.tsx`) in a browser on the real store: Pi's session
+// The sessions plugin's page side (`web.tsx`, `defaults-form.tsx`) in a browser on the real store: A-Pi's session
 // defaults in their Settings part, each row applied at once and stored (a folder picked in the folder picker: Browse…
 // and a subfolder, the keyboard marking the folder's and the model's whole rows; people from above not seeing new sessions; one run, on the phone, where the form's late model line moves the
 // controls below it), a change writing only
@@ -37,7 +37,7 @@ import { eventually } from "../../../test/until.ts";
 import { type SessionDefaultsId, SessionDefaultsKind } from "../contract.ts";
 import { DefaultsStore } from "../defaults.ts";
 
-/** The one thing of `kind` in `w`'s Pi, once made. */
+/** The one thing of `kind` in `w`'s A-Pi, once made. */
 async function one<K extends typeof SessionDefaultsKind | typeof ThisDevice>(w: PageWorld, Kind: K): Promise<IdOf<K>> {
 	const ref = await w.page.server.host.get(OneThing, { kind: Kind.name }, context);
 	return ids.thing(await until(ref.thing, (id) => id !== "", within(`the one ${Kind.name}`, context)), Kind);
@@ -72,14 +72,14 @@ async function rowMarks(browser: Browser, trigger: string): Promise<unknown> {
 	})()`);
 }
 
-/** Pi's defaults in `w`'s store now. */
+/** A-Pi's defaults in `w`'s store now. */
 async function piDefaults(w: PageWorld, sessionDefaults: SessionDefaultsId) {
 	const store = await w.page.server.host.get(DefaultsStore, {}, context);
 	return (await store.defaults.ofSessionDefaults.page({ sessionDefaults }, 1, context)).items[0];
 }
 
 describe("the sessions plugin's page side", { skip: BROWSER_SKIP }, () => {
-	it("Pi's session defaults in their Settings, each row applied at once and stored (phone)", async () => {
+	it("A-Pi's session defaults in their Settings, each row applied at once and stored (phone)", async () => {
 		const w = await pageWorld({ plugins: [THINGS_PROBE], as: "owner", viewport: PHONE, colorScheme: "light" });
 		try {
 			const { browser } = w.page;

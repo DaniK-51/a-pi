@@ -772,7 +772,7 @@ const MUTATIONS: readonly Mutation[] = [
 		tests: [`${C}/test/registries.test.ts`],
 	},
 	{
-		rule: "4b Pi opens with the coding app once its Opens with is null",
+		rule: "4b A-Pi opens with the coding app once its Opens with is null",
 		file: `${C}/starter.ts`,
 		find: "if (info.opensWith === null)",
 		replace: "if (true)",
@@ -786,7 +786,7 @@ const MUTATIONS: readonly Mutation[] = [
 		tests: [`${C}/test/starter.test.ts`],
 	},
 	{
-		rule: "4b the rail's root at home is Pi",
+		rule: "4b the rail's root at home is A-Pi",
 		file: `${C}/coding-app.tsx`,
 		find: "const railRoot = root ?? path[0]?.workspace ?? piId;",
 		replace: "const railRoot = root ?? path[0]?.workspace;",

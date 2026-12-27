@@ -1,5 +1,5 @@
 // The public address plugin's store (`pi.public-address.store`): the host names, one document of the store's own
-// (one public address in Pi, so one value), and their change. Server only; it checks no caller (the things layer
+// (one public address in A-Pi, so one value), and their change. Server only; it checks no caller (the things layer
 // admits the thing's holders; the admission reads it as the server).
 
 import { type FacetHost, hostNameOf, invalid, method, obj, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";

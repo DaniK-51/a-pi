@@ -14,7 +14,7 @@ import Testing
 		var answers: [@MainActor (Bool) -> Void] = []
 	}
 
-	/// The command lines of the stand-in's `pi-roam restart` runs.
+	/// The command lines of the stand-in's `a-pi-roam restart` runs.
 	private func restarts(_ fixture: StandInRuntime) -> Int {
 		fixture.runs.filter { $0.components(separatedBy: "|")[0].contains(" restart ") }.count
 	}
@@ -56,13 +56,13 @@ import Testing
 		let thisMac = StandInSource(.loaded([.standIn("dev")]))
 		let directory = PiDirectory(sources: [thisMac], localPis: pis)
 		directory.launched()
-		try await until("asked for the named Pi") { asked.answers.count == 1 }
+		try await until("asked for the named A-Pi") { asked.answers.count == 1 }
 		#expect(pis.outdated == [.local(name: "dev")])
 		thisMac.listing = .loaded([.standIn("dev", .stopped)])
 		directory.refresh()
 		try await until("forgotten") { pis.outdated == [] }
 		asked.answers.first?(true)
-		#expect(restarts(fixture) == 0, "a stopped Pi stays stopped")
+		#expect(restarts(fixture) == 0, "a stopped A-Pi stays stopped")
 	}
 
 	@Test func restartNowHoldsForAPiFoundLaterButRestartsNoneTwiceByItself() async throws {
@@ -79,14 +79,14 @@ import Testing
 		let asked = Asked()
 		ServerUpdate.follow(pis) { asked.answers.append($0) }
 		pis.defaultPi.startAsked()
-		try await until("asked for the default Pi") { asked.answers.count == 1 }
+		try await until("asked for the default A-Pi") { asked.answers.count == 1 }
 		asked.answers.first?(true)
 		try await until("it restarted") { pis.defaultPi.state == .started }
 		// The directory's first listing comes after the answer; this restart fails, the older server running on.
 		fixture.touch(fixture.fail)
 		let dev = try #require(pis.start(of: .local(name: "dev")))
 		pis.seen([.standIn("dev")])
-		try await until("the named Pi's restart failed") {
+		try await until("the named A-Pi's restart failed") {
 			if case .failed = dev.state { true } else { false }
 		}
 		#expect(restarts(fixture) == 2)
@@ -114,7 +114,7 @@ import Testing
 
 	@Test func theAlertOffersRestartNowThenLater() {
 		let alert = ServerUpdateAlert.alert()
-		#expect(alert.messageText == "Restart Pi to finish updating?")
+		#expect(alert.messageText == "Restart A-Pi to finish updating?")
 		#expect(alert.buttons.map(\.title) == ["Restart Now", "Later"])
 		#expect(alert.buttons[1].keyEquivalent == "\u{1b}")
 	}

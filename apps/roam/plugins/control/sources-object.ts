@@ -301,7 +301,7 @@ export function serveSourcesObject(host: FacetHost<PiRoamPrincipal>): void {
 			return run;
 		};
 
-		/** Whether the checks run on their own: the Pi's `pi.json` says, else the app's switch. */
+		/** Whether the checks run on their own: the A-Pi's `pi.json` says, else the app's switch. */
 		const automatic = () => {
 			const now = listing.value;
 			const file = now.kind === "ready" ? now.updateChecks : null;

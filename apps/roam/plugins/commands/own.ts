@@ -1,6 +1,6 @@
 // What the commands plugin's own facets share (target §21, "Commands and keys"): the shape of a key change as stored
 // (one entry per command id, keys added and default keys removed), the person's preference `pi.commands.keys` (the
-// editor writes it, the page merges it into the base's `KeyRules`), and the Pi's and the device policy's
+// editor writes it, the page merges it into the base's `KeyRules`), and the A-Pi's and the device policy's
 // `keybindings.json` as the server serves them: their changes to every person signed in (`PiKeys`), how each layer
 // stands to its owners only (`PiKeysFile`: its paths, and why entries are skipped or it can't be read, which nobody else
 // sees).
@@ -30,7 +30,7 @@ export type StoredKey = string | { key: string; args?: JsonValue };
 /** One command's change as stored: keys added, default keys removed (by their text). */
 export type StoredChange = { add?: StoredKey[]; remove?: string[] };
 
-/** Changes by command id: a person's preference, the Pi's file. */
+/** Changes by command id: a person's preference, the A-Pi's file. */
 export type StoredChanges = { [command: string]: StoredChange };
 
 /** A key's text on the wire: a key is short, two steps at most. */
@@ -50,7 +50,7 @@ export const StoredChangeSchema = obj({
 export const StoredChangesSchema = map(StoredChangeSchema) as Schema<StoredChanges>;
 
 /**
- * The person's changes to the keys, per command id, applied after the Pi's; none by default. A key says no kept views:
+ * The person's changes to the keys, per command id, applied after the A-Pi's; none by default. A key says no kept views:
  * which keys a terminal keeps is its scope's rule, never a key's.
  */
 export const Keys = commandsPlugin.preference<StoredChanges>("keys", {
@@ -60,9 +60,9 @@ export const Keys = commandsPlugin.preference<StoredChanges>("keys", {
 });
 
 /**
- * The Pi's `keybindings.json` for every person signed in, followed live: its changes in effect (`keys`: the file's, a
+ * The A-Pi's `keybindings.json` for every person signed in, followed live: its changes in effect (`keys`: the file's, a
  * skipped entry left out; while it can't be read, its last good changes since the server's start; none without a
- * file), and the device policy's (`admin`, the same rules), which apply below the Pi's.
+ * file), and the device policy's (`admin`, the same rules), which apply below the A-Pi's.
  */
 export const PiKeys = commandsPlugin.remote("pi-keys", {
 	version: 1,
@@ -86,7 +86,7 @@ export const KeysLayerStatus = union([
 /** How one layer of the file stands (see `KeysLayerStatus`). */
 export type KeysLayerStatus = Static<typeof KeysLayerStatus>;
 
-/** The Pi's file for its owners only (`admitOwner`): how each layer stands (`KeysLayerStatus`). */
+/** The A-Pi's file for its owners only (`admitOwner`): how each layer stands (`KeysLayerStatus`). */
 export const PiKeysFile = commandsPlugin.remote("pi-keys-file", {
 	version: 1,
 	params: {},

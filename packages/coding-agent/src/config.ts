@@ -173,7 +173,7 @@ function getSelfUpdateCommandForMethod(
 			const [command = "npm", ...npmArgs] = npmCommand ?? [];
 			const inferred = npmCommand?.length ? undefined : getInferredNpmInstall();
 			const prefixArgs = [...npmArgs, ...(inferred ? ["--prefix", inferred.prefix] : [])];
-			// github.com/DaniK-51/a-pi advertises releases immediately, so a configured npm age gate would
+			// pi.dev advertises releases immediately, so a configured npm age gate would
 			// block the update. npm has no per-package age gate, so this also lets new
 			// transitive dependency releases through. Managed installs avoid this.
 			const installStep = makeSelfUpdateCommandStep(command, [
@@ -599,16 +599,20 @@ try {
 	if (err.code !== "ENOENT") throw e;
 }
 
-const piConfigName: string | undefined = pkg.piConfig?.name;
+/** A distribution's piConfig.name, when a distribution renamed the app; the official build has none. */
+export const DISTRIBUTION_NAME: string | undefined = pkg.piConfig?.name;
 export const PACKAGE_NAME: string = pkg.name || "@danik-51/a-pi-coding-agent";
-export const APP_NAME: string = piConfigName || "pi";
-export const APP_TITLE: string = piConfigName ? APP_NAME : "π";
-export const CONFIG_DIR_NAME: string = pkg.piConfig?.configDir || ".pi";
+export const APP_NAME: string = DISTRIBUTION_NAME || "a-pi";
+export const APP_TITLE: string = DISTRIBUTION_NAME ? APP_NAME : "π";
+export const CONFIG_DIR_NAME: string = pkg.piConfig?.configDir || ".a-pi";
 export const VERSION: string = pkg.version || "0.0.0";
 
-// e.g., PI_CODING_AGENT_DIR or TAU_CODING_AGENT_DIR
-export const ENV_AGENT_DIR = `${APP_NAME.toUpperCase()}_CODING_AGENT_DIR`;
-export const ENV_SESSION_DIR = `${APP_NAME.toUpperCase()}_CODING_AGENT_SESSION_DIR`;
+// e.g., PI_CODING_AGENT_DIR or TAU_CODING_AGENT_DIR. The official build keeps the PI_* names of the documented
+// environment contract (docs/environment-variables.md) whatever APP_NAME shows; a distribution's piConfig.name names
+// its own variables.
+const envPrefix = (DISTRIBUTION_NAME ?? "PI").toUpperCase();
+export const ENV_AGENT_DIR = `${envPrefix}_CODING_AGENT_DIR`;
+export const ENV_SESSION_DIR = `${envPrefix}_CODING_AGENT_SESSION_DIR`;
 
 export function expandTildePath(path: string): string {
 	return normalizePath(path);
@@ -623,15 +627,15 @@ export function getShareViewerUrl(gistId: string): string {
 }
 
 // =============================================================================
-// User Config Paths (~/.pi/agent/*)
+// User Config Paths (~/.a-pi/agent/*)
 // Read these when needed, never into a module-level constant. main() applies --agent-dir by setting
-// PI_CODING_AGENT_DIR after every module has loaded, so a value cached at load silently keeps ~/.pi/agent with the
-// flag, and pi mixes two profiles (for example credentials from the wrong auth.json). With the variable set before
-// pi starts it works, so tests that only set the variable do not catch it.
+// PI_CODING_AGENT_DIR after every module has loaded, so a value cached at load silently keeps ~/.a-pi/agent with the
+// flag, and a-pi mixes two profiles (for example credentials from the wrong auth.json). With the variable set before
+// a-pi starts it works, so tests that only set the variable do not catch it.
 // =============================================================================
 
 /**
- * Get the agent config directory (e.g., ~/.pi/agent/). `--agent-dir` sets PI_CODING_AGENT_DIR at startup, so this
+ * Get the agent config directory (e.g., ~/.a-pi/agent/). `--agent-dir` sets PI_CODING_AGENT_DIR at startup, so this
  * reads both. Do not cache the result at module load (see above).
  */
 export function getAgentDir(): string {
@@ -642,7 +646,7 @@ export function getAgentDir(): string {
 	return getHomeAgentDir();
 }
 
-/** True unless `--agent-dir` or PI_CODING_AGENT_DIR moved the agent config directory away from ~/.pi/agent/ */
+/** True unless `--agent-dir` or PI_CODING_AGENT_DIR moved the agent config directory away from ~/.a-pi/agent/ */
 export function usesDefaultAgentDir(): boolean {
 	return pathsEqual(getAgentDir(), getHomeAgentDir());
 }

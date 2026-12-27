@@ -14,7 +14,7 @@ import { promptComposer, WORK } from "./prompt-world.tsx";
 
 /** The project skill's file, where the session works. */
 const FILES = {
-	[`${WORK}/.pi/skills/review/SKILL.md`]: "---\nname: review\ndescription: Reviews code.\n---\nReview it.\n",
+	[`${WORK}/.a-pi/skills/review/SKILL.md`]: "---\nname: review\ndescription: Reviews code.\n---\nReview it.\n",
 };
 
 /** Opens the composer `at` at `viewport` over it. */

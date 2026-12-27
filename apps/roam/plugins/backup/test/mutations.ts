@@ -73,15 +73,15 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "refused: noSession",
 	},
 	{
-		rule: "ERNDL-1160: a Pi is new until it has a session",
+		rule: "ERNDL-1160: an A-Pi is new until it has a session",
 		file: `${B}/onboarding.ts`,
 		find: "isNew: async (_args, ctx) => !(await used(things, ctx)),",
 		replace: "isNew: async (_args, ctx) => await used(things, ctx),",
 		tests: [`${B}/test/onboarding.test.ts`],
-		fails: "a fresh Pi is new",
+		fails: "a fresh A-Pi is new",
 	},
 	{
-		rule: "a workspace of another kind leaves a Pi new: only a session makes it used",
+		rule: "a workspace of another kind leaves an A-Pi new: only a session makes it used",
 		file: `${B}/onboarding.ts`,
 		find: "return things.hasWorkspaceOfKind({ kind: SessionWorkspace.name }, context);",
 		replace:
@@ -91,7 +91,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "only a session makes it used",
 	},
 	{
-		rule: "ERNDL-1160: a restore is refused on a Pi that is not new",
+		rule: "ERNDL-1160: a restore is refused on an A-Pi that is not new",
 		file: `${B}/onboarding.ts`,
 		find: "if (await used(things, context)) {",
 		replace: "if (false) {",
@@ -116,7 +116,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "a restore is under way or done",
 	},
 	{
-		rule: "Q6: nothing changes in Pi while a restore runs",
+		rule: "Q6: nothing changes in A-Pi while a restore runs",
 		file: `${B}/onboarding.ts`,
 		find: "gate = (await things.beginRestore({ kind: BackupKind.name }, BACKGROUND_CONTEXT)).restore;",
 		replace: "",
@@ -155,7 +155,7 @@ const MUTATIONS: readonly Mutation[] = [
 		replace: 'const problem = { message: messages.message("restoreFailed"), details: describe(error) };',
 		tests: [`${B}/test/onboarding.test.ts`],
 		// The refusal's key isn't `restoreStuck`: the refused check prints the error it caught.
-		fails: "backup: the staged Pi could not be unmarked: mark sync failed",
+		fails: "backup: the staged A-Pi could not be unmarked: mark sync failed",
 	},
 	{
 		rule: "Q6: a stuck restore is shown, kept with the gate (its one keeper), across a reload too",
@@ -180,7 +180,7 @@ const MUTATIONS: readonly Mutation[] = [
 		find: "await completeStaged(dataDir);",
 		replace: "",
 		tests: [`${B}/test/onboarding.test.ts`],
-		fails: "the staged Pi is marked complete",
+		fails: "the staged A-Pi is marked complete",
 	},
 	{
 		rule: "ERNDL-1160: a restore restarts the server once staged",

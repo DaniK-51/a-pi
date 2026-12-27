@@ -215,7 +215,7 @@ function Connected({
 }) {
 	const { t } = useMessages(messages);
 	const held = useWorkspace(pi, NO_READ);
-	// Who may make a model provider in Pi (Present's makes, as Home's Models reads it).
+	// Who may make a model provider in A-Pi (Present's makes, as Home's Models reads it).
 	const makes = useWatch(held.kind === "ready" ? held.held.can.present?.makes : undefined);
 	const view = useHeld(ThingKindsView, {}, KINDS);
 	const kinds = view.kind === "ready" ? view.held.data.kinds : undefined;
@@ -261,7 +261,7 @@ function Connected({
 	);
 }
 
-/** What Connected reads of Pi: nothing, its present methods only. */
+/** What Connected reads of A-Pi: nothing, its present methods only. */
 const NO_READ = [] as const;
 
 /** What Connected reads of the kinds: which interface each implements. */

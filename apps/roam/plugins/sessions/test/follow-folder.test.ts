@@ -38,7 +38,7 @@ import { AgentStore } from "../store.ts";
 /** The move probe. */
 const PLUGINS = ["test/plugins/move-probe"];
 
-/** This device's id in `w`'s Pi, once made. */
+/** This device's id in `w`'s A-Pi, once made. */
 async function device(w: PageWorld): Promise<MachineId> {
 	const ref = await w.page.server.host.get(OneThing, { kind: ThisDevice.name }, context);
 	return ids.thing(await until(ref.thing, (id) => id !== "", within("This device", context)), Machine);

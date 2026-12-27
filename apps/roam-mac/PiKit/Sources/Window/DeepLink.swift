@@ -1,7 +1,7 @@
 // The URL of the app's scheme that opens a Pi's page in the app (a deep link): `<bundle id>://open/<pi id>/<route>`,
 // e.g. `com.earendil.pi-roam.dev://open/01a27dfb-bc79-7167-abde-65baaf6a6e4f/at/w/ws?app=pi.coding.app` (the route
 // `/at/w/ws?app=pi.coding.app`), the app's URL scheme being its bundle identifier (App/Info.plist's
-// `CFBundleURLTypes`). Planned, not built yet: an "Open in Pi" offer beside a shared Pi's link, made by the Radius
+// `CFBundleURLTypes`). Planned, not built yet: an "Open in A-Pi" offer beside a shared Pi's link, made by the Radius
 // shell or by the radius plugin's page; either may offer the public app's scheme (`com.earendil.pi-roam`) and the dev
 // app's (`com.earendil.pi-roam.dev`), for whichever app the person has. Until then a deep link comes only from whoever
 // writes one (`open`, a test). It names the Pi by its id, not by a link to it (owner): the offer knows the Pi's id, a
@@ -14,7 +14,7 @@
 // 128 characters, so nothing percent-encoded); the rest of the path, with the query and the fragment as written, is the
 // route (`/` when no path follows the id), the whole URL at most `maxLength` characters. A route is a page's
 // (`checkRoute`): none starting `//`, no path segment that does not decode or decodes to a `/`, `\` or NUL, no `.` or
-// `..` segment, and no first segment `_pi-roam` or `_p4` (Pi Roam's own), segments decoded (`%2e` is `.`). Anything
+// `..` segment, and no first segment `_pi-roam` or `_p4` (A-Pi Roam's own), segments decoded (`%2e` is `.`). Anything
 // else is `refused` (LinkOpener.swift: logged, never shown, never acted on). The app reads neither further: it asks the
 // default Pi which Pi the id names (PiLookUp.swift) and opens that Pi at the route.
 
@@ -47,8 +47,8 @@ struct DeepLink: Equatable, Sendable {
 		else { throw .refused("not just open and its path") }
 		let path = parts.percentEncodedPath.dropFirst()
 		let id = path.prefix { $0 != "/" }
-		guard !id.isEmpty else { throw .refused("no Pi id") }
-		guard Self.isPiID(id) else { throw .refused("not a Pi id") }
+		guard !id.isEmpty else { throw .refused("no A-Pi id") }
+		guard Self.isPiID(id) else { throw .refused("not an A-Pi id") }
 		let rest = path.dropFirst(id.count)
 		try Self.checkRoute(rest)
 		pi = String(id)
@@ -77,7 +77,7 @@ struct DeepLink: Equatable, Sendable {
 			segments.append(decoded)
 		}
 		guard !segments.contains(where: { $0 == "." || $0 == ".." }) else { throw .refused("a dot segment") }
-		guard segments.first != "_pi-roam", segments.first != "_p4" else { throw .refused("Pi Roam's own route") }
+		guard segments.first != "_pi-roam", segments.first != "_p4" else { throw .refused("A-Pi Roam's own route") }
 	}
 
 	/// Whether `id` is a Pi's id the app asks about: letters, digits, `.`, `_` and `-` (ASCII), 1 to 128 of them.

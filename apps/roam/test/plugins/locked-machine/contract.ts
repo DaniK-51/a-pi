@@ -1,4 +1,4 @@
-// A machine the device policy can close to everyone's hands (test code): `roam-test-locked-machine.vault`, seeded in Pi
+// A machine the device policy can close to everyone's hands (test code): `roam-test-locked-machine.vault`, seeded in A-Pi
 // and implementing `pi.environments.machine`, whose lock withholds Use and Read, an owner's too. See, a tick of its own,
 // stays, so a person still sees the machine: the only way an owner sees one they may not use.
 

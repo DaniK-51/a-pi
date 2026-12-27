@@ -106,7 +106,7 @@ export const SignIns = signInPlugin.local("sign-ins", {
 		 */
 		revoke: method(obj({ person: SignedInPerson, signIn: SignInId }), bool()),
 		/**
-		 * Ends every sign-in of the persons `persons` (removed from the Pi, or an owner's End sign-ins), in one write.
+		 * Ends every sign-in of the persons `persons` (removed from the A-Pi, or an owner's End sign-ins), in one write.
 		 *
 		 */
 		revokeOf: method(obj({ persons: arr(SignedInPerson) })),
@@ -196,7 +196,7 @@ export const SignInProviders = signInPlugin.registry<SignInProvider, ReadonlyMap
 });
 
 /**
- * Who stands behind a request a relay verified, as a relay names them: the Pi's owner (signed in as the machine's
+ * Who stands behind a request a relay verified, as a relay names them: the A-Pi's owner (signed in as the machine's
  * owner, as identity `provider`, `subject`); an identity (`provider`, `subject`), signed in as the person who has it;
  * an identity that lasts as long as its sign-ins (`admission`: its person is signed in again only while one of them
  * lives, so an ended one stays ended); or an identity that may only join (`joining`: allowed the invite page alone,

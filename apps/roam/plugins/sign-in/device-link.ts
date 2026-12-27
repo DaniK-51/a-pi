@@ -2,7 +2,7 @@
 // (`MySignIns.linkDevice`) and opens it on the other device, which it signs in as them. One link per person: a newer
 // one replaces their previous unused one. It lasts 10 minutes and is used once, kept only as its secret's hash, by
 // person (`DeviceLinksTable`). The token is `<person>.<secret>`, in the link's fragment, which the link's page posts
-// (`linkPage`, as the owner link's). The link opens at the Pi's own address, never a relay's: through a relay a sign-in
+// (`linkPage`, as the owner link's). The link opens at the A-Pi's own address, never a relay's: through a relay a sign-in
 // counts only as the identity the relay names (`sign-ins.ts`, Rule 2), which a link's is not.
 
 import {
@@ -51,7 +51,7 @@ export const DeviceLinksTable = signInPlugin.table("device-links", {
 /**
  * The device links (server only; it checks no caller): `mint`, a new link's token for person `person` (their previous
  * one invalid from then on) and when it expires; `redeem`, the person a token signs in, used up by its first match,
- * `null` for a token that is unknown, used, replaced or expired; `forget`, the links of persons removed from the Pi.
+ * `null` for a token that is unknown, used, replaced or expired; `forget`, the links of persons removed from the A-Pi.
  */
 export const DeviceLinks = signInPlugin.local("device-links", {
 	version: 1,
@@ -124,11 +124,11 @@ export function serveDeviceLinks(host: FacetHost<PiRoamPrincipal>): void {
 }
 
 /**
- * The link's origin for a page at `origin` on a Pi answering on host names `hosts` besides loopback (the `Http`
- * router's): the page's own when it is one of them; else the Pi's host name's (`hosted`, `PublicAddresses`' `host`
+ * The link's origin for a page at `origin` on an A-Pi answering on host names `hosts` besides loopback (the `Http`
+ * router's): the page's own when it is one of them; else the A-Pi's host name's (`hosted`, `PublicAddresses`' `host`
  * address: the public address's first, as https), so a link made on the machine opens elsewhere; else, with none, the
  * page's own on loopback. Never a relay's address: through a relay a sign-in counts only as the identity the relay
- * names. A page at any other origin came through a relay, and with no host name the Pi has no address a link could
+ * names. A page at any other origin came through a relay, and with no host name the A-Pi has no address a link could
  * open: refused, with the words why.
  */
 export function deviceLinkOrigin(origin: string, hosts: ReadonlySet<string>, hosted: string | undefined): string {
@@ -139,7 +139,7 @@ export function deviceLinkOrigin(origin: string, hosts: ReadonlySet<string>, hos
 	if (hosts.has(page.host)) return page.origin;
 	if (hosted !== undefined) return hosted;
 	if (isLoopback(page)) return page.origin;
-	throw invalid("args", "sign-in: this Pi has no address of its own for a device link (only a relay's)", {
+	throw invalid("args", "sign-in: this A-Pi has no address of its own for a device link (only a relay's)", {
 		message: messages.message("linkNoAddress"),
 	});
 }

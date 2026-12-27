@@ -3,7 +3,7 @@
 // without), a refused Refresh saying why; its prompt cache settings, a-pi-ai's tiers named with the lifetimes the
 // provider's models give them (`ModelProviderPromptCache`), changed at once with Manage, unchangeable without, and
 // none while its models have no prompt cache tiers, whatever its kind. On real
-// providers a person made (`provider-case.node.ts`), github.com/DaniK-51/a-pi and the Radius gateway a stand-in's (`catalog-service.ts`).
+// providers a person made (`provider-case.node.ts`), pi.dev and the Radius gateway a stand-in's (`catalog-service.ts`).
 // roam-test: server plugins/providers/test/catalog-service.ts
 
 import assert from "node:assert/strict";
@@ -138,7 +138,7 @@ describe("a compatible endpoint", () => {
 	});
 });
 
-describe("a provider the Pi's models.json keeps", () => {
+describe("a provider the A-Pi's models.json keeps", () => {
 	it("says why its models can't be listed while so", async () => {
 		const good = { anthropic: { apiKey: "sk-file" } };
 		const { page, provider } = await worldPage(

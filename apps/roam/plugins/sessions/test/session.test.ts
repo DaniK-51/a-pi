@@ -5,12 +5,12 @@
 // new session's agents aren't offered refuses the make, and the agent thing's `making` is undone (its `deleted` ran);
 // an unshared session is Private from its make's one commit, its maker (Admin) and its own agents (Editor) in it from
 // then, people from above never shown it; where it starts follows R41's rows (the machine rule judged in the parent,
-// under the rule for a thing from above: a project's Editor uses Pi's This device), a scratch folder asked, preset or
+// under the rule for a thing from above: a project's Editor uses A-Pi's This device), a scratch folder asked, preset or
 // the fallback on This device made at the make, empty and named by the session; a session's own agents
 // have every Editor tick in it but neither hide nor configure what comes down (Defaults: agents at Admin), which a
 // setup agent (Admin above, its own session made Private) does (ERNDL-1503), its Override here of Defaults in a place
 // that holds workspaces, never in a session (they shape only sessions made below their place, `appliesOnlyBelow`); the
-// defaults kind's ticks (Read, Edit including Read) and its one thing in Pi, fixed there; the make's name kept on A's
+// defaults kind's ticks (Read, Edit including Read) and its one thing in A-Pi, fixed there; the make's name kept on A's
 // row as the session's stand-in when the form asks its first message to name it (ERNDL-1593).
 
 import assert from "node:assert/strict";
@@ -100,10 +100,10 @@ beforeEach(async () => {
 
 afterEach(() => s.close());
 
-/** Sets Pi's one "Defaults" thing to `defaults`. */
+/** Sets A-Pi's one "Defaults" thing to `defaults`. */
 async function piDefaults(defaults: SessionDefaults): Promise<SessionDefaultsId> {
 	const one = await s.n.host.get(OneThing, { kind: SessionDefaultsKind.name }, context);
-	const thing = await until(one.thing, (id) => id !== "", within("Pi's defaults", context));
+	const thing = await until(one.thing, (id) => id !== "", within("A-Pi's defaults", context));
 	// The one thing of the defaults kind.
 	const sessionDefaults = ids.thing(thing, SessionDefaultsKind);
 	await (await s.n.host.get(DefaultsStore, {}, context)).set({ sessionDefaults, defaults }, context);
@@ -209,7 +209,7 @@ describe("making a session", () => {
 		const far = { provider, model: ids.model("faux-1"), thinking: "medium" } as const;
 		const near = { provider, model: ids.model("faux-thinking"), thinking: "low" } as const;
 		const pis = await piDefaults({ model: far, location: null, shared: true, opensWith: null });
-		assert.deepEqual((await rowOf(await s.session("In Pi")))?.model, far);
+		assert.deepEqual((await rowOf(await s.session("In A-Pi")))?.model, far);
 		const plain = (parent: WorkspaceId, name: string) =>
 			s.n.things.makeWorkspace({ kind: Place.name, workspace: parent, name, input: {}, by: BY }, context);
 		const project = await plain(s.n.pi, "Project");
@@ -220,13 +220,13 @@ describe("making a session", () => {
 		);
 		assert.deepEqual((await rowOf(await s.session("Near", {}, project)))?.model, near);
 		const below = await plain(project, "Below");
-		// A quiet place hides it with everything from above; Pi's shown there again (with the provider its model is of) is
+		// A quiet place hides it with everything from above; A-Pi's shown there again (with the provider its model is of) is
 		// the nearest shown, which applies (target §8).
 		await s.n.things.setDefaults({ workspace: below, showsThings: false }, context);
 		for (const thing of [pis, provider])
 			await s.n.things.setSwitch({ workspace: below, item: { kind: "thing", thing }, shown: true }, context);
 		assert.deepEqual((await rowOf(await s.session("Hidden", {}, below)))?.model, far);
-		// The project's hidden at a place below it (things-decisions 235): none from above applies there, Pi's neither:
+		// The project's hidden at a place below it (things-decisions 235): none from above applies there, A-Pi's neither:
 		// the first defaults (no model).
 		const plainer = await plain(project, "Plainer");
 		await s.n.things.setSwitch(
@@ -268,7 +268,7 @@ describe("making a session", () => {
 	it("makes a private session in one commit: its maker and its agents in, people from above never shown it", async () => {
 		const [ann, bob] = [await s.n.person("Ann"), await s.n.person("Bob")];
 		const byAnn = { kind: "person", person: ann.person } as const;
-		// Every value of Pi's children Ann and Bob are told, from before the make until a later session shows.
+		// Every value of A-Pi's children Ann and Bob are told, from before the make until a later session shows.
 		const told = new Map<string, (readonly ChildRow[])[]>([
 			["Ann", []],
 			["Bob", []],
@@ -340,7 +340,7 @@ describe("making a session", () => {
 });
 
 describe("where a session starts (R41)", () => {
-	/** Ann (an Editor in Pi: Use on its machines), a box in Pi, This device. */
+	/** Ann (an Editor in A-Pi: Use on its machines), a box in A-Pi, This device. */
 	async function machines() {
 		const ann = await s.n.person("Ann");
 		const person = { kind: "person", person: ann.person } as const;
@@ -469,7 +469,7 @@ describe("where a session starts (R41)", () => {
 		);
 	});
 
-	it("a project's Editor with no row at Pi: This device in Pi usable through the project (Use read there)", async () => {
+	it("a project's Editor with no row at A-Pi: This device in A-Pi usable through the project (Use read there)", async () => {
 		const { device } = await machines();
 		const p = await plainIn(s.n.pi, "P");
 		const kim = await s.n.person("Kim", p);
@@ -585,13 +585,13 @@ describe("a session's own agents and a setup agent (ERNDL-1503)", () => {
 });
 
 describe("the defaults kind", () => {
-	it("has Read and Edit including Read, for people and agents, and its one thing in Pi", async () => {
+	it("has Read and Edit including Read, for people and agents, and its one thing in A-Pi", async () => {
 		const ticks = Object.fromEntries(
 			ticksOf(SessionDefaultsKind.contract).map(({ name, gives }) => [name, [...gives].sort()]),
 		);
 		assert.deepEqual(ticks, { read: ["defaults"], edit: ["read", "setFields"] });
 		const one = await s.n.host.get(OneThing, { kind: SessionDefaultsKind.name }, context);
-		const thing = await until(one.thing, (id) => id !== "", within("Pi's defaults", context));
+		const thing = await until(one.thing, (id) => id !== "", within("A-Pi's defaults", context));
 		const links = s.n.world.rows("places").filter((row) => row.thing === thing);
 		assert.deepEqual(
 			links.map((row) => row.workspace),
@@ -620,9 +620,9 @@ describe("the defaults kind", () => {
 		);
 	});
 
-	it("keeps Pi's Defaults fixed in Pi: removed or moved by nobody", async () => {
+	it("keeps A-Pi's Defaults fixed in A-Pi: removed or moved by nobody", async () => {
 		const one = await s.n.host.get(OneThing, { kind: SessionDefaultsKind.name }, context);
-		const thing = await until(one.thing, (id) => id !== "", within("Pi's defaults", context));
+		const thing = await until(one.thing, (id) => id !== "", within("A-Pi's defaults", context));
 		const project = await s.n.workspace(ids.session("s0"));
 		await refused(s.n.things.remove({ workspace: s.n.pi, thing }, context), "invalid", "fixedStays");
 		await refused(s.n.things.move({ workspace: project, from: s.n.pi, thing }, context), "invalid", "fixedStays");

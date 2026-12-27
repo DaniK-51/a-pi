@@ -1,5 +1,5 @@
 // The page host (target §21): what the page shows for the address, decided once by the chrome's frame (`usePageView`).
-// A target's address must name its real path (the path rows from Pi down, id by id); any other path is "Not available",
+// A target's address must name its real path (the path rows from A-Pi down, id by id); any other path is "Not available",
 // as a denied target, never rewritten. An address that doesn't name what draws it (no `?app=` or `?view=`, one not
 // valid for this reader, a stray piece on the Settings face) is replaced in place (no history step) with the address it
 // resolves to, and nothing shows until it has: every history entry and every copied link names its screen. An arrival
@@ -299,7 +299,7 @@ function appDraws(route: Route): boolean {
 
 /**
  * Where the page goes from `route`'s target, gone while shown (see the file's head): the nearest place above it the
- * reader still sees, tried from its parent (its own workspace for a thing, person or group) up to Pi, one at a time,
+ * reader still sees, tried from its parent (its own workspace for a thing, person or group) up to A-Pi, one at a time,
  * the address's app kept, in place; waiting while one loads; `undefined` with no such route, or where none is readable
  * (still "Not available").
  */

@@ -8,12 +8,12 @@ import { defineMessages } from "@danik-51/chord";
 export const messages = defineMessages("pi.page", {
 	en: {
 		signedOut: "Signed out",
-		signInHere: "Open a sign-in link to use Pi here.",
-		ownerLink: "On the computer Pi runs on, the command a-pi-roam login makes a new sign-in link.",
-		tooOld: "This browser is too old for Pi Roam",
-		updateBrowser: "Open Pi Roam in a current Chrome, Safari or Firefox, or update this browser.",
-		noRoot: "Pi's page couldn't load its frame",
+		signInHere: "Open a sign-in link to use A-Pi here.",
+		ownerLink: "On the computer A-Pi runs on, the command a-pi-roam login makes a new sign-in link.",
+		tooOld: "This browser is too old for A-Pi Roam",
+		updateBrowser: "Open A-Pi Roam in a current Chrome, Safari or Firefox, or update this browser.",
+		noRoot: "A-Pi's page couldn't load its frame",
 		noRootRepair:
-			"On the computer Pi runs on, a-pi-roam status and the server's log say what failed. Fix it, run a-pi-roam apply, then reload this page.",
+			"On the computer A-Pi runs on, a-pi-roam status and the server's log say what failed. Fix it, run a-pi-roam apply, then reload this page.",
 	},
 });

@@ -36,7 +36,7 @@ import { pluginTsName, readManifest } from "../src/plugin-manifest.ts";
 /** This checkout's `apps/roam`: its recipe is the one the scaffold reads. */
 const APP = fileURLToPath(new URL("..", import.meta.url));
 
-/** The Pi Roam package the tests scaffold against. */
+/** The A-Pi Roam package the tests scaffold against. */
 const ROAM: PiRoamSource = { kind: "published", root: APP, version: "1.12.0" };
 
 /** Every file the scaffold writes, sorted. */
@@ -171,11 +171,11 @@ describe("the input", () => {
 	it("refuses a reserved, a malformed and a too long name; takes 128 characters", () => {
 		assert.match(
 			problems({ name: "pi.polls" as NewPluginArgs["name"] }).join(),
-			/reserved for Pi Roam's shipped plugins/,
+			/reserved for A-Pi Roam's shipped plugins/,
 		);
 		assert.match(
 			problems({ name: "earendil.x" as NewPluginArgs["name"] }).join(),
-			/reserved for Pi Roam's shipped plugins/,
+			/reserved for A-Pi Roam's shipped plugins/,
 		);
 		assert.match(problems({ name: "Acme.Polls" as NewPluginArgs["name"] }).join(), /kebab-case/);
 		const longest = `acme.${"a".repeat(123)}`;
@@ -257,12 +257,12 @@ describe("writing", () => {
 		assert.deepEqual((await readdir(dir)).sort(), ["empty", "file", "full", "link"]);
 	});
 
-	it("refuses a target holding a plugin root not made yet (~/.config/pi below a home with no Pi), writing nothing", async (t) => {
+	it("refuses a target holding a plugin root not made yet (~/.config/a-pi below a home with no A-Pi), writing nothing", async (t) => {
 		const dir = await scratch(t);
 		await mkdir(join(dir, ".config"));
-		const roots = [join(dir, ".config", "pi", "plugins")];
+		const roots = [join(dir, ".config", "a-pi", "plugins")];
 		assert.match(
-			await refusal(() => scaffoldPlugin(request(join(dir, ".config", "pi")), dir, ROAM, roots, context)),
+			await refusal(() => scaffoldPlugin(request(join(dir, ".config", "a-pi")), dir, ROAM, roots, context)),
 			/holds the plugin root/,
 		);
 		assert.deepEqual(await readdir(join(dir, ".config")), []);

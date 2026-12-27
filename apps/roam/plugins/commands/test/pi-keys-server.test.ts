@@ -1,6 +1,6 @@
-// The Pi's and the device policy's `keybindings.json` on a test server (`pi-keys-server.ts`), read through the config
+// The A-Pi's and the device policy's `keybindings.json` on a test server (`pi-keys-server.ts`), read through the config
 // reader: an edit reaches a held `PiKeys` as it is saved; comments and trailing commas read; the device policy's file
-// applies apart from the Pi's (`admin`, `keys`); an entry that doesn't check is skipped and reported, and `check` waits
+// applies apart from the A-Pi's (`admin`, `keys`); an entry that doesn't check is skipped and reported, and `check` waits
 // for that report; an unknown command id is kept; a file that isn't an object is a problem: no changes at a start, the
 // last good ones while running; a layer that can't be read applies its last good changes, reported held; a removed
 // file's changes never come back; `a-pi-roam config` shows a key by its text, never its args; how each layer stands is
@@ -57,7 +57,7 @@ async function keysAre(
 	expected: { readonly keys: StoredChanges; readonly admin: StoredChanges },
 ): Promise<void> {
 	const ref = await (await t.client(principal, context)).get(PiKeys, {}, context);
-	await until(ref.keys, (keys) => isDeepStrictEqual(keys, expected.keys), within("the Pi's keys", context));
+	await until(ref.keys, (keys) => isDeepStrictEqual(keys, expected.keys), within("the A-Pi's keys", context));
 	await until(
 		ref.admin,
 		(keys) => isDeepStrictEqual(keys, expected.admin),
@@ -99,13 +99,13 @@ describe("keybindings.json through the config reader", () => {
 		const body = JSON.stringify(ANNAS, null, 2).replace(/}\n}$/, "},\n}");
 		await writeFile(
 			join(t.dataDir, FILE),
-			`// Anna's keys\n{ "$schema": "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-keys.schema.json",\n${body.slice(1)}`,
+			`// Anna's keys\n{ "$schema": "https://pi.dev/schemas/pi-roam-keys.schema.json",\n${body.slice(1)}`,
 		);
 		await keysAre(leo, { keys: ANNAS, admin: {} });
 		assert.deepEqual(t.errors, []);
 	});
 
-	it("applies the device policy's file apart from the Pi's, a drop-in merged into it", async () => {
+	it("applies the device policy's file apart from the A-Pi's, a drop-in merged into it", async () => {
 		await writeFile(join(admin, FILE), JSON.stringify(POLICY));
 		await mkdir(join(admin, "keybindings.d"));
 		await writeFile(join(admin, "keybindings.d", "10-acme.json"), JSON.stringify({ "acme.run": { add: ["mod+r"] } }));
@@ -131,7 +131,7 @@ describe("keybindings.json through the config reader", () => {
 			"the skipped entry reported at its command",
 		);
 		await keysAre(await owner(t, context), { keys: ANNAS, admin: {} });
-		const status = await layerIs("pi", (now) => now.kind === "read", "the Pi's layer read");
+		const status = await layerIs("pi", (now) => now.kind === "read", "the A-Pi's layer read");
 		assert.deepEqual(status.kind === "read" ? Object.keys(status.skipped) : [], ["acme.tools.run"]);
 		assert.deepEqual(t.errors, []);
 	});
@@ -147,7 +147,7 @@ describe("keybindings.json through the config reader", () => {
 			"each layer's problem is the reader's",
 		);
 		await keysAre(await owner(t, context), { keys: {}, admin: {} });
-		const pi = await layerIs("pi", (now) => now.kind === "unreadable", "the Pi's layer unreadable");
+		const pi = await layerIs("pi", (now) => now.kind === "unreadable", "the A-Pi's layer unreadable");
 		assert.equal(pi.kind === "unreadable" && pi.held, false, "nothing held: no read in this process");
 		const policy = await layerIs("admin", (now) => now.kind === "unreadable", "the device policy's unreadable");
 		assert.equal(policy.kind === "unreadable" && policy.paths[0], join(admin, FILE));
@@ -159,7 +159,7 @@ describe("keybindings.json through the config reader", () => {
 		await writeFile(join(t.dataDir, FILE), JSON.stringify(ANNAS));
 		await keysAre(await owner(t, context), { keys: ANNAS, admin: {} });
 		await writeFile(join(t.dataDir, FILE), "[]");
-		const pi = await layerIs("pi", (now) => now.kind === "read" && now.kept, "the Pi's layer kept");
+		const pi = await layerIs("pi", (now) => now.kind === "read" && now.kept, "the A-Pi's layer kept");
 		assert.equal(pi.kind === "read" && pi.paths[0], join(t.dataDir, FILE));
 		await keysAre(await person(t, { name: "Leo" }, context), { keys: ANNAS, admin: {} });
 		assert.deepEqual(t.errors, []);
@@ -195,9 +195,9 @@ describe("keybindings.json through the config reader", () => {
 		await keysAre(anna, { keys: ANNAS, admin: {} });
 		await rm(join(t.dataDir, FILE));
 		await keysAre(anna, { keys: {}, admin: {} });
-		await layerIs("pi", (now) => now.kind === "absent", "the Pi's layer absent");
+		await layerIs("pi", (now) => now.kind === "absent", "the A-Pi's layer absent");
 		await writeFile(join(t.dataDir, FILE), "[]");
-		const pi = await layerIs("pi", (now) => now.kind === "unreadable", "the Pi's layer unreadable");
+		const pi = await layerIs("pi", (now) => now.kind === "unreadable", "the A-Pi's layer unreadable");
 		assert.equal(pi.kind === "unreadable" && pi.held, false, "the removed file's changes are gone");
 		await keysAre(anna, { keys: {}, admin: {} });
 		assert.deepEqual(t.errors, []);
@@ -225,7 +225,7 @@ describe("keybindings.json through the config reader", () => {
 	it("shows how each layer stands to owners only", async () => {
 		await started();
 		await writeFile(join(t.dataDir, FILE), JSON.stringify(ANNAS));
-		const pi = await layerIs("pi", (now) => now.kind === "read", "the Pi's layer read");
+		const pi = await layerIs("pi", (now) => now.kind === "read", "the A-Pi's layer read");
 		assert.deepEqual(pi, { kind: "read", paths: [join(t.dataDir, FILE)], kept: false, skipped: {} });
 		assert.deepEqual(await layerIs("admin", () => true, "the device policy's layer"), { kind: "absent" });
 		await assert.rejects(

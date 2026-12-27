@@ -1,5 +1,5 @@
 // The prompt templates kind on the server (`server.ts`, `switches-store.ts`; `kindServer`: the prompt plugin's server
-// facet beside the things plugin's): made by people at Editor, by agents only at Admin; Pi's one, seeded by the plugin
+// facet beside the things plugin's): made by people at Editor, by agents only at Admin; A-Pi's one, seeded by the plugin
 // with both switches on; who gets what by rung (a Viewer and the session's own agents Read, giving the switches; Edit
 // adds `set`, a person's at Editor); a make's input setting the switches given; a switch turned reaching every holder
 // live, the other kept; the switches gone with a nearer thing, and kept on disk.
@@ -71,11 +71,11 @@ function makeAs(principal: PiRoamPrincipal, workspace: WorkspaceId): Promise<str
 	);
 }
 
-/** Pi's prompt templates: the one the prompt plugin seeds, once the things layer made it. */
+/** A-Pi's prompt templates: the one the prompt plugin seeds, once the things layer made it. */
 async function pis(): Promise<TemplatesId> {
 	const one = await n.host.get(OneThing, { kind: TemplatesKind.name }, context);
 	// The seeded thing of the prompt templates kind.
-	return (await until(one.thing, (thing) => thing !== "", within("Pi's prompt templates", context))) as TemplatesId;
+	return (await until(one.thing, (thing) => thing !== "", within("A-Pi's prompt templates", context))) as TemplatesId;
 }
 
 describe("the prompt templates kind", () => {
@@ -90,7 +90,7 @@ describe("the prompt templates kind", () => {
 		assert.equal(await makeAs(AGENT, s1), "refused needsAdmin", "own agents make prompt templates only at Admin");
 	});
 
-	it("Pi has one, made by the prompt plugin, with both switches on", async () => {
+	it("A-Pi has one, made by the prompt plugin, with both switches on", async () => {
 		const ann = await n.person("Ann");
 		const pi = await pis();
 		assert.equal(await (await n.host.get(Things, {}, context)).nameOf({ thing: pi }, context), "Prompt templates");

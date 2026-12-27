@@ -1,8 +1,8 @@
 // Which keys run which command on this device (target §21, "Commands and keys"): each command's keys are its defaults
 // for this kind of device (a default marked for a Mac or for every other device counts only there), then the device
-// policy's change, then the Pi's, then the person's (each layer: less its `remove`, plus its `add`),
+// policy's change, then the A-Pi's, then the person's (each layer: less its `remove`, plus its `add`),
 // and the index the dispatcher reads a press through, `key → bound keys` by the first step. Order in each list: the
-// person's added keys first, then the Pi's, then the device policy's, then the defaults, each in plugin order. Built
+// person's added keys first, then the A-Pi's, then the device policy's, then the defaults, each in plugin order. Built
 // once per change of the declarations or the rules (and per kind of device), kept while the declarations' value lives;
 // a command's list stays the same array across a rebuild that didn't change it, so a hook answering from it keeps its
 // identity. A change naming a command no plugin declares is kept and ignored; one holding a key that doesn't parse is
@@ -22,10 +22,10 @@ export type BoundKey = {
 	readonly layer: KeyLayer;
 };
 
-/** Where a key comes from: the person's preference, the Pi's file, the device policy's file, the plugin's declaration. */
+/** Where a key comes from: the person's preference, the A-Pi's file, the device policy's file, the plugin's declaration. */
 export type KeyLayer = "person" | "pi" | "admin" | "default";
 
-/** A bound key in the index, with its place in the whole order (person's, Pi's, device policy's, defaults). */
+/** A bound key in the index, with its place in the whole order (person's, A-Pi's, device policy's, defaults). */
 export type IndexedKey = { readonly bound: BoundKey; readonly order: number };
 
 /** A change skipped because a key of it doesn't parse. */

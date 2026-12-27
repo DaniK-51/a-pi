@@ -88,11 +88,11 @@ const flip = (thing: MessagesId, place: WorkspaceId, tool: "send" | "answer" | "
 	}, context);
 
 describe("the agent network in effect at a workspace", () => {
-	it("is Pi's below a place with none, its own with one, none while its acting tools are all off", async () => {
+	it("is A-Pi's below a place with none, its own with one, none while its acting tools are all off", async () => {
 		const place = await w.place("Switches");
 		const ann = await w.s.n.person("Ann", place);
 		await holding(ann, place, async (note, ctx) => {
-			const global = await until(note.network, (now) => now.kind === "network", within("Pi's", ctx));
+			const global = await until(note.network, (now) => now.kind === "network", within("A-Pi's", ctx));
 			assert.ok(global.kind === "network" && global.thing === w.global && global.place.workspace === w.s.n.pi);
 			const own = await w.override(place, ["send", "answer"]);
 			await shows(note, network(own, place, "Switches"), "the override", ctx);

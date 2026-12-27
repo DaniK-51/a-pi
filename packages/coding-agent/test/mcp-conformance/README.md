@@ -39,7 +39,7 @@ node packages/coding-agent/test/mcp-conformance/run.ts --update-baseline
 ## Known failures
 
 - `elicitation-sep1034-client-defaults`: a-pi does not support elicitation.
-- `auth/basic-cimd`: a-pi uses its Client ID Metadata Document on github.com/DaniK-51/a-pi, not the suite's `https://conformance-test.local/client-metadata.json`.
+- `auth/basic-cimd`: a-pi uses its Client ID Metadata Document on pi.dev, not the suite's `https://conformance-test.local/client-metadata.json`.
 - `auth/scope-retry-limit`: `a-pi-client` fails by design; the server never accepts the granted scope.
 - `request-metadata` and `http-standard-headers` (2026-07-28): a-pi sends `initialize` first and stays on the earlier revision with servers that answer it, so these servers, which speak both, get no stateless requests (`request-metadata`), and the `initialize` request has no `Mcp-Method` header (`http-standard-headers`).
 - `sep-2322-client-request-state` (2026-07-28): the scenario asks for input with `elicitation/create`, which a-pi does not support, so the checks of retried requests fail. a-pi-mcp's tests cover the retries with `roots/list`.

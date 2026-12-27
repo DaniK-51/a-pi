@@ -28,7 +28,7 @@ const declared = (layer: "admin" | "pi" = "pi"): KeptDeclaration => ({
 	generation: 1,
 });
 
-/** models.json's state at `generation` with the Pi's layer holding `providers` (`undefined`: unreadable). */
+/** models.json's state at `generation` with the A-Pi's layer holding `providers` (`undefined`: unreadable). */
 function state(
 	generation: number,
 	providers: Record<string, JsonValue> | undefined,

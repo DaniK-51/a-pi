@@ -62,7 +62,7 @@ sources (`allowSources`), require plugins by name and deny them (target §28, "T
 
 ```json
 {
-	"$schema": "https://github.com/DaniK-51/a-pi/schemas/a-pi-roam-plugin.schema.json",
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "acme.polls",
 	"version": "1.2.0",
 	"title": "Polls",
@@ -689,7 +689,7 @@ path nobody placed, and its strict pattern refuses `c:/work/`). Then compare wit
 worker facet: the machine may be Windows under a Linux server. Never `.normalize()` a path. The machine-paths guard
 reports a split or a template join at a separator of a path-named value, a hand-minted `FolderPath` and `node:path`
 where a page or worker loads it; a line that is no machine path says why in a `machine-paths:` comment. A-Pi Roam's own
-code runs it in `npm run check` (`npm run check:machine-paths`); run it on your plugins from a a-pi checkout: `node
+code runs it in `npm run check` (`npm run check:machine-paths`); run it on your plugins from an a-pi checkout: `node
 apps/roam/scripts/check-machine-paths.ts <your plugin root or plugin folder>` (a facet's relative import outside it,
 shared code, is read too). What else protects you: the brand (only `placedFolder` makes a `FolderPath`), the strict
 pattern of every answer and stored location, and the rule above (no `FolderPath` in a request's schema), which no guard
@@ -902,7 +902,7 @@ self.contribute(ConfigFiles, [AcmeFile]);
 contribute(host, acmePlugin.id("keeper"), (own) => {
   const file = configFile(own, AcmeFile);              // in the factory
   own.on(own.follow(file.attach), ({ value: state }) => {
-    // state.layers.admin / .a-pi: read (value, sources), absent, or unreadable (held: the last value read)
+    // state.layers.admin / .pi: read (value, sources), absent, or unreadable (held: the last value read)
     file.report({ generation: state.generation, reporter: acmePlugin.id("keeper"), entries: problemsOf(state) });
   });
 });
@@ -917,7 +917,7 @@ contribute(host, acmePlugin.id("keeper"), (own) => {
 - Keys apply per layer where that is the format's meaning (the commands plugin's keys); merge the layers yourself:
   only the owner knows how.
 - A working example: the commands plugin's `keybindings.json` (`plugins/commands/own.server.ts` declares it with a
-  display function that labels a key without its args; `a-pi-keys-server.ts` follows it, checks each layer's entries,
+  display function that labels a key without its args; `pi-keys-server.ts` follows it, checks each layer's entries,
   reports them and serves the keys).
 
 ## 12. Don't copy

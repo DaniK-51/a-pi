@@ -41,7 +41,7 @@ export { messages } from "./messages.ts";
 export type ModelId = Brand<string, "pi.providers.model">;
 export const ModelId = str<ModelId>();
 
-/** A a-pi-ai provider's id (`anthropic`): what a built-in kind signs in, refreshes and lists models with. */
+/** An a-pi-ai provider's id (`anthropic`): what a built-in kind signs in, refreshes and lists models with. */
 export type ProviderTypeId = Brand<string, "pi.providers.providerType">;
 export const ProviderTypeId = str<ProviderTypeId>();
 
@@ -198,7 +198,7 @@ export type RequestAuth = Static<typeof RequestAuth>;
 
 /**
  * When a model provider's models were last refreshed from their live catalog: `none` (its models have no live catalog
- * here now: nothing to refresh; it may change, as Radius's models' while the Pi has no usable sign-in), `never` (they
+ * here now: nothing to refresh; it may change, as Radius's models' while the A-Pi has no usable sign-in), `never` (they
  * have one, never refreshed yet), or `refreshed` at `at` (the last time the catalog's source answered).
  */
 export const ModelsRefreshedAt = union([

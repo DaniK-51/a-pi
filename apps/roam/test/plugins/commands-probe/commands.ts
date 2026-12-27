@@ -78,7 +78,7 @@ export const COMMANDS: readonly Command<unknown>[] = [
 	Send,
 ];
 
-/** Anna's changes, her preference's; the Pi's file changes nothing. */
+/** Anna's changes, her preference's; the A-Pi's file changes nothing. */
 export const ANNA: KeyRulesValue = {
 	admin: new Map(),
 	pi: new Map(),

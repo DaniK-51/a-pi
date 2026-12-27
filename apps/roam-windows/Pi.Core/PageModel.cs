@@ -468,7 +468,7 @@ public sealed class PageModel(IPiChannel channel, IPageView view, WindowStart st
 	/// <summary>
 	/// The route of the document the web view shows (not the table's last known one): its path, query and fragment, if
 	/// it is on the state's Pi and the window may load it again (<see cref="WindowMachine.Known"/>: none under
-	/// <c>/_pi-roam/</c> or <c>/_p4/</c>, a page of Pi Roam's own steps, which a recovery never loads again); none once
+	/// <c>/_pi-roam/</c> or <c>/_p4/</c>, a page of A-Pi Roam's own steps, which a recovery never loads again); none once
 	/// the browser ended (the end learned its route, and a late address of the dead web view is none).
 	/// </summary>
 	string? AddressRoute => !browserEnded && view.Address is { } address && PiOrigin.Contains(address, State.Pi)

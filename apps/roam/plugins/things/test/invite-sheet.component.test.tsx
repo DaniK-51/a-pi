@@ -177,7 +177,7 @@ describe("the invite sheet (desktop)", () => {
 						note,
 						by: personParty(person),
 					});
-				// Ben came with the first link alone; Leo is in Pi too.
+				// Ben came with the first link alone; Leo is in A-Pi too.
 				const first = await link("for the crew");
 				const redeemed = await things.redeemInvite({ link: first.link, name: "Ben" });
 				assert.ok(redeemed.kind === "made");
@@ -213,7 +213,7 @@ describe("the invite sheet (desktop)", () => {
 		await press(page, `[data-things-link-show="${invite}"]`);
 		await present(`[data-things-link-url="${invite}"] [data-things-invite-url]`);
 		assert.equal(await shownLink(), new URL(`/_pi-roam/invite/#${first.link}`, location.origin).href);
-		// Revoke removing its people (ticked to begin with): Ben, whom nothing else names, leaves the Pi too.
+		// Revoke removing its people (ticked to begin with): Ben, whom nothing else names, leaves the A-Pi too.
 		await press(page, `[data-things-link-revoke="${invite}"]`);
 		await present(`[data-things-revoke="${invite}"] [data-things-revoke-people="1"][data-checked]`);
 		await present(`[data-things-revoke="${invite}"] [data-things-revoke-goes="1"]`);
@@ -222,7 +222,7 @@ describe("the invite sheet (desktop)", () => {
 		await gone(`[data-things-link="${invite}"]`);
 		await gone(benRow);
 		await gone("[data-things-link-sheet]");
-		assert.equal(await page.things.person(ben), undefined, "Ben left the Pi");
+		assert.equal(await page.things.person(ben), undefined, "Ben left the A-Pi");
 		// Revoke leaving its people; its link made before links were kept: Show link says why there is none.
 		await linkSheet(second);
 		await press(page, `[data-things-link-show="${second}"]`);

@@ -10,7 +10,7 @@ export const catalog = {
 		kindTitle: "Dirección pública",
 		tickRead: "Leer",
 		tickEdit: "Editar",
-		help: "Los nombres de host en los que responde este Pi además de localhost: el que le reenvía un proxy inverso o un túnel.",
+		help: "Los nombres de host en los que responde este A-Pi además de localhost: el que le reenvía un proxy inverso o un túnel.",
 		hosts: "Nombres de host",
 		none: "Aún ninguno.",
 		add: "Añadir",
@@ -20,12 +20,12 @@ export const catalog = {
 		removeTitle: (host: string) => `¿Quitar ${host}?`,
 		removeText: "A partir de ese momento se rechazan las solicitudes dirigidas a él.",
 		removeHere:
-			"Esta página lo usa: dejará de funcionar en cuanto se quite. Abre el Pi en localhost o en otro nombre de host para continuar.",
+			"Esta página lo usa: dejará de funcionar en cuanto se quite. Abre el A-Pi en localhost o en otro nombre de host para continuar.",
 		removeAct: "Quitar",
 		editTitle: "Cambiar nombre de host",
 		editText: "A partir de ese momento se rechazan las solicitudes dirigidas al nombre antiguo.",
 		editHere:
-			"Esta página lo usa: dejará de funcionar en cuanto cambie. Abre el Pi en el nombre nuevo para continuar.",
+			"Esta página lo usa: dejará de funcionar en cuanto cambie. Abre el A-Pi en el nombre nuevo para continuar.",
 		hostName: "Nombre de host",
 		save: "Guardar",
 		cancel: "Cancelar",
@@ -37,7 +37,7 @@ export const catalog = {
 		tooMany: "Como máximo 32 nombres de host.",
 		signInElsewhere: "Iniciar sesión desde otro dispositivo",
 		offerHost:
-			"Otros dispositivos acceden a este Pi a través de un nombre de host que le reenvía un proxy inverso o un túnel, una vez que lo añadas aquí.",
+			"Otros dispositivos acceden a este A-Pi a través de un nombre de host que le reenvía un proxy inverso o un túnel, una vez que lo añadas aquí.",
 		offerOpen: "Añadir un nombre de host",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

@@ -1,5 +1,5 @@
 // The home plugin's server (`server.ts`): at its first start the home app becomes the install's default where none is
-// set; it starts on a Pi whose owner chose a default before, the choice kept.
+// set; it starts on an A-Pi whose owner chose a default before, the choice kept.
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
@@ -37,8 +37,8 @@ describe("the home plugin's server", () => {
 		assert.deepEqual(at.errors, []);
 	});
 
-	it("starts on a Pi whose owner chose a default before the plugin's first start, the choice kept", async (t) => {
-		// A Pi without the home plugin, where the owner chose a default; then the plugin's first start on the same store.
+	it("starts on an A-Pi whose owner chose a default before the plugin's first start, the choice kept", async (t) => {
+		// An A-Pi without the home plugin, where the owner chose a default; then the plugin's first start on the same store.
 		const before = await world(context);
 		const principal = await owner(before, context);
 		await before.host.root(

@@ -276,7 +276,7 @@ export function admitSignedIn(
 type ListedRow = Omit<ModelInfo, "thinkingLevels"> & Partial<Pick<ModelInfo, "thinkingLevels">>;
 
 /**
- * `row` with its thinking levels: a provider plugin written before `ModelInfo` had them runs on this Pi all the same
+ * `row` with its thinking levels: a provider plugin written before `ModelInfo` had them runs on this A-Pi all the same
  * (built against its contracts, no type check), its rows without. Then every level while the model reasons (nothing says
  * which it lacks; a request is clamped as it is sent), `off` alone when it doesn't.
  */

@@ -1,4 +1,4 @@
-// A plugin's test's hosts (`/v1/testing`): one facet on a host of its own, or Pi Roam's real server in the test's
+// A plugin's test's hosts (`/v1/testing`): one facet on a host of its own, or A-Pi Roam's real server in the test's
 // process. Clients sign in as any principal the test names (`identities.ts`): the base has no sign-in of its own.
 
 import { mkdir, mkdtemp, readdir, readFile, realpath, rm, stat, symlink, writeFile } from "node:fs/promises";
@@ -80,7 +80,7 @@ import { TEST_PLACES } from "./test-places.ts";
 /**
  * Chord's `LocaleChoice` with no pick, served for a test server whose chrome a test left out (with no copy of it among
  * `shipped`, which serves it itself). Every page holds it from its start and only the chrome serves it (the chrome is
- * on every Pi: the page renders only the `PageRoot` it fills), so without the chrome the hold would wait unbound and
+ * on every A-Pi: the page renders only the `PageRoot` it fills), so without the chrome the hold would wait unbound and
  * Chord report it after 5 s. Here the page follows the browser's languages.
  */
 const NO_LANGUAGE_PICK = defineFacet((host) => {
@@ -96,7 +96,7 @@ const NO_LANGUAGE_PICK = defineFacet((host) => {
  * Which facet of a plugin a test loads: its server facet, or its worker facet on session `session`'s worker. Each gets
  * the base's facet as its real host has it, with a directory of its own (a new temporary one, removed at the close):
  * the server's `ServerRuntime` (it does not listen, starts no session worker and applies nothing) and the things
- * layer, as a Pi's server has them in its core, or the worker's
+ * layer, as an A-Pi's server has them in its core, or the worker's
  * `WorkerRuntime` and `WorkerBusy`, with its idle time `idleMs` (5 minutes by default) and `close`, what its
  * `WorkerRuntime.close` does (nothing by default; a real worker exits).
  */
@@ -282,7 +282,7 @@ function serverStubs(
 		closeLinks: () => {},
 		newPlugin: () => Promise.reject(new Error("testPlugin: the plugin tier makes no plugin repositories")),
 	};
-	// The server's core as a Pi loads it: the base's facet and the things layer's.
+	// The server's core as an A-Pi loads it: the base's facet and the things layer's.
 	return [
 		{ name: "pi.server", facet: serverCoreFacet(runtime) },
 		{ name: "pi.things", facet: thingsServer },
@@ -312,12 +312,12 @@ function workerStubs(
 }
 
 /**
- * The worker scripts of the plugins in `root` (a directory of plugins, as a Pi's roots are), built as a Pi builds them:
+ * The worker scripts of the plugins in `root` (a directory of plugins, as an A-Pi's roots are), built as an A-Pi builds them:
  * what a runner's start and reload ship, for a runner's or a wrap's tests without a server. The root is judged as a
- * test server's tested root is (required as a whole, `origin` its plugins' origin: `"earendil"` for Pi Roam's own): a
+ * test server's tested root is (required as a whole, `origin` its plugins' origin: `"earendil"` for A-Pi Roam's own): a
  * folder the manifest's rules refuse (no `plugin.json`, a name it may not take) rejects, naming it. A root that does
  * not exist or holds a plugin discovery refuses rejects, naming the problems; a plugin whose build fails is in the set
- * as its failed build, as a Pi ships it.
+ * as its failed build, as an A-Pi ships it.
  */
 export async function workerScripts(
 	root: string,
@@ -375,12 +375,12 @@ export type TestServerOptions = {
 	 */
 	readonly plugins?: readonly string[];
 	/**
-	 * Copies of built-in plugins (their directories) loaded as Pi's own (`"earendil"`, so a `pi.*` name is theirs to
+	 * Copies of built-in plugins (their directories) loaded as A-Pi's own (`"earendil"`, so a `pi.*` name is theirs to
 	 * take), from a root of their own, required as the built-in root is. `TEST_MODEL_PROVIDER` and `TEST_PLACES` among
 	 * `plugins` load so too: they are named `pi.test-model-provider` and `pi.test-places`.
 	 */
 	readonly shipped?: readonly string[];
-	/** A copy of the built-in plugins that the test edits and applies; Pi Roam's own by default. */
+	/** A copy of the built-in plugins that the test edits and applies; A-Pi Roam's own by default. */
 	readonly builtIn?: string;
 	/**
 	 * By default ("installed"), skip recording and comparing base files, as in a release. In a checkout, ask for
@@ -407,7 +407,7 @@ export type TestServerOptions = {
 	readonly idleMs?: number;
 	/**
 	 * Where its server fetches live model catalogs (`ServerRuntime.modelCatalogOrigin`: a test's stand-in); none by
-	 * default, so no test reaches github.com/DaniK-51/a-pi: a provider's models are its shipped ones and its saved catalog.
+	 * default, so no test reaches pi.dev: a provider's models are its shipped ones and its saved catalog.
 	 */
 	readonly modelCatalogOrigin?: string;
 	/**
@@ -416,9 +416,9 @@ export type TestServerOptions = {
 	 */
 	readonly admin?: { readonly folder: string };
 	/**
-	 * A shared plugin root of the test's own, the family folder's `plugins/` (`~/.config/pi/plugins`) every Pi of a
-	 * machine loads: given, it and the Pi's own root (`userRoot`) are one stack, the Pi's own first, as `a-pi-roam server`
-	 * lays them out (of two copies of a plugin's name, the Pi's own loads and the shared one is shadowed); none by
+	 * A shared plugin root of the test's own, the family folder's `plugins/` (`~/.config/a-pi/plugins`) every A-Pi of a
+	 * machine loads: given, it and the A-Pi's own root (`userRoot`) are one stack, the A-Pi's own first, as `a-pi-roam server`
+	 * lays them out (of two copies of a plugin's name, the A-Pi's own loads and the shared one is shadowed); none by
 	 * default.
 	 */
 	readonly sharedRoot?: string;
@@ -431,7 +431,7 @@ export type TestServerOptions = {
 	readonly facets?: readonly { readonly name: string; readonly facet: Facet<PiRoamPrincipal> }[];
 };
 
-/** A test's server: Pi Roam's real one, on its own data directory. */
+/** A test's server: A-Pi Roam's real one, on its own data directory. */
 export type TestServer = {
 	readonly dataDir: string;
 	/** This device's home on this server (the server option `home`): a folder in its own temporary root. */
@@ -443,8 +443,8 @@ export type TestServer = {
 	/** The data directory's user root (`<data directory>/plugins`), where a test writes plugins of its own to apply. */
 	readonly userRoot: string;
 	/**
-	 * The root of Pi's own plugins beside the built-in one (`shipped`'s links): a copy of a built-in a test puts here
-	 * while the server runs loads, at the next apply, as one of Pi's own.
+	 * The root of A-Pi's own plugins beside the built-in one (`shipped`'s links): a copy of a built-in a test puts here
+	 * while the server runs loads, at the next apply, as one of A-Pi's own.
 	 */
 	readonly shippedRoot: string;
 	/** The plugins' marks: what an apply would build (`dirty`); a test waits on them before it applies an edit. */
@@ -503,8 +503,8 @@ export type TestServer = {
 };
 
 /**
- * Starts Pi Roam's real server in this process on a new temporary data directory (or on `options.dataDir`): the
- * built-in plugins, the plugins under test and the data directory's user root, built as a Pi builds them; its session
+ * Starts A-Pi Roam's real server in this process on a new temporary data directory (or on `options.dataDir`): the
+ * built-in plugins, the plugins under test and the data directory's user root, built as an A-Pi builds them; its session
  * workers forked as real processes. This device's home is a folder in a temporary root of its own (kept across a
  * restart), so its sessions never work in the real home; its close removes that root and the data directory, nothing
  * beside them. In a checkout its page's base is the one the process's build memo kept (`MEMO`).
@@ -545,7 +545,9 @@ process.once("exit", () => {
 	const changed = MEMO?.changedInputs() ?? [];
 	if (changed.length === 0) return;
 	const files = changed.join(", ");
-	console.error(`Pi Roam tests: the checkout changed during this process; its kept page base may be stale: ${files}`);
+	console.error(
+		`A-Pi Roam tests: the checkout changed during this process; its kept page base may be stale: ${files}`,
+	);
 	// The exit code an `exit` listener sets is the one the process ends with.
 	process.exitCode = 1;
 });
@@ -574,7 +576,7 @@ async function startTestServer(
 	const dataDir = options.dataDir ?? join(root, "data");
 	const home = await homeIn(root);
 	const tested = await mkdtemp(join(tmpdir(), "a-pi-roam-tested-"));
-	// The copies of built-ins and the test model provider: Pi's own plugins, from a root of links of their own, kept with
+	// The copies of built-ins and the test model provider: A-Pi's own plugins, from a root of links of their own, kept with
 	// the server's own folder across a restart (what a test put there still loads), removed with it.
 	const shippedLinks = join(root, "shipped");
 	await mkdir(shippedLinks, { recursive: true });
@@ -613,7 +615,7 @@ async function startTestServer(
 		const omitted = await omittedNames(builtIn, options.leaveOut ?? []);
 		const api = options.builtIn === undefined ? undefined : await copyApi(builtIn);
 		const config = await openConfig(await configPlaces(dataDir, testAdmin(options.admin)), context);
-		// The device policy over plugins as a Pi compiles it: from the test's `admin` folder, if it has one.
+		// The device policy over plugins as an A-Pi compiles it: from the test's `admin` folder, if it has one.
 		const policy = await pluginPolicyOf(config.boot, config.reader.adminPlaces, home, context).catch(
 			(error: unknown) => {
 				config.reader.close();
@@ -623,7 +625,7 @@ async function startTestServer(
 		const recorded = !INSTALLED && options.bases === "recorded";
 		const server = await startServer(
 			{
-				// The Pi's own plugin root is `inOneDirectory`'s (`userRoot`), then the shared one when given: one stack.
+				// The A-Pi's own plugin root is `inOneDirectory`'s (`userRoot`), then the shared one when given: one stack.
 				dirs:
 					options.sharedRoot === undefined
 						? inOneDirectory(dataDir)
@@ -640,7 +642,7 @@ async function startTestServer(
 				// This process loaded the server's code: its module is the start script whose graph is recorded.
 				bases: recorded ? { kind: "recorded", bootstrap: SERVER_MODULE } : { kind: "installed" },
 				port: 0,
-				// The Pi Roam this process runs: what a plugin's Pi Roam peer range is judged against, and what `new`
+				// The A-Pi Roam this process runs: what a plugin's A-Pi Roam peer range is judged against, and what `new`
 				// writes.
 				version: version(),
 				worker: WORKER,
@@ -813,11 +815,11 @@ export async function omittedNames(builtIn: string, leaveOut: readonly string[])
 }
 
 /**
- * The API a server whose built-in root is `builtIn` builds against: Pi Roam's, with the built-in contracts
- * (`@danik-51/a-pi-roam/v1/<plugin>`, `/v1/<facet>/<plugin>`) resolved in `builtIn` instead of Pi Roam's own
- * `plugins/`. Its `package.json` gets Pi Roam's contract patterns rebased onto it (`./plugins/*` becomes `./*`), so a
+ * The API a server whose built-in root is `builtIn` builds against: A-Pi Roam's, with the built-in contracts
+ * (`@danik-51/a-pi-roam/v1/<plugin>`, `/v1/<facet>/<plugin>`) resolved in `builtIn` instead of A-Pi Roam's own
+ * `plugins/`. Its `package.json` gets A-Pi Roam's contract patterns rebased onto it (`./plugins/*` becomes `./*`), so a
  * copy's plugins import the copy's contracts: an edit of one reaches its importers, and every build finds them in the
- * root it was given (watched from the start). Pi Roam's own built-in root keeps Pi Roam's API.
+ * root it was given (watched from the start). A-Pi Roam's own built-in root keeps A-Pi Roam's API.
  */
 async function copyApi(builtIn: string): Promise<AppApi | undefined> {
 	const dir = await realpath(builtIn);
@@ -827,7 +829,7 @@ async function copyApi(builtIn: string): Promise<AppApi | undefined> {
 	};
 	const exports: Record<string, { source: string }> = {};
 	for (const [key, target] of Object.entries(roamPackage.exports)) {
-		// Pi Roam's own package.json: a pattern's target is a conditions object naming `./plugins/*/<file>` under
+		// A-Pi Roam's own package.json: a pattern's target is a conditions object naming `./plugins/*/<file>` under
 		// `source`.
 		const source = (target as { source?: string }).source;
 		if (key.includes("*") && source?.startsWith("./plugins/") === true)

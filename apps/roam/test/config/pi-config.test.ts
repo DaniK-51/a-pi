@@ -15,7 +15,7 @@ const entry = (at: string, layer?: ConfigEntryReport["layer"]): ConfigEntryRepor
 });
 
 describe("pi.json's reporters", () => {
-	it("each own their part: the device policy's plugins section, the Pi's switches and sources, the kinds' fields", () => {
+	it("each own their part: the device policy's plugins section, the A-Pi's switches and sources, the kinds' fields", () => {
 		assert.equal(reporterOwns("pi.plugin-policy", entry("/plugins/deny/3", "admin")), true, "children owned");
 		assert.equal(reporterOwns("pi.plugin-policy", entry("/plugins/deny", "pi")), false, "another layer's");
 		assert.equal(reporterOwns("pi.plugin-state", entry("/plugins/off", "pi")), true);

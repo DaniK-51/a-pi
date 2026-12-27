@@ -1,6 +1,6 @@
-// Pi Roam's own page tests' tools (built-in plugins' tests and the base's; not public): the frame recorder and its gate
+// A-Pi Roam's own page tests' tools (built-in plugins' tests and the base's; not public): the frame recorder and its gate
 // (`/v1/testing`'s `pageWorld` records with it too), every value an attribute takes, the history calls a page makes, a
-// target's address and the wait for it, Pi's Settings face (a page that passes through) and the person's own modal
+// target's address and the wait for it, A-Pi's Settings face (a page that passes through) and the person's own modal
 // route over a page, a click on what is drawn for good, a pick from a session area's "+" menu, the looks a page can be
 // drawn in, a component's browser runs on the things probe (`onPages`), and picks in the folder picker's location page
 // (its machine's home, a folder under Browse…); an edit of a plugin copy's component applied, its element marked so
@@ -180,14 +180,14 @@ export function historyMoves(page: OpenedPage): Promise<readonly HistoryMove[]> 
 }
 
 /**
- * A target's address at the workspace path `idList` (every id from Pi down), with `rest` after it (`/t/x`, `?app=a`).
+ * A target's address at the workspace path `idList` (every id from A-Pi down), with `rest` after it (`/t/x`, `?app=a`).
  */
 export function pathTo(idList: readonly string[], rest = ""): string {
 	return `/w/${idList.join("/")}${rest}`;
 }
 
 /**
- * Pi's Settings face (`/w/<pi>/settings`) on `page`'s server: a page drawn in the main area by no app, its address
+ * A-Pi's Settings face (`/w/<pi>/settings`) on `page`'s server: a page drawn in the main area by no app, its address
  * never corrected, so a test passing through a page (or wanting one of the chrome's with no app) moves exactly once.
  */
 export async function piSettings(page: OpenedPage): Promise<string> {

@@ -47,10 +47,10 @@ A message result names its session and the session's place, and opens the transc
 
 - The index is derived data in `server/search.sqlite`, outside Radius backups. A plugin apply can reopen or upgrade
   a compatible index; a missing or incompatible one needs a server restart.
-- A A-Pi without this plugin doesn't clean up its index. Before installing it again, if sessions may have been removed
+- An A-Pi without this plugin doesn't clean up its index. Before installing it again, if sessions may have been removed
   for good in the meantime, stop the server and delete `server/search.sqlite` and its SQLite sidecar files.
 
 ## More
 
-`a-pi:sessions` ("Searching transcripts", "The search index"); related plugins: `pi.context` (the agents' history
+`pi:sessions` ("Searching transcripts", "The search index"); related plugins: `pi.context` (the agents' history
 tools), `pi.commands` (the command menu), `pi.transcript` (entry link contract), `pi.sessions`.

@@ -1,4 +1,4 @@
-// Pi's private agent (`agent.ts`): a server starting after a crash stops the agent the crashed one left (its pid file)
+// A-Pi's private agent (`agent.ts`): a server starting after a crash stops the agent the crashed one left (its pid file)
 // and replaces its socket at the same derived path; the agent's folder and pid file go when it exits, and its close is
 // awaited; a key leaves it only confirmed by the agent's list, and a removal that can't be confirmed stops the agent; an
 // ssh-add that exits before reading its input (a listing reads none, a missing agent) fails by its exit alone.

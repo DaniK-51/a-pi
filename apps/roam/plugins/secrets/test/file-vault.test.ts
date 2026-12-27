@@ -27,11 +27,11 @@ async function setup(t: TestContext) {
 	// Give each test an isolated filesystem root and remove every key artifact when it finishes.
 	const root = await mkdtemp(join(tmpdir(), "a-pi-roam-file-vault-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
-	// The key store derives a private sibling path from this stand-in for Pi's data directory.
+	// The key store derives a private sibling path from this stand-in for A-Pi's data directory.
 	const dataDir = join(root, "data");
 	await mkdir(dataDir, { mode: 0o700 });
 	const path = fileVaultKeyPath(dataDir, VAULT);
-	// The custodian resolves the current Pi data directory at each call.
+	// The custodian resolves the current A-Pi data directory at each call.
 	return { root, dataDir, path, custodian: new FileVaults(() => dataDir) };
 }
 

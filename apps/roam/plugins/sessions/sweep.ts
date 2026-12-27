@@ -1,5 +1,5 @@
 // The sweep of sessions gone (target §9): deletes what a runner keeps for a session with no agent thing's row.
-// Each deletion is reported as it goes: nothing of a Pi's data goes silently. The start pass runs it; a start never
+// Each deletion is reported as it goes: nothing of an A-Pi's data goes silently. The start pass runs it; a start never
 // touches what it deletes (`start-pass.ts`).
 
 import { type Context, type Reference, reportError, type SessionId } from "@danik-51/a-pi-roam/v1";

@@ -1,4 +1,4 @@
-// A disposable Pi with a reserved example host. No request goes to the name in the form.
+// A disposable A-Pi with a reserved example host. No request goes to the name in the form.
 
 import assert from "node:assert/strict";
 import { join } from "node:path";

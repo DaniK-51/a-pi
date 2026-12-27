@@ -24,7 +24,7 @@ import {
 import { BackupId, BackupState, BackupStatus, BackupTargetId } from "./contract.ts";
 import { backupPlugin } from "./plugin.ts";
 
-/** A Pi server's device id, as its backup slots name it: made once per installation (`device.ts`). */
+/** An A-Pi server's device id, as its backup slots name it: made once per installation (`device.ts`). */
 export type DeviceId = Brand<string, "pi.backup.device">;
 
 export const DeviceId = str<DeviceId>();
@@ -86,7 +86,7 @@ export const Begun = union([
 export type Begun = Static<typeof Begun>;
 
 /**
- * A copy's id: a session continued on two Pis diverges, and the one finding the target's history is not its own uploads
+ * A copy's id: a session continued on two A-Pis diverges, and the one finding the target's history is not its own uploads
  * its whole store as a copy, under the name `<session>.<copy>` (`copyName`), like a conflicted copy.
  */
 export type CopyId = Brand<string, "pi.backup.copy">;
@@ -126,8 +126,8 @@ export const BACKUP_PAUSED = backupPlugin.id("paused");
 
 /**
  * For a session's worker, about its own session (the session comes from the worker's identity, not from params).
- * `enabled` says whether to back up the store: whether the Pi is backed up. The worker turns the store's outbox on once
- * it is. `device` is this Pi server's device id, the one its slots carry (`device.ts`); `target` the
+ * `enabled` says whether to back up the store: whether the A-Pi is backed up. The worker turns the store's outbox on once
+ * it is. `device` is this A-Pi server's device id, the one its slots carry (`device.ts`); `target` the
  * chosen target's id, `null` while none is chosen: the worker keeps its upload bookmark per target id. `report` tells
  * the server where the backup stands, with the target an uploader's status is for (missing when none uploads): a
  * session `synced` with the current target is caught up (`catch-up.ts`).
@@ -139,7 +139,7 @@ export const BACKUP_PAUSED = backupPlugin.id("paused");
  * a time per session; one a worker stops sending to is dropped.
  *
  * Copies: `begin`'s `copy` uploads to the session's copy instead (`copyName`); `describe` writes the copy's
- * metadata at the target, what it is a copy of and from which Pi server filled in by the server, never the worker.
+ * metadata at the target, what it is a copy of and from which A-Pi server filled in by the server, never the worker.
  */
 export const SessionBackup = backupPlugin.remote("session", {
 	version: 1,

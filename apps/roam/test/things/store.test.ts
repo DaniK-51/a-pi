@@ -1,6 +1,6 @@
 // The store's write discipline and effects (`store.ts`, `one.ts`, `lifecycle.ts`): a plugin's one thing (target §3's
-// `one`) seeded in Pi at the start by its plugin, once, with its declared input; a reload makes no second; `OneThing`
-// names it; it is fixed in Pi (no unlink, move or link elsewhere, for server code and for the owner over the wire, its
+// `one`) seeded in A-Pi at the start by its plugin, once, with its declared input; a reload makes no second; `OneThing`
+// names it; it is fixed in A-Pi (no unlink, move or link elsewhere, for server code and for the owner over the wire, its
 // row marked fixed); a kind that asks for none is refused; a kind registered once the store is live gets its one thing
 // too, its `making` reaching other objects (`ctx.get`). Races and failures: two unlinks at once of a thing's two
 // links remove it; a failed `deleted` is tried again (also in a fresh host on the same disk); a delete whose kind no
@@ -114,7 +114,7 @@ async function refusal(promise: Promise<unknown>): Promise<string> {
 const machines = (path: string) => storedRows(path, "things").filter(({ kind }) => kind === Machine.name);
 
 describe("a plugin's one thing", () => {
-	it("is seeded in Pi at the start by its plugin, once, with its input; `OneThing` names it; a reload makes no second", async (t) => {
+	it("is seeded in A-Pi at the start by its plugin, once, with its input; `OneThing` names it; a reload makes no second", async (t) => {
 		const calls: string[] = [];
 		const at = await machineWorld(t, calls);
 		await eventually(
@@ -141,7 +141,7 @@ describe("a plugin's one thing", () => {
 		assert.deepEqual(calls, [`making ${a} /`]);
 	});
 
-	it("is fixed in Pi: server code may not remove or move it; its row is marked fixed", async (t) => {
+	it("is fixed in A-Pi: server code may not remove or move it; its row is marked fixed", async (t) => {
 		const calls: string[] = [];
 		const at = await machineWorld(t, calls);
 		const thing = await oneThing(at.w, Machine.name);
@@ -164,7 +164,7 @@ describe("a plugin's one thing", () => {
 		);
 	});
 
-	it("is refused Delete and Move to the owner over the wire, an Admin from Pi down", async (t) => {
+	it("is refused Delete and Move to the owner over the wire, an Admin from A-Pi down", async (t) => {
 		const at = await machineWorld(t, []);
 		const thing = await oneThing(at.w, Machine.name);
 		const { person, name } = await at.store.machineOwner({}, context);
@@ -176,7 +176,7 @@ describe("a plugin's one thing", () => {
 			async (ctx) => {
 				const inPi = await ctx.get(Workspace, { workspace: at.pi }, { readyTimeout: 500 });
 				const inLeaf = await ctx.get(Workspace, { workspace: leaf }, { readyTimeout: 500 });
-				await until(inPi.state, () => inPi.removeThing !== undefined, within("Move in Pi", ctx));
+				await until(inPi.state, () => inPi.removeThing !== undefined, within("Move in A-Pi", ctx));
 				await until(inLeaf.state, () => inLeaf.moveThing !== undefined, within("Move in the leaf", ctx));
 				assert.equal(await refusal(inPi.removeThing!({ thing }, ctx)), "invalid fixedStays");
 				assert.equal(await refusal(inLeaf.moveThing!({ thing, from: at.pi }, ctx)), "invalid fixedStays");

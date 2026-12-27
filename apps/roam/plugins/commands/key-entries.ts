@@ -1,9 +1,9 @@
 // The person's key entries as the keys editor changes them (target §21, "Commands and keys"; the preference
 // `pi.commands.keys`): one entry per command id, `add` (keys added) and `remove` (keys of the plugin's defaults or of
-// the Pi's file taken away, by their text). Each change answers the next whole value from the value as it is at the
+// the A-Pi's file taken away, by their text). Each change answers the next whole value from the value as it is at the
 // write (the preference is one person's own, written whole): + adds to `add` (or takes the key out of `remove` where
 // the person had removed it), or with args (`withKeyArgs`) adds one of theirs carrying them; × on one of theirs takes
-// it out of `add`, × on a default or one from this Pi puts it in `remove`; Restore takes a key out of `remove`; Reset
+// it out of `add`, × on a default or one from this A-Pi puts it in `remove`; Restore takes a key out of `remove`; Reset
 // deletes the entry. An entry left with nothing is deleted. A key is compared by its text written back (`parseKey`), so
 // `shift+mod+t` and `mod+shift+t` are one key. Also the check of a whole value typed or imported (Edit as JSON, Import)
 // and what replacing one value with another changes, per command.
@@ -46,7 +46,7 @@ export function withoutOwnKey(entries: KeyEntries, command: string, key: string)
 	});
 }
 
-/** `entries` with a key of the layers below (a default, one from this Pi) removed for `command` (into `remove`). */
+/** `entries` with a key of the layers below (a default, one from this A-Pi) removed for `command` (into `remove`). */
 export function withKeyRemoved(entries: KeyEntries, command: string, key: string): KeyEntries {
 	const entry = entries[command] ?? {};
 	const removed = entry.remove ?? [];
@@ -64,7 +64,7 @@ export function withKeyRestored(entries: KeyEntries, command: string, key: strin
 	});
 }
 
-/** `entries` without `command`'s entry: its keys are the defaults, with the Pi's changes. */
+/** `entries` without `command`'s entry: its keys are the defaults, with the A-Pi's changes. */
 export function withoutEntry(entries: KeyEntries, command: string): KeyEntries {
 	if (!Object.hasOwn(entries, command)) return entries;
 	const { [command]: _gone, ...rest } = entries;

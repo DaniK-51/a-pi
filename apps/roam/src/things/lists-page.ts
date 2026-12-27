@@ -161,17 +161,17 @@ export function usePeople(workspace: WorkspaceId, options: { readonly thing?: Th
 	return useWhole<ShareRow, typeof ShareList>(ShareList, { workspace, thing: options.thing ?? NO_THING });
 }
 
-/** Every open invite link in the Pi (`AllInviteLinks`), whole, for its owners: This Pi's All invite links. */
+/** Every open invite link in the A-Pi (`AllInviteLinks`), whole, for its owners: This A-Pi's All invite links. */
 export function useAllInviteLinks(): WholeHold<PiLinkRow> {
 	return useWhole<PiLinkRow, typeof AllInviteLinks>(AllInviteLinks, {});
 }
 
-/** Every person in the Pi (`AllPeople`), whole, for its owners: This Pi's All people. */
+/** Every person in the A-Pi (`AllPeople`), whole, for its owners: This A-Pi's All people. */
 export function useAllPeople(): WholeHold<PiPersonRow> {
 	return useWhole<PiPersonRow, typeof AllPeople>(AllPeople, {});
 }
 
-/** Every group in the Pi (`AllGroups`), whole, for its owners: This Pi's All groups. */
+/** Every group in the A-Pi (`AllGroups`), whole, for its owners: This A-Pi's All groups. */
 export function useAllGroups(): WholeHold<PiGroupRow> {
 	return useWhole<PiGroupRow, typeof AllGroups>(AllGroups, {});
 }
@@ -183,7 +183,7 @@ export function useInviteLinks(workspace: WorkspaceId): WholeHold<LinkRow> {
 
 /**
  * The people open link `invite` of `workspace` brought (`InviteLink`), whole and live, for its Admins: a link's sheet
- * and its Revoke (whether a revoke removes each from the Pi, `goes`).
+ * and its Revoke (whether a revoke removes each from the A-Pi, `goes`).
  */
 export function useInviteLink(workspace: WorkspaceId, invite: InviteId): WholeHold<LinkPerson> {
 	return useWholeMember<LinkPerson, typeof InviteLink>(InviteLink, { workspace, invite }, PEOPLE);
@@ -313,7 +313,7 @@ export function useSelection<K extends SelectionRowKey>(
 
 /**
  * Where `target` sits, by its ids (`Locate`): a thing, a person or a group as seen from its workspace, or the workspace
- * itself; the path rows from Pi down to its workspace and its row. In a hold's words: loading, unavailable (one answer,
+ * itself; the path rows from A-Pi down to its workspace and its row. In a hold's words: loading, unavailable (one answer,
  * naming nothing, for every case no list would show), failed (the hold refused, its words), or where it sits. No
  * target: nothing held, loading (for a component that locates only some of what it shows).
  */

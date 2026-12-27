@@ -1,4 +1,4 @@
-// The records of Pi Roam's bases (`src/base-code.ts`), on Chord's real plugins component and base child, over files of
+// The records of A-Pi Roam's bases (`src/base-code.ts`), on Chord's real plugins component and base child, over files of
 // the test's own: nothing is recorded before the first apply or the owner's `pi.control.plugins` (`record`: once, no
 // wait); then the page's base (its build's inputs), the server's code (its start script's graph) and the workers'
 // (their entry's), so an edit of any names the file; a file edited after the code was loaded and before the scan

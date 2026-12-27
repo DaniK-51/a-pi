@@ -104,7 +104,7 @@ describe("the coding app's back stack", { skip: BROWSER_SKIP }, () => {
 			const before = await index(w);
 			await w.page.open(w.at([w.pi, w.p3, archived, child, grandchild]));
 			await w.page.browser.wait(shows("[data-coding-app]"));
-			// Its parent and grandparent gone with the archive: p3, not Pi, in place.
+			// Its parent and grandparent gone with the archive: p3, not A-Pi, in place.
 			await w.store((store, ctx) => store.setArchived({ parent: w.p3, workspace: archived, archived: true }, ctx));
 			await at(w, w.at([w.pi, w.p3]));
 			assert.equal(await index(w), before + 1);
@@ -177,7 +177,7 @@ describe("the coding app's back stack", { skip: BROWSER_SKIP }, () => {
 		}
 	});
 
-	// Mario's flow: coding app at Pi → + New → Game lab → Make → the lab's row → Back.
+	// Mario's flow: coding app at A-Pi → + New → Game lab → Make → the lab's row → Back.
 	it("+ New → a place opening with another app → Make: one step into it; Back to Coding, the sheet closed (phone)", async () => {
 		const w = await world(PHONE);
 		try {

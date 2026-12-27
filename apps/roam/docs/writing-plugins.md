@@ -1,9 +1,9 @@
 # Writing a plugin in its own repository
 
 A plugin is a folder with a `plugin.json`, a `plugin.ts` and its facets, in a repository of its own that you install
-into a A-Pi and may publish on npm. This guide is the path from nothing to a shared plugin; each step names the tool or
+into an A-Pi and may publish on npm. This guide is the path from nothing to a shared plugin; each step names the tool or
 command and the doc to read next. A doc is named by its id for the agents' docs tool and by its file in A-Pi Roam's
-folder: `a-pi:plugins` (`docs/plugins.md`), so every pointer works with the docs plugin off. Parts marked "planned" are
+folder: `pi:plugins` (`docs/plugins.md`), so every pointer works with the docs plugin off. Parts marked "planned" are
 designed and not built yet.
 
 ## 1. Make it
@@ -17,7 +17,7 @@ source; with no A-Pi running the command makes it and says to `a-pi-roam plugin 
 reading-list/
   package.json      description, keyword a-pi-roam-plugin, MIT; type module; @danik-51/a-pi-roam as peer (^ the
                     running version) and dev dependency; the scripts
-  plugin.json       name, version 0.1.0, title, description: the manifest (a-pi:plugins §1 "The manifest")
+  plugin.json       name, version 0.1.0, title, description: the manifest (pi:plugins §1 "The manifest")
   plugin.ts         export const readingListPlugin = plugin("acme.reading-list"): the maker of every name
   messages.ts       the texts people read, in English and German
   contract.ts       the starter kind: a counter (acme.reading-list.counter), its method and two ticks
@@ -27,11 +27,11 @@ reading-list/
   README.md  CHANGELOG.md  tsconfig.json  biome.json  .gitignore
 ```
 
-The starter is the recipe "I want the smallest plugin: a counter" (`a-pi:recipes`, `docs/recipes/rc-counter/`) renamed
+The starter is the recipe "I want the smallest plugin: a counter" (`pi:recipes`, `docs/recipes/rc-counter/`) renamed
 for your plugin: rename the kind and grow it from there. It has no agent tool, no Settings part and no worker facet
 (step 4).
 
-**Names** (`a-pi:names`, `docs/names.md`): dot-separated kebab-case parts starting with a letter (`acme.reading-list`),
+**Names** (`pi:names`, `docs/names.md`): dot-separated kebab-case parts starting with a letter (`acme.reading-list`),
 yours to make unique; `pi.` and `earendil.` are A-Pi's own and refused. Every name the plugin declares is
 `<name>.<short>`. An agent sees a kind's tools as `<kind with . as __ and - as _>__<verb>`: `acme.reading-list.counter`'s
 `increment` is `acme__reading_list__counter__increment`. A dash reads as `_` there, so prefer one-word parts; `api()` in
@@ -54,7 +54,7 @@ A-Pi Roam's own compiler options and rules. Keep them: TypeScript checks another
 Tests resolve A-Pi Roam from `node_modules` as anyone who installs it does, without `--conditions=source`.
 `--import @danik-51/a-pi-roam/v1/testing/register` strips the types of another plugin's contract installed from npm
 (plugins ship as source, and Node strips no file under `node_modules`); ESM only, so the package is `"type":
-"module"` (`a-pi:testing` "Commands", `docs/testing.md`). `a-pi-roam plugin check` reads the files only and says what
+"module"` (`pi:testing` "Commands", `docs/testing.md`). `a-pi-roam plugin check` reads the files only and says what
 breaks the rules of steps 1 and 8, each finding with its fix.
 
 ## 3. Change it
@@ -66,22 +66,22 @@ npm's lockfiles show it (an Apply before the install leaves it asked for, and sa
 `node_modules` as it is (a package you didn't install fails the build, naming it); no restart. Only Apply does this, not
 turning a plugin on or off or Check again. With packages in `chord.external` (a native module) the install needs a
 restart of A-Pi instead: Node keeps what it loaded, and the row says so. The whole rule: A-Pi Roam's `docs/base.md`,
-"Plugin sources". Find the recipe for what you want by its heading in `a-pi:recipes` (`docs/recipes.md`),
-the shape and its rules in `a-pi:plugins` §1, names in `a-pi:names`. A whole plugin to compare against: `examples/hello` in
+"Plugin sources". Find the recipe for what you want by its heading in `pi:recipes` (`docs/recipes.md`),
+the shape and its rules in `pi:plugins` §1, names in `pi:names`. A whole plugin to compare against: `examples/hello` in
 A-Pi Roam's folder, the scaffold's output, checked and tested on every change of A-Pi Roam.
 
 ## 4. Grow it
 
 - Configuration or content: a kind whose things shape a place (settings, a service, credentials, machines) says
   `configuration: true` in its `thingPage`, so Settings and "+ New" show it with the configuration and it is shared
-  through its place; one whose things people make and work in (the starter's counter) leaves it out. `a-pi:plugins` §2
+  through its place; one whose things people make and work in (the starter's counter) leaves it out. `pi:plugins` §2
   "A kind", "Configuration or content".
-- An agent tool for your kind: recipe "I want an agent tool for my kind"; `a-pi:harness` (`docs/harness.md`).
+- An agent tool for your kind: recipe "I want an agent tool for my kind"; `pi:harness` (`docs/harness.md`).
 - A view, its address, the phone and the desktop: recipe "I want a view for my kind, and its piece of the address";
-  `a-pi:page` (`docs/page.md`).
-- An app: recipe "I want an app"; `a-pi:apps` (`docs/apps.md`). It isn't on Home by itself: recipe "I want my app on Home: a tile".
+  `pi:page` (`docs/page.md`).
+- An app: recipe "I want an app"; `pi:apps` (`docs/apps.md`). It isn't on Home by itself: recipe "I want my app on Home: a tile".
 - Another look for a part of A-Pi Roam's pages (the title bar, the coding rail, a session's tabs) or a part of your own in
-  them: `a-pi:ui-extension-points` (`docs/ui-extension-points.md`), every token, registry and hook with its import.
+  them: `pi:ui-extension-points` (`docs/ui-extension-points.md`), every token, registry and hook with its import.
 - A setting on a thing: recipe "I want a setting on a thing"; on a place's Settings face: "I want my plugin's settings on
   a place's Settings face".
 - A workspace kind: recipe "I want a workspace kind".
@@ -107,14 +107,14 @@ admin" shows it whole).
 | When | Do | Example |
 | --- | --- | --- |
 | **Default** | Settings live in the app: your kind's own fields, edited on its Settings face. Add nothing. | a poll's question and options: state and methods of `acme.polls.poll` |
-| **A seeded switch or default kind** (one per A-Pi, `seed`) | Declare the value hook in `thingServer`'s `policy: { value: { fields, file, convert, read, apply } }`, so `pi.json`'s `kinds.<kind>.value` sets it and an admin's `lock` fixes it; add `lock: { withholds: ["edit"] }` where Edit holds only setters (a lock then withholds Edit). | a A-Pi-wide "post to the team channel" switch: `kinds["acme.notify.settings"].value: { "channel": "ops" }` in `pi.json` |
+| **A seeded switch or default kind** (one per A-Pi, `seed`) | Declare the value hook in `thingServer`'s `policy: { value: { fields, file, convert, read, apply } }`, so `pi.json`'s `kinds.<kind>.value` sets it and an admin's `lock` fixes it; add `lock: { withholds: ["edit"] }` where Edit holds only setters (a lock then withholds Edit). | an A-Pi-wide "post to the team channel" switch: `kinds["acme.notify.settings"].value: { "channel": "ops" }` in `pi.json` |
 | **Things people want to declare in a file** (Nix, dotfiles, an admin provisioning machines, a team sharing setup in git) | Your own file through `defineConfigFile` and `configFile(self, file)`: named `<plugin>.json` (`acme.dashboards.json`), every generation reported (`file.report(...)`), parts you don't check shown by presence only; and the `keepThingsFrom(self, file, spec)` keeper, one kept thing per entry, as `mcp.json` and `machines.json` ([ERNDL-1848](https://linear.app/earendil/issue/ERNDL-1848)) do. A secret only as a reference, `"$NAME"` or `"!command"`, never its value. | `acme.dashboards.json`: `{ "dashboards": { "ops": { "url": "https://grafana.acme/ops", "token": "!cat /run/agenix/grafana" } } }`, each entry a kept `acme.dashboards.dashboard` thing |
 | **A kind that connects somewhere or runs a program** (an admin may want to restrict it) | Declare `policy: { restrict: { runs: { prepared, prepare, runsOf, recover } } }`, so the admin's `allow` / `deny` and `make` bind your kind; a kind implementing a restricted interface (a model provider, a machine) is bound anyway. | a webhook kind: `runsOf` answers `{ kind: "url", url: thing.url }`, so `"acme.hooks.webhook": { "allow": [{ "url": "https://hooks.acme.internal/" }] }` limits where it posts |
 | **Keep in the app, never a file or policy** | personal preferences, interactive sign-ins (OAuth, device codes), secrets' values, and data people make | a person's dashboard order; a Grafana OAuth sign-in |
 
 ## 6. Tests
 
-What a third party's test may use and which tier proves what: `a-pi:testing` "What runs where: the tiers"
+What a third party's test may use and which tier proves what: `pi:testing` "What runs where: the tiers"
 (`docs/testing.md`). A kind's server: `kindServer` from `/v1/testing` (the starter's `test/server.test.ts`); its view:
 a component test, `componentPage` from `/v1/testing/component` (`test/counter-view.test.tsx`); an agent tool: `testHarness`; end to end:
 `testServer`. Chord directly and A-Pi Roam's shared `test/` helpers are the built-ins' only.
@@ -122,12 +122,12 @@ a component test, `componentPage` from `/v1/testing/component` (`test/counter-vi
 ## 7. Data changes after shipping
 
 Once a version ran somewhere, its stored data changes only by a version and a migration, with a test that opens the old
-store: `a-pi:data` (`docs/data.md`) and the recipe "I want to change a kind after it shipped".
+store: `pi:data` (`docs/data.md`) and the recipe "I want to change a kind after it shipped".
 
 ## 8. Share it
 
 - Publish the repository on npm as source: no build, `"type": "module"`, `exports` naming your contracts only
-  (`"./contract": "./contract.ts"`), never an `own*.ts` (`a-pi:plugins` §1 "Your plugin's API is its contract files").
+  (`"./contract": "./contract.ts"`), never an `own*.ts` (`pi:plugins` §1 "Your plugin's API is its contract files").
 - `@danik-51/a-pi-roam` stays a peer (`^` the version you tested) and a dev dependency, never in `dependencies`, nor
   React, React DOM, Elanor or the other host packages: the running A-Pi's are the ones your plugin gets.
 - The manifest's `version` equals `package.json`'s; `CHANGELOG.md` gets a `## [<version>]` heading per release (the
@@ -190,7 +190,7 @@ chordDocs, durable, ai }`, each a full path).
 
 ## 12. Pitfalls
 
-- Rows you keep by a session or a person stay for good unless you remove them once that one is gone: `a-pi:plugins` §7,
+- Rows you keep by a session or a person stay for good unless you remove them once that one is gone: `pi:plugins` §7,
   "Rows of a session or a person go with it".
 - An owner's sign-in link is single use: open a new one for each browser.
 - `pi.` and `earendil.` names are refused outside A-Pi Roam's shipped plugins: a copied built-in needs a name of your own.

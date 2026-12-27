@@ -1,5 +1,5 @@
 #!/bin/bash
-# Publishes the command-line install's pieces (apps/roam/docs/install.md; earendil-pkg's README, "Pi Roam manifests") to
+# Publishes the command-line install's pieces (apps/roam/docs/install.md; earendil-pkg's README, "A-Pi Roam manifests") to
 # dl.earendil.com, as CI's publish-cli job runs it, from a folder `npm run pieces:roam:local` wrote (`manifest.json`,
 # `files/<file>`): first it checks that the manifest is this commit's, of format 2, and every piece it names is in the
 # folder with its size and sha256, then it uploads each piece (`PUT <channel>/files/<file>?sha=<commit>` with its
@@ -46,7 +46,7 @@ format="$(jq -c .format "$manifest")"
 [ "$format" = 2 ] || fail "$manifest is of format $format, not 2"
 build="$(jq -r .build "$manifest")"
 [[ "$build" =~ ^[0-9]{12}$ ]] || fail "$manifest names no build: $build"
-# Every piece, `<file> <sha256> <size>` per line: the Pi Roam piece, then each system's Node and a-pi-env pieces.
+# Every piece, `<file> <sha256> <size>` per line: the A-Pi Roam piece, then each system's Node and a-pi-env pieces.
 jq -r '[.pieces["a-pi-roam"]] + [.pieces.node[]] + [.pieces.piEnv[]] | .[] | "\(.file) \(.sha256) \(.size)"' "$manifest" \
 	>"$work/pieces"
 while read -r file hash size; do

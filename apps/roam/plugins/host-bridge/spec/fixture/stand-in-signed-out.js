@@ -331,7 +331,7 @@
 		document.getElementById("root").innerHTML = `
 		<main class="signed-out">
 			<h1>Signed out</h1>
-			<p>Open a sign-in link to use Pi here.</p>
+			<p>Open a sign-in link to use A-Pi here.</p>
 		</main>`;
 	};
 	if (new URLSearchParams(location.search).get("render") === "held") Object.assign(window, { __render: render });

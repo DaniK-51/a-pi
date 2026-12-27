@@ -45,15 +45,15 @@ function lastJson(stdout: string): Record<string, unknown> {
 	return JSON.parse(lines[lines.length - 1] as string) as Record<string, unknown>;
 }
 
-/** A stand-in for the Pi Roam app in the test's `~/Applications`, which notes that it ran and execs the agent as the app does. */
+/** A stand-in for the A-Pi Roam app in the test's `~/Applications`, which notes that it ran and execs the agent as the app does. */
 function addApp(): string {
-	const contents = join(home, "Applications", "Pi Roam.app", "Contents");
+	const contents = join(home, "Applications", "A-Pi Roam.app", "Contents");
 	mkdirSync(join(contents, "MacOS"), { recursive: true });
 	writeFileSync(
 		join(contents, "Info.plist"),
 		'<plist version="1.0"><dict><key>PiEnvAgent</key><true/></dict></plist>',
 	);
-	const executable = join(contents, "MacOS", "Pi Roam");
+	const executable = join(contents, "MacOS", "A-Pi Roam");
 	writeFileSync(
 		executable,
 		`#!/bin/sh\n[ "$1" = --pi-env-agent ] || exit 1\nshift\necho $$ > '${join(home, "app-pid")}'\nexec "$@"\n`,
@@ -91,7 +91,7 @@ describe.runIf(process.platform === "darwin" && process.env.PI_ENV_TEST_LAUNCHD 
 			}
 		}, 60_000);
 
-		it("starts the agent through the Pi Roam app", async () => {
+		it("starts the agent through the A-Pi Roam app", async () => {
 			const app = addApp();
 			const relay = await new FakeRelay().start();
 			try {
@@ -109,7 +109,7 @@ describe.runIf(process.platform === "darwin" && process.env.PI_ENV_TEST_LAUNCHD 
 				expect(JSON.parse(command)).toEqual([
 					app,
 					"--pi-env-agent",
-					join(state, "bin", "pi-env"),
+					join(state, "bin", "a-pi-env"),
 					"agent",
 					"--state",
 					state,

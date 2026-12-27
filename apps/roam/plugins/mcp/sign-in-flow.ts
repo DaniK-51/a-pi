@@ -50,7 +50,7 @@ import { messages } from "./messages.ts";
 import { MCP_FILES_FLOW, MCP_FLOW, OAUTH, OAUTH_LOOPBACK } from "./own.ts";
 import { McpStore } from "./store.ts";
 
-/** The ways both flows sign in: Pi's own return or a loopback one, the paste always beside it. */
+/** The ways both flows sign in: A-Pi's own return or a loopback one, the paste always beside it. */
 const METHODS = [
 	{ method: OAUTH, label: messages.message("signInBrowser"), browser: true },
 	{ method: OAUTH_LOOPBACK, label: messages.message("signInLoopback"), browser: true },
@@ -161,7 +161,7 @@ export function mcpFilesSignInFlow(
 	};
 }
 
-/** Pi's own return, only on an HTTPS page; a page on this machine signs in through a loopback listener. */
+/** A-Pi's own return, only on an HTTPS page; a page on this machine signs in through a loopback listener. */
 function httpsReturn(method: string, browserOrigin: string | undefined, returns: () => OAuthReturnHandler | undefined) {
 	return method === OAUTH && browserOrigin?.startsWith("https://") === true
 		? { returns, redirectUrl: new URL(OAUTH_CALLBACK_PATH, browserOrigin).href }
@@ -203,16 +203,16 @@ function keptChallengeOf({ resourceMetadataUrl, scope, error }: Static<typeof Ke
 	};
 }
 
-/** What the address step says if the browser returns to Pi (HTTPS), or can only open loopback on Pi's own machine. */
+/** What the address step says if the browser returns to A-Pi (HTTPS), or can only open loopback on A-Pi's own machine. */
 const RETURN_TO_PI =
-	"After signing in, switch back to Pi’s Settings. If the return page doesn't open, copy its address.";
+	"After signing in, switch back to A-Pi’s Settings. If the return page doesn't open, copy its address.";
 const RETURN_TO_LOCAL =
 	"Sign in on the server's page. If your browser then shows a page that can't be opened, copy that page's address.";
 
 /** The question for that address. */
 const PASTE = "Paste the address your browser ended on.";
 
-/** Starts OAuth and exchanges the response, regardless of how it reached Pi; its requests go through `fetch`. */
+/** Starts OAuth and exchanges the response, regardless of how it reached A-Pi; its requests go through `fetch`. */
 async function signIn(
 	url: string,
 	challenge: OAuthChallenge,
@@ -257,7 +257,7 @@ async function signIn(
 		if ("callback" in target) await target.callback.close();
 	}
 	const state = await store.load();
-	if (state?.tokens === undefined) throw new Refusal("Signing in to the server gave Pi no tokens.");
+	if (state?.tokens === undefined) throw new Refusal("Signing in to the server gave A-Pi no tokens.");
 	return state;
 }
 
@@ -270,7 +270,7 @@ async function waitForHttps(
 	prompt: (signal: AbortSignal) => Promise<string>,
 ) {
 	if (signal.aborted) throw new McpSignInCancelledError();
-	if (returns === undefined) throw new Refusal("Pi’s browser return is unavailable. Try a local return address.");
+	if (returns === undefined) throw new Refusal("A-Pi’s browser return is unavailable. Try a local return address.");
 	const browser = returns.expect(authorization, signal);
 	const answered = new AbortController();
 	try {
@@ -315,8 +315,8 @@ function failureOf(error: unknown, https: boolean): Error {
 	if (error instanceof OAuthError) return new Error(`Signing in to the server failed (${error.code}).`);
 	return new Error(
 		https
-			? "Pi couldn't finish signing in to the server. You can try again using a local return address instead."
-			: "Pi couldn't finish signing in to the server. A pasted address must be the whole address your browser ended on.",
+			? "A-Pi couldn't finish signing in to the server. You can try again using a local return address instead."
+			: "A-Pi couldn't finish signing in to the server. A pasted address must be the whole address your browser ended on.",
 	);
 }
 

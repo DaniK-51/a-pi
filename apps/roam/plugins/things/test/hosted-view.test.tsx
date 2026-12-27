@@ -62,7 +62,7 @@ const strict = defineFacet((_host, self) => {
 });
 
 /**
- * The page of an Editor of Team, in Pi too, Team with tags (a kind with no view), one of them (`bare`) nothing she is
+ * The page of an Editor of Team, in A-Pi too, Team with tags (a kind with no view), one of them (`bare`) nothing she is
  * let in on: a bare row, which a manager there opens in its Settings face. `components` in the place of tokens.
  */
 const open = (components: readonly ComponentEntry[] = [], facets: ComponentPageOptions["facets"] = []) =>

@@ -1,8 +1,8 @@
-// The vault's restore carry-over. It carries the new Pi's file vault, whose key survives the store replacement.
+// The vault's restore carry-over. It carries the new A-Pi's file vault, whose key survives the store replacement.
 // A restored file vault stays only when this restore was given its key (`Secrets.stageRecoveryKey`); an external
-// vault stays when its key is readable. Otherwise the new Pi's vault takes over, dropping values whose keys are
+// vault stays when its key is readable. Otherwise the new A-Pi's vault takes over, dropping values whose keys are
 // absent. A Keychain lookup on macOS cannot prove absence, so the carry-over waits without dropping those values.
-// After all carry-overs apply, cleanup removes the staged decision and the new Pi's key if no longer used.
+// After all carry-overs apply, cleanup removes the staged decision and the new A-Pi's key if no longer used.
 
 import { rm } from "node:fs/promises";
 import { join } from "node:path";
@@ -46,7 +46,7 @@ export const VaultCarryOver = secretsPlugin.local("vault-carry-over", {
 	members: { attempt: method(obj({}), union([str(), nul()])) },
 });
 
-/** The vault's carried record: the new Pi's primary vault and the restore attempt that exported it. */
+/** The vault's carried record: the new A-Pi's primary vault and the restore attempt that exported it. */
 const CarriedVault = obj({ vault: ThingId, fingerprint: str({ pattern: "^[a-f0-9]{64}$" }), attempt: str({ min: 1 }) });
 
 /** The vault's carried record. */
@@ -92,7 +92,7 @@ export function serveVaultCarryOver(host: FacetHost<PiRoamPrincipal>, hasKeychai
 					) {
 						throw new PluginError(
 							secretsPlugin.id("restore-needs-file-vault"),
-							"Finish any vault change and switch this Pi to File vault before restoring a backup.",
+							"Finish any vault change and switch this A-Pi to File vault before restoring a backup.",
 							{ message: messages.message("restoreNeedsFileVault") },
 						);
 					}
@@ -146,7 +146,7 @@ export function serveVaultCarryOver(host: FacetHost<PiRoamPrincipal>, hasKeychai
 					await values.adopt({ primary: { vault: carried.vault, fingerprint: carried.fingerprint }, source }, ctx);
 				},
 				finish: {
-					// The vault's id, no secret: what the cleanup needs once the new Pi's key may be gone.
+					// The vault's id, no secret: what the cleanup needs once the new A-Pi's key may be gone.
 					checkpoint: async (carried) => ({ vault: carried.vault }),
 					run: async (checkpoint, ctx) => {
 						// A checkpoint this carry-over made, read back from a file (a trust boundary).
@@ -157,7 +157,7 @@ export function serveVaultCarryOver(host: FacetHost<PiRoamPrincipal>, hasKeychai
 						// Every record applied: the restore's decision is spent.
 						await rm(join(runtime.value.dataDir, STAGED_KEY_FILE), { force: true });
 						const used = usesVault(await values.vaultSelection({}, ctx), vault);
-						// The new Pi's built-in vault: no thing here records it (the restored store replaced its own).
+						// The new A-Pi's built-in vault: no thing here records it (the restored store replaced its own).
 						if (used || (await backends.forVault(vault, ctx)) !== undefined) return;
 						await fileVaultOf(await backends.forKey(vault, ctx)).removeKey(vault, ctx);
 					},

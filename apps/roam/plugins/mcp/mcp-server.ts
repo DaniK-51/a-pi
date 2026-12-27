@@ -3,7 +3,7 @@
 // starts would (`checkMachine`): Use of This device (server code may), and its folder placed there (This device's
 // spelling is stored; a missing folder refuses). `setAlias` stores the alias, which names its tools only: the sign-in
 // stays the thing's. `signIn` adopts only the caller's finished sign-in that `startSignIn` started for this server. A
-// server kept from this Pi's or its administrator's mcp.json (`pi-file.ts`) takes no transport over the wire
+// server kept from this A-Pi's or its administrator's mcp.json (`pi-file.ts`) takes no transport over the wire
 // (`keptField`): its file says it; its sign-in, alias and reconnect work as for any server. The connection is shared
 // by every holder and ends with its last holder. Device policy may restrict what its servers reach: a make's input is
 // prepared (its transport placed) once, judged, and handed to `making`.
@@ -114,7 +114,7 @@ export function serveMcpServer(host: FacetHost<PiRoamPrincipal>): void {
 				call: (args, ctx) => connection.call(args, ctx),
 			};
 		},
-		// Its input placed once before (`prepare`, or the keeper of this Pi's mcp.json), and judged by device policy.
+		// Its input placed once before (`prepare`, or the keeper of this A-Pi's mcp.json), and judged by device policy.
 		making: async ({ thing, prepared, by }, ctx) => {
 			const signIns = await ctx.get(McpSignIns, {});
 			// The kind says what its things run: every make of it is prepared.
@@ -129,7 +129,7 @@ export function serveMcpServer(host: FacetHost<PiRoamPrincipal>): void {
 				await signIns.makeWithSource({ server: thing, transport, source, by: by.plugin }, ctx);
 				return;
 			}
-			// A new server's document, its transport in it: from Settings, or from this Pi's mcp.json.
+			// A new server's document, its transport in it: from Settings, or from this A-Pi's mcp.json.
 			await signIns.make({ server: thing, transport }, ctx);
 		},
 		deleted: async (thing, ctx) => {

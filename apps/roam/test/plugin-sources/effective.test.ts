@@ -65,12 +65,12 @@ function appRow(request: string, version = "1.0.0"): AppSourceBootstrap {
 	return { source: POLLS, request, artifactKind: "npm", npmName: "@acme/polls", version };
 }
 
-/** The Pi file listing `entries`. */
+/** The A-Pi file listing `entries`. */
 function file(...entries: unknown[]): FileSources {
 	return {
 		kind: "read",
 		generation: 7,
-		file: "/home/ana/.config/pi/server/default/pi.json",
+		file: "/home/ana/.config/a-pi/server/default/pi.json",
 		entries,
 		places: new Map(),
 	};
@@ -117,7 +117,7 @@ describe("effectiveSources: the layers", () => {
 			{ index: 2, label: "npm:polls@1.0.0", why: "listed twice" },
 			{ index: 3, label: "invalid source", why: NOT_A_SOURCE },
 		]);
-		assert.ok(list.sources.some((source) => source.request === "dir:/home/ana/.config/pi/server/default/mine"));
+		assert.ok(list.sources.some((source) => source.request === "dir:/home/ana/.config/a-pi/server/default/mine"));
 	});
 
 	it("an unreadable file keeps its last good entries; with none, nothing about the file's sources changes", () => {

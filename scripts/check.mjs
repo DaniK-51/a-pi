@@ -1,5 +1,5 @@
 // `npm run check`: the repository's checks, side by side instead of one after another, for the packages and for
-// Pi Roam. Each step is a Node command (no shell), so it runs the same on Linux, macOS and Windows. A step's output
+// A-Pi Roam. Each step is a Node command (no shell), so it runs the same on Linux, macOS and Windows. A step's output
 // is printed in one piece once it ends, under its name; the run fails if any step failed.
 // Biome checks only the files changed against origin/main (`biome-check.mjs --changed`); CI and `--all` check every
 // file.

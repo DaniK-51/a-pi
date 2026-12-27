@@ -35,13 +35,13 @@ import Testing
 	@Test func eachStateOfThePisEntryHasItsLine() {
 		let dev = Pi.ID.local(name: "dev")
 		#expect(NamedPiLine(dev, in: directory(.starting)) == .starting(name: "dev"))
-		#expect(NamedPiLine(dev, in: directory(.stopped)) == .stopped(name: "dev", command: "pi-roam --pi dev"))
+		#expect(NamedPiLine(dev, in: directory(.stopped)) == .stopped(name: "dev", command: "a-pi-roam --a-pi dev"))
 		#expect(NamedPiLine(dev, in: directory(.notAnswering)) == .notAnswering(name: "dev"))
 		#expect(NamedPiLine(dev, in: directory(.running)) == nil)
 		#expect(NamedPiLine(dev, in: directory(.unknown)) == nil)
 		#expect(
 			NamedPiLine(.local(name: "x; rm"), in: directory(.loaded([.standIn("x; rm", .stopped)])))
-				== .stopped(name: "x; rm", command: nil), "no command for a name Pi Roam does not take")
+				== .stopped(name: "x; rm", command: nil), "no command for a name A-Pi Roam does not take")
 	}
 
 	@Test func aPiItsSourceAnsweredWithoutIsGoneOnlyThen() {
@@ -88,12 +88,12 @@ import Testing
 		dev.radiusServer = "0b5f2c3e-1a2b-4c3d-8e9f-a0b1c2d3e4f5"
 		#expect(
 			NamedPiLine(id, in: directory(.loaded([dev, listed])))
-				== .stopped(name: "dev", command: "pi-roam --pi dev"), "This Mac's Pi registered as it: its line")
+				== .stopped(name: "dev", command: "a-pi-roam --a-pi dev"), "This Mac's A-Pi registered as it: its line")
 	}
 
 	@Test func eachLineSaysItsWords() {
 		#expect(NamedPiLine.starting(name: "dev").words == "Starting dev…")
-		#expect(NamedPiLine.stopped(name: "dev", command: "pi-roam --pi dev").words == "dev isn't running.")
+		#expect(NamedPiLine.stopped(name: "dev", command: "a-pi-roam --a-pi dev").words == "dev isn't running.")
 		#expect(NamedPiLine.notAnswering(name: "dev").words == "dev isn't answering.")
 		#expect(NamedPiLine.gone(name: "dev").words == "dev isn't on this Mac any more.")
 		#expect(NamedPiLine.offline(name: "studio").words == "studio is offline.")
@@ -112,8 +112,8 @@ import Testing
 		let pasteboard = NSPasteboard.withUniqueName()
 		defer { pasteboard.releaseGlobally() }
 		pasteboard.setString("before", forType: .URL)
-		NamedPiLine.copy("pi-roam --pi dev", to: pasteboard)
-		#expect(pasteboard.string(forType: .string) == "pi-roam --pi dev")
+		NamedPiLine.copy("a-pi-roam --a-pi dev", to: pasteboard)
+		#expect(pasteboard.string(forType: .string) == "a-pi-roam --a-pi dev")
 		#expect(pasteboard.string(forType: .URL) == nil, "what was there before is gone")
 	}
 }

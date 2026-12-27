@@ -63,7 +63,7 @@ or stay in `~/.a-pi/env` on a machine enrolled there ("Files" below).
 - `uninstall` unregisters the machine, then stops and removes the service and, unless `--keep-state`, the data and
   state directories, and prints `{"uninstalled": true, "stateRemoved", "unregistered"}`. To unregister, it stops the
   agent (so it cannot refresh its token meanwhile) and revokes its own grant (RFC 7009):
-  `POST <gateway>/v1/oauth/revoke` with `token=<refresh token>`, `client_id=a-pi-env`,
+  `POST <gateway>/v1/oauth/revoke` with `token=<refresh token>`, `client_id=pi-env`,
   `token_type_hint=refresh_token`; a 200 is done, and Radius signs the machine out, which removes it from the
   Machines view. `unregistered` is `false` without an enrollment with credentials and with `--keep-registration`,
   which skips this. A gateway that cannot be reached or answers anything but 200 fails the uninstall: nothing is
@@ -86,9 +86,9 @@ X25519 and P-256 only when a gateway asks for another group or speaks TLS 1.2.
 
 - With a code (`--code`, or `--code-stdin`, which reads it from stdin so it stays out of process lists): the agent
   generates a lowercase UUIDv4 server ID and redeems the code at `POST <gateway>/v1/oauth/token` with
-  `grant_type=urn:radius:params:oauth:grant-type:enrollment_code`, `client_id=a-pi-env`, `code`, `server_id` and the
+  `grant_type=urn:radius:params:oauth:grant-type:enrollment_code`, `client_id=pi-env`, `code`, `server_id` and the
   optional `name`.
-- Without a code: the device flow. `POST <gateway>/v1/oauth/device` with `client_id=a-pi-env`,
+- Without a code: the device flow. `POST <gateway>/v1/oauth/device` with `client_id=pi-env`,
   `scope=host offline_access` and `server_id`; the verification URL and the user code go to stderr; the agent polls the
   token endpoint with the device-code grant at the given interval (`slow_down` adds 5 s) until the owner approves or
   the code expires.
@@ -146,7 +146,7 @@ The agent is a host on Radius's relay, with the relay protocol of
 Radius (`packages/gateway/src/servers/protocol.ts`).
 
 - It connects `wss://<gateway>/v1/servers/<serverId>/connect?replace=1&name=<name>` with `Authorization: Bearer
-  <access token>`, offering only `a-pi-server.host.v5`. The name is the configured one, else the host name.
+  <access token>`, offering only `pi-server.host.v5`. The name is the configured one, else the host name.
 - Heartbeat: a `ping` after 20 s without any message from the relay, the connection counts as lost after 60 s
   (wall-clock time, so a sleep is noticed at once). Reconnects back off from 1 s, doubling, to 30 s.
 - Replacement: a host closed with 1012 "Server host replaced" was replaced by another agent with the same server ID;
@@ -167,7 +167,7 @@ Radius (`packages/gateway/src/servers/protocol.ts`).
 
 | channel | handling |
 |---|---|
-| `ws`, no `forward`, no `request`, no `public_origin`, the owner (a A-Pi client's channel) | env channel (below) |
+| `ws`, no `forward`, no `request`, no `public_origin`, the owner (an A-Pi client's channel) | env channel (below) |
 | `http` or `ws` with `forward`, the owner or anonymous | forward proxy (below), with its origin checks and visitor limits |
 | `http`, no `forward`, the owner | 404 `text/plain` "This machine runs a-pi-env without A-Pi." |
 | anything else (a browser's WebSocket to the machine's own origin, members, service accounts, anonymous without forward, `stream`) | `connection_close` 1008 |
@@ -178,9 +178,9 @@ so a page on that site with the owner's cookie cannot reach the machine's sessio
 ### Env channels
 
 The agent opens the channel's socket, `/v1/servers/<serverId>/channels/<connection_id>` with subprotocol
-`a-pi-server.channel.v1` and the bearer token (retried once with a refreshed token after a 401; a failure is answered
+`pi-server.channel.v1` and the bearer token (retried once with a refreshed token after a 401; a failure is answered
 with `connection_close` 1011, so the relay fails the client's upgrade at once). The client's first message must be the
-text head `{"type":"a-pi-env","token":"<1 to 64 lowercase hex digits>"}` within 30 s; the agent answers with the binary
+text head `{"type":"pi-env","token":"<1 to 64 lowercase hex digits>"}` within 30 s; the agent answers with the binary
 message `PI-ENV <token>\n` and then runs one session exactly as `serve` does over stdio: client binary messages are
 its input, each output frame goes out as one binary message. A missing or invalid head, or a text message after it,
 closes the channel with 1008. When the channel ends (or sends nothing for 30 s), everything the session started is
@@ -249,12 +249,12 @@ the socket's lock.
 
 The Mac app's permissions (macOS): the privacy system counts a launchd job as the program launchd started, also after an
 exec. So when the A-Pi Roam app is installed, `install` makes the LaunchAgent start the app's executable, which execs
-the agent: `A-Pi Roam.app/Contents/MacOS/A-Pi Roam --a-pi-env-agent <data>/bin/a-pi-env agent`. Prompts then name A-Pi Roam, and
+the agent: `A-Pi Roam.app/Contents/MacOS/A-Pi Roam --pi-env-agent <data>/bin/a-pi-env agent`. Prompts then name A-Pi Roam, and
 what a person allowed it holds for the agent and what it runs. Nothing else differs: the same job, label and process.
 `install` looks for `A-Pi Roam.app`, then `A-Pi Roam Dev.app`, in `~/Applications`, then `/Applications`, and takes the
 first whose `Info.plist` has `PiEnvAgent` (an older app would open its window). It decides only when it writes the
 LaunchAgent: an app installed later is used from the next a-pi-env update or `install --force`, and once the app is
-deleted or moved, the agent doesn't start until `install` runs again, which a A-Pi Roam server does at its start.
+deleted or moved, the agent doesn't start until `install` runs again, which an A-Pi Roam server does at its start.
 
 Login environment (POSIX): a service starts with a bare environment (launchd's PATH is `/usr/bin:/bin:/usr/sbin:/sbin`).
 At startup, before any other thread, the agent runs `$SHELL -l -c 'env -0'` (the shell from `SHELL`, else the password

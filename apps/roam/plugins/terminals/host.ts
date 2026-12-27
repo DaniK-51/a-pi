@@ -1,4 +1,4 @@
-// The terminals host on the server (`TerminalHost`, one per Pi, held for the plugin's life).
+// The terminals host on the server (`TerminalHost`, one per A-Pi, held for the plugin's life).
 // a-pi-env keeps the program, not the connection: at its start (the server's, or a reload of this plugin) the host
 // reattaches each stored terminal from offset 0, replaying the machine's kept output into a fresh headless terminal; a
 // lost attachment is tried again where the output stopped, backing off while the machine can't be reached. A session
@@ -194,7 +194,7 @@ export class TerminalHost {
 			rows.push(...page.items);
 			after = page.next;
 		} while (after !== undefined);
-		// The wasm is loaded at the first terminal: a Pi without any never loads it.
+		// The wasm is loaded at the first terminal: an A-Pi without any never loads it.
 		const ghostty = rows.length === 0 ? undefined : await this.#vtModule();
 		// Ended while it read: nothing is held, nothing published.
 		if (this.#stopped) return;
@@ -223,7 +223,7 @@ export class TerminalHost {
 		this.#through.clear();
 	}
 
-	/** The kept terminals' scope of this Pi on every machine. */
+	/** The kept terminals' scope of this A-Pi on every machine. */
 	get scope(): string {
 		return this.#scopeOf();
 	}

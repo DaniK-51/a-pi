@@ -1,7 +1,7 @@
 // The sign-in of an `mcp.json` file's server by URL (`file-credentials.ts`, the MCP files flow of `sign-in-flow.ts`),
 // beside the things, secrets, environments and Auth plugins and a machine kind of its own whose hosts record their
 // requests (`test/test-machine.ts`, the box), against a fake MCP server with its own OAuth authorization server
-// (`oauth-server.ts`): a person with Edit on Pi's MCP files thing signs in for a server named in a file and reached
+// (`oauth-server.ts`): a person with Edit on A-Pi's MCP files thing signs in for a server named in a file and reached
 // from a box, every request of the sign-in going through the box's fetch; the sign-in is kept in the thing's Secrets
 // under the server's key (its alias, its address and, the address a loopback one, the box), which its `signIns` shows;
 // a token asked for the key is its access token; after a 401 the server refreshes it through the box's fetch, a refresh
@@ -69,7 +69,7 @@ beforeEach(async () => {
 	const runtime: PluginFacet<PiRoamPrincipal> = {
 		name: "pi.server",
 		facet: defineFacet((host) => {
-			// This Pi's mcp.json, absent (`standInConfig`): `McpStore` fences its keeper's writes by it.
+			// This A-Pi's mcp.json, absent (`standInConfig`): `McpStore` fences its keeper's writes by it.
 			serveConfigFiles(host);
 			host.serve(ServerRuntime, {
 				compose: () =>
@@ -99,7 +99,7 @@ beforeEach(async () => {
 	vault.release();
 	const seeded = await k.host.get(OneThing, { kind: McpFilesKind.name }, context);
 	// The seeded thing of the MCP files kind.
-	files = (await until(seeded.thing, (thing) => thing !== "", within("Pi's MCP files", context))) as McpFilesId;
+	files = (await until(seeded.thing, (thing) => thing !== "", within("A-Pi's MCP files", context))) as McpFilesId;
 	seeded.release();
 	const owner = { kind: "person", person: (await k.person("Owner")).person } as const;
 	// The make made a thing of the box kind.
@@ -125,8 +125,8 @@ function key(): McpServerKey {
 }
 
 /**
- * `person`'s sign-in for the server "secure" at the fake's address from the box, started through Pi's MCP files thing
- * (Edit), the browser returning to Pi's loopback address: how it ended.
+ * `person`'s sign-in for the server "secure" at the fake's address from the box, started through A-Pi's MCP files thing
+ * (Edit), the browser returning to A-Pi's loopback address: how it ended.
  */
 async function signInAs(person: Person): Promise<Attempt> {
 	const sign = await k.host.get(CredentialSignIns, { person: person.person }, context);
@@ -180,7 +180,7 @@ async function tokenOf(stale?: string): Promise<string> {
 	}
 }
 
-/** The Secrets tokens bound to Pi's MCP files thing. */
+/** The Secrets tokens bound to A-Pi's MCP files thing. */
 async function bound(): Promise<string[]> {
 	const records = await k.host.get(ThingRecords, {}, context);
 	try {
@@ -193,7 +193,7 @@ async function bound(): Promise<string[]> {
 }
 
 /**
- * A secret of Pi's MCP files thing noted pending and never selected, as a keep that stopped between its put and its
+ * A secret of A-Pi's MCP files thing noted pending and never selected, as a keep that stopped between its put and its
  * selection leaves it: its token.
  */
 async function strayPending(): Promise<string> {
@@ -210,7 +210,7 @@ async function strayPending(): Promise<string> {
 	}
 }
 
-/** The keys Pi's MCP files thing shows signed in, as `person` reads them. */
+/** The keys A-Pi's MCP files thing shows signed in, as `person` reads them. */
 function signIns(person: Person): Promise<string[]> {
 	return k.holding(person, k.pi, files, async (ref) => Object.keys(withTicks(ref, "read")!.signIns.value));
 }

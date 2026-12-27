@@ -58,7 +58,7 @@ export function runsOfTransport(transport: McpTransport): ThingRuns {
 
 /**
  * An MCP server make's input as prepared (device policy's `prepared`, target §4 "Policy"): its transport placed, and
- * the sign-in source it reaches it with, if any. What a keeper of this Pi's mcp.json hands a make too.
+ * the sign-in source it reaches it with, if any. What a keeper of this A-Pi's mcp.json hands a make too.
  */
 export const McpPrepared = obj({ transport: McpTransport, source: opt(str()) });
 

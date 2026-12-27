@@ -3,7 +3,7 @@
 /**
  * Validates lockstep versions for published packages, then synchronizes
  * exact internal dependency versions in all workspace packages, including private ones,
- * and in the apps next to the packages directory (`apps/*`), and gives the apps published in lockstep (Pi Roam) the
+ * and in the apps next to the packages directory (`apps/*`), and gives the apps published in lockstep (A-Pi Roam) the
  * packages' version; the other apps are never published.
  * Only dependencies on published packages are rewritten: private packages, such as the
  * fixtures in Chord's examples, are referenced by path or git URL and must stay that way.
@@ -85,7 +85,7 @@ for (const pkg of [...workspacePackages, ...appPackages]) {
 	}
 }
 
-// Pi Roam (apps/roam) is published with each release at the packages' version, by its own job (build-binaries.yml's
+// A-Pi Roam (apps/roam) is published with each release at the packages' version, by its own job (build-binaries.yml's
 // publish-a-pi-roam), so its version follows theirs; the other apps keep their own.
 const [lockstepVersion] = versions;
 for (const pkg of appPackages) {

@@ -377,7 +377,7 @@ export class WorkerProcess {
 		switch (message?.kind) {
 			case "outdated":
 				this.#outdated = true;
-				this.#cause ??= "can't run: Pi's code on disk changed since this server started; restart Pi";
+				this.#cause ??= "can't run: A-Pi's code on disk changed since this server started; restart A-Pi";
 				return;
 			case "locked":
 				this.#locked = true;

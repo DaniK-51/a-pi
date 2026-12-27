@@ -1,7 +1,7 @@
 // The checkouts `bench:compare` runs (ERNDL-1288): the base ref in a scratch worktree beside the comparing checkout
 // (`<checkout>-bench-base`, visible and removed with the checkout's own worktree), moved to the ref's commit, which it
 // is used only while it is this repository's own detached worktree with no change of any file; what a bench run needs
-// built in a checkout (the packages' `dist`: Pi Roam runs from source, but a-pi-ai has no source exports), built again
+// built in a checkout (the packages' `dist`: A-Pi Roam runs from source, but a-pi-ai has no source exports), built again
 // only when the checkout's commit or any of its files changed; and the locks that let one compare at a time use a
 // checkout.
 
@@ -109,7 +109,7 @@ export async function checkoutOf(dir: string): Promise<string> {
 	const top = await outputOf("git", ["rev-parse", "--show-toplevel"], { cwd: dir, limitMs: STEP_LIMIT_MS });
 	if (top.finished.kind !== "exited" || top.finished.code !== 0) return dir;
 	const root = top.stdout.trim();
-	// A checkout with no `apps/roam` (a fixture in another project's repository) holds no Pi Roam side.
+	// A checkout with no `apps/roam` (a fixture in another project's repository) holds no A-Pi Roam side.
 	const app = await realpath(join(root, "apps", "roam")).catch(() => undefined);
 	return app === (await canonical(dir)) ? root : dir;
 }

@@ -34,13 +34,13 @@ import { type TemplatesId, TemplatesKind } from "../contract.ts";
 import { matchingTemplates, offeredTemplates } from "../found-search.ts";
 import type { FoundTemplates, Template } from "../templates-list.ts";
 
-/** A template found in a project's `.pi/prompts` (`project`) or a home's (`user`). */
+/** A template found in a project's `.a-pi/prompts` (`project`) or a home's (`user`). */
 const template = (name: string, description: string, argumentHint?: string, source: Template["source"] = "project") =>
 	({
 		name,
 		description,
 		...(argumentHint === undefined ? {} : { argumentHint }),
-		path: `/work/.pi/prompts/${name}.md`,
+		path: `/work/.a-pi/prompts/${name}.md`,
 		source,
 	}) satisfies Template;
 
@@ -79,7 +79,7 @@ describe("which templates `/` lists", () => {
 	it("offers the user's template of a name the project has too while the project switch is off", () => {
 		const both = found(template("review", "The project's review"), {
 			...template("review", "The user's review", undefined, "user"),
-			path: "/home/.config/pi/prompts/review.md",
+			path: "/home/.config/a-pi/prompts/review.md",
 		});
 		const hints = matchingTemplates(offeredTemplates(both.templates, { user: true, project: false }), "").map(
 			({ label, hint }) => [label, hint],
@@ -115,7 +115,7 @@ describe("which templates `/` lists", () => {
 	it("offers only the project's template of a name the user has too while both switches are on", () => {
 		const both = found(template("review", "The project's review"), {
 			...template("review", "The user's review", undefined, "user"),
-			path: "/home/.config/pi/prompts/review.md",
+			path: "/home/.config/a-pi/prompts/review.md",
 		});
 		const hints = matchingTemplates(offeredTemplates(both.templates, { user: true, project: true }), "").map(
 			({ label, hint }) => [label, hint],
@@ -130,7 +130,7 @@ const address = (path: readonly WorkspaceId[]) => `/w/${path.join("/")}?app=pi.c
 /** A page on a project's session working in a folder holding the project template `review`, the user's `revise`. */
 type TemplateWorld = {
 	readonly page: OpenedPage;
-	/** Pi, the project, the session. */
+	/** A-Pi, the project, the session. */
 	readonly path: readonly WorkspaceId[];
 	close(): Promise<void>;
 };
@@ -142,9 +142,9 @@ async function templateWorld(
 	field: string,
 ): Promise<TemplateWorld> {
 	const work = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-template-completion-")));
-	await mkdir(join(work, ".pi/prompts"), { recursive: true });
+	await mkdir(join(work, ".a-pi/prompts"), { recursive: true });
 	await writeFile(
-		join(work, ".pi/prompts/review.md"),
+		join(work, ".a-pi/prompts/review.md"),
 		'---\ndescription: Review the staged changes\nargument-hint: "[focus]"\n---\nReview the staged changes.\n',
 	);
 	const made = { path: [] as WorkspaceId[] };
@@ -189,8 +189,8 @@ async function templateWorld(
 		},
 		context,
 	);
-	await mkdir(join(page.server.home, ".config/pi/prompts"), { recursive: true });
-	await writeFile(join(page.server.home, ".config/pi/prompts/revise.md"), "Revise the last answer.\n");
+	await mkdir(join(page.server.home, ".config/a-pi/prompts"), { recursive: true });
+	await writeFile(join(page.server.home, ".config/a-pi/prompts/revise.md"), "Revise the last answer.\n");
 	await page.open(addressOf(made.path));
 	await page.browser.wait(`document.querySelector(${JSON.stringify(field)}) !== null`);
 	return {
@@ -303,7 +303,11 @@ describe("the prompt templates' `/` completion", { skip: BROWSER_SKIP }, () => {
 			try {
 				const one = await w.page.server.host.get(OneThing, { kind: TemplatesKind.name }, context);
 				// The seeded thing of the prompt templates kind.
-				const thing = (await until(one.thing, (id) => id !== "", within("Pi's templates", context))) as TemplatesId;
+				const thing = (await until(
+					one.thing,
+					(id) => id !== "",
+					within("A-Pi's templates", context),
+				)) as TemplatesId;
 				const ref = await w.page.server.host.get(TemplatesKind.contract, { workspace: w.path[0]!, thing }, context);
 				await withTicks(ref, "edit")!.set({ project: false }, context);
 				await typeIn(w, SESSION_FIELD, "/re");

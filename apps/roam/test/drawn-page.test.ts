@@ -1,6 +1,6 @@
 // What still draws while the next address loads (target §21; `drawnPage`, `useDrawnPage`, `PageView`'s `current`), in a
 // browser in the real frame, desktop and phone, on the app links probe (`test/plugins/app-link-probe/`) and a user
-// plugin's app `other.app` written into the Pi's plugin root and applied while A's page waits for its `Locate`. An
+// plugin's app `other.app` written into the A-Pi's plugin root and applied while A's page waits for its `Locate`. An
 // apply that ends while the next address loads mounts the page anew (`RemountAtApplies`), which drops the page kept
 // meanwhile: nothing of it is drawn or bound (`useDrawingApp`, through `test/plugins/drawing-monitor`), the page shows
 // as at its first address (no chrome yet) with a modal route the address names drawn again (the person's settings),
@@ -49,7 +49,7 @@ async function shown(page: OpenedPage, away: string): Promise<void> {
 	await page.browser.wait(`document.querySelectorAll("[data-link-probe-row]").length === 50`);
 }
 
-/** The app `other.app` as a user plugin (one file in the Pi's plugin root): links to each workspace on its path and to
+/** The app `other.app` as a user plugin (one file in the A-Pi's plugin root): links to each workspace on its path and to
  * the sibling `SIBLING`, its `useLinks` and `Apps` registry as its first render had them compared with each render's,
  * and its registration's version (`VERSION`) on its root. */
 const OTHER = `import { defineFacet, plugin, Translations } from "@danik-51/a-pi-roam/v1";

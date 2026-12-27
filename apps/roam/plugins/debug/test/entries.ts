@@ -54,7 +54,7 @@ export function response(
 /** A conversation: an input at 1000, a call of `codemode` whose script made two calls, a prompt change, the answer. */
 export const CONVERSATION: readonly EntryRecord[] = [
 	entry(1, "pi.system", [
-		{ role: "system", content: "", sections: { identity: "<identity>\nPi\n</identity>" }, timestamp: 900 },
+		{ role: "system", content: "", sections: { identity: "<identity>\nA-Pi\n</identity>" }, timestamp: 900 },
 	]),
 	entry(2, "pi.harness.input", [{ role: "user", content: "Look   at\nthis", timestamp: 1000 }]),
 	entry(3, "pi.assistant", [

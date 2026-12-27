@@ -1,4 +1,4 @@
-// Driving Pi Roam from outside a kind, on a real server (`testServer`) with the test model provider: server code sets a
+// Driving A-Pi Roam from outside a kind, on a real server (`testServer`) with the test model provider: server code sets a
 // place up (a project, a document, a session); each person acts through their own reference
 // over a link signed in as them (a role given and removed, a role on one thing, invite, move and remove, archive and
 // restore, a session's input and transcript); a secret kept for a thing; the backup given a target.
@@ -251,7 +251,7 @@ function textOf(entry: EntryRecord | undefined): string | undefined {
 describe("a secret", () => {
 	it("keeps a value for a thing: read in a callback, gone once removed", async () => {
 		await asServer(async (ctx) => {
-			// Pi's file vault, a `one` thing, is made when its kind registers: a put before it is refused.
+			// A-Pi's file vault, a `one` thing, is made when its kind registers: a put before it is refused.
 			const vault = (await ctx.get(OneThing, { kind: FileVaultKind.name })).thing;
 			await until(vault, (id) => id !== "", within("the file vault", ctx));
 			const secrets = await ctx.get(Secrets, {});

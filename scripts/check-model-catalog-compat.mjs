@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
-// Checks that released pi versions can use the model catalog we are about to publish.
+// Checks that released a-pi versions can use the model catalog we are about to publish.
 //
-// Problem: github.com/DaniK-51/a-pi serves each published catalog to every released pi at or above
+// Problem: pi.dev serves each published catalog to every released a-pi at or above
 // MINIMUM_PI_VERSION. Released clients use it right away, without updating pi.
 // If the catalog needs code they don't have, they break.
 //
@@ -16,7 +16,7 @@
 // model with an API its provider lacks is a type error.
 //
 // Only the latest release on npm is checked. If it is older than
-// MINIMUM_PI_VERSION, no released pi receives the catalog, and the check is skipped.
+// MINIMUM_PI_VERSION, no released a-pi receives the catalog, and the check is skipped.
 //
 // Usage: node scripts/check-model-catalog-compat.mjs [--catalog <file>]
 //   --catalog <file>  catalog to check (default: .artifacts/model-catalog/models.all.json,
@@ -80,14 +80,14 @@ function main() {
 	try {
 		release = run("npm", ["view", PI_AI_PACKAGE, "version"], root).trim();
 	} catch (error) {
-		// Not published yet (a repository before its first release): no released pi receives this catalog.
+		// Not published yet (a repository before its first release): no released a-pi receives this catalog.
 		if (!String(error).includes("E404")) throw error;
-		console.log(`Skipped: ${PI_AI_PACKAGE} has no release on npm yet, so no released pi receives this catalog.`);
+		console.log(`Skipped: ${PI_AI_PACKAGE} has no release on npm yet, so no released a-pi receives this catalog.`);
 		return;
 	}
 	if (compareModelCatalogPiVersions(release, MINIMUM_PI_VERSION) < 0) {
 		console.log(
-			`Skipped: the latest release ${release} is older than MINIMUM_PI_VERSION ${MINIMUM_PI_VERSION}, so no released pi receives this catalog.`,
+			`Skipped: the latest release ${release} is older than MINIMUM_PI_VERSION ${MINIMUM_PI_VERSION}, so no released a-pi receives this catalog.`,
 		);
 		return;
 	}
@@ -129,7 +129,7 @@ function main() {
 					error.message,
 					"",
 					`The model catalog does not type-check against pi ${release}'s a-pi-ai (errors above).`,
-					`github.com/DaniK-51/a-pi serves it to released pi >= ${MINIMUM_PI_VERSION}, so those clients would receive models`,
+					`pi.dev serves it to released a-pi >= ${MINIMUM_PI_VERSION}, so those clients would receive models`,
 					"their code cannot handle, e.g. a model whose api its provider does not implement.",
 					"If the change is intended, set MINIMUM_PI_VERSION in scripts/model-catalog-minimum-version.mjs",
 					"to the next release in the same commit.",

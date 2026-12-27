@@ -1,4 +1,4 @@
-// What the Radius plugin's component tests do in the test process: the Pi signed in to the stand-in Radius
+// What the Radius plugin's component tests do in the test process: the A-Pi signed in to the stand-in Radius
 // (`radius-fixture.ts`), what Radius lists and how it answers, this computer's agent, and what the owner's other page
 // does.
 
@@ -15,7 +15,7 @@ import { type GatewayModel, gatewayModel } from "./radius.ts";
 import { NO_AGENT, radiusFixture } from "./radius-fixture.ts";
 import { machinesIn, syncNow } from "./radius-world.ts";
 
-/** Signs the case's Pi in to Radius, as its owner does on the command line. */
+/** Signs the case's A-Pi in to Radius, as its owner does on the command line. */
 export async function signedIn(): Promise<void> {
 	await signInRadius(caseServer().host, context);
 }
@@ -23,7 +23,7 @@ export async function signedIn(): Promise<void> {
 /** A machine as Radius lists it. */
 export type AtRadius = { readonly serverId: string; readonly name: string; readonly status: "online" | "offline" };
 
-/** Has Radius list `machines` from now on, and the Pi's sync see that. */
+/** Has Radius list `machines` from now on, and the A-Pi's sync see that. */
 export async function radiusLists(machines: readonly AtRadius[]): Promise<void> {
 	const { radius } = await radiusFixture();
 	radius.machines.splice(0, radius.machines.length, ...machines.map((machine) => ({ ...machine })));
@@ -51,28 +51,28 @@ export async function radiusAnswers(how: {
 	if (how.refusing !== undefined) radius.refusing = radius.oauth.refuseRefresh = how.refusing;
 }
 
-/** A sync pass of the Pi's, waited for. */
+/** A sync pass of the A-Pi's, waited for. */
 export async function synced(): Promise<void> {
 	await syncNow(caseServer().host);
 }
 
-/** The Radius machine in Pi of Radius server `server`. */
+/** The Radius machine in A-Pi of Radius server `server`. */
 export async function machineInPi(server: string): Promise<RadiusMachineId> {
 	const { host } = caseServer();
 	const pi = await (await host.get(Things, {}, context)).pi({}, context);
 	const found = (await machinesIn(host, pi)).find((one) => one.server === server);
-	if (found === undefined) throw new Error(`no Radius machine of ${server} in Pi`);
+	if (found === undefined) throw new Error(`no Radius machine of ${server} in A-Pi`);
 	return found.thing;
 }
 
-/** Deletes the Radius machine in Pi of Radius server `server`, as a person does by hand. */
+/** Deletes the Radius machine in A-Pi of Radius server `server`, as a person does by hand. */
 export async function deletedByHand(server: string): Promise<void> {
 	const { host } = caseServer();
 	const pi = await (await host.get(Things, {}, context)).pi({}, context);
 	await (await thingsStore(host, context)).remove({ workspace: pi, thing: await machineInPi(server) }, context);
 }
 
-/** An agent of the Pi's account at Radius server `server`, connected. */
+/** An agent of the A-Pi's account at Radius server `server`, connected. */
 async function enrolled(server: string): Promise<StandInStatus> {
 	const { radius } = await radiusFixture();
 	return {
@@ -90,7 +90,7 @@ async function enrolled(server: string): Promise<StandInStatus> {
 }
 
 /**
- * Has this computer's agent stand so, and the Pi read it: none (`off`), of the Pi's account at Radius server `server`
+ * Has this computer's agent stand so, and the A-Pi read it: none (`off`), of the A-Pi's account at Radius server `server`
  * with `more` of its own, or whatever an install answers (`state`).
  */
 export async function agentIs(
@@ -112,14 +112,14 @@ export async function agentCalls(): Promise<readonly StandInCall[]> {
 	return (await radiusFixture()).agent.calls();
 }
 
-/** Links `person` to a Radius account at the Pi's gateway, as a sign-in through Radius does. */
+/** Links `person` to a Radius account at the A-Pi's gateway, as a sign-in through Radius does. */
 export async function linked(person: PersonId): Promise<void> {
 	const flow = await caseServer().host.get(SignInFlow, {}, context);
 	const provider = rosterProvider((await radiusFixture()).radius.gateway);
 	await flow.identify({ provider, subject: `user-of-${person}`, person }, context);
 }
 
-/** Has the Pi know no Radius shell of its gateway, for this case: what it answers from now on names none. */
+/** Has the A-Pi know no Radius shell of its gateway, for this case: what it answers from now on names none. */
 export async function noShell(): Promise<void> {
 	process.env.PI_ROAM_RADIUS_SHELL = "";
 }

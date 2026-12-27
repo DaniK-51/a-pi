@@ -1,6 +1,6 @@
 // A kept thing's Settings (target §8 "Kept things") in a page (`things-page.tsx`: the things probe; MCP servers the mcp
-// plugin keeps from this Pi's and its administrator's `mcp.json`), at both widths: its face in Pi with Rename and no Move
-// or Delete, though the reader holds Move there, and the lock line saying where it is set, worded by its layer (this Pi's
+// plugin keeps from this A-Pi's and its administrator's `mcp.json`), at both widths: its face in A-Pi with Rename and no Move
+// or Delete, though the reader holds Move there, and the lock line saying where it is set, worded by its layer (this A-Pi's
 // file, the machine's administrator); its row offering Rename and no Move or Delete, the phone sheet repeating the line;
 // a bare row (device policy lets nobody in on it) offers no ⋯ at all, not to who shares it. A kind's Settings part (the MCP server's) gets
 // `kept`, and follows a change of its layer in place.
@@ -25,7 +25,7 @@ const mcpJson = (...names: readonly string[]) => ({
 });
 
 /**
- * The probe `probe` at Pi for an Admin there (Rename, Move, Hide, Share), on the servers kept from `layer`'s `mcp.json`:
+ * The probe `probe` at A-Pi for an Admin there (Rename, Move, Hide, Share), on the servers kept from `layer`'s `mcp.json`:
  * Linear, the thing shown, and Docs; with Plain, one that nobody keeps.
  */
 const opened = (probe: string, layer: "pi" | "admin", viewport: Viewport) =>
@@ -54,13 +54,13 @@ const line = () => {
 describe("a kept thing's Settings", () => {
 	for (const viewport of [DESKTOP, PHONE]) {
 		const form = viewport.phone ? "phone" : "desktop";
-		it(`has Rename and no Move or Delete, its line saying this Pi's file sets it (${form})`, async () => {
+		it(`has Rename and no Move or Delete, its line saying this A-Pi's file sets it (${form})`, async () => {
 			await opened("settings-thing", "pi", viewport);
 			await present("[data-things-head] [data-things-rename-open]");
 			await waitFor(() =>
 				assert.deepEqual(line(), {
 					layer: "pi",
-					text: "Set in this Pi's mcp.json. Edit the file to change or remove it.",
+					text: "Set in this A-Pi's mcp.json. Edit the file to change or remove it.",
 				}),
 			);
 			for (const none of ["[data-things-delete]", "[data-things-move-open]"]) assert.ok(absent(none), `no ${none}`);
@@ -85,7 +85,7 @@ describe("a kept thing's Settings", () => {
 			for (const none of ["[data-things-row-move]", "[data-things-row-delete]"])
 				assert.ok(absent(`${actions} ${none}`), `no ${none}`);
 			const text = document.querySelector(actions)?.textContent ?? "";
-			const note = /Set in this Pi's mcp\.json\. Edit the file to change or remove it\./;
+			const note = /Set in this A-Pi's mcp\.json\. Edit the file to change or remove it\./;
 			if (viewport.phone) assert.match(text, note, "the sheet repeats the note");
 			else assert.doesNotMatch(text, note, "the quick menu shows only actions");
 			// The bare row: a manager's Move is no action on a kept thing, so it has no ⋯.

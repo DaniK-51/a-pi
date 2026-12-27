@@ -2,7 +2,7 @@
 // §14): a person present in a workspace holds its things (let in only; kept nearest last; where each comes from under
 // the hidden-names rule; hidden ones for a Hide holder only), its management listing (the things list's rows and a bare
 // row, `letIn: false`, for each thing they aren't let in on but may Move, Hide or Share there; none otherwise: every
-// row opens for its reader) and its people (`ShareList`: every party with a role there, the owners from Pi through
+// row opens for its reader) and its people (`ShareList`: every party with a role there, the owners from A-Pi through
 // their Admin row there, a party's own None row taking it out; an agent named only for a caller present in its
 // session); a caller not present is denied; a role or a rename changes a held list live, in its commit; a commit
 // recomputes only the lists of the workspaces it reaches; a fixed thing's rows are marked `fixed`, a plain thing's not.
@@ -171,7 +171,7 @@ describe("a workspace's things", () => {
 			{ workspace: deploy, kind: NO_KIND, from: "" },
 			async (held) => {
 				assert.deepEqual(names(held.rows()), ["Apple", "Ärger", "zebra"]);
-				// Living in Team and Pi: workspaces on Ann's own path (inert for her), named by id; Deploy's own: null.
+				// Living in Team and A-Pi: workspaces on Ann's own path (inert for her), named by id; Deploy's own: null.
 				assert.deepEqual(
 					held.rows().map(({ from }) => from),
 					[team, null, pi],
@@ -204,7 +204,7 @@ describe("a workspace's things", () => {
 		);
 	});
 
-	it("lists Pi's things for `\"\"` (`PI_WORKSPACE`) as for Pi's id, live; one only present below is denied", async () => {
+	it("lists A-Pi's things for `\"\"` (`PI_WORKSPACE`) as for A-Pi's id, live; one only present below is denied", async () => {
 		const team = await plain(pi, "Team");
 		const ann = await person("Ann", pi);
 		const bob = await person("Bob", team);
@@ -219,15 +219,15 @@ describe("a workspace's things", () => {
 				assert.deepEqual(
 					held.rows().map(({ from }) => from),
 					[null],
-					"living at Pi: its own",
+					"living at A-Pi: its own",
 				);
-				// Filed at Pi's id: a thing made at Pi comes in.
+				// Filed at A-Pi's id: a thing made at A-Pi comes in.
 				await board(pi, "Apricot");
 				await until(held.ref.list, (list) => list.rows.length === 2, within("the new row", ctx));
 				assert.deepEqual(names(held.rows()), ["Apricot", "zebra"]);
 			},
 		);
-		// Inert at Pi (present in Team only): denied, as by Pi's id.
+		// Inert at A-Pi (present in Team only): denied, as by A-Pi's id.
 		for (const workspace of [PI_WORKSPACE, pi])
 			await assert.rejects(
 				holding(bob.principal, ThingsList, { workspace, kind: NO_KIND, from: "" }, async () => {}),
@@ -371,7 +371,7 @@ describe("a workspace's things, nearest last", () => {
 	});
 
 	// Opus S1 = Astra 3, round 2: the rows' order was a comparator beside a member declaring key order.
-	it("keeps its rows in its member's declared order, each row's level its workspace's depth (Pi 0)", async () => {
+	it("keeps its rows in its member's declared order, each row's level its workspace's depth (A-Pi 0)", async () => {
 		const team = await plain(pi, "Team");
 		const deploy = await plain(team, "Deploy");
 		const ann = await person("Ann", pi);
@@ -482,10 +482,10 @@ describe("a workspace's people (the share list)", () => {
 		const kim = await person("Kim");
 		await store.addToGroup({ group: guests, person: kim.id, source: BY }, context);
 		await role(deploy, { kind: "group", group: guests }, "viewer");
-		// The store's owner (the machine's user), renamed apart from Ann: listed for everyone, through their Pi row.
+		// The store's owner (the machine's user), renamed apart from Ann: listed for everyone, through their A-Pi row.
 		await store.renamePerson({ person: (await store.machineOwner({}, context)).person, name: "Olga" }, context);
-		const places = { [pi]: "Pi", [team]: "Team" };
-		const listed = ["Ann (Team) editor", "Guests (here) viewer", "Olga (Pi) admin owner"];
+		const places = { [pi]: "A-Pi", [team]: "Team" };
+		const listed = ["Ann (Team) editor", "Guests (here) viewer", "Olga (A-Pi) admin owner"];
 		assert.deepEqual(await people(ann.principal, deploy, places), listed);
 		// A Viewer through a group sees the same list (anyone with a role sees the people list).
 		assert.deepEqual(await people(kim.principal, deploy, places), listed);
@@ -494,7 +494,7 @@ describe("a workspace's people (the share list)", () => {
 			"Ann (Team) editor",
 			"Guests (here) viewer",
 			"Lea (here) participant",
-			"Olga (Pi) admin owner",
+			"Olga (A-Pi) admin owner",
 		]);
 		// Bob is not present at Deploy: denied.
 		await assert.rejects(people(bob.principal, deploy, places), /denied|not/i);
@@ -507,14 +507,14 @@ describe("a workspace's people (the share list)", () => {
 		const plan = await board(team, "Plan");
 		await role(team, kim.party, "viewer", plan);
 		await store.renamePerson({ person: (await store.machineOwner({}, context)).person, name: "Olga" }, context);
-		const places = { [pi]: "Pi", [team]: "Team" };
+		const places = { [pi]: "A-Pi", [team]: "Team" };
 		assert.deepEqual(await people(ann.principal, team, places, plan), [
 			"Ann (Team) editor",
 			"Kim (here) viewer",
-			"Olga (Pi) admin owner",
+			"Olga (A-Pi) admin owner",
 		]);
 		// Kim, let in on the plan only, is no party of Team itself.
-		assert.deepEqual(await people(ann.principal, team, places), ["Ann (here) editor", "Olga (Pi) admin owner"]);
+		assert.deepEqual(await people(ann.principal, team, places), ["Ann (here) editor", "Olga (A-Pi) admin owner"]);
 	});
 
 	// ERNDL-1503 step 3: Share's "Why?" says a row came through an invite link and names the link's maker.
@@ -583,27 +583,27 @@ describe("the owners' rows", () => {
 		);
 	};
 
-	it("lists every owner from Pi by their Admin row there, also one given a lower role or None below", async () => {
+	it("lists every owner from A-Pi by their Admin row there, also one given a lower role or None below", async () => {
 		const owner = await store.machineOwner({}, context);
 		await store.renamePerson({ person: owner.person, name: "Olga" }, context);
 		const asOwner: PiRoamPrincipal = { kind: "person", person: owner.person, name: "Olga" };
 		const team = await plain(pi, "Team");
 		const deploy = await plain(team, "Deploy");
 		const ann = await person("Ann", team);
-		const places = { [pi]: "Pi", [team]: "Team" };
+		const places = { [pi]: "A-Pi", [team]: "Team" };
 		assert.deepEqual(
 			await listed(asOwner, pi, places),
 			["Olga (here) admin owner"],
-			"the owner's own row in Pi, from here",
+			"the owner's own row in A-Pi, from here",
 		);
 		assert.deepEqual(
 			await listed(ann.principal, deploy, places),
-			["Ann (Team) editor", "Olga (Pi) admin owner"],
-			"the owner's row at Deploy, from Pi",
+			["Ann (Team) editor", "Olga (A-Pi) admin owner"],
+			"the owner's row at Deploy, from A-Pi",
 		);
 		assert.deepEqual(
 			await listed(asOwner, deploy, places),
-			["Ann (Team) editor", "Olga (Pi) admin owner"],
+			["Ann (Team) editor", "Olga (A-Pi) admin owner"],
 			"the owner's own",
 		);
 		// An Editor row at Team and a None row at Deploy: an Admin row from above passes both (who wins, row 9).
@@ -612,17 +612,17 @@ describe("the owners' rows", () => {
 		await role(deploy, olga, "none");
 		assert.deepEqual(
 			await listed(ann.principal, deploy, places),
-			["Ann (Team) editor", "Olga (Pi) admin owner"],
-			"an owner given Editor at Team and None at Deploy: one row, from Pi, Admin",
+			["Ann (Team) editor", "Olga (A-Pi) admin owner"],
+			"an owner given Editor at Team and None at Deploy: one row, from A-Pi, Admin",
 		);
-		assert.deepEqual(await listed(ann.principal, team, places), ["Ann (here) editor", "Olga (Pi) admin owner"]);
+		assert.deepEqual(await listed(ann.principal, team, places), ["Ann (here) editor", "Olga (A-Pi) admin owner"]);
 	});
 
-	it("lists a person made an owner, marked, from Pi, in every people list live, and drops them taken off", async () => {
+	it("lists a person made an owner, marked, from A-Pi, in every people list live, and drops them taken off", async () => {
 		const team = await plain(pi, "Team");
 		const ann = await person("Ann", team);
 		const kim = await person("Kim");
-		const places = { [pi]: "Pi", [team]: "Team" };
+		const places = { [pi]: "A-Pi", [team]: "Team" };
 		await store.renamePerson({ person: (await store.machineOwner({}, context)).person, name: "Olga" }, context);
 		await holding<{ name: string; from: string | null; role: string; owner: boolean }>(
 			ann.principal,
@@ -637,19 +637,19 @@ describe("the owners' rows", () => {
 								`${name} (${from === null ? "here" : places[from]}) ${role}${owner ? " owner" : ""}`,
 						);
 				await store.setOwner({ person: kim.id, owner: true }, context);
-				await until(held.ref.list, () => shown().includes("Kim (Pi) admin owner"), within("Kim an owner", ctx));
+				await until(held.ref.list, () => shown().includes("Kim (A-Pi) admin owner"), within("Kim an owner", ctx));
 				await store.setOwner({ person: kim.id, owner: false }, context);
 				await until(
 					held.ref.list,
 					() => !shown().some((row) => row.startsWith("Kim")),
 					within("Kim taken off", ctx),
 				);
-				assert.deepEqual(shown(), ["Ann (here) editor", "Olga (Pi) admin owner"]);
+				assert.deepEqual(shown(), ["Ann (here) editor", "Olga (A-Pi) admin owner"]);
 			},
 		);
 	});
 
-	it("shows an owner by their Pi row whatever nearer Admin row they have: a maker's, a group's", async () => {
+	it("shows an owner by their A-Pi row whatever nearer Admin row they have: a maker's, a group's", async () => {
 		// Astra, ERNDL-1787 round 1: the share list credited ownership to the owner's nearer Admin row (Team's maker).
 		const ann = await person("Ann");
 		const team = await store.makeWorkspace(
@@ -675,8 +675,8 @@ describe("the owners' rows", () => {
 		assert.deepEqual(await shown(team, ann.id), [false, null, { kind: "system", as: "maker" }]);
 		await store.setOwner({ person: ann.id, owner: true }, context);
 		await store.setOwner({ person: bea.id, owner: true }, context);
-		assert.deepEqual(await shown(team, ann.id), [true, pi, BY_OWNER], "Ann, Team's maker, an owner from Pi");
-		assert.deepEqual(await shown(deploy, bea.id), [true, pi, BY_OWNER], "Bea, Admin at Deploy by a group, from Pi");
+		assert.deepEqual(await shown(team, ann.id), [true, pi, BY_OWNER], "Ann, Team's maker, an owner from A-Pi");
+		assert.deepEqual(await shown(deploy, bea.id), [true, pi, BY_OWNER], "Bea, Admin at Deploy by a group, from A-Pi");
 		await store.setOwner({ person: ann.id, owner: false }, context);
 		assert.deepEqual(
 			await shown(team, ann.id),
@@ -685,7 +685,7 @@ describe("the owners' rows", () => {
 		);
 	});
 
-	it("reads no person beyond those with a row on the path (the owner by their Pi row)", async (t: TestContext) => {
+	it("reads no person beyond those with a row on the path (the owner by their A-Pi row)", async (t: TestContext) => {
 		const team = await plain(pi, "Team");
 		const ann = await person("Ann", team);
 		const others = new Set<string>();
@@ -898,7 +898,7 @@ describe("a computed list's upkeep", () => {
 		await store.setPrivate({ workspace: team, private: true }, context);
 		const owner = await store.machineOwner({}, context);
 		const asOwner: PiRoamPrincipal = { kind: "person", person: owner.person, name: "Owner" };
-		// Kim's own row is on Team's path (at Pi) but stops at Team (Private); the crew's row is at Team.
+		// Kim's own row is on Team's path (at A-Pi) but stops at Team (Private); the crew's row is at Team.
 		const kim = await person("Kim", pi, "viewer");
 		const crew = await store.makeGroup({ name: "Crew", managedBy: { kind: "people" } }, context);
 		await role(team, { kind: "group", group: crew }, "participant");
@@ -1689,7 +1689,7 @@ describe("a workspace's links to a thing", () => {
 });
 
 // ERNDL-1607: a link's people are those it wrote rows for and those it made, each saying whether a revoke with
-// removePeople removes them from the Pi; a role given elsewhere asks the list again.
+// removePeople removes them from the A-Pi; a role given elsewhere asks the list again.
 describe("a link's people", () => {
 	it("lists the people it brought and made, whether a revoke removes them, live as roles elsewhere change", async () => {
 		const family = await plain(pi, "Family");
@@ -1747,7 +1747,7 @@ describe("Share's answers from the World", () => {
 		const team = await plain(pi, "Team");
 		const ann = await person("Ann", team, "admin");
 		const bob = await person("Bob", team, "editor");
-		const above = await board(pi, "From Pi");
+		const above = await board(pi, "From A-Pi");
 		const other = await board(pi, "Other");
 		await role(pi, ann.party, "admin", above);
 		const shares = async (who: PiRoamPrincipal) => {
@@ -1764,10 +1764,10 @@ describe("Share's answers from the World", () => {
 		};
 		assert.deepEqual(
 			await shares(ann.principal),
-			{ "From Pi": true, Other: false },
+			{ "From A-Pi": true, Other: false },
 			"Ann shares the thing she is Admin on",
 		);
-		assert.deepEqual(await shares(bob.principal), { "From Pi": false, Other: false }, "an Editor shares nothing");
+		assert.deepEqual(await shares(bob.principal), { "From A-Pi": false, Other: false }, "an Editor shares nothing");
 		// The write agrees: Ann may give a role on it from Team.
 		await store.setRole(
 			{
@@ -1812,7 +1812,7 @@ describe("Share's answers from the World", () => {
 		await holdingRows<PrivateLeaving>(ann.principal, PrivatePreview, { workspace: team }, "leaving", async (rows) => {
 			const leaving = rows().map(({ partyKey: key }) => key);
 			assert.ok(!leaving.includes(partyKey(kim.party)), "Kim stays through Crew's row here");
-			assert.ok(leaving.includes(partyKey(leo.party)), "Leo's row from Pi stops");
+			assert.ok(leaving.includes(partyKey(leo.party)), "Leo's row from A-Pi stops");
 			assert.ok(!leaving.includes(partyKey(max.party)), "an Admin row from above passes");
 			assert.ok(!leaving.includes(partyKey(ann.party)));
 		});
@@ -1822,7 +1822,7 @@ describe("Share's answers from the World", () => {
 		const team = await plain(pi, "Team");
 		const ann = await person("Ann", team, "admin");
 		const kim = await person("Kim", team, "editor");
-		const above = await board(pi, "From Pi");
+		const above = await board(pi, "From A-Pi");
 		const kims = await shareRowOf(ann.principal, team, kim.party, above);
 		assert.deepEqual([kims?.role, kims?.set], ["participant", "editor"], "Editor at Team, Participant on the thing");
 		const leo = await person("Leo", pi, "viewer");
@@ -1843,7 +1843,7 @@ describe("Share's answers from the World", () => {
 		const team = await plain(pi, "Team");
 		const ann = await person("Ann", team, "admin");
 		const kim = await person("Kim", team, "editor");
-		const above = await board(pi, "From Pi");
+		const above = await board(pi, "From A-Pi");
 		await store.elevate({ workspace: team, party: kim.party, until: NO_TIME, by: ann.caller }, context);
 		const kims = await shareRowOf(ann.principal, team, kim.party, above);
 		assert.partialDeepStrictEqual(
@@ -1942,7 +1942,7 @@ describe("the confirmations' previews and the selected rows", () => {
 			"leaving",
 			async (rows, list, ctx) => {
 				const leaving = () => rows().map((row) => row.name);
-				assert.deepEqual(leaving(), ["Kim"], "Kim's Viewer comes from Pi; the owners' Admin rows pass");
+				assert.deepEqual(leaving(), ["Kim"], "Kim's Viewer comes from A-Pi; the owners' Admin rows pass");
 				await person("Leo", pi, "participant");
 				await until(list, () => leaving().includes("Leo"), within("Leo given a role above", ctx));
 				await role(team, kim.party, "viewer");
@@ -2040,12 +2040,12 @@ describe("the confirmations' previews and the selected rows", () => {
 				assert.deepEqual(
 					ref.inherited.value,
 					{ role: "viewer", from: pi },
-					"Kim's Viewer at Pi, not her own Editor",
+					"Kim's Viewer at A-Pi, not her own Editor",
 				);
 				assert.deepEqual(onPlan.inherited.value, { role: "editor", from: team }, "on Plan: her row at Team");
 				(await ref.inherited.watch(ctx)).start(async () => {});
 				await role(pi, kim.party, "participant");
-				await until(ref.inherited, (now) => now?.role === "participant", within("Kim's row at Pi changed", ctx));
+				await until(ref.inherited, (now) => now?.role === "participant", within("Kim's row at A-Pi changed", ctx));
 				await store.unsetRole({ workspace: pi, party: kim.party }, context);
 				await until(ref.inherited, (now) => now === null, within("nothing from above", ctx));
 			},

@@ -1,7 +1,7 @@
 // The Radius target type: the owner's Radius account, through the owner's Radius access (`RadiusAccess`).
-// Radius names a user's slots and their bodies from (organization, user) alone, so a new Pi signed in as the same
+// Radius names a user's slots and their bodies from (organization, user) alone, so a new A-Pi signed in as the same
 // person finds them. The settings record the organization: the same person in another organization is another
-// account, so a choice opens only while the access is to that organization. Slots name this Pi's backup device, which
+// account, so a choice opens only while the access is to that organization. Slots name this A-Pi's backup device, which
 // is also its server id at Radius.
 
 import {
@@ -23,7 +23,7 @@ import { backupPlugin } from "./plugin.ts";
 import { RadiusSyncRemote } from "./radius-remote.ts";
 import { BackupTargets, type BackupTargetType, type Opened } from "./targets.ts";
 
-/** Contributes the Radius target type on `host`, through the owner's Radius access, its slots named with this Pi. */
+/** Contributes the Radius target type on `host`, through the owner's Radius access, its slots named with this A-Pi. */
 export function serveRadiusTarget(host: FacetHost<PiRoamPrincipal>): void {
 	contribute(host, backupPlugin.id("radius-target"), (self) => {
 		const access = self.registry(RadiusAccess);
@@ -40,12 +40,12 @@ export function serveRadiusTarget(host: FacetHost<PiRoamPrincipal>): void {
 
 /**
  * A Radius target's settings: the organization whose account holds the backups. A page names none (it knows the
- * organization's name, not its id): a choice stores the one this Pi is signed in to (what its open answers), and
+ * organization's name, not its id): a choice stores the one this A-Pi is signed in to (what its open answers), and
  * opening one without it takes that one too (and answers it, to be stored).
  */
 const RadiusSettings = obj({ organization: opt(str({ min: 1, max: 200 })) });
 
-/** The Radius target type, through the access `access` gives now, naming slots with this Pi's device (`device`). */
+/** The Radius target type, through the access `access` gives now, naming slots with this A-Pi's device (`device`). */
 export function radiusTarget(
 	access: () => RadiusAccessValue | undefined,
 	device: () => Promise<DeviceId>,
@@ -62,7 +62,7 @@ export function radiusTarget(
 	};
 }
 
-/** Opens the owner's account in `organization`, while this Pi's Radius access is to it. */
+/** Opens the owner's account in `organization`, while this A-Pi's Radius access is to it. */
 async function openRadius(
 	settings: Static<typeof RadiusSettings>,
 	access: () => RadiusAccessValue | undefined,

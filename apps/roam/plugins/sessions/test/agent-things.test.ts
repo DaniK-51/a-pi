@@ -43,7 +43,7 @@ describe("AgentThings", () => {
 				).then((things) => things.rows);
 				const device = local.find(({ kind }) => kind === Local.name)!;
 				const defaults = local.find(({ kind }) => kind === "pi.sessions.defaults")!;
-				// Pi's (depth 1, by id), then the session's own agent thing (depth 0).
+				// A-Pi's (depth 1, by id), then the session's own agent thing (depth 0).
 				assert.deepEqual(
 					local.map(({ thing, kind, implements: face, depth }) => [thing, kind, face, depth]),
 					[

@@ -287,7 +287,7 @@ describe("calls after a thing went (target §22)", () => {
 		held.release();
 	});
 
-	it("an archive denies the server the things in it, held there or at Pi, already or anew; a restore lets them in", async () => {
+	it("an archive denies the server the things in it, held there or at A-Pi, already or anew; a restore lets them in", async () => {
 		const team = await plain(pi, "Team");
 		const thing = await board(team, "Archived");
 		const here = await w.host.get(Board.contract, { workspace: team, thing }, context);
@@ -311,7 +311,7 @@ describe("calls after a thing went (target §22)", () => {
 		atPi.release();
 	});
 
-	it("a server reference held through Pi's alias (`PI_WORKSPACE`) is let in: Pi is never removed", async () => {
+	it("a server reference held through A-Pi's alias (`PI_WORKSPACE`) is let in: A-Pi is never removed", async () => {
 		const thing = await board(pi, "Shared");
 		const read = await w.host.get(Board.contract, { workspace: PI_WORKSPACE, thing }, context).then(
 			async (held) => {
@@ -321,7 +321,7 @@ describe("calls after a thing went (target §22)", () => {
 			},
 			() => "denied",
 		);
-		assert.equal(read, "server", "a reference held at Pi's alias is admitted");
+		assert.equal(read, "server", "a reference held at A-Pi's alias is admitted");
 	});
 });
 
@@ -621,7 +621,7 @@ describe("caches and handles", () => {
 });
 
 describe("a kind implementing an interface", () => {
-	/** A world with the device interface's owner and both device kinds; Ada a Participant in Pi; a remote device there. */
+	/** A world with the device interface's owner and both device kinds; Ada a Participant in A-Pi; a remote device there. */
 	async function devices() {
 		await w.close(context);
 		w = await world(context, [DEVICES, REMOTE]);

@@ -9,7 +9,7 @@
 // ids alone as Radius does (a case may hold an answer), and that member's email at
 // `GET /v1/organizations/<id>/members/<id>` (only their own). Access tokens are `access-<n>`, or every one the bearer the case names (a sentinel it
 // looks for wherever it must never show, and the one token another stand-in's API takes). A case may also take a
-// credential granted now (`credential`), as a-pi-ai's sign-in keeps one. `signInRadius` signs a test's Pi in to it.
+// credential granted now (`credential`), as a-pi-ai's sign-in keeps one. `signInRadius` signs a test's A-Pi in to it.
 
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
@@ -46,7 +46,7 @@ export type StandInOAuth = {
 	holdRefresh: Promise<void> | undefined;
 	/** How many `/v1/context` requests came. */
 	contexts(): number;
-	/** How long a new access token lasts, in seconds (the Pi takes it as expired a minute early). */
+	/** How long a new access token lasts, in seconds (the A-Pi takes it as expired a minute early). */
 	expiresIn: number;
 	/** Whether a refresh is refused (`invalid_grant`), as for a refresh token Radius revoked. */
 	refuseRefresh: boolean;
@@ -296,7 +296,7 @@ export async function startOAuthRadius(): Promise<StandInRadius> {
 }
 
 /**
- * Connects the Pi of `host` (a test's server) to the stand-in Radius its `PI_ROAM_RADIUS_GATEWAY` names, through the
+ * Connects the A-Pi of `host` (a test's server) to the stand-in Radius its `PI_ROAM_RADIUS_GATEWAY` names, through the
  * owner's command `radius-login` (a new Radius login), once the stand-in approves at once: the access then.
  */
 export async function signInRadius(host: Host<PiRoamPrincipal>, context: Context): Promise<RadiusAccessValue> {
@@ -304,7 +304,11 @@ export async function signInRadius(host: Host<PiRoamPrincipal>, context: Context
 	const commands = (await host.registry(ServerCommands, context)).value;
 	await commands.get("radius-login")?.run(context);
 	const access = await host.registry(RadiusAccess, context);
-	const signedIn = await until(access, (value) => value !== undefined, within("the Pi signed in to Radius", context));
+	const signedIn = await until(
+		access,
+		(value) => value !== undefined,
+		within("the A-Pi signed in to Radius", context),
+	);
 	// `until` answered a value that passed.
 	return signedIn!;
 }

@@ -21,7 +21,7 @@ const Team = plugin("acme.team").workspace("team", { leaf: false, make: { atLeas
 
 /**
  * Contributions in plugin order, as facets give them: the coding plugin's, then a team plugin recommending documents,
- * sessions and teams in a team and teams at Pi.
+ * sessions and teams in a team and teams at A-Pi.
  */
 const ENTRIES: readonly RecommendedEntry[] = [
 	{ place: Pi, app: CODING, kinds: [Project, SessionWorkspace] },

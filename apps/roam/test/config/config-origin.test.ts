@@ -18,8 +18,8 @@ const STATE: ConfigState<JsonValue, JsonValue> = {
 			kind: "read",
 			value: { kinds: { a: { lock: true } }, deny: ["x"] },
 			sources: [
-				{ source: file("/etc/pi/pi.json"), value: { deny: ["x"] }, kept: false },
-				{ source: file("/etc/pi/pi.d/10.json"), value: { kinds: { a: { lock: true } } }, kept: false },
+				{ source: file("/etc/a-pi/pi.json"), value: { deny: ["x"] }, kept: false },
+				{ source: file("/etc/a-pi/pi.d/10.json"), value: { kinds: { a: { lock: true } } }, kept: false },
 			],
 		},
 		pi: {
@@ -33,8 +33,11 @@ const STATE: ConfigState<JsonValue, JsonValue> = {
 
 describe("a config value's origin", () => {
 	it("is the strongest layer setting it and its last source setting it", () => {
-		assert.deepEqual(configOrigin(STATE, "/kinds/a/lock"), { layer: "admin", source: file("/etc/pi/pi.d/10.json") });
-		assert.deepEqual(configOrigin(STATE, "/deny/0"), { layer: "admin", source: file("/etc/pi/pi.json") });
+		assert.deepEqual(configOrigin(STATE, "/kinds/a/lock"), {
+			layer: "admin",
+			source: file("/etc/a-pi/pi.d/10.json"),
+		});
+		assert.deepEqual(configOrigin(STATE, "/deny/0"), { layer: "admin", source: file("/etc/a-pi/pi.json") });
 	});
 
 	it("is a held value's while its layer is unreadable, and none where nothing sets it", () => {
@@ -52,8 +55,8 @@ describe("a config value's origin", () => {
 					kind: "read",
 					value: { keys: later },
 					sources: [
-						{ source: file("/etc/pi/a.json"), value: { keys: ["f1"] }, kept: false },
-						{ source: file("/etc/pi/pi.d/b.json"), value: { keys: later }, kept: false },
+						{ source: file("/etc/a-pi/a.json"), value: { keys: ["f1"] }, kept: false },
+						{ source: file("/etc/a-pi/pi.d/b.json"), value: { keys: later }, kept: false },
 					],
 				},
 				pi: { kind: "absent" },
@@ -62,7 +65,7 @@ describe("a config value's origin", () => {
 		assert.equal(configOrigin(replaced([]), "/keys/0"), undefined, "the item is gone");
 		assert.deepEqual(configOrigin(replaced(["f2"]), "/keys/0"), {
 			layer: "admin",
-			source: file("/etc/pi/pi.d/b.json"),
+			source: file("/etc/a-pi/pi.d/b.json"),
 		});
 	});
 });

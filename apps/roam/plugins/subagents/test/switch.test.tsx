@@ -1,5 +1,5 @@
-// The subagent tools' page side (`switch.tsx`) in Chromium, Pi's subagent tools (off where a case says) and Team
-// below it. The Settings part: an Editor of Pi switches subagents off, the switch then showing what the thing
+// The subagent tools' page side (`switch.tsx`) in Chromium, A-Pi's subagent tools (off where a case says) and Team
+// below it. The Settings part: an Editor of A-Pi switches subagents off, the switch then showing what the thing
 // answers, and Agents pick their own tools (`manage`) off and on, each flip its switch alone; shown read-only (from
 // above) or without Edit (a lock from the files withholds it) nobody can switch them. The make form in the add sheet
 // at Team: Override here starts from the thing it overrides, and Make hands over what the switches show; all on when
@@ -17,7 +17,7 @@ import { ownerCalls } from "../../../test/owner-calls.node.ts";
 import { worldPage } from "../../../test/world-page.tsx";
 import { SubagentToolsKind } from "../contract.ts";
 
-/** An Editor of Team with `role` at Pi (`none`: can't read Pi's tools); the owner switches off `off`. */
+/** An Editor of Team with `role` at A-Pi (`none`: can't read A-Pi's tools); the owner switches off `off`. */
 async function open(viewport: Viewport, role: "editor" | "viewer" | "none", off: readonly ("start" | "manage")[] = []) {
 	const { page, tools } = await worldPage(
 		{ as: "editor", builtIns: ["things", "preferences", "transcript", "commands", "subagents"], viewport },
@@ -93,7 +93,7 @@ describe("the subagent tools' page side", () => {
 	for (const viewport of [DESKTOP, PHONE]) {
 		const look = viewport.phone ? "phone" : "desktop";
 
-		it(`an Editor of Pi switches subagents off, the switch showing what the thing answers (${look})`, async () => {
+		it(`an Editor of A-Pi switches subagents off, the switch showing what the thing answers (${look})`, async () => {
 			const { p, tools } = await open(viewport, "editor");
 			p.render(<ThingPart part="Settings" thing={tools} workspace={p.pi} readOnly={false} />);
 			await switchShows(true, true);
@@ -102,7 +102,7 @@ describe("the subagent tools' page side", () => {
 			await switchShows(false, true);
 		});
 
-		it(`an Editor of Pi switches Agents pick their own tools off and on, the subagent switch left alone (${look})`, async () => {
+		it(`an Editor of A-Pi switches Agents pick their own tools off and on, the subagent switch left alone (${look})`, async () => {
 			const { p, tools } = await open(viewport, "editor");
 			p.render(<ThingPart part="Settings" thing={tools} workspace={p.pi} readOnly={false} />);
 			await manageShows(true, true);

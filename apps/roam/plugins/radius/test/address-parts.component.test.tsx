@@ -1,7 +1,7 @@
 // The Radius plugin's parts where a link works only on this device (`address-parts.tsx`) in a page of its own
 // on the real server, signed in to a fake relay: in "Sign in another device", for an owner while
-// remote access is online, the Pi's page in Radius (`remoteStatus`' `url`) to open on the other device, with Copy and
-// its QR code; while it is off and the Pi signed in, in both places, Turn on remote access, which calls `setRemote` and
+// remote access is online, the A-Pi's page in Radius (`remoteStatus`' `url`) to open on the other device, with Copy and
+// its QR code; while it is off and the A-Pi signed in, in both places, Turn on remote access, which calls `setRemote` and
 // says it connects, then (in "Sign in another device") gives the page once online; signed out, under a lock fixing the
 // switch, or online with no page known, the link opening the Radius thing's Settings, in both places; nothing for an
 // Admin who is no owner, also while remote access is online.
@@ -20,7 +20,7 @@ import { type AccountAt, type AccountOptions, accountPage, callsOf, ownerElsewhe
 import { noShell, relayHolds, relayRefuses, signedIn } from "./relay-case.node.ts";
 import { SHELL } from "./relay-names.ts";
 
-/** The parts' page, drawn: for the Pi's owner, or an Admin who is none; signed in and unlocked unless given. */
+/** The parts' page, drawn: for the A-Pi's owner, or an Admin who is none; signed in and unlocked unless given. */
 async function opened(
 	owner: boolean,
 	options: Pick<AccountOptions, "signIn" | "locked"> = { signIn: signedIn },
@@ -75,17 +75,17 @@ async function linksInBoth({ thing }: AccountAt, why: string): Promise<void> {
 	assert.ok(document.querySelector("[data-radius-device-address]") === null, "no page");
 }
 
-/** The Pi's page in Radius the part shows. */
+/** The A-Pi's page in Radius the part shows. */
 async function pageShown(page: ComponentPage): Promise<void> {
 	await page.screen.findByText(messages("remoteDeviceOpen"));
 	const field = await page.screen.findByRole("textbox", { name: messages("remoteAddressLabel") });
 	const url = (await present("[data-test-status='online']")).dataset.testUrl ?? "";
 	assert.ok(url.startsWith(`${SHELL}/pi/${ORGANIZATION}/`), url);
-	assert.equal((field as HTMLInputElement).value, url, "the Pi's own page");
+	assert.equal((field as HTMLInputElement).value, url, "the A-Pi's own page");
 }
 
 describe("the Radius parts where a link works only on this device", () => {
-	it("give an owner the Pi's page in Radius while remote access is online, with Copy and its QR code", async () => {
+	it("give an owner the A-Pi's page in Radius while remote access is online, with Copy and its QR code", async () => {
 		const { page, at } = await opened(true);
 		await ownerElsewhere(at, "setRemote", { on: true });
 		await pageShown(page);

@@ -13,7 +13,7 @@ export type OpenedThrough = { readonly kind: "home" } | { readonly kind: "below"
 
 /**
  * The walk for the thing's own side: the thing (its own rows, never Private) as the first step below its place, then
- * `placeWalk`, the walk from its place up to Pi.
+ * `placeWalk`, the walk from its place up to A-Pi.
  */
 export function homeWalkOf(thing: string, placeWalk: readonly WalkStep[]): readonly WalkStep[] {
 	return [{ at: thing, private: false }, ...placeWalk];

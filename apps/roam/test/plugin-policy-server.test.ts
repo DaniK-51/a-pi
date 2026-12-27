@@ -1,8 +1,8 @@
 // The device policy over plugins on a running server (`src/server.ts`, `ServerRuntime.plugins.policy`): the policy the
 // start compiled holds; the owner's roots load without a device policy, and nothing waits for a restart; an edit of the
 // device policy the next start would refuse shows as `invalid`, with its file, until it is fixed. The owner's roots are
-// discovered as the Pi names them: a link changed to another folder is followed at the next apply. A named Pi's two
-// owner roots (as `piDirsOn` lays them out; a launched Pi Roam server reads the machine's own device policy, so the
+// discovered as the A-Pi names them: a link changed to another folder is followed at the next apply. A named A-Pi's two
+// owner roots (as `piDirsOn` lays them out; a launched A-Pi Roam server reads the machine's own device policy, so the
 // command's fixture can't give it one) are both left out under `ownFolder: false`, neither listed nor made; under a
 // config folder the user can't write, a missing own root counts as empty and the family's loads.
 
@@ -147,12 +147,12 @@ describe("the owner's plugin roots on a running server", () => {
 		const root = join(own, "plugins");
 		await mkdir(root);
 		await chmod(root, 0o777);
-		const origin = { kind: "file", path: "/etc/pi/pi.json" } as const;
+		const origin = { kind: "file", path: "/etc/a-pi/pi.json" } as const;
 		const server = await started(t, own, { ...NO_PLUGIN_POLICY, ownFolder: { on: false, origin } });
 		assert.deepEqual(server.runtime.plugins.rows().all, []);
 	});
 
-	// Astra, carry-over review: the Pi's root moved between Chord's listing and the judgement, its copy was judged under
+	// Astra, carry-over review: the A-Pi's root moved between Chord's listing and the judgement, its copy was judged under
 	// no root (no layer, no stack): both copies of one name were refused, and the apply took the only one running off.
 	it("refuses an apply whose listing a moved root no longer matches, what runs staying", async (t) => {
 		const { temp, clean } = folders();
@@ -173,7 +173,7 @@ describe("the owner's plugin roots on a running server", () => {
 		assert.deepEqual(await running(), ["local acme.notes"]);
 		const preview = await previewing(plugins.sources, await temp());
 		await preview();
-		// The Pi's root moves once Chord listed the roots: when the root set next resolves it.
+		// The A-Pi's root moves once Chord listed the roots: when the root set next resolves it.
 		const real = fs.realpath;
 		let moved = false;
 		const hook = t.mock.method(fs, "realpath", (path: string) => {
@@ -377,7 +377,7 @@ describe("the owner's plugin roots on a running server", () => {
 	}
 
 	/**
-	 * A server over the Pi's own root, a link to a folder with plugin `a` (`b` and `c` in two others; each with a server
+	 * A server over the A-Pi's own root, a link to a folder with plugin `a` (`b` and `c` in two others; each with a server
 	 * and a worker facet), its page served. `pointAt` moves the link; `held` holds the first server facet build of a
 	 * folder, through the run's facet cache (the runner gives every test process one); `judging` holds the judgement of a
 	 * discovery listing a folder, once judged.
@@ -513,7 +513,7 @@ describe("the owner's plugin roots on a running server", () => {
 		});
 	}
 
-	/** A named Pi's directories in `own` as a release lays them out (`piDirsOn`): its own plugin root, then the family's. */
+	/** A named A-Pi's directories in `own` as a release lays them out (`piDirsOn`): its own plugin root, then the family's. */
 	const named = (own: string) => piDirsOn(process.platform, {}, own, "test");
 
 	/** A plugin folder `dir` named `name` whose server facet does nothing. */
@@ -526,18 +526,18 @@ describe("the owner's plugin roots on a running server", () => {
 		);
 	}
 
-	// Design §5: the named Pi's two owner roots, both left out by the device policy: neither listed nor made.
-	it("leaves both of a named Pi's owner roots out under ownFolder: false", async (t) => {
+	// Design §5: the named A-Pi's two owner roots, both left out by the device policy: neither listed nor made.
+	it("leaves both of a named A-Pi's owner roots out under ownFolder: false", async (t) => {
 		const own = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-named-")));
 		const dirs = named(own);
 		const [mine, family] = dirs.plugins;
 		await plugin(join(family!, "shared"), "acme.shared");
-		// The Pi's own root's folder is the user's and writable: a root the policy loaded would be made there.
+		// The A-Pi's own root's folder is the user's and writable: a root the policy loaded would be made there.
 		await mkdir(dirs.config, { recursive: true, mode: 0o700 });
-		const origin = { kind: "file", path: "/etc/pi/pi.json" } as const;
+		const origin = { kind: "file", path: "/etc/a-pi/pi.json" } as const;
 		const server = await started(t, own, { ...NO_PLUGIN_POLICY, ownFolder: { on: false, origin } }, dirs);
 		assert.deepEqual(server.runtime.plugins.rows().all, [], "nothing of the family's root");
-		await assert.rejects(stat(mine!), { code: "ENOENT" }, "the Pi's own root not made");
+		await assert.rejects(stat(mine!), { code: "ENOENT" }, "the A-Pi's own root not made");
 	});
 
 	// Design §5: a config folder the user can't write (one Nix made): its missing plugin root counts as empty.

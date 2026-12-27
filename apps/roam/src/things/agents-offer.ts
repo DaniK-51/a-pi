@@ -5,7 +5,7 @@
 // agent's presence where the caller is present sits there: the caller is present only at or below their places, and an
 // agent's row reaches a workspace only from that workspace's path.
 //
-// For each of the caller's places, counted at every workspace on its path from it up to Pi: how many places sit there
+// For each of the caller's places, counted at every workspace on its path from it up to A-Pi: how many places sit there
 // or below (`all`), and how many of them a row there reaches, no Private place between (`open`: a place's own Private
 // stops what comes from above it, the place where a row sits doesn't). A row of an agent's at workspace W then offers
 // it when the caller is present at W itself, or, for an Admin row (it passes None and Private), when any of the
@@ -44,7 +44,7 @@ export function offeredAgents(
 /** The caller's places counted at each workspace on their paths (see the file's head). */
 type Counts = { readonly all: ReadonlyMap<WorkspaceId, number>; readonly open: ReadonlyMap<WorkspaceId, number> };
 
-/** `places` counted at every workspace from each up to Pi: all of them, and those no Private place stops (`Counts`). */
+/** `places` counted at every workspace from each up to A-Pi: all of them, and those no Private place stops (`Counts`). */
 function placeCounts(r: ListReads, places: readonly WorkspaceLine[]): Counts {
 	const all = new Map<WorkspaceId, number>();
 	const open = new Map<WorkspaceId, number>();
@@ -109,7 +109,7 @@ function nearer(
 	return decided;
 }
 
-/** `line`'s parent's line (`undefined` at Pi). */
+/** `line`'s parent's line (`undefined` at A-Pi). */
 function parentOf(r: ListReads, line: WorkspaceLine): WorkspaceLine | undefined {
 	return line.parent === NO_PARENT ? undefined : r.c.workspaces.get({ workspace: line.parent });
 }

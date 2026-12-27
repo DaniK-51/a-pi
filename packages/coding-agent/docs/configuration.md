@@ -38,6 +38,10 @@ The agent directory is shown as `<agent-dir>` below. Set its location with the `
 
 For `SYSTEM.md` and `APPEND_SYSTEM.md`, the trusted project file takes precedence over the corresponding agent-directory file. Files with the same name are not combined.
 
+## Moving from the pi naming
+
+Before the a-pi rename the agent directory was `~/.pi/agent` and the project directory `.pi`. A-Pi does not read those names. To keep your settings, credentials, sessions and resources, stop A-Pi and rename the folders once (`~/.pi/agent` to `~/.a-pi/agent`, each project's `.pi` to `.a-pi`); their contents carry over unchanged. `PI_CODING_AGENT_DIR` keeps its documented name throughout.
+
 ## Context files
 
 Context files are separate from project `.a-pi` configuration. A-Pi loads them from the agent directory, the working directory, and its parent directories. A context file applies whenever A-Pi runs in its directory or anywhere below it.

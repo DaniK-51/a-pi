@@ -20,7 +20,7 @@ import { ids } from "@danik-51/a-pi-roam/v1/testing";
 const lamps = plugin("acme.lamps");
 const label = (key: string) => ({ namespace: "acme.lamps", key, params: [] });
 
-/** The lamp: seeded in Pi; Use at Viewer, Edit (its values' setter) at Editor. */
+/** The lamp: seeded in A-Pi; Use at Viewer, Edit (its values' setter) at Editor. */
 export const Lamp = lamps.thing("lamp", {
 	version: 1,
 	seed: { name: "Lamp", input: {} },

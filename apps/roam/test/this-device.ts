@@ -1,7 +1,7 @@
 // This device's environments and programs as the environments plugin gives them on a session's worker (its
 // `MachineEnvs` entry, in the mode this process's variables decide: on Node, or through a-pi-env's daemon), for tests that
 // start programs where the agents work with no agent around them (the servers of `mcp.json` files): the plugin's worker
-// facet, built as a Pi builds it, on a harness world (`harness-world.ts`). `reload` renews the facet: the programs it
+// facet, built as an A-Pi builds it, on a harness world (`harness-world.ts`). `reload` renews the facet: the programs it
 // started are lost, as after a lost daemon connection, and the next entry starts new ones.
 
 import { type Context, type FolderPath, until } from "@danik-51/a-pi-roam/v1";

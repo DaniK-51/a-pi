@@ -159,7 +159,7 @@ import Testing
 	func encode(with coder: NSCoder) {
 		coder.encode(version, forKey: "versionString")
 		coder.encode([String: String](), forKey: "propertiesDictionary")
-		coder.encode(URL(string: "https://dl.earendil.com/pi-roam-mac-dev/test/Pi-Roam-Dev.dmg")!, forKey: "fileURL")
+		coder.encode(URL(string: "https://dl.earendil.com/pi-roam-mac-dev/test/A-Pi-Roam-Dev.dmg")!, forKey: "fileURL")
 		coder.encode("application", forKey: "SUAppcastItemInstallationType")
 	}
 }
@@ -329,10 +329,10 @@ import Testing
 		try await updater(question, activation: activation) { updater in
 			try await waits(updater)
 			clock.advance(by: Self.week)
-			try await until("waiting for Pi") { activation.waits == 1 }
+			try await until("waiting for A-Pi") { activation.waits == 1 }
 			#expect(question.asked == 0, "not while another app is active")
 			activation.activate()
-			try await until("asked once Pi is active") { question.asked == 1 }
+			try await until("asked once A-Pi is active") { question.asked == 1 }
 		}
 	}
 
@@ -343,7 +343,7 @@ import Testing
 			try await waits(updater)
 			let first = updater.reminder
 			clock.advance(by: Self.week)
-			try await until("waiting for Pi") { activation.waits == 1 }
+			try await until("waiting for A-Pi") { activation.waits == 1 }
 			abort(updater)
 			try await waits(updater, "3")
 			try await ended(first)
@@ -361,13 +361,13 @@ import Testing
 		try await updater(question, activation: activation) { updater in
 			try await waits(updater)
 			clock.advance(by: Self.week)
-			try await until("waiting for Pi") { activation.waits == 1 }
+			try await until("waiting for A-Pi") { activation.waits == 1 }
 			activation.activate()
 			activation.deactivate()
-			try await until("waiting for Pi again") { activation.waits == 1 }
+			try await until("waiting for A-Pi again") { activation.waits == 1 }
 			#expect(question.asked == 0, "not while another app is active")
 			activation.activate()
-			try await until("asked once Pi is active") { question.asked == 1 }
+			try await until("asked once A-Pi is active") { question.asked == 1 }
 		}
 	}
 

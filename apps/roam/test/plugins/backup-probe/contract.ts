@@ -14,7 +14,7 @@ export const BackupProbe = backupProbePlugin.remote("probe", {
 	methods: { write: method(int()) },
 });
 
-/** The text a restore carries over (the server only): `set` on the new Pi, `applied` on the restored one. */
+/** The text a restore carries over (the server only): `set` on the new A-Pi, `applied` on the restored one. */
 export const CarryProbe = backupProbePlugin.local("carry", {
 	version: 1,
 	params: {},

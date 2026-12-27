@@ -1,5 +1,5 @@
 // The bridge without Mentions (`web.tsx`), in Chromium (only when asked: `PI_ROAM_BROWSER_TESTS=1` with `CHROMIUM_BIN`), on
-// Pi Roam's real server: the handshake's object reads no other plugin's registry, so a Pi without Mentions still
+// A-Pi Roam's real server: the handshake's object reads no other plugin's registry, so an A-Pi without Mentions still
 // uncovers an app's window; a drag offers none without Mentions, Mentions' files once it came, none once it went, and
 // them again once it is back, through the bridge's own drag reader, the bridge staying the one it started.
 
@@ -59,7 +59,7 @@ describe("a drag's mention files across Mentions coming, going and coming back",
 	 * offered its app for it (`null`: no offer).
 	 */
 	const drag = () => {
-		// The Pi's workspace, as the suites' page names it (`/w/<pi>/settings`).
+		// The A-Pi's workspace, as the suites' page names it (`/w/<pi>/settings`).
 		const from = pi.page.split("/")[2];
 		return `(() => {
 			const before = window.__sent.length;
@@ -92,7 +92,7 @@ describe("a drag's mention files across Mentions coming, going and coming back",
 			await app.ready();
 			assert.equal(await pi.browser.evaluate(drag()), null);
 
-			// Installed as one of Pi's own plugins (it is named `pi.mentions`), into the root of them.
+			// Installed as one of A-Pi's own plugins (it is named `pi.mentions`), into the root of them.
 			await cp(MENTIONS, join(pi.server.shippedRoot, "mentions"), {
 				recursive: true,
 				filter: (path) => basename(path) !== "test",

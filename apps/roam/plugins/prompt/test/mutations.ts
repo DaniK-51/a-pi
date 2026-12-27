@@ -1,6 +1,6 @@
 // The mutation check (testing.md rule 12; `test/mutate.ts`) for the prompt plugin's rules: the instructions kind's
 // declaration, its server (the store, the first text, the value gone with the thing), its harness part's prompt
-// section (its order: the farthest place first, each place's by name), and its Settings form; the AGENTS.md files kind's declaration, its server (Pi's one thing, the switches),
+// section (its order: the farthest place first, each place's by name), and its Settings form; the AGENTS.md files kind's declaration, its server (A-Pi's one thing, the switches),
 // its make form, and its harness part's section (which files, by which switch, in which order, read how); the prompt
 // context's files (read again on a change and a switch turned, their follow ended with its last holder, a joined read
 // outliving the caller that started it) and their list in a session's Settings.
@@ -129,7 +129,7 @@ const MUTATIONS: readonly Mutation[] = [
 		find: "named.sort((a, b) => b.held.depth - a.held.depth || compareNames(a, b));",
 		replace: "named.sort((a, b) => b.held.depth - a.held.depth);",
 		tests: WORKER,
-		fails: "Pi's first, then s1's by name",
+		fails: "A-Pi's first, then s1's by name",
 	},
 	{
 		rule: "a clean instructions editor follows live edits",
@@ -159,7 +159,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "own agents make AGENTS.md files only at Admin",
 	},
 	{
-		rule: "Pi has one AGENTS.md files thing",
+		rule: "A-Pi has one AGENTS.md files thing",
 		file: `${P}/contract.ts`,
 		find: '\tseed: { name: "AGENTS.md files", input: {} },\n',
 		replace: "",
@@ -167,7 +167,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "eventually: [] did not pass",
 	},
 	{
-		rule: "a nearer AGENTS.md files thing replaces Pi's",
+		rule: "a nearer AGENTS.md files thing replaces A-Pi's",
 		file: `${P}/contract.ts`,
 		find: "\toverride: true,\n\tstate: SWITCHES,",
 		replace: "\tstate: SWITCHES,",

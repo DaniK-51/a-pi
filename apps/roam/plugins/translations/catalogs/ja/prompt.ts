@@ -19,7 +19,7 @@ export const catalog = {
 		saved: "保存済み",
 		agentsFilesTitle: "AGENTS.mdファイル",
 		agentsFilesNote:
-			"Piは次の順でファイルをプロンプトに追加します：まず~/.config/piのファイル（マシンごとに1回）、次に親フォルダーから作業フォルダーまでの各フォルダーのファイル。",
+			"A-Piは次の順でファイルをプロンプトに追加します：まず~/.config/a-piのファイル（マシンごとに1回）、次に親フォルダーから作業フォルダーまでの各フォルダーのファイル。",
 		agentsFilesReading: "読み取り中…",
 		agentsFilesNone: "ここで適用されるAGENTS.mdファイルはありません。",
 		agentsFilesFailed: "AGENTS.mdファイルを読み取れませんでした。",
@@ -28,7 +28,7 @@ export const catalog = {
 		agentsFilesNowhere: "このセッションはどのマシンでも作業していません。",
 		agentsFilesSession: "このセッションのファイル",
 		agentsFilesNew: "新しいセッションのファイル",
-		serverGlobal: "このPiのマシンのホームフォルダー",
+		serverGlobal: "このA-Piのマシンのホームフォルダー",
 		machineGlobal: "セッションのマシンのホームフォルダー",
 		workingFolder: "作業フォルダーと親フォルダー",
 		skillsTitle: "スキル",

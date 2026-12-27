@@ -3,15 +3,15 @@
 // package-test --no-feed`: a development package). The bundle is one of the app's variants (README, "Variants"), told
 // by its own identity (its Name, AppVariant in Pi.Core), so the tests run on either. The bundle holds a package for x64
 // and one for ARM64, and Windows installs this PC's. It installs for the person signed in, without admin rights (the
-// tests run with the desktop session's limited token), as the variant's display name ("Pi Roam Dev", "Pi Roam") by
+// tests run with the desktop session's limited token), as the variant's display name ("A-Pi Roam Dev", "A-Pi Roam") by
 // "Earendil Inc"; the package carries its channel's App Installer file, naming the feed and this very bundle, where the
 // app reads its feed (ERNDL-1388), and packed without a feed neither architecture's package carries one. Launched as
 // Start launches it (its AUMID) on a PC where the variant never ran, it shows its page, its window named by its
 // variant, and its data lands in the real %LocalAppData%\<its package's Name> (Earendil.PiRoamDev for the dev
 // variant), not in the package's private folder: the manifest's win32App (packagedClassicApp redirects the folders the
 // app creates under AppData to the package's LocalCache, which an uninstall deletes; ERNDL-1219, "What MSIX imposes";
-// the mutation fails the test, measured). Started through its variant's app execution alias (pi-roam-dev-app.exe,
-// pi-roam-app.exe), it gets its command line, so `--dir` chooses its Pi (PiChoice in Pi.Core). Only packages of the
+// the mutation fails the test, measured). Started through its variant's app execution alias (a-pi-roam-dev-app.exe,
+// a-pi-roam-app.exe), it gets its command line, so `--dir` chooses its Pi (PiChoice in Pi.Core). Only packages of the
 // bundle's family (its name and signer) are touched: any installed before goes first, the bundle's once the tests end;
 // a release-signed package of the variant stays. The app's data stays, as after any uninstall; the person's data
 // folder, moved aside for the test, is put back, also by the next run after a killed one.
@@ -127,7 +127,7 @@ public sealed class PackageTests
 	/// <summary>
 	/// Packed with a feed, the installed package carries the channel's file naming the feed and this bundle (verify.ps1
 	/// checks that both architectures' packages carry the channel's very file). Packed without one, neither architecture's
-	/// package carries a Pi.appinstaller, read from the bundle: a development package names no feed and never updates.
+	/// package carries an A-Pi.appinstaller, read from the bundle: a development package names no feed and never updates.
 	/// </summary>
 	[TestMethod]
 	public void ThePackageCarriesItsChannelsAppInstallerFileNamingThisBundleOrNoneWithoutAFeed()
@@ -143,12 +143,12 @@ public sealed class PackageTests
 				using (var stream = zip.GetEntry(name)!.Open()) stream.CopyTo(bytes);
 				using var inner = new ZipArchive(bytes);
 				Assert.IsNull(
-					inner.GetEntry("Pi.appinstaller"), $"{name}, packed without a feed, carries Pi.appinstaller");
+					inner.GetEntry("A-Pi.appinstaller"), $"{name}, packed without a feed, carries A-Pi.appinstaller");
 			}
 			return;
 		}
-		var file = XDocument.Load(Path.Combine(installed!.InstalledPath, "Pi.appinstaller")).Root!;
-		Assert.AreEqual(feed + "Pi.appinstaller", (string?)file.Attribute("Uri"));
+		var file = XDocument.Load(Path.Combine(installed!.InstalledPath, "A-Pi.appinstaller")).Root!;
+		Assert.AreEqual(feed + "A-Pi.appinstaller", (string?)file.Attribute("Uri"));
 		var main = file.Element(InstallerXml + "MainBundle")!;
 		var version = installed.Id.Version;
 		var text = $"{version.Major}.{version.Minor}.{version.Build}.{version.Revision}";

@@ -1,7 +1,7 @@
 {
 	"private": true,
 	"type": "module",
-	"description": "Pi Roam's built-in plugins: one repository, each folder a plugin",
+	"description": "A-Pi Roam's built-in plugins: one repository, each folder a plugin",
 	"chord": {
 		"plugins": [
 			"*"

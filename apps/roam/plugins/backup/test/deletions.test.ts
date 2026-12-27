@@ -28,7 +28,7 @@ import {
 } from "./backup-world.ts";
 
 /**
- * Runs `test` with backup on, a folder target, and two sessions made in Pi, each backed up (synced, a folder there).
+ * Runs `test` with backup on, a folder target, and two sessions made in A-Pi, each backed up (synced, a folder there).
  */
 async function withBackedUp(
 	test: (world: BackupWorld, sessions: [SessionId, SessionId]) => Promise<void>,

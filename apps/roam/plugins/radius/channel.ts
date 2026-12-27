@@ -1,4 +1,4 @@
-// A a-pi-env connection's byte stream to a Radius machine: the owner's client channel to the machine's Radius server id.
+// An a-pi-env connection's byte stream to a Radius machine: the owner's client channel to the machine's Radius server id.
 // It carries exactly the stream `a-pi-env serve` has on stdio; closing the channel ends what the agent started for it.
 // A refused upgrade says why from its status alone: Radius's body goes only to the server's log, any bearer in it
 // redacted. Server only: the bearer never leaves it.
@@ -44,7 +44,7 @@ export async function openChannel(
 	} finally {
 		context.abortSignal?.removeEventListener("abort", abort);
 	}
-	socket.send(JSON.stringify({ type: "a-pi-env", token }));
+	socket.send(JSON.stringify({ type: "pi-env", token }));
 	socket.on("message", (data: Buffer, binary) => {
 		if (binary) return events.data(data);
 		// The agent sends bytes only: text means something else answers on this channel.

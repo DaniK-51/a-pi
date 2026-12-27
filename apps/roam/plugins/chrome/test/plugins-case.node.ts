@@ -42,7 +42,7 @@ export async function applied(): Promise<void> {
 	await caseServer().apply(context);
 }
 
-/** Copies plugin folder `folder` of the root to the Pi's own root, which comes first: the root's is shadowed at the next apply. */
+/** Copies plugin folder `folder` of the root to the A-Pi's own root, which comes first: the root's is shadowed at the next apply. */
 export async function ownCopy(folder: string): Promise<void> {
 	await cp(join(pluginsRoot(), folder), join(caseServer().userRoot, folder), { recursive: true });
 }

@@ -1,4 +1,4 @@
-// What the tour reads of the reader's real Pi (`useTourFacts`, spec §3.4): whether a model reaches new sessions, whether
+// What the tour reads of the reader's real A-Pi (`useTourFacts`, spec §3.4): whether a model reaches new sessions, whether
 // Global's Session defaults name a model a connected provider offers, whether the tour's session is live, whether its
 // agent lives in it and whether it was asked anything yet. Read, never stored: each fact is the page's live answer,
 // `undefined` while it is read. The step table (`steps.ts`) turns them into states.
@@ -19,7 +19,7 @@ export type SessionFact =
 			readonly kind: "live";
 			readonly session: WorkspaceId;
 			readonly name: string;
-			/** Where it sits: Pi, its project, or wherever a move by hand put it. */
+			/** Where it sits: A-Pi, its project, or wherever a move by hand put it. */
 			readonly parent: WorkspaceId;
 	  }
 	| { readonly kind: "gone" };
@@ -44,7 +44,7 @@ const LIST = ["list"] as const;
 const MODELS = ["complete", "providers"] as const;
 
 /**
- * The facts at Pi `pi` (its id, as `info` gave it) for the tour's session `session` (`null`: none made). The session's
+ * The facts at A-Pi `pi` (its id, as `info` gave it) for the tour's session `session` (`null`: none made). The session's
  * list is held only once it is live.
  */
 export function useTourFacts(pi: WorkspaceId, session: WorkspaceId | null): TourFacts {
@@ -67,7 +67,7 @@ export function useTourFacts(pi: WorkspaceId, session: WorkspaceId | null): Tour
 				return GONE;
 			case "ready": {
 				const { info } = sessionHold.held.data;
-				// A present session has a parent: only Pi has none.
+				// A present session has a parent: only A-Pi has none.
 				return info.present && info.parent !== null
 					? { kind: "live", session, name: info.name, parent: info.parent }
 					: GONE;

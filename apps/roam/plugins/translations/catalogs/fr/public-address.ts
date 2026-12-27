@@ -10,7 +10,7 @@ export const catalog = {
 		kindTitle: "Adresse publique",
 		tickRead: "Lire",
 		tickEdit: "Modifier",
-		help: "Les noms d’hôte auxquels ce Pi répond en plus de localhost : celui pour lequel un proxy inverse ou un tunnel lui transmet les requêtes.",
+		help: "Les noms d’hôte auxquels ce A-Pi répond en plus de localhost : celui pour lequel un proxy inverse ou un tunnel lui transmet les requêtes.",
 		hosts: "Noms d’hôte",
 		none: "Aucun pour l’instant.",
 		add: "Ajouter",
@@ -20,12 +20,12 @@ export const catalog = {
 		removeTitle: (host: string) => `Retirer ${host} ?`,
 		removeText: "Les requêtes qui lui sont adressées seront ensuite refusées.",
 		removeHere:
-			"Cette page l’utilise : elle cesse de fonctionner dès qu’il est retiré. Ouvrez le Pi sur localhost ou un autre nom d’hôte pour continuer.",
+			"Cette page l’utilise : elle cesse de fonctionner dès qu’il est retiré. Ouvrez le A-Pi sur localhost ou un autre nom d’hôte pour continuer.",
 		removeAct: "Retirer",
 		editTitle: "Modifier le nom d’hôte",
 		editText: "Les requêtes adressées à l’ancien nom seront ensuite refusées.",
 		editHere:
-			"Cette page l’utilise : elle cesse de fonctionner dès qu’il change. Ouvrez le Pi avec le nouveau nom pour continuer.",
+			"Cette page l’utilise : elle cesse de fonctionner dès qu’il change. Ouvrez le A-Pi avec le nouveau nom pour continuer.",
 		hostName: "Nom d’hôte",
 		save: "Enregistrer",
 		cancel: "Annuler",
@@ -36,7 +36,7 @@ export const catalog = {
 		already: "Déjà dans la liste.",
 		signInElsewhere: "Se connecter depuis un autre appareil",
 		offerHost:
-			"Les autres appareils joignent ce Pi par un nom d’hôte pour lequel un proxy inverse ou un tunnel lui transmet les requêtes, une fois ce nom ajouté ici.",
+			"Les autres appareils joignent ce A-Pi par un nom d’hôte pour lequel un proxy inverse ou un tunnel lui transmet les requêtes, une fois ce nom ajouté ici.",
 		offerOpen: "Ajouter un nom d’hôte",
 		tooMany: "32 noms d’hôte au maximum.",
 	} satisfies MessagesOf<typeof messages>,

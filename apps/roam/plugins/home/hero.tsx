@@ -1,4 +1,4 @@
-// The first run's hero (`Hero`): the Pi ROAM lockup (the symbol's cells in the logo colours, the "ROAM" wordmark), where
+// The first run's hero (`Hero`): the A-Pi ROAM lockup (the symbol's cells in the logo colours, the "ROAM" wordmark), where
 // the intro lands (`intro.tsx` reveals its symbol and letters), with its tagline under both, fitted by measurement so
 // its ink spans the lockup from the symbol's left edge to the M's right at any width and in any language; below a floor
 // size it keeps the floor and wraps instead.

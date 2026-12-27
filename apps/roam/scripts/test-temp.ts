@@ -180,19 +180,19 @@ export function endRun(
 		left = ending.untilGone(graceMs);
 	} catch (error) {
 		says?.(
-			`Pi Roam tests: could not list the processes under ${folder} (${error}); the folder stays for the next run`,
+			`A-Pi Roam tests: could not list the processes under ${folder} (${error}); the folder stays for the next run`,
 		);
 		return undefined;
 	}
 	if (left === undefined) {
-		says?.(`Pi Roam tests: could not check the processes under ${folder}; the folder stays for the next run`);
+		says?.(`A-Pi Roam tests: could not check the processes under ${folder}; the folder stays for the next run`);
 		return undefined;
 	}
 	if (ending.found.size > left.length)
-		says?.(`Pi Roam tests: ended ${count(ending.found.size - left.length)} the run left under ${folder}`);
+		says?.(`A-Pi Roam tests: ended ${count(ending.found.size - left.length)} the run left under ${folder}`);
 	if (left.length > 0) {
 		says?.(
-			`Pi Roam tests: ${count(left.length)} under ${folder} did not end (pids ${left.map((seen) => seen.pid).join(", ")}); ` +
+			`A-Pi Roam tests: ${count(left.length)} under ${folder} did not end (pids ${left.map((seen) => seen.pid).join(", ")}); ` +
 				"the folder stays for the next run to try again",
 		);
 		return left;

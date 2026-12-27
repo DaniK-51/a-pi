@@ -2,7 +2,7 @@
 // document the agents made and one a person made in their session are deleted (their role there gives Move: Editors),
 // and a place (the places test plugin's workspace) the agents made where they are Editors, each answering
 // `{ removed: true }`; its details carry the name read before the remove. Refused: their own session and a place above
-// it (Pi), a thing where their role gives no Move (Viewer), a thing they can't reach there or one coming down from
+// it (A-Pi), a thing where their role gives no Move (Viewer), a thing they can't reach there or one coming down from
 // above, and a workspace they have no role in (each one refusal, existing or not), and a call naming nothing. Mutation
 // rules: `test/mutations.ts` (`REMOVE`).
 
@@ -58,7 +58,7 @@ const by = () => ({ kind: "person", person: owner.person }) as const;
 /** The session's agents as a party. */
 const agents = () => ({ kind: "agent", session: sessionOf(h.workspace) }) as const;
 
-/** A place right below Pi, made by the owner. */
+/** A place right below A-Pi, made by the owner. */
 const place = (name: string) =>
 	t.host.root(
 		async (ctx) =>

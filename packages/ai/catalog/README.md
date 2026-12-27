@@ -4,7 +4,7 @@
 
 - `src/providers/data/<provider>.json`: model values, grouped by API (gitignored)
 - `src/providers/<provider>.models.ts` and `src/models.generated.ts`: typed wrappers (committed)
-- with `--json-output <dir>`: the public catalog JSON served by github.com/DaniK-51/a-pi
+- with `--json-output <dir>`: the public catalog JSON served by pi.dev
 
 ## Layout
 
@@ -44,7 +44,7 @@ export default defineProvider({
 
 ## Released clients
 
-github.com/DaniK-51/a-pi serves each published catalog to every released a-pi at or above `MINIMUM_PI_VERSION` (`scripts/model-catalog-minimum-version.mjs` in the repository root). Released clients use it within hours, without updating a-pi, and combine it with their own code's defaults, such as `detectCompat()` in `src/api/openai-completions.ts`.
+pi.dev serves each published catalog to every released a-pi at or above `MINIMUM_PI_VERSION` (`scripts/model-catalog-minimum-version.mjs` in the repository root). Released clients use it within hours, without updating a-pi, and combine it with their own code's defaults, such as `detectCompat()` in `src/api/openai-completions.ts`.
 
 A catalog change must therefore work with the latest release's code, not only with the code in the same commit. Example: a new code default makes `supportsDeveloperRole: false` redundant for a provider, so the line is removed from the catalog. Released clients still default to `true` and start sending the `developer` role, which the provider rejects.
 

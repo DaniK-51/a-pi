@@ -1,4 +1,4 @@
-// Shared names for Radius: the plugin's `pi.radius.<short>` names (target §2) and its Pi sign-in provider.
+// Shared names for Radius: the plugin's `pi.radius.<short>` names (target §2) and its A-Pi sign-in provider.
 // This module imports no other Radius file, so code declaring or using these names can import it without a cycle.
 
 import { plugin } from "@danik-51/a-pi-roam/v1";

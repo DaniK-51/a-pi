@@ -1,6 +1,6 @@
-// The owner's Policy page (`policy-page.tsx`, the Plugins app's `-/policy`) in a browser on Pi Roam's real server, the
-// Pi's own pi.json locking Pi's MCP files and naming a kind no plugin registers: This Pi's Policy row on Pi's Settings
-// opens it (one push), which shows the lock in force and the entry waiting for its plugin; Back returns to Pi's
+// The owner's Policy page (`policy-page.tsx`, the Plugins app's `-/policy`) in a browser on A-Pi Roam's real server, the
+// A-Pi's own pi.json locking A-Pi's MCP files and naming a kind no plugin registers: This A-Pi's Policy row on A-Pi's Settings
+// opens it (one push), which shows the lock in force and the entry waiting for its plugin; Back returns to A-Pi's
 // Settings; the deep link lands on it directly. Phone and desktop. With the coding plugin left out, the deep link still
 // lands on it (it is the chrome's Plugins app's piece, not the coding app's). Shown, an edit of its lock row applied (a
 // copy of the plugin, the row marked), the new code draws the row with the same words. Skipped without
@@ -20,7 +20,7 @@ import { applyMarked, piSettings } from "../../../test/page-tools.ts";
 /** The Policy page's address. */
 const POLICY = "/-/policy?app=pi.chrome.plugins";
 
-/** The Pi's own pi.json: Pi's MCP files locked with its project file off, and a value for a kind nobody registers. */
+/** The A-Pi's own pi.json: A-Pi's MCP files locked with its project file off, and a value for a kind nobody registers. */
 const PI_JSON = {
 	kinds: {
 		"pi.mcp.files": { value: { projectFile: false }, lock: true },
@@ -33,10 +33,10 @@ const text = (selector: string) => `(document.querySelector(${JSON.stringify(sel
 
 describe("the owner's Policy page", { skip: BROWSER_SKIP }, () => {
 	for (const viewport of [DESKTOP, PHONE]) {
-		it(`opens from This Pi, shows the lock and the waiting entry, and Back returns (${viewport.phone ? "phone" : "desktop"})`, async () => {
+		it(`opens from This A-Pi, shows the lock and the waiting entry, and Back returns (${viewport.phone ? "phone" : "desktop"})`, async () => {
 			const page = await openPage({ plugins: [], as: owner, viewport }, context);
 			try {
-				// The Pi's own config folder is its data folder in a test server.
+				// The A-Pi's own config folder is its data folder in a test server.
 				await writeFile(join(page.server.dataDir, "pi.json"), JSON.stringify(PI_JSON), { mode: 0o600 });
 				const settings = await piSettings(page);
 				await page.open(settings);

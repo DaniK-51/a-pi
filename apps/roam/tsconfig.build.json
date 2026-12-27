@@ -10,7 +10,7 @@
 		"customConditions": ["source"],
 		"sourceMap": false,
 		"inlineSources": false,
-		// Pi Roam's own API by its package name (the plugins' contracts import it so) resolved to its sources here, never
+		// A-Pi Roam's own API by its package name (the plugins' contracts import it so) resolved to its sources here, never
 		// through node_modules' workspace link: TypeScript emits no file it reached through node_modules, and the parallel
 		// compiler could then leave out what only the API imports (the Mac app's nightly 48894461203). The same subpaths
 		// as package.json's `exports` (test/build-release.test.ts checks it).

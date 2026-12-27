@@ -65,7 +65,7 @@ export const RADIUS_FEATURES: readonly string[] = [
 	"Curated frontier and open models, language, image and decision models, from hand-picked providers",
 	"Memberships from $15, with $1 of free usage for every $5 spent",
 	"Web search built in",
-	"Virtual models and routing rules, set up from inside Pi",
+	"Virtual models and routing rules, set up from inside A-Pi",
 	"Budgets for people, teams and agents",
 	"Usage analytics",
 	"Rules that trim context, so you pay for less",
@@ -76,7 +76,7 @@ export const RADIUS_FEATURES: readonly string[] = [
 /** Text in the features that the easter egg draws in rainbow colors. */
 export const RADIUS_RAINBOW = "free usage";
 
-// Caption times, in seconds since the easter egg started. "Radius extends your Pi" decodes as the view turns to the
+// Caption times, in seconds since the easter egg started. "Radius extends your A-Pi" decodes as the view turns to the
 // front on the finished logo; then the features cycle, the sign-up offer follows the first one, and the hint to
 // leave comes last.
 const TITLE = { start: RADIUS_DURATION - 1.1, reveal: 0.8 };

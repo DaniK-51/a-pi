@@ -6,7 +6,7 @@
 // expiry and who made it. One open link's people are a list of their own (`InviteLink`, held while its sheet shows):
 // the persons a revoke with `removePeople` takes something from (whose role rows or group memberships it wrote: the
 // roles' and group members' caches' indexes by source) and the persons it made (the persons' cache's index by maker),
-// each saying whether such a revoke removes them from the Pi (`goes`: made by the link, and nothing at a live place
+// each saying whether such a revoke removes them from the A-Pi (`goes`: made by the link, and nothing at a live place
 // names them: the cleanup's rule, `givenByAnother`, over the World's live rows; a role at an archived place goes with
 // them). Whole and live: the World asks them again when a link or one of its rows changes there, when what is
 // available there changes (a place reached), when a name they show changes (a membership's change relabels its
@@ -66,7 +66,7 @@ function linkRow(r: ListReads, link: InviteLine, here: Here): LinkRow {
 /**
  * The people `link` brought, as the caller of `here` sees them: the persons whose role rows or group memberships it
  * wrote and the persons it made (what a revoke with `removePeople` takes, `Invites.revoke`; a person removed since left
- * out), each with whether their page opens here and whether such a revoke removes them from the Pi.
+ * out), each with whether their page opens here and whether such a revoke removes them from the A-Pi.
  */
 function peopleOf(r: ListReads, link: InviteLine, here: Here): LinkPerson[] {
 	const key = sourceKey({ kind: "invite", invite: link.invite });
@@ -117,7 +117,7 @@ function broughtAny(r: ListReads, link: InviteLine): boolean {
 }
 
 /**
- * Whether a revoke of the link with key `link` taking its people out removes `person` from the Pi: the link made them,
+ * Whether a revoke of the link with key `link` taking its people out removes `person` from the A-Pi: the link made them,
  * they are no owner, and no row naming them that someone else gave them is left at a live place once the link's own
  * rows go (the cleanup's rule, `Cleanup.settle`; the World's roles are the live ones).
  */
@@ -140,9 +140,9 @@ function thingNamed(r: ListReads, thing: ThingId): { readonly thing: ThingId; re
 export type AllLinksSource = { readonly asker: Caller };
 
 /**
- * Every open link in the Pi, for an owner (`AllInviteLinks`): each as its workspace's Share lists it to them (a Share
+ * Every open link in the A-Pi, for an owner (`AllInviteLinks`): each as its workspace's Share lists it to them (a Share
  * holder everywhere), with where it was made, by workspace; the World asks it again whole when any link, a row a link
- * wrote, a name or a workspace changes, and when its earliest link expires (`world.ts`). A Pi's links are few.
+ * wrote, a name or a workspace changes, and when its earliest link expires (`world.ts`). An A-Pi's links are few.
  */
 export function allInviteLinks(r: ListReads, { asker }: AllLinksSource): Computed<PiLinkRow> {
 	const now = r.now();

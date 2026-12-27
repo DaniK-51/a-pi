@@ -1,6 +1,6 @@
 // Which plugins load (target §21, "On and off"), after the manifest's rules and the required set: the strongest source
 // that says something about a plugin decides. Required (with the requirements of what is required, promoted before
-// this rule), the device policy's `deny`, the base's always-on list, the Pi's `pi.json` `plugins.off` / `plugins.on`,
+// this rule), the device policy's `deny`, the base's always-on list, the A-Pi's `pi.json` `plugins.off` / `plugins.on`,
 // the app's switch, the manifest's `default`. `requires` never excludes anything: it only shapes what a switch asks to
 // turn off or on with it (`proposalFor`).
 
@@ -20,26 +20,26 @@ import type { ConfigState, LayerRead } from "./config/config-file.ts";
 import { configOrigin } from "./config/config-origin.ts";
 import type { PiConfig } from "./config/pi-config.ts";
 
-/** What the rule reads besides the manifests: the required set, the denied, the Pi's file and the app's switches. */
+/** What the rule reads besides the manifests: the required set, the denied, the A-Pi's file and the app's switches. */
 export type SwitchInputs = {
 	/** The required set for this discovery, each with why. */
 	readonly required: ReadonlyMap<PluginName, RequiredWhy>;
 	/** The device policy's `deny`, each with the source that denies it; fixed at the start. */
 	readonly denied: ReadonlyMap<PluginName, ConfigSource>;
-	/** The Pi's `pi.json` `plugins.off` and `plugins.on`. */
+	/** The A-Pi's `pi.json` `plugins.off` and `plugins.on`. */
 	readonly file: FileSwitches;
 	/** The app's switches (the selection store's `switches`). */
 	readonly switches: ReadonlyMap<PluginName, boolean>;
 };
 
-/** The Pi's `pi.json` on and off lists, each entry with its source. A name in both is in neither. */
+/** The A-Pi's `pi.json` on and off lists, each entry with its source. A name in both is in neither. */
 export type FileSwitches = {
 	readonly off: ReadonlyMap<PluginName, ConfigSource>;
 	readonly on: ReadonlyMap<PluginName, ConfigSource>;
 };
 
 /**
- * The Pi's own `pi.json`'s on and off lists in `state` (its read value, or the last good one while it is unreadable),
+ * The A-Pi's own `pi.json`'s on and off lists in `state` (its read value, or the last good one while it is unreadable),
  * each entry with the source that set it. An entry that is no plugin name is left out (the file's report says so).
  */
 export function fileSwitchesOf<A>(state: ConfigState<PiConfig, A>): FileSwitches {
@@ -119,7 +119,7 @@ function switchOf(name: PluginName, manifest: PluginManifest, inputs: SwitchInpu
 	return { kind: "free", on: manifest.default === "on", from: "default" };
 }
 
-/** What locks `name` on or off, if anything does: the device policy's deny, the base, the Pi's file. */
+/** What locks `name` on or off, if anything does: the device policy's deny, the base, the A-Pi's file. */
 function lockOf(name: PluginName, inputs: SwitchInputs): { readonly on: boolean; readonly by: SwitchLock } | undefined {
 	const denied = inputs.denied.get(name);
 	if (denied !== undefined) return { on: false, by: { kind: "denied", origin: denied } };

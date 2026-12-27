@@ -1,6 +1,6 @@
 // The pieces of the command-line install (`scripts/install-pieces.ts`): the manifest laid out as the `sh` installer
 // reads it, the Node pins and Windows pieces, where each system's a-pi-env daemon is and which version it
-// says, and what the Pi Roam piece takes from a release's `node_modules`, leaves out, refuses and adds.
+// says, and what the A-Pi Roam piece takes from a release's `node_modules`, leaves out, refuses and adds.
 
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -248,7 +248,7 @@ async function windowsBuild(t: TestContext, arch: "arm64" | "x64") {
 	return { dir, build, hashes, locked };
 }
 
-/** A release's `node_modules` in `dir` with what the Pi Roam piece takes and what it leaves out. */
+/** A release's `node_modules` in `dir` with what the A-Pi Roam piece takes and what it leaves out. */
 async function nodeModules(dir: string): Promise<string> {
 	const modules = join(dir, "node_modules");
 	const files: Record<string, string> = {
@@ -273,7 +273,7 @@ async function nodeModules(dir: string): Promise<string> {
 	return modules;
 }
 
-describe("the Pi Roam piece", () => {
+describe("the A-Pi Roam piece", () => {
 	it("the launcher neither sets LD_LIBRARY_PATH nor changes an inherited one", async (t) => {
 		const dir = await tempDir(t);
 		const launcher = join(dir, "bin", "a-pi-roam");

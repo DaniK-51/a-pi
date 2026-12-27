@@ -1,7 +1,7 @@
-// `a-pi-roam plugin install|remove|update|retry|check-updates|sources` (`src/source-command.ts`) over a stand-in Pi
+// `a-pi-roam plugin install|remove|update|retry|check-updates|sources` (`src/source-command.ts`) over a stand-in A-Pi
 // socket: an install asks with its preview first and installs the looked-up ticket on a yes; `--yes` installs the
 // source at once, a relative folder from the working folder; without a terminal and without `--yes` it is refused; a
-// stopped Pi says how else to add a source; a change exits 1 when its answer failed; the rows print the answer's lines,
+// stopped A-Pi says how else to add a source; a change exits 1 when its answer failed; the rows print the answer's lines,
 // or its rows as JSON.
 
 import assert from "node:assert/strict";
@@ -10,7 +10,7 @@ import type { JsonValue } from "@danik-51/a-pi-roam/v1";
 import type { Reply, ServerAnswer, ServerRequest } from "../src/local-socket.ts";
 import { changeCommand, installCommand, rowsCommand, type SourcePi } from "../src/source-command.ts";
 
-/** A stand-in Pi answering each command by name; every request asked, and every question put. */
+/** A stand-in A-Pi answering each command by name; every request asked, and every question put. */
 function standIn(answers: Readonly<Record<string, JsonValue>>, fields: Partial<SourcePi> = {}) {
 	const asked: ServerRequest[] = [];
 	const questions: string[] = [];
@@ -95,7 +95,7 @@ describe("a-pi-roam plugin install", () => {
 		]);
 	});
 
-	it("is refused without a terminal and without --yes, and on a stopped Pi", async () => {
+	it("is refused without a terminal and without --yes, and on a stopped A-Pi", async () => {
 		const quiet = standIn({}, { interactive: false });
 		assert.deepEqual(await installCommand("npm:@acme/polls", false, quiet.pi), {
 			output: "a-pi-roam: not interactive: add --yes\n",

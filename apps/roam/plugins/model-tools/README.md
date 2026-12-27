@@ -89,6 +89,6 @@ below with no model tools.
 
 ## More
 
-`a-pi:target-api` ("Built-in kinds an app makes"), `a-pi:harness`. Related: `pi.providers` (where the models come from:
+`pi:target-api` ("Built-in kinds an app makes"), `pi:harness`. Related: `pi.providers` (where the models come from:
 its Rules, "Image and classifier models"), `pi.tools` (the same switches over the coding tools), `pi.environments` (the
 machine and its uploads folder).

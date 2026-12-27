@@ -78,7 +78,7 @@ describe("a Radius machine's channel", { skip: DAEMON_SKIP }, () => {
 			const info = await connection.info();
 			assert.equal(info.protocol, 1);
 			const head = radius.heads.at(-1) as { type: string; token: string };
-			assert.equal(head.type, "a-pi-env");
+			assert.equal(head.type, "pi-env");
 			assert.match(head.token, /^[0-9a-f]+$/);
 		} finally {
 			connection.close();

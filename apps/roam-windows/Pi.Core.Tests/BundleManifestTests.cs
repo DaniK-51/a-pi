@@ -42,7 +42,7 @@ public sealed class BundleManifestTests
 		using (var zip = new ZipArchive(stream, ZipArchiveMode.Create, true))
 		{
 			Write(
-				zip, "Pi-Roam-Dev_2026.1208.1700.0_arm64.msix", new string('p', 100_000), CompressionLevel.NoCompression);
+				zip, "A-Pi-Roam-Dev_2026.1208.1700.0_arm64.msix", new string('p', 100_000), CompressionLevel.NoCompression);
 			Write(zip, BundleManifest.Path, manifest, level);
 			Write(zip, "AppxBlockMap.xml", "<BlockMap />", CompressionLevel.Optimal);
 			for (int i = 0; i < more; i++)
@@ -246,7 +246,7 @@ public sealed class BundleManifestTests
 	[TestMethod]
 	public void AnOfferStandsOnlyWhenItsBundleNamesTheFeedsPackageAndVersion()
 	{
-		var channel = new ChannelFeed(new("https://dl.earendil.com/pi-roam-windows-dev/nightly/Pi.appinstaller"), Pi.Name,
+		var channel = new ChannelFeed(new("https://dl.earendil.com/pi-roam-windows-dev/nightly/A-Pi.appinstaller"), Pi.Name,
 			Pi.Publisher);
 		var offer = new FeedReading.Offer(Pi.Version, new("https://dl.earendil.com/pi-roam-windows-dev/nightly/files/b"));
 		var other = new FeedReading.Refused(FeedRefusal.OtherBundle);

@@ -1,10 +1,10 @@
-// The channel to a Pi on this PC: Pi Roam's command channel on Windows (`apps/roam/src/local-pipe.ts`), the named pipe
+// The channel to a Pi on this PC: A-Pi Roam's command channel on Windows (`apps/roam/src/local-pipe.ts`), the named pipe
 // of its server, as the macOS app's CommandChannel is the socket file. A pipe's name is the whole machine's, so any
 // local user may hold it: the app trusts nothing a holder says before it proved it holds the key the server wrote into
 // its data directory (`server.key`, private through the profile's access list). One question per connection, four
 // lines: the app's nonce, the holder's proof (HMAC-SHA256 under the key of a label and the nonce), the request, the
 // answer. The request goes only to a holder that proved itself, and the app connects with the identification level, so
-// a holder that is not Pi Roam can learn who asks but never act as them. Two questions, each one step of the window's
+// a holder that is not A-Pi Roam can learn who asks but never act as them. Two questions, each one step of the window's
 // sign-in: the Pi's origin (`status`: its port), and a fresh owner link (the sign-in plugin's `owner-link`), whose page
 // must be on that origin.
 using System.IO.Pipes;
@@ -34,7 +34,7 @@ public enum LocalPiFailure
 	/// </summary>
 	Unproven,
 
-	/// <summary>An answer the app cannot use: one Pi Roam does not give, or a refusal.</summary>
+	/// <summary>An answer the app cannot use: one A-Pi Roam does not give, or a refusal.</summary>
 	Unexpected,
 }
 
@@ -46,32 +46,32 @@ public sealed class LocalPiException(LocalPiFailure failure, string message) : E
 }
 
 /// <summary>
-/// The channel to the Pi whose data directory's real path is <paramref name="dataDirectory"/> (as Pi Roam resolves it),
+/// The channel to the Pi whose data directory's real path is <paramref name="dataDirectory"/> (as A-Pi Roam resolves it),
 /// with the profile key <paramref name="key"/>.
 /// </summary>
 public sealed class LocalPiChannel(string dataDirectory, string key) : IPiChannel
 {
-	/// <summary>How long one question may take, connecting included: as long as <c>pi-roam</c> gives its server.</summary>
+	/// <summary>How long one question may take, connecting included: as long as <c>a-pi-roam</c> gives its server.</summary>
 	public static readonly TimeSpan Timeout = TimeSpan.FromSeconds(5);
 
 	/// <inheritdoc/>
 	public string Key => key;
 
 	/// <summary>
-	/// The name of the pipe of the server on <paramref name="dataDirectory"/> (without <c>\\.\pipe\</c>), as Pi Roam
-	/// names it (<c>pipeOf</c>): <c>pi-roam-</c> and 32 hex digits of the SHA-256 of its socket path in lower case, since
+	/// The name of the pipe of the server on <paramref name="dataDirectory"/> (without <c>\\.\pipe\</c>), as A-Pi Roam
+	/// names it (<c>pipeOf</c>): <c>a-pi-roam-</c> and 32 hex digits of the SHA-256 of its socket path in lower case, since
 	/// Windows names a file whatever its letters' case.
 	/// </summary>
 	public static string PipeName(string dataDirectory)
 	{
 		string socket = Path.Join(dataDirectory, "server.sock").ToLowerInvariant();
-		return "pi-roam-" + Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(socket)))[..32];
+		return "a-pi-roam-" + Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(socket)))[..32];
 	}
 
-	/// <summary>The holder's proof for <paramref name="nonce"/> under <paramref name="key"/>, as Pi Roam makes it.</summary>
+	/// <summary>The holder's proof for <paramref name="nonce"/> under <paramref name="key"/>, as A-Pi Roam makes it.</summary>
 	public static string ProofOf(string key, string nonce) =>
 		Convert.ToHexStringLower(HMACSHA256.HashData(Encoding.UTF8.GetBytes(key), Encoding.UTF8.GetBytes(
-			"pi-roam-channel-v1\0" + nonce)));
+			"a-pi-roam-channel-v1\0" + nonce)));
 
 	/// <inheritdoc/>
 	public async Task<Uri> ConnectAsync(CancellationToken cancellation)
@@ -93,7 +93,7 @@ public sealed class LocalPiChannel(string dataDirectory, string key) : IPiChanne
 		using var answer = await AskAsync("""{"kind":"command","name":"owner-link"}""", cancellation);
 		var root = answer.RootElement;
 		string? kind = KindOf(root);
-		// A command asked while the Pi's plugins load is answered with its status again (Pi Roam's `server.ts`).
+		// A command asked while the Pi's plugins load is answered with its status again (A-Pi Roam's `server.ts`).
 		if (kind == "starting") throw new LocalPiException(LocalPiFailure.Starting, "the Pi is starting");
 		if (kind != "answer" || !root.TryGetProperty("value", out var value) || value.ValueKind != JsonValueKind.String ||
 			!Uri.TryCreate(value.GetString(), UriKind.Absolute, out var link))
@@ -215,7 +215,7 @@ public sealed class LocalPiChannel(string dataDirectory, string key) : IPiChanne
 
 	/// <summary>
 	/// The lines a stream gives, each decoded as UTF-8 once whole (a character split between two reads stays whole); at
-	/// most 1 MiB to a line, as Pi Roam's answers are small.
+	/// most 1 MiB to a line, as A-Pi Roam's answers are small.
 	/// </summary>
 	sealed class LineReader(Stream stream)
 	{
@@ -236,7 +236,7 @@ public sealed class LocalPiChannel(string dataDirectory, string key) : IPiChanne
 					return line;
 				}
 				if (pending.Count > MaxLine)
-					throw new LocalPiException(LocalPiFailure.Unexpected, "a line longer than Pi Roam writes");
+					throw new LocalPiException(LocalPiFailure.Unexpected, "a line longer than A-Pi Roam writes");
 				int read = await stream.ReadAsync(buffer, cancellation);
 				if (read == 0) return null;
 				pending.AddRange(buffer.AsSpan(0, read));

@@ -1,5 +1,5 @@
 // What the probe checks of a-pi-ai's late loads on the host it runs on (test code): Anthropic's OAuth flow and Bedrock's
-// request code, which a-pi-ai loads at their first use, by the literal imports Pi Roam registers for them
+// request code, which a-pi-ai loads at their first use, by the literal imports A-Pi Roam registers for them
 // (`loadProvider`'s module); a release's bundle without them answers a module not found. The server and a worker run
 // the same checks with their own `loadProvider` and `createModels`.
 

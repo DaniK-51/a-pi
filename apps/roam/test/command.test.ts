@@ -1,7 +1,7 @@
 // The `a-pi-roam` command as a user runs it. Plain cases use the packed release, except for one run per command
 // from source. Checkouts, restarts and edited copies always run from source. Each has a temporary home with no
-// `XDG_*` variables (a Pi's files live where this system puts each kind, `piDirsIn`; the default one is `default`; a
-// `--dir` Pi keeps all of it in its directory; `a-pi-roam paths` says where), each case with its own Pi. The command asks
+// `XDG_*` variables (an A-Pi's files live where this system puts each kind, `piDirsIn`; the default one is `default`; a
+// `--dir` A-Pi keeps all of it in its directory; `a-pi-roam paths` says where), each case with its own A-Pi. The command asks
 // the server and its supervisor over their sockets in the data directory; the cases include what a crash leaves behind,
 // a server or a session worker that does not stop (each holder killed right after its own answer), a server or
 // supervisor that does not answer, a stop during a start, the stop's answer on the socket, a held take guard (the
@@ -10,8 +10,8 @@
 // cases run in parallel: each has its own home, so nothing but the machine is shared. Slow cases wait out the
 // supervisor's 1 s (then 2 s) after a crash or failed start, the sockets' 10 s take guard or 5 s unanswered ask, a
 // stop's 1 s --wait, or SQLite's 5 s busy wait.
-// roam-test: parts 6 (70 cases, a Pi or more launched in most)
-// roam-test: heavy (launches a copy of Pi Roam or applies with builds: a few at once, scripts/test-plan.ts)
+// roam-test: parts 6 (70 cases, an A-Pi or more launched in most)
+// roam-test: heavy (launches a copy of A-Pi Roam or applies with builds: a few at once, scripts/test-plan.ts)
 
 import assert from "node:assert/strict";
 import { type ChildProcess, execFile, spawn } from "node:child_process";
@@ -97,8 +97,8 @@ function ownerPost(address: string, port: number, host: string, token: string): 
 }
 
 /**
- * A temporary home for the case `t`, removed after it with every Pi the case left running stopped: `roam(...args)` runs
- * the command with it, `pids()` reads the default Pi's server, supervisor and worker pids from `a-pi-roam status`. Every
+ * A temporary home for the case `t`, removed after it with every A-Pi the case left running stopped: `roam(...args)` runs
+ * the command with it, `pids()` reads the default A-Pi's server, supervisor and worker pids from `a-pi-roam status`. Every
  * process `pids()` named is killed after the case too, if it is still the same process (its start time): a case that
  * failed (or a mutated server that does not obey `a-pi-roam stop`) leaves nothing behind, and no other process is hit.
  */
@@ -122,7 +122,7 @@ async function homeOf(t: TestContext, layout: "source" | "release" = "source") {
 	/** Each process `pids()` named, by pid, with its start time then. */
 	const seen = new Map<number, string>();
 	t.after(async () => {
-		// A stop launches the whole command. A Pi can be running only with a socket (on Windows a pipe,
+		// A stop launches the whole command. An A-Pi can be running only with a socket (on Windows a pipe,
 		// so check only the directory). Check both: the supervisor stays up between server starts.
 		for (const name of ["default", "two", "other"]) {
 			const dir = piDirsIn(home, name).data;
@@ -131,7 +131,7 @@ async function homeOf(t: TestContext, layout: "source" | "release" = "source") {
 					? existsSync(dir)
 					: existsSync(serverSocket(dir)) || existsSync(supervisorSocket(dir))
 			) {
-				await roam("stop", "--pi", name, "--wait", "1");
+				await roam("stop", "--a-pi", name, "--wait", "1");
 			}
 		}
 		for (const [pid, started] of seen) {
@@ -168,7 +168,7 @@ async function homeOf(t: TestContext, layout: "source" | "release" = "source") {
 	};
 	const { data: dataDir, config: configDir, state } = piDirsIn(home);
 	const log = serverLog(state);
-	/** Puts the probe into the default Pi's user root, before its first start: its commands start a worker, commit. */
+	/** Puts the probe into the default A-Pi's user root, before its first start: its commands start a worker, commit. */
 	const withProbe = async () => {
 		await mkdir(configDir, { recursive: true, mode: 0o700 });
 		await cp(PROBE, join(configDir, "plugins", "probe"), { recursive: true });
@@ -191,7 +191,7 @@ async function runningOn(dir: string): Promise<number | undefined> {
 }
 
 /**
- * A foreground `a-pi-roam server` on the default Pi of `home`, killed after the case `t` (continued first if stopped).
+ * A foreground `a-pi-roam server` on the default A-Pi of `home`, killed after the case `t` (continued first if stopped).
  */
 async function foreground(t: TestContext, home: { readonly env: NodeJS.ProcessEnv; readonly dataDir: string }) {
 	const launched = await launchPi(COMMAND, "default", home.dataDir, home.env);
@@ -204,7 +204,7 @@ async function foreground(t: TestContext, home: { readonly env: NodeJS.ProcessEn
 
 /**
  * Runs a supervisor whose server's first start crashes after it listened (the next ones run until a `SIGTERM`, as
- * Pi Roam's server does), asks it to stop once its log matches `seen`, and checks the end state whichever way the stop
+ * A-Pi Roam's server does), asks it to stop once its log matches `seen`, and checks the end state whichever way the stop
  * and the restart interleaved: the supervisor exits 0, every server it started is gone, both sockets are free, and no
  * server started after the stop was answered.
  */
@@ -247,7 +247,7 @@ async function stoppedAfterCrash(t: TestContext, seen: RegExp): Promise<void> {
 	}
 }
 
-/** Pi `pi`'s one thing of kind `kind`, once it is made (a seeded thing). */
+/** A-Pi `pi`'s one thing of kind `kind`, once it is made (a seeded thing). */
 async function oneOf(pi: { readonly host: Host<PiRoamPrincipal> }, kind: KindName): Promise<ThingId> {
 	const one = await pi.host.get(OneThing, { kind }, context);
 	try {
@@ -257,7 +257,7 @@ async function oneOf(pi: { readonly host: Host<PiRoamPrincipal> }, kind: KindNam
 	}
 }
 
-/** A real Pi backed up to `folder` (its server store: the index), then gone; its backup device. */
+/** A real A-Pi backed up to `folder` (its server store: the index), then gone; its backup device. */
 async function backedUpTo(folder: string): Promise<string> {
 	await mkdir(folder, { recursive: true });
 	const old = await testServer({ plugins: [] }, context);
@@ -402,7 +402,10 @@ function supervisorCases() {
 		const { home } = await homeOf(t);
 		const dataDir = join(home, "refused");
 		await mkdir(dataDir, { mode: 0o700 });
-		const failure = { code: "config", problems: [{ path: "/etc/pi/pi.json", at: "/radius", text: "not supported" }] };
+		const failure = {
+			code: "config",
+			problems: [{ path: "/etc/a-pi/pi.json", at: "/radius", text: "not supported" }],
+		};
 		// A stand-in server: the first start reports why it failed and exits; the next one listens.
 		const server = standIn(home, [
 			`process.send({ kind: "start-failed", failure: ${JSON.stringify(failure)} }, () => process.exit(1));`,
@@ -502,12 +505,12 @@ const concurrency = Math.max(2, Math.floor(availableParallelism() / 2));
 describe("the a-pi-roam command", { concurrency }, () => {
 	describe("the supervisor", { concurrency }, supervisorCases);
 
-	it("starts a Pi in the background once, says its port and a fresh owner link (the sign-in plugin's), says it runs, and stops it", async (t) => {
+	it("starts an A-Pi in the background once, says its port and a fresh owner link (the sign-in plugin's), says it runs, and stops it", async (t) => {
 		const { roam } = await homeOf(t);
 		const first = await roam("--port", "0");
 		assert.equal(first.code, 0, first.out);
 		const port =
-			/^Pi Roam on .*, port (\d+)\. Open (http:\/\/127\.0\.0\.1:\d+\/_pi-roam\/sign-in\/owner\/#\S+)$/m.exec(
+			/^A-Pi Roam on .*, port (\d+)\. Open (http:\/\/127\.0\.0\.1:\d+\/_pi-roam\/sign-in\/owner\/#\S+)$/m.exec(
 				first.out,
 			);
 		assert.ok(port !== null, first.out);
@@ -516,12 +519,12 @@ describe("the a-pi-roam command", { concurrency }, () => {
 		const again = new RegExp(`port ${port[1]}\\. Open (\\S+)$`, "m").exec(second.out);
 		assert.ok(again !== null, second.out);
 		assert.notEqual(again[1], port[2]);
-		const status = await roam("status", "--pi", "default");
+		const status = await roam("status", "--a-pi", "default");
 		assert.equal(status.code, 0);
 		assert.match(status.out, /running/);
 		assert.match(status.out, new RegExp(`port\\s+${port[1]}`));
 		assert.match(status.out, /version\s+\d/);
-		// A Pi first started with `--port` is listed (its data folder holds the server's), keeping no port.
+		// An A-Pi first started with `--port` is listed (its data folder holds the server's), keeping no port.
 		assert.match((await roam("list")).out, new RegExp(`default\\s+running\\s+${port[1]}`));
 		assert.equal((await roam("stop")).out.trim(), "stopped");
 		const after = await roam("status");
@@ -529,11 +532,11 @@ describe("the a-pi-roam command", { concurrency }, () => {
 		assert.match(after.out, /not running/);
 	});
 
-	it("gets into a Pi with `a-pi-roam login`: starts it, a fresh link each time, a flag wanted without a terminal", async (t) => {
+	it("gets into an A-Pi with `a-pi-roam login`: starts it, a fresh link each time, a flag wanted without a terminal", async (t) => {
 		const { roam } = await homeOf(t);
 		const link = /^Open (http:\/\/127\.0\.0\.1:\d+\/_pi-roam\/sign-in\/owner\/#\S+)$/m;
 		const stopped = await roam("logout");
-		assert.deepEqual([stopped.code, /not running/.test(stopped.out)], [1, true], "logout starts no Pi");
+		assert.deepEqual([stopped.code, /not running/.test(stopped.out)], [1, true], "logout starts no A-Pi");
 		const first = await roam("login", "--link", "--port", "0");
 		assert.equal(first.code, 0, first.out);
 		const second = await roam("login", "--link");
@@ -550,9 +553,9 @@ describe("the a-pi-roam command", { concurrency }, () => {
 		assert.equal((await roam("status", "--link")).code, 2, "--link is login's only");
 	});
 
-	it("keeps a named Pi's port across starts, lists the Pis and restarts one", async (t) => {
+	it("keeps a named A-Pi's port across starts, lists the A-Pis and restarts one", async (t) => {
 		const { home, roam } = await homeOf(t);
-		const started = await roam("--pi", "two");
+		const started = await roam("--a-pi", "two");
 		assert.equal(started.code, 0, started.out);
 		const port = /port (\d+)\. Open \S+$/m.exec(started.out)?.[1];
 		assert.ok(port !== undefined);
@@ -564,14 +567,14 @@ describe("the a-pi-roam command", { concurrency }, () => {
 		await assert.rejects(access(join(piDirsIn(home, "two").config, "pi.json")), "no pi.json is written");
 		const list = await roam("list");
 		assert.match(list.out, new RegExp(`two\\s+running\\s+${port}`));
-		const restarted = await roam("restart", "--pi", "two");
+		const restarted = await roam("restart", "--a-pi", "two");
 		assert.equal(restarted.code, 0, restarted.out);
 		assert.match(restarted.out, new RegExp(`port ${port}\\. Open \\S+$`, "m"));
-		await roam("stop", "--pi", "two");
+		await roam("stop", "--a-pi", "two");
 		assert.match((await roam("list")).out, new RegExp(`two\\s+stopped\\s+${port}`));
 	});
 
-	it("starts a --dir Pi in the background with all of it in its directory, its log there too, and stops it", async (t) => {
+	it("starts a --dir A-Pi in the background with all of it in its directory, its log there too, and stops it", async (t) => {
 		const { home, roam } = await homeOf(t, "release");
 		const dir = join(home, "elsewhere");
 		// Stopped before the home's own cleanup removes the home, which runs first.
@@ -624,7 +627,7 @@ describe("the a-pi-roam command", { concurrency }, () => {
 		const { home, roam, dataDir } = await homeOf(t, "release");
 		// Spelled out, not taken from `PiDirs.plugins`: their order is what this case checks.
 		const own = join(piDirsIn(home).config, "plugins");
-		const family = join(home, ".config", "pi", "plugins");
+		const family = join(home, ".config", "a-pi", "plugins");
 		// A plugin `<folder>` answering `where` to its command `<folder>.where`, in the plugin root `root`.
 		const plugin = async (root: string, folder: string, where: string) => {
 			await written(join(root, folder, "plugin.json"), manifestOf(`roam-test-${folder}`));
@@ -685,7 +688,7 @@ export default defineFacet((host) => {
 			{ kind: "answered", answer: { kind: "answer", value: [] } },
 			"the family's copy of both is shadowed: no problem the Plugins page would list as not loaded",
 		);
-		// The Pi's own copy gone, an apply loads the family folder's in its place.
+		// The A-Pi's own copy gone, an apply loads the family folder's in its place.
 		await rm(join(own, "both"), { recursive: true });
 		const applied = await roam("apply");
 		assert.equal(applied.code, 0, applied.out);
@@ -717,11 +720,11 @@ export default defineFacet((host) => {
 	});
 
 	// Astra, review of the config paths: under umask 000 the server made the shared plugin root 0777, and every other
-	// Pi's start then refused it.
+	// A-Pi's start then refused it.
 	it("makes a missing plugin root private under the user's own folder, whatever the umask", async (t) => {
 		const { home, roam, env } = await homeOf(t);
 		// The family folder is the person's: a missing root is made only below a folder of theirs that exists.
-		await mkdir(join(home, ".config", "pi"), { recursive: true, mode: 0o700 });
+		await mkdir(join(home, ".config", "a-pi"), { recursive: true, mode: 0o700 });
 		const started = await run(
 			"/bin/sh",
 			["-c", 'umask 000; exec "$0" "$@"', process.execPath, ...COMMAND, "--port", "0"],
@@ -731,10 +734,10 @@ export default defineFacet((host) => {
 			},
 		);
 		assert.match(started.stdout, /port \d+/);
-		const family = join(home, ".config", "pi", "plugins");
+		const family = join(home, ".config", "a-pi", "plugins");
 		assert.equal((await stat(family)).mode & 0o777, 0o700, "the made plugin root is private");
-		assert.equal((await roam("--pi", "other", "--port", "0")).code, 0, "another Pi starts beside it");
-		await roam("stop", "--pi", "other");
+		assert.equal((await roam("--a-pi", "other", "--port", "0")).code, 0, "another A-Pi starts beside it");
+		await roam("stop", "--a-pi", "other");
 	});
 
 	it("says why a start was refused, its config file or folder and reason, also in `a-pi-roam status` once the supervisor gave up", async (t) => {
@@ -756,7 +759,7 @@ export default defineFacet((host) => {
 		const folder = await roam("--port", "0");
 		assert.equal(folder.code, 1, folder.out);
 		const reason = "owned by uid \\d+, mode 777: others may write it";
-		assert.match(folder.out, new RegExp(`${configDir} holds what Pi Roam reads and runs: ${reason}`), "the folder");
+		assert.match(folder.out, new RegExp(`${configDir} holds what A-Pi Roam reads and runs: ${reason}`), "the folder");
 		const foreground = await roam("server", "--port", "0");
 		assert.equal(foreground.code, 1, foreground.out);
 		assert.match(
@@ -811,7 +814,7 @@ export default defineFacet((host) => {
 		assert.match((await roam("config")).out, /^pi\.json$/m);
 	});
 
-	it("installs a folder plugin source with --yes, lists it, refuses an install without a terminal, and on a stopped Pi", async (t) => {
+	it("installs a folder plugin source with --yes, lists it, refuses an install without a terminal, and on a stopped A-Pi", async (t) => {
 		const { roam, home } = await homeOf(t, "release");
 		const folder = join(home, "code", "mine");
 		await mkdir(folder, { recursive: true });
@@ -840,17 +843,17 @@ export default defineFacet((host) => {
 		assert.deepEqual([stopped.code, /not running/.test(stopped.out)], [1, true], stopped.out);
 	});
 
-	it("makes a plugin with `a-pi-roam plugin new`: here with no Pi running, through the running Pi's control plugin installed; never in a plugin root", async (t) => {
+	it("makes a plugin with `a-pi-roam plugin new`: here with no A-Pi running, through the running A-Pi's control plugin installed; never in a plugin root", async (t) => {
 		const { roam, home } = await homeOf(t, "release");
 		const code = join(home, "code");
 		await mkdir(code, { recursive: true });
 		const offline = await roam("plugin", "new", "~/code/first", "--name", "ana.first", "--description", "First.");
 		assert.deepEqual(offline, {
 			code: 0,
-			out: `made ${join(await realpath(code), "first")}\nstart the Pi, then: a-pi-roam plugin install ${join(await realpath(code), "first")}\n`,
+			out: `made ${join(await realpath(code), "first")}\nstart the A-Pi, then: a-pi-roam plugin install ${join(await realpath(code), "first")}\n`,
 		});
 		assert.ok((await readdir(join(code, "first"))).includes("plugin.json"));
-		// The Pi's own root and the family's, made but empty, no Pi data yet: a folder in either is refused, written nowhere.
+		// The A-Pi's own root and the family's, made but empty, no A-Pi data yet: a folder in either is refused, written nowhere.
 		const { plugins } = piDirsIn(home);
 		for (const root of plugins) {
 			await mkdir(root, { recursive: true });
@@ -889,7 +892,7 @@ export default defineFacet((host) => {
 			listed.plugins.some(({ name }) => name === "ana.second"),
 			"the made plugin is loaded",
 		);
-		// The running Pi's sources root: refused through its control plugin as by the command's own check.
+		// The running A-Pi's sources root: refused through its control plugin as by the command's own check.
 		const sources = await roam(
 			"plugin",
 			"new",
@@ -924,29 +927,33 @@ export default defineFacet((host) => {
 		assert.equal((await roam("status", "--name", "ana.x")).code, 2, "plugin new's flags only");
 	});
 
-	it("lists a Pi that runs with no config file at all", async (t) => {
+	it("lists an A-Pi that runs with no config file at all", async (t) => {
 		const { roam, configDir } = await homeOf(t, "release");
 		const started = await roam("--port", "0");
 		assert.equal(started.code, 0, started.out);
 		await assert.rejects(access(join(configDir, "pi.json")), "a start writes no config");
-		assert.match((await roam("list")).out, /^default\s+running\s+\d+/m, "a running Pi is listed without its config");
+		assert.match(
+			(await roam("list")).out,
+			/^default\s+running\s+\d+/m,
+			"a running A-Pi is listed without its config",
+		);
 		await roam("stop");
 		assert.match((await roam("list")).out, /^default\s+stopped\s+8799/m, "stopped, it stays listed: it started once");
 	});
 
-	it("lists the Pis as one JSON object: the text's Pis in its order, their states and ports, none never started", async (t) => {
+	it("lists the A-Pis as one JSON object: the text's A-Pis in its order, their states and ports, none never started", async (t) => {
 		const { home, roam } = await homeOf(t, "release");
 		const running = await roam("--port", "0");
 		assert.equal(running.code, 0, running.out);
 		const port = Number(/port (\d+)\. Open \S+$/m.exec(running.out)?.[1]);
-		const two = await roam("--pi", "two");
+		const two = await roam("--a-pi", "two");
 		assert.equal(two.code, 0, two.out);
 		// The server keeps its picked port before it says it listens; stopped, the list reads it from there.
 		const kept = JSON.parse(await readFile(join(piDirsIn(home, "two").data, "port.json"), "utf8")) as {
 			port?: number;
 		};
-		assert.equal((await roam("stop", "--pi", "two")).out.trim(), "stopped");
-		// A data directory with no config and nothing holding its sockets: a Pi that never started.
+		assert.equal((await roam("stop", "--a-pi", "two")).out.trim(), "stopped");
+		// A data directory with no config and nothing holding its sockets: an A-Pi that never started.
 		await mkdir(join(pisDirsIn(home).data, "never"), { recursive: true, mode: 0o700 });
 		const json = await roam("list", "--json");
 		assert.equal(json.code, 0, json.out);
@@ -970,7 +977,7 @@ export default defineFacet((host) => {
 
 	// Astra, code review: the list read the port by hand from a pi.json the start refuses whole, and named a port the
 	// next start doesn't take.
-	it("lists a stopped Pi's port as its next start takes it: none from a pi.json the reader refuses", async (t) => {
+	it("lists a stopped A-Pi's port as its next start takes it: none from a pi.json the reader refuses", async (t) => {
 		const { home, roam } = await homeOf(t, "release");
 		const dirs = piDirsIn(home, "other");
 		await mkdir(dirs.config, { recursive: true, mode: 0o700 });
@@ -987,9 +994,9 @@ export default defineFacet((host) => {
 		);
 	});
 
-	it("gives a Pi's data directory as its real path once it was accepted, else as built", async (t) => {
+	it("gives an A-Pi's data directory as its real path once it was accepted, else as built", async (t) => {
 		const { home, roam } = await homeOf(t, "release");
-		// The Pis' data folder, a link to a folder elsewhere. "two" is accepted; "bad" too, then fails on its malformed
+		// The A-Pis' data folder, a link to a folder elsewhere. "two" is accepted; "bad" too, then fails on its malformed
 		// picked port; "loose" resolves and is refused (not private), its error naming the real path.
 		const folder = pisDirsIn(home).data;
 		const real = join(home, "real");
@@ -1020,9 +1027,9 @@ export default defineFacet((host) => {
 		assert.ok(refused.includes(`the data directory ${join(real, "loose")} is not private`), refused);
 	});
 
-	// An empty list reads as every Pi gone: only a missing folder is no Pi. A file where the folder goes fails on every
+	// An empty list reads as every A-Pi gone: only a missing folder is no A-Pi. A file where the folder goes fails on every
 	// account (root reads a folder it may not).
-	it("fails the list when it cannot read the Pis' folder, never saying there is no Pi", async (t) => {
+	it("fails the list when it cannot read the A-Pis' folder, never saying there is no A-Pi", async (t) => {
 		const { home, roam } = await homeOf(t, "release");
 		const folder = pisDirsIn(home).data;
 		await mkdir(dirname(folder), { recursive: true, mode: 0o700 });
@@ -1030,8 +1037,8 @@ export default defineFacet((host) => {
 		for (const args of [["list", "--json"], ["list"]]) {
 			const failed = await roam(...args);
 			assert.equal(failed.code, 1, failed.out);
-			assert.match(failed.out, /^a-pi-roam: cannot list the Pis in .*ENOTDIR/m);
-			assert.doesNotMatch(failed.out, /"pis"|no Pi yet/);
+			assert.match(failed.out, /^a-pi-roam: cannot list the A-Pis in .*ENOTDIR/m);
+			assert.doesNotMatch(failed.out, /"pis"|no A-Pi yet/);
 		}
 	});
 
@@ -1039,7 +1046,7 @@ export default defineFacet((host) => {
 	it("gives a diagnostic cut inside a character as well-formed JSON", async (t) => {
 		const { roam, dataDir } = await homeOf(t, "release");
 		await mkdir(dataDir, { recursive: true, mode: 0o700 });
-		// An answer Pi Roam does not understand, quoted in its error cut at 200 UTF-16 units: between the emoji's halves.
+		// An answer A-Pi Roam does not understand, quoted in its error cut at 200 UTF-16 units: between the emoji's halves.
 		const head = '{"kind":"odd","text":"';
 		const answer = { kind: "odd", text: `${"a".repeat(199 - head.length)}\u{1F600} and more` };
 		assert.equal(JSON.stringify(answer).charCodeAt(199), 0xd83d);
@@ -1056,14 +1063,14 @@ export default defineFacet((host) => {
 		assert.equal((await roam("list")).out, `default  unknown  -  ${error}\n`);
 	});
 
-	it("lists no Pi as an empty JSON list", async (t) => {
+	it("lists no A-Pi as an empty JSON list", async (t) => {
 		const { roam } = await homeOf(t, "release");
 		const json = await roam("list", "--json");
 		assert.equal(json.code, 0, json.out);
 		assert.equal(json.out, '{"v":1,"pis":[]}\n');
 	});
 
-	it("turns a plugin off and on with `a-pi-roam plugin`, lists the plugins, and says a stopped Pi switches nothing", async (t) => {
+	it("turns a plugin off and on with `a-pi-roam plugin`, lists the plugins, and says a stopped A-Pi switches nothing", async (t) => {
 		const { home, roam } = await homeOf(t, "release");
 		const dir = join(piDirsIn(home, "default").plugins[0]!, "polls");
 		await mkdir(dir, { recursive: true });
@@ -1103,11 +1110,11 @@ export default defineFacet((host) => {
 	it("refuses a command line it does not understand", async (t) => {
 		const { roam } = await homeOf(t, "release");
 		assert.equal((await roam("bogus")).code, 2);
-		assert.equal((await roam("--pi", "Not A Name")).code, 2);
+		assert.equal((await roam("--a-pi", "Not A Name")).code, 2);
 		assert.equal((await roam("status", "--port", "1")).code, 2);
 		assert.equal((await roam("status", "--wait", "1")).code, 2);
 		assert.equal((await roam("status", "--json")).code, 2);
-		assert.equal((await roam("list", "--json", "--pi", "two")).code, 2);
+		assert.equal((await roam("list", "--json", "--a-pi", "two")).code, 2);
 		assert.equal((await roam("status", "--host", "0.0.0.0")).code, 2, "--host is a start's only");
 		assert.equal((await roam("--host", "192.168.1.5")).code, 2, "loopback or every interface, nothing between");
 		assert.equal((await roam("--host", "::")).code, 2);
@@ -1141,7 +1148,7 @@ export default defineFacet((host) => {
 
 	it("starts with --host and --public-host handed to its server: every interface, the host name admitted, the owner link there too, signing in through it", async (t) => {
 		const { roam } = await homeOf(t);
-		const started = await roam("--port", "0", "--host", "0.0.0.0", "--public-host", "Pi.Example.com:443");
+		const started = await roam("--port", "0", "--host", "0.0.0.0", "--public-host", "A-Pi.Example.com:443");
 		assert.equal(started.code, 0, started.out);
 		const line = /port (\d+) on every IPv4 interface \(0\.0\.0\.0\)\. Open http:\/\/127\.0\.0\.1:\d+(\/\S+)$/m.exec(
 			started.out,
@@ -1230,7 +1237,7 @@ export default defineFacet((host) => {
 		);
 	});
 
-	it("checks a plugin's repository with `a-pi-roam plugin check`, no Pi asked; refuses a verb, words or flags it lacks", async (t) => {
+	it("checks a plugin's repository with `a-pi-roam plugin check`, no A-Pi asked; refuses a verb, words or flags it lacks", async (t) => {
 		const { home, roam } = await homeOf(t);
 		const hello = fileURLToPath(new URL("../examples/hello", import.meta.url));
 		assert.deepEqual(await roam("plugin", "check", hello), { code: 0, out: `${hello}: no findings\n` });
@@ -1240,23 +1247,23 @@ export default defineFacet((host) => {
 		assert.equal((await roam("plugin")).code, 2);
 		assert.equal((await roam("plugin", "bogus")).code, 2);
 		assert.equal((await roam("plugin", "check", hello, "two")).code, 2);
-		assert.equal((await roam("plugin", "check", hello, "--pi", "two")).code, 2);
+		assert.equal((await roam("plugin", "check", hello, "--a-pi", "two")).code, 2);
 		assert.equal((await roam("plugin", "check", hello, "--wait", "1")).code, 2);
 		assert.equal((await roam("plugin", "list", "extra")).code, 2);
 		assert.equal((await roam("status", "--only")).code, 2, "only plugin's verbs take --only");
 		assert.equal((await roam("status", "extra")).code, 2, "only plugin takes words");
-		assert.deepEqual(await readdir(home), [], "no Pi made");
+		assert.deepEqual(await readdir(home), [], "no A-Pi made");
 	});
 
-	it("says where a Pi keeps its files and its plugin roots, as lines and as JSON, and makes none of them", async (t) => {
+	it("says where an A-Pi keeps its files and its plugin roots, as lines and as JSON, and makes none of them", async (t) => {
 		const { home, roam } = await homeOf(t);
 		const { config, plugins, data, state, cache } = piDirsIn(home, "work");
 		const log = serverLog(state);
 		const { sources, copies } = { sources: join(data, "plugin-sources"), copies: join(data, "plugin-copies") };
-		const json = await roam("paths", "--pi", "work", "--json");
+		const json = await roam("paths", "--a-pi", "work", "--json");
 		assert.equal(json.code, 0, json.out);
 		assert.deepEqual(JSON.parse(json.out), { config, plugins, data, state, cache, log, sources, copies });
-		const lines = await roam("paths", "--pi", "work");
+		const lines = await roam("paths", "--a-pi", "work");
 		assert.deepEqual(lines.out.trim().split("\n"), [
 			`config   ${config}`,
 			`plugins  ${plugins[0]}`,
@@ -1283,9 +1290,9 @@ export default defineFacet((host) => {
 		assert.deepEqual(await readdir(home), [], "paths makes nothing");
 	});
 
-	// A Pi in use is never written over: `--from` refuses a data directory that holds anything (below), the restore on
-	// the Pi's page a Pi with sessions (`notNewPi`, the backup plugin's onboarding test).
-	it("restore asks whose backup when a folder holds several Pis', and takes --from or --radius, not both", async (t) => {
+	// An A-Pi in use is never written over: `--from` refuses a data directory that holds anything (below), the restore on
+	// the A-Pi's page an A-Pi with sessions (`notNewPi`, the backup plugin's onboarding test).
+	it("restore asks whose backup when a folder holds several A-Pis', and takes --from or --radius, not both", async (t) => {
 		const { roam, home, env } = await homeOf(t);
 		const folder = join(home, "backups");
 		await mkdir(folder);
@@ -1293,7 +1300,7 @@ export default defineFacet((host) => {
 		try {
 			const remote = new FileSystemSyncRemote(new NodeExecutionEnv({ cwd: folder }), folder);
 			await writer.add(1);
-			// Two Pis' server stores, each with a published history (stand-ins: a restore takes any store).
+			// Two A-Pis' server stores, each with a published history (stand-ins: a restore takes any store).
 			for (const device of ["aaa", "bbb"]) {
 				const body = encodeSnapshot(writer.store.export(context));
 				await remote.putBatch(`server-${device}`, 0, writer.store.lastSeq, device, body, context, {
@@ -1304,53 +1311,53 @@ export default defineFacet((host) => {
 			await writer.close();
 		}
 		// No input to answer with (its stdin ends at once): it names both and ends.
-		const which = await withInput(["restore", "--from", folder, "--pi", "two", "--port", "0"], env, "");
+		const which = await withInput(["restore", "--from", folder, "--a-pi", "two", "--port", "0"], env, "");
 		assert.equal(which.code, 1, which.out);
 		assert.match(which.out, /Restore which:/);
 		assert.match(which.out, /aaa/);
 		assert.match(which.out, /bbb/);
 		assert.match(which.out, /no answer: the input ended/);
-		await roam("stop", "--pi", "two");
+		await roam("stop", "--a-pi", "two");
 		assert.equal((await roam("restore", "--from", folder, "--radius")).code, 2, "a folder or Radius, not both");
 		assert.equal((await roam("status", "--from", folder)).code, 2, "--from is restore's only");
 		assert.equal((await roam("status", "--radius")).code, 2, "--radius is restore's only");
 	});
 
-	it("restore --from never writes over a Pi made before, also one with no session yet", async (t) => {
+	it("restore --from never writes over an A-Pi made before, also one with no session yet", async (t) => {
 		const { roam, home } = await homeOf(t, "release");
 		const folder = join(home, "backups");
 		await backedUpTo(folder);
 		// Started once and stopped: no session, but stores that may hold projects, notes, people and settings.
-		const started = await roam("--pi", "two", "--port", "0");
+		const started = await roam("--a-pi", "two", "--port", "0");
 		assert.equal(started.code, 0, started.out);
-		await roam("stop", "--pi", "two");
-		const used = await roam("restore", "--from", folder, "--pi", "two");
+		await roam("stop", "--a-pi", "two");
+		const used = await roam("restore", "--from", folder, "--a-pi", "two");
 		assert.equal(used.code, 1, used.out);
-		assert.match(used.out, /is not empty: restore --from makes a new Pi only/);
+		assert.match(used.out, /is not empty: restore --from makes a new A-Pi only/);
 	});
 
-	it("restores a Pi a folder backed up and starts it: its port and its owner's sign-in link", async (t) => {
+	it("restores an A-Pi a folder backed up and starts it: its port and its owner's sign-in link", async (t) => {
 		const { roam, home } = await homeOf(t);
 		const folder = join(home, "backups");
 		await backedUpTo(folder);
-		const restored = await roam("restore", "--from", folder, "--pi", "two", "--port", "0");
+		const restored = await roam("restore", "--from", folder, "--a-pi", "two", "--port", "0");
 		assert.equal(restored.code, 0, restored.out);
-		assert.match(restored.out, /restoring… the Pi restarts as the restored one/);
+		assert.match(restored.out, /restoring… the A-Pi restarts as the restored one/);
 		assert.match(restored.out, /port \d+\. Open http:\/\/127\.0\.0\.1:\d+\/_pi-roam\/sign-in\/owner\/#\S+$/m);
-		assert.match((await roam("status", "--pi", "two")).out, /running/);
+		assert.match((await roam("status", "--a-pi", "two")).out, /running/);
 	});
 
-	it("restores through the new Pi: asks where, restarts as the restored one, its owner's link", async (t) => {
+	it("restores through the new A-Pi: asks where, restarts as the restored one, its owner's link", async (t) => {
 		const { home, env } = await homeOf(t);
 		const folder = join(home, "backups");
 		await backedUpTo(folder);
-		// The answers: a folder, then its path; one Pi's backup there, so no question whose.
-		const ran = await withInput(["restore", "--pi", "two", "--port", "0"], env, `1\n${folder}\n`);
+		// The answers: a folder, then its path; one A-Pi's backup there, so no question whose.
+		const ran = await withInput(["restore", "--a-pi", "two", "--port", "0"], env, `1\n${folder}\n`);
 		assert.equal(ran.code, 0, ran.out);
-		assert.match(ran.out, /a new Pi on port \d+/);
-		assert.match(ran.out, /restoring… the Pi restarts as the restored one/);
+		assert.match(ran.out, /a new A-Pi on port \d+/);
+		assert.match(ran.out, /restoring… the A-Pi restarts as the restored one/);
 		assert.match(ran.out, /port \d+\. Open http:\/\/127\.0\.0\.1:\d+\/_pi-roam\/sign-in\/owner\/#\S+$/m);
-		const status = await withInput(["status", "--pi", "two"], env, "");
+		const status = await withInput(["status", "--a-pi", "two"], env, "");
 		assert.match(status.out, /running/);
 	});
 
@@ -1359,14 +1366,14 @@ export default defineFacet((host) => {
 		const folder = join(home, "backups");
 		await backedUpTo(folder);
 		// The answers: a folder on a machine; no Radius sign-in; connect another…, Enter (none connected); then the first
-		// (a fresh Pi's only one: This device); its path.
+		// (a fresh A-Pi's only one: This device); its path.
 		const input = `3\nn\n2\n\n1\n${folder}\n`;
-		const ran = await withInput(["restore", "--pi", "two", "--port", "0"], env, input);
+		const ran = await withInput(["restore", "--a-pi", "two", "--port", "0"], env, input);
 		assert.equal(ran.code, 0, ran.out);
 		assert.match(ran.out, /Which machine:\n {2}1\) \S.*\n {2}2\) connect another…/);
 		assert.match(
 			ran.out,
-			/Connect it in the new Pi: open http:\/\/127\.0\.0\.1:\d+\/_pi-roam\/sign-in\/owner\/#\S+, then/,
+			/Connect it in the new A-Pi: open http:\/\/127\.0\.0\.1:\d+\/_pi-roam\/sign-in\/owner\/#\S+, then/,
 		);
 		assert.match(ran.out, /port \d+\. Open http:\/\/127\.0\.0\.1:\d+\/_pi-roam\/sign-in\/owner\/#\S+$/m);
 	});
@@ -1425,7 +1432,7 @@ export default defineFacet((host) => {
 		);
 	});
 
-	// An agent's `a-pi-roam restart` ends with its session's worker once the server stops: the Pi stayed down.
+	// An agent's `a-pi-roam restart` ends with its session's worker once the server stops: the A-Pi stayed down.
 	it(
 		"restarts though what ran the command is killed once the old server went, as an agent's command is",
 		{
@@ -1480,13 +1487,13 @@ export default defineFacet((host) => {
 		assert.equal((await readFile(log, "utf8")).match(/restart: the old server: stopped/g)?.length, 1, "one stop");
 	});
 
-	it("restarts with --replacing only the server it names: not another, not a stopped Pi", async (t) => {
+	it("restarts with --replacing only the server it names: not another, not a stopped A-Pi", async (t) => {
 		const { roam, pids } = await homeOf(t);
 		assert.equal((await roam("--port", "0")).code, 0);
 		const { pid } = await pids();
 		const other = await roam("restart", "--replacing", String(process.pid));
 		assert.equal(other.code, 1, other.out);
-		assert.match(other.out, /not restarted: process \d+ does not run the Pi any more/);
+		assert.match(other.out, /not restarted: process \d+ does not run the A-Pi any more/);
 		assert.equal((await pids()).pid, pid, "the server runs on");
 		assert.equal((await roam("restart", "--replacing", String(pid))).code, 0);
 		assert.notEqual((await pids()).pid, pid);
@@ -1498,7 +1505,7 @@ export default defineFacet((host) => {
 
 	// Astra, code review: a helper replaced the server started after the one --replacing named, and took a server that had
 	// not answered for a new one.
-	it("hands its helper what it may replace: all that runs the Pi, a server only its supervisor names too, or --replacing alone", async (t) => {
+	it("hands its helper what it may replace: all that runs the A-Pi, a server only its supervisor names too, or --replacing alone", async (t) => {
 		const { roam, dataDir } = await homeOf(t, "release");
 		await mkdir(dataDir, { recursive: true, mode: 0o700 });
 		const targets: unknown[] = [];
@@ -1521,15 +1528,15 @@ export default defineFacet((host) => {
 		assert.deepEqual(targets, [[999_998, 999_999], [999_999]]);
 	});
 
-	// Astra, code review: such a restart went on and replaced whoever answered later, or started a stopped Pi.
-	it("refuses a restart while what runs the Pi does not say who it is (slow)", async (t) => {
+	// Astra, code review: such a restart went on and replaced whoever answered later, or started a stopped A-Pi.
+	it("refuses a restart while what runs the A-Pi does not say who it is (slow)", async (t) => {
 		const { roam, dataDir, log } = await homeOf(t, "release");
 		await mkdir(dataDir, { recursive: true, mode: 0o700 });
 		const silent = await takeSocket(supervisorSocket(dataDir), context);
 		assert.ok(silent.kind === "taken");
 		const refused = await roam("restart").finally(() => silent.socket.release());
 		assert.equal(refused.code, 1, refused.out);
-		assert.match(refused.out, /not restarted: what runs the Pi on .* does not answer/);
+		assert.match(refused.out, /not restarted: what runs the A-Pi on .* does not answer/);
 		assert.ok(!existsSync(log), "no helper ran");
 	});
 
@@ -1544,15 +1551,15 @@ export default defineFacet((host) => {
 		assert.ok(pid !== server.pid && supervisor !== undefined);
 	});
 
-	it("starts a Pi that does not run on a restart, saying so", async (t) => {
+	it("starts an A-Pi that does not run on a restart, saying so", async (t) => {
 		const { roam } = await homeOf(t);
 		const restarted = await roam("restart", "--port", "0");
 		assert.equal(restarted.code, 0, restarted.out);
-		assert.match(restarted.out, /^not running$[\s\S]*^Pi Roam on /m);
+		assert.match(restarted.out, /^not running$[\s\S]*^A-Pi Roam on /m);
 	});
 
 	// Opus, ERNDL-1843 W1 review: a restart started a server its config would refuse.
-	it("refuses to restart while the start would refuse the Pi's config, and leaves the server running", async (t) => {
+	it("refuses to restart while the start would refuse the A-Pi's config, and leaves the server running", async (t) => {
 		const { roam, configDir } = await homeOf(t);
 		const file = join(configDir, "pi.json");
 		await mkdir(configDir, { recursive: true, mode: 0o700 });
@@ -1574,7 +1581,7 @@ export default defineFacet((host) => {
 		const home = await temporaryHome("a-pi-roam-home-");
 		t.after(() => rm(home, { recursive: true, force: true }));
 		const env = envWithHome(home);
-		// The plugins Pi can't run without alone, the chrome's server facet throwing.
+		// The plugins A-Pi can't run without alone, the chrome's server facet throwing.
 		await writeFile(
 			join(copy.app, "plugins", "package.json"),
 			JSON.stringify({ type: "module", chord: { plugins: [...REQUIRED_BUILT_INS] } }),
@@ -1592,7 +1599,7 @@ export default defineFacet((host) => {
 				return { code: failed.code ?? 1, out: `${failed.stdout ?? ""}${failed.stderr ?? ""}` };
 			}
 		};
-		const line = "pi.chrome failed to start, and Pi can't run without it";
+		const line = "pi.chrome failed to start, and A-Pi can't run without it";
 		const started = await copied("start", "--port", "0");
 		assert.equal(started.code, 1, started.out);
 		assert.ok(started.out.includes(line), started.out);
@@ -1623,7 +1630,7 @@ export default defineFacet((host) => {
 		assert.equal(kept?.failure.code, "plugins", JSON.stringify(kept));
 		assert.ok(
 			kept?.failure.problems.some(
-				({ text }) => text.includes(shipped) && text.includes("lists none of Pi's plugins"),
+				({ text }) => text.includes(shipped) && text.includes("lists none of A-Pi's plugins"),
 			),
 			JSON.stringify(kept),
 		);
@@ -1631,9 +1638,9 @@ export default defineFacet((host) => {
 
 	it("refuses to restart onto a checkout the server would not start on, before it stops anything", async (t) => {
 		const copy = await copyApp();
-		// Its own directory, which the Pi's teardown removes once the Pi stopped.
+		// Its own directory, which the A-Pi's teardown removes once the A-Pi stopped.
 		const dataDir = await temporaryHome("a-pi-roam-unbuilt-");
-		// The copy goes after the Pi's teardown, which stops it with the copy's command.
+		// The copy goes after the A-Pi's teardown, which stops it with the copy's command.
 		const pi = await supervisedPi(t, copy.command, dataDir, 60_000).finally(() => t.after(() => copy.remove()));
 		const before = await pi.serverPid();
 		const refused = (why: RegExp) => (error: { stderr?: string }) => {
@@ -1876,7 +1883,7 @@ export default defineFacet((host) => {
 	// Windows only: there another process may hold a channel's pipe name (local-pipe.ts); a POSIX socket is proven by
 	// its file.
 	it(
-		"says a holder that could not prove it is this Pi's by its code in the JSON, its label in the text",
+		"says a holder that could not prove it is this A-Pi's by its code in the JSON, its label in the text",
 		{
 			skip: process.platform !== "win32",
 		},
@@ -1894,12 +1901,12 @@ export default defineFacet((host) => {
 			const supervisor = await said();
 			assert.match(
 				supervisor.text,
-				/^default\s+supervisor's pipe held by a process that could not prove it is this Pi's\s/m,
+				/^default\s+supervisor's pipe held by a process that could not prove it is this A-Pi's\s/m,
 			);
 			assert.deepEqual(supervisor.codes, [{ name: "default", state: "supervisorUnproven" }]);
 			await unprovenHolder(t, serverSocket(dataDir));
 			const server = await said();
-			assert.match(server.text, /^default\s+held by a process that could not prove it is this Pi's server\s/m);
+			assert.match(server.text, /^default\s+held by a process that could not prove it is this A-Pi's server\s/m);
 			assert.deepEqual(server.codes, [{ name: "default", state: "unproven" }]);
 		},
 	);
@@ -1978,9 +1985,9 @@ export default defineFacet((host) => {
 		assert.ok(alive(stale.pid!), "the pid answered while the server's ask was under way was not signalled");
 	});
 
-	// Astra, review round 2 (S2): of two `a-pi-roam` started at once on an empty Pi, the one whose supervisor lost the
+	// Astra, review round 2 (S2): of two `a-pi-roam` started at once on an empty A-Pi, the one whose supervisor lost the
 	// socket to the other's said "the server did not start".
-	it("starts once when two `a-pi-roam` start the Pi at once; both print its port", async (t) => {
+	it("starts once when two `a-pi-roam` start the A-Pi at once; both print its port", async (t) => {
 		const { roam } = await homeOf(t, "release");
 		const both = await Promise.all([roam("--port", "0"), roam("--port", "0")]);
 		const ports = both.map(({ code, out }) => {
@@ -2112,7 +2119,7 @@ export default defineFacet((host) => {
 	});
 
 	// An apply is the control plugin's command over the socket.
-	it("applies the changed plugins with `a-pi-roam apply`, and fails on a Pi that does not run", async (t) => {
+	it("applies the changed plugins with `a-pi-roam apply`, and fails on an A-Pi that does not run", async (t) => {
 		const { roam } = await homeOf(t);
 		assert.equal((await roam("apply")).code, 1);
 		assert.equal((await roam("--port", "0")).code, 0);
@@ -2174,7 +2181,7 @@ export default defineFacet((host) => {
 
 /**
  * Another process's hold of the pipe of the channel `path` (Windows), until the case ends: it answers each nonce with a
- * proof made of no key, beside a key file it did not write, so it never proves it is this Pi's.
+ * proof made of no key, beside a key file it did not write, so it never proves it is this A-Pi's.
  */
 async function unprovenHolder(t: TestContext, path: string): Promise<void> {
 	const sockets = new Set<Socket>();

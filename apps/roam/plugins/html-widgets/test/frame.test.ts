@@ -3,7 +3,7 @@
 // widget's own address as `widget` in an error (one error, one text, however often the widget opens); `frame` answers
 // a one-time address of the version for the calling person's sign-in (refused without one, and for a version the widget
 // doesn't have); the route answers the framed HTML under the widget's own CSP (sandboxed with scripts, no same origin,
-// framed only by the Pi's page, and by the Radius shell around it when a relay names one), once per address, 403 for a
+// framed only by the A-Pi's page, and by the Radius shell around it when a relay names one), once per address, 403 for a
 // person without Read and 400 for a malformed address. The bridge says when it listens, runs the code its parent
 // sends (from its parent only) and posts the answer as JSON; `pi.send` posts a value and settles as its parent says;
 // `pi.presence` hands its watchers who has the widget open (once its parent posted it) and sends this frame's value at most every 100 ms, the latest
@@ -293,7 +293,7 @@ async function signedIn(who: Person): Promise<Person & { readonly signIn: SignIn
 	return { ...who, signIn };
 }
 
-/** Runs `fn` with the widget held in Pi as `who` on the server. */
+/** Runs `fn` with the widget held in A-Pi as `who` on the server. */
 function as<T>(
 	who: PiRoamPrincipal,
 	fn: (ref: Reference<typeof WidgetKind.contract>, ctx: Ctx<PiRoamPrincipal>) => Promise<T>,

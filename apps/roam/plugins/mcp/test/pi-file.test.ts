@@ -1,8 +1,8 @@
-// This Pi's and its administrator's mcp.json kept as MCP server things (`pi-file.ts`), on a test server reading real
-// files (its data directory is the Pi's config folder; a device policy folder of the test's own): an HTTP entry is a
-// kept server in Pi, its document written at the make; a changed address keeps the id and signs out, the same address
+// This A-Pi's and its administrator's mcp.json kept as MCP server things (`pi-file.ts`), on a test server reading real
+// files (its data directory is the A-Pi's config folder; a device policy folder of the test's own): an HTTP entry is a
+// kept server in A-Pi, its document written at the make; a changed address keeps the id and signs out, the same address
 // keeps the sign-in (across an unrelated edit, a rename and a layer change); removed it goes, added again it comes back
-// under the same id; an admin entry wins over the Pi's of the same name and, removed, hands the id to the Pi's; the wire
+// under the same id; an admin entry wins over the A-Pi's of the same name and, removed, hands the id to the A-Pi's; the wire
 // can't change a kept server's address (`keptField`); a folder relative on This device and a name longer than a key are
 // refused; under `make: "listed"` the administrator's entries are declared and kept; a policy refusal names its source;
 // a stdio folder is placed once, the make committing what the keeper placed; a file that can't be read holds its
@@ -61,7 +61,7 @@ afterEach(async () => {
 	}
 });
 
-/** Writes this Pi's mcp.json (`servers` as its `mcpServers`), or the administrator's with `where`. */
+/** Writes this A-Pi's mcp.json (`servers` as its `mcpServers`), or the administrator's with `where`. */
 async function write(servers: Readonly<Record<string, JsonValue>>, where: "pi" | "admin" = "pi"): Promise<void> {
 	const folder = where === "pi" ? server.dataDir : admin;
 	await mkdir(folder, { recursive: true });
@@ -108,8 +108,8 @@ const keptOf = async (thing: ThingId) => (await server.host.get(Things, {}, cont
 const stored = async (thing: ThingId) =>
 	(await server.host.get(McpStore, {}, context)).servers.get(thing as never, context);
 
-describe("this Pi's mcp.json", () => {
-	it("keeps an HTTP entry as a server in Pi, its document written at the make", async () => {
+describe("this A-Pi's mcp.json", () => {
+	it("keeps an HTTP entry as a server in A-Pi, its document written at the make", async () => {
 		await write({ linear: { url: "https://mcp.linear.example/mcp" } });
 		const report = await checked();
 		assert.equal(recordOf(report, "linear")?.status, "applied");
@@ -372,7 +372,7 @@ describe("this Pi's mcp.json", () => {
 		assert.notEqual(await keptOf(thing), null);
 	});
 
-	it("an admin entry wins over the Pi's of the same name; removed, the Pi's takes over the same id", async () => {
+	it("an admin entry wins over the A-Pi's of the same name; removed, the A-Pi's takes over the same id", async () => {
 		await write({ linear: { url: "https://pi.example/mcp" } });
 		await write({ linear: { url: "https://admin.example/mcp" } }, "admin");
 		const report = await checked();

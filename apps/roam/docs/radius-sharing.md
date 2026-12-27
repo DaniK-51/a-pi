@@ -1,10 +1,10 @@
-# Sharing a A-Pi through Radius
+# Sharing an A-Pi through Radius
 
-How people other than the owner reach a A-Pi through Radius: invite links that work from anywhere, Radius accounts that
+How people other than the owner reach an A-Pi through Radius: invite links that work from anywhere, Radius accounts that
 see the A-Pi they were given a role on, and access that ends in Radius the moment it ends in the A-Pi. Radius stays
 optional: without it everything here falls back to the A-Pi's own address, as today. The Radius side of this work is
 `plans/plan-a-pi-sharing.md` in the Radius repository; the two are built and landed together. A-Pi Roam connects with a new
-host protocol, `a-pi-server.host.v6`, which selects this model at Radius; a host on v5 (the
+host protocol, `pi-server.host.v6`, which selects this model at Radius; a host on v5 (the
 a-pi-env agent) keeps Radius's email shares and Radius-held invites.
 
 Built: steps 1 to 4 of "Build order" (the A-Pi's Radius addresses, `PublicAddresses`, absolute invite links and Copy
@@ -80,7 +80,7 @@ The relay's answer to the host link's upgrade already carries forward templates 
   gateway: `shellOf`), where Radius signs the reader in; opened outside the shell, the origin signs no one in. Only a
   gateway with no shell known falls back to the origin.
 - `x-radius-join-url: https://radius.earendil.com/j/<handle>`, the start of every invite link. The handle is short,
-  random and the A-Pi's own: it stays across reconnects, and a A-Pi registered again under another account gets a new
+  random and the A-Pi's own: it stays across reconnects, and an A-Pi registered again under another account gets a new
   one, which ends the old links.
 
 The radius plugin keeps both with the registration they belong to (`remote.ts`, the `remote` document), so
@@ -88,7 +88,7 @@ they hold across reconnects and restarts and go with a new server id; they are t
 remote access is on and the A-Pi signed in to Radius (whether the link is up at this moment or not). The things layer
 offers one place to ask for them, the registry `PublicAddresses` (`/v1/server`, one contribution of each kind, best
 first): the radius plugin's is the `relay` address (`{ kind: "relay", base, joinUrl }`) and ranks before the public
-address plugin's `host` address (its first host name, as https), so a A-Pi with both hands out its Radius address. Every
+address plugin's `host` address (its first host name, as https), so an A-Pi with both hands out its Radius address. Every
 address A-Pi Roam hands to someone else is made from the first:
 
 - `Workspace.invite` answers `<join url>/<id>.<secret>` for a relay's, `<host origin>/_pi-roam/invite/#<id>.<secret>`
@@ -96,7 +96,7 @@ address A-Pi Roam hands to someone else is made from the first:
 - The Copy link command for a workspace or thing starts at the A-Pi's public base,
   read through `PublicBase` (`/v1`, one object for everyone) by `usePublicHref` (`/v1/web`); under a framing
   host's link base the host's address is kept. `usePublicHref` answers `undefined` until `PublicBase` answered, and
-  Copy link is offered only then: a link made before could name the page's loopback address on a A-Pi that has a
+  Copy link is offered only then: a link made before could name the page's loopback address on an A-Pi that has a
   Radius one. Only an answer of `null` (no public base) makes it the page's own.
 - A dragged link (a coding rail row's, a sent mention chip's) takes the same public base once `usePublicHref`
   answers a function; before, the drag carries the page's own address rather than wait.
@@ -121,14 +121,14 @@ token, only carries it.
 
 ## Which A-Pi a link opens
 
-A person may open a A-Pi in the Mac app instead of the browser through a deep link that names the A-Pi by its id at its
+A person may open an A-Pi in the Mac app instead of the browser through a deep link that names the A-Pi by its id at its
 relay and the route of its page: `<bundle id>://open/<a-pi id>/<route>?<query>`, as
-`com.earendil.a-pi-roam://open/01a27dfb-…/at/w/<ws>?app=pi.coding.app` (the dev app's `com.earendil.a-pi-roam.dev://…`).
+`com.earendil.pi-roam://open/01a27dfb-…/at/w/<ws>?app=pi.coding.app` (the dev app's `com.earendil.pi-roam.dev://…`).
 Whoever makes the link (an "Open in A-Pi" button) knows the id; for Radius it is the A-Pi's server id, which the A-Pi
 makes itself (`remote.ts`, `serverOf`). The app doesn't read the id: it asks the A-Pi it runs (its command channel)
 which A-Pi that is, and each relay plugin answers for the ids it knows. The registry `PiRelays` (`/v1/server`, the things
 layer's) holds every relay plugin's `PiRelay`
-(today `lookUp`, given the id alone; opening a A-Pi and listing a relay's Pis join it later), asked in plugin order as
+(today `lookUp`, given the id alone; opening an A-Pi and listing a relay's A-Pis join it later), asked in plugin order as
 Chord's `Authenticators`: the first answer wins, a relay that throws (also before it makes its promise) is reported
 and skipped, and none is started once the lookup is cancelled. A route that is no page's is `notClaimed` before any
 relay is asked: its path segments are read decoded, as Chord's router decodes each before it routes, and none may be
@@ -138,12 +138,12 @@ first may not be the base's (`_pi-roam`, `_p4`); the query and fragment may hold
 answering plugin's declared name; a plugin naming another relay is its own responsibility (plugins are the owner's
 code).
 
-The host bridge's server command `a-pi-look-up` asks it. Its arguments are exactly `{ "a-pi": "<id>", "route": "<route>" }`:
+The host bridge's server command `pi-look-up` asks it. Its arguments are exactly `{ "pi": "<id>", "route": "<route>" }`:
 the id of letters, digits, `.`, `_` and `-`, 1 to 128 characters; the route a path from `/` (no second `/` after it, no
-space), with its query and fragment, at most 8192 characters. It answers, as JSON (the app opens a A-Pi at the route
+space), with its query and fragment, at most 8192 characters. It answers, as JSON (the app opens an A-Pi at the route
 it asked with):
 
-- `{ "kind": "a-pi", "relay": "pi.radius", "a-pi": { "gateway", "organization", "server" } }`: the A-Pi as `radius-pis`
+- `{ "kind": "pi", "relay": "pi.radius", "pi": { "gateway", "organization", "server" } }`: the A-Pi as `radius-pis`
   names it (the app keys its windows on the three);
 - `{ "kind": "notClaimed" }`: no relay knows the id, or the route is no page's (a plugin's route, `/x/<plugin>/…`, is
   a page's);
@@ -152,7 +152,7 @@ it asked with):
 - `{ "kind": "unreachable", "relay": "pi.radius" }`: the relay's id, but Radius could not be asked for the listing (it
   failed, or answered a failure or an answer of another shape): the app opens nothing and logs it.
 
-The radius plugin knows the Pis its sign-in's listing has (`a-pi-relay.ts`, `GET /v1/a-pi/servers`, as `radius-pis` lists
+The radius plugin knows the A-Pis its sign-in's listing has (`pi-relay.ts`, `GET /v1/pi/servers`, as `radius-pis` lists
 them): the owner's own and those shared with the owner, in any organization; an id listed twice names the first
 listed (the owner's own come first). A UUID the listing doesn't have (also while Radius offers the account no A-Pi) is
 not known to it, and passes on to the next relay (`notClaimed` when none knows it), as does any id that is no UUID,
@@ -247,7 +247,7 @@ admission.
 **The owner.** The invite sheet shows one link: the Radius join link with remote access on, else one at the A-Pi's host
 name, else the local one with its note. Giving a roster member a role in the people picker is the whole of sharing with
 them; Radius lists the A-Pi in
-their account and, the first time they enter `users`, emails them (Radius does; a A-Pi without Radius emails no one).
+their account and, the first time they enter `users`, emails them (Radius does; an A-Pi without Radius emails no one).
 All people and a person's sheet show how each person comes in: Radius account, link without an account, or local.
 
 **A person with a Radius identity.** "Shared with you" in their Radius account lists the A-Pi by its name and its
@@ -272,15 +272,15 @@ work.
 | things layer (`src/things`) | invites, persons, roles | the invite address from `PublicAddresses` when one is contributed; which A-Pi an id at a relay names from `PiRelays`; a server-side live query of the persons who have a role at a live place |
 | sign-in plugin | the invite page, redemption, identities, sign-ins | `RelayedIdentities`: Rule 2, signing in a relayed identity's person, redeeming for a relayed identity (`SignInFlow.personOf`); the invite page takes its token from the path too; `SignIns.rows.ofProvider` |
 | base | the page's stable files | the fonts and tokens served under `INVITE_PATH` too, for the link pages there |
-| radius plugin | host link, cortex protocol, roster sync, access report | contributes to both registries (`remote-identities.ts`); follows its provider's identities (`SignInFlow.identities`), `RolePersons` and the admissions' sign-ins (`SignIns.rows.ofProvider`) for the report (`access-report.ts`); adds `x-radius-admit` (`remote-http.ts`); contributes its `PiRelay` to `PiRelays`, for its server ids (`a-pi-relay.ts`); `remote-sign-in.ts` went |
-| host bridge plugin | the desktop apps' channel | the server command `a-pi-look-up`, which asks `PiRelays` ("Which A-Pi a link opens") |
+| radius plugin | host link, cortex protocol, roster sync, access report | contributes to both registries (`remote-identities.ts`); follows its provider's identities (`SignInFlow.identities`), `RolePersons` and the admissions' sign-ins (`SignIns.rows.ofProvider`) for the report (`access-report.ts`); adds `x-radius-admit` (`remote-http.ts`); contributes its `PiRelay` to `PiRelays`, for its server ids (`pi-relay.ts`); `remote-sign-in.ts` went |
+| host bridge plugin | the desktop apps' channel | the server command `pi-look-up`, which asks `PiRelays` ("Which A-Pi a link opens") |
 | Chord | `HttpRelay` (which relay verified a request, its origin) | nothing |
 
 **`PublicAddresses`** (base registry, one contribution of each kind, best first): a relay's `{ kind: "relay", base,
 joinUrl }` (where a copied address of a page starts and where its invite links start), then a host name's `{ kind:
 "host", origin }`.
 
-**`PiRelays`** (base registry, every contribution kept): the relays Pis are reached through; each relay plugin's
+**`PiRelays`** (base registry, every contribution kept): the relays A-Pis are reached through; each relay plugin's
 `PiRelay` answers for the A-Pi ids it knows (as Chord's `Authenticators`: the first answer in plugin order wins, a relay
 that throws is reported and skipped), and a route that is no page's is `notClaimed` ("Which A-Pi a link opens").
 
@@ -329,7 +329,7 @@ invite and sign-in tests pass with the radius plugin absent.
 
 Both sides build against this; a change here changes both.
 
-- **Host link:** subprotocol `a-pi-server.host.v6` (A-Pi Roam offers only v6), query `join_prefix=/_pi-roam/invite/` beside
+- **Host link:** subprotocol `pi-server.host.v6` (A-Pi Roam offers only v6), query `join_prefix=/_pi-roam/invite/` beside
   `name`, `bridge`, `channel_tickets`, `replace`. The upgrade answer carries `x-radius-origin`,
   `x-radius-join-url` and the forward templates.
 - **Channel principals** (`connection_open`): `{ kind: "user", id, organization_id, email?, joining?: true }`,
@@ -375,5 +375,5 @@ Each step lands on its own, with the Radius step it needs.
 - End sign-ins for a person with a Radius identity ends their A-Pi Roam sign-ins, but a view cookie still valid signs them
   in again. Taking roles is what cuts them off. Enough, or should the Radius principal carry when its cookie was issued,
   so A-Pi Roam can refuse cookies older than the last End sign-ins?
-- The proposed names: `PublicAddresses`, `PiRelays` (with `PiRelay`, `PiLookUp`), `a-pi-look-up`,
+- The proposed names: `PublicAddresses`, `PiRelays` (with `PiRelay`, `PiLookUp`), `pi-look-up`,
   `RelayedIdentities`, the principal tags, `x-radius-join-url` and `__leave`.

@@ -41,9 +41,9 @@ export type ShareWorld = {
 	by(): { readonly kind: "person"; readonly person: PagePerson["person"] };
 	/** The session's agents as a party. */
 	agents(): { readonly kind: "agent"; readonly session: ReturnType<typeof sessionOf> };
-	/** A place named `name` right below `parent` (Pi when left out), made by the owner. */
+	/** A place named `name` right below `parent` (A-Pi when left out), made by the owner. */
 	place(name: string, parent?: WorkspaceId): Promise<WorkspaceId>;
-	/** A place right below Pi where the session's agents have role `role`. */
+	/** A place right below A-Pi where the session's agents have role `role`. */
 	placeWithAgents(name: string, role: Rung): Promise<WorkspaceId>;
 	/** A new person with role `role` at `at` (none: no role). */
 	someone(name: string, at?: WorkspaceId, role?: Rung): Promise<PagePerson>;

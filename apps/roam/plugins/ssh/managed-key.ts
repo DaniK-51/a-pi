@@ -1,9 +1,9 @@
-// A key Pi makes for an SSH host: an ed25519 key pair made in memory.
+// A key A-Pi makes for an SSH host: an ed25519 key pair made in memory.
 // The private key is unencrypted (the vault encrypts it); nothing touches the disk: the caller vaults it and clears it.
 
 import { generateKeyPairSync, randomBytes } from "node:crypto";
 
-/** A key pair Pi made: the private key's bytes (OpenSSH format) and the public key's `authorized_keys` line. */
+/** A key pair A-Pi made: the private key's bytes (OpenSSH format) and the public key's `authorized_keys` line. */
 export type ManagedKey = { readonly privateKey: Uint8Array; readonly publicKey: string };
 
 /** Makes a new ed25519 key pair, its comment `comment` (shown in `authorized_keys` and `ssh-add -l`). */

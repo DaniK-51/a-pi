@@ -10,7 +10,7 @@
 // "inviteGroup", the groups an invite from here may join (`inviteGroupRows`): whole lists the World keeps live
 // (`pickerList`, asked again by every commit that changes who is present anywhere, the page filtering by words).
 // The sessions' agents (`agentsList`) are a live World view too, but paged on the wire (tens of thousands in a team):
-// found from the caller's own places (the agents' rows on the workspaces on their paths from Pi and below them), never
+// found from the caller's own places (the agents' rows on the workspaces on their paths from A-Pi and below them), never
 // by walking every session, offered all at once over those rows (`agents-offer.ts`: no walk per place of the
 // caller's); newest first, or by folded name from what is searched; a name searched matches only the agents the
 // reader may name (an agent offered but not named is in the list unsearched only: its session's name is no field the
@@ -208,7 +208,7 @@ type AgentFilter = { readonly prefix: string; readonly parent?: WorkspaceId };
 /**
  * The agents `source`'s caller is offered, whole for the World's view (paged on the wire), and an agent's row by key
  * (a session active patches it; a session made, removed or renamed is a presence change, which asks the list whole):
- * candidates are the agents with a role row on a workspace on the caller's places' paths from Pi or below them (a row
+ * candidates are the agents with a role row on a workspace on the caller's places' paths from A-Pi or below them (a row
  * on a thing never makes its party present at a workspace: none is read), so a session outside the caller's reach is
  * never read; a query matches named sessions by title or, without a parent filter, by workspace name; offered as
  * `AccessRules.offers` offers, decided for all of them at once over those rows (`offeredAgents`: no walk per place of
@@ -229,7 +229,7 @@ export function agentsList(r: ListReads, source: AgentsSource, counted: () => vo
 
 /**
  * The role rows and elevations (as Admin rows) of the agents whose session the list may show (`sessionLine`), on the
- * workspaces on `roots`' paths from Pi (a row above a root comes down to it) and below them, by party key, with each
+ * workspaces on `roots`' paths from A-Pi (a row above a root comes down to it) and below them, by party key, with each
  * one's session line. Counted: `counted`, each agent's session line read (once an agent, however many rows it has).
  */
 function agentGrants(

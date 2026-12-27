@@ -34,7 +34,7 @@ import { mcpUrl, signedInForFile, workerReports } from "./mcp-case.node.ts";
 /** A part's route: none. */
 const NO_ROUTE = { value: undefined, inner: [], go: () => {}, replace: () => {} };
 
-/** Where a case's part is: the session, the Pi's MCP files and This device. */
+/** Where a case's part is: the session, the A-Pi's MCP files and This device. */
 type World = {
 	readonly page: ComponentPage;
 	readonly session: WorkspaceId;
@@ -44,7 +44,7 @@ type World = {
 	reports(status: FileStatus): Promise<void>;
 };
 
-/** The owner's page, nothing drawn yet: the session "Session" in Pi, its MCP files the Pi's own. */
+/** The owner's page, nothing drawn yet: the session "Session" in A-Pi, its MCP files the A-Pi's own. */
 async function opened(options: Omit<ComponentPageOptions, "address"> = {}): Promise<World> {
 	const { page, session } = await worldPage(
 		{ as: "owner", builtIns: ["things", "auth", "mcp"], ...options },
@@ -169,8 +169,8 @@ describe("the MCP files' sheets", () => {
 
 	it("two refusals with the same name expand independently, without a sheet or history step", async () => {
 		const both = [
-			{ path: "/home/anna/.config/pi/mcp.json", server: "x" },
-			{ path: "/work/.pi/mcp.json", server: "x" },
+			{ path: "/home/anna/.config/a-pi/mcp.json", server: "x" },
+			{ path: "/work/.a-pi/mcp.json", server: "x" },
 		];
 		const world = await opened();
 		const { page, files, session } = world;
@@ -202,7 +202,7 @@ describe("the MCP files' sheets", () => {
 	});
 
 	it("follows a focused refusal to its server row but leaves focus elsewhere alone", async () => {
-		const path = "/work/.pi/mcp.json";
+		const path = "/work/.a-pi/mcp.json";
 		const world = await opened();
 		const { page, files, session } = world;
 		await world.reports(
@@ -397,7 +397,7 @@ describe("a server by URL in the MCP files' part", () => {
 const sets = (page: ComponentPage) =>
 	page.calls.log.filter(({ method }) => method === "set").map(({ args }) => args[0]);
 
-/** The Pi's MCP files' page for an Editor of the Pi, who loses that later, with the project "Project" below it. */
+/** The A-Pi's MCP files' page for an Editor of the A-Pi, who loses that later, with the project "Project" below it. */
 async function sources() {
 	const { page, project } = await worldPage(
 		{ as: "outsider", builtIns: ["things", "auth", "mcp"] },
@@ -469,8 +469,8 @@ describe("the mcp.json sources", () => {
 		);
 		const home = await page.screen.findByRole("checkbox", { name: "The machine's file" });
 		const local = await page.screen.findByRole("checkbox", { name: "The project's file" });
-		assert.ok(home.closest("label")?.textContent?.includes("~/.config/pi/mcp.json"));
-		assert.ok(local.closest("label")?.textContent?.includes(".pi/mcp.json"));
+		assert.ok(home.closest("label")?.textContent?.includes("~/.config/a-pi/mcp.json"));
+		assert.ok(local.closest("label")?.textContent?.includes(".a-pi/mcp.json"));
 		assert.deepEqual(states.at(-1), { kind: "ready", input: { machineFile: true, projectFile: false } });
 		await page.user.click(home);
 		await page.user.click(local);

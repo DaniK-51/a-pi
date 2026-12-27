@@ -1,9 +1,9 @@
 // How the app reaches the Pi it shows (ERNDL-1085, "Connecting"): the channel answers the Pi's origin, and a one-time
 // owner link when the window has to sign in anew (WindowState: `Redeeming`, only when the web view keeps no sign-in or
 // the Pi refused it). The channel never signs in itself: the window redeems the link in a document of the Pi
-// (PageSignIn), as Pi Roam's own link page does, so the sign-in is the web view's, named by its user agent. The app
-// never starts or stops a Pi. The default Pi on this PC answers over Pi Roam's command channel (`LocalPiChannel.cs`)
-// once Pi Roam made its data directory, else the app's stand-in (`Pi/StandInChannel.cs`); the channel to a remote Pi
+// (PageSignIn), as A-Pi Roam's own link page does, so the sign-in is the web view's, named by its user agent. The app
+// never starts or stops a Pi. The default Pi on this PC answers over A-Pi Roam's command channel (`LocalPiChannel.cs`)
+// once A-Pi Roam made its data directory, else the app's stand-in (`Pi/StandInChannel.cs`); the channel to a remote Pi
 // comes beside them (ERNDL-1088, its Windows part ERNDL-1227): the window's model (PageModel) knows the channel by this
 // interface only.
 namespace Pi.Core;
@@ -25,7 +25,7 @@ public interface IPiChannel
 	Task<Uri> ConnectAsync(CancellationToken cancellation);
 
 	/// <summary>
-	/// A fresh one-time owner link of the Pi (Pi Roam's form: <c>/_pi-roam/sign-in/owner/#&lt;token&gt;</c> on its
+	/// A fresh one-time owner link of the Pi (A-Pi Roam's form: <c>/_pi-roam/sign-in/owner/#&lt;token&gt;</c> on its
 	/// origin), which signs a browser in: never logged. Throws when the Pi gives
 	/// none. Cancelled through <paramref name="cancellation"/> when the window closes.
 	/// </summary>

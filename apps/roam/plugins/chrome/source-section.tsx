@@ -1,6 +1,6 @@
 // A plugin source on the Plugins page (target §21, "Plugin sources"): its Source section, shown in its plugins' own
 // view and in the sheet of a source with no plugin to show it (installing, failed, missing, refused, needing another
-// Pi Roam version). The section says the source's label, the version running, whether it is pinned, where it is listed,
+// A-Pi Roam version). The section says the source's label, the version running, whether it is pinned, where it is listed,
 // the other plugins it holds, what it asks for when that differs from what runs, how it stands and its last update
 // check; its acts are Update to the version that check found, Retry (after a failure, a folder come back, a change not
 // on disk yet) and Remove (a source added here only: pi.json's is the file's to edit, the device policy's can't be). A

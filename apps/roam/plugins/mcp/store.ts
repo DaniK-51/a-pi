@@ -4,7 +4,7 @@
 // meanwhile is refused. The alias names the server's tools only: a sign-in is the thing's, whatever its alias.
 //
 // `setTransport` is the one write of a live transport change, whoever asks (a person over the wire, a sign-in source,
-// the keeper of this Pi's `mcp.json`): it never makes a document (`make` does), writes nothing for the same transport,
+// the keeper of this A-Pi's `mcp.json`): it never makes a document (`make` does), writes nothing for the same transport,
 // and the keeper's write commits only while the file's state it decided from is the current one.
 //
 // Device policy judges what a server runs as a fact of its thing's row (target §4, "Policy"): a change is marked
@@ -65,7 +65,7 @@ import { mcpPlugin } from "./plugin.ts";
 
 /**
  * Who writes a live transport change: a caller (a person over the wire, a sign-in source following its address) or the
- * keeper of this Pi's `mcp.json`, with the generation of the file's state it decided from.
+ * keeper of this A-Pi's `mcp.json`, with the generation of the file's state it decided from.
  */
 export const McpWriter = union([
 	obj({ kind: lit("caller") }),
@@ -160,7 +160,7 @@ export const McpStore = mcpPlugin.local("store", {
 		forget: method(obj({ server: McpServerId, tokens: arr(str()) })),
 		/** Removes MCP server `server`'s data. Safe to repeat. */
 		clear: method(obj({ server: McpServerId })),
-		/** Every MCP server's id (a Pi's few: its sweep at activation reads them all). */
+		/** Every MCP server's id (an A-Pi's few: its sweep at activation reads them all). */
 		ids: method(obj({}), arr(McpServerId)),
 	},
 });
@@ -169,7 +169,7 @@ export const McpStore = mcpPlugin.local("store", {
 export function serveStore(host: FacetHost<PiRoamPrincipal>): void {
 	host.serve(McpStore, (_params, self) => {
 		const servers = self.document(Servers);
-		// This Pi's mcp.json: its keeper's writes are fenced by the generation they were decided from.
+		// This A-Pi's mcp.json: its keeper's writes are fenced by the generation they were decided from.
 		const file = configFile(self, McpFile);
 		const policy = policySnapshot(self);
 		const kinds = self.registry(ThingKinds);

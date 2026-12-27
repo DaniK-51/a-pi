@@ -18,7 +18,7 @@ import {
 
 const context = BACKGROUND_CONTEXT;
 
-// A signal kind: a name, a version, and a a-pi-schema schema of a JSON value. Deliveries are checked against it.
+// A signal kind: a name, a version, and an a-pi-schema schema of a JSON value. Deliveries are checked against it.
 const Greeting = defineSignal({ name: "example.greeting", version: 1, schema: obj({ text: str() }) });
 
 // A task that first does some work, then sleeps until a greeting arrives under the key "hello".

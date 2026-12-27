@@ -33,7 +33,7 @@ export const SessionInbox = agentToAgentPlugin.remote("inbox", {
 });
 
 /**
- * The place an agent network's thing lives at, as the note names it: its id, its workspace kind (Pi's is Global in the
+ * The place an agent network's thing lives at, as the note names it: its id, its workspace kind (A-Pi's is Global in the
  * reader's words, `useNames().place`) and its name.
  */
 const NetworkPlace = obj({ workspace: WorkspaceId, kind: KindName, name: str() });

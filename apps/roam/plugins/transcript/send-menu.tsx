@@ -1,5 +1,5 @@
 // Send with its menu of Steer and Queue (Max's Composer spec, "Sending while the agent works"), and with chat mode the
-// other way (Send to Pi, Send to people).
+// other way (Send to A-Pi, Send to people).
 
 import type { SendTo, WhenBusy } from "@danik-51/a-pi-roam/v1/sessions";
 import { ContextMenu, useMessages, usePopup } from "@danik-51/a-pi-roam/v1/web";
@@ -17,7 +17,7 @@ const OTHER_KEYS = { steer: ["Enter"], queue: ["Alt", "Enter"], other: ["Ctrl", 
 
 /**
  * Send, which steers, with its menu: `sendAs` sends the message as the item picked asks; with chat mode, an item sends
- * it to `other`, the other way from the mode's (Send to Pi, Send to people).
+ * it to `other`, the other way from the mode's (Send to A-Pi, Send to people).
  */
 export function SendMenu({
 	sendAs,

@@ -1,6 +1,6 @@
 // The forward tools' cards (`tool-cards.tsx`) in a page (`test/coding-page.tsx`, the ports plugin's real page facet) at a
 // desktop's width, in Deploy fix's transcript with a script written into its conversation by its worker as Durable writes a
-// settled one (`test/plugins/transcript-answer`), a build box in Pi whose forwards the test carrier keeps
+// settled one (`test/plugins/transcript-answer`), a build box in A-Pi whose forwards the test carrier keeps
 // (`test/plugins/ports-carrier`): the script's open is a row of its own after the script, its forward looked up as the
 // reader (the session's agents' forward of that port): its name and Open (its address); once the forward is closed the card
 // shows it as closed, its name and port with no links. In the whole page (`tool-cards.test.ts`): the phone's run

@@ -1,6 +1,6 @@
 // The AGENTS.md files store (`pi.prompt.agents-files-store`): each thing's switches, one document keyed by its id.
 // All on until first written. Never listed, sorted or searched, so a document, not a table. It checks no caller: the
-// things layer admits them; each write passes the lock check in its commit (the files may lock Pi's switches).
+// things layer admits them; each write passes the lock check in its commit (the files may lock A-Pi's switches).
 
 import { type FacetHost, keyed, method, obj, type PiRoamPrincipal } from "@danik-51/a-pi-roam/v1";
 import { checkLocks, policySnapshot } from "@danik-51/a-pi-roam/v1/server";

@@ -1,4 +1,4 @@
-// Home's provider choice (`provider-choice.tsx`), the first run's "Pi needs a model to work", in a page: a common
+// Home's provider choice (`provider-choice.tsx`), the first run's "A-Pi needs a model to work", in a page: a common
 // provider's row pressed starts its browser sign-in, and while it waits on the provider's page the row says so with
 // Cancel until the attempt has the provider's address; then Auth's steps under the row show it as a link with
 // "Waiting for you to sign in…" under it, the row keeping Cancel: the way there where the host or the browser refused

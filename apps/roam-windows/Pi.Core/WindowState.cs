@@ -22,7 +22,7 @@
 //   Shown          the page is on screen; a navigation away from it may be under way
 //   Fallback       what happened, with Reload, and Show anyway where a document of the Pi is there
 //
-// Signing in follows Pi Roam (owner, 2026-12-04): the web view keeps one sign-in per Pi in its origin's storage, as a
+// Signing in follows A-Pi Roam (owner, 2026-12-04): the web view keeps one sign-in per Pi in its origin's storage, as a
 // browser does, and reuses it while `/_pi-roam/signed-in` accepts it; it redeems an owner link only when none is kept
 // or the kept one is refused, then loads the window's last known route (`Route`; the Pi's root when there is none). One
 // sign-in at a time: a `SignInStarted` while one is under way changes nothing. The app has one window, so no other
@@ -582,7 +582,7 @@ public sealed record WindowMachine(WindowState State, bool Recovered, string? Ro
 	string? Learned(string? route) => Known(route) ?? Route;
 
 	/// <summary>
-	/// <paramref name="route"/> if the window may load it after a sign-in: not under Pi Roam's own prefixes
+	/// <paramref name="route"/> if the window may load it after a sign-in: not under A-Pi Roam's own prefixes
 	/// (<see cref="PageSignIn.OwnPrefixes"/>), which only the app's own steps use (as written: an escaped spelling is a
 	/// page's route); else none.
 	/// </summary>

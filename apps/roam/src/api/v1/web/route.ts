@@ -53,7 +53,7 @@ export type AppChoice = Extract<Face, { readonly kind: "app" }>;
 
 /**
  * Where the page is: home (`/`, the app `?app=` names, `undefined` while it names none, and the app's piece), a target
- * at its path (every workspace id from Pi down to `target.workspace`, the last) in a face with its piece, a target by
+ * at its path (every workspace id from A-Pi down to `target.workspace`, the last) in a face with its piece, a target by
  * its ids alone (`at`: an arrival address, resolved on arrival, in a face, with `from`, the app the link was made in,
  * and its piece), or an address that is none of these (two choices among `?app=`, `?view=` and `?from=`, a Settings
  * face of a person or a group, which have none, and an arrival address no link writes). `stray`: the Settings face
@@ -293,7 +293,7 @@ function targetNamed(
 }
 
 /**
- * The address of `target` at `path` (every workspace id from Pi down to `target.workspace`) in `face` (its Settings
+ * The address of `target` at `path` (every workspace id from A-Pi down to `target.workspace`) in `face` (its Settings
  * face, an app, a view, or nothing named) with `piece` after it.
  */
 export function targetPath(

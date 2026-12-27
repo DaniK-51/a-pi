@@ -15,7 +15,7 @@ import { onlyBuiltIns } from "./support.ts";
 import { warmWorkers } from "./worker-cache.ts";
 
 describe("warmWorkers", () => {
-	it("links only workers to a folder of the run; one Pi's close leaves the other's cache", async (t) => {
+	it("links only workers to a folder of the run; one A-Pi's close leaves the other's cache", async (t) => {
 		const root = await mkdtemp(join(tmpdir(), "a-pi-roam-caches-"));
 		t.after(() => rm(root, { recursive: true, force: true }));
 		const a = join(root, "a");

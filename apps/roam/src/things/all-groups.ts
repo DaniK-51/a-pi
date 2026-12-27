@@ -1,4 +1,4 @@
-// Every group in the Pi as the owners' All groups lists it (`AllGroups`, target §10, §20 "This Pi").
+// Every group in the A-Pi as the owners' All groups lists it (`AllGroups`, target §10, §20 "This A-Pi").
 // Whole and live: the World asks it again when a group, a member, a name or a workspace changes. One pass over the
 // groups' cache and a keyed read of each one's members: no walk of anything else.
 
@@ -12,7 +12,7 @@ import type { Computed } from "./world-rows.ts";
 /** Which All groups list: for whom (an owner; the object admits no one else). */
 export type AllGroupsSource = { readonly asker: Caller };
 
-/** Every group in the Pi with its manager and its members' count (see the file's head). */
+/** Every group in the A-Pi with its manager and its members' count (see the file's head). */
 export function allGroups(r: ListReads, _source: AllGroupsSource): Computed<PiGroupRow> {
 	const rows: PiGroupRow[] = [];
 	for (const { group, name, managedBy } of r.c.groups.rows()) {

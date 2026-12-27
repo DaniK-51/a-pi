@@ -1,6 +1,6 @@
 // A workspace's Settings face's place-wide parts (`workspace-settings.tsx`; target §20) in a browser, on the real
-// store: Delete behind its question, then the place above shows; Pi's This Pi for its owners alone, and no Move,
-// Archive or Delete at Pi. Each object the face reads held once (counted from the frames the page sends): in a component
+// store: Delete behind its question, then the place above shows; A-Pi's This A-Pi for its owners alone, and no Move,
+// Archive or Delete at A-Pi. Each object the face reads held once (counted from the frames the page sends): in a component
 // test (`settings-manage.component.test.tsx`, ERNDL-1768). Skipped without `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 
 import assert from "node:assert/strict";
@@ -9,7 +9,7 @@ import { BROWSER_SKIP, pageWorld } from "@danik-51/a-pi-roam/v1/testing";
 import { press, THINGS_PROBE } from "../../../test/page-tools.ts";
 import { FACE, inPi } from "./share-page.ts";
 
-describe("a workspace's Settings: Delete and This Pi", { skip: BROWSER_SKIP }, () => {
+describe("a workspace's Settings: Delete and This A-Pi", { skip: BROWSER_SKIP }, () => {
 	it("a workspace's Delete asks first, then the place above shows", async () => {
 		const w = await pageWorld({ plugins: [THINGS_PROBE] });
 		try {
@@ -27,7 +27,7 @@ describe("a workspace's Settings: Delete and This Pi", { skip: BROWSER_SKIP }, (
 		}
 	});
 
-	it("Pi's face: This Pi for its owners alone; no Move, Archive or Delete there", async () => {
+	it("A-Pi's face: This A-Pi for its owners alone; no Move, Archive or Delete there", async () => {
 		const owner = await pageWorld({ plugins: [THINGS_PROBE], as: "owner" });
 		try {
 			await owner.probe("settings", { w: owner.pi });
@@ -50,7 +50,7 @@ describe("a workspace's Settings: Delete and This Pi", { skip: BROWSER_SKIP }, (
 			await inPi(editor);
 			await editor.probe("settings", { w: editor.pi });
 			await editor.shows(`${FACE} [data-things-manage]`);
-			assert.ok(await editor.gone("[data-things-this-pi]"), "This Pi is its owners'");
+			assert.ok(await editor.gone("[data-things-this-pi]"), "This A-Pi is its owners'");
 		} finally {
 			await editor.close();
 		}

@@ -1,4 +1,4 @@
-// The servers of the machine's `mcp.json` under a lock on Pi's MCP files from the Pi's own `pi.json`, across a reload
+// The servers of the machine's `mcp.json` under a lock on A-Pi's MCP files from the A-Pi's own `pi.json`, across a reload
 // of the mcp plugin's worker facet while a session works (a copy of the plugin edited and applied, `kindE2E`, the
 // harness given the new facet; This device's real environment in a folder of the case's own): locked off, the file's
 // server stops; after the reload, none starts again and a script still runs; the lock turned to on, its tools answer
@@ -45,11 +45,11 @@ describe("an mcp.json server under a lock, across a reload of the mcp worker fac
 			// This device resolves `~` with the home of the process.
 			process.env.HOME = join(folder, "home");
 			const pids = join(folder, "pids");
-			await mkdir(join(folder, "home/.config/pi"), { recursive: true });
+			await mkdir(join(folder, "home/.config/a-pi"), { recursive: true });
 			await mkdir(pids);
 			await mkdir(join(folder, "work"));
 			const fake = { command: process.execPath, args: [PROGRAM, "--pids", pids] };
-			await writeFile(join(folder, "home/.config/pi/mcp.json"), JSON.stringify({ mcpServers: { fake } }));
+			await writeFile(join(folder, "home/.config/a-pi/mcp.json"), JSON.stringify({ mcpServers: { fake } }));
 			const e = await kindE2E(["mcp"], context, [TEST_MODEL_PROVIDER], {
 				leaveOut: harnessBuiltIns(),
 				bases: "installed",
@@ -84,7 +84,7 @@ describe("an mcp.json server under a lock, across a reload of the mcp worker fac
 						() => script(`return { result: await tools.mcp__fake__echo({ text: "hi" }) };`),
 						(answer) => !answer.isError,
 					);
-				/** Locks Pi's MCP files with the machine's file `on`. */
+				/** Locks A-Pi's MCP files with the machine's file `on`. */
 				const lock = (on: boolean) =>
 					writeFile(
 						join(t.dataDir, "pi.json"),

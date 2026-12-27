@@ -29,7 +29,7 @@ describe("the built-in provider list", () => {
 		);
 	});
 
-	it("has no provider named as a compatible endpoint's provider type: its rows never meet a a-pi-ai provider's", () => {
+	it("has no provider named as a compatible endpoint's provider type: its rows never meet an a-pi-ai provider's", () => {
 		assert.equal(
 			builtinProviders().some((provider) => provider.id === COMPATIBLE_TYPE),
 			false,

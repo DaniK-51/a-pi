@@ -7,13 +7,13 @@
 // to last an hour or a day works for every request for its path within it, then not, and ends with its sign-in; the link
 // check closes a link it signed in whose sign-in ended, and leaves other authenticators' links alone.
 //
-// Their part of a restore's carry-over, on Pi Roam's real servers: a new Pi (its owner signed in by the owner link and
-// through Radius, another person signed in too) and a restored Pi, whose owner is another person:
-// - the new Pi exports its owner's sign-ins only, each without its token, under an id made at each export; with none
+// Their part of a restore's carry-over, on A-Pi Roam's real servers: a new A-Pi (its owner signed in by the owner link and
+// through Radius, another person signed in too) and a restored A-Pi, whose owner is another person:
+// - the new A-Pi exports its owner's sign-ins only, each without its token, under an id made at each export; with none
 //   it exports nothing;
-// - applied on the restored Pi, the browser's token signs in as the restored owner, under their name; the owner link's
+// - applied on the restored A-Pi, the browser's token signs in as the restored owner, under their name; the owner link's
 //   identity is the restored owner's, Radius's stays; another person's sign-in is not carried;
-// - applying again changes nothing; an id another person's sign-in holds on the restored Pi stays theirs;
+// - applying again changes nothing; an id another person's sign-in holds on the restored A-Pi stays theirs;
 // - the carry-over applies first (stage `browser`); a record that is no list of sign-ins fails its schema (the backup
 //   plugin drops it);
 // - the browser's reconnect right after the restart (`/_pi-roam/signed-in`, with its token from before the restore)
@@ -26,9 +26,9 @@
 //
 // One world for the cases on sign-ins: each makes persons and sign-ins of its own and reads only the closes asked
 // during it. A case that reloads the plugin, changes its store, moves the clock past a sign-in's 400 days or counts
-// the idle routine's timers has a world of its own. A carry-over case that reads a Pi's whole state (an export, the
-// restored owner's sign-ins, a carry-over file, a restart) makes Pis of its own; the others share one new Pi and one
-// restored Pi, each reading only the sign-ins and persons it made there.
+// the idle routine's timers has a world of its own. A carry-over case that reads an A-Pi's whole state (an export, the
+// restored owner's sign-ins, a carry-over file, a restart) makes A-Pis of its own; the others share one new A-Pi and one
+// restored A-Pi, each reading only the sign-ins and persons it made there.
 
 import assert from "node:assert/strict";
 import { createHook } from "node:async_hooks";
@@ -435,7 +435,7 @@ async function apply(t: TestServer, record: unknown): Promise<void> {
  * `t`'s vault key (which lives outside the data directory, so a restore keeps it).
  */
 async function carry(t: TestServer, record: unknown): Promise<void> {
-	// Sealing needs Pi's vault, made as the server starts.
+	// Sealing needs A-Pi's vault, made as the server starts.
 	const vault = await t.host.get(OneThing, { kind: FileVaultKind.name }, context);
 	await until(vault.thing, (thing) => thing !== "", within("the server's vault", context));
 	const sealed = await t.host.root(async (ctx) => {
@@ -461,7 +461,7 @@ async function issueOn(t: TestServer, who: PersonId, name: string, provider: str
 	return signIns.issue({ person: who, name, provider, subject, label: "a browser", kind: "browser" }, context);
 }
 
-/** Runs `test` on a new Pi and a restored one, both closed after. */
+/** Runs `test` on a new A-Pi and a restored one, both closed after. */
 async function withPis(test: (fresh: TestServer, restored: TestServer) => Promise<void>): Promise<void> {
 	const fresh = await testServer({}, context);
 	try {
@@ -504,11 +504,11 @@ describe("the owner's sign-ins carried over a restore", () => {
 			const record = await exported(fresh);
 			assert.ok(record !== null);
 			const signIns = await restored.host.get(SignIns, {}, context);
-			assert.equal(await signIns.verify(browser.token, context), null, "unknown on the restored Pi before");
+			assert.equal(await signIns.verify(browser.token, context), null, "unknown on the restored A-Pi before");
 			await apply(restored, record);
 			await apply(restored, record);
 			const restoredOwner = await ownerOf(restored);
-			assert.notEqual(restoredOwner.person, owner.person, "the two Pis' owners are two persons");
+			assert.notEqual(restoredOwner.person, owner.person, "the two A-Pis' owners are two persons");
 			assert.deepEqual(await signIns.verify(browser.token, context), {
 				kind: "person",
 				person: restoredOwner.person,
@@ -659,7 +659,7 @@ describe("the owner's sign-ins carried over a restore", () => {
 		});
 	});
 
-	describe("on one new Pi and one restored Pi", () => {
+	describe("on one new A-Pi and one restored A-Pi", () => {
 		let fresh: TestServer | undefined;
 		let restored: TestServer | undefined;
 
@@ -676,10 +676,10 @@ describe("the owner's sign-ins carried over a restore", () => {
 			}
 		});
 
-		/** Runs `test` on the two Pis the cases share. */
+		/** Runs `test` on the two A-Pis the cases share. */
 		const onPis = (test: (fresh: TestServer, restored: TestServer) => Promise<void>) => test(fresh!, restored!);
 
-		it("leave an id another person's sign-in holds on the restored Pi to them", async () => {
+		it("leave an id another person's sign-in holds on the restored A-Pi to them", async () => {
 			await onPis(async (fresh, restored) => {
 				const other = await person(restored, { name: "Bea" }, context);
 				const theirs = await issueOn(restored, other.person, "Bea", "invite", "bea");
