@@ -128,16 +128,16 @@ describe("the daemons a release carries", () => {
 		const env = await envWithDaemons(t);
 		assert.deepEqual(await missingDaemons(env), []);
 		await writeFile(join(env, "bin", file("linux-arm64")), "");
-		await chmod(join(env, "bin", file("darwin-x64")), 0o644);
+		await chmod(join(env, "bin", file("windows-arm64")), 0o644);
 		// An install keeps a packed file's mode: one its owner (or a group or others) can't run fails there.
 		await chmod(join(env, "bin", file("android-x64")), 0o641);
-		await chmod(join(env, "bin", file("darwin-arm64")), 0o710);
+		await chmod(join(env, "bin", file("android-arm64")), 0o710);
 		// npm pack leaves a link out of `files`, even one to a runnable daemon.
 		await rename(join(env, "bin", file("windows-x64")), join(env, "real.exe"));
 		await symlink(join(env, "real.exe"), join(env, "bin", file("windows-x64")));
 		assert.deepEqual(
 			await missingDaemons(env),
-			[file("linux-arm64"), file("android-x64"), file("darwin-arm64"), file("darwin-x64"), file("windows-x64")],
+			[file("linux-arm64"), file("android-arm64"), file("android-x64"), file("windows-x64"), file("windows-arm64")],
 			"an empty, a partly executable and a linked daemon are missing",
 		);
 	});

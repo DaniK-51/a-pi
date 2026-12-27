@@ -66,15 +66,14 @@ export async function workspaceDependencies(
 
 /**
  * Every system a-pi-env ships a daemon for, as its `bin/` names them: a released A-Pi Roam deploys them to SSH machines, so
- * its a-pi-env package must carry all of them (`build-binaries.yml`'s `publish-npm` checks the same list).
+ * its a-pi-env package must carry all of them (`build-binaries.yml`'s `publish-npm` checks the same list). No darwin:
+ * `env-daemons.yml` builds no macOS daemon, so macOS is not a supported remote machine for now.
  */
 export const DAEMON_SYSTEMS = [
 	"linux-x64",
 	"linux-arm64",
 	"android-arm64",
 	"android-x64",
-	"darwin-arm64",
-	"darwin-x64",
 	"windows-x64",
 	"windows-arm64",
 ] as const;

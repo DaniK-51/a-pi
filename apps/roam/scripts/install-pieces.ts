@@ -141,8 +141,6 @@ export function nodePins(text: string): NodePins {
 export const DAEMON_SYSTEMS = [
 	"android-arm64",
 	"android-x64",
-	"darwin-arm64",
-	"darwin-x64",
 	"linux-arm64",
 	"linux-x64",
 	"windows-arm64",

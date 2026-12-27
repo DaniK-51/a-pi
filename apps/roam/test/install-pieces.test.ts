@@ -116,8 +116,6 @@ describe("the pins", () => {
 		assert.deepEqual(DAEMON_SYSTEMS.map(daemonPath), [
 			"a-pi-env-android-arm64/a-pi-env",
 			"a-pi-env-android-x64/a-pi-env",
-			"a-pi-env-darwin-arm64/a-pi-env",
-			"a-pi-env-darwin-x64/a-pi-env",
 			"a-pi-env-linux-arm64/a-pi-env",
 			"a-pi-env-linux-x64/a-pi-env",
 			"a-pi-env-windows-arm64/a-pi-env.exe",
