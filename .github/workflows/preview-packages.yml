@@ -1,3 +1,10 @@
+# DISABLED FOR THIS FORK (a-pi), kept whole and close to the upstream file on purpose. The fork publishes its
+# releases to npm (registry.npmjs.org, scope @danik-51) and has no preview registry of its own: pkg.earendil.com
+# accepts earendil's repositories only and refused every run here with 403 "Repository owner not allowed". The
+# triggers are disabled (`on:` below is manual-only) and every job's `if` needs one of the disabled events, so the
+# workflow never starts on its own and a manual dispatch runs nothing, failing nothing. Re-enable the triggers only
+# together with a preview registry of our own.
+#
 # Publishes the preview packages that CI packed for main, for release tags and for PRs from branches of this repo to
 # pkg.earendil.com, moving the `main` or `pr-<number>` ref, and deletes a PR's ref when its branch is deleted. A
 # release tag (v1.2.3) is released there: its packages are kept for good under the tag, and the `latest` ref moves to
@@ -11,13 +18,15 @@
 name: Preview packages
 
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
+  # Manual-only for this fork (the note at the top of this file); the upstream triggers below stay commented out.
+  workflow_dispatch: {}
+  # workflow_run:
+  #   workflows: [CI]
+  #   types: [completed]
   # Merging deletes the PR's branch (the repo setting "Automatically delete head branches"). A PR closed without
   # deleting its branch keeps its ref until pkg.earendil.com expires it. Not pull_request_target: GitHub blocks it in
   # public repos by default, and cleanup concerns only this repo's branches, whose deletion is a `delete` event.
-  delete:
+  # delete:
 
 permissions: {}
 
