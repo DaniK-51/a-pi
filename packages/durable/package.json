@@ -1,6 +1,6 @@
 {
 	"name": "@danik-51/a-pi-durable",
-	"version": "1.11.1",
+	"version": "1.11.2",
 	"description": "Durable conversation, task, and document runtime for A-Pi",
 	"type": "module",
 	"main": "./dist/index.js",
@@ -183,12 +183,12 @@
 		"node": ">=22.19.0"
 	},
 	"dependencies": {
-		"@danik-51/chord": "1.11.1",
-		"@danik-51/a-pi-ai": "1.11.1",
-		"@danik-51/a-pi-codemode": "1.11.1",
+		"@danik-51/chord": "1.11.2",
+		"@danik-51/a-pi-ai": "1.11.2",
+		"@danik-51/a-pi-codemode": "1.11.2",
 		"@earendil-works/pi-images": "0.1.1",
-		"@danik-51/a-pi-schema": "1.11.1",
-		"@danik-51/a-pi-telemetry": "1.11.1",
+		"@danik-51/a-pi-schema": "1.11.2",
+		"@danik-51/a-pi-telemetry": "1.11.2",
 		"@silvia-odwyer/photon": "0.3.3",
 		"diff": "8.0.4"
 	},
