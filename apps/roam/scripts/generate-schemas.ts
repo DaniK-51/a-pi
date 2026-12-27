@@ -31,17 +31,18 @@ const SCHEMAS: Readonly<Record<string, Schema>> = {
 	"a-pi-roam-keys.schema.json": withSchemaKey(StoredChangesSchema),
 };
 
-/** The schemas' published name on pi.dev (`$id`): the original pi.dev names, while the files here carry ours. */
-function publishedName(file: string): string {
-	return file.replace(/^a-pi-roam/, "pi-roam");
-}
-
 /** The schemas' files, by name, as this script writes them. */
 export function renderSchemas(): ReadonlyMap<string, string> {
 	const rendered = new Map<string, string>();
 	for (const [file, schema] of Object.entries(SCHEMAS)) {
 		const text = JSON.stringify(
-			{ $schema: DRAFT, $id: `${SCHEMA_BASE}/${publishedName(file)}`, $comment: GENERATED, ...schema },
+			{
+				$schema: DRAFT,
+				// The schemas' published name on pi.dev (`$id`): the original pi.dev names, while the files here carry ours.
+				$id: `${SCHEMA_BASE}/${file.replace(/^a-pi-roam/, "pi-roam")}`,
+				$comment: GENERATED,
+				...schema,
+			},
 			null,
 			2,
 		);
