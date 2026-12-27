@@ -184,7 +184,7 @@ describe.skipIf(process.platform === "win32")("a-pi-env agent", () => {
 			expect(relay.tokenRequests.at(-1)).toMatchObject({ code, name: "test machine", server_id: relay.serverId });
 			expect(result.stderr).toContain("nohup");
 			expect(result.stderr).not.toContain("No user service manager");
-			const binary = join(state, "bin", "pi-env");
+			const binary = join(state, "bin", "a-pi-env");
 			expect(statSync(binary).mode & 0o111).not.toBe(0);
 			expect(readFileSync(binary).equals(readFileSync(daemon))).toBe(true);
 			const config = JSON.parse(readFileSync(join(state, "agent.json"), "utf8"));
@@ -330,7 +330,7 @@ describe.skipIf(process.platform === "win32")("a-pi-env agent", () => {
 			});
 		});
 
-		it("serves a a-pi-env session over an env channel", async () => {
+		it("serves an a-pi-env session over an env channel", async () => {
 			const connection = new Connection({ command: [process.execPath, bridge, relay.clientUrl("owner")] });
 			cleanups.push(() => connection.close());
 			const info = await connection.info();
@@ -464,7 +464,7 @@ describe.skipIf(process.platform === "win32")("a-pi-env agent", () => {
 		it("answers the owner's requests to the machine's own origin with 404", async () => {
 			const result = await relay.http({ principal: OWNER, path: "/" });
 			expect(result.status).toBe(404);
-			expect(result.body.toString()).toBe("This machine runs pi-env without Pi.\n");
+			expect(result.body.toString()).toBe("This machine runs a-pi-env without A-Pi.\n");
 			expect((await relay.http({ principal: MEMBER, path: "/" })).closed).toBe(1008);
 		});
 	});
@@ -969,7 +969,7 @@ describe.skipIf(process.platform === "win32")("a-pi-env agent", () => {
 		let dir: string;
 		let version: string;
 		const config = () => JSON.parse(readFileSync(join(dir, "agent.json"), "utf8")) as Record<string, unknown>;
-		const binary = () => join(dir, "bin", "pi-env");
+		const binary = () => join(dir, "bin", "a-pi-env");
 		const install = async (...args: string[]) => {
 			const result = await cli(["install", "--state", dir, "--no-service", ...args]);
 			expect(result.code, result.stderr).toBe(0);
@@ -985,7 +985,7 @@ describe.skipIf(process.platform === "win32")("a-pi-env agent", () => {
 			fake = await new FakeRelay().start();
 			cleanups.push(() => fake.close());
 			dir = stateDir();
-			version = (await cli(["--version"])).stdout.trim().replace(/^pi-env /, "");
+			version = (await cli(["--version"])).stdout.trim().replace(/^a-pi-env /, "");
 		});
 
 		it("records who installed it and the binary's version, and keeps both", async () => {

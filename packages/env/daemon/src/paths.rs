@@ -100,7 +100,7 @@ pub fn ignored_variables(
             let value = base(platform, var(name), || default.clone());
             (value != default).then(|| {
                 format!(
-                    "{name} is {value}, but pi-env keeps its files below {default} whatever it says, so that every shell and service finds them"
+                    "{name} is {value}, but a-pi-env keeps its files below {default} whatever it says, so that every shell and service finds them"
                 )
             })
         })
@@ -232,7 +232,7 @@ mod tests {
         let named: Vec<String> = ignored_variables(Platform::Posix, "/home/ada", &moved);
         assert_eq!(named.len(), 2, "{named:?}");
         assert!(named[0].starts_with(
-            "XDG_DATA_HOME is /srv/share, but pi-env keeps its files below /home/ada/.local/share"
+            "XDG_DATA_HOME is /srv/share, but a-pi-env keeps its files below /home/ada/.local/share"
         ));
         assert!(named[1].starts_with("XDG_STATE_HOME is /srv/state, "));
         for (name, platform, var) in [

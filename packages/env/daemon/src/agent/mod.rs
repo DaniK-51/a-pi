@@ -1,4 +1,4 @@
-//! `pi-env agent` and its setup commands (docs/agent.md): a machine enrolled with Radius that serves pi-env sessions
+//! `a-pi-env agent` and its setup commands (docs/agent.md): a machine enrolled with Radius that serves pi-env sessions
 //! and port forwards to its owner through the relay, kept running by a user service.
 //!
 //! - `install`: copy this binary into the data directory, enroll, and install and start the service.
@@ -48,29 +48,29 @@ use std::sync::{Arc, Mutex};
 
 const DEFAULT_GATEWAY: &str = "https://radius.pi.dev";
 
-/// The setup commands and their options; installers look for an option here to learn whether this pi-env has it.
+/// The setup commands and their options; installers look for an option here to learn whether this a-pi-env has it.
 pub const USAGE: &str = "usage:
-  pi-env install [--gateway URL] [--code CODE | --code-stdin] [--name NAME] [--state DIR] [--no-service]
+  a-pi-env install [--gateway URL] [--code CODE | --code-stdin] [--name NAME] [--state DIR] [--no-service]
                  [--service-name NAME] [--managed-by NAME] [--force]
-  pi-env enroll [--gateway URL] [--code CODE | --code-stdin] [--name NAME] [--state DIR]
-  pi-env agent [--state DIR]
-  pi-env status [--state DIR]
-  pi-env uninstall [--state DIR] [--keep-state] [--keep-registration] [--force]
-  pi-env paths [--state DIR] [--json]";
+  a-pi-env enroll [--gateway URL] [--code CODE | --code-stdin] [--name NAME] [--state DIR]
+  a-pi-env agent [--state DIR]
+  a-pi-env status [--state DIR]
+  a-pi-env uninstall [--state DIR] [--keep-state] [--keep-registration] [--force]
+  a-pi-env paths [--state DIR] [--json]";
 
-/// Run `pi-env <command> <args>`; returns the exit code.
+/// Run `a-pi-env <command> <args>`; returns the exit code.
 pub fn main(command: &str, args: &[String]) -> i32 {
     let options = match Options::parse(command, args) {
         Ok(options) => options,
         Err(error) => {
-            eprintln!("pi-env {command}: {error}\n{USAGE}");
+            eprintln!("a-pi-env {command}: {error}\n{USAGE}");
             return 2;
         }
     };
     // The agent logs them instead: a service's stderr goes nowhere one looks.
     if command != "agent" {
         for warning in ignored_variables(&options.state) {
-            eprintln!("pi-env: warning: {warning}");
+            eprintln!("a-pi-env: warning: {warning}");
         }
     }
     let result = match command {
@@ -90,7 +90,7 @@ pub fn main(command: &str, args: &[String]) -> i32 {
     match result {
         Ok(()) => 0,
         Err(error) => {
-            eprintln!("pi-env {command}: {error}");
+            eprintln!("a-pi-env {command}: {error}");
             1
         }
     }
@@ -312,7 +312,7 @@ fn enroll_command(options: &Options) -> Result<(), String> {
         && let Some(pid) = service::running_agent(&options.state)
     {
         return Err(format!(
-            "an agent runs with this state (pid {pid}): stop it first, or use pi-env install, which restarts it"
+            "an agent runs with this state (pid {pid}): stop it first, or use a-pi-env install, which restarts it"
         ));
     }
     let config = enroll(options)?;
@@ -428,7 +428,7 @@ fn install_nothing(options: &Options, mut config: AgentConfig) -> Result<(), Str
     Ok(())
 }
 
-/// What `install` did with the binary at `<data>/bin/pi-env`.
+/// What `install` did with the binary at `<data>/bin/a-pi-env`.
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Binary {
     Replaced,
@@ -445,7 +445,7 @@ impl Binary {
 }
 
 /// Whether `install` replaces the installed binary, whose version is `installed`: when there is none or its version is
-/// unknown, when this one is newer, or with `force`. Never with an older or the same version, so two pi-envs on one
+/// unknown, when this one is newer, or with `force`. Never with an older or the same version, so two a-pi-envs on one
 /// machine (an app and a checkout, say) do not keep replacing each other's binary; and never by itself.
 fn replaces_binary(state: &State, installed: Option<&str>, force: bool) -> bool {
     let target = state.binary();
@@ -504,7 +504,7 @@ fn ordered(version: &str) -> (Vec<u64>, u64) {
     (numbers, build)
 }
 
-/// Copy the running binary to `<state>/bin/pi-env` when `replaces_binary` says so, through a new file: a running
+/// Copy the running binary to `<state>/bin/a-pi-env` when `replaces_binary` says so, through a new file: a running
 /// binary is never written over.
 fn copy_binary(state: &State, installed: Option<&str>, force: bool) -> Result<Binary, String> {
     if !replaces_binary(state, installed, force) {
@@ -647,7 +647,7 @@ fn run_agent(options: &Options) -> Result<(), String> {
     let login = login_env::adopt();
     let config = state
         .agent()?
-        .ok_or("not enrolled: run pi-env install or pi-env enroll first")?;
+        .ok_or("not enrolled: run a-pi-env install or a-pi-env enroll first")?;
     let credentials = state
         .credentials()?
         .ok_or("no credentials.json: enroll again")?;
@@ -671,7 +671,7 @@ fn run_agent(options: &Options) -> Result<(), String> {
     }
     log::open(state.state_dir.join("agent.log"));
     log::line(&format!(
-        "pi-env agent {} for server {} at {}",
+        "a-pi-env agent {} for server {} at {}",
         crate::VERSION,
         agent.config.server_id,
         agent.config.gateway
@@ -689,7 +689,7 @@ fn run_agent(options: &Options) -> Result<(), String> {
     relay::run(agent)
 }
 
-/// The warnings for `XDG_*` variables pi-env does not follow (`paths::ignored_variables`), when `state` is the
+/// The warnings for `XDG_*` variables a-pi-env does not follow (`paths::ignored_variables`), when `state` is the
 /// platform's directories: with `--state` or `~/.pi/env` no variable would have placed them.
 fn ignored_variables(state: &State) -> Vec<String> {
     if state.one {

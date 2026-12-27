@@ -1,6 +1,6 @@
-//! pi-env: a small daemon that gives a Pi Durable host an execution environment on this machine over stdin/stdout
-//! (docs/protocol.md). Started as `pi-env serve --token <hex>`, usually through `ssh`; `pi-env agent` serves the same
-//! sessions through a Radius relay instead (docs/agent.md), and `pi-env http` makes HTTP requests from this machine
+//! a-pi-env: a small daemon that gives an A-Pi Durable host an execution environment on this machine over stdin/stdout
+//! (docs/protocol.md). Started as `a-pi-env serve --token <hex>`, usually through `ssh`; `a-pi-env agent` serves the same
+//! sessions through a Radius relay instead (docs/agent.md), and `a-pi-env http` makes HTTP requests from this machine
 //! (docs/http.md).
 
 mod agent;
@@ -95,7 +95,7 @@ type Job = Box<dyn FnOnce() + Send>;
 
 struct Server {
     output: Arc<Output>,
-    /// The agent's port forwards: only sessions of `pi-env agent` have the `forwards` operations.
+    /// The agent's port forwards: only sessions of `a-pi-env agent` have the `forwards` operations.
     forwards: Option<Arc<agent::Forwards>>,
     tmpdir: String,
     handles: Mutex<HashMap<u64, Handle>>,
@@ -119,7 +119,7 @@ fn hello(tmpdir: &str, features: &[&str]) -> Value {
         "cwd": sys::cwd(),
         "driveCwds": sys::drive_cwds(),
         "pid": std::process::id(),
-        // How a client starts this binary's other modes (`pi-env http`); absent if the system cannot tell.
+        // How a client starts this binary's other modes (`a-pi-env http`); absent if the system cannot tell.
         "exe": env::current_exe().ok().map(|path| path.to_string_lossy().into_owned()),
         "features": features,
     });
@@ -655,7 +655,7 @@ fn serve_session(output: &Arc<Output>, input: &mut dyn Read, session: Session) -
     });
     let result = serve_frames(&server, input);
     // However input ended, the client is gone: stop everything it started. Cancelling every request also ends the
-    // attachments to kept terminals, which only detach, in a process that lives on (`pi-env agent`).
+    // attachments to kept terminals, which only detach, in a process that lives on (`a-pi-env agent`).
     exec::kill_all(&server.groups);
     for control in server.controls.lock().unwrap().values() {
         control.cancel(false);
@@ -672,7 +672,7 @@ fn main() {
                 .position(|arg| arg == "--token")
                 .and_then(|index| args.get(index + 1));
             let Some(token) = token else {
-                eprintln!("usage: pi-env {mode} --token <hex>");
+                eprintln!("usage: a-pi-env {mode} --token <hex>");
                 std::process::exit(2);
             };
             let served = match mode {
@@ -680,24 +680,24 @@ fn main() {
                 _ => http::serve(token),
             };
             if let Err(error) = served {
-                eprintln!("pi-env: {error}");
+                eprintln!("a-pi-env: {error}");
                 std::process::exit(1);
             }
             // Request threads may still be blocked (a FIFO open, a connect); nothing is left to answer them.
             std::process::exit(0);
         }
-        Some("--version") => println!("pi-env {VERSION}"),
+        Some("--version") => println!("a-pi-env {VERSION}"),
         Some("hold") => std::process::exit(kept::hold(&args[2..])),
         Some(command @ ("agent" | "install" | "enroll" | "status" | "uninstall" | "paths")) => {
             std::process::exit(agent::main(command, &args[2..]));
         }
         _ => {
-            eprintln!("usage: pi-env serve --token <hex>");
-            eprintln!("       pi-env http --token <hex> (docs/http.md)");
+            eprintln!("usage: a-pi-env serve --token <hex>");
+            eprintln!("       a-pi-env http --token <hex> (docs/http.md)");
             eprintln!(
-                "       pi-env agent|install|enroll|status|uninstall|paths [options] (docs/agent.md)"
+                "       a-pi-env agent|install|enroll|status|uninstall|paths [options] (docs/agent.md)"
             );
-            // The agent's options too: installers detect what this pi-env supports from them.
+            // The agent's options too: installers detect what this a-pi-env supports from them.
             eprintln!("{}", agent::USAGE);
             std::process::exit(2);
         }

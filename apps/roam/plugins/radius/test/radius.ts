@@ -6,7 +6,7 @@
 // the feature gate while a case turns the person's Pi off, but for the listing and grants of the Pis shared with them,
 // as Radius answers a person with shared Pis alone) for that bearer, and each owner's client channel (`/v1/servers/<id>/connect`, `pi-server.client.v2`) of an
 // online machine with a real `a-pi-env serve` of this machine's daemon (or, for a machine a case gave one, a scripted
-// agent with forwards: `a-pi-env-agent.ts`), after the head `{ type: "a-pi-env", token }`, as a machine running
+// agent with forwards: `a-pi-env-agent.ts`), after the head `{ type: "pi-env", token }`, as a machine running
 // `a-pi-env agent` serves it. A refused channel answers as Radius
 // does: 401 for another bearer, 404 for a machine it doesn't list, 503 for one offline; every refusal's body echoes the
 // request's Authorization (as a careless gateway might), and the bearer is a sentinel, so a case finds it wherever it
@@ -311,7 +311,7 @@ export async function startRadius(): Promise<StandInRadius> {
 				}
 				const parsed = JSON.parse(data.toString("utf8")) as { type?: string; token?: string };
 				heads.push(parsed);
-				if (binary || parsed.type !== "a-pi-env" || !/^[0-9a-f]{1,64}$/.test(parsed.token ?? "")) {
+				if (binary || parsed.type !== "pi-env" || !/^[0-9a-f]{1,64}$/.test(parsed.token ?? "")) {
 					channel.close(1008);
 					return;
 				}

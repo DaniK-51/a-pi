@@ -52,7 +52,7 @@ const REFRESH_MARGIN_MS: u64 = 5 * 60_000;
 /// The relay's close of a host that another instance with this server ID replaced.
 const REPLACED_CODE: u16 = 1012;
 const REPLACED_REASON: &str = "Server host replaced";
-const OWNER_HTTP_TEXT: &str = "This machine runs pi-env without Pi.\n";
+const OWNER_HTTP_TEXT: &str = "This machine runs a-pi-env without A-Pi.\n";
 const FOREIGN_ORIGIN_TEXT: &str = "This page may not send requests to this port forward.\n";
 const BUSY_TEXT: &str = "This port forward has too many visitors right now; try again later.\n";
 /// The close code of a channel the agent refuses or ends by its rules; the relay answers a waiting upgrade with 403.
