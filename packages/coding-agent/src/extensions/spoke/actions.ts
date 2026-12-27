@@ -22,7 +22,7 @@ const THINKING_LEVELS: readonly ThinkingLevel[] = ["off", "minimal", "low", "med
  * The extension API cannot intercept or answer `ctx.ui.*` dialogs: only the notification-only
  * `ui_prompt_start`/`ui_prompt_end` events are observable. `ui_response` says so honestly.
  */
-export const UI_INTERCEPT_ERROR =
+const UI_INTERCEPT_ERROR =
 	"pi extension API cannot intercept or answer ctx.ui dialogs in TUI mode: extensions cannot " +
 	"override ctx.ui or inject a response into another extension's dialog. Only notification-only " +
 	"ui_prompt_start/ui_prompt_end events (kind, title) are observable.";

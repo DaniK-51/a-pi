@@ -10,7 +10,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createEventBus } from "../src/core/event-bus.ts";
 import { createExtensionRuntime, loadExtensionFromFactory } from "../src/core/extensions/loader.ts";
 import spokeExtension from "../src/extensions/spoke/index.ts";
-import { createSpokeTestSession, type SpokeTestSession } from "./spoke-test-session.ts";
+import { createSpokeTestSession, neutralizeContractEnv, type SpokeTestSession } from "./spoke-test-session.ts";
 
 let session: SpokeTestSession | undefined;
 
@@ -30,6 +30,7 @@ function eventFrames(test: SpokeTestSession): Array<Record<string, unknown>> {
 describe("spoke activation", () => {
 	it("registers the internal session command by default (dialing needs a session_start)", async () => {
 		vi.stubEnv("PI_OFFLINE", undefined);
+		neutralizeContractEnv();
 		const extension = await loadExtensionFromFactory(
 			spokeExtension,
 			process.cwd(),
@@ -42,6 +43,7 @@ describe("spoke activation", () => {
 
 	it("registers nothing when A_PI_SPOKE is off", async () => {
 		vi.stubEnv("PI_OFFLINE", undefined);
+		neutralizeContractEnv();
 		vi.stubEnv("A_PI_SPOKE", "off");
 		const extension = await loadExtensionFromFactory(
 			spokeExtension,
@@ -55,6 +57,7 @@ describe("spoke activation", () => {
 
 	it("registers nothing in offline mode", async () => {
 		vi.stubEnv("PI_OFFLINE", "1");
+		neutralizeContractEnv();
 		const extension = await loadExtensionFromFactory(
 			spokeExtension,
 			process.cwd(),

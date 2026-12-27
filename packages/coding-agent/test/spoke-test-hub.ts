@@ -37,7 +37,8 @@ export interface FakeHub {
 }
 
 export interface FakeHubOptions {
-	/** Answer `register` frames with `registered` (default) or with an `error` frame. */
+	/** Answer `register` frames with `registered` (default) or with an `error` frame plus a
+	 * socket close, like the real hub does when it refuses a registration. */
 	onRegister?: "registered" | "error";
 }
 
@@ -114,6 +115,7 @@ export async function startFakeHub(options: FakeHubOptions = {}): Promise<FakeHu
 						connection.send({ kind: "registered", sessionId: (message as { sessionId?: unknown }).sessionId });
 					} else {
 						connection.send({ kind: "error", error: "rejected by test hub" });
+						socket.end();
 					}
 				} else if (kind === "ping") {
 					connection.send({ kind: "pong", t: (message as { t?: unknown }).t });

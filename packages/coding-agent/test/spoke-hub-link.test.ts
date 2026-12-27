@@ -149,6 +149,19 @@ describe("HubLink", () => {
 		);
 	});
 
+	it("logs a refused registration and retries with backoff", async () => {
+		const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+		hub = await startFakeHub({ onRegister: "error" });
+		startLink();
+		await vi.waitFor(() => expect(errors).toHaveBeenCalledWith("[spoke] hub error: rejected by test hub"));
+		// The refusal closes the socket; the next attempt re-registers after the 3s backoff.
+		const frame = await hub.waitFor(
+			() => (hub && hub.registers.length >= 2 ? hub.registers[1] : undefined),
+			"re-register",
+		);
+		expect(frame.sessionId).toBe("sess-1");
+	});
+
 	it("logs hub error frames and reconnects after the hub drops the socket", async () => {
 		const errors = vi.spyOn(console, "error").mockImplementation(() => {});
 		hub = await startFakeHub();

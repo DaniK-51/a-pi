@@ -42,6 +42,8 @@ interface WebSocketLike {
 type WebSocketConstructor = new (url: string) => WebSocketLike;
 
 function resolveWebSocketConstructor(): WebSocketConstructor | null {
+	// Feature detection on the runtime's global (the same pattern as packages/ai's
+	// getWebSocketConstructor); the installed WebSocket satisfies the shape, verified by use.
 	const ctor = (globalThis as { WebSocket?: unknown }).WebSocket;
 	return typeof ctor === "function" ? (ctor as unknown as WebSocketConstructor) : null;
 }

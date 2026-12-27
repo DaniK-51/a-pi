@@ -28,7 +28,7 @@ import { allowNetwork } from "./test-network-env.ts";
 
 /** The environment contract names: neutralized so ambient values (this repo runs sessions as
  * spokes) cannot leak into a test, then set per test. */
-const CONTRACT_ENV = [
+export const CONTRACT_ENV = [
 	"A_PI_SPOKE",
 	"A_PI_HUB_URL",
 	"A_PI_HUB_TOKEN",
@@ -37,6 +37,11 @@ const CONTRACT_ENV = [
 	"PI_SPOKE_TOKEN",
 	"PI_SPOKE_NAME",
 ];
+
+/** Stub the whole environment contract to unset, so ambient values cannot leak into a test. */
+export function neutralizeContractEnv(): void {
+	for (const name of CONTRACT_ENV) vi.stubEnv(name, undefined);
+}
 
 /** A no-op UI context like the runner's, so `ui_prompt_*` events fire around dialogs. */
 function testUiContext(): ExtensionUIContext {
@@ -102,7 +107,7 @@ export async function createSpokeTestSession(options: SpokeTestSessionOptions = 
 	// The suite runs offline by default (PI_OFFLINE=1 in vitest.config.ts): a spoke test is a
 	// local network test, and the factory reads the environment when it loads.
 	allowNetwork();
-	for (const name of CONTRACT_ENV) vi.stubEnv(name, undefined);
+	neutralizeContractEnv();
 	for (const [name, value] of Object.entries(options.env ?? {})) vi.stubEnv(name, value);
 
 	const hub = options.hub ?? (await startFakeHub());

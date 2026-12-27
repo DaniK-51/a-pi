@@ -209,6 +209,8 @@ describe("spoke actions", () => {
 		const second = await session.waitRegistered(1);
 		expect(second.sessionId).toBe(result.session.sessionId);
 		expect(session.hub.registers).toHaveLength(2);
+		// The old connection closes after delivering the ack.
+		await vi.waitFor(() => expect(connection.closed).toBe(true));
 	});
 
 	it("fork and switch_session replace the session through the bridge", async () => {
