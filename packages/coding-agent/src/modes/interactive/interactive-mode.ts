@@ -328,7 +328,7 @@ function isDeadTerminalError(error: unknown): boolean {
 }
 
 // How long session cleanup may run after the terminal is lost. Nobody is left to press Ctrl+C or
-// close the window, so a hung session_shutdown handler must not keep a headless pi alive (#4144).
+// close the window, so a hung session_shutdown handler must not keep a headless a-pi alive (#4144).
 const TERMINAL_LOST_EXIT_TIMEOUT_MS = 5000;
 
 export function formatCrashExtensionHint(extensionMatches: readonly string[] | undefined): string | undefined {
@@ -395,7 +395,7 @@ export function formatResumeCommand(sessionManager: SessionManager): string | un
 
 /**
  * The command a terminal runs to bring this session back (OSC 7577): the command printed on exit plus the
- * restriction and resource flags pi was started with, run in the session's directory. Undefined, so the terminal
+ * restriction and resource flags a-pi was started with, run in the session's directory. Undefined, so the terminal
  * clears it, when there is no session file, or when flags were typed in another directory than the session's:
  * a relative path in them would point elsewhere, and a session without its restrictions must not come back.
  */
@@ -406,7 +406,7 @@ export function getProgramResumeCommand(
 	const argv = getResumeArgs(sessionManager);
 	if (!argv) return undefined;
 	const cwd = sessionManager.getCwd();
-	// pi never changes its working directory, so it is still the one the flags were typed in.
+	// a-pi never changes its working directory, so it is still the one the flags were typed in.
 	if (resumeFlags.length > 0 && !pathsEqual(cwd, process.cwd())) return undefined;
 	return { argv: [...argv, ...resumeFlags], cwd };
 }
@@ -435,8 +435,8 @@ type LoginProviderCompletionOption = {
 	subscription?: boolean;
 };
 
-const RADIUS_LOGIN_INTRO = "Radius is a service crafted for Pi by the builders of Pi, Earendil Works";
-// The Pi to Radius intro (easter-egg-radius.ts) is off: it plays neither on startup nor through /radius.
+const RADIUS_LOGIN_INTRO = "Radius is a service crafted for A-Pi by the builders of Pi, Earendil Works";
+// The A-Pi to Radius intro (easter-egg-radius.ts) is off: it plays neither on startup nor through /radius.
 const RADIUS_INTRO_ENABLED = false;
 
 const AUTH_TYPE_ORDER = { oauth: 0, api_key: 1 } satisfies Record<AuthSelectorProvider["authType"], number>;
@@ -518,7 +518,7 @@ export interface InteractiveModeOptions {
 	terminal?: Terminal;
 	/**
 	 * Token the terminal set in `OSC7577_TOKEN`, taken out of the environment before any child process starts.
-	 * When set, pi tells the terminal how to resume the session after the terminal restarts.
+	 * When set, a-pi tells the terminal how to resume the session after the terminal restarts.
 	 */
 	programResumeToken?: string;
 	/** Restriction and resource flags as typed (`Args.resumeFlags`), repeated in the OSC 7577 resume command. */
@@ -704,7 +704,7 @@ export class InteractiveMode {
 	private nextBlockingOverlayId = 0;
 	/**
 	 * Open extension overlays (custom with overlay: true) and the function that removes each, in opening
-	 * order. Reset removes only these, not pi's own overlays.
+	 * order. Reset removes only these, not a-pi's own overlays.
 	 */
 	private readonly extensionOverlays = new Map<OverlayHandle, () => void>();
 	private extensionTerminalInputSubscriptions = new Set<{
@@ -1183,7 +1183,7 @@ export class InteractiveMode {
 			const showDetails = this.shouldShowStartupDetails();
 			// Built on demand so the header follows theme changes. The logo's first line carries the version,
 			// its second line the first line of key hints. Terminals that cannot render the logo get a
-			// "Pi vX" line instead, with the key hints below it.
+			// "A-Pi vX" line instead, with the key hints below it.
 			const showLogo = supportsPiLogo();
 			const withLogo = (hints: string) => {
 				if (!showLogo) return `${piWordmark()} ${theme.fg("dim", `v${this.version}`)}\n${hints}`;
@@ -1233,7 +1233,10 @@ export class InteractiveMode {
 					`Press ${keyText("app.tools.expand")} to show full startup help${showDetails ? " and loaded resources" : ""}.`,
 				);
 			const onboarding = () =>
-				theme.fg("dim", `Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.`);
+				theme.fg(
+					"dim",
+					`A-Pi can explain its own features and look up its docs. Ask it how to use or extend A-Pi.`,
+				);
 			const header = new BuiltInHeader(
 				() => `${withLogo(compactInstructions())}\n${compactOnboarding()}\n\n${onboarding()}`,
 				() => `${withLogo(expandedInstructions())}\n\n${onboarding()}`,
@@ -1286,7 +1289,7 @@ export class InteractiveMode {
 
 		// Flush the completed startup state before loading the remaining syntax grammars.
 		this.ui.renderNow();
-		// The Pi to Radius morph plays once. It needs fullscreen mode, so other modes leave it for a later start.
+		// The A-Pi to Radius morph plays once. It needs fullscreen mode, so other modes leave it for a later start.
 		if (RADIUS_INTRO_ENABLED && !this.settingsManager.getRadiusIntroShown() && this.playRadius()) {
 			this.settingsManager.setRadiusIntroShown();
 		}
@@ -1342,7 +1345,7 @@ export class InteractiveMode {
 			})
 			.finally(() => {
 				// On Windows, npm can overwrite the shared console title while checking
-				// extension package versions. Restore Pi's title after the startup check.
+				// extension package versions. Restore A-Pi's title after the startup check.
 				if (process.platform === "win32" && this.isInitialized) {
 					this.updateTerminalTitle();
 				}
@@ -1484,7 +1487,7 @@ export class InteractiveMode {
 		}
 
 		if (extendedKeysFormat === "xterm") {
-			return "tmux extended-keys-format is xterm. Pi works best with csi-u. Add `set -g extended-keys-format csi-u` to ~/.tmux.conf and restart tmux.";
+			return "tmux extended-keys-format is xterm. A-Pi works best with csi-u. Add `set -g extended-keys-format csi-u` to ~/.tmux.conf and restart tmux.";
 		}
 
 		return undefined;
@@ -1564,7 +1567,7 @@ export class InteractiveMode {
 			if (newEntries.length > 0) {
 				this.settingsManager.setExtensionChangelogVersion(key, pkg.version);
 				const name = pkg.name || sourceInfo.source;
-				// Prefix each "## [x.y.z]" heading with the package name so entries render like Pi's own.
+				// Prefix each "## [x.y.z]" heading with the package name so entries render like A-Pi's own.
 				const markdown = newEntries
 					.map((entry) => entry.content.replace(/^##\s+/, `## ${name} `))
 					.join("\n\n")
@@ -2407,7 +2410,7 @@ export class InteractiveMode {
 	}
 
 	private crashReportInstructions(): string {
-		const resume = this.session.sessionFile ? `run \`${APP_NAME} -r\` to resume the session, then` : "start pi and";
+		const resume = this.session.sessionFile ? `run \`${APP_NAME} -r\` to resume the session, then` : "start a-pi and";
 		return `To report this crash: ${resume} run /bug. The crash details are attached automatically.`;
 	}
 
@@ -4567,7 +4570,7 @@ export class InteractiveMode {
 				() =>
 					theme.fg(
 						"warning",
-						`This project is not trusted. Project ${CONFIG_DIR_NAME} resources and packages are ignored. Use /trust to save a trust decision, then restart pi.`,
+						`This project is not trusted. Project ${CONFIG_DIR_NAME} resources and packages are ignored. Use /trust to save a trust decision, then restart a-pi.`,
 					),
 				1,
 				0,
@@ -4652,7 +4655,7 @@ export class InteractiveMode {
 		// This prevents escape sequences from leaking to the parent shell over slow SSH.
 		this.themeController.disableAutoSync();
 		await this.ui.terminal.drainInput(1000);
-		// The user ended pi, so the terminal must not bring it back. Signal shutdowns above keep the command.
+		// The user ended a-pi, so the terminal must not bring it back. Signal shutdowns above keep the command.
 		this.programResume?.clear();
 
 		this.stop();
@@ -4679,7 +4682,7 @@ export class InteractiveMode {
 	 *
 	 * Like the signal shutdown, it settles the session and emits session_shutdown so the aborted turn is
 	 * saved and extensions can stop their work, but it writes nothing to the terminal. The error is
-	 * recorded instead, so the next start can say why pi disappeared; stderr is the same dead terminal.
+	 * recorded instead, so the next start can say why a-pi disappeared; stderr is the same dead terminal.
 	 * A shutdown that is already running (SIGHUP) finishes on its own and records nothing. Either way
 	 * the process exits with 129 (128 + SIGHUP) after at most TERMINAL_LOST_EXIT_TIMEOUT_MS.
 	 */
@@ -4784,7 +4787,7 @@ export class InteractiveMode {
 
 		// Restore the terminal before the process dies on any uncaught throw.
 		// Without this, an unhandled exception from extension code (or anywhere
-		// in pi) leaves the terminal in raw mode with no cursor.
+		// in a-pi) leaves the terminal in raw mode with no cursor.
 		const uncaughtExceptionHandler = (error: Error) => this.uncaughtCrash(error);
 		process.prependListener("uncaughtException", uncaughtExceptionHandler);
 		this.signalCleanupHandlers.push(() => process.off("uncaughtException", uncaughtExceptionHandler));
@@ -6812,7 +6815,7 @@ export class InteractiveMode {
 
 		this.showSelector((done) => {
 			const selector = new ExtensionSelectorComponent(
-				`Configure the ${providerName} MCP for the best experience within Pi and to add web search?`,
+				`Configure the ${providerName} MCP for the best experience within A-Pi and to add web search?`,
 				["Yes", "No"],
 				async (option) => {
 					done();
@@ -7406,7 +7409,7 @@ export class InteractiveMode {
 		this.ui.requestRender();
 	}
 
-	/** Plays the Pi to Radius easter egg. It offers the Radius login only when Radius is not signed in yet. */
+	/** Plays the A-Pi to Radius easter egg. It offers the Radius login only when Radius is not signed in yet. */
 	private playRadius(): boolean {
 		if (this.session.modelRuntime.getProviderAuthStatus(RADIUS_PROVIDER_ID).configured) {
 			return playRadius3d(this.renderer, undefined);

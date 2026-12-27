@@ -1,5 +1,5 @@
 /**
- * TUI config selector for `pi config` command
+ * TUI config selector for `a-pi config` command
  */
 
 import { ProcessTerminal, setKeybindings, type TUI, TuiMainScreen } from "@danik-51/a-pi-tui";

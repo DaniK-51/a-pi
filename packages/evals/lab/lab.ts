@@ -1,5 +1,5 @@
 // The code mode lab: runs scenarios against real models through pi's CLI (this checkout's source, the user's
-// ~/.pi/agent sign-ins), records what the model did, and renders `api()` answers over the real MCP catalog.
+// ~/.a-pi/agent sign-ins), records what the model did, and renders `api()` answers over the real MCP catalog.
 // See README.md.
 
 import { spawn } from "node:child_process";
