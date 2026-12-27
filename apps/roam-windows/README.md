@@ -391,8 +391,8 @@ release does:
 
 | Channel | Variant | dl.earendil.com | GitHub environment (signs and publishes) |
 | --- | --- | --- | --- |
-| `nightly`, `test` | dev, A-Pi Roam Dev | `https://dl.earendil.com/a-pi-roam-windows-dev/<channel>/` | `a-pi-roam-windows-dev-release`, no reviewers |
-| `stable` | public, A-Pi Roam | `https://dl.earendil.com/a-pi-roam-windows/stable/` | `a-pi-roam-windows-release`, its required reviewers approve `sign` and `publish` |
+| `nightly`, `test` | dev, A-Pi Roam Dev | `https://dl.earendil.com/pi-roam-windows-dev/<channel>/` | `pi-roam-windows-dev-release`, no reviewers |
+| `stable` | public, A-Pi Roam | `https://dl.earendil.com/pi-roam-windows/stable/` | `pi-roam-windows-release`, its required reviewers approve `sign` and `publish` |
 
 Each variant's dl app and channels are `Package/variants.conf`'s (`PI_DL_APP_<variant>`, `PI_CHANNELS_<variant>`),
 which `plan`, `ci/sign-pack.ps1` and `ci/publish.sh` read; the workflow keeps each variant's environment
@@ -423,7 +423,7 @@ The decisions behind the jobs:
 - Any other run is a keyless check: the same tests and build, the bundle of the dev variant signed with a throwaway
   certificate of the test subject made in the run (`sign-test`), and verified. No environment, no secret. It publishes
   nothing (owner, 2026-12-11: a test-signed package is another app to Windows, which never updates to a real one); its
-  channel is `https://feed.invalid/a-pi-roam-windows-dev/unsigned/`, which never resolves. Pull requests run it (the dry
+  channel is `https://feed.invalid/pi-roam-windows-dev/unsigned/`, which never resolves. Pull requests run it (the dry
   run of the release's steps), and dispatches on other refs or with `channel=none`.
 - `sign` waits for the commit's scripts (`scripts`: shellcheck, shfmt, `ci/test.sh`) and tests (`test`: `Pi.Core.Tests`,
   `dotnet format --verify-no-changes`): a commit whose checks failed is never signed. `sign-test` waits for the build
@@ -477,7 +477,7 @@ check this attempt's SHA-256. A run that published is never re-run: dispatch ane
 `channel-check` or `publish` (whichever runs again), for a person to look at the channel. `channel-check` needs every
 job `sign` and `symbols` need (`scripts`, `test`, `build`), so whenever one of them runs again it does too (a re-run
 takes a job's dependents along): it lets the run go on only while the commit is still newer than the channel's build,
-so a new build, never the same bytes with Native AOT, can't replace the symbols or the signed bundle of a `A-Pi.exe` a
+so a new build, never the same bytes with Native AOT, can't replace the symbols or the signed bundle of an `A-Pi.exe` a
 channel ships. It runs on Linux: under Git Bash on Windows, jq writes CRLF, which `channel.sh`'s checks would take as
 part of each value. Not covered: `sign` re-run alone after the run published signs the same build again and replaces
 the run's bundle artifact (`publish` still refuses); `symbols` re-run alone keeps the same build's symbols again. A
@@ -492,7 +492,7 @@ a-pi-roam-windows`, both variants') through a federated credential per environme
 `repo:DaniK-51/a-pi:environment:<environment>`, so each environment holds three IDs. An admin of the repository runs
 `ci/release-setup.sh environments`: both environments, deploying from main only, the public one with the admin among
 its required reviewers, self-review allowed so one person can approve their own run (more reviewers in the
-repository's Settings › Environments › `a-pi-roam-windows-release` › Required reviewers). Someone with rights in the
+repository's Settings › Environments › `pi-roam-windows-release` › Required reviewers). Someone with rights in the
 Azure tenant and subscription runs `ci/release-setup.sh azure` after `az login`: it checks that the certificate profile
 is Active, prints its subject and the account's URI and compares them, the account and the profile with the workflow's
 `RELEASE_PUBLISHER`, `ARTIFACT_SIGNING_ENDPOINT`, `ARTIFACT_SIGNING_ACCOUNT` and `ARTIFACT_SIGNING_PROFILE`, makes or
@@ -517,7 +517,7 @@ ci/release-setup.sh environments
 #    must be 74167ed3-882b-42be-85f7-58c5a681c304
 ci/release-setup.sh azure
 # 4. the admin: the six `gh variable set` commands azure printed, AZURE_CLIENT_ID, AZURE_TENANT_ID and
-#    AZURE_SUBSCRIPTION_ID for a-pi-roam-windows-dev-release and for a-pi-roam-windows-release
+#    AZURE_SUBSCRIPTION_ID for pi-roam-windows-dev-release and for pi-roam-windows-release
 # 5. anyone: it names the old federated credential a-pi-windows-release unexpected until step 6
 ci/release-setup.sh status
 # 6. last, once the variants publish: what was before them retired, the old credential, then the old environments
