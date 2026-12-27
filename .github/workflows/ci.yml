@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
     # The release commit is pushed together with the next commit, so a push to main never builds it; the tag run does,
-    # and preview-packages.yml releases its packages on pkg.earendil.com.
+    # and build-binaries.yml publishes its packages to npm (preview-packages.yml is inert for this fork; its note says
+    # why).
     tags: ['v*.*.*']
   pull_request:
     branches: [main]
@@ -35,7 +36,8 @@ jobs:
       - name: Build
         run: npm run build
 
-      # Previews are published for main, release tags and PRs from branches of this repo only (see preview-packages.yml).
+      # Previews are packed for main, release tags and PRs from branches of this repo only. preview-packages.yml is
+      # inert for this fork (its note says why), so nothing consumes the artifact until we have a preview registry.
       - name: Pack preview packages
         if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
         env:
@@ -115,7 +117,7 @@ jobs:
           diff -r "$RUNNER_TEMP/hello" examples/hello
 
   # Pi Roam's whole suite, browser tests included, over 32 machines: a job of this workflow, so whatever waits for CI
-  # (the release workflows, preview-packages.yml, whoever pushed) waits for it too. Not on pull requests: started by
+  # (the release workflows, whoever pushed) waits for it too. Not on pull requests: started by
   # hand for a branch (a-pi-roam-tests.yml).
   a-pi-roam-tests:
     if: github.event_name == 'push'
