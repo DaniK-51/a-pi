@@ -98,8 +98,8 @@ describe("changing nothing", () => {
 		await assert.rejects(migrateDataDir(data, { dryRun: false }), /holds data staged by a restore/);
 	});
 
-	it("refuses a directory that holds no Pi's data", async () => {
-		await assert.rejects(migrateDataDir(join(root, "none"), { dryRun: false }), /holds no Pi's data/);
+	it("refuses a directory that holds no A-Pi's data", async () => {
+		await assert.rejects(migrateDataDir(join(root, "none"), { dryRun: false }), /holds no A-Pi's data/);
 	});
 });
 

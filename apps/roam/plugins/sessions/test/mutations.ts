@@ -604,7 +604,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "own agents: no Override here of Defaults",
 	},
 	{
-		rule: "ERNDL-1503: a machine's Use read at the place: a project's Editor uses This device in Pi",
+		rule: "ERNDL-1503: a machine's Use read at the place: a project's Editor uses This device in A-Pi",
 		file: "plugins/environments/contract.ts",
 		find: 'gives: ["read"], atLeast: editor, here: true },',
 		replace: 'gives: ["read"], atLeast: editor },',
@@ -1123,12 +1123,12 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "the page shows the refusal",
 	},
 	{
-		rule: "Global's defaults thing is held by Pi's id, never by \"\"",
+		rule: "Global's defaults thing is held by A-Pi's id, never by \"\"",
 		file: `${S}/session-commands.tsx`,
 		find: "const defaults = useDefaults(PI_WORKSPACE, global);",
 		replace: "const defaults = useDefaults(PI_WORKSPACE, PI_WORKSPACE);",
 		tests: [`${S}/test/defaults-commands.test.tsx`],
-		fails: "the defaults' thing by Pi's id",
+		fails: "the defaults' thing by A-Pi's id",
 	},
 	{
 		rule: "Set default model…'s page reads the defaults by the handler's keys",

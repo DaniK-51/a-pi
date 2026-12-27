@@ -82,7 +82,7 @@ beforeEach(async () => {
 
 afterEach(() => w.close(context));
 
-/** A server thing made in Pi. */
+/** A server thing made in A-Pi. */
 const server = (name = "s") =>
 	store.make({ kind: Server.name, name, workspace: pi, input: { url: A.url }, by: BY }, context);
 

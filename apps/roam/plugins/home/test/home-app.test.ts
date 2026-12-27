@@ -1,18 +1,18 @@
-// The home app (`home-app.tsx`) in a browser, on a fresh Pi with every built-in plugin and the test model provider's
-// kind: `/` draws it (the install's default, written in place as `?app=pi.home.app`). On a new Pi the Pi Roam intro
+// The home app (`home-app.tsx`) in a browser, on a fresh A-Pi with every built-in plugin and the test model provider's
+// kind: `/` draws it (the install's default, written in place as `?app=pi.home.app`). On a new A-Pi the A-Pi Roam intro
 // (`intro.tsx`) plays first on the owner's first run (drawn under it, inert, its hero's symbol and letters and what
 // its entrance brings in waiting), landing on the hero by itself or at once on a key, also with reduced motion, once per
 // person and device; then the owner's first run (`first-run.tsx`), the choice open at once: the hero and the apps,
 // Coding asking with the floor of Global's things and the provider choice beside it (no × to fold it: on a phone the
 // sheet's × lowers it and the asking app raises it) (no provider's models read meanwhile; no Radius
-// card without the Radius plugin; All model providers opens the add dialog over the model provider kinds at Pi; a
+// card without the Radius plugin; All model providers opens the add dialog over the model provider kinds at A-Pi; a
 // provider with several ways to sign in grows its card to hold them, Escape, its press or another's opening folding
 // them, a running sign-in left alone; one with a single way starts it); a provider coming in lands in the slot, the
 // act becomes Connected (listing it) and the app lights; Connected's Continue shows Session defaults, whose Continue
 // opens the app, and Back is the returning Home: Models on demand
 // on a phone (dismissed by tap, swipe or Back), the provider listed. No intro once a
-// provider is in Pi or without the providers plugin; a member gets the returning Home without Add provider; a guest of a
-// session below Pi gets the guest Home (the greeting and the page's apps, Coding opening on her session), a person
+// provider is in A-Pi or without the providers plugin; a member gets the returning Home without Add provider; a guest of a
+// session below A-Pi gets the guest Home (the greeting and the page's apps, Coding opening on her session), a person
 // with no role anywhere its line saying nothing is shared. Back during Continue keeps the first run visible.
 // A press during the intro or the entrance only hurries it: each part of the entrance takes none until it arrived.
 // Desktop and phone. Skipped without `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
@@ -54,9 +54,9 @@ type Person = Extract<PiRoamPrincipal, { kind: "person" }>;
 const RADIUS_ACCESS = new URL("../../../test/plugins/radius-access", import.meta.url).pathname;
 
 /**
- * A fresh Pi's page (opening with the coding app) signed in as its owner, as Leo, a Viewer of Pi, or as Sam, with no
+ * A fresh A-Pi's page (opening with the coding app) signed in as its owner, as Leo, a Viewer of A-Pi, or as Sam, with no
  * role anywhere, with the built-in
- * plugins `leaveOut` names left out (the radius plugin's access then served unconnected); Pi's id.
+ * plugins `leaveOut` names left out (the radius plugin's access then served unconnected); A-Pi's id.
  */
 async function freshPi(
 	viewport: Viewport,
@@ -342,7 +342,7 @@ describe("the home app", { skip: BROWSER_SKIP }, () => {
 	for (const viewport of [DESKTOP, PHONE]) {
 		const form = viewport.phone ? "phone" : "desktop";
 
-		it(`plays the Pi Roam intro on a new Pi, then the first run; a key skips it; once per person and device; none once a provider is in Pi (${form})`, async () => {
+		it(`plays the A-Pi Roam intro on a new A-Pi, then the first run; a key skips it; once per person and device; none once a provider is in A-Pi (${form})`, async () => {
 			const { page, pi } = await freshPi(viewport, "owner");
 			try {
 				const { browser } = page;
@@ -517,7 +517,7 @@ describe("the home app", { skip: BROWSER_SKIP }, () => {
 					await browser.escape();
 					assert.equal(await browser.evaluate(choice), true, "the choice stays");
 				}
-				// No provider's models are read while none is in Pi.
+				// No provider's models are read while none is in A-Pi.
 				const catalogs = (await sentHolds(page)).filter(
 					({ contract }) => contract === "pi.providers.model-provider-models",
 				);
@@ -595,7 +595,7 @@ describe("the home app", { skip: BROWSER_SKIP }, () => {
 		});
 
 		// Astra, round 1, should: the dialog's kinds and workspace are pinned (offering documents elsewhere passed before).
-		it(`opens the add dialog over the model provider kinds at Pi from All model providers (${form})`, async () => {
+		it(`opens the add dialog over the model provider kinds at A-Pi from All model providers (${form})`, async () => {
 			const { page, pi } = await freshPi(viewport, "owner");
 			try {
 				const { browser } = page;
@@ -835,7 +835,7 @@ describe("the home app", { skip: BROWSER_SKIP }, () => {
 			}
 		});
 
-		it(`gives a guest of a session below Pi the guest Home: the greeting and the page's apps, Coding opening on her session (${form})`, async () => {
+		it(`gives a guest of a session below A-Pi the guest Home: the greeting and the page's apps, Coding opening on her session (${form})`, async () => {
 			const w = await codingWorld(viewport, "light", "guest");
 			try {
 				const { browser } = w.page;

@@ -2819,13 +2819,13 @@
 		 * address (Back off a sheet) is one.
 		 */
 		#last;
-		// The Navigation API's entry change sees every move of Pi Roam's history owner, so the base needs no hook of its
+		// The Navigation API's entry change sees every move of A-Pi Roam's history owner, so the base needs no hook of its
 		// own.
 		#changed = (event2) => this.#tell(event2.navigationType === "push" ? "push" : "replace");
 		// WebKit fires only `popstate` when a cross-origin frame goes Back; where both fire, the second finds the entry told.
 		#popped = () => this.#tell("replace");
 		/**
-		 * The Navigation API, where the browser has it (feature detection: Pi Roam's page needs it, but the shared stand-in
+		 * The Navigation API, where the browser has it (feature detection: A-Pi Roam's page needs it, but the shared stand-in
 		 * runs this in any host's web view, and without it reports its first route and traversals only).
 		 */
 		#navigation = typeof navigation === "undefined" ? void 0 : navigation;
@@ -3166,7 +3166,7 @@
 	function render() {
 		const root = document.getElementById("root");
 		root.innerHTML = `
-		<header class="bar"><button type="button" data-stand-in-control>Control</button><span>Pi stand-in</span></header>
+		<header class="bar"><button type="button" data-stand-in-control>Control</button><span>A-Pi stand-in</span></header>
 		<main class="main">
 			<pre data-stand-in-values></pre>
 			<a href="${NEXT}" data-stand-in-link>Next route</a>

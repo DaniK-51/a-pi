@@ -1,4 +1,4 @@
-// The Pi Roam intro's drawing (`intro.tsx` plays it): github.com/DaniK-51/a-pi's block logo built from the corners into the Pi symbol, on
+// The A-Pi Roam intro's drawing (`intro.tsx` plays it): github.com/DaniK-51/a-pi's block logo built from the corners into the A-Pi symbol, on
 // github.com/DaniK-51/a-pi's board, with its pieces, timing, palette and bevels; then the symbol in the brand's colors, which the intro
 // carries onto the hero's own symbol. "ROAM" is Marcellus's outlines as path data (no font), the hero's wordmark.
 // Pure drawing: a frame is cells, painted on a 2D canvas context. Its smooth version (the onboarding's building logo,
@@ -7,11 +7,11 @@
 
 /**
  * A block's color: one of the falling pieces' four, the clear row's flash, the settled word's (`ink`: the page's
- * text), or one of the Pi symbol's three (`coral`, `blue`, `yellow`: the brand's logo tokens, flat).
+ * text), or one of the A-Pi symbol's three (`coral`, `blue`, `yellow`: the brand's logo tokens, flat).
  */
 export type BlockColor = "cyan" | "red" | "green" | "orange" | "flash" | "ink" | SymbolColor;
 
-/** The Pi symbol's colors. */
+/** The A-Pi symbol's colors. */
 export type SymbolColor = "coral" | "blue" | "yellow";
 
 /** The colors the page gives: its text and the symbol's three (the brand's logo tokens). */
@@ -34,7 +34,7 @@ const Y_OFFSET = 4;
 export const BOARD_W = 8 + 2 * X_OFFSET;
 export const BOARD_H = 9 + 2 * Y_OFFSET;
 
-/** The Pi symbol's lit cells on its 4 x 4 grid: row, column and color (the hero draws the same). */
+/** The A-Pi symbol's lit cells on its 4 x 4 grid: row, column and color (the hero draws the same). */
 export const SYMBOL: readonly (readonly [number, number, SymbolColor])[] = [
 	[0, 0, "coral"],
 	[0, 1, "coral"],
@@ -343,7 +343,7 @@ function easeInOutCubic(t: number): number {
 }
 
 /**
- * "ROAM" in the Pi logo's lettering, as path data in the lockup's units: Marcellus's outlines, scaled as the Pi
+ * "ROAM" in the A-Pi logo's lettering, as path data in the lockup's units: Marcellus's outlines, scaled as the A-Pi
  * lockup's "PI" (its cap height 569.6 units for the symbol's 560), tracked as its P and I are, the baseline at y 0
  * and each letter's origin from the first's. Made with fontTools from Marcellus Regular (SIL OFL 1.1, Brian J.
  * Bonislawsky), kerned with HarfBuzz.

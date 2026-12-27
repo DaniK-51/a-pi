@@ -1,16 +1,16 @@
-// This Pi's remote access through Radius (`remote.ts`) on Pi Roam's real server, connected through the real plugin to a
+// This A-Pi's remote access through Radius (`remote.ts`) on A-Pi Roam's real server, connected through the real plugin to a
 // fake relay (`remote-world.ts`): the switch is off until an owner turns it on (an Admin who is no owner may not); on,
-// the Pi connects as a v6 host with its name, the bridge, its join prefix and `replace=1`, and the Radius thing shows
-// it online with the Pi's page in the shell; turned off or signed out, the link closes, and while a lock on the account
+// the A-Pi connects as a v6 host with its name, the bridge, its join prefix and `replace=1`, and the Radius thing shows
+// it online with the A-Pi's page in the shell; turned off or signed out, the link closes, and while a lock on the account
 // is held closed, until it is in force; a lock from pi.json survives a reload of the plugin while the owner holds the
 // account (in force again for the new registration, the owner's turn refused). One server id is kept across
 // reconnects, a restart and a reload of the plugin, a new one made for another account; `radius-status` names it from
-// the first link on, also once the switch is off; each connect has a fresh bearer. The Pi's addresses the relay names
+// the first link on, also once the switch is off; each connect has a fresh bearer. The A-Pi's addresses the relay names
 // are its public addresses while remote access is on: invite links start at its join URL, also after a restart before
-// the link is up, and a copied address at the Pi's page in the Radius shell; turned off, they are the Pi's own again. Who may reach the Pi is reported at every connect and
+// the link is up, and a copied address at the A-Pi's page in the Radius shell; turned off, they are the A-Pi's own again. Who may reach the A-Pi is reported at every connect and
 // change (the roster identities with a role, the owner's left out), no one once turned off (last, after a report under
 // way); a failed report is logged and repaired by the next change. Nothing of the report is followed while remote
-// access is off. The Pi's name at Radius is the device's until an owner names it (one line, within Radius's bound):
+// access is off. The A-Pi's name at Radius is the device's until an owner names it (one line, within Radius's bound):
 // a connect carries it, a rename while online is sent at once without a reconnect, one Radius refused is logged and
 // goes with the next connect; `radius-status` names the one an owner gave, none while the device's stands. The commands'
 // sign-in turns remote access on when asked to, once approved and not before, shown as under way until it is on; a lock
@@ -52,7 +52,7 @@ import { managing, type RemoteWorld, remoteWorld, serverOf } from "./remote-worl
 const leaveOut = onlyBuiltIns(...RADIUS_BUILT_INS);
 let w: RemoteWorld;
 
-/** A fresh Pi for each case: its switch, registration and sign-in are the case's own. */
+/** A fresh A-Pi for each case: its switch, registration and sign-in are the case's own. */
 function eachCase(): void {
 	beforeEach(async () => {
 		w = await remoteWorld({ leaveOut });
@@ -63,7 +63,7 @@ function eachCase(): void {
 describe("the registration's switch", () => {
 	eachCase();
 
-	it("is off until an owner turns it on; then the Pi connects as a v6 host with its name, the bridge, its join prefix and replace=1", async () => {
+	it("is off until an owner turns it on; then the A-Pi connects as a v6 host with its name, the bridge, its join prefix and replace=1", async () => {
 		assert.equal(await w.managing(async (account) => account.remote.value), false, "the switch reads off at first");
 		assert.deepEqual(await w.statusUntil(() => true, "the status"), { status: "off" });
 		assert.equal(w.relay.attempts.length, 0, "no connect while off");
@@ -87,12 +87,12 @@ describe("the registration's switch", () => {
 			w.managing((account, ctx) => account.setRemote({ on: true }, ctx), admin),
 			(error: { code?: string; details?: { message?: { key?: string } } }) =>
 				error.code === "forbidden" && error.details?.message?.key === "ownerOnlyRemote",
-			"only an owner registers the Pi",
+			"only an owner registers the A-Pi",
 		);
 		assert.equal(await w.managing(async (account) => account.remote.value), false);
 	});
 
-	it("closes the link when turned off, and when the Pi signs out", async () => {
+	it("closes the link when turned off, and when the A-Pi signs out", async () => {
 		await w.online();
 		const closed = w.relay.hostClosed();
 		await w.setRemote(false);
@@ -175,7 +175,7 @@ function ended(attempt: string): Promise<Answer> {
 describe("remote access through the commands", () => {
 	eachCase();
 
-	it("turns on with a sign-in that asked for it, once approved, and names the Pi's page in Radius", async () => {
+	it("turns on with a sign-in that asked for it, once approved, and names the A-Pi's page in Radius", async () => {
 		await run("radius-logout");
 		w.relay.oauth.approveAtOnce = false;
 		const started = await run("radius-login", { attempt: "a", remote: true });
@@ -346,7 +346,7 @@ describe("the registration", () => {
 		const server = serverOf((await w.relay.attempt(0)).url);
 		assert.equal((await status()).server, server);
 		await w.setRemote(false);
-		assert.equal((await status()).server, server, "kept while off: Radius still lists the Pi");
+		assert.equal((await status()).server, server, "kept while off: Radius still lists the A-Pi");
 	});
 
 	it("connects with a fresh bearer each time (slow)", async () => {
@@ -364,16 +364,16 @@ describe("the registration", () => {
 	});
 });
 
-describe("the Pi's addresses at Radius", () => {
+describe("the A-Pi's addresses at Radius", () => {
 	eachCase();
 
-	/** An invite link to Pi as its owner makes it. */
+	/** An invite link to A-Pi as its owner makes it. */
 	const invite = async () =>
 		w.t.host.root(
 			async (ctx) => {
 				const pi = await (await ctx.get(Things, {})).pi({}, ctx);
 				const share = withTicks(await ctx.get(Workspace, { workspace: pi }), "share");
-				if (share === undefined) throw new Error("test: the owner has no Share at Pi");
+				if (share === undefined) throw new Error("test: the owner has no Share at A-Pi");
 				return (await share.invite({ role: "viewer" }, ctx)).url;
 			},
 			context,
@@ -383,25 +383,29 @@ describe("the Pi's addresses at Radius", () => {
 	/** A link's token: `<invite>.<secret>`. */
 	const TOKEN = /^[0-9a-f-]{36}\.[\w-]+$/;
 
-	it("start every invite link once the relay named them, and leave them on the Pi's own address once turned off", async () => {
+	it("start every invite link once the relay named them, and leave them on the A-Pi's own address once turned off", async () => {
 		const local = await invite();
-		assert.ok(local.startsWith(`${INVITE_PATH}#`), "before remote access: the Pi's own address");
+		assert.ok(local.startsWith(`${INVITE_PATH}#`), "before remote access: the A-Pi's own address");
 		await w.online();
 		const linked = await invite();
 		assert.ok(linked.startsWith(`${JOIN_URL}/`), `at the join URL: ${linked}`);
 		assert.match(linked.slice(JOIN_URL.length + 1), TOKEN, "the token in the path");
 		await w.setRemote(false);
-		assert.ok((await invite()).startsWith(`${INVITE_PATH}#`), "turned off: the Pi's own address");
+		assert.ok((await invite()).startsWith(`${INVITE_PATH}#`), "turned off: the A-Pi's own address");
 	});
 
-	it("start a copied address at the Pi's page in the Radius shell, where Radius signs the reader in", async () => {
+	it("start a copied address at the A-Pi's page in the Radius shell, where Radius signs the reader in", async () => {
 		await w.online();
 		const base = await w.t.host.root(
 			async (ctx) => until((await ctx.get(PublicBase, {})).base, (now) => now !== null, within("the base", ctx)),
 			context,
 			{ principal: await owner(w.t, context) },
 		);
-		assert.match(base ?? "", new RegExp(`^${SHELL}/pi/${ORGANIZATION}/[0-9a-f-]{36}$`), "the shell's page of the Pi");
+		assert.match(
+			base ?? "",
+			new RegExp(`^${SHELL}/pi/${ORGANIZATION}/[0-9a-f-]{36}$`),
+			"the shell's page of the A-Pi",
+		);
 	});
 
 	it("are kept across a restart, before the link is up again", async () => {
@@ -429,7 +433,7 @@ describe("the access report", () => {
 		return new Map(members.map(([subject, name]) => [subject, persons.find((row) => row.name === name)!.person]));
 	}
 
-	/** Gives `person` role `role` at Pi (`undefined`: takes it). */
+	/** Gives `person` role `role` at A-Pi (`undefined`: takes it). */
 	async function roleAtPi(person: PersonId, role: "viewer" | "editor" | undefined): Promise<void> {
 		const store = await thingsStore(w.t.host, context);
 		const party = { kind: "person", person } as const;
@@ -539,7 +543,9 @@ describe("the access report", () => {
 		await w.online();
 		await w.relay.report(0);
 		const failed = () =>
-			logged.mock.calls.filter(({ arguments: [line] }) => String(line).includes("reporting who may reach this Pi"));
+			logged.mock.calls.filter(({ arguments: [line] }) =>
+				String(line).includes("reporting who may reach this A-Pi"),
+			);
 		await eventually(failed, (calls) => calls.length > 0);
 		assert.equal(failed().length, 1);
 		w.relay.reportStatus = 204;
@@ -548,12 +554,12 @@ describe("the access report", () => {
 	});
 });
 
-describe("the Pi's name at Radius", () => {
+describe("the A-Pi's name at Radius", () => {
 	eachCase();
 
-	/** The Pi's name at Radius as the Radius thing shows it. */
+	/** The A-Pi's name at Radius as the Radius thing shows it. */
 	const shown = () => w.managing(async (account) => account.remoteName.value);
-	/** Names the Pi `name` at Radius as the owner. */
+	/** Names the A-Pi `name` at Radius as the owner. */
 	const rename = (name: string | null) => w.managing((account, ctx) => account.setRemoteName({ name }, ctx));
 
 	it("is the device's until an owner names it, one line within Radius's bound, carried by the next connect", async () => {
@@ -564,7 +570,7 @@ describe("the Pi's name at Radius", () => {
 		assert.equal((await shown()).chosen, "x".repeat(63), "clipped to Radius's bound");
 		await rename("Studio");
 		await w.online();
-		assert.equal((await w.relay.attempt(0)).url.searchParams.get("name"), "Studio", "the connect names the Pi");
+		assert.equal((await w.relay.attempt(0)).url.searchParams.get("name"), "Studio", "the connect names the A-Pi");
 		await w.relay.ping();
 		assert.deepEqual(w.relay.renames, [], "the connect carried it");
 	});
@@ -601,7 +607,7 @@ describe("the Pi's name at Radius", () => {
 		await rename("Desk");
 		await w.relay.rename(0);
 		const failed = () =>
-			logged.mock.calls.filter(({ arguments: [line] }) => String(line).includes("sending the Pi's name"));
+			logged.mock.calls.filter(({ arguments: [line] }) => String(line).includes("sending the A-Pi's name"));
 		await eventually(failed, (calls) => calls.length > 0);
 		w.relay.drop();
 		assert.equal((await w.relay.attempt(1)).url.searchParams.get("name"), "Desk");
@@ -614,7 +620,7 @@ describe("the Pi's name at Radius", () => {
 			w.managing((account, ctx) => account.setRemoteName({ name: "Desk" }, ctx), admin),
 			(error: { code?: string; details?: { message?: { key?: string } } }) =>
 				error.code === "forbidden" && error.details?.message?.key === "ownerOnlyName",
-			"only an owner renames the Pi",
+			"only an owner renames the A-Pi",
 		);
 		assert.equal((await shown()).chosen, null);
 	});

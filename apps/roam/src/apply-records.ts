@@ -9,7 +9,7 @@ import { type ApplyRecord, ApplyRecord as ApplyRecordSchema } from "@danik-51/a-
 import { checkValue } from "@danik-51/a-pi-roam/v1/server";
 import { FollowedValue } from "./followed-value.ts";
 
-/** The records of the applies on a Pi: the last one, followed, and its file. */
+/** The records of the applies on an A-Pi: the last one, followed, and its file. */
 export class ApplyRecords {
 	readonly #file: string;
 	readonly #report: (error: unknown) => void;
@@ -28,7 +28,7 @@ export class ApplyRecords {
 	}
 
 	/**
-	 * The records of the Pi whose data directory is `dataDir`, with its last record read from its file (none when it
+	 * The records of the A-Pi whose data directory is `dataDir`, with its last record read from its file (none when it
 	 * has none; one it cannot read as a record is reported with `report`, as later failed writes are, and read as none).
 	 */
 	static async open(dataDir: string, report: (error: unknown) => void): Promise<ApplyRecords> {
@@ -74,7 +74,7 @@ async function readRecord(file: string, report: (error: unknown) => void): Promi
 	try {
 		text = await readFile(file, "utf8");
 	} catch (error) {
-		// No apply recorded on this Pi yet.
+		// No apply recorded on this A-Pi yet.
 		if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
 		report(error);
 		return null;

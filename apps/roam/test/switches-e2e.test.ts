@@ -1,8 +1,8 @@
-// Turning plugins off and on end to end (Pi Roam's real server, its routed workers and its page; target §21, "On and
+// Turning plugins off and on end to end (A-Pi Roam's real server, its routed workers and its page; target §21, "On and
 // off"): a plugin with server, worker and web facets switched off leaves every host (its server code gone, no kind
 // running its folder: the server, a running session's worker, the page) and comes back when switched on; off, then a
 // restart: its facets are never evaluated; SSH off and on: its connector leaves the machines' registry and returns; the
-// Pi's pi.json locking a plugin off: its row locked, the owner's switch refused `locked`, an edit of the file applied
+// A-Pi's pi.json locking a plugin off: its row locked, the owner's switch refused `locked`, an edit of the file applied
 // live with its `pi.plugin-state` report, a file that became unreadable keeping its last switches; a page step that
 // fails while a plugin is switched off: off but not removed everywhere, Apply counting it; Backup always on: refused
 // `locked` by the base from the owner's switch and `a-pi-roam plugin off`; and, in a browser, Preferences off: neither
@@ -164,7 +164,7 @@ describe("SSH switched off and on", () => {
 	});
 });
 
-describe("the Pi's pi.json locking a plugin", () => {
+describe("the A-Pi's pi.json locking a plugin", () => {
 	it("locks its row and refuses the owner's switch; an edit applies live and is reported; an unreadable file keeps it", async (t) => {
 		const { server, runtime } = await started(t);
 		const commands = await server.host.registry(ServerCommands, context);

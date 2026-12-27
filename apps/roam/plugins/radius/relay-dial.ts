@@ -1,6 +1,6 @@
 // A connection to the relay dialed ahead for the next WebSocket channel's own socket (`remote-socket.ts`).
 //
-// Each browser WebSocket through Radius needs a socket of its own from this Pi to the relay, opened only once the
+// Each browser WebSocket through Radius needs a socket of its own from this A-Pi to the relay, opened only once the
 // relay announced the channel; the browser's upgrade waits for it. Dialed then, its TCP and TLS handshakes add two
 // round trips to the gateway to every WebSocket the page opens (measured: about 0.8 s on a phone's hotspot).
 //

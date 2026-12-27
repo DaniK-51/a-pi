@@ -1,5 +1,5 @@
 // The chrome's destinations that are places are links: the corner menu's Home, apps and the person's own modal route are
-// link items, the account is a link to that modal route over the page shown, and Pi's "This Pi → Plugins" row is a link
+// link items, the account is a link to that modal route over the page shown, and A-Pi's "This A-Pi → Plugins" row is a link
 // (Ctrl or middle click opens them elsewhere, Copy link copies them), not buttons that move the page.
 
 import assert from "node:assert/strict";

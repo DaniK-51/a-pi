@@ -224,7 +224,10 @@ describe("TargetNames, held", () => {
 		};
 		const steps: [string, () => Promise<unknown>][] = [
 			["a renamed", () => p.write((tx) => tx.update(p.tables.workspaces, { workspace: id("a") }, { name: "A" }))],
-			["Pi renamed", () => p.write((tx) => tx.update(p.tables.workspaces, { workspace: id("pi") }, { name: "Pi" }))],
+			[
+				"A-Pi renamed",
+				() => p.write((tx) => tx.update(p.tables.workspaces, { workspace: id("pi") }, { name: "A-Pi" })),
+			],
 			["given h1", () => p.role("h1", ADA, "viewer")],
 			["taken h1", () => p.unset("h1", ADA)],
 			["None at a", () => p.role("a", ADA, "none")],

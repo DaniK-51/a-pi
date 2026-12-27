@@ -1,6 +1,6 @@
 // A configurable model provider's Settings in a browser (`model-provider-settings.tsx`, `config-sheets.tsx`,
 // `model-sheet.tsx`, `key-sheet.tsx`), at the phone's and the desktop's widths, on the real server: Anthropic kept from
-// the Pi's models.json with an address and a key command, its Settings face seen by the owner. Its address shows read
+// the A-Pi's models.json with an address and a key command, its Settings face seen by the owner. Its address shows read
 // only (its rows as wide as the part's others), its key as from a command in models.json (never the command's text), no Edit as JSON; a model's sheet and the
 // headers' sheet each open visible (a bottom drawer on a phone, a modal on a desktop) and Back closes each. What the
 // rows decide (who sees what, the calls a change makes) is `config-sheets.test.tsx`'s. Skipped

@@ -119,8 +119,8 @@ export function DefaultsCommandsView({ place }: { readonly place: WorkspaceId })
 
 /**
  * The handlers over `defaults`, the nearest at `place` and their write, held by the caller with their list read at
- * `listed` (Global's page hold reads it through `PI_WORKSPACE` from its first render, before Pi's id answers; their
- * thing, and the pages, by Pi's id). Their page starts on them while the reader may write them; else, once they are
+ * `listed` (Global's page hold reads it through `PI_WORKSPACE` from its first render, before A-Pi's id answers; their
+ * thing, and the pages, by A-Pi's id). Their page starts on them while the reader may write them; else, once they are
  * known, on the places whose defaults the reader may write (`ElsewhereHandlers`), so one who can't change the nearest
  * defaults still changes a project's.
  */
@@ -360,7 +360,7 @@ function PlaceChoices({
 		if (held.kind !== "ready") return [];
 		const typed = query.trim() !== "";
 		const found = held.rows.flatMap((row): PlaceRow[] => {
-			// The path from Pi down to the place, without Pi (where every path starts) and the place itself.
+			// The path from A-Pi down to the place, without A-Pi (where every path starts) and the place itself.
 			const path = row.path
 				.slice(1, -1)
 				.map((step) => step.name)

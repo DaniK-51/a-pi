@@ -106,7 +106,7 @@ function migrateServer(old: Obj, from: number): JsonValue {
 	}
 }
 
-/** Version 1's SSH host as version 2 stores it: Pi's key or the machine's own, moved out of the address. */
+/** Version 1's SSH host as version 2 stores it: A-Pi's key or the machine's own, moved out of the address. */
 function migrateHost(old: Obj): JsonValue {
 	const { host, user, port, key } = asObj(old.address!);
 	const address: { [key: string]: JsonValue } = { host: host! };
@@ -119,7 +119,7 @@ function migrateHost(old: Obj): JsonValue {
 	return { address, hostKeys: old.hostKeys!, signIn, revision: old.revision!, retired: old.retired! };
 }
 
-/** Pi Roam's Durable documents by kind, to the newest pre-reset version. */
+/** A-Pi Roam's Durable documents by kind, to the newest pre-reset version. */
 export const LEGACY_DURABLE_DOCUMENTS: { readonly [kind: string]: Migrate } = {
 	// Versions 1 and 2 hold one mark, the main agent's; version 1's has no stop count.
 	"pi.subagents.delivered": (old, from) => {

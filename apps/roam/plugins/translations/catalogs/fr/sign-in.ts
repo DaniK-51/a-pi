@@ -17,8 +17,8 @@ export const catalog = {
 		linkUsed: "Ce lien a déjà été utilisé ou a expiré.",
 		stillSignedIn: (name: string) => `Ce navigateur est déjà connecté en tant que ${name}.`,
 		nextTime: (address: string) =>
-			`La prochaine fois, ouvrez Pi à l’adresse ${address} : ce navigateur reste connecté.`,
-		continueToPi: "Continuer vers Pi",
+			`La prochaine fois, ouvrez A-Pi à l’adresse ${address} : ce navigateur reste connecté.`,
+		continueToPi: "Continuer vers A-Pi",
 		yourName: "Votre nom",
 		yourNameHint: "Le nom que les autres personnes voient ici.",
 		join: "Rejoindre",
@@ -31,14 +31,14 @@ export const catalog = {
 			"Le groupe auquel ce lien vous ajoute n’existe plus. Demandez un nouveau lien à la personne qui vous l’a envoyé.",
 		linkFailed: "Une erreur s’est produite. Rechargez la page pour réessayer.",
 		ownerNotSignedOut: "Les propriétaires ne peuvent pas être déconnectés ici.",
-		noAccess: (owner: string) => `Vous n’avez pas accès à ce Pi. Demandez à ${owner} de le partager avec vous.`,
-		relayedSignInFailed: "Impossible de vous connecter à ce Pi. Rechargez la page pour réessayer.",
+		noAccess: (owner: string) => `Vous n’avez pas accès à ce A-Pi. Demandez à ${owner} de le partager avec vous.`,
+		relayedSignInFailed: "Impossible de vous connecter à ce A-Pi. Rechargez la page pour réessayer.",
 		signInAnotherDevice: "Connecter un autre appareil",
 		signInAnotherBrowser: "Connecter un autre navigateur sur cet appareil",
 		deviceLinkHint:
 			"Un lien à usage unique connecte un autre navigateur ou appareil à votre nom. Ouvrez-le là-bas, ou scannez son code QR.",
 		deviceLinkHere:
-			"Un lien à usage unique connecte un autre navigateur à votre nom, sur cet appareil uniquement : ce Pi n’a aucun nom d’hôte que les autres appareils puissent joindre.",
+			"Un lien à usage unique connecte un autre navigateur à votre nom, sur cet appareil uniquement : ce A-Pi n’a aucun nom d’hôte que les autres appareils puissent joindre.",
 		newDeviceLink: "Créer un nouveau lien",
 		deviceLinkOpen: (until: number) =>
 			`Ouvrez ce lien sur l’autre appareil avant ${formatTime(until, UNTIL)}. Il ne fonctionne qu’une fois ; un nouveau lien le remplace.`,
@@ -49,6 +49,6 @@ export const catalog = {
 		deviceLinkExpired: "Le lien a expiré. Créez-en un nouveau.",
 		copy: "Copier",
 		linkNoAddress:
-			"Un lien de connexion nécessite l’adresse propre de ce Pi, et cette page passe par un relais. Donnez une adresse publique au Pi, ou créez le lien là où Pi s’exécute.",
+			"Un lien de connexion nécessite l’adresse propre de ce A-Pi, et cette page passe par un relais. Donnez une adresse publique au A-Pi, ou créez le lien là où A-Pi s’exécute.",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

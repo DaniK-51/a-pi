@@ -1,6 +1,6 @@
 // The public address's tools, run by a real session's agents on a faux model (`testHarness`): `config` reads its host
 // names and `others`; a session's own agents may not `configure` it (the refusal says what they may do); once Admin of
-// Pi, `configure` adds (a URL cut to its host) and removes, answering the names as committed, two configures a script
+// A-Pi, `configure` adds (a URL cut to its host) and removes, answering the names as committed, two configures a script
 // runs at once both hold, and what names no host is refused with nothing written.
 
 import assert from "node:assert/strict";
@@ -88,7 +88,7 @@ describe("the public address's tools", () => {
 		);
 	});
 
-	it("configure, once Admin of Pi, adds and removes in one commit; two at once both hold", async () => {
+	it("configure, once Admin of A-Pi, adds and removes in one commit; two at once both hold", async () => {
 		await store.setRole({ workspace: pi, party: agents(), role: "admin", source: by, by }, context);
 		assert.deepEqual(
 			await script(`

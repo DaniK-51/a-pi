@@ -1,6 +1,6 @@
 // The Radius row of the person's own profile (`ProfileRows`, the preferences plugin's): shown only while they are
 // linked to Radius (`MyRadiusLink`), its end a link to their account's settings at Radius, opened outside the page;
-// "Linked" where the Pi knows no Radius shell of its gateway.
+// "Linked" where the A-Pi knows no Radius shell of its gateway.
 
 import { ErrorLine, NotAvailable, useHeld, useMessages, ValueRow } from "@danik-51/a-pi-roam/v1/web";
 import { Link } from "@earendil-works/elanor-react";

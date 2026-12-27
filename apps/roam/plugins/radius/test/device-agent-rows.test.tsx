@@ -1,11 +1,11 @@
 // This device's Radius agent in Global → Radius's machines (`device-agent-rows.tsx`, `account-machines.tsx`) in a
 // page of its own on the real server, signed in to a stand-in Radius, the agent's commands a stand-in's
-// (`a-pi-env-stand-in.ts`): off, the owner's switch adds it; on and installed by a Pi, its state and the install's notes show and the
+// (`a-pi-env-stand-in.ts`): off, the owner's switch adds it; on and installed by an A-Pi, its state and the install's notes show and the
 // switch removes it at once; installed by hand, Off asks first, naming that, and removes it only once confirmed; an
 // agent of another account says which Radius and offers Replace, after a question; revoked says it was removed at
 // Radius and offers the uninstall of one installed by hand; an Admin who is no
 // owner reads the state and may change nothing. The listing's row of This device's agent says This device and offers
-// no Add to Pi. None for the platform: `no-device-agent.test.tsx`.
+// no Add to A-Pi. None for the platform: `no-device-agent.test.tsx`.
 // roam-test: server plugins/radius/test/radius-fixture.ts
 
 import assert from "node:assert/strict";
@@ -26,7 +26,7 @@ const STUDIO = { serverId: "00000000-0000-0000-0000-000000000001", name: "studio
 /** Waits until the rows are drawn as `kind`. */
 const shows = (kind: string) => present(`[data-radius-device="${kind}"]`);
 
-/** The agent's status as an install of the Pi's account leaves it, `more` of its own. */
+/** The agent's status as an install of the A-Pi's account leaves it, `more` of its own. */
 const enrolled = (more: Partial<StandInStatus> = {}) => agentIs({ kind: "enrolled", server: STUDIO.serverId, more });
 
 /** Radius took its registration away, as the agent installed by hand says it. */
@@ -35,7 +35,7 @@ const REVOKED: Partial<StandInStatus> = {
 	relay: { relay: "revoked", pid: 1, serverId: STUDIO.serverId, updatedAt: "2026-12-18T10:00:00Z" },
 };
 
-/** The page's part, the Pi signed in, the agent as `agent` left it. */
+/** The page's part, the A-Pi signed in, the agent as `agent` left it. */
 async function opened(agent: () => Promise<void> = async () => {}, owner = true) {
 	const { page, at } = await accountPage({ owner, signIn: signedIn, before: agent });
 	page.render(<AccountPart {...at} />);
@@ -63,7 +63,7 @@ describe("This device's agent in Global → Radius", () => {
 		assert.deepEqual(callsOf(page), [{ method: "setDevice", args: { on: true } }]);
 	});
 
-	it("removes an agent a Pi installed at once", async () => {
+	it("removes an agent an A-Pi installed at once", async () => {
 		const page = await opened(enrolled);
 		await shows("on");
 		await page.user.click(await present(SWITCH));
@@ -145,7 +145,7 @@ describe("This device's agent in Global → Radius", () => {
 		assert.ok(document.querySelector("[data-radius-device-replace]") === null, "no Replace");
 	});
 
-	it("lists This device's agent's machine as This device, with no Add to Pi", async () => {
+	it("lists This device's agent's machine as This device, with no Add to A-Pi", async () => {
 		const page = await opened(async () => {
 			await enrolled();
 			await radiusLists([STUDIO]);
@@ -153,6 +153,6 @@ describe("This device's agent in Global → Radius", () => {
 		const row = await present(`[data-radius-machine="${STUDIO.serverId}"]`);
 		assert.match(row.querySelector('[data-radius-in-pi="thisDevice"]')?.textContent ?? "", /This device/);
 		await page.loaded();
-		assert.ok(row.querySelector("[data-radius-add]") === null, "no Add to Pi");
+		assert.ok(row.querySelector("[data-radius-add]") === null, "no Add to A-Pi");
 	});
 });

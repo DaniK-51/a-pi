@@ -1,4 +1,4 @@
-// The things step's control: none. Its sentence says what a Pi is made of (things, living in places), and the strip of
+// The things step's control: none. Its sentence says what an A-Pi is made of (things, living in places), and the strip of
 // Global's things lights beside it.
 
 import type { StepProps } from "../step-props.ts";

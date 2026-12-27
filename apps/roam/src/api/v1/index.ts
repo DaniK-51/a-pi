@@ -1,7 +1,7 @@
-// Pi Roam's API, version 1, for every host kind (`@danik-51/a-pi-roam/v1`): the base's own names and the package
+// A-Pi Roam's API, version 1, for every host kind (`@danik-51/a-pi-roam/v1`): the base's own names and the package
 // roots it pins, one instance per process (a plugin's build leaves this module out and each process passes its own in).
 // Chord's root less its definers of names, `plugin()` (the one way a plugin makes a name: target §2, "Names"),
-// a-pi-schema's root whole, a-pi-ai's types of providers, `defineFacet` typed with Pi Roam's principals, Pi Roam's host
+// a-pi-schema's root whole, a-pi-ai's types of providers, `defineFacet` typed with A-Pi Roam's principals, A-Pi Roam's host
 // kinds and ids, the helpers for plugins (`withTicks`, `checkValue`, `described`, `contribute`, `until`, `reportError`,
 // `reportWarning`), the page's sign-in constants and the base's own addresses (`SIGN_OUT_PATH`, `INVITE_PATH`), and the
 // things layer's shared names (target §3-§11: kinds, interfaces, workspaces, roles and ticks, marks, selections, the
@@ -77,7 +77,7 @@ export {
 // `defineJob`, `defineMessages`, `defineColumns`, `hostKind`): a plugin names what it declares through `plugin()`
 // ("Names", target §2); the base declares its own `pi.` names with Chord's definers directly. `defineFacet` is this
 // module's own.
-// a-pi-schema's root whole, tied to the version Pi Roam pins (Chord's schema language is built on it; Chord's own names,
+// a-pi-schema's root whole, tied to the version A-Pi Roam pins (Chord's schema language is built on it; Chord's own names,
 // listed below, win where both have one). Its `obj` is the one: `obj(fields)` is Chord's closed object, and
 // `obj(fields, { open: true })` the one spelling of an open one.
 export * from "@danik-51/a-pi-schema";
@@ -660,7 +660,7 @@ export { pluginRolesOf } from "../../things/plugin-roles.ts";
 // The device policy's restrictions as owners read them (target §4, "Policy").
 export { PolicyReport, PolicyReportView } from "../../things/policy-report.ts";
 export { PolicyValues } from "../../things/policy-values-report.ts";
-// This Pi's public base, where addresses a page hands to someone else start.
+// This A-Pi's public base, where addresses a page hands to someone else start.
 export { PublicBase } from "../../things/public-base.ts";
 export {
 	QuestionDelivery,
@@ -733,7 +733,9 @@ export {
 	type ThingTextOptions,
 } from "../../things/thing-text.ts";
 export type { ThingValue, ThingValueAt, ThingValueOptions } from "../../things/thing-value.ts";
+
 export { InviteExpires, NAME_MAX, Pi, Workspace, type WorkspaceKind } from "../../things/workspace.ts";
+
 export { agentKind, agentTool, kindOfAgent, toolOfAgent } from "./shared/agent-names.ts";
 // What's new in a plugin: its CHANGELOG's entries above a version's heading.
 export { changelogSince } from "./shared/changelog.ts";
@@ -820,7 +822,7 @@ export {
 export { isLoopback } from "./shared/loopback.ts";
 // What `a-pi-roam plugin new` and the agents' tool ask for, and the repository the scaffold made (target §6).
 export { dashedNameWarning, MadePlugin, NewPluginArgs } from "./shared/new-plugin.ts";
-// Errors Pi's own page hit while it ran, attributed to the plugins that threw them (target §21).
+// Errors A-Pi's own page hit while it ran, attributed to the plugins that threw them (target §21).
 export { PAGE_ERROR_PAGES, PageError, PageErrorKind } from "./shared/page-errors.ts";
 // `plugin()`, the one way a plugin makes a name, and what its `preference` declares.
 export { kindNameOf, type Plugin, type Preference, plugin } from "./shared/plugin.ts";
@@ -875,12 +877,12 @@ export {
 export { Problem } from "./shared/problem.ts";
 export { type WithTicks, withTicks } from "./shared/with-ticks.ts";
 
-/** Defines a facet of Pi Roam: its factories get Pi Roam's principals. */
+/** Defines a facet of A-Pi Roam: its factories get A-Pi Roam's principals. */
 export function defineFacet(setup: (host: FacetHost<PiRoamPrincipal>, self: FacetSelf) => void) {
 	return chordFacet<PiRoamPrincipal>(setup);
 }
 
-/** The server: one per Pi. */
+/** The server: one per A-Pi. */
 export const Server = hostKind("server");
 
 /** A session: a worker process of its own, with its own store. */
@@ -940,7 +942,7 @@ export async function until<T>(source: NativeWatchable<T>, done: (value: T) => b
  * that crashed, a start the sessions plugin could not make), in `context`'s work; page code, which has no context of
  * its own outside an action's call, leaves it out. For now one line on stderr, which reaches `logs/server.log` for a
  * background server (a worker's stderr is the server's); with the telemetry package (ERNDL-715) it records the failure
- * on `context`'s telemetry instead, and call sites stay as they are. On Pi's page it also goes to the server, which
+ * on `context`'s telemetry instead, and call sites stay as they are. On A-Pi's page it also goes to the server, which
  * shows it to the owner and the agents under the plugin whose code threw it (`pi.page-errors`). It never throws: any
  * value is a valid `error`, a cyclic object or a BigInt included.
  */

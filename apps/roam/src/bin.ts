@@ -116,7 +116,7 @@ Commands:
   restart    Stop, then start this build in the background, listening as before unless --port, --host or --public-host
              is given: then only as they say. Works from inside the A-Pi too, such as from its agent's shell
   apply      Build the plugins changed since the server started or last applied, and roll them out to it and its workers
-  list       The Pis on this machine and their state
+  list       The A-Pis on this machine and their state
   paths      Where the A-Pi keeps its files: config, its plugin roots (its own first), data, state (its log), cache
   config [check] [--json]
              The A-Pi's config files: each layer's sources (the device policy's and the A-Pi's own) and the parts they may
@@ -191,7 +191,7 @@ Options:
   --from <path> For restore: a backup folder on this computer
   --radius      For login: through Radius. For restore: your Radius account
   --link        For login: a link that opens on this machine
-  --device <id> For restore: whose backup, when the folder holds several Pis'
+  --device <id> For restore: whose backup, when the folder holds several A-Pis'
   --dry-run     For migrate: convert and check a copy, change nothing
   --version     Print A-Pi Roam's version
   --help        Print this help`;
@@ -1753,7 +1753,7 @@ type ListedPi =
 	| { readonly name: string; readonly state: "unknown"; readonly dataDir: string; readonly error: string };
 
 /**
- * Lists the Pis of this machine (`pis`) that started once, each with its state, port and data directory: as aligned
+ * Lists the A-Pis of this machine (`pis`) that started once, each with its state, port and data directory: as aligned
  * text, or as one JSON object (`json`) for programs.
  */
 async function list(json: boolean): Promise<void> {
@@ -1823,7 +1823,7 @@ function notAsked(name: string, dataDir: string, error: unknown): ListedPi {
 	return { name, state: "unknown", dataDir, error: why.toWellFormed() };
 }
 
-/** Prints the Pis as aligned columns (an error where the data directory goes), or that there is none. */
+/** Prints the A-Pis as aligned columns (an error where the data directory goes), or that there is none. */
 function printListed(listed: readonly ListedPi[]): void {
 	if (listed.length === 0) console.log(`no A-Pi yet: \`a-pi-roam\` starts the default one (${DEFAULT_PI})`);
 	const rows = listed.map((pi) =>

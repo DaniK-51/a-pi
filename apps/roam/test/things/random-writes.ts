@@ -106,7 +106,7 @@ export class Writes {
 		this.#kinds = kinds;
 	}
 
-	/** Names what every Pi has first: Pi itself, and the machine's owner. */
+	/** Names what every A-Pi has first: A-Pi itself, and the machine's owner. */
 	async start(): Promise<void> {
 		const pi = (await this.store.workspaces.children.page({ parent: NO_PARENT }, 1, context)).items[0]!.workspace;
 		this.made.workspaces.push(pi);

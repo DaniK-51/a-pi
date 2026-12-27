@@ -52,27 +52,27 @@ export const catalog = {
 		otherAddress:
 			"Diese Adresse gehört zu einer anderen Seite. Füge die Adresse ein, auf der dein Browser nach der Anmeldung gelandet ist.",
 		portTaken: (provider: string) =>
-			`Ein anderer Versuch, dich bei ${provider} anzumelden, wartet auf diesem Pi noch. Schließe ihn ab oder brich ihn ab und versuche es dann erneut.`,
+			`Ein anderer Versuch, dich bei ${provider} anzumelden, wartet auf diesem A-Pi noch. Schließe ihn ab oder brich ihn ab und versuche es dann erneut.`,
 		notEnterprise:
 			"Das ist keine GitHub-Enterprise-Adresse. Versuche es erneut mit einer Adresse wie company.ghe.com oder lass das Feld leer.",
 		codeRanOut:
 			"Der Code ist abgelaufen, bevor du dich angemeldet hast. Versuche es erneut, um einen neuen Code zu bekommen.",
 		clockDrift: (provider: string) =>
-			`Der Code ist abgelaufen, bevor ${provider} bestätigt hat, dass du dich angemeldet hast. Prüfe die Uhr dieses Pi und melde dich dann erneut an.`,
+			`Der Code ist abgelaufen, bevor ${provider} bestätigt hat, dass du dich angemeldet hast. Prüfe die Uhr dieses A-Pi und melde dich dann erneut an.`,
 		declined: (provider: string) => `Anmelden bei ${provider} wurde abgelehnt. Melde dich erneut an.`,
 		cancelled: "Anmelden wurde abgebrochen.",
 		slowAnswer: (provider: string) => `${provider} hat zu lange nicht geantwortet. Melde dich erneut an.`,
 		noCodeSignIn: (provider: string) =>
 			`Bei ${provider} kannst du dich hier nicht mit einem Code anmelden. Melde dich stattdessen mit dem Browser an.`,
 		noApiKey: (provider: string) =>
-			`${provider} hat Pi keinen API-Schlüssel gegeben. Schließe die Einrichtung deines Kontos dort ab und versuche es dann erneut.`,
+			`${provider} hat A-Pi keinen API-Schlüssel gegeben. Schließe die Einrichtung deines Kontos dort ab und versuche es dann erneut.`,
 		notAccepted: (provider: string) => `${provider} hat deine Anmeldung nicht zugelassen. Melde dich erneut an.`,
 		notCompleted: (provider: string) => `Anmelden bei ${provider} wurde nicht abgeschlossen. Melde dich erneut an.`,
 		refused: (provider: string) => `${provider} hat deine Anmeldung abgelehnt.`,
 		notUnderstood: (provider: string) =>
-			`${provider} hat eine Antwort gegeben, die Pi nicht versteht. Versuche es später erneut.`,
+			`${provider} hat eine Antwort gegeben, die A-Pi nicht versteht. Versuche es später erneut.`,
 		unreachable: (provider: string) =>
-			`Pi konnte ${provider} nicht erreichen. Prüfe die Verbindung dieses Pi und versuche es dann erneut.`,
+			`A-Pi konnte ${provider} nicht erreichen. Prüfe die Verbindung dieses A-Pi und versuche es dann erneut.`,
 		expired: "Anmelden hat zu lange gedauert.",
 		stopped: "Anmelden wurde unterbrochen. Melde dich erneut an.",
 		noAttempt:

@@ -1,6 +1,6 @@
 // The machine kinds' connectors (`hosts.ts`, target §7, §19), reached through the keeper (`reachMachine`): This
-// device's host is the server's own file system with Pi's data and state folders hidden and the server option `home`
-// as its home, reached as the server in Pi by its kind; a thing that is no machine and an id of no thing answer none;
+// device's host is the server's own file system with A-Pi's data and state folders hidden and the server option `home`
+// as its home, reached as the server in A-Pi by its kind; a thing that is no machine and an id of no thing answer none;
 // the first connector by plugin name keeps a kind.
 
 import assert from "node:assert/strict";
@@ -52,7 +52,7 @@ async function withHosts(test: (t: Awaited<ReturnType<typeof testPlugin>>, pi: W
 }
 
 describe("a machine's host", () => {
-	it("is the server's own file system for This device, Pi's data and state folders hidden, its home the server option's", async () => {
+	it("is the server's own file system for This device, A-Pi's data and state folders hidden, its home the server option's", async () => {
 		await withHosts(async (t, pi) => {
 			const one = await t.host.get(OneThing, { kind: ThisDevice.name }, context);
 			const machine = await until(one.thing, (thing) => thing !== "", within("This device", context));

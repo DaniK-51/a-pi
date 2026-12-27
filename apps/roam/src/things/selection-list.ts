@@ -110,7 +110,7 @@ function viewerOf(caller: Caller): SelectionViewer {
 
 /**
  * `SelectionList`'s admission, live: its name registered; then the server, for any workspace id (one of no workspace
- * is an empty view); a person present in its workspace (their answer on its own thing, through `Gives`; Pi's id read
+ * is an empty view); a person present in its workspace (their answer on its own thing, through `Gives`; A-Pi's id read
  * for `PI_WORKSPACE`), whatever kinds it selects: the World judges each row for them. An agent is refused.
  */
 function admitSelection(
@@ -123,7 +123,7 @@ function admitSelection(
 		return self.derive([selections], ([views]) => (views.has(selection) ? PRESENT : UNKNOWN));
 	if (principal.kind !== "person") return constant(NOT_A_PERSON);
 	const caller = callerKey(principal);
-	// For `""` (Pi) the sources resolve it themselves (the World); its own answer is keyed by Pi's id.
+	// For `""` (A-Pi) the sources resolve it themselves (the World); its own answer is keyed by A-Pi's id.
 	const gives = self.get(Gives, { workspace, callerKey: caller }).answers;
 	return self.derive([selections, heldIdOf(workspace, self), gives], ([views, id, answers]) => {
 		if (!views.has(selection)) return UNKNOWN;

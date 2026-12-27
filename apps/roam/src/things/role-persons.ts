@@ -1,6 +1,6 @@
 // The persons with a role (`RolePersons`, server code): those with a role row giving a rung at a live place at or below
 // a workspace (on the workspace or on a thing there), directly or through a group they are in, and the owners. Whole
-// and live: one of the World's sources (`rolePersons`), filed at the workspace and asked again as the Pi-wide lists
+// and live: one of the World's sources (`rolePersons`), filed at the workspace and asked again as the A-Pi-wide lists
 // are (`world.ts`), from the caches: every person and group read once. Computed only while held.
 
 import type {

@@ -1,9 +1,9 @@
 // The folder target type (`folder.ts`) on this device (another machine is the same code through its environment): it
-// writes slots into the folder at its resolved path, names them with this Pi's device, never makes a missing folder
-// (unreachable: a drive or share not connected), and refuses a path that is relative, a file, or inside Pi's own data
+// writes slots into the folder at its resolved path, names them with this A-Pi's device, never makes a missing folder
+// (unreachable: a drive or share not connected), and refuses a path that is relative, a file, or inside A-Pi's own data
 // folder, also through a link; a cancel stays a cancel; a choice stores its folder placed (a link to a folder and the
 // folder are one target). A session's backup is deleted as its folder, its copies kept.
-// A Windows machine's folder goes by its rules: a drive's full path, Pi's data folder in any case, `\` joined.
+// A Windows machine's folder goes by its rules: a drive's full path, A-Pi's data folder in any case, `\` joined.
 
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
@@ -20,7 +20,7 @@ import type { DeviceId } from "../own.ts";
 import { BackupTargets } from "../targets.ts";
 import { opened, setTarget, targetOf, withBackup } from "./backup-world.ts";
 
-/** This Pi server's device id: the backup's own brand, made here for the test. */
+/** This A-Pi server's device id: the backup's own brand, made here for the test. */
 const DEVICE = "device" as DeviceId;
 
 /** A body of a few bytes. */
@@ -34,7 +34,7 @@ function outcome(result: Awaited<ReturnType<typeof opened>>): string {
 }
 
 describe("the folder target", () => {
-	it("writes a slot into the folder, named with this Pi's device, the same at every open", async () => {
+	it("writes a slot into the folder, named with this A-Pi's device, the same at every open", async () => {
 		await withBackup(async (world) => {
 			const first = await opened(world, "folder", { machine: world.machine, path: world.folder });
 			assert.ok(first.kind === "open");
@@ -74,7 +74,7 @@ describe("the folder target", () => {
 			await symlink(real, link);
 			const result = await opened(world, "folder", { machine: world.machine, path: link });
 			assert.ok(result.kind === "open");
-			// The link pointed elsewhere after the check, into Pi's data: writes stay in the folder that was checked.
+			// The link pointed elsewhere after the check, into A-Pi's data: writes stay in the folder that was checked.
 			const data = join(world.dataDir, "elsewhere");
 			await mkdir(data, { recursive: true });
 			await rm(link);
@@ -154,7 +154,7 @@ describe("the folder target", () => {
 		});
 	});
 
-	it("refuses a relative path, a file, Pi's data folder, also through a link, not a folder beside it", async () => {
+	it("refuses a relative path, a file, A-Pi's data folder, also through a link, not a folder beside it", async () => {
 		await withBackup(async (world) => {
 			const open = async (path: string) => outcome(await opened(world, "folder", { machine: world.machine, path }));
 			assert.equal(await open("relative/path"), "invalid notAbsolute");
@@ -184,7 +184,7 @@ describe("the folder target", () => {
 		});
 	});
 
-	it("takes a Windows machine's folder by its rules: a drive's path, Pi's data in any case, a session's folder", async () => {
+	it("takes a Windows machine's folder by its rules: a drive's path, A-Pi's data in any case, a session's folder", async () => {
 		const removed: string[] = [];
 		// A stand-in Windows machine: every path is a folder, spelled as its disk keeps it (its ASCII case: NTFS's
 		// table folds no `ß`); the open reads `canonicalPath`, `fileInfo` and `hidden`, a session's delete `remove`.
@@ -222,7 +222,7 @@ describe("the folder target", () => {
 		assert.deepEqual(removed, ["D:\\Backups\\s1"]);
 	});
 
-	it("keeps out only Pi's data, compared as placed: `C:\\ẞ` is no folder of a hidden `C:\\ß`", async () => {
+	it("keeps out only A-Pi's data, compared as placed: `C:\\ẞ` is no folder of a hidden `C:\\ß`", async () => {
 		// Astra B, round 1: JavaScript's lowercasing made `C:\ẞ\backups` read as inside a hidden `C:\ß`.
 		const env = {
 			canonicalPath: async (path: string) => ({ ok: true, value: path }),

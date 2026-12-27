@@ -11,14 +11,14 @@ import { AgentsFilesKind } from "@danik-51/a-pi-roam/v1/prompt";
 import { waitFor } from "@testing-library/dom";
 import { present, thingsPage } from "./things-page.tsx";
 
-/** The probe `probe` at Team, its reader an Editor there, on Pi's AGENTS.md files. */
+/** The probe `probe` at Team, its reader an Editor there, on A-Pi's AGENTS.md files. */
 const opened = (probe: string) =>
 	thingsPage(
 		// The registries the prompt plugin contributes to: the mentions', the composer's (and the transcript's, the
 		// preferences').
 		{ builtIns: ["prompt", "mentions", "transcript", "preferences"] },
 		async ({ pi, things }) => {
-			// Each Pi is made with them.
+			// Each A-Pi is made with them.
 			const { thing: files } = (await things.placesIn(pi)).find(({ kind }) => kind === AgentsFilesKind.name)!;
 			return { probe, params: { t: files }, files };
 		},

@@ -98,12 +98,12 @@ export const catalog = {
 		hiddenHere: (count: number) => `여기서 비활성화됨(${formatNumber(count)})`,
 		showHere: "활성화",
 		showHereNamed: (name: string, source: string) => `활성화: ${name}(${source})`,
-		thisPi: "이 Pi",
+		thisPi: "이 A-Pi",
 		ownersOnly: "소유자만",
 		noneFoundHere: "일치하는 항목이 없습니다.",
-		topFixed: "이 Pi의 최상위 위치이므로 이동하거나 보관할 수 없습니다.",
+		topFixed: "이 A-Pi의 최상위 위치이므로 이동하거나 보관할 수 없습니다.",
 		fixedLine: "이 워크스페이스의 일부이므로 제거하거나 이동할 수 없습니다.",
-		keptPi: (file: string) => `이 Pi의 ${file}에서 설정되었습니다. 변경하거나 제거하려면 파일을 편집하세요.`,
+		keptPi: (file: string) => `이 A-Pi의 ${file}에서 설정되었습니다. 변경하거나 제거하려면 파일을 편집하세요.`,
 		keptAdmin: (file: string) => `이 머신의 시스템 관리자가 ${file}에서 설정했습니다.`,
 		keptOrganization: (file: string) => `조직에서 ${file}에 설정했습니다.`,
 		blockedByPolicy: (by: string) =>
@@ -176,7 +176,7 @@ export const catalog = {
 		groupNone: "없음",
 		createLink: "링크 만들기",
 		inviteLinkAgain: "'링크로 공유' 아래의 해당 행에서 다시 볼 수 있습니다.",
-		inviteLinkLocal: "이 링크는 이 기기에서만 작동합니다. 이 Pi에는 다른 사용자가 접속할 수 있는 주소가 없습니다.",
+		inviteLinkLocal: "이 링크는 이 기기에서만 작동합니다. 이 A-Pi에는 다른 사용자가 접속할 수 있는 주소가 없습니다.",
 		inviteLink: "초대 링크",
 		inviteLinkFor: (note: string) => `초대 링크(${note})`,
 		copy: "복사",
@@ -191,7 +191,7 @@ export const catalog = {
 		shareOf: (name: string) => `${name} 공유`,
 		peopleWithAccess: "접근 권한이 있는 사용자",
 		shareByLink: "링크로 공유",
-		shareByLinkNote: "아직 이 Pi에 없는 사용자용입니다. 링크가 있는 누구나 링크의 역할로 참여합니다.",
+		shareByLinkNote: "아직 이 A-Pi에 없는 사용자용입니다. 링크가 있는 누구나 링크의 역할로 참여합니다.",
 		inviteByLink: (name: string) => (name === "" ? "링크로 새 사용자 초대" : `링크로 '${name}' 초대`),
 		newGroupNamed: (name: string) => (name === "" ? "새 그룹" : `새 그룹 '${name}'`),
 		addPeople: "접근 권한 추가",
@@ -216,7 +216,7 @@ export const catalog = {
 		pickerAgentScope: "접근 권한은 이 세션의 메인 에이전트와 하위 에이전트에 적용됩니다.",
 		clearRecipientSearch: "받는 사람 검색 지우기",
 		addAgentPrivate:
-			"에이전트의 새 접근 권한을 사용할 수 있는 사용자를 제한하기 위해 Pi가 이 세션을 비공개로 만듭니다. 상속된 접근 권한은 관리자만 유지합니다.",
+			"에이전트의 새 접근 권한을 사용할 수 있는 사용자를 제한하기 위해 A-Pi가 이 세션을 비공개로 만듭니다. 상속된 접근 권한은 관리자만 유지합니다.",
 		inviteLinkOpen: "초대 링크",
 		useInheritedFrom: (role: string, place: string) => `상속된 역할 사용(${place}의 ${role})`,
 		useInheritedAbove: (role: string) => `상속된 역할 사용(${role})`,
@@ -278,7 +278,7 @@ export const catalog = {
 		revokePeopleGroupLine: (names: readonly string[], group: string) =>
 			`${LIST.format(names)}은(는) 이 링크로 추가된 것(역할과 ${group} 멤버십)만 잃습니다. 그 밖에 가진 것은 유지됩니다.`,
 		revokeGoesLine: (names: readonly string[]) =>
-			`${LIST.format(names)}은(는) 이 링크로만 참여했으므로 이 Pi에서 제거되고 로그인이 종료됩니다.`,
+			`${LIST.format(names)}은(는) 이 링크로만 참여했으므로 이 A-Pi에서 제거되고 로그인이 종료됩니다.`,
 		open: "열기",
 		hideHere: "여기서 비활성화",
 		kindLivesIn: (kind: string, place: string) => `${kind} · ${place}에 있음`,
@@ -297,7 +297,7 @@ export const catalog = {
 		roleIn: (role: string, place: string) => `${place}의 ${role}`,
 		notHere: "여기서 제외",
 		removeNote: (name: string) =>
-			`여기서의 역할을 제거합니다. ${name}은(는) 다른 곳에서 가진 권한을 그대로 가진 채 Pi에 남습니다.`,
+			`여기서의 역할을 제거합니다. ${name}은(는) 다른 곳에서 가진 권한을 그대로 가진 채 A-Pi에 남습니다.`,
 		removeThingNote: (name: string) =>
 			`이 항목에 대한 역할을 제거합니다. ${name}은(는) 다른 곳에서 가진 권한을 유지합니다.`,
 		notHereNote: (name: string, place: string, from: string) =>
@@ -311,7 +311,7 @@ export const catalog = {
 		allLinksLine: "유효한 링크를 위치별로, 만료가 가까운 순서로 보여 줍니다.",
 		noLinksYet: "유효한 초대 링크가 없습니다. 공유에서 만드세요.",
 		allPeople: "모든 사용자",
-		allPeopleLine: "이 Pi의 접근 권한과 로그인을 관리합니다.",
+		allPeopleLine: "이 A-Pi의 접근 권한과 로그인을 관리합니다.",
 		noPeopleYet: "아직 소유자 외에는 아무도 없습니다.",
 		noRoles: "역할 없음",
 		rolesCount: (role: string, count: number) => (count === 1 ? role : `${role} · +${formatNumber(count - 1)}`),
@@ -325,14 +325,14 @@ export const catalog = {
 		roleOnThing: (place: string, thing: string) => `${place}의 ${thing}`,
 		removeFromPlace: (name: string, place: string) => `${name}을(를) ${place}에서 제거할까요?`,
 		removeFromPlaceText: (name: string) =>
-			`그곳의 역할을 제거합니다. ${name}은(는) 다른 곳에서 가진 권한을 그대로 가진 채 이 Pi에 남습니다.`,
+			`그곳의 역할을 제거합니다. ${name}은(는) 다른 곳에서 가진 권한을 그대로 가진 채 이 A-Pi에 남습니다.`,
 		endSignIns: "로그인 종료",
 		endSignInsTitle: (name: string) => `${name}의 로그인을 종료할까요?`,
 		endSignInsText: (name: string) =>
-			`${name}(으)로 로그인한 모든 기기가 즉시 로그아웃됩니다. 이 사용자는 이 Pi에 남으며 초대 링크로 다시 로그인할 수 있습니다.`,
+			`${name}(으)로 로그인한 모든 기기가 즉시 로그아웃됩니다. 이 사용자는 이 A-Pi에 남으며 초대 링크로 다시 로그인할 수 있습니다.`,
 		endSignInsAct: "로그인 종료",
-		removeFromPi: "이 Pi에서 제거",
-		removeFromPiTitle: (name: string) => `${name}을(를) 이 Pi에서 제거할까요?`,
+		removeFromPi: "이 A-Pi에서 제거",
+		removeFromPiTitle: (name: string) => `${name}을(를) 이 A-Pi에서 제거할까요?`,
 		removeFromPiText: (name: string) =>
 			`${name}의 역할과 그룹 멤버십이 제거되고, 이 사용자의 유효한 초대 링크가 철회되며, 로그인이 종료됩니다. 이 사용자가 만든 항목과 다른 사용자에게 부여한 역할은 유지됩니다.`,
 		removeAct: "제거",
@@ -340,7 +340,7 @@ export const catalog = {
 		revokeDirectAccess: "직접 접근 권한 철회",
 		revokeDirectAccessTitle: (name: string) => `${name}의 직접 접근 권한을 철회할까요?`,
 		revokeDirectAccessText: (provider: string) =>
-			`개별 항목의 역할을 포함해 이 Pi 전체에서 직접 부여된 역할을 제거합니다. 그룹을 통한 접근 권한은 남아 있을 수 있습니다. 동기화된 멤버십은 ${provider}에서 관리하세요.`,
+			`개별 항목의 역할을 포함해 이 A-Pi 전체에서 직접 부여된 역할을 제거합니다. 그룹을 통한 접근 권한은 남아 있을 수 있습니다. 동기화된 멤버십은 ${provider}에서 관리하세요.`,
 		managedRosterPerson: (provider: string) => `${provider}에서 관리합니다. 조직 멤버십은 그곳에서 변경하세요.`,
 		managedRosterGroup: (provider: string) =>
 			`${provider}에서 관리합니다. 이 그룹과 그룹 멤버는 그곳에서 변경하세요.`,
@@ -404,7 +404,7 @@ export const catalog = {
 		membersHidden: "이 그룹의 멤버를 볼 수 없습니다.",
 		addMember: "멤버 추가",
 		deleteGroupText: (name: string, members: number) =>
-			`${members === 0 ? `${name}에는 아무도 없습니다.` : `${name}의 멤버 ${formatNumber(members)}명은 그룹에서 빠지고 이 Pi에는 남습니다.`} ${name}의 역할과 유효한 초대 링크는 삭제됩니다. 이 작업은 되돌릴 수 없습니다.`,
+			`${members === 0 ? `${name}에는 아무도 없습니다.` : `${name}의 멤버 ${formatNumber(members)}명은 그룹에서 빠지고 이 A-Pi에는 남습니다.`} ${name}의 역할과 유효한 초대 링크는 삭제됩니다. 이 작업은 되돌릴 수 없습니다.`,
 		account: "계정",
 		profile: "프로필",
 		preferences: "환경설정",

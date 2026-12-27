@@ -290,10 +290,10 @@ function Status({
 }
 
 /**
- * The lines over a thing from above's part: an override kind's shown one "From Pi · read only here" with Override here
+ * The lines over a thing from above's part: an override kind's shown one "From A-Pi · read only here" with Override here
  * where `makes` offers the kind (the add sheet on its make form, starting from this one); then, for a Hide holder, its
- * Hide switch: "From Pi · Hide here" ("Hide here" under the override line), any kind (an override kind's hides the kind
- * from above here, a hidden one turns it back); a reader without Hide and no override line "From Pi · read only here";
+ * Hide switch: "From A-Pi · Hide here" ("Hide here" under the override line), any kind (an override kind's hides the kind
+ * from above here, a hidden one turns it back); a reader without Hide and no override line "From A-Pi · read only here";
  * then "Edit where it lives ›"; then, for a shown one of a configuration kind that adds up (instructions) with a make
  * form, let in, where `makes` offers the kind and the reader holds Hide, Override here: the add sheet on its make form
  * starting from this one, and once made this one disabled here, so the copy replaces it. A locked kind's seed has no

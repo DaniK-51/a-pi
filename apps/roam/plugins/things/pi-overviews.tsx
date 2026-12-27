@@ -1,10 +1,10 @@
-// This Pi's overviews for its owners (target §20 "This Pi"; groups mock 7, 8): All people, everyone in the Pi with
+// This A-Pi's overviews for its owners (target §20 "This A-Pi"; groups mock 7, 8): All people, everyone in the A-Pi with
 // where they have a role and their sign-ins (`useAllPeople` joined with `PeopleSignIns` by person), a person's row
 // opening their sheet (`PersonManageRows`: roles by place, groups, sign-ins, Make owner or Remove as owner, End
-// sign-ins, Remove from this Pi); All groups, every group in the Pi with its manager and member count (`useAllGroups`), a
+// sign-ins, Remove from this A-Pi); All groups, every group in the A-Pi with its manager and member count (`useAllGroups`), a
 // group's row opening its page; and All invite links, every open link by the place it was made in
 // (`useAllInviteLinks`), each row opening Share's sheet with who came through it and Revoke. Each
-// a row of "This Pi", its list in a sheet (Back closes it).
+// a row of "This A-Pi", its list in a sheet (Back closes it).
 
 import {
 	compareNames,
@@ -38,7 +38,7 @@ import { usePartyMark } from "./party-label.ts";
 import { pluginsNamedBy, usePeopleTexts } from "./people-lines.ts";
 import { PersonManageRows, signInsOf, useSignInsByPerson } from "./person-manage.tsx";
 
-/** "All people ›": everyone in the Pi, in a sheet. */
+/** "All people ›": everyone in the A-Pi, in a sheet. */
 export function AllPeopleRow() {
 	const { t } = useMessages(page);
 	const [open, setOpen] = useState(false);
@@ -193,7 +193,7 @@ function PersonSheetFrame({
 	);
 }
 
-/** "All groups ›": every group in the Pi, in a sheet. */
+/** "All groups ›": every group in the A-Pi, in a sheet. */
 export function AllGroupsRow({ pi }: { readonly pi: WorkspaceId }) {
 	const { t } = useMessages(page);
 	const [open, setOpen] = useState(false);
@@ -257,7 +257,7 @@ function AllGroupsSheet({ pi, onClose }: { readonly pi: WorkspaceId; readonly on
 	);
 }
 
-/** "All invite links ›": every open link in the Pi, in a sheet. */
+/** "All invite links ›": every open link in the A-Pi, in a sheet. */
 export function AllLinksRow({ pi }: { readonly pi: WorkspaceId }) {
 	const { t } = useMessages(page);
 	const [open, setOpen] = useState(false);

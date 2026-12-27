@@ -33,7 +33,7 @@ export type ConfigFileOptions<S extends Schema, A extends Schema> = {
 	/** `<plugin name>.json` or `<plugin name>.<short>.json`; pi's formats keep theirs (`mcp.json`, `models.json`). */
 	readonly name: string;
 	readonly format: ConfigFormat;
-	/** The Pi's own file, checked per source after `$schema` is dropped. */
+	/** The A-Pi's own file, checked per source after `$schema` is dropped. */
 	readonly schema: S;
 	/** The device policy's sources, when they take another shape; default: `schema`. */
 	readonly adminSchema?: A;
@@ -79,7 +79,7 @@ export type ErasedConfigFile = {
 	readonly adminSchema: Schema;
 	readonly display: ConfigDisplay;
 	/**
-	 * The schemas of the values a report shows, when the base's refinement changes them (`pi.json`'s Pi layer closes
+	 * The schemas of the values a report shows, when the base's refinement changes them (`pi.json`'s A-Pi layer closes
 	 * its open objects); by default the schema and the admin schema. `display`'s "value" patterns are checked on them.
 	 */
 	readonly shown?: readonly Schema[];

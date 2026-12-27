@@ -85,7 +85,7 @@ export async function makeLink(w: PageWorld): Promise<string> {
 	return url.slice(url.indexOf("#") + 1);
 }
 
-/** Gives the page's person Editor in Pi too (Team's parent). */
+/** Gives the page's person Editor in A-Pi too (Team's parent). */
 export const inPi = (w: PageWorld) => w.role(w.party, "editor", { workspace: w.pi });
 
 /**

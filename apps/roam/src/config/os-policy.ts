@@ -122,7 +122,7 @@ function decodeEntities(text: string): string {
 const REGISTRY_SCRIPT = [
 	"$ErrorActionPreference = 'Stop'",
 	"[Console]::OutputEncoding = [System.Text.Encoding]::UTF8",
-	"$key = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey('SOFTWARE\\Policies\\Pi')",
+	"$key = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey('SOFTWARE\\Policies\\A-Pi')",
 	"if ($null -eq $key) { '{\"key\":false}'; exit 0 }",
 	"$names = $key.GetValueNames()",
 	"if (-not ($names -contains 'Policy')) { '{\"value\":false}'; exit 0 }",

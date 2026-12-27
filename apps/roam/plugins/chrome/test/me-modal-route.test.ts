@@ -10,7 +10,7 @@
 // focused again on a desktop; one Back goes to the page under it, Forward opens it again at the last section; a phone's
 // bar has Back and the close button as touch targets of 48 px, a desktop's section heading and close button share one
 // line; its close goes back to the page below it, the focus left on something. On a desktop: Sign in another device,
-// the row above Sign-ins, makes a device link at a press (the test Pi has no host name; on loopback, so it says to open
+// the row above Sign-ins, makes a device link at a press (the test A-Pi has no host name; on loopback, so it says to open
 // it in another browser on this device, with no QR code), which signs another browser in, whose sign-in then shows in Sign-ins "with Sign-in link"; Tab to a sign-in's Sign out shows its tooltip; Escape closes its question, returning focus without the tooltip, then closes the modal. A
 // narrower window swaps it for the sheet at the same section. The profile: the name typed in place (Escape in its
 // field takes the edit back alone; Enter saves it, the head following), the field bounded, their groups. In component
@@ -290,7 +290,7 @@ describe("the person's own modal route", { skip: BROWSER_SKIP }, () => {
 				await page.open(meOver(pathTo([pi, A], "/settings"), "sign-ins"));
 				await shows(page, "sign-ins");
 				await page.browser.wait(`document.querySelectorAll("[data-sign-in]").length === 1`);
-				// Sign in another device, the row above Sign-ins: with no host name (the test Pi's), its link for another
+				// Sign in another device, the row above Sign-ins: with no host name (the test A-Pi's), its link for another
 				// browser here is made only on a press.
 				await page.browser.click('[data-me-section="another-device"]');
 				await shows(page, "another-device");

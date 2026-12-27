@@ -3,7 +3,7 @@
 // parent (the lost set: usually a handful, a Coding's logins, machines, tools and Defaults; a thing of an `override`
 // kind is replaced, not lost, where another of its kind comes down at the new parent), and the parties with a role
 // there now through a row above it that would have none at the new place (they lose it; an owner never does: their
-// Admin row at Pi holds everywhere); what the workspace hides from above is no loss. Answers of the World over its
+// Admin row at A-Pi holds everywhere); what the workspace hides from above is no loss. Answers of the World over its
 // caches: O(things available there and at the new parent, rows on the two paths), never the subtree. Under the
 // hidden-names rule a lost thing is named only where the caller is let in on it at the parent, a party only where the
 // caller's share list there shows it; the rest are counted. The stored choices naming a lost thing are their plugins'
@@ -106,7 +106,7 @@ export function reportedLosses(
 		const row = here === undefined ? undefined : shareRow(r, here, key, undefined);
 		if (row === undefined) unseenParties++;
 		else {
-			// The report's row has no `owner` (no lost party is one: their Admin row at Pi holds everywhere) and no
+			// The report's row has no `owner` (no lost party is one: their Admin row at A-Pi holds everywhere) and no
 			// `extrasHere` (what a row of its own at the parent adds: the report names roles by `extras`).
 			const { owner: _, extrasHere: __, elevation: ___, ...lost } = row;
 			parties.push(lost);

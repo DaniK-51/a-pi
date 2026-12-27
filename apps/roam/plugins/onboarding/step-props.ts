@@ -34,7 +34,7 @@ export type Opening =
  * (`STEPS[step].thing`, the provider's aside) is drawn only once its thing is placed, in the hero's slot.
  */
 export type StepProps = {
-	/** Pi's id (Global), as its `info` gave it. */
+	/** A-Pi's id (Global), as its `info` gave it. */
 	readonly pi: WorkspaceId;
 	readonly step: TourStep;
 	readonly state: StepState;

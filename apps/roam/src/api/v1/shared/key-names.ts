@@ -1,4 +1,4 @@
-// Key names as declarations, a person's changes and the Pi's `keybindings.json` write them (target §21, "Commands and
+// Key names as declarations, a person's changes and the A-Pi's `keybindings.json` write them (target §21, "Commands and
 // keys"): one step or two in a row, one space between (`mod+shift+t`, `mod+k mod+s`); a step is its modifiers in any
 // order, then one key. Modifiers: `mod` (Cmd on a Mac, Ctrl elsewhere), `ctrl` (the Control key), `alt` (Option on a
 // Mac), `shift`, `super` (the Windows key); written back in the order mod, ctrl, alt, shift, super. Keys: `a`-`z`,

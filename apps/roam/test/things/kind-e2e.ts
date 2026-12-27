@@ -1,6 +1,6 @@
-// A kind's end-to-end tests' server: Pi Roam's real server (`testServer`) on the checkout's built-in plugins but a copy
+// A kind's end-to-end tests' server: A-Pi Roam's real server (`testServer`) on the checkout's built-in plugins but a copy
 // of those a test edits, so it can edit a kind's facet and apply it as `a-pi-roam apply` does (the others load from the
-// checkout, whose builds the run's facet cache serves); people given Editor in Pi, things of a kind made there, roles
+// checkout, whose builds the run's facet cache serves); people given Editor in A-Pi, things of a kind made there, roles
 // on them set, clients signed in as those people (over `/chord`, as a page), and `reload`, a real edit of a kind's
 // facet (its server facet by default) and its rollout.
 
@@ -25,19 +25,19 @@ import { NO_PARENT } from "../../src/things/tables.ts";
 import { BY, type Person } from "./kind-server.ts";
 
 /**
- * Pi Roam's real server with copies of the built-in plugins a test edits, and what a kind's end-to-end cases do there.
+ * A-Pi Roam's real server with copies of the built-in plugins a test edits, and what a kind's end-to-end cases do there.
  */
 export type KindE2E = {
 	readonly t: TestServer;
 	/** The folder of the copies of the edited built-in plugins, each by its folder's name. */
 	readonly root: string;
-	/** Pi's workspace, the root. */
+	/** A-Pi's workspace, the root. */
 	readonly pi: WorkspaceId;
-	/** Makes person `name`, put into Pi; their principal. */
+	/** Makes person `name`, put into A-Pi; their principal. */
 	person(name: string): Promise<Person>;
-	/** Makes a thing of `kind` named `name` in Pi with `input`, by the test (no maker's ticks); its id. */
+	/** Makes a thing of `kind` named `name` in A-Pi with `input`, by the test (no maker's ticks); its id. */
 	thingIn(kind: KindName, name: string, input?: unknown): Promise<ThingId>;
-	/** Sets `party`'s row on `thing` in Pi to `role` (`none` included). */
+	/** Sets `party`'s row on `thing` in A-Pi to `role` (`none` included). */
 	role(thing: ThingId, party: Party, role: Role): Promise<unknown>;
 	/** A client signed in as `principal`. */
 	client(principal: PiRoamPrincipal): Promise<Host<PiRoamPrincipal>>;
@@ -54,8 +54,8 @@ export type KindE2E = {
 const PLUGINS = fileURLToPath(new URL("../../plugins/", import.meta.url));
 
 /**
- * Starts Pi Roam's real server on the built-in plugins, those in the folders `edited` copies (no tests) loaded in their
- * place as Pi's own (`shipped`), with the plugins `plugins` names beside them (the test model provider for a
+ * Starts A-Pi Roam's real server on the built-in plugins, those in the folders `edited` copies (no tests) loaded in their
+ * place as A-Pi's own (`shipped`), with the plugins `plugins` names beside them (the test model provider for a
  * `testHarness`). `leaveOut` names more built-ins to omit; `bases` has `testServer`'s meaning.
  */
 export async function kindE2E(

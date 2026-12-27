@@ -1,4 +1,4 @@
-// An act is a panel beside the map on desktop. On phones Elanor owns the modal surface, Pi's sheet owns Back.
+// An act is a panel beside the map on desktop. On phones Elanor owns the modal surface, A-Pi's sheet owns Back.
 // A stand-alone act opens on mount. Home can change acts inside one opening (Models → Session defaults → Models).
 
 import { ExpandLessIcon, ExpandMoreIcon, useMessages, useNarrowViewport } from "@danik-51/a-pi-roam/v1/web";

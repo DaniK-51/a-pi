@@ -123,7 +123,7 @@ function HostSettings({
 	// the Connection.
 	const needsSecret = (moved || trusted.length > 0) && secret;
 	const secretReady = replacing !== undefined && signInComplete(replacing);
-	// Pi's key installed with a password: only a test does it, so the new sign-in saves once a test with it passed.
+	// A-Pi's key installed with a password: only a test does it, so the new sign-in saves once a test with it passed.
 	const installs =
 		replacing?.method === "managed" &&
 		replacing.install &&
@@ -437,7 +437,7 @@ function TestButton({
 	);
 }
 
-/** Start from the host's method where the person may choose it, else Pi's key, staged at once. */
+/** Start from the host's method where the person may choose it, else A-Pi's key, staged at once. */
 function Replace({
 	trigger,
 	signIn,

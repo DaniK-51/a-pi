@@ -37,7 +37,7 @@ export function serveProviderVariables(host: FacetHost<PiRoamPrincipal>): void {
 		ProviderVariables,
 		(_params, self) => {
 			const store = self.get(ModelProviderStore, {});
-			// Each read whole: a Pi's logins and configurations are few.
+			// Each read whole: an A-Pi's logins and configurations are few.
 			const keyValues = self.list("key-values", [[store.rows.keyValues, {}]]).value;
 			const withValues = self.list("header-values", [[store.configs.withValues, {}]]).value;
 			const keeper = self.get(ModelsKeeper, {});

@@ -9,8 +9,8 @@
 // `retry`: a rollout, a stop, a backoff's recovery and `close` recover the route, never lift a stop (the base holds
 // every restart against a start the route has not settled). A rollout also reaches a start that has not forked yet.
 //
-// A worker that says it is outdated (Pi's code on disk changed under the running server) fails its session as a crash
-// does, and people are told to restart Pi (`WorkerRefusals`) until a retry or a rollout tries again.
+// A worker that says it is outdated (A-Pi's code on disk changed under the running server) fails its session as a crash
+// does, and people are told to restart A-Pi (`WorkerRefusals`) until a retry or a rollout tries again.
 //
 // `close` refuses new starts, forks nothing for a start under way and stops every worker at once, not after what its
 // session queued: a start queued behind a worker that does not answer would wait for its exit forever. It recovers

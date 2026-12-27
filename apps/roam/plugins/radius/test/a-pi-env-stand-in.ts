@@ -9,7 +9,7 @@ import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-/** What `a-pi-env status` reports (the fields Pi reads, and what the real one adds). */
+/** What `a-pi-env status` reports (the fields A-Pi reads, and what the real one adds). */
 export type StandInStatus = {
 	enrolled: boolean;
 	serverId: string | null;

@@ -79,7 +79,7 @@ export function settledAll(pids: readonly number[]): Promise<number[]> {
 }
 
 /**
- * The bench plugin a server whose USS is read must load (copied into its Pi's user root): its command `bench.gc` runs
+ * The bench plugin a server whose USS is read must load (copied into its A-Pi's user root): its command `bench.gc` runs
  * one full, memory-reducing garbage collection in the server.
  */
 export const GC_PLUGIN = fileURLToPath(new URL("../plugins/gc/", import.meta.url));

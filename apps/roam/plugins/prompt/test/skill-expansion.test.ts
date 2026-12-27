@@ -134,7 +134,7 @@ describe("a mentioned skill", () => {
 		assert.match(textOf(await expanded("review")), /The project's\./, "the project's first");
 		const one = await t!.host.get(OneThing, { kind: SkillsKind.name }, context);
 		// The seeded thing of the skills kind.
-		const thing = (await until(one.thing, (id) => id !== "", within("Pi's skills", context))) as SkillsId;
+		const thing = (await until(one.thing, (id) => id !== "", within("A-Pi's skills", context))) as SkillsId;
 		await (await t!.host.get(SkillsStore, {}, context)).set({ thing, switches: { project: false } }, context);
 		await eventually(
 			async () => textOf(await expanded("review")),

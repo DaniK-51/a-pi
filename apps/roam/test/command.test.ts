@@ -553,7 +553,7 @@ describe("the a-pi-roam command", { concurrency }, () => {
 		assert.equal((await roam("status", "--link")).code, 2, "--link is login's only");
 	});
 
-	it("keeps a named A-Pi's port across starts, lists the Pis and restarts one", async (t) => {
+	it("keeps a named A-Pi's port across starts, lists the A-Pis and restarts one", async (t) => {
 		const { home, roam } = await homeOf(t);
 		const started = await roam("--a-pi", "two");
 		assert.equal(started.code, 0, started.out);
@@ -941,7 +941,7 @@ export default defineFacet((host) => {
 		assert.match((await roam("list")).out, /^default\s+stopped\s+8799/m, "stopped, it stays listed: it started once");
 	});
 
-	it("lists the Pis as one JSON object: the text's Pis in its order, their states and ports, none never started", async (t) => {
+	it("lists the A-Pis as one JSON object: the text's A-Pis in its order, their states and ports, none never started", async (t) => {
 		const { home, roam } = await homeOf(t, "release");
 		const running = await roam("--port", "0");
 		assert.equal(running.code, 0, running.out);
@@ -996,7 +996,7 @@ export default defineFacet((host) => {
 
 	it("gives an A-Pi's data directory as its real path once it was accepted, else as built", async (t) => {
 		const { home, roam } = await homeOf(t, "release");
-		// The Pis' data folder, a link to a folder elsewhere. "two" is accepted; "bad" too, then fails on its malformed
+		// The A-Pis' data folder, a link to a folder elsewhere. "two" is accepted; "bad" too, then fails on its malformed
 		// picked port; "loose" resolves and is refused (not private), its error naming the real path.
 		const folder = pisDirsIn(home).data;
 		const real = join(home, "real");
@@ -1029,7 +1029,7 @@ export default defineFacet((host) => {
 
 	// An empty list reads as every A-Pi gone: only a missing folder is no A-Pi. A file where the folder goes fails on every
 	// account (root reads a folder it may not).
-	it("fails the list when it cannot read the Pis' folder, never saying there is no A-Pi", async (t) => {
+	it("fails the list when it cannot read the A-Pis' folder, never saying there is no A-Pi", async (t) => {
 		const { home, roam } = await homeOf(t, "release");
 		const folder = pisDirsIn(home).data;
 		await mkdir(dirname(folder), { recursive: true, mode: 0o700 });
@@ -1037,7 +1037,7 @@ export default defineFacet((host) => {
 		for (const args of [["list", "--json"], ["list"]]) {
 			const failed = await roam(...args);
 			assert.equal(failed.code, 1, failed.out);
-			assert.match(failed.out, /^a-pi-roam: cannot list the Pis in .*ENOTDIR/m);
+			assert.match(failed.out, /^a-pi-roam: cannot list the A-Pis in .*ENOTDIR/m);
 			assert.doesNotMatch(failed.out, /"pis"|no A-Pi yet/);
 		}
 	});
@@ -1292,7 +1292,7 @@ export default defineFacet((host) => {
 
 	// An A-Pi in use is never written over: `--from` refuses a data directory that holds anything (below), the restore on
 	// the A-Pi's page an A-Pi with sessions (`notNewPi`, the backup plugin's onboarding test).
-	it("restore asks whose backup when a folder holds several Pis', and takes --from or --radius, not both", async (t) => {
+	it("restore asks whose backup when a folder holds several A-Pis', and takes --from or --radius, not both", async (t) => {
 		const { roam, home, env } = await homeOf(t);
 		const folder = join(home, "backups");
 		await mkdir(folder);
@@ -1300,7 +1300,7 @@ export default defineFacet((host) => {
 		try {
 			const remote = new FileSystemSyncRemote(new NodeExecutionEnv({ cwd: folder }), folder);
 			await writer.add(1);
-			// Two Pis' server stores, each with a published history (stand-ins: a restore takes any store).
+			// Two A-Pis' server stores, each with a published history (stand-ins: a restore takes any store).
 			for (const device of ["aaa", "bbb"]) {
 				const body = encodeSnapshot(writer.store.export(context));
 				await remote.putBatch(`server-${device}`, 0, writer.store.lastSeq, device, body, context, {

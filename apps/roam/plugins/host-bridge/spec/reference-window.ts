@@ -47,7 +47,7 @@ export type WindowEvent =
 	| { readonly kind: "slow" }
 	| { readonly kind: "showAnyway" };
 
-/** What the window asks its app to do. `load` loads the Pi's origin with `route`. */
+/** What the window asks its app to do. `load` loads the A-Pi's origin with `route`. */
 export type WindowEffect =
 	| {
 			readonly kind: "ask" | "wait" | "open" | "check" | "redeem" | "reload" | "recreate" | "hello" | "giveAgain";
@@ -67,9 +67,9 @@ export class ReferenceWindow {
 	#state: WindowStateName = "connecting";
 	/** An automatic recovery since the last page shown: one more failure shows the fallback instead. */
 	#recovered = false;
-	/** The last known route: path, query and fragment of the Pi's page, outside `/_pi-roam/` and `/_p4/`. */
+	/** The last known route: path, query and fragment of the A-Pi's page, outside `/_pi-roam/` and `/_p4/`. */
 	#route: string | undefined;
-	/** A document of the Pi committed in this state and is there (`opening`, `loading`, `fallback`). */
+	/** A document of the A-Pi committed in this state and is there (`opening`, `loading`, `fallback`). */
 	#document = false;
 	/** A navigation is under way that may still commit (`loading`, `shown`). */
 	#navigating = false;
@@ -134,7 +134,7 @@ export class ReferenceWindow {
 				return [{ kind: "open" }];
 			case "noPi":
 				if (this.#state !== "connecting") return [];
-				// Waiting for the local Pi's socket is not a recovery: it spends nothing and sets nothing.
+				// Waiting for the local A-Pi's socket is not a recovery: it spends nothing and sets nothing.
 				this.#to("waitingForPi");
 				return [{ kind: "wait" }];
 			case "waited":
@@ -171,7 +171,7 @@ export class ReferenceWindow {
 				this.#to("connecting");
 				return [{ kind: "giveAgain" }, { kind: "ask" }];
 			default:
-				// One sign-in at a time; a crash or a lost Pi reaches a sign-in as its effect's failure.
+				// One sign-in at a time; a crash or a lost A-Pi reaches a sign-in as its effect's failure.
 				return [];
 		}
 	}
@@ -221,7 +221,7 @@ export class ReferenceWindow {
 				this.#recovered = false;
 				return [];
 			case "signedOut":
-				// From a document of Pi that is there: one a crash or a reload replaced counts for nothing, and the new
+				// From a document of A-Pi that is there: one a crash or a reload replaced counts for nothing, and the new
 				// document's commit asks it again. During a navigation away it waits for its end.
 				if (this.#state !== "shown" && !this.#document) return [];
 				if (this.#navigating) this.#signedOutMeanwhile = true;
@@ -288,7 +288,7 @@ export class ReferenceWindow {
 			case "navigationStarted":
 			case "delivered":
 				// Under the fallback the page goes on: its navigation, retry and document follow it as in `loading`, for
-				// Show anyway (a commit sets what it would show: Pi's page, or `about:blank`, an error page).
+				// Show anyway (a commit sets what it would show: A-Pi's page, or `about:blank`, an error page).
 				return this.#state === "fallback" ? this.#follow(event) : [];
 			case "scriptFailed":
 				return this.#state === "fallback" ? this.#scriptFailed() : [];
@@ -347,9 +347,9 @@ export class ReferenceWindow {
 		return this.#fallback("notReady", this.#document, []);
 	}
 
-	/** The Pi could not be reached: wait for it and sign in again once, else the fallback. */
+	/** The A-Pi could not be reached: wait for it and sign in again once, else the fallback. */
 	#unreachable(before: WindowEffect[]): WindowEffect[] {
-		// Show anyway only over the Pi's page: a sign-in's document is the app's own step.
+		// Show anyway only over the A-Pi's page: a sign-in's document is the app's own step.
 		const page = (this.#state === "loading" || this.#state === "shown") && this.#document;
 		if (this.#recovered) return this.#fallback("unreachable", page, before);
 		this.#recovered = true;

@@ -276,7 +276,7 @@ install/
   build ([base.md](base.md), "`a-pi-roam restart`"). Nothing has to stop first, on Windows neither: a build is a folder of
   its own, put beside the running one's; only removing a build waits until nothing runs from it.
 - **An install from before the pieces were renamed** has its builds in `install/p4/<build>/`, each in the same layout.
-  The installer never moves one, as a A-Pi may run from its paths: a build there counts as installed, `current` and
+  The installer never moves one, as an A-Pi may run from its paths: a build there counts as installed, `current` and
   `previous` may name either folder, new builds go into `a-pi-roam/`, and so does a reinstalled one. Pruning treats both
   folders alike and removes `p4/` once it is empty; an uninstall removes the install folder, both with it.
 - **Pruning** keeps `current`'s build, `previous`'s, every build a running process runs from (a command line in `ps`

@@ -3,7 +3,7 @@
 // the defaults naming a thing without reading every row. A folder is placed on its machine before it is written (the
 // folder as the machine spells it). A stored location has no pattern or bounds (a Windows folder too). A location is a
 // choice (`LocationChoice`): a folder, or a scratch folder made for each session; `null` is the first choice, a scratch
-// folder on This device. Pi's defaults take values from the config files (`defaults-policy.ts`).
+// folder on This device. A-Pi's defaults take values from the config files (`defaults-policy.ts`).
 
 import {
 	arr,
@@ -210,7 +210,7 @@ export function serveDefaults(host: FacetHost<PiRoamPrincipal>): void {
 		deleted: async (sessionDefaults, ctx) => {
 			await (await ctx.get(DefaultsStore, {})).remove({ sessionDefaults }, ctx);
 		},
-		// Pi's defaults from the config files (`defaults-policy.ts`); no lock: a person's change stands.
+		// A-Pi's defaults from the config files (`defaults-policy.ts`); no lock: a person's change stands.
 		policy: {
 			value: {
 				fields: SESSION_DEFAULTS_FIELDS,

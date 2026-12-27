@@ -6,7 +6,7 @@
 // the archive starts: until it answers); then, each session archived one by one, the archive list of the project as a
 // member sees it: its opening (to the first page: its seeks read and judged) and a change reaching it (one more session
 // archived: until the list shows it first), and the heap the open list holds (after full collections, its source's
-// rows: every visible archived session); and Pi's archive list, the coding rail's, as the same member sees it: its
+// rows: every visible archived session); and A-Pi's archive list, the coding rail's, as the same member sees it: its
 // opening and the same change reaching it. Run from apps/roam with Node 26, on an otherwise idle machine:
 //   node --conditions=source --disable-warning=ExperimentalWarning bench/archive.ts
 
@@ -130,7 +130,7 @@ const principal: PiRoamPrincipal = { kind: "person", person: member, name: "Memb
 const opens: number[] = [];
 const changes: number[] = [];
 const held: number[] = [];
-// The coding rail's: Pi's archive list, every archived session the member may restore in the Pi.
+// The coding rail's: A-Pi's archive list, every archived session the member may restore in the A-Pi.
 const rootOpens: number[] = [];
 const rootChanges: number[] = [];
 let shown = 0;
@@ -170,7 +170,7 @@ results.time("the archived fold of the largest project: its opening", opens);
 results.time("the archived fold of the largest project: a session archived, until shown", changes);
 results.memory("the archived fold of the largest project: the heap it holds while open", held);
 results.count("the archived fold of the largest project: its first page's rows", [shown]);
-results.time("Pi's archive list (the coding rail's): its opening", rootOpens);
-results.time("Pi's archive list (the coding rail's): a session archived, until shown", rootChanges);
+results.time("A-Pi's archive list (the coding rail's): its opening", rootOpens);
+results.time("A-Pi's archive list (the coding rail's): a session archived, until shown", rootChanges);
 await w.close(context);
 await results.write();

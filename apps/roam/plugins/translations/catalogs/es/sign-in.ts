@@ -17,8 +17,8 @@ export const catalog = {
 		linkUsed: "Este enlace ya se usó o caducó.",
 		stillSignedIn: (name: string) => `Ya tienes la sesión iniciada como ${name}.`,
 		nextTime: (address: string) =>
-			`La próxima vez, abre Pi en ${address}: este navegador mantiene la sesión iniciada.`,
-		continueToPi: "Ir a Pi",
+			`La próxima vez, abre A-Pi en ${address}: este navegador mantiene la sesión iniciada.`,
+		continueToPi: "Ir an A-Pi",
 		yourName: "Tu nombre",
 		yourNameHint: "El nombre que ven las demás personas aquí.",
 		join: "Unirse",
@@ -30,14 +30,14 @@ export const catalog = {
 		refusedGroupGone: "El grupo al que te añade este enlace ya no existe. Pide un enlace nuevo a quien te lo envió.",
 		linkFailed: "Algo salió mal. Recarga la página para volver a intentarlo.",
 		ownerNotSignedOut: "Aquí no se puede cerrar la sesión de los propietarios.",
-		noAccess: (owner: string) => `No tienes acceso a este Pi. Pide a ${owner} que lo comparta contigo.`,
-		relayedSignInFailed: "No se pudo iniciar tu sesión en este Pi. Recarga para volver a intentarlo.",
+		noAccess: (owner: string) => `No tienes acceso a este A-Pi. Pide a ${owner} que lo comparta contigo.`,
+		relayedSignInFailed: "No se pudo iniciar tu sesión en este A-Pi. Recarga para volver a intentarlo.",
 		signInAnotherDevice: "Iniciar sesión en otro dispositivo",
 		signInAnotherBrowser: "Iniciar sesión en otro navegador de este dispositivo",
 		deviceLinkHint:
 			"Un enlace de un solo uso inicia tu sesión en un navegador o dispositivo más. Ábrelo allí o escanea su código QR.",
 		deviceLinkHere:
-			"Un enlace de un solo uso inicia tu sesión en un navegador más, solo en este dispositivo: este Pi no tiene ningún nombre de host al que lleguen otros dispositivos.",
+			"Un enlace de un solo uso inicia tu sesión en un navegador más, solo en este dispositivo: este A-Pi no tiene ningún nombre de host al que lleguen otros dispositivos.",
 		newDeviceLink: "Crear un enlace nuevo",
 		deviceLinkOpen: (until: number) =>
 			`Abre este enlace en el otro dispositivo antes de las ${formatTime(until, UNTIL)}. Funciona una vez; un enlace nuevo lo reemplaza.`,
@@ -48,6 +48,6 @@ export const catalog = {
 		deviceLinkExpired: "El enlace caducó. Crea uno nuevo.",
 		copy: "Copiar",
 		linkNoAddress:
-			"Un enlace de inicio de sesión necesita la dirección propia de este Pi, y esta página llega a través de un servidor intermediario. Dale al Pi una dirección pública o crea el enlace donde se ejecuta Pi.",
+			"Un enlace de inicio de sesión necesita la dirección propia de este A-Pi, y esta página llega a través de un servidor intermediario. Dale al A-Pi una dirección pública o crea el enlace donde se ejecutan A-Pi.",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

@@ -2,7 +2,7 @@
 // from the install that makes it, every field frozen, bound to the seeded thing the store has (one made later bound at
 // once, never replaced); an install that changes nothing keeps its state, a changed lock or a new registration gates
 // it anew, a restore's end gates it anew; a bind binds the seed and the converted values, a settle by what was read puts
-// it in force (a frozen field holding the value read) or fails it (a bound value not read); failed, the Pi's own lock is
+// it in force (a frozen field holding the value read) or fails it (a bound value not read); failed, the A-Pi's own lock is
 // released and a stronger layer's held closed; a released lock is gated again by its next bind, a new attempt with a
 // deadline of its own (an old attempt's expiry fails nothing), and a read made while it wasn't being applied isn't
 // taken; a bind or settle for an older request changes nothing. What a change asks of the World: entering or leaving the locked
@@ -41,7 +41,7 @@ const registered = (): TableItem<RegisteredKind> => ({
 	plugin: "test",
 });
 
-/** The Pi's own layer with `kinds`. */
+/** The A-Pi's own layer with `kinds`. */
 const pi = (kinds: LayerInput["kinds"]): LayerInput => ({
 	layer: "pi",
 	label: "pi.json",
@@ -172,7 +172,7 @@ describe("a lock request", () => {
 		);
 	});
 
-	it("releases the Pi's own failed lock, holds device policy's closed, and gates a released one again", () => {
+	it("releases the A-Pi's own failed lock, holds device policy's closed, and gates a released one again", () => {
 		const requests = new LockRequests();
 		const kinds = new Map([[KIND, registered()]]);
 		const own = requests.install(undefined, compilePolicy([locking(true)], AT), kinds, false, NO_SEED);

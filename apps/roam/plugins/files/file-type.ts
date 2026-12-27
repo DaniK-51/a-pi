@@ -1,5 +1,5 @@
-// What a file is, read from its name (never the bytes), from one table of the extensions Pi knows (`KNOWN`): each with
-// its MIME type and how Pi treats such a file. Media (`mediaOf`): a picture (raster formats an `img` draws), a sound or
+// What a file is, read from its name (never the bytes), from one table of the extensions A-Pi knows (`KNOWN`): each with
+// its MIME type and how A-Pi treats such a file. Media (`mediaOf`): a picture (raster formats an `img` draws), a sound or
 // a video (formats an `audio` or `video` element plays), all of them inert: an element decodes them, nothing runs them.
 // A page (`isPage`): HTML, which the page route serves into a sandboxed frame. Every other known file is only named (an
 // SVG is a document that runs scripts, not a picture: never drawn as one). Every known extension's MIME type is the
@@ -12,10 +12,10 @@ import type { FileType } from "./contract.ts";
 /** A file shown as media: its element and its MIME type. */
 export type Media = { readonly kind: "image" | "audio" | "video"; readonly type: string };
 
-/** How Pi treats a known file: as media of a kind, as a page, or only by its name. */
+/** How A-Pi treats a known file: as media of a kind, as a page, or only by its name. */
 type Treated = Media["kind"] | "page" | "named";
 
-/** The extensions Pi knows, lower case: each one's MIME type and how Pi treats such a file. */
+/** The extensions A-Pi knows, lower case: each one's MIME type and how A-Pi treats such a file. */
 const KNOWN: ReadonlyMap<string, { readonly type: string; readonly as: Treated }> = new Map(
 	(
 		[
@@ -100,7 +100,7 @@ function knownOf(name: string): { readonly type: string; readonly as: Treated } 
 	return extension === undefined ? undefined : KNOWN.get(extension);
 }
 
-/** The extensions of the files Pi treats as `as`, in `KNOWN`'s order. */
+/** The extensions of the files A-Pi treats as `as`, in `KNOWN`'s order. */
 function extensionsTreated(as: Treated): readonly string[] {
 	return [...KNOWN].flatMap(([extension, known]) => (known.as === as ? [extension] : []));
 }

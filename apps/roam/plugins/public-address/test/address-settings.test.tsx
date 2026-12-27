@@ -18,7 +18,7 @@ import { present, worldPage } from "../../../test/world-page.tsx";
 import { AddressSettings, SETTINGS_READ } from "../address-settings.tsx";
 import { type PublicAddressId, PublicAddressKind } from "../contract.ts";
 
-/** Pi's public address. */
+/** A-Pi's public address. */
 type At = { readonly workspace: WorkspaceId; readonly thing: PublicAddressId };
 
 /** The part, held as its host holds it. */
@@ -39,7 +39,7 @@ function Settings({ workspace, thing, readOnly }: At & { readonly readOnly: bool
 /** A part's route: none. */
 const NO_ROUTE = { value: undefined, inner: [], go: () => {}, replace: () => {} };
 
-/** The part for a person with `role` in Pi, its host names "a.example" and the page's own. */
+/** The part for a person with `role` in A-Pi, its host names "a.example" and the page's own. */
 async function opened({
 	role = "admin",
 	readOnly = false,
@@ -192,7 +192,7 @@ describe("the public address's Settings", () => {
 	it("offers a reader too to sign in another device, a link at the page's origin", async () => {
 		const { page } = await opened({ role: "viewer" });
 		await page.screen.findByText("Sign in from another device");
-		// The Pi has host names, this page's among them: the link opens on another device too.
+		// The A-Pi has host names, this page's among them: the link opens on another device too.
 		await page.user.click(await page.screen.findByRole("button", { name: "Sign in another device" }));
 		const url = ((await present("[data-device-link-url]")) as HTMLInputElement).value;
 		const link = new URL(url);

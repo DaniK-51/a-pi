@@ -1,4 +1,4 @@
-// Pi Roam's API v1 for worker facets (`@danik-51/a-pi-roam/v1/worker`): the base's names for a session's worker and
+// A-Pi Roam's API v1 for worker facets (`@danik-51/a-pi-roam/v1/worker`): the base's names for a session's worker and
 // the packages it pins. One instance per worker, a plugin inlines none of them: the harness must share the worker's one
 // Durable.
 
@@ -12,7 +12,7 @@ import type { SessionId } from "./shared/ids.ts";
 
 // Both roots name a JSON object type: a-pi-ai's (the same shape as Durable's).
 export type { JsonObject } from "@danik-51/a-pi-ai";
-// Durable's and a-pi-ai's roots whole, tied to the versions Pi Roam pins.
+// Durable's and a-pi-ai's roots whole, tied to the versions A-Pi Roam pins.
 export * from "@danik-51/a-pi-ai";
 // a-pi-ai's request code of each API a compatible endpoint speaks (and a built-in model provider's custom model on
 // another API than its provider's), each loaded at its first request.
@@ -85,7 +85,7 @@ export {
 } from "@danik-51/a-pi-mcp";
 export { type McpAuthProvider, McpOAuthAuthorizationRequiredError } from "@danik-51/a-pi-mcp/oauth";
 // Chord's `uuidv7`, `/v1`'s: it takes the place of a-pi-ai's (its root is re-exported whole below), so every `/v1*` entry
-// gives the same function, one generator for the ids Pi Roam and its plugins mint (a-pi-ai and Durable keep their own).
+// gives the same function, one generator for the ids A-Pi Roam and its plugins mint (a-pi-ai and Durable keep their own).
 export { uuidv7 } from "@danik-51/chord";
 // Chord's sync layer, for the backup plugin's worker facet: uploads from a store's outbox.
 export {
@@ -98,7 +98,7 @@ export {
 	type UploadResult,
 	uploadSession,
 } from "@danik-51/chord/sync";
-// Where Pi Roam's code is on this machine, as the server names it too: the docs plugin's prompt section reads it here.
+// Where A-Pi Roam's code is on this machine, as the server names it too: the docs plugin's prompt section reads it here.
 export { PI_ROAM_CODE, type PiRoamCode } from "../../a-pi-roam-code.ts";
 export { type PiEnvDaemons, piEnvDaemons } from "../../daemons.ts";
 // The one placing of a typed folder by its machine's environment (the server's too: one mint), for a worker's make

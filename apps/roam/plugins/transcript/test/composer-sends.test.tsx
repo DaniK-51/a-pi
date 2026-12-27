@@ -10,7 +10,7 @@ import { type ComponentPage, componentPage } from "@danik-51/a-pi-roam/v1/testin
 import { waitFor } from "@testing-library/dom";
 import { MessageComposer } from "../composer.tsx";
 
-/** Where the composer is: Pi, no session. */
+/** Where the composer is: A-Pi, no session. */
 let WHERE: { readonly workspace: WorkspaceId };
 
 /** The composer's field. */

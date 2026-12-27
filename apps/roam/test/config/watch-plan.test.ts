@@ -28,7 +28,7 @@ import { WatchPlan } from "../../src/config/watch-plan.ts";
 
 const FILE = PiConfigFile[CONFIG_FILE];
 
-/** A case's folders (the Pi's config, a device policy folder, ownership unchecked) and a watch plan on a watcher. */
+/** A case's folders (the A-Pi's config, a device policy folder, ownership unchecked) and a watch plan on a watcher. */
 async function planned(t: TestContext) {
 	const root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-watch-plan-")));
 	t.after(() => rm(root, { recursive: true, force: true }));
@@ -205,8 +205,8 @@ describe("a live reader's watches", () => {
 		await seen(opened, locked);
 	});
 
-	// Opus, code review round 2: a leaf outside the declared folders (`~/dotfiles/pi.json` behind the Pi's link).
-	it("sees an edit of a leaf outside the declared folders, behind the Pi's link", async (t) => {
+	// Opus, code review round 2: a leaf outside the declared folders (`~/dotfiles/pi.json` behind the A-Pi's link).
+	it("sees an edit of a leaf outside the declared folders, behind the A-Pi's link", async (t) => {
 		const { config, outside, at } = await live(t);
 		await writeFile(join(outside, "pi.json"), "{}");
 		await symlink(join(outside, "pi.json"), join(config, "pi.json"));

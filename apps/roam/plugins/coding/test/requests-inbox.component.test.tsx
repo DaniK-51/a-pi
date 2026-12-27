@@ -59,7 +59,7 @@ const reads = (page: ComponentPage, method: "count" | "page" | "actionablePage")
 const rows = () =>
 	[...document.querySelectorAll<HTMLElement>("[data-coding-inbox-row]")].map((row) => row.dataset.codingInboxRow);
 
-/** Someone else who may answer what is asked anywhere: an Admin of Pi. */
+/** Someone else who may answer what is asked anywhere: an Admin of A-Pi. */
 async function admin({ pi, someone, role }: CodingTree, name: string) {
 	const person = await someone(name);
 	await role(pi, "admin", { person });

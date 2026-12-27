@@ -1,5 +1,5 @@
-// The boot smoke's plugin (`test/boot.test.ts`), in a launched Pi's user root: the command `boot.document` makes a
-// document in Pi by server code, as a plugin does (`makeThing`), and answers its id and Pi's. Pi's id is not offered to
+// The boot smoke's plugin (`test/boot.test.ts`), in a launched A-Pi's user root: the command `boot.document` makes a
+// document in A-Pi by server code, as a plugin does (`makeThing`), and answers its id and A-Pi's. A-Pi's id is not offered to
 // a plugin's server code before the roots' reader (`rootsOf`, ERNDL-1248), so the test reads it from the launched
 // store and leaves it in the data directory's `boot-pi`.
 

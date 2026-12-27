@@ -1,17 +1,17 @@
 // The Radius plugin's server commands (`ServerCommands`), for `a-pi-roam` and the desktop apps. They are the owner's,
 // over the data directory's socket. The sign-in's: `radius-status`, `radius-login` (by device code; with `{
 // "attempt", "remote" }` under an id its command follows it by, also turning remote access on once approved; with `{ "way":
-// "browser" }` by the system browser, which Radius returns to the Pi's own callback), `radius-logout` and `radius-remote`
+// "browser" }` by the system browser, which Radius returns to the A-Pi's own callback), `radius-logout` and `radius-remote`
 // (turns remote access on or off, for one sign-in alone when the arguments name it). The owner's
-// Pis, and the Pis others share with the owner, through this Pi's sign-in, so a desktop app lists and opens them
-// without a sign-in of its own and the bearer never leaves the Pi: `radius-pis` and `radius-open` (in the Pi's
-// organization: the sign-in's own unless the arguments name another, a shared Pi's).
+// A-Pis, and the A-Pis others share with the owner, through this A-Pi's sign-in, so a desktop app lists and opens them
+// without a sign-in of its own and the bearer never leaves the A-Pi: `radius-pis` and `radius-open` (in the A-Pi's
+// organization: the sign-in's own unless the arguments name another, a shared A-Pi's).
 //
-// `radius-status` also names what a desktop app needs beside the sign-in: the Radius server id this Pi registered as
-// and the name an owner gave it at Radius (an app shows one Pi, by that name, where it reaches it through the socket
+// `radius-status` also names what a desktop app needs beside the sign-in: the Radius server id this A-Pi registered as
+// and the name an owner gave it at Radius (an app shows one A-Pi, by that name, where it reaches it through the socket
 // and Radius lists it too) and the address of the Radius thing's Settings face (where an app sends the owner to sign
-// in), and what `a-pi-roam login` prints: whether remote access is on and how it stands (its status names the Pi's page
-// in Radius once online), the sign-in the Pi has, also while a new one waits, and how the command's own one ended.
+// in), and what `a-pi-roam login` prints: whether remote access is on and how it stands (its status names the A-Pi's page
+// in Radius once online), the sign-in the A-Pi has, also while a new one waits, and how the command's own one ended.
 
 import {
 	bool,
@@ -78,9 +78,9 @@ type SignInAnswer =
 	| Exclude<AccountState, { readonly status: "signedOut" }>;
 
 /**
- * What a sign-in command answers: the sign-in, the Radius server id this Pi last registered as (`null`: none yet), the
- * name an owner gave the Pi at Radius (`null`: none, Radius has the device's name, which an app doesn't show), the
- * address of the Radius thing's Settings face on this Pi's page, the sign-in the Pi has and works with (its id, whose it
+ * What a sign-in command answers: the sign-in, the Radius server id this A-Pi last registered as (`null`: none yet), the
+ * name an owner gave the A-Pi at Radius (`null`: none, Radius has the device's name, which an app doesn't show), the
+ * address of the Radius thing's Settings face on this A-Pi's page, the sign-in the A-Pi has and works with (its id, whose it
  * is; a sign-in under way hides it in `status`), the last sign-in started with an id (`CommandAttempt`) and remote access:
  * its switch, how it stands and why it is offline, in English for a terminal (`null`: it isn't).
  */
@@ -93,12 +93,12 @@ type StatusAnswer = SignInAnswer & {
 	readonly remote: { readonly on: boolean; readonly status: RemoteStatus; readonly reason: string | null };
 };
 
-/** What `radius-pis` and `radius-open` answer when the Pi isn't signed in to Radius (or must sign in again). */
+/** What `radius-pis` and `radius-open` answer when the A-Pi isn't signed in to Radius (or must sign in again). */
 const SIGNED_OUT = { kind: "signedOut" } as const;
 
 /**
- * `radius-open`'s arguments: the Pi's server id, the address of its page to open (`/`, no second `/` after it), and
- * its organization's id (a shared Pi's, as `radius-pis` names it; left out: the sign-in's own, as older callers ask).
+ * `radius-open`'s arguments: the A-Pi's server id, the address of its page to open (`/`, no second `/` after it), and
+ * its organization's id (a shared A-Pi's, as `radius-pis` names it; left out: the sign-in's own, as older callers ask).
  */
 const OpenArgs = obj({
 	server: RadiusServerId,
@@ -189,7 +189,7 @@ function signedInOf(signIn: Reference<typeof RadiusAccountSignIn>): StatusAnswer
 	return { signIn: access.signIn, user: account.user, organization: account.organization };
 }
 
-/** Turns remote access on or off, refused when the arguments name another sign-in than the Pi has now. */
+/** Turns remote access on or off, refused when the arguments name another sign-in than the A-Pi has now. */
 async function setRemote(
 	{ signIn, remote }: SignInParts,
 	{ on, signIn: only }: Static<typeof SwitchArgs>,
@@ -200,7 +200,7 @@ async function setRemote(
 		return;
 	}
 	const access = signIn.access.value;
-	if (access?.signIn !== only) throw invalid("args", "radius-remote: the Pi's Radius account changed meanwhile");
+	if (access?.signIn !== only) throw invalid("args", "radius-remote: the A-Pi's Radius account changed meanwhile");
 	const { principal, organization } = access;
 	await remote.setOn({ on, account: { principal, organization } }, context);
 }

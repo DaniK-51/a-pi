@@ -21,7 +21,7 @@ async function checkPage(
 	const { page: p, thing } = await worldPage(
 		{ as: "owner", builtIns: ["things", "preferences", "transcript", "harness", ...plugins], viewport: PHONE },
 		async ({ pi, things }) => {
-			// Each Pi is made with them.
+			// Each A-Pi is made with them.
 			const { thing } = (await things.placesIn(pi)).find((each) => each.kind === kind.name)!;
 			return { thing };
 		},

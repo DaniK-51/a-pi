@@ -1,7 +1,7 @@
 // The keys editor (target §21, "Commands and keys"), drawn in its own section of the person's settings
 // (`keys-section.tsx`): every declared command (`Commands`), with keys or without, under its plugin's title, by title;
 // its keys in effect on this device as key caps with where each comes from (`bindingsOf` over `KeyRules`: Default, From
-// device policy, From this Pi, Yours), the keys the person removed, and the problems of a change skipped; on a desktop
+// device policy, From this A-Pi, Yours), the keys the person removed, and the problems of a change skipped; on a desktop
 // a command a row of four columns (its title over two, its keys over two), on a phone a row a tap opens in its sheet
 // (`command-list.tsx`). Above the commands, kept at the top as they scroll: the search, reading a command's title and
 // its plugin's or, switched to "Press keys", a key pressed or typed by name (`key-recorder.tsx`), and the file tools'
@@ -124,7 +124,7 @@ export function KeysEditor({ only, onShowAll }: { readonly only: string | undefi
 const WORDS: Search = { kind: "words", text: "" };
 
 /**
- * How the device policy's and the Pi's `keybindings.json` stand, to an owner (`usePiKeysFile`: nothing for anyone
+ * How the device policy's and the A-Pi's `keybindings.json` stand, to an owner (`usePiKeysFile`: nothing for anyone
  * else): a layer that can't be read (its problems, and whether its last good keys apply), or entries skipped (each
  * command and why).
  */

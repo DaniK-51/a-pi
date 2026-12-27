@@ -2,7 +2,7 @@
 // (`Workspace.removeWorkspace`, `Workspace.archiveWorkspace`, `Workspace.moveWorkspace`). Removing and archiving never
 // take the agents' own session or a place on its path (`offOwnPath` first: their work would end); a move may (the
 // subtree keeps its ids and the rows written in it, so their work goes on). A workspace they aren't present at is no
-// place for them (one refusal, existing or not), Pi has no parent, and the parent's Move is theirs or the act is
+// place for them (one refusal, existing or not), A-Pi has no parent, and the parent's Move is theirs or the act is
 // refused, naming the fix.
 
 import {
@@ -48,7 +48,7 @@ export async function offOwnPath(
 
 /**
  * Workspace `workspace`'s parent with Move, as the agents, to `act` on it; never a workspace they aren't present at, nor
- * Pi. Their own session's path is the caller's to refuse (`offOwnPath`).
+ * A-Pi. Their own session's path is the caller's to refuse (`offOwnPath`).
  */
 export async function parentWithMove(
 	workspace: WorkspaceId,
@@ -89,7 +89,7 @@ export function mayNot(act: ParentAct, target: string): Error {
 	return forbidden(`you may not ${act} ${target}: your role where it lives gives no Move (${ROLE_FIX})`);
 }
 
-/** The refusal of `act` on Pi, which lives in no place. */
+/** The refusal of `act` on A-Pi, which lives in no place. */
 function topless(act: ParentAct): Error {
 	return forbidden(`you can't ${act} the root: it is the top of every place`);
 }

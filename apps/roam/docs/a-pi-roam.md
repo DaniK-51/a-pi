@@ -1,6 +1,6 @@
 # A-Pi Roam
 
-What A-Pi and A-Pi Roam are and how they fit together: a A-Pi, its places and things, roles, sessions and their agents,
+What A-Pi and A-Pi Roam are and how they fit together: an A-Pi, its places and things, roles, sessions and their agents,
 apps, and plugins. Start here for any question about A-Pi or A-Pi Roam itself.
 
 A-Pi Roam is an experimental agentic operating system and platform by Earendil Inc. Each person runs their own A-Pi, a
@@ -9,9 +9,9 @@ server on their own machine, which people and agents use together from a browser
 A-Pi is two names in one: the agent (people call the agents in their sessions A-Pi), and each person's installation of
 A-Pi Roam (their A-Pi). A-Pi Roam is the product and platform.
 
-## A A-Pi
+## An A-Pi
 
-- A A-Pi is one installation. Its server runs on its owner's machine, called This device, and keeps its data there.
+- An A-Pi is one installation. Its server runs on its owner's machine, called This device, and keeps its data there.
 - Owners have every power on the A-Pi and install its plugins. Other people join through an invite and sign in;
   people can be put in groups.
 - Beyond a small base, everything is a plugin: apps, kinds of things, the agents' tools and prompt, machines, model

@@ -1,4 +1,4 @@
-// The coding tools' page tests' helpers: Pi's seeded coding tools and a thing's stored switches read on a page world's
+// The coding tools' page tests' helpers: A-Pi's seeded coding tools and a thing's stored switches read on a page world's
 // server, and what the switches on the page show.
 
 import assert from "node:assert/strict";
@@ -8,7 +8,7 @@ import { ids, type PageWorld, within } from "@danik-51/a-pi-roam/v1/testing";
 import { CODING_TOOLS, type CodingSwitch, type CodingTool, type CodingToolsId, CodingToolsKind } from "../contract.ts";
 import { CodingToolsStore } from "../server.ts";
 
-/** Pi's seeded coding tools in `w`'s store, once made. */
+/** A-Pi's seeded coding tools in `w`'s store, once made. */
 export async function seeded(w: PageWorld): Promise<CodingToolsId> {
 	const one = await w.page.server.host.get(OneThing, { kind: CodingToolsKind.name }, context);
 	const thing = await until(one.thing, (id) => id !== "", within("the seeded coding tools", context));

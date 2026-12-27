@@ -3,5 +3,5 @@
 	"name": "roam-test-gateway-relay",
 	"version": "0.0.0",
 	"title": "Gateway relay",
-	"description": "A test plugin of Pi Roam's suite: another gateway's relay knowing the Pi ids starting with acme-."
+	"description": "A test plugin of A-Pi Roam's suite: another gateway's relay knowing the A-Pi ids starting with acme-."
 }

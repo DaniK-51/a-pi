@@ -1,5 +1,5 @@
 // The chrome plugin's web facet: the page's root (`PageRoot`, the frame), the components and editors it offers, the
-// owner's Plugins app and the person's own modal route. Its page holds (`Me`, Pi, the owner's `pi.control.plugins`,
+// owner's Plugins app and the person's own modal route. Its page holds (`Me`, A-Pi, the owner's `pi.control.plugins`,
 // the appearance) are held from the page's start for its life.
 
 import { defineFacet, PI_WORKSPACE, Translations } from "@danik-51/a-pi-roam/v1";
@@ -107,7 +107,7 @@ function MeHold() {
 	return null;
 }
 
-/** Pi, held for the page's life (an app drawn at home, with no path, reads it there). */
+/** A-Pi, held for the page's life (an app drawn at home, with no path, reads it there). */
 function PiHold() {
 	useWorkspace(PI_WORKSPACE, NO_READ);
 	return null;

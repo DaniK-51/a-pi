@@ -1,6 +1,6 @@
 // The setup of the backup plugin's server tests (plugin tier): its server facet as production builds it, with the
 // plugins it reaches (the things plugin for the owner and the backup thing, the sessions plugin for the sessions there
-// are, the environments plugin for the machines), the owner, this device's machine id, Pi, the data directory and a
+// are, the environments plugin for the machines), the owner, this device's machine id, A-Pi, the data directory and a
 // folder of the test's own; the owner's calls on the backup thing; and a live reload of the plugin with fresh code.
 
 import assert from "node:assert/strict";
@@ -50,7 +50,7 @@ const PLUGIN = fileURLToPath(new URL("../", import.meta.url));
 export type BackupWorld = {
 	readonly t: Awaited<ReturnType<typeof testPlugin>>;
 	readonly owner: PiRoamPrincipal;
-	/** Pi's workspace. */
+	/** A-Pi's workspace. */
 	readonly pi: WorkspaceId;
 	/** This device's machine id. */
 	readonly machine: ThingId;
@@ -85,7 +85,7 @@ export async function withBackup(
 	}
 }
 
-/** The one thing of kind `kind` in Pi, once the things layer made it, read on `host` (a test's or a server's). */
+/** The one thing of kind `kind` in A-Pi, once the things layer made it, read on `host` (a test's or a server's). */
 export async function oneOf({ host }: { readonly host: Host<PiRoamPrincipal> }, kind: KindName): Promise<ThingId> {
 	const one = await host.get(OneThing, { kind }, context);
 	try {
@@ -154,7 +154,7 @@ export function targetOf(world: BackupWorld): Promise<ChosenTarget | null> {
 	return asOwner(world, async (backup) => backup.target.value);
 }
 
-/** Turns the Pi's backup on or off, as the owner. */
+/** Turns the A-Pi's backup on or off, as the owner. */
 export function setEnabled(world: BackupWorld, on: boolean): Promise<null> {
 	return asOwner(world, (backup, ctx) => backup.setEnabled(on, ctx));
 }
@@ -164,7 +164,7 @@ export function folderChoice(world: BackupWorld, path = world.folder): TargetCho
 	return { type: "folder", settings: { machine: world.machine, path } };
 }
 
-/** Makes session `name` in Pi as server code does (no `make` rung checked), its agent thing's `made` run; its id. */
+/** Makes session `name` in A-Pi as server code does (no `make` rung checked), its agent thing's `made` run; its id. */
 export async function newSession({ t, pi }: BackupWorld, name: string): Promise<SessionId> {
 	const store = await thingsStore(t.host, context);
 	const kind = ids.kind("pi.sessions.session");
@@ -184,7 +184,7 @@ export function backupOf(thing: ThingId): BackupId {
 	return idOf(BackupKind, { thing, kind: BackupKind.name })!;
 }
 
-/** Archives session `session` in Pi, as server code does. */
+/** Archives session `session` in A-Pi, as server code does. */
 export async function archive({ t, pi }: BackupWorld, session: SessionId): Promise<void> {
 	const store = await thingsStore(t.host, context);
 	await store.setArchived({ parent: pi, workspace: session, archived: true }, context);

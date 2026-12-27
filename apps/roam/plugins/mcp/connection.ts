@@ -1,4 +1,4 @@
-// One MCP server's connection on Pi's server (`McpConnection { server }`), shared by every holder of the server thing.
+// One MCP server's connection on A-Pi's server (`McpConnection { server }`), shared by every holder of the server thing.
 // It is connected while anyone holds it (Settings open, an agent's session working); the connection (a program on This
 // device with it) ends with the last holder. Calls go out only once the first listing is in.
 //
@@ -185,8 +185,8 @@ const SERVER_ERRORS: McpErrors = {
 	McpTimeoutError,
 };
 
-/** How Pi's server names itself to MCP servers (`initialize`'s `clientInfo`): Pi Roam's API version, `/v1`. */
-const CLIENT = { name: "pi", title: "Pi", version: "1" };
+/** How A-Pi's server names itself to MCP servers (`initialize`'s `clientInfo`): A-Pi Roam's API version, `/v1`. */
+const CLIENT = { name: "pi", title: "A-Pi", version: "1" };
 
 /** How much of a program's error output the details keep (its end). */
 const STDERR_BYTES = 4_096;

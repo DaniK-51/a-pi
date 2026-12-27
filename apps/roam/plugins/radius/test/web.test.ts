@@ -1,4 +1,4 @@
-// Global → Radius and Radius's models in Pi on the real server, against a stand-in Radius. Sign-in by device code and
+// Global → Radius and Radius's models in A-Pi on the real server, against a stand-in Radius. Sign-in by device code and
 // sign-out (on a desktop), the two independent switches, the machines (added back, the focus moving on from Add,
 // the sync turned off and a machine added, on both widths: its install sheet and Back or Escape). In a session's
 // area, the sign-in's "Doesn't work?" unfolds in place, no history step and no pane focused, also with another pane
@@ -49,14 +49,14 @@ after(async () => {
 	delete process.env.PI_ROAM_RADIUS_GATEWAY;
 });
 
-/** The Radius thing in `w`'s Pi, once made. */
+/** The Radius thing in `w`'s A-Pi, once made. */
 async function account(w: PageWorld): Promise<ThingId> {
 	const ref = await w.page.server.host.get(OneThing, { kind: RadiusAccount.name }, context);
 	return until(ref.thing, (id) => id !== "", within("the Radius thing", context));
 }
 
 describe("Global → Radius", { skip: BROWSER_SKIP }, () => {
-	it("the owner signs the Pi in to Radius by device code and signs it out (desktop)", async () => {
+	it("the owner signs the A-Pi in to Radius by device code and signs it out (desktop)", async () => {
 		radius.oauth.approveAtOnce = false;
 		const w = await pageWorld({ plugins: [THINGS_PROBE], as: "owner", ...LOOKS[0]! });
 		try {
@@ -145,7 +145,7 @@ describe("Global → Radius", { skip: BROWSER_SKIP }, () => {
 	});
 });
 
-/** Signs `w`'s Pi in, syncs, and deletes the machine of Radius server `gone` in Pi by hand, as the owner. */
+/** Signs `w`'s A-Pi in, syncs, and deletes the machine of Radius server `gone` in A-Pi by hand, as the owner. */
 async function signedInWithOneDeleted(w: PageWorld, gone: string): Promise<void> {
 	const host = w.page.server.host;
 	radius.oauth.approveAtOnce = true;

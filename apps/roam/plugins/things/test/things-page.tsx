@@ -1,5 +1,5 @@
 // The things components' tests in a real page: the things probe (`test/plugins/things-probe`) drawing one component as
-// written, over a tree each case makes on its server, below Pi and Team.
+// written, over a tree each case makes on its server, below A-Pi and Team.
 
 import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import type { ComponentPage, ComponentPageOptions } from "@danik-51/a-pi-roam/v1/testing/component";

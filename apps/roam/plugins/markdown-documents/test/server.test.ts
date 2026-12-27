@@ -42,13 +42,13 @@ beforeEach(async () => {
 
 afterEach(() => n.close());
 
-/** A document made in Pi by the test with `MARKDOWN` as its first text. */
+/** A document made in A-Pi by the test with `MARKDOWN` as its first text. */
 const documentIn = (name = "Plan") => n.thingIn(n.pi, name, { markdown: MARKDOWN });
 
 /** A document's held reference as the tests use it. */
 type Held = Reference<typeof DocumentKind.contract>;
 
-/** Runs `fn` with document `document` held in Pi by a new Editor there. */
+/** Runs `fn` with document `document` held in A-Pi by a new Editor there. */
 async function asEditor<T>(document: DocumentId, fn: (ref: Held, ctx: Context) => Promise<T>) {
 	return n.holding(await n.person("Ann"), n.pi, document, fn);
 }
@@ -142,7 +142,7 @@ describe("who gets what in a document", () => {
 		assert.deepEqual(await n.granted(ben, n.pi, document), [...READ, ...WRITE].sort());
 	});
 
-	it("gives an Editor of Pi Read and Write", async () => {
+	it("gives an Editor of A-Pi Read and Write", async () => {
 		const document = await documentIn();
 		assert.deepEqual(await n.granted(await n.person("Ann"), n.pi, document), [...READ, ...WRITE].sort());
 	});

@@ -1,5 +1,5 @@
 // The places test plugin's page facet (`src/api/v1/testing/places/web.tsx`: a place's title, icon, make form and what
-// "+ New" recommends in one), under its plugin's name, for a component test whose sheets offer places as a Pi's page
+// "+ New" recommends in one), under its plugin's name, for a component test whose sheets offer places as an A-Pi's page
 // offers them (`facets: [PLACES_PAGE]`).
 
 import type { PiRoamPrincipal, PluginFacet } from "@danik-51/a-pi-roam/v1";

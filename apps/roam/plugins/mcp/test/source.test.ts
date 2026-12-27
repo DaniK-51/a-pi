@@ -118,7 +118,7 @@ beforeEach(async () => {
 	const runtime: PluginFacet<PiRoamPrincipal> = {
 		name: "pi.server",
 		facet: defineFacet((host) => {
-			// This Pi's mcp.json, absent (`standInConfig`): `McpStore` fences its keeper's writes by it.
+			// This A-Pi's mcp.json, absent (`standInConfig`): `McpStore` fences its keeper's writes by it.
 			serveConfigFiles(host);
 			host.serve(ServerRuntime, {
 				compose: () =>
@@ -297,7 +297,7 @@ describe("a server signed in through a source", () => {
 });
 
 describe("a change of what a server runs, through the wire (mark, write, settle)", () => {
-	/** A server made by Ann in Pi at the fake server's address, no source; Ann an Editor. */
+	/** A server made by Ann in A-Pi at the fake server's address, no source; Ann an Editor. */
 	async function annsServer() {
 		const ann = await k.person("Ann");
 		const server = (await k.thingIn(k.pi, "Plain", { transport: { kind: "http", url: http.url } })) as McpServerId;

@@ -421,7 +421,7 @@ export type SessionSubject = Static<typeof SessionSubject>;
  */
 export const SessionMention = defineMentionType(sessionsPlugin.id("session"), SessionSubject);
 
-/** The session defaults' fields (`SessionDefaults`'): also what Pi's take from the config files, as stored. */
+/** The session defaults' fields (`SessionDefaults`'): also what A-Pi's take from the config files, as stored. */
 export const SESSION_DEFAULTS_FIELDS = {
 	model: ModelChoiceOrNull,
 	location: LocationChoiceOrNull,
@@ -440,7 +440,7 @@ export const SessionDefaults = obj(SESSION_DEFAULTS_FIELDS);
 export type SessionDefaults = Static<typeof SessionDefaults>;
 
 /**
- * The defaults a Pi's one "Session defaults" thing starts with, and what a session starts with where none is found:
+ * The defaults an A-Pi's one "Session defaults" thing starts with, and what a session starts with where none is found:
  * a new Override here starts from them where none is in effect.
  */
 export const FIRST_DEFAULTS: SessionDefaults = { model: null, location: null, shared: true, opensWith: null };
@@ -461,7 +461,7 @@ export const DefaultsFields = {
  * there starts with. Read sees them (people and agents); Edit includes Read and changes the fields given (`setFields`,
  * merged in the store's commit: the page's form and the agents' tool alike; no whole-value setter): a person's at
  * Editor, the agents' only at Admin (a setup agent configures them, a session's own agents, Editor of their session,
- * don't: they change what agents do). A Pi has its one "Session defaults" thing; more are made in workspaces below
+ * don't: they change what agents do). An A-Pi has its one "Session defaults" thing; more are made in workspaces below
  * (Override here), by the same rungs, never in a session: nothing is made below one (`appliesOnlyBelow`).
  */
 export const SessionDefaultsKind = sessionsPlugin.thing("defaults", {
@@ -569,7 +569,7 @@ export type WhenBusy = Static<typeof WhenBusy>;
 /**
  * Whom a person's message goes to (chat mode, per person): `agent`, the conversation's agent, as every input; `people`,
  * the people in the session, as a chat message the agent doesn't act on (a `ChatEntry`), unless it mentions the
- * session's own agent (`@Pi`), which sends it to the agent. Either way a message the agent gets carries the chat it
+ * session's own agent (`@A-Pi`), which sends it to the agent. Either way a message the agent gets carries the chat it
  * hasn't heard yet (`ChatDigest`).
  */
 export const SendTo = oneOf("agent", "people");

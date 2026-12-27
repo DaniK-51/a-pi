@@ -1,9 +1,9 @@
 // The docs plugin on a session's worker (`worker.ts`), run by a real session's agents on a faux model (`testHarness`)
 // against a real server: every request carries the `identity` section, once in the conversation's system entries
-// since its text is fixed, with Pi Roam's code while the agents hold Work on This device (the environments plugin's
+// since its text is fixed, with A-Pi Roam's code while the agents hold Work on This device (the environments plugin's
 // worker facet beside the docs' holds it): This device hidden in the session, once the worker's holding lost it, the
 // next request's entry gives the section without the code; shown again, with it; code mode lists the `pi__docs__tools`
-// namespace and `api("pi__docs__tools")` gives its instructions; scripts list the docs and read Pi Roam's overview, an
+// namespace and `api("pi__docs__tools")` gives its instructions; scripts list the docs and read A-Pi Roam's overview, an
 // outline and a section by its key, a part of a long doc whole under the script answer's limit, the API reference's
 // outline in one page; a plugin's topic of 5,000 headings pages its outline, each page whole under the script answer's
 // limit, the keys of all pages joined h1 to h5000 with no gap or repeat; an unknown doc is refused naming where the ids
@@ -44,7 +44,7 @@ const ENVIRONMENTS = fileURLToPath(new URL("../../environments/", import.meta.ur
 /** The section as a request carries it while the agents hold Work on This device. */
 const IDENTITY = `<identity>\n${IDENTITY_TEXT}\n\n${codeText(PI_ROAM_CODE)}\n</identity>`;
 
-/** A doc of Pi Roam's `docs/`. */
+/** A doc of A-Pi Roam's `docs/`. */
 const doc = (name: string) => readFile(new URL(`../../../docs/${name}.md`, import.meta.url), "utf8");
 
 /** The test plugin's folder (`test.docs-outline`), with its topic of 5,000 headings. */
@@ -117,7 +117,7 @@ describe("the agents' identity and docs", () => {
 		await h.ask("who are you?", context);
 		await h.ask("and now?", context);
 		assert.equal(h.sections().get("identity"), IDENTITY);
-		assert.match(h.sections().get("codemode")!, /\bpi__docs__tools\b.*Pi Roam's documentation/);
+		assert.match(h.sections().get("codemode")!, /\bpi__docs__tools\b.*A-Pi Roam's documentation/);
 		const root = await (await h.harness(context)).durable.root(context);
 		const entries = (await root.entries({ order: "ascending" }, 100, undefined, context)).items;
 		const identities = entries.filter(
@@ -128,7 +128,7 @@ describe("the agents' identity and docs", () => {
 		assert.equal(identities.length, 1, "the identity section's text is fixed: one entry adds it");
 	});
 
-	it("names Pi Roam's code only while the agents hold Work on This device", async () => {
+	it("names A-Pi Roam's code only while the agents hold Work on This device", async () => {
 		const device = await t.host.root(
 			async (ctx) => (await ctx.get(OneThing, { kind: ThisDevice.name })).thing.value,
 			context,
@@ -161,7 +161,7 @@ describe("the agents' identity and docs", () => {
 		assert.ok((await script('return api("pi__docs__tools");')).includes("start: pi:a-pi-roam"));
 	});
 
-	it("lists the docs and reads Pi Roam's overview, with no family folder on the machine", async () => {
+	it("lists the docs and reads A-Pi Roam's overview, with no family folder on the machine", async () => {
 		assert.equal(existsSync(join(root, "no-config")), false, "no family folder");
 		const read = await returned<{ listed: string[]; title: string; text: string }>(
 			"const listed = await tools.pi__docs__tools__list({});\n" +
@@ -169,7 +169,7 @@ describe("the agents' identity and docs", () => {
 				"return { listed: listed.base.map((d) => d.doc), title: read.title, text: read.text };",
 		);
 		assert.deepEqual(read.listed.slice(0, 3), ["pi:a-pi-roam", "pi:writing-plugins", "pi:plugins"]);
-		assert.equal(read.title, "Pi Roam");
+		assert.equal(read.title, "A-Pi Roam");
 		assert.equal(read.text, await doc("a-pi-roam"));
 	});
 

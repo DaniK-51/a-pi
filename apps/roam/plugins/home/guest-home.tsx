@@ -1,7 +1,7 @@
-// The guest Home (`GuestHome`): Home for a person not present at Pi, a guest of places below it (a session or project
+// The guest Home (`GuestHome`): Home for a person not present at A-Pi, a guest of places below it (a session or project
 // shared with them) or signed in with no role anywhere. Everything the first run and the returning Home draw is about
-// running the Pi (Global's things, model providers, Session defaults, Radius), none of which such a reader may read; so
-// they get the greeting and the page's apps (the chrome's `AppTiles`: every listed app, each opening at Pi, where its
+// running the A-Pi (Global's things, model providers, Session defaults, Radius), none of which such a reader may read; so
+// they get the greeting and the page's apps (the chrome's `AppTiles`: every listed app, each opening at A-Pi, where its
 // app finds the reader's places: the coding app's rail shows the path down to them). With no role anywhere, a line says
 // nothing is shared with them instead.
 
@@ -12,7 +12,7 @@ import { Greeting } from "./greeting.tsx";
 import styles from "./guest-home.module.css";
 import { messages } from "./messages.ts";
 
-/** Whether the guest has a role somewhere below Pi (`places`: Pi held inert) or nowhere (`none`: Pi refused). */
+/** Whether the guest has a role somewhere below A-Pi (`places`: A-Pi held inert) or nowhere (`none`: A-Pi refused). */
 export type GuestReach = "places" | "none";
 
 /** The guest Home (see the file's head). */

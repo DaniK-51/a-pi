@@ -1,10 +1,10 @@
 // The owner's Policy page, a piece of the chrome's Plugins app (`["policy"]`, target §4 "Device policy", §20 "This
-// Pi"): what the config files' `kinds` entries do, read only, each layer naming the file to edit. Per layer (device
-// policy, then the Pi's own pi.json): its file and how it was read, its problems, its entries' values and locks (each
+// A-Pi"): what the config files' `kinds` entries do, read only, each layer naming the file to edit. Per layer (device
+// policy, then the A-Pi's own pi.json): its file and how it was read, its problems, its entries' values and locks (each
 // field pushed, being applied, waiting, failed or left out; the lock in force, being applied, held closed, released)
 // and its restrictions (`make`, how many `allow` and `deny` matchers). Values only as the things store shows them
 // (`PolicyValuesView`, `PolicyReportView`): never a raw file value. Owners only: anyone else holds nothing and sees
-// nothing; the owner flag lost while it is open empties it. Also This Pi's "Policy" row, linking to it.
+// nothing; the owner flag lost while it is open empties it. Also This A-Pi's "Policy" row, linking to it.
 
 import {
 	type ConfigLayer,
@@ -54,7 +54,7 @@ function usePolicyReport(): PolicyReport | null {
 const VALUES = ["values"] as const;
 const REPORT = ["report"] as const;
 
-/** The page's layers, strongest first: device policy, then the Pi's own file. */
+/** The page's layers, strongest first: device policy, then the A-Pi's own file. */
 const LAYERS: readonly ConfigLayer[] = ["admin", "organization", "pi"];
 
 /** The page of `values` and `report` (see the file's head). */
@@ -269,7 +269,7 @@ function pointerOf(segments: readonly string[]): string {
 export const POLICY_PAGE = pluginsPath({ kind: "policy" });
 
 /**
- * Pi's "This Pi → Policy" row (`PiSettings`, the owners' group of Pi's Settings face): how many of the files' entries
+ * A-Pi's "This A-Pi → Policy" row (`PiSettings`, the owners' group of A-Pi's Settings face): how many of the files' entries
  * aren't applied, opening the Policy page; nothing for anyone but an owner.
  */
 export function PolicySettingRow() {

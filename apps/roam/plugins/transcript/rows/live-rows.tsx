@@ -93,7 +93,7 @@ function sharesNext(inputs: readonly QueuedInput[], item: number): boolean {
 /**
  * The reader's own queued message `item` with Edit and Cancel, each taking it back through the feed's `withdraw`
  * (only its sender may): Edit puts its words and mentions back into the composer's draft, before what is written
- * there, and the focus in the field; Cancel does the same, as Pi's TUI puts queued messages back into the editor
+ * there, and the focus in the field; Cancel does the same, as A-Pi's TUI puts queued messages back into the editor
  * rather than dropping them, so a Cancel loses nothing written (a drawn input, with no words to put back, is
  * dropped). Taken back, it leaves the queue (the view). One the run took
  * meanwhile, or a Stop withdrew, is `gone`: nothing changes, and the composer says so above the field, as it says why

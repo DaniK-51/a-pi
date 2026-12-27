@@ -8,7 +8,7 @@ export const messages = publicAddressPlugin.messages({
 		kindTitle: "Public address",
 		tickRead: "Read",
 		tickEdit: "Edit",
-		help: "The host names this Pi answers on besides localhost: the one a reverse proxy or tunnel forwards to it.",
+		help: "The host names this A-Pi answers on besides localhost: the one a reverse proxy or tunnel forwards to it.",
 		hosts: "Host names",
 		none: "None yet.",
 		add: "Add",
@@ -18,11 +18,11 @@ export const messages = publicAddressPlugin.messages({
 		removeTitle: (host: string) => `Remove ${host}?`,
 		removeText: "Requests for it are refused from then on.",
 		removeHere:
-			"This page uses it: the page stops working as soon as it is removed. Open the Pi on localhost or another host name to go on.",
+			"This page uses it: the page stops working as soon as it is removed. Open the A-Pi on localhost or another host name to go on.",
 		removeAct: "Remove",
 		editTitle: "Change host name",
 		editText: "Requests for the old name are refused from then on.",
-		editHere: "This page uses it: the page stops working once it changes. Open the Pi at the new name to go on.",
+		editHere: "This page uses it: the page stops working once it changes. Open the A-Pi at the new name to go on.",
 		hostName: "Host name",
 		save: "Save",
 		cancel: "Cancel",
@@ -33,7 +33,7 @@ export const messages = publicAddressPlugin.messages({
 		tooMany: "At most 32 host names.",
 		signInElsewhere: "Sign in from another device",
 		offerHost:
-			"Other devices reach this Pi at a host name a reverse proxy or tunnel forwards to it, once it is added here.",
+			"Other devices reach this A-Pi at a host name a reverse proxy or tunnel forwards to it, once it is added here.",
 		offerOpen: "Add a host name",
 	},
 });

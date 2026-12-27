@@ -1,7 +1,7 @@
-// The Radius machine's forward carrier (`machine-forwards.ts`) on Pi Roam's real server connected to a stand-in Radius
+// The Radius machine's forward carrier (`machine-forwards.ts`) on A-Pi Roam's real server connected to a stand-in Radius
 // (`radius-world.ts`) whose machine runs a scripted a-pi-env agent (`a-pi-env-agent.ts`): a port opened on the machine is
-// the agent's forward, tagged as this Pi's with how it was opened, at the agent's addresses; one forward per port
-// (opening it again changes it and keeps its opener); a forward this Pi didn't open (by hand, another Pi's) shows with
+// the agent's forward, tagged as this A-Pi's with how it was opened, at the agent's addresses; one forward per port
+// (opening it again changes it and keeps its opener); a forward this A-Pi didn't open (by hand, another A-Pi's) shows with
 // no opener; making one public and closing it reach the agent and every follower, told only what changed (an answer
 // that changes nothing tells nothing); signed out, offline or with an agent too old to forward, the machine can't
 // forward and says why.
@@ -70,7 +70,7 @@ async function forwardsUntil(done: (now: MachineForwards) => boolean, what: stri
 }
 
 describe("a Radius machine's forwards", () => {
-	it("open on the machine, tagged as this Pi's, at the agent's addresses", async () => {
+	it("open on the machine, tagged as this A-Pi's, at the agent's addresses", async () => {
 		const opened = await carrier.open(machine, { port: 5173, name: "web", opened: BY_PERSON }, context);
 		assert.deepEqual(opened, {
 			forward: agent.forwards[0]!.id,
@@ -81,7 +81,7 @@ describe("a Radius machine's forwards", () => {
 			url: `https://fwd--machine1--${agent.forwards[0]!.id}.rdtun.example`,
 			publicUrl: null,
 		});
-		assert.deepEqual(agent.forwards[0]!.tag, { p4: 1, pi: w.pi, opened: BY_PERSON }, "tagged as this Pi's");
+		assert.deepEqual(agent.forwards[0]!.tag, { p4: 1, pi: w.pi, opened: BY_PERSON }, "tagged as this A-Pi's");
 		assert.deepEqual((await carrier.read(machine, context)).forwards, [opened]);
 	});
 
@@ -97,7 +97,7 @@ describe("a Radius machine's forwards", () => {
 		assert.deepEqual(again.opened, BY_AGENT, "its first opener kept");
 	});
 
-	it("show one this Pi didn't open with no opener, and close it", async () => {
+	it("show one this A-Pi didn't open with no opener, and close it", async () => {
 		agent.forwards.push(
 			{ id: "byhand1", port: 3000, public: false },
 			{ id: "other1", port: 4000, public: false, tag: { p4: 1, pi: "another-pi", opened: BY_PERSON } },
@@ -109,7 +109,7 @@ describe("a Radius machine's forwards", () => {
 				["byhand1", null],
 				["other1", null],
 			],
-			"another Pi's forward has no opener",
+			"another A-Pi's forward has no opener",
 		);
 		// The agent's own id, made by hand.
 		await carrier.close(machine, "byhand1" as ForwardId, context);

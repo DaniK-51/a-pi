@@ -1,9 +1,9 @@
-// The Pi's backup from the config files (`backup-policy.ts`, the backup kind's `policy.value`; plugin tier, beside the
+// The A-Pi's backup from the config files (`backup-policy.ts`, the backup kind's `policy.value`; plugin tier, beside the
 // sessions and environments plugins): read as stored (the target without its id); a folder target's machine named by
 // key resolves (a malformed reference leaves the target out, nothing beside it), a Radius target without its
 // organization is left out, `enabled: true` waits for a target the files set that isn't valid (left out or waiting)
 // and goes once one is pushed; `apply` writes off, then the target, then on, an unreachable target failing and taking
-// `enabled: true` with it; and through the Pi's own pi.json, a lock on `enabled` refuses the owner's change of it.
+// `enabled: true` with it; and through the A-Pi's own pi.json, a lock on `enabled` refuses the owner's change of it.
 
 import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
@@ -22,7 +22,7 @@ async function hooksOf(world: BackupWorld) {
 	return { hooks: await valueHooksOf(world.t.host, BackupKind.name), thing: await oneOf(world.t, BackupKind.name) };
 }
 
-describe("the Pi's backup from the files", () => {
+describe("the A-Pi's backup from the files", () => {
 	it("reads as stored, and writes off, the target, then on", async () => {
 		await withBackup(async (world) => {
 			const { hooks, thing } = await hooksOf(world);
@@ -91,7 +91,7 @@ describe("the Pi's backup from the files", () => {
 		});
 	});
 
-	it("refuses the owner's change of a field the Pi's pi.json locks", async () => {
+	it("refuses the owner's change of a field the A-Pi's pi.json locks", async () => {
 		await withBackup(async (world) => {
 			const kinds = { "pi.backup.backup": { value: { enabled: false }, lock: true } };
 			await writeFile(join(world.dataDir, "pi.json"), JSON.stringify({ kinds }), { mode: 0o600 });

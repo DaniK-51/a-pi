@@ -76,7 +76,7 @@ export type ThingsHost = {
 	/** The store's SQLite file. */
 	readonly path: string;
 	/**
-	 * The Pi's own config folder: its `pi.json` (written with mode 0600) is read with the device policy's, by the real
+	 * The A-Pi's own config folder: its `pi.json` (written with mode 0600) is read with the device policy's, by the real
 	 * reader a host given `admin` carries.
 	 */
 	readonly configDir: string;
@@ -133,7 +133,7 @@ export type ThingsHostOptions = {
 	 * a stand-in reader with no file set). Ignored when `more` brings a `pi.server` of its own.
 	 */
 	readonly admin?: { readonly folder: string };
-	/** The Pi's own config folder, its `pi.json` as a restart finds it (a stopped host's `configDir`); else a new one. */
+	/** The A-Pi's own config folder, its `pi.json` as a restart finds it (a stopped host's `configDir`); else a new one. */
 	readonly configDir?: string;
 };
 

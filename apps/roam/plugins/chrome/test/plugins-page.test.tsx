@@ -81,7 +81,7 @@ describe("the owner's Plugins page", () => {
 	});
 
 	it("names a folder without a page title by its manifest, says a refused one still runs and why, and what shadows one", async () => {
-		// Polls takes a name that is Pi Roam's own (and has German texts), and Tally gets a copy in the Pi's own root, which comes first.
+		// Polls takes a name that is A-Pi Roam's own (and has German texts), and Tally gets a copy in the A-Pi's own root, which comes first.
 		await ownCopy("tally");
 		await applied();
 		await rootFiles({
@@ -94,7 +94,7 @@ describe("the owner's Plugins page", () => {
 		});
 		const page = await pluginsApp();
 		await hookOf("broken");
-		// Pi reads the folders again with a check of any of them.
+		// A-Pi reads the folders again with a check of any of them.
 		await page.user.click(await hookOf("broken"));
 		await page.user.click(await present("[data-chrome-plugin-check-again]"));
 		await back();

@@ -2,7 +2,7 @@
 // one a test sends: a password host's sign-in the host refused is not tried again at the same revision (a password
 // tried on every connection could lock the account), only after the sign-in or the address changed (a new revision).
 // On Windows (that case runs there only) the runtime refuses to start, for good, in the words every Windows refusal
-// of Pi Roam shares. Its folder keeps every socket path below it short enough to bind, also under a `TMPDIR` too long
+// of A-Pi Roam shares. Its folder keeps every socket path below it short enough to bind, also under a `TMPDIR` too long
 // for them (a Nix shell's): on macOS it is then in the per-user temporary folder.
 
 import assert from "node:assert/strict";
@@ -116,10 +116,10 @@ describe("the runtime's folder", { skip: process.platform === "win32" }, () => {
 });
 
 describe("the runtime on Windows", { skip: process.platform !== "win32" }, () => {
-	it("refuses to start, for good, saying Pi Roam on Windows is in progress", async () => {
+	it("refuses to start, for good, saying A-Pi Roam on Windows is in progress", async () => {
 		const data = await mkdtemp(join(tmpdir(), "a-pi-roam-ssh-windows-"));
 		try {
-			await assert.rejects(HostRuntime.start(data), /Pi Roam on Windows is in progress \(ERNDL-1059\)/);
+			await assert.rejects(HostRuntime.start(data), /A-Pi Roam on Windows is in progress \(ERNDL-1059\)/);
 		} finally {
 			await rm(data, { recursive: true, force: true });
 		}

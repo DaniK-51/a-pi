@@ -4,7 +4,7 @@
 // them (the probe's `agent`): the name stays while the session loads again after it was live (the link dropped);
 // every component naming one session shares one wire hold, and only the last one leaving arms its release, 30 s later
 // (the page's long timers held by the test's scheduler, then fired: the release goes out on the wire). A workspace
-// below Pi stands in for the session: the hold is `Workspace`'s, whatever the workspace's kind. Skipped without
+// below A-Pi stands in for the session: the hold is `Workspace`'s, whatever the workspace's kind. Skipped without
 // `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 
 import assert from "node:assert/strict";
@@ -15,7 +15,7 @@ import { BY } from "../../../test/things/kind-server.ts";
 
 let w: HooksWorld;
 
-/** A session (a workspace below Pi) named `name`, with Anna put in. */
+/** A session (a workspace below A-Pi) named `name`, with Anna put in. */
 async function session(name: string) {
 	return w.store(async (s, ctx) => {
 		const made = await s.makeWorkspace({ kind: Place.name, workspace: w.pi, name, input: {}, by: BY }, ctx);

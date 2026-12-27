@@ -46,7 +46,7 @@ export const catalog = {
 		running: "Läuft",
 		watching: "Nur zuschauen",
 		watchingWhy: "Nur wer diese Sitzung bearbeiten darf, kann in ihre Terminals tippen.",
-		noKept: "Auf diesem Rechner läuft kein Terminal dieses Pi.",
+		noKept: "Auf diesem Rechner läuft kein Terminal dieses A-Pi.",
 		keptInSessions: "Terminals in Sitzungen",
 		keptLost: "Terminals ohne Sitzung",
 		keptUnnamed: "Ein Terminal",

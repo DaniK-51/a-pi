@@ -76,7 +76,7 @@ describe("session workers", () => {
 	});
 
 	// Mario's Pi, 2026-12-23: 16 GB of every Node program its agents had run, in the workers' own cache.
-	it("a worker keeps its compiled code in the Pi's cache, and no command it runs is told of it", async (c) => {
+	it("a worker keeps its compiled code in the A-Pi's cache, and no command it runs is told of it", async (c) => {
 		const { worker, command, scripts } = await (await probe(c, t, id)).compileCache({}, context);
 		const { cacheDir } = (await t.host.registry(ServerRuntime, context)).value;
 		assert.equal(dirname(worker), join(cacheDir, "workers"), "the worker's own compile cache is on");

@@ -1,5 +1,5 @@
 // The team plugin on the page: the team workspace kind's look and board, the hub app (which hubs open with) with its
-// piece, a badge view of persons, an overview on every workspace, a sessions view on Pi and a documents view on teams, the
+// piece, a badge view of persons, an overview on every workspace, a sessions view on A-Pi and a documents view on teams, the
 // teams' home app and its tile on Home, a chip in coding sessions' headers and its parts of the coding app's rail (`coding.tsx`), the message of the
 // day with its Settings part (`motd-settings.tsx`); its texts.
 import { defineFacet, Pi, Translations } from "@danik-51/a-pi-roam/v1";

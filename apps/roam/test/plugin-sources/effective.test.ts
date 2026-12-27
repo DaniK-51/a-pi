@@ -65,7 +65,7 @@ function appRow(request: string, version = "1.0.0"): AppSourceBootstrap {
 	return { source: POLLS, request, artifactKind: "npm", npmName: "@acme/polls", version };
 }
 
-/** The Pi file listing `entries`. */
+/** The A-Pi file listing `entries`. */
 function file(...entries: unknown[]): FileSources {
 	return {
 		kind: "read",

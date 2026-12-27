@@ -108,7 +108,7 @@ function address(path: readonly WorkspaceId[], piece: readonly string[] = []): s
 /** A page on a project's session working in `work`, which holds the project skill `review`. */
 type MentionWorld = {
 	readonly page: OpenedPage;
-	/** Pi, the project, the session. */
+	/** A-Pi, the project, the session. */
 	readonly path: readonly WorkspaceId[];
 	close(): Promise<void>;
 };

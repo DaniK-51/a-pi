@@ -1,12 +1,12 @@
-// The backup thing's Settings part (`backup-settings.tsx`) in a page, over the Pi's own backup, going to a folder of This
+// The backup thing's Settings part (`backup-settings.tsx`) in a page, over the A-Pi's own backup, going to a folder of This
 // device: its sessions' sheet open over 20 sessions retrying, the counts changing draws neither the sheet's list nor its
 // lines again, and one session's reason changing draws that session's line alone (the list keeps an unchanged row's
 // object), its problem in the reader's words with its details apart. Each loaded session named by one names hold per page
 // (`useTargetNames`), none holding a `Workspace`: one the reader may not hold keeps the generic label, a rename draws its
 // line alone, More to 100 and 150 names every row in the list's order. A folder picked while the last pick's call is out
-// goes too. Read only (seen from a place below Pi), the owner sees the rows with nothing to change, and no sessions'
+// goes too. Read only (seen from a place below A-Pi), the owner sees the rows with nothing to change, and no sessions'
 // states while no place is chosen (`web.test.ts` moved it, ERNDL-1768). While backups are on, the note to keep the
-// recovery key and the secrets plugin's row show for Pi's owner only, not while off or read only. A field a lock from the
+// recovery key and the secrets plugin's row show for A-Pi's owner only, not while off or read only. A field a lock from the
 // config files fixes is read only with the lock's words (the switch, or the target's changes); the other stays the
 // owner's. The sessions' states are the case's, reported as their workers do, the backup off meanwhile.
 // The part in a browser on the real server: `web.test.ts`.
@@ -30,7 +30,7 @@ import { messages } from "../messages.ts";
 import { BackupsList } from "../own.ts";
 import { backsUpTo, lockInForce, report, sessionsIn, turnedOn } from "./backup-case.node.ts";
 
-/** A page and the Pi's backup thing on it, with This device beside it. */
+/** A page and the A-Pi's backup thing on it, with This device beside it. */
 type Opened = {
 	readonly page: ComponentPage;
 	readonly backup: BackupId;
@@ -38,7 +38,7 @@ type Opened = {
 };
 
 /**
- * Who reads the part: the Pi's owner; an Admin of Pi who is no owner; or a manager, a Viewer the owner gave Admin on the
+ * Who reads the part: the A-Pi's owner; an Admin of A-Pi who is no owner; or a manager, a Viewer the owner gave Admin on the
  * backup alone, who sees nothing else of an Admin's.
  */
 type Reader = "owner" | "admin" | "manager";
@@ -228,7 +228,7 @@ describe("the backup's sessions sheet on the page", () => {
 
 /**
  * The part for `reader`, the backup going to the folder `backups`, on as `enabled` says, read
- * only as `readOnly` says; `lock`: the field the device policy fixes at the value it has; `account`: whether the Pi is
+ * only as `readOnly` says; `lock`: the field the device policy fixes at the value it has; `account`: whether the A-Pi is
  * signed in to Radius, or the account's read fails.
  */
 async function settingsFor({

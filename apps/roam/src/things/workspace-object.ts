@@ -105,7 +105,7 @@ export function serveWorkspace(host: FacetHost<PiRoamPrincipal>): void {
 			const lines = self.get(WorkspaceLineInfo, { workspace });
 			const children = self.list("children", self.get(ChildRows, { workspace, callerKey: key }).rows).value;
 			const store = self.get(ThingsStore, {});
-			// The admission's own source (`""` for Pi: one source per hold), its answer keyed by the resolved id.
+			// The admission's own source (`""` for A-Pi: one source per hold), its answer keyed by the resolved id.
 			const gives = self.get(Gives, { workspace: named, callerKey: key }).answers;
 			// The caller's own answer here: the index keeps its object while it is unchanged, so the info is not
 			// computed again when another thing's answer changes.
@@ -200,7 +200,7 @@ export function serveWorkspace(host: FacetHost<PiRoamPrincipal>): void {
 }
 
 /**
- * Invite link `link`'s address at the Pi's best public address (`PublicAddresses`): a relay's join address, the token
+ * Invite link `link`'s address at the A-Pi's best public address (`PublicAddresses`): a relay's join address, the token
  * in the path (a link through a sign-in keeps a path and loses a fragment); a host name's invite address, the token
  * after `#`; with none, the base's invite address relative, which the page completes with its origin.
  */
@@ -217,7 +217,7 @@ const NOTHING: Makes = [];
  * The admission of `Workspace`: the caller's answer on the workspace (through `Gives`, live: their role there), granted
  * `present`, the workspace ticks it holds and `make` while its `makes` offers anything; with no answer, inert while the
  * workspace is on a path to where they are present (`OnPath`, live: granted nothing); else denied with `notGiven`,
- * the refusal of a workspace that doesn't exist. `""` is Pi.
+ * the refusal of a workspace that doesn't exist. `""` is A-Pi.
  */
 function admitWorkspace(
 	{ workspace }: { readonly workspace: WorkspaceId },
@@ -225,7 +225,7 @@ function admitWorkspace(
 	self: AdmitSelf,
 ): Watchable<Admission<WorkspaceAdmitted>> {
 	const caller = callerKey(principal);
-	// For `""` (Pi) the sources resolve it themselves (the World); its own answer is keyed by Pi's id.
+	// For `""` (A-Pi) the sources resolve it themselves (the World); its own answer is keyed by A-Pi's id.
 	const gives = self.get(Gives, { workspace, callerKey: caller }).answers;
 	const onPath = self.get(OnPath, { workspace, callerKey: caller }).onPath;
 	return self.derive([heldIdOf(workspace, self), gives, onPath], ([id, answers, inert]) => {

@@ -1,4 +1,4 @@
-// Pi Roam's API v1 for a plugin's component tests (`@danik-51/a-pi-roam/v1/testing/component`): a test file whose
+// A-Pi Roam's API v1 for a plugin's component tests (`@danik-51/a-pi-roam/v1/testing/component`): a test file whose
 // name ends in `.test.tsx` runs in a page of a real Chromium on a real server, each case with a page of its own
 // (`componentPage`): `before()` and `after()` are refused there (docs/testing.md, "Component tests in a browser"). Run
 // with `node --import @danik-51/a-pi-roam/v1/testing/register --test "test/*.test.tsx"`. Only such a file imports it:

@@ -138,7 +138,7 @@ describe("a compatible endpoint", () => {
 	});
 });
 
-describe("a provider the Pi's models.json keeps", () => {
+describe("a provider the A-Pi's models.json keeps", () => {
 	it("says why its models can't be listed while so", async () => {
 		const good = { anthropic: { apiKey: "sk-file" } };
 		const { page, provider } = await worldPage(

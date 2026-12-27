@@ -1,5 +1,5 @@
 // The public address on the server: its store, the seeded thing that shows and changes its host names, the HTTP
-// admission, which follows them from the next request on, and the Pi's public address at the first of them
+// admission, which follows them from the next request on, and the A-Pi's public address at the first of them
 // (`PublicAddresses`), where invite links and copied addresses open unless a relay's ranks first.
 
 import { contribute, defineFacet } from "@danik-51/a-pi-roam/v1";
@@ -31,7 +31,7 @@ export default defineFacet((host) => {
 			Http,
 			self.derive([store.hosts], ([hosts]) => ({ hosts })),
 		);
-		// Https: the Pi answers a host name behind a proxy or tunnel, which serves it so (as a device link's).
+		// Https: the A-Pi answers a host name behind a proxy or tunnel, which serves it so (as a device link's).
 		self.contribute(
 			PublicAddresses,
 			self.derive([store.hosts], ([[first]]) =>

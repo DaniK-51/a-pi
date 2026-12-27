@@ -1,5 +1,5 @@
 // What a failed MCP connection says to a person: plain words, with the error's own words as the details. A request sent
-// from another machine (a-pi-env's `http` mode) fails with a-pi-env's error and Node's codes, told apart the same way. Pi's
+// from another machine (a-pi-env's `http` mode) fails with a-pi-env's error and Node's codes, told apart the same way. A-Pi's
 // server and a session's worker both read failures here, each handing over a-pi-mcp's error classes from its own API
 // (`McpErrors`): this module imports only types of either.
 

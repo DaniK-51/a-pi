@@ -1,5 +1,5 @@
 // Chord's session-sync remote over Radius's HTTP API (`RadiusSyncRemote`).
-// Radius stamps every slot with the calling server's id, so the server id is this Pi's backup device (both lowercase
+// Radius stamps every slot with the calling server's id, so the server id is this A-Pi's backup device (both lowercase
 // UUIDs) and the `device` argument is not sent. Radius's answers are wire input: each is checked before use, never
 // cast.
 

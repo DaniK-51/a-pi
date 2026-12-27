@@ -53,7 +53,7 @@ export type ConfigFileReport = Static<typeof ConfigFileReport>;
 const LAYER_LABELS: Readonly<Record<ConfigLayer, string>> = {
 	admin: "device policy",
 	organization: "organization",
-	pi: "this Pi",
+	pi: "this A-Pi",
 };
 
 const STATUS_LABELS: Readonly<Record<ConfigFileReport["entries"][number]["status"], string>> = {
@@ -103,7 +103,7 @@ export function configReportLines(files: readonly ConfigFileReport[]): string[] 
 			const effective = entry.effective === undefined ? "" : ` ${JSON.stringify(entry.effective)}`;
 			const running = entry.running === undefined ? "" : ` (running ${JSON.stringify(entry.running)})`;
 			const rule = entry.rule === undefined ? "" : ` ${entry.rule}`;
-			// Two layers' entries at one pointer (the device policy's keys and the Pi's) are told apart by their layer.
+			// Two layers' entries at one pointer (the device policy's keys and the A-Pi's) are told apart by their layer.
 			const layer = entry.layer === undefined ? "" : ` (${LAYER_LABELS[entry.layer]})`;
 			lines.push(
 				`  ${entry.at.padEnd(30)} ${STATUS_LABELS[entry.status].padEnd(12)}${rule}${effective}${running} ${entry.text}${layer}  ${entry.reporter}`.trimEnd(),

@@ -1,10 +1,10 @@
 // The agents' port forward tools (`worker.ts`, `agent-tools.ts`), run by a real session's agents on a faux model
 // (`testHarness`) against a real server with the test carrier (`test/plugins/ports-carrier`), the conversation working
-// on a box machine in Pi: a script opens a port (recorded as the session's agents', with its conversation), lists the
+// on a box machine in A-Pi: a script opens a port (recorded as the session's agents', with its conversation), lists the
 // machine's forwards and closes the port; an open a worker's restart cuts off runs again on the next worker and the
 // port is forwarded once; once an owner takes the agents' Use away they have no forward tool; without Work on the
 // machine (hidden in the session) an open is refused, saying the machine is not available; on a machine whose kind
-// carries no forwards an open is refused, saying so. The switches (a person's flips of Pi's port forwards): a tool
+// carries no forwards an open is refused, saying so. The switches (a person's flips of A-Pi's port forwards): a tool
 // switched off is gone from the next request, and a call of it the model emitted before is refused; with `manage` off
 // the kind's own tools (make, config, switch) are gone too and a call of them is refused, and come back with it.
 
@@ -62,7 +62,7 @@ afterEach(async () => {
 	}
 });
 
-/** A machine of `kind` made in Pi, and a harness whose conversation works on it. */
+/** A machine of `kind` made in A-Pi, and a harness whose conversation works on it. */
 async function workingOn(kind: KindName): Promise<{ harness: TestHarness; machine: MachineId }> {
 	// The make made a machine of that kind.
 	const machine = (await things.make(
@@ -77,7 +77,7 @@ async function workingOn(kind: KindName): Promise<{ harness: TestHarness; machin
 	return { harness: h, machine };
 }
 
-/** The port forwards thing in Pi. */
+/** The port forwards thing in A-Pi. */
 function portsThing(): Promise<ThingId> {
 	return t.host.root(
 		async (ctx) =>
@@ -107,7 +107,7 @@ async function offered(harness: TestHarness): Promise<string[]> {
 /** The forward tools. */
 const FORWARD_TOOLS = ["pi__ports__forwards__close", "pi__ports__forwards__list", "pi__ports__forwards__open"];
 
-/** Flips switch `tool` of Pi's port forwards as the machine's owner. */
+/** Flips switch `tool` of A-Pi's port forwards as the machine's owner. */
 async function flip(tool: PortsSwitch, on: boolean): Promise<void> {
 	const thing = (await portsThing()) as PortsId;
 	const owner = await t.client(await machineOwner(t, context), context);
@@ -297,7 +297,7 @@ describe("refusals", () => {
 	it("give no forward tool once the agents' Use is taken away", async () => {
 		const { harness } = await workingOn(Box.name);
 		await usable(harness);
-		// An owner's None for the session's agents on port forwards in Pi: no tick, so nothing held.
+		// An owner's None for the session's agents on port forwards in A-Pi: no tick, so nothing held.
 		const party = { kind: "agent", session: harness.session } as const;
 		await things.setRole(
 			{ workspace: things.pi, thing: await portsThing(), party, role: "none", source: BY, by: BY },

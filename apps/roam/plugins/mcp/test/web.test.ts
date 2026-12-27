@@ -5,7 +5,7 @@
 // reached says so with its details (on a desktop); a server asking for a sign-in offers Sign in, Auth's sign-in form in
 // place, its press the row (one press starts it), which connects it once the address the browser returned to is pasted, then Sign in again and Sign out (on a
 // phone). Read only, an Editor's and a Viewer's view are `server-settings.test.tsx`'s (ERNDL-1768).
-// A server kept from this Pi's mcp.json shows its address read only with the file's line, no Delete or Move (both).
+// A server kept from this A-Pi's mcp.json shows its address read only with the file's line, no Delete or Move (both).
 // Skipped without `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 
 import assert from "node:assert/strict";
@@ -176,7 +176,7 @@ describe("an MCP server's Settings", { skip: BROWSER_SKIP }, () => {
 				`document.querySelector("[data-providers-open]").getAttribute("href")`,
 			);
 			const returned = await browse(opened);
-			// A browser off Pi's machine pastes the address instead of opening it, under "Doesn't work?" (the browser's
+			// A browser off A-Pi's machine pastes the address instead of opening it, under "Doesn't work?" (the browser's
 			// return to this machine is `sign-in.test.ts`'s).
 			await w.page.browser.click("[data-providers-doesnt-work]");
 			await w.shows("[data-providers-prompt]");
@@ -198,7 +198,7 @@ describe("an MCP server's Settings", { skip: BROWSER_SKIP }, () => {
 	});
 });
 
-describe("a server kept from this Pi's mcp.json, in Settings", { skip: BROWSER_SKIP }, () => {
+describe("a server kept from this A-Pi's mcp.json, in Settings", { skip: BROWSER_SKIP }, () => {
 	for (const viewport of [DESKTOP, PHONE]) {
 		const form = viewport === PHONE ? "phone" : "desktop";
 		it(`shows its address read only with the file's line, and no Delete or Move (${form})`, async () => {

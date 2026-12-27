@@ -45,7 +45,7 @@ export const catalog = {
 		running: "執行中",
 		watching: "僅檢視",
 		watchingWhy: "只有能編輯此工作階段的使用者可以在其終端機中輸入。",
-		noKept: "這台機器上沒有此 Pi 的終端機在執行。",
+		noKept: "這台機器上沒有此 A-Pi 的終端機在執行。",
 		keptInSessions: "工作階段中的終端機",
 		keptLost: "不屬於任何工作階段的終端機",
 		keptUnnamed: "終端機",

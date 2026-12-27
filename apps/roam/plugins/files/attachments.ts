@@ -1,5 +1,5 @@
 // Where a file attached to a message lands (`Files.attach`): the workspace's folder in the machine's uploads folder
-// (`MachineHost.uploads`, Pi's uploads folder where the machine's system puts it), outside any project. A person with
+// (`MachineHost.uploads`, A-Pi's uploads folder where the machine's system puts it), outside any project. A person with
 // Read alone on the machine reaches that folder too (`uploadsFolderOn`, read at each check: `reachablePath`).
 // Each file gets a random prefix before the person's name (`3fa9c21b-image.png`), one no file there has: two pastes of
 // `image.png` at once never meet, and an attachment never names a file already there (a person with Read lands only at

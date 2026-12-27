@@ -49,7 +49,7 @@ after(async () => {
 	}
 });
 
-/** A new MCP server in Pi at `transport`. */
+/** A new MCP server in A-Pi at `transport`. */
 async function serverAt(transport: { readonly kind: "http"; readonly url: string }): Promise<McpServerId> {
 	const things = await server.host.get(Things, {}, context);
 	const { thing } = await makeThing(

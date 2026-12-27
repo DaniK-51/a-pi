@@ -1,6 +1,6 @@
 // The widget view (`widget-view.tsx`, `widget-frame.tsx`) in a browser (skipped without `PI_ROAM_BROWSER_TESTS=1` and
 // `CHROMIUM_BIN`), at both widths, light and dark: the newest version runs in its frame, scripts on, its document out
-// of the Pi page's reach (an origin of its own); what it hits (a console error, an uncaught error) reaches the widget's
+// of the A-Pi page's reach (an origin of its own); what it hits (a console error, an uncaught error) reaches the widget's
 // `errors` once each, with its kind, as the person viewing reported it; a new version shows in its place, and the older
 // one is a step back. Two frames of one widget (two panes) see each other in `pi.presence`, and a change of `pi.state`
 // in one reaches the other. Shots in `SHOTS` (`html-widgets-view-<look>`).

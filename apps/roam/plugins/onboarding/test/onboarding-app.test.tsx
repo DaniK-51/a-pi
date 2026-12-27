@@ -1,6 +1,6 @@
 // The onboarding app's shell (`onboarding-app.tsx`, `frame.tsx`) drawn by the page host at home in a page of its own,
-// on the owner's real Pi and progress (`tour-world.tsx`): a person who isn't an owner told so; the address with no track opening
-// the coding track at what a Pi is made of (no first screen); a track alone corrected in place to where its owner left it (its first step when new or finished); Next
+// on the owner's real A-Pi and progress (`tour-world.tsx`): a person who isn't an owner told so; the address with no track opening
+// the coding track at what an A-Pi is made of (no first screen); a track alone corrected in place to where its owner left it (its first step when new or finished); Next
 // and Back history steps (the arrows too, Right only while Next is pressable, both the field's while typing), each step reached recorded on the server, never the end (its final press is the step view's);
 // a thing step's hero in its slot until its sentence could be read, then the step's control in its place, Next waiting
 // until then, and placed once (Back, then Next, shows it in place); Next pressable at once on a step with nothing to
@@ -150,7 +150,7 @@ describe("the onboarding app's shell", () => {
 		assert.ok(document.querySelector("[data-tour-frame]") === null, "no tour");
 	});
 
-	it("opens the coding track at what a Pi is made of in place of the first screen", async () => {
+	it("opens the coding track at what an A-Pi is made of in place of the first screen", async () => {
 		const { page } = await opened(at());
 		await shows("things");
 		assert.deepEqual(page.moves, [

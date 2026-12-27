@@ -2,11 +2,11 @@
 // principal, on a SQLite store in a file of its own, linked to a server as the session's worker (a sessions server of
 // its own, `sessions-server.ts`, with a real session made for it, unless the test gives a server and session), loaded
 // as a session's worker loads its plugins: a stand-in of the base's worker facet (`WorkerRuntime` with a real image
-// processor, `WorkerBusy`), the harness plugin's worker facet (built as a Pi builds it, unless a test passes it:
+// processor, `WorkerBusy`), the harness plugin's worker facet (built as an A-Pi builds it, unless a test passes it:
 // `harness`), a fixture that stands in for the sessions plugin (the holding, with the session's real objects held as
 // the worker and live, and the session's settings, set by the test) and a model provider (a kind whose part gives a
-// faux provider), and the test's facets. Every holding it publishes holds a stand-in of Pi's seeded code mode, on, as a
-// real session's does, unless the test gives code mode things of its own (`CODEMODE_OFF_HELD`: off), and Pi's places
+// faux provider), and the test's facets. Every holding it publishes holds a stand-in of A-Pi's seeded code mode, on, as a
+// real session's does, unless the test gives code mode things of its own (`CODEMODE_OFF_HELD`: off), and A-Pi's places
 // and things tools, every switch on. `reload` renews a plugin's facet object (its objects restart, as after an
 // edit); `stop` closes the worker and keeps its file, which a next world opens (`at`, with the first world's `server`
 // and `session`): a worker restart. Built-in plugins' tests use it (the harness's, the sessions', the environments',
@@ -76,7 +76,7 @@ const testNames = plugin("test");
 /** Who the tests' inputs are from: a person. */
 export const SENDER = { kind: "person", person: ids.person("p1"), name: "Ann" } as const satisfies InputAuthor;
 
-/** The harness plugin's worker facet as a worker loads it, built as a Pi builds it. */
+/** The harness plugin's worker facet as a worker loads it, built as an A-Pi builds it. */
 export function harnessFacet(context: Context): Promise<PluginFacet<PiRoamPrincipal>> {
 	return pluginFacet(builtInPlugin("harness"), "worker", context);
 }
@@ -121,11 +121,11 @@ export function codemodeHeld(enabled: boolean): HeldThing {
 	} as unknown as HeldThing;
 }
 
-/** Pi's seeded code mode as a stand-in: on. */
+/** A-Pi's seeded code mode as a stand-in: on. */
 const CODEMODE_ON_HELD = codemodeHeld(true);
 
 /**
- * Pi's seeded places and things tools as a stand-in, every switch on: what gives `pi__things__workspace`'s tools
+ * A-Pi's seeded places and things tools as a stand-in, every switch on: what gives `pi__things__workspace`'s tools
  * (`switchedTools`), its reference live and never changing.
  */
 const PLACES_HELD = (() => {

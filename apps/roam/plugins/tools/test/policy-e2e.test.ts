@@ -1,8 +1,8 @@
-// Ana's bash switch end to end (a seeded kind's lock from the Pi's own `pi.json`, target §4 "Policy"): a real server
+// Ana's bash switch end to end (a seeded kind's lock from the A-Pi's own `pi.json`, target §4 "Policy"): a real server
 // whose `pi.json` locks coding tools with bash off from its first start, and a session's agents on a faux model. The
-// lock comes in force on Pi's coding tools; the session's own coding tools (every tool on) are not applied, so the
+// lock comes in force on A-Pi's coding tools; the session's own coding tools (every tool on) are not applied, so the
 // agent is offered no bash; server code switching bash back on is refused by the lock. The lock taken out of the file:
-// the session's own apply again (bash offered), Pi's keep the file's value, and a person's bash turned on stays on
+// the session's own apply again (bash offered), A-Pi's keep the file's value, and a person's bash turned on stays on
 // through the file's next generation (nothing pushed again); the file's next value is pushed, in the kind's order. One
 // case: the trace's steps in order, each on the state the one before it left.
 
@@ -38,7 +38,7 @@ import { CodingToolsStore } from "../server.ts";
 /** The tools plugin's folder: its worker facet is the session's. */
 const TOOLS = fileURLToPath(new URL("../", import.meta.url));
 
-/** Coding tools in the Pi's own `pi.json` with `disabled`, locked or not. */
+/** Coding tools in the A-Pi's own `pi.json` with `disabled`, locked or not. */
 const piJson = (disabled: readonly CodingTool[], lock: boolean) => ({
 	kinds: { [CodingToolsKind.name]: { value: { disabled }, ...(lock ? { lock: true } : {}) } },
 });
@@ -51,7 +51,7 @@ let by: { readonly kind: "person"; readonly person: PersonId };
 
 before(async () => {
 	root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-ana-")));
-	// The Pi's own config folder is its data folder in a test server: the file is there before its first start.
+	// The A-Pi's own config folder is its data folder in a test server: the file is there before its first start.
 	const dataDir = join(root, "data");
 	await mkdir(dataDir, { mode: 0o700 });
 	await writeFile(join(dataDir, "pi.json"), JSON.stringify(piJson(["bash"], true)), { mode: 0o600 });
@@ -60,7 +60,7 @@ before(async () => {
 	by = { kind: "person", person: (await machineOwner(t, context)).person };
 	const one = await t.host.get(OneThing, { kind: CodingToolsKind.name }, context);
 	piTools = ids.thing(
-		await until(one.thing, (id) => id !== "", within("Pi's coding tools", context)),
+		await until(one.thing, (id) => id !== "", within("A-Pi's coding tools", context)),
 		CodingToolsKind,
 	);
 	one.release();
@@ -75,7 +75,7 @@ after(async () => {
 	}
 });
 
-/** Writes the Pi's own `pi.json` (a new content: the reader publishes it). */
+/** Writes the A-Pi's own `pi.json` (a new content: the reader publishes it). */
 async function file(content: object): Promise<void> {
 	await writeFile(join(t.dataDir, "pi.json"), JSON.stringify(content), { mode: 0o600 });
 }
@@ -90,14 +90,14 @@ async function offered(): Promise<string[]> {
 		.sort();
 }
 
-/** Pi's coding tools' switched-off tools as stored. */
+/** A-Pi's coding tools' switched-off tools as stored. */
 async function piDisabled(): Promise<readonly CodingSwitch[] | undefined> {
 	const store = await t.host.get(CodingToolsStore, {}, context);
 	return (await store.disabled.ofCodingTools.page({ codingTools: piTools }, 1, context)).items[0];
 }
 
 /**
- * Waits for the first generation installed after `after`, then until a step of it reported Pi's coding tools'
+ * Waits for the first generation installed after `after`, then until a step of it reported A-Pi's coding tools'
  * `disabled` pushed (the owners' view).
  */
 async function reportedPushed(after: number, what: string): Promise<void> {
@@ -130,7 +130,7 @@ async function reportedPushed(after: number, what: string): Promise<void> {
 describe("Ana's bash switch", () => {
 	// One case, the trace's steps in order: each step stands on the state the one before it left.
 	it("locked off from the start, then unlocked, then changed: the session's own coding tools as the lock allows", async () => {
-		// Locked from the start: Pi's coding tools hold the file's value.
+		// Locked from the start: A-Pi's coding tools hold the file's value.
 		const snapshot = await t.host.registry(PolicySnapshots, context);
 		await until(snapshot, (now) => now?.locked.has(CodingToolsKind.name) === true, within("in force", context));
 		assert.deepEqual(await piDisabled(), ["bash"]);
@@ -154,7 +154,7 @@ describe("Ana's bash switch", () => {
 		);
 		assert.equal(refusal, "forbidden");
 		assert.deepEqual(await piDisabled(), ["bash"]);
-		// Unlocked: the session's own apply again; Pi's keep the file's value.
+		// Unlocked: the session's own apply again; A-Pi's keep the file's value.
 		const locked = snapshot.value!.compiled.generation;
 		await file({ ...piJson(["bash"], false), n: 1 });
 		await until(
@@ -164,7 +164,7 @@ describe("Ana's bash switch", () => {
 		);
 		await eventually(offered, (tools) => tools.join() === "bash,edit,read,write");
 		await reportedPushed(locked, "the unlocked generation's step");
-		// A person turns bash on on Pi's: it stays on through the file's next generation with the same value (its
+		// A person turns bash on on A-Pi's: it stays on through the file's next generation with the same value (its
 		// record says the file's value was pushed already: nothing is pushed again).
 		await store.switchTool({ codingTools: piTools, tool: "bash", on: true }, context);
 		assert.deepEqual(await piDisabled(), []);

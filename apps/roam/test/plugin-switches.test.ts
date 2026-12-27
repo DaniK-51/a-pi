@@ -1,5 +1,5 @@
 // The selection rule (`src/plugin-switches.ts`): each source decides over the ones below it (required, the device
-// policy's deny, the base's always-on, the Pi's pi.json, the app's switch, the manifest's default); a required plugin
+// policy's deny, the base's always-on, the A-Pi's pi.json, the app's switch, the manifest's default); a required plugin
 // in the file's `off` stays on, a denied one in `on` stays off, a name in both of the file's lists is in neither. A
 // switch's check: names no plugin has, a named plugin required or locked the other way, and what it needs switched
 // with it, walked through `requires` (cycles, self-edges), proposed once or blocked with the chain and why;
@@ -24,7 +24,7 @@ import {
 	selectionOf,
 } from "../src/plugin-switches.ts";
 
-/** The Pi's file. */
+/** The A-Pi's file. */
 const PI_JSON: ConfigSource = { kind: "file", path: "/home/ana/.config/a-pi/server/default/pi.json" };
 
 /** The device policy's file. */
@@ -53,7 +53,7 @@ describe("which source decides", () => {
 		assert.deepEqual(switchOf({ switches: new Map([[x, false]]) }), { kind: "free", on: false, from: "app" });
 	});
 
-	it("the Pi's file over the app's switch; a name in both of its lists in neither", () => {
+	it("the A-Pi's file over the app's switch; a name in both of its lists in neither", () => {
 		const file = { off: new Map([[x, PI_JSON]]), on: new Map() };
 		assert.deepEqual(switchOf({ file, switches: new Map([[x, true]]) }), {
 			kind: "locked",
@@ -245,8 +245,8 @@ describe("a switch's check", () => {
 	});
 });
 
-describe("the Pi's pi.json's switches", () => {
-	/** A state of the Pi's pi.json whose layer is `pi`. */
+describe("the A-Pi's pi.json's switches", () => {
+	/** A state of the A-Pi's pi.json whose layer is `pi`. */
 	const stateOf = (pi: LayerRead<PiConfig>): ConfigState<PiConfig, unknown> => ({
 		name: "pi.json",
 		generation: 1,
@@ -276,7 +276,7 @@ describe("the Pi's pi.json's switches", () => {
 	});
 });
 
-describe("what the Pi's pi.json on and off entries did", () => {
+describe("what the A-Pi's pi.json on and off entries did", () => {
 	const entries = (state: ConfigState<PiConfig, unknown>, inputs: Partial<SwitchInputs>) =>
 		pluginStateReport(
 			state,

@@ -1,5 +1,5 @@
-// The stand-in of a signed-in Pi's page (`../README.md`, "The fixture"): the real bridge (`../../signed-in.ts`) in a
-// page laid out by the values as Pi Roam's is.
+// The stand-in of a signed-in A-Pi's page (`../README.md`, "The fixture"): the real bridge (`../../signed-in.ts`) in a
+// page laid out by the values as A-Pi Roam's is.
 
 import { SignedInBridge } from "../../signed-in.ts";
 import { hostTransport } from "../../transport.ts";
@@ -32,7 +32,7 @@ if (transport !== undefined)
 function render(): HTMLAnchorElement {
 	const root = document.getElementById("root")!;
 	root.innerHTML = `
-		<header class="bar"><button type="button" data-stand-in-control>Control</button><span>Pi stand-in</span></header>
+		<header class="bar"><button type="button" data-stand-in-control>Control</button><span>A-Pi stand-in</span></header>
 		<main class="main">
 			<pre data-stand-in-values></pre>
 			<a href="${NEXT}" data-stand-in-link>Next route</a>

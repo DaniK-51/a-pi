@@ -1,7 +1,7 @@
 // The places and things tools kind (`pi.harness.places`, target §6): whether the session's agents get each tool of
 // `pi__things__workspace` (look around, show, rename, remove, archive, restore, move and hide places and things; who
 // has a role, giving roles, invites and groups; ask people questions; ask for an elevation and give one up), one switch
-// each (`toolSwitches`). The plugin seeds one in Pi, so every session has them unless a place hides it or a nearer one
+// each (`toolSwitches`). The plugin seeds one in A-Pi, so every session has them unless a place hides it or a nearer one
 // overrides it. Off, an agent can't list what it may reach, so only a person switches them back on. Data only: every
 // facet imports it.
 

@@ -24,7 +24,7 @@ const FILES = {
 	".config/a-pi/prompts/revise.md": "---\ndescription: Revise the last answer.\n---\nRevise the last answer.\n",
 };
 
-/** Opens the composer `at` at `viewport` over them; `hidden`: the Pi's templates in effect nowhere below it. */
+/** Opens the composer `at` at `viewport` over them; `hidden`: the A-Pi's templates in effect nowhere below it. */
 const open = (viewport: Viewport, at: "session" | "start" = "session", hidden = false) =>
 	promptComposer({ viewport, at, files: FILES }, async ({ pi, project, things }) => {
 		if (!hidden) return {};

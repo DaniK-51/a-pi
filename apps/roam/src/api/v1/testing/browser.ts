@@ -1,4 +1,4 @@
-// Pi Roam's browser driver for page tests (`/v1/testing`): a headless Chromium (`CHROMIUM_BIN`) over the DevTools
+// A-Pi Roam's browser driver for page tests (`/v1/testing`): a headless Chromium (`CHROMIUM_BIN`) over the DevTools
 // protocol. One Chromium per test process, each page (`Browser`) in a browser context and window of its own: a page's
 // start costs a context (about 60 ms), not a Chromium (300 ms to start, 100 ms to 900 ms to stop). Outside the test
 // runner a Chromium lives while a page of it is open, so a script that closed its pages exits. Browser tests run only

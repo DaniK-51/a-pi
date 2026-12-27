@@ -1,5 +1,5 @@
 // Workspaces on the page (target §18, "Mentions on the page"): a group of their own in the `@` list, the workspaces the
-// person has a role in, anywhere (`useRolePlaces` under Pi: held whole, once per page, filtered at each keystroke: no
+// person has a role in, anywhere (`useRolePlaces` under A-Pi: held whole, once per page, filtered at each keystroke: no
 // request), of the workspace kinds that hold workspaces (`containers`: the server's catalog decides, so sessions,
 // leaves, never reach the page), the composer's own place left out. Each is labelled by its place name
 // (`useNames().place`: the root as "Global"), its hint the path above it without the root, where every path starts
@@ -86,7 +86,7 @@ export function placesOf(
 	iconOf: (kind: KindName) => ComponentType,
 ): readonly Place[] {
 	return rows.map((row) => {
-		// The path from Pi down to the place, itself last: Pi left out, where every path starts.
+		// The path from A-Pi down to the place, itself last: A-Pi left out, where every path starts.
 		const above = row.path
 			.slice(1, -1)
 			.map((step) => step.name)

@@ -120,7 +120,7 @@ describe("a refused owner link in a browser still signed in", () => {
 		assert.deepEqual(await answer(w, token, kept.token), { status: 403, body: { signedIn: "Petr" } }, "renamed");
 	});
 
-	it("names another person signed in too: they gain nothing but the way into Pi", async () => {
+	it("names another person signed in too: they gain nothing but the way into A-Pi", async () => {
 		w = await signInWorld(context);
 		const store = await thingsStore(w.host, context);
 		const leo = await store.createPerson(

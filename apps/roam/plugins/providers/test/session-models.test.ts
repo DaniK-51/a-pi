@@ -130,7 +130,7 @@ describe("SessionModels", () => {
 		const s1 = await s.workspace("s1");
 		const near = await s.make(ann, s1, Anthropic);
 		await s.agent(s1, kim, true);
-		// Ann, an Editor in Pi, is let in on the session's agent thing from above: a None row there takes her out.
+		// Ann, an Editor in A-Pi, is let in on the session's agent thing from above: a None row there takes her out.
 		await s.agent(s1, ann, false);
 		await holding(kim, SessionModels, { workspace: s1, agents: "own" }, async (ref) => {
 			assert.deepEqual(await completed(ref, "the list"), [near]);
@@ -147,7 +147,7 @@ describe("SessionModels", () => {
 		const ann = await s.person("Ann");
 		await s.make(ann, s.pi, Anthropic);
 		await holding({ kind: "server" }, SessionModels, { workspace: s.pi, agents: "own" }, async (ref) => {
-			assert.deepEqual(await completed(ref, "Pi's own list"), [], "no agents of a session Pi");
+			assert.deepEqual(await completed(ref, "A-Pi's own list"), [], "no agents of a session A-Pi");
 		});
 	});
 
@@ -171,7 +171,7 @@ describe("SessionModels", () => {
 			assert.deepEqual(await completed(ref, "the session's list"), [], "the session's own agents may not Use it");
 		});
 		await holding({ kind: "server" }, SessionModels, { workspace: s.pi, agents: "new" }, async (ref) => {
-			assert.deepEqual(await completed(ref, "Pi's list"), [far], "a new session's agents in Pi may");
+			assert.deepEqual(await completed(ref, "A-Pi's list"), [far], "a new session's agents in A-Pi may");
 		});
 	});
 });

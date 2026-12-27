@@ -1,4 +1,4 @@
-// The providers plugin's own ids as its tests write them (`ids` of `/v1/testing` makes Pi Roam's; these are the
+// The providers plugin's own ids as its tests write them (`ids` of `/v1/testing` makes A-Pi Roam's; these are the
 // plugin's): the one place a providers test makes a model's, a a-pi-ai provider's, an attempt's, a flow's, a question's,
 // the device's or a configuration revision's id from a literal. Types only: each returns its argument.
 
@@ -18,7 +18,7 @@ export const own = {
 	flow: (name: string) => name as FlowName,
 	/** A sign-in question's id. */
 	prompt: (id: string) => id as PromptId,
-	/** This Pi's device id. */
+	/** This A-Pi's device id. */
 	device: (id: string) => id as DeviceId,
 	/** A configuration's revision. */
 	revision: (id: string) => id as ConfigRevision,

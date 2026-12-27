@@ -13,11 +13,11 @@ export const pluginTexts: PluginTextsEntry = {
 		},
 		"pi.auth": {
 			title: "登录方式",
-			description: "与外部服务的登录流程：登录尝试及其表单，以及在 Pi 自己的回调网址上接收的浏览器跳转。",
+			description: "与外部服务的登录流程：登录尝试及其表单，以及在 A-Pi 自己的回调网址上接收的浏览器跳转。",
 		},
 		"pi.backup": {
 			title: "备份",
-			description: "备份目标、上传和恢复，以及恢复时在恢复后的 Pi 上额外保留的内容。",
+			description: "备份目标、上传和恢复，以及恢复时在恢复后的 A-Pi 上额外保留的内容。",
 		},
 		"pi.canvas": {
 			title: "画布",
@@ -50,7 +50,7 @@ export const pluginTexts: PluginTextsEntry = {
 		},
 		"pi.docs": {
 			title: "文档",
-			description: "告诉每个 Agent Pi 和 Pi Roam 是什么，并让它阅读 Pi Roam 的文档和每个插件的文档。",
+			description: "告诉每个 Agent A-Pi 和 A-Pi Roam 是什么，并让它阅读 A-Pi Roam 的文档和每个插件的文档。",
 		},
 		"pi.environments": {
 			title: "机器",
@@ -67,7 +67,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.home": {
 			title: "主页",
 			description:
-				"主页应用：Pi Roam 简介、新 Pi 的首次运行（在全局的条目旁选择模型提供商），以及之后的主页（应用、全局的条目、模型）。",
+				"主页应用：A-Pi Roam 简介、新 A-Pi 的首次运行（在全局的条目旁选择模型提供商），以及之后的主页（应用、全局的条目、模型）。",
 		},
 		"pi.host-bridge": {
 			title: "桌面应用桥接",
@@ -87,7 +87,7 @@ export const pluginTexts: PluginTextsEntry = {
 		},
 		"pi.mcp": {
 			title: "MCP 服务器",
-			description: "Pi 连接的 Model Context Protocol 服务器、它们的登录和工具，以及 mcp.json 文件中的服务器。",
+			description: "A-Pi 连接的 Model Context Protocol 服务器、它们的登录和工具，以及 mcp.json 文件中的服务器。",
 		},
 		"pi.mentions": {
 			title: "提及",
@@ -98,9 +98,9 @@ export const pluginTexts: PluginTextsEntry = {
 			description: "Agent 的图像生成和分类器工具，使用其模型提供商提供的模型。",
 		},
 		"pi.onboarding": {
-			title: "打造你的 Pi",
+			title: "打造你的 A-Pi",
 			description:
-				"面向所有者的真实 Pi 导览：全局的条目、会话及其 Agent、它能创建的内容，以及手机上的 Pi。“带我看看”可从主页或编程中的新会话打开导览。",
+				"面向所有者的真实 A-Pi 导览：全局的条目、会话及其 Agent、它能创建的内容，以及手机上的 A-Pi。“带我看看”可从主页或编程中的新会话打开导览。",
 		},
 		"pi.ports": {
 			title: "端口转发",
@@ -120,11 +120,11 @@ export const pluginTexts: PluginTextsEntry = {
 		},
 		"pi.public-address": {
 			title: "公开网址",
-			description: "除 localhost 外，此 Pi 还会响应的主机名，例如反向代理或隧道转发到它的主机名。",
+			description: "除 localhost 外，此 A-Pi 还会响应的主机名，例如反向代理或隧道转发到它的主机名。",
 		},
 		"pi.radius": {
 			title: "Radius",
-			description: "Pi 在 Radius 上的登录：它的模型、MCP 服务器、机器，以及通过 Radius 的远程访问。",
+			description: "A-Pi 在 Radius 上的登录：它的模型、MCP 服务器、机器，以及通过 Radius 的远程访问。",
 		},
 		"pi.runner": {
 			title: "会话运行器",
@@ -132,7 +132,7 @@ export const pluginTexts: PluginTextsEntry = {
 		},
 		"pi.search": {
 			title: "会话搜索",
-			description: "搜索会话的对话记录，使用保存在 Pi 数据旁的索引。",
+			description: "搜索会话的对话记录，使用保存在 A-Pi 数据旁的索引。",
 		},
 		"pi.secrets": {
 			title: "机密",

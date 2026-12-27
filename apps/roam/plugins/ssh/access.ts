@@ -1,7 +1,7 @@
 // The SSH hosts' one writer on the server (`SshAccess`): every make, change, connection's preparation and delete.
 // They run one at a time per host (a promise chain per host), so a change never sees another's half, a preparation
 // never puts back a key a change or delete just took out, and the known-hosts file always holds the pins the store
-// holds. Trust takes effect at the write: host keys a make or change brings replace the host's pins in Pi's known-hosts
+// holds. Trust takes effect at the write: host keys a make or change brings replace the host's pins in A-Pi's known-hosts
 // file at once. Only the server writes that file (the server's connector and a worker's `SshTargets` both prepare
 // here): a-pi-env orders one process's writes; two processes could lose one.
 //
@@ -10,7 +10,7 @@
 // a failed cleanup is finished by the next write or preparation. Every change of the trusted keys or the sign-in raises
 // the host's revision, which a worker compares to replace a connection made before.
 //
-// A restore's carry-over writes here too: `adopt` puts a carried host's address, pins and sign-in on a host in Pi, and
+// A restore's carry-over writes here too: `adopt` puts a carried host's address, pins and sign-in on a host in A-Pi, and
 // `stageCarried` stages a carried sign-in for the owner's make of one.
 
 import { randomBytes } from "node:crypto";
@@ -76,7 +76,7 @@ export const CARRIED_PHRASE_BYTES = 4 * PHRASE_MAX;
 export const CARRIED_KEY_BYTES = MAX_SECRET_VALUE_BYTES;
 
 /**
- * A sign-in a restore carries over (`restore-carry-over.ts`), with its secrets themselves: a password, Pi's key or a
+ * A sign-in a restore carries over (`restore-carry-over.ts`), with its secrets themselves: a password, A-Pi's key or a
  * pasted key (with its passphrase) as bytes, or this machine's own SSH setup. Never stored as such: the hosts' writer
  * puts the secrets into the vault (`SshAccess.adopt`, `SshAccess.stageCarried`).
  */
@@ -136,9 +136,9 @@ export const SshAccess = sshPlugin.local("access", {
 		changeSignIn: method(obj({ machine: SshHostId, signIn: SignInChoice, person: opt(PersonId) })),
 		/**
 		 * Puts what a restore carried over on SSH host `machine` (`restore-carry-over.ts`): its address, its trusted keys
-		 * (none: none, so the host waits for a trust check as it did on the new Pi; another installation's pins never
+		 * (none: none, so the host waits for a trust check as it did on the new A-Pi; another installation's pins never
 		 * vouch for its secret) and its sign-in, the secrets themselves taken into the vault; the sign-in it had is
-		 * retired. Server code only, no person: the new Pi's owner chose it before the restore. Whether it changed the
+		 * retired. Server code only, no person: the new A-Pi's owner chose it before the restore. Whether it changed the
 		 * host: a host that holds all of it already (the carry-over applied again) and a host gone meanwhile change
 		 * nothing, so its revision and connections stay. Either way the host's vault tokens are reconciled with its
 		 * sign-in's (an earlier try's that stopped before its write, or whose sweep failed, leave).
@@ -148,7 +148,7 @@ export const SshAccess = sshPlugin.local("access", {
 			bool(),
 		),
 		/**
-		 * Stages a carried sign-in's secrets (copied) for `person`, the new Pi's owner, so a restore's make of a host takes
+		 * Stages a carried sign-in's secrets (copied) for `person`, the new A-Pi's owner, so a restore's make of a host takes
 		 * it as theirs (`restore-carry-over.ts`), under no draft (so it never replaces a secret the owner staged, even in
 		 * the Settings of a restored host of the carried host's id): the sign-in as a make chooses it (the machine's own
 		 * setup as it is). The caller drops it (`dropStaged`) once the make is done.
@@ -182,7 +182,7 @@ export const SshAccess = sshPlugin.local("access", {
 		 * its handle and public key.
 		 */
 		stageKey: method(obj({ person: PersonId, draft: DraftOf, key: str(), passphrase: opt(str()) }), StagedKey),
-		/** Pi's key for `person`'s draft `draft`, staged: the one staged already while it waits, else a new one. */
+		/** A-Pi's key for `person`'s draft `draft`, staged: the one staged already while it waits, else a new one. */
 		stageManagedKey: method(obj({ person: PersonId, draft: DraftOf }), StagedKey),
 		/**
 		 * Runs `person`'s Test connection through their draft `draft` (their rights checked by the caller); its id (its
@@ -201,7 +201,7 @@ export function hostKeyAlias(machine: SshHostId): string {
 }
 
 /**
- * The alias a Pi before the rename to Pi Roam trusted `machine`'s keys under: its pins may still be in the known-hosts
+ * The alias an A-Pi before the rename to A-Pi Roam trusted `machine`'s keys under: its pins may still be in the known-hosts
  * file, so they are forgotten wherever the alias's are; never written.
  */
 function oldHostKeyAlias(machine: SshHostId): string {
@@ -835,7 +835,7 @@ async function vaulted(
 		if (staged.kind !== "password") throw staleHandle();
 		return { kind, token: await secrets.put({ thing: machine, value: staged.password }, ctx) };
 	}
-	// A pasted key's handle is no Pi's key, nor the reverse.
+	// A pasted key's handle is no A-Pi's key, nor the reverse.
 	if (staged.kind !== "key" || staged.managed !== (kind === "managed")) throw staleHandle();
 	const token = await secrets.put({ thing: machine, value: staged.privateKey }, ctx);
 	if (kind === "managed") return { kind, token, publicKey: staged.publicKey };
@@ -959,7 +959,7 @@ function noPasswordHere(): Error {
 	return invalid("args", "ssh: no password sign-in on this server", { message: messages.message("noPasswordHere") });
 }
 
-/** The ssh plugin's files in Pi's data directory (`dataDir()`, read at each use). */
+/** The ssh plugin's files in A-Pi's data directory (`dataDir()`, read at each use). */
 function filesOf(dataDir: () => string) {
 	const dir = () => join(dataDir(), "ssh");
 	return {

@@ -79,7 +79,7 @@ export type Loaded = {
 };
 
 /**
- * A `pi.json` generation as its turn takes it: its generation, the Pi's on and off lists, and its report of their
+ * A `pi.json` generation as its turn takes it: its generation, the A-Pi's on and off lists, and its report of their
  * entries against each listed plugin's switch then.
  */
 export type FileTurn = {
@@ -418,7 +418,7 @@ export class PluginChanges {
 		const everywhere = new Map<PluginPath, boolean>();
 		const take = (plugin: PluginPath, reached: boolean) =>
 			everywhere.set(plugin, (everywhere.get(plugin) ?? true) && reached);
-		// Chord names the plugins it built and removed: a plugin's Chord name enters Pi Roam here.
+		// Chord names the plugins it built and removed: a plugin's Chord name enters A-Pi Roam here.
 		for (const facet of built.facets)
 			if (facet.kind === "script")
 				take(facet.plugin as PluginPath, delivery.delivered(facet.plugin as PluginPath, facet.facet));
@@ -515,7 +515,7 @@ function identityWords(name: string, why: CaptureRefusal): string {
 		case "moved":
 			return `${name} moved to another folder since it was applied: Apply delivers both`;
 		case "shadowed":
-			return `${name} is shadowed by the Pi's own copy: switch that one`;
+			return `${name} is shadowed by the A-Pi's own copy: switch that one`;
 	}
 }
 
@@ -594,7 +594,7 @@ function undelivered(
 	const under = (plugin: string) => plugin === repository || plugin.startsWith(`${repository}/`);
 	for (const facet of built.facets) {
 		if (!under(facet.plugin)) continue;
-		// Chord names the plugins it built: a plugin's Chord name enters Pi Roam here.
+		// Chord names the plugins it built: a plugin's Chord name enters A-Pi Roam here.
 		const plugin = facet.plugin as PluginPath;
 		if (facet.kind === "failed") return `${plugin}'s ${facet.facet} facet failed to build`;
 		if (!delivery.delivered(plugin, facet.facet)) return notReached(record, kinds, plugin, facet.facet);

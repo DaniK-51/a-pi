@@ -72,7 +72,7 @@ describe("Share (desktop)", () => {
 				builtIns: ["markdown-documents", "mentions", "transcript", "preferences"],
 			},
 			async ({ pi, things, thing, place, someone, role }) => {
-				// Whom Team's Admin is offered: those in Pi, Kim and Leo and Crew.
+				// Whom Team's Admin is offered: those in A-Pi, Kim and Leo and Crew.
 				const [kim, leo] = [await someone("Kim"), await someone("Leo")];
 				for (const person of [kim, leo]) await role(pi, "participant", { person });
 				const crew = await things.makeGroup({ name: "Crew", managedBy: { kind: "people" } });

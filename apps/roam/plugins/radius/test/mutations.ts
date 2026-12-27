@@ -1,13 +1,13 @@
-// The mutation check (testing.md rule 12; `test/mutate.ts`) for the Radius plugin's rules. The sign-in: signing the Pi
+// The mutation check (testing.md rule 12; `test/mutate.ts`) for the Radius plugin's rules. The sign-in: signing the A-Pi
 // in and turning models on or off are an owner's; a deletion of a kept thing refused leaves the switch on, one that
 // didn't finish is tried again (refused by a lock come in meanwhile: made again, the owner told why, a pass nobody
 // waits for reporting nothing), one a restriction refused is made once it lifts, and version 1's provider over the
 // sign-in (made, or its make interrupted) goes for Radius's models; a start keeps only the selected credential's secret, a-pi-ai's Radius provider is made once per
-// object, and Radius's models are checked by nothing while the Pi must sign in again. Only OAuth signs the Pi in, and a
+// object, and Radius's models are checked by nothing while the A-Pi must sign in again. Only OAuth signs the A-Pi in, and a
 // second hand-over of one finished sign-in waits for the first. A
 // refresh for another principal or organization asks for a sign-in again, an old access's tokens are refused, and a
 // new choice or the object's end stops the commands' sign-in. The machines: nobody makes one by hand, the sync makes a machine Radius
-// lists, deletes one removed there, follows a rename unless renamed in Pi, changes nothing with the sync off, leaves
+// lists, deletes one removed there, follows a rename unless renamed in A-Pi, changes nothing with the sync off, leaves
 // another organization's machines, remembers a hand delete until an owner adds it back (only a machine Radius lists),
 // syncs at once after an enrollment, a removal and the switch turned on, keeps what it knows across a reload; the
 // switch, adding back and enrolling are an owner's; Radius's answers are wire input, a refused upgrade says why from
@@ -15,20 +15,20 @@
 // is the session's agent's only, the relay refuses an unknown or revoked ticket, Work is checked at each open and its
 // loss, a delete and a sign-out close open channels, and each channel's outcome is the machine's last problem. Remote
 // access: it is off until an owner turns it on, an owner's, closed when turned off, its server id new only for another
-// account; the Pi's name at Radius is an owner's, within Radius's bound, carried by each connect and sent at once on a
+// account; the A-Pi's name at Radius is an owner's, within Radius's bound, carried by each connect and sent at once on a
 // rename while the link is up; only the owner's channels (by principal id and organization, whatever kind), Radius users', guests' and
-// joiners' and join grants' under the join prefix are opened; a joiner's is admitted only once Pi Roam signed it in,
+// joiners' and join grants' under the join prefix are opened; a joiner's is admitted only once A-Pi Roam signed it in,
 // never by a header of the page's own; the report names the live admissions; a join grant's redemption is answered once
 // Radius took the report naming the user; once replaced the
 // link connects without `replace=1`; a response body goes within the relay's credit, a request body's parts are
-// credited once Pi Roam took them, a head the relay would refuse fails only its channel; only the expected shell frames
+// credited once A-Pi Roam took them, a head the relay would refuse fails only its channel; only the expected shell frames
 // the page; the sign-in route trusts its marks only on a request the relay admitted; a channel's end closes the
-// loopback socket it paused, reading Pi Roam's answer, and one whose socket's handshake failed ends without resuming
+// loopback socket it paused, reading A-Pi Roam's answer, and one whose socket's handshake failed ends without resuming
 // it. This device's forwards: a private one looks unknown to visitors
-// and every one to anyone but the owner, Pi Roam's own port is never reached, another page's WebSocket gets no owner's
+// and every one to anyone but the owner, A-Pi Roam's own port is never reached, another page's WebSocket gets no owner's
 // access, visitors hold at most so many channels and theirs end once the forward is private, a redirect to the
 // program's address points at the forward, and the device forwards only while remote access is on. A Radius machine's
-// forwards: only this Pi's tag makes a forward its, opening a port forwarded already changes that forward, an agent
+// forwards: only this A-Pi's tag makes a forward its, opening a port forwarded already changes that forward, an agent
 // without the feature can't forward. The channel, revocation and end-to-end cases need a a-pi-env daemon
 // (`PI_ROAM_PI_ENV_DAEMONS` in a copy, which has no cargo build).
 // Run by hand, not by `npm test`:
@@ -74,12 +74,12 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "the group grant itself stays",
 	},
 	{
-		rule: "signing the Pi in is an owner's",
+		rule: "signing the A-Pi in is an owner's",
 		file: `${R}/account.ts`,
 		find: "signIn.signIn({ person: await owner(SIGN_IN_OWNER_ONLY, ctx), attempt }, ctx)",
 		replace: "signIn.signIn({ person: person!, attempt }, ctx)",
 		tests: SERVER,
-		fails: "only an owner signs the Pi in",
+		fails: "only an owner signs the A-Pi in",
 	},
 	{
 		rule: "the Global Radius flow offers no API key",
@@ -202,9 +202,9 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "no provider made for five reads",
 	},
 	{
-		// Without the pause the schedule is never woken by the sign-in's changes: the check due once the Pi is usable
+		// Without the pause the schedule is never woken by the sign-in's changes: the check due once the A-Pi is usable
 		// again never comes, and the case's wait for it is what a timed-out case prints.
-		rule: "the schedule pauses while the Pi must sign in again",
+		rule: "the schedule pauses while the A-Pi must sign in again",
 		file: `${R}/radius-models.ts`,
 		find: 'self.on(login.account, async ({ value }) => gateway.usable(value.status === "signedIn"));',
 		replace: "self.on(login.account, async () => gateway.usable(true));",
@@ -257,7 +257,7 @@ const MUTATIONS: readonly Mutation[] = [
 		find: "if (handed?.attempt !== attempt || handed.person !== person) {",
 		replace: "if (true) {",
 		tests: SERVER,
-		fails: "both pages' hand-overs sign the Pi in",
+		fails: "both pages' hand-overs sign the A-Pi in",
 	},
 	{
 		rule: "nobody makes a Radius machine by hand",
@@ -268,12 +268,12 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "the owner isn't offered a Radius machine to make",
 	},
 	{
-		rule: "the sync makes a machine Radius lists in Pi",
+		rule: "the sync makes a machine Radius lists in A-Pi",
 		file: `${R}/sync.ts`,
 		find: "if (entry === undefined) {\n\t\t\t\tawait this.#make(",
 		replace: "if (entry === undefined && false) {\n\t\t\t\tawait this.#make(",
 		tests: SYNC,
-		fails: "the machine in Pi",
+		fails: "the machine in A-Pi",
 	},
 	{
 		rule: "the sync deletes the thing of a machine removed at Radius",
@@ -284,15 +284,15 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "the thing went with the machine",
 	},
 	{
-		rule: "a rename at Radius follows unless the thing was renamed in Pi",
+		rule: "a rename at Radius follows unless the thing was renamed in A-Pi",
 		file: `${R}/sync.ts`,
 		find: "if (now === entry.name) await things.rename(",
 		replace: "await things.rename(",
 		tests: SYNC,
-		fails: "a rename at Radius follows unless renamed in Pi",
+		fails: "a rename at Radius follows unless renamed in A-Pi",
 	},
 	{
-		rule: "nothing in Pi changes with the sync off",
+		rule: "nothing in A-Pi changes with the sync off",
 		file: `${R}/sync.ts`,
 		find: "return this.#parts.synced.value.on && this.#parts.open.value;",
 		replace: "return this.#parts.open.value;",
@@ -300,7 +300,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "nothing synced with the sync off",
 	},
 	{
-		rule: "nothing in Pi changes while a lock on the account is held closed",
+		rule: "nothing in A-Pi changes while a lock on the account is held closed",
 		file: `${R}/sync.ts`,
 		find: "return this.#parts.synced.value.on && this.#parts.open.value;",
 		replace: "return this.#parts.synced.value.on;",
@@ -544,23 +544,23 @@ const MUTATIONS: readonly Mutation[] = [
 		find: "await owner(REMOTE_OWNER_ONLY, ctx);",
 		replace: "",
 		tests: REMOTE,
-		fails: "only an owner registers the Pi",
+		fails: "only an owner registers the A-Pi",
 	},
 	{
-		rule: "naming the Pi at Radius is an owner's",
+		rule: "naming the A-Pi at Radius is an owner's",
 		file: `${R}/account.ts`,
 		find: "await owner(NAME_OWNER_ONLY, ctx);",
 		replace: "",
 		tests: REMOTE,
-		fails: "only an owner renames the Pi",
+		fails: "only an owner renames the A-Pi",
 	},
 	{
-		rule: "a connect carries the Pi's name at Radius",
+		rule: "a connect carries the A-Pi's name at Radius",
 		file: `${R}/remote.ts`,
 		find: "name: () => nameOf(name.value),",
 		replace: 'name: () => "",',
 		tests: REMOTE,
-		fails: "the connect names the Pi",
+		fails: "the connect names the A-Pi",
 	},
 	{
 		rule: "a rename while the link is up is sent at once",
@@ -571,7 +571,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "rename 0",
 	},
 	{
-		rule: "the Pi's name at Radius is clipped to Radius's bound",
+		rule: "the A-Pi's name at Radius is clipped to Radius's bound",
 		file: `${R}/remote.ts`,
 		find: ".slice(0, MAX_REMOTE_NAME_LENGTH)",
 		replace: "",
@@ -644,7 +644,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: '"kind":"joining"',
 	},
 	{
-		rule: "a joiner's channel is admitted only once Pi Roam signed its admission in",
+		rule: "a joiner's channel is admitted only once A-Pi Roam signed its admission in",
 		file: `${R}/remote-http.ts`,
 		find: 'const admit = pass.kind === "admit" && pass.admits() ? pass.admission : undefined;',
 		replace: 'const admit = pass.kind === "admit" ? pass.admission : undefined;',
@@ -717,12 +717,12 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "at most the window unacknowledged",
 	},
 	{
-		rule: "a request body's parts are credited once Pi Roam took them",
+		rule: "a request body's parts are credited once A-Pi Roam took them",
 		file: `${R}/remote-http.ts`,
 		find: 'if (!over && bytes > 0) sink.control({ version: 2, type: "credit", connection_id: id, bytes });',
 		replace: "",
 		tests: HTTP,
-		fails: "the Pi's credit",
+		fails: "the A-Pi's credit",
 	},
 	{
 		rule: "a head the relay would refuse fails only its channel",
@@ -797,12 +797,12 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "unknown to",
 	},
 	{
-		rule: "a forward never reaches Pi Roam's own port",
+		rule: "a forward never reaches A-Pi Roam's own port",
 		file: `${R}/remote-forward.ts`,
 		find: "forward.port === ask.ownPort || ",
 		replace: "",
 		tests: FORWARD,
-		fails: "Pi Roam's own port looks unknown",
+		fails: "A-Pi Roam's own port looks unknown",
 	},
 	{
 		rule: "another page's WebSocket gets no owner's access to a forward",
@@ -845,12 +845,12 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "unavailable while remote access is off",
 	},
 	{
-		rule: "only forwards tagged with this Pi's id are opened by it",
+		rule: "only forwards tagged with this A-Pi's id are opened by it",
 		file: `${R}/machine-forwards.ts`,
 		find: "opened: tag !== undefined && tag.pi === pi ? tag.opened : null,",
 		replace: "opened: tag !== undefined ? tag.opened : null,",
 		tests: MACHINE_FORWARDS,
-		fails: "another Pi's forward has no opener",
+		fails: "another A-Pi's forward has no opener",
 	},
 	{
 		rule: "opening a port a machine forwards already changes that forward",
@@ -892,12 +892,12 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "a closed opening's refusal shows",
 	},
 	{
-		rule: "a channel's end closes the loopback socket it paused, reading Pi Roam's answer to its close",
+		rule: "a channel's end closes the loopback socket it paused, reading A-Pi Roam's answer to its close",
 		file: `${R}/remote-socket.ts`,
 		find: "\t\tsocket.resume();\n",
 		replace: "",
 		tests: [`${R}/test/remote-socket.test.ts`],
-		fails: "Pi Roam's side of the loopback socket closed",
+		fails: "A-Pi Roam's side of the loopback socket closed",
 	},
 	{
 		rule: "a channel whose socket's handshake failed ends without resuming the socket it never had",
@@ -916,7 +916,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "no listing asked for",
 	},
 	{
-		rule: "a Radius server id is signedOut while the Pi isn't signed in",
+		rule: "a Radius server id is signedOut while the A-Pi isn't signed in",
 		file: `${R}/pi-relay.ts`,
 		find: 'if (signedIn === undefined) return { kind: "signedOut", relay };',
 		replace: "if (signedIn === undefined) return undefined;",
@@ -924,7 +924,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "signed out: the answer",
 	},
 	{
-		rule: "a Radius server id is unreachable, not unknown, while Radius fails to list the Pis",
+		rule: "a Radius server id is unreachable, not unknown, while Radius fails to list the A-Pis",
 		file: `${R}/pi-relay.ts`,
 		find: "\t\tif (context.abortSignal?.aborted) throw error;\n\t\treturn undefined;",
 		replace: '\t\treturn { kind: "pis", pis: [] };',
@@ -940,12 +940,12 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "is notClaimed for a server id the sign-in doesn't list: the answer",
 	},
 	{
-		rule: "a Radius server id names the Pi in its listed organization",
+		rule: "a Radius server id names the A-Pi in its listed organization",
 		file: `${R}/pi-relay.ts`,
 		find: "const organization = listed.organization?.id ?? signedIn.access.organization;",
 		replace: "const organization = signedIn.access.organization;",
 		tests: PI_RELAY,
-		fails: "names a Pi shared with the owner, in its organization: the answer",
+		fails: "names an A-Pi shared with the owner, in its organization: the answer",
 	},
 	{
 		rule: "a Radius server id listed twice names the first listed",

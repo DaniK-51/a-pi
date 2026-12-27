@@ -2,7 +2,7 @@
 // It starts nothing until the person presses Sign in (as a row among rows, with several methods the press first shows
 // them, each a press of its own), or, with `choices`, a method's row (one method that needs no browser starts as the
 // form shows: a press the person would make only to see its question, a key's field). "Doesn't work?" unfolds its ways in place, under the steps. The server reads the
-// page's origin from Chord's admission of the link, so a browser sign-in comes back to Pi itself. The flow's choice of way is answered on the server by the start's
+// page's origin from Chord's admission of the link, so a browser sign-in comes back to A-Pi itself. The flow's choice of way is answered on the server by the start's
 // way (`SignInWay`), so no page answers it however many show the attempt. It resumes only the person's matching
 // attempt, and for creation only one it started. Leaving the form while its attempt runs cancels it. The
 // credential is never in the page. The attempt itself is `useSignInAttempt`'s, which the sign-in press shares.

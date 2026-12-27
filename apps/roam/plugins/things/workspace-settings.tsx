@@ -155,7 +155,7 @@ function Face({
 	const hidden = useMemo(() => rows?.filter((row) => row.from !== null && row.hidden) ?? [], [rows]);
 	if (info?.present !== true || face === undefined) return null;
 	const pi = info.parent === null;
-	// The parent, named from the face's path (Pi down to here), not a hold of its own.
+	// The parent, named from the face's path (A-Pi down to here), not a hold of its own.
 	const parent = located.kind === "ready" ? located.path.at(-2) : undefined;
 	const parentName = parent === undefined ? undefined : names.place(parent.kind, parent.name);
 	const owner = me?.kind === "person" && me.owner;
@@ -695,7 +695,7 @@ const HiddenHere = memo(function HiddenHere({
 	);
 });
 
-/** Pi's "This Pi" group for its owners: plugin settings and Pi-wide lists. */
+/** A-Pi's "This A-Pi" group for its owners: plugin settings and A-Pi-wide lists. */
 function ThisPi({ pi }: { readonly pi: WorkspaceId }) {
 	const { t } = useMessages(page);
 	return (
@@ -720,8 +720,8 @@ function PiSettingsRows({ slot }: { readonly slot: PiSetting["slot"] }) {
 }
 
 /**
- * Inherit things (Hide, below Pi): whether the things of the places above reach here (`parent`: the place above's name,
- * once known); nothing without Hide or at Pi.
+ * Inherit things (Hide, below A-Pi): whether the things of the places above reach here (`parent`: the place above's name,
+ * once known); nothing without Hide or at A-Pi.
  */
 function InheritThings({
 	workspace,
@@ -755,7 +755,7 @@ function InheritThings({
 
 /**
  * Manage, each row where the face and the host offer it (`offered`): Opens with (Rename), Move…, Archive and Delete…
- * (Move on the parent); its heading only over a row; at Pi the one line saying it has none.
+ * (Move on the parent); its heading only over a row; at A-Pi the one line saying it has none.
  */
 function Manage({
 	workspace,

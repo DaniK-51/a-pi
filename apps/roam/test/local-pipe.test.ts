@@ -90,7 +90,7 @@ describe("a proof", () => {
 		const nonce = newNonce();
 		assert.equal(isProof(proofOf(key, nonce), key, nonce), true);
 		assert.equal(isProof(proofOf(key, nonce), key, newNonce()), false, "another nonce: a replay");
-		assert.equal(isProof(proofOf("b".repeat(64), nonce), key, nonce), false, "another key: not this Pi's holder");
+		assert.equal(isProof(proofOf("b".repeat(64), nonce), key, nonce), false, "another key: not this A-Pi's holder");
 	});
 
 	it("is compared without a throw whatever the length of the line", () => {

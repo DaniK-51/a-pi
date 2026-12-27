@@ -292,7 +292,7 @@ function personOf(by: By, flow: FlowName): PersonId {
 	return by.person;
 }
 
-/** Whether `caller` is one of the Pi's owners now: a person with the owner flag; an agent or the server never is. */
+/** Whether `caller` is one of the A-Pi's owners now: a person with the owner flag; an agent or the server never is. */
 async function isOwner(caller: Caller, ctx: Ctx<PiRoamPrincipal>): Promise<boolean> {
 	if (caller.kind !== "person") return false;
 	return (await ctx.get(OwnerAccess, { callerKey: callerKeyOf(caller) })).owner.value;

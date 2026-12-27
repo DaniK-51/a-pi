@@ -1,4 +1,4 @@
-// `a-pi-roam migrate` (ERNDL-1192): a stopped Pi's data directory from the last build before Pi Roam's reset to version
+// `a-pi-roam migrate` (ERNDL-1192): a stopped A-Pi's data directory from the last build before A-Pi Roam's reset to version
 // 1 converted for the reset release. The directory itself is never edited: its copy beside it (`<data>.migrating`, its
 // stores copied through SQLite's backup, the cache left where it is) is converted store by store (`convert-store.ts`),
 // each store given the reset's Chord store schema by Chord itself and checked (`check-store.ts`); then the directory
@@ -39,7 +39,7 @@ const COMPLETE = ".migrated";
 /** How long the running server's check waits for an answer. */
 const ASK_MS = 2_000;
 
-/** Converts the stopped Pi's data directory `dataDir` (see the file's head); throws a `Refusal` changing nothing. */
+/** Converts the stopped A-Pi's data directory `dataDir` (see the file's head); throws a `Refusal` changing nothing. */
 export async function migrateDataDir(
 	dataDir: string,
 	options: MigrateOptions,
@@ -91,10 +91,10 @@ async function swapIn(dataDir: string, copy: string, backupDir: string | undefin
 	await rm(join(dataDir, COMPLETE), { force: true });
 }
 
-/** Refuses a directory that is no stopped pre-reset Pi's: none there, a server answering on it, a restore staged. */
+/** Refuses a directory that is no stopped pre-reset A-Pi's: none there, a server answering on it, a restore staged. */
 async function refuseUnmigratable(dataDir: string): Promise<void> {
 	if (!(await exists(join(dataDir, "server", "store.sqlite")))) {
-		throw new Refusal([`${dataDir} holds no Pi's data (no server/store.sqlite)`]);
+		throw new Refusal([`${dataDir} holds no A-Pi's data (no server/store.sqlite)`]);
 	}
 	const reply = await askServer(dataDir, { kind: "status" }, ASK_MS);
 	if (reply.kind !== "none") throw new Refusal([`a server holds ${dataDir}: stop it first (a-pi-roam stop)`]);

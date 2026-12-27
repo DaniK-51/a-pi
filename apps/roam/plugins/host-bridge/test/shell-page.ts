@@ -1,6 +1,6 @@
 // The signed-in page framed by the Radius shell's stand-in, for the browser suites (`signed-in.test.ts`,
 // `route.test.ts`, `transport.test.ts`, `web.test.ts`, `link-page-framed.test.ts`): a parent of another origin that
-// records what its frame posts and answers as a test says, on the Pi of `test-pi.ts`, which lets that origin frame its
+// records what its frame posts and answers as a test says, on the A-Pi of `test-pi.ts`, which lets that origin frame its
 // pages.
 
 import assert from "node:assert/strict";
@@ -66,7 +66,7 @@ addEventListener("message", (event) => {
 </script></body>`;
 }
 
-/** A frame beside the Pi's, on the shell's origin, which posts a `hello` numbered 99 to the Pi's frame. */
+/** A frame beside the A-Pi's, on the shell's origin, which posts a `hello` numbered 99 to the A-Pi's frame. */
 const SIBLING = `<script>parent.frames[0].postMessage({ channel: "pi-host", message: { kind: "hello", version: 1, sequence: 99, values: ${JSON.stringify(AREAS)}, capabilities: [] } }, "*");</script>`;
 
 /**
@@ -74,7 +74,7 @@ const SIBLING = `<script>parent.frames[0].postMessage({ channel: "pi-host", mess
  */
 export type From = "frame" | "gone" | "port" | "shell";
 
-/** The shell's stand-in over the Pi of `pi`, and what the tests read of it. */
+/** The shell's stand-in over the A-Pi of `pi`, and what the tests read of it. */
 export class ShellPage {
 	readonly #pi: TestPi;
 	readonly #server: Server;
@@ -88,8 +88,8 @@ export class ShellPage {
 	}
 
 	/**
-	 * Serves the shell's stand-in and lets its origin frame the Pi's pages, as the relay's verified framer does in
-	 * Radius, and the Pi's own origin too, for a parent of the page's own origin (as an artifact preview would be).
+	 * Serves the shell's stand-in and lets its origin frame the A-Pi's pages, as the relay's verified framer does in
+	 * Radius, and the A-Pi's own origin too, for a parent of the page's own origin (as an artifact preview would be).
 	 */
 	static async start(pi: TestPi, context: Context, width = DESKTOP.width): Promise<ShellPage> {
 		const page = shell(width);
@@ -127,7 +127,7 @@ export default defineFacet((host) => contribute(host, "framer.http", (self) => s
 	}
 
 	/**
-	 * Opens the shell's stand-in framing the Pi's page at `path` (by default `TestPi.page`), and waits for the frame's
+	 * Opens the shell's stand-in framing the A-Pi's page at `path` (by default `TestPi.page`), and waits for the frame's
 	 * first message.
 	 */
 	readonly openShell = async (path = this.#pi.page): Promise<void> => {
@@ -174,10 +174,10 @@ export default defineFacet((host) => contribute(host, "framer.http", (self) => s
 			`window.__got.some(({ from, data }) => { const m = data.message; return from === "frame" && ${holds}; })`,
 		);
 
-	/** The value of `expression` in the Pi's frame. */
+	/** The value of `expression` in the A-Pi's frame. */
 	readonly inFrame = <T>(expression: string) => inFrame<T>(this.#browser, expression);
 
-	/** Waits until `expression` holds in the Pi's frame. */
+	/** Waits until `expression` holds in the A-Pi's frame. */
 	readonly frameWait = (expression: string) => frameWait(this.#browser, expression);
 
 	/** Waits until the page logged a line with `text` since the console's line `from`. */

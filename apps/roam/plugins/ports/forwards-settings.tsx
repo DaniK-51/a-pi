@@ -186,7 +186,7 @@ const ForwardRow = memo(function ForwardRow({
 	);
 });
 
-/** How a forward was opened, in words: by a person, by a session's agents, or not by this Pi. */
+/** How a forward was opened, in words: by a person, by a session's agents, or not by this A-Pi. */
 export function OpenedBy({ opened }: { readonly opened: Opened | null }) {
 	const { t } = useMessages(messages);
 	if (opened === null) return <>{t("openedElsewhere")}</>;

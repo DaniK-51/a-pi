@@ -1,7 +1,7 @@
-// The server command `pi-look-up` (`ServerCommands`), for the desktop apps: which Pi a deep link opens. The link names
-// the Pi by its id at its relay and the route of its page (`<bundle id>://open/<pi id>/<route>`); the command asks
+// The server command `pi-look-up` (`ServerCommands`), for the desktop apps: which A-Pi a deep link opens. The link names
+// the A-Pi by its id at its relay and the route of its page (`<bundle id>://open/<pi id>/<route>`); the command asks
 // the relays (`PiRelays`, which answers `notClaimed` for an id no relay knows or a route that is no page's), and the
-// app opens the Pi the answer names at the route it asked with.
+// app opens the A-Pi the answer names at the route it asked with.
 
 import {
 	type Context,
@@ -19,7 +19,7 @@ import { PiRelays, ServerCommands } from "@danik-51/a-pi-roam/v1/server";
 import { hostBridgePlugin } from "./plugin.ts";
 
 /**
- * The command's arguments: the Pi's id at its relay (letters, digits, `.`, `_`, `-`) and the route of its page (a path
+ * The command's arguments: the A-Pi's id at its relay (letters, digits, `.`, `_`, `-`) and the route of its page (a path
  * from `/`, no second `/` after it, with its query and fragment).
  */
 const LookUpArgs = obj({

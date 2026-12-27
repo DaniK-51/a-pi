@@ -1,6 +1,6 @@
 // The reader's own account as rows: Profile (their name at its end) and Preferences, each a link to the chrome's modal
 // route of the person's own at that section, over the page shown. The modal route is the one place a person edits
-// themself; Pi's Settings face (its You group) and the person's own page lead there with these rows, so "settings"
+// themself; A-Pi's Settings face (its You group) and the person's own page lead there with these rows, so "settings"
 // found anywhere reaches it in one press. Sign-ins are not among them: the person's own page adds its row after them.
 
 import { PersonIcon, RowList, SettingsIcon, useMe, useMessages, ValueRow } from "@danik-51/a-pi-roam/v1/web";

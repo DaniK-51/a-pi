@@ -20,7 +20,7 @@ export function adminInputOf(read: LayerRead<AdminPiConfig>): LayerTaken {
 	return taken("admin", read, entriesOf);
 }
 
-/** The Pi's own `pi.json` read `read` as the compile takes it: it never restricts, so its entries are values and locks. */
+/** The A-Pi's own `pi.json` read `read` as the compile takes it: it never restricts, so its entries are values and locks. */
 export function piInputOf(read: LayerRead<PiConfig>): LayerTaken {
 	return taken("pi", read, (value) => {
 		if (value.kinds === undefined) return NO_KINDS;

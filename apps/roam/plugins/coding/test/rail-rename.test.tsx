@@ -22,7 +22,7 @@ const lineOf = (workspace: string) => `[data-coding-row='${workspace}']`;
 const writes = (page: ComponentPage) =>
 	page.calls.log.filter(({ method }) => method === "setName" || method === "renameThing");
 
-/** The coding app at Pi. */
+/** The coding app at A-Pi. */
 const atPi = () => codingPage({}, ({ pi }) => ({ address: at([pi]) }));
 
 describe("a double click on a row", () => {

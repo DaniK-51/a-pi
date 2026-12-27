@@ -1,6 +1,6 @@
 // `Locate` (`locate.ts`, served by the World: `located.ts`'s `locatedOf`; target §14): its answer is tagged by
 // `placement`, a thing's carrying its management row, `people` a party row, `workspace` the workspace's own path row
-// (a row of another form refused); the path is every workspace from Pi down, each named and marked present or not
+// (a row of another form refused); the path is every workspace from A-Pi down, each named and marked present or not
 // (inert ancestors above a presence gap and between gaps), `under` only checked (a present row of the path); a hidden
 // thing shows to a Hide holder, a bare row to a Move holder; a person or group as Share shows them, a person
 // present only through a group present here through it (for a reader who sees people there; denied to a guest,
@@ -200,7 +200,7 @@ describe("Locate, served by the World", () => {
 				)
 			: [];
 
-	it("places a thing here or above, its row the management row, on the path from Pi with inert ancestors named", async () => {
+	it("places a thing here or above, its row the management row, on the path from A-Pi with inert ancestors named", async () => {
 		const org = await plain(pi, "Org");
 		const team = await plain(org, "Team");
 		const deploy = await plain(team, "Deploy");
@@ -209,14 +209,14 @@ describe("Locate, served by the World", () => {
 		const here = await board(deploy, "Here");
 		const fromOrg = await located(ann.principal, { workspace: deploy, thing: above });
 		assert.equal(fromOrg.kind === "ready" && fromOrg.placement, "above");
-		// Ann is present from Team down: Pi and Org are inert rows of her path, named.
+		// Ann is present from Team down: A-Pi and Org are inert rows of her path, named.
 		assert.deepEqual(pathOf(fromOrg), [`(${pi}:Root)`, `(${org}:Org)`, `${team}:Team`, `${deploy}:Deploy`]);
 		const linked = await located(ann.principal, { workspace: deploy, thing: here });
 		assert.deepEqual(linked.kind === "ready" && [linked.placement, linked.row], [
 			"here",
 			{ ...(linked.kind === "ready" ? linked.row : {}), thing: here, letIn: true, hidden: false },
 		]);
-		// `under` only checks: a present row of the path; the rows still start at Pi.
+		// `under` only checks: a present row of the path; the rows still start at A-Pi.
 		assert.deepEqual(pathOf(await located(ann.principal, { workspace: deploy, thing: here, under: team })), [
 			`(${pi}:Root)`,
 			`(${org}:Org)`,
@@ -309,7 +309,7 @@ describe("Locate, served by the World", () => {
 		assert.deepEqual(seen.kind === "ready" && [seen.placement, rowOf(seen)?.name], ["people", "Leo"]);
 	});
 
-	it("places an owner by their Pi row though they made the place: from Pi, set by the system; taken off, their maker's", async () => {
+	it("places an owner by their A-Pi row though they made the place: from A-Pi, set by the system; taken off, their maker's", async () => {
 		// Astra, ERNDL-1787 round 1: the owner's nearer maker Admin row was shown as where their role came from.
 		const ann = await person("Ann");
 		const team = await store.makeWorkspace(
@@ -325,7 +325,7 @@ describe("Locate, served by the World", () => {
 		assert.deepEqual([made?.owner, made?.from, made?.by], [false, null, { kind: "system", as: "maker" }]);
 	});
 
-	it("places an owner from Pi, marked, for every reader of the people list there, an invited Viewer included", async () => {
+	it("places an owner from A-Pi, marked, for every reader of the people list there, an invited Viewer included", async () => {
 		const team = await plain(pi, "Team");
 		const deploy = await plain(team, "Deploy");
 		const ann = await person("Ann", deploy);
@@ -365,7 +365,7 @@ describe("Locate, served by the World", () => {
 
 	// Opus and Astra, ERNDL-1524 round 1: a held Locate follows the owner flag (a person's change patches the Locates
 	// showing them by key, as a rename does).
-	it("follows an owner's Pi row live: there, gone, back, the person gone; others denied", async (t: TestContext) => {
+	it("follows an owner's A-Pi row live: there, gone, back, the person gone; others denied", async (t: TestContext) => {
 		const { world: probed, tables, put, write } = await probe(t);
 		const by = { kind: "plugin", plugin: ids.plugin("test.maker") } as const;
 		const row = (id: string, owner: number) => ({
@@ -382,7 +382,7 @@ describe("Locate, served by the World", () => {
 			tx.put(tables.persons, row("reader", 0));
 			put.role(tx, ids.workspace("w"), { kind: "person", person: ids.person("reader") }, "editor");
 			tx.put(tables.persons, row("olga", 1));
-			// The owner's Admin row at Pi, as the store writes it with the flag.
+			// The owner's Admin row at A-Pi, as the store writes it with the flag.
 			put.role(tx, ids.workspace("pi"), { kind: "person", person: ids.person("olga") }, "admin");
 			tx.put(tables.persons, row("stranger", 0));
 		});
@@ -436,7 +436,7 @@ describe("Locate, served by the World", () => {
 				["ready", "denied", "denied"],
 				["denied", "denied", "denied"],
 			],
-			"the owner's Locate follows their Pi row",
+			"the owner's Locate follows their A-Pi row",
 		);
 	});
 
@@ -667,7 +667,7 @@ describe("Locate, served by the World", () => {
 		assert.deepEqual(await located(ann.principal, { workspace: family, group: kids }), REFUSED);
 	});
 
-	it("locates a group the people, a provider or a plugin manage at Pi only, for the owners and its members", async () => {
+	it("locates a group the people, a provider or a plugin manage at A-Pi only, for the owners and its members", async () => {
 		const { org, leo, asOwner } = await roleless();
 		const bob = await person("Bob", pi);
 		for (const managedBy of [
@@ -682,7 +682,7 @@ describe("Locate, served by the World", () => {
 				assert.deepEqual(
 					answer.kind === "ready" && answer.placement === "group" && answer.row.managedBy,
 					managedBy,
-					"a group no workspace manages is located at Pi",
+					"a group no workspace manages is located at A-Pi",
 				);
 				assert.deepEqual(await located(reader, { workspace: org, group }), REFUSED, managedBy.kind);
 			}
@@ -735,8 +735,8 @@ describe("Locate, served by the World", () => {
 	});
 
 	/**
-	 * Pat in five groups put into Pi (made by `make`, in descending key order: each judged beats the one before, the
-	 * worst order), Jo in Pi with five groups of her own; `counted` mocked once the world is built. Answers the World
+	 * Pat in five groups put into A-Pi (made by `make`, in descending key order: each judged beats the one before, the
+	 * worst order), Jo in A-Pi with five groups of her own; `counted` mocked once the world is built. Answers the World
 	 * and the five groups' ids.
 	 */
 	async function fiveGroups(
@@ -923,7 +923,7 @@ describe("Locate, served by the World", () => {
 			.map((call) => call.arguments[0])
 			.filter((at) => kept.has(at.partyKey))
 			.map((at) => `${at.partyKey} @ ${at.at}`);
-		// Five groups with a row at Pi, five levels up from the leaf: each pair read a fixed few times (a share row's role,
+		// Five groups with a row at A-Pi, five levels up from the leaf: each pair read a fixed few times (a share row's role,
 		// the role it would have without its row and the one were the place Private, each a walk; the member's own Private
 		// answer one more), never once per other group.
 		assert.equal(new Set(placements).size, 25);
@@ -939,7 +939,7 @@ describe("Locate, served by the World", () => {
 		const before = w.count(thingsPlugin.id("world-computes"));
 		const answer = await located(ann.principal, { workspace: sessions[7]!, thing });
 		assert.deepEqual(pathOf(answer), [`(${pi}:Root)`, `${team}:Team`, `${sessions[7]}:s7`]);
-		// Pi's, Team's and the session's own results, each once (then kept while followed): none of its siblings'.
+		// A-Pi's, Team's and the session's own results, each once (then kept while followed): none of its siblings'.
 		assert.equal(w.count(thingsPlugin.id("world-computes")) - before, 3);
 	});
 });
@@ -980,7 +980,7 @@ describe("Locate of a fixed thing", () => {
 });
 
 describe("a group at its home, computed over the World's caches", () => {
-	/** A counted World with Pi, Family below it managing Kids (no role anywhere), and the machine's owner. */
+	/** A counted World with A-Pi, Family below it managing Kids (no role anywhere), and the machine's owner. */
 	async function family(t: TestContext) {
 		const { w, engine } = await worldWithEngine(context);
 		t.after(() => w.close(context));
@@ -1000,7 +1000,7 @@ describe("a group at its home, computed over the World's caches", () => {
 		locatedOf(engine.listReads(), { ...NOT_ASKED, workspace, group, asker }).value;
 
 	// Astra, ERNDL-1723 round 1 (must 1): the empty workspace marker has no line.
-	it("denies a group asked at the empty workspace marker, and places it at Pi's own id", async (t) => {
+	it("denies a group asked at the empty workspace marker, and places it at A-Pi's own id", async (t) => {
 		const { s, engine, pi } = await family(t);
 		const crew = await s.makeGroup({ name: "Crew", managedBy: { kind: "people" } }, context);
 		const server: Caller = { kind: "server" };

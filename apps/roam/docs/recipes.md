@@ -1507,7 +1507,7 @@ screens"](apps.md#settings-screens).
 ### I want my workspace kind's rows to look different in the rail
 
 A contribution to the coding app's registries (this recipe and the two after it) needs the coding plugin installed:
-on a A-Pi without it, it is reported (`registry_undeclared`) and ignored.
+on an A-Pi without it, it is reported (`registry_undeclared`) and ignored.
 
 The coding rail draws a row's icon, its line (its end's words: a count, a time) and its mark (a status) from
 `CodingRailRows` (`/v1/web/coding`), one entry per kind, the first in plugin order winning a kind; without one, the
@@ -2955,7 +2955,7 @@ describe("a secret", () => {
 - Secrets stores authenticated ciphertext and the vault's expected key fingerprint; the file vault stores its one
   32-byte key. A Chord backup carries ciphertext and the fingerprint, not the key. Keep and restore the key file
   separately, or use the owner's recovery key from Backup Settings or the completion sheet after a change to a file
-  vault. The restore card checks and writes the typed key before the restart. A A-Pi restored without its file key adopts
+  vault. The restore card checks and writes the typed key before the restart. An A-Pi restored without its file key adopts
   the new A-Pi's vault and drops the unreadable file-vault values (target §15, "The vault over a restore"). Use `valueUnavailable(error)` to
   tell when a value can't be read here (`vault-failed` passes on).
 - A successful write promotes pending Things metadata only after its ciphertext exists. Before going live Secrets
@@ -3648,7 +3648,7 @@ See: the home plugin's README (`pi.home` in the docs tools), "What it adds"; a t
 ### I want an app for home
 
 Home is drawn by an app with no path and no focus: `?app=`, the install's default (an owner's Start app in
-Preferences under This A-Pi), the first listed app in plugin order. A A-Pi's default is the home plugin's launcher (`pi.home.app`, set
+Preferences under This A-Pi), the first listed app in plugin order. An A-Pi's default is the home plugin's launcher (`pi.home.app`, set
 at its first start), so a new app shows in Switch app (unless it registers `listed: false`), on Home only with [a
 tile](#i-want-my-app-on-home-a-tile), and draws home itself only by its tile or entry (`?app=`), or when an owner makes it the start app. Every app is an `appView`; it
 also draws anywhere the address names it.

@@ -1,20 +1,20 @@
 // The owner's recovery key checked against a staged restore (`staged-recovery-key.ts`, `Secrets.stageRecoveryKey`), on
-// Pi Roam's real servers (`restored-pi.ts`), the new Pi still the new one:
-// - the old Pi's key opens the staged values: written as its vault's key beside the new Pi's data directory, the vault
+// A-Pi Roam's real servers (`restored-pi.ts`), the new A-Pi still the new one:
+// - the old A-Pi's key opens the staged values: written as its vault's key beside the new A-Pi's data directory, the vault
 //   answered (none when that key was here already);
-// - a restore that failed before its mark removes the key file it wrote, again safely; never the new Pi's own key;
+// - a restore that failed before its mark removes the key file it wrote, again safely; never the new A-Pi's own key;
 // - a key whose write fails after it was published is removed again, the decision staged before it;
-// - another Pi's key, or text that is no key, opens none: refused (`recovery-key-wrong`), nothing written;
+// - another A-Pi's key, or text that is no key, opens none: refused (`recovery-key-wrong`), nothing written;
 // - a backup taken during a migration: the key Settings showed then (the switched-to vault's, its primary) is written
 //   for that vault; the source vault's key is refused;
 // - the primary vault's values are tried until one opens (a damaged one before it is no refusal); none opening refuses
 //   even the right key;
-// - a staged Pi that keeps no secret (no table, or an empty one): nothing to check, nothing written.
-// Its cases pin the staging on the new Pi: the restore itself (the restart on the staged stores) is
+// - a staged A-Pi that keeps no secret (no table, or an empty one): nothing to check, nothing written.
+// Its cases pin the staging on the new A-Pi: the restore itself (the restart on the staged stores) is
 // `restore-carry-over.test.ts`'s.
 //
-// Two backups for the file's cases (`backUp`: the old Pi's, one of them taken during a migration), which they only read;
-// each case stages one in a folder of its own for a new Pi of its own, the only Pi whose key files it writes.
+// Two backups for the file's cases (`backUp`: the old A-Pi's, one of them taken during a migration), which they only read;
+// each case stages one in a folder of its own for a new A-Pi of its own, the only A-Pi whose key files it writes.
 
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
@@ -31,7 +31,7 @@ import { secretsPlugin } from "../plugin.ts";
 import { STAGED_KEY_FILE } from "../staged-recovery-key.ts";
 import { type Backup, backUp, recoveryKeyOf, selection, stageKey, unstageKey, withStaged } from "./restored-pi.ts";
 
-/** The old Pi's backup, and one taken during a migration (the second vault switched to). */
+/** The old A-Pi's backup, and one taken during a migration (the second vault switched to). */
 let backup: Backup;
 let midMigration: Backup;
 
@@ -43,7 +43,7 @@ after(async () => {
 	await Promise.all([backup?.close(), midMigration?.close()]);
 });
 
-it("writes the old Pi's key beside the data directory once it opens the staged values", async () => {
+it("writes the old A-Pi's key beside the data directory once it opens the staged values", async () => {
 	await withStaged(backup, async (newPi, staged, old) => {
 		assert.equal(await stageKey(newPi, staged, old.recoveryKey), old.vault, "it answers the vault it wrote");
 		assert.equal(existsSync(fileVaultKeyPath(newPi.dataDir, old.vault)), true, "the old vault's key is here");
@@ -51,7 +51,7 @@ it("writes the old Pi's key beside the data directory once it opens the staged v
 	});
 });
 
-it("removes the key file it wrote for a restore that failed, never the new Pi's own key", async () => {
+it("removes the key file it wrote for a restore that failed, never the new A-Pi's own key", async () => {
 	await withStaged(backup, async (newPi, staged, old) => {
 		await stageKey(newPi, staged, old.recoveryKey);
 		await unstageKey(newPi, old.vault);
@@ -60,7 +60,7 @@ it("removes the key file it wrote for a restore that failed, never the new Pi's 
 		const own = (await selection(newPi)).primaryVault;
 		assert.ok(own !== null);
 		await unstageKey(newPi, own.vault);
-		assert.equal(existsSync(fileVaultKeyPath(newPi.dataDir, own.vault)), true, "the new Pi's key stays");
+		assert.equal(existsSync(fileVaultKeyPath(newPi.dataDir, own.vault)), true, "the new A-Pi's key stays");
 	});
 });
 
@@ -99,7 +99,7 @@ function failOpenOnce(t: TestContext, path: string): void {
 it("refuses a key that opens none of the staged values, writing nothing", async () => {
 	await withStaged(backup, async (newPi, staged, old) => {
 		const wrong = { code: secretsPlugin.id("recovery-key-wrong") };
-		await assert.rejects(stageKey(newPi, staged, await recoveryKeyOf(newPi)), wrong, "another Pi's key");
+		await assert.rejects(stageKey(newPi, staged, await recoveryKeyOf(newPi)), wrong, "another A-Pi's key");
 		await assert.rejects(stageKey(newPi, staged, "not a key"), wrong, "no key's text");
 		assert.equal(existsSync(dirname(fileVaultKeyPath(newPi.dataDir, old.vault))), false, "nothing written");
 	});
@@ -153,7 +153,7 @@ it("refuses the right key when none of the primary vault's values opens with it"
 	});
 });
 
-it("checks nothing for a staged Pi whose secrets table is empty", async () => {
+it("checks nothing for a staged A-Pi whose secrets table is empty", async () => {
 	await withStaged(backup, async (newPi, staged) => {
 		damage(staged, (database, table) => database.prepare(`DELETE FROM ${table}`).run());
 		assert.equal(await stageKey(newPi, staged, "not a key"), null);
@@ -170,7 +170,7 @@ function damage(staged: string, change: (database: DatabaseSync, table: string) 
 	}
 }
 
-it("checks nothing for a staged Pi that keeps no secret", async () => {
+it("checks nothing for a staged A-Pi that keeps no secret", async () => {
 	const staged = await mkdtemp(join(tmpdir(), "a-pi-roam-staged-"));
 	const newPi = await testServer({}, context);
 	try {

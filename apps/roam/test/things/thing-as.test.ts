@@ -111,7 +111,7 @@ afterEach(async () => {
 	w = undefined;
 });
 
-/** A world with the box plugin at `box`, the owner when `owned`, and a consumer of `Interface`; a box made in Pi. */
+/** A world with the box plugin at `box`, the owner when `owned`, and a consumer of `Interface`; a box made in A-Pi. */
 async function boxes<I extends ThingInterface>(t: TestContext, Interface: I, box = boxPlugin(BoxV2), owned = true) {
 	t.mock.method(console, "error", () => {});
 	const { holder, plugin } = consumer(Interface);

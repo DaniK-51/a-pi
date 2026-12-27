@@ -1,9 +1,9 @@
 // Tool switches (target §6, §18): the declaration of an agent tools kind that only switches tools on and off, one switch
 // per tool and one more, `manage`, for the kind's own tools (make, config, switch). The plugin declares its kind with
 // it (`docsPlugin.thing("tools", toolSwitches(["list", "read"], "Docs"))`) and its switches as a value per thing
-// (`docsPlugin.thingValue(DocsToolsKind, "switches", switchesValue(DOCS_SWITCHES))`), seeds one in Pi, and serves,
+// (`docsPlugin.thingValue(DocsToolsKind, "switches", switchesValue(DOCS_SWITCHES))`), seeds one in A-Pi, and serves,
 // gives and draws it with the harness's helpers (`serveToolSwitches`, `switchedTools`, `switchesPage`): a place
-// overrides Pi's, a switch flips one tool in the value's transaction, and the nearest held with Use decides what the
+// overrides A-Pi's, a switch flips one tool in the value's transaction, and the nearest held with Use decides what the
 // agents get. Data only: every facet imports it.
 
 import { admin, arr, bool, editor, method, obj, oneOf, type ThingValueOptions, viewer } from "@danik-51/a-pi-roam/v1";
@@ -15,7 +15,7 @@ export const MANAGE = "manage";
 
 /**
  * The declaration of a tool switches kind over `tools` (the switches, in the order Settings shows them) and `manage`,
- * seeded in Pi as `seed` with every switch on: state `disabled` (the switches off), `switchTool` (one switch, in its
+ * seeded in A-Pi as `seed` with every switch on: state `disabled` (the switches off), `switchTool` (one switch, in its
  * value's transaction), Read (Viewer), Use (the agents', Viewer: Read and the tools) and Edit (people at Editor, agents
  * at Admin: it changes what agents may do); made the same way (Override here).
  */

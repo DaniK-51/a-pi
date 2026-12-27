@@ -153,11 +153,11 @@ describe("the owner's machines at Radius", () => {
 		await w.signIn();
 		await radiusAs(w.owner, async (machines, ctx) => {
 			const statusOf = (list: ListOf<RadiusMachineRow>) => list.rows.find((one) => one.server === server)?.status;
-			// Listed and both made in Pi by the sync: nothing left to change.
+			// Listed and both made in A-Pi by the sync: nothing left to change.
 			await until(
 				machines.machines,
 				(now) => now.rows.length === 2 && now.rows.every((one) => one.inPi === "made"),
-				within("listed and in Pi", ctx),
+				within("listed and in A-Pi", ctx),
 			);
 			const watch = await machines.machines.watch(ctx);
 			let frames = 0;
@@ -196,7 +196,7 @@ describe("the owner's machines at Radius", () => {
 		assert.equal(listing.kind === "failed" ? listing.problem.message.key : undefined, "radiusFailed");
 	});
 
-	it("say when this Pi isn't signed in to Radius, or Radius refuses its sign-in", async () => {
+	it("say when this A-Pi isn't signed in to Radius, or Radius refuses its sign-in", async () => {
 		assert.equal(await refusal(w.managing((account, ctx) => account.enroll({}, ctx))), "notSignedIn");
 		await w.signIn();
 		w.radius.refusing = true;

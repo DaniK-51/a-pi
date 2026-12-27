@@ -1,4 +1,4 @@
-// Radius's MCP server the plugin keeps in Pi (`McpSync`): an MCP server named "radius", signed in through the Pi's
+// Radius's MCP server the plugin keeps in A-Pi (`McpSync`): an MCP server named "radius", signed in through the A-Pi's
 // sign-in to Radius (the sign-in source "pi.radius"). The source's address is the gateway's `/mcp`, so the sign-in's
 // token goes nowhere else. Made under the qualified key `pi.radius.mcp` (the kind is the mcp plugin's), it comes back
 // under the same id when made again. The source gives no address and no token while the account's `tools` switch is
@@ -16,7 +16,7 @@ import { messages } from "./messages.ts";
 import { radiusPlugin } from "./plugin.ts";
 
 /**
- * The MCP sync: whether it is `on`, `setOn` (answered once Pi follows it), `writeSwitch` (answered once written, Pi
+ * The MCP sync: whether it is `on`, `setOn` (answered once A-Pi follows it), `writeSwitch` (answered once written, A-Pi
  * following after), and `gone` (the server was deleted).
  */
 export const McpSync = radiusPlugin.local("mcp-sync", {

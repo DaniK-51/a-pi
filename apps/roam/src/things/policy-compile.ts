@@ -13,7 +13,7 @@ import { type KindValues, kindValuesOf, type ValueEntry, valueEntriesOf } from "
 import type { RunsStored } from "./tables.ts";
 import { sameValue } from "./world-rows.ts";
 
-/** The layers that may restrict: device policy and the organization's (the Pi's own file never restricts). */
+/** The layers that may restrict: device policy and the organization's (the A-Pi's own file never restricts). */
 export type RestrictingLayer = Exclude<ConfigLayer, "pi">;
 
 /** A kind's `make` rule: as the kind's own `make` says, only things a strong enough file lists, or none at all. */
@@ -156,7 +156,7 @@ export function compilePolicy(
 			else list.push(compiled);
 		}
 	}
-	// Every layer's values and locks, the Pi's own file's too (it sets values; only restricting layers restrict).
+	// Every layer's values and locks, the A-Pi's own file's too (it sets values; only restricting layers restrict).
 	const valueEntries = valueEntriesOf(layers);
 	const lineage =
 		previous === undefined

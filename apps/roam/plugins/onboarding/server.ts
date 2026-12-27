@@ -1,6 +1,6 @@
 // The onboarding plugin on the server: the owners' progress (`OnboardingStore`) and the calling owner's onboarding
 // (`Onboarding`, owner-only). A track's session is made at the owner's first press that needs it (`open`), not at the
-// plugin's start, so a Pi whose owners never take the tour gets none.
+// plugin's start, so an A-Pi whose owners never take the tour gets none.
 
 import { type Ctx, defineFacet, type PersonId, type PiRoamPrincipal, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
 import { admitOwner, makeWorkspace, Things } from "@danik-51/a-pi-roam/v1/server";
@@ -43,7 +43,7 @@ export default defineFacet((host) => {
 			};
 
 			/**
-			 * The track's live session, made in Pi by `person` where none is stored or it was archived or removed.
+			 * The track's live session, made in A-Pi by `person` where none is stored or it was archived or removed.
 			 */
 			async function open(person: PersonId, track: Track, ctx: Ctx<PiRoamPrincipal>): Promise<WorkspaceId> {
 				const live = await liveSession(await store.workspaceOf({ person, track }, ctx), ctx);

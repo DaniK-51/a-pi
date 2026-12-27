@@ -35,7 +35,7 @@ const SEND = "[data-coding-start-composer] [data-composer-send]:not([disabled])"
 const startAt = (path: readonly WorkspaceId[]) => pathTo(path, "?app=roam-coding-start-probe.app");
 
 /**
- * The start screen placed by the probe app at p3, or at Pi, at `viewport`, a model reaching every session, p3's Defaults
+ * The start screen placed by the probe app at p3, or at A-Pi, at `viewport`, a model reaching every session, p3's Defaults
  * sharing new sessions or not.
  */
 async function placed(viewport: Viewport, shared: boolean, where: "p3" | "pi" = "p3") {
@@ -128,7 +128,7 @@ for (const viewport of [PHONE, DESKTOP]) {
 
 describe("the start screen's send before the place's Defaults answered", () => {
 	it("waits for them: no session made before they answer, then made Private as they say", async () => {
-		// From Pi's start screen, p3's models there already: what p3's then still waits for is its Defaults.
+		// From A-Pi's start screen, p3's models there already: what p3's then still waits for is its Defaults.
 		const { page, pi, p3, defaults } = await placed(DESKTOP, false, "pi");
 		await present(FIELD);
 		page.host.hold(SessionModels, { workspace: p3, agents: "new" }, context);

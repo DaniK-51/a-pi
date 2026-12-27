@@ -8,7 +8,7 @@ import { MacKeychainKind } from "./keychain-kind.ts";
 import { SECRET_KEY_BYTES, secretError, type VaultBackend } from "./vault-backends.ts";
 
 const SERVICE = "works.earendil.pi.vault";
-const LABEL = "Pi vault key";
+const LABEL = "A-Pi vault key";
 const HEX = Buffer.from("0123456789abcdef");
 // The exit statuses from Apple's `security` for errSecItemNotFound and errSecDuplicateItem.
 const NOT_FOUND = 44;
@@ -16,7 +16,7 @@ const DUPLICATE = 45;
 
 /**
  * Adds to the user's default Keychain and reads from their search list (or uses the supplied Keychain for both).
- * The trusted application is Apple's security helper, not Pi. This is not isolation from other same-user processes.
+ * The trusted application is Apple's security helper, not A-Pi. This is not isolation from other same-user processes.
  */
 export function macKeychainBackend(keychain?: string): VaultBackend {
 	return {

@@ -1,12 +1,12 @@
 // The keys editor (`keys-editor.tsx`, `command-list.tsx`, `command-keys.tsx`, `key-recorder.tsx`, `keys-json.tsx`,
-// `editor-rows.ts`) in a page of its own, off a Mac (Ctrl), a test plugin's commands declared, the Pi's and the device
+// `editor-rows.ts`) in a page of its own, off a Mac (Ctrl), a test plugin's commands declared, the A-Pi's and the device
 // policy's `keybindings.json` written where a case shows them: what the person changed is summed up above the commands (nothing when nothing is);
 // every command is listed under its plugin's title, by title, with its keys, their args and where each comes from
-// unless a default (From this Pi, Yours), the keys past three folded, a key also on another command says so, and a person's entry for a command no plugin declares has a
-// row of its own in a group last; an owner is told how the Pi's file stands (broken, entries skipped); the search
+// unless a default (From this A-Pi, Yours), the keys past three folded, a key also on another command says so, and a person's entry for a command no plugin declares has a
+// row of its own in a group last; an owner is told how the A-Pi's file stands (broken, entries skipped); the search
 // reads titles, or a key pressed; + records a key (two steps within a second) while the dispatcher runs nothing, with
 // its args picked from the defaults' (one over a default of the same key replacing it),
-// Escape cancels and a key typed by name is added; × on yours takes it out of `add`, × on a default or the Pi's puts it
+// Escape cancels and a key typed by name is added; × on yours takes it out of `add`, × on a default or the A-Pi's puts it
 // in `remove`, Restore and Reset undo; the tools' menu's Edit as JSON checks before it saves; Import shows what changes
 // before Replace; for one command alone it shows that one, Show all asking for every one; on a phone a tap opens a
 // command's sheet. Its section in the person's settings, and the menu's "Change keys…": `keys-section.test.tsx`.
@@ -96,11 +96,11 @@ async function opened(
 	return page;
 }
 
-/** The Pi's file gives Find Ctrl+F, the device policy's Save all Ctrl+S; answers the Pi's path. Both read. */
+/** The A-Pi's file gives Find Ctrl+F, the device policy's Save all Ctrl+S; answers the A-Pi's path. Both read. */
 async function files(): Promise<string> {
 	await devicePolicy("keybindings.json", { [Save.id]: { add: ["mod+s"] } });
 	const path = await piKeys(JSON.stringify({ [Find.id]: { add: ["mod+f"] } }));
-	await waitFor(() => assert.ok(rowOf(Find.id).includes("From this Pi"), rowOf(Find.id)));
+	await waitFor(() => assert.ok(rowOf(Find.id).includes("From this A-Pi"), rowOf(Find.id)));
 	await waitFor(() => assert.ok(rowOf(Save.id).includes("From device policy"), rowOf(Save.id)));
 	return path;
 }
@@ -184,7 +184,7 @@ describe("the keys editor", () => {
 			"New terminalCtrl+TYoursCtrl+Shift+TAlso on: Clear screenReset",
 			"the person's key first, the default after (saying nothing of where); the shared key says where else",
 		);
-		assert.ok(rowOf(Find.id).startsWith("FindCtrl+FFrom this Pi"), rowOf(Find.id));
+		assert.ok(rowOf(Find.id).startsWith("FindCtrl+FFrom this A-Pi"), rowOf(Find.id));
 		assert.ok(rowOf(Save.id).startsWith("Save allCtrl+SFrom device policy"), rowOf(Save.id));
 		assert.ok(rowOf("acme.gone.cmd").startsWith("acme.gone.cmdReset"), rowOf("acme.gone.cmd"));
 		assert.equal(found('[data-key-reset="acme.gone.cmd"]').ariaLabel, "Reset shortcuts for acme.gone.cmd");
@@ -208,7 +208,7 @@ describe("the keys editor", () => {
 				`${path} can't be read: not a regular file. Its last good keys are in effect.`,
 			),
 		);
-		assert.ok(rowOf(Find.id).includes("From this Pi"), "they are");
+		assert.ok(rowOf(Find.id).includes("From this A-Pi"), "they are");
 	});
 
 	// Astra, code review: a bad edit after a good file (kept, nothing skipped) showed nothing at all.
@@ -223,7 +223,7 @@ describe("the keys editor", () => {
 				`${path} has an edit that can't be used; its last good keys are in effect.`,
 			),
 		);
-		assert.ok(rowOf(Find.id).includes("From this Pi"), "they are");
+		assert.ok(rowOf(Find.id).includes("From this A-Pi"), "they are");
 	});
 
 	it("tells an owner the entries a file skips, the device policy's too", async () => {
@@ -331,7 +331,7 @@ describe("the keys editor", () => {
 		await waitFor(() => assert.deepEqual(written(open), [{ [Save.id]: { add: ["escape"] } }]));
 	});
 
-	it("takes out the person's own key, removes a default and one from this Pi, restores and resets", async () => {
+	it("takes out the person's own key, removes a default and one from this A-Pi, restores and resets", async () => {
 		// Each change drawn as stored before the next press: a row that grows or shrinks moves those below it.
 		const open = await opened({ [NewTerminal.id]: { add: ["mod+t"] } });
 		await listsCommands();

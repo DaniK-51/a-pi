@@ -1,4 +1,4 @@
-// The Pi's own Radius credential (`credential.ts`) on the real server against the stand-in Radius: a start keeps only
+// The A-Pi's own Radius credential (`credential.ts`) on the real server against the stand-in Radius: a start keeps only
 // the selected credential's secret (a replacement a stop interrupted left another), and a-pi-ai's Radius provider is made
 // once for the object, not for every bearer read (Radius's models make their own per run of their list). Sign-in,
 // refresh, identity and sign-out: `server.test.ts`.
@@ -56,7 +56,7 @@ function secretsOf(dataDir: string, account: ThingId): readonly number[] {
 	);
 }
 
-describe("the Pi's Radius credential", () => {
+describe("the A-Pi's Radius credential", () => {
 	it("keeps only the selected secret at the next start after a replacement a stop interrupted", async () => {
 		await w.signIn();
 		const account = (await w.t.host.get(OneThing, { kind: RadiusAccount.name }, context)).thing.value;

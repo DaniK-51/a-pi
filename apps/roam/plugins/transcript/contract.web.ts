@@ -210,13 +210,13 @@ export type ComposerProps = {
 	 * it makes (`HandOver`): a new-session screen's.
 	 */
 	readonly slots?: readonly ComposerPart["slot"][] | undefined;
-	/** The empty field's words: by default "Message Pi…" (a subagent's composer names it). */
+	/** The empty field's words: by default "Message A-Pi…" (a subagent's composer names it). */
 	readonly placeholder?: string | undefined;
 	/**
 	 * Sends the message: its words and mentions in order (a long paste and a quoted answer as their text), and how it
 	 * goes (`SendHow`): Send and Enter steer, Alt+Enter queues it as a follow-up, and in a session (`where.session`)
 	 * Send's menu (a right click, a long press) offers both; with `chat`, to the people while chat mode is on, else to
-	 * the agent, and Send to Pi / Send to people (Mod+Enter, and Send's menu) the other way. The field empties at once; a rejected
+	 * the agent, and Send to A-Pi / Send to people (Mod+Enter, and Send's menu) the other way. The field empties at once; a rejected
 	 * send comes back before what was written since (several in the order they were sent), with the reason above the
 	 * field. Until it settles the message lives only in the page (a page load before then loses it). A message holding
 	 * files still uploading leaves the field too, and is sent once they landed, as their mentions (one failing puts it

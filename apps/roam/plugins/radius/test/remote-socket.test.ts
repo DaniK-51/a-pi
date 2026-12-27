@@ -1,8 +1,8 @@
-// The registration's WebSocket channels (`remote-socket.ts`) on Pi Roam's real server against a fake relay
+// The registration's WebSocket channels (`remote-socket.ts`) on A-Pi Roam's real server against a fake relay
 // (`remote-world.ts`): each pairs on a socket of its own (`pi-server.channel.v1`, a ticket instead of a bearer when
-// offered, one bearer retry on a refused ticketed upgrade), pipes both ways and closes with Pi Roam's close; one
-// Pi Roam refuses is refused. A ticket is bounded and secret. A channel that ends closes the loopback socket it paused,
-// reading Pi Roam's answer to its close, not waiting out `ws`'s close timer. A socket whose handshake failed ends the
+// offered, one bearer retry on a refused ticketed upgrade), pipes both ways and closes with A-Pi Roam's close; one
+// A-Pi Roam refuses is refused. A ticket is bounded and secret. A channel that ends closes the loopback socket it paused,
+// reading A-Pi Roam's answer to its close, not waiting out `ws`'s close timer. A socket whose handshake failed ends the
 // channel without touching the socket it never had.
 
 import assert from "node:assert/strict";
@@ -111,7 +111,7 @@ describe("the WebSocket channels", () => {
 		assert.equal(token.mock.callCount(), 1, "one bearer lookup");
 	});
 
-	it("pair on a socket of their own, pipe both ways and close with Pi Roam's close", async () => {
+	it("pair on a socket of their own, pipe both ways and close with A-Pi Roam's close", async () => {
 		await w.online();
 		const answer = await w.relay.socket("/_test/echo", [["Origin", PUBLIC_ORIGIN]]);
 		assert.equal(answer.kind, "paired");
@@ -125,7 +125,7 @@ describe("the WebSocket channels", () => {
 		assert.deepEqual(await next(), { closed: 4000 });
 	});
 
-	it("refuses one Pi Roam refuses", async () => {
+	it("refuses one A-Pi Roam refuses", async () => {
 		await w.online();
 		assert.deepEqual(await w.relay.socket("/_test/none", [["Origin", PUBLIC_ORIGIN]]), {
 			kind: "refused",
@@ -135,9 +135,9 @@ describe("the WebSocket channels", () => {
 });
 
 describe("a channel's end", () => {
-	// The loopback socket is paused until the channel pairs: closed paused, it never read Pi Roam's answer and held its
+	// The loopback socket is paused until the channel pairs: closed paused, it never read A-Pi Roam's answer and held its
 	// socket until `ws`'s close timer (30 s) destroyed it.
-	it("closes the loopback socket it paused, reading Pi Roam's answer to its close", async (t) => {
+	it("closes the loopback socket it paused, reading A-Pi Roam's answer to its close", async (t) => {
 		// Only `ws`'s close timer is a `setTimeout` here: mocked, it never fires, so only a read close ends the socket.
 		t.mock.timers.enable({ apis: ["setTimeout"] });
 		const roam = new WebSocketServer({ host: "127.0.0.1", port: 0 });
@@ -166,7 +166,7 @@ describe("a channel's end", () => {
 				context,
 			);
 			await named(ended.promise, "the channel's end");
-			assert.equal(await named(closed, "Pi Roam's side of the loopback socket closed"), 1011);
+			assert.equal(await named(closed, "A-Pi Roam's side of the loopback socket closed"), 1011);
 		} finally {
 			for (const client of roam.clients) client.terminate();
 			await new Promise((resolve) => roam.close(resolve));
@@ -188,7 +188,7 @@ describe("a channel's end", () => {
 			await new Promise<void>((resolve) => relay.listen(0, "127.0.0.1", resolve));
 			const url = new URL(`ws://127.0.0.1:${(relay.address() as AddressInfo).port}/channel`);
 			await named(openChannel((roam.address() as AddressInfo).port, url), "the channel's end");
-			assert.equal(await named(closed, "Pi Roam's side of the loopback socket closed"), 1011);
+			assert.equal(await named(closed, "A-Pi Roam's side of the loopback socket closed"), 1011);
 		} finally {
 			for (const client of roam.clients) client.terminate();
 			await new Promise((resolve) => roam.close(resolve));

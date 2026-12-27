@@ -1,5 +1,5 @@
 // A sessions server for built-in plugins' tests (the sessions plugin's own wrap it with its server facet as a module,
-// `plugins/sessions/test/sessions.ts`): the sessions plugin's server facet, built as a Pi builds it, beside the things
+// `plugins/sessions/test/sessions.ts`): the sessions plugin's server facet, built as an A-Pi builds it, beside the things
 // plugin's on a kind server's host (`kindServerOn`), with the base's `ServerRuntime` and `WorkerRunners` as a test sets
 // them: each session's current worker (what the report fence compares with), a work root of the test's own, a runner
 // keeping what a test says it keeps and recording each removal, and the starts the start pass asks (its holds of
@@ -56,7 +56,7 @@ import type { Recording } from "./things/world.ts";
 /** The environments plugin's name as `pluginFacet` names it: its folder's. */
 const ENVIRONMENTS = "environments";
 
-/** The environments plugin and a second machine kind (`test.box`): This device in Pi, boxes people make. */
+/** The environments plugin and a second machine kind (`test.box`): This device in A-Pi, boxes people make. */
 export async function withMachines(context: Context): Promise<readonly PluginFacet<PiRoamPrincipal>[]> {
 	return [await pluginFacet(builtInPlugin(ENVIRONMENTS), "server", context), BOXES];
 }
@@ -118,7 +118,7 @@ export type SessionsServer = {
 	 * its full path, as the machine spells it, so a write that places it stores it unchanged.
 	 */
 	folder(name: string): Promise<FolderPath>;
-	/** Makes session `name` below `parent` (Pi by default) as server code with `input`, its `made` run; its id. */
+	/** Makes session `name` below `parent` (A-Pi by default) as server code with `input`, its `made` run; its id. */
 	session(name: string, input?: object, parent?: WorkspaceId): Promise<SessionId>;
 	/** Session `session`'s agent thing. */
 	agentOf(session: SessionId): Promise<AgentThingId>;
@@ -162,7 +162,7 @@ export async function sessionsServer(
 	workers?: WorkerStandIn,
 ): Promise<SessionsServer> {
 	const facet = sessions ?? (await pluginFacet(ROOT, "server", context));
-	// The test's own folder: This device's home and Pi's data directory inside (a real path, as the server's are).
+	// The test's own folder: This device's home and A-Pi's data directory inside (a real path, as the server's are).
 	const own = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-sessions-")));
 	const home = ids.folder(join(own, "home"));
 	await mkdir(home);
@@ -230,7 +230,7 @@ export async function sessionsServer(
 			serveConfigFiles(facet);
 			facet.serve(ServerRuntime, {
 				// What the sessions, things, environments and providers plugins read of it: the machine, This device's home,
-				// Pi's data, state and cache directories, the current workers, and the host the start pass starts workers through
+				// A-Pi's data, state and cache directories, the current workers, and the host the start pass starts workers through
 				// (recording them).
 				compose: () =>
 					({
@@ -256,7 +256,7 @@ export async function sessionsServer(
 			});
 		}),
 	};
-	// Sessions contributes to files (`PlaceFolders`): a real Pi always has files with sessions.
+	// Sessions contributes to files (`PlaceFolders`): a real A-Pi always has files with sessions.
 	const files = await pluginFacet(builtInPlugin("files"), "server", context);
 	const n = await kindServerOn(
 		{ name: facet.name, root: ROOT, server: facet.facet },
@@ -267,7 +267,7 @@ export async function sessionsServer(
 	);
 	real = n.host;
 	hostOf.resolve(n.host);
-	// With the environments plugin, This device is seeded in Pi as it starts: the cases make sessions there at once.
+	// With the environments plugin, This device is seeded in A-Pi as it starts: the cases make sessions there at once.
 	if (beside.some(({ name }) => name === ENVIRONMENTS)) {
 		const device = await n.host.get(OneThing, { kind: ThisDevice.name }, context);
 		await until(device.thing, (id) => id !== "", within("This device", context));

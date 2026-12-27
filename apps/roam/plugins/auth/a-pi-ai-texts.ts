@@ -225,7 +225,7 @@ export const FAILURES: readonly FailureRule[] = [
 	},
 	{ said: ["Login cancelled"], as: "cancelled", detail: "hidden", retry: "same" },
 	// OpenRouter's is the one built-in flow whose callback server's timer ends before Auth's own deadline. A browser that
-	// can't come back (a phone reaching for this Pi's loopback address) may do with another way: the person picks.
+	// can't come back (a phone reaching for this A-Pi's loopback address) may do with another way: the person picks.
 	{
 		said: ["OpenRouter sign-in timed out", "OpenRouter OAuth token exchange timed out"],
 		as: "slowAnswer",

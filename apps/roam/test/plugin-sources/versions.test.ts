@@ -1,5 +1,5 @@
 // Versions in the base (`src/plugin-sources/versions.ts`): the `@danik-51/a-pi-roam` peer range a package declares
-// and whether it admits the running Pi Roam, what `npm view` answered checked at its boundary, and the one update a
+// and whether it admits the running A-Pi Roam, what `npm view` answered checked at its boundary, and the one update a
 // source's offers make.
 
 import assert from "node:assert/strict";

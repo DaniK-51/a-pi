@@ -15,7 +15,7 @@ export type KindFacts = {
 	/** Whether it may be restricted (`policy.restrict`): `make` only, or `make` and what its things run. */
 	readonly restrict: "none" | "make" | "runs";
 	/**
-	 * Whether it is a seeded kind (one thing per Pi, made by its plugin: This device, Session defaults). A seeded kind is
+	 * Whether it is a seeded kind (one thing per A-Pi, made by its plugin: This device, Session defaults). A seeded kind is
 	 * never restricted, neither by its own entry nor through an interface it implements, whatever a layer says or
 	 * whether it can be read: the seed exists whatever the policy (This device implements the machines' interface, and
 	 * `make: "none"` on machines keeps it). Its values and lock are F2's.

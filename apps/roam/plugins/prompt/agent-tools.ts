@@ -135,7 +135,7 @@ function makeAgentsFiles(here: SessionObjects["here"]) {
 	return defineTool({
 		name: "make",
 		description:
-			`${MAKE_SWITCHES("AGENTS.md files")} Switches: \`serverGlobal\` (the global file on Pi's server's machine), ` +
+			`${MAKE_SWITCHES("AGENTS.md files")} Switches: \`serverGlobal\` (the global file on A-Pi's server's machine), ` +
 			"`machineGlobal` (the global file on the session's machine), `workingFolder` (the files from / down to the " +
 			"working folder). Answers `{ agentsFiles }`.",
 		parameters: obj({ workspace: opt(WorkspaceId), switches: opt(SomeSwitches) }),

@@ -698,7 +698,7 @@ export const WINDOW_TRACES: readonly WindowTrace[] = [
 		],
 	},
 	{
-		name: "the Pi lost: waiting for its socket spends nothing, then the kept sign-in and the route",
+		name: "the A-Pi lost: waiting for its socket spends nothing, then the kept sign-in and the route",
 		apps: "both",
 		steps: [
 			...signIn("/"),
@@ -714,7 +714,7 @@ export const WINDOW_TRACES: readonly WindowTrace[] = [
 		],
 	},
 	{
-		name: "the Pi still unreachable after the wait: the fallback, with no Show anyway",
+		name: "the A-Pi still unreachable after the wait: the fallback, with no Show anyway",
 		apps: "both",
 		steps: [
 			...signIn("/"),
@@ -899,7 +899,7 @@ export const WINDOW_TRACES: readonly WindowTrace[] = [
 		],
 	},
 	{
-		name: "a commit under the fallback sets what Show anyway would show: a blank document, then the Pi's page",
+		name: "a commit under the fallback sets what Show anyway would show: a blank document, then the A-Pi's page",
 		apps: "both",
 		steps: [
 			...signIn("/"),
@@ -1053,7 +1053,7 @@ export const WINDOW_TRACES: readonly WindowTrace[] = [
 		],
 	},
 	{
-		name: "a crash drops a kept signedOut: a failed reload is the Pi lost, not signed out",
+		name: "a crash drops a kept signedOut: a failed reload is the A-Pi lost, not signed out",
 		apps: "both",
 		steps: [
 			...signIn("/"),

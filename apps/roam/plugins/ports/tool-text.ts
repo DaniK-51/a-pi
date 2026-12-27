@@ -24,6 +24,6 @@ export function forwardsText(machine: MachineForwards): string {
 
 /** How a forward was opened, for the model. */
 function openedText(opened: Opened | null): string {
-	if (opened === null) return "not opened by this Pi";
+	if (opened === null) return "not opened by this A-Pi";
 	return opened.kind === "person" ? "opened by a person" : `opened by the agents of session ${opened.session}`;
 }

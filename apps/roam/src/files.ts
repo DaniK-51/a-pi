@@ -118,8 +118,8 @@ export function piDirsOn(platform: NodeJS.Platform, env: NodeJS.ProcessEnv, home
 }
 
 /**
- * The folders the Pis on `platform` keep their files in, by kind, for the user whose home is `home`, in a-pi-env's family
- * folders (`piFoldersOn`, its `docs/paths.md`): the config in the servers' folder, which holds the Pis' folders alone,
+ * The folders the A-Pis on `platform` keep their files in, by kind, for the user whose home is `home`, in a-pi-env's family
+ * folders (`piFoldersOn`, its `docs/paths.md`): the config in the servers' folder, which holds the A-Pis' folders alone,
  * `server`; the rest in `pis` (the names below the family folders are lower case on every system).
  */
 export function pisDirsOn(
@@ -138,14 +138,14 @@ export function pisDirsOn(
 }
 
 /**
- * The Pis of this machine: every directory with an A-Pi's name in the Pis' data folder, by name, with its directories.
+ * The A-Pis of this machine: every directory with an A-Pi's name in the A-Pis' data folder, by name, with its directories.
  * No folder is no A-Pi; a folder A-Pi Roam cannot read fails, never taken for no A-Pi.
  */
 export async function pis(): Promise<{ readonly name: string; readonly dirs: PiDirs }[]> {
 	const root = pisDirsOn(process.platform, process.env, homedir()).data;
 	const entries = await readdir(root, { withFileTypes: true }).catch((error: NodeJS.ErrnoException) => {
 		if (error.code === "ENOENT") return [];
-		throw new Error(`a-pi-roam: cannot list the Pis in ${root}: ${error.message}`);
+		throw new Error(`a-pi-roam: cannot list the A-Pis in ${root}: ${error.message}`);
 	});
 	return entries
 		.filter((entry) => entry.isDirectory() && isPiName(entry.name))

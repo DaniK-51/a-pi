@@ -111,7 +111,7 @@ export const catalog = {
 		itemOpenPlugins: "플러그인 열기",
 		toolsTitle: "플러그인 도구",
 		toolsNote:
-			"에이전트가 이 Pi에서 실행되는 것을 바꿀 수 있습니다. 이 도구를 쓰려면 이 기기의 '여기서 작업' 권한이 필요합니다.",
+			"에이전트가 이 A-Pi에서 실행되는 것을 바꿀 수 있습니다. 이 도구를 쓰려면 이 기기의 '여기서 작업' 권한이 필요합니다.",
 		toolsHidden: "여기서 비활성화됨: 여기와 그 아래의 에이전트에게는 플러그인 도구가 제공되지 않습니다.",
 		groupRuntime: "서버 및 진단",
 		groupPlugins: "설치된 플러그인",
@@ -128,7 +128,7 @@ export const catalog = {
 		toolSources: "플러그인 소스 목록 보기",
 		toolCheckUpdates: "업데이트 확인",
 		toolInstall: "플러그인 설치",
-		toolInstallLine: "플러그인의 서버 코드는 Pi 전체에 접근할 수 있는 상태로 실행됩니다.",
+		toolInstallLine: "플러그인의 서버 코드는 A-Pi 전체에 접근할 수 있는 상태로 실행됩니다.",
 		toolRemove: "플러그인 소스 제거",
 		toolRemoveLine: "플러그인을 중지하지만 데이터는 유지합니다.",
 		toolUpdate: "플러그인 업데이트",

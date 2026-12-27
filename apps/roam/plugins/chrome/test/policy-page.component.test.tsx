@@ -5,7 +5,7 @@
 // doesn't have unnamed, a shown value under its row) and its restrictions; the status line counting what isn't
 // applied (a field both reports name once), or what is still being applied. Someone the reports refuse (no owner, or
 // the flag lost) sees nothing; an owner who loses the flag while it is open sees it go, row and page, with no error.
-// This Pi's Policy row links to it.
+// This A-Pi's Policy row links to it.
 // With only one report ready, neither part shows and leaving gives no unused-read warning.
 
 import assert from "node:assert/strict";
@@ -35,7 +35,7 @@ const DEVICE = {
 	},
 };
 
-/** The Pi's own: a value waiting for its plugin. */
+/** The A-Pi's own: a value waiting for its plugin. */
 const WAITING = { kinds: { "acme.lamps.dimmer": { value: { level: 3 } } } };
 
 /** How the owners' holds stand (what a refused case waits on before it looks). */
@@ -54,8 +54,8 @@ function Page() {
 }
 
 /**
- * The Policy page at `viewport`, for an owner or not, with This Pi's row beside it, under the device policy `device` and
- * the Pi's own `pi` (none: no such file); holds of `failing` refused.
+ * The Policy page at `viewport`, for an owner or not, with This A-Pi's row beside it, under the device policy `device` and
+ * the A-Pi's own `pi` (none: no such file); holds of `failing` refused.
  */
 async function opened({
 	owner = true,

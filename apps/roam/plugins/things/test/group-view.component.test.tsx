@@ -35,7 +35,7 @@ const opened = (managedBy: "owners" | "roster") =>
 	});
 
 describe("a group's hold", () => {
-	it("directs changes to a synced group's provider below its Pi role", async () => {
+	it("directs changes to a synced group's provider below its A-Pi role", async () => {
 		await opened("roster");
 		await present("[data-things-group-used-in]");
 		assert.match(

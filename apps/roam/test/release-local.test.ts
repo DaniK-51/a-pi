@@ -1,6 +1,6 @@
 // The output directory of a local release (`scripts/release-local.ts`): what the script refuses before it removes
 // anything, and that `--force` removes only what a previous run made (its command's link only when it is that link;
-// a run before the rename's too, its mark `.p4-release` and link `p4`); the repository's lock naming Pi Roam's command
+// a run before the rename's too, its mark `.p4-release` and link `p4`); the repository's lock naming A-Pi Roam's command
 // as its package.json does; and the daemons it requires in a-pi-env's `bin/` and its tarball, checked before anything is
 // removed.
 
@@ -98,8 +98,8 @@ describe("a local release's output directory", () => {
 });
 
 describe("the repository's lock", () => {
-	// A release's install lock copies Pi Roam's entry from it (release-lock.ts), so its command links by the lock's bin.
-	it("names Pi Roam's command as Pi Roam's package.json does", async () => {
+	// A release's install lock copies A-Pi Roam's entry from it (release-lock.ts), so its command links by the lock's bin.
+	it("names A-Pi Roam's command as A-Pi Roam's package.json does", async () => {
 		const read = async (path: string) => JSON.parse(await readFile(join(REPOSITORY, path), "utf8"));
 		const lock = (await read("package-lock.json")) as { packages: Record<string, { bin?: unknown }> };
 		const manifest = (await read("apps/roam/package.json")) as { bin?: unknown };
@@ -202,7 +202,7 @@ describe("the daemons a release carries", () => {
 		const out = await priorRelease(t);
 		await assert.rejects(
 			prepareRelease(out, true, []),
-			/a-pi-env is not among Pi Roam's workspace dependencies/,
+			/a-pi-env is not among A-Pi Roam's workspace dependencies/,
 			"the preflight refuses a workspace without a-pi-env",
 		);
 		assert.deepEqual(await readdir(join(out, "install")), ["old"], "the prior release kept without a-pi-env");

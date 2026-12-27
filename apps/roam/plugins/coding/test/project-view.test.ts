@@ -1,5 +1,5 @@
 // The project kind's own view (`project-screen.tsx`, `ProjectView`), in a browser: a project inside a workspace,
-// where no app draws it (Pi opening with nothing), shows its view by the order (the start composer, a new session's
+// where no app draws it (A-Pi opening with nothing), shows its view by the order (the start composer, a new session's
 // folder the project's, from its Defaults); in the coding app the same view is hosted under the app's header. Desktop.
 // Skipped without `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 
@@ -27,7 +27,7 @@ describe("the project's own view", { skip: BROWSER_SKIP }, () => {
 					{ kind: Project.name, workspace: plain, name: "Web", input: { folder: webFolder }, by: BY },
 					ctx,
 				);
-				// The owner turned Pi's Opens with off: no app holds from above.
+				// The owner turned A-Pi's Opens with off: no app holds from above.
 				await store.setOpensWith({ workspace: w.pi, opensWith: null }, ctx);
 				return [plain, project];
 			});

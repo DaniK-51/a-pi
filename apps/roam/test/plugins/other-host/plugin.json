@@ -3,5 +3,5 @@
 	"name": "roam-test-other-host",
 	"version": "0.0.0",
 	"title": "Other host",
-	"description": "A test plugin of Pi Roam's suite: allows the host name other.example, as a plugin other than the public address."
+	"description": "A test plugin of A-Pi Roam's suite: allows the host name other.example, as a plugin other than the public address."
 }

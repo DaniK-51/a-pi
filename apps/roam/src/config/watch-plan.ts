@@ -1,5 +1,5 @@
 // What the reader watches for each declaration (target §28, "Watching"), on a Chord file watcher of its own: the
-// folders it looked in (the Pi's config folder, the device policy's folder, each drop-in folder), each folder holding a
+// folders it looked in (the A-Pi's config folder, the device policy's folder, each drop-in folder), each folder holding a
 // link of a chain, each real leaf's own folder, and every file and link it read, as the folders list them. Never an
 // immutable store entry's folder (`/nix/store`: sticky and root's, the entry root's with no write bit; nothing but
 // root replaces it, and a change arrives as a re-point of a link in a watched folder). A folder newly needed is held

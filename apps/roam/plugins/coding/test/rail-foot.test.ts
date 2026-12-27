@@ -1,7 +1,7 @@
-// The rail's foot (`rail-foot.tsx`) in the coding app in a browser, on a phone: ⚙ in the rail's drawer opens Pi's
+// The rail's foot (`rail-foot.tsx`) in the coding app in a browser, on a phone: ⚙ in the rail's drawer opens A-Pi's
 // Settings face in the app taking the drawer's entry (one replace); the gear from session settings to Global and back to
 // the session through the real drawer twice. The foot alone (its controls in order, ⚙ in one push and pressed there, none
-// for a reader inert at Pi): `rail-foot.component.test.tsx`; the desktop's gear back to the session:
+// for a reader inert at A-Pi): `rail-foot.component.test.tsx`; the desktop's gear back to the session:
 // `rail-foot-app.test.tsx`.
 
 import assert from "node:assert/strict";
@@ -58,7 +58,7 @@ describe("the rail's foot, in a browser", { skip: BROWSER_SKIP }, () => {
 		}
 	});
 
-	it("opens Pi's Settings face from the rail's drawer, taking the drawer's entry (phone)", async () => {
+	it("opens A-Pi's Settings face from the rail's drawer, taking the drawer's entry (phone)", async () => {
 		const w = await codingWorld(PHONE);
 		try {
 			const { browser } = w.page;
@@ -71,7 +71,7 @@ describe("the rail's foot, in a browser", { skip: BROWSER_SKIP }, () => {
 			await browser.click(GEAR);
 			const settings = pathTo([w.pi], "/-/~settings?app=pi.coding.app");
 			await browser.wait(`${HERE} === ${JSON.stringify(settings)}`);
-			assert.deepEqual(await browser.evaluate("window.navs"), ["replace"], "Pi's Settings in one move");
+			assert.deepEqual(await browser.evaluate("window.navs"), ["replace"], "A-Pi's Settings in one move");
 			assert.deepEqual(browser.errors, []);
 			assert.deepEqual(w.page.server.errors, []);
 		} finally {

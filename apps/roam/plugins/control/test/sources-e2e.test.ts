@@ -41,7 +41,7 @@ afterEach(async () => {
 	server = undefined;
 });
 
-/** A plugin repository beside the Pi's data, in no plugin root: plugin `name` at 1.2.3, requiring `requires`. */
+/** A plugin repository beside the A-Pi's data, in no plugin root: plugin `name` at 1.2.3, requiring `requires`. */
 async function repository(name: string, requires: readonly string[] = [], folder = name): Promise<string> {
 	const dir = join(server!.dataDir, "..", folder);
 	await mkdir(dir, { recursive: true });

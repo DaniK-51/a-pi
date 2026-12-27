@@ -2,7 +2,7 @@
 // Single use, 10 minutes; a fresh one drops the previous. Any process of the owner's OS user may ask for one over the
 // data directory's socket: a stated non-goal. The owner is read from the things store when the link is used. A valid
 // link always signs in, whoever the browser is; a refused one answers the name the browser is still signed in as
-// (`linkRefused`), so its page offers Pi instead of a fresh link.
+// (`linkRefused`), so its page offers A-Pi instead of a fresh link.
 
 import {
 	contribute,

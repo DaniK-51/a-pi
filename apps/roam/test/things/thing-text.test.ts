@@ -169,14 +169,14 @@ afterEach(async () => {
 	await k.close();
 });
 
-/** A pad in Pi, Ann and Ben Participants on it. */
+/** A pad in A-Pi, Ann and Ben Participants on it. */
 async function padOfBoth(): Promise<ThingId> {
 	const thing = await k.thingIn(k.pi);
 	for (const person of [ann, ben]) await k.role(k.pi, thing, { kind: "person", person: person.person }, "participant");
 	return thing;
 }
 
-/** Session `name`'s agents, Participants on `thing`: their principal (their session a place under Pi, named `name`). */
+/** Session `name`'s agents, Participants on `thing`: their principal (their session a place under A-Pi, named `name`). */
 async function agentOn(thing: ThingId, name: string): Promise<PiRoamPrincipal> {
 	const workspace = await k.things.makeWorkspace(
 		{ kind: Place.name, workspace: k.pi, name, input: {}, by: BY },

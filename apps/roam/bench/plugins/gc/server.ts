@@ -1,4 +1,4 @@
-// The skeleton and runner benches' server plugin, in a launched Pi's user root: the command `bench.gc` runs one full,
+// The skeleton and runner benches' server plugin, in a launched A-Pi's user root: the command `bench.gc` runs one full,
 // memory-reducing garbage collection in the server (V8's last resort, as under memory pressure) before the bench reads
 // its settled USS, and answers what the V8 heap and its external memory hold then (`heapUsed`, `external`, bytes).
 // Without it the reading depended on whether V8's memory reducer had run: the same server after the runner's rollouts

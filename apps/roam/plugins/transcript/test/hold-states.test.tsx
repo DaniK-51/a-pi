@@ -90,13 +90,13 @@ describe("a conversation's hold that failed", () => {
 describe("a conversation's hold refused with words", () => {
 	it("the transcript says the host's words", async () => {
 		const { page, session } = await sessionPage();
-		// Like plugins/runner when Pi has been updated. Refuse by the real route without replacing the worker binary.
+		// Like plugins/runner when A-Pi has been updated. Refuse by the real route without replacing the worker binary.
 		await page.host.get(RefusedWorker, { session }, context);
 		page.render(<TranscriptView session={session} conversation={conversation} parts={transcriptParts()} />);
 		await waitFor(() =>
 			assert.equal(
 				document.querySelector("[data-transcript-denied]")?.textContent,
-				"Pi was updated while it was running. Restart Pi to use this session.",
+				"A-Pi was updated while it was running. Restart A-Pi to use this session.",
 			),
 		);
 	});

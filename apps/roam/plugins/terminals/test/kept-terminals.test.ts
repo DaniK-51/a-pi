@@ -1,4 +1,4 @@
-// Final teardown closes detached and ended terminals even after a failed close, leaving another Pi's alone.
+// Final teardown closes detached and ended terminals even after a failed close, leaving another A-Pi's alone.
 
 import assert from "node:assert/strict";
 import { tmpdir } from "node:os";
@@ -9,7 +9,7 @@ import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { daemonConnection } from "../../../test/kept-terminals.ts";
 import { closeTerminalTest, keptOf, scopeOf } from "./kept-terminals.ts";
 
-it("closes only this Pi's terminals and reports a failed close after running the others", async (test) => {
+it("closes only this A-Pi's terminals and reports a failed close after running the others", async (test) => {
 	const pi = ids.workspace(uuidv7());
 	const other = ids.workspace(uuidv7());
 	for (const scope of [scopeOf(pi), scopeOf(other)]) {

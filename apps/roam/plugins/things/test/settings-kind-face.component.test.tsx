@@ -4,7 +4,7 @@
 // with (one view); a card (two views) offers Opens with; a tag (configuration) shows no Share; a host offering only
 // Opens with and Inherit things leaves out a thing's Move and Delete (its Manage Rename alone), and a place's Move,
 // Archive and Delete; Inherit things follows the list; the way up: a thing's face to its place's Settings, a place's to
-// its parent's ("Global Settings"), none at Pi. The whole app's page (`settings-kind-face.test.ts`): Inherit things off
+// its parent's ("Global Settings"), none at A-Pi. The whole app's page (`settings-kind-face.test.ts`): Inherit things off
 // and on again over the rows from above (ERNDL-1768).
 // roam-test: plugins test/plugins/chrome-kinds test/plugins/test-app
 
@@ -18,7 +18,7 @@ import testApp from "../../../test/plugins/test-app/web.tsx";
 import { FACE } from "./share-selectors.ts";
 import { absent, present, type Shown, thingsPage } from "./things-page.tsx";
 
-/** The first probe `shown` of the case's things: Team's document, card and tag; or Pi's one document. */
+/** The first probe `shown` of the case's things: Team's document, card and tag; or A-Pi's one document. */
 const opened = (of: "team" | "pi", shown: (things: Readonly<Record<string, string>>) => Shown) =>
 	thingsPage(
 		{
@@ -34,7 +34,7 @@ const opened = (of: "team" | "pi", shown: (things: Readonly<Record<string, strin
 		async ({ pi, thing }) => {
 			const things: Record<string, string> =
 				of === "pi"
-					? { piPlan: await thing(DocumentKind, "Pi plan", pi) }
+					? { piPlan: await thing(DocumentKind, "A-Pi plan", pi) }
 					: {
 							plan: await thing(DocumentKind, "Plan"),
 							card: await thing(CardKind, "Card"),
@@ -88,7 +88,7 @@ describe("a Settings face by its kind and its host", () => {
 		await present(`${FACE} [data-things-inherit] ${toggle}`);
 		assert.match(
 			document.querySelector(FACE)?.textContent ?? "",
-			/Things.*Pi plan.*Inherit things/,
+			/Things.*A-Pi plan.*Inherit things/,
 			"after the list",
 		);
 		assert.equal(document.querySelector("[data-things-inherit]")?.textContent, "Inherit things", "Inherit things");
@@ -114,7 +114,7 @@ describe("a Settings face by its kind and its host", () => {
 		await present(`${FACE} [data-things-delete-place]`);
 	});
 
-	it("goes up: a thing's face to its place's Settings, a place's to its parent's, none at Pi", async () => {
+	it("goes up: a thing's face to its place's Settings, a place's to its parent's, none at A-Pi", async () => {
 		const { page, go } = await opened("team", ({ plan }) => ({ probe: "settings-thing", params: { t: plan! } }));
 		const up = await present(`[data-things-settings-up="${page.team}"]`);
 		assert.equal(up.textContent, "Team Settings", "to Team's Settings");
@@ -128,6 +128,6 @@ describe("a Settings face by its kind and its host", () => {
 		assert.equal(top.textContent, "Global Settings", "the root is Global");
 		await go({ probe: "settings", w: page.pi });
 		await present(`${FACE} [data-things-top-fixed]`);
-		assert.ok(absent("[data-things-settings-up]"), "nothing above Pi");
+		assert.ok(absent("[data-things-settings-up]"), "nothing above A-Pi");
 	});
 });

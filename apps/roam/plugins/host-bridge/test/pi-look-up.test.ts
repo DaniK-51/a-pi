@@ -1,5 +1,5 @@
 // The desktop apps' command `pi-look-up` (`pi-look-up.ts`), the host bridge's server facet alone beside a relay that is
-// no Radius (a test plugin answering what the case sets): it answers what the relays (`PiRelays`) answer for the Pi id
+// no Radius (a test plugin answering what the case sets): it answers what the relays (`PiRelays`) answer for the A-Pi id
 // it was given, each kind as it is (`pi`, `signedOut`, `unreachable`, `notClaimed`), the relay asked the id alone.
 // Arguments that are no `{ "pi": <id of
 // letters, digits, ".", "_", "-", 1 to 128>, "route": <path from "/", no second "/" after it, at most 8192> }` are
@@ -28,11 +28,11 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 /** The relay's plugin name. */
 const RELAY = ids.plugin("test.relay");
 
-/** The Pi id and route the answering rows look up. */
+/** The A-Pi id and route the answering rows look up. */
 const PI = "01a27dfb-bc79-7167-abde-65baaf6a6e4f";
 const ROUTE = "/at/w/abc?app=pi.coding.app#f";
 
-/** The Pi ids the relay was asked in this case, in order. */
+/** The A-Pi ids the relay was asked in this case, in order. */
 let asked: string[] = [];
 
 /** What the relay answers in this case (`undefined`: it doesn't know the id). */
@@ -71,14 +71,14 @@ async function lookUp(args: JsonValue | undefined): Promise<unknown> {
 	return (await t.host.registry(ServerCommands, context)).value.get("pi-look-up")!.run(context, args);
 }
 
-/** The Pi the relay names. */
+/** The A-Pi the relay names. */
 const NAMED: Extract<PiLookUp, { readonly kind: "pi" }> = { kind: "pi", relay: RELAY, pi: { server: PI } };
 
 /** A row: what the relay answers, what the command answers then. */
 type Answering = { readonly name: string; readonly relay: typeof answer; readonly expected: JsonValue };
 
 const ANSWERING: readonly Answering[] = [
-	{ name: "answers a Pi the relay names", relay: NAMED, expected: NAMED },
+	{ name: "answers an A-Pi the relay names", relay: NAMED, expected: NAMED },
 	{
 		name: "answers signedOut as the relay says it",
 		relay: { kind: "signedOut", relay: RELAY },

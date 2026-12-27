@@ -1,7 +1,7 @@
-// What a start clears out of a Pi's cache directory, once it serves: nobody waits for it, and what a stop leaves goes at
+// What a start clears out of an A-Pi's cache directory, once it serves: nobody waits for it, and what a stop leaves goes at
 // the next start.
 // - `node/`: the workers' compile cache until 2026-12-23. The workers gave its name on to every command they ran
-//   (`NODE_COMPILE_CACHE`), so whatever Node program an agent started kept its code there: over a million files on one Pi.
+//   (`NODE_COMPILE_CACHE`), so whatever Node program an agent started kept its code there: over a million files on one A-Pi.
 // - `workers/`, the workers' compile cache since: Node keeps each of its versions a folder of its own there, and one that
 //   no longer runs is never read again.
 // A million files take minutes: one file at a time and a rest after each few, so that the server hardly notices. A link

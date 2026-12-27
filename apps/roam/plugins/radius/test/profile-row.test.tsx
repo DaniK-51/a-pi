@@ -1,7 +1,7 @@
 // The Radius row of the person's own profile (`profile-row.tsx`) in a page of its own on the real server, drawn with the
 // kit's `ValueRow`, the person linked to Radius by an identity there, as a sign-in through Radius leaves one: no row while they are not linked;
 // linked, "Radius" and a link to their account's settings at Radius, opened outside the page and sending no referrer;
-// "Linked" without a link where the Pi knows no Radius shell; the row coming as the link does.
+// "Linked" without a link where the A-Pi knows no Radius shell; the row coming as the link does.
 // roam-test: server plugins/radius/test/radius-fixture.ts
 
 import assert from "node:assert/strict";
@@ -62,7 +62,7 @@ describe("the Radius row of the person's own profile", () => {
 		assert.equal(account?.getAttribute("rel"), "noopener noreferrer");
 	});
 
-	it("says Linked without a link where the Pi knows no Radius shell", async () => {
+	it("says Linked without a link where the A-Pi knows no Radius shell", async () => {
 		await noShell();
 		await rowPage("linked");
 		assert.equal(row()?.textContent, "RadiusLinked");

@@ -22,7 +22,7 @@ export type TerminalsPage = {
 	readonly terminals: readonly TerminalId[];
 };
 
-/** This device, seeded in Pi. */
+/** This device, seeded in A-Pi. */
 export async function thisDevice({ pi, things }: Pick<Tree, "pi" | "things">): Promise<MachineId> {
 	const places = await things.placesIn(pi);
 	// This device's one thing is a machine.

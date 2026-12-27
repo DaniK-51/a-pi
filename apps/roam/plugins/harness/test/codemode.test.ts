@@ -658,7 +658,7 @@ describe("limits", () => {
 	});
 });
 
-/** Pi Roam's sandbox as a checkout runs it: a-pi-codemode's own worker file. */
+/** A-Pi Roam's sandbox as a checkout runs it: a-pi-codemode's own worker file. */
 const fromSource = () => workerSandbox({ worker: undefined });
 
 /** Durable on `storage` with code mode from `make` and `extensions`, the root on the faux model. */

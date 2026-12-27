@@ -1,11 +1,11 @@
-// The skeleton's numbers (ERNDL-954), with Pi Roam launched as its owner starts it, each phase timed at the boundary
-// its label names, in the order a Pi meets them:
+// The skeleton's numbers (ERNDL-954), with A-Pi Roam launched as its owner starts it, each phase timed at the boundary
+// its label names, in the order an A-Pi meets them:
 // - the server's launch to ready: `a-pi-roam server` spawned until it printed its port; the first launch cold
 //   (the release: an empty Node compile cache), then warm;
 // - an apply with nothing changed right after each launch, before any worker, where it builds the worker plugins (the
 //   rollout's set of every kind); the first launch's apart;
-// - a session worker's start: the probe's command `probe.start` (the probe copied into the Pi's user root: it makes a
-//   real session in Pi) until the server holds the worker's object (admission, fork, load, handshake) and answered; the
+// - a session worker's start: the probe's command `probe.start` (the probe copied into the A-Pi's user root: it makes a
+//   real session in A-Pi) until the server holds the worker's object (admission, fork, load, handshake) and answered; the
 //   first after the start, before any apply, also builds the worker plugins (their first need), and is the cold run;
 // - an apply with nothing changed with the workers running (the owner's `apply` over the data directory's socket until
 //   its answer; one that is not a rollout to every host ends the bench): the first also records the bases (the page's
@@ -47,7 +47,7 @@ const ROAM =
 		? COMMAND
 		: [join(release, "install", "node_modules", "@danik-51", "a-pi-roam", "dist", "a-pi-roam.js")];
 console.log(
-	`Pi Roam from ${release === undefined ? "source" : `the release in ${release}`}, Node ${process.versions.node}`,
+	`A-Pi Roam from ${release === undefined ? "source" : `the release in ${release}`}, Node ${process.versions.node}`,
 );
 
 const results = benchResults("skeleton");

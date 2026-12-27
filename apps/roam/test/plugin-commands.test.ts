@@ -1,9 +1,9 @@
 // The bodies of the `a-pi-roam plugin` commands (`src/plugin-kit/commands.ts`): `check` prints one line per finding and
 // exits 1 on an error, 0 on warnings alone or none; `--json` prints the findings; a folder that isn't there exits 1.
-// `new` against a stand-in Pi: no Pi, made here; a Pi running, `plugin-new` asked with the checked request and its
+// `new` against a stand-in A-Pi: no A-Pi, made here; an A-Pi running, `plugin-new` asked with the checked request and its
 // lines printed; a reply lost after the request is "may have been made", never written here as well; `--release` writes a
 // local release's tarballs; a folder as typed that names no new folder, a parent missing, a folder in a plugin root of
-// the selected Pi (made or not, no Pi data at all) refused before anything is asked or written. The real socket and
+// the selected A-Pi (made or not, no A-Pi data at all) refused before anything is asked or written. The real socket and
 // control plugin: `command.test.ts`.
 
 import assert from "node:assert/strict";
@@ -63,7 +63,7 @@ async function scratch(t: { after: (fn: () => Promise<void>) => void }): Promise
 	return dir;
 }
 
-/** A stand-in of the selected Pi in `dir` (its own directory: `--dir`), answering `answers` in turn, the asks recorded. */
+/** A stand-in of the selected A-Pi in `dir` (its own directory: `--dir`), answering `answers` in turn, the asks recorded. */
 function standInPi(
 	dir: string,
 	answers: readonly Reply<ServerAnswer>[] | undefined,
@@ -86,7 +86,7 @@ function standInPi(
 	return { pi, asked };
 }
 
-/** A running Pi's status. */
+/** A running A-Pi's status. */
 const RUNNING: Reply<ServerAnswer> = {
 	kind: "answered",
 	answer: {
@@ -106,7 +106,7 @@ const RUNNING: Reply<ServerAnswer> = {
 };
 
 describe("a-pi-roam plugin new", () => {
-	it("makes the repository here with no Pi, saying how to install it; a dashed name warns", async (t) => {
+	it("makes the repository here with no A-Pi, saying how to install it; a dashed name warns", async (t) => {
 		const dir = await scratch(t);
 		const { pi, asked } = standInPi(dir, undefined);
 		const run = await pluginNewCommand(
@@ -118,7 +118,7 @@ describe("a-pi-roam plugin new", () => {
 			output: [
 				`made ${join(dir, "reading-list")}`,
 				"warning: reading-list reads reading_list in a kind's tool names: acme__reading_list__counter__increment",
-				`start the Pi, then: a-pi-roam plugin install ${join(dir, "reading-list")}`,
+				`start the A-Pi, then: a-pi-roam plugin install ${join(dir, "reading-list")}`,
 				"",
 			].join("\n"),
 			code: 0,
@@ -128,7 +128,7 @@ describe("a-pi-roam plugin new", () => {
 		assert.deepEqual(pkg.peerDependencies, { "@danik-51/a-pi-roam": "^1.12.0" });
 	});
 
-	it("asks the running Pi's plugin-new with the checked request and prints its lines; exit 1 when it failed", async (t) => {
+	it("asks the running A-Pi's plugin-new with the checked request and prints its lines; exit 1 when it failed", async (t) => {
 		const dir = await scratch(t);
 		const answer = { kind: "made", folder: join(dir, "polls"), lines: ["installed acme.polls"], failed: false };
 		const { pi, asked } = standInPi(dir, [RUNNING, { kind: "answered", answer: { kind: "answer", value: answer } }]);
@@ -155,7 +155,7 @@ describe("a-pi-roam plugin new", () => {
 				.code,
 			1,
 		);
-		assert.deepEqual(await readdir(dir), [], "the Pi makes it, never the command");
+		assert.deepEqual(await readdir(dir), [], "the A-Pi makes it, never the command");
 	});
 
 	it("a reply lost after the request says the folder may have been made, asks nothing again and writes nothing", async (t) => {
@@ -163,7 +163,7 @@ describe("a-pi-roam plugin new", () => {
 		const { pi, asked } = standInPi(dir, [RUNNING, { kind: "none" }]);
 		const run = await pluginNewCommand({ folder: "polls", name: "acme.polls", description: "P." }, pi, context);
 		assert.deepEqual(run, {
-			output: `a-pi-roam: no answer from the Pi: the folder may have been made: ${join(dir, "polls")}\n`,
+			output: `a-pi-roam: no answer from the A-Pi: the folder may have been made: ${join(dir, "polls")}\n`,
 			code: 1,
 		});
 		assert.equal(asked.length, 2);
@@ -177,13 +177,13 @@ describe("a-pi-roam plugin new", () => {
 			(await pluginNewCommand({ folder, name: "acme.polls", description: "P." }, pi, context)).output;
 		assert.match(await refused("polls/."), /name the new folder last/);
 		assert.match(await refused("gone/polls"), /does not exist/);
-		// The selected Pi's own root and sources root, not made: a folder in them is still refused once their parent is.
+		// The selected A-Pi's own root and sources root, not made: a folder in them is still refused once their parent is.
 		await mkdir(join(dir, "pi"), { recursive: true });
 		assert.match(await refused(join(dir, "pi", "plugins")), /is in or holds the plugin root/);
 		assert.match(await refused(join(dir, "pi", "plugin-sources")), /is in or holds the plugin root/);
 		assert.match(
 			(await pluginNewCommand({ folder: "polls", name: "pi.polls", description: "P." }, pi, context)).output,
-			/reserved for Pi Roam's shipped plugins/,
+			/reserved for A-Pi Roam's shipped plugins/,
 		);
 		assert.deepEqual(asked, []);
 		assert.deepEqual(await readdir(dir), ["pi"]);
@@ -207,7 +207,7 @@ describe("a-pi-roam plugin new", () => {
 			context,
 		);
 		assert.equal(run.code, 0, run.output);
-		assert.deepEqual(asked, [], "a release's scaffold never asks the Pi");
+		assert.deepEqual(asked, [], "a release's scaffold never asks the A-Pi");
 		const pkg = JSON.parse(await readFile(join(dir, "polls", "package.json"), "utf8"));
 		assert.equal(pkg.devDependencies["@danik-51/a-pi-roam"], roamSpec);
 		assert.deepEqual(pkg.overrides, overrides);

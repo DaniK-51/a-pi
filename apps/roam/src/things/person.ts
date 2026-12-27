@@ -26,7 +26,7 @@ export type PersonInfo = Static<typeof PersonInfo>;
 /**
  * One of a person's groups as one source put them there (two sources: two rows, as `Group.members`), in the one row
  * shape: the group's id and name, who manages it, its home (where its page opens for its members: its managing
- * workspace, else Pi's id, which a member present nowhere couldn't read otherwise), and the source.
+ * workspace, else A-Pi's id, which a member present nowhere couldn't read otherwise), and the source.
  */
 export const PersonGroup = obj({
 	group: GroupId,

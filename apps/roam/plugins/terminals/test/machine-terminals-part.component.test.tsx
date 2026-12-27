@@ -32,8 +32,8 @@ type Opened = {
 };
 
 /**
- * This device's page with `count` terminals of Deploy fix, a session in the place webshop below Pi; read by the owner, or
- * by a Visitor of Pi shut out of webshop (`hidden`).
+ * This device's page with `count` terminals of Deploy fix, a session in the place webshop below A-Pi; read by the owner, or
+ * by a Visitor of A-Pi shut out of webshop (`hidden`).
  */
 function opened(count: number, viewport: Viewport = DESKTOP, hidden = false): Promise<Opened> {
 	return worldPage({ as: hidden ? "editor" : "owner", builtIns: ["things"], viewport }, async (tree) => {

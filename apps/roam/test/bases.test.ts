@@ -1,4 +1,4 @@
-// Built-in plugin files must stay out of Pi Roam's bases: editing a plugin or its contract reloads its facets, not the
+// Built-in plugin files must stay out of A-Pi Roam's bases: editing a plugin or its contract reloads its facets, not the
 // base. Check inputs under apps/roam, including dependencies installed there.
 
 import assert from "node:assert/strict";
@@ -12,7 +12,7 @@ import { WEB_ENTRY, WORKER } from "../src/install.ts";
 /** This checkout's `apps/roam`. */
 const APP = fileURLToPath(new URL("..", import.meta.url));
 
-/** Of a base's files, Pi Roam's own, relative to `apps/roam`, sorted. */
+/** Of a base's files, A-Pi Roam's own, relative to `apps/roam`, sorted. */
 function ownFiles(inputs: ReadonlyMap<string, string>): string[] {
 	return [...inputs.keys()]
 		.filter((path) => !relative(APP, path).startsWith(".."))
@@ -20,7 +20,7 @@ function ownFiles(inputs: ReadonlyMap<string, string>): string[] {
 		.sort();
 }
 
-// These packages install under apps/roam to resolve Pi Roam's version of the Marked peer, and with it
+// These packages install under apps/roam to resolve A-Pi Roam's version of the Marked peer, and with it
 // Elanor's React and Markdown.
 const PINNED = [
 	"node_modules/@earendil-works/elanor-markdown/",

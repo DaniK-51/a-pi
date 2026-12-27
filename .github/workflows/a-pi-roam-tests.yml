@@ -1,6 +1,6 @@
-name: Pi Roam tests
+name: A-Pi Roam tests
 
-# Pi Roam's whole test suite, browser tests included, spread over shards (`npm test -- --shard <i>/<n>`,
+# A-Pi Roam's whole test suite, browser tests included, spread over shards (`npm test -- --shard <i>/<n>`,
 # apps/roam/docs/testing.md "Running the suite"). ci.yml calls it for every push it runs for, so CI is green only with
 # the whole suite; by hand it runs for a branch before it lands.
 on:

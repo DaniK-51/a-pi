@@ -138,7 +138,7 @@ export const catalog = {
 		itemOpenPlugins: "Abrir Complementos",
 		toolsTitle: "Herramientas de complementos",
 		toolsNote:
-			"Los agentes pueden cambiar lo que se ejecuta en este Pi. Estas herramientas requieren el permiso «Trabajar aquí» en Este dispositivo.",
+			"Los agentes pueden cambiar lo que se ejecuta en este A-Pi. Estas herramientas requieren el permiso «Trabajar aquí» en Este dispositivo.",
 		toolsHidden:
 			"Desactivado aquí: los agentes de aquí y de los lugares inferiores no reciben herramientas de complementos.",
 		groupRuntime: "Servidor y diagnóstico",
@@ -156,7 +156,7 @@ export const catalog = {
 		toolSources: "Listar fuentes de complementos",
 		toolCheckUpdates: "Buscar actualizaciones",
 		toolInstall: "Instalar complementos",
-		toolInstallLine: "Su código de servidor se ejecuta con acceso a todo el Pi.",
+		toolInstallLine: "Su código de servidor se ejecuta con acceso a todo el A-Pi.",
 		toolRemove: "Quitar fuentes de complementos",
 		toolRemoveLine: "Detiene los complementos, pero conserva sus datos.",
 		toolUpdate: "Actualizar complementos",

@@ -215,7 +215,7 @@ describe("the session's own view", { skip: BROWSER_SKIP }, () => {
 // dd8ebf53b); an answer of only thinking (a run's line, no answer row) marks it read too. Each case has a timeout: a
 // case that times out prints the waits it began.
 
-/** The page as Anna, a member of Pi, with sessions of `names` in Pi (in order), and her read marks. */
+/** The page as Anna, a member of A-Pi, with sessions of `names` in A-Pi (in order), and her read marks. */
 async function annaWithSessions(viewport: Viewport, ...names: readonly string[]) {
 	let pi = PI_WORKSPACE;
 	const sessions: SessionId[] = [];
@@ -266,7 +266,7 @@ async function annaWithSessions(viewport: Viewport, ...names: readonly string[])
 					),
 				context,
 			),
-		/** Waits until Anna's read mark on `session`, as her row in Pi's children carries it, is `value`. */
+		/** Waits until Anna's read mark on `session`, as her row in A-Pi's children carries it, is `value`. */
 		markBecomes: (session: SessionId, value: number) =>
 			asAnna(async (ctx) => {
 				const pis = await ctx.get(Workspace, { workspace: pi }, { readyTimeout: 500 });

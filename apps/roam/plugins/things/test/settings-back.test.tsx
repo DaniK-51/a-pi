@@ -20,7 +20,7 @@ import {
 } from "@danik-51/a-pi-roam/v1/web";
 import { absent, present, worldPage } from "../../../test/world-page.tsx";
 
-/** The case's Radius, a thing in Pi (`opened`). */
+/** The case's Radius, a thing in A-Pi (`opened`). */
 let RADIUS: Extract<Target, { readonly kind: "thing" }>;
 
 const probe = plugin("roam-home-probe");
@@ -82,7 +82,7 @@ function Page() {
 /** Where the page is. */
 const here = () => location.pathname + location.search;
 
-/** The page of Pi's owner at what `address` makes of Pi and Radius. */
+/** The page of A-Pi's owner at what `address` makes of A-Pi and Radius. */
 async function opened(address: (pi: WorkspaceId, radius: ThingId) => string) {
 	const made = await worldPage(
 		{ as: "owner", builtIns: ["things"], facets: [{ name: "roam-home-probe", facet }] },

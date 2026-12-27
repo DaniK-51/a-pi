@@ -95,7 +95,7 @@ export type ListReads = {
 	readonly now: () => number;
 	/** The machine's owner (`WorldSources.machineOwner`). */
 	readonly machineOwner: () => PersonId;
-	/** Pi's id (an owner's share row is their row there). */
+	/** A-Pi's id (an owner's share row is their row there). */
 	readonly pi: () => WorkspaceId;
 };
 
@@ -378,9 +378,9 @@ function fromOf(here: Pick<Here, "workspace">, at: WorkspaceId): WorkspaceId | n
 
 /**
  * The parties with a role at `workspace`, and on `thing` there when one is asked (`ShareList`, target §11, §14): one
- * row per party with a row on the path from Pi to `workspace` (or on the thing) that is present there (a rung, by
+ * row per party with a row on the path from A-Pi to `workspace` (or on the thing) that is present there (a rung, by
  * `roleAt`; on a thing by rule (c)), for anyone present there; the owners among them through their locked Admin row at
- * Pi. A party's row by key over the same `here`.
+ * A-Pi. A party's row by key over the same `here`.
  */
 export function shareList(
 	r: ListReads,
@@ -470,7 +470,7 @@ export function shareEntry(
 	const label = party.kind === "person" ? labelled(person) : labelOf(r, party, here.who);
 	if (label === undefined) return undefined;
 	const target: ThingOrWorkspaceId = on?.thing ?? here.workspace;
-	// An owner's row is their Admin row at Pi, the one the flag writes (things-decisions 219, 267), whatever nearer
+	// An owner's row is their Admin row at A-Pi, the one the flag writes (things-decisions 219, 267), whatever nearer
 	// Admin row of theirs (a maker's, a group's) gives the same rung: its place and who set it. The rows stay as stored,
 	// so one taken off as owner shows that nearer row again.
 	const deciding = owner
@@ -663,7 +663,7 @@ export function opensHere(r: ListReads, here: Here, party: Party): boolean {
 }
 
 /**
- * Group `group`'s row when `workspace` is its home (its managing workspace; Pi for a group the people, a provider or a
+ * Group `group`'s row when `workspace` is its home (its managing workspace; A-Pi for a group the people, a provider or a
  * plugin manage) and `who` sees it there as its manager, a member or an owner (`groupAccess` with no meeting: the
  * route through a place where both are present is that place's people list); else `undefined`. Where `Locate` places
  * a group with no people row (`located.ts`), and Share's `opens` for one. Keyed reads; the workspace's line is the

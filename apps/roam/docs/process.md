@@ -6,7 +6,7 @@ code; a commit says what changed and why. Linear (team ERNDL; the first release'
 bigger topics and the backlog, never a change's design: what a change decides goes into the docs it touches, in the
 same commit.
 
-The everyday loop, a A-Pi running from your checkout that its own agent edits, is [developing.md](developing.md).
+The everyday loop, an A-Pi running from your checkout that its own agent edits, is [developing.md](developing.md).
 
 ## Who decides
 

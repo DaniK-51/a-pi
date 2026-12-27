@@ -1,4 +1,4 @@
-// A test Pi owns its kept terminals across page, worker and server restarts. Only final teardown ends them.
+// A test A-Pi owns its kept terminals across page, worker and server restarts. Only final teardown ends them.
 
 import assert from "node:assert/strict";
 import { BACKGROUND_CONTEXT as context } from "@danik-51/a-pi-roam/v1";

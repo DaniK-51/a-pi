@@ -2,7 +2,7 @@
 // names switched off; `maxLines` and `maxBytes`, the most output read and bash return) and methods (`switchTool`, one
 // switch: no whole-list setter; `configure`, the values given); its ticks: Read (for all, Viewer: the state), Use (the
 // agents', Viewer: Read, having the tools at all) and Edit (for all: Read, `switchTool` and `configure`, a person's at
-// Editor, the agents' at Admin); made by people at Editor and agents at Admin (Override here), overriding, seeded in Pi
+// Editor, the agents' at Admin); made by people at Editor and agents at Admin (Override here), overriding, seeded in A-Pi
 // with every tool on; one of the agent tools (`AgentTools`); and its
 // tools named as Durable's coding tools, its switches those and `manage` last (manage is not a tool). What these settings do (who is let in, hiding, stacking, seeding) is the
 // things layer's, tested there.
@@ -43,7 +43,7 @@ describe("the coding tools kind", () => {
 		);
 	});
 
-	it("is made by people at Editor and agents at Admin (Override here), overrides, and is seeded in Pi all on", () => {
+	it("is made by people at Editor and agents at Admin (Override here), overrides, and is seeded in A-Pi all on", () => {
 		const { info } = CodingToolsKind;
 		assert.deepEqual(
 			[info.make, info.override, info.seed],

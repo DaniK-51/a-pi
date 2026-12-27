@@ -1,12 +1,12 @@
 // The coding app (`coding-app.tsx`) drawing the address in a page (`test/coding-page.tsx`): a session area's view (`~side/<part>`) named on a focus that is no session (a
 // project) falls back to the main area in place, so the project's own view moves again (page audit round 2, coding
-// D5: it drew the hosted view with an empty piece whose every move was refused). At home with Pi refused, the app says
+// D5: it drew the hosted view with an empty piece whose every move was refused). At home with A-Pi refused, the app says
 // "Not available" (D2: it drew nothing). Moved from the browser's
 // `coding-app.test.ts` (ERNDL-1768): the start screen draws nothing above its composer, and the title bar holds no app
 // item but ☰ on a phone; a thing with no view shows its Settings face in the app, also by `~settings`, with its own head
 // and its way up; a session's Settings face by its address draws its own head with "‹ p3 Settings", which goes to
-// p3's (desktop); Global settings' ⚙ returns to the session when it changed the rail's root; a fresh Pi and the places below draw in the coding app with no `?app=` asked; named
-// by `?app=` at home it roots its rail at Pi and hosts a thing's own view; a place opening with a view is drawn by that
+// p3's (desktop); Global settings' ⚙ returns to the session when it changed the rail's root; a fresh A-Pi and the places below draw in the coding app with no `?app=` asked; named
+// by `?app=` at home it roots its rail at A-Pi and hosts a thing's own view; a place opening with a view is drawn by that
 // view in the app's main area; a thing made in Settings opens its Settings face, Back returning; + New here starts a
 // session on the start screen there; the first-login ask once a send finds no model (the message kept), gone live once
 // a model reaches a new session. Where a focused workspace's view order fails (its `Workspace` hold refused), the main
@@ -45,7 +45,7 @@ describe("the coding app's address", () => {
 		);
 	});
 
-	it("says Not available at home when Pi is refused, never a blank screen", async () => {
+	it("says Not available at home when A-Pi is refused, never a blank screen", async () => {
 		// Someone with a role nowhere.
 		const { page } = await codingPage({ viewport: DESKTOP, as: "outsider" }, () => ({
 			address: `/?app=${CodingApp}`,
@@ -93,15 +93,15 @@ for (const viewport of [DESKTOP, PHONE]) {
 			assert.equal(here(), address, "the address kept");
 		});
 
-		it(`draws a fresh Pi in the coding app with no ?app= asked (${form})`, async () => {
+		it(`draws a fresh A-Pi in the coding app with no ?app= asked (${form})`, async () => {
 			const { page, pi } = await codingPage({ viewport }, ({ pi }) => ({ address: pathTo([pi]) }));
 			await waitFor(() => assert.equal(here(), at([pi])));
-			// The rail rooted at Pi (on a phone in its drawer).
+			// The rail rooted at A-Pi (on a phone in its drawer).
 			await openRail(page, viewport);
 			await present(`[data-coding-rail='${pi}']`);
 		});
 
-		it(`draws the places below Pi in the coding app with no ?app= asked (${form})`, async () => {
+		it(`draws the places below A-Pi in the coding app with no ?app= asked (${form})`, async () => {
 			const { pi, p3 } = await codingPage({ viewport }, ({ pi, p3 }) => ({ address: pathTo([pi, p3]) }));
 			await waitFor(() => assert.equal(here(), at([pi, p3])));
 			await present(`[data-coding-hosted] [data-coding-project='${p3}']`);
@@ -124,7 +124,7 @@ describe("the coding app's focus", () => {
 });
 
 describe("the coding app's main area", () => {
-	it("named by ?app= at home roots its rail at Pi, and hosts a thing's own view (desktop)", async () => {
+	it("named by ?app= at home roots its rail at A-Pi, and hosts a thing's own view (desktop)", async () => {
 		// The chrome's test card: a thing kind with views.
 		const { pi, p3, card } = await codingPage(
 			{ viewport: DESKTOP, facets: [{ name: "chrome-kinds", facet: chromeKinds }] },

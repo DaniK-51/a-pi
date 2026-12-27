@@ -1,5 +1,5 @@
 // `usePublicHref` (`src/things/public-href.ts`) in a page: `undefined` until `PublicBase` answered, then a
-// function making a link's `href` absolute: a path after the Pi's public base (a relay's page of the Pi keeps its own
+// function making a link's `href` absolute: a path after the A-Pi's public base (a relay's page of the A-Pi keeps its own
 // path), at the page's own origin where the answer is `null`; an absolute `href` (a framing host's link base) as it is,
 // either way.
 // roam-test: plugins test/plugins/relay-address
@@ -29,7 +29,7 @@ function shown(): string | null {
 
 describe("usePublicHref", () => {
 	it("answers nothing until the public base answered, then a path after that base", async () => {
-		// A relay's page of the Pi, under a path: the path goes after it, never in its place.
+		// A relay's page of the A-Pi, under a path: the path goes after it, never in its place.
 		const origin = "https://relay.test/pi/example/server";
 		const page = await componentPage({ builtIns: [] });
 		const relay = await page.host.get(RelayAddress, {}, context);
@@ -48,7 +48,7 @@ describe("usePublicHref", () => {
 		await waitFor(() => assert.equal(shown(), `${origin}${PATH} ${FRAMED}`));
 	});
 
-	it("makes a path the page's own address where the Pi names no public base", async () => {
+	it("makes a path the page's own address where the A-Pi names no public base", async () => {
 		const page = await componentPage({ builtIns: [] });
 		page.render(<Probe />);
 		await waitFor(() => assert.equal(shown(), `${location.origin}${PATH} ${FRAMED}`));

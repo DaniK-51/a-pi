@@ -90,7 +90,10 @@ describe("a-pi-ai's texts, site by site", () => {
 		assert.deepEqual(optionOf("Bearer token"), { kind: "theirs", text: "Bearer token" });
 		assert.deepEqual(noteOf("Finishing the sign-in…"), { kind: "theirs", text: "Finishing the sign-in…" });
 		assert.equal(
-			failureOf("Pi couldn't complete the server's sign-in. A pasted address must be the whole address.", "address"),
+			failureOf(
+				"A-Pi couldn't complete the server's sign-in. A pasted address must be the whole address.",
+				"address",
+			),
 			undefined,
 		);
 	});

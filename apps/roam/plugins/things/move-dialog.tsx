@@ -232,7 +232,7 @@ const NEEDS = ["needs"] as const;
 
 /**
  * One level of the destination picker, as rows (the folder picker's look): Up while the level has a parent, the level
- * itself as the first destination ("Move to Pi", ✓ while chosen), then its workspaces by name (a workspace's move:
+ * itself as the first destination ("Move to A-Pi", ✓ while chosen), then its workspaces by name (a workspace's move:
  * no leaf): one holding workspaces is gone into (›), any other chosen (✓).
  */
 function Level({
@@ -261,7 +261,7 @@ function Level({
 	const { t } = useMessages(page);
 	const icon = useKindIcon();
 	const names = useNames();
-	// No level yet: Pi's.
+	// No level yet: A-Pi's.
 	const held = useWorkspace(at ?? PI_WORKSPACE, LEVEL);
 	const ready = held.kind === "ready" ? held.held : undefined;
 	const info = ready?.data.info;

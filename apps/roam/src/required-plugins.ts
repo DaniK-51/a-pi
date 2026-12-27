@@ -1,4 +1,4 @@
-// The plugins Pi can't run without (target §21, "Required plugins"): the base's own (`BASE_REQUIRED`, derived from
+// The plugins A-Pi can't run without (target §21, "Required plugins"): the base's own (`BASE_REQUIRED`, derived from
 // what the base's jobs need; `test/required-plugins.test.ts` keeps it closed), the device policy's `required`, every
 // plugin of an admin's source, a test's own plugins, and what each of them requires, transitively. Judged in the
 // selection's hook at every discovery, before any plugin is evaluated: a required plugin missing, refused, denied or
@@ -182,7 +182,7 @@ function checked(
 	if (origin !== undefined && names.has(name))
 		return `${requiredText(name, why, set)}, which ${configSourceText(origin)} denies`;
 	const holder = held.chosen.get(name);
-	// An admin's required name counts only from Pi's shipped plugins or an admin's source, never an owner's copy.
+	// An admin's required name counts only from A-Pi's shipped plugins or an admin's source, never an owner's copy.
 	const source = holder === undefined ? undefined : rootSet.sourceOf(holder.candidate.plugin).kind;
 	if (holder === undefined || (why.kind === "admin" && source !== "shipped" && source !== "admin")) {
 		const refused = held.refused.get(name);
@@ -196,14 +196,14 @@ function checked(
 	const facets = holder.candidate.plugin.facets;
 	const missing = job?.facets.find((kind) => facets[kind] === undefined);
 	if (job !== undefined && missing !== undefined)
-		return `${name} has no ${missing} facet: Pi can't run without it (it ${job.job})`;
+		return `${name} has no ${missing} facet: A-Pi can't run without it (it ${job.job})`;
 	return undefined;
 }
 
-/** Why `name` is required, as a refusal opens: Pi's need, its seed's reason, or its chain back to the seed. */
+/** Why `name` is required, as a refusal opens: A-Pi's need, its seed's reason, or its chain back to the seed. */
 function requiredText(name: PluginName, why: RequiredWhy, set: ReadonlyMap<PluginName, RequiredWhy>): string {
 	const job = why.kind === "base" ? BASE_REQUIRED.get(name) : undefined;
-	if (job !== undefined) return `Pi can't run without ${name} (it ${job.job})`;
+	if (job !== undefined) return `A-Pi can't run without ${name} (it ${job.job})`;
 	if (why.kind !== "required_by") return `${name} (${seedReason(name, why)})`;
 	// The chain, rebuilt for the message only by following each parent back to the seed.
 	const chain: PluginName[] = [name];
@@ -220,7 +220,7 @@ function requiredText(name: PluginName, why: RequiredWhy, set: ReadonlyMap<Plugi
 function seedReason(name: PluginName, why: RequiredWhy): string {
 	switch (why.kind) {
 		case "base":
-			return BASE_REQUIRED.has(name) ? "Pi can't run without it" : "required by a test";
+			return BASE_REQUIRED.has(name) ? "A-Pi can't run without it" : "required by a test";
 		case "admin":
 			return `required by ${configSourceText(why.origin)}`;
 		case "admin_source":
@@ -274,7 +274,7 @@ function anyBaseListed(held: Holders, omitted: ReadonlySet<PluginName>): boolean
 	return false;
 }
 
-/** The shipped root lists none of Pi's plugins: its folder, and what discovery found wrong in it. */
+/** The shipped root lists none of A-Pi's plugins: its folder, and what discovery found wrong in it. */
 function shippedProblems(
 	snapshot: Pick<SelectionSnapshot, "discovery">,
 	rootSet: RequiredPlugins["rootSet"],
@@ -284,7 +284,7 @@ function shippedProblems(
 		.map(({ path, error }) => `${path}: ${error}`);
 	const folders = rootSet.roots.filter(({ origin }) => origin === "earendil").map(({ path }) => path);
 	return [
-		`the built-in plugins folder ${folders.join(", ")} lists none of Pi's plugins${reasons.length === 0 ? "" : `: ${reasons.join("; ")}`}`,
+		`the built-in plugins folder ${folders.join(", ")} lists none of A-Pi's plugins${reasons.length === 0 ? "" : `: ${reasons.join("; ")}`}`,
 	];
 }
 
@@ -336,8 +336,8 @@ export function requiredFailed(
 	const problems: string[] = [];
 	const lines: string[] = [];
 	for (const { plugin: path, error: thrown } of error.required) {
-		// Chord's report names a plugin it loaded: a plugin's name enters Pi Roam here.
-		const line = `${nameOf(path as PluginPath) ?? path} failed to start, and Pi can't run without it`;
+		// Chord's report names a plugin it loaded: a plugin's name enters A-Pi Roam here.
+		const line = `${nameOf(path as PluginPath) ?? path} failed to start, and A-Pi can't run without it`;
 		problems.push(line);
 		lines.push(`${line}: ${failureLines(thrown).join(" ")}`);
 	}

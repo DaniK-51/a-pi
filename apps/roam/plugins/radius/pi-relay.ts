@@ -1,8 +1,8 @@
-// The Radius plugin's `PiRelay` (`PiRelays`): which Pi a Radius server id names for this Pi's sign-in, for the desktop
-// apps' `pi-look-up`. A Pi's id at Radius is its server id, a UUID (the Pi makes its own, `remote.ts`). The relay knows
-// the Pis the sign-in's listing has, the owner's own and those shared with the owner, in any organization; listed
+// The Radius plugin's `PiRelay` (`PiRelays`): which A-Pi a Radius server id names for this A-Pi's sign-in, for the desktop
+// apps' `pi-look-up`. An A-Pi's id at Radius is its server id, a UUID (the A-Pi makes its own, `remote.ts`). The relay knows
+// the A-Pis the sign-in's listing has, the owner's own and those shared with the owner, in any organization; listed
 // twice, the first wins (the owner's own come first). An id the listing doesn't have (also while Radius offers the
-// account no Pi) is not known here: another relay may know it. Where Radius can't be asked, any UUID may be its own:
+// account no A-Pi) is not known here: another relay may know it. Where Radius can't be asked, any UUID may be its own:
 // signed out the answer is `signedOut`, and while the listing can't be read (unreachable, failing, an answer of another
 // shape) `unreachable`.
 
@@ -29,7 +29,7 @@ export function servePiRelay(host: FacetHost<PiRoamPrincipal>): void {
 				if (listing === undefined) return { kind: "unreachable", relay };
 				const listed = listing.kind === "pis" ? listing.pis.find(({ server }) => server === pi) : undefined;
 				if (listed === undefined) return undefined;
-				// As `radius-pis` names it (a Pi of the owner's own lists no organization: the sign-in's): the apps key
+				// As `radius-pis` names it (an A-Pi of the owner's own lists no organization: the sign-in's): the apps key
 				// their windows on these.
 				const organization = listed.organization?.id ?? signedIn.access.organization;
 				return { kind: "pi", relay, pi: { gateway: signedIn.access.gateway, organization, server: pi } };
@@ -39,7 +39,7 @@ export function servePiRelay(host: FacetHost<PiRoamPrincipal>): void {
 }
 
 /**
- * The sign-in's listing of Pis, `undefined` when Radius could not be asked: unreachable, or answering a failure or an
+ * The sign-in's listing of A-Pis, `undefined` when Radius could not be asked: unreachable, or answering a failure or an
  * answer of another shape. A cancelled ask stays cancelled.
  */
 async function listingOf(access: RadiusAccessValue, context: Context): Promise<PiListing | undefined> {

@@ -1,12 +1,12 @@
 // The coding tools' harness part (target §6), as the worker facet contributes it to `pi.harness.parts`, given
 // the coding tools an agent holds (real references, held as the session's worker on a server with the things plugin,
 // `kindServer`): nothing held gives nothing; the nearest held gives exactly Durable's tools it doesn't switch off, each
-// `direct`, with Durable's fields unchanged and no `scope`, read and bash within the thing's output limits; a nearer one (Override here) replaces Pi's whole, and a
-// tool built from Pi's before refuses its call; a switch flipped calls the part again (its `again`), `manage`'s too
+// `direct`, with Durable's fields unchanged and no `scope`, read and bash within the thing's output limits; a nearer one (Override here) replaces A-Pi's whole, and a
+// tool built from A-Pi's before refuses its call; a switch flipped calls the part again (its `again`), `manage`'s too
 // (withholding the kind's own tools while off, Durable's kept), and a rename doesn't; a call emitted before the refresh is refused, as is one on a reference denied or ended since; a call on a
 // reference loading again waits until it settles and runs only if it is live and granted then. Agents: a session's own
 // (Editor of it) read and use the tools but don't switch them; a setup agent (Admin above) switches them; a quiet
-// session holds none of Pi's until it shows them again.
+// session holds none of A-Pi's until it shows them again.
 
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
@@ -198,7 +198,7 @@ describe("the coding tools' harness part", () => {
 		});
 	});
 
-	it("gives the nearest alone: a session's own (Override here) replaces Pi's whole", async () => {
+	it("gives the nearest alone: a session's own (Override here) replaces A-Pi's whole", async () => {
 		const pi = await seeded(n);
 		await switchOff(n, pi, ["write"]);
 		const own = await n.thingIn(s1, "Own", { disabled: ["bash"] });
@@ -207,8 +207,8 @@ describe("the coding tools' harness part", () => {
 		);
 	});
 
-	// Astra, review round 1: a nearer thing made while Pi's reference stays live (held further up, still granting Use).
-	it("refuses a call from Pi's tools once a nearer coding tools thing applies, its reference still live", async () => {
+	// Astra, review round 1: a nearer thing made while A-Pi's reference stays live (held further up, still granting Use).
+	it("refuses a call from A-Pi's tools once a nearer coding tools thing applies, its reference still live", async () => {
 		const pi = await seeded(n);
 		await giving([pi], async (before, _ctx, [old]) => {
 			const own = await n.thingIn(s1, "Own", { disabled: ["read"] });
@@ -219,7 +219,7 @@ describe("the coding tools' harness part", () => {
 				await assert.rejects(
 					run(before, "write", { path: "a.txt", content: "x" }),
 					/no longer in effect/,
-					"Pi's tools refused once a nearer one applies",
+					"A-Pi's tools refused once a nearer one applies",
 				);
 				await assert.rejects(readFile(join(folder, "a.txt")), { code: "ENOENT" });
 				await run(now, "write", { path: "a.txt", content: "x" });
@@ -227,7 +227,7 @@ describe("the coding tools' harness part", () => {
 		});
 	});
 
-	it("gives a quiet session none of Pi's coding tools, and them again once it shows them", async () => {
+	it("gives a quiet session none of A-Pi's coding tools, and them again once it shows them", async () => {
 		const pi = await seeded(n);
 		await n.things.setDefaults({ workspace: s1, showsThings: false }, context);
 		await refused(giving([pi], async () => {}));
@@ -247,7 +247,7 @@ describe("the coding tools' harness part", () => {
 		const own = await n.thingIn(s1, "Own", { disabled: [] });
 		const worker: PiRoamPrincipal = { kind: "worker", session: S1 };
 		assert.deepEqual(await n.granted(worker, s1, own), ["disabled", "maxBytes", "maxLines", "read", "use"]);
-		// A setup agent: session s2's agents with Admin at Pi.
+		// A setup agent: session s2's agents with Admin at A-Pi.
 		const S2 = ids.session("s2");
 		await n.workspace(S2);
 		await n.role(n.pi, n.pi, { kind: "agent", session: S2 }, "admin");

@@ -187,7 +187,7 @@ const AccountCatalogs = providersPlugin.table("account-catalogs", {
 	key: ["provider"],
 });
 
-/** This Pi's device id (`device`), one row (`slot` `"pi"`), made by the first sign-in that needs it. */
+/** This A-Pi's device id (`device`), one row (`slot` `"pi"`), made by the first sign-in that needs it. */
 const Device = providersPlugin.table("device", {
 	version: 1,
 	columns: { slot: str(), device: DeviceId },
@@ -693,7 +693,7 @@ export function serveModelProviderStore(host: FacetHost<PiRoamPrincipal>): void 
 			};
 			/**
 			 * Model provider `provider`'s credential at `token`, for a restore's carry-over; `undefined` when it can't be
-			 * used here: missing, unreadable, no longer bound, or sealed with a key this machine lacks (a restored Pi's).
+			 * used here: missing, unreadable, no longer bound, or sealed with a key this machine lacks (a restored A-Pi's).
 			 */
 			const readable = async (provider: ProviderId, token: string, context: Context) => {
 				try {
@@ -980,7 +980,7 @@ export function serveModelProviderStore(host: FacetHost<PiRoamPrincipal>): void 
 					self.tx(async (tx) => {
 						const found = await tx.get(device, { slot: PI_SLOT });
 						if (found !== undefined) return found.device;
-						// A new device id, made here once per Pi.
+						// A new device id, made here once per A-Pi.
 						const made = uuidv7() as DeviceId;
 						tx.put(device, { slot: PI_SLOT, device: made });
 						return made;
@@ -1002,12 +1002,12 @@ export function serveModelProviderStore(host: FacetHost<PiRoamPrincipal>): void 
 					return found;
 				},
 				placeOf: async ({ providerType, credential, signedFor, among }, ctx) => {
-					// `logins` of the old Pi answered it: a credential its vault held, so a-pi-ai's (the carry-over sealed it
+					// `logins` of the old A-Pi answered it: a credential its vault held, so a-pi-ai's (the carry-over sealed it
 					// on the way, the schema only says JSON).
 					const carried = credential as Credential;
 					const wanted = new Set(among);
 					let place: LoginPlace = { kind: "none" };
-					// The whole table, in key order: a Pi's model providers are few, and none is indexed by provider type.
+					// The whole table, in key order: an A-Pi's model providers are few, and none is indexed by provider type.
 					for await (const row of rows.rows(query(Rows), ctx)) {
 						if (row.providerType !== providerType || !wanted.has(row.provider)) continue;
 						// A key of another source (an owner's value) works whatever a stored credential could: never replaced.

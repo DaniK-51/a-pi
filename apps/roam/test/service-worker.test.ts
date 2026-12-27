@@ -1,4 +1,4 @@
-// Pi Roam's service worker (`src/web/public/sw.js`), its rules case by case, the real script in a scope of its own
+// A-Pi Roam's service worker (`src/web/public/sw.js`), its rules case by case, the real script in a scope of its own
 // (`test/worker-scope.ts`: in-memory caches, a network and a clock the case moves):
 // - an app page comes from the network; the kept page answers when the network fails or is slower than 3 s, and the
 //   network's page is still kept; with none kept a failure stays a network error;
@@ -10,7 +10,7 @@
 // - keeping a page keeps the web surface's files it names in its version's cache, each fetched once;
 // - the web surface's files come from the cache first, a miss kept; the base hash is the network's;
 // - the caches of the newest two versions stay;
-// - the page's own stylesheets and fonts (Pi Roam only) come from the network, the last copy kept; that copy offline; a
+// - the page's own stylesheets and fonts (A-Pi Roam only) come from the network, the last copy kept; that copy offline; a
 //   failed write changes no answer;
 // - install takes over at once and keeps the page and the stylesheets it links, waiting for all of them though one
 //   fails (a stylesheet, or the page's files); activate claims the open pages and drops the caches kept under the
@@ -227,7 +227,7 @@ describe("the web surface's files", () => {
 	});
 });
 
-describe("the page's own stylesheets and fonts (Pi Roam only)", () => {
+describe("the page's own stylesheets and fonts (A-Pi Roam only)", () => {
 	it("come from the network, the last copy kept; that copy when the network fails", async () => {
 		const font = "/fonts/elanor/files/NiphraSans-latin.woff2";
 		sw.answer(font, file("font v1", "font/woff2"));

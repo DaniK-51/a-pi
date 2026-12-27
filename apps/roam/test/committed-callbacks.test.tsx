@@ -169,7 +169,7 @@ describe("a host kept mounted from one target to the next", () => {
 		const pi = ids.workspace("pi");
 		function Host({ at }: { readonly at: WorkspaceId }) {
 			const path: readonly PathRow[] = [
-				{ workspace: pi, kind: PI_KIND, name: "Pi", present: true, opensWith: null },
+				{ workspace: pi, kind: PI_KIND, name: "A-Pi", present: true, opensWith: null },
 				{ workspace: at, kind: PI_KIND, name: at, present: true, opensWith: null },
 			];
 			const onPiece = usePageStep(

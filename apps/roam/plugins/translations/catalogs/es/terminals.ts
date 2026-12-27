@@ -46,7 +46,7 @@ export const catalog = {
 		running: "En ejecución",
 		watching: "Solo lectura",
 		watchingWhy: "Solo quien puede editar esta sesión puede escribir en sus terminales.",
-		noKept: "Ningún terminal de este Pi se ejecuta en este equipo.",
+		noKept: "Ningún terminal de este A-Pi se ejecuta en este equipo.",
 		keptInSessions: "Terminales en sesiones",
 		keptLost: "Terminales sin sesión",
 		keptUnnamed: "Un terminal",

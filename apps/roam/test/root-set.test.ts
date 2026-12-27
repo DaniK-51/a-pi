@@ -153,7 +153,7 @@ describe("the roots", () => {
 		]);
 	});
 
-	it("give a test server's one owner root the Pi's own layer", () => {
+	it("give a test server's one owner root the A-Pi's own layer", () => {
 		const { list } = sourcesList([]);
 		const set = rootSetOf(input(NO_PLUGIN_POLICY, list, { ownRoots: ["/data/plugins"] }));
 		assert.deepEqual(set.roots.at(-1), {
@@ -360,7 +360,7 @@ describe("resolve", () => {
 		);
 	});
 
-	it("takes the owner's two roots at one folder as one stack's, the Pi's own first", async (t) => {
+	it("takes the owner's two roots at one folder as one stack's, the A-Pi's own first", async (t) => {
 		const own = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-root-set-")));
 		t.after(() => rm(own, { recursive: true, force: true }));
 		const shared = join(own, "shared");

@@ -1,6 +1,6 @@
 // This device's agent through the daemon's command line (`agent-cli.ts`), on a stand-in daemon (`a-pi-env-stand-in.ts`):
 // `status` is read and checked; an enrolling install hands the code on stdin only, with the gateway, the name and the
-// Pi's `managedBy`, and answers its notes; an upgrade is `install` alone; each way to uninstall passes its flags; a
+// A-Pi's `managedBy`, and answers its notes; an upgrade is `install` alone; each way to uninstall passes its flags; a
 // command that fails rejects with a-pi-env's own words; an answer that isn't JSON of the expected shape is a problem;
 // `--version` gives the version alone.
 
@@ -33,7 +33,7 @@ describe("the agent's command line", { skip: SKIP }, () => {
 		assert.equal(status.serverId, null);
 	});
 
-	it("enrolls with the code on stdin only, the gateway, the name and the Pi's managedBy, answering the notes", async () => {
+	it("enrolls with the code on stdin only, the gateway, the name and the A-Pi's managedBy, answering the notes", async () => {
 		const cli = agentCli(daemonOf(standIn));
 		const installed = await cli.enroll(
 			{ code: "code-7", gateway: "https://radius.example", name: "studio" },

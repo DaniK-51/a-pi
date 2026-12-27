@@ -1,4 +1,4 @@
-// "Sign in another device" (`device-link-panel.tsx`) in a page of its own on the real server, the Pi's host name (the
+// "Sign in another device" (`device-link-panel.tsx`) in a page of its own on the real server, the A-Pi's host name (the
 // public address's) the case's:
 // what a link does and the button, or, opened to show one, a link made at once, one call; a press asks for a link at
 // the page's origin and shows it in a field with Copy, until when it works and its QR code, then offers a new one,
@@ -23,13 +23,13 @@ import type { DeviceLinkStart } from "../contract.web.ts";
 import { DeviceLinkPanel } from "../device-link-panel.tsx";
 import { messages } from "../messages.ts";
 
-/** The Pi's host name where it has one: links open from anywhere. */
+/** The A-Pi's host name where it has one: links open from anywhere. */
 const HOST = "pi.example.com";
 
 /** A one-time link at `origin`. */
 const linkAt = (origin: string) => new RegExp(`^${origin.replaceAll(".", "\\.")}/_pi-roam/sign-in/link/?#.+`);
 
-/** The panel, opening as `start` says, on a Pi with a host name unless `hosted` is false. */
+/** The panel, opening as `start` says, on an A-Pi with a host name unless `hosted` is false. */
 async function opened({
 	start,
 	hosted = true,
@@ -113,7 +113,7 @@ describe("Sign in another device", () => {
 
 	it("takes an expired link away, saying so", async (t) => {
 		const page = await opened();
-		// This device's clock is a quarter of an hour ahead of the Pi's: past the ten minutes a link works.
+		// This device's clock is a quarter of an hour ahead of the A-Pi's: past the ten minutes a link works.
 		const now = Date.now.bind(Date);
 		t.mock.method(Date, "now", () => now() + 15 * 60_000);
 		await page.user.click(page.screen.getByRole("button", { name: "Sign in another device" }));
@@ -124,7 +124,7 @@ describe("Sign in another device", () => {
 
 	it("shows a refusal's words under the button", async () => {
 		const page = await opened();
-		// What the server says to a page a relay serves on a Pi with no host name (`device-link.test.ts`).
+		// What the server says to a page a relay serves on an A-Pi with no host name (`device-link.test.ts`).
 		const refusal = invalid("args", "sign-in: no address", { message: messages.message("linkNoAddress") });
 		page.calls.refuse(MySignIns, "linkDevice", refusal);
 		await page.user.click(page.screen.getByRole("button", { name: "Sign in another device" }));

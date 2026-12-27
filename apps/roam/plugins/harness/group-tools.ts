@@ -136,7 +136,7 @@ function groupTool() {
 			name: described(str(), "Its name."),
 			managedBy: described(
 				ManagedBy,
-				"Who changes it: a place (`workspace`: Share there), Pi's owners (`people`), or a provider or plugin " +
+				"Who changes it: a place (`workspace`: Share there), A-Pi's owners (`people`), or a provider or plugin " +
 					"syncing it (no tool changes those).",
 			),
 			members: arr(

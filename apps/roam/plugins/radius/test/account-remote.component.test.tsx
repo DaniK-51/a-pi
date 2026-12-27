@@ -2,9 +2,9 @@
 // to a fake relay, below its sign-in in Settings → Radius:
 // refused by Radius (403, as the remote link reports it: `remoteNotEnabled`, "Radius answered 403"), the switch the
 // owner turned on shows the status offline, trying again, and why in a notice; an Admin who is no owner reads the switch
-// and the status and may not turn it. The owner names the Pi at Radius in place (Enter or Save; Save stays visible).
+// and the status and may not turn it. The owner names the A-Pi at Radius in place (Enter or Save; Save stays visible).
 // Validation counts code points after normalizing the line; emptied, the device's name stands as the placeholder.
-// An Admin who is no owner reads the name. The owner turning it on and off against the relay, online with the Pi's page at
+// An Admin who is no owner reads the name. The owner turning it on and off against the relay, online with the A-Pi's page at
 // Radius, in a browser on the real server: `account-remote.test.ts` (ERNDL-1768).
 // roam-test: server plugins/radius/test/relay-fixture.ts
 
@@ -19,7 +19,7 @@ import { deviceName, relayRefuses, signedIn } from "./relay-case.node.ts";
 /** The remote access switch. */
 const SWITCH = "[data-radius-remote]";
 
-/** The Pi's name at Radius: the owner's field, or the row anyone else reads. */
+/** The A-Pi's name at Radius: the owner's field, or the row anyone else reads. */
 const NAME = "[data-radius-remote-name]";
 
 /** The name's Save. */
@@ -40,7 +40,7 @@ async function opened() {
 }
 
 describe("the Radius thing's remote access", () => {
-	it("shows why Radius refused this Pi while it is offline, trying again", async () => {
+	it("shows why Radius refused this A-Pi while it is offline, trying again", async () => {
 		await relayRefuses(403);
 		const { page } = await opened();
 		await page.user.click(await present(SWITCH));
@@ -52,7 +52,7 @@ describe("the Radius thing's remote access", () => {
 		assert.deepEqual(callsOf(page), [{ method: "setRemote", args: { on: true } }], "one turn on");
 	});
 
-	it("lets the owner name the Pi at Radius, and go back to the device's name", async () => {
+	it("lets the owner name the A-Pi at Radius, and go back to the device's name", async () => {
 		const { page, field, save } = await opened();
 		assert.equal(field.value, "", "no name given");
 		assert.equal(field.placeholder, await deviceName(), "the device's name stands");
@@ -98,7 +98,7 @@ describe("the Radius thing's remote access", () => {
 
 	it("validates the name before submitting and keeps a failed edit for retry", async () => {
 		const { page, field, save } = await opened();
-		page.calls.refuse(RadiusAccount.contract, "setRemoteName", new Error("Could not rename this Pi."));
+		page.calls.refuse(RadiusAccount.contract, "setRemoteName", new Error("Could not rename this A-Pi."));
 		await page.user.type(field, "a".repeat(MAX_REMOTE_NAME_LENGTH + 1));
 		await page.user.keyboard("{Enter}");
 		assert.ok(save.disabled);
@@ -107,7 +107,7 @@ describe("the Radius thing's remote access", () => {
 		await page.user.clear(field);
 		await page.user.type(field, "Desk");
 		await page.user.keyboard("{Enter}");
-		await page.screen.findByText("Could not rename this Pi.");
+		await page.screen.findByText("Could not rename this A-Pi.");
 		assert.equal(field.value, "Desk");
 		assert.ok(!save.disabled);
 		await page.user.click(save);

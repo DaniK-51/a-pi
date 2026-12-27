@@ -18,7 +18,7 @@ export const catalog = {
 		loading: "Cargando…",
 		refresh: "Actualizar",
 		nowhere: "Esta conversación no trabaja en ninguna carpeta, así que no tiene cambios que mostrar.",
-		noRepository: (folder: string) => `${folder} no está en ningún repositorio que este Pi pueda leer.`,
+		noRepository: (folder: string) => `${folder} no está en ningún repositorio que este A-Pi pueda leer.`,
 		noBackend: "No hay ningún complemento de control de versiones activado: activa Git en Complementos.",
 		branchBase: (base: string) => `→ ${base}`,
 		detached: "Desacoplado",

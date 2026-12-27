@@ -1,5 +1,5 @@
-// Pi Roam's judgement of the plugins discovery found (`src/plugin-selection.ts`): the rules in their order (a single
-// file, no manifest, a bad one, a reserved name, the Pi's own copy shadowing the shared one, a duplicate, a maker
+// A-Pi Roam's judgement of the plugins discovery found (`src/plugin-selection.ts`): the rules in their order (a single
+// file, no manifest, a bad one, a reserved name, the A-Pi's own copy shadowing the shared one, a duplicate, a maker
 // naming another plugin, another bad field), a copied built-in reading "reserved" and a renamed one the maker's
 // mismatch; duplicates refused in every order; a folder whose manifest can't be read keeping its last claim while it is
 // found; roots matched by their real paths, a missing one matched once made, a plugin under none never taken for
@@ -109,14 +109,14 @@ describe("the rules, in order", () => {
 	it("reads a copied built-in as reserved before its missing version, a renamed one as the maker's mismatch", () => {
 		const copied = { name: "pi.notes", title: "Notes", description: "Notebooks." };
 		assert.deepEqual(verdicts([candidate("my-notes", { manifest: copied, maker: "pi.notes" })]), [
-			`refused: plugin.json: "pi.notes" is reserved for Pi Roam's shipped plugins: name it after yourself (acme.notes)`,
+			`refused: plugin.json: "pi.notes" is reserved for A-Pi Roam's shipped plugins: name it after yourself (acme.notes)`,
 		]);
 		const renamed = { ...copied, name: "ana.notes" };
 		assert.deepEqual(verdicts([candidate("my-notes", { manifest: renamed, maker: "pi.notes" })]), [
 			'refused: plugin.ts names "pi.notes", plugin.json "ana.notes": make them the same',
 		]);
 		assert.deepEqual(verdicts([candidate("my-notes", { manifest: renamed, maker: "ana.notes" })]), [
-			"refused: plugin.json: version: missing (every plugin outside Pi Roam's own has one)",
+			"refused: plugin.json: version: missing (every plugin outside A-Pi Roam's own has one)",
 		]);
 		assert.deepEqual(
 			verdicts([candidate("my-notes", { manifest: { ...renamed, version: "0.1.0" }, maker: "ana.notes" })]),
@@ -202,13 +202,13 @@ describe("duplicates", () => {
 			]),
 			[
 				"chosen",
-				`refused: plugin.json: "pi.notes" is reserved for Pi Roam's shipped plugins: name it after yourself (acme.notes)`,
+				`refused: plugin.json: "pi.notes" is reserved for A-Pi Roam's shipped plugins: name it after yourself (acme.notes)`,
 			],
 		);
 	});
 });
 
-describe("specificity: the Pi's own copy over the shared one", () => {
+describe("specificity: the A-Pi's own copy over the shared one", () => {
 	const polls = { name: "acme.polls", version: "1.0.0", title: "Polls", description: "x" };
 
 	it("shadows the shared copy, never a problem or a refusal, and the own one is chosen", () => {

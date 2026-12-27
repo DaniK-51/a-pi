@@ -1,4 +1,4 @@
-// Every source file of Pi Roam starts with a comment that says what it is for (`plugins.md`, "The shared rules"): a
+// Every source file of A-Pi Roam starts with a comment that says what it is for (`plugins.md`, "The shared rules"): a
 // file read alone is understandable from its first line. Package manifests and stylesheets are not source in this
 // sense.
 
@@ -8,10 +8,10 @@ import { join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
-/** Pi Roam's root. */
+/** A-Pi Roam's root. */
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 
-/** Every `.ts` and `.tsx` file under Pi Roam's sources, tests and benches, outside `node_modules` and `dist`. */
+/** Every `.ts` and `.tsx` file under A-Pi Roam's sources, tests and benches, outside `node_modules` and `dist`. */
 async function sources(): Promise<string[]> {
 	const found: string[] = [];
 	for (const top of ["src", "plugins", "test", "bench", "scripts"]) {

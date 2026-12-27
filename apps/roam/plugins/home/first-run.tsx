@@ -1,4 +1,4 @@
-// The first run (`FirstRun`): a new Pi's Home until the person leaves it. It opens with the choice open, Coding asking:
+// The first run (`FirstRun`): a new A-Pi's Home until the person leaves it. It opens with the choice open, Coding asking:
 // the hero, then the map: the apps (Coding, then the other plugins' tiles, such as the onboarding's Show me around, two
 // across; Coding alone without any), Global's things as a floor under them with the slot of
 // the thing being added and its caption, a dashed line from Coding into the slot; beside the map the act, the
@@ -9,7 +9,7 @@
 // a key or a press while the parts come in, brings them in together at once (`brisk`). A sign-in finished lands the
 // provider: its mark flies from its card into the slot (on a phone it appears there), Global's things light ring by
 // ring (those not in effect muted), the live wire runs to Coding and its icon lights; the act becomes Connected (the
-// providers in Pi, Add more providers, Continue), whose Continue shows Global's Session defaults, with Continue into Coding. Pressing a lit app (or Continue) opens it, growing out of its tile. On phones
+// providers in A-Pi, Add more providers, Continue), whose Continue shows Global's Session defaults, with Continue into Coding. Pressing a lit app (or Continue) opens it, growing out of its tile. On phones
 // the act is a drawer: Coding's tile reopens the choice, buttons reopen the act or open the returning Home's Models.
 // Each moment is a script over the view (`useScript`), so a later one ends it. The tiles after Coding come from other
 // plugins (`useHomeTiles`): lit from the start and wired to nothing (they need no provider: Show me around's tour
@@ -162,7 +162,7 @@ export function FirstRun({ pi, things, providers, radius, entrance, mode = "firs
 	const live = useLive({ narrow, providers });
 	// The tiles after Coding, other plugins' (the onboarding's Show me around), lit and open at once; none: Coding alone.
 	const others = useHomeTiles();
-	// The models are read once a provider is in Pi (how many it brought, Session defaults' rows), never before.
+	// The models are read once a provider is in A-Pi (how many it brought, Session defaults' rows), never before.
 	const offered = useSessionModels(providers.length > 0 ? pi : undefined, "new");
 	const models =
 		offered.kind === "ready" && providers.length > 0

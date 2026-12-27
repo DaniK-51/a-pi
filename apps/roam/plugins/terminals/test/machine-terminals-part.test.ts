@@ -53,7 +53,7 @@ describe("a kept terminal's session the reader can't see", { skip: BROWSER_SKIP 
 				{
 					plugins: [TEST_MODEL_PROVIDER],
 					viewport: DESKTOP,
-					// A Visitor who may use This device (present at Pi) but has None on the project the kept terminal's
+					// A Visitor who may use This device (present at A-Pi) but has None on the project the kept terminal's
 					// session is in.
 					as: async (server, ctx) => {
 						const store = await thingsStore(server.host, ctx);
@@ -123,7 +123,7 @@ describe("a kept terminal's session the reader can't see", { skip: BROWSER_SKIP 
 			assert.equal(locates.filter((hold) => hold.params.includes(hidden)).length, 0, "no Locate for the session");
 			assert.deepEqual(page.browser.errors, []);
 		} finally {
-			// The page and its server, then this Pi's kept terminals (testing.md, rule 10).
+			// The page and its server, then this A-Pi's kept terminals (testing.md, rule 10).
 			if (pi !== undefined) await closeTerminalTest(pi, ...(page === undefined ? [] : [page]));
 			await rm(dir, { recursive: true, force: true });
 		}

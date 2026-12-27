@@ -1,7 +1,7 @@
-// A person's own link to Radius (`MyRadiusLink`, `my-link.ts`) on Pi Roam's server at Radius's own gateway: none
+// A person's own link to Radius (`MyRadiusLink`, `my-link.ts`) on A-Pi Roam's server at Radius's own gateway: none
 // without a Radius identity, linked once a Radius user's identity (`rosterProvider`) or the owner's through Radius
 // (`RemoteOwnerSignIn`) is theirs, live, its account's settings at Radius's shell (`<shell>/account`); none for another
-// provider's identity or another person's; at a gateway whose shell the Pi doesn't know, linked without an address; a
+// provider's identity or another person's; at a gateway whose shell the A-Pi doesn't know, linked without an address; a
 // caller who is no person refused. One server for the file: every case makes people of its own.
 
 import { after, before, describe, it } from "node:test";
@@ -82,7 +82,7 @@ describe("a person's own link to Radius", () => {
 		await linkOf(ben, none);
 	});
 
-	it("is linked without an address at a gateway whose shell the Pi doesn't know", async () => {
+	it("is linked without an address at a gateway whose shell the A-Pi doesn't know", async () => {
 		const dee = await person(t, { name: "Dee" }, context);
 		const gateway = "https://gateway.test";
 		await identify(rosterProvider(gateway), "user-dee", dee.person);

@@ -1,6 +1,6 @@
 // A source's target fetched into an owned copy and checked without running anything of it: the preview before trust
 // (target §21, "Plugin sources"). The fetch ends before anything reads the copy; the walk accepts it (regular files and
-// folders only, bounded); only then does discovery read it, and Pi Roam its manifests, makers and package files.
+// folders only, bounded); only then does discovery read it, and A-Pi Roam its manifests, makers and package files.
 // Nothing of the package runs and no dependency is installed: that happens once the owner confirmed (`submit`).
 
 import { lstat, mkdir, readdir, readFile, realpath, rm, stat, writeFile } from "node:fs/promises";
@@ -67,7 +67,7 @@ export type Staged = {
 	/** Its copy's id in the copies folder; none for a folder source. */
 	readonly copy: string | undefined;
 	readonly plugins: readonly StagedPlugin[];
-	/** Each package's Pi Roam peer range as declared (none: undefined), checked again when it is published. */
+	/** Each package's A-Pi Roam peer range as declared (none: undefined), checked again when it is published. */
 	readonly peers: readonly { readonly package: string; readonly range: string | undefined }[];
 	/** The plugins its plugins require that are off now: what its install may turn on. */
 	readonly offered: readonly PluginName[];
@@ -86,9 +86,9 @@ export type StageResult =
 	| { readonly kind: "refused"; readonly why: string }
 	| { readonly kind: "failed"; readonly why: string };
 
-/** What a staging reads of the running Pi. */
+/** What a staging reads of the running A-Pi. */
 export type StagingContext = {
-	/** The running Pi Roam's version, which a package's Pi Roam peer range must admit. */
+	/** The running A-Pi Roam's version, which a package's A-Pi Roam peer range must admit. */
 	readonly version: string;
 	/** The app's facet kinds. */
 	readonly kinds: readonly string[];
@@ -96,7 +96,7 @@ export type StagingContext = {
 	readonly hostPackages: ReadonlySet<string>;
 	/** The copies folder (`<data>/plugin-copies`). */
 	readonly copies: string;
-	/** How npm runs (`[node, npm-cli.js]`); undefined where this Pi Roam has no npm. */
+	/** How npm runs (`[node, npm-cli.js]`); undefined where this A-Pi Roam has no npm. */
 	readonly npm: readonly string[] | undefined;
 	/** The real paths of every plugin root, and of every plugin discovered now. */
 	readonly roots: readonly string[];
@@ -133,7 +133,7 @@ const PACKAGE_JSON_MAX = 1024 * 1024;
 
 /**
  * Resolves and fetches `request` (lossless text; exactly `target` when given: a recorded artifact), then checks it,
- * against the running Pi: nothing of it runs and no dependency is installed. A folder source is read in place. A
+ * against the running A-Pi: nothing of it runs and no dependency is installed. A folder source is read in place. A
  * refusal or failure leaves no copy.
  */
 export async function stage(
@@ -239,7 +239,7 @@ async function stageNpm(
 ): Promise<Staged> {
 	const { pi, context } = at;
 	const npm = pi.npm;
-	if (npm === undefined) throw new Refusal("npm isn't available to this Pi");
+	if (npm === undefined) throw new Refusal("npm isn't available to this A-Pi");
 	await requireTool("tar", pi, context);
 	const version = recorded ?? (spec.want.kind === "version" ? spec.want.version : await resolveNpm(at, spec, npm));
 	const dir = await newCopy(at);
@@ -259,7 +259,7 @@ async function stageNpm(
 	return finish(at, dir, { kind: "npm", name: spec.name, version }, "installed");
 }
 
-/** The newest version `npm view` offers within the source's want whose Pi Roam peer range admits this Pi Roam. */
+/** The newest version `npm view` offers within the source's want whose A-Pi Roam peer range admits this A-Pi Roam. */
 async function resolveNpm(
 	at: Staging,
 	spec: Extract<SourceSpec, { kind: "npm" }>,
@@ -272,7 +272,9 @@ async function resolveNpm(
 	if (fitting !== undefined) return fitting.version;
 	const [newest] = candidates;
 	if (newest === undefined) throw new Refusal(`no version matches ${npmViewWant(spec.want)}`);
-	throw new Refusal(`${newest.version} needs Pi Roam ${offerNeeds(newest, at.pi.version)}; this is ${at.pi.version}`);
+	throw new Refusal(
+		`${newest.version} needs A-Pi Roam ${offerNeeds(newest, at.pi.version)}; this is ${at.pi.version}`,
+	);
 }
 
 /** A git source: its ref resolved exactly (or the recorded commit), fetched at it and checked out, walked, read. */
@@ -421,7 +423,7 @@ function within(dir: string, path: string): boolean {
 }
 
 /**
- * Makes a new copy folder for `at`, marked as Pi Roam's before anything is fetched; answers its repository's folder.
+ * Makes a new copy folder for `at`, marked as A-Pi Roam's before anything is fetched; answers its repository's folder.
  */
 async function newCopy(at: Staging): Promise<string> {
 	const id = uuidv7();
@@ -440,7 +442,7 @@ function withDeadline(ms: number, context: Context): Context {
 }
 
 /**
- * A fetch's failure as Pi Roam tells it: an npm package over the bound refused; else a failed command, its text for the
+ * A fetch's failure as A-Pi Roam tells it: an npm package over the bound refused; else a failed command, its text for the
  * log.
  */
 function fetchFailure(error: unknown, what: string, context: Context): Error {
@@ -570,7 +572,7 @@ async function readPlugin(
 	const { manifest } = read;
 	warnings.push(...read.warnings.map((warning) => `${shown}: plugin.json: ${warning}`));
 	if (reservedName(manifest.name))
-		throw new Refusal(`${shown}: ${manifest.name} is a name reserved for Pi Roam's shipped plugins`);
+		throw new Refusal(`${shown}: ${manifest.name} is a name reserved for A-Pi Roam's shipped plugins`);
 	const maker = await readPluginFile(location, { kind: "maker" }, at.context);
 	if (maker.kind === "text") {
 		const declared = pluginTsName(maker.text);
@@ -602,8 +604,8 @@ function plainText(text: string): string {
 }
 
 /**
- * The packages of `plugins` read (once each): no host package in `dependencies` or `optionalDependencies`, a Pi Roam
- * peer range that admits this Pi Roam (none: a warning), at every install top too; answers the peers, whether a package
+ * The packages of `plugins` read (once each): no host package in `dependencies` or `optionalDependencies`, an A-Pi Roam
+ * peer range that admits this A-Pi Roam (none: a warning), at every install top too; answers the peers, whether a package
  * declares external modules, and the install tops.
  */
 async function readPackages(
@@ -628,7 +630,7 @@ async function readPackages(
 		if (typeof range === "object") throw new Refusal(`${name}: ${range.why}`);
 		if (range === undefined) warnings.push(`${name} declares no ${PI_ROAM_PACKAGE} peer range`);
 		else if (!peerRangeFits(range, at.pi.version)) {
-			throw new Refusal(`${name} needs Pi Roam ${range}; this is ${at.pi.version}`);
+			throw new Refusal(`${name} needs A-Pi Roam ${range}; this is ${at.pi.version}`);
 		}
 		peers.push({ package: name, range });
 	}

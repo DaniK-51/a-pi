@@ -1,5 +1,5 @@
-// Pi's session defaults from the config files (target §4 "Device policy: a seeded kind's values and locks"; the
-// defaults kind's `policy.value`): `pi.json`'s `kinds["pi.sessions.defaults"].value` sets Pi's defaults thing, field by
+// A-Pi's session defaults from the config files (target §4 "Device policy: a seeded kind's values and locks"; the
+// defaults kind's `policy.value`): `pi.json`'s `kinds["pi.sessions.defaults"].value` sets A-Pi's defaults thing, field by
 // field, pushed when the file's field changes. A file names the model's provider and a location's machine by id or by
 // key (`{ "thing": "pi.providers.anthropic:anthropic" }`, `{ "thing": "pi.environments.this-device" }`); `convert`
 // resolves the key (a seeded thing not made yet: waiting on it) and places a folder on its machine, so the stored form

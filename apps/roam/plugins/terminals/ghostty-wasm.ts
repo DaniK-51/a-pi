@@ -1,6 +1,6 @@
 // libghostty-vt for the server's headless terminals: the plugin's own wasm (`vendor/ghostty`), read from its folder.
 // A server build can't import a `.wasm` (only a page's build makes it an asset), so the file is found through Chord's
-// `pluginFile`, the one name of Chord's plugin runtime a Pi Roam facet imports: it is bound to each plugin's own folder
+// `pluginFile`, the one name of Chord's plugin runtime an A-Pi Roam facet imports: it is bound to each plugin's own folder
 // by the facet's loader, so no `/v1` module can pass it on.
 
 import { readFile } from "node:fs/promises";

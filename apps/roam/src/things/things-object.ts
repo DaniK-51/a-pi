@@ -52,7 +52,7 @@ export function serveThingsObjects(host: FacetHost<PiRoamPrincipal>): void {
 			make: async (args, ctx) => ({ thing: await store.make(args, ctx) }),
 			makeWorkspace: async (args, ctx) => ({ workspace: await store.makeWorkspace(args, ctx) }),
 			remove: async ({ thing, kept }, ctx) => {
-				// A keeper's removal: one write in Pi, where a kept thing lives; its check refuses a thing no longer the
+				// A keeper's removal: one write in A-Pi, where a kept thing lives; its check refuses a thing no longer the
 				// keeper's from its file, one gone meanwhile included (`keptChanged`).
 				if (kept !== undefined) {
 					await store.remove({ workspace: await store.pi({}, ctx), thing, kept }, ctx);
@@ -162,7 +162,7 @@ type MakeArgs<I> = {
  * checked against the kind's schema in the store too (`checkValue`): the types serve the author, the check the wire.
  * With `key`, a thing the code keeps: its id derives from the key (`thingIdFor`), the same after a delete and a make
  * again; a live one of that id is answered and nothing made. With `fixed: true`, a new thing fixed from its first
- * commit, only in Pi and without a key. With `kept` (with a key, in Pi), a thing kept from a config file (see
+ * commit, only in A-Pi and without a key. With `kept` (with a key, in A-Pi), a thing kept from a config file (see
  * `Things.make`): its kind's `making` gets it. With `prepared`, for a kind whose things run something, its input as
  * already prepared elsewhere (a keeper's placed entry): checked against the kind's `prepared` schema, used instead of
  * its `prepare`.
@@ -184,7 +184,7 @@ export async function makeThing<C extends Contract, I, F>(
 }
 
 /**
- * The id of the thing of kind `Kind` that server code keeps under `key` (`makeThing`'s `key`) in the Pi whose id is
+ * The id of the thing of kind `Kind` that server code keeps under `key` (`makeThing`'s `key`) in the A-Pi whose id is
  * `pi` (`Things.pi`), made or not.
  */
 export function thingIdFor<C extends Contract, I, F>(
@@ -197,7 +197,7 @@ export function thingIdFor<C extends Contract, I, F>(
 }
 
 /**
- * The id of keyed thing `named` (`namedThing`'s read of a thing named by key in a config file) in the Pi whose id is
+ * The id of keyed thing `named` (`namedThing`'s read of a thing named by key in a config file) in the A-Pi whose id is
  * `pi` (`Things.pi`), made or not: `thingIdFor`'s derivation.
  */
 export function keyedThingId(pi: WorkspaceId, named: Extract<NamedThing, { kind: "keyed" }>): ThingId {
@@ -206,7 +206,7 @@ export function keyedThingId(pi: WorkspaceId, named: Extract<NamedThing, { kind:
 
 /**
  * The thing a config file names by key (`ThingByKey`), as a seeded kind's `convert` takes it (target §4, "a seeded
- * kind's values and locks"): a keyed thing's id derived from Pi's, a seeded one's read once (not made yet: waiting on
+ * kind's values and locks"): a keyed thing's id derived from A-Pi's, a seeded one's read once (not made yet: waiting on
  * its kind), one whose key doesn't read left out. Read once: nothing is followed. Server code, under the caller's
  * scoped root (a seeded thing's hold goes with it).
  */

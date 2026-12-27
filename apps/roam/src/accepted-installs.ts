@@ -1,5 +1,5 @@
 // Apply accepts the install (base.md "Apply and restart", which holds the whole rule): a folder plugin whose
-// `package.json` changed asks for an install (Chord's install mark) until its dependencies count as installed. Pi Roam
+// `package.json` changed asks for an install (Chord's install mark) until its dependencies count as installed. A-Pi Roam
 // never runs npm in a person's folder (Chord's install omits dev dependencies, which would remove the author's), and
 // Chord doesn't watch `node_modules`, so the author's own `npm install` there is invisible to both. Apply (never a
 // targeted apply: it would publish what is outside its scope) takes it as done instead, through Chord's
@@ -43,7 +43,7 @@ export type InstallsLeft = NonNullable<ApplyRecord["installs"]>;
 export async function acceptInstalls(plugins: Pick<Plugins, "acceptInstall">, context: Context): Promise<InstallsLeft> {
 	const waiting: PluginPath[] = [];
 	const restart: PluginPath[] = [];
-	// Chord's sharers are the discovery's plugins: a plugin's name enters Pi Roam here.
+	// Chord's sharers are the discovery's plugins: a plugin's name enters A-Pi Roam here.
 	const names = (sharers: readonly Plugin[]) => sharers.map(({ name }) => name as PluginPath);
 	const judge: AcceptInstall = async (top, sharers, ctx) => {
 		if (sharers.some(listsExternal)) {

@@ -2,7 +2,7 @@
 // plugin's README (its name) and `docs/<topic>.md` (`<name>:<topic>`), on or off, from the last judged discovery's
 // rows. Nothing is kept: a doc edited, added or removed shows at the next call, no apply needed. A doc is read only by
 // an id the finding resolves, never by a path the caller gives; every file goes through the base's plugin-file reader.
-// Paths, and where Pi Roam's code is, go only to agents with Work on This device.
+// Paths, and where A-Pi Roam's code is, go only to agents with Work on This device.
 
 import {
 	ChordError,
@@ -44,7 +44,7 @@ export type FoundPlugins = { readonly rows: PluginRows; stateOf(row: PluginRow):
 
 /**
  * Lists the docs: the base's in their reading order, then every chosen plugin whose name starts with `prefix` (all
- * without), by name. `work`: paths shown, and where Pi Roam's code is.
+ * without), by name. `work`: paths shown, and where A-Pi Roam's code is.
  */
 export async function listDocs(
 	plugins: FoundPlugins,
@@ -101,7 +101,7 @@ function shippedDoc(topic: string, whole: boolean): Found {
 /** Bytes of a doc's start read for its title and summary. */
 const HEAD_BYTES = 8 * 1024;
 
-/** Bytes per token, as Pi Roam's docs count a doc's size (docs/README.md). */
+/** Bytes per token, as A-Pi Roam's docs count a doc's size (docs/README.md). */
 const BYTES_PER_TOKEN = 3.5;
 
 /**

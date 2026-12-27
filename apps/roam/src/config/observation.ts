@@ -1,5 +1,5 @@
 // One observation of a declared config file: every source of both layers read (the device policy's file, its drop-ins
-// by name, the OS store for `pi.json`; the Pi's file), then every chain walked again and every drop-in folder listed
+// by name, the OS store for `pi.json`; the A-Pi's file), then every chain walked again and every drop-in folder listed
 // again: anything that moved makes the whole observation `unstable`, never half of two installs. A stable one is
 // parsed by the file's format, checked (strict JSON, `$schema` dropped, the layer's schema, the base's own rules), and
 // carries what the publisher compares (`sameObservation`) and what the watch plan needs.
@@ -25,7 +25,7 @@ export type SourceOutcome =
 			readonly value: JsonValue;
 			/** No bytes, or whitespace only: `{}`, trusted only once it settled. */
 			readonly empty: boolean;
-			/** Keys the base dropped (`pi.json`'s Pi layer), for its reporter. */
+			/** Keys the base dropped (`pi.json`'s A-Pi layer), for its reporter. */
 			readonly dropped: readonly { readonly at: string; readonly text: string }[];
 	  }
 	| { readonly kind: "bad"; readonly hash: string; readonly problems: readonly SourceProblem[] }
@@ -152,7 +152,7 @@ export async function observe(
 }
 
 /**
- * The folders every observation of the file `name` looks in: the Pi's config folder, the admin's and its drop-ins', and
+ * The folders every observation of the file `name` looks in: the A-Pi's config folder, the admin's and its drop-ins', and
  * for `pi.json` the managed preferences' folder (its plist read on macOS).
  */
 export function lookedFolders(name: string, places: ConfigPlaces): string[] {

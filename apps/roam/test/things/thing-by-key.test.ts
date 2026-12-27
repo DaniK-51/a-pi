@@ -39,7 +39,7 @@ describe("namedThing", () => {
 			"linear",
 			"pi.mcp",
 			"mcp.tools.server:x",
-			"Pi.Mcp.Server:x",
+			"A-Pi.Mcp.Server:x",
 			"pi..server:x",
 			"pi.mcp.server_x:y",
 			":linear",
@@ -58,7 +58,7 @@ describe("namedThing", () => {
 });
 
 describe("keyedThingId", () => {
-	it("is the id a keyed make of that kind and key takes in that Pi", () => {
+	it("is the id a keyed make of that kind and key takes in that A-Pi", () => {
 		const pi = uuidv7() as WorkspaceId;
 		const named = { kind: "keyed", thingKind: "pi.mcp.server" as KindName, key: "linear" } as const;
 		assert.equal(keyedThingId(pi, named), derivedId(pi, named.thingKind, "linear"));

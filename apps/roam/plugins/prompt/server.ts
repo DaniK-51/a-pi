@@ -1,5 +1,5 @@
 // The prompt plugin on the server: its kinds over their stores, and the lists of what a location gives.
-// The things layer admits every caller. The plugin's one AGENTS.md files thing in Pi is fixed; nearer ones can go.
+// The things layer admits every caller. The plugin's one AGENTS.md files thing in A-Pi is fixed; nearer ones can go.
 
 import { defineFacet } from "@danik-51/a-pi-roam/v1";
 import { NodeExecutionEnv, thingServer } from "@danik-51/a-pi-roam/v1/server";

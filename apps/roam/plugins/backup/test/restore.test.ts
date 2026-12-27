@@ -1,10 +1,10 @@
-// The restore of a Pi (`restore.ts`, Cristina's d79d7329b). A backup folder is one Pi's; where a case has several Pis'
-// backups in one folder, the folder stands in for a target several Pis share (an account):
-// - end to end: a Pi on Pi Roam's real server backs up two sessions and a third it then deletes to a folder, beside a
-//   session another Pi backs up there; the restore writes it into a new data directory, and a server started there has
-//   the two sessions (the deleted one stays gone, the other Pi's is not taken), each with its sync state where its
+// The restore of an A-Pi (`restore.ts`, Cristina's d79d7329b). A backup folder is one A-Pi's; where a case has several A-Pis'
+// backups in one folder, the folder stands in for a target several A-Pis share (an account):
+// - end to end: an A-Pi on A-Pi Roam's real server backs up two sessions and a third it then deletes to a folder, beside a
+//   session another A-Pi backs up there; the restore writes it into a new data directory, and a server started there has
+//   the two sessions (the deleted one stays gone, the other A-Pi's is not taken), each with its sync state where its
 //   uploads look, so a new commit goes up in the same history (no copy);
-// - which backup: a folder with two Pis' backups is refused without a device named, naming both, and with a device it
+// - which backup: a folder with two A-Pis' backups is refused without a device named, naming both, and with a device it
 //   does not hold; `backupsAt` lists each, newest first: by the name its store's description gives, when its newest
 //   slot ending a history was created, and the sessions its slots end (a copy none; read from a session's slots where
 //   the listing names nobody); a backup the target kept no time for has none, listed last; a time out of a date's range
@@ -12,7 +12,7 @@
 //   one, is none;
 // - what a restore takes: a session by the slot at its history's head, whatever the listing's order; a failing pull
 //   hands out no more sessions and joins the started ones before the restore rejects;
-// - a data directory that holds anything is refused: a restore writes a new Pi only.
+// - a data directory that holds anything is refused: a restore writes a new A-Pi only.
 
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
@@ -86,7 +86,7 @@ async function asOwner<T>(
 	}
 }
 
-/** Makes session `name` in Pi, as the test's own server code; its id. */
+/** Makes session `name` in A-Pi, as the test's own server code; its id. */
 async function newSession(t: TestServer, name: string): Promise<SessionId> {
 	return t.host.root(async (ctx) => {
 		const things = await ctx.get(Things, {});
@@ -122,7 +122,7 @@ function listedRemote(stores: Listed, slots: Record<string, RemoteListing["batch
 /** A listing's stores. */
 type Listed = Awaited<ReturnType<SessionSyncStore["sessions"]>>["sessions"];
 
-describe("a Pi restored", () => {
+describe("an A-Pi restored", () => {
 	it("has its sessions back, a deleted one gone, and goes on uploading the same history", async () => {
 		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-restore-")));
 		const folder = join(dir, "backups");
@@ -163,8 +163,8 @@ describe("a Pi restored", () => {
 			);
 			const before = await slotsOf(folder, one);
 			await first.close(context);
-			// A session another Pi backs up to the same folder (standing in for a shared account): its latest slot is that
-			// Pi's, so it is not restored.
+			// A session another A-Pi backs up to the same folder (standing in for a shared account): its latest slot is that
+			// A-Pi's, so it is not restored.
 			const elsewhere = new FileSystemSyncRemote(new NodeExecutionEnv({ cwd: folder }), folder);
 			const slot = (async function* () {
 				yield new TextEncoder().encode("{}\n");
@@ -176,7 +176,7 @@ describe("a Pi restored", () => {
 			const done = await restorePi(restored, remote, new NodeExecutionEnv({ cwd: dir }), context);
 			assert.deepEqual([...done.sessions].sort(), [one, two].sort());
 			second = await testServer({ plugins: [PROBE], dataDir: restored, idleMs: 30_000 }, context);
-			// The restored Pi has its sessions' workspaces (live), and not the removed one's.
+			// The restored A-Pi has its sessions' workspaces (live), and not the removed one's.
 			const things = await second.host.get(Things, {}, context);
 			const found = await things.archivedOf({ workspaces: [one, two, gone] }, context);
 			assert.deepEqual(
@@ -206,7 +206,7 @@ async function archived(world: Awaited<ReturnType<typeof storeWithWriter>>) {
 }
 
 describe("which backup", () => {
-	it("is refused without a device when the folder holds several Pis', and with one it does not hold", async () => {
+	it("is refused without a device when the folder holds several A-Pis', and with one it does not hold", async () => {
 		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-restore-choose-")));
 		const writer = await storeWithWriter();
 		try {
@@ -215,7 +215,7 @@ describe("which backup", () => {
 			await mkdir(folder);
 			const remote = new FileSystemSyncRemote(files, folder);
 			await writer.add(1);
-			// Two Pis' server stores, each with a published history.
+			// Two A-Pis' server stores, each with a published history.
 			for (const device of ["a", "b"]) {
 				const body = await archived(writer);
 				await remote.putBatch(`server-${device}`, 0, writer.store.lastSeq, device, body, context, {
@@ -240,14 +240,14 @@ describe("which backup", () => {
 		}
 	});
 
-	it("lists each Pi's backup newest first, by its newest head slot and the sessions its slots end", async () => {
+	it("lists each A-Pi's backup newest first, by its newest head slot and the sessions its slots end", async () => {
 		const listed = listedRemote([
 			{ id: "server-a", head: 3, meta: { name: "Laptop" }, headDevice: "a", headAt: 2 * DAY },
 			{ id: "server-b", head: 3, meta: undefined, headDevice: "b", headAt: DAY },
 			{ id: "s1", head: 1, meta: undefined, headDevice: "a", headAt: 3 * DAY },
 			// Continued by b since a backed it up: b's.
 			{ id: "s2", head: 2, meta: undefined, headDevice: "b", headAt: 5 * DAY },
-			// A copy, another Pi's version of s1: no session of a's.
+			// A copy, another A-Pi's version of s1: no session of a's.
 			{ id: "s1.0a1b2c3d", head: 1, meta: undefined, headDevice: "a", headAt: 9 * DAY },
 		]);
 		assert.deepEqual(await backupsAt(listed, context), [
@@ -274,10 +274,10 @@ describe("which backup", () => {
 		assert.deepEqual(await backupsAt(listed, context), [{ device: "a", name: null, backedUpAt: null, sessions: 0 }]);
 	});
 
-	it("offers no copy of a server store as a Pi", async () => {
+	it("offers no copy of a server store as an A-Pi", async () => {
 		const listed = listedRemote([
 			{ id: "server-a", head: 3, meta: undefined, headDevice: "a" },
-			// Another Pi's version of a's server store, uploaded as a copy when the two diverged.
+			// Another A-Pi's version of a's server store, uploaded as a copy when the two diverged.
 			{ id: "server-a.0a1b2c3d", head: 3, meta: undefined, headDevice: "a" },
 		]);
 		assert.deepEqual(
@@ -304,7 +304,7 @@ describe("which backup", () => {
 
 	it("is none for a first server backup cut off before its first slot: nothing offered, refused", async () => {
 		// Reviewers' reproduction (Astra, ERNDL-1269, recheck): an interrupted first backup left a store with no slot,
-		// which was offered and "restored" as an empty Pi.
+		// which was offered and "restored" as an empty A-Pi.
 		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-restore-empty-")));
 		try {
 			const folder = join(dir, "backups");
@@ -323,7 +323,7 @@ describe("which backup", () => {
 		}
 	});
 
-	it("is refused into a data directory that holds anything: a restore writes a new Pi only", async () => {
+	it("is refused into a data directory that holds anything: a restore writes a new A-Pi only", async () => {
 		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-restore-full-")));
 		try {
 			const pi = join(dir, "pi");

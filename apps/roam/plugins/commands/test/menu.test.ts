@@ -3,7 +3,7 @@
 // Escape closes it with the focus back where it was; the arrows move the highlight, Enter runs the highlighted row as
 // a click does (Go to: two documents at Global, each opened at its address); a row's ⋯ "Change keys…" opens the
 // person's settings at Keyboard shortcuts on its command; Back closes it whole, leaving no entry, and so does mod+K
-// pressed again. The title bar holds no button of the menu's, on a page the chrome draws (Pi's Settings face) and in
+// pressed again. The title bar holds no button of the menu's, on a page the chrome draws (A-Pi's Settings face) and in
 // the coding app, at both widths. On a phone the coding app has the button at its drawer's header. A press closes the
 // drawer, then opens the menu, and a pick goes to the document. Skipped without `PI_ROAM_BROWSER_TESTS=1` and
 // `CHROMIUM_BIN`.
@@ -37,14 +37,14 @@ afterEach(async () => {
 
 type Opened = {
 	readonly page: OpenedPage;
-	/** Where it opened: Pi's Settings face. */
+	/** Where it opened: A-Pi's Settings face. */
 	readonly here: string;
 	readonly session: WorkspaceId;
 	readonly checklist: ThingId;
 	readonly plan: ThingId;
 };
 
-/** Pi's Settings face (a page the chrome draws) as the owner, with a session and the documents "Deploy checklist" and "Deploy plan" at Global. */
+/** A-Pi's Settings face (a page the chrome draws) as the owner, with a session and the documents "Deploy checklist" and "Deploy plan" at Global. */
 async function opened(viewport: Viewport, colorScheme: "light" | "dark" = "light"): Promise<Opened> {
 	page = await openPage({ plugins: [], as: owner, viewport, colorScheme }, context);
 	const store = await thingsStore(page.server.host, context);
@@ -250,11 +250,11 @@ describe("the command menu", { skip: BROWSER_SKIP }, () => {
 		["desktop", DESKTOP],
 		["phone", PHONE],
 	] as const)
-		it(`holds no button of the menu's in the title bar, on Pi's Settings face and in the coding app (${name})`, async () => {
+		it(`holds no button of the menu's in the title bar, on A-Pi's Settings face and in the coding app (${name})`, async () => {
 			const { page: opening, session } = await opened(viewport);
 			const { browser } = opening;
 			const NONE = `document.querySelector("[data-title-bar] [data-command-menu-button]") === null`;
-			assert.equal(await browser.evaluate(NONE), true, "Pi's Settings face");
+			assert.equal(await browser.evaluate(NONE), true, "A-Pi's Settings face");
 			await opening.open(`/at/w/${session}?app=pi.coding.app`);
 			await browser.wait(`document.querySelector("[data-coding-app]") !== null`);
 			await browser.wait(`document.querySelector("[data-title-bar] [data-account]") !== null`);

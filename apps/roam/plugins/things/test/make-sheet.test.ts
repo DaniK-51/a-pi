@@ -165,7 +165,7 @@ describe("an override kind's offer", { skip: BROWSER_SKIP }, () => {
 			const w = await pageWorld({ plugins: [THINGS_PROBE], viewport });
 			try {
 				const { browser } = w.page;
-				// A quiet place: Pi's defaults are hidden there, so the form starts from the nearest the person reads (none).
+				// A quiet place: A-Pi's defaults are hidden there, so the form starts from the nearest the person reads (none).
 				const quiet = await w.workspace("Quiet", w.team);
 				await w.store((store, ctx) => store.setDefaults({ workspace: quiet, showsThings: false }, ctx));
 				await w.recordFrames();

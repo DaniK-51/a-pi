@@ -96,7 +96,7 @@ describe("ThingPlace", () => {
 		const team = await plain(pi, "Team");
 		const board = await make(team, "Plan");
 		const [ann, bob] = [await person("Ann"), await person("Bob")];
-		// Ann: Viewer at Pi (inherited at Team). Bob: a row on the board only. A session's agents: Viewer at Team.
+		// Ann: Viewer at A-Pi (inherited at Team). Bob: a row on the board only. A session's agents: Viewer at Team.
 		await give(pi, ann.party, "viewer");
 		await give(team, bob.party, "viewer", board);
 		const session = ids.session("s1");

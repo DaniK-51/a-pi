@@ -1,10 +1,10 @@
-// The owner's restore card (`restore-card.tsx`, `RestoreCard`) in a page, on a new Pi signed in to a Radius whose account
+// The owner's restore card (`restore-card.tsx`, `RestoreCard`) in a page, on a new A-Pi signed in to a Radius whose account
 // holds the case's backups (`radius-backups.ts`): two backups found under one machine's name are told apart by when each
 // last backed up and its sessions, in the order `backupsIn` gives (newest first), no device id shown; one of today or
 // yesterday says so with the time of day; a backup the target kept no time for says so; the backup thing's hold failing
 // says why on the card instead of drawing nothing; a restore under way shows how far it is, that changes made elsewhere are
-// not kept, and Cancel, and a cancelled one says so above the steps; a stuck one says the Pi stays held, with no steps; a
-// folder picked while the last look is out looks too; the old Pi's recovery key's field is hidden until Show, Restore sends
+// not kept, and Cancel, and a cancelled one says so above the steps; a stuck one says the A-Pi stays held, with no steps; a
+// folder picked while the last look is out looks too; the old A-Pi's recovery key's field is hidden until Show, Restore sends
 // the key when typed (trimmed) and none when the field is empty, and leaving the step forgets it.
 // roam-test: server plugins/backup/test/radius-backups.ts
 
@@ -37,7 +37,7 @@ const HOUR = 3_600_000;
 /** The time as the card shows it for a day before yesterday, in the test's language. */
 const shown = (at: number) => formatTime(at, { dateStyle: "medium", timeStyle: "short" });
 
-/** The owner's page on a new Pi, once `make` made what the case needs; the folder picker `picker` in the sessions' place. */
+/** The owner's page on a new A-Pi, once `make` made what the case needs; the folder picker `picker` in the sessions' place. */
 function opened<T extends object>(
 	make: (at: Tree) => Promise<T>,
 	picker: Parameters<typeof componentOf<LocationPickerProps>>[1] = () => null,
@@ -102,7 +102,7 @@ it("says today or yesterday with the time of day for a backup of those days", as
 	);
 });
 
-it("restores with the old Pi's recovery key when typed, and without one when the field is left empty", async () => {
+it("restores with the old A-Pi's recovery key when typed, and without one when the field is left empty", async () => {
 	const { page, buttons } = await choices([{ device: LATER, name: "laptop", backedUpAt: NEWER, sessions: 1 }]);
 	const button = buttons[0]!;
 	const restores = () => page.calls.log.filter(({ method }) => method === "restore").map(({ args }) => args[0]);
@@ -137,7 +137,7 @@ it("restores with the old Pi's recovery key when typed, and without one when the
 
 it("says a backup's last time is not known where the target kept none", async () => {
 	const { page } = await choices([{ device: EARLIER, name: null, backedUpAt: null, sessions: 2 }]);
-	assert.ok(page.screen.getByRole("button", { name: "A Pi Last backup not known · 2 sessions" }));
+	assert.ok(page.screen.getByRole("button", { name: "An A-Pi Last backup not known · 2 sessions" }));
 });
 
 it("offers the same way back to the source picker when there are no backups", async () => {
@@ -168,7 +168,7 @@ it("shows how far a restore is with Cancel, and a cancelled one says so above th
 	await waitFor(() =>
 		assert.equal(
 			document.querySelector("[data-backup-restore-progress]")?.textContent,
-			"Restoring your Pi… 3 of 7 sessions",
+			"Restoring your A-Pi… 3 of 7 sessions",
 		),
 	);
 	assert.match(document.querySelector('[data-backup-restore="pulling"]')?.textContent ?? "", /Changes made elsewhere/);
@@ -180,7 +180,7 @@ it("shows how far a restore is with Cancel, and a cancelled one says so above th
 	assert.equal(page.calls.log.filter(({ method }) => method === "cancelRestore").length, 1);
 });
 
-it("says a stuck restore holds the Pi, with no steps to try again", async () => {
+it("says a stuck restore holds the A-Pi, with no steps to try again", async () => {
 	// Astra's probe (Q6 r2): a mark that couldn't be removed said "Nothing changed" and offered a retry.
 	const { page } = await opened(async () => {
 		await radiusSignedIn();
@@ -250,11 +250,11 @@ it("looks in a second folder picked while the first one's look is out, and offer
 	assert.deepEqual(offered, ["in-b"], "the latest pick's backups stay: an overtaken look offers nothing");
 });
 
-// M3 review (Astra must 3): StrictMode's replayed effect asks whether the Pi is new twice, overlapping; the earlier
+// M3 review (Astra must 3): StrictMode's replayed effect asks whether the A-Pi is new twice, overlapping; the earlier
 // read's answer or refusal arriving last was shown over the latest read's.
 for (const earlier of ["new", "refused"] as const)
-	it(`shows only the latest read of whether the Pi is new, the earlier one's ${earlier === "new" ? "answer" : "refusal"} arriving last dropped`, async () => {
-		// The Pi is in use while the latest read is answered, and new again before the earlier one is.
+	it(`shows only the latest read of whether the A-Pi is new, the earlier one's ${earlier === "new" ? "answer" : "refusal"} arriving last dropped`, async () => {
+		// The A-Pi is in use while the latest read is answered, and new again before the earlier one is.
 		const { page, session } = await opened(async ({ place, team }) => ({
 			session: earlier === "new" ? await place("Deploy fix", team, SessionWorkspace, NOWHERE) : undefined,
 		}));

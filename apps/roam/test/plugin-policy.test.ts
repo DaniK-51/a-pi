@@ -1,7 +1,7 @@
 // The admin's plugins section (`src/plugin-policy.ts`, target §21 "Device policy over plugins"): the section is closed,
-// so a key it doesn't take (the Pi's own `on`, `off`, `updateChecks`, a typo) is a schema error that refuses the start.
+// so a key it doesn't take (the A-Pi's own `on`, `off`, `updateChecks`, a typo) is a schema error that refuses the start.
 // Its compile refuses, with each problem's pointer and file, what can't apply (a bad name, source or pattern, an admin
-// folder that is missing or not the admin's alone, a name both required and denied, a deny of a plugin Pi needs); each
+// folder that is missing or not the admin's alone, a name both required and denied, a deny of a plugin A-Pi needs); each
 // field names the file that set it. `admitsSource` matches a source's key only. `policyChange` says what a restart
 // would change, and `policyReport` reports every field for each generation.
 
@@ -215,7 +215,7 @@ describe("pluginPolicyOf", () => {
 		assert.deepEqual(await refusal({ sources: ["not-for-display"] }), [
 			"/plugins/sources/0: no plugin source: write npm:<package>, git:<host>/<path>, a git URL or a folder",
 		]);
-		const registry: ConfigSource = { kind: "registry", key: "HKLM\\SOFTWARE\\Policies\\Pi", value: "Policy" };
+		const registry: ConfigSource = { kind: "registry", key: "HKLM\\SOFTWARE\\Policies\\A-Pi", value: "Policy" };
 		assert.match((await refusal({ sources: ["/opt/acme"] }, registry))[0]!, /ERNDL-1059/);
 	});
 

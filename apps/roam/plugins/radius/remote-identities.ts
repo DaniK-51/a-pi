@@ -43,10 +43,10 @@ export function rosterProvider(gateway: string): string {
 }
 
 /**
- * The relayed identities of the host link, for the Pi registered as `registration` now (`undefined`: none). A link
+ * The relayed identities of the host link, for the A-Pi registered as `registration` now (`undefined`: none). A link
  * redeemed for an anonymous joiner records its admission in `admitted`, which the link's answer to that channel takes
  * (`x-radius-admit`); one redeemed for a Radius user joining is answered once `reported` says Radius took a report
- * naming them: the page then opens the Pi, where Radius's sign-in finds them among its users.
+ * naming them: the page then opens the A-Pi, where Radius's sign-in finds them among its users.
  */
 export function remoteIdentities(
 	registration: () => { readonly gateway: string; readonly principal: string } | undefined,
@@ -74,7 +74,7 @@ export function remoteIdentities(
 const ADMITTED_MS = 60_000;
 
 /**
- * The admissions Pi Roam just signed in, each until the link's answer to its channel takes it (`take`), at most
+ * The admissions A-Pi Roam just signed in, each until the link's answer to its channel takes it (`take`), at most
  * `ADMITTED_MS` (a channel that closed before its answer never takes one).
  */
 export class Admitted {
@@ -99,7 +99,7 @@ export class Admitted {
 	}
 }
 
-/** The identity of marked principal `principal` on the Pi registered as `registered`. */
+/** The identity of marked principal `principal` on the A-Pi registered as `registered`. */
 function identityOf(
 	principal: MarkedPrincipal,
 	registered: { readonly gateway: string; readonly principal: string },

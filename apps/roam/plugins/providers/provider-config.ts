@@ -27,7 +27,7 @@ export function entryOf(config: StoredConfig): Json {
 	};
 }
 
-/** Pi's entry `entry` (checked: no key, no `oauth`, no provider headers) as the stored pieces of `config`. */
+/** A-Pi's entry `entry` (checked: no key, no `oauth`, no provider headers) as the stored pieces of `config`. */
 export function piecesOf(config: StoredConfig, entry: Json): StoredConfig {
 	const { models, modelOverrides, ...connection } = entry;
 	return {

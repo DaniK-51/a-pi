@@ -116,7 +116,7 @@ export const catalog = {
 		itemOpenPlugins: "Plugins öffnen",
 		toolsTitle: "Plugin-Werkzeuge",
 		toolsNote:
-			"Agenten können ändern, was auf diesem Pi läuft. Diese Werkzeuge erfordern „Hier arbeiten“ auf „Dieses Gerät“.",
+			"Agenten können ändern, was auf diesem A-Pi läuft. Diese Werkzeuge erfordern „Hier arbeiten“ auf „Dieses Gerät“.",
 		toolsHidden: "Hier deaktiviert: Agenten hier und darunter erhalten keine Plugin-Werkzeuge.",
 		groupRuntime: "Server und Diagnose",
 		groupPlugins: "Installierte Plugins",
@@ -133,7 +133,7 @@ export const catalog = {
 		toolSources: "Plugin-Quellen auflisten",
 		toolCheckUpdates: "Auf Updates prüfen",
 		toolInstall: "Plugins installieren",
-		toolInstallLine: "Der Servercode der Plugins läuft mit Zugriff auf das gesamte Pi.",
+		toolInstallLine: "Der Servercode der Plugins läuft mit Zugriff auf das gesamte A-Pi.",
 		toolRemove: "Plugin-Quellen entfernen",
 		toolRemoveLine: "Stoppt die Plugins, behält aber ihre Daten.",
 		toolUpdate: "Plugins aktualisieren",

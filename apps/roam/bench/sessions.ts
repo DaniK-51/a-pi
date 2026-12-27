@@ -1,5 +1,5 @@
 // The sessions plugin's numbers (ERNDL-1250; target §9, performance.md): on the sessions server's
-// test host (the things plugin and the sessions plugin's server facet, no recorder), Pi > a team of 50,000 sessions at
+// test host (the things plugin and the sessions plugin's server facet, no recorder), A-Pi > a team of 50,000 sessions at
 // the team of 50 (300 in a quick run), each made through the session workspace kind with its agent thing, 30 persons
 // present in the team. Measured:
 // - the agent thing held by the 30 persons in each of 50 sessions (10 quick): the first values cold (every hold at

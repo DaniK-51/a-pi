@@ -53,7 +53,7 @@ afterEach(async () => {
 	}
 });
 
-/** Makes a session "Fix login" right below Pi, as the owner; its id. */
+/** Makes a session "Fix login" right below A-Pi, as the owner; its id. */
 async function session(): Promise<SessionId> {
 	const { person } = await owner(t, context);
 	return await t.host.root(async (ctx) => {

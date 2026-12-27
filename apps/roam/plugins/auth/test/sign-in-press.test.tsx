@@ -106,7 +106,7 @@ async function started(steps: ScriptedStep[]): Promise<ComponentPage> {
 	return page;
 }
 
-/** Where Pi itself takes the browser back, on this page's origin. */
+/** Where A-Pi itself takes the browser back, on this page's origin. */
 const back = () => `${location.origin}${CALLBACK}`;
 
 describe("the sign-in press", () => {

@@ -1,6 +1,6 @@
 // The onboarding app (`OnboardingAppView`, spec §3.3, §5), for owners only: drawn at home, it reads no path (named at a
 // place it draws the same). Anyone else gets a plain line and Back to Home. It holds Global and the owner's progress
-// (`Onboarding`, on the server), reads the facts of their real Pi and draws the step the address names in the
+// (`Onboarding`, on the server), reads the facts of their real A-Pi and draws the step the address names in the
 // reference's layout (`frame.tsx`): the head, Global's map (`GlobalBox` holding the session's frame, `SessionMap`, the
 // step's caption under it) and the step's card (its sentence, `step-copy.ts`; its control, `STEP_VIEWS`; the session on
 // a talking step; Next and Back). Each step change is a morph (`morph.ts`). On a thing step the thing shows big in the card until its
@@ -108,7 +108,7 @@ function Away({ words }: { readonly words: string | undefined }) {
 /** The owner's onboarding as the page holds it (its tracks read). */
 type OnboardingHeld = Held<typeof Onboarding, typeof TRACKS>;
 
-/** What the tour takes: Pi's id, the owner's onboarding and its tracks, the app's route. */
+/** What the tour takes: A-Pi's id, the owner's onboarding and its tracks, the app's route. */
 type TourProps = {
 	readonly pi: WorkspaceId;
 	readonly held: OnboardingHeld;
@@ -192,7 +192,7 @@ function Tour({ pi, held, tracks, route }: TourProps) {
 	);
 }
 
-/** What the page of one step takes: Pi's id, where the tour stands, the owner's progress there, the moves. */
+/** What the page of one step takes: A-Pi's id, where the tour stands, the owner's progress there, the moves. */
 type TourPageProps = {
 	readonly pi: WorkspaceId;
 	readonly shown: Shown;

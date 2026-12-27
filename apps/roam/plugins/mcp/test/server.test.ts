@@ -77,7 +77,7 @@ beforeEach(async () => {
 	const runtime: PluginFacet<PiRoamPrincipal> = {
 		name: "pi.server",
 		facet: defineFacet((host) => {
-			// This Pi's mcp.json, absent (`standInConfig`): `McpStore` fences its keeper's writes by it.
+			// This A-Pi's mcp.json, absent (`standInConfig`): `McpStore` fences its keeper's writes by it.
 			serveConfigFiles(host);
 			host.serve(ServerRuntime, {
 				// The things plugin reads the machine, This device and the connection the data directory and home.
@@ -114,7 +114,7 @@ afterEach(async () => {
 	}
 });
 
-/** Makes an MCP server named "Fake" reached through `transport` in `where` (Pi by default), as `person`. */
+/** Makes an MCP server named "Fake" reached through `transport` in `where` (A-Pi by default), as `person`. */
 function makeAs(person: Person, transport: McpTransportInput, where = k.pi): Promise<McpServerId> {
 	// The make made a thing of the MCP server kind.
 	return k.things.make(
@@ -129,7 +129,7 @@ function makeAs(person: Person, transport: McpTransportInput, where = k.pi): Pro
 	) as Promise<McpServerId>;
 }
 
-/** Waits, holding `server` as `person` in Pi, until its status passes `done`; that status, and the tools' names then. */
+/** Waits, holding `server` as `person` in A-Pi, until its status passes `done`; that status, and the tools' names then. */
 function statusOf(person: PiRoamPrincipal, server: McpServerId, done: (status: McpStatus) => boolean) {
 	return k.holding(person, k.pi, server, async (ref, ctx) => {
 		const read = withTicks(ref, "read")!;

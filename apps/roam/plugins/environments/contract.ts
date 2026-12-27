@@ -1,4 +1,4 @@
-// The machines (target §7, §14): the machine interface (`Machine`) and This device, the machine Pi Roam runs on.
+// The machines (target §7, §14): the machine interface (`Machine`) and This device, the machine A-Pi Roam runs on.
 // Read and Use (people) and Work (agents) give no member: other plugins read them (`machineAccess`) to decide what a
 // caller does on the machine there.
 // Data only (`@danik-51/a-pi-roam/v1/environments`): every facet imports it.
@@ -41,7 +41,7 @@ export const Machine = environmentsPlugin.interface("machine", {
 		read: { label: messages.message("tickRead"), for: "people", atLeast: viewer },
 		// Hands-on: start sessions and work here; gives Read. Editor, read at the place the machine is opened through
 		// (`here`): a thing from above is at most Participant through a place below it, so without `here` a project's
-		// Editor without a role at Pi could not use Pi's This device, and a session's Participant would use it as its
+		// Editor without a role at A-Pi could not use A-Pi's This device, and a session's Participant would use it as its
 		// Editor does.
 		use: { label: messages.message("tickUse"), for: "people", gives: ["read"], atLeast: editor, here: true },
 		// The agents run commands here (gives no member).
@@ -65,7 +65,7 @@ export type MachineId = IdOf<typeof Machine>;
 /** A machine's id at the wire: what params and arguments naming a machine take. */
 export const MachineId = str<MachineId>({ min: 1, max: 200 });
 
-/** This device: the machine Pi Roam runs on, one per Pi, made by this plugin in Pi (made again if deleted). */
+/** This device: the machine A-Pi Roam runs on, one per A-Pi, made by this plugin in A-Pi (made again if deleted). */
 export const ThisDevice = environmentsPlugin.thing("this-device", {
 	implements: Machine,
 	version: 1,

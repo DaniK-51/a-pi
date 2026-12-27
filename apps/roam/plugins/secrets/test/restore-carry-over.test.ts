@@ -1,7 +1,7 @@
-// The vault's part of a restore's carry-over (`restore-carry-over.ts`), on Pi Roam's real server (`restored-pi.ts`): a
-// Pi's server store is backed up with a secret in it and restored into a new Pi's data directory. Nothing asks after
+// The vault's part of a restore's carry-over (`restore-carry-over.ts`), on A-Pi Roam's real server (`restored-pi.ts`): a
+// A-Pi's server store is backed up with a secret in it and restored into a new A-Pi's data directory. Nothing asks after
 // the restart: the old key was decided at the restore.
-// - the new Pi exports its vault selection, and a value it sealed before the restore opens on the restored Pi;
+// - the new A-Pi exports its vault selection, and a value it sealed before the restore opens on the restored A-Pi;
 // - the old key not here (no recovery key typed at the restore): the carried vault is adopted, the restored values
 //   dropped (missing, so their things ask to sign in again), new secrets kept; applying again changes nothing;
 //   finishing keeps its key;
@@ -11,15 +11,15 @@
 //   with the old values, the decision at the end;
 // - a restore given the key that finds it gone: the record fails (it stays for the next pass), the old values kept;
 // - the old key written at the restore (`stageRecoveryKey`): the restored vault is kept, the old secret opens, what
-//   the new Pi sealed still opens, new secrets go into it; finishing removes the new Pi's key, unused now, and finishing
+//   the new A-Pi sealed still opens, new secrets go into it; finishing removes the new A-Pi's key, unused now, and finishing
 //   again changes nothing;
 // - a backup taken during a migration, the switched-to vault's key written: the source's values are dropped and the
 //   migration ended, as its key is not here; with the source's key here too, both are kept;
 // - a record that is no vault fails the carry-over's schema (the backup plugin drops it); a vault whose key is not
 //   here is refused, the selection unchanged.
 //
-// Two backups for the file's cases (`backUp`: the old Pi's, one of them taken during a migration), which they only read;
-// each case restores one into a new Pi of its own and changes only that Pi (its vault selection, its key files).
+// Two backups for the file's cases (`backUp`: the old A-Pi's, one of them taken during a migration), which they only read;
+// each case restores one into a new A-Pi of its own and changes only that A-Pi (its vault selection, its key files).
 
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -48,7 +48,7 @@ import {
 	withRestore,
 } from "./restored-pi.ts";
 
-/** The old Pi's backup, and one taken during a migration (the second vault switched to). */
+/** The old A-Pi's backup, and one taken during a migration (the second vault switched to). */
 let backup: Backup;
 let midMigration: Backup;
 
@@ -66,14 +66,14 @@ function vaultOf(carried: JsonValue): { readonly vault: string; readonly fingerp
 	return { vault, fingerprint };
 }
 
-it("adopts the new Pi's vault when the old key is not here, dropping what it can't read", async () => {
+it("adopts the new A-Pi's vault when the old key is not here, dropping what it can't read", async () => {
 	await withRestore(backup, async ({ server, old, carried, sealed }) => {
 		const secrets = await server.host.get(Secrets, {}, context);
 		await assert.rejects(secrets.put({ thing: old.thing, value: OLD_VALUE }, context), {
 			code: secretsPlugin.id("key-missing"),
 		});
 		const opened = await secrets.unseal({ sealed }, context);
-		assert.deepEqual([...opened], [1, 2, 3], "what the new Pi sealed opens with its key, no thing recording it");
+		assert.deepEqual([...opened], [1, 2, 3], "what the new A-Pi sealed opens with its key, no thing recording it");
 
 		await apply(server, carried);
 		assert.deepEqual(
@@ -94,7 +94,7 @@ it("adopts the new Pi's vault when the old key is not here, dropping what it can
 	});
 });
 
-it("keeps the restored vault with the key written at the restore, and removes the new Pi's key once done", async () => {
+it("keeps the restored vault with the key written at the restore, and removes the new A-Pi's key once done", async () => {
 	await withRestore(
 		backup,
 		async ({ server, old, carried, sealed }) => {
@@ -113,7 +113,7 @@ it("keeps the restored vault with the key written at the restore, and removes th
 			}
 
 			await finish(server, carried);
-			assert.equal(existsSync(fileVaultKeyPath(server.dataDir, newVault)), false, "the new Pi's key is removed");
+			assert.equal(existsSync(fileVaultKeyPath(server.dataDir, newVault)), false, "the new A-Pi's key is removed");
 			assert.deepEqual(await roundTrip(server, Uint8Array.of(6)), [6]);
 		},
 		{ stage: (newPi, staged, old) => stageKey(newPi, staged, old.recoveryKey) },
@@ -147,7 +147,7 @@ it("keeps the old values when a restore given the key finds it gone, failing the
 		},
 		{
 			stage: (newPi, staged, old) => stageKey(newPi, staged, old.recoveryKey),
-			// The key written at the restore gone before the restored Pi starts.
+			// The key written at the restore gone before the restored A-Pi starts.
 			beforeStart: (old, newDataDir) => rm(fileVaultKeyPath(newDataDir, old.vault)),
 		},
 	);

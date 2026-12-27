@@ -48,7 +48,7 @@ export type KindsLookup = {
 	interfaceOf(kind: KindName): KindName;
 	/**
 	 * The seeded thing a lock binds on the kind, requested or in force (`undefined`: no lock, or its seed not bound
-	 * yet): it comes down from Pi through every hide and quiet place.
+	 * yet): it comes down from A-Pi through every hide and quiet place.
 	 */
 	lockedSeed(kind: KindName): ThingId | undefined;
 	/**

@@ -1,13 +1,13 @@
 // The commands' Radius sign-in (`radius-login`, for `a-pi-roam` and the desktop apps, which have no page), by device code
 // or by the system browser. The device code runs the page form's flow (`RADIUS_SIGN_IN`) on the server; the browser way
-// is the owner's attempt through Auth, as a page's (Auth's callback on the Pi's own origin finishes it, its deadline
+// is the owner's attempt through Auth, as a page's (Auth's callback on the A-Pi's own origin finishes it, its deadline
 // ends it), handed over once like a page's. What it shows (the code, or Radius's address to open) is kept in memory: a
-// restart forgets it. Once approved, it signs the Pi in as the choice it started as: a sign-out or another sign-in
+// restart forgets it. Once approved, it signs the A-Pi in as the choice it started as: a sign-out or another sign-in
 // meanwhile wins. One at a time: a new start, a sign-out, a sign-in on the page and the object's end each end the one
 // under way; once the object ended, nothing of it is written. What a-pi-ai's flow throws may carry the gateway's answer:
 // none of it is shown or logged, only a fixed message and its kind.
-// A sign-in started with `remote` also turns remote access on once it signed the Pi in, here and not in the command
-// that asked: a person who approved it and closed their terminal still gets a Pi they can open.
+// A sign-in started with `remote` also turns remote access on once it signed the A-Pi in, here and not in the command
+// that asked: a person who approved it and closed their terminal still gets an A-Pi they can open.
 // A command that follows its sign-in gives it an id and reads how that one ended (`CommandAttempt`), never the account:
 // the account from before stays signed in while a new sign-in waits, and when it fails or another takes its place.
 
@@ -54,14 +54,14 @@ export const CommandSignInState = union([
 /** The commands' sign-in (see `CommandSignInState`). */
 export type CommandSignInState = Static<typeof CommandSignInState>;
 
-/** How the commands sign in: by device code, or by the system browser, which Radius returns to the Pi's callback. */
+/** How the commands sign in: by device code, or by the system browser, which Radius returns to the A-Pi's callback. */
 export const CommandWay = union([lit("code"), lit("browser")]);
 
 /** How the commands sign in (see `CommandWay`). */
 export type CommandWay = Static<typeof CommandWay>;
 
 /**
- * A commands' sign-in to start: its way, whether it turns remote access on once it signed the Pi in, and the id its
+ * A commands' sign-in to start: its way, whether it turns remote access on once it signed the A-Pi in, and the id its
  * command follows it by (`null`: none does).
  */
 export const CommandStart = obj({ way: CommandWay, remote: bool(), attempt: union([str(), nul()]) });
@@ -70,7 +70,7 @@ export const CommandStart = obj({ way: CommandWay, remote: bool(), attempt: unio
 export type CommandStart = Static<typeof CommandStart>;
 
 /**
- * The last sign-in started with an id: `waiting` from its start until it signed the Pi in (`done`; `reason`: why
+ * The last sign-in started with an id: `waiting` from its start until it signed the A-Pi in (`done`; `reason`: why
  * remote access stayed off, when it was asked for), its code ran out (`expired`) or it failed (`reason`: the plugin's
  * own words where it has some). In English, for a terminal. `null`: none, or another sign-in or a sign-out took its
  * place, or the plugin started anew.
@@ -93,9 +93,9 @@ export type CommandFinished =
 
 /**
  * What the sign-in works with: its state and its attempt's, the object's own context once live (its end stops the
- * sign-in), running the Pi's Radius sign-in its way with an interaction under that context (the browser's tells only its
- * step and ends with its signal), a new choice's claim, signing the Pi in with what it finished with as that claim allows, and turning
- * remote access on while that claim's sign-in is the Pi's.
+ * sign-in), running the A-Pi's Radius sign-in its way with an interaction under that context (the browser's tells only its
+ * step and ends with its signal), a new choice's claim, signing the A-Pi in with what it finished with as that claim allows, and turning
+ * remote access on while that claim's sign-in is the A-Pi's.
  */
 type CommandSignInParts = {
 	readonly state: Writable<CommandSignInState>;
@@ -182,7 +182,7 @@ export class CommandSignIn {
 	}
 
 	/**
-	 * Waits for the owner's approval and signs the Pi in with what it gave as its claim allows, while it is the one under
+	 * Waits for the owner's approval and signs the A-Pi in with what it gave as its claim allows, while it is the one under
 	 * way, then turns remote access on when it was asked to. It shows as under way until both are done.
 	 */
 	async #finish(finished: Promise<CommandFinished>, { claim, remote, shown, tell, current }: Running): Promise<void> {

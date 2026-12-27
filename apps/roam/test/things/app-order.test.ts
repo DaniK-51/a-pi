@@ -64,10 +64,10 @@ const TEAM = ids.kind("acme.team.team");
 const PROJECT = ids.kind("pi.coding.project");
 const SESSION = ids.kind("pi.sessions.session");
 
-/** Kim's path: Pi (opening with the coding app) inert, a project, her session. */
+/** Kim's path: A-Pi (opening with the coding app) inert, a project, her session. */
 const PATH = [opening(row("pi", PI, false), "pi.coding.app"), row("p3", PROJECT), row("s", SESSION)];
 
-/** Pi (the coding app) › blog (Board) › S, the issue's trace. */
+/** A-Pi (the coding app) › blog (Board) › S, the issue's trace. */
 const BLOG = [opening(row("pi", PI), "pi.coding.app"), opening(row("blog", TEAM), "acme.board.app"), row("s", SESSION)];
 
 /** What a pick names: an app with its root, `none` or `loading`. */

@@ -1,12 +1,12 @@
-// The ssh plugin's part of a restore's carry-over (`RestoreCarryOvers`, stage `machines`): the SSH hosts the new Pi's
-// owner added in Pi before restoring. A restore replaces the server store, so their things, their address and trusted
-// keys (the hosts' documents) and their sign-in's tokens go; their secrets (a password, Pi's key made for the host, a
-// pasted key and its passphrase) were in the vault's table, which the restore replaces too. Pi's key is one per host,
+// The ssh plugin's part of a restore's carry-over (`RestoreCarryOvers`, stage `machines`): the SSH hosts the new A-Pi's
+// owner added in A-Pi before restoring. A restore replaces the server store, so their things, their address and trusted
+// keys (the hosts' documents) and their sign-in's tokens go; their secrets (a password, A-Pi's key made for the host, a
+// pasted key and its passphrase) were in the vault's table, which the restore replaces too. A-Pi's key is one per host,
 // in the vault, never a file of the data directory: it is carried like any other secret. Exported: each host's name,
 // address, trusted keys and sign-in with its secrets read from the vault (the record is sealed). Applied on the
-// restored Pi: the host in Pi at the same address (host, port and user, an omitted port only the same as an omitted
+// restored A-Pi: the host in A-Pi at the same address (host, port and user, an omitted port only the same as an omitted
 // one: ssh's configuration gives it) gets the carried keys and sign-in (`SshAccess.adopt`), so its sessions keep their
-// machine; with none, a host is made in Pi under the carried host's id as its key (made once, even when the apply runs
+// machine; with none, a host is made in A-Pi under the carried host's id as its key (made once, even when the apply runs
 // again after a crash) with the carried sign-in, staged for the owner's make (`SshAccess.stageCarried`): never
 // published with another. Applied again, a host that holds what was carried changes nothing (its revision, its
 // connections). The server's connection of a host is dropped (`reconnectMachine`) while it was prepared at an older
@@ -62,7 +62,7 @@ const RecordSignIn = union([
 	obj({ kind: lit("system"), identityFile: opt(str()) }),
 ]);
 
-/** One carried host: its id on the new Pi (the key a host made for it is kept under), name, address, keys, sign-in. */
+/** One carried host: its id on the new A-Pi (the key a host made for it is kept under), name, address, keys, sign-in. */
 const RecordHost = obj({
 	thing: SshHostId,
 	name: str({ min: 1, max: 200 }),
@@ -71,7 +71,7 @@ const RecordHost = obj({
 	signIn: RecordSignIn,
 });
 
-/** The ssh plugin's carried record: the hosts in Pi. */
+/** The ssh plugin's carried record: the hosts in A-Pi. */
 const CarriedHosts = obj({ hosts: arr(RecordHost) });
 
 /** Contributes the SSH hosts' carry-over on `host`. */
@@ -119,7 +119,7 @@ export function hostsCarryOver({
 		apply: async (record, ctx) => {
 			const pi = await things.pi({}, ctx);
 			const person = await things.owner({}, ctx);
-			// Read once; each host in Pi takes one carried host at most.
+			// Read once; each host in A-Pi takes one carried host at most.
 			const inPi = await addressesInPi(things, store, ctx);
 			for (const carried of record.hosts) {
 				const { address, hostKeys } = carried;
@@ -159,7 +159,7 @@ function unreadable(error: unknown): undefined {
 	throw error;
 }
 
-/** The SSH hosts in Pi with their names, as the machine's owner is let in on them there. */
+/** The SSH hosts in A-Pi with their names, as the machine's owner is let in on them there. */
 async function hostsInPi(
 	things: Reference<typeof Things>,
 	ctx: Ctx<PiRoamPrincipal>,
@@ -174,7 +174,7 @@ async function hostsInPi(
 	});
 }
 
-/** The SSH hosts in Pi with their addresses. */
+/** The SSH hosts in A-Pi with their addresses. */
 async function addressesInPi(
 	things: Reference<typeof Things>,
 	store: Reference<typeof SshStore>,

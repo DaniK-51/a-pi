@@ -37,7 +37,7 @@ export function useNearestDefaults(workspace: WorkspaceId): NearestDefaults {
 
 /**
  * `useNearestDefaults` with their list read at `listed` and their thing held at `at` (none: not held yet, loading):
- * Global's list by `PI_WORKSPACE`, with the page's first holds, and its thing by Pi's id once that answered. A thing's
+ * Global's list by `PI_WORKSPACE`, with the page's first holds, and its thing by A-Pi's id once that answered. A thing's
  * params never take `""`: a kind reads their workspace as an id (the defaults' write places a location there).
  */
 export function useNearestDefaultsAt(listed: WorkspaceId, at: WorkspaceId | undefined): NearestDefaults {

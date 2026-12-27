@@ -59,7 +59,7 @@ import type { SummaryDeclaration } from "./summary.ts";
 
 /**
  * A workspace as its holder sees it, by how they stand there. Present: its id, name and workspace kind; its parent's id
- * (`null` for Pi; its name comes from its own hold or row); what it opens with ("Opens with": a view or an app, holding
+ * (`null` for A-Pi; its name comes from its own hold or row); what it opens with ("Opens with": a view or an app, holding
  * below; `null`: none); whether it is Private (rows from above stop here, an Admin row passes); and whether things from
  * above show here by default. Inert (on a path to where they are present, not present here): its id, name, kind,
  * parent and what it opens with (an app named on an inert ancestor draws the page for a guest below it). Its row's facts
@@ -121,7 +121,7 @@ export const InviteExpires = int({ min: MINUTE, max: 90 * DAY });
  * right below (`children`: whole and live, followed only while watched: watching it is expanding the node), its row's
  * facts (`activity`, followed only while watched: a turn changes them, and no reader of `info` gets them), and every
  * change one of its ticks gives; held inert on a path to where they are present (`info`, `children` toward their
- * presence). `workspace` `""` holds Pi, whatever its id (`useWorkspace(PI_WORKSPACE)`). Method names differ from tick
+ * presence). `workspace` `""` holds A-Pi, whatever its id (`useWorkspace(PI_WORKSPACE)`). Method names differ from tick
  * names (decision 173): Request gives `raise` to people; Move gives `removeThing`, `moveThing` (things),
  * `archiveWorkspace`, `removeWorkspace` and `moveWorkspace` (a workspace right below; what a move would take is
  * `MovePreview`'s); Rename `setName` and `setOpensWith` (the workspace itself), `renameThing` and `setView` (things
@@ -132,11 +132,11 @@ export const InviteExpires = int({ min: MINUTE, max: 90 * DAY });
  */
 export const Workspace = thingsPlugin.remote("workspace", {
 	version: 1,
-	// `""` is Pi, resolved on the server: a page starts a reader's tree at `useWorkspace(PI_WORKSPACE)` without naming
-	// Pi's id (a param can't be optional: Chord's params are required scalars).
+	// `""` is A-Pi, resolved on the server: a page starts a reader's tree at `useWorkspace(PI_WORKSPACE)` without naming
+	// A-Pi's id (a param can't be optional: Chord's params are required scalars).
 	params: { workspace: WorkspaceId },
 	hostAddress: () => Server(),
-	// The workspace the hold names: itself, or Pi's id for `""`, resolved by the admission for the object.
+	// The workspace the hold names: itself, or A-Pi's id for `""`, resolved by the admission for the object.
 	admission: obj({ workspace: WorkspaceId }),
 	state: {
 		info: WorkspaceInfo,
@@ -204,7 +204,7 @@ export const Workspace = thingsPlugin.remote("workspace", {
 		 * (Remove from here, its plugin roles with it). One row per party and place or thing; the plugin roles it adds are
 		 * kept, applied on the row as stored in the commit: its own row's there, else those the party has there from
 		 * elsewhere (an own row above, a group's) that `roles` offers its audience there. Refused: a party the caller's
-		 * pickers don't offer, a workspace-managed group outside its subtree, the owner's row at Pi. A row for a
+		 * pickers don't offer, a workspace-managed group outside its subtree, the owner's row at A-Pi. A row for a
 		 * session's agents outside their session makes that session Private in the same commit.
 		 */
 		setRole: method(obj({ party: Party, role: Role, thing: opt(ThingId) })),
@@ -228,7 +228,7 @@ export const Workspace = thingsPlugin.remote("workspace", {
 		/**
 		 * An invite link (target §10) to here or to `target`'s thing (Admin on it too), giving `role`, for `uses` (1 when
 		 * left out), valid `expires` ms (7 days when left out), joining `group` too; `note` the inviter's ("for Leo"),
-		 * offered to the newcomer, who names themself. Answers its address at the Pi's best public address
+		 * offered to the newcomer, who names themself. Answers its address at the A-Pi's best public address
 		 * (`PublicAddresses`: a relay's join address, the token in its path; a host name's invite page, the token in the
 		 * fragment; with none, the base's invite path relative, the token in the fragment), the secret kept hashed, and
 		 * its id. Checked in the write: the group's manager check passed by the caller, and a group a workspace
@@ -400,7 +400,7 @@ export const WorkspaceContractKind = kindOf<typeof Workspace, Record<never, neve
  */
 export const WORKSPACE_ITEM: TableItem<KindInfo> = { value: WorkspaceContractKind.info, plugin: THINGS_PLUGIN };
 
-/** Pi, the root (target §8): made by the things store at its first start, never made otherwise. */
+/** A-Pi, the root (target §8): made by the things store at its first start, never made otherwise. */
 export const Pi = thingsPlugin.workspace("pi", {
 	leaf: false,
 	input: obj({}),

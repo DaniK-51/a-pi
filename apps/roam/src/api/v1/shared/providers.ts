@@ -1,6 +1,6 @@
 // a-pi-ai's built-in providers for a session's worker and the server, each loaded on its first use.
 // A process holds only the providers it uses: all of them at once cost about 12 MiB more per worker than one (slayer,
-// Node 26, 2026-11-26). So the dynamic imports are the point (the one place Pi Roam imports late).
+// Node 26, 2026-11-26). So the dynamic imports are the point (the one place A-Pi Roam imports late).
 // a-pi-ai's OAuth flows and Bedrock's request code load late too, by literal imports registered here: without them a-pi-ai
 // loads them by a path next to its own module, which a release's bundle (its chunks) does not have.
 
@@ -12,7 +12,7 @@ import type { GoogleAiUltraClient } from "@danik-51/a-pi-ai/providers/google-ai-
 registerLazyOAuthFlows();
 registerLazyBedrockProvider();
 
-/** Built-in provider `id`, loaded and made on first use; `undefined` for an id Pi Roam has no provider of. */
+/** Built-in provider `id`, loaded and made on first use; `undefined` for an id A-Pi Roam has no provider of. */
 export async function loadProvider(id: string): Promise<Provider | undefined> {
 	return Object.hasOwn(BUILT_IN, id) ? BUILT_IN[id]!() : undefined;
 }
@@ -24,7 +24,7 @@ const DEFAULT_RADIUS_GATEWAY = "https://radius.pi.dev";
 const LOOPBACK = new Set(["127.0.0.1", "localhost", "[::1]"]);
 
 /**
- * The Radius gateway this Pi uses, one rule for a-pi-ai's Radius provider and the Radius plugin:
+ * The Radius gateway this A-Pi uses, one rule for a-pi-ai's Radius provider and the Radius plugin:
  * `PI_ROAM_RADIUS_GATEWAY`'s origin when set (another Radius, a test's stand-in), `https:` unless it is this machine (a
  * stand-in on a loopback address); else Radius's own. Any other value throws, naming the variable.
  */
@@ -36,7 +36,7 @@ export function radiusGateway(): string {
 const PI_DEV = "https://pi.dev";
 
 /**
- * Where this Pi's server fetches live model catalogs (`ServerRuntime.modelCatalogOrigin`), by `radiusGateway`'s rule:
+ * Where this A-Pi's server fetches live model catalogs (`ServerRuntime.modelCatalogOrigin`), by `radiusGateway`'s rule:
  * `PI_ROAM_MODEL_CATALOG`'s origin when set, else pi.dev. Any other value throws, naming the variable.
  */
 export function modelCatalogOrigin(): string {
@@ -61,7 +61,7 @@ function configuredOrigin(variable: string, fallback: string): string {
 /**
  * Radius `provider` reading an OAuth credential that records no gateway as the default gateway's. a-pi-ai records the
  * issuing gateway in a Radius credential (`gateway`) and refuses another gateway's, but passes one without (it cannot
- * know where it came from). In Pi Roam each such credential came from the default gateway (the base passed none to
+ * know where it came from). In A-Pi Roam each such credential came from the default gateway (the base passed none to
  * a-pi-ai's Radius provider then), so with `PI_ROAM_RADIUS_GATEWAY` set it is refused (sign in again) instead of sent
  * there.
  */
@@ -96,7 +96,7 @@ function withDefaultIssuer(provider: Provider): Provider {
 
 /**
  * The Google OAuth client the Google AI Ultra plan's sign-in uses: pi's own (`PI_GOOGLE_AI_ULTRA_CLIENT`,
- * `packages/coding-agent/src/core/client-identity.ts`), copied because Pi Roam doesn't depend on the coding agent; a
+ * `packages/coding-agent/src/core/client-identity.ts`), copied because A-Pi Roam doesn't depend on the coding agent; a
  * test holds the two equal. Forks register their own client with Google. The secret is public by design: an installed
  * app can't keep one (RFC 8252 8.5).
  */
@@ -110,7 +110,7 @@ const BUILT_IN: Readonly<Record<string, () => Promise<Provider>>> = {
 	"amazon-bedrock": async () => (await import("@danik-51/a-pi-ai/providers/amazon-bedrock")).amazonBedrockProvider(),
 	"ant-ling": async () => (await import("@danik-51/a-pi-ai/providers/ant-ling")).antLingProvider(),
 	// Tools keep their names under a Claude subscription too: renamed to Claude Code's (`read` as `Read`), the model
-	// names them so where Pi Roam compares names exactly, e.g. a subagent's tool allowlist.
+	// names them so where A-Pi Roam compares names exactly, e.g. a subagent's tool allowlist.
 	anthropic: async () =>
 		(await import("@danik-51/a-pi-ai/providers/anthropic")).anthropicProvider({ claudeCodeToolNames: false }),
 	azure: async () => (await import("@danik-51/a-pi-ai/providers/azure")).azureProvider(),
@@ -150,8 +150,8 @@ const BUILT_IN: Readonly<Record<string, () => Promise<Provider>>> = {
 		(await import("@danik-51/a-pi-ai/providers/qwen-token-plan-individual")).qwenTokenPlanIndividualProvider(),
 	"qwen-token-plan-individual-cn": async () =>
 		(await import("@danik-51/a-pi-ai/providers/qwen-token-plan-individual-cn")).qwenTokenPlanIndividualCnProvider(),
-	// The gateway this Pi uses (`radiusGateway`): the same one the Radius plugin connects through. Its sign-ins name
-	// Pi Roam, so Radius sends a new account straight back here instead of offering it a membership first.
+	// The gateway this A-Pi uses (`radiusGateway`): the same one the Radius plugin connects through. Its sign-ins name
+	// A-Pi Roam, so Radius sends a new account straight back here instead of offering it a membership first.
 	radius: async () =>
 		withDefaultIssuer(
 			(await import("@danik-51/a-pi-ai/providers/radius")).radiusProvider({

@@ -13,11 +13,11 @@ export const pluginTexts: PluginTextsEntry = {
 		},
 		"pi.auth": {
 			title: "登入方式",
-			description: "與外部服務的登入流程：登入嘗試及其表單，以及 Pi 自己的回呼網址所接收的瀏覽器導回。",
+			description: "與外部服務的登入流程：登入嘗試及其表單，以及 A-Pi 自己的回呼網址所接收的瀏覽器導回。",
 		},
 		"pi.backup": {
 			title: "備份",
-			description: "備份目標、上傳與還原，以及還原時會沿用到還原後 Pi 上的內容。",
+			description: "備份目標、上傳與還原，以及還原時會沿用到還原後 A-Pi 上的內容。",
 		},
 		"pi.canvas": {
 			title: "畫布",
@@ -50,7 +50,7 @@ export const pluginTexts: PluginTextsEntry = {
 		},
 		"pi.docs": {
 			title: "說明文件",
-			description: "告訴每個 Agent Pi 和 Pi Roam 是什麼，並讓 Agent 閱讀 Pi Roam 及每個外掛程式的說明文件。",
+			description: "告訴每個 Agent A-Pi 和 A-Pi Roam 是什麼，並讓 Agent 閱讀 A-Pi Roam 及每個外掛程式的說明文件。",
 		},
 		"pi.environments": {
 			title: "機器",
@@ -67,7 +67,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.home": {
 			title: "首頁",
 			description:
-				"首頁應用程式：Pi Roam 簡介、新 Pi 的首次執行（在全域的項目旁選擇模型供應商），以及再次造訪時的首頁（應用程式、全域的項目、模型）。",
+				"首頁應用程式：A-Pi Roam 簡介、新 A-Pi 的首次執行（在全域的項目旁選擇模型供應商），以及再次造訪時的首頁（應用程式、全域的項目、模型）。",
 		},
 		"pi.host-bridge": {
 			title: "桌面應用程式橋接",
@@ -87,7 +87,7 @@ export const pluginTexts: PluginTextsEntry = {
 		},
 		"pi.mcp": {
 			title: "MCP 伺服器",
-			description: "Pi 連線的 Model Context Protocol 伺服器、其登入與工具，以及 mcp.json 檔案中的伺服器。",
+			description: "A-Pi 連線的 Model Context Protocol 伺服器、其登入與工具，以及 mcp.json 檔案中的伺服器。",
 		},
 		"pi.mentions": {
 			title: "提及",
@@ -98,9 +98,9 @@ export const pluginTexts: PluginTextsEntry = {
 			description: "Agent 的圖片產生與分類器工具，使用其模型供應商提供的模型。",
 		},
 		"pi.onboarding": {
-			title: "打造您的 Pi",
+			title: "打造您的 A-Pi",
 			description:
-				"為擁有者導覽您實際的 Pi：全域的項目、工作階段及其 Agent、它能做出什麼，以及手機上的 Pi。可從「首頁」或「程式設計」中的新工作階段，透過「帶我看看」開啟。",
+				"為擁有者導覽您實際的 A-Pi：全域的項目、工作階段及其 Agent、它能做出什麼，以及手機上的 A-Pi。可從「首頁」或「程式設計」中的新工作階段，透過「帶我看看」開啟。",
 		},
 		"pi.ports": {
 			title: "連接埠轉送",
@@ -120,11 +120,11 @@ export const pluginTexts: PluginTextsEntry = {
 		},
 		"pi.public-address": {
 			title: "公開網址",
-			description: "除了 localhost 之外，此 Pi 會回應的主機名稱，例如反向 Proxy 或通道轉送到它的主機名稱。",
+			description: "除了 localhost 之外，此 A-Pi 會回應的主機名稱，例如反向 Proxy 或通道轉送到它的主機名稱。",
 		},
 		"pi.radius": {
 			title: "Radius",
-			description: "Pi 的 Radius 登入：其模型、MCP 伺服器、機器，以及透過 Radius 的遠端存取。",
+			description: "A-Pi 的 Radius 登入：其模型、MCP 伺服器、機器，以及透過 Radius 的遠端存取。",
 		},
 		"pi.runner": {
 			title: "工作階段執行器",
@@ -132,7 +132,7 @@ export const pluginTexts: PluginTextsEntry = {
 		},
 		"pi.search": {
 			title: "工作階段搜尋",
-			description: "搜尋工作階段的對話紀錄，使用存放在 Pi 資料旁的索引。",
+			description: "搜尋工作階段的對話紀錄，使用存放在 A-Pi 資料旁的索引。",
 		},
 		"pi.secrets": {
 			title: "機密",

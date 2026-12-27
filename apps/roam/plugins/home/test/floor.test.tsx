@@ -1,6 +1,6 @@
 // Home's floor before and after a model provider lands in its slot (`floorOf`, `floorLayout`): Radius's sign-in brings
 // into Global its models provider (the slot's), a Radius machine for this device and its tools' MCP server, yet the
-// floor keeps the very things it had before, in the same cells, the slot where it was; the Pi's Radius account stays
+// floor keeps the very things it had before, in the same cells, the slot where it was; the A-Pi's Radius account stays
 // off the floor both times, and an MCP server added by hand stays on it.
 
 import assert from "node:assert/strict";

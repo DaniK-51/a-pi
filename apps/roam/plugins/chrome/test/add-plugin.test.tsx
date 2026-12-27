@@ -76,7 +76,7 @@ describe("Add plugin", () => {
 			"What quiz does",
 			"Requires pi.files (on)",
 			"Requires acme.off (off)",
-			"Its server code runs on the server's machine with access to all of this Pi's data.",
+			"Its server code runs on the server's machine with access to all of this A-Pi's data.",
 		])
 			assert.ok(text.includes(said), `the preview says ${said}: ${text}`);
 		assert.deepEqual(callsOf(page, "lookUp"), [{ method: "lookUp", args: { source } }]);

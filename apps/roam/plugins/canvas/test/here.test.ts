@@ -52,7 +52,7 @@ const tab = (name: string) => name as TabId;
 const VIEWPORT: Rect = { x: 0, y: 0, w: 800, h: 600 };
 
 /**
- * Runs `fn` as `who` with a view `view` of board `board` held in `where` (Pi by default), and the board held there
+ * Runs `fn` as `who` with a view `view` of board `board` held in `where` (A-Pi by default), and the board held there
  * too, on server `on` (the file's by default).
  */
 function viewing<T>(
@@ -168,7 +168,7 @@ describe("who has a board open", () => {
 		const board = await n.thingIn(n.pi);
 		await viewing(ann, board, tab("up"), async (up, ref, ctx) => {
 			await up.look({ viewport: VIEWPORT, cursor: null }, ctx);
-			await until(ref.here!, (rows) => rows.length === 1, within("the view in Pi", ctx));
+			await until(ref.here!, (rows) => rows.length === 1, within("the view in A-Pi", ctx));
 			await viewing(
 				ann,
 				board,
@@ -180,7 +180,7 @@ describe("who has a board open", () => {
 					assert.deepEqual(
 						ref.here!.value.map(({ tab }) => tab),
 						["up"],
-						"Pi's holders see Pi's view alone",
+						"A-Pi's holders see A-Pi's view alone",
 					);
 				},
 				below,
@@ -209,7 +209,7 @@ describe("who has a board open", () => {
 		await refused(viewing(leo, board, tab("t1"), async () => {}));
 		await refused(viewing({ kind: "server" }, board, tab("t2"), async () => {}));
 		const ann = await n.person("Ann");
-		// Pi itself is a thing Ann may look at, of no board's kind.
+		// A-Pi itself is a thing Ann may look at, of no board's kind.
 		await refused(
 			n.host.root(
 				(ctx) => ctx.get(BoardViewer, { workspace: n.pi, board: n.pi as unknown as BoardId, tab: tab("t3") }),

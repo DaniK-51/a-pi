@@ -159,7 +159,7 @@ function DeleteConfirm({ deleting, onClose }: { readonly deleting: Deleting; rea
 	);
 }
 
-/** What Restore reads of Global: its id (a list's params name Pi by its id, not by the `PI_WORKSPACE` stand-in). */
+/** What Restore reads of Global: its id (a list's params name A-Pi by its id, not by the `PI_WORKSPACE` stand-in). */
 const PI_INFO = ["info"] as const;
 
 /** Restore's page: the archived ones of `kind` below Global, `shown` first. */

@@ -96,7 +96,7 @@ export type MakeDeclaration = { readonly atLeast: RungAtLeast; readonly for?: Ti
 /** Who may make one, as the things layer reads it (see `MakeDeclaration`): a rung per party kind, `for` filled in. */
 export type Make = { readonly atLeast: PartyRungs; readonly for: TickFor };
 
-/** A kind's seeded thing (target §3): made in Pi when the kind registers and none exists, fixed there. */
+/** A kind's seeded thing (target §3): made in A-Pi when the kind registers and none exists, fixed there. */
 export type SeedDeclaration<I = unknown> = {
 	readonly name: string;
 	readonly input: I;
@@ -527,7 +527,7 @@ export type Declaration<
 	 */
 	readonly placeAtLeast?: RungAtLeast;
 	/**
-	 * Whether a nearer one overrides those above (`false` when left out: the kind adds up, every one from Pi down
+	 * Whether a nearer one overrides those above (`false` when left out: the kind adds up, every one from A-Pi down
 	 * applying, any number per place, each hideable at a place below). An `override` kind: one per place (a second make
 	 * or a move into a place with one is refused), the nearest shown applies, and hiding one from above at a place hides
 	 * the kind from above there and below (Override here, Disable here).

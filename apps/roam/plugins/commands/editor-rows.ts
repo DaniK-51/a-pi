@@ -1,10 +1,10 @@
 // The keys editor's rows (target §21, "Commands and keys"): one per declared command, with or without keys, from the
-// keys in effect on this device (`bindingsOf`: the plugin's defaults, the Pi's file, the person's entry) and the
+// keys in effect on this device (`bindingsOf`: the plugin's defaults, the A-Pi's file, the person's entry) and the
 // person's entries. A row holds its title, its plugin's title, the args a new key of it may hand (`KeyArgs`, from the
-// command's schema and its defaults' args), its keys in effect each with its layer (Default, "From this Pi", yours),
+// command's schema and its defaults' args), its keys in effect each with its layer (Default, "From this A-Pi", yours),
 // its args in words and the other commands a key is also on (the same press, or a two-step key whose first step it is: a
 // press reads them together), the keys the person removed (to restore), whether the person has an entry (Reset), and
-// the problems of the Pi's or the person's change for it. After the declared ones, a row per entry of the person's
+// the problems of the A-Pi's or the person's change for it. After the declared ones, a row per entry of the person's
 // naming a command no plugin declares (kept, ignored: Reset deletes it). Searched by title, or by a key; shown in groups,
 // one per plugin by its title, the entries no plugin declares last (`editorGroups`). Keys are
 // compared as this device presses them (`stepIndexKey`: off a Mac `ctrl+t` and `mod+t` are one press, on a Mac `super`

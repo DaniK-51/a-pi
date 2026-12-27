@@ -234,7 +234,7 @@ Recorded as relayed by that session; to be folded into the docs. All PROPOSED un
     unless given), its state and methods the owner's overview and choices and its Settings part embeddable anywhere; it
     reaches no session workspace. `store.setOutbox` is built as proposed; a session's worker turns its outbox on once
     the A-Pi is backed up, never off (off would drop the commits it recorded). A backup folder is one A-Pi's alone (Mario):
-    it is on a machine's own disk, and a A-Pi restored on a new machine backs up to its own, so the folder target writes
+    it is on a machine's own disk, and an A-Pi restored on a new machine backs up to its own, so the folder target writes
     as the only writer.
 
 ## Workspace views (Mario, 2026-11-26 night)
@@ -2233,10 +2233,10 @@ builds it.
      - **Coding's fixed coding tools and subagents come with their kinds**: a fixed thing whose kind isn't registered
        refuses the make, so each entry lands with its kind's item; the coding tools are the tools plugin's
        (ERNDL-1268), the subagents come with ERNDL-1266.
-     - **A A-Pi comes with a Coding** (Mario): the coding plugin's server makes one in A-Pi once, as the plugin (Coding's
+     - **An A-Pi comes with a Coding** (Mario): the coding plugin's server makes one in A-Pi once, as the plugin (Coding's
        default ticks), when its starter pass finds no record of having decided and no Coding anywhere, live or archived,
        not removed (one below a removed workspace counts as removed: `Things.hasWorkspaceOfKind`, the kind's lines by
-       its index and their ancestors by key); the record is written in every case, so a A-Pi that has a Coding gets none,
+       its index and their ancestors by key); the record is written in every case, so an A-Pi that has a Coding gets none,
        and a Coding removed or archived once the record is written never comes back. A failed record write after the
        make makes no second while that Coding stands, archived or not; one removed before the next pass leaves no Coding
        and no record, so it is made again. Rejected: ERNDL-1408's starter things (they ride a workspace's own make, and
@@ -2282,7 +2282,7 @@ builds it.
        draws every app the reader can reach as tiles (the chrome's `AppTiles`: the app switcher's own groups, so the
        same apps, order and links, new apps showing up by themselves), with a first-login card above them while no model
        provider reaches a new session in A-Pi (an owner signs in there; anyone else present in A-Pi reads that the owner
-       does) and a card on why a A-Pi connects to Radius (copy only for now). Super Admin (`admin.app`, ERNDL-1274) is
+       does) and a card on why an A-Pi connects to Radius (copy only for now). Super Admin (`admin.app`, ERNDL-1274) is
        one of the tiles and draws at home by `/?app=admin.app` or an owner's "Use as home for everyone"; ERNDL-1274's
        "no launcher" is superseded with 175's.
      - **A fresh A-Pi's default is the home app:** the things layer's `Things.offerDefaultApp({ app })` (server code)
@@ -3598,7 +3598,7 @@ builds it.
      Policy: restrictions](https://linear.app/earendil/issue/ERNDL-1845); target §4 "Device policy: a kind an admin may
      restrict"): **an admin's `make`, `allow` and `deny` bind in the things layer; a blocked thing gives no answer.**
      - **Problem:** every kind's `make` was its plugin's, every thing answered by its roles, server code held whatever
-       had a row, and a connection ran whatever its document said: an admin couldn't keep a A-Pi off an MCP server or a
+       had a row, and a connection ran whatever its document said: an admin couldn't keep an A-Pi off an MCP server or a
        model provider.
      - **Options for a blocked thing:** (a) listed with no ticks, (b) hidden from lists, (c) no answer at all, a
        manager's bare row with the reason and Delete. **Taken: (c)**: every reader that treats an answer as leave to act

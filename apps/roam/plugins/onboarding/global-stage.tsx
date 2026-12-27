@@ -71,7 +71,7 @@ export type Stage = {
 /** Nothing under way. */
 export const NO_LANDING: Landing = { kind: "none" };
 
-/** What the stage takes: Pi, whose things it reads, the furthest step reached (see `Stage`) and the tour's frame. */
+/** What the stage takes: A-Pi, whose things it reads, the furthest step reached (see `Stage`) and the tour's frame. */
 export type GlobalStageProps = { readonly pi: WorkspaceId; readonly furthest: TourStep; readonly children: ReactNode };
 
 /** The stage the card and Global's box share, around the tour's frame. */

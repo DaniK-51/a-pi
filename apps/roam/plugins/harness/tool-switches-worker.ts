@@ -6,7 +6,7 @@
 // part declares as its own (`ownNamespace`). A switch is followed, not only the grant: the part is given again when the switched-off set changes,
 // so the next request lacks a tool switched off; a call is checked again (its thing still the nearest given, its
 // reference live with Use, its switch on now), so a call the model emitted before the harness dropped a tool is
-// refused; a call already running finishes. No thing held (a quiet place, or Pi's hidden): none of the tools.
+// refused; a call already running finishes. No thing held (a quiet place, or A-Pi's hidden): none of the tools.
 
 import {
 	type AnyKind,

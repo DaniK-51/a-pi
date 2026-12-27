@@ -22,7 +22,7 @@ import { absent, BY, gone, present, thingsPage } from "./things-page.tsx";
 /** Every write of a role the page may make. */
 const WRITES = ["setRole", "unsetRole", "takeBack", "setRoleExtra"] as const;
 
-/** Leo, an Editor of Pi. */
+/** Leo, an Editor of A-Pi. */
 async function leoFromPi({ pi, someone, role }: Tree) {
 	const leo = await someone("Leo");
 	await role(pi, "editor", { person: leo });
@@ -48,7 +48,7 @@ for (const viewport of [DESKTOP, PHONE])
 			])
 				assert.ok(absent(none), `no ${none}`);
 			await closeParty(page, owner);
-			// Leo's row comes from Pi: Not here, but no Use inherited.
+			// Leo's row comes from A-Pi: Not here, but no Use inherited.
 			const leo = personParty(made.leo);
 			const key = partyKey(leo);
 			await openParty(page, key);
@@ -120,7 +120,7 @@ describe("a party's Role in Share (desktop)", () => {
 		// A row from above: Participant written here; the row is Team's own now.
 		await choose(page, leoKey, "participant");
 		await readsAs(leoKey, "Participant");
-		// Use inherited: the row here goes, Editor from Pi again.
+		// Use inherited: the row here goes, Editor from A-Pi again.
 		await choose(page, leoKey, "inherit");
 		await readsAs(leoKey, "Editor · from Global");
 		// Remove from here: Kim leaves the list.
@@ -180,7 +180,7 @@ describe("an elevated party's row in Share (desktop)", () => {
 // Astra, ERNDL-1551 step 4: the elevation's line dropped the cap of a thing from above.
 describe("an elevated party's Why where a cap limits it (desktop)", () => {
 	it("says the elevation's Admin, limited to the rung it gives here", async () => {
-		// A thing of Pi's as Team has it: Team's rows give no more on it than Participant.
+		// A thing of A-Pi's as Team has it: Team's rows give no more on it than Participant.
 		const { page, agents } = await thingsPage({ as: "admin" }, async (at) => {
 			await at.role(at.pi, "admin");
 			return {

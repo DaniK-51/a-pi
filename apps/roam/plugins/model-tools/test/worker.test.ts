@@ -1,5 +1,5 @@
 // The model tools in a real session (`testHarness`, with the model tools', providers' and environments' worker facets;
-// This device working in the case's folder, its `~` the case's own home): Pi's seeded one gives every tool at once;
+// This device working in the case's folder, its `~` the case's own home): A-Pi's seeded one gives every tool at once;
 // once one is made with both switches on, `models` lists the test model provider's image and
 // classifier models apart, `classify` answers through its classifier model, and `generate_images` answers its image as
 // a block a script shows with `image()` (the model gets it) and writes it to the session's uploads folder, answering its
@@ -111,7 +111,7 @@ async function provider(): Promise<string> {
 }
 
 describe("the model tools", () => {
-	it("give every tool through Pi's seeded model tools", async () => {
+	it("give every tool through A-Pi's seeded model tools", async () => {
 		assert.deepEqual(await offered(), [
 			"pi__model_tools__tools__classify",
 			"pi__model_tools__tools__config",

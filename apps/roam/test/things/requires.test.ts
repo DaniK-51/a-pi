@@ -135,7 +135,7 @@ describe("an `answer` requirement", () => {
 		const requiring = (thing: ThingId) => {
 			FIXED.requires = [{ kind: "answer", workspace: team, thing, caller: "agents", tick: "use" }];
 		};
-		// Living in Pi, coming down to Team: Participant on it for the new session's own agents (its Use at Viewer).
+		// Living in A-Pi, coming down to Team: Participant on it for the new session's own agents (its Use at Viewer).
 		const given = await seeded(pi);
 		requiring(given);
 		assert.equal(await outcome(room()), "made");
@@ -160,7 +160,7 @@ describe("an `answer` requirement", () => {
 describe("a `check` requirement: the sessions plugin's model check (ERNDL-1260)", () => {
 	/**
 	 * The sessions plugin (whose check it is), the providers plugin, the secrets plugin (the providers' credentials) and
-	 * the test model provider beside the test kinds and the fixed ones; Ada in Pi; a room made below `parent`.
+	 * the test model provider beside the test kinds and the fixed ones; Ada in A-Pi; a room made below `parent`.
 	 */
 	async function models() {
 		const s = await sessionsServer(context, [

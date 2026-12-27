@@ -28,7 +28,7 @@ export type TerminalSubject = Static<typeof TerminalSubject>;
 export const TERMINAL_SWITCHES = ["open", "send", "read", "capture", "list", "close"] as const;
 
 /**
- * The terminal tools (`pi.terminals.tools`): one switch per tool, seeded in Pi with every tool on; Use gives the agents
+ * The terminal tools (`pi.terminals.tools`): one switch per tool, seeded in A-Pi with every tool on; Use gives the agents
  * those switched on (`toolSwitches`).
  */
 export const TerminalToolsKind = terminalsPlugin.thing("tools", toolSwitches(TERMINAL_SWITCHES, "Terminal tools"));

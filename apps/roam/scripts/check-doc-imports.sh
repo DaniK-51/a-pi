@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Type-checks every name the docs import from Pi Roam (`import { ... } from "@danik-51/a-pi-roam/v1..."` in
+# Type-checks every name the docs import from A-Pi Roam (`import { ... } from "@danik-51/a-pi-roam/v1..."` in
 # docs/**/*.md and README.md) against the real entry points and contracts: writes each as
 # `import { type X as _xN } from "<spec>"` into a throwaway file inside apps/roam (so the package's own name resolves),
 # runs tsc over it alone, prints each miss with its doc file and line, and exits non-zero on any. Prose mentions

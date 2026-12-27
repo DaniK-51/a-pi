@@ -13,7 +13,7 @@ import { Rung } from "./rungs.ts";
 
 /**
  * Where `thing` lives, for a caller let in on it there (its rung at the place, or its own row on the thing). The frame
- * that denies a holder carries `workspace: ""`: no place, never Pi's id though `""` spells `PI_WORKSPACE` in params;
+ * that denies a holder carries `workspace: ""`: no place, never A-Pi's id though `""` spells `PI_WORKSPACE` in params;
  * read it only while admitted, never pass it on.
  */
 export const ThingPlace = thingsPlugin.remote("thing-place", {

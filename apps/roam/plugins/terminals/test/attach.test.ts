@@ -1,5 +1,5 @@
 // How an attach socket follows its person's access (`followAccess`, `attach.ts`), over a stand-in watch of the
-// machines' list and a stand-in socket; the socket on Pi Roam's real server is `terminals-object.test.ts`'s. Pins: no
+// machines' list and a stand-in socket; the socket on A-Pi Roam's real server is `terminals-object.test.ts`'s. Pins: no
 // access left ends the socket for good (its `lost`), another access closes it to be attached again (`CLOSE_ACCESS`),
 // and so do a failed read of the list and a watch that ended without being stopped; a stopped watch closes nothing.
 

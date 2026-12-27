@@ -16,7 +16,7 @@ export const OnePasswordVault = onePasswordPlugin.thing("vault", {
 });
 
 // The simulated external account outlives a plugin generation. A real plugin would implement these operations
-// using an independently configured account, not another secret in Pi's primary vault.
+// using an independently configured account, not another secret in A-Pi's primary vault.
 export class TestOnePassword {
 	readonly items = new Map<ThingId, Uint8Array>();
 	available = true;

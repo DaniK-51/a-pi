@@ -40,7 +40,7 @@ beforeEach(async () => {
 
 afterEach(() => s.close());
 
-/** Makes a session in Pi as `person` at folder `folder` (a real one, `s.folder`) on This device, with `more` input. */
+/** Makes a session in A-Pi as `person` at folder `folder` (a real one, `s.folder`) on This device, with `more` input. */
 const make = async (person: Person, folder: string, more: object = {}) =>
 	s.n.things.makeWorkspace(
 		{

@@ -13,7 +13,7 @@ import { absent, present, thingsPage } from "./things-page.tsx";
 
 /**
  * A person's page seen from Team by Anna, an Admin there and in the group Kids, or by an owner in Kids: the reader's own,
- * that of Leo, an Admin of Pi, or that of Ozzy, an owner.
+ * that of Leo, an Admin of A-Pi, or that of Ozzy, an owner.
  */
 const opened = (as: "admin" | "owner", whose: "own" | "leo" | "ozzy") =>
 	thingsPage({ as }, async ({ pi, person, things, someone, role }) => {

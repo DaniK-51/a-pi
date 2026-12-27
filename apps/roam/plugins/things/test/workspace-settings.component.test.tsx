@@ -145,8 +145,8 @@ describe("a place's things fold by kind in place", () => {
 	});
 
 	it("gives a row not let in on a ⋯ only where its sheet holds an action, live with the ticks", async () => {
-		// An Editor of Team and of Pi (no Admin: a None row shuts none out), let in on none of these: Team's lamp, Pi's
-		// beacon, and Pi's fixed helpers, which only agents are.
+		// An Editor of Team and of A-Pi (no Admin: a None row shuts none out), let in on none of these: Team's lamp, A-Pi's
+		// beacon, and A-Pi's fixed helpers, which only agents are.
 		const { page, unread } = await worldPage(
 			{ as: "editor", builtIns: ["things"] },
 			async ({ pi, team, things, thing, role }) => {
@@ -183,7 +183,7 @@ describe("a place's things fold by kind in place", () => {
 		await inPi("participant");
 		await page.setRole("participant");
 		await waitFor(() => assert.deepEqual(acts(), [], "no Move, no Hide: no action, no ⋯"));
-		// At Pi, where who shares them sees them, the helpers are fixed: nothing to do with them.
+		// At A-Pi, where who shares them sees them, the helpers are fixed: nothing to do with them.
 		await inPi("admin");
 		page.render(<Here workspace={page.pi} />);
 		await present(`[data-things-row="${helpers}"]`);
@@ -199,7 +199,7 @@ describe("a place's things fold by kind in place", () => {
 	});
 });
 
-/** Pi's or Team's things living there or coming down, as Settings groups them. */
+/** A-Pi's or Team's things living there or coming down, as Settings groups them. */
 function Grouped({ workspace }: { readonly workspace: WorkspaceId }) {
 	const managed = useManagedThings(workspace);
 	return managed.kind === "ready" ? <HereRowsView rows={managed.rows} workspace={workspace} /> : null;
@@ -262,7 +262,7 @@ describe("Settings' rows sharing a name", () => {
 });
 
 describe("a place's Archive, a row's Hide here", () => {
-	/** Team below Pi with Pi's Plan, for the owner. */
+	/** Team below A-Pi with A-Pi's Plan, for the owner. */
 	const below = () =>
 		worldPage({ as: "owner", builtIns: ["things"] }, async ({ pi, thing }) => ({
 			plan: await thing(DocumentKind, "Plan", pi),

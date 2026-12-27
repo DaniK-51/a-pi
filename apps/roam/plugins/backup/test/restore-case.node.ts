@@ -1,5 +1,5 @@
-// What the restore's component tests do in the test process: the backups the Pi's Radius account and folders hold, and a
-// restore of this Pi that got stuck.
+// What the restore's component tests do in the test process: the backups the A-Pi's Radius account and folders hold, and a
+// restore of this A-Pi that got stuck.
 
 import { mkdir, mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -18,7 +18,7 @@ import { BackupKind, type PiBackup } from "../contract.ts";
 import { messages } from "../messages.ts";
 import { holds, type StoreAtRadius } from "./radius-backups.ts";
 
-/** Backs a Pi's server store up as `device` into `folder`, as the Pi `device` leaves it there: three commits. */
+/** Backs an A-Pi's server store up as `device` into `folder`, as the A-Pi `device` leaves it there: three commits. */
 async function backedUpInto(folder: string, device: string): Promise<void> {
 	const opened = await storeWithWriter();
 	const state = await mkdtemp(join(tmpdir(), "a-pi-roam-restore-case-"));
@@ -39,7 +39,7 @@ async function backedUpInto(folder: string, device: string): Promise<void> {
 	}
 }
 
-/** Has the Pi's Radius account hold these backups: what a listing of it says of each. */
+/** Has the A-Pi's Radius account hold these backups: what a listing of it says of each. */
 export async function radiusHolds(backups: readonly PiBackup[]): Promise<void> {
 	const stores = new Map<string, StoreAtRadius>();
 	for (const { device, name, backedUpAt, sessions } of backups) {
@@ -51,7 +51,7 @@ export async function radiusHolds(backups: readonly PiBackup[]): Promise<void> {
 }
 
 /**
- * Has the account hold the backup of the Pi `device`, its server store whole, with `total` sessions, all but the first
+ * Has the account hold the backup of the A-Pi `device`, its server store whole, with `total` sessions, all but the first
  * `answered` of which are never answered: a restore of it stops at those.
  */
 export async function radiusHoldsBack(device: string, answered: number, total: number): Promise<void> {
@@ -75,7 +75,7 @@ export async function radiusHoldsBack(device: string, answered: number, total: n
 	}
 }
 
-/** Makes folder `name` in This device's home, holding the backup of the Pi `device`: its path. */
+/** Makes folder `name` in This device's home, holding the backup of the A-Pi `device`: its path. */
 export async function folderHolds(name: string, device: string): Promise<string> {
 	const folder = join(await realpath(caseServer().home), name);
 	await mkdir(folder);
@@ -83,7 +83,7 @@ export async function folderHolds(name: string, device: string): Promise<string>
 	return folder;
 }
 
-/** A restore of this Pi whose mark couldn't be removed, with `details`: the Pi is held until its restart. */
+/** A restore of this A-Pi whose mark couldn't be removed, with `details`: the A-Pi is held until its restart. */
 export async function restoreStuck(details: string): Promise<void> {
 	const things = await caseServer().host.get(Things, {}, context);
 	const { restore } = await things.beginRestore({ kind: BackupKind.name }, context);

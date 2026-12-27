@@ -1,11 +1,11 @@
-// An owner's management of one person (target §10, §20 "This Pi"; the one rule of row sheets): the rows of the person's
+// An owner's management of one person (target §10, §20 "This A-Pi"; the one rule of row sheets): the rows of the person's
 // sheet in All people (`PersonManageRows`) and, roles and acts, of their page for an owner (`PersonRoles`,
 // `PersonActs`; the page lists their groups itself). Their roles by place (`PersonRoles`, held for the one person while
-// shown), each opening a question that removes that role through the place's Share (they stay in the Pi); their groups
+// shown), each opening a question that removes that role through the place's Share (they stay in the A-Pi); their groups
 // (`Person.groups`, held likewise), each opening the group's page; their sign-ins in a few words (`PeopleSignIns`);
 // then the acts, each through a question saying what it does: Make owner or Remove as owner (`OwnerAct`, `AllPeople`'s
 // `setOwner`; Share's person sheet has it too), then for a person who is no owner End sign-ins (`PeopleSignIns`'
-// method) and Remove from this Pi last in the danger colour (`RemovePersonAct`, `AllPeople`'s method: a call over the
+// method) and Remove from this A-Pi last in the danger colour (`RemovePersonAct`, `AllPeople`'s method: a call over the
 // person's own `Person` could not answer once the removal ends every hold of them; Share's person sheet has it too). No act on the reader's own row; the machine's
 // owner's a line saying they stay one; another owner's a line saying they are removed as owner first.
 
@@ -118,7 +118,7 @@ export function PersonRoles({ row }: { readonly row: PiPersonRow }) {
 function PersonGroups({ row }: { readonly row: PiPersonRow }) {
 	const { t } = useMessages(page);
 	const links = useLinks();
-	// Pi's id: where a group no workspace manages opens.
+	// A-Pi's id: where a group no workspace manages opens.
 	const held = useWorkspace(PI_WORKSPACE, INFO);
 	const info = held.kind === "ready" ? held.held.data.info : undefined;
 	const pi = info?.present === true ? info.workspace : undefined;
@@ -161,7 +161,7 @@ type PeopleActs = Held<typeof AllPeople>["plain"];
 
 /**
  * The person's sign-ins in a few words, then the acts, each through its question: Make owner or Remove as owner
- * (`OwnerAct`), and for a person who is no owner End sign-ins (`PeopleSignIns`') and Remove from this Pi
+ * (`OwnerAct`), and for a person who is no owner End sign-ins (`PeopleSignIns`') and Remove from this A-Pi
  * (`AllPeople`'s). None on the reader's own row; under them, for the machine's owner a line saying they stay an owner,
  * for another owner one saying they are removed as owner first.
  */
@@ -226,7 +226,7 @@ function useRosterTitle(row: PiPersonRow): string | undefined {
 }
 
 /**
- * Remove from this Pi on `row`'s person (the danger colour), a row of its caller's `RowList`, through its question
+ * Remove from this A-Pi on `row`'s person (the danger colour), a row of its caller's `RowList`, through its question
  * (`people.removePerson`); for a person a roster manages, Revoke direct access instead (`people.revokeDirectAccess`,
  * only while they have roles of their own). Nothing for an owner. Its callers offer it to an owner, never on their own
  * row.

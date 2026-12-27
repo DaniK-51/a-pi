@@ -1,5 +1,5 @@
 // The parts plugins add to a machine's Settings on the real server, for this device's Radius agent's component tests: on
-// This device's Settings or another machine's, for the Pi's owner or an Admin of Pi who is none, marked once the agent's
+// This device's Settings or another machine's, for the A-Pi's owner or an Admin of A-Pi who is none, marked once the agent's
 // object answered (or refused) the page.
 
 import { type ThingId, ThingsList, type WorkspaceId } from "@danik-51/a-pi-roam/v1";
@@ -25,14 +25,14 @@ function Answered() {
 
 /** How a case's page stands. */
 export type DeviceOptions = {
-	/** The Pi's owner by default; else an Editor of Pi with Manage on the Radius thing. */
+	/** The A-Pi's owner by default; else an Editor of A-Pi with Manage on the Radius thing. */
 	readonly owner?: boolean;
 	readonly readOnly?: boolean;
 	/** The machine whose Settings show: This device unless said. */
 	readonly machine?: MachineId;
 	/** What the case has to be so before the page opens: signed in, the agent's state. */
 	readonly before?: () => Promise<void>;
-	/** Pi's list of its things stays out until the case releases it (`page.frames.release()`); listed by default. */
+	/** A-Pi's list of its things stays out until the case releases it (`page.frames.release()`); listed by default. */
 	readonly listed?: boolean;
 };
 

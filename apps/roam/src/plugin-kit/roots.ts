@@ -1,6 +1,6 @@
-// Where `a-pi-roam plugin new` never writes: every plugin root a Pi of this machine has or would have
+// Where `a-pi-roam plugin new` never writes: every plugin root an A-Pi of this machine has or would have
 // (writing-plugins.md, step 9). A folder inside one is a plugin of that root, so a source on top of it would load it
-// twice. The roots are the configured ones, not the active ones: a root that isn't made yet, a Pi that isn't running
+// twice. The roots are the configured ones, not the active ones: a root that isn't made yet, an A-Pi that isn't running
 // and owner roots the device policy turned off (`ownFolder: false`) are avoided alike.
 
 import { realpath } from "node:fs/promises";
@@ -13,7 +13,7 @@ import type { PluginPolicy } from "../plugin-policy.ts";
 /**
  * The plugin roots a new plugin's folder must lie outside, each as real as the disk spells it (a root not made yet:
  * its nearest existing folder's real path and the names below it): the shipped root, the device policy's folders, and,
- * for the selected Pi `selected` and every other Pi `pis()` finds, its owner roots and its sources root.
+ * for the selected A-Pi `selected` and every other A-Pi `pis()` finds, its owner roots and its sources root.
  */
 export async function pluginRootsToAvoid(
 	selected: PiDirs,

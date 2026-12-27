@@ -264,7 +264,7 @@ export class OwnCatalog {
 
 /**
  * Where a catalog of `kind` that a login shows must come from (`undefined`: anywhere): a Radius catalog from the
- * gateway this Pi uses (its origin, as a-pi-ai's Radius provider names a catalog's source). Read once per account: the
+ * gateway this A-Pi uses (its origin, as a-pi-ai's Radius provider names a catalog's source). Read once per account: the
  * server's gateway doesn't change while it runs.
  */
 export function catalogSourceOf(kind: OwnCatalogKind): string | undefined {

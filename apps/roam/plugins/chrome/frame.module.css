@@ -37,7 +37,7 @@
  * bar). The app draws the row's background and its own drag zones; where its controls may go, the row's free space,
  * is the chrome's `TitleRow` (title-row.ts): the bar's box less the regions taken in it (the chrome's slots among them). */
 
-/* The window's height: the root's (`#root`, 100 %) where `dvh` is unknown (Chrome before 108; Pi Roam runs from
+/* The window's height: the root's (`#root`, 100 %) where `dvh` is unknown (Chrome before 108; A-Pi Roam runs from
  * 102); as a length for the main area's padding (below), `vh` there. */
 .frame {
 	--frame-block-size: 100vh;
@@ -97,7 +97,7 @@
 	block-size: var(--titlebar-area-height, max(52px, var(--semantic-dimension-size-x-large) + var(--bar-padding)));
 }
 
-/* The host's controls stay in a measured row even when Pi's text size grows. */
+/* The host's controls stay in a measured row even when A-Pi's text size grows. */
 .frame > header[data-shared-phone-bar] {
 	--phone-button: 32px;
 	--phone-room: calc(var(--titlebar-area-width) - var(--phone-button));

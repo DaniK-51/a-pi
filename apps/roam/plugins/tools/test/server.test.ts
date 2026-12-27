@@ -1,12 +1,12 @@
-// The coding tools on the server (`server.ts`, target §3, §4): the seeded one in Pi with every tool on; a made one's
+// The coding tools on the server (`server.ts`, target §3, §4): the seeded one in A-Pi with every tool on; a made one's
 // switches from its input; `switchTool` flipping one in its commit for an Editor, the others as stored then (two at
 // once both hold), written and read in the kind's order, each once (the row in SQLite too; an older row naming a tool
 // the kind no longer knows read without it; a Viewer may only read them); a name the kind doesn't know refused (so two
 // lists naming the same tools are one spelling); the row gone with its thing once its delete ran, and removing again is
-// safe. Pi's switches from the files (`policy.value`): read as stored, a file's list converted to the kind's order
+// safe. A-Pi's switches from the files (`policy.value`): read as stored, a file's list converted to the kind's order
 // (each once), one that failed the compile's check left out with its reason, a write answered per field; a lock from
-// the Pi's own pi.json bound to the converted list before the push, which the store's checked write takes, in force
-// (server code's divergent switch then refused); a reload of the plugin while an Editor holds Pi's coding tools gates
+// the A-Pi's own pi.json bound to the converted list before the push, which the store's checked write takes, in force
+// (server code's divergent switch then refused); a reload of the plugin while an Editor holds A-Pi's coding tools gates
 // the new registration and puts it in force again, the holder reading the locked list without Edit, the checked write
 // still refusing. `manage` is a switch beside the tools, read and written last. A person's switch queued for its commit when their call was cancelled never commits; one
 // whose caller stays does.
@@ -37,7 +37,7 @@ afterEach(async () => {
 });
 
 describe("the coding tools on the server", () => {
-	it("seeds Pi's with every tool on; a made one's switches come from its input, in the kind's order, each once", async () => {
+	it("seeds A-Pi's with every tool on; a made one's switches come from its input, in the kind's order, each once", async () => {
 		assert.deepEqual(await stored(n, await seeded(n)), []);
 		const s1 = await n.workspace(ids.session("s1"));
 		const own = await n.thingIn(s1, "Own", { disabled: ["manage", "bash", "edit", "bash"] });
@@ -191,7 +191,7 @@ describe("a switch whose call was cancelled before its commit", () => {
 	}
 });
 
-describe("Pi's coding tools from the files", () => {
+describe("A-Pi's coding tools from the files", () => {
 	it("read as stored, convert a file's list to the kind's order, and write per field", async () => {
 		const tools = await seeded(n);
 		const hooks = await valueHooksOf(n.host, CodingToolsKind.name);
@@ -211,7 +211,7 @@ describe("Pi's coding tools from the files", () => {
 	});
 });
 
-describe("Pi's coding tools locked from the files", () => {
+describe("A-Pi's coding tools locked from the files", () => {
 	let admin: string;
 	let locked: ToolsWorld;
 	beforeEach(async () => {
@@ -239,7 +239,7 @@ describe("Pi's coding tools locked from the files", () => {
 		await refused(store.switchTool({ codingTools: tools, tool: "write", on: true }, context));
 	});
 
-	it("stay locked across a reload of the plugin while an Editor holds Pi's coding tools", async () => {
+	it("stay locked across a reload of the plugin while an Editor holds A-Pi's coding tools", async () => {
 		const tools = await seeded(locked);
 		const kinds = { [CodingToolsKind.name]: { value: { disabled: ["bash"] }, lock: true } };
 		await writeFile(join(locked.world.configDir, "pi.json"), JSON.stringify({ kinds }), { mode: 0o600 });

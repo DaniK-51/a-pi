@@ -1,5 +1,5 @@
-// Whether home plays the Pi Roam intro (`home-app.tsx`'s `useIntro`), in a page: with a model provider reaching a new
-// session at Pi, home skips the intro, and reads nothing it never uses (no read warning once it unmounts; the page fails
+// Whether home plays the A-Pi Roam intro (`home-app.tsx`'s `useIntro`), in a page: with a model provider reaching a new
+// session at A-Pi, home skips the intro, and reads nothing it never uses (no read warning once it unmounts; the page fails
 // the case on one).
 // roam-test: plugins src/api/v1/testing/faux-model-provider
 

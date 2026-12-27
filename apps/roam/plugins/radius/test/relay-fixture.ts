@@ -1,5 +1,5 @@
-// What the component tests of the Pi's remote access have their servers reach (`// roam-test: server
-// plugins/radius/test/relay-fixture.ts`): one fake relay for the process as the Pi's gateway (`fake-relay.ts`), and its
+// What the component tests of the A-Pi's remote access have their servers reach (`// roam-test: server
+// plugins/radius/test/relay-fixture.ts`): one fake relay for the process as the A-Pi's gateway (`fake-relay.ts`), and its
 // shell; no a-pi-env daemon is at hand for this computer. As a case starts it takes every connect; a case changes that
 // through `relay-case.node.ts`.
 

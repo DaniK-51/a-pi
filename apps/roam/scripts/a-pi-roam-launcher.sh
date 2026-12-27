@@ -1,8 +1,8 @@
 #!/bin/sh
-# The `a-pi-roam` command of the command-line install (docs/install.md "On disk"), `bin/a-pi-roam` in the Pi Roam piece
+# The `a-pi-roam` command of the command-line install (docs/install.md "On disk"), `bin/a-pi-roam` in the A-Pi Roam piece
 # (scripts/install-pieces.ts): follows the links to its own path once, so it runs the build `current` names when it
-# starts, then runs that build's Node on its Pi Roam. It sets no variable: the build's links (`a-pi-env`, and `node` for
-# esbuild's binary) are how Pi Roam finds the daemons and esbuild, so nothing of the launcher reaches the agent's
+# starts, then runs that build's Node on its A-Pi Roam. It sets no variable: the build's links (`a-pi-env`, and `node` for
+# esbuild's binary) are how A-Pi Roam finds the daemons and esbuild, so nothing of the launcher reaches the agent's
 # commands.
 set -eu
 self=$0

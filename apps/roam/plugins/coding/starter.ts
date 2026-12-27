@@ -1,6 +1,6 @@
-// Pi opens with the coding app (target §20, §21): at the coding plugin's first start in a Pi, Pi's Opens with is set
+// A-Pi opens with the coding app (target §20, §21): at the coding plugin's first start in an A-Pi, A-Pi's Opens with is set
 // to the coding app if it is still `null`; any other view or app, the owner's choice, is kept.
-// The plugin's record is written in every case, so a later change in Pi's Settings is never undone. The read and the
+// The plugin's record is written in every case, so a later change in A-Pi's Settings is never undone. The read and the
 // set are two steps: an owner changing Opens with at the very instant of the first start could be overwritten, which
 // is out of scope (no conditional write for it).
 
@@ -21,21 +21,21 @@ import {
 import { Things } from "@danik-51/a-pi-roam/v1/server";
 import { CodingApp, codingPlugin } from "./plugin.ts";
 
-/** The record that Pi's Opens with was decided (set to the coding app, or kept): one row per Pi. */
+/** The record that A-Pi's Opens with was decided (set to the coding app, or kept): one row per A-Pi. */
 const Rows = codingPlugin.table("starter", {
 	version: 1,
 	columns: { pi: WorkspaceId },
 	key: ["pi"],
 });
 
-/** The starter's record: Pi's row, and its write. Server code of this plugin only: it checks no caller. */
+/** The starter's record: A-Pi's row, and its write. Server code of this plugin only: it checks no caller. */
 export const StarterStore = codingPlugin.local("starter-store", {
 	version: 1,
 	params: {},
 	members: {
-		/** Pi `pi`'s record (none: not decided yet). */
+		/** A-Pi `pi`'s record (none: not decided yet). */
 		decided: queries(obj({ pi: WorkspaceId }), { one: obj({ pi: WorkspaceId }) }),
-		/** Records that Pi `pi`'s Opens with was decided. */
+		/** Records that A-Pi `pi`'s Opens with was decided. */
 		decide: method(obj({ pi: WorkspaceId })),
 	},
 });
@@ -73,7 +73,7 @@ export async function starterPass(ctx: Ctx<PiRoamPrincipal>): Promise<void> {
 	const ref = await ctx.get(Workspace, { workspace: pi });
 	try {
 		const info = ref.info.value;
-		// The server is let in on Pi with every tick (its Rename gives `setOpensWith`).
+		// The server is let in on A-Pi with every tick (its Rename gives `setOpensWith`).
 		if (info.opensWith === null)
 			await withTicks(ref, "rename")!.setOpensWith({ opensWith: { kind: "app", app: CodingApp } }, ctx);
 	} finally {

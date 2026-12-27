@@ -51,7 +51,7 @@ export function serveProject(host: FacetHost<PiRoamPrincipal>): void {
 }
 
 /**
- * This device's machine (Pi's `pi.environments.this-device`), refused when there is none to start a
+ * This device's machine (A-Pi's `pi.environments.this-device`), refused when there is none to start a
  * project on.
  */
 async function thisDevice(ctx: Ctx<PiRoamPrincipal>): Promise<MachineId> {

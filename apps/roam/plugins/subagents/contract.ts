@@ -1,8 +1,8 @@
 // The subagent tools kind (`pi.subagents.tools`): whether the session's agents get the `subagent` tool.
 // Its switch, `enabled`, says whether the tool is on (a thing never switched is on); Use (the agents', Viewer) gives it
 // to them while it is on. Its switches off besides it, `disabled`, hold `manage` while the agents may not pick their
-// own tools (the kind's `make`, `config` and `switch`; target §6). The plugin seeds one in Pi, so every session has it
-// unless a place hides it or a nearer one overrides it (Override here, switched its own way). Pi's takes its switch from the files, where a lock fixes it
+// own tools (the kind's `make`, `config` and `switch`; target §6). The plugin seeds one in A-Pi, so every session has it
+// unless a place hides it or a nearer one overrides it (Override here, switched its own way). A-Pi's takes its switch from the files, where a lock fixes it
 // everywhere (`server.ts`). No view: the subagents live on the session's agent thing. Switching off or losing Use only
 // stops offering the tool: subagents already running go on, and messages already queued for one are still delivered.
 // Data only (`@danik-51/a-pi-roam/v1/subagents`): every facet imports it.

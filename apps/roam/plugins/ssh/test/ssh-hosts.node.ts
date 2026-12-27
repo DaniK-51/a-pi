@@ -10,7 +10,7 @@ import { type SignInChoice, type SshAddress, SshHost, type SshHostId } from "../
 import { fingerprintOf } from "../fingerprint.ts";
 import { SshStore } from "../store.ts";
 
-/** An SSH host, and what its Settings show of it: its trusted key's fingerprint, and Pi's public key where it has one. */
+/** An SSH host, and what its Settings show of it: its trusted key's fingerprint, and A-Pi's public key where it has one. */
 export type MadeHost = { readonly box: SshHostId; readonly fingerprint: string; readonly publicKey: string };
 
 /** Makes the SSH host "Build box" at `address` in `workspace` as `person`, trusting `hostKey`, signed in to by `way`. */
@@ -90,7 +90,7 @@ export async function stored(box: SshHostId) {
 }
 
 /**
- * The public key of Pi's key staged on the server for `person`'s make in `workspace`: the draft keeps the one staged
+ * The public key of A-Pi's key staged on the server for `person`'s make in `workspace`: the draft keeps the one staged
  * while it waits (one staged by this very call is no key a page showed).
  */
 export async function stagedKey(person: PersonId, workspace: WorkspaceId): Promise<string> {

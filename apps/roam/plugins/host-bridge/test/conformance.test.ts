@@ -53,7 +53,7 @@ describe("the conformance cases", () => {
 /** The desktop hosts' number readers: the source file and the guard holding its lower bound. */
 const DESKTOP_READERS = [
 	{ file: "roam-mac/PiKit/Sources/Page/HostBridgeWire.swift", bound: /sequence >= (\d+), sequence <= maxSequence/ },
-	{ file: "roam-windows/Pi.Core/HostBridge.cs", bound: /number is >= (\d+) and <= MaxSequence/ },
+	{ file: "roam-windows/A-Pi.Core/HostBridge.cs", bound: /number is >= (\d+) and <= MaxSequence/ },
 ];
 
 describe("the desktop hosts' number readers", () => {

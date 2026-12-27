@@ -41,7 +41,7 @@ const MUTATIONS: readonly Mutation[] = [
 		tests: CONTRACT,
 	},
 	{
-		rule: "the plugin seeds one in Pi, every tool on",
+		rule: "the plugin seeds one in A-Pi, every tool on",
 		file: `${T}/contract.ts`,
 		find: 'seed: { name: "Coding tools", input: { disabled: [] } },',
 		replace: "",
@@ -133,7 +133,7 @@ const MUTATIONS: readonly Mutation[] = [
 		find: "if (!inEffect(held.thing)) throw",
 		replace: "if (!inEffect(held.thing) && false) throw",
 		tests: WORKER,
-		fails: "Pi's tools refused once a nearer one applies",
+		fails: "A-Pi's tools refused once a nearer one applies",
 	},
 	{
 		rule: "a call checks the switch on the reference now",
@@ -207,7 +207,7 @@ const MUTATIONS: readonly Mutation[] = [
 		find: "input: { disabled: [...fields.disabled], maxLines: fields.maxLines, maxBytes: fields.maxBytes },",
 		replace: "input: { disabled: [], maxLines: fields.maxLines, maxBytes: fields.maxBytes },",
 		tests: WEB_STAND_INS,
-		fails: "made with Pi's bash off and write off",
+		fails: "made with A-Pi's bash off and write off",
 	},
 	{
 		rule: "Override here's make form starts from the switches of the thing it overrides",

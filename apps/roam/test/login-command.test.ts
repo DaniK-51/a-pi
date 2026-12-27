@@ -1,6 +1,6 @@
-// `a-pi-roam login` and `logout` (`src/login-command.ts`) over a stand-in Pi whose Radius sign-in moves on at each look:
+// `a-pi-roam login` and `logout` (`src/login-command.ts`) over a stand-in A-Pi whose Radius sign-in moves on at each look:
 // login asks how on a terminal, and without one wants a flag; through Radius it shows the code (as a QR code where the
-// terminal holds it), a new one once it ran out, and the Pi's address; a Pi signed in already asks whether to keep the
+// terminal holds it), a new one once it ran out, and the A-Pi's address; an A-Pi signed in already asks whether to keep the
 // account or sign in again, and without a terminal keeps it. A sign-in is followed by its own id: one that failed, was
 // replaced or got lost never reads as the account from before, and remote access turns on for the chosen account alone.
 // Every failure says why and what else works; a link needs nothing of Radius. Logout signs out what is signed in or
@@ -21,7 +21,7 @@ const CONNECTING = { on: true, status: { status: "connecting" }, reason: null };
 const ONLINE = { on: true, status: { status: "online", url: URL }, reason: null };
 const SIGNED_OUT = { status: "signedOut", signedIn: null, attempt: null, remote: OFF };
 
-/** The Pi signed in as `user` by sign-in `signIn`, online. */
+/** The A-Pi signed in as `user` by sign-in `signIn`, online. */
 const signedInAs = (user: string, signIn: string) => ({
 	status: "signedIn",
 	signedIn: { signIn, user, organization: "Acme" },
@@ -44,7 +44,7 @@ function waiting(code: string, account: object = SIGNED_OUT) {
 }
 
 /**
- * A stand-in Pi: each command answers the next of its answers (the last again and again; none: no plugin offers it; an
+ * A stand-in A-Pi: each command answers the next of its answers (the last again and again; none: no plugin offers it; an
  * error: it failed), with every command run but `radius-status`, line printed and question asked. The person picks
  * option `pick`.
  */
@@ -83,7 +83,7 @@ function standIn(answers: Readonly<Record<string, readonly unknown[]>>, fields: 
 }
 
 describe("a-pi-roam login through Radius", () => {
-	it("asks how, shows the code until it is approved, and says the Pi's address once it is online", async () => {
+	it("asks how, shows the code until it is approved, and says the A-Pi's address once it is online", async () => {
 		const { pi, ran, args, said, asked } = standIn({
 			"radius-status": [
 				SIGNED_OUT,
@@ -94,7 +94,7 @@ describe("a-pi-roam login through Radius", () => {
 			"radius-login": [waiting("ABCD-1234")],
 		});
 		await loginCommand(undefined, pi);
-		assert.deepEqual(asked, ["How do you want to open this Pi?"]);
+		assert.deepEqual(asked, ["How do you want to open this A-Pi?"]);
 		assert.deepEqual(ran, ["radius-login"], "the server turns remote access on, not a second command");
 		assert.equal((args[0] as { remote: boolean }).remote, true);
 		assert.equal(said.filter((line) => line === "Code: ABCD-1234").length, 1, "shown once, not at each look");
@@ -136,7 +136,7 @@ describe("a-pi-roam login through Radius", () => {
 		}
 	});
 
-	it("says why a signed-in Pi isn't online, and the other way in for this Pi", async () => {
+	it("says why a signed-in A-Pi isn't online, and the other way in for this A-Pi", async () => {
 		const offline = { on: true, status: { status: "offline" }, reason: "Not enabled for this account." };
 		const { pi } = standIn({ "radius-status": [{ ...ANN, remote: offline }] }, { choose: undefined });
 		await assert.rejects(
@@ -165,7 +165,7 @@ describe("a-pi-roam login through Radius", () => {
 		assert.equal(said.join("\n").includes("remote access"), false);
 	});
 
-	it("says to restart this Pi when its server is older than the command", async () => {
+	it("says to restart this A-Pi when its server is older than the command", async () => {
 		const { pi } = standIn({ "radius-status": [{ status: "signedOut", problem: null }] });
 		await assert.rejects(loginCommand("radius", pi), /older than this command: `a-pi-roam restart --a-pi dev`/);
 	});
@@ -201,11 +201,11 @@ describe("a-pi-roam login through Radius", () => {
 	});
 });
 
-describe("a-pi-roam login on a Pi signed in to Radius", () => {
+describe("a-pi-roam login on an A-Pi signed in to Radius", () => {
 	it("asks whether to keep the account, whose address then shows as a QR code too", async () => {
 		const { pi, ran, said, asked } = standIn({ "radius-status": [ANN] }, { columns: 80 });
 		await loginCommand(undefined, pi);
-		assert.deepEqual(asked, ["Signed in to Radius as Ann (Acme). How do you want to open this Pi?"]);
+		assert.deepEqual(asked, ["Signed in to Radius as Ann (Acme). How do you want to open this A-Pi?"]);
 		assert.deepEqual(ran, []);
 		const lines = terminalQr(URL, 80)!;
 		const at = said.indexOf(lines[0]!);

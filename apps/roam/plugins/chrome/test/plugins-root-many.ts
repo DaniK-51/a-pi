@@ -1,4 +1,4 @@
-// A plugin root of 401 folders beside Pi Roam's own plugins (`// roam-test: server plugins/chrome/test/plugins-root-many.ts`),
+// A plugin root of 401 folders beside A-Pi Roam's own plugins (`// roam-test: server plugins/chrome/test/plugins-root-many.ts`),
 // more than the Plugins page's object gives in two windows: each off, so none is built; the last one is acme.last.
 
 import { mkdir, writeFile } from "node:fs/promises";

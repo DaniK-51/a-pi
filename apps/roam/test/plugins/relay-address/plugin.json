@@ -3,5 +3,5 @@
 	"name": "roam-test-relay-address",
 	"version": "0.0.0",
 	"title": "Relay address",
-	"description": "A test plugin of Pi Roam's suite: a relay's public address."
+	"description": "A test plugin of A-Pi Roam's suite: a relay's public address."
 }

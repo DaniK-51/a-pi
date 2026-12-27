@@ -39,7 +39,7 @@ export function callerOfPrincipal(principal: PiRoamPrincipal): Caller {
 	}
 }
 
-/** The source of what the things layer itself writes: Pi, the first start's owner. */
+/** The source of what the things layer itself writes: A-Pi, the first start's owner. */
 export const THINGS: Source = { kind: "plugin", plugin: THINGS_PLUGIN };
 
 /**

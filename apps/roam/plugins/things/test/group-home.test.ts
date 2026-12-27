@@ -3,7 +3,7 @@
 // reads "No role" (a normal state), a role picked there turns it into A's people row and taken away leaves the page
 // as it was; a member's Open their page shows only while `Locate` places them from A; a member present nowhere opens it
 // too, A an inert crumb, with no Used in, a co-member's sheet saying where their page opens, the manager named from
-// the home's path; a member's own Groups row opens it at its home (Pi for a group no workspace manages); anyone else
+// the home's path; a member's own Groups row opens it at its home (A-Pi for a group no workspace manages); anyone else
 // reads "Not available". Skipped without `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 
 import assert from "node:assert/strict";
@@ -75,7 +75,7 @@ for (const viewport of [DESKTOP, PHONE]) {
 
 describe("a group with no role, for others", { skip: BROWSER_SKIP }, () => {
 	// Astra, ERNDL-1723 round 1 (must 3): a member's own Groups list is often the only one showing their group.
-	it("opens from its member's own Groups row, at its home: the managing workspace, else Pi", async () => {
+	it("opens from its member's own Groups row, at its home: the managing workspace, else A-Pi", async () => {
 		const w = await pageWorld({ plugins: [THINGS_PROBE] });
 		try {
 			const me = w.party.person;

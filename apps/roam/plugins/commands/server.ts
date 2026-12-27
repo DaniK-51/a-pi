@@ -1,4 +1,4 @@
-// The commands plugin on the server: the person's keys (the preference `pi.commands.keys`), and the Pi's and the device
+// The commands plugin on the server: the person's keys (the preference `pi.commands.keys`), and the A-Pi's and the device
 // policy's `keybindings.json`, declared to the config reader (`own.server.ts`) and served (`pi-keys-server.ts`).
 
 import { defineFacet } from "@danik-51/a-pi-roam/v1";

@@ -82,7 +82,7 @@ async function stored(board: BoardId): Promise<string[]> {
 	return (await store.items.ofBoard.page({ board }, 100, context)).items.map(({ id }) => id);
 }
 
-/** Runs `fn` with board `board` held in Pi by a new Editor there. */
+/** Runs `fn` with board `board` held in A-Pi by a new Editor there. */
 async function asEditor<T>(
 	board: BoardId,
 	fn: (ref: Reference<typeof BoardKind.contract>, ctx: Parameters<Parameters<typeof n.holding>[3]>[1]) => Promise<T>,
@@ -145,7 +145,7 @@ describe("who gets what on a board", () => {
 		assert.deepEqual(await n.granted(ben, n.pi, board), [...READ, ...DRAW].sort());
 	});
 
-	it("gives an Editor of Pi Draw, and clearing only to an Admin", async () => {
+	it("gives an Editor of A-Pi Draw, and clearing only to an Admin", async () => {
 		const [ann, cy] = [await n.person("Ann"), await n.person("Cy")];
 		const board = await n.thingIn(n.pi);
 		assert.deepEqual(await n.granted(ann, n.pi, board), [...READ, ...DRAW].sort());

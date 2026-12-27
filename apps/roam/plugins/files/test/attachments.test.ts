@@ -1,4 +1,4 @@
-// A file attached to a message (`attachments.ts`, `Files.attach`), on Pi Roam's real server with This device in the
+// A file attached to a message (`attachments.ts`, `Files.attach`), on A-Pi Roam's real server with This device in the
 // mode the process's `PI_ROAM_LOCAL_PI_ENV` picks. Pins: the workspace's uploads folder is made in the machine's home
 // when missing, and the file lands there through the address `attach` answers; two attachments of one name land as two
 // files, each keeping the name after its random prefix; a name too long for the machine is cut, its extension kept;
@@ -18,7 +18,7 @@ import { attachedName } from "../attachments.ts";
 import { Files } from "../contract.ts";
 
 let server: TestServer;
-/** Pi's workspace. */
+/** A-Pi's workspace. */
 let pi: WorkspaceId;
 /** This device's thing. */
 let device: MachineId;
@@ -36,7 +36,7 @@ beforeEach(async () => {
 
 afterEach(() => server.close(context));
 
-/** A person put into Pi, with Use on This device there. */
+/** A person put into A-Pi, with Use on This device there. */
 const someone = () => person(server, { name: "Ann", in: [pi] }, context);
 
 /** `who`'s `Files.attach` answer for `name`, called as a real sign-in of theirs (the address uses it). */

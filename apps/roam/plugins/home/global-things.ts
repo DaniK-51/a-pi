@@ -1,9 +1,9 @@
 // Global's things as Home draws them (`useGlobalThings`; `GlobalThingsOf`, the token's component, hands them to another
-// plugin's page): the things living in Pi the reader is let in on, each with its
+// plugin's page): the things living in A-Pi the reader is let in on, each with its
 // kind's icon and whether it is in effect, and apart from them the model providers (the floor's slot, the strip's new
-// square). In effect is decided per kind Home knows: the Radius thing while the Pi is signed in to Radius (then with a
+// square). In effect is decided per kind Home knows: the Radius thing while the A-Pi is signed in to Radius (then with a
 // tick), the backup while it is on and has a target (off: coming soon, since backups can't be turned on yet; on
-// without a target: not set up), the public address while others reach the Pi somewhere, at a public base
+// without a target: not set up), the public address while others reach the A-Pi somewhere, at a public base
 // (`PublicBase`: Radius's remote access, on, or a host name of its own; else only on this device); every other thing
 // is in effect. Home's floor leaves out what
 // stands for a model provider and what a provider's sign-in brings in besides it (`useFloorThings`).
@@ -50,7 +50,7 @@ export type GlobalThings =
 			readonly radius: IdOf<typeof RadiusAccount> | undefined;
 	  };
 
-/** What `GlobalThingsOf` takes: Pi, and what to draw with its things as they stand. */
+/** What `GlobalThingsOf` takes: A-Pi, and what to draw with its things as they stand. */
 export type GlobalThingsOfProps = {
 	readonly pi: WorkspaceId;
 	readonly children: (things: GlobalThings) => ReactNode;
@@ -67,10 +67,10 @@ const ACCOUNT = ["account"] as const;
 /** What Home reads of the backup thing: whether it is on, and where it goes. */
 const BACKUP = ["enabled", "target"] as const;
 
-/** What Home reads of the Pi's public base. */
+/** What Home reads of the A-Pi's public base. */
 const BASE = ["base"] as const;
 
-/** Global's things at Pi `pi`. */
+/** Global's things at A-Pi `pi`. */
 export function useGlobalThings(pi: WorkspaceId): GlobalThings {
 	const { t } = useMessages(messages);
 	const iconOf = useKindIcon();
@@ -149,7 +149,7 @@ const SOURCE = ["source"] as const;
  * plugin's sign-in brings into Global besides it stays off the floor: the things of a provider's plugin (Radius's
  * machines, made by its sync once signed in), and an MCP server reached through a plugin's sign-in (its `source`: only
  * that plugin's server code makes one, at the source's address), which waits off the floor until its source is read; a
- * server added by hand has no source and stays. The Pi's Radius account stands for that provider, so it is left out
+ * server added by hand has no source and stays. The A-Pi's Radius account stands for that provider, so it is left out
  * before one lands too. By kind and by the server's own data, so Home names no other plugin's thing.
  */
 export function useFloorThings(pi: WorkspaceId, things: readonly GlobalThing[]): readonly GlobalThing[] {
@@ -179,7 +179,7 @@ export function useFloorThings(pi: WorkspaceId, things: readonly GlobalThing[]):
 const NO_KINDS: readonly KindName[] = [];
 
 /**
- * The floor's things of `things` (see `useFloorThings`): without the Pi's Radius account, the things of the plugin of
+ * The floor's things of `things` (see `useFloorThings`): without the A-Pi's Radius account, the things of the plugin of
  * a provider in Global (`providerKinds`, the providers' kinds), and the MCP servers `throughPlugin` names.
  */
 export function floorOf(

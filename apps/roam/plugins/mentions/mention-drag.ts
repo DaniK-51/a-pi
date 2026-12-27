@@ -2,7 +2,7 @@
 // `droppedMentions`; a copy's words and mentions in order put on by `copyMentionParts`, read by `pastedMentionParts`.
 // They travel as the page's own types, `application/x-pi-mentions+json` and `application/x-pi-mention-parts+json`,
 // beside plain text for other targets. A browser shows a page's own type only to same-origin pages (Safari) or to any
-// page (Chromium), so the data names its origin and a page of another origin (another Pi) reads none. Over a drag's
+// page (Chromium), so the data names its origin and a page of another origin (another A-Pi) reads none. Over a drag's
 // target only the types can be read, never the data, so each mention type is a type of its own too
 // (`application/x-pi-mention.<type>`) for targets taking only some.
 //

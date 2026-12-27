@@ -162,7 +162,7 @@ export const q = (selector: string) => `document.querySelector(${JSON.stringify(
 export const SENT = '[data-coding-session] [data-transcript-user] [data-mention-open="pi.files.file"]';
 
 /**
- * The start screen with Pi's Settings visited once (so Forward later closes the start screen at once), the words
+ * The start screen with A-Pi's Settings visited once (so Forward later closes the start screen at once), the words
  * "send me " and a pending keep.txt in its field.
  */
 export async function startedDraft(viewport: Viewport): Promise<CodingWorld> {
@@ -183,7 +183,7 @@ export async function startedDraft(viewport: Viewport): Promise<CodingWorld> {
 	return w;
 }
 
-/** Leaves the start screen (Forward to Pi's Settings) and comes back to it, drawn for good. */
+/** Leaves the start screen (Forward to A-Pi's Settings) and comes back to it, drawn for good. */
 export async function leaveAndReturn(w: CodingWorld): Promise<void> {
 	const { browser } = w.page;
 	await browser.forward();

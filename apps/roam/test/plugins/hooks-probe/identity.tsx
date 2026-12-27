@@ -1,4 +1,4 @@
-// The hooks probe's identity probes (`test/hook-identity.test.ts`): `identity` calls every page hook Pi Roam exports
+// The hooks probe's identity probes (`test/hook-identity.test.ts`): `identity` calls every page hook A-Pi Roam exports
 // that answers something, each by its fixture (`FIXTURES`, by the hook's name) with inputs that stay the same (the
 // session `s` where the address names it), and compares each answer at every commit with the last commit's
 // (`Object.is`): a bump re-renders it with nothing else changed, so a hook answering a new object then is counted

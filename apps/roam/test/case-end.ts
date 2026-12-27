@@ -1,5 +1,5 @@
 // What a case leaves for its end: its steps run newest first (`atEnd`), so a server closes before the folder it runs in
-// is removed; a folder of the case's own (`caseFolder`); and a Pi's compiled code kept outside its data directory
+// is removed; a folder of the case's own (`caseFolder`); and an A-Pi's compiled code kept outside its data directory
 // (`compiledCodeApart`), since a server still writes it once closed.
 
 import { mkdir, mkdtemp, realpath, rm, symlink } from "node:fs/promises";
@@ -48,7 +48,7 @@ export async function caseFolder(t: TestContext, prefix: string): Promise<string
 }
 
 /**
- * Has the Pi of data directory `dataDir`, not started yet, keep its facets' compiled code in a folder of the run's:
+ * Has the A-Pi of data directory `dataDir`, not started yet, keep its facets' compiled code in a folder of the run's:
  * Chord's `CodeCache` writes it in the background, also after the server closed, so in a data directory the case then
  * removes, the removal could fail (ENOTEMPTY).
  */

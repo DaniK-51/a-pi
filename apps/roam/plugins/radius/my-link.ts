@@ -1,5 +1,5 @@
 // `MyRadiusLink` on the server: whether the calling person is linked to Radius, for their profile. A person is linked
-// when one of their identities is a Radius account at this Pi's gateway: a Radius user's (`rosterProvider`: the
+// when one of their identities is a Radius account at this A-Pi's gateway: a Radius user's (`rosterProvider`: the
 // roster's sync, a sign-in through Radius) or the owner's through Radius (`RemoteOwnerSignIn`). The link goes to that
 // account's settings at the gateway's Radius shell.
 

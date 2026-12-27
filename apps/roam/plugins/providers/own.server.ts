@@ -134,7 +134,7 @@ export const ModelProviderRow = obj({
 /** A model provider as its many holders read it (see `ModelProviderRow`). */
 export type ModelProviderRow = Static<typeof ModelProviderRow>;
 
-/** This Pi's device id, which some providers' OAuth sign-ins send: made by the store at its first use. */
+/** This A-Pi's device id, which some providers' OAuth sign-ins send: made by the store at its first use. */
 export type DeviceId = Brand<string, "pi.providers.device">;
 
 export const DeviceId = str<DeviceId>();
@@ -167,7 +167,7 @@ export const CarriedLogin = obj({
 export type CarriedLogin = Static<typeof CarriedLogin>;
 
 /**
- * Where a carried login goes on a restored Pi (`ModelProviderStore.placeOf`): a model provider of its provider type that
+ * Where a carried login goes on a restored A-Pi (`ModelProviderStore.placeOf`): a model provider of its provider type that
  * holds it already (`holds`), one of that type whose stored credential can't be used and whose route is the login's
  * (`signInAgain`: the carried login goes there, signed in at its configuration's `revision`), or none (`none`: a new
  * model provider gets it, only for a login of the default route).
@@ -178,7 +178,7 @@ export const LoginPlace = union([
 	obj({ kind: lit("none") }),
 ]);
 
-/** Where a carried login goes on a restored Pi (see `LoginPlace`). */
+/** Where a carried login goes on a restored A-Pi (see `LoginPlace`). */
 export type LoginPlace = Static<typeof LoginPlace>;
 
 /**
@@ -202,7 +202,7 @@ export const ModelProviderStore = providersPlugin.local("model-providers", {
 		/**
 		 * The configuration setters (Configure): each changes model provider `provider`'s app-made configuration, checked
 		 * whole (`checkConfig`) before it commits, and answers it as committed (its revision new). `owner`: whether the
-		 * caller is one of the Pi's owners: a provider whose key or a header is an owner's value takes owners' changes
+		 * caller is one of the A-Pi's owners: a provider whose key or a header is an owner's value takes owners' changes
 		 * only (`pi.providers.owners-only`). A change of the route (the provider's or a
 		 * model's `baseUrl` or `api`) clears a stored credential: it was signed in for another destination.
 		 */
@@ -334,7 +334,7 @@ export const ModelProviderStore = providersPlugin.local("model-providers", {
 		saveCatalog: method(obj({ provider: ProviderId, token: str(), catalog: AccountCatalog }), bool()),
 		/** Changes metadata only while the row selects `expectedToken`; answers whether it did. */
 		settle: method(obj({ provider: ProviderId, expectedToken: str(), change: CredentialChange }), bool()),
-		/** This Pi's device id, made at its first use (an OAuth sign-in that sends one). */
+		/** This A-Pi's device id, made at its first use (an OAuth sign-in that sends one). */
 		device: method(obj({}), DeviceId),
 		/**
 		 * The login of every model provider among `among` whose credential can be read, plaintext: what a restore carries
@@ -342,7 +342,7 @@ export const ModelProviderStore = providersPlugin.local("model-providers", {
 		 */
 		logins: method(obj({ among: arr(ProviderId) }), arr(CarriedLogin)),
 		/**
-		 * Where a carried login of `providerType` goes among model providers `among` on this Pi, a restored one (see
+		 * Where a carried login of `providerType` goes among model providers `among` on this A-Pi, a restored one (see
 		 * `LoginPlace`): one already holding it first, then the first whose stored credential can't be used and whose route
 		 * is the login's. A working model provider with another key (a credential, an owner's key value), a kept one
 		 * and one of another route are never chosen.

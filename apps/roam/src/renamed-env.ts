@@ -1,4 +1,4 @@
-// The environment variables people set, by their names before the rename to Pi Roam: no longer read, each still set
+// The environment variables people set, by their names before the rename to A-Pi Roam: no longer read, each still set
 // says so once at the server's start (`bin.ts`), naming the variable that took its place. Only whether one is set is
 // asked, never its value.
 

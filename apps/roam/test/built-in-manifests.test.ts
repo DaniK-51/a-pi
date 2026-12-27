@@ -1,5 +1,5 @@
 // Every built-in plugin and every recipe carries a manifest the reader takes without a warning: a built-in named
-// `pi.<folder>` with no version of its own (Pi Roam's applies), a recipe under `acme.` with one; its maker declares the
+// `pi.<folder>` with no version of its own (A-Pi Roam's applies), a recipe under `acme.` with one; its maker declares the
 // same name; each `requires` names a built-in and holds the hard edges the code shows; and a README with a `# Title`
 // line and a paragraph.
 
@@ -56,7 +56,7 @@ describe("the built-ins' manifests", () => {
 			const dir = join(APP, "plugins", folder);
 			const { manifest, raw } = manifestOf(dir, "earendil");
 			assert.equal(manifest.name, `pi.${folder}`, dir);
-			assert.equal(raw.version, undefined, `${dir}: a shipped plugin's version is Pi Roam's`);
+			assert.equal(raw.version, undefined, `${dir}: a shipped plugin's version is A-Pi Roam's`);
 			checkMaker(dir, manifest.name);
 			for (const name of manifest.requires) assert.ok(BUILT_IN_NAMES.has(name), `${dir} requires ${name}`);
 			checkReadme(dir);

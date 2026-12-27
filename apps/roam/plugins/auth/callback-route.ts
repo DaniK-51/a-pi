@@ -1,5 +1,5 @@
 // Auth's callback route (`OAUTH_CALLBACK_PATH`): the browser's return from a provider's sign-in page.
-// A public navigation from another site: delivered only to the matching, still-running attempt, once. Its page says Pi
+// A public navigation from another site: delivered only to the matching, still-running attempt, once. Its page says A-Pi
 // received the reply (the flow's exchange is still ahead), or that it couldn't finish.
 
 import { createHash } from "node:crypto";

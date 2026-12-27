@@ -1,6 +1,6 @@
 // The keys editor in a browser (`keys-section.tsx`, `keys-editor.tsx`, `command-list.tsx`, `command-keys.tsx`,
 // `key-recorder.tsx`), at both widths, light and dark: its section of the person's settings (their own modal route's
-// Keyboard shortcuts, over Pi's Settings face) draws it in the modal route's pane on a desktop (the modal wider than
+// Keyboard shortcuts, over A-Pi's Settings face) draws it in the modal route's pane on a desktop (the modal wider than
 // 1000 px) and its sheet on a phone (the full width), and one Back closes the settings; a key recorded with real key
 // events is added as the person's key for Actual text size, and once the settings closed that key runs the command (the
 // text size back to the page's own); on a phone a command's sheet opens from its row, and every control the section and
@@ -38,10 +38,10 @@ const GO_TO_TAB = "pi.layout.tab";
 
 const EDITOR = `document.querySelector('[data-me-shown="keys"] [data-keys-editor]')`;
 
-/** Pi's Settings face: the page the person's settings open over. */
+/** A-Pi's Settings face: the page the person's settings open over. */
 let settings = "";
 
-/** Pi's Settings face as the owner. */
+/** A-Pi's Settings face as the owner. */
 async function opened(viewport: Viewport, colorScheme: "light" | "dark" = "light"): Promise<Browser> {
 	page = await openPage({ plugins: [], as: owner, viewport, colorScheme }, context);
 	settings = await piSettings(page);
@@ -50,7 +50,7 @@ async function opened(viewport: Viewport, colorScheme: "light" | "dark" = "light
 }
 
 /**
- * Opens the person's settings at Keyboard shortcuts over Pi's Settings face, the editor drawn where it stays: a move
+ * Opens the person's settings at Keyboard shortcuts over A-Pi's Settings face, the editor drawn where it stays: a move
  * within the page, as a link's, so Back returns to the same document (its key rules loaded), never a new load.
  */
 async function openEditor(browser: Browser): Promise<void> {

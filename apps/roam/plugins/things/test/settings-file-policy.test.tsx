@@ -23,7 +23,7 @@ const LOCKED = {
 	},
 };
 
-/** The probe `probe` at Team, whose Editor (Hide there) is in Pi too, on Pi's AGENTS.md files, this Pi's `pi.json` read. */
+/** The probe `probe` at Team, whose Editor (Hide there) is in A-Pi too, on A-Pi's AGENTS.md files, this A-Pi's `pi.json` read. */
 const opened = (probe: string, piJson: object, viewport: Viewport) =>
 	thingsPage(
 		{ viewport, builtIns: ["prompt", "mentions", "transcript", "preferences"] },

@@ -1,9 +1,9 @@
 // The AGENTS.md files kind on the server (`server.ts`, `agents-files-store.ts`; `kindServer`: the prompt plugin's
-// server facet beside the things plugin's): made by people at Editor, by agents only at Admin; Pi's one, seeded by the
+// server facet beside the things plugin's): made by people at Editor, by agents only at Admin; A-Pi's one, seeded by the
 // plugin with every switch on and fixed there; who gets what by rung (a
 // Viewer and the session's own agents Read, giving the switches; Edit adds `set`, a person's at Editor, the agents'
 // only at Admin; nobody outside is let in); a make's input setting the switches given; a switch turned reaching every
-// holder live, the others kept, also one already off; the switches gone with a nearer thing, and kept on disk. Pi's
+// holder live, the others kept, also one already off; the switches gone with a nearer thing, and kept on disk. A-Pi's
 // switches from the files (`policy.value`): read as stored (all on before any write), a write of some answered per
 // switch, the rest kept.
 
@@ -107,7 +107,7 @@ async function refusedSo(promise: Promise<unknown>, message: string, key?: strin
 	);
 }
 
-/** Pi's AGENTS.md files: the one the prompt plugin made, once the things layer made it. */
+/** A-Pi's AGENTS.md files: the one the prompt plugin made, once the things layer made it. */
 async function pis() {
 	return eventually(async () => {
 		for (const { thing, kind } of await n.things.placesIn(n.pi, context)) {
@@ -115,7 +115,7 @@ async function pis() {
 			const row = await n.things.thing(thing, context);
 			if (row?.madeBy.kind === "plugin" && row.madeBy.plugin === PROMPT) return row;
 		}
-		throw new Error("Pi's AGENTS.md files are not made yet");
+		throw new Error("A-Pi's AGENTS.md files are not made yet");
 	});
 }
 
@@ -137,7 +137,7 @@ describe("the AGENTS.md files kind", () => {
 		assert.ok(!(await makeAs({ kind: "worker", session: ids.session("s2") }, s2)).startsWith("refused"));
 	});
 
-	it("Pi has one, made by the prompt plugin, with every switch on", async () => {
+	it("A-Pi has one, made by the prompt plugin, with every switch on", async () => {
 		const ann = await n.person("Ann");
 		const pi = await pis();
 		assert.equal(pi.name, "AGENTS.md files");
@@ -149,9 +149,9 @@ describe("the AGENTS.md files kind", () => {
 		);
 	});
 
-	it("Pi's can't be removed", async () => {
+	it("A-Pi's can't be removed", async () => {
 		const pi = await pis();
-		await refusedSo(n.things.remove({ workspace: n.pi, thing: pi.thing }, context), "Pi's AGENTS.md files stay");
+		await refusedSo(n.things.remove({ workspace: n.pi, thing: pi.thing }, context), "A-Pi's AGENTS.md files stay");
 	});
 
 	it("starts with the switches given when made, the others on", async () => {
@@ -263,7 +263,7 @@ describe("the switches", () => {
 	});
 });
 
-describe("Pi's switches from the files", () => {
+describe("A-Pi's switches from the files", () => {
 	it("read as stored, all on before any write; a write of some answers each and keeps the rest", async () => {
 		const { thing } = await pis();
 		const hooks = await valueHooksOf(n.host, AgentsFilesKind.name);

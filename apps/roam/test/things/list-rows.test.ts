@@ -92,7 +92,7 @@ function lastRows(): { readonly observer: FollowObserver<unknown>; rows: readonl
 }
 
 /**
- * A probe with Pi › W, a session S right below W whose agents are `agents` (calling as `asAgents`), and helpers:
+ * A probe with A-Pi › W, a session S right below W whose agents are `agents` (calling as `asAgents`), and helpers:
  * `thing` puts a thing of `kind` at a workspace, `role` a party's row, `ticks` each thing's ticks in a caller's things
  * list.
  */

@@ -45,7 +45,7 @@ export const catalog = {
 		running: "실행 중",
 		watching: "보기 전용",
 		watchingWhy: "이 세션을 편집할 수 있는 사용자만 터미널에 입력할 수 있습니다.",
-		noKept: "이 머신에서 실행 중인 이 Pi의 터미널이 없습니다.",
+		noKept: "이 머신에서 실행 중인 이 A-Pi의 터미널이 없습니다.",
 		keptInSessions: "세션의 터미널",
 		keptLost: "세션에 속하지 않은 터미널",
 		keptUnnamed: "터미널",

@@ -1,4 +1,4 @@
-// Enrollment uses the real Radius sign-in and roster endpoint, then Pi's ordinary people, grants and sign-in flow.
+// Enrollment uses the real Radius sign-in and roster endpoint, then A-Pi's ordinary people, grants and sign-in flow.
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, it, type TestContext } from "node:test";
@@ -93,7 +93,7 @@ it("reuses a person across orgs and removes them only after the last enrolling o
 	assert.equal(
 		(await named(local.person))?.name,
 		"Local name",
-		"the roster does not manage a previously linked Pi person",
+		"the roster does not manage a previously linked A-Pi person",
 	);
 	assert.ok((await accessOf(bob.person))?.ticks.includes("present"), "B still enrolls Bob");
 

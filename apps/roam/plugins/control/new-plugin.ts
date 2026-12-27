@@ -23,7 +23,7 @@ import { controlPlugin } from "./plugin.ts";
 import { SourcesObject } from "./sources-object.ts";
 
 /**
- * Makes the plugin repository `args` asks for and installs it as a folder source of this Pi, answering the made folder
+ * Makes the plugin repository `args` asks for and installs it as a folder source of this A-Pi, answering the made folder
  * and the install, with the lines saying what happened (`restartBy`: what applies a restart the install needs).
  * Refused (the scaffold's `invalid`) before anything is made; once made, nothing throws.
  */
@@ -67,7 +67,7 @@ export async function makeAndInstall(
 const RESTART_BY = "a-pi-roam restart";
 
 /**
- * Serves the command `plugin-new` (`a-pi-roam plugin new` with a Pi running): its arguments checked, the answer whole.
+ * Serves the command `plugin-new` (`a-pi-roam plugin new` with an A-Pi running): its arguments checked, the answer whole.
  */
 export function serveNewPluginCommand(host: FacetHost<PiRoamPrincipal>): void {
 	contribute(host, controlPlugin.id("plugin-new"), (self) => {

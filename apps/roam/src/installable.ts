@@ -1,4 +1,4 @@
-// The installable app (target-api §21, "The chrome"): Pi Roam's page added to a home screen and started without the
+// The installable app (target-api §21, "The chrome"): A-Pi Roam's page added to a home screen and started without the
 // network. The files in `src/web/public/` are served to anyone: a home screen fetches them without the page's sign-in
 // (Chrome fetches the manifest without credentials, iOS the touch icon on its own), and a sign-in page in place of an
 // image leaves a screenshot or a letter as the icon; they hold nothing private. The CSP needs directives for the
@@ -14,7 +14,7 @@ const PUBLIC = join(ROOT, "src", "web", "public");
 
 /**
  * How long a browser keeps the page's stable files (the fonts, the tokens, the manifest, the icons): a day; they change
- * only with an update of Pi Roam, and a changed icon shows after that.
+ * only with an update of A-Pi Roam, and a changed icon shows after that.
  */
 export const A_DAY = "public, max-age=86400";
 
@@ -48,7 +48,7 @@ const FILES: readonly InstallableFile[] = [
 ];
 
 /**
- * The installable app's files by path, read once (they change with an update of Pi Roam, which restarts the server).
+ * The installable app's files by path, read once (they change with an update of A-Pi Roam, which restarts the server).
  */
 export async function installableFiles(): Promise<ReadonlyMap<string, PageAsset>> {
 	const files = new Map<string, PageAsset>();
@@ -68,7 +68,7 @@ export const INSTALLABLE_HEAD: readonly string[] = [
 	'<meta name="color-scheme" content="light dark">',
 	'<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfcfc">',
 	'<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1b1b">',
-	'<meta name="apple-mobile-web-app-title" content="Pi Roam">',
+	'<meta name="apple-mobile-web-app-title" content="A-Pi Roam">',
 	'<meta name="mobile-web-app-capable" content="yes">',
 	'<meta name="apple-mobile-web-app-capable" content="yes">',
 ];

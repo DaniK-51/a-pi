@@ -2,11 +2,11 @@
 // their reading order, each with its title, summary and size, then every chosen plugin by name with its manifest's
 // title and description and its Plugins page state (a plugin edited and not applied: changed), its README (the
 // manifest's words) and its `docs/` topics; `prefix` narrows the plugins. A person and the server are refused. Paths
-// and folders on This device, and where Pi Roam's code is (`root`), go only to a session whose agents hold Work there,
+// and folders on This device, and where A-Pi Roam's code is (`root`), go only to a session whose agents hold Work there,
 // asked at each call (This device hidden in the session: none). A topic that can't be read is a row saying why (a
 // link out of the folder, a FIFO, not UTF-8, a folder), and the rest is listed; a 2 MB topic is listed by its head, a
 // character cut at the head's end dropped; repeated lists keep no descriptor open. A README added or removed shows at
-// the next call, no apply. Of one name in both owner roots, the Pi's own copy is listed and read. A plugin switched off
+// the next call, no apply. Of one name in both owner roots, the A-Pi's own copy is listed and read. A plugin switched off
 // is listed off, its docs still read; switched on again, loaded; one failing only on a session's worker, failed. The
 // pending states (off but not removed yet, on but not delivered yet) are `entryState`'s own
 // (`plugins/control/test/plugin-states.test.ts`): a list passes it the same five values the Plugins page reads, and a
@@ -58,7 +58,7 @@ let root: string;
 /** The test plugins' folders. */
 let probe: string;
 let edited: string;
-/** The Pi's own copy of `test.docs-twin` (a copy of that name is in the shared root too). */
+/** The A-Pi's own copy of `test.docs-twin` (a copy of that name is in the shared root too). */
 let own: string;
 
 /** A copy of `test.docs-twin`: its README and its topic `which` say which copy it is. */
@@ -107,10 +107,10 @@ before(async () => {
 	await mkdir(join(probe, "docs", "folder.md"));
 	if (process.platform !== "win32") await run("mkfifo", [join(probe, "docs", "fifo.md")]);
 	edited = await writePlugin(join(root, "docs-edited"), "docs-edited", {});
-	// One name in both owner roots: the Pi's own copy (in the data directory's `plugins/`) and the shared one.
+	// One name in both owner roots: the A-Pi's own copy (in the data directory's `plugins/`) and the shared one.
 	const dataDir = await mkdtemp(join(tmpdir(), "a-pi-roam-docs-data-"));
-	own = await writePlugin(join(dataDir, "plugins", "docs-twin"), "docs-twin", TWIN("The Pi's own copy."));
-	// A plugin of the Pi's own root, which a switch may turn off (the tested root's are required).
+	own = await writePlugin(join(dataDir, "plugins", "docs-twin"), "docs-twin", TWIN("The A-Pi's own copy."));
+	// A plugin of the A-Pi's own root, which a switch may turn off (the tested root's are required).
 	await writePlugin(join(dataDir, "plugins", "docs-switched"), "docs-switched", {
 		"README.md": "# Switched\n\nOn or off.\n",
 	});
@@ -162,7 +162,7 @@ async function showDevice(shown: boolean): Promise<void> {
 	await store.setSwitch({ workspace: h.workspace, item: { kind: "thing", thing: device }, shown }, context);
 }
 
-/** A doc of Pi Roam's `docs/`. */
+/** A doc of A-Pi Roam's `docs/`. */
 const file = (name: string) => readFile(new URL(`../../../docs/${name}.md`, import.meta.url), "utf8");
 
 /** Every listed doc's path and every listed plugin's folder: none without Work. */
@@ -211,8 +211,8 @@ describe("pi.docs.docs", () => {
 		);
 		const overview = listed.base[0]!;
 		assert.ok(overview.kind === "doc");
-		assert.equal(overview.title, "Pi Roam");
-		assert.match(overview.summary, /^What Pi and Pi Roam are/);
+		assert.equal(overview.title, "A-Pi Roam");
+		assert.match(overview.summary, /^What A-Pi and A-Pi Roam are/);
 		assert.equal(overview.tokens, Math.ceil(Buffer.byteLength(await file("a-pi-roam")) / 3.5));
 		assert.ok(overview.whole);
 		const reference = listed.base.find(({ doc }) => doc === "pi:target-api")!;
@@ -313,7 +313,7 @@ describe("pi.docs.docs", () => {
 		await assert.rejects(read({ doc: "test.docs-probe:gone" }), (error) => isChordError(error, "invalid"));
 	});
 
-	it("lists and reads the Pi's own copy of a name both owner roots hold", async () => {
+	it("lists and reads the A-Pi's own copy of a name both owner roots hold", async () => {
 		const rows = (await t.host.registry(ServerRuntime, context)).value.plugins.rows().all;
 		assert.deepEqual(
 			rows
@@ -329,9 +329,9 @@ describe("pi.docs.docs", () => {
 		assert.equal(twins.length, 1, "one plugin of the name");
 		assert.equal(twins[0]!.folder, own);
 		const which = docOf(twins[0]!, "test.docs-twin:which");
-		assert.ok(which?.kind === "doc" && which.summary === "The Pi's own copy.", JSON.stringify(which));
-		assert.equal((await read({ doc: "test.docs-twin" })).text, "# Twin\n\nThe Pi's own copy.\n");
-		assert.equal((await read({ doc: "test.docs-twin:which" })).text, "# Which\n\nThe Pi's own copy.\n");
+		assert.ok(which?.kind === "doc" && which.summary === "The A-Pi's own copy.", JSON.stringify(which));
+		assert.equal((await read({ doc: "test.docs-twin" })).text, "# Twin\n\nThe A-Pi's own copy.\n");
+		assert.equal((await read({ doc: "test.docs-twin:which" })).text, "# Which\n\nThe A-Pi's own copy.\n");
 	});
 
 	it("lists a plugin switched off as off, its docs still listed and read, and loaded again once on", async () => {
@@ -448,7 +448,7 @@ describe("pi.docs.docs", () => {
 			);
 	});
 
-	it("shows paths and Pi Roam's code only while the session's agents hold Work on This device, asked at each call", async () => {
+	it("shows paths and A-Pi Roam's code only while the session's agents hold Work on This device, asked at each call", async () => {
 		const withWork = await list();
 		assert.ok(paths(withWork)[0]!.endsWith("docs/a-pi-roam.md"));
 		assert.deepEqual(withWork.root, PI_ROAM_CODE);
@@ -476,7 +476,7 @@ describe("pi.docs.docs", () => {
 			{
 				kind: "text",
 				doc: "pi:a-pi-roam",
-				title: "Pi Roam",
+				title: "A-Pi Roam",
 				chars: text.length,
 				part: 0,
 				parts: 1,

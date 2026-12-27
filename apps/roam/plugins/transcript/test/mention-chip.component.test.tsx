@@ -3,7 +3,7 @@
 // people, the mention kind probe's cards, `test/plugins/mention-kind`): a generic chip that opens what it names is
 // named by the said words and what it is; what a person's chip is (its type's word) is no part of the message's text;
 // a mention typed after `> ` and sent is drawn as its chip in the quote (the session's own send);
-// a dragged chip's address is at the Pi's public base once the page knows it, the page's own before (the drag
+// a dragged chip's address is at the A-Pi's public base once the page knows it, the page's own before (the drag
 // never held back). In the full app (`mention-chip.test.ts`): a chip's whole label, sent and in the composer, its name, its
 // copy, its drag and the chips' one tooltip.
 
@@ -107,7 +107,7 @@ describe("a mention's chip", () => {
 			return { text: data.getData("text/plain"), href: (chip as HTMLAnchorElement).href };
 		}
 
-		it("carries its address at the Pi's public base once known, the page's own before", async () => {
+		it("carries its address at the A-Pi's public base once known, the page's own before", async () => {
 			const { page, session, reader, show, card } = await opened();
 			const relay = await page.host.get(RelayAddress, {}, context);
 			await relay.turn({ on: true }, context);

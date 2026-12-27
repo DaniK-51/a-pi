@@ -1,4 +1,4 @@
-// Pi Roam's API v1 for server facets (`@danik-51/a-pi-roam/v1/server`): the base's names for server code.
+// A-Pi Roam's API v1 for server facets (`@danik-51/a-pi-roam/v1/server`): the base's names for server code.
 // It re-exports the packages it pins, one instance per server. Its things layer side: target §3-§15.
 
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
@@ -49,7 +49,7 @@ import type {
 // level, so a module whose first import is this one finds `/v1` loaded.
 import "./index.ts";
 
-// Durable's and a-pi-ai's roots whole, tied to the versions Pi Roam pins.
+// Durable's and a-pi-ai's roots whole, tied to the versions A-Pi Roam pins.
 export * from "@danik-51/a-pi-ai";
 // When a-pi-ai's built-in model data was generated, read from its manifest alone (no provider loaded): a remote catalog
 // is used only when it is newer.
@@ -101,10 +101,10 @@ export {
 	type Transport,
 	type TransportEvents,
 } from "@danik-51/a-pi-env";
-// a-pi-mcp's client, for the MCP servers Pi's server connects to (the mcp plugin): over HTTP or as a program on This
+// a-pi-mcp's client, for the MCP servers A-Pi's server connects to (the mcp plugin): over HTTP or as a program on This
 // device, with the errors a failed connect tells apart and the revision whose tool changes need a subscription; and a
 // server's namespace as pi names it, which a server's key (its sign-in's) starts with; the check of one entry of pi's
-// `mcpServers` shape (this Pi's `mcp.json`).
+// `mcpServers` shape (this A-Pi's `mcp.json`).
 export {
 	McpAuthRequiredError,
 	McpClient,
@@ -141,7 +141,7 @@ export {
 	waitForLoopbackSignIn,
 } from "@danik-51/a-pi-mcp/oauth";
 // Chord's `uuidv7`, `/v1`'s: it takes the place of a-pi-ai's (its root is re-exported whole below), so every `/v1*` entry
-// gives the same function, one generator for the ids Pi Roam and its plugins mint (a-pi-ai and Durable keep their own).
+// gives the same function, one generator for the ids A-Pi Roam and its plugins mint (a-pi-ai and Durable keep their own).
 export { uuidv7 } from "@danik-51/chord";
 // Chord Delta's ops, for a store that takes changes as ops from a page or a model (the HTML widgets' state), checked at
 // the boundary (`assertDeltaOp`); the store applies them through its document's draft.
@@ -150,7 +150,7 @@ export * from "@danik-51/chord/http";
 // Whether a value is strict JSON (finite numbers, plain objects and arrays, no cycles): stored by a JSON column as is.
 export { isJsonValue } from "@danik-51/chord/json";
 export type { PluginScript, RolloutHost, RolloutResult, RolloutStep } from "@danik-51/chord/plugins";
-// SQLite opened for a store file of this machine: the backup's restore writes a new Pi's stores before it starts.
+// SQLite opened for a store file of this machine: the backup's restore writes a new A-Pi's stores before it starts.
 export { openNodeSqliteDatabase } from "@danik-51/chord/sqlite/node";
 // Chord's sync layer, for the backup plugin's server facet: targets, the relay, the upload of the server's own store,
 // and the restore.
@@ -205,13 +205,13 @@ export {
 } from "../../config/config-file.ts";
 export { type ConfigDisplay, type ShownValue, shownValue } from "../../config/display.ts";
 export { type PiEnvDaemons, piEnvDaemons } from "../../daemons.ts";
-// Data staged to replace this Pi's, taken at the next start (`ServerRuntime.restart`): a restore's.
+// Data staged to replace this A-Pi's, taken at the next start (`ServerRuntime.restart`): a restore's.
 export { completeStaged, type FailedStart, stagedDir, unmarkStaged } from "../../files.ts";
 // The one minting point of a placed folder (`FolderPath`): a typed path as its machine spells it, through its env.
 export { placedFolder } from "../../placed-folder.ts";
 // The plugins' rows as server code looks them up (`ServerRuntime.plugins.rows()`), and which folder each kind runs.
 export type { AppliedFolder, AppliedIdentity, NameScope, PageErrorsView, PluginRows };
-// Where Pi Roam's code is on this machine (the built-in plugins, the API, Chord's, Durable's and a-pi-ai's types), for
+// Where A-Pi Roam's code is on this machine (the built-in plugins, the API, Chord's, Durable's and a-pi-ai's types), for
 // the docs plugin.
 export { PI_ROAM_CODE, type PiRoamCode } from "../../a-pi-roam-code.ts";
 // The one reader of a plugin's own files (its README, CHANGELOG and `docs/` topics), at a location `rows()` gives.
@@ -383,11 +383,11 @@ export type ServerRuntime = {
 	 * and reports by its name, reconciliation, `check` and the reports `a-pi-roam config` shows.
 	 */
 	readonly config: ServerConfig;
-	/** The Pi's data directory (a real path, private): its stores, sign-ins and sockets. */
+	/** The A-Pi's data directory (a real path, private): its stores, sign-ins and sockets. */
 	readonly dataDir: string;
-	/** The Pi's state directory (a real path, private): the background server's log. */
+	/** The A-Pi's state directory (a real path, private): the background server's log. */
 	readonly stateDir: string;
-	/** The Pi's cache directory (a real path, private): what can be made again, such as Node's compile cache. */
+	/** The A-Pi's cache directory (a real path, private): what can be made again, such as Node's compile cache. */
 	readonly cacheDir: string;
 	/**
 	 * Where the server fetches live model catalogs (an origin: github.com/DaniK-51/a-pi unless `PI_ROAM_MODEL_CATALOG` names another);
@@ -456,7 +456,7 @@ export type ServerRuntime = {
 		/**
 		 * Check again on plugin folder `key` (`ControlPlugins.recheck`): at its turn among the changes, a targeted apply
 		 * of the folder and the folders claiming its name, with no other pending edit; refused with why, nothing built,
-		 * where its name moved to another folder (also while it was checked), two folders claim it, only a copy the Pi's
+		 * where its name moved to another folder (also while it was checked), two folders claim it, only a copy the A-Pi's
 		 * own shadows holds it, or it is no longer listed.
 		 */
 		recheck(key: PluginRowKey, context: Context): Promise<RecheckAnswer>;
@@ -495,7 +495,7 @@ export type ServerRuntime = {
 	stop(): void;
 	/**
 	 * Stops the server and has its supervisor start it again at once; that start takes the data staged to replace the
-	 * Pi's (`stagedDir`, `completeStaged`: a restore's). A server without a supervisor (`a-pi-roam server`) only stops.
+	 * A-Pi's (`stagedDir`, `completeStaged`: a restore's). A server without a supervisor (`a-pi-roam server`) only stops.
 	 * Code restarting for a base change asks `startCheck` first.
 	 */
 	restart(): void;
@@ -516,9 +516,9 @@ export type ServerRuntime = {
 	/** The background server's log file: its output and its supervisor's lines (`a-pi-roam paths`' `log`). */
 	readonly log: string;
 	/**
-	 * Writes a plugin repository on the server's machine against the Pi Roam that runs (`a-pi-roam plugin new`'s
+	 * Writes a plugin repository on the server's machine against the A-Pi Roam that runs (`a-pi-roam plugin new`'s
 	 * scaffold, the control plugin's `plugin-new` and the agents' `new`): its folder new, outside every plugin root of
-	 * every Pi of this machine (`~/…` read in `home`), its name no plugin's of this Pi. Refused (`invalid`) as the
+	 * every A-Pi of this machine (`~/…` read in `home`), its name no plugin's of this A-Pi. Refused (`invalid`) as the
 	 * scaffold refuses, all or nothing; answers the folder's real path and the files written.
 	 */
 	newPlugin(request: NewPluginArgs, context: Context): Promise<MadePlugin>;
@@ -558,7 +558,7 @@ export type PluginsView = {
 	/** What committed changes still owe (`OwedState`), apart from the plugins' pending edits: a new value per change. */
 	readonly owed: FollowAttach<OwedState>;
 	/**
-	 * Each listed plugin's switch as the committed switches and the Pi's `pi.json` set it now, whatever is owed or
+	 * Each listed plugin's switch as the committed switches and the A-Pi's `pi.json` set it now, whatever is owed or
 	 * delivered (`SwitchProjection`): what the Plugins page, `a-pi-roam plugin list` and the agents' list show, published
 	 * at each commit (also one that rolls nothing out) and each installed discovery.
 	 */

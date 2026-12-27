@@ -1,4 +1,4 @@
-// An MCP connection's life after its connect, shared by Pi's server (the MCP server things) and a session's worker
+// An MCP connection's life after its connect, shared by A-Pi's server (the MCP server things) and a session's worker
 // (the servers of `mcp.json` files). Its own pauses between attempts (1 s, doubling to 60 s; from 1 s again after a
 // connection that lasted a minute), because Chord's routine backoff doesn't serve: a server that is down would report
 // `routine_failed` at every try, and a reconnect must skip the pause.
@@ -152,7 +152,7 @@ async function subscribe(client: McpClient, context: Context, changed: () => voi
 	}
 }
 
-/** A listed tool as Pi keeps it. */
+/** A listed tool as A-Pi keeps it. */
 function toolOf(tool: {
 	readonly name: string;
 	readonly title?: string;

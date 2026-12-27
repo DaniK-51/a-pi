@@ -93,7 +93,7 @@ const RETRIED_STATUSES = new Set([408, 425, 429, 500, 502, 503, 504]);
 async function requestWithRetry(url: URL, validator: string | undefined, signal: AbortSignal): Promise<Response> {
 	const headers: Record<string, string> = {
 		accept: "application/json",
-		// Pi Roam pins a-pi-ai to its own release version; the User-Agent identifies this app to github.com/DaniK-51/a-pi.
+		// A-Pi Roam pins a-pi-ai to its own release version; the User-Agent identifies this app to github.com/DaniK-51/a-pi.
 		"user-agent": formatUserAgent({ client: "a-pi-roam", version: PI_AI_VERSION }),
 	};
 	if (validator !== undefined) headers["if-none-match"] = validator;

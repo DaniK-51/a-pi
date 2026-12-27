@@ -4,7 +4,7 @@
 // servers by URL, whose requests leave from the location's machine and whose sign-in is the MCP files thing's, by the
 // entry's name and its URL (`serverKey`). Refused: credentials, also in an address (a file does not choose where a
 // credential goes; an address's own are never repeated), placement, and `${NAME}` except as an environment value naming
-// its own variable (left out: the program inherits it), since Pi expands no variables.
+// its own variable (left out: the program inherits it), since A-Pi expands no variables.
 //
 // The project's file may turn a server of the machine's file on or off; it never redefines one. Two servers whose names
 // would give the same tool names (`a-b`, `a_b`) are refused after the first. Reasons never quote a value

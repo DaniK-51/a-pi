@@ -12,7 +12,7 @@
 // file, a folder with a file's name and a file that can't be read left out; an empty AGENTS.override.md silencing its
 // folder; a byte-order mark dropped; a folder reached twice (the working folder in the global folder, or linked to it)
 // read once; a relative working folder; a request stopped while reading gives no section; no file or nothing held, no
-// section; with a nearer one held below Pi's, the nearer one's switches alone. A heading section (`project_context`),
+// section; with a nearer one held below A-Pi's, the nearer one's switches alone. A heading section (`project_context`),
 // then one section per file keyed by its path, on another machine by that machine and its path; none held
 // or none found, no section at all, the heading's neither.
 
@@ -262,12 +262,12 @@ describe("the AGENTS.md files kind's harness part", () => {
 		assert.equal(await renderedIn(await envIn("work"), { machineGlobal: false }), expected(GLOBAL()));
 	});
 
-	it("reads by the nearest one held: a nearer one replaces Pi's", async () => {
+	it("reads by the nearest one held: a nearer one replaces A-Pi's", async () => {
 		await write({ "home/.config/a-pi/AGENTS.md": "Answer briefly.", "work/AGENTS.md": "Use pnpm." });
 		const env = await envIn("work");
 		const one = await n.host.get(OneThing, { kind: AgentsFilesKind.name }, context);
-		const pi = ids.thing(await until(one.thing, (id) => id !== "", within("Pi's", context)), AgentsFilesKind);
-		// The nearer one reads the working folder's file alone, Pi's the global one.
+		const pi = ids.thing(await until(one.thing, (id) => id !== "", within("A-Pi's", context)), AgentsFilesKind);
+		// The nearer one reads the working folder's file alone, A-Pi's the global one.
 		const own = await n.thingIn(s1, "Own", { serverGlobal: false, machineGlobal: false });
 		// The agents hold both, nearest last: the section is the nearer one's alone.
 		await known(pi, env);

@@ -1,4 +1,4 @@
-// `npm run bench:compare` (ERNDL-1288): Pi Roam's benches run A/B, a base against this checkout, alternating in the
+// `npm run bench:compare` (ERNDL-1288): A-Pi Roam's benches run A/B, a base against this checkout, alternating in the
 // same run on the same machine (`performance.md`), and judged metric by metric through the rounds' pairs
 // (`verdict.ts`).
 //

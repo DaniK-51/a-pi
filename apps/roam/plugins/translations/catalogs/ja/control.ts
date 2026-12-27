@@ -109,7 +109,7 @@ export const catalog = {
 		itemOpenPlugins: "プラグインページを開く",
 		toolsTitle: "プラグインツール",
 		toolsNote:
-			"エージェントはこのPiで動作するものを変更できます。これらのツールには「このデバイス」での作業権限が必要です。",
+			"エージェントはこのA-Piで動作するものを変更できます。これらのツールには「このデバイス」での作業権限が必要です。",
 		toolsHidden: "ここでは無効：ここと下位のエージェントにはプラグインツールが提供されません。",
 		groupRuntime: "サーバーと診断",
 		groupPlugins: "インストール済みのプラグイン",
@@ -126,7 +126,7 @@ export const catalog = {
 		toolSources: "プラグインソースを一覧表示",
 		toolCheckUpdates: "更新を確認",
 		toolInstall: "プラグインをインストール",
-		toolInstallLine: "プラグインのサーバーコードは、Pi全体にアクセスできる権限で動作します。",
+		toolInstallLine: "プラグインのサーバーコードは、A-Pi全体にアクセスできる権限で動作します。",
 		toolRemove: "プラグインソースを削除",
 		toolRemoveLine: "プラグインを停止しますが、データは残します。",
 		toolUpdate: "プラグインを更新",

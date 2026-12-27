@@ -187,7 +187,7 @@ describe("the add dialog on every page", { skip: BROWSER_SKIP }, () => {
 		await w.probe("add");
 		// Absence is read only once the workspace's reference and its `makes` are in.
 		await w.shows("[data-things-add-thing][data-things-held]");
-		// Documents are made from Editor up (the owner is Admin at Pi); a guest (a Viewer) makes nothing.
+		// Documents are made from Editor up (the owner is Admin at A-Pi); a guest (a Viewer) makes nothing.
 		if (role === "guest") assert.ok(await w.gone("[data-things-make]"));
 		else await w.shows(`[data-things-make="pi.markdown-documents.document"]`);
 	});

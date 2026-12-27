@@ -103,7 +103,7 @@ export default defineFacet((host) => {
 /** Who makes the bench's sessions. */
 const BY: Source = { kind: "plugin", plugin: cmbenchPlugin.name };
 
-/** Makes session `name` right below Pi on the server's `host` as the bench plugin; its id. */
+/** Makes session `name` right below A-Pi on the server's `host` as the bench plugin; its id. */
 function benchSession(host: Host<PiRoamPrincipal>, name: string, context: Context): Promise<SessionId> {
 	return host.root(async (ctx) => {
 		const things = await ctx.get(Things, {});

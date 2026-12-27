@@ -1,5 +1,5 @@
 // A saved chat, opened before the other person's access is known. Gate the actual hold the session composer takes:
-// even a replacement Composer asking to send to Pi must not get a message through during that time.
+// even a replacement Composer asking to send to A-Pi must not get a message through during that time.
 
 // roam-test: plugins test/plugins/transcript-probe
 
@@ -128,7 +128,7 @@ it("checks only the members of each group and drops extra holds after the group 
 	);
 	show();
 	await waitFor(() =>
-		assert.equal(document.querySelector("[data-message]")?.getAttribute("aria-placeholder"), "Message Pi…"),
+		assert.equal(document.querySelector("[data-message]")?.getAttribute("aria-placeholder"), "Message A-Pi…"),
 	);
 	await page.loaded();
 	const sent = page.frames.holds().filter((frame) => frame.contract === ChatMember.name);

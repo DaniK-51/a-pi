@@ -80,7 +80,7 @@ after(async () => {
 /** The harness's session: the agents whose scripts call the tools. */
 const me = (): SessionId => sessionOf(h.workspace);
 
-/** Makes another session named `name` in Pi (Pi's network) with the faux model, Private when `closed`. */
+/** Makes another session named `name` in A-Pi (A-Pi's network) with the faux model, Private when `closed`. */
 async function peer(name: string, closed = false): Promise<SessionId> {
 	return t.host.root(async (ctx) => {
 		const input = { model, ...(closed ? { shared: false } : {}) };

@@ -15,7 +15,7 @@ thing; the World answers who may do what and serves the lists. Pages are React o
 change yet (wire and stored values), in code names (`PiRoamPrincipal`), and in text this rename leaves as it is: decision
 logs, Linear titles, Chord's docs and CHANGELOGs.
 
-**How we work** ([process.md](process.md)): small commits on main, seen running first in a A-Pi served from your own
+**How we work** ([process.md](process.md)): small commits on main, seen running first in an A-Pi served from your own
 checkout whose agent edits it ([developing.md](developing.md)). Chord and Durable change only with Mario's yes, the API
 and names are his; the base, the things layer and the harness are reviewed before a push.
 
@@ -178,7 +178,7 @@ The task's path above, `process.md` "Review", the diff and its commit messages; 
 | Doc | Tokens | What it holds |
 | --- | --- | --- |
 | `README.md` (to "Lookup"), `process.md`, `names.md` | 11k | the map; how we work; one name per thing |
-| `developing.md` | 3.2k | a A-Pi from your checkout that its own agent changes: setup, apply, restart, a broken base |
+| `developing.md` | 3.2k | an A-Pi from your checkout that its own agent changes: setup, apply, restart, a broken base |
 | `plugins.md` | 12k | plugins and kinds; the shared rules |
 | `data.md` | 4.9k | changing stored data: versions, migrations, the test that opens the old store |
 | `testing.md` | 14k | tests |
@@ -195,10 +195,10 @@ The task's path above, `process.md` "Review", the diff and its commit messages; 
 | `writing-plugins.md` | 3.6k | a plugin in its own repository: make, check, test, configure, share |
 | `target-api.md` | 209k | the decided design, by section; "(ERNDL-…, planned)" marks the unbuilt |
 | `things-decisions.md` | 97k | why the things layer is as it is, by item number |
-| `radius-sharing.md` | 6.7k | sharing a A-Pi through Radius: links at its Radius address, Radius accounts, the access report |
+| `radius-sharing.md` | 6.7k | sharing an A-Pi through Radius: links at its Radius address, Radius accounts, the access report |
 | `a-pi-roam.md` | 1.5k | what A-Pi and A-Pi Roam are, for agents in every A-Pi: the overview the docs tools start with |
 
-**Docs agents read.** A A-Pi's agents read the shipped docs through the docs plugin's tools as `a-pi:<topic>` (the list is
+**Docs agents read.** An A-Pi's agents read the shipped docs through the docs plugin's tools as `a-pi:<topic>` (the list is
 `SHIPPED_DOCS` in `src/shipped-docs.ts`): `a-pi-roam.md`, `writing-plugins.md`, `plugins.md`, `recipes.md` (with `recipes/`), `names.md`,
 `testing.md`, `data.md`, `harness.md`, `page.md`, `apps.md`, `ui-extension-points.md`, and by section `things.md`,
 `sessions.md`, `target-api.md`. They ship in A-Pi Roam's package and must stand alone: a link between them names another shipped doc

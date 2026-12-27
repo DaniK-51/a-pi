@@ -68,7 +68,7 @@ const Probe3 = evolveInterface(Probe2, (e) => e.state("status", oneOf("up", "off
 const BoxV1 = testNames.thing("box", { implements: Probe1, version: 1, make: { atLeast: "editor" }, ticks: {} });
 const BoxV2 = BoxV1.evolve((e) => e, { implements: Probe2 });
 
-/** The probe's owner, the box's server side (status `ok`), and the devices (a local one in Pi, its own slot). */
+/** The probe's owner, the box's server side (status `ok`), and the devices (a local one in A-Pi, its own slot). */
 const SERVERS = [
 	DEVICES,
 	{ name: "test-probe", facet: defineFacet((host) => thingInterface(host, Probe2)) },
@@ -126,7 +126,7 @@ async function workerOf(session: SessionId): Promise<HarnessWorld> {
 	return w;
 }
 
-/** A box made in Pi (the session's agents get Work on it by default). */
+/** A box made in A-Pi (the session's agents get Work on it by default). */
 const box = () => s.n.things.make({ kind: BoxV2.name, workspace: s.n.pi, name: "Box", input: {}, by: BY }, context);
 
 describe("the holding", () => {

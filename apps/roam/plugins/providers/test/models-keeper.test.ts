@@ -27,7 +27,7 @@ const update: EntryUpdate = (entry) => {
 	return async () => {};
 };
 
-/** The Pi's layer holding `providers`. */
+/** The A-Pi's layer holding `providers`. */
 const pi = (providers: Record<string, unknown>): LayerValue<ModelsFileValue, ModelsFileValue> => ({
 	layer: "pi",
 	value: { providers },

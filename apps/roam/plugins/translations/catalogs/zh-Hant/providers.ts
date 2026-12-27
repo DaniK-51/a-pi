@@ -130,7 +130,7 @@ export const catalog = {
 		changedMeanwhile: "在此期間已變更：請重新載入。",
 		signInAtAddress: "請在它的設定中為該網址登入。",
 		checkModelId: (model: string) => `模型的 ID 必須是${afterHan(model)}。`,
-		keptField: (file: string) => `已在此 Pi 的${spaced(file)}中設定：請編輯該檔案來變更。`,
+		keptField: (file: string) => `已在此 A-Pi 的${spaced(file)}中設定：請編輯該檔案來變更。`,
 		keyInFile: (file: string) => `它的金鑰設定在${spaced(file)}中：不需在此登入。`,
 		keeperWaiting: "目前無法載入它的供應商：保持原狀。",
 		keptPending: "它在 models.json 中的條目目前未生效：執行 a-pi-roam config check 可查看詳細資訊。",

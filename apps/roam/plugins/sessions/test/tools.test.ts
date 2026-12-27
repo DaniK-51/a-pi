@@ -83,7 +83,7 @@ const agents = (): Party => ({ kind: "agent", session: sessionOf(h.workspace) })
 /** A view's id a Defaults may open sessions with: not the first value (`null`). */
 const SETTINGS = "pi.things.settings" as ViewId;
 
-/** A workspace below `parent` (Pi when left out) where the session's agents have `role` (none: no row). */
+/** A workspace below `parent` (A-Pi when left out) where the session's agents have `role` (none: no row). */
 async function place(name: string, role?: Role, parent?: WorkspaceId): Promise<WorkspaceId> {
 	const workspace = await t.host.root(
 		async (ctx) =>
@@ -153,7 +153,7 @@ describe("session defaults' tools", () => {
 			const { defaults } = await tools.pi__sessions__defaults__make({ workspace: "${admin}", shared: false });
 			return { defaults, read: await tools.pi__sessions__defaults__config({ defaults }) };
 		`)) as { defaults: string; read: object };
-		// From Pi's (the first values), `shared` given.
+		// From A-Pi's (the first values), `shared` given.
 		assert.deepEqual(made.read, { model: null, location: null, shared: false, opensWith: null });
 		const edited = await script(
 			`return await tools.pi__sessions__defaults__configure({ defaults: "${made.defaults}", shared: true });`,

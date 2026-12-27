@@ -40,18 +40,18 @@ it("says the root's level is not available when it is refused: the base's Not av
 });
 
 it("says a refused root level in the host's words where it gave some", async () => {
-	await teams({ kind: "unavailable", why: "Pi is gone." });
+	await teams({ kind: "unavailable", why: "A-Pi is gone." });
 	await waitFor(() => assert.notEqual(drawn(), ""));
-	assert.equal(drawn(), "Pi is gone.", "the host's words");
+	assert.equal(drawn(), "A-Pi is gone.", "the host's words");
 	assert.ok(document.querySelector("[data-teams] [data-things-not-available]") === null);
 });
 
 it("says a failed root level's words", async () => {
-	await teams({ kind: "failed", error: "The server couldn't read Pi." });
+	await teams({ kind: "failed", error: "The server couldn't read A-Pi." });
 	await waitFor(() =>
 		assert.equal(
 			document.querySelector("[data-teams] [data-error-line]")?.textContent,
-			"The server couldn't read Pi.",
+			"The server couldn't read A-Pi.",
 		),
 	);
 });

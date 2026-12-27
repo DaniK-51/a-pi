@@ -51,7 +51,7 @@ export async function routeOf(address: SshAddress, userConfig?: string): Promise
 	};
 }
 
-/** How a host signs in: by a key (Pi's agent offers it), or by a password (over the server's master only). */
+/** How a host signs in: by a key (A-Pi's agent offers it), or by a password (over the server's master only). */
 export type RouteAuth = "key" | "password";
 
 /** The sign-in methods off: a password host's connections run over the master, or fail. */

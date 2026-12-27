@@ -1,5 +1,5 @@
 // The shared make form of the switch kinds (`switches-form.tsx`, `SwitchesMake`, through `useOverriddenStart`) in a page of
-// its own, overriding the Pi's skills from Team on the real server: it starts from the switches its hold reads, in that hold's first answer,
+// its own, overriding the A-Pi's skills from Team on the real server: it starts from the switches its hold reads, in that hold's first answer,
 // and from both on where the reader can't read the thing. The parts in a browser on the real server:
 // `skills-form.test.ts`, `templates-form.test.ts`.
 
@@ -16,8 +16,8 @@ import { TemplatesMake } from "../templates-form.tsx";
 import { seeded, setsOf, turned } from "./prompt-world.tsx";
 
 /**
- * The page of an Editor of Team, where the form makes one, below the Pi whose skills' user switch is off; `shut`: the
- * Pi's skills shut to her there.
+ * The page of an Editor of Team, where the form makes one, below the A-Pi whose skills' user switch is off; `shut`: the
+ * A-Pi's skills shut to her there.
  */
 async function opened({ shut = false } = {}): Promise<{ readonly page: ComponentPage; readonly skills: SkillsId }> {
 	const { page } = await worldPage({ builtIns: ["things"] }, async ({ pi, team, role, things }) => {

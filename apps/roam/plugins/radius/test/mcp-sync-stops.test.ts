@@ -1,4 +1,4 @@
-// Radius's MCP server the plugin keeps in Pi (`mcp-sync.ts`, `kept-thing.ts`) after a stop between two of the plugin's
+// Radius's MCP server the plugin keeps in A-Pi (`mcp-sync.ts`, `kept-thing.ts`) after a stop between two of the plugin's
 // writes, on a real server against a stand-in Radius: its document is left in the stopped store as the stop left it,
 // and the server started again on the same data. A removal the stop interrupted (`going`) is resumed at the next start.
 // Under device policy (a folder of the test's own): locked on meanwhile, the removal the lock refuses keeps the server
@@ -30,12 +30,12 @@ afterEach(async () => {
 	assert.deepEqual(errors, []);
 });
 
-/** Waits until the MCP servers in Pi on `t` (the world's server by default) pass `done`. */
+/** Waits until the MCP servers in A-Pi on `t` (the world's server by default) pass `done`. */
 function serversUntil(done: (now: readonly McpInPi[]) => boolean, t: TestServer = w.t): Promise<readonly McpInPi[]> {
 	return eventually(() => mcpServersIn(t.host, w.pi), done);
 }
 
-/** Deletes thing `thing` in Pi by hand, as the owner. */
+/** Deletes thing `thing` in A-Pi by hand, as the owner. */
 function removeByHand(thing: ThingId): Promise<null> {
 	return w.ownerAtPi((pi, ctx) => withTicks(pi, "move")!.removeThing({ thing }, ctx));
 }

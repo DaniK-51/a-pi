@@ -168,7 +168,7 @@ async function upload(dir: string): Promise<void> {
 			sync: { uploadSession, FlushScheduler, FileSyncStateStore },
 			store: session.store,
 			name: "s1",
-			// The bench's device: made here, as a Pi makes its own once.
+			// The bench's device: made here, as an A-Pi makes its own once.
 			device: "bench" as DeviceId,
 			remote: new FileSystemSyncRemote(files, target),
 			bookmarks: join(dir, "backup", "t1"),

@@ -1,5 +1,5 @@
-// The owner's recovery key typed on the restore card, checked against the Pi a restore staged (`Secrets.stageRecoveryKey`)
-// before the restore is marked: it must be the key of the staged Pi's primary vault (its fingerprint the vault
+// The owner's recovery key typed on the restore card, checked against the A-Pi a restore staged (`Secrets.stageRecoveryKey`)
+// before the restore is marked: it must be the key of the staged A-Pi's primary vault (its fingerprint the vault
 // selection's), and one of that vault's values must open with it. The decision is staged first, beside the restored
 // stores (`STAGED_KEY_FILE`: that vault, for this restore), then the key is written as that vault's
 // key beside the data directory (the file vault's `restoreKey`, which removes a key it published if its write fails
@@ -31,22 +31,22 @@ import { secretError } from "./vault-backends.ts";
 import { RegisteredVault } from "./vault-selection.ts";
 
 /**
- * The file, in the staging folder and then in the data directory, that says this restore was given the old Pi's key:
+ * The file, in the staging folder and then in the data directory, that says this restore was given the old A-Pi's key:
  * the restored primary vault it opened (its id and fingerprint, no secret) and the restore attempt it was made for (the
  * id the vault's carried record holds, `VaultCarryOver`), so a decision another attempt left is never taken as this
  * one's.
  */
 export const STAGED_KEY_FILE = "secrets-restore-key.json";
 
-/** A restore's decision on the old Pi's key (`STAGED_KEY_FILE`). */
+/** A restore's decision on the old A-Pi's key (`STAGED_KEY_FILE`). */
 const StagedKey = obj({ vault: ThingId, fingerprint: str({ pattern: "^[a-f0-9]{64}$" }), attempt: str({ min: 1 }) });
 
-/** A restore's decision on the old Pi's key. */
+/** A restore's decision on the old A-Pi's key. */
 export type StagedKey = Static<typeof StagedKey>;
 
 /**
  * Checks recovery key `key` against the server store a restore staged in the staging folder `staged`: it must be the
- * staged Pi's primary vault's key and open one of that vault's values. Then stages the decision (`STAGED_KEY_FILE`,
+ * staged A-Pi's primary vault's key and open one of that vault's values. Then stages the decision (`STAGED_KEY_FILE`,
  * for this restore attempt, `attempt()`; first, so a key is never published without it) and writes the key through
  * `files` as that vault's key (a key it published is removed again when its write fails after). Refused with
  * `recovery-key-wrong` when it is not that key or opens none of its values, nothing written; nothing when the store
@@ -88,7 +88,7 @@ export async function stageRecoveryKey(
 	}
 }
 
-/** The decision of the restore that staged data directory `dataDir`'s Pi on its old key; `undefined`: none. */
+/** The decision of the restore that staged data directory `dataDir`'s A-Pi on its old key; `undefined`: none. */
 export async function stagedKeyIn(dataDir: string): Promise<StagedKey | undefined> {
 	let text: string;
 	try {
@@ -165,7 +165,7 @@ async function primaryValues(path: string): Promise<StagedValues> {
 	try {
 		const name = `${EncryptedValueStore.name}:${secretsPlugin.id("encrypted-values")}`;
 		const table = `"${name}"`;
-		// No such table: the staged Pi never kept a secret.
+		// No such table: the staged A-Pi never kept a secret.
 		if (
 			(await database.get("SELECT 1 AS one FROM sqlite_master WHERE type = 'table' AND name = ?", name)) ===
 			undefined

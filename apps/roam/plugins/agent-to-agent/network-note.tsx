@@ -1,6 +1,6 @@
 // The note on Share where people given access here could talk to the sessions of a network through the agents there
 // (`ShareParts`, at a place's or a session's Share and in its invite link's sheet): the network is the agent to agent
-// thing in effect at the place, named by the place it lives at in the reader's words (Global for Pi); nothing on a
+// thing in effect at the place, named by the place it lives at in the reader's words (Global for A-Pi); nothing on a
 // thing's Share, where none is in effect, or while it has messaging, reading answers and stopping all switched off.
 // One hold (`NetworkInEffect`, the server's composition of those) beside the place's own, which Share holds already, so
 // the note costs Share no wave of its own. A refusal or a failure of what it reads is said where the note would be.

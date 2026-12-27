@@ -41,7 +41,7 @@ beforeEach(async () => {
 
 afterEach(() => t.close(context));
 
-/** A workspace in Pi, made as the server. */
+/** A workspace in A-Pi, made as the server. */
 function workspaceInPi(name: string): Promise<WorkspaceId> {
 	return t.host.root(async (ctx) => {
 		const things = await ctx.get(Things, {});

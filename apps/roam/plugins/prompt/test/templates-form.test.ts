@@ -1,4 +1,4 @@
-// The prompt templates' Settings part in a browser (`templates-form.tsx`), in the coding app on a phone, Pi's prompt
+// The prompt templates' Settings part in a browser (`templates-form.tsx`), in the coding app on a phone, A-Pi's prompt
 // templates opened from a session's Settings: the templates offered where it works, under the switches, under
 // "Templates for this session", each with its command, source, description, argument hint and path; a template
 // file whose name a project template has listed as left out, naming that template's file, and offered once the
@@ -31,12 +31,12 @@ import { BY } from "../../../test/things/kind-server.ts";
 import { type TemplatesId, TemplatesKind } from "../contract.ts";
 import { TemplatesStore } from "../switches-store.ts";
 
-/** A page on a Pi whose project's session works in `work`, with a project template there and user ones in the home. */
+/** A page on an A-Pi whose project's session works in `work`, with a project template there and user ones in the home. */
 type TemplatesWorld = {
 	readonly page: OpenedPage;
-	/** Pi, the project, the session. */
+	/** A-Pi, the project, the session. */
 	readonly path: readonly WorkspaceId[];
-	/** Pi's prompt templates. */
+	/** A-Pi's prompt templates. */
 	readonly thing: TemplatesId;
 	/** The project template's file, the user template's, and a user template file left out (its name taken). */
 	readonly review: string;
@@ -109,7 +109,7 @@ async function templatesWorld(viewport: Viewport): Promise<TemplatesWorld> {
 	const taken = await put(join(page.server.home, ".config/a-pi/prompts/review.md"), "The user's review.\n");
 	const one = await page.server.host.get(OneThing, { kind: TemplatesKind.name }, context);
 	// The seeded thing of the prompt templates kind.
-	const thing = (await until(one.thing, (id) => id !== "", within("Pi's prompt templates", context))) as TemplatesId;
+	const thing = (await until(one.thing, (id) => id !== "", within("A-Pi's prompt templates", context))) as TemplatesId;
 	return {
 		page,
 		path: made.path,
@@ -147,7 +147,7 @@ async function press(page: OpenedPage, selector: string): Promise<void> {
 	await page.browser.click(selector);
 }
 
-/** Opens the Settings of the place at `depth` on `w`'s path, then Pi's prompt templates from its row there. */
+/** Opens the Settings of the place at `depth` on `w`'s path, then A-Pi's prompt templates from its row there. */
 async function openFromSettings(w: TemplatesWorld, depth: number): Promise<void> {
 	await w.page.open(address(w.path.slice(0, depth + 1), ["~settings"]));
 	await press(w.page, `[data-things-row="${w.thing}"]`);
@@ -216,7 +216,7 @@ describe("the prompt templates a place's Settings list", { skip: BROWSER_SKIP },
 			try {
 				await openFromSettings(w, 2);
 				await rowLines(w, `[data-templates-skipped="${w.taken}"]`);
-				// Pi's thing is read only from the session: turned as server code.
+				// A-Pi's thing is read only from the session: turned as server code.
 				await (await w.page.server.host.get(TemplatesStore, {}, context)).set(
 					{ thing: w.thing, switches: { project: false } },
 					context,

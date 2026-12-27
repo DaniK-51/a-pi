@@ -2,7 +2,7 @@
 // in a browser on the real store. Making a host against a disposable sshd, at the phone's and the desktop's widths:
 // Host, Port, User; the name follows `user@host` until edited; a pasted key; Test connection shows the steps live, the
 // new host key waits for Trust, then every step passes and Make makes the host. Settings at a phone's width: Anna, an
-// Editor, sees the status line, the Connection, Sign-in (Pi's key with its public key) and Host key sections, and saves
+// Editor, sees the status line, the Connection, Sign-in (A-Pi's key with its public key) and Host key sections, and saves
 // the user she adds (Save only once something changed), stored, the one server error the unreachable host's terminals
 // list reports taken out; read only (seen from a place below), the same as words with nothing to press; Anna as a
 // Participant (Use only) sees nothing of it. The sections, the save and the read-only face at a desktop's width:
@@ -36,7 +36,7 @@ function personOf(w: PageWorld) {
 	return w.party.person;
 }
 
-/** Makes the SSH host "Build box" in `w`'s team as the page's person, with Pi's key staged for them. */
+/** Makes the SSH host "Build box" in `w`'s team as the page's person, with A-Pi's key staged for them. */
 function buildBox(w: PageWorld): Promise<SshHostId> {
 	return w.page.server.host.root(async (ctx) => {
 		const person = personOf(w);

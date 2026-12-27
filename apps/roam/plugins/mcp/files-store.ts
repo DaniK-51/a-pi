@@ -4,7 +4,7 @@
 // selected yet). Never listed, sorted or
 // searched, so documents, not tables. It checks no caller (the things layer admits) and touches no secret:
 // `McpFileCredentials` is the sign-ins' one writer. A switch write passes the lock check in its commit (the files may
-// lock Pi's switches).
+// lock A-Pi's switches).
 
 import {
 	arr,
@@ -73,7 +73,7 @@ export const McpFilesStore = mcpPlugin.local("files-store", {
 		set: method(obj({ thing: McpFilesId, switches: SomeFilesSwitches })),
 		/** MCP files thing `key`'s sign-ins: `at` none until the first. */
 		signIns: keyed(FileSignIns),
-		/** Every MCP files thing with sign-ins kept (a Pi's few: the sweep at activation reads them all). */
+		/** Every MCP files thing with sign-ins kept (an A-Pi's few: the sweep at activation reads them all). */
 		withSignIns: method(obj({}), arr(McpFilesId)),
 		/** Notes Secrets token `token` of thing `thing` as put but not selected yet. */
 		addPending: method(obj({ thing: McpFilesId, token: str({ min: 1 }) })),

@@ -1,4 +1,4 @@
-// A transfer's start (`transfer.ts`), on Pi Roam's real server with a stand-in keeper of connections: Use withdrawn
+// A transfer's start (`transfer.ts`), on A-Pi Roam's real server with a stand-in keeper of connections: Use withdrawn
 // while the machine is being reached answers 403 (the loss read before the transfer's own release), and a machine that
 // can't be reached answers 404, as every file's failure, never a 500. The address names the path as `pathSegments`
 // spells it: none is the root, a Windows path's root its first segment (`C:`), a share's and a name holding `\` escaped
@@ -24,7 +24,7 @@ import { filesRoute } from "../spot.ts";
 import { type Started, startTransfer } from "../transfer.ts";
 
 let server: TestServer;
-/** Pi's workspace. */
+/** A-Pi's workspace. */
 let pi: WorkspaceId;
 /** This device's thing. */
 let device: MachineId;
@@ -47,7 +47,7 @@ function keeper(reach: MachineKeep["reach"]): MachineKeep {
 	return { reach, status: () => "ready" };
 }
 
-/** A transfer of `names` (`undefined`: no `*`) on This device in Pi started as `who` with `keep`. */
+/** A transfer of `names` (`undefined`: no `*`) on This device in A-Pi started as `who` with `keep`. */
 function started(who: PiRoamPrincipal, keep: MachineKeep, names: string | undefined): Promise<Started> {
 	return server.host.root(async (ctx) => {
 		const things = await ctx.get(Things, {});

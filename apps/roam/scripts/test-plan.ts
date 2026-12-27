@@ -8,7 +8,7 @@
 // - Shards (`shardOf`): a run split over several machines, each file in one shard, the shards about as long.
 // - Component tests in groups (`componentJobs`): the `*.test.tsx` files, several to a process, so that their bundle, their
 //   Chromium and their server start once for several (`component-group.ts`); they count as browser files.
-// - Heavy files (a line `// roam-test: heavy` in the file: end-to-end files that launch a copy of Pi Roam or apply with
+// - Heavy files (a line `// roam-test: heavy` in the file: end-to-end files that launch a copy of A-Pi Roam or apply with
 //   builds) run at most a few at once inside their pool.
 // - Files in parts (a line `// roam-test: parts <n>`): a file of many long cases alike runs as n jobs, each making the
 //   cases of its part (`test/test-part.ts`), so no single file is a run's floor.

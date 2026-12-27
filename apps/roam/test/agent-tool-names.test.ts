@@ -266,7 +266,7 @@ describe("the agent's tool names", () => {
 			return made.thing;
 		}, context);
 		await h.held(counter, (held) => held.granted.has("count"), within("the counter held", context));
-		// Port forwards, seeded in Pi: their part gives the forward tools while held with Use.
+		// Port forwards, seeded in A-Pi: their part gives the forward tools while held with Use.
 		const ports = await until(
 			(await t.host.get(OneThing, { kind: PortsKind.name }, context)).thing,
 			(id) => id !== "",

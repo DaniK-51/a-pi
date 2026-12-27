@@ -1,7 +1,7 @@
-// Files on the server (`files-object.ts`, `files-admission.ts`, `download.ts`, `places.ts`), on Pi Roam's real server
+// Files on the server (`files-object.ts`, `files-admission.ts`, `download.ts`, `places.ts`), on A-Pi Roam's real server
 // with This device in the mode the process's `PI_ROAM_LOCAL_PI_ENV` picks (the gates run this file in both). Pins: what
 // a person reaches on every member and on the route (a person with Use is let in anywhere; one with Read alone is let
-// in with none of Pi's folders and makes no folder; one let in on nothing is refused with the rule's message; their
+// in with none of A-Pi's folders and makes no folder; one let in on nothing is refused with the rule's message; their
 // access taken away while held ends the hold, Use taken back to Read a running download); a participant of a session,
 // Read alone there, reaches the session's folder and its uploads folder and nothing else (a member refused, a listing
 // or a shown path failing, the route 403; a link inside leading out refused, its target there or not; an upload
@@ -9,7 +9,7 @@
 // one name as two files), and the session's move empties a listing of the folder it left; never anyone but a person; a
 // folder made with the missing ones on its way, placed, one there kept, refused where a file is on its way, what of its
 // way is there told first (`nearestFolder`: through links, `..` taken away, refused where nothing could be made), both
-// refused for a path another system spells; Pi's data folder listed, read, searched, completed and downloaded like any
+// refused for a path another system spells; A-Pi's data folder listed, read, searched, completed and downloaded like any
 // other, also through a link; a search's files relative to its folder (ERNDL-710); a folder's listing (`FolderListing`)
 // folders first, then by name, hidden entries left out but a project's dotfiles (all with `hidden`), More widening it
 // with no read (page audit round 2, M1: each page read and sorted the folder again), a failed read its status's
@@ -22,7 +22,7 @@
 // `page` refused for a file that isn't HTML and the route's 404 for one.
 //
 // One server for the file's cases: each case works in a folder of its own and with people of its own (Use given or
-// withheld per person), and what they share (Pi, This device, Pi's data folder) none of them changes.
+// withheld per person), and what they share (A-Pi, This device, A-Pi's data folder) none of them changes.
 
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readdir, realpath, rm, stat, symlink, writeFile } from "node:fs/promises";
@@ -76,7 +76,7 @@ import { downloadPath, pagePath, uploadPath } from "../own.ts";
 const RELAY_PROBE = fileURLToPath(new URL("../../../test/plugins/relay-probe/", import.meta.url));
 
 let server: TestServer;
-/** Pi's workspace. */
+/** A-Pi's workspace. */
 let pi: WorkspaceId;
 /** This device's thing. */
 let device: MachineId;
@@ -106,15 +106,15 @@ afterEach(async () => {
 	await rm(dir, { recursive: true, force: true });
 });
 
-/** A person put into Pi, with Use on This device there (an Editor of Pi: Use is an Editor's). */
+/** A person put into A-Pi, with Use on This device there (an Editor of A-Pi: Use is an Editor's). */
 const someone = (name = "Ann") => person(server, { name, in: [pi] }, context);
 
-/** Takes Use on This device in Pi from `who`, leaving Read (a row on the machine: Viewer). */
+/** Takes Use on This device in A-Pi from `who`, leaving Read (a row on the machine: Viewer). */
 async function readOnly(who: PiRoamPrincipal & { kind: "person" }): Promise<void> {
 	await machineRole(who, "viewer");
 }
 
-/** Gives `who` `role` on This device in Pi (`none`: nothing of it). */
+/** Gives `who` `role` on This device in A-Pi (`none`: nothing of it). */
 async function machineRole(who: PiRoamPrincipal & { kind: "person" }, role: "viewer" | "none") {
 	await server.host.root(async (ctx) => {
 		const things = await thingsStore(server.host, ctx);
@@ -123,7 +123,7 @@ async function machineRole(who: PiRoamPrincipal & { kind: "person" }, role: "vie
 	}, context);
 }
 
-/** `who`'s client and its `Files` on This device in Pi. */
+/** `who`'s client and its `Files` on This device in A-Pi. */
 async function filesOf(
 	who: PiRoamPrincipal,
 ): Promise<{ client: Host<PiRoamPrincipal>; files: Reference<typeof Files> }> {
@@ -150,7 +150,7 @@ type Shown = { readonly folders: boolean; readonly hidden: boolean };
 /** A listing's entries as the Files pane holds them at first: every kind, hidden ones left out. */
 const PANE: Shown = { folders: false, hidden: false };
 
-/** `who`'s listing of folder `path` on This device in Pi (the entries `shown` names), on a screen of its own. */
+/** `who`'s listing of folder `path` on This device in A-Pi (the entries `shown` names), on a screen of its own. */
 async function listingOf(who: PiRoamPrincipal, path: string, shown = PANE): Promise<Reference<typeof FolderListing>> {
 	const client = await server.client(who, context);
 	return client.get(FolderListing, { workspace: pi, machine: device, path, ...shown, screen: "s1" }, context);
@@ -192,7 +192,7 @@ async function signedIn(who: Person): Promise<Person & { readonly signIn: SignIn
 	return { ...who, signIn };
 }
 
-/** Runs `fn` with `who`'s `Files` on This device in Pi, held as `who` on the server. */
+/** Runs `fn` with `who`'s `Files` on This device in A-Pi, held as `who` on the server. */
 function as<T>(who: Person, fn: (files: Reference<typeof Files>, ctx: Ctx<PiRoamPrincipal>) => Promise<T>): Promise<T> {
 	return server.host.root(async (ctx) => fn(await ctx.get(Files, { workspace: pi, machine: device }), ctx), context, {
 		principal: who,
@@ -203,7 +203,7 @@ function as<T>(who: Person, fn: (files: Reference<typeof Files>, ctx: Ctx<PiRoam
 const get = (path: string, headers: Record<string, string> = {}) =>
 	fetch(`http://127.0.0.1:${server.port}${path}`, { headers });
 
-/** The download route's address for `path` of This device in Pi. */
+/** The download route's address for `path` of This device in A-Pi. */
 const route = (path: string) => downloadPath(pi, device, path);
 
 describe("the machine rule", () => {
@@ -230,7 +230,7 @@ describe("the machine rule", () => {
 		assert.equal(home?.kind === "found" ? lastName(home.scratch) : home, "scratch");
 	});
 
-	it("lets a person with Read alone in, with none of Pi's folders: every path refused, no upload, no folder made", async () => {
+	it("lets a person with Read alone in, with none of A-Pi's folders: every path refused, no upload, no folder made", async () => {
 		await writeFile(join(dir, "a.txt"), "hello");
 		const ann = await someone();
 		await readOnly(ann);
@@ -320,8 +320,8 @@ describe("the machine rule", () => {
 	});
 });
 
-// Mario: Files goes anywhere the person's Use on the machine reaches, Pi's own data folder too.
-describe("Pi's data folder", () => {
+// Mario: Files goes anywhere the person's Use on the machine reaches, A-Pi's own data folder too.
+describe("A-Pi's data folder", () => {
 	it("is listed, read, searched and completed like any folder, also through a link", async () => {
 		const data = await realpath(server.dataDir);
 		await writeFile(join(data, "files-note.txt"), "inside");
@@ -671,7 +671,7 @@ describe("the download route", () => {
 		assert.match(
 			drawing.headers.get("content-disposition") ?? "",
 			/^attachment;/,
-			"saved, never shown on Pi's origin",
+			"saved, never shown on A-Pi's origin",
 		);
 		assert.equal(drawing.headers.get("x-content-type-options"), "nosniff");
 		const other = await get(route(join(dir, "blob.unknownext")), auth);
@@ -783,7 +783,7 @@ describe("the page route", () => {
 });
 
 /**
- * A session at `folder` on This device, made below Pi as server code, and a person let in on it alone as a Participant
+ * A session at `folder` on This device, made below A-Pi as server code, and a person let in on it alone as a Participant
  * there: Read on This device in the session, no Use.
  */
 async function participantOf(folder: string): Promise<{ readonly session: WorkspaceId; readonly ben: Person }> {

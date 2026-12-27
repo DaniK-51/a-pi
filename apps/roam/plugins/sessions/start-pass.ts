@@ -2,7 +2,7 @@
 // A worker keeps itself up while it has work, so the server starts one only when it could have lost it: whenever the
 // runner the route uses changes (a reload of the runner plugin stops every worker). Its source is A's own rows, what
 // the worker reported in the commit that reported it, never the World's `attention` (a projection published after that
-// commit, without the wake). At most four starts at once: a Pi with many sessions to start does not fork them all in
+// commit, without the wake). At most four starts at once: an A-Pi with many sessions to start does not fork them all in
 // one moment.
 //
 // No order between starts and sweeps is needed: the sweep deletes only for a session with no agent thing's row, and

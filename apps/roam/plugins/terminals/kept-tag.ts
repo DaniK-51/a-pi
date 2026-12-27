@@ -1,5 +1,5 @@
 // What the machine keeps with each kept terminal of this plugin (a-pi-env's `tag`).
-// Enough to list a terminal no row of this Pi holds any more in the machine's Settings, and to find a started program
+// Enough to list a terminal no row of this A-Pi holds any more in the machine's Settings, and to find a started program
 // whose id was never stored. Read back from the machine: a trust boundary, checked by its schema.
 
 import { checkValue, FolderPath, int, lit, obj, opt, SessionId, type Static, str, union } from "@danik-51/a-pi-roam/v1";

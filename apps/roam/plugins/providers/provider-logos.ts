@@ -1,6 +1,6 @@
 // The model providers' logos the providers plugin draws (`provider-marks.tsx`), single-colour, vendored: copied from
 // models.dev's logos (https://models.dev/logos/{id}.svg, github.com/sst/models.dev, MIT licence below), their paths
-// as they are there, nothing fetched at run time. Each is filled with the text colour where it stands. Pi's provider
+// as they are there, nothing fetched at run time. Each is filled with the text colour where it stands. A-Pi's provider
 // types share a logo where models.dev draws one maker's (OpenAI's, Google's, Moonshot AI's, Z.AI's, MiniMax's,
 // Cloudflare's: its `cloudflare-ai-gateway.svg`, as models.dev's `cloudflare` is its generic default; Xiaomi's for its
 // token plans; Alibaba's for Qwen's token plans, models.dev's `alibaba-token-plan`); Vercel AI Gateway takes models.dev's

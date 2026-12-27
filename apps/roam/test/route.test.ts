@@ -327,7 +327,7 @@ describe("the modal route's part of the address", () => {
 	});
 
 	it("reads a value naming no modal route readably as malformed", () => {
-		for (const at of ["/?modal=", "/?modal", "/?modal=Pi.Chrome", "/?modal=pi.chrome.me/%E0%A4%A", "/?modal=a~b"])
+		for (const at of ["/?modal=", "/?modal", "/?modal=A-Pi.Chrome", "/?modal=pi.chrome.me/%E0%A4%A", "/?modal=a~b"])
 			assert.deepEqual(modalRouteOf(at), { kind: "malformed" }, at);
 	});
 

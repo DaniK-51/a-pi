@@ -1,8 +1,8 @@
-// The registration's HTTP channels (`remote-http.ts`, marked by `remote-mark.ts`) on Pi Roam's real server against a
+// The registration's HTTP channels (`remote-http.ts`, marked by `remote-mark.ts`) on A-Pi Roam's real server against a
 // fake relay (`remote-world.ts`): the owner's `/` comes back framable by the shell only and without cookies; the body
 // is passed on, the cookie, the browser's forwarded headers and marks not; bodies larger than the window go both ways
 // within the credit, never more unacknowledged than the window; a head the relay would refuse fails only its channel;
-// an admit header Pi Roam's page sets itself never passes (only the link admits).
+// an admit header A-Pi Roam's page sets itself never passes (only the link admits).
 
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
@@ -62,7 +62,7 @@ describe("the HTTP channels", () => {
 				["Origin", PUBLIC_ORIGIN],
 				["Cookie", "p4=stolen"],
 				["X-Forwarded-For", "203.0.113.9"],
-				["X-Pi-Radius-Principal", "someone-else"],
+				["X-A-Pi-Radius-Principal", "someone-else"],
 				["Content-Type", "text/plain"],
 			],
 			body: Buffer.from("hello through the relay"),

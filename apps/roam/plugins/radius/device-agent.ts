@@ -1,15 +1,15 @@
 // This device's a-pi-env agent (`RadiusDeviceAgent`, server code of this plugin only): the one agent of the computer's
-// user, which makes This device one of the owner's machines at Radius. The machine holds its state, not Pi's store:
-// what shows is what `a-pi-env status` reports (`agent-cli.ts`), judged against the Pi's sign-in, so every Pi of the user
-// on this computer sees the same agent and a Pi restored elsewhere claims none.
+// user, which makes This device one of the owner's machines at Radius. The machine holds its state, not A-Pi's store:
+// what shows is what `a-pi-env status` reports (`agent-cli.ts`), judged against the A-Pi's sign-in, so every A-Pi of the user
+// on this computer sees the same agent and an A-Pi restored elsewhere claims none.
 //
-// An owner turns it on (an enrollment code from Radius, then `a-pi-env install` with it, recorded as a Pi's) and off
-// (`a-pi-env uninstall`, which unregisters with the agent's own grant; when that fails, the Pi's sign-in removes it at
-// Radius and the agent is uninstalled keeping no registration). An agent installed by hand with the Pi's account is
+// An owner turns it on (an enrollment code from Radius, then `a-pi-env install` with it, recorded as an A-Pi's) and off
+// (`a-pi-env uninstall`, which unregisters with the agent's own grant; when that fails, the A-Pi's sign-in removes it at
+// Radius and the agent is uninstalled keeping no registration). An agent installed by hand with the A-Pi's account is
 // adopted: shown on, updated, and removed by Off alike. One of another account or gateway is replaced only on an
 // owner's word. Its own rules: once it reads on after the server started, an agent whose version differs from the
-// daemon's is installed again (a-pi-env keeps a newer binary itself), so app updates reach it; an agent of the Pi's
-// account that Radius revoked and a Pi installed is uninstalled. Neither rule touches another account's agent. The
+// daemon's is installed again (a-pi-env keeps a newer binary itself), so app updates reach it; an agent of the A-Pi's
+// account that Radius revoked and an A-Pi installed is uninstalled. Neither rule touches another account's agent. The
 // agent is read at the start, after each change, at each sync pass, and every few seconds while it connects (`settle`);
 // its commands run one at a time.
 
@@ -125,7 +125,7 @@ const SETTLE_MS = 2_000;
 
 /**
  * This computer's agent commands: none on Windows (its service, a scheduled task, is not validated yet) or where
- * Pi Roam finds no daemon for this computer.
+ * A-Pi Roam finds no daemon for this computer.
  */
 function localCli(): AgentCli | undefined {
 	if (process.platform === "win32") return undefined;
@@ -134,8 +134,8 @@ function localCli(): AgentCli | undefined {
 }
 
 /**
- * What the agent's rules work with: its commands (`undefined`: none on this computer), the Pi's Radius access, Radius's
- * API (an enrollment code, a removal with the Pi's sign-in), the name the agent gets at Radius, the agent as last read,
+ * What the agent's rules work with: its commands (`undefined`: none on this computer), the A-Pi's Radius access, Radius's
+ * API (an enrollment code, a removal with the A-Pi's sign-in), the name the agent gets at Radius, the agent as last read,
  * the notes of the last install, and the wait between two reads while it connects.
  */
 export type DeviceAgentParts = {
@@ -155,7 +155,7 @@ const SETTLE_READS = 15;
 export class DeviceAgentControl {
 	readonly #parts: DeviceAgentParts;
 	// Its commands, one at a time: a read waits for an install under way, so it sees what the install made.
-	// TODO: only within this server. Two Pis on one computer (the Mac app and a dev server, say) may run `a-pi-env install`
+	// TODO: only within this server. Two A-Pis on one computer (the Mac app and a dev server, say) may run `a-pi-env install`
 	// or `uninstall` on the one agent at once, both at their start; a-pi-env should take a file lock around them.
 	readonly #line = new Queue();
 	/** Whether the update rule ran since the object started. */
@@ -173,7 +173,7 @@ export class DeviceAgentControl {
 		return serverOf(this.#parts.read.value);
 	}
 
-	/** Adds This device to Radius with the Pi's account: refused unless the agent is off or was revoked. */
+	/** Adds This device to Radius with the A-Pi's account: refused unless the agent is off or was revoked. */
 	enable(context: Context): Promise<void> {
 		return this.#line.run(async () => {
 			const now = await this.#now(context);
@@ -184,7 +184,7 @@ export class DeviceAgentControl {
 	}
 
 	/**
-	 * Removes This device from Radius: the agent unregisters itself and goes; when it can't (offline, revoked), the Pi's
+	 * Removes This device from Radius: the agent unregisters itself and goes; when it can't (offline, revoked), the A-Pi's
 	 * sign-in removes it at Radius and the agent goes keeping no registration. One Radius revoked (left installed when it
 	 * was installed by hand) only goes, Radius has no registration of it any more. Refused unless it is on or revoked.
 	 */
@@ -214,7 +214,7 @@ export class DeviceAgentControl {
 	}
 
 	/**
-	 * Replaces an agent of another account or gateway with one of the Pi's account: it unregisters where it can and goes,
+	 * Replaces an agent of another account or gateway with one of the A-Pi's account: it unregisters where it can and goes,
 	 * then This device is added. Refused unless the agent is another's.
 	 */
 	replace(context: Context): Promise<void> {
@@ -281,8 +281,8 @@ export class DeviceAgentControl {
 	}
 
 	/**
-	 * Reads the agent into `read`; one of the Pi's account Radius revoked that a Pi installed is uninstalled first,
-	 * keeping no registration (Radius has none any more), and reads off. Another account's is never touched: its Pi
+	 * Reads the agent into `read`; one of the A-Pi's account Radius revoked that an A-Pi installed is uninstalled first,
+	 * keeping no registration (Radius has none any more), and reads off. Another account's is never touched: its A-Pi
 	 * cleans it up. A failure is kept as the read; a cancelled one rejects.
 	 */
 	async #look(context: Context): Promise<void> {
@@ -305,7 +305,7 @@ export class DeviceAgentControl {
 	}
 
 	/**
-	 * Enrolls the agent with a fresh code of the Pi's account, named as this device, then reads it. Refused when the Pi
+	 * Enrolls the agent with a fresh code of the A-Pi's account, named as this device, then reads it. Refused when the A-Pi
 	 * is signed out, or signs in again while the code is asked for (the code would be the account before's).
 	 */
 	async #enroll(context: Context): Promise<void> {
@@ -345,7 +345,7 @@ function isRevoked(status: AgentStatus): boolean {
 	return status.enrolled && status.relay?.relay === "revoked";
 }
 
-/** How the agent stands, read as `read`, with the notes of the last install `notes`, for the Pi's access `access`. */
+/** How the agent stands, read as `read`, with the notes of the last install `notes`, for the A-Pi's access `access`. */
 export function stateOf(read: AgentRead, notes: string[], access: RadiusAccessValue | undefined): DeviceAgent {
 	switch (read.kind) {
 		case "reading":
@@ -392,7 +392,7 @@ function originOf(url: string): string {
 	return URL.canParse(url) ? new URL(url).origin : url;
 }
 
-/** Agent `status`'s service as `DeviceAgent` names it (a-pi-env's words, wire input: one Pi doesn't know is `unknown`). */
+/** Agent `status`'s service as `DeviceAgent` names it (a-pi-env's words, wire input: one A-Pi doesn't know is `unknown`). */
 function serviceOf(status: AgentStatus): AgentService {
 	switch (status.service?.state) {
 		case undefined:
@@ -408,7 +408,7 @@ function serviceOf(status: AgentStatus): AgentService {
 
 /**
  * Agent `status`'s relay as `DeviceAgent` names it: `connecting` for a running agent that reported nothing yet (it has
- * just started), `unknown` for a state Pi doesn't know (wire input).
+ * just started), `unknown` for a state A-Pi doesn't know (wire input).
  */
 function relayOf(status: AgentStatus): AgentRelay {
 	switch (status.relay?.relay) {

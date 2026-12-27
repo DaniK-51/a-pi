@@ -26,8 +26,8 @@ const machine = (n: number): AtRadius => ({
 });
 
 /**
- * The owner's page with the Radius thing's part drawn, the Pi signed in, Radius listing `machines`: those in `added` are
- * in Pi, those in `deleted` were deleted there by hand, the others wait for Add (the sync is off).
+ * The owner's page with the Radius thing's part drawn, the A-Pi signed in, Radius listing `machines`: those in `added` are
+ * in A-Pi, those in `deleted` were deleted there by hand, the others wait for Add (the sync is off).
  */
 async function opened(
 	machines: readonly AtRadius[] = [],
@@ -148,11 +148,11 @@ describe("Add a machine", () => {
 /** How many machines the page asked to add. */
 const adds = (page: ComponentPage) => page.calls.log.filter(({ method }) => method === "addMachine").length;
 
-describe("the switch and Add to Pi", () => {
+describe("the switch and Add to A-Pi", () => {
 	it("drops a refusal when sync adds the machine, even if it later becomes addable again", async () => {
 		const { page, at } = await opened([machine(1)]);
 		page.calls.refuse(RadiusAccount.contract, "addMachine", new Error("Machine unavailable."));
-		await page.user.click(await page.screen.findByRole("button", { name: "Add to Pi" }));
+		await page.user.click(await page.screen.findByRole("button", { name: "Add to A-Pi" }));
 		await page.screen.findByText("Machine unavailable.");
 		await ownerElsewhere(at, "addMachine", { server: machine(1).serverId });
 		await present('[data-radius-in-pi="made"]');
@@ -165,7 +165,7 @@ describe("the switch and Add to Pi", () => {
 	it("hands focus from a disappearing Add to the next Add, then to Add a machine", async () => {
 		const [one, two, three] = [machine(1), machine(2), machine(3)];
 		const { page } = await opened([one, two, three], { added: [two], deleted: [three] });
-		const first = await page.screen.findByRole("button", { name: "Add to Pi" });
+		const first = await page.screen.findByRole("button", { name: "Add to A-Pi" });
 		const second = page.screen.getByRole("button", { name: "Add it back" });
 		first.focus();
 		const adding = page.calls.hold(RadiusAccount.contract, "addMachine");
@@ -182,7 +182,7 @@ describe("the switch and Add to Pi", () => {
 	it("leaves focus where the owner moved it before sync removed Add", async () => {
 		const { page } = await opened([machine(1)]);
 		const adding = page.calls.hold(RadiusAccount.contract, "addMachine");
-		await page.user.click(await page.screen.findByRole("button", { name: "Add to Pi" }));
+		await page.user.click(await page.screen.findByRole("button", { name: "Add to A-Pi" }));
 		await adding.made;
 		const name = page.screen.getByRole("textbox", { name: "Name" });
 		await page.user.click(name);

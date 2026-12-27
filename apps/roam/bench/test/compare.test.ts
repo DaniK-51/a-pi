@@ -456,7 +456,7 @@ setInterval(() => {}, 1000);
 	});
 });
 
-describe("a side directory outside a Pi Roam checkout", () => {
+describe("a side directory outside an A-Pi Roam checkout", () => {
 	it("is prepared and locked as itself, also inside another project's git repository", async () => {
 		const project = join(dir, "project");
 		await mkdir(project);

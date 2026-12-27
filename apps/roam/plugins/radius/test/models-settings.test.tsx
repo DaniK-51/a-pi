@@ -1,9 +1,9 @@
-// Radius's models in Pi on their Settings face (`models-settings.tsx`) in a page of its own on the real server,
+// Radius's models in A-Pi on their Settings face (`models-settings.tsx`) in a page of its own on the real server,
 // signed in to a stand-in Radius: signed in through Global → Radius, their models, and "Open Global → Radius connection" instead of a sign-in of their own, even with Manage on the provider;
 // the row only for a reader let in on the Radius thing; why its models can't be listed while so (the
 // words given to the part: `models-lists.test.ts` brings the state about); the status while
 // Global → Radius needs a sign-in; when the gateway's list was last fetched, live, with Refresh for Manage only, and a
-// refused Refresh saying why under the list; neither while the Pi has no usable sign-in; and its prompt cache settings,
+// refused Refresh saying why under the list; neither while the A-Pi has no usable sign-in; and its prompt cache settings,
 // changed with Manage.
 // roam-test: server plugins/radius/test/radius-fixture.ts
 
@@ -37,7 +37,7 @@ function Provider({ pi, models }: At) {
 }
 
 /**
- * The page over Radius's models in Pi, its reader with Manage on them (or Read alone) and on the Radius thing; Radius
+ * The page over Radius's models in A-Pi, its reader with Manage on them (or Read alone) and on the Radius thing; Radius
  * lists one model, "radius-1", unless `listed` is false: then it answers no list.
  */
 async function opened({ manage = true, listed = true }: { readonly manage?: boolean; readonly listed?: boolean } = {}) {
@@ -53,7 +53,7 @@ async function opened({ manage = true, listed = true }: { readonly manage?: bool
 			const rowOf = async (kind: { readonly name: string }) =>
 				waitFor(async () => {
 					const row = (await things.placesIn(pi)).find((row) => row.kind === kind.name);
-					if (row === undefined) throw new Error(`no ${kind.name} in Pi`);
+					if (row === undefined) throw new Error(`no ${kind.name} in A-Pi`);
 					return row.thing;
 				});
 			const account = await rowOf(RadiusAccount);
@@ -80,7 +80,7 @@ const callsOf = (page: ComponentPage) =>
 		contract === RadiusModels.contract.name ? [[method, args[0]]] : [],
 	);
 
-/** Signs the Pi out of Radius, as its owner does elsewhere. */
+/** Signs the A-Pi out of Radius, as its owner does elsewhere. */
 const signedOut = ({ pi, account }: At) => ownerElsewhere({ workspace: pi, thing: account as never }, "signOut", {});
 
 describe("Radius's models' Settings face", () => {
@@ -118,7 +118,7 @@ describe("Radius's models' Settings face", () => {
 		await page.screen.findByText("a-pi-ai's provider won't load");
 	});
 
-	it("says Global → Radius needs a sign-in while the Pi is signed out", async () => {
+	it("says Global → Radius needs a sign-in while the A-Pi is signed out", async () => {
 		const { page, at } = await opened();
 		await page.screen.findByText("Signed in through Global → Radius connection");
 		await signedOut(at);
@@ -183,7 +183,7 @@ describe("when Radius's models were last refreshed", () => {
 		await waitFor(() => assert.deepEqual(callsOf(page), [["refreshModels", {}]]));
 	});
 
-	it("shows neither the time nor Refresh while the Pi has no usable sign-in", async () => {
+	it("shows neither the time nor Refresh while the A-Pi has no usable sign-in", async () => {
 		const { page, at } = await opened();
 		await page.screen.findByText("Refresh models");
 		await signedOut(at);

@@ -175,7 +175,7 @@ describe("a project's model", { skip: BROWSER_SKIP }, () => {
 		try {
 			const { browser } = w.page;
 			// Nested's own defaults start sessions with a model nobody is offered, but this Editor can't read them (a None
-			// row on them): the form shows Pi's (none), and a make leaving the model to the server would be refused.
+			// row on them): the form shows A-Pi's (none), and a make leaving the model to the server would be refused.
 			const nested = await w.workspace("Nested", w.team);
 			const defaults = { model: NOT_OFFERED, shared: true, location: null, opensWith: null };
 			const unreadable = await w.store((store, ctx) =>

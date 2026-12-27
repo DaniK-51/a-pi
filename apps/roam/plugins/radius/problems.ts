@@ -14,7 +14,7 @@ const CODE = radiusPlugin.id("problem");
 
 /** What signed out says to an agent or a log, with the fix. */
 export const SIGNED_OUT_FIX =
-	"This Pi isn't signed in to Radius. An owner signs it in under Global → Radius connection.";
+	"This A-Pi isn't signed in to Radius. An owner signs it in under Global → Radius connection.";
 
 /** What remote access off says to an agent or a log, with the fix. */
 export const REMOTE_OFF_FIX = "Remote access is off. An owner turns it on under Global → Radius connection.";

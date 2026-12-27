@@ -90,8 +90,8 @@ export const catalog = {
 		linkNotThere: (path: string) => `${path} no está ahí.`,
 		linkPartial: "La carpeta es grande: puede que la búsqueda no lo haya encontrado todo.",
 		uploadPlace: "Subida",
-		unavailable: "Pi no puede leer esto",
-		notRead: "Pi no pudo leer esto",
+		unavailable: "A-Pi no puede leer esto",
+		notRead: "A-Pi no pudo leer esto",
 		mentionFolder: "Mencionar esta carpeta",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

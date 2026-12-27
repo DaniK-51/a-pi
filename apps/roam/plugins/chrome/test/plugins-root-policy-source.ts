@@ -1,4 +1,4 @@
-// `plugins-root.ts` for a Pi that starts under a device policy requiring a plugin source, its own pi.json turning the
+// `plugins-root.ts` for an A-Pi that starts under a device policy requiring a plugin source, its own pi.json turning the
 // automatic update checks off (`// roam-test: server plugins/chrome/test/plugins-root-policy-source.ts`): the plugin
 // acme.given, in a git repository of the process's own.
 

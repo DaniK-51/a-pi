@@ -1,6 +1,6 @@
 // The harness on a session's worker (`runtime.ts`, `worker.ts`; target §6, §19): Durable opened on the worker's store,
 // paused, with the root conversation; work resumes once what the agent holds is applied and ready (no holding given:
-// at once); a submit reaches the model the session chose, its request naming Pi Roam, and as its own entry takes none
+// at once); a submit reaches the model the session chose, its request naming A-Pi Roam, and as its own entry takes none
 // of the kinds the transcript draws itself; the always-installed extensions are in every conversation;
 // the worker counts busy while a sleep is armed; a worker opened on a crash's store mid-run has Durable's open read
 // its settings without a report; tool results' images are fitted before they are stored; a kind's hooks
@@ -201,7 +201,7 @@ describe("a worker's first input", () => {
 			assert.equal(await settled(harness, await submitting), "done");
 		});
 
-	it("names Pi Roam in its model request's identity, its attribution pi's", async () => {
+	it("names A-Pi Roam in its model request's identity, its attribution pi's", async () => {
 		world = await harnessWorld(context);
 		const harness = await world.harness(context);
 		const seen: { client: string | undefined; attribution: string | undefined }[] = [];

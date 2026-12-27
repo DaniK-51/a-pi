@@ -1,6 +1,6 @@
-// The Pi's and the device policy's `keybindings.json` on the server (target §21, "Commands and keys"), read through the
+// The A-Pi's and the device policy's `keybindings.json` on the server (target §21, "Commands and keys"), read through the
 // base's config reader (`configFile`, target §28): live (an edit reaches every page as it is saved), comments and
-// trailing commas taken, a half-written save waited out. Each layer applies apart, the device policy's below the Pi's,
+// trailing commas taken, a half-written save waited out. Each layer applies apart, the device policy's below the A-Pi's,
 // never a deep merge of the two: each layer's entries are checked on their own (`entriesOf`), a bad one skipped. A layer
 // that can't be read applies its last good changes since the server's start (`held`), else none. A host-lifetime object
 // reports the skipped entries of every generation (`a-pi-roam config check` waits for it), also while no page holds the
@@ -52,7 +52,7 @@ export function servePiKeys(host: FacetHost<PiRoamPrincipal>): void {
 			};
 		},
 		{
-			// Every person signed in reads the Pi's keys: they are the defaults everyone starts from.
+			// Every person signed in reads the A-Pi's keys: they are the defaults everyone starts from.
 			admit: (_params, principal) =>
 				constant(principal.kind === "person" ? allow({ person: principal.person }) : NOT_PERSON),
 		},

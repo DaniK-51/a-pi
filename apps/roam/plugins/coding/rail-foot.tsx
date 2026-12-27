@@ -1,6 +1,6 @@
 // The rail's foot (target §20, "The rail"; on a phone the drawer's foot): what it shows, gathered into a plain model
 // (`RailFootModel`), drawn by the `RailFootView` token (the built-in `rail-foot-view.tsx`, or a plugin's replacement).
-// The gear opens Pi's Settings face, whose You group leads to the person's settings, and closes Global settings while
+// The gear opens A-Pi's Settings face, whose You group leads to the person's settings, and closes Global settings while
 // they show; Inbox is the frame's (`rail-inbox.tsx`), left to the host's menu in the shared phone bar; the things switch
 // is the rail model's.
 
@@ -24,8 +24,8 @@ export type RailFootFrame =
 export type RailFootModel = {
 	readonly frame: RailFootFrame;
 	/**
-	 * Pi's Settings, `pressed` while Global settings show: `toggle` opens them, or closes them while pressed (closing the
-	 * drawer first); `undefined` for a reader not present at Pi.
+	 * A-Pi's Settings, `pressed` while Global settings show: `toggle` opens them, or closes them while pressed (closing the
+	 * drawer first); `undefined` for a reader not present at A-Pi.
 	 */
 	readonly settings: { readonly pressed: boolean; readonly toggle: () => void } | undefined;
 	/**
@@ -58,7 +58,7 @@ export type RailFootProps = {
 /** The foot: its model gathered, drawn by `RailFootView` (see the file's head). */
 export function RailFoot({ frame, closeGlobal, shown, show }: RailFootProps) {
 	const links = useLinks();
-	// Pi: the page's one hold (the chrome holds it for the page's life).
+	// A-Pi: the page's one hold (the chrome holds it for the page's life).
 	const pi = useWorkspace(PI_WORKSPACE, INFO);
 	const info = pi.kind === "ready" ? pi.held.data.info : undefined;
 	const railInbox = useRailInbox();
@@ -97,7 +97,7 @@ export function RailFoot({ frame, closeGlobal, shown, show }: RailFootProps) {
 	return <RailFootView model={model} />;
 }
 
-/** What the foot reads of Pi. */
+/** What the foot reads of A-Pi. */
 const INFO = ["info"] as const;
 
 const SETTINGS_FACE = { kind: "settings" } as const;

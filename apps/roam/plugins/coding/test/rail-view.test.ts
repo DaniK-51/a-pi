@@ -447,7 +447,7 @@ describe("the rail over its fixtures", { skip: BROWSER_SKIP }, () => {
 			assert.equal(await lead(RAIL.project, "chevron", "rotate"), "none");
 			assert.equal(await lead(RAIL.webshop, "chevron", "rotate"), "-90deg");
 			// Things: after the level's sessions and places, here, then those from above behind one fold (no lock; the
-			// place one comes from at its end only where that isn't Pi), grouped there (the two providers behind their
+			// place one comes from at its end only where that isn't A-Pi), grouped there (the two providers behind their
 			// group's fold), the hidden ones behind another.
 			await page.open("/?view=rail&fixture=things");
 			await browser.wait(shows("[data-coding-thing='th-defaults']"));
@@ -489,8 +489,8 @@ describe("the rail over its fixtures", { skip: BROWSER_SKIP }, () => {
 			assert.equal(await browser.evaluate(none("[data-coding-folded='hidden']")), true);
 			await browser.click(fold("hidden"));
 			await browser.wait(shows("[data-coding-folded='hidden'][data-coding-item='th-hidden']"));
-			// A folder inherits Pi's session defaults and its project's: only the nearest applies and shows, its origin
-			// named; none named on Pi's coding tools.
+			// A folder inherits A-Pi's session defaults and its project's: only the nearest applies and shows, its origin
+			// named; none named on A-Pi's coding tools.
 			await page.open("/?view=rail&fixture=overridden");
 			await browser.click(`[data-coding-level='${RAIL.api}'] [data-coding-things-fold='above']`);
 			const inFolder = (thing: string) => `[data-coding-level='${RAIL.api}'] [data-coding-item='${thing}']`;

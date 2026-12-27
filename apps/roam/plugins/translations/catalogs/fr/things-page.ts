@@ -104,13 +104,13 @@ export const catalog = {
 		hiddenHere: (count: number) => `Désactivé ici (${formatNumber(count)})`,
 		showHere: "Activer",
 		showHereNamed: (name: string, source: string) => `Activer : ${name} (${source})`,
-		thisPi: "Ce Pi",
+		thisPi: "Ce A-Pi",
 		ownersOnly: "propriétaires uniquement",
 		noneFoundHere: "Aucun résultat.",
-		topFixed: "Le niveau supérieur de ce Pi : impossible de le déplacer ou de l’archiver.",
+		topFixed: "Le niveau supérieur de ce A-Pi : impossible de le déplacer ou de l’archiver.",
 		fixedLine: "Fait partie de cet espace de travail : impossible de le supprimer ou de le déplacer.",
 		keptPi: (file: string) =>
-			`Défini dans le fichier ${file} de ce Pi. Modifiez ce fichier pour le changer ou le supprimer.`,
+			`Défini dans le fichier ${file} de ce A-Pi. Modifiez ce fichier pour le changer ou le supprimer.`,
 		keptAdmin: (file: string) => `Défini par l’administrateur de cette machine dans ${file}.`,
 		keptOrganization: (file: string) => `Défini par votre organisation dans ${file}.`,
 		blockedByPolicy: (by: string) =>
@@ -193,7 +193,7 @@ export const catalog = {
 		groupNone: "Aucun",
 		createLink: "Créer le lien",
 		inviteLinkAgain: "Vous le retrouverez dans sa ligne sous « Partager par lien ».",
-		inviteLinkLocal: "Ce lien ne fonctionne que sur cet appareil : ce Pi n’a pas d’adresse joignable par d’autres.",
+		inviteLinkLocal: "Ce lien ne fonctionne que sur cet appareil : ce A-Pi n’a pas d’adresse joignable par d’autres.",
 		inviteLink: "Le lien d’invitation",
 		inviteLinkFor: (note: string) => `Le lien d’invitation (${note})`,
 		copy: "Copier",
@@ -209,7 +209,7 @@ export const catalog = {
 		peopleWithAccess: "Personnes ayant accès",
 		shareByLink: "Partager par lien",
 		shareByLinkNote:
-			"Pour les personnes qui ne sont pas encore dans ce Pi : toute personne disposant du lien obtient le rôle qu’il attribue.",
+			"Pour les personnes qui ne sont pas encore dans ce A-Pi : toute personne disposant du lien obtient le rôle qu’il attribue.",
 		inviteByLink: (name: string) =>
 			name === "" ? "Inviter une nouvelle personne par lien" : `Inviter « ${name} » par lien`,
 		newGroupNamed: (name: string) => (name === "" ? "Nouveau groupe" : `Nouveau groupe « ${name} »`),
@@ -235,7 +235,7 @@ export const catalog = {
 		pickerAgentScope: "L’accès s’applique à l’agent principal et aux sous-agents de cette session.",
 		clearRecipientSearch: "Effacer la recherche de destinataire",
 		addAgentPrivate:
-			"Pi rend cette session privée pour limiter qui peut utiliser le nouvel accès des agents. Seuls les administrateurs conservent leur accès hérité.",
+			"A-Pi rend cette session privée pour limiter qui peut utiliser le nouvel accès des agents. Seuls les administrateurs conservent leur accès hérité.",
 		inviteLinkOpen: "Lien d’invitation",
 		useInheritedFrom: (role: string, place: string) => `Utiliser le rôle hérité (${role} de ${place})`,
 		useInheritedAbove: (role: string) => `Utiliser le rôle hérité (${role})`,
@@ -301,7 +301,7 @@ export const catalog = {
 		revokePeopleGroupLine: (names: readonly string[], group: string) =>
 			`Pour ${LIST.format(names)}, seul ce que ce lien a ajouté est retiré (son rôle, l’appartenance à ${group}) : ce qui a été obtenu autrement est conservé.`,
 		revokeGoesLine: (names: readonly string[]) =>
-			`Seul ce lien a fait entrer ${LIST.format(names)} : ${names.length === 1 ? "cette personne est retirée" : "ces personnes sont retirées"} de ce Pi et ${names.length === 1 ? "ses" : "leurs"} connexions prennent fin.`,
+			`Seul ce lien a fait entrer ${LIST.format(names)} : ${names.length === 1 ? "cette personne est retirée" : "ces personnes sont retirées"} de ce A-Pi et ${names.length === 1 ? "ses" : "leurs"} connexions prennent fin.`,
 		open: "Ouvrir",
 		hideHere: "Désactiver ici",
 		kindLivesIn: (kind: string, place: string) => `${kind} · se trouve dans ${place}`,
@@ -320,7 +320,7 @@ export const catalog = {
 		roleLabel: "Rôle",
 		roleIn: (role: string, place: string) => `${role} dans ${place}`,
 		notHere: "Pas ici",
-		removeNote: (name: string) => `Retire le rôle ici ; ${name} reste dans le Pi et conserve ses droits ailleurs.`,
+		removeNote: (name: string) => `Retire le rôle ici ; ${name} reste dans le A-Pi et conserve ses droits ailleurs.`,
 		removeThingNote: (name: string) => `Retire le rôle sur cet élément ; ${name} conserve ses droits ailleurs.`,
 		notHereNote: (name: string, place: string, from: string) =>
 			`${name} n’a plus accès à ${place} et conserve l’accès à ${from}.`,
@@ -333,7 +333,7 @@ export const catalog = {
 		allLinksLine: "Liens actifs par emplacement, ceux qui expirent le plus tôt en premier.",
 		noLinksYet: "Aucun lien d’invitation actif. Créez-en un dans « Partager ».",
 		allPeople: "Toutes les personnes",
-		allPeopleLine: "Gérez les accès et les connexions de ce Pi.",
+		allPeopleLine: "Gérez les accès et les connexions de ce A-Pi.",
 		noPeopleYet: "Personne d’autre que les propriétaires pour l’instant.",
 		noRoles: "Aucun rôle",
 		rolesCount: (role: string, count: number) => (count === 1 ? `${role}` : `${role} · +${formatNumber(count - 1)}`),
@@ -347,14 +347,14 @@ export const catalog = {
 		roleOnThing: (place: string, thing: string) => `${thing} dans ${place}`,
 		removeFromPlace: (name: string, place: string) => `Retirer ${name} de ${place} ?`,
 		removeFromPlaceText: (name: string) =>
-			`Retire le rôle à cet endroit ; ${name} reste dans ce Pi et conserve ses droits ailleurs.`,
+			`Retire le rôle à cet endroit ; ${name} reste dans ce A-Pi et conserve ses droits ailleurs.`,
 		endSignIns: "Mettre fin aux connexions",
 		endSignInsTitle: (name: string) => `Mettre fin aux connexions de ${name} ?`,
 		endSignInsText: (name: string) =>
-			`Tous les appareils connectés en tant que ${name} sont déconnectés immédiatement. Cette personne reste dans ce Pi et peut se reconnecter via un lien d’invitation.`,
+			`Tous les appareils connectés en tant que ${name} sont déconnectés immédiatement. Cette personne reste dans ce A-Pi et peut se reconnecter via un lien d’invitation.`,
 		endSignInsAct: "Mettre fin aux connexions",
-		removeFromPi: "Retirer de ce Pi",
-		removeFromPiTitle: (name: string) => `Retirer ${name} de ce Pi ?`,
+		removeFromPi: "Retirer de ce A-Pi",
+		removeFromPiTitle: (name: string) => `Retirer ${name} de ce A-Pi ?`,
 		removeFromPiText: (name: string) =>
 			`Les rôles et les appartenances aux groupes de ${name} sont supprimés, ses liens d’invitation actifs sont révoqués et ses connexions prennent fin. Ce que cette personne a créé est conservé, de même que les rôles qu’elle a donnés à d’autres.`,
 		removeAct: "Retirer",
@@ -362,7 +362,7 @@ export const catalog = {
 		revokeDirectAccess: "Révoquer l’accès direct",
 		revokeDirectAccessTitle: (name: string) => `Révoquer l’accès direct de ${name} ?`,
 		revokeDirectAccessText: (provider: string) =>
-			`Cela retire les rôles qui lui ont été donnés directement dans tout ce Pi, y compris sur des éléments isolés. L’accès via des groupes peut subsister. Gérez les appartenances synchronisées dans ${provider}.`,
+			`Cela retire les rôles qui lui ont été donnés directement dans tout ce A-Pi, y compris sur des éléments isolés. L’accès via des groupes peut subsister. Gérez les appartenances synchronisées dans ${provider}.`,
 		managedRosterPerson: (provider: string) => `Géré par ${provider}. Modifiez-y l’appartenance à l’organisation.`,
 		managedRosterGroup: (provider: string) => `Géré par ${provider}. Modifiez-y ce groupe et ses membres.`,
 		ownerNotManaged:
@@ -427,7 +427,7 @@ export const catalog = {
 		membersHidden: "Vous ne pouvez pas voir qui fait partie de ce groupe.",
 		addMember: "Ajouter un membre",
 		deleteGroupText: (name: string, members: number) =>
-			`${members === 0 ? `Personne n’est dans ${name}.` : members === 1 ? `Son membre quitte ${name} et reste dans ce Pi.` : `Ses ${formatNumber(members)} membres quittent ${name} et restent dans ce Pi.`} Les rôles et les liens d’invitation actifs de ${name} sont supprimés. Cette action est irréversible.`,
+			`${members === 0 ? `Personne n’est dans ${name}.` : members === 1 ? `Son membre quitte ${name} et reste dans ce A-Pi.` : `Ses ${formatNumber(members)} membres quittent ${name} et restent dans ce A-Pi.`} Les rôles et les liens d’invitation actifs de ${name} sont supprimés. Cette action est irréversible.`,
 		account: "Compte",
 		profile: "Profil",
 		preferences: "Préférences",

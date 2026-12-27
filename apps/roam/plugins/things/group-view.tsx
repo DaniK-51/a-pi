@@ -463,7 +463,7 @@ function GroupInvites({ at, group }: { readonly at: WorkspaceId; readonly group:
 
 /**
  * Delete… under Manage, for the held group's manager with Share at `at` (where its manager acts), asking first
- * (`ConfirmSheet`, once its members are known: they stay in the Pi, its roles and open links go;
+ * (`ConfirmSheet`, once its members are known: they stay in the A-Pi, its roles and open links go;
  * `Workspace.removeGroup` there, as a removal ends the group's own hold); once it is gone, the Settings of
  * `workspace`, the place it was seen from.
  */

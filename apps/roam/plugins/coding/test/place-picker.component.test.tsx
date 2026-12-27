@@ -2,7 +2,7 @@
 // widths: with no project the sentence is "Work …" with Where's trigger and no ×, the rail
 // selecting nothing; the trigger opens the command menu on the place page: Global as "No project" (checked, its own name
 // its hint), then the places below the root where the person may make a session (`RolePlaces`: the owner's Admin at
-// Pi), by path and name, the sessions none, then New project…; the menu's words narrow the places; a pick closes the
+// A-Pi), by path and name, the sessions none, then New project…; the menu's words narrow the places; a pick closes the
 // menu, names the place ("Work on p3"), selects its rail row and shows the ×, the page staying at the start screen's address; opened again the pick
 // is checked; the × puts no project back; in Japanese the place comes before the words. New project… opens the add sheet's project form at the root once the menu
 // closed. In a browser: `place-picker.test.ts`.
@@ -26,7 +26,7 @@ function row(title: string): HTMLElement | null {
 	return document.querySelector<HTMLElement>(`[data-command-menu] [data-command-row="${title}"]`);
 }
 
-/** The start page of Pi, or of p3 in it, at `viewport`, with `more` built-in plugins. */
+/** The start page of A-Pi, or of p3 in it, at `viewport`, with `more` built-in plugins. */
 function startPage(place: "pi" | "p3", viewport: Viewport, more: readonly string[] = []) {
 	return codingPage({ viewport, builtIns: more }, ({ pi, p3 }) => ({
 		address: at(place === "pi" ? [pi] : [pi, p3]),

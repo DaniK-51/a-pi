@@ -51,26 +51,26 @@ export const catalog = {
 		otherAddress:
 			"Cette adresse est celle d’une autre page. Collez l’adresse de la page où votre navigateur est arrivé après la connexion.",
 		portTaken: (provider: string) =>
-			`Une autre tentative de connexion à ${provider} est toujours en attente sur ce Pi. Terminez-la ou annulez-la, puis réessayez.`,
+			`Une autre tentative de connexion à ${provider} est toujours en attente sur ce A-Pi. Terminez-la ou annulez-la, puis réessayez.`,
 		notEnterprise:
 			"Ce n’est pas une adresse GitHub Enterprise. Réessayez avec une adresse comme company.ghe.com, ou laissez le champ vide.",
 		codeRanOut: "Le code a expiré avant votre connexion. Réessayez pour obtenir un nouveau code.",
 		clockDrift: (provider: string) =>
-			`Le code a expiré avant que ${provider} ne confirme votre connexion. Vérifiez l’horloge de ce Pi, puis réessayez de vous connecter.`,
+			`Le code a expiré avant que ${provider} ne confirme votre connexion. Vérifiez l’horloge de ce A-Pi, puis réessayez de vous connecter.`,
 		declined: (provider: string) => `La connexion à ${provider} a été refusée. Réessayez de vous connecter.`,
 		cancelled: "La connexion a été annulée.",
 		slowAnswer: (provider: string) => `${provider} a mis trop de temps à répondre. Réessayez de vous connecter.`,
 		noCodeSignIn: (provider: string) =>
 			`${provider} ne permet pas de se connecter avec un code ici. Connectez-vous plutôt avec votre navigateur.`,
 		noApiKey: (provider: string) =>
-			`${provider} n’a fourni aucune clé d’API à Pi. Terminez la configuration de votre compte là-bas, puis réessayez.`,
+			`${provider} n’a fourni aucune clé d’API à A-Pi. Terminez la configuration de votre compte là-bas, puis réessayez.`,
 		notAccepted: (provider: string) => `${provider} n’a pas accepté votre connexion. Réessayez de vous connecter.`,
 		notCompleted: (provider: string) => `La connexion à ${provider} n’a pas abouti. Réessayez de vous connecter.`,
 		refused: (provider: string) => `${provider} a refusé votre connexion.`,
 		notUnderstood: (provider: string) =>
-			`${provider} a répondu d’une manière que Pi ne comprend pas. Réessayez plus tard.`,
+			`${provider} a répondu d’une manière que A-Pi ne comprend pas. Réessayez plus tard.`,
 		unreachable: (provider: string) =>
-			`Pi n’a pas pu joindre ${provider}. Vérifiez la connexion réseau de ce Pi, puis réessayez.`,
+			`A-Pi n’a pas pu joindre ${provider}. Vérifiez la connexion réseau de ce A-Pi, puis réessayez.`,
 		expired: "La connexion a pris trop de temps.",
 		stopped: "La connexion a été interrompue. Réessayez de vous connecter.",
 		noAttempt:

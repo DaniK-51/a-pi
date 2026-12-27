@@ -310,7 +310,7 @@ export const WidgetView = htmlWidgetsPlugin.view("widget");
  * else has it open with their live values (`present`); Source, agents' only, reads a version's HTML (`readVersion`);
  * Write includes Read, writes the next version, sees the open frames (`frames`) and runs code in one (`run`: whoever
  * may write a widget runs code in every frame of it anyway). People get a widget's HTML only as the sandboxed frame
- * runs it: HTML the Pi's page put into itself would run on the Pi's origin, with the person's sign-in, which is what
+ * runs it: HTML the A-Pi's page put into itself would run on the A-Pi's origin, with the person's sign-in, which is what
  * the sandbox keeps a widget from.
  */
 export const WidgetKind = htmlWidgetsPlugin.thing("widget", {

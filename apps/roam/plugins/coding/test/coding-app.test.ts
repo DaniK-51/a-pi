@@ -1,9 +1,9 @@
 // The coding app in a browser on the real server: the session, the project and the start drawn on a phone (the
 // session's real composer and transcript, the project's start in its folder, the drawer); the start screen where the
-// reader's role makes no session (a guest at Pi: her session opened in its stead; a Viewer of a project there: why, no
-// composer; an Editor of a project at Pi: Where picking it, the composer back); a session archived while
+// reader's role makes no session (a guest at A-Pi: her session opened in its stead; a Viewer of a project there: why, no
+// composer; an Editor of a project at A-Pi: Where picking it, the composer back); a session archived while
 // shown going up to its place, its row back after Restore; the session's Settings tab from its rail row on a phone (its things grouped as on a place's face),
-// opening a thing's Settings in a drawer over the list and closing it, or in the same tab on desktop; a guest below Pi
+// opening a thing's Settings in a drawer over the list and closing it, or in the same tab on desktop; a guest below A-Pi
 // drawn in the app; a project made with the rail's + New (its folder picked in the folder picker) opened in the app. A
 // place's Settings face in the app: no Move, Archive or Delete (its rail row has them), a thing's row opening the
 // thing's Settings face in one step, its ⋯ the row sheet without a Settings row; the thing's face with Rename (the
@@ -509,7 +509,7 @@ describe("the coding app's main area", { skip: BROWSER_SKIP }, () => {
 		});
 
 		it(`Global's Helpers row (nobody let in) opens its Settings face in one step, with its 🔒 line; no ⋯ (${form})`, async () => {
-			// The fixed probe's helpers: seeded in Pi, fixed, only an agents' tick, so no person is let in.
+			// The fixed probe's helpers: seeded in A-Pi, fixed, only an agents' tick, so no person is let in.
 			const w = await codingWorld(viewport, "light", "owner", ["test/plugins/fixed-probe"]);
 			try {
 				const { browser } = w.page;
@@ -622,7 +622,7 @@ describe("the start screen where the reader's role makes no session", { skip: BR
 	for (const viewport of [DESKTOP, PHONE]) {
 		const form = viewport.phone ? "phone" : "desktop";
 
-		it(`opens a guest's session at Pi in place of the start screen, Back not coming back to it (${form})`, async () => {
+		it(`opens a guest's session at A-Pi in place of the start screen, Back not coming back to it (${form})`, async () => {
 			const w = await codingWorld(viewport, "light", "guest");
 			try {
 				const { browser } = w.page;
@@ -680,7 +680,7 @@ describe("the start screen where the reader's role makes no session", { skip: BR
 		});
 	}
 
-	it("offers a member of a project Where at Pi, picking the project bringing the composer back (desktop)", async () => {
+	it("offers a member of a project Where at A-Pi, picking the project bringing the composer back (desktop)", async () => {
 		const w = await codingWorld(DESKTOP, "light", "member");
 		try {
 			const { browser } = w.page;
@@ -701,8 +701,8 @@ describe("the start screen where the reader's role makes no session", { skip: BR
 	});
 });
 
-describe("Pi opening with the coding app", { skip: BROWSER_SKIP }, () => {
-	it("draws it for a guest present only in a session below Pi, Pi inert on her path (desktop)", async () => {
+describe("A-Pi opening with the coding app", { skip: BROWSER_SKIP }, () => {
+	it("draws it for a guest present only in a session below A-Pi, A-Pi inert on her path (desktop)", async () => {
 		const w = await codingWorld(DESKTOP, "light", "guest");
 		try {
 			const { browser } = w.page;

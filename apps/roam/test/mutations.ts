@@ -278,7 +278,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "the folder can't be listed",
 	},
 	{
-		rule: "config: a check judges the Pi's config owners again, as an apply does",
+		rule: "config: a check judges the A-Pi's config owners again, as an apply does",
 		file: "src/config/config-reader.ts",
 		find: "await this.#ownersAgain(deadline);",
 		replace: "",
@@ -319,20 +319,20 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "not checked while the things store is silent",
 	},
 	{
-		rule: "the device policy's key changes apply below the Pi's",
+		rule: "the device policy's key changes apply below the A-Pi's",
 		file: "src/api/v1/web/key-bindings.ts",
 		find: 'const afterPi = changed(id, afterAdmin, rules?.pi.get(id), "pi", problems);',
 		replace: 'const afterPi = changed(id, defaults, rules?.pi.get(id), "pi", problems);',
 		tests: ["test/key-bindings.test.ts"],
-		fails: "the Pi's add undoes the policy's removal",
+		fails: "the A-Pi's add undoes the policy's removal",
 	},
 	{
-		rule: "the index lists the Pi's keys before the device policy's",
+		rule: "the index lists the A-Pi's keys before the device policy's",
 		file: "src/api/v1/web/key-bindings.ts",
 		find: 'const LAYERS: readonly KeyLayer[] = ["person", "pi", "admin", "default"];',
 		replace: 'const LAYERS: readonly KeyLayer[] = ["person", "admin", "pi", "default"];',
 		tests: ["test/key-bindings.test.ts"],
-		fails: "the Pi's keys before the device policy's in the index",
+		fails: "the A-Pi's keys before the device policy's in the index",
 	},
 	{
 		rule: "the bindings are built once per change",
@@ -840,7 +840,7 @@ const MUTATIONS: readonly Mutation[] = [
 		find: "await takeStaged(dataDir);",
 		replace: "",
 		tests: ["plugins/backup/test/onboarding.test.ts"],
-		fails: "the restarted Pi has the old Pi's session",
+		fails: "the restarted A-Pi has the old A-Pi's session",
 	},
 	{
 		rule: "ERNDL-1160: the supervisor starts a server that asked to restart again at once, as no crash",
@@ -1290,7 +1290,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "one change, once",
 	},
 	{
-		rule: "ERNDL-1598: a launched Pi Roam runs with the case's own HOME",
+		rule: "ERNDL-1598: a launched A-Pi Roam runs with the case's own HOME",
 		file: "test/support.ts",
 		find: '\t\tstdio: ["ignore", "pipe", options.stderr === undefined ? "inherit" : "pipe"],\n\t\tenv,\n',
 		replace:
@@ -1805,7 +1805,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "a linked cache is refused",
 	},
 	{
-		rule: "ERNDL-1538: a config directory or plugin root is judged by the config reader's rule for the Pi's own",
+		rule: "ERNDL-1538: a config directory or plugin root is judged by the config reader's rule for the A-Pi's own",
 		file: "src/files.ts",
 		find: 'const reason = distrust("listing", stats, piOwners(process.getuid!(), group));',
 		replace: "const reason: string | undefined = undefined;",
@@ -1821,7 +1821,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "chmod g-w it",
 	},
 	{
-		rule: "ERNDL-1538: a launched Pi Roam sees no XDG variable of the test process",
+		rule: "ERNDL-1538: a launched A-Pi Roam sees no XDG variable of the test process",
 		file: "test/support.ts",
 		find: "return withoutXdg({ ...Object.fromEntries(kept), HOME: home, USERPROFILE: home });",
 		replace: "return { ...Object.fromEntries(kept), HOME: home, USERPROFILE: home };",
@@ -1837,20 +1837,20 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "the state directory in a parent other users may change is refused",
 	},
 	{
-		rule: "ERNDL-1538: Pi Roam's own entries of a cache directory others may write to are removed",
+		rule: "ERNDL-1538: A-Pi Roam's own entries of a cache directory others may write to are removed",
 		file: "src/files.ts",
 		find: "for (const entry of CACHE_ENTRIES) await rm(join(dir, entry), { recursive: true, force: true });",
 		replace: "",
 		tests: ["test/files.test.ts"],
-		fails: "only Pi Roam's compile cache is removed",
+		fails: "only A-Pi Roam's compile cache is removed",
 	},
 	{
-		rule: "ERNDL-1538: nothing but Pi Roam's own entries of a cache directory is removed",
+		rule: "ERNDL-1538: nothing but A-Pi Roam's own entries of a cache directory is removed",
 		file: "src/files.ts",
 		find: "for (const entry of CACHE_ENTRIES) await rm(join(dir, entry), { recursive: true, force: true });",
 		replace: "await rm(dir, { recursive: true, force: true });\n\t\tawait mkdir(dir, { mode: 0o700 });",
 		tests: ["test/files.test.ts"],
-		fails: "only Pi Roam's compile cache is removed",
+		fails: "only A-Pi Roam's compile cache is removed",
 	},
 	{
 		rule: "a picked port that is no port number is refused",
@@ -1861,7 +1861,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "a picked port of 0 is refused",
 	},
 	{
-		rule: "a Pi's plugin roots: its own config folder's first, then the family folder's",
+		rule: "an A-Pi's plugin roots: its own config folder's first, then the family folder's",
 		file: "src/files.ts",
 		find: 'plugins: [path.join(config, "plugins"), path.join(piFoldersOn(platform, env, home).config, "plugins")],',
 		replace:
@@ -1870,7 +1870,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "each command answers from the most specific folder holding its plugin",
 	},
 	{
-		rule: "a Pi loads every plugin root of its own",
+		rule: "an A-Pi loads every plugin root of its own",
 		file: "src/root-set.ts",
 		find: "ownRootsOf(policy, input.ownRoots).forEach((root, at) => {",
 		replace: "ownRootsOf(policy, input.ownRoots).slice(0, 1).forEach((root, at) => {",
@@ -1878,7 +1878,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "family.where unserved",
 	},
 	{
-		rule: "a Pi's own plugin of a name shadows the family folder's (one stack, no problem)",
+		rule: "an A-Pi's own plugin of a name shadows the family folder's (one stack, no problem)",
 		file: "src/root-set.ts",
 		find: 'layer, stack: "owner" }',
 		replace: "layer }",
@@ -2023,7 +2023,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "a check of a config with an entry not applied exits 1",
 	},
 	{
-		rule: "a stopped Pi is listed once it started (its data folder holds the server's)",
+		rule: "a stopped A-Pi is listed once it started (its data folder holds the server's)",
 		file: "src/bin.ts",
 		find: 'if (!started && state === "stopped") return undefined;',
 		replace: 'if (state === "stopped") return undefined;',
@@ -2047,12 +2047,12 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "the data and state directories are hidden",
 	},
 	{
-		rule: "ERNDL-1538: the workers' compile cache is in the Pi's cache directory",
+		rule: "ERNDL-1538: the workers' compile cache is in the A-Pi's cache directory",
 		file: "plugins/runner/worker-process.ts",
 		find: 'NODE_COMPILE_CACHE: join(runtime.cacheDir, "workers")',
 		replace: 'NODE_COMPILE_CACHE: join(runtime.dataDir, "cache", "workers")',
 		tests: ["plugins/runner/test/runner.test.ts"],
-		fails: "the workers' compile cache is in the Pi's cache directory",
+		fails: "the workers' compile cache is in the A-Pi's cache directory",
 	},
 	{
 		rule: "a worker's commands don't inherit its compile cache",
@@ -2962,7 +2962,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "acme.polls is not acme",
 	},
 	{
-		rule: "ERNDL-1666: the device policy's deny decides over the Pi's file",
+		rule: "ERNDL-1666: the device policy's deny decides over the A-Pi's file",
 		file: "src/plugin-switches.ts",
 		find: 'if (denied !== undefined) return { on: false, by: { kind: "denied", origin: denied } };',
 		replace: "",
@@ -2999,10 +2999,10 @@ const MUTATIONS: readonly Mutation[] = [
 		find: "\tif (contending === undefined)\n\t\treturn refusedFor(",
 		replace: "\tif (false)\n\t\treturn refusedFor(",
 		tests: ["test/plugin-selection.test.ts"],
-		fails: "is reserved for Pi Roam's shipped plugins: name it after yourself (acme.notes)",
+		fails: "is reserved for A-Pi Roam's shipped plugins: name it after yourself (acme.notes)",
 	},
 	{
-		rule: "the Pi's own copy of a name shadows the shared one before duplicates are grouped",
+		rule: "the A-Pi's own copy of a name shadows the shared one before duplicates are grouped",
 		file: "src/plugin-selection.ts",
 		find: 'const rest = own.length === 0 ? holders : holders.filter((at) => candidates[at]!.root.layer !== "shared");',
 		replace: "const rest = holders;",
@@ -3146,7 +3146,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "owed until a rollout delivers it",
 	},
 	{
-		rule: "ERNDL-1666: an off name never runs through a second copy: a copy shadowed by the Pi's own is excluded",
+		rule: "ERNDL-1666: an off name never runs through a second copy: a copy shadowed by the A-Pi's own is excluded",
 		file: "src/selection-hook.ts",
 		find: 'else choices.set(plugin, { kind: "exclude", reason: shadowedWhy(verdict) });',
 		replace: "",
@@ -3170,7 +3170,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "a folder inside an off plugin is refused",
 	},
 	{
-		rule: "ERNDL-1666: the start's selection reads the Pi's pi.json switches",
+		rule: "ERNDL-1666: the start's selection reads the A-Pi's pi.json switches",
 		file: "src/server.ts",
 		find: "file: fileSwitchesOf(options.config.boot),",
 		replace: "file: { off: new Map(), on: new Map() },",
@@ -3218,7 +3218,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "the sweep refuses an incomplete inventory",
 	},
 	{
-		rule: "ERNDL-1737: Pi Roam never publishes a source link over something that is no link",
+		rule: "ERNDL-1737: A-Pi Roam never publishes a source link over something that is no link",
 		file: "src/plugin-sources/disk.ts",
 		find: 'if ((await linkAt(root, name)).kind === "other") throw new LinkOccupied(join(root, name));',
 		replace: "",
@@ -3475,7 +3475,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "the folder's other plugin never built",
 	},
 	{
-		rule: "ERNDL-1666: the Pi's pi.json plugins.off and plugins.on apply live",
+		rule: "ERNDL-1666: the A-Pi's pi.json plugins.off and plugins.on apply live",
 		file: "src/plugin-changes.ts",
 		find: "loaded.selection.filed(turn.file);",
 		replace: "",

@@ -1,4 +1,4 @@
-// An MCP server's sign-in as Pi keeps it: the OAuth credential, as bytes in Secrets, and the store that refreshes it.
+// An MCP server's sign-in as A-Pi keeps it: the OAuth credential, as bytes in Secrets, and the store that refreshes it.
 // The state is read once; a refresh's rotated tokens are written back under the same token. A file server's credential
 // also names what it signed in for (`FileCredential`). Server code of this plugin only.
 
@@ -17,7 +17,7 @@ import { serverKey } from "./own.ts";
 /**
  * pi's Client ID Metadata Documents on pi.dev: they list the loopback redirect addresses
  * `http://127.0.0.1/callback` and `http://localhost/callback` on any port, so a sign-in returning there may use them
- * where the authorization server takes them; elsewhere Pi registers itself (dynamic client registration).
+ * where the authorization server takes them; elsewhere A-Pi registers itself (dynamic client registration).
  */
 const PI_DOCUMENTS: McpClientMetadataDocuments = {
 	baseUrl: "https://pi.dev/oauth",
@@ -31,8 +31,8 @@ const PI_DOCUMENTS: McpClientMetadataDocuments = {
 	},
 };
 
-/** How Pi names itself as an OAuth client, the same at a sign-in and at a refresh. */
-export const PI_CLIENT = { clientName: "Pi", clientMetadataDocuments: PI_DOCUMENTS } as const;
+/** How A-Pi names itself as an OAuth client, the same at a sign-in and at a refresh. */
+export const PI_CLIENT = { clientName: "A-Pi", clientMetadataDocuments: PI_DOCUMENTS } as const;
 
 /** A finished sign-in's credential: the address it signed in at and a-pi-mcp's OAuth state there. */
 export type McpCredential = { readonly url: string; readonly state: McpOAuthState };

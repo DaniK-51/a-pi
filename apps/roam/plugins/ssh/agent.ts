@@ -1,4 +1,4 @@
-// Pi's private `ssh-agent`, the one place a key Pi made is usable from.
+// A-Pi's private `ssh-agent`, the one place a key A-Pi made is usable from.
 // It is tied to the server: its pid is kept in `<dataDir>/ssh/agent.pid`, so a server starting after a crash stops
 // the agent the crashed one left (an agent alive keeps signing). Its socket lives in a socket folder (`socketFolder`),
 // not the data directory, because a Unix socket's path is short (about 100 bytes, less on macOS); the folder is derived
@@ -15,19 +15,19 @@ import type { SshHostId } from "./contract.ts";
 import { socketFolder } from "./socket-folder.ts";
 import { readPid, stopStale } from "./stale.ts";
 
-/** Where an agent of the Pi at a data directory keeps its pid and its socket. */
+/** Where an agent of the A-Pi at a data directory keeps its pid and its socket. */
 export type AgentPaths = { readonly pidFile: string; readonly dir: string; readonly socket: string };
 
-/** The agent's paths for the Pi whose data directory is `dataDir`: the same for every server of that Pi. */
+/** The agent's paths for the A-Pi whose data directory is `dataDir`: the same for every server of that A-Pi. */
 export async function agentPaths(dataDir: string): Promise<AgentPaths> {
 	const name = `a-pi-ssh-agent-${createHash("sha256").update(dataDir).digest("hex").slice(0, 16)}`;
 	const dir = await socketFolder(name, "/agent.sock".length);
 	return { pidFile: join(dataDir, "ssh", "agent.pid"), dir, socket: join(dir, "agent.sock") };
 }
 
-/** Why a key Pi made can't be used on this machine. */
+/** Why a key A-Pi made can't be used on this machine. */
 const NO_AGENT =
-	"ssh: ssh-agent is not available on this machine, and a key Pi makes needs it; use this machine's SSH setup instead";
+	"ssh: ssh-agent is not available on this machine, and a key A-Pi makes needs it; use this machine's SSH setup instead";
 
 /** How long an agent may take to make its socket, and a stale one to stop. */
 const START_MS = 5_000;
@@ -40,7 +40,7 @@ type Running = {
 	readonly exited: Promise<void>;
 };
 
-/** Pi's private agent, for one life of its object: see the file's head. */
+/** A-Pi's private agent, for one life of its object: see the file's head. */
 export class Agent {
 	readonly #paths: AgentPaths;
 	#running: Promise<Running> | undefined;
@@ -101,7 +101,7 @@ export class Agent {
 	}
 
 	#runningAgent(): Promise<Running> {
-		if (this.#closed) return Promise.reject(new Error("ssh: Pi's agent closed"));
+		if (this.#closed) return Promise.reject(new Error("ssh: A-Pi's agent closed"));
 		if (this.#running === undefined) {
 			const running = startAgent(this.#paths);
 			this.#running = running;

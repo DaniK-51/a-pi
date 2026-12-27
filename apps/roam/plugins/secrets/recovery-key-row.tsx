@@ -17,7 +17,7 @@ import { useEffect, useState } from "react";
 import { VaultRecovery } from "./contract.ts";
 import { messages } from "./messages.ts";
 
-/** The row, for Pi's owner; nothing for anyone else. */
+/** The row, for A-Pi's owner; nothing for anyone else. */
 export function RecoveryKeyRowPart() {
 	const { t } = useMessages(messages);
 	const me = useMe();

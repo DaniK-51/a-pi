@@ -46,7 +46,7 @@ type Change = Pick<Partial<SessionDefaults>, "model" | "shared"> & {
 	readonly location?: LocationChoiceInputOrNull | undefined;
 };
 
-/** Pi's fixed defaults, as read beside the form and written through the page, the reader an Editor. */
+/** A-Pi's fixed defaults, as read beside the form and written through the page, the reader an Editor. */
 async function open(start: "alpha" | "override" | "first" = "first") {
 	let provider: ProviderId;
 	/** A model picker that picks `alpha` or `beta` on its two buttons. */

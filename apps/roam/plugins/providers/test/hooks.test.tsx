@@ -29,7 +29,7 @@ describe("the model hooks", () => {
 			},
 			async ({ pi, team, person, place }) => ({
 				faux: await modelProvider(team, person, "Faux"),
-				// A session of somebody else's in Pi, where the reader is in nothing.
+				// A session of somebody else's in A-Pi, where the reader is in nothing.
 				session: await place("Not hers", pi, SessionWorkspace),
 				address: "/?app=roam-providers-picker.home",
 			}),

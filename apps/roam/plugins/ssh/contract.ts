@@ -60,7 +60,7 @@ export type SshAddress = Static<typeof SshAddress>;
 export const SecretHandle = str({ min: 1, max: 100 });
 
 /**
- * How the host is signed in to, as a make or `setSignIn` chooses it: a staged password, Pi's key staged for it, a
+ * How the host is signed in to, as a make or `setSignIn` chooses it: a staged password, A-Pi's key staged for it, a
  * pasted private key (with its passphrase) staged, or this machine's own SSH setup (owners only).
  */
 export const SignInChoice = union([

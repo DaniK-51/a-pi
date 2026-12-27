@@ -1,9 +1,9 @@
 // The docs tools kind (`pi.docs.tools`), a tool switches kind (`toolSwitches`), in a real session (`testHarness`):
-// Pi's, seeded with both switches on, gives `pi__docs__tools__list` and `pi__docs__tools__read`; a session's own, made with `read` off,
+// A-Pi's, seeded with both switches on, gives `pi__docs__tools__list` and `pi__docs__tools__read`; a session's own, made with `read` off,
 // overrides it, so the next request lacks `pi__docs__tools__read` and a call of it is refused; a switch a person flips (the kind's
 // `switchTool`) gives the tool back or takes another away at the next request; the agents read the switches with
 // `config` and, a session's own being Editor of it, may not `switch` them; with `manage` off the kind's own tools are
-// gone too, and come back with it; Pi's coming back once the session's own is gone.
+// gone too, and come back with it; A-Pi's coming back once the session's own is gone.
 
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
@@ -104,7 +104,7 @@ async function script(code: string): Promise<{ readonly text: string; readonly i
 }
 
 describe("the docs tools", () => {
-	it("are both given by Pi's seeded docs tools", async () => {
+	it("are both given by A-Pi's seeded docs tools", async () => {
 		assert.deepEqual(await eventually(offered, (tools) => tools.length === 2), [
 			"pi__docs__tools__list",
 			"pi__docs__tools__read",
@@ -191,7 +191,7 @@ describe("the docs tools", () => {
 		assert.match(await codemodeSection(), /\n- pi__docs__tools: /);
 	});
 
-	it("come from Pi's again once the session's own is gone", async () => {
+	it("come from A-Pi's again once the session's own is gone", async () => {
 		await t.host.root(async (ctx) => (await ctx.get(Things, {})).remove({ thing: own }, ctx), context);
 		assert.deepEqual(await eventually(offered, (tools) => tools.length === 2), [
 			"pi__docs__tools__list",

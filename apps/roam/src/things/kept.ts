@@ -1,8 +1,8 @@
 // Things kept from config files (target §8, "Kept things"): a keyed thing a plugin (its keeper) keeps in step with an
 // entry of a config file. Its row records the keeper, the entry's layer and the file (`Things`), written in
-// the make's first commit and never added to a live thing. It lives only in Pi: nobody moves it, and only server code
+// the make's first commit and never added to a live thing. It lives only in A-Pi: nobody moves it, and only server code
 // removes it (its keeper, by convention: the store can't tell plugins' server code apart); people and agents rename,
-// share, disable below Pi and sign in to it as to any thing.
+// share, disable below A-Pi and sign in to it as to any thing.
 //
 // Every write a keeper decides from a state of its file is fenced by that state's generation at its commit (the
 // file's `current`): the make's first commit, the live step's layer write, the removal. A write decided from an older
@@ -62,7 +62,7 @@ export function isStaleConfig(error: unknown): boolean {
 /** `staleConfig`'s message key. */
 const STALE_CONFIG = messages.message("staleConfig").key;
 
-/** The refusal of a kept make whose id is a live thing its keeper doesn't keep from its file in Pi. */
+/** The refusal of a kept make whose id is a live thing its keeper doesn't keep from its file in A-Pi. */
 export function keptOtherwise(thing: ThingId): Error {
 	return invalid("args", `things: ${thing} is no thing this keeper keeps from this file`, {
 		message: messages.message("keptOtherwise"),

@@ -41,7 +41,7 @@ export function useNames(): Names {
 
 /**
  * A place named by a row that carries its id and name but not its kind (the owners' overviews: a role's place, a
- * group's manager, a link's place): the root's word for Pi's id. Holds Pi, which a page hold holds already.
+ * group's manager, a link's place): the root's word for A-Pi's id. Holds A-Pi, which a page hold holds already.
  */
 export function usePlaceAt(): (workspace: WorkspaceId, name: string) => string {
 	const names = useNames();

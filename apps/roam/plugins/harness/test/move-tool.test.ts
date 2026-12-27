@@ -75,7 +75,7 @@ const place = (parent: WorkspaceId, name: string) =>
 const give = (workspace: WorkspaceId, role: "admin" | "editor" | "viewer", harness: TestHarness = h) =>
 	store.setRole({ workspace, party: agentsOf(harness), role, source: by(), by: by() }, context);
 
-/** A place right below Pi where the session's agents have role `role`. */
+/** A place right below A-Pi where the session's agents have role `role`. */
 async function placeWithAgents(name: string, role: "admin" | "editor" | "viewer"): Promise<WorkspaceId> {
 	const made = await place(pi, name);
 	await give(made, role);
@@ -150,7 +150,7 @@ describe("move from a script", () => {
 		const own = await testHarness(t, { plugins: [TEST_PLACES] }, context);
 		try {
 			const project = await place(pi, "Project");
-			// Move at the session's parent (Pi) and in the place, as an Admin's agents would have, and Admin of the
+			// Move at the session's parent (A-Pi) and in the place, as an Admin's agents would have, and Admin of the
 			// session: a move changes who gets it, so its agents, Editors in it, may not move it.
 			await give(pi, "editor", own);
 			await give(project, "editor", own);

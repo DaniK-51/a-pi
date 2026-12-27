@@ -1,7 +1,7 @@
 // Plugin sources on every host (`src/plugin-sources/plugin-sources.ts` through the control plugin's commands, target
 // §21, "Plugin sources"): a git source whose plugin has server, worker and web facets, installed, runs on the server, a
 // running session's routed worker and the page; updated to a new commit, it is delivered to all three (each runs the
-// new copy's folder); removed, no host runs it. Pi Roam's real server and workers; git through `file://` bare
+// new copy's folder); removed, no host runs it. A-Pi Roam's real server and workers; git through `file://` bare
 // repositories, no network.
 // roam-test: heavy (launches workers and applies with builds: a few at once, scripts/test-plan.ts)
 

@@ -44,7 +44,7 @@ const PICKER = "[data-composer-footer] [data-sessions-location]";
 const NARROW: Viewport = { ...PHONE, width: 400 };
 const WIDE: Viewport = { ...DESKTOP, width: 1300 };
 
-/** A session the owner made in Pi at `folder` of This device; answers Pi's id, the session's and This device's. */
+/** A session the owner made in A-Pi at `folder` of This device; answers A-Pi's id, the session's and This device's. */
 function madeAt(server: OpenedPage["server"], folder: string) {
 	return server.host.root(async (ctx) => {
 		const device = await until(

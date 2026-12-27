@@ -1,10 +1,10 @@
 // The Radius plugin's parts where a link would work only on this device (`PublicAddressParts`), for an owner (remote
-// access opens the Pi to its owner's Radius account): under an invite link, the offer of remote access (also the
+// access opens the A-Pi to its owner's Radius account): under an invite link, the offer of remote access (also the
 // `RemoteAccessOffer` token's, wherever another plugin says something needs remote access); in "Sign in
-// another device", while remote access is online, the Pi's page in Radius (`remoteStatus`' `url`, "Open in Radius") to
-// open on the other device and sign in with Radius there (a one-time link can't go through the relay, and the Pi's own
+// another device", while remote access is online, the A-Pi's page in Radius (`remoteStatus`' `url`, "Open in Radius") to
+// open on the other device and sign in with Radius there (a one-time link can't go through the relay, and the A-Pi's own
 // origin at the relay signs no one in outside Radius's page), else the same offer. The offer turns remote access on in
-// place while the Pi is signed in and no lock from the config files fixes the switch (what it does, then Turn on remote
+// place while the A-Pi is signed in and no lock from the config files fixes the switch (what it does, then Turn on remote
 // access: the Radius thing's `setRemote`), says it connects once on, and otherwise links to Global → Radius, where the
 // sign-in, the lock's words or the problem are. Nothing for anyone else, or while what they read loads.
 
@@ -37,17 +37,17 @@ export function RemoteOffer() {
 }
 
 /**
- * In "Sign in another device" while the Pi has no host name: for an owner, the Pi's page in Radius while remote access
+ * In "Sign in another device" while the A-Pi has no host name: for an owner, the A-Pi's page in Radius while remote access
  * is online, else the offer of remote access.
  */
 export function RemoteDevicePart() {
 	return <InPi>{(at) => <InRadius at={at} />}</InPi>;
 }
 
-/** Pi's Radius thing: where its Settings are, and the thing itself. */
+/** A-Pi's Radius thing: where its Settings are, and the thing itself. */
 type At = { readonly pi: WorkspaceId; readonly thing: RadiusAccountId };
 
-/** `children` given Pi's Radius thing, for an owner once Pi lists it; nothing before or for anyone else. */
+/** `children` given A-Pi's Radius thing, for an owner once A-Pi lists it; nothing before or for anyone else. */
 export function InPi({ children }: { readonly children: (at: At) => ReactNode }) {
 	const me = useMe();
 	const owner = me?.kind === "person" && me.owner;
@@ -57,10 +57,10 @@ export function InPi({ children }: { readonly children: (at: At) => ReactNode })
 	return pi === undefined ? null : <Listed pi={pi}>{children}</Listed>;
 }
 
-/** What the parts read of Pi: its info (its id, once present). */
+/** What the parts read of A-Pi: its info (its id, once present). */
 const INFO = ["info"] as const;
 
-/** `children` given Pi `pi`'s Radius thing, once Pi lists it. */
+/** `children` given A-Pi `pi`'s Radius thing, once A-Pi lists it. */
 function Listed({ pi, children }: { readonly pi: WorkspaceId; readonly children: (at: At) => ReactNode }) {
 	const listed = useThings(pi, { kind: RadiusAccount });
 	const thing =
@@ -70,7 +70,7 @@ function Listed({ pi, children }: { readonly pi: WorkspaceId; readonly children:
 	return thing === undefined ? null : children({ pi, thing });
 }
 
-/** The Pi's page in Radius while remote access is online with one, else the offer of remote access. */
+/** The A-Pi's page in Radius while remote access is online with one, else the offer of remote access. */
 function InRadius({ at }: { readonly at: At }) {
 	const remote = useRemote(at);
 	if (remote === undefined) return null;
@@ -97,7 +97,7 @@ type Remote = {
 	readonly free: boolean;
 };
 
-/** Remote access on Pi's Radius thing as the parts read it (see `Remote`); `undefined` while it loads. */
+/** Remote access on A-Pi's Radius thing as the parts read it (see `Remote`); `undefined` while it loads. */
 function useRemote(at: At): Remote | undefined {
 	const hold = useThing(RadiusAccount, at.pi, at.thing, NO_READ);
 	const manage = hold.kind === "ready" ? hold.held.can.manage : undefined;
@@ -111,7 +111,7 @@ function useRemote(at: At): Remote | undefined {
 /** The part reads the thing's members through Manage alone. */
 const NO_READ = [] as const;
 
-/** The Pi's page in Radius, `url`, to open on the other device: what to do there, the address, Copy, its QR code. */
+/** The A-Pi's page in Radius, `url`, to open on the other device: what to do there, the address, Copy, its QR code. */
 function RadiusPage({ url }: { readonly url: string }) {
 	const { t } = useMessages(messages);
 	return (
@@ -153,7 +153,7 @@ function Offered({ at, remote }: { readonly at: At; readonly remote: Remote }) {
 	);
 }
 
-/** The link opening Pi's Radius thing's Settings: the sign-in, a lock's words, or what keeps remote access offline. */
+/** The link opening A-Pi's Radius thing's Settings: the sign-in, a lock's words, or what keeps remote access offline. */
 function ToSettings({ at }: { readonly at: At }) {
 	const { t } = useMessages(messages);
 	const links = useLinks();

@@ -1,4 +1,4 @@
-// The building logo (`BuildingLogo`, the `BuildingLogo` token's component): the Pi Roam lockup building itself, the
+// The building logo (`BuildingLogo`, the `BuildingLogo` token's component): the A-Pi Roam lockup building itself, the
 // intro's smooth assembly (`intro-blocks.ts`: every block glides), then staying, for the onboarding's first step. It
 // plays once on mount, `pace` times as slow as Home's intro, and calls `onBuilt` once its last moment shows; given
 // `built`, or with reduced motion, it shows the lockup at once (and calls `onBuilt` then). A canvas as wide as its box,
@@ -80,7 +80,7 @@ export function BuildingLogo({ built, pace = 1, onBuilt }: BuildingLogoProps) {
 			scheme.removeEventListener("change", repaint);
 		};
 	}, []);
-	return <canvas aria-label="Pi Roam" className={styles.logo} data-home-building-logo="" ref={canvas} role="img" />;
+	return <canvas aria-label="A-Pi Roam" className={styles.logo} data-home-building-logo="" ref={canvas} role="img" />;
 }
 
 /** Paints moments on `element` at its width on screen (the board's shape), sharp on any pixel density. */

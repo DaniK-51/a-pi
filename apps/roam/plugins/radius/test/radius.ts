@@ -1,10 +1,10 @@
 // A stand-in Radius for the Radius machines' tests: an
 // HTTP server on a loopback port answering Radius's sign-in side (`test/radius-stand-in.ts`, every access token it
-// grants the one bearer, so a Pi connects to it through the real plugin), the owner's API (list the machines of kind
-// `env`, mint an enrollment code with its install commands, remove a machine; list the Pis, of kind `pi`, and mint a
+// grants the one bearer, so an A-Pi connects to it through the real plugin), the owner's API (list the machines of kind
+// `env`, mint an enrollment code with its install commands, remove a machine; list the A-Pis, of kind `pi`, and mint a
 // grant that opens one of the owner's or one shared with them, in its organization; every `/v1/pi/` request a 404 of
-// the feature gate while a case turns the person's Pi off, but for the listing and grants of the Pis shared with them,
-// as Radius answers a person with shared Pis alone) for that bearer, and each owner's client channel (`/v1/servers/<id>/connect`, `pi-server.client.v2`) of an
+// the feature gate while a case turns the person's A-Pi off, but for the listing and grants of the A-Pis shared with them,
+// as Radius answers a person with shared A-Pis alone) for that bearer, and each owner's client channel (`/v1/servers/<id>/connect`, `pi-server.client.v2`) of an
 // online machine with a real `a-pi-env serve` of this machine's daemon (or, for a machine a case gave one, a scripted
 // agent with forwards: `a-pi-env-agent.ts`), after the head `{ type: "pi-env", token }`, as a machine running
 // `a-pi-env agent` serves it. A refused channel answers as Radius
@@ -43,7 +43,7 @@ export type StandInMachine = {
 };
 
 /**
- * A Pi at the stand-in (`kind: "pi"`): the owner's, or another person's shared with them (`shared`); `bridge` as Radius
+ * An A-Pi at the stand-in (`kind: "pi"`): the owner's, or another person's shared with them (`shared`); `bridge` as Radius
  * says it, only while it is online.
  */
 export type StandInPi = {
@@ -107,11 +107,11 @@ export type StandInRadius = {
 	/** The sign-in side. */
 	readonly oauth: StandInOAuth;
 	readonly machines: StandInMachine[];
-	/** The Pis it lists (change them freely). */
+	/** The A-Pis it lists (change them freely). */
 	readonly pis: StandInPi[];
-	/** Whether Pi is on for the person (Radius's feature `pi_shell`); off, every `/v1/pi/` request is a 404 of its gate. */
+	/** Whether A-Pi is on for the person (Radius's feature `pi_shell`); off, every `/v1/pi/` request is a 404 of its gate. */
 	piShell: boolean;
-	/** The grants asked for, in order: the Pi's organization, server id and path. */
+	/** The grants asked for, in order: the A-Pi's organization, server id and path. */
 	readonly opens: { organization: string; server: string; path: string | null }[];
 	/** The models `/v1/config` lists now (change them freely). */
 	models: GatewayModel[];
@@ -135,11 +135,11 @@ export type StandInRadius = {
 	breakListing(body: unknown): void;
 	/**
 	 * Holds the next listing's answer (made when it is asked) until the function answered is called: a listing still
-	 * out while the Pi signs in again.
+	 * out while the A-Pi signs in again.
 	 */
 	holdListing(): () => void;
 	/**
-	 * Whether every listing, of machines and of Pis, fails (500, its body echoing the request's Authorization, as a
+	 * Whether every listing, of machines and of A-Pis, fails (500, its body echoing the request's Authorization, as a
 	 * careless gateway might).
 	 */
 	listingDown: boolean;
@@ -198,7 +198,7 @@ export async function startRadius(): Promise<StandInRadius> {
 		}
 		const gated = { ok: false, error: "pi_shell_not_enabled" };
 		if (request.method === "GET" && url.pathname === "/v1/pi/servers" && url.searchParams.get("kind") === "pi") {
-			// Without Pi of their own a person is listed the Pis shared with them alone, gated while there are none.
+			// Without A-Pi of their own a person is listed the A-Pis shared with them alone, gated while there are none.
 			const listed = stand.piShell ? pis : pis.filter((pi) => pi.shared === true);
 			if (listed.length === 0 && !stand.piShell) return answer(response, 404, gated);
 			listings++;
@@ -224,7 +224,7 @@ export async function startRadius(): Promise<StandInRadius> {
 			const [, organization = "", server = ""] = grant.map(decodeURIComponent);
 			const path = url.searchParams.get("path");
 			opens.push({ organization, server, path });
-			// The owner's own Pi with Pi on for them, or one shared with them, in its organization; any other not found.
+			// The owner's own A-Pi with A-Pi on for them, or one shared with them, in its organization; any other not found.
 			const granted = pis.some(
 				(pi) =>
 					pi.serverId === server &&

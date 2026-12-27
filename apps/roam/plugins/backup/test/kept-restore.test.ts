@@ -1,9 +1,9 @@
-// A restored Pi's kept things (target §4 "Kept things", §20 "The backup restores only a new Pi"): a Pi on Pi Roam's
+// A restored A-Pi's kept things (target §4 "Kept things", §20 "The backup restores only a new A-Pi"): an A-Pi on A-Pi Roam's
 // real server keeps an MCP server from its mcp.json, shares it with a person, and backs up to a folder; restored into a
-// new data directory, the server started there keeps it by what that Pi's own mcp.json says now: present, the same id
+// new data directory, the server started there keeps it by what that A-Pi's own mcp.json says now: present, the same id
 // with its role row and its layer; absent, removed at the first pass; unreadable, held as it was. No credential of the
 // old device is promised.
-// roam-test: heavy (launches a copy of Pi Roam or applies with builds: a few at once, scripts/test-plan.ts)
+// roam-test: heavy (launches a copy of A-Pi Roam or applies with builds: a few at once, scripts/test-plan.ts)
 
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
@@ -39,7 +39,7 @@ import { BackupDevice } from "../device.ts";
 import { restorePi } from "../restore.ts";
 import { oneOf } from "./backup-world.ts";
 
-/** This Pi's mcp.json with one server, `linear`. */
+/** This A-Pi's mcp.json with one server, `linear`. */
 const MCP_JSON = JSON.stringify({ mcpServers: { linear: { url: "https://mcp.linear.example/mcp" } } });
 
 /** Waits until the keeper reported its newest state of `server`'s mcp.json (`a-pi-roam config check`). */
@@ -73,8 +73,8 @@ async function keptOf(server: TestServer, thing: ThingId) {
 	return (await server.host.get(Things, {}, context)).keptOf({ thing }, context);
 }
 
-describe("a restored Pi's kept things", () => {
-	it("are kept by the restored Pi's own mcp.json: present the same, absent removed, unreadable held", async () => {
+describe("a restored A-Pi's kept things", () => {
+	it("are kept by the restored A-Pi's own mcp.json: present the same, absent removed, unreadable held", async () => {
 		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-kept-restore-")));
 		const folder = join(dir, "backups");
 		await mkdir(folder);
@@ -124,11 +124,11 @@ describe("a restored Pi's kept things", () => {
 			);
 			await first.close(context);
 
-			/** The Pi restored into a new data directory holding `mcpJson` (`undefined`: none), started. */
+			/** The A-Pi restored into a new data directory holding `mcpJson` (`undefined`: none), started. */
 			const restored = async (name: string, mcpJson: string | undefined): Promise<TestServer> => {
 				const at = join(dir, name);
 				const remote = new FileSystemSyncRemote(new NodeExecutionEnv({ cwd: folder }), folder);
-				// The first Pi's backup by its device: a restored Pi started here backs up to the folder as another one.
+				// The first A-Pi's backup by its device: a restored A-Pi started here backs up to the folder as another one.
 				await restorePi(at, remote, new NodeExecutionEnv({ cwd: dir }), context, ours);
 				if (mcpJson !== undefined) await writeFile(join(at, "mcp.json"), mcpJson);
 				const server = await testServer({ dataDir: at }, context);

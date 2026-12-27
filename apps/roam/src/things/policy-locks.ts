@@ -3,7 +3,7 @@
 // it (`applying`, every locked field frozen, bound to the seeded thing the store has, or to the one made later), at
 // every install that could change what the store holds (a new registration, a compile changing the lock or its values,
 // a restore's end); the kind's pusher binds the converted values (`bind`), pushes, reads, and settles it: in force once
-// the read matches the bound values, else released (the Pi's own lock) or held closed (device policy's or the
+// the read matches the bound values, else released (the A-Pi's own lock) or held closed (device policy's or the
 // organization's). Each request has a serial: a pusher's bind or settle for an older one is refused (the registration
 // and generation fence). Each attempt has its own deadline: a released request bound again starts a new attempt, so a
 // settle never puts a lock in force on a read made before its release. Never inferred from a record or an earlier
@@ -136,7 +136,7 @@ export class LockRequests {
 	/**
 	 * `now`'s locks with request `serial` of kind `kind` settled by `outcome` (see `Settled`). A read settles only a
 	 * request being applied: in force when every bound field reads its value (each frozen field holding the value read),
-	 * else failed. Failed: the Pi's own lock released, a stronger layer's held closed with the reason.
+	 * else failed. Failed: the A-Pi's own lock released, a stronger layer's held closed with the reason.
 	 */
 	settle(now: Locks, kind: KindName, serial: number, outcome: LockOutcome): Settled {
 		const request = this.#current(kind, serial);
@@ -181,7 +181,7 @@ const UNCHANGED: Settled = { locks: undefined, taken: true };
 const NOT_TAKEN: Settled = { locks: undefined, taken: false };
 
 /**
- * `now`'s locks with request `request`'s gate `gate` failed for `why`: the Pi's own lock released, a stronger layer's
+ * `now`'s locks with request `request`'s gate `gate` failed for `why`: the A-Pi's own lock released, a stronger layer's
  * held closed; `undefined` when held closed for the same reason already.
  */
 function failed(now: Locks, kind: KindName, request: LockRequest, gate: LockGate, why: MessageData): Locks | undefined {

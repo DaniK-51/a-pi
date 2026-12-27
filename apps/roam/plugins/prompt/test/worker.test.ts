@@ -74,7 +74,7 @@ describe("the instructions kind's harness part", () => {
 	});
 
 	it("puts all instructions in one prompt section, nearest last, skipping empty ones", async () => {
-		// Pi's, s1's and those of a workspace below s1, where s1's agents are Editors too (s1 stands in for a session: a
+		// A-Pi's, s1's and those of a workspace below s1, where s1's agents are Editors too (s1 stands in for a session: a
 		// workspace where its agents are Editors).
 		const inner = await n.things.makeWorkspace(
 			{ kind: Place.name, workspace: s1, name: "Inner", input: {}, by: BY },
@@ -106,7 +106,7 @@ describe("the instructions kind's harness part", () => {
 
 	// Mario, 2026-12-14: a set of rules at one place all apply, each place's in name order, the nearest place last.
 	it("puts several at one place by name, after the places above; a rename reorders them", async () => {
-		const base = await n.thingIn(n.pi, "Zebra base", { text: "From Pi." });
+		const base = await n.thingIn(n.pi, "Zebra base", { text: "From A-Pi." });
 		const beta = await n.thingIn(s1, "beta rules", { text: "Second." });
 		const alpha = await n.thingIn(s1, "Alpha rules", { text: "First." });
 		// Given in no order the section keeps: it orders them itself.
@@ -114,7 +114,7 @@ describe("the instructions kind's harness part", () => {
 			const [section] = sections(part);
 			const order = async () =>
 				[...String(await render(section)).matchAll(/<instructions id="([^"]+)"/g)].map(([, id]) => id);
-			assert.deepEqual(await order(), [base, alpha, beta], "Pi's first, then s1's by name");
+			assert.deepEqual(await order(), [base, alpha, beta], "A-Pi's first, then s1's by name");
 			await n.things.rename({ thing: alpha, name: "gamma rules" }, context);
 			const renamed = held.find(({ thing }) => thing === alpha)!;
 			await until(renamed.ref.name, (name) => name === "gamma rules", within("the new name", ctx));

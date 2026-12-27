@@ -16,7 +16,7 @@ const LINK = "[data-things-where-it-lives]";
 /** Where the page is. */
 const here = () => location.pathname + location.search;
 
-/** The face of Pi's Groceries at Team, for an Editor of Team, who is in Pi too (`"present"`) or not (`"inert"`). */
+/** The face of A-Pi's Groceries at Team, for an Editor of Team, who is in A-Pi too (`"present"`) or not (`"inert"`). */
 const opened = (atPi: "present" | "inert") =>
 	thingsPage({ viewport: PHONE }, async ({ pi, thing, role }) => {
 		const groceries = await thing(DocumentKind, "Groceries", pi);
@@ -26,7 +26,7 @@ const opened = (atPi: "present" | "inert") =>
 
 describe("Edit where it lives (phone)", () => {
 	it("opens a thing from above's Settings face where it lives in one push; Back returns", async () => {
-		// An Editor in Pi too: she may see Groceries there.
+		// An Editor in A-Pi too: she may see Groceries there.
 		const { page, groceries } = await opened("present");
 		const face = here();
 		await present("[data-things-thing-settings='above']:not([data-drawing])");
@@ -46,7 +46,7 @@ describe("Edit where it lives (phone)", () => {
 	});
 
 	it("isn't offered where the reader may not see the thing's place", async () => {
-		// An Editor of Team only: Pi is inert to her.
+		// An Editor of Team only: A-Pi is inert to her.
 		const { page, groceries } = await opened("inert");
 		await present(`[data-things-hide="${groceries}"]`);
 		await page.things.rename({ thing: groceries, name: "Groceries 2" });

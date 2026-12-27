@@ -215,7 +215,7 @@ switch (hold.kind) {
   hides, each member read and never got is reported once (`reportWarning`, `/v1`):
   `a-pi-roam: <component> reads "<member>" but never uses it: it re-renders on every change to it. Drop it from read.` The
   component is named by its registration (a kind's view or Settings part) or by the hook's call site: in a component
-  test the component's function and file; in a A-Pi's page its minified name and its line and column in the
+  test the component's function and file; in an A-Pi's page its minified name and its line and column in the
   combined plugins file, which carries no source map (the code around that column names the plugin and the component;
   a base hook called from a plugin names the plugin's caller). Tests fail on it ([testing.md](testing.md)). A member a
   component uses in a branch it

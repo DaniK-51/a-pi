@@ -13,11 +13,11 @@
 // only once the server's store settled, as a crash when the worker's close failed; `pids` lists every worker process
 // not exited. Most cases fork a stand-in worker (`stand-in.ts`) that speaks the control messages and is steered by the
 // test over a socket; the session's lock, the worker's close and its own close of its link when no disconnect comes
-// fork the real worker (`WORKER` of the base) with the fixture plugins in `workers/`, built by `workerScripts` as a Pi
+// fork the real worker (`WORKER` of the base) with the fixture plugins in `workers/`, built by `workerScripts` as an A-Pi
 // builds them, which tell the test over the same socket where they are: no test reads a process's state from `/proc`.
 // What it reports of its workers' plugins (their `ready`, each reload's answer, their exit) reaches the base in that
 // order, each report naming its worker's number, higher for each next worker of a session (also one a new runner
-// starts). Workers start with Node's compile cache in the Pi's cache directory, and with the plugins excluded on
+// starts). Workers start with Node's compile cache in the A-Pi's cache directory, and with the plugins excluded on
 // purpose, told again (no reload) whenever a rollout finds them changed.
 
 import assert from "node:assert/strict";
@@ -575,13 +575,13 @@ describe("the local runner's worker processes", () => {
 	});
 	afterEach(() => t.close());
 
-	it("start with Node's compile cache in the Pi's cache directory", async () => {
+	it("start with Node's compile cache in the A-Pi's cache directory", async () => {
 		const { worker } = await ready(t);
 		worker.say("cache");
 		assert.deepEqual(
 			await worker.next(),
 			{ event: "cache", scripts: join(t.runtime.cacheDir, "workers") },
-			"the workers' compile cache is in the Pi's cache directory",
+			"the workers' compile cache is in the A-Pi's cache directory",
 		);
 	});
 });

@@ -1,4 +1,4 @@
-// The coding app's default `RailFootView` (target §20, "The rail"): the Pi mark (a link home), Collapse on
+// The coding app's default `RailFootView` (target §20, "The rail"): the A-Pi mark (a link home), Collapse on
 // desktop, Inbox, the things switch and Settings, over the model the frame gathers (`rail-foot.tsx`). In the compact
 // rail, Inbox and Settings sit above Expand. A plugin can replace this view
 // (`componentOf(RailFootView, MyFoot, { replaces: true })`).

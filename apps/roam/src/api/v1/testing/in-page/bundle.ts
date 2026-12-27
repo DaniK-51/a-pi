@@ -222,7 +222,7 @@ export async function faultOf(file: string): Promise<Error | undefined> {
 /** The packages a page gives its plugins, and the one a component test queries it with (`component-page.tsx` sets it up). */
 const HOSTED = new RegExp(`^(${[...KINDS.web.hostPackages, "@testing-library/dom"].join("|")})$`);
 /** Marks a resolution as this plugin's own: esbuild's answers it. */
-const HERE = Symbol("resolved from Pi Roam's own");
+const HERE = Symbol("resolved from A-Pi Roam's own");
 
 /** What a test file imports of Node and `/v1/testing`, as the page has it; the built-ins' page facets; `?url` assets. */
 function inPage(own: readonly string[]): Plugin {
@@ -247,7 +247,7 @@ function inPage(own: readonly string[]): Plugin {
 				return { contents, resolveDir: ROOT, loader: "js" };
 			});
 			builder.onResolve({ filter: /^@danik-51\/a-pi-roam\/v1\/testing$/ }, () => page("page-testing"));
-			// What a page gives every plugin is Pi Roam's own, wherever the plugin is: one copy of each, as on a Pi's page.
+			// What a page gives every plugin is A-Pi Roam's own, wherever the plugin is: one copy of each, as on an A-Pi's page.
 			builder.onResolve({ filter: /^@danik-51\/a-pi-roam\// }, ({ path }) => ({
 				path: fileURLToPath(import.meta.resolve(path)),
 			}));

@@ -1,12 +1,12 @@
-// A relayed HTTP channel as one loopback request, to Pi Roam itself or to a forward's program (`LoopbackTarget`).
+// A relayed HTTP channel as one loopback request, to A-Pi Roam itself or to a forward's program (`LoopbackTarget`).
 // `node:http`, not `fetch`: it passes the body's encoding and bytes as they are, and streams both ways. Each request
-// part is credited back once Pi Roam's request took it; the response body goes as data frames of at most 256 KiB within
+// part is credited back once A-Pi Roam's request took it; the response body goes as data frames of at most 256 KiB within
 // the relay's credit (paused while none is left). So a channel holds at most a part or two in memory whatever its size.
 //
 // A head the relay would refuse (more than 256 header pairs, a message of 16 KiB or more, a status outside 200 to 599)
 // is never sent: one invalid message ends the whole host socket, so only that channel fails.
 //
-// Pi Roam's page passes without cookies; to a joining channel with `x-radius-admit` once Pi Roam signed its admission
+// A-Pi Roam's page passes without cookies; to a joining channel with `x-radius-admit` once A-Pi Roam signed its admission
 // in (the relay then admits it and cortex sets its cookie); a forward's program with its cookies (cortex keeps them to
 // its forward's own origin), a `Location` at its loopback address pointed at the forward's public origin, and 502 when
 // unreachable.
@@ -29,9 +29,9 @@ export type HttpOpen = {
 };
 
 /**
- * How a response's head passes on: Pi Roam's page (cookies dropped, and any admit header: only the link sets it);
- * Pi Roam's page to a joining channel (`admit`), as the page, with `x-radius-admit: <admission>` added when `admits`
- * says, once the response came, that Pi Roam signed the admission's identity in for it; or a forward's program
+ * How a response's head passes on: A-Pi Roam's page (cookies dropped, and any admit header: only the link sets it);
+ * A-Pi Roam's page to a joining channel (`admit`), as the page, with `x-radius-admit: <admission>` added when `admits`
+ * says, once the response came, that A-Pi Roam signed the admission's identity in for it; or a forward's program
  * answering for the forward at `origin` (the channel's public origin; its own admit header dropped too).
  */
 export type ResponsePass =
@@ -83,7 +83,7 @@ export function httpChannel(open: HttpOpen, sink: ChannelSink): Channel {
 		{ host: target.host, port: target.port, method: head.method, path: head.path, headers: flat, setHost: false },
 		(response) => {
 			source = response;
-			// Asked once Pi Roam answered: it records an admission before it answers.
+			// Asked once A-Pi Roam answered: it records an admission before it answers.
 			const admit = pass.kind === "admit" && pass.admits() ? pass.admission : undefined;
 			const answer = responseHead(id, response, target, pass, admit);
 			if (answer === undefined || !sink.control(answer)) return end(1011);
@@ -113,7 +113,7 @@ export function httpChannel(open: HttpOpen, sink: ChannelSink): Channel {
 				return;
 			}
 			const bytes = payload.byteLength;
-			// Credited once Pi Roam's request took the bytes, not when they arrived: the relay sends no more than it may.
+			// Credited once A-Pi Roam's request took the bytes, not when they arrived: the relay sends no more than it may.
 			upstream.write(payload, () => {
 				if (!over && bytes > 0) sink.control({ version: 2, type: "credit", connection_id: id, bytes });
 			});

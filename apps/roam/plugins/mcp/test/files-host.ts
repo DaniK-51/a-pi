@@ -1,7 +1,7 @@
 // A stand-in session worker as a process of its own, for the cases that kill one hard (`file-kill.test.ts`): it runs
 // the servers of the machine's `mcp.json` (its `HOME`'s) at the folder given as its one argument, through This
 // device's programs as the environments plugin gives them on a worker (`test/this-device.ts`: its worker facet, built
-// as a Pi builds it, in the mode the variables decide: on Node, or through a-pi-env's daemon), prints `connected` once
+// as an A-Pi builds it, in the mode the variables decide: on Node, or through a-pi-env's daemon), prints `connected` once
 // every server there is connected, and runs until it is killed. Building that facet and its test worker first costs
 // its start about a quarter of a second. Run by `node --conditions=source` with this file.
 

@@ -1,5 +1,5 @@
 // The team plugin on the server: the team workspace kind (a quiet team starts without things from above), the hub
-// (opening with the hub app), the message of the day (one in Pi, made when the kind registers), a document filed by
+// (opening with the hub app), the message of the day (one in A-Pi, made when the kind registers), a document filed by
 // server code, the owners-only settings.
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
@@ -75,7 +75,7 @@ describe("the hub", () => {
 });
 
 describe("the message of the day", () => {
-	it("is made in Pi when its kind registers", async () => {
+	it("is made in A-Pi when its kind registers", async () => {
 		const one = await w.host.get(OneThing, { kind: MotdKind.name }, context);
 		await until(one.thing, (thing) => thing !== "", within("the one thing", context));
 	});

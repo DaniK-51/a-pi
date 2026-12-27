@@ -112,7 +112,7 @@ afterEach(async () => {
 	await rm(admin, { recursive: true, force: true });
 });
 
-/** A server thing in Pi, its fact settled at `A`. */
+/** A server thing in A-Pi, its fact settled at `A`. */
 async function server(): Promise<ThingId> {
 	const thing = await store.make(
 		{ kind: Server.name, name: "s", workspace: pi, input: { url: A.url }, by: BY },
@@ -123,7 +123,7 @@ async function server(): Promise<ThingId> {
 	return thing;
 }
 
-/** A person with `role` in Pi. */
+/** A person with `role` in A-Pi. */
 async function person(role: "viewer" | "editor"): Promise<PersonId> {
 	const id = await store.createPerson({ name: role, madeBy: BY }, context);
 	await store.setRole({ workspace: pi, party: { kind: "person", person: id }, role, source: BY, by: BY }, context);
@@ -468,7 +468,7 @@ describe("a policy change", () => {
 			{ kind: TestArea.name, workspace: pi, name: "area", input: {}, by: BY },
 			context,
 		);
-		// Pi's view and its child's, each answering the Global rows: three servers among twenty boards.
+		// A-Pi's view and its child's, each answering the Global rows: three servers among twenty boards.
 		const views = [
 			await w.host.get(Gives, { workspace: pi, callerKey: key }, context),
 			await w.host.get(Gives, { workspace: area, callerKey: key }, context),
@@ -673,7 +673,7 @@ describe("a make refusal changing", () => {
 				await policy({ [Server.name]: { make: "none" } });
 				await until(workspace.makes!, (makes) => !mayMake(makes, Server), within("Server not offered", ctx));
 				await until(servers.list, (l) => l.rows.length === 0, within("no place to make a server", ctx));
-				// The one line of Pi, walked again for the servers' role places only; no view asked whole.
+				// The one line of A-Pi, walked again for the servers' role places only; no view asked whole.
 				assert.equal(w.count(ROLE_PLACES_LINES) - lines, 1, "only the role places asking for the refused kind");
 				assert.equal(w.count(thingsPlugin.id("world-asks")) - asks, 0, "no view asked whole");
 			},

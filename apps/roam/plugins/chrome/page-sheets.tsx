@@ -86,7 +86,7 @@ export function AppsSheet({ sheet, page }: { readonly sheet: Sheet; readonly pag
 	);
 }
 
-/** Home's icon in a row: the Pi mark at an icon's size. */
+/** Home's icon in a row: the A-Pi mark at an icon's size. */
 function HomeMark() {
 	return <PiMark size={20} />;
 }

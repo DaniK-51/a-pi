@@ -1,4 +1,4 @@
-// The Pi's own Radius sign-in, on Global → Radius. Auth keeps the credential off the page. Once Auth's attempt is done
+// The A-Pi's own Radius sign-in, on Global → Radius. Auth keeps the credential off the page. Once Auth's attempt is done
 // the Radius thing takes it over (`signIn`: it verifies who signed in); meanwhile the form is replaced by a line saying
 // so, with nothing to press (Auth's form, its attempt adopted, would offer Sign in again).
 

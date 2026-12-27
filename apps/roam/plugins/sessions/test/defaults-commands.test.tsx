@@ -6,7 +6,7 @@
 // `ModelChoices`, one choice here over the models the server offers) with the defaults' model as the current
 // one, a pick writing it; Set default thinking level… offers the levels of the defaults' model (the providers'
 // `ThinkingChoices`, one choice for any model), a pick writing the model with that level. At Global (the page hold's handlers, no
-// holder's) the defaults' thing is held by Pi's id, never by `""` (a kind reads a thing's workspace as an id: the
+// holder's) the defaults' thing is held by A-Pi's id, never by `""` (a kind reads a thing's workspace as an id: the
 // location's write placed it at `""` and was refused), and Set default model…'s page reads the defaults by the
 // handler's keys, holding none of them anew. The page names the place whose defaults it changes in a chip, the nearest
 // defaults' at first; Backspace takes it away and lists the places whose defaults the reader may write (any, by name or
@@ -61,7 +61,7 @@ function OneLevel({ value, onPick }: ThinkingChoicesProps) {
 }
 
 /**
- * A holder showing `value` at Pi (its models `models`: loading by default), with Pi's defaults' commands, in a command
+ * A holder showing `value` at A-Pi (its models `models`: loading by default), with A-Pi's defaults' commands, in a command
  * scope of its own with a button to focus.
  */
 function Holder({
@@ -82,7 +82,7 @@ function Holder({
 	);
 }
 
-/** Pi's fixed defaults, faux-1, not shared. For a choice of where to write, three places below Pi:
+/** A-Pi's fixed defaults, faux-1, not shared. For a choice of where to write, three places below A-Pi:
  * Webshop > API, and Hi. Plain places: a real coding project already has fixed defaults of its own. */
 async function opened(at: "global" | "places" = "global", access: "viewer" | "editor" = "editor") {
 	const result = await worldPage(
@@ -265,7 +265,7 @@ describe("the commands on the session defaults", () => {
 		const { page } = await opened("places");
 		await openMenu(page, "Set default model…");
 		await pick(page, "Set default model…");
-		await waitFor(() => assert.deepEqual(ownChips(), ["Global"], "the nearest defaults live at Pi"));
+		await waitFor(() => assert.deepEqual(ownChips(), ["Global"], "the nearest defaults live at A-Pi"));
 		await waitFor(() => assert.ok(rows().includes("faux-thinking"), rows().join(", ")));
 		await backspace(page);
 		await waitFor(() => assert.deepEqual(rows(), ["Global", "Hi", "Webshop", "API"], "Global first, then by path"));
@@ -301,7 +301,7 @@ describe("the commands on the session defaults", () => {
 				},
 			]),
 		);
-		assert.deepEqual(written(page), [], "Pi's defaults unchanged");
+		assert.deepEqual(written(page), [], "A-Pi's defaults unchanged");
 	});
 
 	it("without Edit on the nearest defaults, Set default model… opens on the places the reader may write", async () => {
@@ -322,14 +322,14 @@ describe("the commands on the session defaults", () => {
 		);
 	});
 
-	it("Global's defaults thing is held by Pi's id, never by \"\"", async () => {
+	it("Global's defaults thing is held by A-Pi's id, never by \"\"", async () => {
 		const { page, defaults } = await opened();
 		page.render(<button data-holder="" type="button" />);
 		await openMenu(page, "Change default location…");
 		const things = defaultsHolds(page).filter(({ contract }) => contract === SessionDefaultsKind.name);
 		assert.ok(things.length > 0, "the defaults' thing held");
 		for (const { params } of things)
-			assert.deepEqual(params, { workspace: page.pi, thing: defaults }, "the defaults' thing by Pi's id");
+			assert.deepEqual(params, { workspace: page.pi, thing: defaults }, "the defaults' thing by A-Pi's id");
 	});
 
 	it("Global's Set default model… holds none of the defaults anew", async () => {

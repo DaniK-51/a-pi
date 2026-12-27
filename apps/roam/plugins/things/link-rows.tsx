@@ -10,7 +10,7 @@
 // the sheet shows; each opening their page where it admits the reader, `opens`), and Revoke… last. Revoke asks first
 // (`RevokeConfirm`, once the link's people are known, never guessing none while they load: people who came through it
 // meanwhile join the question; a link gone closes it), with people whether to remove them too (their role rows and
-// the memberships the link added: `removePeople`), naming those it removes from the Pi as well (the people the link
+// the memberships the link added: `removePeople`), naming those it removes from the A-Pi as well (the people the link
 // made whom nothing else names: `goes`).
 
 import type { GroupId, LinkPerson, LinkRow, ThingId, WorkspaceId } from "@danik-51/a-pi-roam/v1";
@@ -417,7 +417,7 @@ export function GoneCloses({ gone, close }: { readonly gone: boolean; readonly c
 /**
  * Revoke's question over the live `link` (`ConfirmSheet`): the link stops at once; with people who came through it,
  * whether to remove them too (ticked to begin with): the role and the group membership the link gave them go, and
- * those the link made whom nothing else names leave the Pi.
+ * those the link made whom nothing else names leave the A-Pi.
  */
 function RevokeConfirm({
 	link,

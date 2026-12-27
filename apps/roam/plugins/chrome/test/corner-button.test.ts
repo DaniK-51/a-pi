@@ -3,7 +3,7 @@
 // workspace's and a thing's whole-page view, the secondary button, its apps' order and a pick keeping the path:
 // `corner-button.component.test.tsx`, ERNDL-1768). Its menu's app entries are links to their destinations, a pick
 // going there on the page, a Ctrl or middle click on one the browser's; the coding app, a built-in app, opens at the
-// current place with its rail rooted at Pi, in a world that has it (the apps sheet's links: `page-sheets*.test.ts*`).
+// current place with its rail rooted at A-Pi, in a world that has it (the apps sheet's links: `page-sheets*.test.ts*`).
 // Its "Your settings" opens the person's own modal route over the view, where a failed Sign out shows under it (at the
 // side navigation's foot on a wide viewport, below the sections' rows on a phone), the page staying signed in; a
 // second click signs out. In an app (ERNDL-1209) it keeps to the titlebar area's top and end,
@@ -115,8 +115,8 @@ describe("the corner button", { skip: BROWSER_SKIP }, () => {
 		);
 	});
 
-	it("opens the coding app, a global app, at the current place, its rail rooted at Pi", async () => {
-		// The coding app kept (Home left out): the owner on Pi with the test app's whole-page view.
+	it("opens the coding app, a global app, at the current place, its rail rooted at A-Pi", async () => {
+		// The coding app kept (Home left out): the owner on A-Pi with the test app's whole-page view.
 		const page = await openPage(
 			{ plugins: ["test/plugins/test-app"], leaveOut: ["home", "onboarding"], as: owner, viewport: DESKTOP },
 			context,

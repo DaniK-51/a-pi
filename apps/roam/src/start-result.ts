@@ -1,6 +1,6 @@
 // Why a server's start failed (target §28, "The start result"): what `a-pi-roam start`, `a-pi-roam status` and the Mac app
 // show. A supervised server sends its failure to its supervisor over IPC before it exits; the supervisor keeps it in
-// the Pi's state folder (`start.json`, version 1) before it releases its socket, and removes it once a start listens,
+// the A-Pi's state folder (`start.json`, version 1) before it releases its socket, and removes it once a start listens,
 // so the command reads it after the supervisor gave up. Value-free: a problem names a file, a place in it and a reason.
 
 import { readFile, rm } from "node:fs/promises";
@@ -22,7 +22,7 @@ export type StartProblem = { readonly path?: string; readonly at?: string; reado
 /** A failed start as the supervisor keeps it: when, and why. */
 export type KeptFailure = { readonly at: EpochMs; readonly failure: StartFailure };
 
-/** The file in a Pi's state folder that keeps its last failed start. */
+/** The file in an A-Pi's state folder that keeps its last failed start. */
 export const START_FILE = "start.json";
 
 /** The lines a terminal shows for `failure`: one per problem, its file and place first. */
@@ -33,7 +33,7 @@ export function startFailureLines(failure: StartFailure): string[] {
 	});
 }
 
-/** Keeps `failure` as the last failed start of the Pi with the state folder `stateDir`. */
+/** Keeps `failure` as the last failed start of the A-Pi with the state folder `stateDir`. */
 export async function keepStartFailure(stateDir: string, failure: StartFailure): Promise<void> {
 	await writePrivate(join(stateDir, START_FILE), JSON.stringify({ v: 1, at: epochNow(), failure }, null, "\t"));
 }

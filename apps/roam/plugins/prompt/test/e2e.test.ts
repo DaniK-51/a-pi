@@ -14,10 +14,10 @@
 // removed and back. The held things are the
 // fixture's, their references stand-ins with a live state, Read, a name and (instructions) a text the test sets; their
 // depths count from the session, as the holding's do (Coding 2, the project 1). Through a real session (`testHarness`,
-// the sessions plugin's holding): Pi's AGENTS.md files hidden in the session, no AGENTS.md section is sent
+// the sessions plugin's holding): A-Pi's AGENTS.md files hidden in the session, no AGENTS.md section is sent
 // (none from above applies there, things-decisions 235); shown again, the global file is back. Through two real sibling
-// sessions on one server: several instructions at Pi and one in session A reach A's request, Pi's by name then A's own;
-// one of Pi's hidden in A leaves A's next request and still reaches B's; shown again, it is back in A's.
+// sessions on one server: several instructions at A-Pi and one in session A reach A's request, A-Pi's by name then A's own;
+// one of A-Pi's hidden in A leaves A's next request and still reaches B's; shown again, it is back in A's.
 
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
@@ -95,7 +95,7 @@ const held = (thing: string, depth: number, value: Value) =>
 		granted: new Set(["read"]),
 	}) as unknown as HeldThing;
 
-/** Pi's AGENTS.md files as the holding gives it, held with Read, every switch on. */
+/** A-Pi's AGENTS.md files as the holding gives it, held with Read, every switch on. */
 const AGENTS_FILES = {
 	thing: "agents-files",
 	workspace: "w1",
@@ -127,7 +127,7 @@ const DEVICE_HELD = {
 	granted: new Set(["work"]),
 } as unknown as HeldThing;
 
-/** The machine part's slot: the holding's machines for the environments plugin's part, named as a Pi names it. */
+/** The machine part's slot: the holding's machines for the environments plugin's part, named as an A-Pi names it. */
 const MACHINES_SLOT = interfaceSlot(Machine.name, "environments");
 
 let world: HarnessWorld | undefined;
@@ -417,7 +417,7 @@ describe("AGENTS.md files hidden in a session", () => {
 		}, done);
 	};
 
-	it("says no file applies while Pi's are hidden in the session, and reads the global file once shown again", async () => {
+	it("says no file applies while A-Pi's are hidden in the session, and reads the global file once shown again", async () => {
 		const store = await thingsStore(t!.host, context);
 		const pis = await t!.host.root(async (ctx) => {
 			const pi = (await store.workspace(h!.workspace, ctx))!.parent;
@@ -483,8 +483,8 @@ describe("instructions many at a place, one hidden in a session", () => {
 		const style = await make(pi, "Style", "Two spaces.");
 		const own = await make(a!.workspace, "A's own", "Only in A.");
 		const all = [commits, style, tests, own];
-		assert.deepEqual(await sent(a!, (ids) => ids.length === 4), all, "Pi's by name, A's own last");
-		assert.deepEqual(await sent(b!, (ids) => ids.length === 3), [commits, style, tests], "B: Pi's alone");
+		assert.deepEqual(await sent(a!, (ids) => ids.length === 4), all, "A-Pi's by name, A's own last");
+		assert.deepEqual(await sent(b!, (ids) => ids.length === 3), [commits, style, tests], "B: A-Pi's alone");
 
 		const shown = (thing: ThingId, on: boolean) =>
 			store.setSwitch({ workspace: a!.workspace, item: { kind: "thing", thing }, shown: on }, context);

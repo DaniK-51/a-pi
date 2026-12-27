@@ -1,5 +1,5 @@
 // The `identity` section (`identity-section.ts`) as rendered before a request: the docs named only while code mode is
-// the model's and `pi__docs__tools__read` callable; where Pi Roam's code is on this machine (`PI_ROAM_CODE`, every
+// the model's and `pi__docs__tools__read` callable; where A-Pi Roam's code is on this machine (`PI_ROAM_CODE`, every
 // folder named whole or under the one root it names) only while the holding gives This device with Work, as published;
 // before the holding first published, the text shown last kept, else the text without the code. The code line's size
 // is held to its budget. End to end on a real session: `worker.test.ts`, `switch.test.ts`.
@@ -44,7 +44,7 @@ describe("the identity section", () => {
 		assert.equal(await rendered(holding(undefined), false), IDENTITY_BASE);
 	});
 
-	it("names Pi Roam's code only while the holding gives This device with Work", async () => {
+	it("names A-Pi Roam's code only while the holding gives This device with Work", async () => {
 		assert.equal(await rendered(holding(["work"]), true), `${IDENTITY_TEXT}\n\n${CODE}`);
 		assert.equal(await rendered(holding(["work"]), false), `${IDENTITY_BASE}\n\n${CODE}`);
 		assert.equal(await rendered(holding(["read"]), true), IDENTITY_TEXT, "This device without Work");
@@ -58,7 +58,7 @@ describe("the identity section", () => {
 		}
 	});
 
-	it("names every folder of Pi Roam's code, the source ones under its root, within its budget", () => {
+	it("names every folder of A-Pi Roam's code, the source ones under its root, within its budget", () => {
 		const { root, plugins, api, web, chord, chordDocs, durable, ai } = PI_ROAM_CODE;
 		assert.deepEqual(
 			[plugins, api, web],

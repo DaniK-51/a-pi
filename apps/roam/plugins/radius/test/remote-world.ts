@@ -1,6 +1,6 @@
 // The registration's cases' world (`remote.test.ts`, `remote-link.test.ts`, `remote-http.test.ts`,
-// `remote-socket.test.ts`, `remote-identities.test.ts`): a fake relay (`fake-relay.ts`) as the Pi's gateway, with the
-// shell it expects, and Pi Roam's real server connected to it through the real plugin, with the probe plugin (who
+// `remote-socket.test.ts`, `remote-identities.test.ts`): a fake relay (`fake-relay.ts`) as the A-Pi's gateway, with the
+// shell it expects, and A-Pi Roam's real server connected to it through the real plugin, with the probe plugin (who
 // signed in) and a test plugin of its own (`ECHO_PLUGIN`); with what the cases do there: hold the Radius thing as
 // someone, turn remote access on or off, wait for its status, bring it online. Its close asserts the server reported no
 // error.
@@ -115,7 +115,7 @@ export type RemoteWorld = {
 	setRemote(on: boolean): Promise<null>;
 	/** Waits until the Radius thing's remote status passes `done`; the status then. */
 	statusUntil(done: (status: RemoteStatus) => boolean, what: string): Promise<RemoteStatus>;
-	/** Turns remote access on and waits until the Pi is online. */
+	/** Turns remote access on and waits until the A-Pi is online. */
 	online(): Promise<void>;
 	/** Closes the server and the relay; fails if the server reported an error. */
 	close(): Promise<void>;

@@ -1,6 +1,6 @@
 // The judged rows' lookups (`src/plugin-rows.ts`): by manifest name (chosen rows only), by Chord name and root, the
 // plugins requiring a name, and what a by-name action takes: refused `moved` when a kind runs the name at another
-// folder (a renamed folder, the Pi's own copy appearing over a shared one that runs, or going), or runs another folder
+// folder (a renamed folder, the A-Pi's own copy appearing over a shared one that runs, or going), or runs another folder
 // or another plugin under a Chord name the scope would rebuild, or runs its folder under another Chord name;
 // `ambiguous` for two claimants; Check again on a shadowed row `shadowed`; else the winner and the other claimants. A
 // snapshot's index goes with the snapshot.

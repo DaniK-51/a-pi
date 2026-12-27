@@ -132,7 +132,7 @@ function ofPerson(person: PersonId) {
 		.orderBy((r) => r.signIn, "desc");
 }
 
-/** One carried sign-in: its row less the person it signs in and its principal, which the restored Pi's owner makes. */
+/** One carried sign-in: its row less the person it signs in and its principal, which the restored A-Pi's owner makes. */
 const CarriedSignIn = obj({
 	signIn: SignInId,
 	hash: str({ min: 1 }),
@@ -149,12 +149,12 @@ type CarriedSignIn = Static<typeof CarriedSignIn>;
 
 /**
  * The carry-over's record: its id, made at its export (a UUIDv7: one per export), which marks its import here, and the
- * new Pi's owner's sign-ins.
+ * new A-Pi's owner's sign-ins.
  */
 const CarriedSignIns = obj({ id: str({ min: 1 }), signIns: arr(CarriedSignIn) });
 
 /**
- * Carried sign-in `row` as the restored Pi's owner `owner`'s: their person and principal; the owner link's identity is
+ * Carried sign-in `row` as the restored A-Pi's owner `owner`'s: their person and principal; the owner link's identity is
  * the owner's person, so the restored owner's here; another provider's subject (a service's principal) stays.
  */
 function restored(row: CarriedSignIn, owner: { readonly person: PersonId; readonly name: string }) {
@@ -177,7 +177,7 @@ export function serveSignIns(host: FacetHost<PiRoamPrincipal>): void {
 		const table = self.table(SignInsTable);
 		const imports = self.table(CarriedImportsTable);
 		const runtime = self.registry(ServerRuntime);
-		// Every sign-in's person and last use in memory (a Pi's sign-ins are its people's devices: tens to hundreds), so
+		// Every sign-in's person and last use in memory (an A-Pi's sign-ins are its people's devices: tens to hundreds), so
 		// the count by person recounts only the persons a commit touched (index `by_person_last_used` mirrors `of`).
 		const counted = self.cache(table, {
 			columns: ["signIn", "person", "lastUsedAt"],
@@ -319,7 +319,7 @@ export function serveSignIns(host: FacetHost<PiRoamPrincipal>): void {
 			);
 			return undefined;
 		});
-		// The persons removed from the Pi: their sign-ins end (the things store's job calls it after the commit).
+		// The persons removed from the A-Pi: their sign-ins end (the things store's job calls it after the commit).
 		self.contribute(PersonsRemoved, async (persons, ctx) => void (await revokeOf(persons, ctx)));
 		// The owner's sign-ins' part of a restore's carry-over (see the file head), here, where the table is.
 		self.contribute(RestoreCarryOvers, [
@@ -339,7 +339,7 @@ export function serveSignIns(host: FacetHost<PiRoamPrincipal>): void {
 					const owner = await (await ctx.get(People, {})).owner({}, ctx);
 					// This import's mark: the record's id. Written with its rows, in their transaction: a pass run again
 					// (the file's checkpoint failed after the commit) finds it and writes nothing, so a carried sign-in
-					// revoked on the restored Pi in between stays revoked.
+					// revoked on the restored A-Pi in between stays revoked.
 					await self.tx(async (tx) => {
 						if ((await tx.get(imports, { record: record.id })) !== undefined) return;
 						tx.put(imports, { record: record.id });

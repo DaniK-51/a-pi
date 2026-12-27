@@ -1,7 +1,7 @@
 // The Radius machine's Settings part (`machine-settings.tsx`) in a page of its own on the real server, for the owner
 // with Edit, the machine as the sync with a stand-in Radius made it: its state at
 // Radius is the sync's listing, live (online, then offline when the listing says so, then no longer listed), and a
-// listing that failed says why; shown read only (from a place below Pi) it shows the machine and its state at Radius,
+// listing that failed says why; shown read only (from a place below A-Pi) it shows the machine and its state at Radius,
 // never Remove from Radius; Anna with Use only sees the status line and no part. The part in a browser on the real
 // server, the owner's Remove from Radius: `machine-settings.test.ts` (ERNDL-1768).
 // roam-test: server plugins/radius/test/radius-fixture.ts
@@ -56,8 +56,8 @@ const asked = (page: ComponentPage) => page.calls.log.filter(({ contract }) => c
 
 describe("a Radius machine's state at Radius", () => {
 	/**
-	 * The part for the owner, the machine made in Pi by the sync, which is off since: a machine gone from Radius keeps its
-	 * thing. Read only from a place below (`readOnly`); for a Participant of Pi, from their team, whose Editor they are
+	 * The part for the owner, the machine made in A-Pi by the sync, which is off since: a machine gone from Radius keeps its
+	 * thing. Read only from a place below (`readOnly`); for a Participant of A-Pi, from their team, whose Editor they are
 	 * (`participant`): they may use the machine there, and not edit it.
 	 */
 	async function opened({
@@ -125,7 +125,7 @@ describe("a Radius machine's state at Radius", () => {
 		await page.screen.findByText(/500/);
 	});
 
-	it("shows the owner the machine read only from a place below Pi, with no Remove from Radius", async () => {
+	it("shows the owner the machine read only from a place below A-Pi, with no Remove from Radius", async () => {
 		const page = await opened({ readOnly: true });
 		await atRadius("online");
 		assert.equal((await present("[data-radius-server]")).textContent, BOX.serverId, "the machine's Radius id");

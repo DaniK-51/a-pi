@@ -1,6 +1,6 @@
 // The MCP files kind's tools for the agents (`files-agent-tools.ts`), run by a real session's agents on a faux model
 // (`testHarness`, the mcp plugin's worker facet). A session's own agents (Editor of their session) make none, refused
-// with the fix; at Admin they make one in their session from the one in effect (Pi's: the machine's file on, the
+// with the fix; at Admin they make one in their session from the one in effect (A-Pi's: the machine's file on, the
 // project's off), the switches given replacing its, and `set` changes only the switches given.
 
 import assert from "node:assert/strict";

@@ -1,6 +1,6 @@
 // The invite sheet on rows (`invite-dialog.tsx`, target §10, §18) and Share's open links as rows (`link-rows.tsx`) in
 // a browser at a phone's width, on the real store: the link made as chosen (Admin for three uses, an hour, into a
-// group), said to work only on this device (the page on loopback, the Pi with no public address), shown again from its
+// group), said to work only on this device (the page on loopback, the A-Pi with no public address), shown again from its
 // row's sheet (Show link) and redeemed; the open links' rows and their sheets with the people who came through each,
 // Revoke removing them too or leaving them as stored. At both widths: a name typed at once as the sheet opens is kept
 // (the focus). In a component test (`invite-sheet.component.test.tsx`): the desktop's run of each, the sheet's defaults
@@ -134,7 +134,7 @@ describe("the invite sheet (phone)", { skip: BROWSER_SKIP }, () => {
 			assert.match(facts, /Uses\s*1 of unlimited/);
 			assert.match(facts, /Made by\s*Anna/);
 			await w.shows(`[data-things-link-sheet="${first.invite}"] [data-things-link-person="${ben}"]`);
-			// Revoke removing its people (ticked to begin with): Ben, whom nothing else names, leaves the Pi too.
+			// Revoke removing its people (ticked to begin with): Ben, whom nothing else names, leaves the A-Pi too.
 			const benRow = `[data-things-share-row="${partyKey({ kind: "person", person: ben })}"]`;
 			await w.shows(benRow);
 			await press(w, `[data-things-link-revoke="${first.invite}"]`);

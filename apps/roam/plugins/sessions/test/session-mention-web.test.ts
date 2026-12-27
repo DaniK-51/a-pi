@@ -54,7 +54,7 @@ describe("matching sessions", () => {
 	});
 
 	it("hints only the containing workspace for a nested session, omitting Global and unnamed parents", () => {
-		const root = { workspace: ids.workspace("pi"), name: "Pi" };
+		const root = { workspace: ids.workspace("pi"), name: "A-Pi" };
 		const team = { workspace: ids.workspace("team"), name: "Team" };
 		const project = { workspace: ids.workspace("project"), name: "Atlas" };
 		const session = here("planning", "Planning", 1);

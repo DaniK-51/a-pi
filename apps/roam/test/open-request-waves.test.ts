@@ -16,16 +16,16 @@
 // the view's hold, the text), the document's Settings face (its address's `/settings`, moved to in the document) 1,
 // Back to the document within the linger 1 (its hold kept, its text opened again: a call is not held), Back to the
 // workspace 1 (the document's text session leaves as the view goes: its last word, a call the page doesn't wait on to
-// draw), "+ New here" 1 (the place's things list an override kind's offer reads); Pi opens with nothing there, so its
+// draw), "+ New here" 1 (the place's things list an override kind's offer reads); A-Pi opens with nothing there, so its
 // places draw their own views. Every built-in plugin is in, the coding plugin too: the chrome reads only page-wide
-// holds (the `Apps` registry, Pi, `DefaultApp`), so it adds no wave to a reload or a typed link. Copy link's
+// holds (the `Apps` registry, A-Pi, `DefaultApp`), so it adds no wave to a reload or a typed link. Copy link's
 // `PublicBase` is held once in the page's first wave, never again on opening either document. Counted separately: the
 // defaults commands' one `RolePlaces` hold on Anna's loads (`annasLoad`), which draws nothing and may share a wave with
 // the view or send one of its own.
 // A place's Settings face in the coding app (its piece `~settings`, moved to in the document): its things lists and
 // kinds are held by the project's view already, so the face needs Share's lists, the file policy and the agent network
 // note atop its Share together in one wave, Back and opening it again none.
-// Pi's owner, present in Pi with its seeded session defaults: the page-wide defaults commands list them through
+// A-Pi's owner, present in A-Pi with its seeded session defaults: the page-wide defaults commands list them through
 // `PI_WORKSPACE` in the first wave, the defaults thing its row names a wave later (a thing's id comes from its list).
 // A switch to another session in the coding app's rail, its worker running and nothing of it held by the page: the
 // transcript must draw with every send after the first answer held back. Elapsed time can't tell: a busy page can take
@@ -120,9 +120,9 @@ type Tree = {
 };
 
 /**
- * A page as Anna at `viewport` over the link above: Team and Team 2 below Pi (Team with a child Project), five
- * documents and ten persons in each, Anna in both with the management ticks; Pi opening with the coding app, as the
- * coding plugin's starter pass sets it on a fresh Pi.
+ * A page as Anna at `viewport` over the link above: Team and Team 2 below A-Pi (Team with a child Project), five
+ * documents and ten persons in each, Anna in both with the management ticks; A-Pi opening with the coding app, as the
+ * coding plugin's starter pass sets it on a fresh A-Pi.
  */
 async function annasPage(viewport: Viewport): Promise<{ page: OpenedPage; tree: Tree }> {
 	let tree: Tree = { pi: "", team: "", project: "", team2: "", documents: [] };
@@ -210,7 +210,7 @@ async function annasPage(viewport: Viewport): Promise<{ page: OpenedPage; tree: 
 }
 
 /**
- * Pi opening with nothing, as its owner may set it in Pi's Settings: its places draw their own views by the view order
+ * A-Pi opening with nothing, as its owner may set it in A-Pi's Settings: its places draw their own views by the view order
  * (the generic pages these pins measure), not the coding app.
  */
 async function viewOrderAtPi(page: OpenedPage, tree: Tree): Promise<void> {
@@ -295,7 +295,7 @@ const present = (selector: string) => `document.querySelector(${JSON.stringify(s
 /** A page script: moves the page in this document to `path` (a page expression), as a link the page follows does. */
 const moveTo = (path: string) => `history.pushState({ roamEntry: crypto.randomUUID() }, "", ${path})`;
 
-/** The address of the workspace at `ids` (from Pi down), with `rest` after it. */
+/** The address of the workspace at `ids` (from A-Pi down), with `rest` after it. */
 const pathTo = (ids: readonly string[], rest = "") => `/w/${ids.join("/")}${rest}`;
 
 describe("request waves per open", { skip: BROWSER_SKIP }, () => {
@@ -462,7 +462,7 @@ describe("request waves of Global's session defaults", { skip: BROWSER_SKIP }, (
 			const frames = await loaded(page, present("[data-frame]"));
 			assert.ok(!frames.some(defaultsPlaces), "no list of places when the owner can edit Global's defaults");
 			const held = heldPerWave(frames);
-			// The list of Pi's defaults: held by `""`, never by Pi's id, so it waits for no answer.
+			// The list of A-Pi's defaults: held by `""`, never by A-Pi's id, so it waits for no answer.
 			const list = frames.filter(
 				({ kind, text }) =>
 					kind === "hold" && text?.includes("pi.things.things-list") && text.includes("pi.sessions.defaults"),
@@ -470,7 +470,7 @@ describe("request waves of Global's session defaults", { skip: BROWSER_SKIP }, (
 			assert.deepEqual(
 				list.map(({ text }) => text?.includes('"workspace":""')),
 				[true],
-				'one list of the defaults, at Pi by `""`',
+				'one list of the defaults, at A-Pi by `""`',
 			);
 			assert.ok(held[0]?.includes("pi.things.things-list"), "the list in the first wave");
 			// The defaults thing its row names: held once, in a wave after the list's, as a thing's id comes from its list

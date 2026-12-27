@@ -232,7 +232,7 @@ describe("the frame in an app's window (ERNDL-1209)", { skip: BROWSER_SKIP }, ()
 				async (page, { pi, A }) => {
 					const { browser } = page;
 					const width = viewport.width;
-					// The bar's start: the Pi mark to Home in a browser tab (`HOME`), the screen's first item (`FIRST`) in a
+					// The bar's start: the A-Pi mark to Home in a browser tab (`HOME`), the screen's first item (`FIRST`) in a
 					// host, which draws its own Home button; its end: the account.
 					const start = size === "phone-host" ? FIRST : HOME;
 					await page.open(`/?app=${TestFilledApp}`);
@@ -420,7 +420,7 @@ const OVER_UNKNOWN = "/no-such-screen?modal=pi.chrome.me";
 /** The title bar's first item, at the bar's start. */
 const FIRST = "[data-top-bar] [data-title-bar-item]";
 
-/** The Pi mark to Home at the bar's start in a browser tab. */
+/** The A-Pi mark to Home at the bar's start in a browser tab. */
 const HOME = "[data-top-bar] [data-title-bar-home]";
 
 const NOT_AVAILABLE = `document.querySelector("[data-things-not-available]") !== null`;

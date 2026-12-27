@@ -1,4 +1,4 @@
-// The server tests' world (test code): Pi Roam's real server with a project and a session working in a folder of the
+// The server tests' world (test code): A-Pi Roam's real server with a project and a session working in a folder of the
 // case's own on This device, the owner and other people, `Terminals` held as one of them, the attach socket opened as a
 // browser opens it, and the end of every kept terminal the case left on this machine (they outlive the server). The
 // shells are `/bin/sh`: a prompt the cases can wait for. A file whose cases share one server (`terminalsServer`)
@@ -117,7 +117,7 @@ export async function reloadPlugin(w: World): Promise<ApplyResult> {
 }
 
 /**
- * Ends `w`: nothing reported in the background, every kept terminal its Pi left on this machine killed, the server
+ * Ends `w`: nothing reported in the background, every kept terminal its A-Pi left on this machine killed, the server
  * closed, its folder removed.
  */
 export async function done(w: World): Promise<void> {
@@ -141,21 +141,21 @@ export async function leave(w: World): Promise<void> {
 	}
 }
 
-/** Ends a server its file's cases shared: every kept terminal its Pi left on this machine killed, nothing reported. */
+/** Ends a server its file's cases shared: every kept terminal its A-Pi left on this machine killed, nothing reported. */
 export async function closeServer(server: TestServer): Promise<void> {
 	const { pi } = await thingsStore(server.host, context);
 	await closeTerminalTest(pi, server);
 	assert.deepEqual(server.errors, []);
 }
 
-/** The kept terminals of `w`'s session (on a shared server, the other cases' run beside them in the Pi's scope). */
+/** The kept terminals of `w`'s session (on a shared server, the other cases' run beside them in the A-Pi's scope). */
 export async function keptIn(w: World): Promise<Awaited<ReturnType<typeof keptOf>>> {
 	const ofSession = (tag: unknown) =>
 		(tag as { readonly owner?: { readonly session?: string } } | null)?.owner?.session === w.session;
 	return (await keptOf(w.pi)).filter(({ tag }) => ofSession(tag));
 }
 
-/** A person put into the project, Editor there (Use on Pi's This device, as a project's Editor has it). */
+/** A person put into the project, Editor there (Use on A-Pi's This device, as a project's Editor has it). */
 export function someone(w: World, name: string): Promise<Person> {
 	return person(w.server, { name, in: [w.project] }, context);
 }

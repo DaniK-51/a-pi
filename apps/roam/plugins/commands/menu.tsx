@@ -530,7 +530,7 @@ function RowMore({ command, title }: { readonly command: string; readonly title:
 }
 
 /**
- * Where Go to looks: the address's workspace, else Global by its id (a list's params name Pi by its id, the
+ * Where Go to looks: the address's workspace, else Global by its id (a list's params name A-Pi by its id, the
  * `PI_WORKSPACE` stand-in only `Workspace` reads); `undefined` while Global's loads.
  */
 function usePlace(): WorkspaceId | undefined {

@@ -1,13 +1,13 @@
-// The backup plugin end to end, on Pi Roam's real server: whether the Pi is backed up and where backups go are stored,
+// The backup plugin end to end, on A-Pi Roam's real server: whether the A-Pi is backed up and where backups go are stored,
 // so they survive a restart and a reload of the plugin while the owner holds the backup thing; after the reload a
 // folder target still opens. A session's worker (a process) backs it up: what its store commits (here through the probe
 // plugin's writer, until the transcript lands: ERNDL-1267) reaches the chosen folder through the server, the owner's
 // list shows the session synced, and a restore from the folder holds what the session committed. The catch-up uploads
-// sessions nobody opens once backup is on, and goes on after a restart in the middle. A Pi whose stored backup is on
+// sessions nobody opens once backup is on, and goes on after a restart in the middle. An A-Pi whose stored backup is on
 // to a folder starts under device policy locking backup off: while the lock is applied nothing uploads (the server's
 // store, the sessions the catch-up would walk), and once it is in force backup is off with the folder still empty; a
 // lock from pi.json is kept through a reload of the plugin while the owner holds the backup thing.
-// roam-test: heavy (launches a copy of Pi Roam or applies with builds: a few at once, scripts/test-plan.ts)
+// roam-test: heavy (launches a copy of A-Pi Roam or applies with builds: a few at once, scripts/test-plan.ts)
 
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readdir, readFile, realpath, rename, rm, writeFile } from "node:fs/promises";
@@ -60,7 +60,7 @@ const BUILDS = { timeout: 600_000 };
 /** The probe plugin: a session worker's writer. */
 const PROBE = fileURLToPath(new URL("../../../test/plugins/backup-probe/", import.meta.url));
 
-/** The other target's registry: even a Pi backing up to a folder loads the Radius target. */
+/** The other target's registry: even an A-Pi backing up to a folder loads the Radius target. */
 const RADIUS_ACCESS = fileURLToPath(new URL("../../../test/plugins/radius-access/", import.meta.url));
 
 /** Who makes the tests' sessions. */
@@ -69,13 +69,13 @@ const BY = { kind: "plugin", plugin: ids.plugin("roam-test-backup-probe") } as c
 /** The folder target uses This device. Only the cases with sessions need the runner and the probe's worker. */
 const folderServer = { leaveOut: onlyBuiltIns("backup", "environments"), bases: "installed" } as const;
 const sessionServer = {
-	// Sessions contributes to files (`PlaceFolders`): a real Pi always has files with sessions.
+	// Sessions contributes to files (`PlaceFolders`): a real A-Pi always has files with sessions.
 	leaveOut: onlyBuiltIns("backup", "environments", "sessions", "files", "runner", "harness", "mentions"),
 	bases: "installed",
 	plugins: [PROBE, RADIUS_ACCESS],
 } as const;
 
-describe("whether the Pi is backed up", () => {
+describe("whether the A-Pi is backed up", () => {
 	it("is kept across a restart", async () => {
 		const first = await testServer({ ...folderServer, plugins: [RADIUS_ACCESS] }, context);
 		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-backup-restart-")));
@@ -334,7 +334,7 @@ async function folderTarget(t: TestServer, path: string): Promise<TargetChoice> 
 	return { type: "folder", settings: { machine: await oneOf(t, ThisDevice.name), path } };
 }
 
-/** Makes session `name` in Pi, as the test's own server code; its id. */
+/** Makes session `name` in A-Pi, as the test's own server code; its id. */
 async function newSession(t: TestServer, name: string): Promise<SessionId> {
 	return t.host.root(async (ctx) => {
 		const things = await ctx.get(Things, {});

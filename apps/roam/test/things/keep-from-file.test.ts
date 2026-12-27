@@ -428,7 +428,7 @@ const keptOf = (thing: ThingId) => things.keptOf({ thing }, context);
 const declared = () => (keeper.declarations.value ?? []).map(({ key, layer }) => `${key}@${layer}`).sort();
 
 describe("the verdicts", () => {
-	it("keeps an entry: a kept thing in Pi from its layer, declared, settled, its record applied", async () => {
+	it("keeps an entry: a kept thing in A-Pi from its layer, declared, settled, its record applied", async () => {
 		const g = publish({ pi: read({ linear: entry("https://a.example/mcp") }) });
 		const report = await reported(g);
 		assert.deepEqual(recordOf(report, "linear"), {
@@ -466,7 +466,7 @@ describe("the verdicts", () => {
 		await until(keeper.settled, (now) => now.includes(thing), within("settled again", context));
 	});
 
-	it("an admin entry wins over the Pi's: one record, the Pi's overridden; removed, the Pi's takes over, same id", async () => {
+	it("an admin entry wins over the A-Pi's: one record, the A-Pi's overridden; removed, the A-Pi's takes over, same id", async () => {
 		const both = {
 			admin: read({ linear: entry("https://admin.example/mcp") }),
 			pi: read({ linear: entry("https://pi.example/mcp") }),
@@ -478,18 +478,18 @@ describe("the verdicts", () => {
 				layer: "admin",
 				rule: "strongest",
 				status: "applied",
-				text: "kept; this Pi's file overridden",
+				text: "kept; this A-Pi's file overridden",
 			},
 		]);
 		const thing = idOf("linear");
 		assert.equal((await keptOf(thing))?.layer, "admin");
 		assert.equal(KEEPER.urls.get(thing), "https://admin.example/mcp");
 		await reported(publish({ pi: read({ linear: entry("https://pi.example/mcp") }) }));
-		assert.equal((await keptOf(thing))?.layer, "pi", "the Pi's entry takes over the same id");
+		assert.equal((await keptOf(thing))?.layer, "pi", "the A-Pi's entry takes over the same id");
 		assert.equal(KEEPER.urls.get(thing), "https://pi.example/mcp");
 	});
 
-	it("an unreadable admin layer holds: an admin-kept id stays, a Pi entry under it is not taken over", async () => {
+	it("an unreadable admin layer holds: an admin-kept id stays, an A-Pi entry under it is not taken over", async () => {
 		await reported(publish({ admin: read({ linear: entry("https://admin.example/mcp") }) }));
 		const thing = idOf("linear");
 		const report = await reported(
@@ -501,14 +501,14 @@ describe("the verdicts", () => {
 		assert.deepEqual(KEEPER.updates, []);
 	});
 
-	it("an unreadable Pi layer holds its things: none removed while the layer can't be read", async () => {
+	it("an unreadable A-Pi layer holds its things: none removed while the layer can't be read", async () => {
 		await reported(publish({ pi: read({ linear: entry("https://a.example/mcp") }) }));
 		const thing = idOf("linear");
 		await reported(publish({ pi: UNREADABLE }));
 		assert.notEqual(await keptOf(thing), null, "not removed");
 	});
 
-	it("a refused admin entry holds and shadows the Pi's; fixed, it applies", async () => {
+	it("a refused admin entry holds and shadows the A-Pi's; fixed, it applies", async () => {
 		await reported(publish({ pi: read({ linear: entry("https://pi.example/mcp") }) }));
 		const thing = idOf("linear");
 		const report = await reported(
@@ -522,7 +522,7 @@ describe("the verdicts", () => {
 			layer: "admin",
 			rule: "strongest",
 			status: "not-applied",
-			text: "refused by its check; this Pi's file overridden",
+			text: "refused by its check; this A-Pi's file overridden",
 		});
 		assert.equal((await keptOf(thing))?.layer, "pi", "a typo never swaps in another server");
 		await reported(
@@ -534,7 +534,7 @@ describe("the verdicts", () => {
 		assert.equal((await keptOf(thing))?.layer, "admin");
 	});
 
-	it("an admin entry off removes the thing, the Pi's entry on overridden: one record, applied", async () => {
+	it("an admin entry off removes the thing, the A-Pi's entry on overridden: one record, applied", async () => {
 		await reported(publish({ pi: read({ linear: entry("https://pi.example/mcp") }) }));
 		const thing = idOf("linear");
 		const report = await reported(
@@ -549,7 +549,7 @@ describe("the verdicts", () => {
 				layer: "admin",
 				rule: "strongest",
 				status: "applied",
-				text: "off in its file; this Pi's file overridden",
+				text: "off in its file; this A-Pi's file overridden",
 			},
 		]);
 		assert.equal(await keptOf(thing), null, "removed");
@@ -614,7 +614,7 @@ describe("the declarations", () => {
 		await until(keeper.declarations, (now) => now.length === 0, within("the downgrade's withdrawal", context));
 		gate.resolve();
 		await reported(g);
-		await until(keeper.declarations, (now) => now.length === 1, within("the Pi's declaration", context));
+		await until(keeper.declarations, (now) => now.length === 1, within("the A-Pi's declaration", context));
 		assert.deepEqual(declared(), ["linear@pi"]);
 	});
 
@@ -1030,7 +1030,7 @@ describe("failures, holds and cancellation", () => {
 		KEEPER.failUpdate = true;
 		const report = await reported(publish({ admin: read({ item: entry("b") }), pi: read({ item: entry("a") }) }));
 		assert.equal(recordOf(report, "item")?.status, "not-applied");
-		assert.match(recordOf(report, "item")!.text, /this Pi's file overridden/);
+		assert.match(recordOf(report, "item")!.text, /this A-Pi's file overridden/);
 	});
 
 	it("reports a held row no readable layer still names", async () => {
@@ -1053,7 +1053,7 @@ describe("failures, holds and cancellation", () => {
 				layer: "admin",
 				rule: "strongest",
 				status: "held",
-				text: "a restore is under way: kept as it was; this Pi's file overridden",
+				text: "a restore is under way: kept as it was; this A-Pi's file overridden",
 			});
 		} finally {
 			await things.endRestore({ restore }, context);
@@ -1256,7 +1256,7 @@ describe("cancellation, stale preparations and own keys", () => {
 		await until(keeper.declarations, (now) => now.length === 2, within("both declared", context));
 		const seen = await recording(keeper.declarations);
 		try {
-			// An edit of the admin's other entry: the Pi's `toString` is never overridden by an inherited property.
+			// An edit of the admin's other entry: the A-Pi's `toString` is never overridden by an inherited property.
 			await reported(
 				publish({
 					admin: read({ other: entry("https://p.example") }),
@@ -1436,7 +1436,7 @@ describe("settlement carried over from a previous pass", () => {
 		const report = await reported(publish({ admin: read({ [key]: entry("b") }), pi: UNREADABLE }));
 		assert.equal(
 			recordOf(report, key)?.text,
-			"kept; its thing of another kind kept as it was (this Pi's file can't be read)",
+			"kept; its thing of another kind kept as it was (this A-Pi's file can't be read)",
 		);
 	});
 });

@@ -1,5 +1,5 @@
 // A document's view in a page of its own on the real server, for its component tests: a document living in a session, in
-// Pi's session Planning, drawn at its address as the page root draws it, for the session's Editor unless said. Helpers
+// A-Pi's session Planning, drawn at its address as the page root draws it, for the session's Editor unless said. Helpers
 // select words in the rendered text, write a comment, and read what the page sent.
 
 import assert from "node:assert/strict";
@@ -26,7 +26,7 @@ export type DocumentOptions = {
 	readonly text: string;
 	/** The reader's role in the session. */
 	readonly role?: "viewer" | "participant" | "editor";
-	/** Whether it lives in Pi itself, in no session. */
+	/** Whether it lives in A-Pi itself, in no session. */
 	readonly inNoSession?: boolean;
 	/** What the page finds before its view draws. */
 	readonly before?: (opened: Opened) => Promise<void> | void;

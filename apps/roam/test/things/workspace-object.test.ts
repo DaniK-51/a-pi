@@ -1,6 +1,6 @@
 // The `Workspace` object (`workspace-object.ts`, target §8, §11, §14): everyone present (a rung there, target §11's who
 // wins) is let in and sees `info` (its name, workspace kind, parent's id, Opens with, Private, its default for things
-// from above), `makes`, `children` (the level whole and live, followed only while watched; Pi's for `""`) and
+// from above), `makes`, `children` (the level whole and live, followed only while watched; A-Pi's for `""`) and
 // `activity` (its row's facts, live, apart from `info`); one on a path to where they are present is held inert (the
 // inert `info`, its Opens with included, children toward their presence, no `makes`, no `activity`, no method), denied
 // in the commit that takes that path away; anyone else is denied as for a missing workspace. Its ticks follow the
@@ -10,7 +10,7 @@
 // `invite`, `revokeInvite`, `makeGroup`). `removeThing` deletes a thing living here; `hideThing` hides only what comes
 // from above and never an override thing (showing one is allowed); `moveThing` is one commit checked at both ends (Move
 // here and at `from`, let in at `from`, not hidden on the way down, not fixed, one override thing per place); the
-// people calls refuse a party the pickers don't offer, the owner's row at Pi and a workspace-managed group outside its
+// people calls refuse a party the pickers don't offer, the owner's row at A-Pi and a workspace-managed group outside its
 // subtree, need Admin on a thing they name, and a row for a session's agents outside it makes that session Private;
 // `archiveWorkspace` (Move here) archives a workspace right below or restores one through the nearest live workspace
 // above, races and repeats included, waits for a make's `made`, and makes it and what is below unreadable until
@@ -139,7 +139,7 @@ async function person(
 	return { principal: { kind: "person", person: id, name }, party, person: id };
 }
 
-/** The machine's owner as a principal: Admin at Pi by their locked row. */
+/** The machine's owner as a principal: Admin at A-Pi by their locked row. */
 async function owner() {
 	return { kind: "person", person: (await store.machineOwner({}, context)).person, name: "Ann" } as const;
 }
@@ -170,7 +170,7 @@ describe("who is let in", () => {
 			// `present` and the members it gives, `makes` and `activity`: a Viewer has no workspace tick and may make
 			// nothing here.
 			assert.deepEqual([...ref.granted].sort(), ["activity", "makes", "present"]);
-			// Ada is present in Team only: Pi, above her (inert for her), named by its id.
+			// Ada is present in Team only: A-Pi, above her (inert for her), named by its id.
 			assert.deepEqual(shown(ref.info.value), {
 				present: true,
 				workspace: team,
@@ -338,7 +338,7 @@ describe("removing, hiding, renaming", () => {
 	it("hides an override thing from above and shows it again", async () => {
 		const team = await plain(pi, "Team");
 		const ada = await person("Ada", team);
-		const defaults = await board(pi, "Pi's Defaults", Defaults.name);
+		const defaults = await board(pi, "A-Pi's Defaults", Defaults.name);
 		await holding(ada.principal, team, async (ref, ctx) => {
 			await ref.hideThing!({ thing: defaults, shown: false }, ctx);
 			await ref.hideThing!({ thing: defaults, shown: true }, ctx);
@@ -690,7 +690,7 @@ describe("the people calls (Share)", () => {
 		});
 	});
 
-	it("refuses a party the pickers don't offer, a group managed elsewhere, the owner's row at Pi", async () => {
+	it("refuses a party the pickers don't offer, a group managed elsewhere, the owner's row at A-Pi", async () => {
 		const family = await plain(pi, "Family");
 		const club = await plain(pi, "Club");
 		const ann = await person("Ann", family, "admin");
@@ -772,7 +772,7 @@ describe("the people calls (Share)", () => {
 });
 
 describe("moving a thing (`moveThing`, one commit)", () => {
-	/** Team and Club under Pi, the plan living in Team with Kim's row on it, Ada Admin in Pi. */
+	/** Team and Club under A-Pi, the plan living in Team with Kim's row on it, Ada Admin in A-Pi. */
 	async function moving() {
 		const team = await plain(pi, "Team");
 		const club = await plain(pi, "Club");
@@ -918,7 +918,7 @@ describe("archiving a workspace right below (`archiveWorkspace`, Move in the par
 			const settled = await Promise.allSettled([archiving, removing]);
 			assert.equal(settled[1].status, "fulfilled");
 		});
-		// No method can name Pi: it has no parent.
+		// No method can name A-Pi: it has no parent.
 		await holding(owner, pi, async (ref, ctx) => {
 			await refused(ref.archiveWorkspace!({ workspace: pi, archived: true }, ctx), "invalid", "notWorkspaceBelow");
 		});
@@ -932,13 +932,13 @@ describe("archiving a workspace right below (`archiveWorkspace`, Move in the par
 		const owner = { kind: "person", person: (await store.machineOwner({}, context)).person, name: "Ann" } as const;
 		await store.setArchived({ parent: team, workspace: kids, archived: true }, context);
 		await holding(owner, pi, async (ref, ctx) => {
-			// Team is live between Pi and Kids: Kids is restored through Team.
+			// Team is live between A-Pi and Kids: Kids is restored through Team.
 			await refused(
 				ref.archiveWorkspace!({ workspace: kids, archived: false }, ctx),
 				"invalid",
 				"restoreFromNearest",
 			);
-			// A workspace that isn't below Pi's archive (Club, live), or none: nothing of it to restore here.
+			// A workspace that isn't below A-Pi's archive (Club, live), or none: nothing of it to restore here.
 			assert.deepEqual(await ref.archiveWorkspace!({ workspace: club, archived: false }, ctx), { archived: false });
 			await refused(
 				ref.archiveWorkspace!({ workspace: ids.workspace("nowhere"), archived: false }, ctx),
@@ -1207,7 +1207,7 @@ type ExpandedHold = {
 	children(): readonly ChildRow[];
 };
 
-/** Runs `fn` as `principal` holding workspace `at` (`""`: Pi), its `info` and `children` followed. */
+/** Runs `fn` as `principal` holding workspace `at` (`""`: A-Pi), its `info` and `children` followed. */
 function expanded(
 	principal: PiRoamPrincipal,
 	at: WorkspaceId,
@@ -1342,7 +1342,7 @@ describe("a workspace's children", () => {
 		);
 	});
 
-	it("tells the holder its own info, its parent an id, Pi's null; its row's facts only to `activity`, live", async () => {
+	it("tells the holder its own info, its parent an id, A-Pi's null; its row's facts only to `activity`, live", async () => {
 		const team = await level(pi, "Team");
 		const ann = await member("Ann", pi);
 		await expanded(ann.principal, team, async (held, ctx) => {
@@ -1371,7 +1371,7 @@ describe("a workspace's children", () => {
 		await expanded(ann.principal, pi, async (held) => assert.equal(held.info().parent, null));
 	});
 
-	it('holds Pi for `""` (`useWorkspace(PI_WORKSPACE)`), its info Pi\'s real id', async () => {
+	it('holds A-Pi for `""` (`useWorkspace(PI_WORKSPACE)`), its info A-Pi\'s real id', async () => {
 		const team = await level(pi, "Team");
 		const ann = await member("Ann", team);
 		await expanded(ann.principal, ids.workspace(""), async (held) => {
@@ -1466,7 +1466,7 @@ describe("a workspace's children", () => {
 });
 
 describe("inert ancestors", () => {
-	/** Kim's tree: Pi › Coding › p3 › Deploy fix, and Pi › Family › Gran's chat; Leo present in Coding. */
+	/** Kim's tree: A-Pi › Coding › p3 › Deploy fix, and A-Pi › Family › Gran's chat; Leo present in Coding. */
 	async function tree() {
 		const coding = await level(pi, "Coding");
 		const p3 = await level(coding, "p3");
@@ -1564,7 +1564,7 @@ describe("inert ancestors", () => {
 					const ref = await cctx.get(Workspace, { workspace: coding }, { readyTimeout: 500 });
 					await until(ref.info, (info) => !info.present, within("inert", cctx));
 					await store.unsetRole({ workspace: deploy, party: kim.party }, context);
-					// In that commit: Coding's hold denied, Pi's children without Coding; Family kept by Gran's chat.
+					// In that commit: Coding's hold denied, A-Pi's children without Coding; Family kept by Gran's chat.
 					assert.equal(ref.state.value.kind, "failed");
 					assert.deepEqual(stands(atPi.children()), ["Family:inert"]);
 					assert.equal(atPi.info().present, false);
@@ -1573,7 +1573,7 @@ describe("inert ancestors", () => {
 				{ principal: kim.principal },
 			);
 			await store.unsetRole({ workspace: gran, party: kim.party }, context);
-			await until(atPi.ref.state, (state) => state.kind === "failed", within("Pi denied", ctx));
+			await until(atPi.ref.state, (state) => state.kind === "failed", within("A-Pi denied", ctx));
 			assert.ok(p3 && family);
 		});
 	});

@@ -1,6 +1,6 @@
 // The MCP files kind's policy part on the server (`mcp-files.ts`; `kindServer`: the mcp plugin's server facet beside
-// the things plugin's): Pi's switches from the files read as stored (the machine's file on, the project's off before any
-// write), a write of one answered and the other kept, through the store's lock-checked write. Locked from the Pi's own
+// the things plugin's): A-Pi's switches from the files read as stored (the machine's file on, the project's off before any
+// write), a write of one answered and the other kept, through the store's lock-checked write. Locked from the A-Pi's own
 // pi.json (a real config reader): a reload of the mcp plugin while its store is held gates the new registration and
 // puts it in force again, the store keeping the locked switch and refusing server code's divergent write.
 
@@ -31,18 +31,18 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 /** The mcp plugin as a kind server loads it. */
 const PLUGIN = { name: mcpPlugin.name, root: ROOT, server: mcpServer };
 
-/** Pi's MCP files on `k`, once made. */
+/** A-Pi's MCP files on `k`, once made. */
 async function seededOn(k: { readonly host: KindServer<typeof McpFilesKind>["host"] }): Promise<McpFilesId> {
 	const seeded = await k.host.get(OneThing, { kind: McpFilesKind.name }, context);
 	try {
-		return (await until(seeded.thing, (thing) => thing !== "", within("Pi's MCP files", context))) as McpFilesId;
+		return (await until(seeded.thing, (thing) => thing !== "", within("A-Pi's MCP files", context))) as McpFilesId;
 	} finally {
 		seeded.release();
 	}
 }
 
-describe("Pi's MCP files switches from the files", () => {
-	// One server for the case: it writes only Pi's MCP files.
+describe("A-Pi's MCP files switches from the files", () => {
+	// One server for the case: it writes only A-Pi's MCP files.
 	let k: KindServer<typeof McpFilesKind>;
 
 	before(async () => {
@@ -60,7 +60,7 @@ describe("Pi's MCP files switches from the files", () => {
 	});
 });
 
-describe("Pi's MCP files locked from the files", () => {
+describe("A-Pi's MCP files locked from the files", () => {
 	let admin: string;
 	let k: Awaited<ReturnType<typeof kindServerOn<typeof McpFilesKind>>>;
 

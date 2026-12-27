@@ -27,7 +27,7 @@ import { listedAt, NO_ROUTE, promptPage, rowLines, seeded, setsOf, thisDevice, t
 const skill = (description?: string, more = "") =>
 	description === undefined ? "Do it.\n" : `---\ndescription: ${description}\n${more}---\nDo it.\n`;
 
-/** Pi's skills' part as a place's Settings face draws it at `place` (read only below Pi). */
+/** A-Pi's skills' part as a place's Settings face draws it at `place` (read only below A-Pi). */
 function PartAt({
 	place,
 	skills,

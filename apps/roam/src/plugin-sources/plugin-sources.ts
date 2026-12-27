@@ -137,12 +137,12 @@ export type PluginSources = {
 	/** Deletes a staged copy nobody submitted. */
 	discard(staged: Staged, context: Context): Promise<void>;
 	/**
-	 * What the source's registry or remote offers beyond its running artifact, judged against this Pi Roam. Reads only.
+	 * What the source's registry or remote offers beyond its running artifact, judged against this A-Pi Roam. Reads only.
 	 */
 	check(source: PluginSourceKey, context: Context): Promise<UpdateCheck>;
 };
 
-/** What the base's sources take from the server: places, this Pi Roam, the device policy, the config, the queue. */
+/** What the base's sources take from the server: places, this A-Pi Roam, the device policy, the config, the queue. */
 export type SourcesOptions = {
 	/** The sources root (`<data>/plugin-sources`) and the copies folder (`<data>/plugin-copies`). */
 	readonly root: string;
@@ -157,7 +157,7 @@ export type SourcesOptions = {
 	readonly config: ServerConfig;
 	/** The real paths of every plugin root but the sources root (a folder source may lie in or around none). */
 	readonly roots: readonly string[];
-	/** The Pi's own `pi.json` (where no source names the file that set a value). */
+	/** The A-Pi's own `pi.json` (where no source names the file that set a value). */
 	readonly piFile: string;
 	/** The server's log. */
 	log(line: string): void;
@@ -249,7 +249,7 @@ export class SourcesBase implements PluginSources {
 	/** The failed state of a listed source, by key, with the inputs it was tried with: in memory, empty at a start. */
 	readonly #failed = new Map<PluginSourceKey, Extract<ListedState, { kind: "failed" }>>();
 	/**
-	 * Sources whose running copy's Pi Roam peer range this Pi Roam doesn't meet, with the range: read when a copy is
+	 * Sources whose running copy's A-Pi Roam peer range this A-Pi Roam doesn't meet, with the range: read when a copy is
 	 * linked.
 	 */
 	readonly #needsPiRoam = new Map<PluginSourceKey, string>();
@@ -530,7 +530,7 @@ export class SourcesBase implements PluginSources {
 		// A link something else occupies wasn't made: nothing of its source runs, and no pending target is promoted.
 		const blocked = new Set<PluginSourceKey>();
 		for (const name of converged.occupied) {
-			this.#log(`plugin sources: ${join(root, name)} is no link of Pi Roam's: its source isn't linked`);
+			this.#log(`plugin sources: ${join(root, name)} is no link of A-Pi Roam's: its source isn't linked`);
 			const view = this.#list.byLink(name);
 			if (view !== undefined) blocked.add(view.source);
 		}
@@ -546,7 +546,7 @@ export class SourcesBase implements PluginSources {
 	}
 
 	/**
-	 * Reads the Pi Roam peer range of the package linked for `source` at `target`: `needs_pi_roam` when this Pi Roam
+	 * Reads the A-Pi Roam peer range of the package linked for `source` at `target`: `needs_pi_roam` when this A-Pi Roam
 	 * isn't in it.
 	 */
 	async #readPeer(source: PluginSourceKey, target: string): Promise<void> {
@@ -555,7 +555,7 @@ export class SourcesBase implements PluginSources {
 		try {
 			pkg = JSON.parse(await readFile(join(target, "package.json"), "utf8"));
 		} catch {
-			// No package.json (a folder of facet files), or one npm would refuse too: nothing to say of a Pi Roam range.
+			// No package.json (a folder of facet files), or one npm would refuse too: nothing to say of an A-Pi Roam range.
 			return;
 		}
 		const range = piRoamPeerRange(pkg);
@@ -1079,7 +1079,7 @@ export class SourcesBase implements PluginSources {
 	}
 
 	/**
-	 * The staging context of the running Pi now, for the source linked as `link` (its own plugins are no other plugin's
+	 * The staging context of the running A-Pi now, for the source linked as `link` (its own plugins are no other plugin's
 	 * folder: a folder source is read again in place).
 	 */
 	#stagingContext(link: string, against: StagingContext["against"]): StagingContext {

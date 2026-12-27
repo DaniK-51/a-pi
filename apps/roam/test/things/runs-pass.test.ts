@@ -105,7 +105,7 @@ async function open(at?: string): Promise<World> {
 }
 
 /**
- * Makes `count` server things in Pi and `archived` more in an area archived, and stops the host, keeping its store,
+ * Makes `count` server things in A-Pi and `archived` more in an area archived, and stops the host, keeping its store,
  * their facts unset there as an older version's things have them.
  */
 async function olderThings(

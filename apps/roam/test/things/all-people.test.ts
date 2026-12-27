@@ -1,11 +1,11 @@
-// The owners' All people (`all-people.ts`, `AllPeople`; target §10, §14): every person in the Pi, an owner among them,
+// The owners' All people (`all-people.ts`, `AllPeople`; target §10, §14): every person in the A-Pi, an owner among them,
 // with a summary of the role rows naming them at a live place (a workspace, or a thing at the workspace it lives in,
 // None rows too: the first by place, how many), their every row held alone (`PersonRoles`); whole and live (a person
 // made, renamed, given or taken a role anywhere, removed); owners only. Its acts: `removePerson` takes in one commit
 // every role row, membership, mark and invite link of the person with them (the rows they set for others, the things
 // they made and whom they brought in stay) and runs the plugins' steps for them after it (their sign-ins end); the
 // store refuses a caller who is no owner, and any owner as the person (the caller included), at the write's turn.
-// `setOwner` gives a person the owner flag with their Admin row at Pi in one commit, or takes both (their other rows
+// `setOwner` gives a person the owner flag with their Admin row at A-Pi in one commit, or takes both (their other rows
 // stay); one already so writes nothing; it refuses a caller who is no owner and taking the flag from the machine's
 // owner (the last owner too), at the write's turn; the machine's owner's row says so (`machineOwner`).
 
@@ -92,7 +92,7 @@ const rowOf = (ref: Reference<typeof AllPeople>, person: PersonId): PiPersonRow 
 const callerOf = (who: Extract<PiRoamPrincipal, { kind: "person" }>) =>
 	({ kind: "person", person: who.person }) as const;
 
-describe("every person in the Pi", () => {
+describe("every person in the A-Pi", () => {
 	it("lists each person with a summary of their roles by live place, their rows held alone; an owner among them", async () => {
 		const family = await plain("Family");
 		const plan = await store.make({ kind: Board.name, name: "Plan", workspace: family, input: {}, by: BY }, context);
@@ -250,7 +250,7 @@ describe("an owner makes a person an owner or removes them as one", () => {
 	const flag = (person: PersonId) => w.rows("persons").find((row) => row.person === person)?.owner;
 	const OWNER_ROW = ["admin", { kind: "system", as: "owner" }];
 
-	it("gives the flag with the Admin row at Pi in one commit; taking it takes the row, their other rows stay", async () => {
+	it("gives the flag with the Admin row at A-Pi in one commit; taking it takes the row, their other rows stay", async () => {
 		const family = await plain("Family");
 		const leo = await person("Leo");
 		const leos = { kind: "person", person: leo.person } as const;
@@ -260,21 +260,21 @@ describe("an owner makes a person an owner or removes them as one", () => {
 			await ref.setOwner({ person: leo.person, owner: true }, ctx);
 			assert.equal(rowOf(ref, leo.person)?.owner, true, "All people says so in the commit's frames");
 			assert.equal(flag(leo.person), 1);
-			assert.deepEqual(rowsAt(pi, leo.person), [OWNER_ROW], "their row at Pi replaced by the owner's");
+			assert.deepEqual(rowsAt(pi, leo.person), [OWNER_ROW], "their row at A-Pi replaced by the owner's");
 			await ref.setOwner({ person: leo.person, owner: false }, ctx);
 			assert.equal(rowOf(ref, leo.person)?.owner, false);
 		});
 		assert.equal(flag(leo.person), 0);
-		assert.deepEqual(rowsAt(pi, leo.person), [], "the owner's row at Pi goes with the flag");
+		assert.deepEqual(rowsAt(pi, leo.person), [], "the owner's row at A-Pi goes with the flag");
 		assert.deepEqual(rowsAt(family, leo.person), [["editor", BY]], "their other rows stay");
 	});
 
-	it("writes nothing for one already so: a non-owner's own row at Pi stays", async (t) => {
+	it("writes nothing for one already so: a non-owner's own row at A-Pi stays", async (t) => {
 		const leo = await person("Leo");
 		const leos = { kind: "person", person: leo.person } as const;
 		await store.setRole({ workspace: pi, party: leos, role: "viewer", source: BY, by: BY }, context);
 		await store.setOwner({ person: leo.person, owner: false, caller: callerOf(owner) }, context);
-		assert.deepEqual(rowsAt(pi, leo.person), [["viewer", BY]], "not an owner: their row at Pi is theirs");
+		assert.deepEqual(rowsAt(pi, leo.person), [["viewer", BY]], "not an owner: their row at A-Pi is theirs");
 		await store.setOwner({ person: leo.person, owner: true, caller: callerOf(owner) }, context);
 		// Astra, ERNDL-1787 round 1: a second promotion rewrote the same row unseen.
 		const written = t.mock.method(RoleWrites.prototype, "systemRow");

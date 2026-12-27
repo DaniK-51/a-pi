@@ -1,4 +1,4 @@
-// The relays Pis are reached through (`PiRelays`): each relay plugin's `PiRelay`, asked in plugin order.
+// The relays A-Pis are reached through (`PiRelays`): each relay plugin's `PiRelay`, asked in plugin order.
 
 import {
 	type Context,
@@ -38,7 +38,7 @@ function relaysOf(table: readonly TableItem<PiRelay>[]): {
 					const answer = await relay.lookUp(pi, context);
 					if (answer !== undefined) return answer;
 				} catch (error) {
-					if (!context.abortSignal?.aborted) reportError(`things: the Pi relay of ${plugin}`, error, context);
+					if (!context.abortSignal?.aborted) reportError(`things: the A-Pi relay of ${plugin}`, error, context);
 				}
 			}
 			return NOT_CLAIMED;

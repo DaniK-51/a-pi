@@ -1,5 +1,5 @@
 // The files `a-pi-roam plugin new` writes (writing-plugins.md, step 1): the counter recipe (`docs/recipes/rc-counter`,
-// read from the running Pi Roam's files) renamed for the new plugin, so the starter is the recipe CI type-checks and
+// read from the running A-Pi Roam's files) renamed for the new plugin, so the starter is the recipe CI type-checks and
 // tests, beside what is written here: the manifest, the maker, the messages, `package.json`, the README, the CHANGELOG
 // and the config files. Pure: the scaffold reads the recipe and writes the result.
 
@@ -10,7 +10,7 @@ import { NODE_ENGINE, TOOL_PINS } from "./pins.ts";
 export type NewPluginNames = { readonly name: string; readonly title: string; readonly description: string };
 
 /**
- * Which Pi Roam the repository depends on: the published package, or a local release's tarballs (`--release
+ * Which A-Pi Roam the repository depends on: the published package, or a local release's tarballs (`--release
  * <release>`).
  */
 export type PiRoamSource =
@@ -45,11 +45,11 @@ export const RECIPE_FILES = [
 /** A file of `RECIPE_FILES`. */
 export type RecipeFile = (typeof RECIPE_FILES)[number];
 
-/** Where the recipe's files are below Pi Roam's root. */
+/** Where the recipe's files are below A-Pi Roam's root. */
 export const RECIPE_FOLDER = "docs/recipes/rc-counter";
 
 /**
- * The repository's files for `names` against the Pi Roam in `roam`, from the recipe's texts in `recipe`: each path
+ * The repository's files for `names` against the A-Pi Roam in `roam`, from the recipe's texts in `recipe`: each path
  * relative to the repository, sorted.
  */
 export function repositoryFiles(
@@ -182,7 +182,7 @@ function messages(maker: string): string {
 	].join("\n");
 }
 
-/** `tsconfig.json`: Pi Roam's tsconfig base, over the repository's flat files and its tests. */
+/** `tsconfig.json`: A-Pi Roam's tsconfig base, over the repository's flat files and its tests. */
 const TSCONFIG = `{
 	"extends": "@danik-51/a-pi-roam/tsconfig.plugin.json",
 	"include": ["*.ts", "*.tsx", "test/**/*"]
@@ -199,7 +199,7 @@ const SCRIPTS = {
 };
 
 /**
- * The npm keyword (and GitHub topic) that marks a package as a Pi Roam plugin: npm's search finds every one by
+ * The npm keyword (and GitHub topic) that marks a package as an A-Pi Roam plugin: npm's search finds every one by
  * `keywords:a-pi-roam-plugin`, GitHub's by `topic:a-pi-roam-plugin`. Its own, never the coding agent's `pi-package`: that
  * gallery would offer a Roam plugin to the coding agent, which can't load it.
  */
@@ -209,7 +209,7 @@ export const PI_ROAM_KEYWORD = "a-pi-roam-plugin";
  * `package.json`: the plugin's name with `.` as `-` (the author scopes it before publishing), the manifest's
  * description, the keyword npm finds it by and a license (MIT, the author's to change), its contract exported,
  * `@danik-51/a-pi-roam` a peer (`^` its version: `/v1` changes only by a `/v2`) and an exact dev dependency (a
- * release's tarball with its workspace packages as `overrides`), the tools Pi Roam is checked with. No `repository`:
+ * release's tarball with its workspace packages as `overrides`), the tools A-Pi Roam is checked with. No `repository`:
  * the new folder has no remote yet (step 8 of writing-plugins.md says to add it).
  */
 function packageJson({ name, description }: NewPluginNames, roam: PiRoamSource): string {

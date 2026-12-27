@@ -18,24 +18,24 @@ export const catalog = {
 		missingHost: "Gib einen Hostnamen oder eine Adresse ein.",
 		invalidPort: "Gib einen Port von 1 bis 65535 ein oder lass das Feld leer.",
 		user: "Benutzer",
-		signIn: "Wie Pi sich anmeldet",
+		signIn: "Wie A-Pi sich anmeldet",
 		signInPassword: "Passwort",
-		signInManaged: "Pis Schlüssel",
+		signInManaged: "A-Pis Schlüssel",
 		signInPasted: "Privaten Schlüssel einfügen",
 		signInSystem: "SSH-Einstellungen dieses Rechners",
 		password: "Passwort",
 		passwordSaved: "Passwort gespeichert.",
 		passwordEntered: "Passwort eingegeben: Es wird beim Speichern hinterlegt.",
-		passwordHint: "In Pis Tresor gespeichert; wird nie wieder angezeigt.",
+		passwordHint: "In A-Pis Tresor gespeichert; wird nie wieder angezeigt.",
 		replacePassword: "Passwort ersetzen",
 		publicKey: "Öffentlicher Schlüssel",
 		copied: "Kopiert",
 		publicKeyHint: "Füge ihn auf dem Host zu ~/.ssh/authorized_keys hinzu, etwa mit diesem Befehl dort:",
 		install: "Mit dem Passwort einrichten",
 		installHint:
-			"Pi meldet sich einmal mit dem Passwort an und fügt seinen Schlüssel zu ~/.ssh/authorized_keys hinzu. Das Passwort wird nicht gespeichert.",
+			"A-Pi meldet sich einmal mit dem Passwort an und fügt seinen Schlüssel zu ~/.ssh/authorized_keys hinzu. Das Passwort wird nicht gespeichert.",
 		privateKey: "Privater Schlüssel",
-		privateKeyHint: "OpenSSH oder PEM. In Pis Tresor gespeichert; wird nie wieder angezeigt.",
+		privateKeyHint: "OpenSSH oder PEM. In A-Pis Tresor gespeichert; wird nie wieder angezeigt.",
 		passphrase: "Passphrase (falls der Schlüssel eine hat)",
 		replaceKey: "Schlüssel ersetzen",
 		keyFacts: (type: string, fingerprint: string) => `${type} · ${fingerprint}`,
@@ -53,7 +53,7 @@ export const catalog = {
 		stepReach: "Host erreichen",
 		stepHostKey: "Hostschlüssel",
 		stepSignIn: "Anmelden",
-		stepPi: "Pi auf dem Host",
+		stepPi: "A-Pi auf dem Host",
 		factAddress: "Adresse",
 		factSystem: "System",
 		factHome: "Benutzerordner",
@@ -63,10 +63,10 @@ export const catalog = {
 		trust: "Diesem Schlüssel vertrauen",
 		trustNew: "Dem neuen Schlüssel vertrauen",
 		keyNew: "Erster Kontakt. Vergleiche diesen Fingerabdruck mit dem des Hosts, bevor du ihm vertraust:",
-		keyKnown: "Erster Kontakt für Pi; der Schlüssel stimmt mit ~/.ssh/known_hosts überein:",
-		keyTrusted: "Stimmt mit dem Schlüssel überein, dem Pi vertraut.",
+		keyKnown: "Erster Kontakt für A-Pi; der Schlüssel stimmt mit ~/.ssh/known_hosts überein:",
+		keyTrusted: "Stimmt mit dem Schlüssel überein, dem A-Pi vertraut.",
 		keyChanged: (trusted: string, presented: string) =>
-			`Der Hostschlüssel hat sich geändert: Pi vertraut ${trusted}, der Host legt jetzt ${presented} vor. Dies könnte ein Angriff sein; vertraue dem neuen Schlüssel nur, wenn du weißt, warum er sich geändert hat.`,
+			`Der Hostschlüssel hat sich geändert: A-Pi vertraut ${trusted}, der Host legt jetzt ${presented} vor. Dies könnte ein Angriff sein; vertraue dem neuen Schlüssel nur, wenn du weißt, warum er sich geändert hat.`,
 		save: "Speichern",
 		cancel: "Abbrechen",
 		testFirst: "Teste zuerst die Verbindung.",
@@ -74,7 +74,7 @@ export const catalog = {
 		saveAnywayHint:
 			"Der Test war nicht erfolgreich. Speichere trotzdem, um einen derzeit nicht erreichbaren Host hinzuzufügen.",
 		installAtTest:
-			"Pis Schlüssel wird beim Verbindungstest mit dem Passwort eingerichtet: Teste vor dem Speichern, oder schalte das Einrichten aus.",
+			"A-Pis Schlüssel wird beim Verbindungstest mit dem Passwort eingerichtet: Teste vor dem Speichern, oder schalte das Einrichten aus.",
 		draftUnavailable: "„Verbindung testen“ steht dir hier nicht zur Verfügung.",
 		nameFrom: (user: string, host: string) => `${user}@${host}`,
 		scanAgain: "Der Host hat sich geändert: Teste die Verbindung und vertraue seinem Schlüssel vor dem Speichern.",
@@ -87,7 +87,7 @@ export const catalog = {
 		notAgent: "Nur der Agent einer Sitzung, der auf diesem Rechner arbeitet, darf sich mit ihm verbinden.",
 		staleHandle:
 			"Dieser geheime Wert ist nicht mehr verfügbar (er wurde verwendet oder ist abgelaufen). Gib ihn erneut ein.",
-		badKey: "Dies ist kein privater Schlüssel, den Pi verwenden kann, oder die Passphrase ist falsch.",
+		badKey: "Dies ist kein privater Schlüssel, den A-Pi verwenden kann, oder die Passphrase ist falsch.",
 		noSuchHost: "Host nicht gefunden: Prüfe den Hostnamen.",
 		refused:
 			"Der Host hat die Verbindung abgelehnt: Prüfe den Port und ob SSH (Entfernte Anmeldung auf dem Mac) dort aktiviert ist.",
@@ -101,7 +101,7 @@ export const catalog = {
 		signInRefused: (methods: string) =>
 			`Die Anmeldung beim Host ist fehlgeschlagen: Prüfe den Benutzer und das Passwort oder den Schlüssel. Der Host bietet an: ${methods}.`,
 		noDaemon: (system: string) =>
-			`Pi kann auf dem System dieses Hosts (${system}) nicht laufen: Dieses Pi hat keinen passenden a-pi-env-Daemon.`,
+			`A-Pi kann auf dem System dieses Hosts (${system}) nicht laufen: Dieses A-Pi hat keinen passenden a-pi-env-Daemon.`,
 		noAgent:
 			"ssh-agent ist auf diesem Rechner nicht verfügbar, wird aber für einen Schlüssel benötigt: Installiere den ssh-agent von OpenSSH oder melde dich mit einem Passwort an.",
 		connectFailed: "Die Verbindung zum Host ist fehlgeschlagen: Die Details enthalten die Meldung von ssh.",
@@ -114,11 +114,11 @@ export const catalog = {
 			"Das gespeicherte Passwort oder der gespeicherte Schlüssel wird nur am gespeicherten Host und Port getestet: Speichere die neue Adresse mit einem neuen Passwort oder Schlüssel oder gib zum Testen ein Passwort oder einen Schlüssel ein.",
 		tooManyStaged: "Zu viele geheime Werte warten: Erstelle oder speichere zuerst etwas oder warte ein paar Minuten.",
 		refusedBefore:
-			"Die Anmeldung beim Host auf diese Weise ist schon einmal fehlgeschlagen: Pi versucht es erst wieder, wenn sich Passwort, Schlüssel oder Adresse ändern.",
+			"Die Anmeldung beim Host auf diese Weise ist schon einmal fehlgeschlagen: A-Pi versucht es erst wieder, wenn sich Passwort, Schlüssel oder Adresse ändern.",
 		details: "Details",
 		duplicateKeyType: "Zwei vertraute Schlüssel desselben Typs: Vertraue den Schlüsseln, die der Host jetzt vorlegt.",
 		testTimedOut: "Der Test hat zu lange gedauert und wurde abgebrochen: Teste erneut.",
 		notOnWindows:
-			"SSH-Hosts sind unter Windows noch nicht verfügbar: An Pi Roam für Windows wird gearbeitet (ERNDL-1059).",
+			"SSH-Hosts sind unter Windows noch nicht verfügbar: An A-Pi Roam für Windows wird gearbeitet (ERNDL-1059).",
 	} satisfies Partial<MessagesOf<typeof messages>>,
 } satisfies Translation;

@@ -1,13 +1,13 @@
 // The providers plugin's part of a restore's carry-over (`RestoreCarryOvers`, stage `sign-ins`): the model providers'
-// logins. A restore replaces the new Pi's model providers with the old Pi's, whose credentials the old machine's vault
+// logins. A restore replaces the new A-Pi's model providers with the old A-Pi's, whose credentials the old machine's vault
 // sealed: a login made at the first start (a typed API key, an OAuth sign-in) would be gone, and the restored ones ask
-// to sign in again. So each login whose credential can be read is carried with its thing's name. Only Pi's own model
-// providers (things in Pi itself) are carried and matched: one in a project or another workspace is that workspace's,
-// and must not reach Pi's agents. On the restored Pi a login goes to the model provider of its provider type that holds
+// to sign in again. So each login whose credential can be read is carried with its thing's name. Only A-Pi's own model
+// providers (things in A-Pi itself) are carried and matched: one in a project or another workspace is that workspace's,
+// and must not reach A-Pi's agents. On the restored A-Pi a login goes to the model provider of its provider type that holds
 // it already (nothing to do), else to one of that type whose stored credential can't be used and whose route is the
 // login's (it was signed in for that address: never carried to another), signed in at its configuration's revision, so
 // the session defaults and sessions naming that provider by id work again with their model; else, for a login of the
-// default route, a new model provider in Pi is made with it. A working one with another key (a credential, an owner's
+// default route, a new model provider in A-Pi is made with it. A working one with another key (a credential, an owner's
 // key value) and a kept one are never replaced. Both go through the owner's held sign-in, as a sign-in again
 // and a make do. Each model provider takes at most one carried login, whatever the logins' order: the logins already
 // held claim theirs first, then each other login takes one that can't be used, so a second run finds each held and
@@ -38,7 +38,7 @@ import { type LoginPlace, ModelProviderStore, Route } from "./own.server.ts";
 import { providersPlugin } from "./plugin.ts";
 import { sameRoute } from "./provider-config.ts";
 
-/** One carried login: its model provider on the new Pi, its name there, its provider type and credential. */
+/** One carried login: its model provider on the new A-Pi, its name there, its provider type and credential. */
 const Carried = obj({
 	provider: ProviderId,
 	name: str({ min: 1, max: 200 }),
@@ -112,7 +112,7 @@ async function placeOf(login: Carried, among: readonly ProviderId[], ctx: Ctx<Pi
 }
 
 /**
- * Puts carried login `login` on this Pi at `place` (among the model providers no other carried login took; see the
+ * Puts carried login `login` on this A-Pi at `place` (among the model providers no other carried login took; see the
  * file's head). Answers the model provider that holds it; none for a login of another route with nowhere configured
  * for it.
  */
@@ -138,7 +138,7 @@ async function applyLogin(
 		await store.signInAt({ signIn, revision: place.revision }, ctx);
 		return place.provider;
 	}
-	// Keyed by the new Pi's model provider: made again after a crash, the one made first is answered.
+	// Keyed by the new A-Pi's model provider: made again after a crash, the one made first is answered.
 	const workspace = await things.pi({}, ctx);
 	const by = { kind: "person", person } as const;
 	const { thing } = await makeThing(
@@ -152,7 +152,7 @@ async function applyLogin(
 }
 
 /**
- * The model providers in Pi itself (not in a project or another workspace below it) with their names, as its owner
+ * The model providers in A-Pi itself (not in a project or another workspace below it) with their names, as its owner
  * sees them.
  */
 async function providersInPi(
@@ -163,7 +163,7 @@ async function providersInPi(
 	const owner = callerKeyOf({ kind: "person", person: await things.owner({}, ctx) });
 	const answers = (await ctx.get(Gives, { workspace: pi, callerKey: owner })).answers.value;
 	return Object.entries(answers).flatMap(([thing, answer]) => {
-		// The answers are keyed by thing id: a model provider's when its kind implements the interface; depth 0: in Pi.
+		// The answers are keyed by thing id: a model provider's when its kind implements the interface; depth 0: in A-Pi.
 		const provider = answer.depth === 0 ? idOf(ModelProvider, { ...answer, thing: thing as ThingId }) : undefined;
 		return provider === undefined ? [] : [{ provider, name: answer.name }];
 	});

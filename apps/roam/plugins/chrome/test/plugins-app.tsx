@@ -32,7 +32,7 @@ function Page() {
 	return <PageView current page={usePageView()} />;
 }
 
-/** The app at `address` (the list), read by the Pi's owner unless said. */
+/** The app at `address` (the list), read by the A-Pi's owner unless said. */
 export async function pluginsApp({
 	address = LIST,
 	as = "owner",

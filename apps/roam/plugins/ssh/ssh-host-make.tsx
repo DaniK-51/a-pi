@@ -1,6 +1,6 @@
 // The SSH host's make form, as rows under the make step's frame (`MakeProps`). One column, desktop and phone alike.
 // Of tests that overlap, only the one started last shows, and none once a field changed. Make is held until a test
-// passed or, after a failed one (a host offline now), the person chose Save anyway; that is not offered while Pi's key
+// passed or, after a failed one (a host offline now), the person chose Save anyway; that is not offered while A-Pi's key
 // is to be installed with a password: only a test installs it. Secrets reach the server only as `SshDraft` stages
 // them: the make's input carries their handles.
 
@@ -28,7 +28,7 @@ export function SshHostMake({ workspace, onState, blocked }: MakeProps<SshHostIn
 	const { t } = useMessages(messages);
 	const drafting = useHeld(SshDraft, { workspace, machine: "" }, DRAFT);
 	const draft = drafting.kind === "ready" ? drafting.held : undefined;
-	// One per act, so each says its own: staging Pi's key, a test, Save anyway.
+	// One per act, so each says its own: staging A-Pi's key, a test, Save anyway.
 	const staging = useAction(draft);
 	const testing = useAction(draft);
 	const saving = useAction(draft);
@@ -68,7 +68,7 @@ export function SshHostMake({ workspace, onState, blocked }: MakeProps<SshHostIn
 			// A key staged already stays: the person may have added it to the host.
 			setSignIn((now) => (now.managed === undefined ? { ...now, managed } : now));
 		});
-	// Pi's key is the first choice: made once the draft is held, so its public key shows before the host exists. The
+	// A-Pi's key is the first choice: made once the draft is held, so its public key shows before the host exists. The
 	// draft hands out the key it staged already, so a hold that comes back (after a failure) shows the same key.
 	const ready = draft !== undefined;
 	const stagedFirst = useRef(false);
@@ -108,10 +108,10 @@ export function SshHostMake({ workspace, onState, blocked }: MakeProps<SshHostIn
 		setCurrent(undefined);
 		setAnyway(undefined);
 	};
-	// Passed: every step through Pi on the host, with the sign-in this form staged for it.
+	// Passed: every step through A-Pi on the host, with the sign-in this form staged for it.
 	const passed = shown?.status === "passed";
 	const failed = shown?.status === "failed";
-	// Pi's key installed with a password: only a test does it, so Save anyway can't promise it.
+	// A-Pi's key installed with a password: only a test does it, so Save anyway can't promise it.
 	const installs = signIn.method === "managed" && signIn.install;
 	const saveAnyway = () =>
 		saving.run(async (ctx) => {

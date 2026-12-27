@@ -106,7 +106,7 @@ const NO_READ = [] as const;
 /** What the kinds view is read for: which interface each kind implements. */
 const KINDS = ["kinds"] as const;
 
-/** Whether the person may make a model provider in Pi (Present's makes, watched as the sessions' first-login ask does). */
+/** Whether the person may make a model provider in A-Pi (Present's makes, watched as the sessions' first-login ask does). */
 export function useMakesProviders(pi: WorkspaceId): boolean {
 	const held = useWorkspace(pi, NO_READ);
 	const makes = useWatch(held.kind === "ready" ? held.held.can.present?.makes : undefined);

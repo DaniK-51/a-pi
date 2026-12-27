@@ -283,7 +283,7 @@ function FoldLead({
 
 /**
  * A row's end: its kind's line (a session's time), else a thing's kind where its name alone doesn't tell it from
- * another's, and where it comes from unless that is Pi ("Global": where most come from, said by the "Inherited" fold
+ * another's, and where it comes from unless that is A-Pi ("Global": where most come from, said by the "Inherited" fold
  * already): "Model provider · p3"; else nothing.
  */
 function RowEnd({

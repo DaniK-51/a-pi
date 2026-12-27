@@ -2,7 +2,7 @@
 // device's environment and starting its programs; with `PI_ROAM_LOCAL_PI_ENV=1` through a-pi-env's daemon, the path
 // remote machines take), the session working in a folder of the case's own, the home in a folder of its own: the
 // machine's file's server gives its tools in code mode (`mcp__<server>__<tool>`), which a script calls; a server thing
-// of the same name keeps the plain name and the file's server gets a short hash; Pi's MCP files thing with the
+// of the same name keeps the plain name and the file's server gets a short hash; A-Pi's MCP files thing with the
 // project's switch on runs the project's file's servers; This device hidden in the session (no Work there) stops the
 // program and a call is refused; a worker's restart ends the old worker's program before the next worker starts its
 // own, one program after; the harness's close leaves none. A server whose tools are still coming is listed as
@@ -10,11 +10,11 @@
 // attempt failed. Each start of the fake server leaves a file named by its process id, so a case counts the programs
 // alive. A server by URL gives its tools the same way, its requests from the location's machine; it doesn't run where
 // an MCP server thing on the session's path has its key, the agents holding that thing or not, and runs again once that
-// thing's alias gives another key; one asking for a sign-in waits for one, made through Pi's MCP files thing, then
+// thing's alias gives another key; one asking for a sign-in waits for one, made through A-Pi's MCP files thing, then
 // sends its token, refreshed on the server after a 401.
 //
-// One Pi: each case makes a session with its own harness, worker, home and working folder. A case changing Pi's
-// own MCP files thing (its project switch or a sign-in) gets a Pi of its own.
+// One A-Pi: each case makes a session with its own harness, worker, home and working folder. A case changing A-Pi's
+// own MCP files thing (its project switch or a sign-in) gets an A-Pi of its own.
 
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readdir, realpath, rename, rm, writeFile } from "node:fs/promises";
@@ -91,7 +91,7 @@ beforeEach(async () => {
 	await mkdir(join(folder, "work"));
 });
 
-/** Starts a fresh harness on this case's Pi, with This device working in this case's folder. */
+/** Starts a fresh harness on this case's A-Pi, with This device working in this case's folder. */
 async function startSession(pi: TestServer, servers: Record<string, object> = { fake: fake() }): Promise<void> {
 	t = pi;
 	await machineFile(servers);
@@ -386,16 +386,16 @@ describe("an mcp.json server by URL in a session", () => {
 	});
 });
 
-describe("a session following changes to Pi's MCP files thing", () => {
+describe("a session following changes to A-Pi's MCP files thing", () => {
 	beforeEach(async () => startSession(await startPi()));
 
-	it("runs the project's file's servers with Pi's MCP files' project switch on", async () => {
+	it("runs the project's file's servers with A-Pi's MCP files' project switch on", async () => {
 		await mkdir(join(location.folder, ".a-pi"));
 		await writeFile(join(location.folder, ".a-pi/mcp.json"), JSON.stringify({ mcpServers: { local: fake() } }));
 		await echo();
 		const one = await t.host.get(OneThing, { kind: McpFilesKind.name }, context);
 		// The seeded thing of the MCP files kind.
-		const thing = (await until(one.thing, (id) => id !== "", within("Pi's MCP files", context))) as McpFilesId;
+		const thing = (await until(one.thing, (id) => id !== "", within("A-Pi's MCP files", context))) as McpFilesId;
 		const store = await t.host.get(McpFilesStore, {}, context);
 		await store.set({ thing, switches: { projectFile: true } }, context);
 		await echo("mcp__local__echo");
@@ -433,14 +433,14 @@ async function waitForPlace(done: (place: PlaceStatus) => boolean): Promise<void
 }
 
 /**
- * The machine's owner signs in for the file's server `alias` at `url` from This device, through Pi's MCP files thing
- * as it comes down to the session, the browser returning to Pi's loopback address; the sign-in kept.
+ * The machine's owner signs in for the file's server `alias` at `url` from This device, through A-Pi's MCP files thing
+ * as it comes down to the session, the browser returning to A-Pi's loopback address; the sign-in kept.
  */
 async function signIn(alias: string, url: string): Promise<void> {
 	const owner = await machineOwner(t, context);
 	const one = await t.host.get(OneThing, { kind: McpFilesKind.name }, context);
 	// The seeded thing of the MCP files kind.
-	const files = (await until(one.thing, (id) => id !== "", within("Pi's MCP files", context))) as McpFilesId;
+	const files = (await until(one.thing, (id) => id !== "", within("A-Pi's MCP files", context))) as McpFilesId;
 	one.release();
 	const sign = await t.host.get(CredentialSignIns, { person: owner.person }, context);
 	try {

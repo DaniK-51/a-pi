@@ -25,7 +25,7 @@ function Root() {
 }
 
 /**
- * The owner's move probe on Pi > Team > A (> W, and the document "Notes of A") and B: moving W right below A, or B right
+ * The owner's move probe on A-Pi > Team > A (> W, and the document "Notes of A") and B: moving W right below A, or B right
  * below Team with what `more` makes there.
  */
 async function opened<T extends object>(moving: "W" | "B", more: (at: Tree) => Promise<T>) {

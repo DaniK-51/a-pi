@@ -1,5 +1,5 @@
 // What the MCP component tests' servers reach (`// roam-test: server plugins/mcp/test/mcp-service.ts`): one fake MCP
-// server with its own sign-in for the process (`oauth-server.ts`), and the stand-in Radius as the Pi's gateway
+// server with its own sign-in for the process (`oauth-server.ts`), and the stand-in Radius as the A-Pi's gateway
 // (`test/radius-service.ts`). As a case starts, the fake asks for a sign-in and lists its first tools; a case changes
 // that through `mcp-case.node.ts`, whose session workers end with the case.
 

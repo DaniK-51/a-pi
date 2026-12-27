@@ -1,7 +1,7 @@
 {
 	"name": "@danik-51/a-pi-roam",
 	"version": "1.11.1",
-	"description": "Pi Roam: one Pi per person (the server, its command `a-pi-roam`, and the API plugins import)",
+	"description": "A-Pi Roam: one A-Pi per person (the server, its command `a-pi-roam`, and the API plugins import)",
 	"type": "module",
 	"repository": {
 		"type": "git",

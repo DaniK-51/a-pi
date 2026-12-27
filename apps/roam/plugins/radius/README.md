@@ -19,7 +19,7 @@ gives people and agents, who may turn it, and how `pi.json` may set and lock it.
   an owner adds it; it goes when it leaves Radius. Edit (people, Editor) shows its Radius id and last problem; an
   owner also sees its state at Radius and Remove from Radius.
 - **This device at Radius**: This device made one of the owner's machines at Radius through its own Radius agent
-  (a-pi-env's `a-pi-env agent`, the one of the computer's user), so the owner's other Pis reach it. An owner turns it on or
+  (a-pi-env's `a-pi-env agent`, the one of the computer's user), so the owner's other A-Pis reach it. An owner turns it on or
   off at Global → Radius or on This device's Settings; the plugin drives the agent through this A-Pi's a-pi-env daemon
   (`a-pi-env status`, `install`, `uninstall`). This device's agent is never a Radius machine as well: it shows as This
   device in the machines Radius lists.
@@ -36,7 +36,7 @@ gives people and agents, who may turn it, and how `pi.json` may set and lock it.
 - **Server commands** for `a-pi-roam` and the desktop apps, the owner's, over the data directory's socket:
   `radius-status`, `radius-login` (by device code; `{ "attempt", "remote" }` under an id to follow it by, turning remote access on too once approved;
   `{ "way": "browser" }` by the system browser), `radius-logout`, `radius-remote` (`{ "on" }`, with `"signIn"` for that sign-in alone), and
-  `radius-pis` and `radius-open`, which list and open the owner's other Pis and the Pis shared with the owner through
+  `radius-pis` and `radius-open`, which list and open the owner's other A-Pis and the A-Pis shared with the owner through
   this A-Pi's sign-in (the bearer never leaves the A-Pi).
 - **Which A-Pi a Radius server id names**, for the desktop apps' `a-pi-look-up` (the host bridge's command, asked for a
   deep link `<bundle id>://open/<server id>/<route>`): the A-Pi the sign-in lists with that id, the owner's own or one
@@ -104,26 +104,26 @@ return await api("mcp__radius"); // what Radius's tools are and how to call them
 - **Remote access** opens the A-Pi to its owner through Radius, and to the people the A-Pi shares with: Radius accounts
   given a role and people who joined by an invite link through Radius. The A-Pi decides who may reach it and reports that
   set to Radius at every connect and change; taking a role away takes them out. Turning it off, signing out or signing
-  in with another account closes the link (Radius drops a A-Pi offline for 30 days; it has no removal). A new account or
+  in with another account closes the link (Radius drops an A-Pi offline for 30 days; it has no removal). A new account or
   gateway gives the A-Pi a new server id, so a new address.
 - **This device at Radius:**
   - **One agent per user of the computer.** Every A-Pi of that user, a manual install and the desktop apps share it: A-Pi
     shows what `a-pi-env status` reports, never a copy in its store, and never starts a second agent.
-  - **On** asks Radius for a fresh code and installs the agent with it, recorded as installed by a A-Pi. **Off**
+  - **On** asks Radius for a fresh code and installs the agent with it, recorded as installed by an A-Pi. **Off**
     unregisters it at Radius with its own grant and uninstalls it; when it can't (offline, already revoked), the A-Pi's
-    sign-in removes it at Radius and it is uninstalled anyway. Sessions other Pis have on it stop.
-  - **Adopt:** an agent of the A-Pi's account installed by hand shows on ("Installed by hand"), is updated like a A-Pi's,
+    sign-in removes it at Radius and it is uninstalled anyway. Sessions other A-Pis have on it stop.
+  - **Adopt:** an agent of the A-Pi's account installed by hand shows on ("Installed by hand"), is updated like an A-Pi's,
     and Off removes it after a question naming that. An agent of another account or Radius is only replaced, after a
     question.
-  - **Updates at the start:** once the agent reads on after the server started (a A-Pi update starts it anew), an agent
+  - **Updates at the start:** once the agent reads on after the server started (an A-Pi update starts it anew), an agent
     whose version differs from this A-Pi's a-pi-env is installed again; a-pi-env keeps a newer installed binary.
     So is one launchd can't start, as after the Mac app it starts through was moved or deleted.
-  - **Removed at Radius:** an agent of this A-Pi's account that a A-Pi installed is uninstalled and shows off; one
+  - **Removed at Radius:** an agent of this A-Pi's account that an A-Pi installed is uninstalled and shows off; one
     installed by hand is left, the row says it was removed at Radius and offers its uninstall. Another account's agent
     is never touched.
   - The agent is read at the start, after each change and at every sync pass (about once a minute); its commands run
     one at a time, each with a time limit. Signing out leaves the agent running with its own grant. Windows has no
-    switch yet (its service, a scheduled task, is not validated), nor has a A-Pi without a a-pi-env daemon for its
+    switch yet (its service, a scheduled task, is not validated), nor has an A-Pi without a a-pi-env daemon for its
     computer.
 - **Port forwards** of This device through Radius need the A-Pi signed in and remote access on (the ports plugin); a
   Radius machine's forwards are its agent's.
@@ -161,7 +161,7 @@ return await api("mcp__radius"); // what Radius's tools are and how to call them
 - **Sessions on a deleted duplicate.** A Radius machine the sync made of This device's agent before it knew the agent
   goes; sessions located on it keep that location (same disk, same paths) and could move to This device.
 - **Windows:** the switch once a-pi-env's scheduled task is validated.
-- **Two Pis on one computer** (the Mac app and a dev server, say) each run This device's agent commands one at a time,
+- **Two A-Pis on one computer** (the Mac app and a dev server, say) each run This device's agent commands one at a time,
   but not one at a time with each other: both may run `a-pi-env install` at their start. a-pi-env should take a file lock
   around `install` and `uninstall`.
 

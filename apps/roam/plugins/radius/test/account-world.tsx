@@ -1,6 +1,6 @@
-// The Radius thing's Settings parts' page on the real server, for its component tests: the Pi signed in to the stand-in
+// The Radius thing's Settings parts' page on the real server, for its component tests: the A-Pi signed in to the stand-in
 // Radius of the file's server (`radius-fixture.ts`, `relay-fixture.ts`) or not, its Radius thing under a lock of the
-// device policy or not, read by the Pi's owner or by an Admin of Pi who is none; the part as its host holds it, and the
+// device policy or not, read by the A-Pi's owner or by an Admin of A-Pi who is none; the part as its host holds it, and the
 // calls the page made of the thing.
 
 import type { WorkspaceId } from "@danik-51/a-pi-roam/v1";
@@ -12,15 +12,15 @@ import { type Tree, worldPage } from "../../../test/world-page.tsx";
 import { RadiusAccountSettings } from "../account-settings.tsx";
 import { type AccountSwitch, RadiusAccount, type RadiusAccountId } from "../contract.ts";
 
-/** The Radius thing, in Pi. */
+/** The Radius thing, in A-Pi. */
 export type AccountAt = { readonly workspace: WorkspaceId; readonly thing: RadiusAccountId };
 
 /** How a case's page stands. */
 export type AccountOptions = Pick<ComponentPageOptions, "viewport" | "expectErrors"> & {
-	/** The Pi's owner, or an Admin of Pi who is none (`reader: "none"`: whose role `before` gives). */
+	/** The A-Pi's owner, or an Admin of A-Pi who is none (`reader: "none"`: whose role `before` gives). */
 	readonly owner: boolean;
 	readonly reader?: "none";
-	/** Signs the Pi in (none: signed out); then what the case has to be so before the page opens. */
+	/** Signs the A-Pi in (none: signed out); then what the case has to be so before the page opens. */
 	readonly signIn?: () => Promise<void>;
 	/** The account's switches a device policy locks, each to the value given. */
 	readonly locked?: { readonly [name in AccountSwitch]?: boolean };
@@ -53,7 +53,7 @@ export async function accountPage({ owner, reader, signIn, locked, before, ...op
 /** A part's route: none. */
 const NO_ROUTE = { value: undefined, inner: [], go: () => {}, replace: () => {} };
 
-/** The Radius thing's Settings part in Pi, held as its host holds it, editable unless `readOnly`. */
+/** The Radius thing's Settings part in A-Pi, held as its host holds it, editable unless `readOnly`. */
 export function AccountPart({ workspace, thing, readOnly = false }: AccountAt & { readonly readOnly?: boolean }) {
 	const hold = useThing(RadiusAccount, workspace, thing, []);
 	return hold.kind === "ready" ? (

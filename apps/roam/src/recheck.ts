@@ -4,7 +4,7 @@
 //
 // What it takes is the folder's scope on the rows judged now (`PluginRows.scopeOf` of the name it claims, else
 // `folderScope`, the folder alone): a name that moved to another folder since it was applied, two folders claiming it,
-// a copy the Pi's own shadows, or a folder no longer listed is refused with why, nothing built (a full Apply delivers
+// a copy the A-Pi's own shadows, or a folder no longer listed is refused with why, nothing built (a full Apply delivers
 // those). The scope's capture goes with the apply's context to the selection's hook (`captured-identity.ts`, as a
 // switch's does): the discovery it judges must give the same folders, else it is refused before anything is built and
 // Check again answers `moved`.
@@ -47,7 +47,7 @@ export async function recheck(key: PluginRowKey, loaded: Loaded, own: Context): 
 	try {
 		const rollout = await loaded.applying.applyOnly(
 			{ kind: "recheck", plugins: name === undefined ? [] : [name] },
-			// Chord names the plugins it asks about: a plugin's Chord name enters Pi Roam here.
+			// Chord names the plugins it asks about: a plugin's Chord name enters A-Pi Roam here.
 			(chord) => taken.has(chord as PluginPath),
 			withCaptured(captured.identity, own),
 		);

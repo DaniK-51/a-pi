@@ -1,10 +1,10 @@
 // The subagent tools kind's tools for the agents (`agent-tools.ts`) and the harness part that offers the subagent tools
 // (`worker.ts`), run by a real session's agents on a faux model (`testHarness`, with the subagents plugin's worker
-// facet). Each case starts from the same place (`fresh`): the session right below Pi, showing things, without subagent
-// tools of its own, Pi's switched on with `manage` on, its agents at the role the case names there. A session's own
-// agents (Editor of their session) read the subagent tools in effect (Pi's seeded ones, `config`) but may neither
-// switch them nor make their own (both need Admin for agents), each refused with its fix. Pi's switched off takes the
-// subagent tools away and on gives them back; Pi's `manage` off takes the kind's own tools away and refuses a call of
+// facet). Each case starts from the same place (`fresh`): the session right below A-Pi, showing things, without subagent
+// tools of its own, A-Pi's switched on with `manage` on, its agents at the role the case names there. A session's own
+// agents (Editor of their session) read the subagent tools in effect (A-Pi's seeded ones, `config`) but may neither
+// switch them nor make their own (both need Admin for agents), each refused with its fix. A-Pi's switched off takes the
+// subagent tools away and on gives them back; A-Pi's `manage` off takes the kind's own tools away and refuses a call of
 // one, on gives them back. Agents Admin of their session make their own there switched off: `in-effect`, the tools gone
 // at once; `switch` turns it back on, and switches `manage` alone; a make at a place off the session's path is
 // `elsewhere`, and starts from what is in effect there (left out: kept; given: its own).
@@ -135,7 +135,7 @@ describe("the subagent tools' tools", () => {
 		);
 	});
 
-	it("take the subagent tools away while Pi's is switched off, and give them back once on", async () => {
+	it("take the subagent tools away while A-Pi's is switched off, and give them back once on", async () => {
 		await fresh("editor");
 		await eventually(offered, (on) => on === true);
 		await switchPi(false);
@@ -144,7 +144,7 @@ describe("the subagent tools' tools", () => {
 		await eventually(offered, (on) => on === true);
 	});
 
-	it("lack the kind's own tools while Pi's `manage` is off, and refuse a call of them; on gives them back", async () => {
+	it("lack the kind's own tools while A-Pi's `manage` is off, and refuse a call of them; on gives them back", async () => {
 		await fresh("editor");
 		const thing = await seeded();
 		const all = ["pi__subagents__tools__config", "pi__subagents__tools__make", "pi__subagents__tools__switch"];
@@ -221,8 +221,8 @@ describe("the subagent tools' tools", () => {
 });
 
 /**
- * Puts the session back right below Pi, showing things, its agents at `role` there, without subagent tools of its own,
- * Pi's switched on with `manage` on.
+ * Puts the session back right below A-Pi, showing things, its agents at `role` there, without subagent tools of its own,
+ * A-Pi's switched on with `manage` on.
  */
 async function fresh(role: Role) {
 	const { parent } = (await store.workspace(h.workspace, context))!;
@@ -234,7 +234,7 @@ async function fresh(role: Role) {
 	await managePi(true);
 }
 
-/** Pi's seeded subagent tools, once made. */
+/** A-Pi's seeded subagent tools, once made. */
 async function seeded(): Promise<ThingId> {
 	const one = await t.host.get(OneThing, { kind: SubagentToolsKind.name }, context);
 	try {
@@ -244,7 +244,7 @@ async function seeded(): Promise<ThingId> {
 	}
 }
 
-/** Switches Pi's subagent tools on or off, as the machine's owner. */
+/** Switches A-Pi's subagent tools on or off, as the machine's owner. */
 async function switchPi(enabled: boolean): Promise<void> {
 	const thing = await seeded();
 	const { person, name } = await machineOwner(t, context);
@@ -256,7 +256,7 @@ async function switchPi(enabled: boolean): Promise<void> {
 	);
 }
 
-/** Switches `manage` of Pi's subagent tools on or off, as the machine's owner. */
+/** Switches `manage` of A-Pi's subagent tools on or off, as the machine's owner. */
 async function managePi(on: boolean): Promise<void> {
 	await manage(await seeded(), pi, on);
 }

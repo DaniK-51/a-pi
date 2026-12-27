@@ -58,7 +58,7 @@ const by = () => ({ kind: "person", person: owner.person }) as const;
 /** The session's agents as a party. */
 const agents = () => ({ kind: "agent", session: sessionOf(h.workspace) }) as const;
 
-/** A workspace right below Pi, made by the owner. */
+/** A workspace right below A-Pi, made by the owner. */
 const plain = (name: string) =>
 	t.host.root(
 		async (ctx) =>

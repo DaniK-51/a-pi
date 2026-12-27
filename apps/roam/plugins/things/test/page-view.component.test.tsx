@@ -25,7 +25,7 @@ import { useDrawingApp, useRoute } from "@danik-51/a-pi-roam/v1/web/kit";
 import { waitFor } from "@testing-library/dom";
 import { type ComponentProps, useEffect, useState } from "react";
 
-/** Pi, as the case's page has it (`opened`). */
+/** A-Pi, as the case's page has it (`opened`). */
 let pi: WorkspaceId;
 
 /** The address the page starts at; moves to it (the page keying its entry) change nothing. */
@@ -79,7 +79,7 @@ const gearWeb = defineFacet((_host, self) => {
 	});
 });
 
-/** The gear app: its gear (`[data-gear]`) opens Pi's Settings face; what it reads of the drawing app, kept. */
+/** The gear app: its gear (`[data-gear]`) opens A-Pi's Settings face; what it reads of the drawing app, kept. */
 function GearApp({ route }: AppProps<"main" | "settings">) {
 	const links = useLinks();
 	gearSeen.drawing.push(useDrawingApp());
@@ -157,7 +157,7 @@ function Flipping() {
 	return <Frame current={current} />;
 }
 
-/** Pi's owner's page in the probe app, at `address` (by default a piece the app can't read). */
+/** A-Pi's owner's page in the probe app, at `address` (by default a piece the app can't read). */
 function opened(address: () => string = start): Promise<ComponentPage> {
 	return componentPage({
 		as: "owner",

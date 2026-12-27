@@ -20,7 +20,7 @@ export const catalog = {
 		saved: "已儲存",
 		agentsFilesTitle: "AGENTS.md 檔案",
 		agentsFilesNote:
-			"Pi 會依序將檔案加入提示詞：每台機器的 ~/.config/pi 加入一次，接著是從上層資料夾一路到工作資料夾的檔案。",
+			"A-Pi 會依序將檔案加入提示詞：每台機器的 ~/.config/a-pi 加入一次，接著是從上層資料夾一路到工作資料夾的檔案。",
 		agentsFilesReading: "讀取中…",
 		agentsFilesNone: "此處沒有適用的 AGENTS.md 檔案。",
 		agentsFilesFailed: "無法讀取 AGENTS.md 檔案。",
@@ -29,7 +29,7 @@ export const catalog = {
 		agentsFilesNowhere: "此工作階段沒有使用任何機器。",
 		agentsFilesSession: "此工作階段的檔案",
 		agentsFilesNew: "新工作階段的檔案",
-		serverGlobal: "此 Pi 所在機器的家目錄",
+		serverGlobal: "此 A-Pi 所在機器的家目錄",
 		machineGlobal: "工作階段所在機器的家目錄",
 		workingFolder: "工作資料夾及其上層",
 		skillsTitle: "技能",

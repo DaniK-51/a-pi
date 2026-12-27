@@ -1,4 +1,4 @@
-// Pi Roam's page kit (`@danik-51/a-pi-roam/v1/web/kit`): what only the base's component implementations and the
+// A-Pi Roam's page kit (`@danik-51/a-pi-roam/v1/web/kit`): what only the base's component implementations and the
 // page host use, apart from the author's index (`/v1/web`). The things and chrome plugins implement the base's tokens
 // and the page host with it (the registries of kinds' pages, faces and headings and the face rule a replaced Settings
 // face decides by, `thingFaceOf`; the page host's parts; the view choices; the pickers' and the owners' lists; the

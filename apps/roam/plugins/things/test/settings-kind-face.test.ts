@@ -18,7 +18,7 @@ describe("a place's Settings face hosted", { skip: BROWSER_SKIP }, () => {
 	it("Inherit things off leaves out the rows from above; on, brings them back", async () => {
 		const w = await pageWorld({ as: "owner", plugins: [THINGS_PROBE] });
 		try {
-			const piPlan = await w.thing("Pi plan", { kind: DocumentKind.name, workspace: w.pi });
+			const piPlan = await w.thing("A-Pi plan", { kind: DocumentKind.name, workspace: w.pi });
 			await w.probe("settings-hosted");
 			const row = `[data-things-row="${piPlan}"]`;
 			const toggle = "[data-things-shows-things]";

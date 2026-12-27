@@ -153,22 +153,22 @@ export class TreeWrites {
 	}
 
 	/**
-	 * Pi, the root workspace, unless it exists: its line (workspace kind `pi.things.pi`, named "Root": agents and logs read
-	 * that name, people read "Global", names.md "The root on the page"), by the plugin. Answers Pi's id (a query in the
+	 * A-Pi, the root workspace, unless it exists: its line (workspace kind `pi.things.pi`, named "Root": agents and logs read
+	 * that name, people read "Global", names.md "The root on the page"), by the plugin. Answers A-Pi's id (a query in the
 	 * same write would not see the new line).
 	 */
 	async ensurePi(tx: Tx): Promise<WorkspaceId> {
 		const root = await this.root(tx);
 		if (root !== undefined) return root;
 		const by: Source = { kind: "plugin", plugin: THINGS_PLUGIN };
-		// Pi's id is made here, once per store.
+		// A-Pi's id is made here, once per store.
 		const workspace = uuidv7() as WorkspaceId;
 		const shows = { showsThings: true, private: false };
 		this.#putWorkspace(tx, { workspace, kind: Pi.name, name: ROOT_NAME, by, view: NO_VIEW }, undefined, shows);
 		return workspace;
 	}
 
-	/** Pi, the root workspace (none only before the store first opened). */
+	/** A-Pi, the root workspace (none only before the store first opened). */
 	async root(tx: Tx): Promise<WorkspaceId | undefined> {
 		const roots = query(Workspaces).where((w) => eq(w.parent, NO_PARENT));
 		return (await tx.page(this.#t.workspaces, roots, 1)).items[0]?.workspace;
@@ -204,7 +204,7 @@ export class TreeWrites {
 	}
 
 	/**
-	 * Cuts workspace `workspace`'s line (not Pi's; with `parent`, only while its line, live or archived, still names it)
+	 * Cuts workspace `workspace`'s line (not A-Pi's; with `parent`, only while its line, live or archived, still names it)
 	 * and keeps its removal due (`changes.cut`: its job starts with this commit): from this commit on its subtree gives
 	 * nothing; the rest is `clear`ed in the background. Answers why not instead, staging nothing: its write's check
 	 * refuses with it, after the caller's permission.
@@ -214,7 +214,7 @@ export class TreeWrites {
 		// Read at the write's turn (the store's line held from here through its commit): a move before it is seen.
 		if (parent !== undefined && line?.parent !== parent) return notWorkspaceBelow(workspace, parent);
 		if (line === undefined) return null;
-		if (line.parent === NO_PARENT) return invalid("args", "things: Pi is never removed");
+		if (line.parent === NO_PARENT) return invalid("args", "things: A-Pi is never removed");
 		tx.delete(this.#t.workspaces, { workspace });
 		changes.cut.push({ workspace, kind: line.kind, name: line.name });
 		// An archived one leaves the archive lists at and above its parent, and the pulses reading archived lines.
@@ -227,7 +227,7 @@ export class TreeWrites {
 
 	/**
 	 * Where each of `things` lives, read from disk (archived rows included: the caches hold live rows only): the
-	 * workspaces from Pi down to its own, for a check deciding whether a workspace holds it. A thing with no place is
+	 * workspaces from A-Pi down to its own, for a check deciding whether a workspace holds it. A thing with no place is
 	 * left out.
 	 */
 	async placesOf(
@@ -407,7 +407,7 @@ export class TreeWrites {
 	}
 
 	/**
-	 * `make` of a kind's seeded thing, fixed in Pi (target §8: no caller removes or moves it), unless `by`
+	 * `make` of a kind's seeded thing, fixed in A-Pi (target §8: no caller removes or moves it), unless `by`
 	 * made a thing of `made.kind` meanwhile: answers the thing that stands.
 	 */
 	async makeOne(tx: Tx, made: Made<ThingId>): Promise<ThingId> {
@@ -690,18 +690,18 @@ export function belowRefusal(info: KindInfo, holder: WorkspaceKindInfo | undefin
 }
 
 /**
- * Throws why workspace `made` may not be made (`TreeWrites.makeWorkspace`'s check): Pi is never made (the store's first
+ * Throws why workspace `made` may not be made (`TreeWrites.makeWorkspace`'s check): A-Pi is never made (the store's first
  * start makes it); its parent is live and holds workspaces (not a leaf, its kind registered).
  */
 export function makeWorkspaceRefusal(c: Reads, workspaceKind: TreeKinds["workspaceKind"], made: Made): void {
-	if (made.kind === Pi.name) throw invalid("args", "things: Pi is never made");
+	if (made.kind === Pi.name) throw invalid("args", "things: A-Pi is never made");
 	holdsRefusal(workspaceKind, mustBeLive(c, made.workspace));
 }
 
 /**
  * Throws why the move of `workspace`, right below `parent`, to right below `to` (`TreeWrites.moveWorkspace`), as the
  * write found it at its turn (`found`), may not run, over the caches through the commit step: `workspace` a live
- * workspace right below `parent` (never Pi), `to` live and not `workspace` nor below it, and holding workspaces
+ * workspace right below `parent` (never A-Pi), `to` live and not `workspace` nor below it, and holding workspaces
  * (`holdsRefusal`; a workspace of a kind no plugin registers now goes nowhere).
  * One right below `to` already is no refusal (nothing to do: a repeat).
  */
@@ -763,7 +763,7 @@ export function moveRefusal(c: Reads, kinds: TreeKinds, { workspace, from, thing
 	const row = c.things.get({ thing });
 	if (row === undefined || c.places.get({ thing })?.workspace !== from) throw notHere(thing, from);
 	if (row.fixed) throw fixedStays(thing);
-	// A kept thing stays in Pi, whoever moves it (server code too).
+	// A kept thing stays in A-Pi, whoever moves it (server code too).
 	const kept = keptFromColumns(row);
 	if (kept !== null) throw keptStays(thing, kept);
 	const line = mustBeLive(c, workspace);

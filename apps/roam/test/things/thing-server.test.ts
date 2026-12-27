@@ -589,7 +589,7 @@ describe("a workspace kind's `making`", () => {
 });
 
 describe("a kind implementing an interface", () => {
-	/** A world with the device interface's owner and both device kinds; a remote and a local device made in Pi. */
+	/** A world with the device interface's owner and both device kinds; a remote and a local device made in A-Pi. */
 	async function devices() {
 		await w.close(context);
 		w = await world(context, [DEVICES, REMOTE]);

@@ -1,4 +1,4 @@
-// A component test as a plugin's author runs it: from a plugin's folder outside the checkout, Pi Roam a package under its
+// A component test as a plugin's author runs it: from a plugin's folder outside the checkout, A-Pi Roam a package under its
 // `node_modules` as `npm pack` makes it, with the one command the docs name. The counter plugin's own test passes there,
 // and fails with its place once its view is broken. Skipped without `PI_ROAM_BROWSER_TESTS=1`.
 
@@ -22,7 +22,7 @@ describe("a component test in an author's plugin", { skip: BROWSER_SKIP, timeout
 		plugin = await mkdtemp(join(tmpdir(), "author-"));
 		await cp(COUNTER, plugin, { recursive: true });
 		await writeFile(join(plugin, "package.json"), JSON.stringify({ name: "counter", type: "module" }));
-		// What `npm install` gives the author: Pi Roam, and what it depends on beside it.
+		// What `npm install` gives the author: A-Pi Roam, and what it depends on beside it.
 		const modules = join(plugin, "node_modules");
 		await mkdir(join(modules, "@danik-51"), { recursive: true });
 		await symlink(await packed(), join(modules, "@danik-51", "a-pi-roam"), "junction");

@@ -1,4 +1,4 @@
-// The team plugin's page parts in a page of a real browser on a real Pi: New document's sheet starts fresh at each opening
+// The team plugin's page parts in a page of a real browser on a real A-Pi: New document's sheet starts fresh at each opening
 // and a make that answers after its sheet closed acts on no later opening; Invite makes one link per press and says why one
 // was refused; a team row's line holds nothing; the "may write" switch is changeable only where its own row gives Write; the
 // message of the day writes a text typed back to it while the write before is out.
@@ -144,7 +144,7 @@ function Motd({ workspace, motd }: { readonly workspace: WorkspaceId; readonly m
 describe("the message of the day", () => {
 	// Astra, ERNDL-1793 round 2: typed back to the text while the write before was out, the revert sent nothing.
 	it("writes a text typed back to the message while the write before is out (a revert)", async () => {
-		// The message is the Pi's one, seeded there: its owner may edit it.
+		// The message is the A-Pi's one, seeded there: its owner may edit it.
 		const page = await componentPage({ as: "owner" });
 		const { pi, things } = page;
 		const seeded = (await things.placesIn(pi)).find(({ kind }) => kind === MotdKind.name)!.thing as MotdId;

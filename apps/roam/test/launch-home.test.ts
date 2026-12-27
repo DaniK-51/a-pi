@@ -20,7 +20,7 @@ const WRITES_MARKER = [
 	"--",
 ];
 
-it("runs a launched Pi Roam with the case's own HOME: what it writes into its home lands there", async (t) => {
+it("runs a launched A-Pi Roam with the case's own HOME: what it writes into its home lands there", async (t) => {
 	const own = await mkdtemp(join(tmpdir(), "a-pi-roam-launch-home-"));
 	t.after(() => rm(own, { recursive: true, force: true }));
 	const env = await homeEnv(t);

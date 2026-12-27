@@ -6,7 +6,7 @@ import { arr, checkValue, int, lit, obj, oneOf, opt, type Static, str, union } f
 import { open } from "./radius-api.ts";
 
 /**
- * The host subprotocol this Pi offers, the only one: the relay picks the newest a host offers, Radius is a service
+ * The host subprotocol this A-Pi offers, the only one: the relay picks the newest a host offers, Radius is a service
  * that always speaks it, and one tier keeps one code path (credit for HTTP, a socket per WebSocket channel).
  */
 export const HOST_SUBPROTOCOL = "pi-server.host.v6";

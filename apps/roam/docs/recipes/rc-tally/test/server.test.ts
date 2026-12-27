@@ -63,7 +63,7 @@ describe("counting", () => {
 		const tally = await k.host.root(
 			async (ctx) => {
 				const pi = await ctx.get(Workspace, { workspace: k.pi });
-				await until(pi.state, () => pi.makeThing !== undefined, within("Make in Pi", ctx));
+				await until(pi.state, () => pi.makeThing !== undefined, within("Make in A-Pi", ctx));
 				const input = { start: 10 };
 				return (await pi.makeThing!({ kind: TallyKind.name, name: "Pushups", input }, ctx)).thing;
 			},
@@ -78,7 +78,7 @@ describe("counting", () => {
 
 describe("counting many at once, read at the place a tally is counted from", () => {
 	it("lets a place's Editor count many through it, and its Participant one at a time", async () => {
-		// A tally living at Pi, counted from a place below it: there everyone is at most a Participant on it.
+		// A tally living at A-Pi, counted from a place below it: there everyone is at most a Participant on it.
 		const tally = await k.thingIn(k.pi);
 		const place = await k.workspace(ids.session("s1"));
 		const anna = await k.person("Anna", place);

@@ -155,7 +155,7 @@ async function tipShows(page: OpenedPage, path: string): Promise<void> {
 	);
 }
 
-/** A project the owner made in Pi working in `folder` of This device. */
+/** A project the owner made in A-Pi working in `folder` of This device. */
 async function madeProject(page: OpenedPage, folder: string): Promise<WorkspaceId> {
 	const { host, home } = page.server;
 	return await host.root(async (ctx) => {
@@ -172,7 +172,7 @@ async function madeProject(page: OpenedPage, folder: string): Promise<WorkspaceI
 	}, context);
 }
 
-/** A session the owner made in Pi at `folder` of This device: its folder is their recent one there. */
+/** A session the owner made in A-Pi at `folder` of This device: its folder is their recent one there. */
 async function madeAt(page: OpenedPage, folder: string): Promise<void> {
 	const { host, home } = page.server;
 	await host.root(async (ctx) => {

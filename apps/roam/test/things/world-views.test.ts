@@ -198,7 +198,7 @@ function specs(): Map<string, ViewSpec> {
 /** The key of a row a view holds. */
 const keyOfRef = (ref: Ref) => (isThing(ref) ? `${ref.thing}@${ref.workspace}` : ref.workspace);
 
-/** A world: Pi › Coding › four projects, four persons (one the owner), the team group (Ada, Bo) put into Coding. */
+/** A world: A-Pi › Coding › four projects, four persons (one the owner), the team group (Ada, Bo) put into Coding. */
 async function setUp(t: TestContext, kinds = KINDS) {
 	const p = await probe(t, kinds, START);
 	const { write, put, tables } = p;
@@ -215,7 +215,7 @@ async function setUp(t: TestContext, kinds = KINDS) {
 				madeByKey: sourceKey({ kind: "plugin", plugin: ids.plugin("test.maker") }),
 			});
 		}
-		// The owner's Admin row at Pi, as the store writes it with the owner flag.
+		// The owner's Admin row at A-Pi, as the store writes it with the owner flag.
 		put.role(tx, ids.workspace("pi"), { kind: "person", person: ids.person("owner") }, "admin");
 		tx.put(tables.groups, {
 			group: ids.group("team"),
@@ -559,7 +559,7 @@ describe("the views against a fresh build and the reference", () => {
 						tx.deleteWhere(tables.roles, (r) => eq(r.at, board.thing));
 					});
 				},
-				// A person made an owner, with their Admin row at Pi, or no longer (as the store's `setOwner` writes them).
+				// A person made an owner, with their Admin row at A-Pi, or no longer (as the store's `setOwner` writes them).
 				() => {
 					const person = pick(PERSONS.filter((each) => each !== "owner"));
 					const party = { kind: "person", person } as const;
@@ -1577,7 +1577,7 @@ describe("views, counted", () => {
 		const view = world.views.open("places-cy", specs().get("places-cy")!);
 		const key = () => view.project(view.rows.find((ref) => keyOfRef(ref) === "s0")!).g;
 		assert.equal(key(), ["coding", "project one"].join("\u0001"));
-		// Cy's None row at p1 (she comes from Pi): present in s0 alone (her own row there), which stands in Coding now.
+		// Cy's None row at p1 (she comes from A-Pi): present in s0 alone (her own row there), which stands in Coding now.
 		await write((tx) => put.role(tx, ids.workspace("p1"), { kind: "person", person: ids.person("cy") }, "none"));
 		assert.equal(key(), "coding");
 		assert.ok(world.views.held().paths > 0);
@@ -2102,7 +2102,7 @@ describe("a children list's level and its rows (Astra, round 1)", () => {
 		await write((tx) => {
 			put.line(tx, ids.workspace("pi"));
 			tx.put(tables.persons, ann);
-			// The owner's Admin row at Pi, as the store writes it with the owner flag.
+			// The owner's Admin row at A-Pi, as the store writes it with the owner flag.
 			put.role(tx, ids.workspace("pi"), asker, "admin");
 		});
 		for (let batch = 0; batch < 10; batch++) {
@@ -2133,7 +2133,7 @@ describe("a children list's level and its rows (Astra, round 1)", () => {
 		await write((tx) => {
 			put.line(tx, ids.workspace("pi"));
 			tx.put(tables.persons, ann);
-			// The owner's Admin row at Pi, as the store writes it with the owner flag.
+			// The owner's Admin row at A-Pi, as the store writes it with the owner flag.
 			put.role(tx, ids.workspace("pi"), asker, "admin");
 			for (let i = 0; i < 12; i++) {
 				put.line(tx, ids.workspace(`p${i}`), ids.workspace("pi"));
@@ -2163,7 +2163,7 @@ describe("a children list's level and its rows (Astra, round 1)", () => {
 			put.line(tx, ids.workspace("pi"));
 			put.line(tx, ids.workspace("a"), ids.workspace("pi"));
 			tx.put(tables.persons, ann);
-			// The owner's Admin row at Pi, as the store writes it with the owner flag.
+			// The owner's Admin row at A-Pi, as the store writes it with the owner flag.
 			put.role(tx, ids.workspace("pi"), asker, "admin");
 		});
 		let told = 0;
@@ -2189,7 +2189,7 @@ describe("a children list's level and its rows (Astra, round 1)", () => {
 			put.line(tx, ids.workspace("project"), ids.workspace("pi"), { kind: ids.kind("absent.project") });
 			put.line(tx, ids.workspace("notes"), ids.workspace("project"));
 			tx.put(tables.persons, ann);
-			// The owner's Admin row at Pi, as the store writes it with the owner flag.
+			// The owner's Admin row at A-Pi, as the store writes it with the owner flag.
 			put.role(tx, ids.workspace("pi"), asker, "admin");
 		});
 		const level = async (workspace: WorkspaceId) => {

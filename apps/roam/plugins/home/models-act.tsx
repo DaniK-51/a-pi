@@ -1,6 +1,6 @@
 // The returning Home's act's rows (`ModelsRows`): the first run's act once a provider reaches new sessions, in the
 // place of its Session defaults: Models (each provider with its mark and its models' count; Session defaults' model, opening its rows with a way back; Add provider, a row as the choice's All
-// model providers), and Radius's rows under it while the Pi is signed in to Radius. Its rows are Home's value rows, the
+// model providers), and Radius's rows under it while the A-Pi is signed in to Radius. Its rows are Home's value rows, the
 // provider choice's rows (value-rows.module.css).
 
 import type { ThingId, WorkspaceId } from "@danik-51/a-pi-roam/v1";

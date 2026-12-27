@@ -5,7 +5,7 @@
 // contract's, so other plugins name it too) and registers it from its web facet with `command(self, Command)`: the
 // page's registry `Commands` keeps one per id, the first in plugin order, and reports a second and a default key that
 // doesn't parse. Everything names a command by its id: each plugin bundles its own copy of a contract, so two copies of
-// one command are two objects. Which keys run a command is its defaults, changed by the Pi's `keybindings.json` and
+// one command are two objects. Which keys run a command is its defaults, changed by the A-Pi's `keybindings.json` and
 // then by the person's preference (`KeyRules`, the commands plugin's contribution; `key-bindings.ts` applies them). The
 // commands plugin also gets the pages handlers answer (`CommandMenu`) and every press's decision while it logs them
 // (`KeyLog`). Browser only.
@@ -88,7 +88,7 @@ export type KeyChange = { readonly add?: readonly AddedKey[]; readonly remove?: 
 
 /**
  * The key changes in effect, per command id: the device policy's file's, applied to the plugins' defaults, then the
- * Pi's file's, then the person's.
+ * A-Pi's file's, then the person's.
  */
 export type KeyRulesValue = {
 	readonly admin: ReadonlyMap<string, KeyChange>;
@@ -118,7 +118,7 @@ export const Commands = defineRegistry<readonly Command<unknown>[], DeclaredComm
 });
 
 /**
- * The key changes in effect (the device policy's file, the Pi's and the person's preference), as the commands plugin
+ * The key changes in effect (the device policy's file, the A-Pi's and the person's preference), as the commands plugin
  * merges them: the first contribution; none, the plugins' defaults alone. Served by the base's page facet.
  */
 export const KeyRules = defineRegistry<KeyRulesValue, KeyRulesValue | undefined>("pi.key-rules", { version: 1 });

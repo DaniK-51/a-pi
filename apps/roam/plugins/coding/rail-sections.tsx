@@ -4,7 +4,7 @@
 // holding what it draws, so a fold unmounts it and lets go of it; what opens below a row is nested one step (`Nested`:
 // its rows indent by their own padding, so their fills span the rail's width). A level leaves out the reader's pinned
 // sessions while the Pinned section shows them (`rail-pinned.tsx`). A level's things (things on) follow its places at
-// its rows' indent (Pi's under its label, "Global"); an open place with nothing to show says so there (where its
+// its rows' indent (A-Pi's under its label, "Global"); an open place with nothing to show says so there (where its
 // sessions all show in Pinned: how many). Every fold that is no place's (the root's Archive, a group of things, the
 // inherited and the disabled things) is one `FoldLine`, which toggles; every fold is kept per person on this device
 // (`rail-folds.ts`). `FoldLine` uses Elanor's Button on the rail's grid. The `SideNavigation` collapsible puts all it
@@ -489,7 +489,7 @@ function LevelThingsGroup({
 		>
 			{atRoot ? (
 				<SideNavigation.GroupLabel className={styles.groupLabel} data-coding-things-label="" id={label}>
-					{/* Pi, the top of every path: its one word (names.md, "The root on the page"). */}
+					{/* A-Pi, the top of every path: its one word (names.md, "The root on the page"). */}
 					{root}
 				</SideNavigation.GroupLabel>
 			) : null}

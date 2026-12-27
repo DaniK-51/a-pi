@@ -45,20 +45,20 @@ import { codingManage, useRailExit } from "./settings-route.tsx";
 import { SplitScreen } from "./split-screen.tsx";
 import { Start, StartOpener } from "./start.tsx";
 
-/** What the app reads of Pi at home: its id. */
+/** What the app reads of A-Pi at home: its id. */
 const INFO = ["info"] as const;
 
 /** The coding app: its frame with the rail and the main area by focus (see the file's head). */
 export function CodingAppView({ root, path, focus, route }: AppProps<CodingRoute>) {
-	// Pi's id, for an app named at home (no path): Pi is held by the page's chrome anyway, so no wave of its own; its
-	// info is read only there (it changes with Pi's activity).
+	// A-Pi's id, for an app named at home (no path): A-Pi is held by the page's chrome anyway, so no wave of its own; its
+	// info is read only there (it changes with A-Pi's activity).
 	const home = root === null && path.length === 0;
 	const pi = useWorkspace(home ? PI_WORKSPACE : undefined, INFO);
 	const piId = pi.kind === "ready" ? pi.held.data.info.workspace : undefined;
 	const railRoot = root ?? path[0]?.workspace ?? piId;
 	// Going up to Global can change the rail's root. The return from Settings belongs to the app, not the rail.
 	const main = useMainArea(railRoot, path, focus, route);
-	// At home with Pi's hold refused or failed: said, never a blank screen.
+	// At home with A-Pi's hold refused or failed: said, never a blank screen.
 	if (pi.kind === "unavailable")
 		return (
 			<BelowTitleRow>
@@ -203,7 +203,7 @@ function useMainArea(
 		(focus === null || focus.kind === "workspace" || focus.kind === "thing")
 	) {
 		const target = focus ?? { kind: "workspace", workspace: root };
-		// At home the path is empty and the app's root is Pi.
+		// At home the path is empty and the app's root is A-Pi.
 		const atGlobal = path.length === 0 || last?.kind === Pi.name;
 		const detail = atGlobal && !narrow && kind === "settings" && target.kind === "thing" ? target : undefined;
 		const overview = detail === undefined ? target : { kind: "workspace" as const, workspace: detail.workspace };

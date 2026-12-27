@@ -238,7 +238,7 @@ export class PeopleWrites {
 	/**
 	 * The machine's owner, the person the `owner` mark names: found, or made now at the store's first start, named after
 	 * the machine's user `user` (capitalised; "Owner" for an empty one; people rename it), with the owner flag, and
-	 * marked (the owner link signs in as them; their Admin row at Pi is the store's, written in the same transaction).
+	 * marked (the owner link signs in as them; their Admin row at A-Pi is the store's, written in the same transaction).
 	 */
 	async ensureOwner(tx: Tx, user: string): Promise<{ readonly kind: "found" | "made"; readonly person: PersonId }> {
 		const marked = await tx.get(this.#t.owner, { mark: "owner" });
@@ -252,7 +252,7 @@ export class PeopleWrites {
 
 	/**
 	 * Gives person `person` the owner flag or takes it (`AllPeople.setOwner`, target §10); answers whether it changed
-	 * (their row at Pi goes with it: the store's).
+	 * (their row at A-Pi goes with it: the store's).
 	 */
 	async setOwner(tx: Tx, { person, owner }: { person: PersonId; owner: boolean }): Promise<boolean> {
 		const row = await tx.get(this.#t.persons, { person });
@@ -380,7 +380,7 @@ export function addToGroupRefusal(
 /**
  * Throws unless person `person` exists in `c`, and for taking the owner flag (`owner: false`), unless they are not the
  * machine's owner `machineOwner` (`machineOwnerStays`): the owner link signs in as them, so they stay an owner, and
- * since no owner is removed from the Pi there is always one (`AllPeople.setOwner`'s check, target §10).
+ * since no owner is removed from the A-Pi there is always one (`AllPeople.setOwner`'s check, target §10).
  */
 export function setOwnerRefusal(
 	c: Pick<Reads, "persons">,
@@ -405,7 +405,7 @@ export function removableRefusal(c: Pick<Reads, "persons">, { person }: { readon
 	requireLocallyManaged(row.madeByKey);
 }
 
-/** Bulk revocation is for roster-created people whose identity is managed outside Pi. */
+/** Bulk revocation is for roster-created people whose identity is managed outside A-Pi. */
 export function revokeDirectAccessRefusal(c: Pick<Reads, "persons">, person: PersonId): void {
 	if (enrollmentPlugin(nonOwnerPerson(c, person).madeByKey) === undefined)
 		throw invalid("args", "things: a roster does not manage this person", {

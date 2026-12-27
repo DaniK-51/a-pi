@@ -1,6 +1,6 @@
 // The probe's contracts: what the tests drive a session's worker with (`Probe`), and the answers the agents probe
 // serves as `SessionAccess` (`ProbeAgents`), which the route to session workers holds before it admits a caller (the
-// sessions plugin serves `SessionAccess` in a Pi; a test loads the agents probe in its place).
+// sessions plugin serves `SessionAccess` in an A-Pi; a test loads the agents probe in its place).
 
 import { arr, bool, CallerKey, method, num, obj, queries, Session, SessionId, str } from "@danik-51/a-pi-roam/v1";
 import { probePlugin } from "./plugin.ts";

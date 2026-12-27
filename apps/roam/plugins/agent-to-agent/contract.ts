@@ -1,5 +1,5 @@
 // The agent to agent kind (`pi.agent-to-agent.messages`, "Agent to agent"): one of the agent tools, one per place (the
-// nearest applies), seeded in Pi. Its thing in effect makes a network: a session's main agent may start with (send to,
+// nearest applies), seeded in A-Pi. Its thing in effect makes a network: a session's main agent may start with (send to,
 // read the answers of, stop) another session whose thing in effect is the same thing and whose inbox is open, or any
 // session with a thing in effect where its agents are Admin; each message it sent gives the receiver one send back.
 // The kind's methods are the broker: the server decides each call by those rules for the calling session's agents

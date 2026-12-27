@@ -1,4 +1,4 @@
-// The server's own store backed up (`server-backup.ts`), plugin tier with a folder target: its outbox off until the Pi
+// The server's own store backed up (`server-backup.ts`), plugin tier with a folder target: its outbox off until the A-Pi
 // is backed up, then on; its slots at the target as `server-<device id>`, its status in memory (the owner's
 // `server`); its upload writes nothing to the store it uploads; and the index first: a session's slot begins
 // only once the server store's pending commits went up.
@@ -28,7 +28,7 @@ async function serverStore({ t }: BackupWorld) {
 	return (await t.host.registry(ServerRuntime, context)).value.store;
 }
 
-/** Turns the Pi's backup on, as the owner. */
+/** Turns the A-Pi's backup on, as the owner. */
 const backUp = (world: BackupWorld) => setEnabled(world, true);
 
 /** The server store's name at the target: `server-<device id>`. */
@@ -59,7 +59,7 @@ async function syncedHead({ dataDir }: BackupWorld, target: string, name: string
 }
 
 describe("the server store's backup", () => {
-	it("turns its outbox on once the Pi is backed up", async () => {
+	it("turns its outbox on once the A-Pi is backed up", async () => {
 		await withBackup(async (world) => {
 			const store = await serverStore(world);
 			assert.equal(store.outbox, undefined);

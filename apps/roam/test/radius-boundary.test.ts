@@ -1,6 +1,6 @@
 // Radius lives in the Radius plugin alone (`docs/radius-sharing.md`, "Where the code lives"): the base, the things
 // layer, the sign-in plugin and the things plugin offer general points (`PublicAddresses`, `RelayedIdentities`) and
-// never name Radius, so a Pi without the Radius plugin behaves as without this work, and another relay uses the same
+// never name Radius, so an A-Pi without the Radius plugin behaves as without this work, and another relay uses the same
 // points. The base files that named Radius for features of their own before (`KNOWN`: the restore command's
 // `--radius`, `pi.json`'s refused pin, the Radius gateway's address, the framing shell, their variables' old names) are
 // listed on purpose; a new mention anywhere else fails until it is listed too. Any spelling counts (`isRadiusOwner`,

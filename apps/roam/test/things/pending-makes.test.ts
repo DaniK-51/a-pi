@@ -63,7 +63,7 @@ let w: World;
 let store: Reference<typeof ThingsStore>;
 let pi: WorkspaceId;
 
-/** The things store and Pi of `on`. */
+/** The things store and A-Pi of `on`. */
 async function open(on: World): Promise<void> {
 	w = on;
 	store = await w.host.get(ThingsStore, {}, context);
@@ -94,7 +94,7 @@ async function restart(t: TestContext, more: Parameters<typeof world>[1] = []): 
 	w = second;
 }
 
-/** A seeded thing made in Pi by server code. */
+/** A seeded thing made in A-Pi by server code. */
 const seeded = (text = "") =>
 	store.make({ kind: Seeded.name, name: "s", workspace: pi, input: { text }, by: BY }, context);
 
@@ -972,7 +972,7 @@ describe("a workspace kind's `made`", () => {
 	});
 	/**
 	 * A world whose workspace kind's `made` heeds its signal at once, then holds a resource until `close` opens (an
-	 * outstanding call); answers A (of that kind) and B (plain), both in Pi, and when the hook was told.
+	 * outstanding call); answers A (of that kind) and B (plain), both in A-Pi, and when the hook was told.
 	 */
 	async function closingWorld(close: Promise<void>) {
 		const started = Promise.withResolvers<void>();

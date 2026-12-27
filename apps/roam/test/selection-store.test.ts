@@ -131,7 +131,7 @@ describe("readSelectionStore over a store the base wrote", () => {
 		});
 	});
 
-	it("a store without the selection store's tables (a Pi's store from before them) reads empty", async () => {
+	it("a store without the selection store's tables (an A-Pi's store from before them) reads empty", async () => {
 		await inStore(async (file) => {
 			await on(
 				file,

@@ -1,4 +1,4 @@
-// The host link's relayed identities (`remote-identities.ts`, over `remote-mark.ts`) on Pi Roam's real server against a
+// The host link's relayed identities (`remote-identities.ts`, over `remote-mark.ts`) on A-Pi Roam's real server against a
 // fake relay (`remote-world.ts`), through the sign-in plugin's route for them (`/_pi-roam/sign-in/radius/`): a relayed
 // visit signs the owner in (its page, then its post), also at the route's old address Radius's shell still opens
 // (`/_p4/sign-in/radius/`); a Radius user signs in as the person with their roster identity
@@ -6,7 +6,7 @@
 // forwarded without the secret. A token is honoured only under the identity it was issued to (Rule 2), and signing out
 // through the relay names where the page leaves to. Signing in as the owner does not take over a roster member's
 // identity or erase their direct grants. The owner's `/chord` link ends when the host link drops.
-// A link followed without an account: the invite page and its post reach Pi Roam under the join prefix as an anonymous
+// A link followed without an account: the invite page and its post reach A-Pi Roam under the join prefix as an anonymous
 // joiner (nothing else does); the post that signs a newcomer in admits its own channel's id (`x-radius-admit`), never
 // the page's or the asking post's; the guest of that admission is signed in by the token, another guest is not; the
 // access report names the admission while its sign-in lives; once it ended the route makes no sign-in of it again.
@@ -50,7 +50,7 @@ beforeEach(async () => {
 
 afterEach(() => w?.close());
 
-/** A Radius user of the Pi's organization, as the relay names a channel's principal. */
+/** A Radius user of the A-Pi's organization, as the relay names a channel's principal. */
 const USER = { kind: "user", id: "usr_4mB9xQ", organization_id: ORGANIZATION } as const;
 
 /** A channel opened by `USER`. */
@@ -66,13 +66,13 @@ function json(answer: HttpAnswer): unknown {
 	return JSON.parse(answer.kind === "response" ? answer.body.toString("utf8") : "null");
 }
 
-/** The answer's status (`undefined`: the Pi closed the channel). */
+/** The answer's status (`undefined`: the A-Pi closed the channel). */
 function status(answer: HttpAnswer): number | undefined {
 	return answer.kind === "response" ? answer.status : undefined;
 }
 
 /**
- * Enrolls `USER` with their roster identity (the fake gateway's provider), with a viewer role on the Pi when `role`.
+ * Enrolls `USER` with their roster identity (the fake gateway's provider), with a viewer role on the A-Pi when `role`.
  * In a scope of its own: the plugin's roster sync of the organization would take them out again.
  */
 async function enrollUser(role: boolean): Promise<PersonId> {
@@ -92,7 +92,7 @@ async function enrollUser(role: boolean): Promise<PersonId> {
 	return identity;
 }
 
-/** A link to Pi for any number of uses, giving a viewer role, made by the owner: its token. */
+/** A link to A-Pi for any number of uses, giving a viewer role, made by the owner: its token. */
 async function link(): Promise<string> {
 	const store = await thingsStore(w.t.host, context);
 	const by = { kind: "person", person: (await machineOwner(w.t, context)).person } as const;
@@ -348,7 +348,7 @@ describe("the sign-in through Radius", () => {
 		assert.ok(whileConnected.kind === "signed-in");
 		assert.equal(whileConnected.person, enrolled.person, "the owner's POST does not take over the roster identity");
 
-		// The account stopped connecting the Pi, so the next verified roster includes it again.
+		// The account stopped connecting the A-Pi, so the next verified roster includes it again.
 		await flow.syncPeople(snapshot, context);
 		assert.equal((await store.person(enrolled.person, context))?.name, member.name, "the roster person stays");
 		assert.deepEqual(await store.rolesOf(party, context), grants, "the roster person's direct grant stays");
@@ -387,7 +387,7 @@ describe("the sign-in through Radius", () => {
 		const token = await relayedSignIn();
 		const client = createHost<PiRoamPrincipal>({ onError: (error) => console.error(error) });
 		try {
-			// The subprotocols the page's link offers: Pi Roam's, then its sign-in's token.
+			// The subprotocols the page's link offers: A-Pi Roam's, then its sign-in's token.
 			const answer = await w.relay.socket("/chord", [
 				["Origin", PUBLIC_ORIGIN],
 				["Sec-WebSocket-Protocol", `${LINK_PROTOCOL}, ${TOKEN_PROTOCOL}${token}`],
@@ -404,7 +404,7 @@ describe("the sign-in through Radius", () => {
 			const held = w.t.host.references(Me);
 			assert.equal((await until(held, (all) => all.length === 1, within("the hold", context))).length, 1);
 			w.relay.drop();
-			await until(held, (all) => all.length === 0, within("the link's end on Pi Roam", context));
+			await until(held, (all) => all.length === 0, within("the link's end on A-Pi Roam", context));
 		} finally {
 			await named(client.close(context), "the client's close");
 		}

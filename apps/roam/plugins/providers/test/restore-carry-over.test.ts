@@ -2,8 +2,8 @@
 // carry-over registry served by the test: the export carries every login whose credential can be read (its name,
 // provider type and credential), nothing with none; the apply puts a login into the model provider of its type whose
 // credential can't be used (its id works again), leaves one that holds it as it is (so a second run changes nothing),
-// and makes a new model provider in Pi for a login with no such provider, never replacing a working one with another
-// credential; two logins of the same key get one each. Only Pi's own model providers count: a project's is neither
+// and makes a new model provider in A-Pi for a login with no such provider, never replacing a working one with another
+// credential; two logins of the same key get one each. Only A-Pi's own model providers count: a project's is neither
 // carried nor replaced.
 
 import assert from "node:assert/strict";
@@ -68,12 +68,12 @@ const providers = () =>
 		return new Map(logins.map(({ provider, credential }) => [provider, credential]));
 	});
 
-/** Drops every secret of model provider `provider`: its credential can't be read, as on a restored Pi. */
+/** Drops every secret of model provider `provider`: its credential can't be read, as on a restored A-Pi. */
 const unreadable = (provider: ThingId) =>
 	asServer(async (ctx) => (await ctx.get(Secrets, {})).keepOnly({ thing: provider }, ctx));
 
 /**
- * The owner makes a model provider of `Kind` named `name` in `workspace` (Pi) with API key `key` (a credential as
+ * The owner makes a model provider of `Kind` named `name` in `workspace` (A-Pi) with API key `key` (a credential as
  * given).
  */
 async function made(
@@ -121,7 +121,7 @@ describe("the export", () => {
 		]);
 	});
 
-	it("carries only Pi's own model providers, never a private project's", async () => {
+	it("carries only A-Pi's own model providers, never a private project's", async () => {
 		const project = await s.workspace("Private project");
 		await s.things.setPrivate({ workspace: project, private: true }, context);
 		await made(Anthropic, "Project key", "sk-project", project);
@@ -161,7 +161,7 @@ describe("the apply", () => {
 		assert.equal(await apiKeyOf(restored), "sk-same");
 	});
 
-	it("leaves a private project's model provider alone, even one that can't be used: Pi gets its own", async () => {
+	it("leaves a private project's model provider alone, even one that can't be used: A-Pi gets its own", async () => {
 		const project = await s.workspace("Private project");
 		await s.things.setPrivate({ workspace: project, private: true }, context);
 		const theirs = await made(Anthropic, "Project key", "sk-carried", project);
@@ -169,13 +169,13 @@ describe("the apply", () => {
 		await unreadable(broken);
 		await asServer(async (ctx) => (await carryOver()).apply(carried("sk-carried"), ctx));
 		const after = storedProviderIds(s.w).filter((provider) => provider !== theirs && provider !== broken);
-		assert.equal(after.length, 1, "a model provider is made in Pi");
+		assert.equal(after.length, 1, "a model provider is made in A-Pi");
 		assert.equal(await apiKeyOf(after[0]!), "sk-carried");
 		const where = await asServer(async (ctx) => (await carryOver()).exported(ctx));
 		assert.deepEqual(
 			(where as { provider: ProviderId }[]).map(({ provider }) => provider),
 			after,
-			"it is Pi's, not the project's",
+			"it is A-Pi's, not the project's",
 		);
 	});
 
@@ -258,7 +258,7 @@ describe("the apply", () => {
 		assert.equal((await providers()).size, 2, "a second run finds each held");
 	});
 
-	it("makes a model provider in Pi for a login with none of its type to take it, never replacing a working one", async () => {
+	it("makes a model provider in A-Pi for a login with none of its type to take it, never replacing a working one", async () => {
 		const working = await made(Anthropic, "Working key", "sk-working");
 		const apply = () => asServer(async (ctx) => (await carryOver()).apply(carried("sk-carried"), ctx));
 		await apply();
@@ -268,7 +268,7 @@ describe("the apply", () => {
 		const [added] = [...after.keys()].filter((provider) => provider !== working);
 		assert.equal(await apiKeyOf(added!), "sk-carried");
 		const name = await asServer(async (ctx) => (await ctx.get(Things, {})).nameOf({ thing: added! }, ctx));
-		assert.equal(name, "First start key", "named as on the new Pi");
+		assert.equal(name, "First start key", "named as on the new A-Pi");
 		await apply();
 		assert.equal((await providers()).size, 2, "a second run makes none");
 	});

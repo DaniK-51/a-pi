@@ -1,6 +1,6 @@
 // A workspace's Settings face groups its rows (`workspace-settings.tsx`, target §20 "Workspace Settings") in a
 // browser, at both widths: kinds implementing an interface with a heading are one group under it (the add sheet's
-// rule), "Machines N" for This device and boxes of a test machine kind at Pi, folding open in place to all of them a
+// rule), "Machines N" for This device and boxes of a test machine kind at A-Pi, folding open in place to all of them a
 // step in (each with its kind; no sheet), a pick's ⋯ opening the thing's sheet; one group across places, with the origin
 // only on each inherited item. An override kind shows the one in effect by the one rule (`overrideStateOf`), and the one
 // living here that a manager isn't let in on beside it, marked not in effect. The fold's rules in a component test:

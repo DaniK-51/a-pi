@@ -13,7 +13,7 @@ import { matchingPlaces, type Place, placesOf } from "../workspace-web.ts";
 const PI = ids.workspace("pi");
 const PROJECT = ids.kind("pi.coding.project");
 
-/** A place row `workspace` named `name` of `kind`, below the places `above` (Pi first). */
+/** A place row `workspace` named `name` of `kind`, below the places `above` (A-Pi first). */
 const row = (
 	workspace: string,
 	name: string,

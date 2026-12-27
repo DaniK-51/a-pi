@@ -1,6 +1,6 @@
 // The first run's ask for remote access (`radius-rows.tsx`, `RemoteOffer`) on the real server, signed in to a stand-in
-// Radius's sign-in side (`test/radius-stand-in.ts`): a fresh Pi's owner on Home's first run, the Pi signed in to Radius
-// while the provider choice shows, gets the Connected act with Radius's models and, under them, opening this Pi from
+// Radius's sign-in side (`test/radius-stand-in.ts`): a fresh A-Pi's owner on Home's first run, the A-Pi signed in to Radius
+// while the provider choice shows, gets the Connected act with Radius's models and, under them, opening this A-Pi from
 // anywhere, off; a press on its row turns remote access on, at both widths (a phone's sheet takes a press on a bare
 // switch for a swipe). The switch's calls and states: the component tests' (`radius-rows.component.test.tsx`).
 
@@ -67,7 +67,7 @@ describe("the first run's ask for remote access", { skip: BROWSER_SKIP }, () => 
 		["desktop", DESKTOP],
 		["phone", PHONE],
 	] as const) {
-		it(`asks under Radius's models once the Pi signed in to Radius, and turns remote access on (${width})`, async () => {
+		it(`asks under Radius's models once the A-Pi signed in to Radius, and turns remote access on (${width})`, async () => {
 			const page = await openPage(
 				{
 					plugins: [],
@@ -85,7 +85,7 @@ describe("the first run's ask for remote access", { skip: BROWSER_SKIP }, () => 
 				const { browser } = page;
 				await openHome(page);
 				await browser.wait(present(`[data-act="choose"] [data-provider="radius"]`));
-				// The Pi signed in to Radius while the choice shows: Radius's models land, the act becomes Connected.
+				// The A-Pi signed in to Radius while the choice shows: Radius's models land, the act becomes Connected.
 				await signInRadius(page.server.host, context);
 				await browser.wait(seen(SWITCH));
 				await browser.wait(STILL);

@@ -86,7 +86,7 @@ function contributor(type: RequestType): PluginFacet<PiRoamPrincipal> {
 	return { name: "test.inbox", facet: defineFacet((_host, self) => serveRequestTypes(self, [type])) };
 }
 
-// The sessions plugin looks for runners as Pi Roam serves them; the test host has none.
+// The sessions plugin looks for runners as A-Pi Roam serves them; the test host has none.
 const NO_WORKERS: PluginFacet<PiRoamPrincipal> = {
 	name: "test.no-workers",
 	facet: defineFacet((host) => {
@@ -394,7 +394,7 @@ test("the actionable cursor skips newer ineligible memberships and walks exactly
 
 test("losing only transcript read hides the Inbox link; demotion in the asking place changes count", async (t) => {
 	const sessions = await pluginFacet(builtInPlugin("sessions"), "server", context);
-	// Sessions contributes to files (`PlaceFolders`): a real Pi always has files with sessions.
+	// Sessions contributes to files (`PlaceFolders`): a real A-Pi always has files with sessions.
 	const files = await pluginFacet(builtInPlugin("files"), "server", context);
 	const { ana, store, pi, place, reopen } = await setup(t, [NO_WORKERS, files, sessions]);
 	const party = { kind: "person", person: ana.person } as const;

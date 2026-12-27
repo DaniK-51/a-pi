@@ -1,4 +1,4 @@
-// A Pi's server store restored from a sync remote into a new data directory, pulled as the backup plugin's restore
+// An A-Pi's server store restored from a sync remote into a new data directory, pulled as the backup plugin's restore
 // pulls it (`plugins/backup/restore.ts`): the server store only, no key file and no session store, for a built-in
 // plugin's test of what a restored store brings back (the secrets' rows without their vault's key).
 

@@ -42,7 +42,7 @@ const CODING = { name: "pi.coding", facet: codingServer };
 let s: SessionsServer;
 
 beforeEach(async () => {
-	// The tools plugin: Pi's seeded coding tools are its kind. The prompt plugin: its instructions kind is installed, and
+	// The tools plugin: A-Pi's seeded coding tools are its kind. The prompt plugin: its instructions kind is installed, and
 	// a new project still comes with none.
 	const [tools, prompt] = await Promise.all(
 		["tools", "prompt"].map((name) => pluginFacet(builtInPlugin(name), "server", context)),
@@ -106,7 +106,7 @@ async function locationOf(session: SessionId) {
 	});
 }
 
-/** Runs `fn` as the machine's owner (Admin at Pi). */
+/** Runs `fn` as the machine's owner (Admin at A-Pi). */
 async function asOwner<T>(fn: (ctx: Ctx<PiRoamPrincipal>) => Promise<T>): Promise<T> {
 	const { person, name } = await machineOwner(s.n, context);
 	return s.n.host.root(fn, context, { principal: { kind: "person", person, name } });
@@ -137,11 +137,11 @@ describe("the project kind", () => {
 			shared: true,
 			opensWith: null,
 		});
-		// Left out, the model, shared and opensWith are the nearest defaults' (Pi's).
+		// Left out, the model, shared and opensWith are the nearest defaults' (A-Pi's).
 		const pi = await until(
 			(await s.n.host.get(OneThing, { kind: SessionDefaultsKind.name }, context)).thing,
 			(id) => id !== "",
-			within("Pi's defaults", context),
+			within("A-Pi's defaults", context),
 		);
 		const above = {
 			model,

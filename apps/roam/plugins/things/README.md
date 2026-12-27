@@ -82,7 +82,7 @@ or withdraw requests. The same roles decide for them as for people on these page
 - A fixed thing is part of its workspace and can't be removed or moved. A thing kept from a config file shows where
   it is set and is changed by editing that file. A thing device policy holds back shows why to whoever manages it.
 - An invite link is redeemed by its secret's hash; the secret is kept too, so Share holders can copy an open link
-  again (one made before that can't be). A one-use link suggests its name to the newcomer. On a A-Pi with no address others reach, a
+  again (one made before that can't be). A one-use link suggests its name to the newcomer. On an A-Pi with no address others reach, a
   link works only on this device; the sheet says so and shows the ways plugins add to reach the A-Pi (turning on
   Radius's remote access, adding a host name).
 - The owners' overviews and a person's management are owners' only; the machine's owner always stays an owner.

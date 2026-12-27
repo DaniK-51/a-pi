@@ -121,7 +121,7 @@ export function checkMachine(machine: ThingId, caller: Caller, answer: MachineAn
 }
 
 /**
- * A machine's host: its files and commands, and Pi's own data folder (`hidden`). Valid until the keeper
+ * A machine's host: its files and commands, and A-Pi's own data folder (`hidden`). Valid until the keeper
  * drops its connection (a closed a-pi-env connection never works again): reach the machine again for each use, never
  * keep a host.
  */
@@ -133,14 +133,14 @@ export type MachineHost = {
 	 */
 	readonly home: FolderPath;
 	/**
-	 * Full paths, resolved: Pi's own data folder, where no plugin may put its own data (the backup's folder target).
+	 * Full paths, resolved: A-Pi's own data folder, where no plugin may put its own data (the backup's folder target).
 	 * Files browses it like any other folder.
 	 */
 	readonly hidden: readonly string[];
 	/** The machine's operating system, as its commands and paths need it: its kind's connector knows it. */
 	readonly platform: MachinePlatform;
 	/**
-	 * The machine's uploads folder, a full path (one folder per session below it, made when needed): Pi's uploads folder
+	 * The machine's uploads folder, a full path (one folder per session below it, made when needed): A-Pi's uploads folder
 	 * where the machine's system puts it (a-pi-env's `envPathsOn` for This device, `remoteUploadsDir` from its daemon's
 	 * `hello` elsewhere).
 	 */
@@ -160,7 +160,7 @@ export type MachineHost = {
 /**
  * Kept terminals on one machine (a-pi-env's `openTerminal` with `keep`, `attachTerminal`, `listTerminals`,
  * `closeTerminal`), bound to its connection: a program runs on in its holder on the machine when the connection ends,
- * and a later connection lists it and attaches to it. `scope` keeps one Pi's terminals apart from another's on the
+ * and a later connection lists it and attaches to it. `scope` keeps one A-Pi's terminals apart from another's on the
  * same machine.
  */
 export type KeptTerminals = {
@@ -182,7 +182,7 @@ export type MachinePlatform = "posix" | "windows";
 
 /**
  * The folder a machine's scratch folders go in (`machineScratch`), a full path in its spelling: `scratch` beside its
- * uploads folder (`MachineHost.uploads`), in Pi's data family folder where the machine's system puts it.
+ * uploads folder (`MachineHost.uploads`), in A-Pi's data family folder where the machine's system puts it.
  */
 export function scratchRootOf(host: Pick<MachineHost, "uploads">): string {
 	// The uploads folder is a full path in its machine's spelling, so it has rules to join by.

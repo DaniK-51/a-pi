@@ -1,4 +1,4 @@
-// The context tools' switches and values in a real session (`testHarness`): Pi's seeded context tools give `search`,
+// The context tools' switches and values in a real session (`testHarness`): A-Pi's seeded context tools give `search`,
 // `read` and `handoff`; a session's own, its value starting from its make's input, with `search` and `handoff` off
 // leaves only `read`, a call of `search` refused; flipped on again at once, both come back; its `searchLimit` is the
 // hits a search answers when it asks for no number; with `manage` off the kind's own tools are gone and a call of one
@@ -123,7 +123,7 @@ const OWN = [
 ];
 
 describe("the context tools' switches", () => {
-	it("give search, read and handoff through Pi's seeded context tools", async () => {
+	it("give search, read and handoff through A-Pi's seeded context tools", async () => {
 		assert.deepEqual(await eventually(offered, (tools) => tools.length === 3), ALL);
 	});
 

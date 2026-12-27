@@ -7,8 +7,8 @@
 // and a ghost Cancel, focus on it (Cancel puts the button back and focuses it; the ring shows there only when the
 // press was the keyboard's); once the attempt has the provider's address, Auth's steps under the card show it as a
 // link with "Waiting for you to sign in…" under it instead (the way there where the host or the browser refused the
-// tab the press opened); signed in, how many models came. A signed-in built-in provider is made in Pi here; Radius's
-// card is Radius's own sign-in (`RadiusSignIn`), which signs the Pi in, Radius then making its models provider (no Radius
+// tab the press opened); signed in, how many models came. A signed-in built-in provider is made in A-Pi here; Radius's
+// card is Radius's own sign-in (`RadiusSignIn`), which signs the A-Pi in, Radius then making its models provider (no Radius
 // card without the Radius plugin's thing); signed in with Radius's models off, its press opens Radius's Settings
 // instead. `onSignedIn` hands the flight its source, the card's mark.
 
@@ -153,7 +153,7 @@ const NO_SOURCE: SignedIn = { source: null };
 type PressComponent = ComponentType<SignInPressProps>;
 
 /**
- * Radius's card: the Pi's own Radius sign-in, through Radius's own sign-in (`RadiusSignIn`: Radius signs itself in and says
+ * Radius's card: the A-Pi's own Radius sign-in, through Radius's own sign-in (`RadiusSignIn`: Radius signs itself in and says
  * why under the card if it fails), its models provider made by Radius once signed in. Signed in with that provider
  * turned off (deleted by hand), its title asks to enable Radius's models, its line says they are off, and its press
  * opens Radius's Settings, where its switch turns it back on.
@@ -242,7 +242,7 @@ function RadiusCard({
 /** What Radius's card reads of the Radius thing: whether it is signed in, and whether its models provider is kept. */
 const RADIUS_READ = ["account", "models"] as const;
 
-/** OpenRouter's card: a built-in provider made in Pi once signed in. */
+/** OpenRouter's card: a built-in provider made in A-Pi once signed in. */
 function BuiltInCard({
 	pi,
 	models,
@@ -279,7 +279,7 @@ function BuiltInCard({
 }
 
 /**
- * Making built-in provider `providerType` in Pi from a finished sign-in, then handing on (`run`, with the mark the
+ * Making built-in provider `providerType` in A-Pi from a finished sign-in, then handing on (`run`, with the mark the
  * flight starts from); its flow and name. None for a type a-pi-ai doesn't list.
  */
 function useMade(pi: WorkspaceId, providerType: string, onSignedIn: (signedIn: SignedIn) => void) {

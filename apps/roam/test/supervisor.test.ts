@@ -110,7 +110,7 @@ describe("the supervisor", () => {
 			t.after(() => rm(root, { recursive: true, force: true }));
 			const [data, closed] = [join(root, "data"), join(root, "closed")];
 			await mkdir(data, { mode: 0o700 });
-			// Its handler runs once, as Pi Roam's server's; its close goes on until the test lets it end.
+			// Its handler runs once, as A-Pi Roam's server's; its close goes on until the test lets it end.
 			const server = `const fs = require("node:fs"); process.once("SIGTERM", () => { console.log("closing");
 			setInterval(() => fs.existsSync(${JSON.stringify(closed)}) && (console.log("closed"), process.exit(0)), 5); });
 			setInterval(() => {}, 1000); process.send({ kind: "listening", port: 1 }); console.log("ready");`;

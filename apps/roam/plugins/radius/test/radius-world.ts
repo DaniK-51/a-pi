@@ -1,7 +1,7 @@
-// Pi Roam's real server (`testServer`, all built-ins unless given `leaveOut`) connected through the Radius plugin to
+// A-Pi Roam's real server (`testServer`, all built-ins unless given `leaveOut`) connected through the Radius plugin to
 // the stand-in (`radius.ts`, `PI_ROAM_RADIUS_GATEWAY`), and what the cases do there: hold the Radius thing as someone,
-// run a sync pass and wait for it, read the Radius machines living in Pi, delete or rename one by hand as the owner,
-// give a party a role, hold a Radius machine, and hold Radius's models in Pi; read the MCP servers living in Pi, and
+// run a sync pass and wait for it, read the Radius machines living in A-Pi, delete or rename one by hand as the owner,
+// give a party a role, hold a Radius machine, and hold Radius's models in A-Pi; read the MCP servers living in A-Pi, and
 // read or leave (in a stopped store, as a stop between two writes would) the plugin's MCP server document.
 
 import { join } from "node:path";
@@ -66,7 +66,7 @@ export type Person = Extract<PiRoamPrincipal, { kind: "person" }>;
 /** The Radius thing as a Manage holder holds it. */
 export type Managed = WithTicks<typeof RadiusAccount.contract, ["manage"]>;
 
-/** A Radius machine living in Pi: its id, its name, its Radius server id. */
+/** A Radius machine living in A-Pi: its id, its name, its Radius server id. */
 export type InPi = { readonly thing: RadiusMachineId; readonly name: string; readonly server: string };
 
 /** The server, the stand-in, and what the cases do there. */
@@ -75,7 +75,7 @@ export type RadiusWorld = {
 	readonly radius: StandInRadius;
 	readonly pi: WorkspaceId;
 	readonly owner: Person;
-	/** Connects the Pi (the owner's command, approved at once): the access then. */
+	/** Connects the A-Pi (the owner's command, approved at once): the access then. */
 	signIn(): Promise<RadiusAccessValue>;
 	/** Runs `fn` with the Radius thing held as `principal` (the owner by default) with Manage. */
 	managing<T>(
@@ -84,15 +84,15 @@ export type RadiusWorld = {
 	): Promise<T>;
 	/** A sync pass, waited for. */
 	sync(): Promise<void>;
-	/** The Radius machines living in Pi, by name. */
+	/** The Radius machines living in A-Pi, by name. */
 	inPi(): Promise<readonly InPi[]>;
-	/** The Radius machine of Radius server `server` living in Pi, once a sync made it. */
+	/** The Radius machine of Radius server `server` living in A-Pi, once a sync made it. */
 	machineOf(server: string): Promise<RadiusMachineId>;
-	/** Runs `fn` with Pi's `Workspace` held as the owner: what their page does by hand. */
+	/** Runs `fn` with A-Pi's `Workspace` held as the owner: what their page does by hand. */
 	ownerAtPi<T>(fn: (pi: Reference<typeof Workspace>, ctx: Ctx<PiRoamPrincipal>) => Promise<T>): Promise<T>;
 	/** Sets `party`'s row at `workspace`, or on `thing` there, to `role`. */
 	role(workspace: WorkspaceId, party: Party, role: Role, thing?: ThingId): Promise<void>;
-	/** A workspace right below Pi where session `session`'s agents are Editors (as in a session of their own). */
+	/** A workspace right below A-Pi where session `session`'s agents are Editors (as in a session of their own). */
 	workspace(session: SessionId): Promise<WorkspaceId>;
 	/** Holds Radius machine `thing` in `workspace` as `principal`. */
 	holding<T>(
@@ -102,7 +102,7 @@ export type RadiusWorld = {
 		fn: (ref: Reference<typeof RadiusMachine.contract>, ctx: Ctx<PiRoamPrincipal>) => Promise<T>,
 	): Promise<T>;
 	/**
-	 * Runs `fn` with Radius's models in Pi held on `server` (the world's by default) by the owner, with Manage, their
+	 * Runs `fn` with Radius's models in A-Pi held on `server` (the world's by default) by the owner, with Manage, their
 	 * list followed, once the plugin made them.
 	 */
 	holdingModels<T>(
@@ -152,7 +152,7 @@ export async function radiusWorld(
 		machineOf: async (server) => {
 			await syncNow(t.host);
 			const found = (await inPi()).find((one) => one.server === server);
-			if (found === undefined) throw new Error(`test: no Radius machine of ${server} in Pi`);
+			if (found === undefined) throw new Error(`test: no Radius machine of ${server} in A-Pi`);
 			return found.thing;
 		},
 		ownerAtPi: (fn) =>
@@ -233,7 +233,7 @@ export async function machinesIn(host: Host<PiRoamPrincipal>, pi: WorkspaceId): 
 	return found.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-/** The one thing of `kind` in Pi, once made. */
+/** The one thing of `kind` in A-Pi, once made. */
 async function oneOf(kind: KindName, ctx: Ctx<PiRoamPrincipal>): Promise<ThingId> {
 	return until((await ctx.get(OneThing, { kind })).thing, (thing) => thing !== "", within(`the one ${kind}`, ctx));
 }
@@ -247,7 +247,7 @@ export async function accessUntil(
 	return until(await t.host.registry(RadiusAccess, context), done, within(what, context));
 }
 
-/** An MCP server in Pi: its id and name. */
+/** An MCP server in A-Pi: its id and name. */
 export type McpInPi = { readonly thing: ThingId; readonly name: string };
 
 /** The MCP servers living in workspace `pi` of the server `host`. */

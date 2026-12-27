@@ -260,7 +260,7 @@ function usePlaces(root: WorkspaceId): WholeHold<Place> {
 	return useMemo(() => {
 		if (held.kind !== "ready") return held;
 		const places = held.rows.map((row): Place => {
-			// The path from Pi down to the place, itself last: shown without Pi, where every path starts.
+			// The path from A-Pi down to the place, itself last: shown without A-Pi, where every path starts.
 			const path = row.path
 				.slice(1, -1)
 				.map((step) => step.name)

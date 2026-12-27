@@ -50,26 +50,26 @@ export const catalog = {
 		otherAddress:
 			"Esa dirección es de otra página. Pega la dirección en la que terminó tu navegador después de iniciar sesión.",
 		portTaken: (provider: string) =>
-			`Otro intento de iniciar sesión en ${provider} sigue esperando en este Pi. Termínalo o cancélalo y vuelve a intentarlo.`,
+			`Otro intento de iniciar sesión en ${provider} sigue esperando en este A-Pi. Termínalo o cancélalo y vuelve a intentarlo.`,
 		notEnterprise:
 			"Esa no es una dirección de GitHub Enterprise. Vuelve a intentarlo con una dirección como empresa.ghe.com o déjala vacía.",
 		codeRanOut: "El código caducó antes de que iniciaras sesión. Vuelve a intentarlo para obtener un código nuevo.",
 		clockDrift: (provider: string) =>
-			`El código caducó antes de que ${provider} confirmara tu inicio de sesión. Comprueba el reloj de este Pi y vuelve a iniciar sesión.`,
+			`El código caducó antes de que ${provider} confirmara tu inicio de sesión. Comprueba el reloj de este A-Pi y vuelve a iniciar sesión.`,
 		declined: (provider: string) => `Se rechazó el inicio de sesión en ${provider}. Vuelve a iniciar sesión.`,
 		cancelled: "Se canceló el inicio de sesión.",
 		slowAnswer: (provider: string) => `${provider} tardó demasiado en responder. Vuelve a iniciar sesión.`,
 		noCodeSignIn: (provider: string) =>
 			`${provider} no permite iniciar sesión con un código aquí. Inicia sesión con tu navegador.`,
 		noApiKey: (provider: string) =>
-			`${provider} no le dio a Pi ninguna clave de API. Termina de configurar tu cuenta allí y vuelve a intentarlo.`,
+			`${provider} no le dio an A-Pi ninguna clave de API. Termina de configurar tu cuenta allí y vuelve a intentarlo.`,
 		notAccepted: (provider: string) => `${provider} no te dejó iniciar sesión. Vuelve a iniciar sesión.`,
 		notCompleted: (provider: string) => `El inicio de sesión en ${provider} no terminó. Vuelve a iniciar sesión.`,
 		refused: (provider: string) => `${provider} se negó a iniciar tu sesión.`,
 		notUnderstood: (provider: string) =>
-			`${provider} respondió de una forma que Pi no entiende. Vuelve a intentarlo más tarde.`,
+			`${provider} respondió de una forma que A-Pi no entiende. Vuelve a intentarlo más tarde.`,
 		unreachable: (provider: string) =>
-			`Pi no pudo conectar con ${provider}. Comprueba la conexión de este Pi y vuelve a intentarlo.`,
+			`A-Pi no pudo conectar con ${provider}. Comprueba la conexión de este A-Pi y vuelve a intentarlo.`,
 		expired: "El inicio de sesión tardó demasiado.",
 		stopped: "Se interrumpió el inicio de sesión. Vuelve a iniciar sesión.",
 		noAttempt: "Ese intento de iniciar sesión no es tuyo, ya se usó o caducó. Vuelve a iniciar sesión.",

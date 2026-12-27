@@ -180,7 +180,7 @@ describe("the archive list", () => {
 			kind: "group",
 			group: await store.makeGroup({ name: "Crew", managedBy: { kind: "people" } }, context),
 		} as const;
-		// Closed: private, Crew an Editor there. Shown: private, Crew an Admin in Pi (an Admin row passes Private).
+		// Closed: private, Crew an Editor there. Shown: private, Crew an Admin in A-Pi (an Admin row passes Private).
 		const closed = await workspace(team, "Closed");
 		await store.setPrivate({ workspace: closed, private: true }, context);
 		await store.setRole({ workspace: closed, party: crew, role: "editor", source: BY, by: BY }, context);
@@ -194,7 +194,7 @@ describe("the archive list", () => {
 			// Ann joins Crew: present in both.
 			await store.addToGroup({ group: crew.group, person: annId, source: BY }, context);
 			await shows(archived, ["Shown", "Closed"], ctx);
-			// Crew's row in Pi gone: its role no longer passes Shown's Private.
+			// Crew's row in A-Pi gone: its role no longer passes Shown's Private.
 			await store.unsetRole({ workspace: pi, party: crew }, context);
 			await shows(archived, ["Closed"], ctx);
 		});

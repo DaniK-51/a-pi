@@ -1,14 +1,14 @@
-// The sync of the owner's machines at Radius into Pi (`sync.ts`), on a real server against a stand-in Radius, signed in
-// through the real plugin: a machine Radius lists is made in Pi once signed in (named as Radius names it, by the
+// The sync of the owner's machines at Radius into A-Pi (`sync.ts`), on a real server against a stand-in Radius, signed in
+// through the real plugin: a machine Radius lists is made in A-Pi once signed in (named as Radius names it, by the
 // owner); one removed at Radius goes, and made again once listed again has the same id; one whose make answered nothing
-// is known from the kind's `made`; a rename at Radius follows unless the thing was renamed in Pi since; signed out, or
-// with the sync off, nothing in Pi changes (the things made stay); a machine deleted by hand isn't made again until an
+// is known from the kind's `made`; a rename at Radius follows unless the thing was renamed in A-Pi since; signed out, or
+// with the sync off, nothing in A-Pi changes (the things made stay); a machine deleted by hand isn't made again until an
 // owner adds it back, under the same id; an enrollment syncs at once; a sign-in to another organization deletes none of
 // the first one's; the switch and adding back are an owner's, the machines Manage's only; and what the sync knows
 // survives a reload of the plugin. Unwoken, the next pass comes once the interval the sync was built with passed, not
 // sooner, making a machine added at Radius meanwhile (the server's is `PASS_MS`; the case hands in a short one).
 // The switch's store-only write (`writeSwitch`, a `pi.json` push's) answers before the pass it wakes; `setOn` still waits
-// for it. While a lock on the account can't be applied (held closed) Pi follows no listing; once it is in force the sync
+// for it. While a lock on the account can't be applied (held closed) A-Pi follows no listing; once it is in force the sync
 // makes what is listed; a pass under way when the effects close (or the sync turns off) stops before its next change,
 // after any wait (a removal's entry put back while it still says its going: a hand deletion told meanwhile stands), and
 // never resumes. This device's own agent (a stand-in daemon) is never a Radius machine: its row says This device, and
@@ -46,7 +46,7 @@ import { NOT_ENROLLED, type PiEnvStandIn, piEnvStandIn } from "./a-pi-env-stand-
 import { type StandInRadius, startRadius } from "./radius.ts";
 import { machinesIn, RADIUS_BUILT_INS, type RadiusWorld, radiusWorld, syncNow } from "./radius-world.ts";
 
-// Each case changes the Pi's single Radius account or its sync. Keep only the plugins they use, also on reload.
+// Each case changes the A-Pi's single Radius account or its sync. Keep only the plugins they use, also on reload.
 const leaveOut = onlyBuiltIns(...RADIUS_BUILT_INS);
 let w: RadiusWorld;
 
@@ -62,7 +62,7 @@ function eachCase(): void {
 	});
 }
 
-/** The Radius machines in Pi as `[name, server]`, by name. */
+/** The Radius machines in A-Pi as `[name, server]`, by name. */
 async function names(): Promise<[string, string][]> {
 	return (await w.inPi()).map(({ name, server }) => [name, server]);
 }
@@ -82,22 +82,22 @@ function rowsUntil(
 	);
 }
 
-/** Where machine `server` is in Pi as the Radius thing shows it, once listed. */
+/** Where machine `server` is in A-Pi as the Radius thing shows it, once listed. */
 async function inPiOf(server: string): Promise<string | undefined> {
 	const rows = await rowsUntil((now) => now.some((one) => one.server === server), "the machine listed");
 	return rows.find((one) => one.server === server)?.inPi;
 }
 
-describe("the sync of the owner's machines into Pi", () => {
+describe("the sync of the owner's machines into A-Pi", () => {
 	eachCase();
 
-	it("makes a machine Radius lists in Pi once signed in, named as Radius names it, by the owner", async () => {
+	it("makes a machine Radius lists in A-Pi once signed in, named as Radius names it, by the owner", async () => {
 		const box = w.radius.add("Build box");
 		await w.sync();
 		assert.deepEqual(await names(), [], "nothing while signed out");
 		await w.signIn();
 		await w.sync();
-		assert.deepEqual(await names(), [["Build box", box]], "the machine in Pi");
+		assert.deepEqual(await names(), [["Build box", box]], "the machine in A-Pi");
 		const [made] = await w.inPi();
 		const row = await w.t.host.root(async (ctx) => {
 			const store = await thingsStore(w.t.host, ctx);
@@ -151,7 +151,7 @@ describe("the sync of the owner's machines into Pi", () => {
 		await assertGone(thing);
 	});
 
-	it("follows a rename at Radius, unless the thing was renamed in Pi since", async () => {
+	it("follows a rename at Radius, unless the thing was renamed in A-Pi since", async () => {
 		const laptop = w.radius.add("Laptop");
 		const desk = w.radius.add("Desk");
 		await w.signIn();
@@ -166,14 +166,14 @@ describe("the sync of the owner's machines into Pi", () => {
 				["My desk", desk],
 				["Old laptop", laptop],
 			],
-			"a rename at Radius follows unless renamed in Pi",
+			"a rename at Radius follows unless renamed in A-Pi",
 		);
 		w.radius.machines[1]!.name = "Office desk 2";
 		await w.sync();
-		assert.equal((await names()).find(([, server]) => server === desk)?.[0], "My desk", "renamed in Pi stays");
+		assert.equal((await names()).find(([, server]) => server === desk)?.[0], "My desk", "renamed in A-Pi stays");
 	});
 
-	it("changes nothing in Pi while signed out: the things stay, Radius isn't asked", async () => {
+	it("changes nothing in A-Pi while signed out: the things stay, Radius isn't asked", async () => {
 		const box = w.radius.add("Build box");
 		await w.signIn();
 		await w.machineOf(box);
@@ -194,7 +194,7 @@ describe("the sync of the owner's machines into Pi", () => {
 		assert.deepEqual(await rowsUntil(() => true, "the rows"), [], "no rows while signed out");
 	});
 
-	it("changes nothing in Pi with the sync off, keeping what it made; on again, it syncs at once", async () => {
+	it("changes nothing in A-Pi with the sync off, keeping what it made; on again, it syncs at once", async () => {
 		const box = w.radius.add("Build box");
 		await w.signIn();
 		await w.machineOf(box);
@@ -203,7 +203,7 @@ describe("the sync of the owner's machines into Pi", () => {
 		const next = w.radius.add("New box");
 		await w.sync();
 		assert.deepEqual(await names(), [["Build box", box]], "nothing synced with the sync off");
-		assert.equal(await inPiOf(next), "none", "listed, not in Pi");
+		assert.equal(await inPiOf(next), "none", "listed, not in A-Pi");
 		await w.managing((account, ctx) => account.setSync({ on: true }, ctx));
 		assert.deepEqual(await names(), [["New box", next]], "synced once on");
 	});
@@ -213,7 +213,7 @@ describe("the sync of the owner's machines into Pi", () => {
 		await w.signIn();
 		const thing = await w.machineOf(box);
 		await w.ownerAtPi((pi, ctx) => withTicks(pi, "move")!.removeThing({ thing }, ctx));
-		await rowsUntil((now) => now[0]?.inPi === "deleted", "shown as deleted in Pi");
+		await rowsUntil((now) => now[0]?.inPi === "deleted", "shown as deleted in A-Pi");
 		await w.sync();
 		assert.deepEqual(await names(), [], "a machine deleted by hand stays deleted");
 		await w.managing((account, ctx) => account.addMachine({ server: box }, ctx));
@@ -291,7 +291,7 @@ describe("the sync of the owner's machines into Pi", () => {
 		await w.signIn();
 		await rowsUntil((now) => now.length === 1, "the first account's machine shown");
 		const first = (await w.t.host.registry(RadiusAccess, context)).value;
-		// A pass whose listing is still out when the Pi signs in again, to another organization that lists none.
+		// A pass whose listing is still out when the A-Pi signs in again, to another organization that lists none.
 		const release = w.radius.holdListing();
 		const asked = w.radius.listings();
 		const passing = w.sync();
@@ -332,7 +332,7 @@ describe("a lock on the Radius account", () => {
 		await rm(admin, { recursive: true, force: true });
 	});
 
-	it("keeps Pi from following the listing while it can't be applied; once in force, the sync makes what is listed", async () => {
+	it("keeps A-Pi from following the listing while it can't be applied; once in force, the sync makes what is listed", async () => {
 		await w.signIn();
 		await w.sync();
 		const lock = (value: object) =>
@@ -574,7 +574,7 @@ describe("the wait between passes", () => {
 	});
 });
 
-describe("who may change the machines in Pi", () => {
+describe("who may change the machines in A-Pi", () => {
 	eachCase();
 
 	it("is an owner: an Admin who is no owner is refused the switch, adding back and enrolling", async () => {
@@ -650,7 +650,7 @@ describe("This device's own agent", { skip: process.platform === "win32" ? "no a
 		assert.deepEqual(errors, []);
 	});
 
-	/** The stand-in's agent enrolled as Radius machine `server` with the Pi's sign-in `access`, installed by hand. */
+	/** The stand-in's agent enrolled as Radius machine `server` with the A-Pi's sign-in `access`, installed by hand. */
 	async function enrolled(server: string, access: RadiusAccessValue): Promise<void> {
 		const state = await standIn.state();
 		await standIn.set({
@@ -674,7 +674,7 @@ describe("This device's own agent", { skip: process.platform === "win32" ? "no a
 		const box = w.radius.add("Build box");
 		await enrolled(studio, await w.signIn());
 		await w.sync();
-		assert.deepEqual(await names(), [["Build box", box]], "only the other machine in Pi");
+		assert.deepEqual(await names(), [["Build box", box]], "only the other machine in A-Pi");
 		assert.equal(await inPiOf(studio), "thisDevice");
 		assert.equal((await w.managing(async (account) => account.device.value)).kind, "on", "adopted: shown on");
 	});
@@ -712,10 +712,10 @@ describe("This device's own agent", { skip: process.platform === "win32" ? "no a
 			"an Admin who is no owner is refused",
 		);
 		await w.managing((account, ctx) => account.setDevice({ on: true }, ctx));
-		assert.equal(w.radius.enrollments.length, 1, "a fresh code of the Pi's account");
+		assert.equal(w.radius.enrollments.length, 1, "a fresh code of the A-Pi's account");
 		const install = (await standIn.calls()).find((call) => call.args[0] === "install");
 		assert.equal(install?.stdin, "code-1", "the code on stdin");
-		assert.ok(install?.args.includes(access.gateway), "the Pi's gateway");
+		assert.ok(install?.args.includes(access.gateway), "the A-Pi's gateway");
 		assert.equal((await w.managing(async (account) => account.device.value)).kind, "on");
 		assert.equal(await inPiOf(studio), "thisDevice");
 		assert.deepEqual(await names(), []);

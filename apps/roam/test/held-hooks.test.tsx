@@ -723,7 +723,7 @@ const WORDS = plugin("test-words").messages({ en: { said: "hello" }, de: { said:
 // reader's own `Held` lived in its watch, so a second reader of a read set two readers took together took the first's
 // then: a new answer with nothing changed.
 describe("a reader's answer across its watch made anew, two readers of one read set", () => {
-	/** Pi and Team, as the readers hold them. */
+	/** A-Pi and Team, as the readers hold them. */
 	let pi: WorkspaceId;
 	let place: WorkspaceId;
 	beforeEach(async () => {

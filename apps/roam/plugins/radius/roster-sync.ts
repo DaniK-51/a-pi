@@ -1,4 +1,4 @@
-// Syncs the connected Radius organization's people and groups into Pi. Losing the connection suspends group access.
+// Syncs the connected Radius organization's people and groups into A-Pi. Losing the connection suspends group access.
 
 import {
 	type Context,
@@ -96,7 +96,7 @@ async function refresh(
 		reason = "Could not read the Radius members response";
 		const roster = await readRoster(access, bearer, connected);
 		connected.abortSignal?.throwIfAborted();
-		reason = "Pi could not apply the Radius people roster";
+		reason = "A-Pi could not apply the Radius people roster";
 		// The people list can be valid even when it can't vouch for group access. Suspend at once, before
 		// enrolling people or reading the group list: an empty group list must not remove grants on this pass.
 		if (roster.memberships === null) groupSource.set(null);
@@ -109,7 +109,7 @@ async function refresh(
 		reason = "Could not read the Radius groups response";
 		const groups = await readGroups(access, bearer, roster.memberships, connected);
 		connected.abortSignal?.throwIfAborted();
-		reason = "Pi could not apply the Radius group roster";
+		reason = "A-Pi could not apply the Radius group roster";
 		// A first commit may write the group snapshot, but Share only offers the groups after it commits.
 		if (groupSource.value === null) groupSource.set({ kind: "connected", source });
 		await people.syncPluginGroups({ source, groups }, connected);

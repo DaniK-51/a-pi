@@ -3,7 +3,7 @@
 // carries it in the path instead (`<INVITE_PATH><token>`: a sign-in on the way may lose a fragment), which the page
 // reads when there is no fragment. Either is dropped from the address at once. The sign-in token is kept in
 // `localStorage` (origin-scoped, no cookie). The page posts with the browser's kept sign-in as a bearer token, so a
-// refused link names the person still signed in and offers Pi (`/`): nobody asks for a fresh link they don't need.
+// refused link names the person still signed in and offers A-Pi (`/`): nobody asks for a fresh link they don't need.
 // It is plain HTML before any sign-in (no page bundle), so it links the page's own stylesheets and the provider's
 // `link.css`: the CSP allows stylesheets only from the origin, no inline style. The invite page links the page's
 // stylesheets under the invite address (the base serves them there too), where a relay may let a request through that
@@ -74,11 +74,11 @@ export function inviteLinkPage(path: string, nonce: string): string {
  * The invite page's side of the host bridge (the host-bridge plugin's `spec/README.md`), framed transport only, so the
  * shell that frames it keeps the page covered while it only redeems the link.
  *
- * Problem: the shell frames a link's Pi at this page (`/pi/link/<handle>/…`), which redeems the link and moves on to
+ * Problem: the shell frames a link's A-Pi at this page (`/pi/link/<handle>/…`), which redeems the link and moves on to
  * the place it opens. The shell shows a page that says no `hello` at its frame's `load`: "Signing in…" on a bare
  * canvas, until the next page's `hello` covers the frame again. After a redemption with an account of the shell's relay,
- * the next page is the relay's own page to open this Pi from there (the account's access counts only under the join
- * prefix), shown until the shell has loaded the Pi's own page in its place. Each looks like a flash of another page
+ * the next page is the relay's own page to open this A-Pi from there (the account's access counts only under the join
+ * prefix), shown until the shell has loaded the A-Pi's own page in its place. Each looks like a flash of another page
  * between two loading screens.
  *
  * The page says `hello` at once, so the shell covers it from the start, and `ready` only once it has something for the
@@ -147,7 +147,7 @@ export type SignedInPerson = { readonly person: PersonId; readonly name: string 
  * signed in as a removed person counts as anonymous. An anonymous request reads nothing.
  */
 export async function signedInPerson(ctx: Ctx): Promise<SignedInPerson | undefined> {
-	// The server authenticated it: a Pi Roam principal (Chord types an HTTP route's principal as any app's).
+	// The server authenticated it: an A-Pi Roam principal (Chord types an HTTP route's principal as any app's).
 	const me = ctx.principal as PiRoamPrincipal | undefined;
 	if (me?.kind !== "person") return undefined;
 	return (await (await ctx.get(People, {})).named({ person: me.person }, ctx)) ?? undefined;
@@ -155,7 +155,7 @@ export async function signedInPerson(ctx: Ctx): Promise<SignedInPerson | undefin
 
 /**
  * A refused link's answer: 403 with its reason (an invite's; the owner link's page has one wording) and, while the
- * browser is still signed in as a person who exists, that person's name, which the page shows with a way into Pi. It
+ * browser is still signed in as a person who exists, that person's name, which the page shows with a way into A-Pi. It
  * names only whom the request proved to be, and grants nothing.
  */
 export function linkRefused(signedIn: SignedInPerson | undefined, reason?: RefusalReason): HttpResponse {
@@ -167,7 +167,7 @@ export function linkRefused(signedIn: SignedInPerson | undefined, reason?: Refus
 }
 
 /**
- * The stylesheets of Pi Roam's pages a sign-in page needs (the base serves them at stable paths): Niphra Sans, the
+ * The stylesheets of A-Pi Roam's pages a sign-in page needs (the base serves them at stable paths): Niphra Sans, the
  * tokens.
  */
 export const PAGE_STYLESHEETS: readonly string[] = ["/fonts/elanor/niphra-sans.css", "/tokens.css"];
@@ -177,8 +177,8 @@ const LINK_STYLESHEET = "link.css";
 
 /**
  * A link page: the status line, the lines for a browser still signed in (hidden: who it is, `<strong id=who>` filled
- * with the name as text; Pi's address for next time, `<a id=address>` filled with the page's own host) with the link
- * into Pi, then `body`, in a centred column; then `script` (its lines) with `nonce`; it links `stylesheets` before
+ * with the name as text; A-Pi's address for next time, `<a id=address>` filled with the page's own host) with the link
+ * into A-Pi, then `body`, in a centred column; then `script` (its lines) with `nonce`; it links `stylesheets` before
  * `link.css`.
  */
 function page(nonce: string, stylesheets: readonly string[], body: string, script: readonly string[]): string {
@@ -187,7 +187,7 @@ function page(nonce: string, stylesheets: readonly string[], body: string, scrip
 		'<html lang="en">',
 		'<meta charset="utf-8">',
 		'<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">',
-		"<title>Pi Roam</title>",
+		"<title>A-Pi Roam</title>",
 		...[...stylesheets, LINK_STYLESHEET].map((href) => `<link rel="stylesheet" href="${href}">`),
 		"<main>",
 		`<p id=status>${messages("signingIn")}</p>`,

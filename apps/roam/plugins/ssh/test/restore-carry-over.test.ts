@@ -1,8 +1,8 @@
 // The SSH hosts' part of a restore's carry-over (`restore-carry-over.ts`), beside the things, secrets, environments and
-// backup plugins (no SSH server needed): exported, each host in Pi with its name, address, trusted keys and sign-in,
+// backup plugins (no SSH server needed): exported, each host in A-Pi with its name, address, trusted keys and sign-in,
 // its secrets read from the vault; a host whose secret the vault can't give is left out, and none is no record.
-// Applied, the host in Pi at the same address (an omitted port only the same as an omitted one) gets the carried keys
-// and sign-in, its secrets into the vault, the one it had retired; with none, a host is made in Pi with the carried
+// Applied, the host in A-Pi at the same address (an omitted port only the same as an omitted one) gets the carried keys
+// and sign-in, its secrets into the vault, the one it had retired; with none, a host is made in A-Pi with the carried
 // sign-in, once: applied again (after a crash), nothing more is made and no host changes. A trust that fails leaves no
 // token behind; a host carried without trusted keys stays untrusted (the restored host's pins cleared); the host's
 // tokens are reconciled with its sign-in's, on a retry too; a server connection prepared at an older revision is
@@ -54,7 +54,7 @@ const SECRETS_OWNER = ids.plugin("pi.secrets");
 /** A host key as a make hands it over. */
 const HOST_KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMJisdjhOE8uazpIcQL5GaHK6ZUG4lN3O0mlesuTlkOQ";
 
-/** A second host key, the carried one for a host the restored Pi has at the same address. */
+/** A second host key, the carried one for a host the restored A-Pi has at the same address. */
 const OTHER_KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJYvTzDFWJ2bCvBMaxBVtOHDRKLsB4q5IOiaPjEr8jcB";
 
 /** The build box's address, the lab box's (port 22 by default) and a spare box's. */
@@ -131,7 +131,7 @@ async function owner(): Promise<Extract<PiRoamPrincipal, { kind: "person" }>> {
 	return { kind: "person", person, name };
 }
 
-/** Makes an SSH host in Pi as the owner, named `name`, at `address` with `signIn` (the owner's staged handle). */
+/** Makes an SSH host in A-Pi as the owner, named `name`, at `address` with `signIn` (the owner's staged handle). */
 async function make(name: string, address: SshAddress, signIn: SignInChoice): Promise<SshHostId> {
 	const { person } = await owner();
 	// The make made a thing of the SSH host kind.
@@ -147,7 +147,7 @@ async function make(name: string, address: SshAddress, signIn: SignInChoice): Pr
 	)) as SshHostId;
 }
 
-/** Stages through the owner's draft in Pi. */
+/** Stages through the owner's draft in A-Pi. */
 async function staging<T>(fn: (draft: Awaited<ReturnType<typeof draftOf>>, ctx: Ctx<PiRoamPrincipal>) => Promise<T>) {
 	const principal = await owner();
 	return k.host.root(async (ctx) => fn(await draftOf(ctx), ctx), context, { principal });
@@ -173,12 +173,12 @@ async function vaulted(thing: SshHostId, token: string): Promise<string> {
 	return new TextDecoder().decode(await secrets.get({ thing, token }, context));
 }
 
-/** The SSH hosts in Pi, by name, as the owner is let in on them. */
+/** The SSH hosts in A-Pi, by name, as the owner is let in on them. */
 async function hostsInPi(): Promise<Map<string, SshHostId>> {
 	return new Map(await hostEntries());
 }
 
-/** The SSH hosts in Pi with their names, as the owner is let in on them. */
+/** The SSH hosts in A-Pi with their names, as the owner is let in on them. */
 async function hostEntries(): Promise<[string, SshHostId][]> {
 	const { person } = await owner();
 	const gives = await k.host.get(
@@ -211,7 +211,7 @@ async function bound(thing: SshHostId): Promise<string[]> {
 	}
 }
 
-/** The restored Pi as a test stands it in: host `thing` at `address` there under the machine's own setup, another key. */
+/** The restored A-Pi as a test stands it in: host `thing` at `address` there under the machine's own setup, another key. */
 async function restoredAs(thing: SshHostId, address: SshAddress): Promise<void> {
 	const host = { address, hostKeys: [OTHER_KEY], signIn: { kind: "system" as const }, revision: 7, retired: [] };
 	await (await k.host.get(SshStore, {}, context)).set({ thing, host }, context);
@@ -230,7 +230,7 @@ function hostIn(record: unknown, name: string) {
 }
 
 describe("exported", () => {
-	it("carries each host in Pi with its address, keys and sign-in, its secrets from the vault", async () => {
+	it("carries each host in A-Pi with its address, keys and sign-in, its secrets from the vault", async () => {
 		const managed = await staging((draft, ctx) => draft.stageManagedKey(ctx));
 		const build = await make("Build", BUILD, { kind: "managed", handle: managed.handle });
 		const key = newKey("phrase");
@@ -253,7 +253,7 @@ describe("exported", () => {
 		assert.equal(
 			Buffer.from(String(carried.signIn.privateKey), "base64").toString(),
 			await vaulted(build, own.signIn.token),
-			"Pi's key comes from the vault",
+			"A-Pi's key comes from the vault",
 		);
 		const lab = hostIn(record, "Lab");
 		assert.equal(Buffer.from(String(lab?.signIn.privateKey), "base64").toString(), `${key.trim()}\n`);
@@ -358,7 +358,7 @@ describe("applied", () => {
 		const record = await asServer(async (ctx) => (await carryOver()).exported(ctx));
 		await restoredAs(build, BUILD);
 		const tokens = await bound(build);
-		// Pi's known-hosts file can't be written: the trust fails.
+		// A-Pi's known-hosts file can't be written: the trust fails.
 		const knownHosts = join(dataDir, "ssh", "known_hosts");
 		await rm(knownHosts, { force: true });
 		await mkdir(knownHosts);
@@ -380,7 +380,7 @@ describe("applied, its edges", () => {
 		);
 		const box = await make("Box", SPARE, { kind: "pasted", handle: carried.handle });
 		const record = await asServer(async (ctx) => (await carryOver()).exported(ctx));
-		// The restored Pi has a host of the carried host's id at another address: the carried one is made anew.
+		// The restored A-Pi has a host of the carried host's id at another address: the carried one is made anew.
 		await restoredAs(box, LAB);
 		const key = newKey("phrase");
 		const settings = (ctx: Ctx<PiRoamPrincipal>) => ctx.get(SshDraft, { workspace: k.pi, machine: box });
@@ -404,9 +404,9 @@ describe("applied, its edges", () => {
 		const staged = await staging((draft, ctx) => draft.stagePassword({ password: "secret", use: "signIn" }, ctx));
 		const box = await make("Box", SPARE, { kind: "password", handle: staged });
 		const exported = await asServer(async (ctx) => (await carryOver()).exported(ctx));
-		// Saved before its first trust check on the new Pi: no keys carried.
+		// Saved before its first trust check on the new A-Pi: no keys carried.
 		const record = { hosts: (exported as { hosts: object[] }).hosts.map((host) => ({ ...host, hostKeys: [] })) };
-		// The restored Pi has the box at the same address, trusted under the old Pi's pin.
+		// The restored A-Pi has the box at the same address, trusted under the old A-Pi's pin.
 		await restoredAs(box, SPARE);
 		const knownHosts = join(dataDir, "ssh", "known_hosts");
 		await mkdir(join(dataDir, "ssh"), { recursive: true });
@@ -414,11 +414,11 @@ describe("applied, its edges", () => {
 		await apply(record);
 		const after = await stored(box);
 		assert.ok(after?.signIn.kind === "password", "the box takes the carried password");
-		assert.deepEqual(after.hostKeys, [], "untrusted, as it was on the new Pi");
+		assert.deepEqual(after.hostKeys, [], "untrusted, as it was on the new A-Pi");
 		const pins = (await readFile(knownHosts, "utf8"))
 			.split("\n")
 			.filter((line) => line.startsWith(hostKeyAlias(box)));
-		assert.deepEqual(pins, [], "the old Pi's pin is cleared: the password waits for a trust check");
+		assert.deepEqual(pins, [], "the old A-Pi's pin is cleared: the password waits for a trust check");
 		await apply(record);
 		assert.deepEqual(await stored(box), after, "applied again, nothing changes");
 	});

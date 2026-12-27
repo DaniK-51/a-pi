@@ -1,7 +1,7 @@
 # Writing a plugin in its own repository
 
 A plugin is a folder with a `plugin.json`, a `plugin.ts` and its facets, in a repository of its own that you install
-into a A-Pi and may publish on npm. This guide is the path from nothing to a shared plugin; each step names the tool or
+into an A-Pi and may publish on npm. This guide is the path from nothing to a shared plugin; each step names the tool or
 command and the doc to read next. A doc is named by its id for the agents' docs tool and by its file in A-Pi Roam's
 folder: `a-pi:plugins` (`docs/plugins.md`), so every pointer works with the docs plugin off. Parts marked "planned" are
 designed and not built yet.
@@ -107,7 +107,7 @@ admin" shows it whole).
 | When | Do | Example |
 | --- | --- | --- |
 | **Default** | Settings live in the app: your kind's own fields, edited on its Settings face. Add nothing. | a poll's question and options: state and methods of `acme.polls.poll` |
-| **A seeded switch or default kind** (one per A-Pi, `seed`) | Declare the value hook in `thingServer`'s `policy: { value: { fields, file, convert, read, apply } }`, so `pi.json`'s `kinds.<kind>.value` sets it and an admin's `lock` fixes it; add `lock: { withholds: ["edit"] }` where Edit holds only setters (a lock then withholds Edit). | a A-Pi-wide "post to the team channel" switch: `kinds["acme.notify.settings"].value: { "channel": "ops" }` in `pi.json` |
+| **A seeded switch or default kind** (one per A-Pi, `seed`) | Declare the value hook in `thingServer`'s `policy: { value: { fields, file, convert, read, apply } }`, so `pi.json`'s `kinds.<kind>.value` sets it and an admin's `lock` fixes it; add `lock: { withholds: ["edit"] }` where Edit holds only setters (a lock then withholds Edit). | an A-Pi-wide "post to the team channel" switch: `kinds["acme.notify.settings"].value: { "channel": "ops" }` in `pi.json` |
 | **Things people want to declare in a file** (Nix, dotfiles, an admin provisioning machines, a team sharing setup in git) | Your own file through `defineConfigFile` and `configFile(self, file)`: named `<plugin>.json` (`acme.dashboards.json`), every generation reported (`file.report(...)`), parts you don't check shown by presence only; and the `keepThingsFrom(self, file, spec)` keeper, one kept thing per entry, as `mcp.json` and `machines.json` ([ERNDL-1848](https://linear.app/earendil/issue/ERNDL-1848)) do. A secret only as a reference, `"$NAME"` or `"!command"`, never its value. | `acme.dashboards.json`: `{ "dashboards": { "ops": { "url": "https://grafana.acme/ops", "token": "!cat /run/agenix/grafana" } } }`, each entry a kept `acme.dashboards.dashboard` thing |
 | **A kind that connects somewhere or runs a program** (an admin may want to restrict it) | Declare `policy: { restrict: { runs: { prepared, prepare, runsOf, recover } } }`, so the admin's `allow` / `deny` and `make` bind your kind; a kind implementing a restricted interface (a model provider, a machine) is bound anyway. | a webhook kind: `runsOf` answers `{ kind: "url", url: thing.url }`, so `"acme.hooks.webhook": { "allow": [{ "url": "https://hooks.acme.internal/" }] }` limits where it posts |
 | **Keep in the app, never a file or policy** | personal preferences, interactive sign-ins (OAuth, device codes), secrets' values, and data people make | a person's dashboard order; a Grafana OAuth sign-in |

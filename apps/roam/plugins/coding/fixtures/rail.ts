@@ -1,10 +1,10 @@
 // The coding rail's fixtures (target §20, apps.md "Built so the look can change"): named states of the rail model's
 // inputs, each a function answering fresh `RailInputs` (its calls recorded in `calls`) with a level source answering
 // the state's levels, listings and grouping instead of holding them, for the model's tests (`test/rail-model.test.ts`)
-// and for rendering a view over one state at both widths with no running Pi (`test/rail-view.test.ts`, through the
-// `coding-fixtures` test plugin). A redesign checks its views against every state here. The world: Pi › Loose ends (a
-// session); Pi › pi (a project, present) › Fix deploy and Rate limit (sessions); Pi › webshop (a project, folded); Pi ›
-// Experiments (a board plugin's room that opens in its app); a guest's inert way in; a fresh Pi with one session; Loose
+// and for rendering a view over one state at both widths with no running A-Pi (`test/rail-view.test.ts`, through the
+// `coding-fixtures` test plugin). A redesign checks its views against every state here. The world: A-Pi › Loose ends (a
+// session); A-Pi › pi (a project, present) › Fix deploy and Rate limit (sessions); A-Pi › webshop (a project, folded); A-Pi ›
+// Experiments (a board plugin's room that opens in its app); a guest's inert way in; a fresh A-Pi with one session; Loose
 // ends and Fix deploy pinned. Things group as the page groups them (`kindGrouping`): the two model provider kinds under
 // the interface's heading "Model provider", coding tools and session defaults `override` kinds (first), every kind's
 // title its name.
@@ -129,9 +129,9 @@ export type RailFixture = {
 
 /** Every named state (see the file's head). */
 export const railFixtures = {
-	/** A fresh Pi with one session (Mario's first look, 2026-12-08). */
+	/** A fresh A-Pi with one session (Mario's first look, 2026-12-08). */
 	freshPi: () => fixture({ levels: [level(RAIL.pi, [RAIL.pi], { children: [session(RAIL.loose, "Session", 1)] })] }),
-	/** Pi with nothing below it yet. */
+	/** A-Pi with nothing below it yet. */
 	empty: () => fixture({ levels: [level(RAIL.pi, [RAIL.pi], { children: [] })] }),
 	/** The root not in yet. */
 	loading: () => fixture({ levels: [] }),
@@ -149,7 +149,7 @@ export const railFixtures = {
 			expanded: [RAIL.webshop],
 			refused: { [RAIL.webshop]: { kind: "failed", error: "The server couldn't read webshop." } },
 		}),
-	/** Pi's session Loose ends, Pi › pi expanded with two sessions, webshop folded, Experiments opening in Board. */
+	/** A-Pi's session Loose ends, A-Pi › pi expanded with two sessions, webshop folded, Experiments opening in Board. */
 	tree: () => fixture({ levels: treeLevels(), expanded: [RAIL.project] }),
 	/** The tree with Loose ends and Fix deploy pinned by the reader (their own mark on its row). */
 	pinned: () =>
@@ -187,7 +187,7 @@ export const railFixtures = {
 				}),
 			],
 		}),
-	/** A guest of one session: Pi and pi inert on the way, the session hers. */
+	/** A guest of one session: A-Pi and pi inert on the way, the session hers. */
 	inert: () =>
 		fixture({
 			levels: [
@@ -243,8 +243,8 @@ export const railFixtures = {
 			},
 		}),
 	/**
-	 * Things on, an `override` kind at three levels: Pi's session defaults, the project's overriding them, its folder
-	 * api inheriting both (each listing nearest last); the project's document named as Pi's coding tools.
+	 * Things on, an `override` kind at three levels: A-Pi's session defaults, the project's overriding them, its folder
+	 * api inheriting both (each listing nearest last); the project's document named as A-Pi's coding tools.
 	 */
 	overridden: () =>
 		fixture({
@@ -449,7 +449,7 @@ export const SEND_TO_BOARD: RailAction = {
 	run: async () => {},
 };
 
-/** The rail's levels in the tree: Pi, pi expanded with its sessions, webshop folded, Experiments in Board. */
+/** The rail's levels in the tree: A-Pi, pi expanded with its sessions, webshop folded, Experiments in Board. */
 function treeLevels(): FixtureLevel[] {
 	return [
 		level(RAIL.pi, [RAIL.pi], {
@@ -685,7 +685,7 @@ function fixture(state: State): RailFixture {
 	};
 	const base = {
 		root: RAIL.pi,
-		// Pi opens with the coding app: the address names it with `?app=`.
+		// A-Pi opens with the coding app: the address names it with `?app=`.
 		rows: new Map((state.rows ?? BUILT_IN_ROWS).map((row) => [row.kind, row])),
 		actions: state.actions ?? [],
 		apps: FIXTURE_APPS,
@@ -693,7 +693,7 @@ function fixture(state: State): RailFixture {
 		links: { href: fixtureHref, open: record("open"), replace: record("open") },
 		source,
 		act,
-		// A Pi with no public base: a drag carries the page's own address.
+		// An A-Pi with no public base: a drag carries the page's own address.
 		address: (href: string) => new URL(href, location.href).href,
 	} satisfies Partial<RailInputs>;
 	const inputs: RailFixture["inputs"] = {

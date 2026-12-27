@@ -60,7 +60,7 @@ describe("merging the layers", () => {
 		assert.equal(policy.problems[0]!.why.key, "policyWorkspaceKind");
 	});
 
-	it("ignores the Pi's own layer's restrictions", () => {
+	it("ignores the A-Pi's own layer's restrictions", () => {
 		const compiled = compilePolicy(
 			[{ layer: "pi", label: "pi.json", kinds: { "pi.test.server": { make: "none" } }, unreadable: undefined }],
 			AT,

@@ -131,7 +131,7 @@ async function open(at?: WorkspaceId, more: readonly PluginFacet<PiRoamPrincipal
 	return w;
 }
 
-/** Pi's id in `w`. */
+/** A-Pi's id in `w`. */
 async function piOf(w: World) {
 	const store = await w.host.get(ThingsStore, {}, context);
 	return (await store.workspaces.children.page({ parent: NO_PARENT }, 1, context)).items[0]!.workspace;
@@ -180,7 +180,7 @@ const settled = (w: World, job: string) =>
 		(count) => count === 0,
 	);
 
-/** A fragile thing made in Pi and removed (its last link): its delete's run started. */
+/** A fragile thing made in A-Pi and removed (its last link): its delete's run started. */
 async function removed(w: World) {
 	const store = await w.host.get(ThingsStore, {}, context);
 	const pi = await piOf(w);
@@ -740,7 +740,7 @@ describe("running calls beside a retirement or a telling (target §22)", () => {
 		PAIR.between = false;
 	});
 
-	/** A world with the ledger (on `at` if given), a ledger workspace in Pi and `count` ledgers made in it. */
+	/** A world with the ledger (on `at` if given), a ledger workspace in A-Pi and `count` ledgers made in it. */
 	async function ledgers(count: number, at?: WorkspaceId, facet = ledgerFacet()) {
 		const w = await open(at, [{ name: LEDGER_PLUGIN, facet }]);
 		const store = await w.host.get(ThingsStore, {}, context);

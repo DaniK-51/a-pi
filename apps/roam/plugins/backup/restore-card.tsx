@@ -1,17 +1,17 @@
-// The owner's restore card (`RestoreBackup`), on a new Pi only, unframed and with no title of its own (Home's restore
-// act holds it under its own head): where the backup is, whose, then Restore, with the old Pi's recovery key typed when
+// The owner's restore card (`RestoreBackup`), on a new A-Pi only, unframed and with no title of its own (Home's restore
+// act holds it under its own head): where the backup is, whose, then Restore, with the old A-Pi's recovery key typed when
 // the owner has it (optional, hidden as a credential's field is, with Show; forgotten when the owner leaves the step; a
-// key that opens none of the backup's logins refuses the restore). The Pis found are shown by the machine each ran on,
-// when it last backed up and how many sessions a restore takes: what a person tells two Pis of one machine apart by,
+// key that opens none of the backup's logins refuses the restore). The A-Pis found are shown by the machine each ran on,
+// when it last backed up and how many sessions a restore takes: what a person tells two A-Pis of one machine apart by,
 // where a device id would be a random string. Given an `entry` (the place's way into the restore), it draws that
-// instead of the card, under the same rule: the owner's, while the Pi is new; nothing while that is read or a read failed.
+// instead of the card, under the same rule: the owner's, while the A-Pi is new; nothing while that is read or a read failed.
 //
 // The restore runs on the server whether or not the page stays. A stuck one (its mark couldn't be removed) says so: the
-// Pi's next start may become the restored Pi. Once staged, the card waits for the page's connection to go and come back
-// (the server restarted as the restored Pi) and reloads the page. Nothing once the Pi is in use: a restore replaces the
-// Pi whole.
+// A-Pi's next start may become the restored A-Pi. Once staged, the card waits for the page's connection to go and come back
+// (the server restarted as the restored A-Pi) and reloads the page. Nothing once the A-Pi is in use: a restore replaces the
+// A-Pi whole.
 //
-// A backup folder is on one of the Pi's machines, so the card also lists and adds machines: a folder on a machine
+// A backup folder is on one of the A-Pi's machines, so the card also lists and adds machines: a folder on a machine
 // skipped in the first start's Machines step needs that machine first.
 
 import { idOf, PI_WORKSPACE, type Problem, type WorkspaceId, withAbortSignal } from "@danik-51/a-pi-roam/v1";
@@ -45,7 +45,7 @@ import { messages } from "./messages.ts";
 import styles from "./restore-card.module.css";
 
 /**
- * The card, or `entry` instead, for Pi's owner; nothing for anyone else or while Pi loads, why when its read failed (the
+ * The card, or `entry` instead, for A-Pi's owner; nothing for anyone else or while A-Pi loads, why when its read failed (the
  * card only: an entry is just left out).
  */
 export function RestoreCard({ entry }: { readonly entry?: ReactNode }) {
@@ -76,7 +76,7 @@ function Failed({ error }: { readonly error: string }) {
 	);
 }
 
-/** What the card reads of Pi: its info (its id, once present). */
+/** What the card reads of A-Pi: its info (its id, once present). */
 const INFO = ["info"] as const;
 
 /** Where the owner is in choosing a restore: where the backup is, or whose. */
@@ -84,7 +84,7 @@ type Step =
 	| { readonly kind: "where" }
 	| { readonly kind: "whose"; readonly target: TargetChoice; readonly backups: readonly PiBackup[] };
 
-/** The backup thing in Pi `pi`, once listed, with the card or `entry`; why when its listing failed (the card only). */
+/** The backup thing in A-Pi `pi`, once listed, with the card or `entry`; why when its listing failed (the card only). */
 function RestoreIn({ pi, entry }: { readonly pi: WorkspaceId; readonly entry: ReactNode | undefined }) {
 	const listed = useThings(pi, { kind: BackupKind });
 	switch (listed.kind) {
@@ -102,7 +102,7 @@ function RestoreIn({ pi, entry }: { readonly pi: WorkspaceId; readonly entry: Re
 	}
 }
 
-/** The card for the owner of Pi `pi`, over its backup thing `thing`, while the Pi is new; why when its hold failed. */
+/** The card for the owner of A-Pi `pi`, over its backup thing `thing`, while the A-Pi is new; why when its hold failed. */
 function Restore({ pi, thing }: { readonly pi: WorkspaceId; readonly thing: BackupId | undefined }) {
 	const hold = useThing(BackupKind, pi, thing, RESTORING);
 	switch (hold.kind) {
@@ -116,7 +116,7 @@ function Restore({ pi, thing }: { readonly pi: WorkspaceId; readonly thing: Back
 	}
 }
 
-/** `entry` while Pi `pi`'s backup thing `thing` says the Pi is new; nothing before, after or when that read fails. */
+/** `entry` while A-Pi `pi`'s backup thing `thing` says the A-Pi is new; nothing before, after or when that read fails. */
 function Entry({
 	pi,
 	thing,
@@ -135,7 +135,7 @@ function Entry({
 /** What the entry reads of the backup thing: nothing (`isNew` is a call). */
 const NO_READ = [] as const;
 
-/** The restore's steps over the held backup thing `held` in Pi `pi`, while the Pi is new. */
+/** The restore's steps over the held backup thing `held` in A-Pi `pi`, while the A-Pi is new. */
 function Steps({
 	pi,
 	held,
@@ -155,7 +155,7 @@ function Steps({
 	const looking = useAction(held);
 	const latestLook = useRef<AbortController | undefined>(undefined);
 	const [step, setStepTo] = useState<Step>({ kind: "where" });
-	// The old Pi's recovery key, typed before Restore (empty: none), hidden unless shown, as a credential's field is.
+	// The old A-Pi's recovery key, typed before Restore (empty: none), hidden unless shown, as a credential's field is.
 	const [key, setKey] = useState("");
 	const [keyShown, setKeyShown] = useState(false);
 	// Leaving the step (Back, another target) forgets the key typed there.
@@ -286,8 +286,8 @@ function Steps({
 }
 
 /**
- * Whether the Pi is new (no session made yet), as Manage `manage` answers it; `undefined` until it answered. Asked once
- * per grant: whether the Pi is new does not change while the card shows (a session made elsewhere is caught by
+ * Whether the A-Pi is new (no session made yet), as Manage `manage` answers it; `undefined` until it answered. Asked once
+ * per grant: whether the A-Pi is new does not change while the card shows (a session made elsewhere is caught by
  * `restore`, which asks again). A read, not a press: one asked again while the last is out (a new grant, StrictMode's
  * replayed effect) overlaps it (`run` would answer busy), the earlier one aborted at its effect's cleanup, as the looks
  * are: its call ends at once, before the later one's answer, and its refusal is dropped, so only the latest read is
@@ -352,8 +352,8 @@ function Pulling({
 }
 
 /**
- * A restore stuck (`stuck`): it failed once its mark may have been written, and the mark couldn't be removed. The Pi
- * stays held and its next start may become the restored Pi: the card says so, with no steps to try again.
+ * A restore stuck (`stuck`): it failed once its mark may have been written, and the mark couldn't be removed. The A-Pi
+ * stays held and its next start may become the restored A-Pi: the card says so, with no steps to try again.
  */
 function Stuck({ problem }: { readonly problem: Problem }) {
 	const problemText = useProblemText();
@@ -371,7 +371,7 @@ function useProblemText(): (problem: Problem) => string {
 		problem.details === "" ? text(problem.message) : `${text(problem.message)} (${problem.details})`;
 }
 
-/** A restore staged: the card that waits for the restarted Pi and reloads into it. */
+/** A restore staged: the card that waits for the restarted A-Pi and reloads into it. */
 function Restored() {
 	return (
 		<div data-backup-restore="staged">
@@ -383,7 +383,7 @@ function Restored() {
 /** What the Radius button reads of the Radius thing: its sign-in. */
 const ACCOUNT = ["account"] as const;
 
-/** Restore from Radius, once Pi `pi` is signed in to Radius; nothing before (nor while the Radius plugin is off). */
+/** Restore from Radius, once A-Pi `pi` is signed in to Radius; nothing before (nor while the Radius plugin is off). */
 function RadiusButton({
 	pi,
 	pending,
@@ -424,7 +424,7 @@ const DAY_MS = 86_400_000;
 const RESTORING = ["restoring"] as const;
 
 /**
- * The machines a backup folder may be on, Pi `pi`'s connected ones, and Add a machine: a line that a folder needs its
+ * The machines a backup folder may be on, A-Pi `pi`'s connected ones, and Add a machine: a line that a folder needs its
  * machine first, another pointing at Add a machine while This device is the only one.
  */
 function RestoreMachines({ pi }: { readonly pi: WorkspaceId }) {
@@ -463,8 +463,8 @@ function RestoreMachines({ pi }: { readonly pi: WorkspaceId }) {
 }
 
 /**
- * "Restoring" until the server is back as the restored Pi: once the page's connection has dropped (the server
- * restarting) and is connected again, the page reloads into the restored Pi.
+ * "Restoring" until the server is back as the restored A-Pi: once the page's connection has dropped (the server
+ * restarting) and is connected again, the page reloads into the restored A-Pi.
  */
 function ReloadWhenBack() {
 	const { t } = useMessages(messages);

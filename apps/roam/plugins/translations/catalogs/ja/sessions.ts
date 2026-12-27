@@ -39,7 +39,7 @@ export const catalog = {
 		workEnded: "このセッションの作業は終了しました。アーカイブまたは削除されています。",
 		noRecent: "最近使ったフォルダーがあるのはユーザーだけです。",
 		noModelYet: "セッションを開始するには、ChatGPT、Claude、CopilotまたはAPIキーでサインインしてください。",
-		noModelMember: "モデルがまだありません。このPiのオーナーがプロバイダーにサインインする必要があります。",
+		noModelMember: "モデルがまだありません。このA-Piのオーナーがプロバイダーにサインインする必要があります。",
 		signIn: "サインイン",
 		defaultsNote: "新しいセッションはこれらの既定値を継承します。既存のセッションは現在の設定を維持します。",
 		folderRow: "フォルダー",

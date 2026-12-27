@@ -1,4 +1,4 @@
-// How the device policy's and the Pi's `keybindings.json` stand, on the page, for owners only (target §21, "Commands
+// How the device policy's and the A-Pi's `keybindings.json` stand, on the page, for owners only (target §21, "Commands
 // and keys"): each layer read (its paths, its entries skipped), absent, or unreadable (its problems, whether its last
 // good keys apply) (`PiKeysFile`), which the keys editor shows them. Nobody else holds it: for them it is nothing to
 // show.

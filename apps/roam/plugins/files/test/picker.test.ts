@@ -36,16 +36,16 @@ const PROBE = "test/plugins/picker-probe";
 /** Who writes the world's rows. */
 const BY = { kind: "plugin", plugin: ids.plugin("test.maker") } as const;
 
-/** Where a picker is asked to open: at `start` when given, from `workspace` (Pi by default). */
+/** Where a picker is asked to open: at `start` when given, from `workspace` (A-Pi by default). */
 type Asked = { readonly start?: string; readonly workspace?: WorkspaceId };
 
-/** A picker's page: Pi, Team (Kim an editor there for `noUse`), This device, and how to open a picker. */
+/** A picker's page: A-Pi, Team (Kim an editor there for `noUse`), This device, and how to open a picker. */
 type World = {
 	readonly page: OpenedPage;
 	readonly pi: WorkspaceId;
 	readonly team: WorkspaceId;
 	readonly device: MachineId;
-	/** Asks the probe for the `pick` picker on This device from `workspace` (Pi by default), at `start` when given. */
+	/** Asks the probe for the `pick` picker on This device from `workspace` (A-Pi by default), at `start` when given. */
 	ask(pick: "folder" | "file", options?: Asked): Promise<void>;
 	/** `ask`, then waits until the picker shows. */
 	open(pick: "folder" | "file", options?: Asked): Promise<void>;

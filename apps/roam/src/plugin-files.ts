@@ -13,7 +13,7 @@ import type { Plugin } from "@danik-51/chord/plugins";
 /**
  * Where a plugin's files are: its folder and its maker's folder (the facet files' folder: `src/` in layout B), both
  * real paths captured when the location is made, and its layout. Made by the base (`pluginLocation` from Chord's
- * discovery, `folderLocation` for Pi Roam's own package), never from a caller's path.
+ * discovery, `folderLocation` for A-Pi Roam's own package), never from a caller's path.
  */
 export type PluginLocation = {
 	readonly dir: string;
@@ -48,7 +48,7 @@ export const PLUGIN_TEXT_MAX = 1024 * 1024;
 const TOPIC = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /**
- * The location of a folder that is one plugin (or Pi Roam's own package), `dir` its real path (resolved by the caller).
+ * The location of a folder that is one plugin (or A-Pi Roam's own package), `dir` its real path (resolved by the caller).
  */
 export function folderLocation(dir: string): PluginLocation {
 	return { dir, makerDir: dir, layout: "directory" };
@@ -119,8 +119,8 @@ export async function readPluginFileAt(
 }
 
 /**
- * One of Pi Roam's own package files (`folderLocation` of Pi Roam's folder, never a plugin's) whole, as large as its
- * descriptor says when opened: Pi Roam ships it, so no plugin text's bound applies; its reader bounds what it answers
+ * One of A-Pi Roam's own package files (`folderLocation` of A-Pi Roam's folder, never a plugin's) whole, as large as its
+ * descriptor says when opened: A-Pi Roam ships it, so no plugin text's bound applies; its reader bounds what it answers
  * instead (the shipped docs read by section, `shipped-docs.ts`). Grown past that size while read: `too_large`.
  */
 export async function readOwnFile(location: PluginLocation, file: PluginFile, context: Context): Promise<PluginTextAt> {

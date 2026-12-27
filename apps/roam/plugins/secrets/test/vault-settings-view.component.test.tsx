@@ -1,5 +1,5 @@
 // Interrupted vault changes (`vault-settings-view.tsx`) in a page of its own on the real server, the change stopped by the
-// case as a Pi stopped in it leaves one; what the page then asks is refused, so no key changes.
+// case as an A-Pi stopped in it leaves one; what the page then asks is refused, so no key changes.
 // roam-test: server test/own-server.ts
 
 import assert from "node:assert/strict";

@@ -1,5 +1,5 @@
 // A kind's seeded thing (its `seed`, target §3, §8): the store's making of it, and `OneThing` for server code.
-// It is made in Pi through the make path, fixed there (no caller removes, moves or links it elsewhere), at the store's
+// It is made in A-Pi through the make path, fixed there (no caller removes, moves or links it elsewhere), at the store's
 // start and when the kinds change, for a kind registered while none of its plugin's exists. `OneThing` only follows
 // what is on disk.
 
@@ -53,7 +53,7 @@ export class OneSeeding {
 	}
 
 	/**
-	 * Kind `kind`'s seeded thing: the one its plugin made, else one made in Pi through the make path, with the input of
+	 * Kind `kind`'s seeded thing: the one its plugin made, else one made in A-Pi through the make path, with the input of
 	 * the generation registered now; `invalid` for a kind that asks for none.
 	 */
 	thing(kind: KindName, ctx: Ctx<PiRoamPrincipal>): Promise<string> {

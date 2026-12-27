@@ -38,7 +38,7 @@ export const catalog = {
 		workEnded: "Le travail de cette session est terminé : elle a été archivée ou supprimée.",
 		noRecent: "Seule une personne a des dossiers récents.",
 		noModelYet: "Connectez-vous avec ChatGPT, Claude, Copilot ou une clé d’API pour démarrer une session.",
-		noModelMember: "Aucun modèle pour l’instant. Un propriétaire de ce Pi doit se connecter à un fournisseur.",
+		noModelMember: "Aucun modèle pour l’instant. Un propriétaire de ce A-Pi doit se connecter à un fournisseur.",
 		signIn: "Se connecter",
 		defaultsNote:
 			"Les nouvelles sessions héritent de ces valeurs par défaut. Les sessions existantes gardent leurs paramètres.",

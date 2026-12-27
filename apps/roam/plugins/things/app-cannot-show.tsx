@@ -32,7 +32,7 @@ export function AppCannotShowView({ target, app }: { readonly target: Target; re
 	const pick = useViewOrder(target, { where: "page" });
 	const links = useLinks();
 	if (located.kind !== "ready") return null;
-	// A ready path holds Pi's row at least.
+	// A ready path holds A-Pi's row at least.
 	const last = located.path.at(-1)!;
 	const place = located.placement === "workspace" ? names.place(last.kind, last.name) : located.row.name;
 	const fallback = defaultOf(target, pick);

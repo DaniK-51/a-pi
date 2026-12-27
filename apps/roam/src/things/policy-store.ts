@@ -45,11 +45,11 @@ import type { PolicyReport } from "./policy-report.ts";
 import type { WorkspaceKindInfo } from "./workspace.ts";
 import type { PolicyChange } from "./world.ts";
 
-/** What the installed policy reads besides `pi.json`: the server's home, Pi's id, the registries now, the records. */
+/** What the installed policy reads besides `pi.json`: the server's home, A-Pi's id, the registries now, the records. */
 export type PolicySources = {
 	/** Where a command run with no folder runs: the server's home. */
 	readonly home: string;
-	/** Pi's id (keyed things' ids derive from it). */
+	/** A-Pi's id (keyed things' ids derive from it). */
 	readonly pi: () => WorkspaceId;
 	readonly kinds: () => ReadonlyMap<KindName, TableItem<RegisteredKind>>;
 	readonly workspaceKinds: () => ReadonlyMap<KindName, TableItem<WorkspaceKindInfo>>;
@@ -375,7 +375,7 @@ function entriesOf(
 	};
 	const entries: ConfigEntryReport[] = [];
 	for (const { input } of layers) {
-		// The Pi's own file restricts nothing; an unreadable layer has no entries (the reader reports it itself).
+		// The A-Pi's own file restricts nothing; an unreadable layer has no entries (the reader reports it itself).
 		if (input.layer === "pi" || input.unreadable !== undefined) continue;
 		for (const [key, entry] of Object.entries(input.kinds)) {
 			const fields = (["make", "allow", "deny"] as const).filter((field) => entry[field] !== undefined);

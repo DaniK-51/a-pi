@@ -47,13 +47,13 @@ export class HostRuntime {
 		this.#pids = pids;
 	}
 
-	/** Starts the runtime of the Pi whose data directory is `dataDir`, after stopping what a crashed server left. */
+	/** Starts the runtime of the A-Pi whose data directory is `dataDir`, after stopping what a crashed server left. */
 	static async start(dataDir: string): Promise<HostRuntime> {
 		if (process.platform === "win32") {
 			throw broken(
 				invalid(
 					"args",
-					"ssh: SSH hosts aren't available on Windows yet: Pi Roam on Windows is in progress (ERNDL-1059)",
+					"ssh: SSH hosts aren't available on Windows yet: A-Pi Roam on Windows is in progress (ERNDL-1059)",
 					{
 						message: messages.message("notOnWindows"),
 					},

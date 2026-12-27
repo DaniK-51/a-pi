@@ -349,7 +349,7 @@ export function checkRecorded(definition: TableDefinition, recorded: RecordedTab
 	}
 	const at = historyOf(definition).find((each) => each.version === recorded.version);
 	if (at === undefined)
-		throw new StoredTableError(what, `the store has version ${recorded.version}, unknown to this Pi`);
+		throw new StoredTableError(what, `the store has version ${recorded.version}, unknown to this A-Pi`);
 	if (at.fingerprint !== recorded.fingerprint) {
 		throw new StoredTableError(what, `version ${recorded.version} is recorded with another definition`);
 	}

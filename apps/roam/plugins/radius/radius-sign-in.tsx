@@ -1,8 +1,8 @@
-// Radius's sign-in (`RadiusSignIn` from `/v1/web/radius`): the Pi's Radius sign-in for a card another plugin draws (Home's
+// Radius's sign-in (`RadiusSignIn` from `/v1/web/radius`): the A-Pi's Radius sign-in for a card another plugin draws (Home's
 // Radius card, the tour's anywhere step), so no other plugin drives the Radius thing. Auth's sign-in press runs the
 // sign-in, then the Radius thing takes it over (`signIn`: the sign-in only; Radius makes its models provider as it
 // always does). A failure says why under the card. While the Radius thing loads (or for someone who can't manage it)
-// the card is drawn with a press that can't start; with no Radius thing in the Pi, nothing.
+// the card is drawn with a press that can't start; with no Radius thing in the A-Pi, nothing.
 
 import { idOf } from "@danik-51/a-pi-roam/v1";
 import { ErrorLine, useAction, useComponent, useMessages, useThing, useThings } from "@danik-51/a-pi-roam/v1/web";
@@ -58,7 +58,7 @@ export function RadiusSignInView({ pi, onDone, children }: RadiusSignInProps) {
 /** The sign-in reads nothing of the Radius thing: it only needs to hold it, to sign it in. */
 const NOTHING = [] as const;
 
-/** OAuth only for the Pi's Radius sign-in (as Settings offers it). */
+/** OAuth only for the A-Pi's Radius sign-in (as Settings offers it). */
 const OAUTH = ["oauth"] as const;
 
 /** A press that can't start yet. */

@@ -1,8 +1,8 @@
 // The backup plugin's doors on the server (`server.ts`), plugin tier (restart and reload are in `e2e.test.ts`): the
-// backup thing is the one of its kind in Pi, its state and methods the owner's only (the owner gets Manage, nobody
-// else by default); the owner turns the Pi's backup on and a session's worker sees it; `BackupsList` is Manage's, as
+// backup thing is the one of its kind in A-Pi, its state and methods the owner's only (the owner gets Manage, nobody
+// else by default); the owner turns the A-Pi's backup on and a session's worker sees it; `BackupsList` is Manage's, as
 // the overview is (the owner's, and whom the owner gives it); `SessionBackup` a session's worker's, which sees the
-// target's id and this Pi's device (a session removed: `deletions.test.ts`).
+// target's id and this A-Pi's device (a session removed: `deletions.test.ts`).
 
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -33,7 +33,7 @@ function workerSees({ t }: BackupWorld): Promise<boolean> {
 }
 
 describe("the backup thing", () => {
-	it("is the one of its kind in Pi, its members the owner's: off, no target, server status or counts", async () => {
+	it("is the one of its kind in A-Pi, its members the owner's: off, no target, server status or counts", async () => {
 		await withBackup(async (world) => {
 			const seen = await asOwner(world, async (backup, ctx) => {
 				// `server` is followed only while watched: read as the status line does.
@@ -62,7 +62,7 @@ describe("the backup thing", () => {
 		});
 	});
 
-	it("turns the Pi's backup on for the owner, and a session's worker sees it", async () => {
+	it("turns the A-Pi's backup on for the owner, and a session's worker sees it", async () => {
 		await withBackup(async (world) => {
 			assert.equal(await workerSees(world), false);
 			await asOwner(world, async (backup, ctx) => {
@@ -73,7 +73,7 @@ describe("the backup thing", () => {
 		});
 	});
 
-	it("is fixed in Pi: nobody removes it (its Settings offer no Delete), so the backup stays where it is", async () => {
+	it("is fixed in A-Pi: nobody removes it (its Settings offer no Delete), so the backup stays where it is", async () => {
 		await withBackup(async (world) => {
 			const thing = await oneOf(world.t, BackupKind.name);
 			const store = await thingsStore(world.t.host, context);
@@ -112,7 +112,7 @@ describe("who may use what", () => {
 		});
 	});
 
-	it("shows a session's worker the target's id, and this Pi server's device", async () => {
+	it("shows a session's worker the target's id, and this A-Pi server's device", async () => {
 		await withBackup(async (world) => {
 			const seen = () =>
 				world.t.root(

@@ -7,7 +7,7 @@
 // user's once the project switch is off; a template changed on disk is read again at the next send; the first
 // message of a new session can use a template.
 // Each case has its own working folder, session and worker. They can share a server (hiding a thing is local
-// to the session), except the two that change Pi's seeded switches and can write the user's templates.
+// to the session), except the two that change A-Pi's seeded switches and can write the user's templates.
 
 // biome-ignore-all lint/suspicious/noTemplateCurlyInString: `${…}` here is a template's placeholder, not JavaScript's.
 
@@ -154,11 +154,11 @@ async function send(parts: readonly Part[]): Promise<EntryRecord> {
 /** The text of `entry`'s said text block, which the model reads after the sender block. */
 const said = (entry: EntryRecord) => (entry.model![0]!.content as readonly { text?: string }[])[1]!.text;
 
-/** Pi's prompt templates thing, which the prompt plugin seeds. */
+/** A-Pi's prompt templates thing, which the prompt plugin seeds. */
 async function pis(): Promise<TemplatesId> {
 	const one = await t!.host.get(OneThing, { kind: TemplatesKind.name }, context);
 	// The seeded thing of the prompt templates kind.
-	return (await until(one.thing, (thing) => thing !== "", within("Pi's templates", context))) as TemplatesId;
+	return (await until(one.thing, (thing) => thing !== "", within("A-Pi's templates", context))) as TemplatesId;
 }
 
 describe("a message starting with a template's name", () => {
@@ -242,7 +242,7 @@ describe("which templates a send may use", () => {
 	});
 });
 
-describe("which templates a send may use with Pi's switches changed", () => {
+describe("which templates a send may use with A-Pi's switches changed", () => {
 	beforeEach(async () => newFolder(await server()));
 	beforeEach(startSession);
 

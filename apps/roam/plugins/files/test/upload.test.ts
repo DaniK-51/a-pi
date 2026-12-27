@@ -1,13 +1,13 @@
-// Files' upload (`upload.ts`, `Files.upload`, `transfer.ts`), on Pi Roam's real server with This device in the mode the
+// Files' upload (`upload.ts`, `Files.upload`, `transfer.ts`), on A-Pi Roam's real server with This device in the mode the
 // process's `PI_ROAM_LOCAL_PI_ENV` picks (the gates run this file in both). Pins: a file lands whole, once, replacing
 // one of that name, by the single-use address `upload` answers (for that target only); a body cut short lands nothing
 // and leaves no temp file; Use withdrawn mid-upload ends it (403), landing nothing and leaving no temp file; the route
-// refuses without Use; Pi's data folder taken like any other, also through a link; a name holding `/` or naming `..`
+// refuses without Use; A-Pi's data folder taken like any other, also through a link; a name holding `/` or naming `..`
 // refused; a landing read again by the folder's listings and by the views of the file it replaced (page audit round
 // 2, M1/M2: the open file kept its old size and the listing its old rows until the page asked again).
 //
 // One server: each case makes its own people and folder. Only their grants change, and only the data-folder case
-// uses its upload target in Pi's data folder.
+// uses its upload target in A-Pi's data folder.
 
 import assert from "node:assert/strict";
 import { mkdtemp, readdir, readFile, realpath, rm, symlink, writeFile } from "node:fs/promises";
@@ -29,7 +29,7 @@ import { uploadPath } from "../own.ts";
 import { land } from "../upload.ts";
 
 let server: TestServer;
-/** Pi's workspace. */
+/** A-Pi's workspace. */
 let pi: WorkspaceId;
 /** This device's thing. */
 let device: MachineId;
@@ -60,10 +60,10 @@ afterEach(async () => {
 	await rm(dir, { recursive: true, force: true });
 });
 
-/** A person put into Pi, with Use on This device there. */
+/** A person put into A-Pi, with Use on This device there. */
 const someone = (name = "Ann") => person(server, { name, in: [pi] }, context);
 
-/** Takes Use on This device in Pi from `who` (Viewer there: Read only). */
+/** Takes Use on This device in A-Pi from `who` (Viewer there: Read only). */
 async function withdrawUse(who: PiRoamPrincipal & { kind: "person" }): Promise<void> {
 	await server.host.root(async (ctx) => {
 		const things = await thingsStore(server.host, ctx);
@@ -72,7 +72,7 @@ async function withdrawUse(who: PiRoamPrincipal & { kind: "person" }): Promise<v
 	}, context);
 }
 
-/** The upload route's address for `name` in `folder` of This device in Pi. */
+/** The upload route's address for `name` in `folder` of This device in A-Pi. */
 const route = (folder: string, name: string) => uploadPath(pi, device, join(folder, name));
 
 /** `who`'s `Files.upload` answer for `name` in `folder`, called as a real sign-in of theirs (the address uses it). */
@@ -307,7 +307,7 @@ describe("landing", () => {
 });
 
 describe("where an upload goes", () => {
-	it("may be Pi's data folder, also through a link", async () => {
+	it("may be A-Pi's data folder, also through a link", async () => {
 		const data = await realpath(server.dataDir);
 		await symlink(data, join(dir, "data"));
 		const url = await uploadUrl(await someone(), join(dir, "data"), "files-upload.txt");

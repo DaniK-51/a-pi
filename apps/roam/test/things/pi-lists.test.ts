@@ -1,6 +1,6 @@
 // The owners' All groups and All invite links (`all-groups.ts` with `AllGroups`, `invite-links.ts`' `allInviteLinks`
-// with `AllInviteLinks`; target §10, §14, §20 "This Pi"): every group in the Pi with who manages it (a workspace by
-// name) and its members counted once each, and every open link in the Pi with where it was made; each whole and live (a
+// with `AllInviteLinks`; target §10, §14, §20 "This A-Pi"): every group in the A-Pi with who manages it (a workspace by
+// name) and its members counted once each, and every open link in the A-Pi with where it was made; each whole and live (a
 // group made, a member added or taken, a place renamed; a link made, revoked or expired), each link's people saying who
 // a revoke removes as the revoke does (only a live place keeps a person, a role at an archived place going with them);
 // owners only.
@@ -173,7 +173,7 @@ describe("All invite links", () => {
 				{ workspace, party: { kind: "person", person }, role: "participant", source: BY, by: BY },
 				context,
 			);
-		// The owners' All invite links opens a link's sheet with its people: `InviteLink`, Share through Pi's Admin row.
+		// The owners' All invite links opens a link's sheet with its people: `InviteLink`, Share through A-Pi's Admin row.
 		await w.host.root(
 			async (ctx) => {
 				const ref = await ctx.get(InviteLink, { workspace: family, invite: invite as InviteId });

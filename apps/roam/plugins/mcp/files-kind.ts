@@ -1,7 +1,7 @@
 // The MCP files kind (`pi.mcp.files`): while the agents hold one, the `mcp.json` files' servers run where they work.
 // The project's file is off unless set: a folder's file starts programs as soon as a session works there, so it is
 // turned on per place. The agents change the switches only at Admin: it changes what programs start. The servers its
-// files name by URL sign in to the thing in effect, in its Secrets by the server's key: Pi's seeded one serves every
+// files name by URL sign in to the thing in effect, in its Secrets by the server's key: A-Pi's seeded one serves every
 // project and, for a public address, every machine a session reaches it from (a loopback address's is the machine's
 // own); a nearer one has its own; only people sign in. Data only: every facet imports it.
 
@@ -25,7 +25,7 @@ import { McpAlias, McpServerKey, McpUrl } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { mcpPlugin } from "./plugin.ts";
 
-/** An MCP files thing's switches, each saying whether its file's servers run (also what Pi's takes from the files). */
+/** An MCP files thing's switches, each saying whether its file's servers run (also what A-Pi's takes from the files). */
 export const SWITCHES = {
 	/** The machine's own file, `~/.config/a-pi/mcp.json` on the session's machine. */
 	machineFile: bool(),

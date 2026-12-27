@@ -1,9 +1,9 @@
-// This Pi's All people (`pi-overviews.tsx`, target §10, §20 "This Pi") in a browser for an owner, on the real store and
-// the sign-in plugin. At a phone's width: everyone in the Pi with their roles and sign-ins; a person's sheet with their
-// roles by place, End sign-ins and Remove from this Pi, each through its question; an owner's sheet without them, their
-// roles words that remove nothing; a link's Revoke naming who leaves the Pi with it; a person's page with an owner's
+// This A-Pi's All people (`pi-overviews.tsx`, target §10, §20 "This A-Pi") in a browser for an owner, on the real store and
+// the sign-in plugin. At a phone's width: everyone in the A-Pi with their roles and sign-ins; a person's sheet with their
+// roles by place, End sign-ins and Remove from this A-Pi, each through its question; an owner's sheet without them, their
+// roles words that remove nothing; a link's Revoke naming who leaves the A-Pi with it; a person's page with an owner's
 // acts. At both widths: Make owner and Remove as owner, each through its question naming the person, live, none on one's
-// own row, the machine's owner's a line saying they stay one, the question gone with the reader's flag; This Pi's group
+// own row, the machine's owner's a line saying they stay one, the question gone with the reader's flag; This A-Pi's group
 // coming and going live on the open page of a person made an owner; a person's role rows hold no place, a role's
 // question holds its own. in a component test (`pi-overviews.component.test.tsx`): the desktop's runs of the phone's
 // cases. Skipped without `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
@@ -41,7 +41,7 @@ async function signIn(w: PageWorld, person: PersonId, name: string, count: numbe
 	}, context);
 }
 
-/** Opens Pi's Settings face and All people from This Pi. */
+/** Opens A-Pi's Settings face and All people from This A-Pi. */
 async function openAllPeople(w: PageWorld): Promise<void> {
 	await w.probe("settings", { w: w.pi });
 	await w.shows("[data-things-all-people-open]");
@@ -54,7 +54,7 @@ for (const [form, viewport] of [
 	["phone", PHONE],
 ] as const) {
 	describe(`All people (${form})`, { skip: BROWSER_SKIP }, () => {
-		it("revokes a synced person's direct grants across Pi and keeps their explicit exclusions", async () => {
+		it("revokes a synced person's direct grants across A-Pi and keeps their explicit exclusions", async () => {
 			const w = await pageWorld({ plugins: [THINGS_PROBE], as: "owner", viewport });
 			try {
 				await w.page.server.host.root(async (ctx) => {
@@ -111,7 +111,7 @@ for (const [form, viewport] of [
 
 		// The desktop's run: `pi-overviews.component.test.tsx`.
 		if (viewport.phone)
-			it("lists everyone; a person's sheet removes them from the Pi", async () => {
+			it("lists everyone; a person's sheet removes them from the A-Pi", async () => {
 				const w = await pageWorld({ plugins: [THINGS_PROBE], as: "owner", viewport });
 				try {
 					const family = await w.workspace("Family", w.pi);
@@ -155,7 +155,7 @@ for (const [form, viewport] of [
 					await press(w, `[data-things-all-person="${owner}"]`);
 					await w.shows(`[data-things-person-sheet="${owner}"]`);
 					assert.ok(await w.gone("[data-things-person-remove]"), "an owner is not removed");
-					// Nor any role of theirs: their rows are words, holding no place's Share (an owner reads Pi's).
+					// Nor any role of theirs: their rows are words, holding no place's Share (an owner reads A-Pi's).
 					const ownerRole = `[data-things-person-sheet="${owner}"] [data-things-person-role="${w.pi}/"]`;
 					await w.page.browser.settled(`[data-things-person-sheet="${owner}"]`);
 					await w.shows(ownerRole);
@@ -194,7 +194,7 @@ for (const [form, viewport] of [
 				await w.page.browser.wait(
 					`document.querySelector('[data-things-all-person="${kim}"]')?.textContent.includes("Owner")`,
 				);
-				assert.ok(await w.gone(`${sheet} [data-things-person-remove]`), "an owner is not removed from the Pi");
+				assert.ok(await w.gone(`${sheet} [data-things-person-remove]`), "an owner is not removed from the A-Pi");
 				await press(w, `${sheet} [data-things-person-owner="remove"]`);
 				await w.shows(`[data-things-set-owner="remove"]`);
 				await w.page.browser.screenshot(`${SHOTS}/person-remove-owner-ask-${viewport.width}.png`);
@@ -240,11 +240,11 @@ for (const [form, viewport] of [
 			}
 		});
 
-		it("draws This Pi for a person made an owner on their open page, and takes it away live", async () => {
+		it("draws This A-Pi for a person made an owner on their open page, and takes it away live", async () => {
 			const w = await pageWorld({ plugins: [THINGS_PROBE], as: "admin", viewport });
 			try {
 				const me = w.page.as.person;
-				// Present at Pi through a group, so the face stays once the flag's own row there goes.
+				// Present at A-Pi through a group, so the face stays once the flag's own row there goes.
 				const crew = await w.group("Crew", w.pi);
 				await w.store((s, ctx) => s.addToGroup({ group: crew, person: me, source: { kind: "manual" } }, ctx));
 				await w.probe("settings", { w: w.pi });
@@ -297,7 +297,7 @@ for (const [form, viewport] of [
 
 		// The desktop's run: `pi-overviews.component.test.tsx`.
 		if (viewport.phone)
-			it("Revoke names who leaves the Pi with the link", async () => {
+			it("Revoke names who leaves the A-Pi with the link", async () => {
 				const w = await pageWorld({ plugins: [THINGS_PROBE], as: "owner", viewport });
 				try {
 					const family = await w.workspace("Family", w.pi);

@@ -55,7 +55,7 @@ afterEach(async () => {
 	}
 });
 
-/** Makes a project "webshop" right below Pi in folder `t.home` on This device, as the owner; its id. */
+/** Makes a project "webshop" right below A-Pi in folder `t.home` on This device, as the owner; its id. */
 async function project(): Promise<WorkspaceId> {
 	const { person } = await owner(t, context);
 	return await t.host.root(async (ctx) => {

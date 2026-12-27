@@ -151,7 +151,7 @@ function Details({ person }: { readonly person: Held<typeof Person, typeof GROUP
 
 /**
  * The person as an owner reading another sees them: their roles by place, their groups (`groups`), then their sign-ins
- * and the acts (Make owner or Remove as owner; End sign-ins and Remove from this Pi for a person who is no owner), from
+ * and the acts (Make owner or Remove as owner; End sign-ins and Remove from this A-Pi for a person who is no owner), from
  * their row of `AllPeople` (held while shown) and `PeopleSignIns` (`person-manage.tsx`).
  */
 function Managed({ id, groups }: { readonly id: PersonId; readonly groups: ReactNode }) {

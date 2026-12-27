@@ -1,7 +1,7 @@
 // What a failed MCP connection says (`problems.ts`), for the failures of a request sent from another machine through
 // a-pi-env's `http` mode: its error carries Node's code (a name that doesn't resolve, a refused connection, a TLS failure
 // or an answer that is no HTTP) and says the address can't be reached; an older daemon's `not_supported` says to update
-// Pi on the machine; a lost program says Pi couldn't connect, its words in the details; an address's credentials (a
+// A-Pi on the machine; a lost program says A-Pi couldn't connect, its words in the details; an address's credentials (a
 // proxy's) never reach the details.
 
 import assert from "node:assert/strict";
@@ -39,7 +39,7 @@ describe("a request sent from another machine", () => {
 		}
 	});
 
-	it("says to update Pi on the machine when its daemon can't send requests", () => {
+	it("says to update A-Pi on the machine when its daemon can't send requests", () => {
 		const problem = problemOf(remote("not_supported", "update it"), "http", "", ERRORS);
 		assert.equal(problem.message.key, "machineHttpUnsupported");
 	});
@@ -53,7 +53,7 @@ describe("a request sent from another machine", () => {
 		assert.match(problem.details, /proxy\.corp:8080/);
 	});
 
-	it("says Pi couldn't connect when the program sending them was lost, its words in the details", () => {
+	it("says A-Pi couldn't connect when the program sending them was lost, its words in the details", () => {
 		const problem = problemOf(remote("unknown", "a-pi-env connection lost"), "http", "", ERRORS);
 		assert.equal(problem.message.key, "connectFailed");
 		assert.equal(problem.details, "a-pi-env connection lost");

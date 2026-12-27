@@ -1,4 +1,4 @@
-// The stored definitions of the last build before Pi Roam's reset to version 1 (main at 3f5ab4750d, ERNDL-1192):
+// The stored definitions of the last build before A-Pi Roam's reset to version 1 (main at 3f5ab4750d, ERNDL-1192):
 // what every store `a-pi-roam migrate` converts must record. Never edited: it describes stores that exist.
 // Generated from the manifest of prereset (the tool: ERNDL-1192's roam-reset folder, manifest.mjs and freeze.mjs).
 

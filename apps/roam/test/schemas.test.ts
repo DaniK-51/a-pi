@@ -1,6 +1,6 @@
 // The published schemas of `pi.json`, `keybindings.json` and `plugin.json` (`scripts/generate-schemas.ts`): the
 // committed files are what the script renders; an editor checking against them flags what the config reader refuses in
-// device policy (the port, the Pi's own plugins keys, a Radius pin), takes its plugins section, while a Pi's own file with `$schema` passes, flags a keys
+// device policy (the port, the A-Pi's own plugins keys, a Radius pin), takes its plugins section, while an A-Pi's own file with `$schema` passes, flags a keys
 // entry the commands plugin skips, and flags in a manifest what the manifest's reader refuses or warns on but for what
 // depends on where the file sits (`PluginManifestFile`), while every shipped plugin's, recipe's and the example's
 // manifest passes.
@@ -34,7 +34,7 @@ describe("the published schemas", () => {
 		}
 	});
 
-	it("take a Pi's own pi.json with $schema, and refuse in device policy what the reader refuses there", async () => {
+	it("take an A-Pi's own pi.json with $schema, and refuse in device policy what the reader refuses there", async () => {
 		const own = compile(await published("a-pi-roam.schema.json"));
 		assert.ok(
 			own.check({

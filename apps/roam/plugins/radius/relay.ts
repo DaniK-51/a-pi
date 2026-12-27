@@ -51,7 +51,7 @@ export class Relay<T extends Ticketed> {
 		this.#dir = dir;
 	}
 
-	/** Starts the relay of the Pi whose data directory is `dataDir`, opening channels with `open`. */
+	/** Starts the relay of the A-Pi whose data directory is `dataDir`, opening channels with `open`. */
 	static async start<T extends Ticketed>(dataDir: string, open: OpenChannel<T>): Promise<Relay<T>> {
 		const name = `a-pi-radius-${createHash("sha256").update(dataDir).digest("hex").slice(0, 8)}`;
 		let dir: string | undefined;

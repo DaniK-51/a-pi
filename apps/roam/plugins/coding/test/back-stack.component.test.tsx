@@ -109,7 +109,7 @@ for (const viewport of [DESKTOP, PHONE]) {
 		});
 
 		it(`a thing from above's "Edit where it lives" opens its Settings in the coding app where it lives, Back returning (${form})`, async () => {
-			// A Viewer of Pi, who hides nothing in p3 yet.
+			// A Viewer of A-Pi, who hides nothing in p3 yet.
 			const { page, pi, p3, tools } = await codingPage(
 				{ viewport, as: "outsider" },
 				async ({ pi, p3, things, role }) => {

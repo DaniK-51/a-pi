@@ -241,7 +241,7 @@ describe("the World's facts of rows (`Things.factsOf`)", () => {
 	});
 });
 
-describe("Pi's id (`Things.pi`)", () => {
+describe("A-Pi's id (`Things.pi`)", () => {
 	it("is the root workspace's", async () => {
 		assert.equal(await things.pi({}, context), pi);
 	});

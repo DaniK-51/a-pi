@@ -1,6 +1,6 @@
 // Keyed makes (`keyed-make.ts`, target §4 "Things kept by server code keep their id"): a thing server code makes with a
-// key gets the id derived from it (a UUIDv5 of Pi's id, the kind's name and the key: pinned, since stored choices name
-// it; another per Pi, kind and key); a keyed make of a live thing answers it and makes nothing; a thing deleted and
+// key gets the id derived from it (a UUIDv5 of A-Pi's id, the kind's name and the key: pinned, since stored choices name
+// it; another per A-Pi, kind and key); a keyed make of a live thing answers it and makes nothing; a thing deleted and
 // made again comes back under the same id; a make waits while the earlier thing's retirement runs, then makes it with
 // clean data; two keyed makes at once make one thing; a make that gives up waiting (its context cancelled) makes
 // nothing, and holds no later one back; an archived thing of the id refuses; no make over the wire takes a key.
@@ -116,17 +116,17 @@ async function refusal(promise: Promise<unknown>): Promise<string> {
 }
 
 describe("the derived id", () => {
-	it("is the UUIDv5 of Pi's id and the kind's name and key, and never changes", () => {
+	it("is the UUIDv5 of A-Pi's id and the kind's name and key, and never changes", () => {
 		// Python's `uuid.uuid5(UUID("6ba7b810-…"), "test.kept\nmodels")`: an independent implementation.
 		const dns = ids.workspace("6ba7b810-9dad-11d1-80b4-00c04fd430c8");
 		assert.equal(
 			derivedId(dns, Kept.name, "models"),
 			"b72eb3e5-2cef-57dc-b764-a562ce35dcf6",
-			"the derived id is the UUIDv5 of Pi's id, the kind's name and the key",
+			"the derived id is the UUIDv5 of A-Pi's id, the kind's name and the key",
 		);
 	});
 
-	it("is another one per Pi, per kind and per key", () => {
+	it("is another one per A-Pi, per kind and per key", () => {
 		const one = ids.workspace(uuidv7());
 		const other = ids.workspace(uuidv7());
 		const ids3 = [
@@ -135,7 +135,7 @@ describe("the derived id", () => {
 			derivedId(one, ids.kind("test.other"), "models"),
 			derivedId(one, Kept.name, "mcp"),
 		];
-		assert.equal(new Set(ids3).size, 4, "the derived id differs per Pi, kind and key");
+		assert.equal(new Set(ids3).size, 4, "the derived id differs per A-Pi, kind and key");
 	});
 
 	it("is the id a keyed make makes (`thingIdFor`)", async () => {

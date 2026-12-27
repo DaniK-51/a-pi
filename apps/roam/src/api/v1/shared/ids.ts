@@ -1,4 +1,4 @@
-// Pi Roam's typed ids (target §2, "Typed ids"), each a brand: type-only, the same JSON, check and fingerprint as the
+// A-Pi Roam's typed ids (target §2, "Typed ids"), each a brand: type-only, the same JSON, check and fingerprint as the
 // plain schema. Each brand's values are made in one place (named on each), with its one cast; everything read back
 // comes typed through these schemas. The base declares them, as its principals and the page's address hold them.
 
@@ -87,7 +87,7 @@ export function epochNow(): EpochMs {
 }
 
 /**
- * Milliseconds since the epoch from outside Pi Roam (Durable's or a-pi-ai's times, the process clock's origin) as a time,
+ * Milliseconds since the epoch from outside A-Pi Roam (Durable's or a-pi-ai's times, the process clock's origin) as a time,
  * rounded to whole milliseconds: the one place such a number becomes an `EpochMs`.
  */
 export function epochOf(ms: number): EpochMs {
@@ -143,7 +143,7 @@ export const FolderColumn = str<FolderPath>();
 export type SignInId = Brand<string, "signIn">;
 export const SignInId = str<SignInId>();
 
-/** A workspace's path as text: each workspace id from Pi down, each followed by a `/`. Made by the things layer. */
+/** A workspace's path as text: each workspace id from A-Pi down, each followed by a `/`. Made by the things layer. */
 export type WorkspacePath = Brand<string, "workspacePath">;
 export const WorkspacePath = str<WorkspacePath>();
 
@@ -166,7 +166,7 @@ export const ViewId = str<ViewId>({ pattern: VIEW_ID_PATTERN });
 export type ModalRouteId = Brand<string, "modal-route">;
 
 /**
- * Pi, whatever its id, for `Workspace`, `SelectionList` and `ThingsList` (`Workspace { workspace: PI_WORKSPACE }` holds
+ * A-Pi, whatever its id, for `Workspace`, `SelectionList` and `ThingsList` (`Workspace { workspace: PI_WORKSPACE }` holds
  * the root workspace); never in a thing's params, whose workspace a kind reads as an id.
  */
 export const PI_WORKSPACE = "" as WorkspaceId;

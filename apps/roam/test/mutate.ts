@@ -1,5 +1,5 @@
 // The mutation check (testing.md rule 12), shared by the packages' runners (`test/things/mutations.ts`,
-// `plugins/harness/test/mutations.ts`): each mutation undoes one rule in a copy of Pi Roam (`copyApp`, rule 9's
+// `plugins/harness/test/mutations.ts`): each mutation undoes one rule in a copy of A-Pi Roam (`copyApp`, rule 9's
 // layout), runs the test files that pin it (type-checks them for a rule of the types), and must make one of them fail;
 // the copy is restored before the next. A runner is run by hand, not by `npm test`; with `--rule=<rule>` (repeatable)
 // only the named mutations run (a round's added or changed rules), each run in a copy of its own, so several such runs
@@ -34,7 +34,7 @@ export type Mutation = {
 };
 
 /**
- * Runs `mutations` (those the process's `--rule=<rule>` arguments name, else every one) in a copy of Pi Roam and sets
+ * Runs `mutations` (those the process's `--rule=<rule>` arguments name, else every one) in a copy of A-Pi Roam and sets
  * the process's exit code: 0 all caught, 1 one survived, 2 a broken baseline.
  */
 export async function mutate(all: readonly Mutation[]): Promise<void> {

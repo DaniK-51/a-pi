@@ -1,4 +1,4 @@
-// The page hooks Pi Roam exports, by name: every `use…` function `/v1/web` and `/v1/web/kit` export (their own, the
+// The page hooks A-Pi Roam exports, by name: every `use…` function `/v1/web` and `/v1/web/kit` export (their own, the
 // things layer's, Chord's React bindings `/v1/web` re-exports) and every built-in plugin's page contract
 // (`/v1/web/<plugin>`, `plugins/<plugin>/contract.web.ts`) exports, read from their source (`export function`, `export
 // const`, `export { … }` with or without `from`, and `export * from` followed into the module it names). What the

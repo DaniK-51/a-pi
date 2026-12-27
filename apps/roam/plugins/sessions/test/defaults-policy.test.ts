@@ -1,14 +1,14 @@
-// Pi's session defaults from the config files (`defaults-policy.ts`, the defaults kind's `policy.value`), on the real
+// A-Pi's session defaults from the config files (`defaults-policy.ts`, the defaults kind's `policy.value`), on the real
 // server (the harness's built-ins): a model's provider named by key resolves to the keyed thing's id; a location's
 // machine named as This device's seeded thing resolves to its id and the folder is placed on it; a scratch choice
 // names its machine by id as written; a name that isn't a thing's, and a folder its machine doesn't have, are left out
 // with their reasons; Shared and Opens with go as given; the file's form keeps a model choice's bounds (a provider id
 // too long is left out in the compile, never handed to the joint write); `apply` writes them in one commit and `read`
-// answers them; a write queued when its caller went never commits (one whose caller stays does). Through the Pi's
+// answers them; a write queued when its caller went never commits (one whose caller stays does). Through the A-Pi's
 // own `pi.json`: a location naming its folder through a link is pushed once, placed at
 // the real folder, and never pushed again (its record is the file's spelling): a person's later pick stands across the
 // file's next generations.
-// One server for the file: every case reads or writes Pi's one defaults thing, each case setting what it reads (the
+// One server for the file: every case reads or writes A-Pi's one defaults thing, each case setting what it reads (the
 // case writing `pi.json` comes last: its pushes then touch no other case's).
 
 import assert from "node:assert/strict";
@@ -39,7 +39,7 @@ before(async () => {
 
 after(() => t?.close(context));
 
-/** Kind `kind`'s seeded thing in Pi, once made. */
+/** Kind `kind`'s seeded thing in A-Pi, once made. */
 function seedOf(kind: string) {
 	return t.host.root(async (ctx) => {
 		const one = await ctx.get(OneThing, { kind: kind as typeof SessionDefaultsKind.name });
@@ -50,7 +50,7 @@ function seedOf(kind: string) {
 /** A field given as the files give it, not pushed yet. */
 const given = (value: unknown) => ({ kind: "given" as const, value: value as never, recorded: false });
 
-describe("Pi's session defaults from the files", () => {
+describe("A-Pi's session defaults from the files", () => {
 	it("resolve a provider by key and This device by its seed, placing the folder; a scratch choice as written", async () => {
 		const pi = await t.host.root(async (ctx) => (await ctx.get(Things, {})).pi({}, ctx), context);
 		const device = await seedOf("pi.environments.this-device");
@@ -150,7 +150,7 @@ describe("Pi's session defaults from the files", () => {
 			location: { machine: { thing: "pi.environments.this-device" }, folder: link },
 		};
 		const snapshot = await t.host.registry(PolicySnapshots, context);
-		/** Writes the Pi's own `pi.json` with the linked location and `shared`, and waits until that is stored. */
+		/** Writes the A-Pi's own `pi.json` with the linked location and `shared`, and waits until that is stored. */
 		const file = async (shared: boolean) => {
 			const before = snapshot.value?.compiled.generation ?? 0;
 			const kinds = { [SessionDefaultsKind.name]: { value: { location, shared } } };

@@ -14,12 +14,12 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.auth": {
 			title: "Méthodes de connexion",
 			description:
-				"Les parcours de connexion à des services externes : les tentatives et leurs formulaires, et les retours du navigateur reçus sur l’adresse de rappel propre à Pi.",
+				"Les parcours de connexion à des services externes : les tentatives et leurs formulaires, et les retours du navigateur reçus sur l’adresse de rappel propre à A-Pi.",
 		},
 		"pi.backup": {
 			title: "Sauvegarde",
 			description:
-				"Les destinations de sauvegarde, les envois et la restauration, et ce qu’une restauration reprend en plus du Pi restauré.",
+				"Les destinations de sauvegarde, les envois et la restauration, et ce qu’une restauration reprend en plus du A-Pi restauré.",
 		},
 		"pi.canvas": {
 			title: "Canevas",
@@ -58,7 +58,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.docs": {
 			title: "Documentation",
 			description:
-				"Explique à chaque agent ce que sont Pi et Pi Roam, et lui permet de lire la documentation de Pi Roam et celle de chaque plugin.",
+				"Explique à chaque agent ce que sont A-Pi et A-Pi Roam, et lui permet de lire la documentation de A-Pi Roam et celle de chaque plugin.",
 		},
 		"pi.environments": {
 			title: "Machines",
@@ -78,7 +78,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.home": {
 			title: "Accueil",
 			description:
-				"L’app d’accueil : l’introduction de Pi Roam, le premier lancement d’un nouveau Pi (un fournisseur de modèles choisi à côté des éléments de Global) et l’accueil habituel (apps, éléments de Global, modèles).",
+				"L’app d’accueil : l’introduction de A-Pi Roam, le premier lancement d’un nouveau A-Pi (un fournisseur de modèles choisi à côté des éléments de Global) et l’accueil habituel (apps, éléments de Global, modèles).",
 		},
 		"pi.host-bridge": {
 			title: "Passerelle des apps de bureau",
@@ -101,7 +101,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.mcp": {
 			title: "Serveurs MCP",
 			description:
-				"Les serveurs Model Context Protocol auxquels Pi se connecte, leurs connexions et leurs outils, et les serveurs des fichiers mcp.json.",
+				"Les serveurs Model Context Protocol auxquels A-Pi se connecte, leurs connexions et leurs outils, et les serveurs des fichiers mcp.json.",
 		},
 		"pi.mentions": {
 			title: "Mentions",
@@ -114,9 +114,9 @@ export const pluginTexts: PluginTextsEntry = {
 				"Les outils de génération d’images et de classification des agents, sur les modèles que proposent leurs fournisseurs de modèles.",
 		},
 		"pi.onboarding": {
-			title: "Construire votre Pi",
+			title: "Construire votre A-Pi",
 			description:
-				"Une visite de votre vrai Pi pour ses propriétaires : les éléments de Global, une session et son agent, ce qu’il crée, et votre Pi sur votre téléphone. « Visite guidée » l’ouvre depuis l’accueil ou depuis une nouvelle session dans Programmation.",
+				"Une visite de votre vrai A-Pi pour ses propriétaires : les éléments de Global, une session et son agent, ce qu’il crée, et votre A-Pi sur votre téléphone. « Visite guidée » l’ouvre depuis l’accueil ou depuis une nouvelle session dans Programmation.",
 		},
 		"pi.ports": {
 			title: "Redirections de port",
@@ -140,12 +140,12 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.public-address": {
 			title: "Adresse publique",
 			description:
-				"Les noms d’hôte auxquels ce Pi répond en plus de localhost, comme celui pour lequel un proxy inverse ou un tunnel lui transmet les requêtes.",
+				"Les noms d’hôte auxquels ce A-Pi répond en plus de localhost, comme celui pour lequel un proxy inverse ou un tunnel lui transmet les requêtes.",
 		},
 		"pi.radius": {
 			title: "Radius",
 			description:
-				"La connexion du Pi à Radius : ses modèles, son serveur MCP, ses machines et l’accès à distance via Radius.",
+				"La connexion du A-Pi à Radius : ses modèles, son serveur MCP, ses machines et l’accès à distance via Radius.",
 		},
 		"pi.runner": {
 			title: "Exécuteur de sessions",
@@ -154,7 +154,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.search": {
 			title: "Recherche de sessions",
 			description:
-				"La recherche dans les transcriptions des sessions, à partir d’un index conservé à côté des données du Pi.",
+				"La recherche dans les transcriptions des sessions, à partir d’un index conservé à côté des données du A-Pi.",
 		},
 		"pi.secrets": {
 			title: "Secrets",

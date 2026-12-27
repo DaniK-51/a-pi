@@ -10,7 +10,7 @@
 // placement is covered in `title-row.test.ts`. Native windows keep a separate bar.
 // The desktop's sidebar collapses to a rail and opens again by one control in the rail's foot that keeps the focus;
 // the choice is kept per person on the device; Inbox sits left of the things switch; the collapsed rail shows New and
-// Search at its top and keeps its expand control between Inbox over Settings and the Pi mark, Settings named in a
+// Search at its top and keeps its expand control between Inbox over Settings and the A-Pi mark, Settings named in a
 // tooltip, the things switch left out, the list hidden with its scroll position and folds
 // kept, the start screen's composer in place; the phone keeps its drawer. Component cases cover the history, the foot's
 // button order and the owner's Plugins chip at the bar's end (`app-frame.component.test.tsx`).
@@ -154,14 +154,14 @@ describe("the app's frame", { skip: BROWSER_SKIP }, () => {
 			);
 			const box = await browser.box("[data-coding-drawer]");
 			assert.ok(Math.abs(box.x) < 2, `the drawer at x ${box.x}`);
-			assert.equal(await browser.evaluate(MARK_SHOWN), true, "the Pi mark is visible in the drawer");
+			assert.equal(await browser.evaluate(MARK_SHOWN), true, "the A-Pi mark is visible in the drawer");
 			const add = "[data-coding-drawer] [data-coding-new] svg";
 			await browser.wait(shown(add));
 			const plus = await browser.box(add);
 			const mark = await browser.box(MARK);
-			assert.equal(plus.x + plus.width / 2, mark.x + mark.width / 2, "New's plus lines up with the Pi mark");
+			assert.equal(plus.x + plus.width / 2, mark.x + mark.width / 2, "New's plus lines up with the A-Pi mark");
 			const toggle = await browser.box("[data-coding-drawer] [data-coding-things-switch]");
-			assert.ok(mark.x + mark.width < box.x + box.width / 2, "the Pi mark at the drawer's start");
+			assert.ok(mark.x + mark.width < box.x + box.width / 2, "the A-Pi mark at the drawer's start");
 			assert.ok(toggle.x > box.x + box.width / 2, "the controls at the drawer's end");
 			assert.deepEqual([toggle.width, toggle.height], [32, 32], "Things target on a phone");
 		} finally {
@@ -327,17 +327,17 @@ describe("the sidebar's collapse", { skip: BROWSER_SKIP }, () => {
 				const open = await browser.box(SIDEBAR);
 				const main = await browser.box(MAIN);
 				assert.deepEqual(await browser.evaluate(CONTROL), ["Collapse sidebar", "true", null]);
-				assert.equal(await browser.evaluate(MARK_SHOWN), true, "the Pi mark is visible in the sidebar");
+				assert.equal(await browser.evaluate(MARK_SHOWN), true, "the A-Pi mark is visible in the sidebar");
 				const coloured = await browser.evaluate(`(() => {
 					const mark = document.querySelector("${MARK}");
 					const cells = [...mark.querySelectorAll("svg > [fill]")];
 					return cells.length > 0 && cells.every(cell => getComputedStyle(cell).fill !== getComputedStyle(mark).color);
 				})()`);
-				assert.equal(coloured, true, "the Pi mark keeps its brand colours");
+				assert.equal(coloured, true, "the A-Pi mark keeps its brand colours");
 				await collapse(browser);
 				assert.deepEqual(await browser.evaluate(CONTROL), ["Expand sidebar", "false", null]);
 				assert.equal(await browser.evaluate(shown(RAIL)), false, "the collapsed rail shows no list");
-				assert.equal(await browser.evaluate(MARK_SHOWN), true, "the Pi mark is visible in the compact rail");
+				assert.equal(await browser.evaluate(MARK_SHOWN), true, "the A-Pi mark is visible in the compact rail");
 				const rail = await browser.box(SIDEBAR);
 				assert.ok(rail.width < 80, `the collapsed rail ${rail.width} px wide`);
 				const wider = await browser.box(MAIN);
@@ -376,7 +376,7 @@ describe("the sidebar's collapse", { skip: BROWSER_SKIP }, () => {
 		}
 	});
 
-	it("places Collapse after the Pi mark, Inbox before Things, and Expand below Inbox and Settings (desktop)", async () => {
+	it("places Collapse after the A-Pi mark, Inbox before Things, and Expand below Inbox and Settings (desktop)", async () => {
 		const w = await codingWorld(DESKTOP);
 		try {
 			const { browser } = w.page;
@@ -387,7 +387,7 @@ describe("the sidebar's collapse", { skip: BROWSER_SKIP }, () => {
 			const mark = await browser.box(MARK);
 			const glyph = await browser.box(`${MARK} svg`);
 			const open = await browser.box(COLLAPSE);
-			assert.ok(mark.x + mark.width < open.x, "Collapse to the right of the Pi mark");
+			assert.ok(mark.x + mark.width < open.x, "Collapse to the right of the A-Pi mark");
 			const inbox = await browser.box(`${SIDEBAR} [data-coding-rail-foot] ${INBOX}`);
 			const things = await browser.box(`${SIDEBAR} [data-coding-things-switch]`);
 			assert.ok(
@@ -412,7 +412,7 @@ describe("the sidebar's collapse", { skip: BROWSER_SKIP }, () => {
 			const compactGlyph = await browser.box(`${MARK} svg`);
 			assert.deepEqual([compactMark.x, compactMark.y], [mark.x, mark.y], "the mark's box stays in the corner");
 			assert.deepEqual([compactGlyph.x, compactGlyph.y], [glyph.x, glyph.y], "the glyph stays in place");
-			assert.ok(control.y + control.height <= compactMark.y, "Expand above the Pi mark");
+			assert.ok(control.y + control.height <= compactMark.y, "Expand above the A-Pi mark");
 			assert.ok(settings.y + settings.height <= control.y, "⚙ over the expand control");
 			assert.equal(
 				await browser.evaluate(none(`${SIDEBAR} [data-coding-things-switch]`)),

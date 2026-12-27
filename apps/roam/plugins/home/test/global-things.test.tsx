@@ -1,6 +1,6 @@
-// Home's Global things (`global-things.ts`) in a page: the public address is in effect while others reach the Pi
+// Home's Global things (`global-things.ts`) in a page: the public address is in effect while others reach the A-Pi
 // somewhere, at a public base (`PublicBase`: Radius's remote access, on, or a host name of its own); with neither it is
-// muted, only on this device. Remote access is a relay's address of the Pi (`test/plugins/relay-address`).
+// muted, only on this device. Remote access is a relay's address of the A-Pi (`test/plugins/relay-address`).
 // roam-test: plugins test/plugins/relay-address
 
 import assert from "node:assert/strict";
@@ -12,7 +12,7 @@ import { waitFor } from "@testing-library/dom";
 import { RelayAddress } from "../../../test/plugins/relay-address/contract.ts";
 import { useGlobalThings } from "../global-things.ts";
 
-/** The owner's page drawing the public address of a Pi with no public base and no host name: muted. */
+/** The owner's page drawing the public address of an A-Pi with no public base and no host name: muted. */
 async function addressPage() {
 	const page = await componentPage({ builtIns: ["things"], as: "owner" });
 	page.render(<Effect pi={page.pi} />);

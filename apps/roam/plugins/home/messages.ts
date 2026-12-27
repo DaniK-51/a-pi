@@ -16,10 +16,10 @@ export const messages = homePlugin.messages({
 		// The three phrases above, in their order, joined as this language writes them (or reordered): the code draws each
 		// phrase in a box of its own.
 		tagline: (phrases: readonly string[]) => phrases.join(" "),
-		heroLabel: (line: string) => `Pi Roam: ${line}`,
+		heroLabel: (line: string) => `A-Pi Roam: ${line}`,
 		coding: "Coding",
 		ready: "Ready",
-		mapLabel: "Your Pi: its apps, and the things in Global",
+		mapLabel: "Your A-Pi: its apps, and the things in Global",
 		slotLabel: "A model provider: the thing you're adding",
 		addingProvider: "You're adding a thing: a model provider.",
 		// The things Global already holds, by name, in this language's list: the code puts a button at each name.
@@ -34,7 +34,7 @@ export const messages = homePlugin.messages({
 		pickProvider: "Pick a model provider",
 		signInRadius: "Sign in to Radius",
 		signInOpenRouter: "Sign in with OpenRouter",
-		radiusWhy: "Extend your Pi with further capabilities, control and efficiency.",
+		radiusWhy: "Extend your A-Pi with further capabilities, control and efficiency.",
 		radiusPoints: "Inference, Roaming, Multiplayer.",
 		pointInference: "Inference",
 		pointRoaming: "Roaming",
@@ -55,9 +55,9 @@ export const messages = homePlugin.messages({
 		global: "Global",
 		continue: "Continue",
 		radius: "Radius",
-		openAnywhere: "Open this Pi from anywhere",
+		openAnywhere: "Open this A-Pi from anywhere",
 		openAnywhereHint: "Through Radius, from any browser. You can turn it off any time.",
-		backupsOfPi: "Backups of this Pi",
+		backupsOfPi: "Backups of this A-Pi",
 		on: "On",
 		machines: "Machines",
 		fromRadius: (count: number) => `This device · ${count} from Radius`,
@@ -74,6 +74,6 @@ export const messages = homePlugin.messages({
 		addMoreProviders: "Add more providers",
 		backToModels: "Back to Models",
 		guestLead: "Open what's shared with you in an app",
-		guestNothing: "Nothing on this Pi is shared with you yet.",
+		guestNothing: "Nothing on this A-Pi is shared with you yet.",
 	},
 });

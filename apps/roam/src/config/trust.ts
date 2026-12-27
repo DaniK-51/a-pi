@@ -1,5 +1,5 @@
 // Who may own and write what a config layer reads: every file, link and folder on the way to a source. A device
-// policy's elements must be root's (macOS also the `admin` group's) and writable by nobody else; the Pi's own must be
+// policy's elements must be root's (macOS also the `admin` group's) and writable by nobody else; the A-Pi's own must be
 // the user's or root's, not writable by others (group write only by the user's private group). A sticky folder others
 // write to (`/nix/store`, `/tmp`) passes only as a way through to an entry a trusted owner holds: nobody but that
 // owner (or root) replaces it there. A folder that is listed (`pi.d/`) is never let through that way: others could add

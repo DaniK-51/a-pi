@@ -3,7 +3,7 @@
 // makes the widget (`making`); its versions go when the thing goes (`deleted`).
 //
 // The route holds the widget as the person its address signs in, so admission applies (403 without Read). It serves the
-// HTML under the widget's own CSP, framed by the Pi's page and the Radius shell around it (`request.framer`), and only
+// HTML under the widget's own CSP, framed by the A-Pi's page and the Radius shell around it (`request.framer`), and only
 // while the hold still has Read: a withdrawal while the version is read refuses the body.
 
 import {
@@ -225,10 +225,10 @@ async function signedUrl(
 	return (await signIns.urlToken({ signIn: principal.signIn, path }, ctx)).url;
 }
 
-/** What the Pi's page CSP needs: a frame of the widget route, which is the Pi's own origin (sandboxed by its own CSP). */
+/** What the A-Pi's page CSP needs: a frame of the widget route, which is the A-Pi's own origin (sandboxed by its own CSP). */
 const FRAME_SOURCES: Readonly<Record<string, readonly string[]>> = { "frame-src": ["'self'"] };
 
-/** Serves the widget route on `host`, and lets the Pi's page frame it. */
+/** Serves the widget route on `host`, and lets the A-Pi's page frame it. */
 function serveFrames(host: FacetHost<PiRoamPrincipal>): void {
 	contribute(host, htmlWidgetsPlugin.id("frames"), (self) => {
 		self.contribute(Http, {

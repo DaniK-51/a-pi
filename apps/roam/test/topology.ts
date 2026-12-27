@@ -1,4 +1,4 @@
-// The test topology: Pi Roam's server and its session workers as hosts in one process, linked in memory, each with its
+// The test topology: A-Pi Roam's server and its session workers as hosts in one process, linked in memory, each with its
 // own SQLite store, the plugins' facets imported as modules (no build). The base's pieces are the real ones
 // (`serverCoreFacet`, `admitRoute`, `workerCoreFacet`); the route starts a worker as a host, not a process, and the
 // runner it contributes is asked by the start pass alone. `SessionAccess` comes from the agents probe (the answers a

@@ -1,4 +1,4 @@
-// The skills' Settings part in a browser (`skills-form.tsx`), in the coding app on a phone, Pi's skills opened from a
+// The skills' Settings part in a browser (`skills-form.tsx`), in the coding app on a phone, A-Pi's skills opened from a
 // session's Settings: the skills its agent gets under the switches, under "Skills for this session", each its name,
 // its description and its file's full path, project ones first; a skill file left out listed with why; as the real
 // server finds them, the session working on This device in a folder of the case's own, the user's skills in This
@@ -29,12 +29,12 @@ import {
 import { BY } from "../../../test/things/kind-server.ts";
 import { type SkillsId, SkillsKind } from "../contract.ts";
 
-/** A page on a Pi whose project's session works in `work`, with a project skill there and a user one in the home. */
+/** A page on an A-Pi whose project's session works in `work`, with a project skill there and a user one in the home. */
 type SkillsWorld = {
 	readonly page: OpenedPage;
-	/** Pi, the project, the session. */
+	/** A-Pi, the project, the session. */
 	readonly path: readonly WorkspaceId[];
-	/** Pi's skills. */
+	/** A-Pi's skills. */
 	readonly thing: SkillsId;
 	/** The project skill's file, the user skill's, and a project skill file left out (no description). */
 	readonly review: string;
@@ -107,7 +107,7 @@ async function skillsWorld(viewport: Viewport): Promise<SkillsWorld> {
 	);
 	const one = await page.server.host.get(OneThing, { kind: SkillsKind.name }, context);
 	// The seeded thing of the skills kind.
-	const thing = (await until(one.thing, (id) => id !== "", within("Pi's skills", context))) as SkillsId;
+	const thing = (await until(one.thing, (id) => id !== "", within("A-Pi's skills", context))) as SkillsId;
 	return {
 		page,
 		path: made.path,
@@ -145,7 +145,7 @@ async function press(page: OpenedPage, selector: string): Promise<void> {
 	await page.browser.click(selector);
 }
 
-/** Opens the Settings of the place at `depth` on `w`'s path, then Pi's skills from its row there. */
+/** Opens the Settings of the place at `depth` on `w`'s path, then A-Pi's skills from its row there. */
 async function openFromSettings(w: SkillsWorld, depth: number): Promise<void> {
 	await w.page.open(address(w.path.slice(0, depth + 1), ["~settings"]));
 	await press(w.page, `[data-things-row="${w.thing}"]`);

@@ -1,4 +1,4 @@
-// The current Pi's Start app row follows ownership live and lets an owner replace a missing app.
+// The current A-Pi's Start app row follows ownership live and lets an owner replace a missing app.
 // roam-test: plugins test/plugins/test-app test/plugins/test-home test/plugins/chrome-kinds
 
 import assert from "node:assert/strict";
@@ -17,7 +17,7 @@ const TILES = ids.view("roam-test-tiles.app");
 const START = "[data-preferences] [data-start-app]";
 const PICK = `[data-pick-option="${TILES}"]`;
 
-/** The person's Preferences over home on a Pi with two apps, its default app `defaultApp`; an owner or a member. */
+/** The person's Preferences over home on an A-Pi with two apps, its default app `defaultApp`; an owner or a member. */
 async function open(owner: boolean, defaultApp: ViewId): Promise<ComponentPage> {
 	const { page } = await worldPage(
 		{
@@ -37,7 +37,7 @@ async function open(owner: boolean, defaultApp: ViewId): Promise<ComponentPage> 
 	return page;
 }
 
-describe("the current Pi's Start app in Preferences", () => {
+describe("the current A-Pi's Start app in Preferences", () => {
 	it("shows nothing for a member and closes the dropdown when ownership is removed", async () => {
 		const page = await open(false, LAUNCHER);
 		await page.screen.findByText("Appearance");
@@ -76,7 +76,7 @@ describe("the current Pi's Start app in Preferences", () => {
 				[{ contract: DefaultApp.name, params: {}, method: "setApp", args: [{ app: TILES }] }],
 			),
 		);
-		// The server has it: the row draws what the Pi's default app is.
+		// The server has it: the row draws what the A-Pi's default app is.
 		await waitFor(() =>
 			assert.equal(
 				document.querySelector(START)?.textContent,

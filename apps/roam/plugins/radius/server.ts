@@ -1,7 +1,7 @@
-// The Radius plugin on the server: the Pi's sign-in to Radius, its models, machines and MCP server, remote access, and
+// The Radius plugin on the server: the A-Pi's sign-in to Radius, its models, machines and MCP server, remote access, and
 // This device's own a-pi-env agent at Radius.
 // It syncs the connected organization's people and groups (`roster-sync.ts`) and carries the sign-in over a restore
-// (`restore-carry-over.ts`), tells each person whether they are linked to Radius (`my-link.ts`), and says which Pi a
+// (`restore-carry-over.ts`), tells each person whether they are linked to Radius (`my-link.ts`), and says which A-Pi a
 // Radius server id names (`pi-relay.ts`).
 
 import { contribute, defineFacet, type Reference } from "@danik-51/a-pi-roam/v1";

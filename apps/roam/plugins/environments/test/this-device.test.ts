@@ -90,7 +90,7 @@ async function thisDevice(server: KindServer<typeof ThisDevice>): Promise<Machin
 	return ids.thing(found, Machine);
 }
 
-/** This device's host, reached through the keeper as server code reaches it in Pi. */
+/** This device's host, reached through the keeper as server code reaches it in A-Pi. */
 async function reach(server: KindServer<typeof ThisDevice>): Promise<MachineHost> {
 	const things = await server.host.get(Things, {}, context);
 	const keep = (await server.host.registry(MachineConnections, context)).value;
@@ -125,10 +125,10 @@ describe("This device's host", () => {
 		const env = { LOCALAPPDATA: "D:\\Local" };
 		const uploads = deviceUploads("win32", env, "C:\\test\\home", profile);
 		assert.equal(scratchRootOf({ uploads }), "C:\\test\\home\\AppData\\Local\\A-Pi\\scratch");
-		assert.equal(deviceUploads("win32", env, profile, profile), "D:\\Local\\Pi\\uploads");
+		assert.equal(deviceUploads("win32", env, profile, profile), "D:\\Local\\A-Pi\\uploads");
 	});
 
-	it("hides Pi's data and state folders as This device spells them: a link to one, its target", async () => {
+	it("hides A-Pi's data and state folders as This device spells them: a link to one, its target", async () => {
 		// Opus and Astra B, round 1: the backup's check compares placed folders with these, so they are placed too.
 		await mkdir(join(dir, "real-data"));
 		await symlink(join(dir, "real-data"), join(dir, "data"));

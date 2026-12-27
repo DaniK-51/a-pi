@@ -1,11 +1,11 @@
 // The skills part on a session's worker (`skills-section.ts` over `skills-held.ts`, wired in `worker.ts`) through a real
 // session (`testHarness`), working on This device in a folder of This device's home, its lists held from the server as
 // the session's agents. Pins: the `skills` section lists the skills found where the conversation works in pi's words
-// and format, from the first request; a skill created later reaches a later request; a switch of Pi's skills thing
+// and format, from the first request; a skill created later reaches a later request; a switch of A-Pi's skills thing
 // turned off drops its skills; of a name both the project and the user have, the project's, or the user's while the
 // project switch is off; a skill whose file keeps it from the model is left out; with no skill the section is
 // left out; the section comes after the AGENTS.md files' and the instructions'.
-// Project-only cases share a server: each has its own folder, session and worker. User skills and Pi's seeded
+// Project-only cases share a server: each has its own folder, session and worker. User skills and A-Pi's seeded
 // switches reach every session, so each case writing them has its own server and home.
 
 import assert from "node:assert/strict";
@@ -92,11 +92,11 @@ function sections(done: (sections: ReadonlyMap<string, string>) => boolean) {
 	}, done);
 }
 
-/** Pi's skills thing, which the prompt plugin seeds. */
+/** A-Pi's skills thing, which the prompt plugin seeds. */
 async function pis(): Promise<SkillsId> {
 	const one = await t!.host.get(OneThing, { kind: SkillsKind.name }, context);
 	// The seeded thing of the skills kind.
-	return (await until(one.thing, (thing) => thing !== "", within("Pi's skills", context))) as SkillsId;
+	return (await until(one.thing, (thing) => thing !== "", within("A-Pi's skills", context))) as SkillsId;
 }
 
 describe("the skills in the agent's prompt with user skills", () => {

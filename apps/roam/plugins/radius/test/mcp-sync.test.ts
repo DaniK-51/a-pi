@@ -1,4 +1,4 @@
-// Radius's MCP server the plugin keeps in Pi (`mcp-sync.ts`), on a real server against a stand-in Radius, signed in
+// Radius's MCP server the plugin keeps in A-Pi (`mcp-sync.ts`), on a real server against a stand-in Radius, signed in
 // through the real plugin: one is made at a sign-in with the switch on (named "radius", by the plugin, at the gateway's
 // `/mcp`, signed in through the plugin's source), none with it off; turning it off deletes it and on makes it again
 // under the same id;
@@ -53,20 +53,20 @@ afterEach(async () => {
 	assert.deepEqual(errors, []);
 });
 
-/** An MCP server in Pi: its id and name. */
+/** An MCP server in A-Pi: its id and name. */
 type Server = McpInPi;
 
-/** The MCP servers living in Pi. */
+/** The MCP servers living in A-Pi. */
 function servers(): Promise<readonly Server[]> {
 	return mcpServersIn(w.t.host, w.pi);
 }
 
-/** Waits until the MCP servers in Pi pass `done`. */
+/** Waits until the MCP servers in A-Pi pass `done`. */
 function serversUntil(done: (now: readonly Server[]) => boolean): Promise<readonly Server[]> {
 	return eventually(servers, done);
 }
 
-/** Turns the switch as the owner, answered once Pi follows it. */
+/** Turns the switch as the owner, answered once A-Pi follows it. */
 function setTools(on: boolean): Promise<null> {
 	return w.managing((account, ctx) => account.setTools({ on }, ctx));
 }
@@ -97,7 +97,7 @@ function serverAsOwner(thing: ThingId) {
 	);
 }
 
-/** Deletes thing `thing` in Pi by hand, as the owner. */
+/** Deletes thing `thing` in A-Pi by hand, as the owner. */
 function removeByHand(thing: ThingId): Promise<null> {
 	return w.ownerAtPi((pi, ctx) => withTicks(pi, "move")!.removeThing({ thing }, ctx));
 }
@@ -113,7 +113,7 @@ async function refusal(promise: Promise<unknown>): Promise<string> {
 	}
 }
 
-describe("Radius's MCP server kept in Pi", () => {
+describe("Radius's MCP server kept in A-Pi", () => {
 	it("is made at sign-in with the switch on, named radius, by the plugin, at the gateway's /mcp, through its source", async () => {
 		assert.deepEqual(await servers(), [], "none while signed out");
 		await w.signIn();
@@ -296,7 +296,7 @@ describe("the tools switch under device policy", () => {
 		const models = thingIdFor(w.pi, RadiusModels, MODELS_KEY);
 		const tools = thingIdFor(w.pi, McpServerKind, MCP_KEY);
 		await w.signIn();
-		/** Waits until both kept things live in Pi (`what`: the wait's name). */
+		/** Waits until both kept things live in A-Pi (`what`: the wait's name). */
 		const inPi = (what: string) =>
 			eventually(async () => {
 				const rows = await store.placesIn(w.pi, context);

@@ -14,12 +14,12 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.auth": {
 			title: "Métodos de inicio de sesión",
 			description:
-				"Flujos de inicio de sesión con servicios externos: los intentos y sus formularios, y los regresos del navegador recibidos en la dirección de retorno propia de Pi.",
+				"Flujos de inicio de sesión con servicios externos: los intentos y sus formularios, y los regresos del navegador recibidos en la dirección de retorno propia de A-Pi.",
 		},
 		"pi.backup": {
 			title: "Copia de seguridad",
 			description:
-				"Destinos de copia de seguridad, subidas y restauración, y lo que una restauración conserva sobre el Pi restaurado.",
+				"Destinos de copia de seguridad, subidas y restauración, y lo que una restauración conserva sobre el A-Pi restaurado.",
 		},
 		"pi.canvas": {
 			title: "Lienzo",
@@ -58,7 +58,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.docs": {
 			title: "Documentación",
 			description:
-				"Explica a cada agente qué son Pi y Pi Roam, y le permite leer la documentación de Pi Roam y la de cada complemento.",
+				"Explica a cada agente qué son A-Pi y A-Pi Roam, y le permite leer la documentación de A-Pi Roam y la de cada complemento.",
 		},
 		"pi.environments": {
 			title: "Equipos",
@@ -83,7 +83,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.home": {
 			title: "Inicio",
 			description:
-				"La app de inicio: la introducción a Pi Roam, el primer arranque de un Pi nuevo (un proveedor de modelos elegido junto a los elementos de Global) y el Inicio habitual (apps, elementos de Global, modelos).",
+				"La app de inicio: la introducción an A-Pi Roam, el primer arranque de un A-Pi nuevo (un proveedor de modelos elegido junto a los elementos de Global) y el Inicio habitual (apps, elementos de Global, modelos).",
 		},
 		"pi.host-bridge": {
 			title: "Puente con la app de escritorio",
@@ -106,7 +106,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.mcp": {
 			title: "Servidores MCP",
 			description:
-				"Servidores de Model Context Protocol a los que se conecta Pi, sus inicios de sesión y herramientas, y los servidores de los archivos mcp.json.",
+				"Servidores de Model Context Protocol a los que se conectan A-Pi, sus inicios de sesión y herramientas, y los servidores de los archivos mcp.json.",
 		},
 		"pi.mentions": {
 			title: "Menciones",
@@ -119,9 +119,9 @@ export const pluginTexts: PluginTextsEntry = {
 				"Las herramientas de generación de imágenes y de clasificación de los agentes, sobre los modelos que ofrecen sus proveedores de modelos.",
 		},
 		"pi.onboarding": {
-			title: "Construye tu Pi",
+			title: "Construye tu A-Pi",
 			description:
-				"Un recorrido por tu Pi real para sus propietarios: los elementos de Global, una sesión y su agente, lo que crea y tu Pi en tu teléfono. «Hacer un recorrido» lo abre desde Inicio o desde una sesión nueva en Programación.",
+				"Un recorrido por tu A-Pi real para sus propietarios: los elementos de Global, una sesión y su agente, lo que crea y tu A-Pi en tu teléfono. «Hacer un recorrido» lo abre desde Inicio o desde una sesión nueva en Programación.",
 		},
 		"pi.ports": {
 			title: "Reenvíos de puerto",
@@ -145,12 +145,12 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.public-address": {
 			title: "Dirección pública",
 			description:
-				"Los nombres de host en los que responde este Pi además de localhost, como el que le reenvía un proxy inverso o un túnel.",
+				"Los nombres de host en los que responde este A-Pi además de localhost, como el que le reenvía un proxy inverso o un túnel.",
 		},
 		"pi.radius": {
 			title: "Radius",
 			description:
-				"El inicio de sesión del Pi en Radius: sus modelos, su servidor MCP, sus equipos y el acceso remoto a través de Radius.",
+				"El inicio de sesión del A-Pi en Radius: sus modelos, su servidor MCP, sus equipos y el acceso remoto a través de Radius.",
 		},
 		"pi.runner": {
 			title: "Ejecutor de sesiones",
@@ -159,7 +159,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.search": {
 			title: "Búsqueda de sesiones",
 			description:
-				"Búsqueda en las transcripciones de las sesiones, a partir de un índice guardado junto a los datos del Pi.",
+				"Búsqueda en las transcripciones de las sesiones, a partir de un índice guardado junto a los datos del A-Pi.",
 		},
 		"pi.secrets": {
 			title: "Secretos",

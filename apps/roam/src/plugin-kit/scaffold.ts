@@ -32,7 +32,7 @@ import {
 } from "./templates.ts";
 
 /**
- * Writes a plugin repository for `request` against the Pi Roam in `roam` (its version, its shipped rc-counter), `~/`
+ * Writes a plugin repository for `request` against the A-Pi Roam in `roam` (its version, its shipped rc-counter), `~/`
  * read in `home` (This device's home): all of it or nothing. Refuses as `newTarget` does, and a target someone made
  * meanwhile. Answers the target's real path and the files written, relative and sorted.
  */
@@ -86,7 +86,7 @@ export async function scaffoldPlugin(
  * (`invalid("args", …)`) for `newPluginProblems`, a parent that isn't a folder, a target inside one of the plugin roots
  * `avoid` (real paths: `pluginRootsToAvoid`) or holding one not made yet, a target a plugin source's text can't name
  * exactly (it is installed as one), and any existing target (a file, a folder, a link, empty or not). What `a-pi-roam
- * plugin new` checks before it asks a Pi or writes, and the scaffold before it stages.
+ * plugin new` checks before it asks an A-Pi or writes, and the scaffold before it stages.
  */
 export async function newTarget(
 	request: NewPluginArgs,
@@ -141,7 +141,7 @@ async function exists(path: string): Promise<boolean> {
 	}
 }
 
-/** The recipe's files as the Pi Roam at `root` ships them. */
+/** The recipe's files as the A-Pi Roam at `root` ships them. */
 async function recipeOf(root: string): Promise<Record<RecipeFile, string>> {
 	const texts = await Promise.all(RECIPE_FILES.map((file) => readFile(join(root, RECIPE_FOLDER, file), "utf8")));
 	return Object.fromEntries(RECIPE_FILES.map((file, at) => [file, texts[at]!])) as Record<RecipeFile, string>;

@@ -268,7 +268,7 @@ export const CredentialSignIn = authPlugin.remote("credential-sign-in", {
 		/**
 		 * Starts a sign-in of `flow` by `method`, for no thing (one for a thing starts through the thing), ending the
 		 * caller's unfinished one, the flow's choice of way answered by `way` (left out: by its default); answers its id.
-		 * The attempt returns the browser to Pi on the origin Chord admitted the caller's link from
+		 * The attempt returns the browser to A-Pi on the origin Chord admitted the caller's link from
 		 * (`ctx.admittedOrigin`), where the flow's provider accepts that address.
 		 */
 		start: method(obj({ flow: FlowName, method: str(), way: opt(SignInWay) }), AttemptId),

@@ -3,7 +3,7 @@
 // `settings-fixed.component.test.tsx`, ERNDL-1768): its face with Rename and no Move or Delete though linked
 // only there, the line saying why right under its head (no Manage heading) worded by its workspace kind (or the things
 // layer's), shown only once that kind is known; its row's sheet on the workspace's face saying the same, with no Move
-// or Delete. One nobody is let in on (the fixed probe's Helpers seeded in Pi, an agents' tick alone): its row opens its
+// or Delete. One nobody is let in on (the fixed probe's Helpers seeded in A-Pi, an agents' tick alone): its row opens its
 // face too, with its head and the 🔒 line alone, and has no ⋯ (its sheet would hold no action). Skipped without `PI_ROAM_BROWSER_TESTS=1` and
 // `CHROMIUM_BIN`.
 
@@ -30,7 +30,7 @@ describe("a fixed thing's Settings", { skip: BROWSER_SKIP }, () => {
 		it(`has Rename and no Move or Delete, its line worded by its workspace kind, its row's sheet saying it (${look})`, async () => {
 			const w = await pageWorld({ plugins: [...THINGS_PROBE, "test/plugins/fixed-probe"], viewport, colorScheme });
 			try {
-				/** A workspace of `kind` in Pi, the page's person an Editor in it (Rename, Move, Hide); and its badge. */
+				/** A workspace of `kind` in A-Pi, the page's person an Editor in it (Rename, Move, Hide); and its badge. */
 				const made = (kind: KindName, name: string) =>
 					w.store(async (store, ctx) => {
 						const workspace = await store.makeWorkspace({ kind, workspace: w.pi, name, input: {}, by: BY }, ctx);
@@ -94,7 +94,7 @@ describe("a fixed thing's Settings", { skip: BROWSER_SKIP }, () => {
 				colorScheme,
 			});
 			try {
-				// The helpers: seeded in Pi, fixed, only an agents' tick, so no person is let in.
+				// The helpers: seeded in A-Pi, fixed, only an agents' tick, so no person is let in.
 				const tools = await w.store(
 					async (store, ctx) =>
 						(await store.placesIn(w.pi, ctx)).find(({ kind }) => kind === "roam-test-fixed-probe.helpers")!.thing,

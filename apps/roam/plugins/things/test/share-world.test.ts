@@ -73,7 +73,7 @@ for (const [form, viewport] of [
 					await set(made[2]!, { kind: "agent", session: ids.session(lab) });
 					return made;
 				});
-				// Anna is Admin at Team, not on Pi's thing: its Share is read only here.
+				// Anna is Admin at Team, not on A-Pi's thing: its Share is read only here.
 				await w.probe("share-thing", { t: remote });
 				await w.shows(rowOf(remote, partyKey(person(kim))));
 				assert.equal(

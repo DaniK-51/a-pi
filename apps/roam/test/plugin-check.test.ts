@@ -17,7 +17,7 @@ import { scaffoldPlugin } from "../src/plugin-kit/scaffold.ts";
 /** This checkout's `apps/roam`: the scaffold reads its recipe. */
 const APP = fileURLToPath(new URL("..", import.meta.url));
 
-/** The Pi Roam version the repositories are checked against. */
+/** The A-Pi Roam version the repositories are checked against. */
 const VERSION = "1.12.0";
 
 /** A one-plugin repository (layout A) that breaks nothing, by file. */
@@ -98,7 +98,7 @@ describe("a-pi-roam plugin check", () => {
 				withPackage(plugin(), (pkg) => {
 					pkg.peerDependencies = { "@danik-51/a-pi-roam": "^2.0.0" };
 				}),
-				/^error package\.json: the @danik-51\/a-pi-roam peer range \^2\.0\.0 doesn't admit Pi Roam 1\.12\.0/,
+				/^error package\.json: the @danik-51\/a-pi-roam peer range \^2\.0\.0 doesn't admit A-Pi Roam 1\.12\.0/,
 			],
 			[
 				withPackage(plugin(), (pkg) => {
@@ -110,13 +110,13 @@ describe("a-pi-roam plugin check", () => {
 				withPackage(plugin(), (pkg) => {
 					pkg.dependencies = { "@base-ui/react": "1.0.0" };
 				}),
-				/^error package\.json: @base-ui\/react in dependencies is the Pi's, never installed by a plugin/,
+				/^error package\.json: @base-ui\/react in dependencies is the A-Pi's, never installed by a plugin/,
 			],
 			[
 				withPackage(plugin(), (pkg) => {
 					pkg.dependencies = { "@danik-51/a-pi-roam": "1.12.0" };
 				}),
-				/^error package\.json: @danik-51\/a-pi-roam in dependencies is the Pi's, never installed by a plugin/,
+				/^error package\.json: @danik-51\/a-pi-roam in dependencies is the A-Pi's, never installed by a plugin/,
 			],
 			[
 				withPackage(plugin(), (pkg) => delete pkg.devDependencies),
@@ -133,7 +133,7 @@ describe("a-pi-roam plugin check", () => {
 				withPackage(plugin(), (pkg) => {
 					pkg.optionalDependencies = { react: "19.0.0" };
 				}),
-				/^error package\.json: react in optionalDependencies is the Pi's, never installed by a plugin/,
+				/^error package\.json: react in optionalDependencies is the A-Pi's, never installed by a plugin/,
 			],
 		];
 		for (const [files, finding] of cases) {
@@ -149,13 +149,13 @@ describe("a-pi-roam plugin check", () => {
 				t,
 				withPackage(plugin(), (pkg) => delete pkg.keywords),
 			),
-			['warning package.json: keywords has no "a-pi-roam-plugin": npm\'s search finds Pi Roam plugins by it'],
+			['warning package.json: keywords has no "a-pi-roam-plugin": npm\'s search finds A-Pi Roam plugins by it'],
 		);
 		const otherKeywords = withPackage(plugin(), (pkg) => {
 			pkg.keywords = ["polls"];
 		});
 		assert.deepEqual(await check(t, otherKeywords), [
-			'warning package.json: keywords has no "a-pi-roam-plugin": npm\'s search finds Pi Roam plugins by it',
+			'warning package.json: keywords has no "a-pi-roam-plugin": npm\'s search finds A-Pi Roam plugins by it',
 		]);
 		assert.deepEqual(
 			await check(
@@ -251,7 +251,7 @@ describe("a-pi-roam plugin check", () => {
 
 	it("the manifest, the maker, the name's dashes", async (t) => {
 		assert.deepEqual(await check(t, plugin("pi.polls")), [
-			"error plugin.json: pi.polls: pi and earendil names are reserved for Pi Roam's shipped plugins: name it yours (acme.polls)",
+			"error plugin.json: pi.polls: pi and earendil names are reserved for A-Pi Roam's shipped plugins: name it yours (acme.polls)",
 		]);
 		assert.match(
 			(await check(t, { ...plugin(), "plugin.json": '{ "name": "acme.polls" }' })).join("\n"),
@@ -395,7 +395,7 @@ describe("a-pi-roam plugin check", () => {
 		]);
 		assert.deepEqual(await check(t, { ...plugin(), "CHANGELOG.md": "## [1.0.0]\n\n- First.\n" }), []);
 		assert.deepEqual(await check(t, { ...plugin(), "tsconfig.json": "{}" }), [
-			"warning tsconfig.json: extend \"@danik-51/a-pi-roam/tsconfig.plugin.json\": Pi Roam's compiler options, which other plugins' contracts are checked with",
+			"warning tsconfig.json: extend \"@danik-51/a-pi-roam/tsconfig.plugin.json\": A-Pi Roam's compiler options, which other plugins' contracts are checked with",
 		]);
 	});
 

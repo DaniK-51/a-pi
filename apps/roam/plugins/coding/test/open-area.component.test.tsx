@@ -26,7 +26,7 @@ const KINDS = { name: "chrome-kinds", facet: chromeKinds };
 
 /**
  * Deploy fix's page at `viewport` with cards (the chrome's test kind, with views) named `names` in it, for its owner or a
- * viewer of Pi.
+ * viewer of A-Pi.
  */
 async function deployFix(
 	viewport: Viewport,

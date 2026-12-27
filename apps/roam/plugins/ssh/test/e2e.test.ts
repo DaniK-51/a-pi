@@ -1,4 +1,4 @@
-// An SSH host end to end, over a disposable sshd on this machine: a real Pi Roam server and a session's worker. The
+// An SSH host end to end, over a disposable sshd on this machine: a real A-Pi Roam server and a session's worker. The
 // owner pastes a private key (staged: only its handle leaves the page), tests the connection (first contact: the host's
 // key waits for Trust; trusted, every step passes), and makes the host with the handle; Files' path reaches it
 // (commands run there, in its home), it shows ready, the machine picker lists it, and the session's worker runs

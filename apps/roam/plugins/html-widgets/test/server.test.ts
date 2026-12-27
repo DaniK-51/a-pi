@@ -76,10 +76,10 @@ async function stored(widget: WidgetId): Promise<number[]> {
 	return (await store.versions.ofWidget.page({ widget }, 100, context)).items.map(({ version }) => version);
 }
 
-/** A widget made in Pi by the test with `HTML` as its first version. */
+/** A widget made in A-Pi by the test with `HTML` as its first version. */
 const widgetIn = (name = "Chart") => n.thingIn(n.pi, name, { html: HTML });
 
-/** Runs `fn` with widget `widget` held in Pi by a new Editor there. */
+/** Runs `fn` with widget `widget` held in A-Pi by a new Editor there. */
 async function asEditor<T>(
 	widget: WidgetId,
 	fn: (ref: Reference<typeof WidgetKind.contract>, ctx: Parameters<Parameters<typeof n.holding>[3]>[1]) => Promise<T>,
@@ -145,7 +145,7 @@ describe("who gets what in a widget", () => {
 		});
 	});
 
-	it("gives an Editor of Pi Read and Write, and no Source (agents' only)", async () => {
+	it("gives an Editor of A-Pi Read and Write, and no Source (agents' only)", async () => {
 		const widget = await widgetIn();
 		assert.deepEqual(await n.granted(await n.person("Ann"), n.pi, widget), [...READ, ...WRITE].sort());
 	});
@@ -295,7 +295,7 @@ describe("errors", () => {
 /** A frame id as a view mints one: the test names its own. */
 const frameId = (name: string) => name as FrameId;
 
-/** Runs `fn` as `who` with frame `frame` of widget `widget` (version 1, seen from Pi) held open, and the widget. */
+/** Runs `fn` as `who` with frame `frame` of widget `widget` (version 1, seen from A-Pi) held open, and the widget. */
 function withFrame<T>(
 	who: PiRoamPrincipal,
 	widget: WidgetId,
@@ -355,7 +355,7 @@ describe("a widget's open frames", () => {
 		await refused(withFrame(leo, widget, frameId("f1"), async () => {}));
 		await refused(withFrame({ kind: "worker", session: ids.session("s1") }, widget, frameId("f2"), async () => {}));
 		const ann = await n.person("Ann");
-		// Pi itself is a thing Ann may read, of no widget's kind.
+		// A-Pi itself is a thing Ann may read, of no widget's kind.
 		await refused(
 			n.host.root(
 				async (ctx) =>

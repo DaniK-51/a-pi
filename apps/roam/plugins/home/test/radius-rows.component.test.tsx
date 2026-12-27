@@ -1,7 +1,7 @@
-// Home's Radius rows (`radius-rows.tsx`) in a page, the Pi signed in to a stand-in Radius: opening this Pi from anywhere
+// Home's Radius rows (`radius-rows.tsx`) in a page, the A-Pi signed in to a stand-in Radius: opening this A-Pi from anywhere
 // is a switch, off while remote access is off; the owner turning it on and off calls the Radius thing's `setRemote`, the
 // switch following remote access. The first run's offer (`RemoteOffer`) is that switch's row alone, turning it on the same
-// way, and nothing while the Pi is not signed in to Radius.
+// way, and nothing while the A-Pi is not signed in to Radius.
 // roam-test: server test/radius-service.ts
 
 import assert from "node:assert/strict";
@@ -19,7 +19,7 @@ const SWITCH = "[data-home-remote]";
 
 const checked = () => document.querySelector(SWITCH)?.getAttribute("aria-checked");
 
-/** The owner's page, the Pi signed in to Radius. */
+/** The owner's page, the A-Pi signed in to Radius. */
 async function radiusPage() {
 	const page = await componentPage({ builtIns: ["things"], as: "owner" });
 	await radiusSignedIn();
@@ -30,7 +30,7 @@ async function radiusPage() {
 const called = (page: ComponentPage) => page.calls.log.map(({ method, args }) => ({ method, args: args[0] }));
 
 describe("Home's Radius rows", () => {
-	it("turns opening this Pi from anywhere on and off with a switch, off at first", async () => {
+	it("turns opening this A-Pi from anywhere on and off with a switch, off at first", async () => {
 		const page = await radiusPage();
 		page.render(<RadiusRows pi={page.pi} />);
 		await waitFor(() => assert.equal(checked(), "false", "off at first"));
@@ -55,7 +55,7 @@ describe("Home's Radius rows", () => {
 		assert.deepEqual(called(page), [{ method: "setRemote", args: { on: true } }]);
 	});
 
-	it("asks nothing in the first run while the Pi is not signed in to Radius", async () => {
+	it("asks nothing in the first run while the A-Pi is not signed in to Radius", async () => {
 		const page = await componentPage({ builtIns: ["things"], as: "owner" });
 		page.render(
 			<>

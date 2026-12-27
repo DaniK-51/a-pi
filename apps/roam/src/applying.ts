@@ -392,7 +392,7 @@ function recordedSteps(rolled: AppliedChanges, steps: StepsShipped): ApplyRecord
 		for (const facet of facets) {
 			if (facet.kind !== "failed" || !stepKinds.includes(facet.facet) || listed.has(facet.plugin)) continue;
 			listed.add(facet.plugin);
-			// A build names the plugin it was built of: a plugin's name enters Pi Roam here.
+			// A build names the plugin it was built of: a plugin's name enters A-Pi Roam here.
 			unreported.push({ plugin: facet.plugin as PluginPath, lines: failureLines(buildFailure(facet)) });
 		}
 		return unreported.length === 0 ? { name, hosts: recorded } : { name, hosts: recorded, unreported };

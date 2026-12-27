@@ -1,5 +1,5 @@
-// This device's folders in its own spelling, end to end on Pi Roam's real server and a real worker, on whatever system
-// runs it (`/home/…` here, `C:\Users\…` on Windows, where it is the check that Pi Roam works there): a session that
+// This device's folders in its own spelling, end to end on A-Pi Roam's real server and a real worker, on whatever system
+// runs it (`/home/…` here, `C:\Users\…` on Windows, where it is the check that A-Pi Roam works there): a session that
 // names no folder works in a new scratch folder on This device as the machine spells it; one made at a folder typed
 // another way (`C:/…/sub/` on Windows) works at the folder as the machine spells it, the same `===` folder a move there
 // names; a session made in a folder below it has its agent's tools work there (a relative `read` finds the file); Files
@@ -67,7 +67,7 @@ beforeEach(async () => {
 
 afterEach(() => t?.close(context));
 
-/** Makes a session in Pi as the owner, with `input` (a model, a folder), as the start screen's make does. */
+/** Makes a session in A-Pi as the owner, with `input` (a model, a folder), as the start screen's make does. */
 function made({ model, location }: { model?: ModelChoice; location?: LocationInput }): Promise<SessionId> {
 	return t.host.root(async (ctx) => {
 		const by = { kind: "person", person: owner.person } as const;

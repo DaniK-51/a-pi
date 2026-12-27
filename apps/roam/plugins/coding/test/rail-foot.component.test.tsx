@@ -1,9 +1,9 @@
 // The rail's foot (`rail-foot.tsx`) in a page of its own, with the chrome's page facet and the coding app drawing the
 // address (so ⚙ opens Settings in it, as the page's view host does): no account (the chrome's title bar has it); the
-// Pi mark, a link to Home, then Collapse, the things switch and ⚙ (the collapsed sidebar's: ⚙ over the control, no
-// switch), the drawer's with no control; ⚙ for a reader present at Pi, opening Pi's Settings face in the app in one
+// A-Pi mark, a link to Home, then Collapse, the things switch and ⚙ (the collapsed sidebar's: ⚙ over the control, no
+// switch), the drawer's with no control; ⚙ for a reader present at A-Pi, opening A-Pi's Settings face in the app in one
 // push, from an open sheet (the phone's drawer) a replace of the sheet's entry, pressed while open, closing on the next
-// press; none for a reader inert at Pi; the things switch before ⚙, turning none, content, all, named by what a press
+// press; none for a reader inert at A-Pi; the things switch before ⚙, turning none, content, all, named by what a press
 // does, its press the switch's one call and no history step. In the whole app and redesigned:
 // `rail-foot-app.test.tsx`; the phone's real drawer: `rail-foot.test.ts`; the real collapse control:
 // `app-frame.component.test.tsx`.
@@ -24,7 +24,7 @@ import { CodingApp, Project } from "../contract.ts";
 import { RailFoot, type RailFootProps } from "../rail-foot.tsx";
 import type { RailThings } from "../rail-model.ts";
 
-/** Pi, the case's addresses at it. */
+/** A-Pi, the case's addresses at it. */
 let pi: WorkspaceId;
 let SETTINGS = "";
 let START = "";
@@ -74,7 +74,7 @@ function Drawer() {
 	);
 }
 
-/** The page at Pi in the coding app, as its owner, or as an Editor of p3 alone, whom Pi shows on the way there. */
+/** The page at A-Pi in the coding app, as its owner, or as an Editor of p3 alone, whom A-Pi shows on the way there. */
 function opened(viewport: Viewport, who: "owner" | "outsider" = "owner"): Promise<ComponentPage> {
 	return componentPage({
 		as: who,
@@ -135,7 +135,7 @@ describe("the rail's foot", () => {
 		switched = [];
 	});
 
-	it("shows the Pi mark, a link to Home, before Collapse, Things and Settings, no account (desktop)", async () => {
+	it("shows the A-Pi mark, a link to Home, before Collapse, Things and Settings, no account (desktop)", async () => {
 		page = await opened(DESKTOP);
 		page.render(<Foot />);
 		await waitFor(() => assert.ok(gear() !== null, "⚙ drawn"));
@@ -156,7 +156,7 @@ describe("the rail's foot", () => {
 		await waitFor(() => assert.equal(gear()?.dataset.codingPiSettings, "off"));
 		const before = page.moves.length;
 		await page.user.click(gear()!);
-		assert.deepEqual(page.moves.slice(before), [{ kind: "push", to: SETTINGS }], "Pi's Settings in one push");
+		assert.deepEqual(page.moves.slice(before), [{ kind: "push", to: SETTINGS }], "A-Pi's Settings in one push");
 		await waitFor(() => assert.equal(gear()?.dataset.codingPiSettings, "on"));
 		await page.user.click(gear()!);
 		// Replacing with the address below returns to that entry, so Back won't repeat the start.
@@ -184,7 +184,7 @@ describe("the rail's foot", () => {
 		assert.deepEqual(page.errors, []);
 	});
 
-	it("has no ⚙ for a reader inert at Pi (desktop)", async () => {
+	it("has no ⚙ for a reader inert at A-Pi (desktop)", async () => {
 		page = await opened(DESKTOP, "outsider");
 		page.render(<Foot />);
 		await waitFor(() => assert.ok(thingsSwitch() !== null, "the foot drawn"));

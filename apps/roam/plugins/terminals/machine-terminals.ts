@@ -1,4 +1,4 @@
-// `MachineTerminals { workspace, machine }` on the server: this Pi's kept terminals on one machine, for its Settings.
+// `MachineTerminals { workspace, machine }` on the server: this A-Pi's kept terminals on one machine, for its Settings.
 // Admitted by the machine rule for a person (Use there, live), as Files is. The list sits behind a private source
 // (`KeptRows`, one per workspace and machine, shared by every reader) that reads the machine once for all readers, only
 // while a list reads it: `REFRESH_MS` after each read completes, and at once after a kill (a pass that starts after
@@ -195,7 +195,7 @@ class Reader {
 }
 
 /**
- * The machine's kept terminals of this Pi as rows, in their order: each matched to the row holding it, a session's
+ * The machine's kept terminals of this A-Pi as rows, in their order: each matched to the row holding it, a session's
  * liveness read once per session. Refused when there is no live host, the machine can't be reached, or keeps no
  * terminals.
  */

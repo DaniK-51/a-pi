@@ -9,7 +9,7 @@
 // 13 and 25 are step 4's (26, a private project and session: `coding/test/project.test.ts`,
 // `sessions/test/session.test.ts`); a kind installed later (row 14) is `workspace-object.test.ts`'s ("follows a
 // workspace kind registered and removed"); hiding (rows 21-23) here, as in `roles-world.test.ts`; 13b: an override
-// thing hidden at a place hides its kind from above there and below (no fallback to Pi's), also in a store opened
+// thing hidden at a place hides its kind from above there and below (no fallback to A-Pi's), also in a store opened
 // again; one shown there by its own switch applies.
 
 import assert from "node:assert/strict";
@@ -76,7 +76,7 @@ const Poster = testNames.thing("poster", {
 });
 
 /**
- * Coding tools' shape (rows 12, 13): seeded in Pi (fixed there), `override`, made by people at Editor and agents at
+ * Coding tools' shape (rows 12, 13): seeded in A-Pi (fixed there), `override`, made by people at Editor and agents at
  * Admin (Override here), read at Viewer.
  */
 const Switches = testNames.thing("switches", {
@@ -115,7 +115,7 @@ const BY: Source = { kind: "plugin", plugin: ids.plugin("test.maker") };
 let w: World;
 let store: Reference<typeof ThingsStore>;
 let pi: WorkspaceId;
-/** Pi › P (an area) › S (a session, its agents Editor there), and Kim. */
+/** A-Pi › P (an area) › S (a session, its agents Editor there), and Kim. */
 let p: WorkspaceId;
 let s: WorkspaceId;
 let kim: {
@@ -209,7 +209,7 @@ describe("the making table (step 2's rows)", () => {
 
 	it("6, 7, 8: Defaults (override) by an Editor where none lives; one here: no second; agents need Admin", async () => {
 		await role(p, kim.party, "editor");
-		await store.make({ kind: Defaults.name, workspace: pi, name: "Pi's", input: {}, by: BY }, context);
+		await store.make({ kind: Defaults.name, workspace: pi, name: "A-Pi's", input: {}, by: BY }, context);
 		assert.deepEqual(await attempt(kim.principal, p, Defaults.name), { offered: true, made: "made" });
 		assert.deepEqual(await attempt(kim.principal, p, Defaults.name), {
 			offered: false,
@@ -333,7 +333,7 @@ describe("the making table (step 2's rows)", () => {
 		const asOwner: PiRoamPrincipal = { kind: "person", person: owner.person, name: owner.name };
 		const notes = await store.make({ kind: Board.name, workspace: p, name: "Notes", input: {}, by: BY }, context);
 		const pisDefaults = await store.make(
-			{ kind: Defaults.name, workspace: pi, name: "Pi's", input: {}, by: BY },
+			{ kind: Defaults.name, workspace: pi, name: "A-Pi's", input: {}, by: BY },
 			context,
 		);
 		await store.make({ kind: Tools.name, workspace: pi, name: "Coding tools", input: {}, by: BY }, context);
@@ -385,13 +385,13 @@ describe("the making table (step 2's rows)", () => {
 				context,
 				{ principal: asOwner },
 			);
-		// Shown again at the quiet place: allowed, and Pi's Defaults apply there.
+		// Shown again at the quiet place: allowed, and A-Pi's Defaults apply there.
 		assert.equal(await hide(quiet, true), "done");
 		assert.deepEqual((await things()).defaults, [pisDefaults]);
 		// Its own (Override here): the nearest shown, last.
 		const own = await store.make({ kind: Defaults.name, workspace: quiet, name: "Own", input: {}, by: BY }, context);
 		assert.deepEqual((await things()).defaults, [pisDefaults, own], "the nearest shown, last");
-		// Hiding Pi's Defaults at the place above (things-decisions 235): none from above reaches below it any more, its
+		// Hiding A-Pi's Defaults at the place above (things-decisions 235): none from above reaches below it any more, its
 		// switch at the quiet place no longer finds it; the one here stays.
 		assert.equal(await hide(p, false), "done");
 		assert.deepEqual((await things()).defaults, [own], "hidden above: only the one here");
@@ -434,7 +434,7 @@ async function applying(workspace: WorkspaceId, kind: KindName): Promise<ThingId
 }
 
 describe("the making table (step 4's rows)", () => {
-	it("12: a seeded override thing stays in Pi: removing or moving it is refused (`fixedStays`)", async () => {
+	it("12: a seeded override thing stays in A-Pi: removing or moving it is refused (`fixedStays`)", async () => {
 		const owner = await store.machineOwner({}, context);
 		const caller = { kind: "person", person: owner.person } as const;
 		const seeded = await until(
@@ -459,7 +459,7 @@ describe("the making table (step 4's rows)", () => {
 		}
 	});
 
-	it("13: Override here at P by an Editor: it applies at P and below; removing it brings Pi's back", async () => {
+	it("13: Override here at P by an Editor: it applies at P and below; removing it brings A-Pi's back", async () => {
 		await role(p, kim.party, "editor");
 		const q = await store.makeWorkspace({ kind: TestArea.name, workspace: p, name: "Q", input: {}, by: BY }, context);
 		const pis = await applying(p, Switches.name);
@@ -475,7 +475,7 @@ describe("the making table (step 4's rows)", () => {
 			made: "forbidden oneHere",
 		});
 		await store.remove({ workspace: p, thing: own!, caller: kim.caller }, context);
-		assert.equal(await applying(q, Switches.name), pis, "Pi's applies again");
+		assert.equal(await applying(q, Switches.name), pis, "A-Pi's applies again");
 	});
 
 	// Mario, 2026-12-08 (things-decisions 235): a switch row keeps its shape; what a hidden one of an override kind
@@ -495,7 +495,7 @@ describe("the making table (step 4's rows)", () => {
 			await applying(q, Switches.name),
 			await applying(below, Switches.name),
 		];
-		assert.deepEqual(await none(), [own, undefined, undefined], "P's hidden at Q: Pi's doesn't come back");
+		assert.deepEqual(await none(), [own, undefined, undefined], "P's hidden at Q: A-Pi's doesn't come back");
 		const first = w;
 		await first.stop(context);
 		w = await world(context, [MAKING, FIXED_FACET], { at: first.path });
@@ -503,7 +503,7 @@ describe("the making table (step 4's rows)", () => {
 		t.after(() => first.close(context));
 		store = await w.host.get(ThingsStore, {}, context);
 		assert.deepEqual(await none(), [own, undefined, undefined], "the same once the store opens again");
-		// Pi's shown at Q by its own switch applies there and below; P's shown again is back in effect.
+		// A-Pi's shown at Q by its own switch applies there and below; P's shown again is back in effect.
 		await store.setSwitch({ workspace: q, item: { kind: "thing", thing: pis }, shown: true }, context);
 		assert.deepEqual(await none(), [own, pis, pis]);
 		await store.setSwitch({ workspace: q, item: { kind: "thing", thing: own }, shown: true }, context);
@@ -638,7 +638,7 @@ describe("an additive kind (instructions' shape): any number per place", () => {
 		assert.equal((await store.places.one.page({ thing: below }, 1, context)).items[0]?.workspace, p);
 	});
 
-	it("lists every one on the path, Pi's first and the nearest last; each hideable, all hidden by a quiet place", async () => {
+	it("lists every one on the path, A-Pi's first and the nearest last; each hideable, all hidden by a quiet place", async () => {
 		const q = await store.makeWorkspace({ kind: TestArea.name, workspace: p, name: "Q", input: {}, by: BY }, context);
 		const ones = [await guide(pi), await guide(p), await guide(p), await guide(q)];
 		const listed = async () => {

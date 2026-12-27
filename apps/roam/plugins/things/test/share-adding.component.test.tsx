@@ -56,7 +56,7 @@ for (const viewport of [DESKTOP, PHONE])
 			assert.ok(note, "shows the session privacy notice");
 			assert.equal(
 				note.textContent,
-				"Pi makes this session Private to limit who can use the agents' new access. Only Admins keep inherited access.",
+				"A-Pi makes this session Private to limit who can use the agents' new access. Only Admins keep inherited access.",
 			);
 			assert.ok(grant.getAttribute("aria-describedby")?.split(" ").includes(note.id));
 		});
@@ -96,7 +96,7 @@ describe("adding a session's agents to a thing's Share (desktop)", () => {
 	});
 });
 
-it("opens directly to sessions at the Pi root when there are no named workspaces", async () => {
+it("opens directly to sessions at the A-Pi root when there are no named workspaces", async () => {
 	const { page, agents } = await thingsPage({ as: "owner" }, async ({ pi, team, things, place }) => {
 		await things.removeWorkspace({ workspace: team });
 		const chat = await place("Chat", pi, SessionWorkspace);

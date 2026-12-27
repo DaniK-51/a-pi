@@ -8,7 +8,7 @@ export const catalog = {
 	locale: "de",
 	messages: {
 		kindTitle: "Dokumentation",
-		toolsNote: "Agenten können die Dokumentation zu Pi Roam und seinen Plugins nachschlagen.",
+		toolsNote: "Agenten können die Dokumentation zu A-Pi Roam und seinen Plugins nachschlagen.",
 		toolsHidden: "Hier deaktiviert: Agenten hier und darunter erhalten keine Dokumentationswerkzeuge.",
 		toolList: "Dokumentation und Zusammenfassungen auflisten",
 		toolRead: "Dokumentation und Abschnitte lesen",

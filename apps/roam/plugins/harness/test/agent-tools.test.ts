@@ -5,7 +5,7 @@
 // the session (offered directly, or script-callable while code mode is offered; sorted; none without objects or until
 // live); the inert ancestors of the agents' places (once each, no siblings or children, from `under`, never a place
 // with a role; one step read per row of a subtree); `workspaces`' order by path; the `where` line (a parent by its
-// kind's word, right below Pi, then the make tools), on a cold worker the line shown last (none at first) until the
+// kind's word, right below A-Pi, then the make tools), on a cold worker the line shown last (none at first) until the
 // session's path has come.
 // Through a real session's worker (with the markdown documents, providers and tools plugins, as in production) on a faux model:
 // `things` lists what is in the session and comes down to it with what the agents may do, where each lives, named, and
@@ -16,7 +16,7 @@
 // again"; each call takes each list once and follows nothing after it. Every field of both answers and parameters
 // carries a description in its schema, and the descriptions hold for another place than the session (an inert team
 // above a role place, a Private child below it, a document whose ticks differ by the place it is seen from). `workspaces`
-// lists the session and Pi above it, inert, filters by a workspace kind (then no inert row) and refuses another kind
+// lists the session and A-Pi above it, inert, filters by a workspace kind (then no inert row) and refuses another kind
 // with its fix, and without a `kind` reads only the places; every kind the agents read is in agent form and every
 // namespace and make tool named is one `api()` shows; the `where` section tells a model offered no tools of no make,
 // follows a move of the session and a rename of its parent, and follows what may be made (a document made changes
@@ -152,7 +152,7 @@ describe("things' rows", () => {
 			]),
 			["pi:false>", "doc:->", "ws:false>", "s1:true>ws"],
 		);
-		// A quiet place with Pi's shown again, the webshop's hidden: Pi's applies.
+		// A quiet place with A-Pi's shown again, the webshop's hidden: A-Pi's applies.
 		assert.deepEqual(marks([row("pi", D, "pi"), row("ws", D, "w1", true)]), ["pi:true>", "ws:false> hidden"]);
 		// None shown: none in effect.
 		assert.deepEqual(marks([row("ws", D, "w1", true)]), ["ws:false> hidden"]);
@@ -308,7 +308,7 @@ describe("the inert places on the agents' paths", () => {
 	});
 
 	it("names each ancestor of the agents' places where they have none, once, on its path: no siblings, no children", () => {
-		// The session right below Pi; a project W2 in Team, where the agents have no role.
+		// The session right below A-Pi; a project W2 in Team, where the agents have no role.
 		const session = ["pi", "s1"];
 		const w2 = ["pi", "team", "w2"];
 		assert.deepEqual(byPath(withInert([place(session), place(w2, "admin")], PI_WORKSPACE)), [
@@ -390,7 +390,7 @@ describe("the where line", () => {
 		opensWith: null,
 	});
 	const session = step("s1", "pi.sessions.session", "Fix deploy");
-	const pi = step("pi", "pi.things.a-pi", "Pi");
+	const pi = step("pi", "pi.things.a-pi", "A-Pi");
 	it("names the session and its parent by their kinds' words and ids, never their names, or in no workspace; then what may be made", () => {
 		const where = (path: PathRow[], makeable: readonly string[] = []) =>
 			whereText({ kind: "ready", placement: "workspace", path, row: path.at(-1)! }, makeable);
@@ -666,7 +666,7 @@ describe("the extension in a session", () => {
 	});
 
 	it("show a setup agent, Admin of a place, it and every place below, and its things with Admin's ticks", async () => {
-		// P › Q, the agents Admin of P; P has session defaults of its own over Pi's.
+		// P › Q, the agents Admin of P; P has session defaults of its own over A-Pi's.
 		const p = await placeBelow(pi, "Setup's place");
 		const q = await placeBelow(p, "Below it");
 		await store.setRole({ workspace: p, party: agents(), role: "admin", source: by(), by: by() }, context);
@@ -711,7 +711,7 @@ describe("the extension in a session", () => {
 				[rows.length, pis!.from, pis!.inEffect, mine!.thing, mine!.from, mine!.inEffect, mine!.overrides],
 				[2, "above", false, own, "here", true, pis!.thing],
 			);
-			// Admin at P edits P's own; Pi's comes down to P at Participant at most (rule (c)): read only.
+			// Admin at P edits P's own; A-Pi's comes down to P at Participant at most (rule (c)): read only.
 			assert.deepEqual(
 				[mine!.may.includes("edit"), pis!.may.includes("edit"), pis!.may.includes("read")],
 				[true, false, true],
@@ -895,7 +895,7 @@ describe("the extension in a session", () => {
 		}
 	});
 
-	it("lists the places on the session's path where the agents have no role, inert: Pi, named, nothing else", async () => {
+	it("lists the places on the session's path where the agents have no role, inert: A-Pi, named, nothing else", async () => {
 		const places = parsed(await script("return await tools.pi__things__workspace__workspaces({});")) as {
 			workspace: string;
 			inert?: true;
@@ -1015,7 +1015,7 @@ describe("the extension in a session", () => {
 	});
 
 	it("gives a row's ticks as seen from the queried place: a tool opening the thing checks its own", async () => {
-		// A document in Pi, seen from a place where the agents are Viewer and from their session (Editor).
+		// A document in A-Pi, seen from a place where the agents are Viewer and from their session (Editor).
 		const at = await placeBelow(pi, "Read-only place");
 		await store.setRole({ workspace: at, party: agents(), role: "viewer", source: by(), by: by() }, context);
 		try {

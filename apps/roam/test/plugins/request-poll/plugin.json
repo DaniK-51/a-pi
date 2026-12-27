@@ -3,5 +3,5 @@
 	"name": "roam-test-request-poll",
 	"version": "0.0.0",
 	"title": "Request poll",
-	"description": "A test plugin that registers a majority-vote request using Pi Roam’s public API."
+	"description": "A test plugin that registers a majority-vote request using A-Pi Roam’s public API."
 }

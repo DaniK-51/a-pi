@@ -1,5 +1,5 @@
 // Where config is read (`src/config/places.ts`): the device policy's fixed places per system, and the user's private
-// group, the one group that may write the Pi's own config (a umask-002 file on a system with user private groups).
+// group, the one group that may write the A-Pi's own config (a umask-002 file on a system with user private groups).
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";

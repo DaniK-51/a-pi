@@ -1,9 +1,9 @@
-// This device's agent's rules (`device-agent.ts`), on a scripted command line: how it stands (on with the Pi's gateway,
+// This device's agent's rules (`device-agent.ts`), on a scripted command line: how it stands (on with the A-Pi's gateway,
 // organization and principal, adopted when installed by hand; another account's or gateway's; off; revoked; signed out;
 // none for the platform; a failed read, which keeps the server id known before); On enrolls with a fresh code of the
-// Pi's account (refused for another's agent); Off unregisters, and when that fails removes it with the Pi's sign-in and
+// A-Pi's account (refused for another's agent); Off unregisters, and when that fails removes it with the A-Pi's sign-in and
 // uninstalls keeping no registration, and one Radius revoked only goes; Replace removes another's agent, then enrolls;
-// a revoked agent a Pi installed is uninstalled, one installed by hand is left, and so is another account's; once it
+// a revoked agent an A-Pi installed is uninstalled, one installed by hand is left, and so is another account's; once it
 // reads on after the start, an agent of another version is installed again, once; one connecting is read again until
 // it says how that went; its commands never overlap. The command line itself on a stand-in daemon: `agent-cli.test.ts`;
 // the sync's use: `sync.test.ts`.
@@ -18,7 +18,7 @@ import { type AgentRead, DeviceAgentControl, type DeviceAgentParts, stateOf } fr
 
 const SERVER = "00000000-0000-4000-8000-000000000001";
 
-/** The Pi's sign-in. */
+/** The A-Pi's sign-in. */
 const ACCESS: RadiusAccessValue = {
 	gateway: "https://radius.example",
 	principal: "p-1",
@@ -26,10 +26,10 @@ const ACCESS: RadiusAccessValue = {
 	token: async () => "bearer",
 };
 
-/** The Pi signed out. */
+/** The A-Pi signed out. */
 const SIGNED_OUT = undefined;
 
-/** An agent enrolled with the Pi's account, installed by a Pi, connected. */
+/** An agent enrolled with the A-Pi's account, installed by an A-Pi, connected. */
 const ON: AgentStatus = {
 	enrolled: true,
 	serverId: SERVER,
@@ -121,7 +121,7 @@ function writable<T>(value: T): Writable<T> {
 	return box as unknown as Writable<T>;
 }
 
-/** The rules over `cli` with the Pi signed in as `access`; what Radius was asked. */
+/** The rules over `cli` with the A-Pi signed in as `access`; what Radius was asked. */
 function control(cli: AgentCli | undefined, access: RadiusAccessValue | undefined) {
 	const asked: string[] = [];
 	const read = writable<AgentRead>({ kind: "reading" });
@@ -151,7 +151,7 @@ function control(cli: AgentCli | undefined, access: RadiusAccessValue | undefine
 }
 
 describe("how This device's agent stands", () => {
-	it("is on when enrolled with the Pi's gateway, organization and principal, whoever installed it", async () => {
+	it("is on when enrolled with the A-Pi's gateway, organization and principal, whoever installed it", async () => {
 		const { agent, state } = control(scripted({ ...ON, managedBy: null }), ACCESS);
 		assert.equal(await agent.read(context), SERVER);
 		assert.deepEqual(state(), {
@@ -211,7 +211,7 @@ describe("how This device's agent stands", () => {
 });
 
 describe("turning This device's agent on", () => {
-	it("enrolls with a fresh code of the Pi's account at its gateway, named as this device, keeping the notes", async () => {
+	it("enrolls with a fresh code of the A-Pi's account at its gateway, named as this device, keeping the notes", async () => {
 		const cli = scripted(OFF);
 		const { agent, asked, state } = control(cli, ACCESS);
 		await agent.enable(context);
@@ -246,7 +246,7 @@ describe("turning This device's agent off", () => {
 		assert.deepEqual(state(), { kind: "off" });
 	});
 
-	it("removes it with the Pi's sign-in and uninstalls it keeping no registration when it can't unregister", async () => {
+	it("removes it with the A-Pi's sign-in and uninstalls it keeping no registration when it can't unregister", async () => {
 		cli.unregisterFails = true;
 		const { agent, asked, state } = control(cli, ACCESS);
 		await agent.disable(context);
@@ -266,7 +266,7 @@ describe("turning This device's agent off", () => {
 });
 
 describe("replacing another account's agent", () => {
-	it("uninstalls it, unregistering where it can, then enrolls with the Pi's account", async () => {
+	it("uninstalls it, unregistering where it can, then enrolls with the A-Pi's account", async () => {
 		const cli = scripted({ ...ON, gateway: "https://other.example" });
 		const { agent, asked, state } = control(cli, ACCESS);
 		await agent.replace(context);
@@ -280,13 +280,13 @@ describe("replacing another account's agent", () => {
 		assert.equal(state().kind, "on");
 	});
 
-	it("is refused for an agent of the Pi's own account", async () => {
+	it("is refused for an agent of the A-Pi's own account", async () => {
 		await assert.rejects(control(scripted(ON), ACCESS).agent.replace(context), /deviceChanged/);
 	});
 });
 
 describe("a revoked agent", () => {
-	it("is uninstalled keeping no registration when a Pi installed it, and reads off", async () => {
+	it("is uninstalled keeping no registration when an A-Pi installed it, and reads off", async () => {
 		const cli = scripted({ ...ON, relay: { relay: "revoked" } });
 		const { agent, state } = control(cli, ACCESS);
 		assert.equal(await agent.read(context), null);
@@ -294,7 +294,7 @@ describe("a revoked agent", () => {
 		assert.deepEqual(state(), { kind: "off" });
 	});
 
-	it("is left as it is when it is another account's, a Pi's install too, and shows as another's", async () => {
+	it("is left as it is when it is another account's, an A-Pi's install too, and shows as another's", async () => {
 		const cli = scripted({ ...ON, organizationId: "org-2", relay: { relay: "revoked" } });
 		const { agent, state } = control(cli, ACCESS);
 		await agent.read(context);

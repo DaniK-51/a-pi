@@ -19,7 +19,7 @@ const MUTATIONS: readonly Mutation[] = [
 		tests: [`${C}/test/app-tiles.test.tsx`],
 	},
 	{
-		rule: "ERNDL-1409 Pi in the switcher: the frame holds Pi with no app to reach (opening the places sheet sends no hold)",
+		rule: "ERNDL-1409 A-Pi in the switcher: the frame holds A-Pi with no app to reach (opening the places sheet sends no hold)",
 		file: `${C}/web.tsx`,
 		find: "\tpageHold(self, PiHold);\n",
 		replace: "",

@@ -1,4 +1,4 @@
-// The redirect catcher Auth gives a running flow (a-pi-ai's `AuthInteraction.catchRedirect`), on Pi's callback route.
+// The redirect catcher Auth gives a running flow (a-pi-ai's `AuthInteraction.catchRedirect`), on A-Pi's callback route.
 // It catches only for a flow that sends a `state` (returns are routed by it), and only an address the provider accepts:
 // `loopback` on a loopback page with a port, `any` there or on https, `exact` never (it is the flow's own). Otherwise
 // it answers undefined and the flow listens itself.
@@ -37,7 +37,7 @@ export function redirectCatcher(
 	};
 }
 
-/** Whether a provider accepting `accepts` takes Pi's callback on `origin`. */
+/** Whether a provider accepting `accepts` takes A-Pi's callback on `origin`. */
 function accepted(accepts: AuthRedirectAccepts, origin: URL): boolean {
 	const loopback = isLoopback(origin) && origin.port !== "";
 	switch (accepts.type) {

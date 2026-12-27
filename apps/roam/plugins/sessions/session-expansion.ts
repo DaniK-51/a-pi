@@ -55,7 +55,7 @@ export function sessionMentionWorker(self: FacetSelf): void {
 }
 
 /**
- * Session `session`'s path from Pi as the agents see it; `undefined` where they have no role, it is gone, or the id
+ * Session `session`'s path from A-Pi as the agents see it; `undefined` where they have no role, it is gone, or the id
  * names no session (a subject is wire input).
  */
 async function pathTo(session: WorkspaceId, ctx: Ctx<PiRoamPrincipal>): Promise<readonly PathRow[] | undefined> {

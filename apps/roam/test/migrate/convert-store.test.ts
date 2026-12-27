@@ -110,7 +110,7 @@ describe("tables", () => {
 		assert.deepEqual(catalogOf(db, sql)?.indexes.by_used_expiry, ["used", "expiresAt", "invite"]);
 	});
 
-	it("drops markdown documents' versions and Pi Roam's leftovers; another plugin's table stays as it is", async () => {
+	it("drops markdown documents' versions and A-Pi Roam's leftovers; another plugin's table stays as it is", async () => {
 		recordTable(db, "pi.markdown-documents.store", "pi.markdown-documents.versions", [
 			{ document: "d", version: 1, markdown: "x", writtenAt: 1 },
 		]);
@@ -132,7 +132,7 @@ describe("refusals", () => {
 		assert.throws(
 			() => convertStore(db, manifests),
 			(error: unknown) =>
-				error instanceof Refusal && /start this Pi once with the pre-reset build/.test(error.message),
+				error instanceof Refusal && /start this A-Pi once with the pre-reset build/.test(error.message),
 		);
 		assert.equal(catalogOf(db, "pi.tools.coding-store:pi.tools.coding")?.version, 1);
 	});
@@ -179,7 +179,7 @@ describe("documents", () => {
 		assert.equal(JSON.parse(base.content as string).life, "legacy");
 	});
 
-	it("drops a leftover Chord document of Pi Roam's and keeps another plugin's", async () => {
+	it("drops a leftover Chord document of A-Pi Roam's and keeps another plugin's", async () => {
 		const gone = recordDocument(db, {
 			owner: "pi.radius.sign-in",
 			kind: "pi.radius.account",
@@ -297,7 +297,7 @@ describe("the things layer's stamps", () => {
 	});
 });
 
-describe("Durable's records of Pi Roam's definitions", () => {
+describe("Durable's records of A-Pi Roam's definitions", () => {
 	it("renumbers a reporter task, and refuses a live one below its pre-reset version", () => {
 		const tasks = recordTable(db, "pi.harness.durable", "tasks", [
 			{

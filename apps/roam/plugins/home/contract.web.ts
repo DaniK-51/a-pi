@@ -63,12 +63,12 @@ export const Act = homeWeb.component<ActProps>("act");
 export const Mini = homeWeb.component<MiniProps>("mini");
 
 /**
- * The Pi Roam lockup building itself (the intro's smooth assembly), then staying: played once on mount, `pace` times as
+ * The A-Pi Roam lockup building itself (the intro's smooth assembly), then staying: played once on mount, `pace` times as
  * slow as the intro, `onBuilt` once built; built at once given `built` or with reduced motion. As wide as its box.
  */
 export const BuildingLogo = homeWeb.component<BuildingLogoProps>("building-logo");
 
-/** The Pi ROAM lockup with its fitted tagline (the first run's hero). */
+/** The A-Pi ROAM lockup with its fitted tagline (the first run's hero). */
 export const Hero = homeWeb.component<HeroProps>("hero");
 
 /** The model provider choice: Radius, OpenRouter, the common providers and All model providers, signing in in place. */
@@ -99,7 +99,7 @@ export type HomeTileProps = { readonly onTile: (tile: HomeTile | null) => void }
 /**
  * One plugin's part of Home, by the place it takes: a tile after Coding (`tile`: drawing nothing, it tells Home its
  * tile through `onTile`; every one counts, in plugin order, two across), drawn as Coding's is but needing no model
- * provider: lit and opening its address when pressed, also on a new Pi before one is in.
+ * provider: lit and opening its address when pressed, also on a new A-Pi before one is in.
  */
 export type HomePart = {
 	readonly slot: "tile";

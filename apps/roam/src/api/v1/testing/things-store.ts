@@ -1,5 +1,5 @@
 // A test's things layer (`thingsStore`): the things layer's data on a test's host, written and read as server code.
-// A curated handle over the things layer's own store (no API: its members change with Pi Roam's versions), so a
+// A curated handle over the things layer's own store (no API: its members change with A-Pi Roam's versions), so a
 // plugin's test never holds the store itself. Server code is trusted: no write checks a caller.
 
 import type {
@@ -37,7 +37,7 @@ export type ThingRow = Static<typeof ThingRowSchema>;
 
 /**
  * A workspace as the things layer stores it: its id, workspace kind, name, what it opens with, the workspace above,
- * whether it is Private, whether things from above show by default, its path from Pi, and `archivedAt` (0 while live).
+ * whether it is Private, whether things from above show by default, its path from A-Pi, and `archivedAt` (0 while live).
  */
 export type WorkspaceRow = Static<typeof WorkspaceRowSchema>;
 
@@ -81,7 +81,7 @@ type StoreCall<M extends keyof Store> = (args: Args<M>, context: Context) => Pro
 
 /** The things layer's data on a test's host, written and read as server code (`thingsStore`). */
 export type TestThings = {
-	/** Pi's id: the root workspace. */
+	/** A-Pi's id: the root workspace. */
 	readonly pi: WorkspaceId;
 	/** Makes a thing of `kind` in `workspace` with `input`, by `by` (its maker's row: `by`'s Admin); answers its id. */
 	readonly make: StoreCall<"make">;
@@ -131,7 +131,7 @@ export type TestThings = {
 	readonly createPerson: StoreCall<"createPerson">;
 	/** Renames person `person`. */
 	readonly renamePerson: StoreCall<"renamePerson">;
-	/** Gives person `person` the owner flag with their Admin row at Pi, or takes both (`AllPeople.setOwner`'s write). */
+	/** Gives person `person` the owner flag with their Admin row at A-Pi, or takes both (`AllPeople.setOwner`'s write). */
 	readonly setOwner: StoreCall<"setOwner">;
 	/** Makes a group named `name` managed by `managedBy`; answers its id. */
 	readonly makeGroup: StoreCall<"makeGroup">;
@@ -217,7 +217,7 @@ export function thingsStore(host: Host<PiRoamPrincipal>, context: Context): Prom
 	return facade;
 }
 
-/** `host`'s things store bound once, Pi read: its facade; the binding released when Pi can't be read. */
+/** `host`'s things store bound once, A-Pi read: its facade; the binding released when A-Pi can't be read. */
 async function openFacade(host: Host<PiRoamPrincipal>, context: Context): Promise<TestThings> {
 	const store = await host.get(ThingsStore, {}, context);
 	try {
@@ -228,7 +228,7 @@ async function openFacade(host: Host<PiRoamPrincipal>, context: Context): Promis
 	}
 }
 
-/** `TestThings` over `store`, Pi being `pi`. */
+/** `TestThings` over `store`, A-Pi being `pi`. */
 function testThings(store: Store, pi: WorkspaceId): TestThings {
 	return {
 		pi,

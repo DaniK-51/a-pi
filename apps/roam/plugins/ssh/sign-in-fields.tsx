@@ -83,7 +83,7 @@ export function signInComplete(draft: SignInDraft): boolean {
 
 /**
  * Stages what `draft` typed through the person's `SshDraft` (`staging`): the choice a make or `setSignIn` hands over
- * (handles only), Pi's key to install first, and the draft with its handles (typed secrets cleared).
+ * (handles only), A-Pi's key to install first, and the draft with its handles (typed secrets cleared).
  */
 export async function readySignIn(
 	draft: SignInDraft,
@@ -155,7 +155,7 @@ export function useSignInMethods(): readonly SignInMethod[] {
 }
 
 /**
- * The fields: see the file's head. `onManaged` stages Pi's key when that method is chosen without one. A method the
+ * The fields: see the file's head. `onManaged` stages A-Pi's key when that method is chosen without one. A method the
  * person may not choose (this machine's setup, for no owner) shows none of its fields.
  */
 export function SignInFields({
@@ -345,7 +345,7 @@ function MethodFields({
 	}
 }
 
-/** Pi's key's public key with its copy button, and the command that adds it on the host. */
+/** A-Pi's key's public key with its copy button, and the command that adds it on the host. */
 export function PublicKey({ publicKey }: { readonly publicKey: string }) {
 	const { t } = useMessages(messages);
 	const line = publicKey.trim();

@@ -1,6 +1,6 @@
 # Desktop app bridge
 
-The page's side of the conversation with a host that shows a A-Pi's page and covers parts of it with its own controls:
+The page's side of the conversation with a host that shows an A-Pi's page and covers parts of it with its own controls:
 the macOS app, the Windows app and the Radius shell. The host says where its controls are and the page lays itself out
 around them, says when it is on screen so the host can uncover it, and tells its route, its theme and the files a drag
 carries out. Nothing for agents; in a browser tab it does nothing.

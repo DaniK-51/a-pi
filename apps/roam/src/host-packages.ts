@@ -1,13 +1,13 @@
-// The packages the hosts give a plugin (Pi Roam's entry points, React, Elanor, ...), by package name, and the one rule
+// The packages the hosts give a plugin (A-Pi Roam's entry points, React, Elanor, ...), by package name, and the one rule
 // about them in a plugin's `package.json`: none may be a dependency (the host's copy is the one its code must use). The
 // sources' install refuses a package breaking it; `a-pi-roam plugin check` reports it.
 
 import { KINDS } from "./app.ts";
 
-/** Pi Roam's own package: always the host's, whatever the host packages given. */
+/** A-Pi Roam's own package: always the host's, whatever the host packages given. */
 const ROAM = "@danik-51/a-pi-roam";
 
-/** The host packages by package name (`@base-ui/react/button` is `@base-ui/react`), Pi Roam itself among them. */
+/** The host packages by package name (`@base-ui/react/button` is `@base-ui/react`), A-Pi Roam itself among them. */
 export const HOST_PACKAGES: ReadonlySet<string> = new Set([
 	ROAM,
 	...Object.values(KINDS).flatMap(({ hostPackages }) =>
@@ -24,7 +24,7 @@ export const HOST_PACKAGES: ReadonlySet<string> = new Set([
 const INSTALLED_FIELDS = ["dependencies", "optionalDependencies"] as const;
 
 /**
- * Pi Roam or a host package of `hosts` that `fields` (a `package.json`, a trust boundary) lists as installed, with the
+ * A-Pi Roam or a host package of `hosts` that `fields` (a `package.json`, a trust boundary) lists as installed, with the
  * field; none when it lists none.
  */
 export function hostDependencyIn(

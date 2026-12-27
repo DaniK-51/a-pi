@@ -229,7 +229,7 @@ describe("stage: npm", () => {
 		assert.equal(staged(await stage("npm:@acme/polls@^1.2", undefined, pi, BACKGROUND_CONTEXT)).artifact.kind, "npm");
 		assert.match(
 			refusal(await stage("npm:@acme/polls@2.x", undefined, pi, BACKGROUND_CONTEXT)),
-			/needs Pi Roam \^2\.0\.0/,
+			/needs A-Pi Roam \^2\.0\.0/,
 		);
 	});
 
@@ -269,7 +269,7 @@ describe("stage: npm", () => {
 					version: "1.2.0",
 					peerDependencies: { "@danik-51/a-pi-roam": "^2" },
 				}),
-				/needs Pi Roam \^2/,
+				/needs A-Pi Roam \^2/,
 			],
 			[
 				"a peer range that can't be read",
@@ -281,7 +281,7 @@ describe("stage: npm", () => {
 				/can't be read/,
 			],
 			["an .npmrc at its install top", { ...pluginFiles(), ".npmrc": "registry=http://x" }, /\.npmrc/],
-			["a reserved name", pluginFiles("pi.polls"), /reserved for Pi Roam's shipped plugins/],
+			["a reserved name", pluginFiles("pi.polls"), /reserved for A-Pi Roam's shipped plugins/],
 			[
 				"a maker naming another plugin",
 				{ ...pluginFiles(), "plugin.ts": 'export const p = plugin("acme.other");' },
@@ -348,7 +348,7 @@ describe("stage: npm", () => {
 		assert.deepEqual(await readdir(pi.copies), []);
 	});
 
-	it("fails on npm failing, telling it in Pi Roam's words and logging npm's output", async () => {
+	it("fails on npm failing, telling it in A-Pi Roam's words and logging npm's output", async () => {
 		const npm = await standInNpm({}, {});
 		const lines: string[] = [];
 		const pi = await context({ npm: npm.command, log: (line) => lines.push(line) });
@@ -357,7 +357,7 @@ describe("stage: npm", () => {
 		assert.match(lines.join("\n"), /E404/);
 	});
 
-	it("refuses a source the device policy doesn't admit, and npm sources where Pi Roam has no npm", async () => {
+	it("refuses a source the device policy doesn't admit, and npm sources where A-Pi Roam has no npm", async () => {
 		assert.match(
 			refusal(await stage("npm:polls", undefined, await context({ admits: () => false }), BACKGROUND_CONTEXT)),
 			/not allowed by device policy/,

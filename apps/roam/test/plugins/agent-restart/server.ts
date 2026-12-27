@@ -1,7 +1,7 @@
-// The agents' apply and restart end to end's plugin (`plugins/control/test/agent-e2e.test.ts`), in a launched Pi's
-// user root beside the test model provider: the command `agent-restart.setup` makes a test model provider in Pi by
+// The agents' apply and restart end to end's plugin (`plugins/control/test/agent-e2e.test.ts`), in a launched A-Pi's
+// user root beside the test model provider: the command `agent-restart.setup` makes a test model provider in A-Pi by
 // server code, its script the one the test left in the data directory's `agent-restart-script.json` (its answers, in
-// turn), and answers Pi's id, so the test's owner opens the coding app there and starts a session on its model.
+// turn), and answers A-Pi's id, so the test's owner opens the coding app there and starts a session on its model.
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";

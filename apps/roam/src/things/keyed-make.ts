@@ -1,5 +1,5 @@
 // Things server code keeps with a key (target §4): the id derives from the key, so a thing made again keeps its id.
-// The id is a UUIDv5 under Pi's id (stable within one Pi), named by the kind's name and the key (one kind's keys never
+// The id is a UUIDv5 under A-Pi's id (stable within one A-Pi), named by the kind's name and the key (one kind's keys never
 // give another kind's ids); every other id is a UUIDv7 (an older one a v4), so the two never meet. Only `Things.make`
 // takes a key, so no make over the wire takes a plugin's id first.
 //
@@ -57,7 +57,7 @@ export type Standing = "none" | "live" | "archived";
 
 /** What keyed makes read of the store. */
 export type KeyedStore = {
-	/** Pi's id. */
+	/** A-Pi's id. */
 	pi(): WorkspaceId;
 	/** The unsettled runs of each of the store's jobs keyed by a thing's id (`making`, `made`, `retire`). */
 	readonly runs: readonly Watchable<readonly KeyedRun[]>[];
@@ -181,7 +181,7 @@ export class KeyedMakes {
 	}
 }
 
-/** The id of the thing of kind `kind` kept under `key` in the Pi whose id is `pi` (the file's head). */
+/** The id of the thing of kind `kind` kept under `key` in the A-Pi whose id is `pi` (the file's head). */
 export function derivedId(pi: WorkspaceId, kind: KindName, key: string): ThingId {
 	return uuidV5(pi, [kind, key].join("\n")) as ThingId;
 }

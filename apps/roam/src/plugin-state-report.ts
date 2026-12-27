@@ -1,4 +1,4 @@
-// What the Pi's `pi.json` `plugins.off` and `plugins.on` entries did (target §21, "On and off"; `a-pi-roam config` prints
+// What the A-Pi's `pi.json` `plugins.off` and `plugins.on` entries did (target §21, "On and off"; `a-pi-roam config` prints
 // it): the reporter `pi.plugin-state`'s entries for one generation, each judged against the plugins listed now and the
 // rule's other sources. A name that is no plugin name, or one in both lists, is not applied; an entry asking the other
 // way from what the device policy denies, the base keeps on or the required set needs loses to it, saying so with the
@@ -13,7 +13,7 @@ import { shownValue } from "./config/display.ts";
 import { type PiConfig, PLUGIN_STATE_REPORTER } from "./config/pi-config.ts";
 
 /**
- * The report of each entry of `state`'s Pi layer's `plugins.off` and `plugins.on` (its read value, or the last good one
+ * The report of each entry of `state`'s A-Pi layer's `plugins.off` and `plugins.on` (its read value, or the last good one
  * while it is unreadable; none when absent), judged against `switches`, each listed plugin's switch under inputs whose
  * `file` is `state`'s (`selectionOf`). A generation with no entries still gets its (empty) report, so a config check
  * knows this reporter judged it.
@@ -71,7 +71,7 @@ function outcomeOf(
 	};
 }
 
-/** What holds `name`'s position over the Pi's file, when something does: the required set, the device policy, the base. */
+/** What holds `name`'s position over the A-Pi's file, when something does: the required set, the device policy, the base. */
 function strongerOf(name: string, current: PluginSwitch): { readonly on: boolean; readonly why: string } | undefined {
 	if (current.kind === "required") return { on: true, why: `${name} is required` };
 	if (current.kind === "locked" && current.by.kind === "denied")

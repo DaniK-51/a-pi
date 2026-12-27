@@ -1,9 +1,9 @@
-// The Radius target end to end, against a real Radius (its gateway, the account's Durable Object and R2): a Pi on
-// Pi Roam's real server, signed in to Radius through the radius-access test plugin, backs up two sessions and a third
-// it then deletes to the owner's account; Radius lists each with its slots (stamped with this Pi's device), the deleted
+// The Radius target end to end, against a real Radius (its gateway, the account's Durable Object and R2): an A-Pi on
+// A-Pi Roam's real server, signed in to Radius through the radius-access test plugin, backs up two sessions and a third
+// it then deletes to the owner's account; Radius lists each with its slots (stamped with this A-Pi's device), the deleted
 // one gone, and the server store's history published. The restore of that device into a new data directory
 // gives the two sessions (the deleted one not), and a server started there goes on uploading one of them in the same
-// history, its new slot stamped with the new Pi's device. The account may hold other Pis' sessions: the restore names
+// history, its new slot stamped with the new A-Pi's device. The account may hold other A-Pis' sessions: the restore names
 // this one's device.
 //
 // Run by hand, against an account whose backups keep its test sessions (their server stores stay):
@@ -45,7 +45,7 @@ const GATEWAY = process.env.PI_ROAM_RADIUS_E2E_GATEWAY ?? "https://radius.pi.dev
 const PROBE = fileURLToPath(new URL("../../../test/plugins/backup-probe/", import.meta.url));
 
 /**
- * The radius-access test plugin: this Pi's Radius access from `PI_ROAM_TEST_RADIUS_ACCESS` (a real Radius's bearer, which
+ * The radius-access test plugin: this A-Pi's Radius access from `PI_ROAM_TEST_RADIUS_ACCESS` (a real Radius's bearer, which
  * the radius plugin's device-code sign-in can't take in a test); the radius plugin is left out, so it is the one.
  */
 const RADIUS_ACCESS = fileURLToPath(new URL("../../../test/plugins/radius-access/", import.meta.url));
@@ -79,7 +79,7 @@ async function asOwner<T>(
 	}
 }
 
-/** Makes session `name` in Pi, as the test's own server code; its id. */
+/** Makes session `name` in A-Pi, as the test's own server code; its id. */
 async function newSession(t: TestServer, name: string): Promise<SessionId> {
 	return t.host.root(async (ctx) => {
 		const things = await ctx.get(Things, {});
@@ -95,13 +95,13 @@ async function write(t: TestServer, session: SessionId, n: number): Promise<void
 	await t.host.root(async (ctx) => (await ctx.get(BackupProbe, { session })).write(n, ctx), context);
 }
 
-/** This Pi's backup device: its server id at Radius. */
+/** This A-Pi's backup device: its server id at Radius. */
 async function deviceOf(t: TestServer): Promise<string> {
 	return (await t.host.get(BackupDevice, {}, context)).device.value;
 }
 
 describe("the Radius target", { skip: KEY_FILE === undefined || ORGANIZATION === undefined }, () => {
-	it("backs up to the account, and a new Pi restored from it goes on in the same history", async () => {
+	it("backs up to the account, and a new A-Pi restored from it goes on in the same history", async () => {
 		const token = (await readFile(KEY_FILE!, "utf8")).trim();
 		process.env.PI_ROAM_TEST_RADIUS_ACCESS = JSON.stringify({ gateway: GATEWAY, organization: ORGANIZATION, token });
 		const dir = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-radius-e2e-")));
@@ -110,7 +110,7 @@ describe("the Radius target", { skip: KEY_FILE === undefined || ORGANIZATION ===
 		let second: TestServer | undefined;
 		try {
 			const device = await deviceOf(first);
-			// The account as this Pi's server id sees it: what Radius holds, read through the same routes.
+			// The account as this A-Pi's server id sees it: what Radius holds, read through the same routes.
 			const radius = new RadiusSyncRemote(async () => ({ gateway: GATEWAY, serverId: device, token }));
 			await asOwner(first, async (backup) => {
 				await backup.setTarget({ type: "radius", settings: { organization: ORGANIZATION } }, context);
@@ -124,7 +124,7 @@ describe("the Radius target", { skip: KEY_FILE === undefined || ORGANIZATION ===
 					() => radius.list(session, context),
 					(listing) => listing.batches.length > 0,
 				);
-				assert.equal(listed.batches[0]?.device, device, "Radius stamps the slot with this Pi's device");
+				assert.equal(listed.batches[0]?.device, device, "Radius stamps the slot with this A-Pi's device");
 				sessions.push(session);
 			}
 			const [one, two, gone] = sessions as [SessionId, SessionId, SessionId];
@@ -157,15 +157,15 @@ describe("the Radius target", { skip: KEY_FILE === undefined || ORGANIZATION ===
 				found.map(({ workspace, archived }) => `${workspace} ${archived}`).sort(),
 				[`${one} false`, `${two} false`].sort(),
 			);
-			// A new commit goes up after what it had, in the same history, stamped with the new Pi's device.
+			// A new commit goes up after what it had, in the same history, stamped with the new A-Pi's device.
 			const newDevice = await deviceOf(second);
-			assert.notEqual(newDevice, device, "the restored Pi has a device of its own");
+			assert.notEqual(newDevice, device, "the restored A-Pi has a device of its own");
 			await write(second, one, 2);
 			const after = await eventually(
 				() => radius.list(one, context),
 				(listing) => listing.batches.length > before,
 			);
-			assert.equal(after.batches.at(-1)?.device, newDevice, "the new slot is the restored Pi's");
+			assert.equal(after.batches.at(-1)?.device, newDevice, "the new slot is the restored A-Pi's");
 		} finally {
 			await (second ?? first).close(context).catch(() => {});
 			delete process.env.PI_ROAM_TEST_RADIUS_ACCESS;

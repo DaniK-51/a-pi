@@ -52,7 +52,7 @@ export const Secrets = secretsPlugin.local("secrets", {
 	version: 1,
 	params: {},
 	members: {
-		/** Stores `value` for `thing` using Pi's primary key vault and returns its opaque token. */
+		/** Stores `value` for `thing` using A-Pi's primary key vault and returns its opaque token. */
 		put: method(obj({ thing: ThingId, value: SecretBytes }), SecretToken),
 		/** Returns a fresh copy of the bytes only when `token` is bound to `thing`. */
 		get: method(obj({ thing: ThingId, token: SecretToken }), SecretBytes),
@@ -72,23 +72,23 @@ export const Secrets = secretsPlugin.local("secrets", {
 		 */
 		seal: method(obj({ value: SecretBytes }), Sealed),
 		/**
-		 * Opens a sealed value with the exact key it names, whether or not that vault is still this Pi's selection (a
-		 * restored Pi opening what the new Pi sealed before the restore replaced its store).
+		 * Opens a sealed value with the exact key it names, whether or not that vault is still this A-Pi's selection (a
+		 * restored A-Pi opening what the new A-Pi sealed before the restore replaced its store).
 		 */
 		unseal: method(obj({ sealed: Sealed }), SecretBytes),
 		/**
-		 * Checks the owner's recovery key `key` against the Pi a restore staged in the staging folder `staged`: it must be
-		 * the staged Pi's primary vault's key and open one of that vault's values. Stages the decision (that vault, for
+		 * Checks the owner's recovery key `key` against the A-Pi a restore staged in the staging folder `staged`: it must be
+		 * the staged A-Pi's primary vault's key and open one of that vault's values. Stages the decision (that vault, for
 		 * this restore attempt: the one the vault's carried record names), then writes the key as that vault's key
-		 * beside the data directory, before the restore is marked: the restored Pi keeps its logins only for this
+		 * beside the data directory, before the restore is marked: the restored A-Pi keeps its logins only for this
 		 * restore's key. Refused with `recovery-key-wrong` when it
-		 * is not that key or opens none of its values, nothing written; nothing to check when the staged Pi keeps no
+		 * is not that key or opens none of its values, nothing written; nothing to check when the staged A-Pi keeps no
 		 * secret. Answers the vault whose key file it wrote (`null`: none written, also when that key was here already).
 		 */
 		stageRecoveryKey: method(obj({ staged: str({ min: 1 }), key: str({ max: 200 }) }), union([ThingId, nul()])),
 		/**
 		 * Removes the key file `stageRecoveryKey` wrote for vault `vault`, for a restore that failed or was cancelled
-		 * before its mark: none is left behind. Nothing for a vault this Pi uses or records; safe to repeat.
+		 * before its mark: none is left behind. Nothing for a vault this A-Pi uses or records; safe to repeat.
 		 */
 		unstageRecoveryKey: method(obj({ vault: ThingId })),
 	},
@@ -113,7 +113,7 @@ export async function withSecret<T>(
 }
 
 /**
- * Whether `error` says the value is not to be had on this Pi (missing, damaged, not bound to the thing, or sealed with a
+ * Whether `error` says the value is not to be had on this A-Pi (missing, damaged, not bound to the thing, or sealed with a
  * key this machine lacks), as opposed to a vault failing now (`vault-failed`, worth a retry), which passes as `false`.
  */
 export function valueUnavailable(error: unknown): boolean {

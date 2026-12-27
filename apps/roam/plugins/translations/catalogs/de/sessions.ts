@@ -40,7 +40,7 @@ export const catalog = {
 		workEnded: "Die Arbeit dieser Sitzung ist beendet: Sie wurde archiviert oder entfernt.",
 		noRecent: "Nur Personen haben zuletzt verwendete Ordner.",
 		noModelYet: "Melde dich mit ChatGPT, Claude, Copilot oder einem API-Schlüssel an, um eine Sitzung zu starten.",
-		noModelMember: "Noch kein Modell. Ein Eigentümer dieses Pi muss sich bei einem Anbieter anmelden.",
+		noModelMember: "Noch kein Modell. Ein Eigentümer dieses A-Pi muss sich bei einem Anbieter anmelden.",
 		signIn: "Anmelden",
 		defaultsNote: "Neue Sitzungen übernehmen diese Vorgaben. Bestehende Sitzungen behalten ihre Einstellungen.",
 		folderRow: "Ordner",

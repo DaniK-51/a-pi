@@ -35,7 +35,7 @@ const FILES = {
 	[TAKEN]: "---\ndescription: The user's review.\n---\nReview it my way.\n",
 };
 
-/** Pi's templates' part as a place's Settings face draws it at `place` (read only below Pi). */
+/** A-Pi's templates' part as a place's Settings face draws it at `place` (read only below A-Pi). */
 function PartAt({
 	place,
 	templates,
@@ -59,7 +59,7 @@ function PartAt({
 }
 
 describe("the prompt templates a place's Settings list, at each place", () => {
-	/** The part drawn at `at`, for the Pi's owner (or an Editor of it), all it lists there. */
+	/** The part drawn at `at`, for the A-Pi's owner (or an Editor of it), all it lists there. */
 	const open = async (at: "pi" | "project" | "session", viewport: Viewport = DESKTOP, as?: "outsider") => {
 		const world = await promptPage({ files: FILES, viewport, ...(as === undefined ? {} : { as }) });
 		const { page, pi, home } = world;
@@ -70,7 +70,7 @@ describe("the prompt templates a place's Settings list, at each place", () => {
 		return { ...world, templates, full: (path: string) => `${home}/${path}` };
 	};
 
-	/** Turns switch `name` of the Pi's templates, at its source. */
+	/** Turns switch `name` of the A-Pi's templates, at its source. */
 	const turn = (page: ComponentPage, name: "user" | "project", on: boolean) => turned(page, TemplatesKind, name, on);
 	const heading = () => document.querySelector("[data-templates-heading]")?.textContent;
 	const texts = (page: ComponentPage) => page.screen.getAllByRole("heading").map((item) => item.textContent);
@@ -116,7 +116,7 @@ describe("the prompt templates a place's Settings list, at each place", () => {
 	it("lists the user's template of a name the project has too once the project switch is off (desktop)", async () => {
 		const { page, full } = await open("session");
 		await present(`[data-templates-skipped="${full(TAKEN)}"]`);
-		// Pi's thing is read only from the session: turned at its source.
+		// A-Pi's thing is read only from the session: turned at its source.
 		await turn(page, "project", false);
 		await gone("[data-templates-skipped]");
 		assert.deepEqual(await rowLines('[data-templates-template="review"]'), [

@@ -1,7 +1,7 @@
 // How plugins stand on the owner's Plugins page and chip (target §21, "Plugins"): the one rule, on the server.
 // A folder the selection refused is refused, or refused but still running while a host kind still runs its folder; a
-// folder shadowed by the Pi's own copy of its name is shadowed, before anything borrows its winner's marks and failures
-// (the two share a Chord name). A chosen plugin's switch is the projection's (what the committed switches and the Pi's
+// folder shadowed by the A-Pi's own copy of its name is shadowed, before anything borrows its winner's marks and failures
+// (the two share a Chord name). A chosen plugin's switch is the projection's (what the committed switches and the A-Pi's
 // file set now, whatever is delivered), else its row's. It is off but not removed everywhere yet while a committed
 // change still owes its removal, off when that switch is off, on but not running everywhere yet while a change still
 // owes its start or a published repository it belongs to (by its Chord name's prefix) is still owed.

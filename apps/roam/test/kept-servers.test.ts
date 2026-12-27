@@ -1,6 +1,6 @@
 // A page test's kept server (`src/api/v1/testing/kept-servers.ts`) reaches the next case as a new one would: everything
 // a case makes or changes there is gone (workspaces, sessions, things, persons, an owner among them, groups, roles, invites, marks,
-// the default app, what Pi opens with, its name, its Session defaults, This device's files), and everything its page leaves in the browser context
+// the default app, what A-Pi opens with, its name, its Session defaults, This device's files), and everything its page leaves in the browser context
 // (storage, cookies, databases, caches, the service worker, permissions, history, what the page emulates). A server
 // that can't be proved so is closed instead: a row nothing takes back (a preference), an owner's plugin, a file, a
 // database, table or folder made since, an apply, a token given out, plugins of a case's own or keeping state, a case
@@ -56,7 +56,7 @@ afterEach(async () => {
 	page = undefined;
 });
 
-/** The owner's page on a Pi with every built-in, unless `options` say otherwise. */
+/** The owner's page on an A-Pi with every built-in, unless `options` say otherwise. */
 async function opened(options: Partial<OpenPageOptions> = {}): Promise<OpenedPage> {
 	page = await openPage({ plugins: [], as: owner, viewport: DESKTOP, ...options }, context);
 	return page;
@@ -76,7 +76,7 @@ async function ownPlugin(): Promise<string> {
 /** Waits until the owner's page is drawn. */
 const drawn = (on: OpenedPage) => on.browser.wait(`document.querySelector("[data-account]") !== null`);
 
-/** What the things layer has: Pi's line, everything in it, every person, the roles there. */
+/** What the things layer has: A-Pi's line, everything in it, every person, the roles there. */
 async function everything(store: TestThings, ctx: Context) {
 	const { pi } = store;
 	return {
@@ -89,7 +89,7 @@ async function everything(store: TestThings, ctx: Context) {
 	};
 }
 
-/** Runs `fn` with Pi's Session defaults held as `on`'s person, an owner. */
+/** Runs `fn` with A-Pi's Session defaults held as `on`'s person, an owner. */
 async function withDefaults<T>(
 	on: OpenedPage,
 	fn: (defaults: Reference<typeof SessionDefaultsKind.contract>, ctx: Ctx<PiRoamPrincipal>) => Promise<T>,
@@ -286,13 +286,13 @@ describe("a page test's kept server", { skip: BROWSER_SKIP }, () => {
 			),
 		"writes an owner's plugin": async ({ server }) =>
 			writeFile(await pluginFile(server.userRoot, "late", "server.ts"), "export default () => {};"),
-		"makes a database beside the Pi's": ({ server }) => {
+		"makes a database beside the A-Pi's": ({ server }) => {
 			const made = new DatabaseSync(join(server.dataDir, "server", "late.sqlite"));
 			made.exec("CREATE TABLE late (a)");
 			made.close();
 			return Promise.resolve();
 		},
-		"makes a table in the Pi's store": ({ server }) => {
+		"makes a table in the A-Pi's store": ({ server }) => {
 			const store = new DatabaseSync(join(server.dataDir, "server", "store.sqlite"));
 			store.exec("CREATE TABLE late (a)");
 			store.close();
@@ -300,8 +300,8 @@ describe("a page test's kept server", { skip: BROWSER_SKIP }, () => {
 		},
 		"leaves an SSH host's key": ({ server }) =>
 			writeFile(join(server.dataDir, "ssh", "known_hosts"), "box ssh-ed25519 AAAA"),
-		"makes a folder in the Pi's data": ({ server }) => mkdir(join(server.dataDir, "late")),
-		"writes the Pi's config": ({ server }) => writeFile(join(server.dataDir, "pi.json"), "{}"),
+		"makes a folder in the A-Pi's data": ({ server }) => mkdir(join(server.dataDir, "late")),
+		"writes the A-Pi's config": ({ server }) => writeFile(join(server.dataDir, "pi.json"), "{}"),
 		applies: ({ server }) => server.apply(context),
 		"gives out a token": async ({ server, as }) => server.token(as),
 		"stops it": ({ server }) => server.stop(context),

@@ -130,7 +130,7 @@ const address = (path: readonly WorkspaceId[]) => `/w/${path.join("/")}?app=pi.c
 /** A page on a project's session working in a folder holding the project template `review`, the user's `revise`. */
 type TemplateWorld = {
 	readonly page: OpenedPage;
-	/** Pi, the project, the session. */
+	/** A-Pi, the project, the session. */
 	readonly path: readonly WorkspaceId[];
 	close(): Promise<void>;
 };
@@ -303,7 +303,11 @@ describe("the prompt templates' `/` completion", { skip: BROWSER_SKIP }, () => {
 			try {
 				const one = await w.page.server.host.get(OneThing, { kind: TemplatesKind.name }, context);
 				// The seeded thing of the prompt templates kind.
-				const thing = (await until(one.thing, (id) => id !== "", within("Pi's templates", context))) as TemplatesId;
+				const thing = (await until(
+					one.thing,
+					(id) => id !== "",
+					within("A-Pi's templates", context),
+				)) as TemplatesId;
 				const ref = await w.page.server.host.get(TemplatesKind.contract, { workspace: w.path[0]!, thing }, context);
 				await withTicks(ref, "edit")!.set({ project: false }, context);
 				await typeIn(w, SESSION_FIELD, "/re");

@@ -1,5 +1,5 @@
-// The mcp plugin's server-only parts the server kind and this Pi's mcp.json share: the file's declaration (`McpFile`,
-// this Pi's `server/<name>/mcp.json` and its administrator's, kept as MCP server things by `pi-file.ts`) and a
+// The mcp plugin's server-only parts the server kind and this A-Pi's mcp.json share: the file's declaration (`McpFile`,
+// this A-Pi's `server/<name>/mcp.json` and its administrator's, kept as MCP server things by `pi-file.ts`) and a
 // transport placed as stored (`placedTransport`).
 
 import {
@@ -23,7 +23,7 @@ import { messages } from "./messages.ts";
 import { mcpPlugin } from "./plugin.ts";
 
 /**
- * This Pi's `mcp.json` (pi's format, plain JSON): `mcpServers` maps each name to a raw entry, which the plugin checks one
+ * This A-Pi's `mcp.json` (pi's format, plain JSON): `mcpServers` maps each name to a raw entry, which the plugin checks one
  * by one (`pi-file-config.ts`), so one bad entry keeps the rest. Its root is closed: a misspelled `mcpServers` is a
  * problem of the file, never a file naming no server.
  */
@@ -35,7 +35,7 @@ export const McpFileSchema = obj({ mcpServers: opt(map(unknown())) });
  */
 const MCP_DISPLAY: ConfigDisplay = { "/mcpServers/*": "present" };
 
-/** This Pi's and its administrator's `mcp.json`: the keeper (`pi-file.ts`) reports per entry. */
+/** This A-Pi's and its administrator's `mcp.json`: the keeper (`pi-file.ts`) reports per entry. */
 export const McpFile = defineConfigFile({
 	name: "mcp.json",
 	format: "json",

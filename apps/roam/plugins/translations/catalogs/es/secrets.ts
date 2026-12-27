@@ -14,11 +14,11 @@ export const catalog = {
 		vaultFailed: "No se pudo acceder al valor guardado. Vuelve a intentarlo.",
 		recoveryKeyWrong: "Esa clave no abre las credenciales de esta copia de seguridad.",
 		noRecoveryKey:
-			"Las credenciales de este Pi se guardan en un almacén con su propia clave: no hay ninguna clave de recuperación que mostrar.",
+			"Las credenciales de este A-Pi se guardan en un almacén con su propia clave: no hay ninguna clave de recuperación que mostrar.",
 		recoveryKey: "Clave de recuperación",
 		recoveryKeyShow: "Mostrar",
 		recoveryKeyWhy:
-			"Tus credenciales se cifran con esta clave, que nunca está en una copia de seguridad. Guárdala en un lugar seguro: la necesitarás al restaurar este Pi para recuperar tus credenciales.",
+			"Tus credenciales se cifran con esta clave, que nunca está en una copia de seguridad. Guárdala en un lugar seguro: la necesitarás al restaurar este A-Pi para recuperar tus credenciales.",
 		recoveryKeyCopy: "Copiar",
 		recoveryKeyCopied: "Copiado",
 		vault: "Almacén",
@@ -35,18 +35,18 @@ export const catalog = {
 		currentVault: "Almacén actual",
 		fileVault: "Almacén en archivo",
 		macKeychainVault: "Llavero de macOS",
-		macKeychainPrompt: "Si macOS pide acceso, responde en el Mac donde se ejecuta Pi.",
+		macKeychainPrompt: "Si macOS pide acceso, responde en el Mac donde se ejecutan A-Pi.",
 		macKeychainUnavailable: "Este servidor no puede leer el Llavero de macOS que guarda la clave de este almacén.",
 		restoreNeedsFileVault:
-			"Termina cualquier cambio de almacén y cambia este Pi a Almacén en archivo antes de restaurar una copia de seguridad.",
+			"Termina cualquier cambio de almacén y cambia este A-Pi a Almacén en archivo antes de restaurar una copia de seguridad.",
 		vaultUnavailable: "El almacén actual no está disponible.",
 		vaultLoading: "Cargando los ajustes del almacén…",
 		vaultChanged: "El almacén cambió en otra ventana. Revisa el almacén actual y vuelve a intentarlo.",
-		vaultPluginHelp: "Crea un complemento de almacén compatible y recarga este Pi para verlo aquí.",
+		vaultPluginHelp: "Crea un complemento de almacén compatible y recarga este A-Pi para verlo aquí.",
 		vaultChangeNotice: (destination: string) =>
-			`Pi creará una clave nueva en ${destination} y volverá a cifrar todos los secretos guardados. Conserva la clave antigua para las copias de seguridad existentes.`,
+			`A-Pi creará una clave nueva en ${destination} y volverá a cifrar todos los secretos guardados. Conserva la clave antigua para las copias de seguridad existentes.`,
 		keychainChangeNotice: (destination: string) =>
-			`Pi creará una clave nueva en ${destination} y volverá a cifrar todos los secretos guardados. Conserva la clave antigua para las copias de seguridad existentes y el elemento del Llavero para futuras restauraciones.`,
+			`A-Pi creará una clave nueva en ${destination} y volverá a cifrar todos los secretos guardados. Conserva la clave antigua para las copias de seguridad existentes y el elemento del Llavero para futuras restauraciones.`,
 		migrateQuestion: "¿Migrar el almacén?",
 		rotateQuestion: "¿Rotar la clave?",
 		migrate: "Migrar almacén",

@@ -1,7 +1,7 @@
 // The model tools kind's declaration as the things layer reads it (target §3, §18): its state (`disabled`, the switches
 // off) and method (`switchTool`, one switch: no whole-list setter); its ticks: Read (for all, Viewer: `disabled`), Use
 // (the agents', Viewer: Read, having the tools at all) and Edit (for all: Read and `switchTool`, a person's at Editor,
-// the agents' at Admin); made by people at Editor and agents at Admin (Override here), overriding, and seeded in Pi
+// the agents' at Admin); made by people at Editor and agents at Admin (Override here), overriding, and seeded in A-Pi
 // with both switches on.
 
 import assert from "node:assert/strict";
@@ -38,7 +38,7 @@ describe("the model tools kind", () => {
 		);
 	});
 
-	it("is made by people at Editor and agents at Admin (Override here), overrides, and is seeded in Pi all on", () => {
+	it("is made by people at Editor and agents at Admin (Override here), overrides, and is seeded in A-Pi all on", () => {
 		const { info } = ModelToolsKind;
 		assert.deepEqual(
 			[info.make, info.override, info.seed],

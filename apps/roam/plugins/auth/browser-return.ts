@@ -1,5 +1,5 @@
 // Whether the browser comes back from a provider's sign-in page to where the flow waits: one rule for the redirect
-// catcher and the sign-in form. A loopback address is reached only by a browser on the machine Pi runs on, showing Pi's
+// catcher and the sign-in form. A loopback address is reached only by a browser on the machine A-Pi runs on, showing A-Pi's
 // page on a loopback origin; any other address is reached from its own origin. A browser that can't come back (a phone
 // sent to its own `localhost`) ends on a page that can't load, whose address the person pastes instead.
 

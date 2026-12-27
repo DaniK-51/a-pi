@@ -5,7 +5,7 @@
 // with Sign in, and no "Signing in…" claimed; the whole address, its query, `code#state` or a bare code goes to the flow
 // as that address. Where the browser reaches it (a loopback-only login on this loopback page), the return finishes it:
 // one step, "Waiting for you to sign in…", the paste under "Doesn't work?". A flow waiting on the page's own origin
-// (Pi's callback) is the same. Which address a page's browser reaches: `attempt-needs.test.ts`. The attempt's texts as the server said them: Auth's messages
+// (A-Pi's callback) is the same. Which address a page's browser reaches: `attempt-needs.test.ts`. The attempt's texts as the server said them: Auth's messages
 // with the provider's name, a flow's own words as they are. Cancel goes while a paste is still out. A sign-in for a
 // thing resumes only in the form of its target, not in one for another target in the same thing. Over a flow with a
 // choice of way: nothing starts before the press, a press starts by the default way and shows no choice of way

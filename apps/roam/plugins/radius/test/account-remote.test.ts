@@ -1,6 +1,6 @@
 // The Radius thing's remote access in Settings → Radius (`account-remote.tsx`) in a browser on the real server, signed
-// in to a fake relay (`fake-relay.ts`), in Global Settings on desktop and phone: the owner names the Pi at
-// Radius and turns "Remote access" on, the connect carrying the name; its status shows online with the Pi's page at
+// in to a fake relay (`fake-relay.ts`), in Global Settings on desktop and phone: the owner names the A-Pi at
+// Radius and turns "Remote access" on, the connect carrying the name; its status shows online with the A-Pi's page at
 // Radius as a link, and off again. Refused by Radius, and an
 // Admin who is no owner, are `account-remote.component.test.tsx`'s (ERNDL-1768). Skipped without
 // `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
@@ -32,7 +32,7 @@ after(async () => {
 	delete process.env.PI_ROAM_RADIUS_SHELL;
 });
 
-/** The Radius thing in `w`'s Pi, once made. */
+/** The Radius thing in `w`'s A-Pi, once made. */
 async function account(w: CodingWorld): Promise<ThingId> {
 	const ref = await w.page.server.host.get(OneThing, { kind: RadiusAccount.name }, context);
 	return until(ref.thing, (id) => id !== "", within("the Radius thing", context));
@@ -48,7 +48,7 @@ function checked(w: CodingWorld): Promise<boolean> {
 describe("the Radius thing's remote access", { skip: BROWSER_SKIP }, () => {
 	for (const look of [LOOKS[0]!, LOOKS[2]!]) {
 		const form = look.viewport.phone ? "phone" : "desktop";
-		it(`the owner names the Pi, turns remote access on, sees it online, and turns it off (${form})`, async () => {
+		it(`the owner names the A-Pi, turns remote access on, sees it online, and turns it off (${form})`, async () => {
 			const w = await codingWorld(look.viewport, look.colorScheme);
 			try {
 				const { browser, server } = w.page;
@@ -89,7 +89,7 @@ describe("the Radius thing's remote access", { skip: BROWSER_SKIP }, () => {
 				assert.equal(
 					(await relay.attempt(attempts)).url.searchParams.get("name"),
 					"Desk",
-					"the connect names the Pi",
+					"the connect names the A-Pi",
 				);
 				await browser.screenshot(join(SHOTS, `radius-remote-${form}-light.png`));
 				await browser.click("[data-radius-remote]");

@@ -2,7 +2,7 @@
 // - The tracker alone: a ready answer's wrapper keeps the shared values, `can` and `plain` (the same objects), is the
 //   same while the answer is and new when it changes, also when it moves in the list (a front entry dropped); the array
 //   keeps its identity while each answer does; a wrapper's reference is the shared `Held`'s (`useAction`).
-// - In a page, a component holding Pi's workspace reading `info`:
+// - In a page, a component holding A-Pi's workspace reading `info`:
 //   - never using it is reported once its component unmounts, once per component and member however many instances,
 //     named by its call site;
 //   - using it in render, in an effect, in a handler, or in a child given `held` or `held.data` is no warning;
@@ -25,7 +25,7 @@ import { namedHolder, ReadTracker } from "../src/api/v1/web/read-tracker.ts";
 let pi: WorkspaceId;
 let team: WorkspaceId;
 
-/** What the probes read: Pi's info. */
+/** What the probes read: A-Pi's info. */
 const INFO = ["info"] as const;
 
 /** The warning a probe that never uses `info` gets, by its component's name. */
@@ -35,19 +35,19 @@ function unused(component: string): RegExp {
 	);
 }
 
-/** Holds Pi reading `info`, uses nothing of it but the hold's kind. */
+/** Holds A-Pi reading `info`, uses nothing of it but the hold's kind. */
 function Unused() {
 	const hold = useWorkspace(pi, INFO);
 	return <p data-probe={hold.kind} />;
 }
 
-/** Holds Pi reading `info` and shows its name. */
+/** Holds A-Pi reading `info` and shows its name. */
 function InRender() {
 	const hold = useWorkspace(pi, INFO);
 	return <p data-probe={hold.kind}>{hold.kind === "ready" ? hold.held.data.info.name : ""}</p>;
 }
 
-/** Holds Pi reading `info`, reads it in an effect. */
+/** Holds A-Pi reading `info`, reads it in an effect. */
 function InEffect() {
 	const hold = useWorkspace(pi, INFO);
 	const [name, setName] = useState("");
@@ -57,7 +57,7 @@ function InEffect() {
 	return <p data-probe={hold.kind} data-name={name} />;
 }
 
-/** Holds Pi reading `info`, reads it only when its button is pressed. */
+/** Holds A-Pi reading `info`, reads it only when its button is pressed. */
 function InHandler() {
 	const hold = useWorkspace(pi, INFO);
 	const [name, setName] = useState("");
@@ -73,7 +73,7 @@ function InHandler() {
 	);
 }
 
-/** Holds Pi reading `info`, passes `held` (or `held.data`) to a child that reads it. */
+/** Holds A-Pi reading `info`, passes `held` (or `held.data`) to a child that reads it. */
 function InChild({ data }: { readonly data: boolean }) {
 	const hold = useWorkspace(pi, INFO);
 	if (hold.kind !== "ready") return <p data-probe={hold.kind} />;
@@ -96,7 +96,7 @@ function NeverReady() {
 	return <p data-probe={hold.kind} />;
 }
 
-/** Holds Pi and Team reading `info`, uses Team's alone. */
+/** Holds A-Pi and Team reading `info`, uses Team's alone. */
 function Each() {
 	const holds = useHeldEach(Workspace, [{ workspace: pi }, { workspace: team }], INFO);
 	const second = holds[1];
@@ -130,7 +130,7 @@ function TeamReader() {
 	return <p>{hold.kind === "ready" ? hold.held.data.info.name : "-"}</p>;
 }
 
-/** A page hold keeping Pi with `info` followed for the page's life, using nothing of it (it shows its kind for the test). */
+/** A page hold keeping A-Pi with `info` followed for the page's life, using nothing of it (it shows its kind for the test). */
 function UnusedHold() {
 	const hold = useWorkspace(pi, INFO);
 	return <p data-probe={hold.kind} />;
@@ -139,7 +139,7 @@ function UnusedHold() {
 /** A plugin registering `UnusedHold`. */
 const HOLDING = { name: "holding", facet: defineFacet((_host, self) => pageHold(self, UnusedHold)) };
 
-/** The owner's page with Team below Pi; what the probes read and never use is reported on purpose. */
+/** The owner's page with Team below A-Pi; what the probes read and never use is reported on purpose. */
 async function opened(facets: readonly (typeof HOLDING)[] = []): Promise<ComponentPage> {
 	const page = await componentPage({
 		as: "owner",
@@ -207,7 +207,7 @@ describe("a hook call's tracker", () => {
 
 	it("keeps the shared values, can and plain; the same wrapper while the answer is, a new one when it changes", () => {
 		const tracker = new ReadTracker({}, namedHolder("probe"));
-		const info = { name: "Pi" };
+		const info = { name: "A-Pi" };
 		const first = answer(info);
 		const answers = [first];
 		const wrapped = tracker.wrap(answers);
@@ -218,14 +218,14 @@ describe("a hook call's tracker", () => {
 		assert.equal(held.plain, first.held.plain);
 		assert.equal(tracker.wrap(answers), wrapped, "the same array for the same answers");
 		assert.equal(tracker.wrap([first]), wrapped, "and for a new array of the same answers");
-		const next = tracker.wrap([answer({ name: "Pi 2" })]);
+		const next = tracker.wrap([answer({ name: "A-Pi 2" })]);
 		assert.notEqual(next, wrapped);
 		assert.notEqual((next[0] as typeof first).held, held, "a new wrapper for a new answer");
 	});
 
 	it("keeps an answer's wrapper when it moves in the list", () => {
 		const tracker = new ReadTracker({}, namedHolder("probe"));
-		const first = answer({ name: "Pi" });
+		const first = answer({ name: "A-Pi" });
 		const second = answer({ name: "Team" });
 		const both = tracker.wrap([first, second]);
 		assert.equal(tracker.wrap([second])[0], both[1], "the second answer, now first, keeps its wrapper");
@@ -256,14 +256,14 @@ describe("a hook call's tracker", () => {
 
 	it("carries the shared Held's Resource on its wrapper (what useAction owns its calls by)", () => {
 		const tracker = new ReadTracker({}, namedHolder("probe"));
-		const first = answer({ name: "Pi" });
+		const first = answer({ name: "A-Pi" });
 		const [wrapped] = tracker.wrap([first]);
 		assert.equal((wrapped as typeof first).held[RESOURCE], first.held[RESOURCE], "the wrapper names the held object");
 	});
 
 	it("checks nothing for a remount in one commit (an unmount and a mount before the microtask)", async () => {
 		const tracker = new ReadTracker({}, namedHolder("remounted"));
-		tracker.wrap([answer({ name: "Pi" })]);
+		tracker.wrap([answer({ name: "A-Pi" })]);
 		const unmount = tracker.mount();
 		unmount();
 		tracker.mount();

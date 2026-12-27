@@ -1,5 +1,5 @@
 // Bash rules: which commands an agent runs at once, which wait for a person, and which it may not run.
-// Pure, no Pi Roam import: the worker's gate decides with it, the page checks a text with it, the tests call it.
+// Pure, no A-Pi Roam import: the worker's gate decides with it, the page checks a text with it, the tests call it.
 //
 // A rules text is one rule per line: `allow <pattern>`, `ask <pattern>`, `deny <pattern>`, `otherwise allow|ask|deny`
 // (the verdict for a command no pattern matches; `ask` without the line), blank lines and `#` comments. A pattern

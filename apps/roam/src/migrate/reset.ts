@@ -1,4 +1,4 @@
-// The stored definitions of Pi Roam's reset release (ERNDL-1192), every one of Pi Roam's own at version 1: what
+// The stored definitions of A-Pi Roam's reset release (ERNDL-1192), every one of A-Pi Roam's own at version 1: what
 // `a-pi-roam migrate` writes. Never edited: a later build migrates these stores from here as from any older store.
 // Generated from the manifest of reset (the tool: ERNDL-1192's roam-reset folder, manifest.mjs and freeze.mjs).
 

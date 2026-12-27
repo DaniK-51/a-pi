@@ -2,7 +2,7 @@
 // "Selections"): a person present in its workspace holds a registered Selection by name, one of things too, holding what
 // they may see and following what they are given and lose (an unknown name, a caller not present and an agent are
 // denied; which things: `selection-people.test.ts`); the server holds any registered one anywhere
-// (also under Pi), sees every row, lines and things, with no marks, and is denied an unknown name until a plugin
+// (also under A-Pi), sees every row, lines and things, with no marks, and is denied an unknown name until a plugin
 // registers it; a `screen` names no viewer; its rows carry the order as their own fields and every mark the viewer has
 // on them, the place key naming only the workspaces its viewer is present in; a time window lists what was touched
 // within it (its aging is the World's, `world-views.test.ts`); screens with equal params share one World view, another
@@ -304,7 +304,7 @@ describe("who shares a World view", () => {
 });
 
 describe("the server's Selections", () => {
-	it("admits the server everywhere: every matching row, lines and things, under a workspace and under Pi", async () => {
+	it("admits the server everywhere: every matching row, lines and things, under a workspace and under A-Pi", async () => {
 		const team = await plain(pi, "Team");
 		const sub = await plain(team, "Sub");
 		const one = await session(sub, "One", 1);
@@ -370,7 +370,7 @@ describe("the server's Selections", () => {
 		);
 	});
 
-	it("reads Pi for a person holding PI_WORKSPACE: present in Pi, admitted; present below only, denied", async () => {
+	it("reads A-Pi for a person holding PI_WORKSPACE: present in A-Pi, admitted; present below only, denied", async () => {
 		const team = await plain(pi, "Team");
 		const cy = await person("Cy", pi);
 		const ann = await person("Ann", team);

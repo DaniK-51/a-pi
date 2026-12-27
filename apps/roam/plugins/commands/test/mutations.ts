@@ -26,7 +26,7 @@ const MUTATIONS: readonly Mutation[] = [
 		fails: "the held device policy's keys",
 	},
 	{
-		rule: "the device policy's keys are served apart from the Pi's",
+		rule: "the device policy's keys are served apart from the A-Pi's",
 		file: `${C}/pi-keys-server.ts`,
 		find: "admin: own.derive([state], ([now]) => changesOf(now.layers.admin)),",
 		replace: "admin: own.derive([state], ([now]) => changesOf(now.layers.pi)),",

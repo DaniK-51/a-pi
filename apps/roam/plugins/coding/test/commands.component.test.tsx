@@ -48,7 +48,7 @@ async function opened(
 	return made;
 }
 
-/** Where a case opens: p3's screen, Deploy fix, Pi's start screen. */
+/** Where a case opens: p3's screen, Deploy fix, A-Pi's start screen. */
 const inP3 = ({ pi, p3 }: CodingPlaces) => at([pi, p3]);
 const inSession = ({ pi, p3, deployFix }: CodingPlaces) => at([pi, p3, deployFix]);
 const inPi = ({ pi }: CodingPlaces) => at([pi]);
@@ -74,7 +74,7 @@ describe("the coding app's commands", () => {
 		});
 
 		it("opens the app's own start at home outside the app", async () => {
-			// Pi's Settings face, a page the chrome draws with no app.
+			// A-Pi's Settings face, a page the chrome draws with no app.
 			const { page } = await opened(({ pi }) => pathTo([pi], "/settings"));
 			await openMenu(page, "New session");
 			await pickRow(page, "New session");
@@ -91,14 +91,14 @@ describe("the coding app's commands", () => {
 			await waitFor(() =>
 				assert.ok(
 					document.querySelector(`[data-things-add-thing='${pi}'] [data-coding-project-make]`) !== null,
-					"the project's make form at Pi",
+					"the project's make form at A-Pi",
 				),
 			);
 		});
 
 		it("isn't offered where the reader may make no project at the rail's root", async () => {
 			const { page } = await opened(inP3, { as: "outsider" }, async ({ pi, p3, role }) => {
-				// A Viewer of Pi, an Editor of p3.
+				// A Viewer of A-Pi, an Editor of p3.
 				await role(pi, "viewer");
 				await role(p3, "editor");
 			});

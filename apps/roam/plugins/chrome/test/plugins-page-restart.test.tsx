@@ -112,7 +112,7 @@ describe("the owner's Plugins page", () => {
 		await waitFor(() => assert.equal(navigation.currentEntry!.index, at));
 	});
 
-	it("says in the last apply's sheet which installs it left: waiting for npm install, needing a restart of Pi", async () => {
+	it("says in the last apply's sheet which installs it left: waiting for npm install, needing a restart of A-Pi", async () => {
 		const native = await nativeSource();
 		const pair = await pairSource();
 		await dependencyUpdated(native);
@@ -125,7 +125,7 @@ describe("the owner's Plugins page", () => {
 				(await present("[data-chrome-plugins-installs-waiting]")).textContent,
 				(await present("[data-chrome-plugins-installs-restart]")).textContent,
 			],
-			[`Waiting for npm install: ${pair}/one, ${pair}/two`, `Needs a restart of Pi: ${native}`],
+			[`Waiting for npm install: ${pair}/one, ${pair}/two`, `Needs a restart of A-Pi: ${native}`],
 		);
 	});
 });

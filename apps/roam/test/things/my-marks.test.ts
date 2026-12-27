@@ -114,7 +114,7 @@ describe("a person's marks", () => {
 			{ kind: TestArea.name, workspace: pi, name: "Team", input: {}, by: BY },
 			context,
 		);
-		// Private: Ada's Editor row in Pi stops there.
+		// Private: Ada's Editor row in A-Pi stops there.
 		await store.setPrivate({ workspace: team, private: true }, context);
 		const notGiven = (error: unknown) => isChordError(error, "forbidden");
 		await assert.rejects(set(ada, { workspace: team, row: team, mark: Pinned.name, value: true }), notGiven);

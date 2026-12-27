@@ -116,12 +116,12 @@ for (const [look, viewport] of [
 				await w.probe("group", { g: kids });
 				await press(w, "[data-things-group-delete]");
 				await w.shows("[data-things-group-delete-confirm]");
-				// The question counts the members it knows: Leo, kept in the Pi.
+				// The question counts the members it knows: Leo, kept in the A-Pi.
 				assert.match(
 					await w.page.browser.evaluate(
 						`document.querySelector("[data-things-group-delete-confirm]").textContent`,
 					),
-					/Its member leaves Kids and stays in this Pi/,
+					/Its member leaves Kids and stays in this A-Pi/,
 					"Delete asks with the members it read",
 				);
 				await press(w, "[data-things-group-delete-confirm] [data-things-confirm-go]");

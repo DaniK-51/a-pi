@@ -1,8 +1,8 @@
-// This Pi's All people, All groups and All invite links (`pi-overviews.tsx`, `person-manage.tsx`, target §10, §20 "This Pi") in
-// a page (`things-page.tsx`: the things probe's `settings` at Pi and `person`) at the desktop's width, for
+// This A-Pi's All people, All groups and All invite links (`pi-overviews.tsx`, `person-manage.tsx`, target §10, §20 "This A-Pi") in
+// a page (`things-page.tsx`: the things probe's `settings` at A-Pi and `person`) at the desktop's width, for
 // an owner: everyone with their roles and sign-ins; a person's sheet ending their sign-ins and removing them from the
-// Pi, each through its question and its call, Back closing the stack of sheets; another owner's sheet without either, their
-// roles words that remove nothing; a link's Revoke naming who leaves the Pi with it; a person's page with an owner's
+// A-Pi, each through its question and its call, Back closing the stack of sheets; another owner's sheet without either, their
+// roles words that remove nothing; a link's Revoke naming who leaves the A-Pi with it; a person's page with an owner's
 // acts. The whole app's page (`pi-overviews.test.ts`): the phone's runs of these (ERNDL-1768).
 
 import assert from "node:assert/strict";
@@ -22,7 +22,7 @@ import { absent, BY, gone, present, type Shown, thingsPage } from "./things-page
 
 const DAY = 24 * 60 * 60 * 1000;
 
-/** Pi's Settings for its owner, over what `made` makes. */
+/** A-Pi's Settings for its owner, over what `made` makes. */
 const settings = <T extends object>(made: (at: Tree) => Promise<T>) =>
 	thingsPage(
 		{ as: "owner" },
@@ -40,7 +40,7 @@ async function shareOf(page: ComponentPage, workspace: WorkspaceId) {
 const called = (page: ComponentPage, ...methods: readonly string[]) =>
 	page.calls.log.filter(({ method }) => methods.includes(method)).map(({ method, args }) => ({ method, args }));
 
-describe("This Pi's people, groups and links (desktop)", () => {
+describe("This A-Pi's people, groups and links (desktop)", () => {
 	it("shows each group's manager and member count and links to its home", async () => {
 		const { page, family, kids, crew } = await settings(async ({ pi, things, place, someone }) => {
 			const family = await place("Family", pi);
@@ -64,7 +64,7 @@ describe("This Pi's people, groups and links (desktop)", () => {
 		await gone("[data-things-all-groups]");
 	});
 
-	it("lists everyone; a person's sheet ends their sign-ins and removes them from the Pi", async () => {
+	it("lists everyone; a person's sheet ends their sign-ins and removes them from the A-Pi", async () => {
 		const { page, family, kim, leo, ozzy } = await settings(async ({ pi, things, place, someone, role }) => {
 			const family = await place("Family", pi);
 			const [kim, leo, ozzy] = [await someone("Kim"), await someone("Leo"), await someone("Ozzy")];
@@ -102,11 +102,11 @@ describe("This Pi's people, groups and links (desktop)", () => {
 		await page.user.click(await present(`[data-things-person-sheet="${leo}"] [data-things-person-remove="${leo}"]`));
 		await page.user.click(await present(`[data-things-remove-person="${leo}"] [data-things-confirm-go]`));
 		await gone("[data-things-remove-person]");
-		assert.deepEqual(acts().at(-1), { method: "removePerson", args: [{ person: leo }] }, "Leo removed from the Pi");
+		assert.deepEqual(acts().at(-1), { method: "removePerson", args: [{ person: leo }] }, "Leo removed from the A-Pi");
 		await gone(`[data-things-all-person="${leo}"]`);
 		await gone("[data-things-person-sheet]");
 		assert.equal(await page.things.person(leo), undefined, "Leo gone");
-		// Another owner: no removal from the Pi (Remove as owner first), no end of their sign-ins, nor of any role of theirs: their rows are words,
+		// Another owner: no removal from the A-Pi (Remove as owner first), no end of their sign-ins, nor of any role of theirs: their rows are words,
 		// holding no place's Share.
 		await page.user.click(await present(`[data-things-all-person="${ozzy}"]`));
 		const ownerRole = await present(`[data-things-person-sheet="${ozzy}"] [data-things-person-role="${family}/"]`);
@@ -149,7 +149,7 @@ describe("This Pi's people, groups and links (desktop)", () => {
 		assert.match(document.body.textContent ?? "", /No open invite links\. Create one in Share\./);
 	});
 
-	it("Revoke names who leaves the Pi with the link", async () => {
+	it("Revoke names who leaves the A-Pi with the link", async () => {
 		const { page, family, invite } = await settings(async ({ pi, things, place, someone }) => {
 			const family = await place("Family", pi);
 			const { link, invite } = await things.createInvite({
@@ -168,7 +168,7 @@ describe("This Pi's people, groups and links (desktop)", () => {
 		await page.user.click(await present(`[data-things-all-links-place="${family}"] [data-things-link="${invite}"]`));
 		await page.user.click(await present(`[data-things-link-revoke="${invite}"]`));
 		const goes = await present("[data-things-revoke-goes]");
-		assert.equal(goes.dataset.thingsRevokeGoes, "1", "Mia alone leaves the Pi");
+		assert.equal(goes.dataset.thingsRevokeGoes, "1", "Mia alone leaves the A-Pi");
 		assert.match(goes.textContent ?? "", /Mia/);
 	});
 

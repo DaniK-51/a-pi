@@ -32,7 +32,7 @@ const PROBES = ["cached-provider", "worker-sleep"].map((name) =>
 	fileURLToPath(new URL(`../../../test/plugins/${name}`, import.meta.url)),
 );
 
-/** A server with the probes, and a session in Pi with a cached provider. */
+/** A server with the probes, and a session in A-Pi with a cached provider. */
 type Rig = { t: TestServer; session: SessionId; cached: ProviderId };
 
 async function rig(): Promise<Rig> {

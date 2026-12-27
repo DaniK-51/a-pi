@@ -1,7 +1,7 @@
 // The coding tools kind's tools for the agents (`agent-tools.ts`), run by a real session's agents on a faux model
 // (`testHarness`, with the tools plugin's worker facet). Each case starts from the same place (`fresh`): the session
-// right below Pi, showing things, without coding tools of its own, its agents at the role the case names there. A
-// session's own agents (Editor of their session) read the coding tools in effect (Pi's seeded ones) but may neither
+// right below A-Pi, showing things, without coding tools of its own, its agents at the role the case names there. A
+// session's own agents (Editor of their session) read the coding tools in effect (A-Pi's seeded ones) but may neither
 // switch them nor make their own (both need Admin for agents), each refused with its fix. Agents Admin of their
 // session make their own there: `in-effect`, and the agent's tools lack the one switched off at once; `switch` turns
 // it back on; four switches of one script at once all hold (each flips one, in the store's commit); a make at a place
@@ -9,7 +9,7 @@
 // one, a list given replaces it); at an ancestor below the session's own, `overridden`; in a quiet session, `not-yet`;
 // an Admin switching `manage` off in its own loses the kind's own tools (a call of one refused), the coding tools
 // themselves kept, and gets them back once a person switches it on;
-// the ones from above hidden in the session (P's over Pi's), no coding tools and every row hidden, none in effect, Pi's
+// the ones from above hidden in the session (P's over A-Pi's), no coding tools and every row hidden, none in effect, A-Pi's
 // shown by its own switch applying alone, P's shown again in effect;
 // a reload of the tools plugin started with a make leaves it whole, made once. On stubbed session objects, the faults
 // mid-call: a path that can't be read, or that denies, fails the call before anything is written; after the write the
@@ -278,12 +278,12 @@ describe("the coding tools' tools", () => {
 		const { max, after } = await holdsOf(CodingToolsKind.contract, pis!.thing, async () => {
 			read = await script(`return await tools.pi__tools__coding__config({ thing: "${pis!.thing}" });`);
 		});
-		// The read answered; the holding's one hold (Pi's coding tools come down to the session), shared by its
+		// The read answered; the holding's one hold (A-Pi's coding tools come down to the session), shared by its
 		// reference.
 		assert.deepEqual([read, max, after], [{ disabled: [], ...LIMITS }, 1, 1]);
 	});
 
-	/** The session's own coding tools, the session moved below Pi › P › Q, its agents Admin of P and Q. */
+	/** The session's own coding tools, the session moved below A-Pi › P › Q, its agents Admin of P and Q. */
 	async function ownBelowAncestors(): Promise<{ readonly p: WorkspaceId; readonly q: WorkspaceId }> {
 		await fresh("editor");
 		await t.host.root(
@@ -316,7 +316,7 @@ describe("the coding tools' tools", () => {
 	// Waits out the harness's bound on a give (10 s): a slow case, every gate runs it in a lane of its own.
 	it("say not yet for a make a quiet session hides: never given, past the harness's bound (slow)", async () => {
 		const { q } = await ownBelowAncestors();
-		// The session's own code mode: Pi's doesn't show in a quiet session, and the make is a script's.
+		// The session's own code mode: A-Pi's doesn't show in a quiet session, and the make is a script's.
 		await t.host.root(
 			async (ctx) =>
 				makeThing(
@@ -336,9 +336,9 @@ describe("the coding tools' tools", () => {
 	});
 
 	// Mario, 2026-12-08 (things-decisions 235): hiding one from above means none of the kind applies there, no fallback.
-	it("give no coding tools where the ones from above are hidden: no fallback to Pi's; Show brings one back", async () => {
+	it("give no coding tools where the ones from above are hidden: no fallback to A-Pi's; Show brings one back", async () => {
 		await fresh("admin");
-		// Pi › P › the session: P's own coding tools over Pi's, all on.
+		// A-Pi › P › the session: P's own coding tools over A-Pi's, all on.
 		const p = await placeBelow(pi, "Hidden tools");
 		const ps = await t.host.root(
 			async (ctx) =>
@@ -362,7 +362,7 @@ describe("the coding tools' tools", () => {
 				}[]
 			).map(
 				(row) =>
-					`${row.thing === ps ? "P" : "Pi"}${row.hidden ? " hidden" : ""}${row.inEffect ? " in effect" : ""}`,
+					`${row.thing === ps ? "P" : "A-Pi"}${row.hidden ? " hidden" : ""}${row.inEffect ? " in effect" : ""}`,
 			);
 		const switched = (thing: ThingId, shown: boolean | undefined) =>
 			store.setSwitch(
@@ -371,21 +371,21 @@ describe("the coding tools' tools", () => {
 			);
 		const pis = await seededTools();
 		try {
-			assert.deepEqual(await marks(), ["Pi", "P in effect"]);
+			assert.deepEqual(await marks(), ["A-Pi", "P in effect"]);
 			assert.deepEqual(await offered(), ["bash", "edit", "read", "write"]);
-			// P's hidden in the session: Pi's doesn't come back, both read hidden, none in effect, no coding tools.
+			// P's hidden in the session: A-Pi's doesn't come back, both read hidden, none in effect, no coding tools.
 			await switched(ps, false);
 			await eventually(offered, (tools) => tools.length === 0);
-			assert.deepEqual(await marks(), ["Pi hidden", "P hidden"]);
-			// Pi's shown by its own switch: it applies, P's stays hidden.
+			assert.deepEqual(await marks(), ["A-Pi hidden", "P hidden"]);
+			// A-Pi's shown by its own switch: it applies, P's stays hidden.
 			await switched(pis, true);
 			await eventually(offered, (tools) => tools.length === 4);
-			assert.deepEqual(await marks(), ["Pi in effect", "P hidden"]);
+			assert.deepEqual(await marks(), ["A-Pi in effect", "P hidden"]);
 			// P's shown again: back as before, P's in effect.
 			await switched(ps, true);
 			await eventually(
 				async () => marks(),
-				(rows) => rows.join() === "Pi,P in effect",
+				(rows) => rows.join() === "A-Pi,P in effect",
 			);
 		} finally {
 			await switched(ps, undefined);
@@ -403,8 +403,8 @@ describe("the coding tools' tools", () => {
 });
 
 /**
- * Each case's starting point: the session right below Pi, showing things, its agents at `role` there, without coding
- * tools of its own (Pi's seeded ones in effect).
+ * Each case's starting point: the session right below A-Pi, showing things, its agents at `role` there, without coding
+ * tools of its own (A-Pi's seeded ones in effect).
  */
 async function fresh(role: Role) {
 	const { parent } = (await store.workspace(h.workspace, context))!;
@@ -414,7 +414,7 @@ async function fresh(role: Role) {
 	for (const thing of await ownCodingTools()) await store.remove({ workspace: h.workspace, thing }, context);
 }
 
-/** Pi's seeded coding tools, read as the server. */
+/** A-Pi's seeded coding tools, read as the server. */
 const seededTools = () =>
 	t.host.root(async (ctx) => {
 		const things = await ctx.get(ThingsList, { workspace: pi, kind: CodingToolsKind.name, from: "here" });

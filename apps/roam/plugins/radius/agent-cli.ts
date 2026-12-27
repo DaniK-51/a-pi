@@ -53,7 +53,7 @@ export type AgentEnrollment = { readonly code: string; readonly gateway: string;
 /**
  * What an uninstall does with the agent's registration at Radius: `unregister` (with the agent's own grant; the
  * uninstall fails and removes nothing when the gateway can't be reached), `tryUnregister` (the same, removing the agent
- * anyway when it can't), `keep` (left at Radius: already removed there, or removed by the Pi's own sign-in).
+ * anyway when it can't), `keep` (left at Radius: already removed there, or removed by the A-Pi's own sign-in).
  */
 export type Registration = "unregister" | "tryUnregister" | "keep";
 
@@ -61,7 +61,7 @@ export type Registration = "unregister" | "tryUnregister" | "keep";
 export type AgentCli = {
 	/** The agent now. */
 	status(context: Context): Promise<AgentStatus>;
-	/** Enrolls the agent with `enrollment` as a Pi's (`managedBy` Pi Roam), installs and starts its service. */
+	/** Enrolls the agent with `enrollment` as an A-Pi's (`managedBy` A-Pi Roam), installs and starts its service. */
 	enroll(enrollment: AgentEnrollment, context: Context): Promise<Installed>;
 	/** Installs this daemon's binary for the enrolled agent, unless the installed one is as new or newer (a-pi-env's rule). */
 	upgrade(context: Context): Promise<Installed>;

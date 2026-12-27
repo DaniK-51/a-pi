@@ -1,5 +1,5 @@
-// One thing the Radius plugin keeps in Pi while signed in to Radius (`keepOne`): Radius's MCP server or its models.
-// While signed in and its switch is on, exactly one such thing made by the plugin lives in Pi: made at a sign-in, when
+// One thing the Radius plugin keeps in A-Pi while signed in to Radius (`keepOne`): Radius's MCP server or its models.
+// While signed in and its switch is on, exactly one such thing made by the plugin lives in A-Pi: made at a sign-in, when
 // the switch turns on, and at the start when missing. Turned off, the plugin deletes the one it made.
 // A deletion the things layer refuses (the thing is in an archived place) leaves it the plugin's and the switch on, the
 // call failing with the reason; one a stop interrupted is tried again by the next pass. Deleted by hand, it is
@@ -15,7 +15,7 @@
 // going) reports nothing; an owner's write of the switch and its pass are one job, so no other pass carries out the
 // change the owner waits to hear of. A change of device policy's part for the kept kind tries a make a restriction
 // refused again (never a switch-off), at its turn in the line. While a lock on the account is being applied or held
-// closed (`effectsOpen`), Pi follows no switch: nothing is made or deleted (a restored switch on isn't acted on before
+// closed (`effectsOpen`), A-Pi follows no switch: nothing is made or deleted (a restored switch on isn't acted on before
 // the lock's push lands); a pass runs once it opens.
 
 import {
@@ -78,7 +78,7 @@ const NONE: Place = { kind: "none" };
 const MAKING: Place = { kind: "making" };
 
 /**
- * What keeping one thing gives its object: the switch; turning it, answered once Pi follows it (`setOn`) or once it is
+ * What keeping one thing gives its object: the switch; turning it, answered once A-Pi follows it (`setOn`) or once it is
  * written, its pass started and not waited for (`writeSwitch`: a `pi.json` push, which must not wait on effects); and
  * what the thing's deletion tells.
  */
@@ -91,7 +91,7 @@ export type Keeping = {
 
 /**
  * Keeps one thing of kind `kind` in `self`'s object (see the file's head): its switch and place in `kept` (the object's
- * document of `Kept`), a thing made by `make` (in Pi under its key, the id the make answers; `undefined`: none made
+ * document of `Kept`), a thing made by `make` (in A-Pi under its key, the id the make answers; `undefined`: none made
  * now), `what` naming it in reports.
  */
 export function keepOne(
@@ -105,7 +105,7 @@ export function keepOne(
 	const access = self.registry(RadiusAccess);
 	const things = self.get(Things, {});
 	const lock = accountLock(self);
-	// Pi follows the switch only while no lock on the account is being applied or held closed.
+	// A-Pi follows the switch only while no lock on the account is being applied or held closed.
 	const open = effectsOpen(self, RadiusAccount.name);
 	let line: Promise<unknown> = Promise.resolve();
 
@@ -207,7 +207,7 @@ export function keepOne(
 		await reconcile(ctx);
 	};
 
-	/** Makes Pi follow the switch: on and connected, one thing; off, none of the plugin's; nothing while closed. */
+	/** Makes A-Pi follow the switch: on and connected, one thing; off, none of the plugin's; nothing while closed. */
 	const follow = async (ctx: Ctx<PiRoamPrincipal>) => {
 		if (!open.value) return;
 		await reconcile(ctx);

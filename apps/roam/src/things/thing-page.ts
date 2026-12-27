@@ -355,7 +355,7 @@ export function useThing<K extends AnyKind, const R extends Read<K["contract"]> 
 }
 
 /**
- * Workspace `workspace` (`PI_WORKSPACE`: Pi, resolved on the server, so a reader's tree starts without naming its id;
+ * Workspace `workspace` (`PI_WORKSPACE`: A-Pi, resolved on the server, so a reader's tree starts without naming its id;
  * none: nothing held, loading): the page's one reference (`useHeld`) while it is mounted (anyone present there is let
  * in; inert on a path to where they are present), its hold following what `read` names (`children`).
  */

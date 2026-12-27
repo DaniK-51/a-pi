@@ -4,9 +4,9 @@
 // view cookie of a forward goes with a request any forward's page makes, also a stranger's public forward the owner
 // opens, and a dev server behind the forward seldom checks `Origin`. So the owner's channels are refused when their
 // `Origin` is a page the owner's access must not serve:
-// - a WebSocket from anything but the forward's own origin and this Pi's other `fwd--` forwards (a front end on one
+// - a WebSocket from anything but the forward's own origin and this A-Pi's other `fwd--` forwards (a front end on one
 //   port talking to a back end on another): browsers send `Origin` with every WebSocket handshake;
-// - a request other than GET and HEAD from another page of Radius's domain (another Pi's forward, any public one).
+// - a request other than GET and HEAD from another page of Radius's domain (another A-Pi's forward, any public one).
 //   Other sites may still post (OAuth `form_post` callbacks, payment redirects): their cross-site requests carry no Lax
 //   cookie anyway. GET and HEAD, which a navigation makes, pass.
 // Anonymous channels carry no credentials: their `Origin` grants nothing and is not judged.

@@ -66,7 +66,7 @@ const PLUGIN_STATES = [
 
 /**
  * A plugin's state on the owner's Plugins page, the first that applies: needs install (`next`: what takes it, Apply
- * once its author ran `npm install`, or a restart of Pi where its install top lists `chord.external` packages,
+ * once its author ran `npm install`, or a restart of A-Pi where its install top lists `chord.external` packages,
  * `PluginMarks.restart`); failed now on a running host
  * (`changedSince` when it is also changed since: a failed build Chord keeps dirty is never shown as merely changed);
  * changed; loaded.
@@ -78,7 +78,7 @@ export type PluginState = Static<typeof PluginState>;
 
 /**
  * How a plugin folder stands, the first that applies: refused (why); refused but its old code still runs (until an
- * apply, or until loading checks it); shadowed (the Pi's own copy of its name loads: no problem); off; off but still
+ * apply, or until loading checks it); shadowed (the A-Pi's own copy of its name loads: no problem); off; off but still
  * running or its removal not delivered everywhere; on but not running everywhere yet; else `PluginState`'s.
  */
 export const PluginEntryState = union([
@@ -264,7 +264,7 @@ export const FailingOrder = ordered(FailingPlugin, { key: ["plugin", "hostKey"] 
 /** The errors pages hit, by number: the oldest first. */
 export const PageErrorOrder = ordered(PageError, { key: ["id"] });
 
-/** Where a plugin source is listed: its layer, the file listing it (the admin's or the Pi's), the weaker layers it shadows. */
+/** Where a plugin source is listed: its layer, the file listing it (the admin's or the A-Pi's), the weaker layers it shadows. */
 export const SourceListing = obj({ layer: SourceLayer, file: union([nul(), str()]), shadows: arr(SourceLayer) });
 
 /** Where a plugin source is listed (see `SourceListing`). */
@@ -273,10 +273,10 @@ export type SourceListing = Static<typeof SourceListing>;
 /**
  * How a plugin source stands on the page: ready; being looked up, fetched, installed, published or removed; committed
  * but not on disk yet (`pending`: a link that failed to change, a change Windows makes at the next start); its last
- * attempt failed; its folder gone; refused by device policy; its copy asking for another Pi Roam version
+ * attempt failed; its folder gone; refused by device policy; its copy asking for another A-Pi Roam version
  * (`needs_pi_roam`: the range it asks for, and the version that runs); a folder source whose dependencies changed (run
  * npm install there, then Apply, which accepts that install once npm's lockfiles show it; `next: "restart"` where its
- * install top lists `chord.external` packages, which only a restart of Pi loads).
+ * install top lists `chord.external` packages, which only a restart of A-Pi loads).
  */
 export const SourceState = union([
 	obj({ kind: lit("ready") }),
@@ -395,7 +395,7 @@ export type SourcesChanged = Static<typeof SourcesChanged>;
 
 /**
  * The update checks' schedule: when they last ran, whether they run on their own (the app's switch), the file that sets
- * it instead (the Pi's `pi.json`: read only here), whether a run is under way.
+ * it instead (the A-Pi's `pi.json`: read only here), whether a run is under way.
  */
 export const UpdatesState = obj({
 	lastRunAt: EpochMs,
@@ -426,7 +426,7 @@ export const SOURCE_METHODS = {
 	retrySource: method(obj({ source: PluginSourceKey }), SourcesChanged),
 	/** Checks every source for updates now (reads only, never installs); the rows after. */
 	checkUpdates: method(obj({}), arr(SourceRow)),
-	/** Turns the update checks' own runs on or off; refused while the Pi's `pi.json` sets it. */
+	/** Turns the update checks' own runs on or off; refused while the A-Pi's `pi.json` sets it. */
 	setAutomatic: method(obj({ on: bool() }), obj({})),
 } as const;
 
@@ -538,7 +538,7 @@ export const PLUGIN_SWITCHES = [
 ] as const;
 
 /**
- * The plugin tools (`pi.control.tools`): one switch per tool, seeded in Pi with every tool on; Use gives the agents
+ * The plugin tools (`pi.control.tools`): one switch per tool, seeded in A-Pi with every tool on; Use gives the agents
  * those switched on (`toolSwitches`). Each call still needs Work on This device.
  */
 export const PluginToolsKind = controlPlugin.thing("tools", toolSwitches(PLUGIN_SWITCHES, "Plugin tools"));

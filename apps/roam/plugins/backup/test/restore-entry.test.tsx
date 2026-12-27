@@ -1,5 +1,5 @@
-// The restore's entry (`restore-card.tsx`, `RestoreBackup` given `entry`) in a page: the entry, not the card, to Pi's owner
-// while the backup says the Pi is new; nothing once the Pi is in use, nor to someone who isn't the owner.
+// The restore's entry (`restore-card.tsx`, `RestoreBackup` given `entry`) in a page: the entry, not the card, to A-Pi's owner
+// while the backup says the A-Pi is new; nothing once the A-Pi is in use, nor to someone who isn't the owner.
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
@@ -11,7 +11,7 @@ import { RestoreCard } from "../restore-card.tsx";
 
 describe("the restore's entry", () => {
 	/**
-	 * The entry's page, as the owner (`owner`) or an Admin of Pi, who manages the backup but is no owner, on a Pi new or in
+	 * The entry's page, as the owner (`owner`) or an Admin of A-Pi, who manages the backup but is no owner, on an A-Pi new or in
 	 * use (`isNew`).
 	 */
 	async function offered(isNew: boolean, owner: boolean): Promise<ComponentPage> {
@@ -27,16 +27,16 @@ describe("the restore's entry", () => {
 		return page;
 	}
 
-	/** How often the page asked whether the Pi is new. */
+	/** How often the page asked whether the A-Pi is new. */
 	const asked = (page: ComponentPage) => page.calls.log.filter(({ method }) => method === "isNew").length;
 
-	it("shows the entry, not the card, to the owner of a new Pi", async () => {
+	it("shows the entry, not the card, to the owner of a new A-Pi", async () => {
 		await offered(true, true);
 		await present("[data-offer]");
 		assert.ok(absent("[data-backup-restore]"), "no card");
 	});
 
-	it("shows nothing once the Pi is in use", async () => {
+	it("shows nothing once the A-Pi is in use", async () => {
 		const page = await offered(false, true);
 		await waitFor(() => assert.ok(asked(page) > 0, "asked"));
 		await page.loaded();

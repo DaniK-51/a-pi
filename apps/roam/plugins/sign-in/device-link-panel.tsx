@@ -3,9 +3,9 @@
 // opened to show one (`start: "link"`), a link made at once, once per mount. Made, the link shows in a field with Copy,
 // its QR code to scan with the other device, and until when it works; one on a loopback address says to open it in
 // another browser on this device, with no QR code. The button then makes a new one, which replaces it. Once it
-// expired, it goes and a line says so. A refusal (a page a relay serves, the Pi with no host name) shows under the
+// expired, it goes and a line says so. A refusal (a page a relay serves, the A-Pi with no host name) shows under the
 // button. Without a host name (`PublicBase`'s `host`) no link reaches another device: the ways other plugins offer to
-// reach the Pi come first (`PublicAddressParts` at `device`: the relay's address to sign in at, an offer of a host
+// reach the A-Pi come first (`PublicAddressParts` at `device`: the relay's address to sign in at, an offer of a host
 // name), then the button making a link for another browser on this device, made only on a press.
 
 import { type EpochMs, isLoopback, PublicBase } from "@danik-51/a-pi-roam/v1";
@@ -32,7 +32,7 @@ const NO_READ = [] as const;
 /** A link made: where it leads and when it stops working. */
 type Made = { readonly url: string; readonly expiresAt: EpochMs };
 
-/** What the panel reads of the Pi's public addresses: its host name's. */
+/** What the panel reads of the A-Pi's public addresses: its host name's. */
 const HOST = ["host"] as const;
 
 /** `SignInAnotherDevice`'s implementation (see the file's head). */

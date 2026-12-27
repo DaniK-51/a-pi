@@ -1,5 +1,5 @@
-// Which failures stop a start (`src/required-plugins.ts`, `src/server.ts`), on Pi Roam's real server with only the
-// plugins Pi can't run without: a plugin in the owner's folder that throws, at evaluation (also a value that can't be
+// Which failures stop a start (`src/required-plugins.ts`, `src/server.ts`), on A-Pi Roam's real server with only the
+// plugins A-Pi can't run without: a plugin in the owner's folder that throws, at evaluation (also a value that can't be
 // shown) or at its setup, or whose page facet fails to build, is reported once (on its host, by its manifest's name),
 // the status names it, and the server listens; a test's own plugin (required) that throws stops the start, named by its
 // manifest; a copy of the built-ins without the runner's server facet is refused before anything is evaluated. The
@@ -23,7 +23,7 @@ import { atEnd, caseFolder, compiledCodeApart } from "./case-end.ts";
 import { onlyBuiltIns, pageHtml, REQUIRED_BUILT_INS, scriptPlugin } from "./support.ts";
 import { eventually } from "./until.ts";
 
-/** The built-ins Pi can't run without, and none of the others. */
+/** The built-ins A-Pi can't run without, and none of the others. */
 const LEAVE_OUT = onlyBuiltIns(...REQUIRED_BUILT_INS);
 
 /** A plugin folder `dir` named `name` whose server facet is `source`. */
@@ -110,7 +110,7 @@ describe("what stops a start", () => {
 			"a required plugin that fails stops the start",
 		);
 		assert.ok(error instanceof RequiredFailed, String(error));
-		assert.deepEqual(error.problems, ["test.required-probe failed to start, and Pi can't run without it"]);
+		assert.deepEqual(error.problems, ["test.required-probe failed to start, and A-Pi can't run without it"]);
 		assert.match(error.message, /broken at setup/, "what it threw is the log's line");
 	});
 
@@ -125,7 +125,7 @@ describe("what stops a start", () => {
 		assert.ok(error instanceof RequiredRefused, `a required facet gone refuses the start: ${String(error)}`);
 		assert.deepEqual(
 			error.problems,
-			["pi.runner has no server facet: Pi can't run without it (it starts every session's worker)"],
+			["pi.runner has no server facet: A-Pi can't run without it (it starts every session's worker)"],
 			"a required facet gone refuses the start",
 		);
 	});

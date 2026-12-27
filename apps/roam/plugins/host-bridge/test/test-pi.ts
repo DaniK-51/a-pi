@@ -1,4 +1,4 @@
-// The browser suites' Pi: Pi Roam's real server and a browser signed in there as the machine's owner, as `openPage`
+// The browser suites' A-Pi: A-Pi Roam's real server and a browser signed in there as the machine's owner, as `openPage`
 // signs a page in (a sign-in of the sign-in plugin, its token in the origin's `localStorage`). `editedPi` runs on a
 // copy of the built-in plugins a test edits and applies; it builds every plugin afresh, so only a suite that edits
 // takes it.
@@ -12,19 +12,19 @@ import { SignIns } from "@danik-51/a-pi-roam/v1/server/sign-in";
 import { Browser, owner, type TestServer, testServer, thingsStore, within } from "@danik-51/a-pi-roam/v1/testing";
 
 /**
- * The guard of a setup or a case whose work is builds (a Pi's start, an apply): seconds in a checkout, about 170 s in
- * the fresh copy of Pi Roam the mutation check runs, whose first apply builds cold. A hang still fails it.
+ * The guard of a setup or a case whose work is builds (an A-Pi's start, an apply): seconds in a checkout, about 170 s in
+ * the fresh copy of A-Pi Roam the mutation check runs, whose first apply builds cold. A hang still fails it.
  */
 export const BUILDS = { timeout: 600_000 };
 
-/** A started Pi: its server, a browser signed in there, and their close. */
+/** A started A-Pi: its server, a browser signed in there, and their close. */
 export type TestPi = {
 	readonly server: TestServer;
 	readonly browser: Browser;
 	/** Where the server serves the page: `http://127.0.0.1:<port>`. */
 	readonly origin: string;
 	/**
-	 * A page of the Pi's the suites open and move through: Pi's Settings face (`/w/<pi>/settings`), drawn in the main
+	 * A page of the A-Pi's the suites open and move through: A-Pi's Settings face (`/w/<pi>/settings`), drawn in the main
 	 * area by no app, its address never corrected, so the routes it reports are exactly the moves made.
 	 */
 	readonly page: string;
@@ -32,7 +32,7 @@ export type TestPi = {
 	close(context: Context): Promise<void>;
 };
 
-/** A started Pi whose host-bridge plugin is a copy, which a test edits; the other built-ins are the checkout's. */
+/** A started A-Pi whose host-bridge plugin is a copy, which a test edits; the other built-ins are the checkout's. */
 export type EditedPi = TestPi & {
 	/** The folder holding the copy of the host-bridge plugin (`host-bridge`) the server loads. */
 	readonly builtIn: string;
@@ -41,8 +41,8 @@ export type EditedPi = TestPi & {
 };
 
 /**
- * Starts a Pi on the checkout's built-in plugins and a browser signed in as its owner; `leaveOut` names built-in
- * folders the Pi runs without.
+ * Starts an A-Pi on the checkout's built-in plugins and a browser signed in as its owner; `leaveOut` names built-in
+ * folders the A-Pi runs without.
  */
 export async function testPi(
 	context: Context,
@@ -55,7 +55,7 @@ export async function testPi(
 /** The checkout's host-bridge plugin, which `editedPi` copies. */
 const HOST_BRIDGE = fileURLToPath(new URL("../", import.meta.url));
 
-/** Starts a Pi on a copy of the host-bridge plugin (its tests left out) and a browser signed in as its owner. */
+/** Starts an A-Pi on a copy of the host-bridge plugin (its tests left out) and a browser signed in as its owner. */
 export async function editedPi(context: Context): Promise<EditedPi> {
 	const root = await realpath(await mkdtemp(join(tmpdir(), "a-pi-roam-host-bridge-")));
 	const builtIn = join(root, "built-in");

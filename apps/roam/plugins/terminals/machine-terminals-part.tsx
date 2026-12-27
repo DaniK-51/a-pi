@@ -1,4 +1,4 @@
-// A machine's terminals in its Settings: this Pi's kept terminals on the machine, in sessions or not.
+// A machine's terminals in its Settings: this A-Pi's kept terminals on the machine, in sessions or not.
 // Terminals that outlived their session are found here, so none runs unseen.
 
 import { type FolderPath, formatTime, type SessionId } from "@danik-51/a-pi-roam/v1";

@@ -1,4 +1,4 @@
-// The Radius thing on the server (`thingServer`): the Pi's sign-in to Radius, its machines and switches as Manage shows
+// The Radius thing on the server (`thingServer`): the A-Pi's sign-in to Radius, its machines and switches as Manage shows
 // them. Every change (signing in or out, a switch, enrolling or adding a machine, adding This device to Radius) is an
 // owner's, since the sign-in is the owner's; anyone else with Manage sees it all. Device policy may set and lock its
 // four switches (`policy`).
@@ -26,7 +26,7 @@ import { RadiusSync } from "./sync.ts";
 import { replaceDevice, setDevice } from "./this-device.ts";
 
 /**
- * What refusing anyone but an owner says: for the sign-in, the machines in Pi, the tools, remote access, the Pi's name
+ * What refusing anyone but an owner says: for the sign-in, the machines in A-Pi, the tools, remote access, the A-Pi's name
  * at Radius and This device at Radius.
  */
 const SIGN_IN_OWNER_ONLY = messages.message("ownerOnly");
@@ -114,7 +114,7 @@ export function serveAccount(host: FacetHost<PiRoamPrincipal>): void {
 				},
 			};
 		},
-		// Pi's switches from the files (device policy's values and lock): booleans, as stored. A push writes each given
+		// A-Pi's switches from the files (device policy's values and lock): booleans, as stored. A push writes each given
 		// switch store-only (its pass woken, not awaited); a lock withholds no tick, it keeps the switch's value.
 		policy: {
 			value: {

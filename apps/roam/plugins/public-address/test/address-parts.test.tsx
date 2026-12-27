@@ -10,7 +10,7 @@ import { HostNameOffer } from "../address-parts.tsx";
 import { type PublicAddressId, PublicAddressKind } from "../contract.ts";
 import { messages } from "../messages.ts";
 
-/** The offer on a page whose person has `role` in Pi, everything it holds held. */
+/** The offer on a page whose person has `role` in A-Pi, everything it holds held. */
 async function opened(role: Rung) {
 	const { page, address } = await worldPage({ as: "outsider", builtIns: ["things"] }, async (at) => {
 		await at.role(at.pi, role);
@@ -29,7 +29,7 @@ async function opened(role: Rung) {
 	return { page, address };
 }
 
-/** What the offer holds (Pi, its things of the kind, the public address), held alike and marked once all are ready. */
+/** What the offer holds (A-Pi, its things of the kind, the public address), held alike and marked once all are ready. */
 function Held({ pi, address }: { readonly pi: WorkspaceId; readonly address: PublicAddressId }) {
 	const workspace = useWorkspace(PI_WORKSPACE, ["info"]);
 	const listed = useThings(pi, { kind: PublicAddressKind });

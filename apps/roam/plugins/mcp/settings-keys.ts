@@ -1,7 +1,7 @@
 // The Settings servers on a session's path, on the server (`McpSettingsServers`, for the session's own worker): their
 // keys followed through Chord, never read again as a whole: the things layer's list of MCP server things at the session
 // (as server code sees it, those disabled there left out) and a watch of each listed server's stored document (its
-// address and alias). A server thing is reached from Pi's server, This device, so its loopback address is keyed with
+// address and alias). A server thing is reached from A-Pi's server, This device, so its loopback address is keyed with
 // This device's id. The keys publish once every listed server's document has answered; until then they are `null`,
 // and a failure before that leaves them so (the worker starts no server by URL meanwhile).
 

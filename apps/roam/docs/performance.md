@@ -82,7 +82,7 @@ await results.write();
 - Default thresholds: `ms`, `ns` and `bytes` +10 %, `ops/s` -10 %, `MiB` +0.5, `bytes/op` +8, `count` any increase. A
   bench declares its own only with the same-commit spread that justifies it (`SERVER_USS_THRESHOLD`, 12 MiB: glibc's
   arena moves the server's USS by 5 to 10 MiB between runs of the same code; `bench/support/memory.ts`).
-- Time each phase at the boundary its name says, in the order a A-Pi meets them. Every start rebuilds the plugins: the
+- Time each phase at the boundary its name says, in the order an A-Pi meets them. Every start rebuilds the plugins: the
   first worker start or the first apply after a start pays the worker plugins' build, whichever comes first.
 
 **A change about cost, or a regression,** is measured with `bench:compare` (its head comment in
@@ -274,13 +274,13 @@ unbundled sources: use `settled`, and a release for the budget.
 **The cold run in the median.** A first run builds, compiles and loads: report it apart (`{ cold: runs[0]! }`).
 
 **A build credited to the wrong phase.** The worker plugins are built by the first worker start or the first apply
-after a start, whichever comes first: time them in the order a A-Pi meets them.
+after a start, whichever comes first: time them in the order an A-Pi meets them.
 
 **Numbers from a loaded machine,** or a bench run beside tests or builds: they say nothing.
 
 ## Reference code
 
-- Benches: `bench/skeleton.ts` (phases in a A-Pi's order, both layouts, settled memory), `bench/support/result.ts`,
+- Benches: `bench/skeleton.ts` (phases in an A-Pi's order, both layouts, settled memory), `bench/support/result.ts`,
   `bench/support/memory.ts`, `bench/compare/`; a bench's quick test `bench/test/skeleton.test.ts`.
 - Counted work: `test/things/admission.test.ts` ("40 things held in one workspace by one caller"),
   `plugins/html-widgets/test/server.test.ts` ("is one run of the newest's query however many hold the widget").

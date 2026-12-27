@@ -1,5 +1,5 @@
 // The fixed things' page fixtures on the server: the crew and the bare workspace each name their badge as a fixed
-// thing, made in their own make commit; the helpers seeded in Pi.
+// thing, made in their own make commit; the helpers seeded in A-Pi.
 
 import { defineFacet } from "@danik-51/a-pi-roam/v1";
 import { thingServer, workspaceServer } from "@danik-51/a-pi-roam/v1/server";

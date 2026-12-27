@@ -20,15 +20,15 @@ import type { DeviceId } from "./own.ts";
 import { backupPlugin } from "./plugin.ts";
 
 /**
- * An open target: where sync writes a store's slots, this Pi as the slots name it, and the deletion of a session's
- * backup (a session deleted on this Pi; Chord's sync remote has none: its clients never delete).
+ * An open target: where sync writes a store's slots, this A-Pi as the slots name it, and the deletion of a session's
+ * backup (a session deleted on this A-Pi; Chord's sync remote has none: its clients never delete).
  */
 export type OpenTarget = {
 	readonly remote: SessionSyncStore;
 	readonly device: DeviceId;
 	/**
 	 * Deletes session `session`'s backup (its slots, snapshots and metadata); nothing when there is none. Its copies
-	 * (`<session>.<id>`: another Pi's version of it) stay.
+	 * (`<session>.<id>`: another A-Pi's version of it) stay.
 	 */
 	deleteSession(session: SessionId, context: Context): Promise<void>;
 	/** Ends what the open started (a connection); nothing for a folder. */
@@ -39,7 +39,7 @@ export type OpenTarget = {
  * What opening a target gave: the target with its settings as a choice stores them (what the page cannot know added:
  * Radius' organization; a folder placed on its machine), from that one open; or why not, as the owner reads it.
  * `unreachable`: it may work later (another machine asleep, a drive unplugged, the network down): retried by itself.
- * `invalid`: it cannot work until the owner changes it (a path that is a file, a target inside the Pi's own data).
+ * `invalid`: it cannot work until the owner changes it (a path that is a file, a target inside the A-Pi's own data).
  */
 export type Opened =
 	| { readonly kind: "open"; readonly target: OpenTarget; readonly settings: unknown }

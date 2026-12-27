@@ -1,4 +1,4 @@
-// The sessions view on Pi: the sessions right in it, newest first, a page at a time, each a link to it with its
+// The sessions view on A-Pi: the sessions right in it, newest first, a page at a time, each a link to it with its
 // status mark, bold while unread for the reader.
 
 import type { SelectionRow } from "@danik-51/a-pi-roam/v1";

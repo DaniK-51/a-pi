@@ -45,7 +45,7 @@ export const AS_RECORDED: Named = (plugin) => plugin;
 
 /**
  * `record` with its lines, a restart needed naming `restartBy` as what applies it (`a-pi-roam restart`, a tool's name),
- * then the installs Apply left (one line for those waiting for `npm install`, one for those only a restart of Pi
+ * then the installs Apply left (one line for those waiting for `npm install`, one for those only a restart of A-Pi
  * loads), each plugin as `named` names it.
  */
 export function applyAnswer(record: ApplyRecord, restartBy: string, named: Named = AS_RECORDED): ApplyAnswer {
@@ -76,7 +76,7 @@ export function applyAnswer(record: ApplyRecord, restartBy: string, named: Named
 				: [`waiting for npm install: ${installs.waiting.map((plugin) => named(plugin)).join(", ")}`]),
 			...(installs === undefined || installs.restart.length === 0
 				? []
-				: [`needs a restart of Pi: ${installs.restart.map((plugin) => named(plugin)).join(", ")}`]),
+				: [`needs a restart of A-Pi: ${installs.restart.map((plugin) => named(plugin)).join(", ")}`]),
 		],
 	};
 }
@@ -162,7 +162,7 @@ function refusalReason(refusal: Exclude<SwitchRefusal, { kind: "also" }>): strin
 function requiredText(why: RequiredWhy): string {
 	switch (why.kind) {
 		case "base":
-			return "Pi needs it";
+			return "A-Pi needs it";
 		case "admin":
 			return `the device policy requires it (${configSourceText(why.origin)})`;
 		case "admin_source":
@@ -384,11 +384,11 @@ function rowState(row: SourceRow): string {
 		case "refused":
 			return `refused: ${state.why}`;
 		case "needs_pi_roam":
-			return `needs Pi Roam ${state.range} (this is ${state.runs})`;
+			return `needs A-Pi Roam ${state.range} (this is ${state.runs})`;
 		case "deps_changed":
 			return state.next === "apply"
 				? "dependencies changed: run npm install in its folder, then Apply"
-				: "dependencies changed: run npm install in its folder, then restart this Pi (it lists chord.external packages, which Node keeps loaded)";
+				: "dependencies changed: run npm install in its folder, then restart this A-Pi (it lists chord.external packages, which Node keeps loaded)";
 		case "ready":
 			break;
 	}
@@ -397,7 +397,7 @@ function rowState(row: SourceRow): string {
 		case "available":
 			return `update available: ${shownVersion(result.to)}`;
 		case "blocked":
-			return `${shownVersion(result.to)} needs Pi Roam ${result.needs}`;
+			return `${shownVersion(result.to)} needs A-Pi Roam ${result.needs}`;
 		case "failed":
 			return `couldn't check: ${result.why}`;
 		default:

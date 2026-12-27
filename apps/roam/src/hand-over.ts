@@ -1,8 +1,8 @@
 // A restart's helper: `a-pi-roam restart` runs the stop and the start in a process of its own, never in itself.
 //
-// Problem: a restart may be asked from inside the Pi (its agent's shell, one of its terminals). The stop ends that
-// session's worker, which ends everything it started, the restart included: the Pi was stopped and never started. So the
-// helper is a process neither the command nor the Pi's workers own: the supervisor starts it (`SupervisorRequest`'s
+// Problem: a restart may be asked from inside the A-Pi (its agent's shell, one of its terminals). The stop ends that
+// session's worker, which ends everything it started, the restart included: the A-Pi was stopped and never started. So the
+// helper is a process neither the command nor the A-Pi's workers own: the supervisor starts it (`SupervisorRequest`'s
 // `hand-over`), detached. A supervisor of an earlier build doesn't know the request: the command starts the helper
 // itself, detached. That leaves the command's process group, enough on POSIX; on Windows it doesn't leave the job object
 // an agent's command runs in, so there the first restart onto this build has to come from the person's own terminal.

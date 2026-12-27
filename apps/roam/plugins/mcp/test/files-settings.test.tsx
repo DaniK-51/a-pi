@@ -34,7 +34,7 @@ import { mcpUrl, signedInForFile, workerReports } from "./mcp-case.node.ts";
 /** A part's route: none. */
 const NO_ROUTE = { value: undefined, inner: [], go: () => {}, replace: () => {} };
 
-/** Where a case's part is: the session, the Pi's MCP files and This device. */
+/** Where a case's part is: the session, the A-Pi's MCP files and This device. */
 type World = {
 	readonly page: ComponentPage;
 	readonly session: WorkspaceId;
@@ -44,7 +44,7 @@ type World = {
 	reports(status: FileStatus): Promise<void>;
 };
 
-/** The owner's page, nothing drawn yet: the session "Session" in Pi, its MCP files the Pi's own. */
+/** The owner's page, nothing drawn yet: the session "Session" in A-Pi, its MCP files the A-Pi's own. */
 async function opened(options: Omit<ComponentPageOptions, "address"> = {}): Promise<World> {
 	const { page, session } = await worldPage(
 		{ as: "owner", builtIns: ["things", "auth", "mcp"], ...options },
@@ -397,7 +397,7 @@ describe("a server by URL in the MCP files' part", () => {
 const sets = (page: ComponentPage) =>
 	page.calls.log.filter(({ method }) => method === "set").map(({ args }) => args[0]);
 
-/** The Pi's MCP files' page for an Editor of the Pi, who loses that later, with the project "Project" below it. */
+/** The A-Pi's MCP files' page for an Editor of the A-Pi, who loses that later, with the project "Project" below it. */
 async function sources() {
 	const { page, project } = await worldPage(
 		{ as: "outsider", builtIns: ["things", "auth", "mcp"] },

@@ -1,6 +1,6 @@
 # Home
 
-The home app is a A-Pi's home page. On a new A-Pi it plays the A-Pi Roam intro, then a first run whose one required step is a
+The home app is an A-Pi's home page. On a new A-Pi it plays the A-Pi Roam intro, then a first run whose one required step is a
 model provider, chosen beside Global's things; once a provider is there it is the returning Home: a welcome, the two
 apps and the A-Pi's models, laid out as the first run left them. It is the A-Pi's default app until an owner picks another.
 
@@ -19,7 +19,7 @@ apps and the A-Pi's models, laid out as the first run left them. It is the A-Pi'
   its Continue shows Session defaults, which takes the model new sessions start with (Continue, or another tile's way
   beside it).
   The floor's last row may end short, Session defaults right under the slot, and shows Radius as its model provider only
-  (not the Radius account, nor the MCP server its sign-in reaches). Restore a A-Pi from its backup while the A-Pi is new (a
+  (not the Radius account, nor the MCP server its sign-in reaches). Restore an A-Pi from its backup while the A-Pi is new (a
   line at the page's foot).
 - **The returning Home**: the first run's own page in its returning mode, so nothing the two share moves between them:
   the welcome in the hero's room, the same app tiles,

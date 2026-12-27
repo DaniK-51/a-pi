@@ -1,4 +1,4 @@
-// What the Pi adds on sign-in: Radius's models and the MCP server. Only the owner turns either switch, and neither one a
+// What the A-Pi adds on sign-in: Radius's models and the MCP server. Only the owner turns either switch, and neither one a
 // lock from the config files fixes (`fixed`).
 
 import {

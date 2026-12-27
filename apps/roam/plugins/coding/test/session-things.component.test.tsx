@@ -81,7 +81,7 @@ function card(thing: string): string | undefined {
 }
 
 /**
- * Deploy fix's page at `viewport` for a Participant of Pi, with Plan in it and Secret in a place out of their sight, its
+ * Deploy fix's page at `viewport` for a Participant of A-Pi, with Plan in it and Secret in a place out of their sight, its
  * conversation written into, the open card drawn.
  */
 async function deployFix(viewport: Viewport) {
@@ -196,7 +196,7 @@ for (const viewport of [PHONE, DESKTOP]) {
 
 	describe(`Session things in + (${form})`, () => {
 		it("keeps the session's things in order, leaving out open tabs until closed", async () => {
-			// A Participant of Pi: nothing to make, so an empty "+" doesn't show.
+			// A Participant of A-Pi: nothing to make, so an empty "+" doesn't show.
 			const { page, deployFix } = await codingPage(
 				{ viewport, as: "outsider" },
 				async ({ pi, p3, deployFix, role }) => {

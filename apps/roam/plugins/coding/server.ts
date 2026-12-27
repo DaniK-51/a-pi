@@ -1,5 +1,5 @@
 // The coding plugin on the server (target §8, §20): the project kind, the app's pins (`pins.ts`: the mark and the
-// Selection the rail's Pinned section lists) and Pi opening with the coding app (`starter.ts`).
+// Selection the rail's Pinned section lists) and A-Pi opening with the coding app (`starter.ts`).
 
 import { defineFacet } from "@danik-51/a-pi-roam/v1";
 import { serveMarks, serveSelections } from "@danik-51/a-pi-roam/v1/server";

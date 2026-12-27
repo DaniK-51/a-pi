@@ -1,9 +1,9 @@
 // Global → Radius (`account-settings.tsx`) in a page of its own on the real server, signed in to a stand-in
 // Radius, for whom it is read only: an Admin who is no owner is
-// told that only the owner signs in, and sees the machines (one in Pi, one deleted there) and the switches, offering
-// none of them; seen from Team, a place below Pi, the things plugin's Settings face draws it read only for the owner
-// too (the sign-in, the machines, the switches; no sign-out, sign-in, owner's note, Add a machine or Add to Pi), and
-// "Edit where it lives" links to it in Pi. A switch a lock from the config files fixes is read only for the owner too,
+// told that only the owner signs in, and sees the machines (one in A-Pi, one deleted there) and the switches, offering
+// none of them; seen from Team, a place below A-Pi, the things plugin's Settings face draws it read only for the owner
+// too (the sign-in, the machines, the switches; no sign-out, sign-in, owner's note, Add a machine or Add to A-Pi), and
+// "Edit where it lives" links to it in A-Pi. A switch a lock from the config files fixes is read only for the owner too,
 // with the lock's words; the others stay offered. The owner's sign-in and sign-out, the switches, the machines and
 // the linked provider on the real server: `web.test.ts` (ERNDL-1768).
 // roam-test: server plugins/radius/test/radius-fixture.ts
@@ -21,7 +21,7 @@ import { RadiusAccount } from "../contract.ts";
 import { type AccountOptions, AccountPart, accountPage, callsOf, ownerElsewhere, readOnly } from "./account-world.tsx";
 import { type AtRadius, deletedByHand, radiusLists, signedIn } from "./radius-case.node.ts";
 
-/** Two machines Radius lists: one in Pi, one deleted there by hand. */
+/** Two machines Radius lists: one in A-Pi, one deleted there by hand. */
 const KEPT: AtRadius = { serverId: "00000000-0000-0000-0000-000000000001", name: "Build box", status: "online" };
 const DELETED: AtRadius = { serverId: "00000000-0000-0000-0000-000000000002", name: "Old laptop", status: "online" };
 
@@ -39,7 +39,7 @@ const withMachines = (options: Pick<AccountOptions, "owner" | "viewport">) =>
 /** The switches the owner alone turns. */
 const SWITCHES = ["[data-radius-models]", "[data-radius-tools]", "[data-radius-sync]"];
 
-/** Waits until both machines show as the sync left them in Pi. */
+/** Waits until both machines show as the sync left them in A-Pi. */
 async function bothMachines(): Promise<void> {
 	for (const [row, inPi] of [
 		[KEPT, "made"],
@@ -71,15 +71,15 @@ describe("Global → Radius, models and tools", () => {
 			before: async (at) => void (await ownerElsewhere(at, "setTools", { on: false })),
 		});
 		page.render(<AccountPart {...at} />);
-		await page.screen.findByText("Add Radius models to Pi");
+		await page.screen.findByText("Add Radius models to A-Pi");
 		await page.loaded();
 		const models = page.calls.hold(RadiusAccount.contract, "setModels");
 		page.calls.refuse(RadiusAccount.contract, "setTools", new Error("Tools failed."));
-		await page.user.click(await page.screen.findByText("Add Radius models to Pi"));
+		await page.user.click(await page.screen.findByText("Add Radius models to A-Pi"));
 		await models.made;
 		await waitFor(() => assert.ok(readOnly("[data-radius-models]")));
 		assert.ok(!readOnly("[data-radius-tools]"));
-		await page.user.click(page.screen.getByText("Add Radius tools to Pi"));
+		await page.user.click(page.screen.getByText("Add Radius tools to A-Pi"));
 		await page.screen.findByText("Tools failed.");
 		models.refuse(new Error("Models failed."));
 		await page.screen.findByText("Models failed.");
@@ -100,7 +100,7 @@ describe("Global → Radius, models and tools", () => {
 
 describe("Global → Radius, read only", () => {
 	it("links to Global Port forwards only while readable, even signed out", async () => {
-		// A Participant of Pi, who reads its things, with Manage on the Radius thing.
+		// A Participant of A-Pi, who reads its things, with Manage on the Radius thing.
 		let ports: ThingId | undefined;
 		const { page, at } = await accountPage({
 			owner: false,
@@ -146,7 +146,7 @@ describe("Global → Radius, read only", () => {
 
 	for (const viewport of [DESKTOP, PHONE]) {
 		const look = viewport.phone ? "phone" : "desktop";
-		it(`shows the owner its state read only from a place below Pi, and opens it where it lives (${look})`, async () => {
+		it(`shows the owner its state read only from a place below A-Pi, and opens it where it lives (${look})`, async () => {
 			const { page, at } = await withMachines({ owner: true, viewport });
 			page.render(<Settings target={{ kind: "thing", workspace: page.team, thing: at.thing }} />);
 			await present("[data-things-thing-settings='above']:not([data-drawing])");
@@ -168,7 +168,7 @@ describe("Global → Radius, read only", () => {
 			assert.equal(
 				(await present("[data-things-where-it-lives]")).getAttribute("href"),
 				`/at/w/${page.pi}/t/${at.thing}/settings`,
-				"Edit where it lives opens it in Pi",
+				"Edit where it lives opens it in A-Pi",
 			);
 		});
 	}

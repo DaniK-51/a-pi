@@ -20,7 +20,7 @@ function Root() {
 
 describe("an app an inert row's Opens with names", () => {
 	it("draws for a guest below it, rooted there; the row's own place not available to her (phone)", async () => {
-		// Pi > Team (inert to the guest, opening with the test app's global app) > C, the one place she is in.
+		// A-Pi > Team (inert to the guest, opening with the test app's global app) > C, the one place she is in.
 		const { page } = await worldPage(
 			{
 				as: "outsider",

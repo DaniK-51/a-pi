@@ -16,7 +16,7 @@ describe("the owner's Start app in Preferences", { skip: BROWSER_SKIP }, () => {
 		["desktop", DESKTOP],
 		["phone", PHONE],
 	] as const) {
-		it(`closes the values on Escape and saves the Pi's shared default (${width})`, async () => {
+		it(`closes the values on Escape and saves the A-Pi's shared default (${width})`, async () => {
 			const page = await openPage({ plugins: [], as: owner, viewport }, context);
 			try {
 				const { browser } = page;

@@ -1,4 +1,4 @@
-// The relays Pis are reached through (`PiRelays`, `pi-relays.ts`, target §19) as relays that are no Radius (test
+// The relays A-Pis are reached through (`PiRelays`, `pi-relays.ts`, target §19) as relays that are no Radius (test
 // plugins): every relay is kept and asked in plugin order, the first answer wins and the relays after it are not asked;
 // a relay that doesn't know the id passes it on; with no relay, or none answering, the lookup is `notClaimed`. A route
 // that is no page's is `notClaimed` with no relay asked: under the base's prefixes (`/_pi-roam/`, `/_p4/`), also with
@@ -24,7 +24,7 @@ import { type PiLookUp, PiRelays } from "@danik-51/a-pi-roam/v1/server";
 import { ids } from "@danik-51/a-pi-roam/v1/testing";
 import { type World, world } from "./world.ts";
 
-/** The Pi id the cases look up. */
+/** The A-Pi id the cases look up. */
 const PI = "pi-1";
 
 /** The route the cases look up unless a row names another. */
@@ -69,7 +69,7 @@ async function lookUp(route: string, within: Context = context): Promise<PiLookU
 	return (await w!.host.registry(PiRelays, context)).value.lookUp(PI, route, within);
 }
 
-/** The Pi relay `test.a` names. */
+/** The A-Pi relay `test.a` names. */
 const NAMED: Answer = { kind: "pi", relay: ids.plugin("test.a"), pi: { server: PI } };
 
 /** What relay `test.b` answers: it can't ask its relay. */
@@ -195,7 +195,7 @@ const ROWS: readonly Row[] = [
 	},
 ];
 
-describe("a Pi's lookup", () => {
+describe("an A-Pi's lookup", () => {
 	it("is the first answer, in plugin order, the relays after it not asked", async () => {
 		const c = relay("test-relay-c", NAMED);
 		const b = relay("test-relay-b", UNREACHABLE);
@@ -223,7 +223,7 @@ describe("a Pi's lookup", () => {
 		);
 		const lines = reported.mock.calls.map((call) => String(call.arguments[0]));
 		assert.ok(
-			lines.some((line) => line.includes("the Pi relay of test-relay-a") && line.includes("the relay broke")),
+			lines.some((line) => line.includes("the A-Pi relay of test-relay-a") && line.includes("the relay broke")),
 			"the throw reported, naming its plugin",
 		);
 	});

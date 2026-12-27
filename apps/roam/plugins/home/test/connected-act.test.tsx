@@ -1,5 +1,5 @@
 // Home's Connected act (`connected-act.tsx`) in a page: Global's providers in the order they came, a provider added since
-// under the ones before it, whatever order Pi's list gives.
+// under the ones before it, whatever order A-Pi's list gives.
 // roam-test: plugins src/api/v1/testing/faux-model-provider
 
 import assert from "node:assert/strict";
@@ -11,7 +11,7 @@ import { modelProvider } from "../../../test/component-world.node.ts";
 import { ConnectedAct } from "../connected-act.tsx";
 import { useGlobalThings } from "../global-things.ts";
 
-/** The act over Pi's providers, their list's own order beside it. */
+/** The act over A-Pi's providers, their list's own order beside it. */
 function Connected({ pi }: { readonly pi: WorkspaceId }) {
 	const things = useGlobalThings(pi);
 	if (things.kind !== "ready") return null;
@@ -34,7 +34,7 @@ const shown = () =>
 describe("Home's Connected act", () => {
 	it("lists a provider added since under the one connected first", async () => {
 		const page = await componentPage({ builtIns: ["things"], as: "owner" });
-		// Older than Radius and in Team: moved into Pi later, it comes since, and Pi's list, by age, puts it first.
+		// Older than Radius and in Team: moved into A-Pi later, it comes since, and A-Pi's list, by age, puts it first.
 		const anthropic = await modelProvider(page.team, page.person, "Anthropic");
 		const radius = await modelProvider(page.pi, page.person, "Radius");
 		page.render(<Connected pi={page.pi} />);

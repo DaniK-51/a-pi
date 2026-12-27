@@ -1,7 +1,7 @@
 // The agent to agent page in a browser on the real store, at desktop and phone (the inbox's pick is an anchored menu on
 // the desktop and a sheet on a phone): a person at Editor of a session sets its inbox from the Agent to agent thing's
 // face on the session's Settings (stored, shown again after a reload); the session's Share says what its people may do
-// through its agent, naming the agent network by the reader's word for Pi, Global. The rules (defaults, read only,
+// through its agent, naming the agent network by the reader's word for A-Pi, Global. The rules (defaults, read only,
 // none at a place, the note's cases) are `web.component.test.tsx`'s. Skipped without `PI_ROAM_BROWSER_TESTS=1` and
 // `CHROMIUM_BIN`.
 

@@ -4,7 +4,7 @@
 // fetch while the saved one is fresh), revalidated with its ETag once stale; a catalog github.com/DaniK-51/a-pi no longer has (404) gone
 // at once, as an empty list (a catalog with no models) does; a failed check (an error, a non-empty answer with nothing
 // usable) keeps the last catalog, its file and its time, and waits a quarter of an hour while there is no catalog at
-// all, else four hours, also when only its save failed; models Pi Roam can't use left out of github.com/DaniK-51/a-pi's answer and of the
+// all, else four hours, also when only its save failed; models A-Pi Roam can't use left out of github.com/DaniK-51/a-pi's answer and of the
 // file, each id listed once; an unreadable file counts as missing; only built-in providers but Radius are fetched, and
 // nothing while the server fetches no catalog; an account's models follow the catalog live, and its cut (a provider
 // that cuts, as Copilot) is made from the live catalog at sign-in and at a token's rotation. A Refresh (`refresh`, a
@@ -318,7 +318,7 @@ describe("the catalog", () => {
 		}
 	});
 
-	it("leaves out a model of github.com/DaniK-51/a-pi's answer that Pi Roam can't use, and lists each id once", async () => {
+	it("leaves out a model of github.com/DaniK-51/a-pi's answer that A-Pi Roam can't use, and lists each id once", async () => {
 		stand.answer = () =>
 			catalog([
 				remoteModel("claude-good", "First"),
@@ -362,7 +362,7 @@ describe("the catalog", () => {
 		});
 	});
 
-	it("leaves out a model of the saved file that Pi Roam can't use", async () => {
+	it("leaves out a model of the saved file that A-Pi Roam can't use", async () => {
 		await save({ ...fresh(), models: [remoteModel("claude-saved"), { id: "claude-broken" }, "no model"] });
 		await holdingCatalog(async (ref) => {
 			assert.ok(idsOf(ref).includes("claude-saved"), "the rest of the file used");

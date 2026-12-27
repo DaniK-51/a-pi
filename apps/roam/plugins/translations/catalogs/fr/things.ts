@@ -13,9 +13,9 @@ export const catalog = {
 		targetNamesTooMany: "Trop de noms demandés à la fois.",
 		catchingUp: "Ceci vient d’être mis à jour. Réessayez dans un instant.",
 		restoreInProgress:
-			"Une restauration est en cours : Pi n’accepte aucune modification avant qu’elle soit terminée.",
+			"Une restauration est en cours : A-Pi n’accepte aucune modification avant qu’elle soit terminée.",
 		restoreUnderway: "Une restauration est déjà en cours.",
-		restartToContinue: "Pi a été mis à jour pendant son exécution. Redémarrez Pi pour utiliser cette session.",
+		restartToContinue: "A-Pi a été mis à jour pendant son exécution. Redémarrez A-Pi pour utiliser cette session.",
 		unknownError: "Une erreur s’est produite.",
 		notReachable: "Ceci n’est pas accessible depuis ici.",
 		tickPresent: "Présent",
@@ -50,9 +50,9 @@ export const catalog = {
 		ownersOnly: "Seul un propriétaire peut faire cela.",
 		ownerNotRemoved: "Les propriétaires ne peuvent pas être retirés ici.",
 		personPluginManaged: "Cette personne est gérée par un plugin.",
-		personLocallyManaged: "Cette personne est gérée dans Pi.",
+		personLocallyManaged: "Cette personne est gérée dans A-Pi.",
 		machineOwnerStays:
-			"Le propriétaire de ce Pi reste propriétaire : le lien du propriétaire permet de se connecter en son nom.",
+			"Le propriétaire de ce A-Pi reste propriétaire : le lien du propriétaire permet de se connecter en son nom.",
 		fromAboveOnly: "Seuls les éléments hérités peuvent être désactivés ou activés ici.",
 		staysPrivate: "Ceci reste privé tant que ses agents ont un rôle à l’extérieur.",
 		ownerRow:
@@ -88,7 +88,7 @@ export const catalog = {
 		keptArchived: "Ceci est archivé. Restaurez-le pour l’utiliser à nouveau.",
 		fixedStays: "Ceci appartient à son espace de travail : impossible de le supprimer ou de le déplacer.",
 		keptStaysPi: (file: string) =>
-			`Défini dans le fichier ${file} de ce Pi. Modifiez ce fichier pour le changer ou le supprimer.`,
+			`Défini dans le fichier ${file} de ce A-Pi. Modifiez ce fichier pour le changer ou le supprimer.`,
 		keptStaysAdmin: (file: string) => `Défini par l’administrateur de cette machine dans ${file}.`,
 		keptStaysOrganization: (file: string) => `Défini par votre organisation dans ${file}.`,
 		staleConfig: "Son fichier de configuration a changé entre-temps : l’état le plus récent s’applique.",
@@ -144,7 +144,7 @@ export const catalog = {
 		policyBadMatcher: "Ce n’est pas une adresse web avec un hôte : le type n’est pas disponible.",
 		policyWorkspaceKind: "Les types d’espace de travail ne peuvent pas être restreints.",
 		policyNotRestrictable: "Ce type ne peut pas être restreint.",
-		policyValueNotSeeded: "Les valeurs et les verrous ne concernent qu’un type dont Pi conserve un seul élément.",
+		policyValueNotSeeded: "Les valeurs et les verrous ne concernent qu’un type dont A-Pi conserve un seul élément.",
 		policyNoSuchField: "Ce type n’a pas de champ de ce nom.",
 		policyFieldInvalid: "Valeur non valide pour ce champ.",
 		policyNoLock: "Ce type accepte des valeurs, mais pas de verrou.",

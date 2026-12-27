@@ -1,8 +1,8 @@
-// The public address kind (`pi.public-address.address`, data only: every facet imports it): the host names this Pi
-// answers on besides localhost. Pi's HTTP server refuses a request whose `Host` is neither a loopback name nor a host
-// name contributed to `Http` (a guard against DNS rebinding); a Pi behind a reverse proxy or tunnel gets the proxy's
-// name (`Host: p4.example.com`) and needs it here. The plugin seeds one in Pi. Read for everyone at Viewer; changing
-// the names is Admin's (people and agents): a name added exposes the Pi there.
+// The public address kind (`pi.public-address.address`, data only: every facet imports it): the host names this A-Pi
+// answers on besides localhost. A-Pi's HTTP server refuses a request whose `Host` is neither a loopback name nor a host
+// name contributed to `Http` (a guard against DNS rebinding); an A-Pi behind a reverse proxy or tunnel gets the proxy's
+// name (`Host: p4.example.com`) and needs it here. The plugin seeds one in A-Pi. Read for everyone at Viewer; changing
+// the names is Admin's (people and agents): a name added exposes the A-Pi there.
 
 import { arr, type IdOf, method, obj, opt, str, viewer } from "@danik-51/a-pi-roam/v1";
 import { messages } from "./messages.ts";

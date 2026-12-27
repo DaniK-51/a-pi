@@ -1,4 +1,4 @@
-// A plugin's view in the owner's Plugins app (`plugin-view.tsx`) in a browser, on Pi Roam's real `pi.control.plugins`:
+// A plugin's view in the owner's Plugins app (`plugin-view.tsx`) in a browser, on A-Pi Roam's real `pi.control.plugins`:
 // a plugin of the tested root with a long README, a Changelog and a topic, its view opened at its address. At a phone's
 // width and a desktop's the README scrolls in the main area down to the topics, a topic opens its own address and the
 // browser's Back returns to the plugin's view. A target the Plugins app's address focuses (⌘K's Go to from it keeps the

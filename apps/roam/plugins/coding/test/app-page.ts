@@ -7,7 +7,7 @@ import type { Viewport } from "@danik-51/a-pi-roam/v1/testing";
 import type { ComponentPage } from "@danik-51/a-pi-roam/v1/testing/component";
 import { present, type Tree } from "../../../test/world-page.tsx";
 
-/** The address of `path`, Pi down to its workspace, `rest` after it (a thing, a piece, a query). */
+/** The address of `path`, A-Pi down to its workspace, `rest` after it (a thing, a piece, a query). */
 export const pathTo = (path: readonly string[], rest = ""): string => `/w/${path.join("/")}${rest}`;
 
 /** `address` with its piece `piece` (none: as it is). */
@@ -42,7 +42,7 @@ export async function addView(page: ComponentPage, part: string, add = "[data-co
 	await press(page, `[data-coding-add-menu] [data-coding-add-item='${part}']`);
 }
 
-/** The `Kind` thing every `workspace` like it has: Pi's coding tools, a project's Session defaults. */
+/** The `Kind` thing every `workspace` like it has: A-Pi's coding tools, a project's Session defaults. */
 export async function ownThing(things: Tree["things"], Kind: AnyKind, workspace: WorkspaceId): Promise<ThingId> {
 	for (const place of await things.placesIn(workspace)) {
 		const found = idOf(Kind, place);

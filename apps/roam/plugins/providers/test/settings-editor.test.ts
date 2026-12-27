@@ -1,4 +1,4 @@
-// Editable Anthropic Settings in a disposable Pi. As in the Make tests, only a local fixture key; no provider requests.
+// Editable Anthropic Settings in a disposable A-Pi. As in the Make tests, only a local fixture key; no provider requests.
 
 import assert from "node:assert/strict";
 import { join } from "node:path";

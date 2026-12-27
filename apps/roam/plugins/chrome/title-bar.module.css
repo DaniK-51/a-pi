@@ -53,7 +53,7 @@
 	top: calc((var(--titlebar-area-height) - var(--phone-button)) / 2);
 }
 
-/* Match the host's medium controls, including the hover fill, independently of Pi's text size. */
+/* Match the host's medium controls, including the hover fill, independently of A-Pi's text size. */
 .bar[data-shared-phone-bar] :is(.rail > button, .more, [data-phone-menu]) {
 	--semantic-dimension-size-medium: var(--phone-button);
 	--semantic-dimension-size-icon: 20px;
@@ -350,7 +350,7 @@
 	display: contents;
 }
 
-/* The Pi mark at the bar's start, a link to Home: the mark at the icon's size in a control's square (a finger's on a
+/* The A-Pi mark at the bar's start, a link to Home: the mark at the icon's size in a control's square (a finger's on a
  * phone, as the bar's other controls). */
 .home {
 	display: grid;

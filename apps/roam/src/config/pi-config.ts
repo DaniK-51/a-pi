@@ -1,5 +1,5 @@
-// `pi.json`: the Pi's own file and the device policy's (target §28; overall design §6). One format, two schemas: the
-// Pi's is open where the base owns a section (an unknown key, or a restriction only device policy may set, is dropped
+// `pi.json`: the A-Pi's own file and the device policy's (target §28; overall design §6). One format, two schemas: the
+// A-Pi's is open where the base owns a section (an unknown key, or a restriction only device policy may set, is dropped
 // and reported by `pi.config`); the device policy's is closed, so a typo fails closed, and validated whole on every
 // observation (`adminProblems`: matcher URLs by a real parse, matcher folders full and made canonical, a Radius pin
 // refused). Who reports each section is `PiConfigFile.reporters`; the base's own entries are `piConfigReport`.
@@ -33,7 +33,7 @@ export type FileMatcher = Static<typeof FileMatcher>;
 export type Listening = { readonly host: ListenHost; readonly port: number };
 
 /**
- * The Pi's own `pi.json`: its port and listen address, its plugins section (sources to install, plugins turned off and
+ * The A-Pi's own `pi.json`: its port and listen address, its plugins section (sources to install, plugins turned off and
  * on, update checks) and its kinds' values and locks; `open`: each object takes undeclared keys too.
  */
 function piConfigOf(open: boolean) {
@@ -54,15 +54,15 @@ function piConfigOf(open: boolean) {
 }
 
 /**
- * The Pi's own `pi.json` as the file may hold it: open, so an undeclared key (unknown, or one only device policy may
+ * The A-Pi's own `pi.json` as the file may hold it: open, so an undeclared key (unknown, or one only device policy may
  * set) is reported and dropped by the refinement (`piKeys`), the rest still applying.
  */
 export const PiConfig = piConfigOf(true);
 
-/** The Pi's own `pi.json` as its refinement leaves it, every object closed: what a report shows of the Pi's layer. */
+/** The A-Pi's own `pi.json` as its refinement leaves it, every object closed: what a report shows of the A-Pi's layer. */
 const RefinedPiConfig = piConfigOf(false);
 
-/** The Pi's own `pi.json` (see the schema). */
+/** The A-Pi's own `pi.json` (see the schema). */
 export type PiConfig = Static<typeof PiConfig>;
 
 /** One `allowSources` entry of the device policy, matched against a source's key, never its version or ref. */
@@ -136,7 +136,7 @@ export function shownPiPointer(pointer: string): string {
 	return pointer === "" ? pointer : shownPointer(pointer, PI_DISPLAY);
 }
 
-/** The base's reporter of `pi.json`: the port, and keys the Pi's file may not set. */
+/** The base's reporter of `pi.json`: the port, and keys the A-Pi's file may not set. */
 export const PI_CONFIG_REPORTER = "pi.config";
 
 /** The base's plugin sources' reporter of `pi.json`: `/plugins/sources/<i>` and `/plugins/updateChecks`. */
@@ -148,19 +148,19 @@ export const POLICY_REPORTER = "pi.things.policy";
 /** The things store's reporter of `pi.json`'s values and locks of seeded kinds (`policy-values-report.ts`). */
 export const POLICY_VALUES_REPORTER = "pi.things.policy-values";
 
-/** The reporter of the Pi's `/plugins/off` and `/plugins/on` (`plugin-state-report.ts`). */
+/** The reporter of the A-Pi's `/plugins/off` and `/plugins/on` (`plugin-state-report.ts`). */
 export const PLUGIN_STATE_REPORTER = "pi.plugin-state";
 
 /** The reporter of the device policy's `/plugins/*` fields (`plugin-policy.ts`). */
 export const PLUGIN_POLICY_REPORTER = "pi.plugin-policy";
 
-/** Hints the device policy's unknown keys get, by pointer: what the Pi's own file sets instead. */
+/** Hints the device policy's unknown keys get, by pointer: what the A-Pi's own file sets instead. */
 export const ADMIN_HINTS: Readonly<Record<string, string>> = {
-	"/port": "the port is per Pi: set it in the Pi's pi.json",
-	"/host": "the listen address is per Pi: set it in the Pi's pi.json",
-	"/plugins/on": "use required (always loads); only the Pi's own pi.json has on and off",
-	"/plugins/off": "use deny (never loads); only the Pi's own pi.json has on and off",
-	"/plugins/updateChecks": "updateChecks is the Pi's own setting, in its pi.json",
+	"/port": "the port is per A-Pi: set it in the A-Pi's pi.json",
+	"/host": "the listen address is per A-Pi: set it in the A-Pi's pi.json",
+	"/plugins/on": "use required (always loads); only the A-Pi's own pi.json has on and off",
+	"/plugins/off": "use deny (never loads); only the A-Pi's own pi.json has on and off",
+	"/plugins/updateChecks": "updateChecks is the A-Pi's own setting, in its pi.json",
 };
 
 /** `pi.json`: the base's own file, declared by the base. */
@@ -179,7 +179,7 @@ export const PiConfigFile: ConfigFileDef<PiConfig, AdminPiConfig> = declaredFile
 		{ id: POLICY_REPORTER, by: "server" },
 		// A seeded kind's values and locks (the things store's pushers, `policy-values-report.ts`): a running server's.
 		{ id: POLICY_VALUES_REPORTER, by: "server" },
-		// The Pi's `plugins.off` and `plugins.on` (`plugin-state-report.ts`): a running server's, at each generation's turn.
+		// The A-Pi's `plugins.off` and `plugins.on` (`plugin-state-report.ts`): a running server's, at each generation's turn.
 		{ id: PLUGIN_STATE_REPORTER, by: "server" },
 		// The device policy's plugins section (`plugin-policy.ts`): a running server's, and the offline check's.
 		{ id: PLUGIN_POLICY_REPORTER, by: "base" },
@@ -189,14 +189,14 @@ export const PiConfigFile: ConfigFileDef<PiConfig, AdminPiConfig> = declaredFile
 	hints: ADMIN_HINTS,
 });
 
-/** The keys the base owns in the Pi's file (`pi.json`'s top level, its plugins section, a kind's entry). */
+/** The keys the base owns in the A-Pi's file (`pi.json`'s top level, its plugins section, a kind's entry). */
 const PI_KEYS = {
 	top: new Set(["port", "host", "plugins", "kinds"]),
 	plugins: new Set(["sources", "off", "on", "updateChecks"]),
 	kind: new Set(["value", "lock"]),
 };
 
-/** Keys only device policy may set, where the Pi's file has them. */
+/** Keys only device policy may set, where the A-Pi's file has them. */
 const RESTRICTING = {
 	plugins: new Set(["ownFolder", "allowSources", "required", "deny"]),
 	kind: new Set(["make", "allow", "deny"]),
@@ -205,7 +205,7 @@ const RESTRICTING = {
 const UNKNOWN_KEY = "unknown key, ignored";
 const ONLY_POLICY = "only device policy may restrict";
 
-/** The Pi's file with the keys it may not have dropped, each reported; the rest applies. */
+/** The A-Pi's file with the keys it may not have dropped, each reported; the rest applies. */
 function piKeys(value: JsonValue): Refined {
 	const dropped: { at: string; text: string }[] = [];
 	// The schema passed: an object, its sections objects.
@@ -326,7 +326,7 @@ async function checkedMatcher(
 }
 
 /**
- * The base's report of `pi.json` for state `state`: each key the Pi's file may not set (`dropped`), and the port and
+ * The base's report of `pi.json` for state `state`: each key the A-Pi's file may not set (`dropped`), and the port and
  * listen address, each applying at the next start when it differs from where the server listens (`running`; none
  * offline).
  */

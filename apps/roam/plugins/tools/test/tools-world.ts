@@ -1,5 +1,5 @@
 // The tools plugin's tests' world: its server facet beside the things plugin's (`kindServer`), and what its cases read
-// and write there: Pi's seeded coding tools, a thing's stored switches, a switch flipped by an Editor of Pi.
+// and write there: A-Pi's seeded coding tools, a thing's stored switches, a switch flipped by an Editor of A-Pi.
 
 import { fileURLToPath } from "node:url";
 import { BACKGROUND_CONTEXT as context, until, withTicks } from "@danik-51/a-pi-roam/v1";
@@ -14,7 +14,7 @@ export type ToolsWorld = Awaited<ReturnType<typeof toolsWorld>>;
 
 /**
  * Starts the tools plugin's world (its worker facet built from the plugin's root), its stored jobs read; with `admin`,
- * a device policy folder and a real config reader of the Pi's own `pi.json` (`world.configDir`).
+ * a device policy folder and a real config reader of the A-Pi's own `pi.json` (`world.configDir`).
  */
 export function toolsWorld(admin?: string) {
 	const root = fileURLToPath(new URL("../", import.meta.url));
@@ -29,7 +29,7 @@ export function toolsWorld(admin?: string) {
 	);
 }
 
-/** Pi's seeded coding tools in `n`, once made. */
+/** A-Pi's seeded coding tools in `n`, once made. */
 export async function seeded(n: ToolsWorld): Promise<CodingToolsId> {
 	const one = await n.host.get(OneThing, { kind: CodingToolsKind.name }, context);
 	const thing = await until(one.thing, (id) => id !== "", within("the seeded coding tools", context));
@@ -42,7 +42,7 @@ export async function stored(n: ToolsWorld, thing: CodingToolsId): Promise<reado
 	return (await store.disabled.ofCodingTools.page({ codingTools: thing }, 1, context)).items[0];
 }
 
-/** Switches off each of `tools` (switches) of coding tools `thing` in Pi, one after another, as a new Editor of Pi. */
+/** Switches off each of `tools` (switches) of coding tools `thing` in A-Pi, one after another, as a new Editor of A-Pi. */
 export async function switchOff(n: ToolsWorld, thing: CodingToolsId, tools: CodingSwitch[]): Promise<void> {
 	const kim = await n.person("Kim");
 	await n.holding(kim, n.pi, thing, async (ref, ctx) => {

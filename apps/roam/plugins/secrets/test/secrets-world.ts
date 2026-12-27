@@ -1,5 +1,5 @@
 // The secrets plugin's tests' server: a vault world (`test/vault-world.ts`) with the secrets plugin and the facets a test
-// adds; with what its cases set up there: a thing in Pi to keep secrets for, a session's workspace, and a restart on the
+// adds; with what its cases set up there: a thing in A-Pi to keep secrets for, a session's workspace, and a restart on the
 // same store and vault.
 
 import {
@@ -24,11 +24,11 @@ export type SecretsServer = {
 	readonly w: World;
 	readonly host: Host<PiRoamPrincipal>;
 	readonly things: TestThings;
-	/** Pi's workspace, the root. */
+	/** A-Pi's workspace, the root. */
 	readonly pi: WorkspaceId;
-	/** A session's workspace named `name` under Pi, its session's agents put in (its id is the session's). */
+	/** A session's workspace named `name` under A-Pi, its session's agents put in (its id is the session's). */
 	workspace(name: string): Promise<SessionId>;
-	/** An ordinary thing in Pi to keep secrets for. */
+	/** An ordinary thing in A-Pi to keep secrets for. */
 	thing(): Promise<ThingId>;
 	/** Opens the same store and file vault on a fresh host. */
 	restart(): Promise<SecretsServer>;

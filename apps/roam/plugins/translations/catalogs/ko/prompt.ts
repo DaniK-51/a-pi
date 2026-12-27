@@ -19,7 +19,7 @@ export const catalog = {
 		saved: "저장됨",
 		agentsFilesTitle: "AGENTS.md 파일",
 		agentsFilesNote:
-			"Pi는 파일을 순서대로 프롬프트에 추가합니다. 먼저 머신마다 한 번 ~/.config/pi의 파일을, 그다음 상위 폴더부터 작업 폴더까지의 파일을 추가합니다.",
+			"A-Pi는 파일을 순서대로 프롬프트에 추가합니다. 먼저 머신마다 한 번 ~/.config/a-pi의 파일을, 그다음 상위 폴더부터 작업 폴더까지의 파일을 추가합니다.",
 		agentsFilesReading: "읽는 중…",
 		agentsFilesNone: "여기에 적용되는 AGENTS.md 파일이 없습니다.",
 		agentsFilesFailed: "AGENTS.md 파일을 읽지 못했습니다.",
@@ -28,7 +28,7 @@ export const catalog = {
 		agentsFilesNowhere: "이 세션은 어떤 머신에서도 작업하지 않습니다.",
 		agentsFilesSession: "이 세션의 파일",
 		agentsFilesNew: "새 세션의 파일",
-		serverGlobal: "이 Pi의 머신에 있는 홈 폴더",
+		serverGlobal: "이 A-Pi의 머신에 있는 홈 폴더",
 		machineGlobal: "세션의 머신에 있는 홈 폴더",
 		workingFolder: "작업 폴더와 상위 폴더",
 		skillsTitle: "스킬",

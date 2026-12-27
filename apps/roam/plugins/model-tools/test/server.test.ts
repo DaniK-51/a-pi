@@ -33,7 +33,7 @@ async function stored(n: World, thing: ModelToolsId): Promise<readonly ModelSwit
 }
 
 let n: World;
-/** Where the tests make their own model tools: Pi has the seeded ones, one per place. */
+/** Where the tests make their own model tools: A-Pi has the seeded ones, one per place. */
 let s1: Awaited<ReturnType<World["workspace"]>>;
 
 beforeEach(async () => {

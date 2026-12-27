@@ -1,4 +1,4 @@
-// A thing from above (`thing-rung.ts`, target §11, rule (c)): thing N living at P (Pi › P › S), opened through P or
+// A thing from above (`thing-rung.ts`, target §11, rule (c)): thing N living at P (A-Pi › P › S), opened through P or
 // through S, for Kim (a member of group G), each case `{ rows, private?, through, expected }`: rows below a thing's
 // place give at most Participant on it, nothing comes through a place without presence there, a row on the thing
 // counts on the side of its place, and a None the thing's own rows decide takes the party out from every side (an
@@ -74,7 +74,7 @@ const CASES: readonly Case[] = [
 	},
 	{
 		name: "Admin from above passes Private: Admin",
-		rows: [["Pi", "Kim", admin]],
+		rows: [["A-Pi", "Kim", admin]],
 		private: ["S"],
 		through: "S",
 		expected: admin,
@@ -152,7 +152,7 @@ const CASES: readonly Case[] = [
 	{
 		name: "Kim's None on the thing, an Admin row from above: Admin",
 		rows: [
-			["Pi", "Kim", admin],
+			["A-Pi", "Kim", admin],
 			["N", "Kim", "none"],
 		],
 		through: "S",
@@ -160,10 +160,10 @@ const CASES: readonly Case[] = [
 	},
 ];
 
-/** Each place's parent: Pi › P › S. */
-const PARENT: Readonly<Record<string, string | null>> = { Pi: null, P: "Pi", S: "P" };
+/** Each place's parent: A-Pi › P › S. */
+const PARENT: Readonly<Record<string, string | null>> = { "A-Pi": null, P: "A-Pi", S: "P" };
 
-/** The walk from `at` up to Pi with `privates` marked. */
+/** The walk from `at` up to A-Pi with `privates` marked. */
 function walkOf(at: string, privates: readonly string[] = []): WalkStep[] {
 	const walk: WalkStep[] = [];
 	for (let place: string | null = at; place !== null; place = PARENT[place]!) {

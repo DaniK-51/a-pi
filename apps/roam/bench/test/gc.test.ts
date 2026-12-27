@@ -1,4 +1,4 @@
-// The skeleton and runner benches' server plugin (`bench/plugins/gc`): installed in a launched Pi's user root, its
+// The skeleton and runner benches' server plugin (`bench/plugins/gc`): installed in a launched A-Pi's user root, its
 // command `bench.gc` runs V8's full, memory-reducing collection in the server (the server's `--trace-gc` shows it, a
 // collection the test asked for) and answers V8's `heapUsed` and `external` in bytes; two in a row of an idle server
 // answer the same heap within 1 MiB, half the threshold of the row it decides (`SERVER_HEAP_THRESHOLD`), and

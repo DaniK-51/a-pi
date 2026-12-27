@@ -1,8 +1,8 @@
 // The coding app's page tests' world: a test server with the built-in plugins (the coding plugin among them) and the
 // test model provider, a page signed in as the machine's owner (Anna), a guest of Deploy fix (Kim) or a member of p3
-// (Leo), and Pi (opening with the coding app, as the coding plugin's starter pass sets it) > p3 (folder `~/p3`, a real
+// (Leo), and A-Pi (opening with the coding app, as the coding plugin's starter pass sets it) > p3 (folder `~/p3`, a real
 // one in This device's home: a project's make places its folder) with the session Deploy fix, plus a session right in
-// Pi; the ids and the paths the cases open.
+// A-Pi; the ids and the paths the cases open.
 
 import {
 	type Context,
@@ -43,7 +43,7 @@ export type CodingWorld = {
 	readonly loose: SessionId;
 	/** Runs `write` with the things store, as the server. */
 	store<T>(write: (store: TestThings, ctx: Context) => Promise<T>): Promise<T>;
-	/** The address of `path` (Pi down to its workspace) in the coding app. */
+	/** The address of `path` (A-Pi down to its workspace) in the coding app. */
 	at(path: readonly WorkspaceId[]): string;
 	close(): Promise<void>;
 };

@@ -1,4 +1,4 @@
-// The MCP server's contract (`@danik-51/a-pi-roam/v1/mcp`): the kind `pi.mcp.server`, an MCP server Pi's server reaches.
+// The MCP server's contract (`@danik-51/a-pi-roam/v1/mcp`): the kind `pi.mcp.server`, an MCP server A-Pi's server reaches.
 // People make one at Editor, agents at Admin; a stdio one only while the maker may use This device (a person's Use, the
 // agents' Work): it runs code there. Agents never sign in. Its alias names its tools (its name unless set). A make
 // hands over the transport, never a secret. No view: opened anywhere, its Settings face shows its Settings part.
@@ -43,7 +43,7 @@ const Command = str({ min: 1, max: 4096, pattern: "^[^\\x00-\\x1f\\x7f]+$" });
 const Argument = str({ max: 4096, pattern: "^[^\\x00]*$" });
 
 /**
- * How Pi's server reaches an MCP server: over HTTP at `url` (Streamable HTTP), or by starting `command` with `args` on
+ * How A-Pi's server reaches an MCP server: over HTTP at `url` (Streamable HTTP), or by starting `command` with `args` on
  * This device in `folder` (its home folder without one; placed: This device's spelling), speaking over the program's
  * input and output (`stdio`). As stored and answered; a request names it as `McpTransportInput`.
  */
@@ -52,7 +52,7 @@ export const McpTransport = union([
 	obj({ kind: lit("stdio"), command: Command, args: arr(Argument, { max: 256 }), folder: opt(FolderPath) }),
 ]);
 
-/** How Pi's server reaches an MCP server (see `McpTransport`). */
+/** How A-Pi's server reaches an MCP server (see `McpTransport`). */
 export type McpTransport = Static<typeof McpTransport>;
 
 /** A transport as a request names it (`McpTransport`, a stdio folder as typed: the server places it on This device). */

@@ -14,12 +14,12 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.auth": {
 			title: "Anmeldemethoden",
 			description:
-				"Anmeldeabläufe mit externen Diensten: Versuche und ihre Formulare sowie Rückleitungen aus dem Browser, die Pis eigener Callback entgegennimmt.",
+				"Anmeldeabläufe mit externen Diensten: Versuche und ihre Formulare sowie Rückleitungen aus dem Browser, die A-Pis eigener Callback entgegennimmt.",
 		},
 		"pi.backup": {
 			title: "Sicherung",
 			description:
-				"Sicherungsziele, Hochladen und Wiederherstellung sowie das, was eine Wiederherstellung zusätzlich zum wiederhergestellten Pi übernimmt.",
+				"Sicherungsziele, Hochladen und Wiederherstellung sowie das, was eine Wiederherstellung zusätzlich zum wiederhergestellten A-Pi übernimmt.",
 		},
 		"pi.canvas": {
 			title: "Board",
@@ -57,7 +57,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.docs": {
 			title: "Dokumentation",
 			description:
-				"Sagt jedem Agenten, was Pi und Pi Roam sind, und lässt ihn Pi Roams Dokumentation und die jedes Plugins lesen.",
+				"Sagt jedem Agenten, was A-Pi und A-Pi Roam sind, und lässt ihn A-Pi Roams Dokumentation und die jedes Plugins lesen.",
 		},
 		"pi.environments": {
 			title: "Rechner",
@@ -77,7 +77,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.home": {
 			title: "Startseite",
 			description:
-				"Die Startseiten-App: die Einführung in Pi Roam, der erste Start eines neuen Pi (ein Modellanbieter, gewählt neben den Dingen in Global) und die Startseite danach (Apps, die Dinge in Global, Modelle).",
+				"Die Startseiten-App: die Einführung in A-Pi Roam, der erste Start eines neuen A-Pi (ein Modellanbieter, gewählt neben den Dingen in Global) und die Startseite danach (Apps, die Dinge in Global, Modelle).",
 		},
 		"pi.host-bridge": {
 			title: "Desktop-App-Brücke",
@@ -100,7 +100,7 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.mcp": {
 			title: "MCP-Server",
 			description:
-				"Model-Context-Protocol-Server, mit denen Pi sich verbindet, ihre Anmeldungen und Werkzeuge sowie die Server der mcp.json-Dateien.",
+				"Model-Context-Protocol-Server, mit denen A-Pi sich verbindet, ihre Anmeldungen und Werkzeuge sowie die Server der mcp.json-Dateien.",
 		},
 		"pi.mentions": {
 			title: "Erwähnungen",
@@ -113,9 +113,9 @@ export const pluginTexts: PluginTextsEntry = {
 				"Die Werkzeuge der Agenten zum Erzeugen von Bildern und zum Klassifizieren, über die Modelle, die ihre Modellanbieter anbieten.",
 		},
 		"pi.onboarding": {
-			title: "Bau dein Pi",
+			title: "Bau dein A-Pi",
 			description:
-				"Eine Tour durch dein echtes Pi für seine Eigentümer: die Dinge in Global, eine Sitzung und ihr Agent, was er erstellt, und dein Pi auf deinem Handy. „Tour starten“ öffnet sie von der Startseite oder aus einer neuen Sitzung in Programmieren.",
+				"Eine Tour durch dein echtes A-Pi für seine Eigentümer: die Dinge in Global, eine Sitzung und ihr Agent, was er erstellt, und dein A-Pi auf deinem Handy. „Tour starten“ öffnet sie von der Startseite oder aus einer neuen Sitzung in Programmieren.",
 		},
 		"pi.ports": {
 			title: "Portweiterleitungen",
@@ -139,12 +139,12 @@ export const pluginTexts: PluginTextsEntry = {
 		"pi.public-address": {
 			title: "Öffentliche Adresse",
 			description:
-				"Die Hostnamen, unter denen dieses Pi außer localhost antwortet, etwa der, den ein Reverse Proxy oder Tunnel an dieses Pi weiterleitet.",
+				"Die Hostnamen, unter denen dieses A-Pi außer localhost antwortet, etwa der, den ein Reverse Proxy oder Tunnel an dieses A-Pi weiterleitet.",
 		},
 		"pi.radius": {
 			title: "Radius",
 			description:
-				"Die Anmeldung des Pi bei Radius: seine Modelle, sein MCP-Server, seine Rechner und der Fernzugriff über Radius.",
+				"Die Anmeldung des A-Pi bei Radius: seine Modelle, sein MCP-Server, seine Rechner und der Fernzugriff über Radius.",
 		},
 		"pi.runner": {
 			title: "Sitzungs-Runner",
@@ -152,7 +152,8 @@ export const pluginTexts: PluginTextsEntry = {
 		},
 		"pi.search": {
 			title: "Sitzungssuche",
-			description: "Suche in den Unterhaltungen der Sitzungen, über einen Index, der neben den Daten des Pi liegt.",
+			description:
+				"Suche in den Unterhaltungen der Sitzungen, über einen Index, der neben den Daten des A-Pi liegt.",
 		},
 		"pi.secrets": {
 			title: "Zugangsdaten",

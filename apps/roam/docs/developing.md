@@ -1,6 +1,6 @@
 # Developing A-Pi Roam in A-Pi Roam
 
-A-Pi Roam is built fastest from inside A-Pi Roam: a A-Pi runs from your checkout, a session of that A-Pi works in the same
+A-Pi Roam is built fastest from inside A-Pi Roam: an A-Pi runs from your checkout, a session of that A-Pi works in the same
 checkout, and its agent changes the code of the A-Pi it runs in. You say what you want; the agent edits; an apply puts a
 plugin change live in seconds, a restart puts a base change live; you look at the result on the page and ask for the
 next change.
@@ -22,7 +22,7 @@ npm ci --ignore-scripts && npm run hydrate:model-data && npm run build
 (cd packages/env && npm run build:daemon)     # cargo; or PI_ROAM_PI_ENV_DAEMONS=<a released a-pi-env's bin/>
 ```
 
-Start a A-Pi of its own (`--a-pi dev`) from the checkout's source, under its supervisor; `a-pi-roam-dev paths --a-pi dev` says
+Start an A-Pi of its own (`--a-pi dev`) from the checkout's source, under its supervisor; `a-pi-roam-dev paths --a-pi dev` says
 where its files are (its config in `~/.config/a-pi/server/dev`; on macOS its data in
 `~/Library/Application Support/A-Pi/pis/dev`, on Linux in `~/.local/share/a-pi/pis/dev`):
 
@@ -45,7 +45,7 @@ manifest, or with a name under `a-pi` or `earendil`, is refused, listed on the P
 The config folder is yours: A-Pi Roam writes no file there and never changes a mode (a folder home-manager made,
 read-only, is fine). The one thing it makes is a missing owner plugin root, 0700, when the folder holding it is yours
 and writable; else that root counts as empty. A folder or file there others (or a group other than your private one) may
-write to is refused with the `chmod` that fixes it. The port a A-Pi picked is in its data folder (`port.json`);
+write to is refused with the `chmod` that fixes it. The port an A-Pi picked is in its data folder (`port.json`);
 `pi.json`'s `port` declares one. A device policy that doesn't read refuses the start, and `a-pi-roam start` says the file
 and why. A plugin that gets in the way turns off without a restart: `a-pi-roam plugin off <name>` (`a-pi-roam plugin on`
 brings it back, `a-pi-roam plugin list` shows each one's state); an agent with Work on This device does the same from a
@@ -106,7 +106,7 @@ Commit small, by explicit paths (docs/process.md).
    `/v1*` entry points and the things layer among it) and Chord, never a plugin's file (a built-in's contract is
    bundled into the plugins that import it) ([base.md](base.md), "Apply and restart"). An apply changes none of it and
    says `restart needed`, naming the files; the Plugins page shows Restart needed. First check what a restart will
-   run (`cd apps/roam && npm run check`, the base's tests the change touches: a type error or a throw at start is a A-Pi
+   run (`cd apps/roam && npm run check`, the base's tests the change touches: a type error or a throw at start is an A-Pi
    that doesn't come back).
    Then:
    - the owner's **Restart** on the Plugins page (shown only on a supervised server), or
@@ -200,6 +200,6 @@ apply, then reload.
 ## Several people and agents
 
 - One dev A-Pi per checkout. Sessions sharing a checkout stay off each other's files, and each commits only its own.
-- Work that would collide gets a worktree of its own with a A-Pi of its own: `git worktree add ../a-pi-<topic> origin/main`,
+- Work that would collide gets a worktree of its own with an A-Pi of its own: `git worktree add ../a-pi-<topic> origin/main`,
   set up as above (`npm ci`, the builds), `start --a-pi <topic>` from its `apps/roam/src/bin.ts`; stop the A-Pi and remove
   the worktree by its path once the work landed.

@@ -1,5 +1,5 @@
-// This Pi's `mcp.json` and its administrator's, kept as MCP server things (`keepThingsFrom`, target §4 "Kept things"):
-// one `pi.mcp.server` per entry, in Pi, kept by this plugin from its layer. An entry is checked (`pi-file-config.ts`),
+// This A-Pi's `mcp.json` and its administrator's, kept as MCP server things (`keepThingsFrom`, target §4 "Kept things"):
+// one `pi.mcp.server` per entry, in A-Pi, kept by this plugin from its layer. An entry is checked (`pi-file-config.ts`),
 // its stdio folder placed on This device (an entry with one waits while This device isn't set up: its seed's arrival
 // is a wake), and its input checked against the kind's before anything is written. A changed entry's thing keeps its
 // id, roles and shares: its transport changes through `McpSignIns.setTransport`, the one writer, fenced by the file's
@@ -35,10 +35,10 @@ import { layerEntriesOf, type PiFileEntry } from "./pi-file-config.ts";
 import { mcpPlugin } from "./plugin.ts";
 import { McpSignIns } from "./sign-ins.ts";
 
-/** This Pi's mcp.json as its schema reads it: the raw entries by name. */
+/** This A-Pi's mcp.json as its schema reads it: the raw entries by name. */
 type McpFileValue = Static<typeof McpFileSchema>;
 
-/** Who places a file's stdio folder: the server (a file's servers are the Pi's). */
+/** Who places a file's stdio folder: the server (a file's servers are the A-Pi's). */
 const SERVER = { kind: "server" } as const;
 
 /** What a server kept from the file is made by: this plugin. */
@@ -47,14 +47,14 @@ const BY = { kind: "plugin", plugin: mcpPlugin.name } as const;
 /** This machine's path system: a stdio folder must be a full path in it (This device is this machine). */
 const SYSTEM = process.platform === "win32" ? "windows" : "posix";
 
-/** Keeps this Pi's and its administrator's mcp.json servers in step, for the host's life (the file's head). */
+/** Keeps this A-Pi's and its administrator's mcp.json servers in step, for the host's life (the file's head). */
 export function serveMcpPiFile(host: FacetHost<PiRoamPrincipal>): void {
 	contribute(host, mcpPlugin.id("keeper"), (self) => {
 		const signIns = self.get(McpSignIns, {});
 		const things = self.get(Things, {});
-		// This Device's seeded id (`""` on a fresh Pi until it is made): a stdio folder needs it placed.
+		// This Device's seeded id (`""` on a fresh A-Pi until it is made): a stdio folder needs it placed.
 		const device = self.get(OneThing, { kind: ThisDevice.name }).thing;
-		/** Entry `entry` of layer `layer` prepared in Pi (`pi`): placed, its update the store's fenced write. */
+		/** Entry `entry` of layer `layer` prepared in A-Pi (`pi`): placed, its update the store's fenced write. */
 		const preparedEntry = async (
 			name: string,
 			entry: Extract<PiFileEntry, { kind: "server" }>,
@@ -95,7 +95,7 @@ export function serveMcpPiFile(host: FacetHost<PiRoamPrincipal>): void {
 			const note =
 				notApplied.length === 0
 					? undefined
-					: `${notApplied.join(" and ")} ${notApplied.length === 1 ? "isn't" : "aren't"} applied to this Pi's servers`;
+					: `${notApplied.join(" and ")} ${notApplied.length === 1 ? "isn't" : "aren't"} applied to this A-Pi's servers`;
 			return { kind: "entry", entry: kept, ...(note === undefined ? {} : { note }) };
 		};
 		const kept = keepThingsFrom(self, McpFile, {

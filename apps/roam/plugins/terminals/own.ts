@@ -333,7 +333,7 @@ export const TerminalTools = terminalsPlugin.remote("terminal-tools", {
 export const KeptId = str({ min: 1, max: 200 });
 
 /**
- * Whose a kept terminal is: a session's, while a row of this Pi holds it (`live`: the session is a workspace now; its
+ * Whose a kept terminal is: a session's, while a row of this A-Pi holds it (`live`: the session is a workspace now; its
  * name is the reader's to look up, `useTargetNames`, as they may see it), or nobody's (`lost`: no row holds it: its
  * session was archived or removed while the machine was away, or its row was lost).
  */
@@ -346,7 +346,7 @@ export const KeptOwnerRow = union([
 export type KeptOwnerRow = Static<typeof KeptOwnerRow>;
 
 /**
- * One of this Pi's kept terminals on a machine as its Settings lists it: its id there, whose it is, its number and name
+ * One of this A-Pi's kept terminals on a machine as its Settings lists it: its id there, whose it is, its number and name
  * (as its row has them, else as it was opened: `name` `""` for none), the folder it opened in, when it started, and its
  * exit code once ended (`null` while it runs).
  */
@@ -367,7 +367,7 @@ export type MachineTerminalRow = Static<typeof MachineTerminalRow>;
 export const MachineTerminalOrder = ordered(MachineTerminalRow, { key: ["kept"], order: ["startedAt", "kept"] });
 
 /**
- * This Pi's kept terminals on one machine, as a person reaches it from `workspace` (its Settings): for a person with
+ * This A-Pi's kept terminals on one machine, as a person reaches it from `workspace` (its Settings): for a person with
  * Use on the machine there (the machine rule, live), so terminals that outlived their session (`lost`) can be found and
  * ended. `terminals` is the machine's own list, whole, oldest first, read anew while it is followed (a failed read
  * fails it with the machine's words, never shows an empty list); `kill` ends one (a session's terminal as its close

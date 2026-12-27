@@ -83,11 +83,11 @@ export type KindServer<K extends ThingKind> = {
 	readonly world: KindServerHost;
 	/** The things layer's data, written and read as server code. */
 	readonly things: TestThings;
-	/** Pi's workspace, the root. */
+	/** A-Pi's workspace, the root. */
 	readonly pi: WorkspaceId;
-	/** Makes person `name`, an Editor in `workspace` (Pi by default); their principal. */
+	/** Makes person `name`, an Editor in `workspace` (A-Pi by default); their principal. */
 	person(name: string, workspace?: WorkspaceId): Promise<PagePerson>;
-	/** A place under Pi where session `session`'s agents are Editors (as in a session of their own). */
+	/** A place under A-Pi where session `session`'s agents are Editors (as in a session of their own). */
 	workspace(session: SessionId): Promise<WorkspaceId>;
 	/** Makes a thing of the kind named `name` in `where`, by the test (no maker's grant), with `input`; its id. */
 	thingIn(where: WorkspaceId, name?: string, input?: JsonValue): Promise<IdOf<K>>;

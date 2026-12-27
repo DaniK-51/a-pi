@@ -1,7 +1,7 @@
 // When Radius's models ask the gateway (`gateway-models.ts`), on the real server against the stand-in Radius with the
 // clock moved forward (`Date.now` mocked): a saved list older than four hours is checked as the object activates after a
 // restart, a newer one only at a Refresh; a background check that fails keeps the list in place and is reported, also
-// at the first check of a sign-in without a list; nothing is checked while the Pi must sign in again, and a due check
+// at the first check of a sign-in without a list; nothing is checked while the A-Pi must sign in again, and a due check
 // runs once its sign-in is usable again (the same sign-in); and how long the schedule waits: four hours after a check, a
 // quarter of an hour after a failed one.
 
@@ -146,7 +146,7 @@ describe("a sign-in that must sign in again", () => {
 			await assert.rejects(access.token(ctx), "the refresh refused");
 			await until(ref.info, ({ status }) => status === "signInAgain", within("its session ended", ctx));
 			assert.deepEqual(ref.modelsRefreshedAt.value, { kind: "none" }, "nothing to refresh");
-			// The list's four hours are over: due, but not while the Pi must sign in again.
+			// The list's four hours are over: due, but not while the A-Pi must sign in again.
 			later(t, MODELS_REFRESH_MS + 60_000);
 			assert.equal(w.radius.configs(), asked, "not checked");
 			w.radius.oauth.refuseRefresh = false;

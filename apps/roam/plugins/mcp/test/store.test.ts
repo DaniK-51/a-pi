@@ -62,7 +62,7 @@ async function on(work: (host: Host<PiRoamPrincipal>) => Promise<void>): Promise
 		onError: (error) => assert.fail(error.kind),
 	});
 	try {
-		// The runtime's config files: `McpStore` fences its keeper's writes by this Pi's mcp.json.
+		// The runtime's config files: `McpStore` fences its keeper's writes by this A-Pi's mcp.json.
 		// The things layer: the store holds the things whose facts it settles.
 		const facet = defineFacet((h) => serveStore(h));
 		await host.load([RUNTIME, THINGS, { name: mcpPlugin.name, facet }], context);

@@ -1,9 +1,9 @@
-// Radius's models for the Pi's current sign-in (`GatewayModels`, one per `RadiusModelsOffered` object): the list the
+// Radius's models for the A-Pi's current sign-in (`GatewayModels`, one per `RadiusModelsOffered` object): the list the
 // gateway's `/v1/config` gives the sign-in's organization, refreshed by a-pi-ai's Radius provider (its `refreshModels`)
 // through a private `Models` whose `ModelsStore` is the sign-in's row (`models-lists.ts`) and whose credential is the
 // sign-in's fresh bearer (`RadiusAccountSignIn.token`, handed to a-pi-ai as an API key: the bearer's rotation stays this
 // plugin's). Until the sign-in has a list, a-pi-ai's shipped Radius list (none off Radius's own gateway). A check shows
-// the list as saved (`SignInList.catalog`: the gateway's models Pi Roam can use), never a-pi-ai's copy of the gateway's
+// the list as saved (`SignInList.catalog`: the gateway's models A-Pi Roam can use), never a-pi-ai's copy of the gateway's
 // answer, which keeps the models the save left out; a restore shows what a-pi-ai restored, which is the saved list (or
 // its shipped one, for a list of another gateway).
 //
@@ -13,7 +13,7 @@
 //
 // When: the saved list is restored as the sign-in is followed (the object's open, a new sign-in), with no request. The
 // gateway is checked once the list is older than four hours (none yet: at once), then every four hours while the
-// object is live and the Pi's sign-in is usable (the timer, a `CheckSchedule`, is paused while it must sign in
+// object is live and the A-Pi's sign-in is usable (the timer, a `CheckSchedule`, is paused while it must sign in
 // again); a check that failed is tried again after a quarter of an hour, the last list kept. A person's Refresh
 // (`check`) checks at once, one run at a time with the schedule's, and runs to its end whether or not its caller still
 // waits. A check has 30 s from its bearer on, its save included: one cut off during its save can leave the saved list
@@ -108,7 +108,7 @@ export class GatewayModels {
 	#runs = new AbortController();
 	// The object's end (`endsWith`): a run started after it stops at once.
 	#ended: AbortSignal | undefined;
-	// When the next check is due (never without a sign-in); paused while the Pi's sign-in isn't usable.
+	// When the next check is due (never without a sign-in); paused while the A-Pi's sign-in isn't usable.
 	readonly #schedule = new CheckSchedule();
 	// Restores and checks, one at a time, in the order asked.
 	readonly #line = new Queue();
@@ -143,7 +143,7 @@ export class GatewayModels {
 		await this.#line.run(() => this.#restore(signIn, signal, context));
 	}
 
-	/** Says whether the Pi's sign-in is usable now (`usable`): the timer checks only while it is. */
+	/** Says whether the A-Pi's sign-in is usable now (`usable`): the timer checks only while it is. */
 	usable(usable: boolean): void {
 		if (usable) this.#schedule.resume();
 		else this.#schedule.pause();

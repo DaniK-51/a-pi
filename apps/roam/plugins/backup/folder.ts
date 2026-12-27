@@ -1,8 +1,8 @@
-// The folder target type: a folder on one of the Pi's machines, written through that machine's host by Chord's
+// The folder target type: a folder on one of the A-Pi's machines, written through that machine's host by Chord's
 // `FileSystemSyncRemote`, the same code for every machine.
 // Its path is placed (links resolved) when the choice is stored, so a link to a folder and the folder are one target;
-// never in a folder the machine hides (Pi's own data folder), and never made. Two Pis never share a backup folder: a
-// folder is on a machine's own disk, and a Pi restored on a new machine backs up to its own.
+// never in a folder the machine hides (A-Pi's own data folder), and never made. Two A-Pis never share a backup folder: a
+// folder is on a machine's own disk, and an A-Pi restored on a new machine backs up to its own.
 // A session's backup is deleted as its folder, its copies kept.
 
 import {
@@ -28,7 +28,7 @@ import type { DeviceId } from "./own.ts";
 import { backupPlugin } from "./plugin.ts";
 import { BackupTargets, type BackupTargetType, type Opened, type OpenTarget } from "./targets.ts";
 
-/** Contributes the folder target type on `host`, its slots named with this Pi server's device. */
+/** Contributes the folder target type on `host`, its slots named with this A-Pi server's device. */
 export function serveFolderTarget(host: FacetHost<PiRoamPrincipal>): void {
 	contribute(host, backupPlugin.id("folder-target"), (self) => {
 		const keep = self.registry(MachineConnections);
@@ -50,10 +50,10 @@ type NotOpened = Exclude<Opened, { readonly kind: "open" }>;
 /** How the folder target reaches a machine's host: none when it is no machine there. */
 export type MachineReach = (machine: MachineId, context: Context) => Promise<MachineHost | undefined>;
 
-/** A folder's settings: the machine (a machine's thing id, living in Pi) and the folder's full path on it. */
+/** A folder's settings: the machine (a machine's thing id, living in A-Pi) and the folder's full path on it. */
 const FolderSettings = obj({ machine: str<MachineId>({ min: 1, max: 200 }), path: str({ min: 1, max: 4096 }) });
 
-/** The folder target type, opening machines through `hosts` and naming slots with this Pi's device (`device`). */
+/** The folder target type, opening machines through `hosts` and naming slots with this A-Pi's device (`device`). */
 export function folderTarget(hosts: MachineReach, device: () => Promise<DeviceId>): BackupTargetType {
 	return {
 		type: "folder",
@@ -110,7 +110,7 @@ async function foundFolder(
 	return { kind: "found", host, root: placed.value };
 }
 
-/** The open target of the folder `root` on `host`, its slots named with this Pi's device. */
+/** The open target of the folder `root` on `host`, its slots named with this A-Pi's device. */
 async function opened(
 	host: MachineHost,
 	root: string,

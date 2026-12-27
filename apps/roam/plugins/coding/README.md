@@ -11,7 +11,7 @@ what the app shows: the rail, the start screen, a session's area, Settings and t
   thing, its **Session defaults** (`pi.sessions.defaults`), holding that folder, machine and model, so a session made in
   the project starts there.
 - **Coding app** (`pi.coding.app`): a global app drawing the rail beside the main area. At the plugin's first start
-  in a A-Pi, A-Pi's Opens with is set to it if it is still empty, so Global and every place below open in it unless a
+  in an A-Pi, A-Pi's Opens with is set to it if it is still empty, so Global and every place below open in it unless a
   place opens with another app; an owner's later choice is never undone.
 - **Project view** (`pi.coding.project`): a project's own view, the start composer at the project.
 - **Pinned** (mark `pi.coding.pinned`, a person's own value on a session) and the Selection of a person's pinned

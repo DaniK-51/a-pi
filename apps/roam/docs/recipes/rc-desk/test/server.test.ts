@@ -1,6 +1,6 @@
 // A desk's notes (`server.ts`, `place-folders.ts`) on a real server, This device the notes' machine: a person with Read
 // alone at a desk (its Viewer) reads a note in the desk's folder and is refused one outside it, also through a link
-// inside; a person with Use (an Editor of Pi) reads anywhere; a desk without a folder gives Read nothing.
+// inside; a person with Use (an Editor of A-Pi) reads anywhere; a desk without a folder gives Read nothing.
 import assert from "node:assert/strict";
 import { mkdtemp, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -43,7 +43,7 @@ afterEach(async () => {
 	await rm(outside, { recursive: true, force: true });
 });
 
-/** A desk below Pi, its folder `folder` on This device (none when left out), set as server code. */
+/** A desk below A-Pi, its folder `folder` on This device (none when left out), set as server code. */
 async function deskAt(folder?: string): Promise<WorkspaceId> {
 	return t.host.root(async (ctx) => {
 		const things = await ctx.get(Things, {});

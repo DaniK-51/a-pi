@@ -38,7 +38,7 @@ const HistoryQuery = obj({ session: SessionId, ...HistoryQueryFields });
 /** A bounded history search of the session and conversation chosen by the worker. */
 export type HistoryQuery = Static<typeof HistoryQuery>;
 
-/** The Pi's derived transcript index. Only the search facet's server code holds it. */
+/** The A-Pi's derived transcript index. Only the search facet's server code holds it. */
 export const SearchIndex = searchPlugin.local("index", {
 	version: 1,
 	params: {},

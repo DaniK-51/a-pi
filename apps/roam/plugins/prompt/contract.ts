@@ -34,7 +34,7 @@ export const InstructionsKind = promptPlugin.thing("instructions", {
 export type InstructionsId = IdOf<typeof InstructionsKind>;
 export const InstructionsId = str<InstructionsId>();
 
-/** An AGENTS.md files thing's switches, each saying whether its files reach the agents' prompt (Pi's from the files too). */
+/** An AGENTS.md files thing's switches, each saying whether its files reach the agents' prompt (A-Pi's from the files too). */
 export const SWITCHES = {
 	/** The global file on the server's machine. */
 	serverGlobal: bool(),
@@ -62,7 +62,7 @@ export const SomeSwitches = obj({
  * global file on the server's machine, the global file on the session's machine, and those from `/` down to the working
  * folder, each by its switch (all on unless set). Read gives the switches (people see them, the agents get the files);
  * Edit changes them (`set`), a person's at Editor, the agents' only at Admin (it changes what agents get). The plugin
- * seeds one in Pi; a nearer one, made as Edit says, replaces it for its subtree (`override`: Override here).
+ * seeds one in A-Pi; a nearer one, made as Edit says, replaces it for its subtree (`override`: Override here).
  */
 export const AgentsFilesKind = promptPlugin.thing("agents-files", {
 	version: 1,
@@ -91,7 +91,7 @@ export const AgentsFilesKind = promptPlugin.thing("agents-files", {
 export type AgentsFilesId = IdOf<typeof AgentsFilesKind>;
 export const AgentsFilesId = str<AgentsFilesId>();
 
-/** A skills thing's switches, each saying whether its skills reach the agents' prompt (Pi's from the files too). */
+/** A skills thing's switches, each saying whether its skills reach the agents' prompt (A-Pi's from the files too). */
 export const SKILLS_SWITCHES = {
 	/** The user's skills on the session's machine: `~/.config/a-pi/skills` and `~/.agents/skills`. */
 	user: bool(),
@@ -111,7 +111,7 @@ export const SomeSkillsSwitches = obj({ user: opt(bool()), project: opt(bool()) 
 /**
  * Skills: while the agents hold one with Read, the skills its switches turn on are listed in their prompt (see the
  * file's head). Read gives the switches; Edit sets some (`set`), a person's at Editor, the agents' only at Admin. Seeded
- * in Pi; a nearer one, made as Edit says, replaces it for its subtree (`override`).
+ * in A-Pi; a nearer one, made as Edit says, replaces it for its subtree (`override`).
  */
 export const SkillsKind = promptPlugin.thing("skills", {
 	version: 1,
@@ -136,7 +136,7 @@ export const SkillsKind = promptPlugin.thing("skills", {
 export type SkillsId = IdOf<typeof SkillsKind>;
 export const SkillsId = str<SkillsId>();
 
-/** A prompt templates thing's switches, each saying whether its templates are offered (Pi's from the files too). */
+/** A prompt templates thing's switches, each saying whether its templates are offered (A-Pi's from the files too). */
 export const TEMPLATES_SWITCHES = {
 	/** The user's templates on the session's machine: `~/.config/a-pi/prompts`. */
 	user: bool(),
@@ -155,7 +155,7 @@ export const SomeTemplatesSwitches = obj({ user: opt(bool()), project: opt(bool(
 
 /**
  * Prompt templates: the templates its switches turn on are offered where the agents work (see the file's head). Read
- * gives the switches; Edit sets some (`set`), a person's at Editor, the agents' only at Admin. Seeded in Pi; a nearer
+ * gives the switches; Edit sets some (`set`), a person's at Editor, the agents' only at Admin. Seeded in A-Pi; a nearer
  * one, made as Edit says, replaces it for its subtree (`override`).
  */
 export const TemplatesKind = promptPlugin.thing("templates", {

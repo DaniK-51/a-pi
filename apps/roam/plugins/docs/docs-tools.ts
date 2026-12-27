@@ -8,7 +8,8 @@ import { DOC_ID_MAX, type DocId, DocOutline, Docs, DocsList, DocText, SECTION_AR
 import { DOCS_LIST, DOCS_READ } from "./tool-names.ts";
 
 /** The namespace's one line in every request's `codemode` section. */
-export const DOCS_DESCRIPTION = "Pi Roam's documentation and every plugin's: how Pi Roam works, how to build a plugin.";
+export const DOCS_DESCRIPTION =
+	"A-Pi Roam's documentation and every plugin's: how A-Pi Roam works, how to build a plugin.";
 
 /**
  * What every docs tool needs, on demand (`api("pi__docs__tools")`): the docs' ids, which `list` answers and `read`
@@ -16,7 +17,7 @@ export const DOCS_DESCRIPTION = "Pi Roam's documentation and every plugin's: how
  * characters, past which it drops them.
  */
 export const DOCS_INSTRUCTIONS =
-	"Ids: pi:<topic> is Pi Roam's own (start: pi:a-pi-roam; writing a plugin: pi:writing-plugins); a plugin's " +
+	"Ids: pi:<topic> is A-Pi Roam's own (start: pi:a-pi-roam; writing a plugin: pi:writing-plugins); a plugin's " +
 	"README is its name (pi.markdown-documents), its other docs <name>:<topic>. A kind " +
 	"pi.markdown-documents.document is plugin pi.markdown-documents's.";
 
@@ -29,7 +30,7 @@ function listTool() {
 	return defineTool({
 		name: DOCS_LIST,
 		description:
-			"Lists Pi Roam's documentation and every plugin's docs (guides: how Pi Roam works, how to build or write a " +
+			"Lists A-Pi Roam's documentation and every plugin's docs (guides: how A-Pi Roam works, how to build or write a " +
 			"plugin): each doc's id, title, summary and size; each plugin's title, description and state. `prefix` lists " +
 			"only plugins whose name starts with it; return only what you need from it.",
 		parameters: obj({

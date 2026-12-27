@@ -71,7 +71,7 @@ for (const [form, viewport] of [["desktop", DESKTOP]] as const) {
 		it("offers a Hide holder exactly the Hide switch on a thing from above", async () => {
 			const w = await pageWorld({ plugins: [THINGS_PROBE], viewport });
 			try {
-				const piPlan = await w.thing("Pi plan", { kind: DocumentKind.name, workspace: w.pi });
+				const piPlan = await w.thing("A-Pi plan", { kind: DocumentKind.name, workspace: w.pi });
 				await w.role(w.party, "none", { thing: piPlan });
 				await w.probe("settings-thing", { t: piPlan });
 				await w.shows(`[data-things-hide="${piPlan}"]`);

@@ -2,7 +2,7 @@
 // its fact holds) and its caption under it (shown always, once done, or once the step's thing is placed in the box);
 // and each step's icon, which its thing's hero and square wear, and the
 // name the hero wears under it (a thing step's; the provider's flies in as its mark, none). Words a step's
-// control reads from the Pi (a provider's name, the defaults' model) are the step view's.
+// control reads from the A-Pi (a provider's name, the defaults' model) are the step view's.
 
 import type { MessagesOf } from "@danik-51/a-pi-roam/v1";
 import {

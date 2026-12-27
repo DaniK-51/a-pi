@@ -1,6 +1,6 @@
 // Code mode's tool search finds the docs (`docs-tools.ts`' wording): over a representative catalog (the built-in
 // plugins giving agents tools, as `test/agent-tool-names.test.ts` loads them, plus the control plugin and this one),
-// a search for how to build a plugin, what Pi Roam is, or documentation ranks `pi__docs__tools__list` among its first two hits,
+// a search for how to build a plugin, what A-Pi Roam is, or documentation ranks `pi__docs__tools__list` among its first two hits,
 // the ranking `api({ query })` shows.
 
 import assert from "node:assert/strict";
@@ -73,7 +73,7 @@ async function firstTwo(query: string): Promise<string[]> {
 }
 
 describe("the tool search", () => {
-	for (const query of ["how to build a plugin for Pi Roam", "what is Pi Roam", "documentation"])
+	for (const query of ["how to build a plugin for A-Pi Roam", "what is A-Pi Roam", "documentation"])
 		it(`ranks pi__docs__tools__list among the first two hits for "${query}"`, async () => {
 			const hits = await firstTwo(query);
 			assert.ok(hits.includes("pi__docs__tools__list"), hits.join(", "));

@@ -1,25 +1,25 @@
-// This Pi's remote access through Radius (`RadiusRemote`, server code of this plugin only).
-// The switch is off until an owner turns it on: it opens the Pi to its owner through Radius. Turning it off, signing
-// out, signing in to another account, or a lock on the account being applied or held closed closes the link; Radius has no way for a Pi to remove its registration: it
+// This A-Pi's remote access through Radius (`RadiusRemote`, server code of this plugin only).
+// The switch is off until an owner turns it on: it opens the A-Pi to its owner through Radius. Turning it off, signing
+// out, signing in to another account, or a lock on the account being applied or held closed closes the link; Radius has no way for an A-Pi to remove its registration: it
 // drops one offline for 30 days.
 //
 // The server id is a random UUID made once and kept, a new one only when another account or gateway signs in: Radius
-// derives the Pi's origin from the organization, the principal and the server id, so a new id is a new origin,
+// derives the A-Pi's origin from the organization, the principal and the server id, so a new id is a new origin,
 // without the pages' storage and sign-ins of the old one.
 //
-// The Pi's name at Radius is the one an owner gave it, else the device's host name. Every connect carries it
+// The A-Pi's name at Radius is the one an owner gave it, else the device's host name. Every connect carries it
 // (`?name=`), and a rename while the link is up is sent at once (`PUT /v1/servers/<id>/name`), without a reconnect,
 // which would drop every channel, the page's that made the rename among them. A rename that fails or comes while the
 // link is down goes with the next connect. Radius keeps a copy for its shell; it never flows back.
 //
-// The relay names the Pi's addresses at Radius at each connect (its origin and where its invite links start); they are
+// The relay names the A-Pi's addresses at Radius at each connect (its origin and where its invite links start); they are
 // kept with the registration they belong to, so they hold across reconnects and restarts and go with a new server id,
-// and are this Pi's relay address (`PublicAddresses`) while remote access is on and the Pi signed in: invite links at
-// the join URL, a copied address at the Pi's page in the Radius shell (`relayAddress`), the origin only without one.
+// and are this A-Pi's relay address (`PublicAddresses`) while remote access is on and the A-Pi signed in: invite links at
+// the join URL, a copied address at the A-Pi's page in the Radius shell (`relayAddress`), the origin only without one.
 //
-// While the link is kept, who may reach the Pi through Radius is reported at every connect and change
+// While the link is kept, who may reach the A-Pi through Radius is reported at every connect and change
 // (`access-report.ts`), the set computed by `ReportedAccess` held only while the link is kept; turning remote access
-// off stops the reports and then reports no one, so Radius stops listing the Pi at once. A link
+// off stops the reports and then reports no one, so Radius stops listing the A-Pi at once. A link
 // redeemed by a Radius user joining is answered once Radius took a report naming them (at most `REPORTED_WAIT_MS`).
 //
 // The relay that admits the link's loopback requests marks them with a secret (`remote-mark.ts`); who stands behind
@@ -78,9 +78,9 @@ import { RemoteMark } from "./remote-mark.ts";
 import { ReportedAccess } from "./reported-access.ts";
 
 /**
- * Remote access: whether it is `on`, how it stands (`status`), the server id this Pi last registered as (`server`,
- * `null` before its first link; kept when the switch goes off, as Radius keeps listing the Pi for a while), the Pi's
- * name at Radius (`name`), `setOn` (with `account`: for that account alone, refused once the Pi is signed in to another) and
+ * Remote access: whether it is `on`, how it stands (`status`), the server id this A-Pi last registered as (`server`,
+ * `null` before its first link; kept when the switch goes off, as Radius keeps listing the A-Pi for a while), the A-Pi's
+ * name at Radius (`name`), `setOn` (with `account`: for that account alone, refused once the A-Pi is signed in to another) and
  * `setName` (each answered once stored; the link follows).
  */
 export const RadiusRemote = radiusPlugin.local("remote", {
@@ -97,7 +97,7 @@ export const RadiusRemote = radiusPlugin.local("remote", {
 });
 
 /**
- * The server id this Pi is registered as, and for whom: the gateway, the organization and the principal; and the Pi's
+ * The server id this A-Pi is registered as, and for whom: the gateway, the organization and the principal; and the A-Pi's
  * addresses at Radius the relay last named for it (`null`: none named yet).
  */
 const Registration = obj({
@@ -111,7 +111,7 @@ const Registration = obj({
 /** A registration (see `Registration`). */
 type Registration = Static<typeof Registration>;
 
-/** The switch, the registration (`null`: none made yet), and the name an owner gave the Pi (`null`: none). */
+/** The switch, the registration (`null`: none made yet), and the name an owner gave the A-Pi (`null`: none). */
 export const Remote = radiusPlugin.document("remote", {
 	schema: obj({ on: bool(), registration: union([Registration, nul()]), name: union([str(), nul()]) }),
 	version: 1,
@@ -129,7 +129,7 @@ const REPORTED_WAIT_MS = 15_000;
 /** This device forwards. */
 const READY: MachineForwards["status"] = { kind: "ready" };
 
-/** This device can't forward: the Pi isn't signed in to Radius. */
+/** This device can't forward: the A-Pi isn't signed in to Radius. */
 const SIGNED_OUT: MachineForwards["status"] = {
 	kind: "unavailable",
 	problem: { message: messages.message("forwardsSignedOut"), details: SIGNED_OUT_FIX },
@@ -187,7 +187,7 @@ export function serveRemote(host: FacetHost<PiRoamPrincipal>): void {
 		});
 		const port = () => runtime.value.listening()?.port;
 		self.contribute(ForwardCarriers, [deviceCarrier({ forwards, store, port, origins: () => origins.value })]);
-		// Who may reach the Pi through Radius now (`ReportedAccess`), mirrored while a link is kept (`mirrorAccess`).
+		// Who may reach the A-Pi through Radius now (`ReportedAccess`), mirrored while a link is kept (`mirrorAccess`).
 		const set = self.writable<AccessSet>(NO_ACCESS);
 		const connects = self.writable<Connects>({ count: 0, server: "" });
 		const reported = self.derive([connects, set], ([told, now]): ReportState => ({ connects: told, set: now }));
@@ -209,7 +209,7 @@ export function serveRemote(host: FacetHost<PiRoamPrincipal>): void {
 		let up: { access: RadiusAccessValue; context: Context; server: string; name: string } | undefined;
 		// One rename at a time, so a later one never lands before an earlier one.
 		let naming = Promise.resolve();
-		/** Sends Radius the Pi's name now if the link is up and Radius has another; a failure waits for the next connect. */
+		/** Sends Radius the A-Pi's name now if the link is up and Radius has another; a failure waits for the next connect. */
 		const tellName = () => {
 			naming = naming.then(async () => {
 				const link = up;
@@ -220,7 +220,7 @@ export function serveRemote(host: FacetHost<PiRoamPrincipal>): void {
 					link.name = now;
 				} catch (error) {
 					if (!link.context.abortSignal?.aborted)
-						reportError("radius: sending the Pi's name", error, link.context);
+						reportError("radius: sending the A-Pi's name", error, link.context);
 				}
 			});
 		};
@@ -255,7 +255,7 @@ export function serveRemote(host: FacetHost<PiRoamPrincipal>): void {
 					if (draft.registration !== null) draft.registration.addresses = { ...named };
 				}, context)
 				.catch((error: unknown) => {
-					if (!context.abortSignal?.aborted) reportError("radius: keeping the Pi's addresses", error, context);
+					if (!context.abortSignal?.aborted) reportError("radius: keeping the A-Pi's addresses", error, context);
 				});
 		};
 		/** Keeps the link of `current` until `context` aborts; a configuration that stops it is reported. */
@@ -317,7 +317,7 @@ export function serveRemote(host: FacetHost<PiRoamPrincipal>): void {
 				}, lifetime)
 				.catch((error: unknown) => {
 					if (!lifetime.abortSignal?.aborted)
-						reportError("radius: following who may reach this Pi", error, lifetime);
+						reportError("radius: following who may reach this A-Pi", error, lifetime);
 				});
 		};
 		self.onLive(async (ctx) => {
@@ -349,11 +349,11 @@ export function serveRemote(host: FacetHost<PiRoamPrincipal>): void {
 					await running;
 				}
 				// Turned off on purpose: Radius lets no one in from now on, sent after the last report of the link (a
-				// failure goes to the log; Radius drops a Pi offline for 30 days anyway).
+				// failure goes to the log; Radius drops an A-Pi offline for 30 days anyway).
 				const registration = remote.value.registration;
 				if (!on.value && seen !== undefined && registration !== null && sameOwner(registration, seen)) {
 					await putAccess(seen, registration.server, NO_ACCESS, ctx).catch((error: unknown) =>
-						reportError("radius: reporting that no one may reach this Pi", error, ctx),
+						reportError("radius: reporting that no one may reach this A-Pi", error, ctx),
 					);
 				}
 			}
@@ -372,7 +372,7 @@ export function serveRemote(host: FacetHost<PiRoamPrincipal>): void {
 					tx.check(() => {
 						lock("remote", from, next, ctx);
 						if (account !== undefined && !sameAccount(access.value, account))
-							throw invalid("args", "radius: the Pi's Radius account changed meanwhile");
+							throw invalid("args", "radius: the A-Pi's Radius account changed meanwhile");
 					});
 				}, ctx);
 				return null;
@@ -392,7 +392,7 @@ export function serveRemote(host: FacetHost<PiRoamPrincipal>): void {
 	});
 }
 
-/** The name Radius gets: the one an owner gave the Pi, else the device's. */
+/** The name Radius gets: the one an owner gave the A-Pi, else the device's. */
 function nameOf({ chosen, device }: RemoteName): string {
 	return chosen ?? device;
 }
@@ -410,7 +410,7 @@ function normalName(given: string): string | null {
 	return clipped === "" ? null : clipped;
 }
 
-/** Tells Radius the Pi's name at `server` (`PUT /v1/servers/<id>/name`); a refusal throws, saying Radius's status. */
+/** Tells Radius the A-Pi's name at `server` (`PUT /v1/servers/<id>/name`); a refusal throws, saying Radius's status. */
 async function putName(access: RadiusAccessValue, server: string, name: string, context: Context): Promise<void> {
 	const bearer = await access.token(context);
 	const path = `/v1/servers/${encodeURIComponent(server)}/name`;
@@ -464,7 +464,7 @@ function sameProblem(a: Problem, b: Problem): boolean {
 }
 
 /**
- * The Pi's relay address for `registration` with its `addresses` at Radius: a copied address starts at the Pi's page in
+ * The A-Pi's relay address for `registration` with its `addresses` at Radius: a copied address starts at the A-Pi's page in
  * the Radius shell, where Radius signs the reader in (its own origin at the relay signs no one in outside the shell),
  * else, with no shell known for the gateway, at that origin.
  */

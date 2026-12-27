@@ -1,4 +1,4 @@
-// This Pi's device id (`device.ts`): made once in the data directory and kept; a missing file or one holding no id
+// This A-Pi's device id (`device.ts`): made once in the data directory and kept; a missing file or one holding no id
 // gets a new one; any other failure to read it fails, so a passing one never replaces a good id.
 
 import assert from "node:assert/strict";
@@ -19,7 +19,7 @@ async function inDir(test: (dir: string) => Promise<void>): Promise<void> {
 	}
 }
 
-describe("this Pi's device id", () => {
+describe("this A-Pi's device id", () => {
 	it("is made once and kept; a file holding no id gets a new one", async () => {
 		await inDir(async (dir) => {
 			const first = await deviceId(dir, context);

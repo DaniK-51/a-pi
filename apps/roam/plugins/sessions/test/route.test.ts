@@ -49,8 +49,8 @@ async function person(name: string, workspace: WorkspaceId): Promise<Extract<PiR
 }
 
 /**
- * A topology with a private session (unshared: rows from above stop there) in Pi: the session, its agent
- * thing, Pi.
+ * A topology with a private session (unshared: rows from above stop there) in A-Pi: the session, its agent
+ * thing, A-Pi.
  */
 async function privateSession() {
 	t = await topology(context, 60_000, "sessions");

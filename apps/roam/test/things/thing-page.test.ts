@@ -556,7 +556,7 @@ describe("a kind's view as thingPage holds it, in a browser", { skip: BROWSER_SK
 	});
 
 	it("shows Not available, naming nothing, when the thing is denied, and draws no view", async () => {
-		// A bell of Pi hidden in Team, for Anna holding Hide there (an Editor): located (`hidden`, let in as if it were
+		// A bell of A-Pi hidden in Team, for Anna holding Hide there (an Editor): located (`hidden`, let in as if it were
 		// shown: her Editor row on the bell), but not available in Team, so its hold there is denied.
 		const bell = await w.bell({ workspace: w.pi });
 		await w.store(async (store, ctx) => {

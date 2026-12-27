@@ -205,7 +205,7 @@ class Run {
 		const plugin: Source = { kind: "plugin", plugin: ids.plugin("test.maker") };
 		for (let i = 0; i < 7; i++)
 			this.persons.push(await this.store.createPerson({ name: `p${i}`, madeBy: plugin }, context));
-		// The machine's owner, the one person with the owner flag (Admin at Pi by the system's row).
+		// The machine's owner, the one person with the owner flag (Admin at A-Pi by the system's row).
 		this.persons.push((await this.store.machineOwner({}, context)).person);
 		for (let i = 0; i < 5; i++) {
 			const managedBy =
@@ -218,12 +218,12 @@ class Run {
 		await this.capCase(pi!.workspace);
 	}
 
-	/** The cap's case, for every seed: the session whose agents see board t0 from Pi, and the board. */
+	/** The cap's case, for every seed: the session whose agents see board t0 from A-Pi, and the board. */
 	cap!: { readonly session: SessionId; readonly board: ThingId };
 
 	/**
 	 * A thing from above, written for every seed (the random writes seldom line it up): session S right below V, its own
-	 * agents Editors there, see board t0 of Pi capped at Participant (rule (c)): Read, Write, Bash.
+	 * agents Editors there, see board t0 of A-Pi capped at Participant (rule (c)): Read, Write, Bash.
 	 */
 	async capCase(pi: WorkspaceId): Promise<void> {
 		const plugin: Source = { kind: "plugin", plugin: ids.plugin("test.maker") };
@@ -440,7 +440,7 @@ async function run(t: TestContext, seed: number, writes: number): Promise<void> 
 	t.after(() => w.close(context));
 	const r = new Run(w, seed, { archiving: true });
 	await r.setUp();
-	// The cap's case, before any random write: the agents of S get Participant's ticks on t0 of Pi, as the reference.
+	// The cap's case, before any random write: the agents of S get Participant's ticks on t0 of A-Pi, as the reference.
 	const agentsOfS: Caller = { kind: "agent", session: r.cap.session };
 	const capped = await watch(w, r.cap.session, agentsOfS);
 	assert.deepEqual(capped.last[r.cap.board]?.ticks, ["bash", "read", "write"]);
@@ -538,7 +538,7 @@ function locksOf(now: PolicyNow): ReadonlyMap<string, KindLock> {
 
 /**
  * Runs seed `seed` with the lamp beside the test kinds: random writes (the seed and other lamps among the things they
- * hide, move, remove and give roles on), while the Pi's own `pi.json` locks the lamp (in force), changes the locked
+ * hide, move, remove and give roles on), while the A-Pi's own `pi.json` locks the lamp (in force), changes the locked
  * value while its conversion is held (gated), and lets it apply again; after every write every watcher and a sample of
  * fresh questions agree with the reference given the locks installed.
  */
@@ -740,7 +740,7 @@ describe("an uninstalled kind's things against the reference", () => {
 		);
 
 	// The kind's ticks, rungs and stacking recorded at its registration answer its things while it is gone.
-	it("keeps the cap: the agents of S keep Participant's ticks on t0 of Pi, as the reference says", async (t) => {
+	it("keeps the cap: the agents of S keep Participant's ticks on t0 of A-Pi, as the reference says", async (t) => {
 		const w = await world(context);
 		t.after(() => w.close(context));
 		const r = new Run(w, 11);
@@ -790,7 +790,7 @@ describe("an uninstalled kind's things against the reference", () => {
 describe("what a change asks", () => {
 	const BY: Source = { kind: "plugin", plugin: ids.plugin("test.maker") };
 
-	/** A world with Ada present in Team and Club (each a workspace under Pi), a board in each. */
+	/** A world with Ada present in Team and Club (each a workspace under A-Pi), a board in each. */
 	async function teamAndClub(w: World) {
 		const store = await w.host.get(ThingsStore, {}, context);
 		const pi = (await store.workspaces.children.page({ parent: NO_PARENT }, 1, context)).items[0]!.workspace;
@@ -825,8 +825,8 @@ describe("what a change asks", () => {
 		const [asks, renames] = [w.count(thingsPlugin.id("world-asks")), w.count(thingsPlugin.id("world-renames"))];
 		await store.rename({ thing: plan, name: "Plan B" }, context);
 		await settle();
-		// Two views patched by key (Team's, Shop's), none computed again; Pi's view shows nothing of it (Ada is not present
-		// in Pi), Club's neither (it doesn't come down there).
+		// Two views patched by key (Team's, Shop's), none computed again; A-Pi's view shows nothing of it (Ada is not present
+		// in A-Pi), Club's neither (it doesn't come down there).
 		assert.deepEqual(
 			[w.count(thingsPlugin.id("world-asks")) - asks, w.count(thingsPlugin.id("world-renames")) - renames],
 			[0, 2],
@@ -1085,7 +1085,7 @@ describe("the World's own mechanics, on its caches", () => {
 			put.role(tx, ids.workspace("later"), { kind: "person", person: ids.person("ada") }, "editor");
 		});
 		assert.deepEqual(Object.keys(heard.at(-1) ?? {}).sort(), ["later", "sketch"]);
-		// Pi's board, through Later: Ada's Editor there capped at Participant (rule (c)).
+		// A-Pi's board, through Later: Ada's Editor there capped at Participant (rule (c)).
 		assert.deepEqual(heard.at(-1)?.sketch?.ticks, ["look", "read", "write"]);
 		// An Editor there, Ada is present with the workspace ticks an Editor has, and may make (the board).
 		assert.deepEqual(heard.at(-1)?.later?.ticks, ["hide", "make", "move", "present", "rename", "request"]);
@@ -1212,7 +1212,7 @@ describe("the World's own mechanics, on its caches", () => {
 		});
 		const before = w.held();
 		const attached = await w.attachGroup(ids.group("kids"), ADA, { advance() {}, end() {} });
-		assert.ok(w.held().roles > 0, "Ada's role at Pi read for the manager check, memoized while held");
+		assert.ok(w.held().roles > 0, "Ada's role at A-Pi read for the manager check, memoized while held");
 		attached?.detach();
 		assert.deepEqual(w.held(), before, "nothing of Ada's held after the detach");
 	});
@@ -1620,7 +1620,7 @@ describe("a lock, as the World follows it", () => {
 		const snapshot = await w.host.registry(PolicySnapshots, context);
 		const pi = (await store.workspaces.children.page({ parent: NO_PARENT }, 1, context)).items[0]!.workspace;
 		let written = 0;
-		/** Writes the Pi's own `pi.json` with `kinds` (a new content each time) and waits for its install. */
+		/** Writes the A-Pi's own `pi.json` with `kinds` (a new content each time) and waits for its install. */
 		const file = async (kinds: object) => {
 			const before = snapshot.value?.compiled.generation ?? 0;
 			await writeFile(join(w.configDir, "pi.json"), JSON.stringify({ kinds, n: ++written }), { mode: 0o600 });
@@ -1637,7 +1637,7 @@ describe("a lock, as the World follows it", () => {
 				(now) => now !== undefined && done(now as PolicyNow),
 				within(what, context),
 			);
-		/** A person made an Editor at Pi. */
+		/** A person made an Editor at A-Pi. */
 		const editorAtPi = async (name: string): Promise<PersonId> => {
 			const person = await store.createPerson({ name, madeBy: LOCK_BY }, context);
 			await store.setRole(
@@ -1649,7 +1649,7 @@ describe("a lock, as the World follows it", () => {
 		return { w, store, snapshot, pi, file, policyUntil, editorAtPi };
 	}
 
-	/** The lamp locked on in the Pi's own `pi.json`. */
+	/** The lamp locked on in the A-Pi's own `pi.json`. */
 	const LOCKED_ON = { [Lamp.name]: { value: { on: true }, lock: true } };
 
 	it("a seed bound after the views at a quiet project were asked: they show it once the lock is in force", async (t) => {

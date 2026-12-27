@@ -6,7 +6,7 @@ import { PublicAddresses } from "@danik-51/a-pi-roam/v1/server";
 import { RELAY_BASE, RelayAddress } from "./contract.ts";
 import { relayAddressPlugin } from "./plugin.ts";
 
-/** Whether the relay reaches this Pi, and where. */
+/** Whether the relay reaches this A-Pi, and where. */
 const Stored = relayAddressPlugin.document("stored", {
 	version: 1,
 	schema: obj({ on: bool(), base: str() }),

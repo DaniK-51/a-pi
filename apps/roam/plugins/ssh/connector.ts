@@ -2,7 +2,7 @@
 // It prepares the host as the server's connection (`SshAccess.prepareServed`), which a carry-over drops once stale.
 // A host that can't be reached now makes it unavailable; the problem is kept for its Settings until a connection
 // works, except one from a connection prepared before the host changed, which is dropped. The host is the whole remote
-// machine from `/`: nothing of Pi's is on it to hide. Its HTTP requests go through `a-pi-env http` on the same
+// machine from `/`: nothing of A-Pi's is on it to hide. Its HTTP requests go through `a-pi-env http` on the same
 // connection (`connectionFetch`). The keeper closes what a connect opened.
 
 import type { Context, FolderPath, Reference } from "@danik-51/a-pi-roam/v1";

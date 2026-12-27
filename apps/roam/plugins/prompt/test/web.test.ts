@@ -2,9 +2,9 @@
 // in their Settings part, where Anna with Edit writes a text in the editor that opens by itself on an empty one, saved
 // as she types ("Saved") and stored (one run, the phone's; the part's rules, a draft kept to its own thing and a
 // reader's view are `instructions-settings.test.tsx`'s, ERNDL-1768). AGENTS.md files made in Team through the add
-// sheet: the make form starts from Pi's switches (the one in effect above), and the thing made has the switches it
-// showed with Anna's turn. Override here on Pi's instructions seen from Team: the make form starts from their text, the
-// copy made in Team holds the text as Anna left it, and Pi's are disabled in Team. Skipped without
+// sheet: the make form starts from A-Pi's switches (the one in effect above), and the thing made has the switches it
+// showed with Anna's turn. Override here on A-Pi's instructions seen from Team: the make form starts from their text, the
+// copy made in Team holds the text as Anna left it, and A-Pi's are disabled in Team. Skipped without
 // `PI_ROAM_BROWSER_TESTS=1` and `CHROMIUM_BIN`.
 
 import assert from "node:assert/strict";
@@ -74,7 +74,7 @@ describe("the prompt plugin's page side", { skip: BROWSER_SKIP }, () => {
 				InstructionsKind,
 			);
 			await prompt.set({ thing: above, text: "Be brief." }, context);
-			// Anna, an Editor of Team, on Pi's instructions as seen from Team: Override here under Edit where it lives.
+			// Anna, an Editor of Team, on A-Pi's instructions as seen from Team: Override here under Edit where it lives.
 			await w.probe("settings-thing", { t: above });
 			await w.shows('[data-things-thing-settings]:not([data-drawing]) [data-things-override="copy"]');
 			await w.page.browser.screenshot(join(SHOTS, "prompt-instructions-override-face.png"));
@@ -106,14 +106,14 @@ describe("the prompt plugin's page side", { skip: BROWSER_SKIP }, () => {
 		}
 	});
 
-	it("starts a new AGENTS.md files thing from the switches above: the add sheet under Pi's keeps Pi's values", async () => {
+	it("starts a new AGENTS.md files thing from the switches above: the add sheet under A-Pi's keeps A-Pi's values", async () => {
 		const w = await pageWorld({ plugins: [THINGS_PROBE], ...LOOKS[0]! });
 		try {
 			const files = await w.page.server.host.get(AgentsFilesStore, {}, context);
 			const one = await w.page.server.host.get(OneThing, { kind: AgentsFilesKind.name }, context);
-			const pi = await until(one.thing, (id) => id !== "", within("Pi's AGENTS.md files", context));
+			const pi = await until(one.thing, (id) => id !== "", within("A-Pi's AGENTS.md files", context));
 			await files.set({ thing: ids.thing(pi, AgentsFilesKind), switches: { workingFolder: false } }, context);
-			// Anna, an Editor of Team, opens the add sheet there: the kind's offer carries Pi's, the one in effect above.
+			// Anna, an Editor of Team, opens the add sheet there: the kind's offer carries A-Pi's, the one in effect above.
 			await w.probe("add");
 			await w.page.browser.click(`[data-things-make="${AgentsFilesKind.name}"]`);
 			const on = (name: string) =>

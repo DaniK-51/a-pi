@@ -20,14 +20,14 @@ const drawn = (selector: string, message = selector) =>
 /** The address of what `selector` matches. */
 const href = (selector: string) => document.querySelector(selector)?.getAttribute("href");
 
-/** Home with no app registered, for the Pi's owner or for Anna, who isn't one, at `viewport`. */
+/** Home with no app registered, for the A-Pi's owner or for Anna, who isn't one, at `viewport`. */
 async function emptyHome(owner: boolean, viewport: Viewport): Promise<ComponentPage> {
 	const page = await componentPage({ as: owner ? "owner" : "viewer", builtIns: CHROME, viewport });
 	page.render(<Root />);
 	return page;
 }
 
-/** A place in the test app's whole-page view, for the Pi's owner or for Anna, who isn't one, at `viewport`. */
+/** A place in the test app's whole-page view, for the A-Pi's owner or for Anna, who isn't one, at `viewport`. */
 async function inWholeView(owner: boolean, viewport: Viewport): Promise<ComponentPage> {
 	const { page } = await chromePage({
 		in: owner ? "owner" : "C",

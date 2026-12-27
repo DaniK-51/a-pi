@@ -3,7 +3,7 @@
 // from connected to connecting draws none of the tools again (the tools stay while it reconnects), and one tool's
 // description changing draws that tool's row alone. Read only (seen from a place below), an Editor sees the status,
 // the tools and the address as a value, nothing to press; a Viewer sees the status and the tools, no field (both moved
-// from `web.test.ts`, ERNDL-1768). One action saves the changed alias and transport. A server kept from this Pi's
+// from `web.test.ts`, ERNDL-1768). One action saves the changed alias and transport. A server kept from this A-Pi's
 // mcp.json shows its address read only with the file's line, its alias and sign-in as any server's; seen read only, no
 // sign-in. A managed server links to the account only while it is visible. A refused transport stays editable without
 // repeating an alias write that already landed. The part in a browser on the real server: `web.test.ts`.
@@ -195,7 +195,7 @@ describe("an MCP server's Settings with Edit", () => {
 	});
 
 	it("picks a program in place on a phone and retries only the refused transport", async () => {
-		// The Pi's owner: only who may use This device runs a program there.
+		// The A-Pi's owner: only who may use This device runs a program there.
 		const { page, at } = await opened({ as: "owner", viewport: PHONE });
 		const folder = await homeFolder("work");
 		page.render(<Part {...at} />);
@@ -265,7 +265,7 @@ describe("an MCP server's Settings with Edit", () => {
 			by: BY,
 		});
 		await gone("[data-mcp-account]");
-		assert.equal((await present("[data-mcp-source]")).textContent, "Address and sign-in: this Pi's Radius account");
+		assert.equal((await present("[data-mcp-source]")).textContent, "Address and sign-in: this A-Pi's Radius account");
 		await present("[data-mcp-tools-open]");
 	});
 
@@ -328,8 +328,8 @@ describe("an MCP server's Settings, read only", () => {
 	});
 });
 
-describe("an MCP server kept from this Pi's mcp.json", () => {
-	/** Kept by the mcp plugin from this Pi's file. */
+describe("an MCP server kept from this A-Pi's mcp.json", () => {
+	/** Kept by the mcp plugin from this A-Pi's file. */
 	const KEPT: KeptFrom = { keeper: "pi.mcp" as PluginName, layer: "pi", file: "mcp.json" };
 
 	it("shows its address read only with the file's line; its alias and sign-in work as for any server", async () => {

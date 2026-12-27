@@ -1,8 +1,8 @@
-// Radius's models in Pi (`radius-models.ts`) as the gateway lists them, on the real server against the stand-in
+// Radius's models in A-Pi (`radius-models.ts`) as the gateway lists them, on the real server against the stand-in
 // Radius (a gateway other than Radius's own, where a-pi-ai ships no Radius models): the list `/v1/config` answers for
 // the sign-in is offered after sign-in, its summaries and definitions with the gateway's base URL, and when it was
 // fetched, its image and classifier models apart from the rows (`ModelDefinitions`' `typed`), each defined; a Refresh shows a model the organization turned on and drops one it turned off; a failed Refresh answers
-// its error and keeps the list; a model Pi Roam can't use or an id listed again is left out of the list saved and
+// its error and keeps the list; a model A-Pi Roam can't use or an id listed again is left out of the list saved and
 // shown, the rest kept; a list none of whose models is usable is a failed check, as is a gateway that doesn't answer
 // within its deadline (a Refresh answers it, a background check reports it); the object's end
 // stops a check waiting at the gateway at once; without a usable sign-in nothing is refreshed and a Refresh is
@@ -34,7 +34,7 @@ import { MODELS_KEY } from "../provider-sync.ts";
 import { type GatewayModel, gatewayModel } from "./radius.ts";
 import { RADIUS_BUILT_INS, type RadiusWorld, radiusWorld } from "./radius-world.ts";
 
-// Each case gets its own Pi: the sign-in and the models it keeps are shared by the whole server.
+// Each case gets its own A-Pi: the sign-in and the models it keeps are shared by the whole server.
 const leaveOut = onlyBuiltIns(...RADIUS_BUILT_INS);
 let w: RadiusWorld;
 let next: TestServer | undefined;
@@ -49,7 +49,7 @@ afterEach(async () => {
 	await w?.close();
 });
 
-/** The one thing of Radius's models in Pi. */
+/** The one thing of Radius's models in A-Pi. */
 function provider() {
 	return thingIdFor(w.pi, RadiusModels, MODELS_KEY);
 }
@@ -184,13 +184,13 @@ describe("the gateway's list", () => {
 	});
 });
 
-/** A model the gateway may list that Pi Roam can't use: its cost is incomplete. */
+/** A model the gateway may list that A-Pi Roam can't use: its cost is incomplete. */
 function withoutCost(id: string): GatewayModel {
 	// Wire input a gateway may send: not a `GatewayModel` the stand-in's type knows.
 	return { ...gatewayModel(id), cost: { input: 1 } } as unknown as GatewayModel;
 }
 
-describe("a model Pi Roam can't use", () => {
+describe("a model A-Pi Roam can't use", () => {
 	for (const [what, models] of [
 		["a model without its cost", [gatewayModel("org-alpha"), withoutCost("org-cheap")]],
 		["an id twice", [gatewayModel("org-alpha"), gatewayModel("org-alpha")]],
@@ -210,7 +210,7 @@ describe("a model Pi Roam can't use", () => {
 	}
 });
 
-describe("a list Pi Roam can't use", () => {
+describe("a list A-Pi Roam can't use", () => {
 	it("is a failed check when none of its models is usable: the list and its time kept, nothing saved", async () => {
 		w.radius.models = [gatewayModel("org-kept")];
 		await w.signIn();

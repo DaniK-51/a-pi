@@ -3,7 +3,7 @@
 //
 // A by-name action (a switch, Check again) moves no name to another folder: it takes the folder holding the name now
 // only when every kind runs that name there, or nowhere, and runs nothing else under the Chord names it would rebuild.
-// Anything else (a renamed or replaced folder, the Pi's own copy appearing over a shared one that runs, or going) is
+// Anything else (a renamed or replaced folder, the A-Pi's own copy appearing over a shared one that runs, or going) is
 // refused `moved`; two folders claiming the name `ambiguous`; a name only a shadowed copy holds `shadowed`. A full
 // Apply delivers each of those.
 

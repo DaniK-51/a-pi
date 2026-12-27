@@ -1,4 +1,4 @@
-// The tally's page parts in a page of a real browser on a real Pi: the goal's field follows the goal another person sets
+// The tally's page parts in a page of a real browser on a real A-Pi: the goal's field follows the goal another person sets
 // once nothing typed is unsent, writes nothing on a focus and blur alone, and writes a value typed back to the goal while
 // the write before is out; the seen mark's hook hands back a refused write's words. Run with
 // `node --conditions=source --import @danik-51/a-pi-roam/v1/testing/register --test ./test/tally-page.test.tsx`.

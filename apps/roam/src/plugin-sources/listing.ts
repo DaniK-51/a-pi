@@ -1,5 +1,5 @@
 // The plugin sources as the base lists them (target §21, "Plugin sources"; base.md "Plugin sources"): one row per
-// source with how it stands (ready, missing, failed for the inputs it was tried with, needs another Pi Roam,
+// source with how it stands (ready, missing, failed for the inputs it was tried with, needs another A-Pi Roam,
 // dependencies changed), the records no layer lists as dropped rows, and the reports of `pi.json`'s entries.
 
 import type { Artifact, EpochMs, PluginName, PluginSourceKey, SourceLayer } from "@danik-51/a-pi-roam/v1";
@@ -12,10 +12,10 @@ import { parseSource, sourceLabel, symlinkName } from "./source.ts";
 /**
  * How a listed source stands now: ready, its folder gone (`missing`), its last staging or submission for these inputs
  * failed (`failed`, in memory: a later attempt for the same inputs waits for Retry, changed inputs or the next start),
- * its copy's Pi Roam peer range not met by this Pi Roam (`needs_pi_roam`, with the Pi Roam that runs), or a folder
+ * its copy's A-Pi Roam peer range not met by this A-Pi Roam (`needs_pi_roam`, with the A-Pi Roam that runs), or a folder
  * source whose dependencies changed (`deps_changed`: the author runs `npm install` in its folder, then Applies, which
  * accepts that install once npm's lockfiles show it; `next: "restart"` where its install top lists `chord.external`
- * packages, which only a restart of Pi loads anew).
+ * packages, which only a restart of A-Pi loads anew).
  */
 export type ListedState =
 	| { readonly kind: "ready" }
@@ -44,7 +44,7 @@ export type ListedSource = {
 	/** The effective request: lossless, secret-free. */
 	readonly request: string;
 	readonly layer: SourceLayer;
-	/** The file listing it (the admin's or the Pi's), and a file entry's `pi.json` generation. */
+	/** The file listing it (the admin's or the A-Pi's), and a file entry's `pi.json` generation. */
 	readonly listedIn: string | null;
 	readonly generation: number | null;
 	readonly shadows: readonly SourceLayer[];
@@ -64,7 +64,7 @@ export type ListedSource = {
 };
 
 /**
- * The effective list, and the Pi file's `updateChecks` (with the file setting it). `starting` until the startup commit
+ * The effective list, and the A-Pi file's `updateChecks` (with the file setting it). `starting` until the startup commit
  * and the sweep are done, then `ready`, a new one at every change.
  */
 export type SourcesListing =
@@ -76,11 +76,11 @@ export type SourcesListing =
 	  };
 
 /**
- * What the rows take besides the list: this Pi Roam, each source's failure, unmet Pi Roam range, the install marks, the
+ * What the rows take besides the list: this A-Pi Roam, each source's failure, unmet A-Pi Roam range, the install marks, the
  * home.
  */
 export type ListingFacts = {
-	/** The Pi Roam that runs, which a `needs_pi_roam` source's range doesn't admit. */
+	/** The A-Pi Roam that runs, which a `needs_pi_roam` source's range doesn't admit. */
 	readonly version: string;
 	readonly failed: ReadonlyMap<PluginSourceKey, Extract<ListedState, { kind: "failed" }>>;
 	readonly needsPiRoam: ReadonlyMap<PluginSourceKey, string>;

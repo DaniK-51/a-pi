@@ -168,7 +168,7 @@ export class SourcesBase {
 		return { kind: "delivered", switched, sources: [], record: null };
 	};
 
-	/** Lists `sources` (ready), with the Pi file's `updateChecks` if given. */
+	/** Lists `sources` (ready), with the A-Pi file's `updateChecks` if given. */
 	list(sources: readonly ListedSource[], updateChecks: { value: boolean; setIn: string } | null = null): void {
 		this.listing.set({ kind: "ready", sources: [...sources], updateChecks });
 	}

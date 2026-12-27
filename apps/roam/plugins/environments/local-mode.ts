@@ -82,7 +82,7 @@ const WINDOWS_NEEDS_DAEMON = `environments: This device on Windows needs a a-pi-
  * mode needs a daemon and there is none.
  */
 export function localMode(daemon: string | undefined, platform: NodeJS.Platform): LocalMode {
-	// A trust boundary: the process's environment, set where the Pi starts.
+	// A trust boundary: the process's environment, set where the A-Pi starts.
 	if (process.env.PI_ROAM_LOCAL_PI_ENV === "1") {
 		if (daemon === undefined) throw new Error(FLAG_NEEDS_DAEMON);
 		return { kind: "a-pi-env", daemon };

@@ -137,7 +137,7 @@ export const catalog = {
 		changedMeanwhile: "Ha cambiado mientras tanto: recarga.",
 		signInAtAddress: "Inicia sesión para su dirección en sus Ajustes.",
 		checkModelId: (model: string) => `El ID del modelo debe ser ${model}.`,
-		keptField: (file: string) => `Definido en ${file} de este Pi: edita el archivo para cambiarlo.`,
+		keptField: (file: string) => `Definido en ${file} de este A-Pi: edita el archivo para cambiarlo.`,
 		keyInFile: (file: string) => `Su clave está definida en ${file}: aquí no se inicia sesión.`,
 		keeperWaiting: "Ahora no se puede cargar su proveedor: se mantiene como estaba.",
 		keptPending: "Su entrada en models.json no está en vigor ahora: consulta `a-pi-roam config check`.",

@@ -1,4 +1,4 @@
-// A Stop of a conversation as Pi Roam makes it (target §9, "Subagents"): counted, then Durable's abort, which stops
+// A Stop of a conversation as A-Pi Roam makes it (target §9, "Subagents"): counted, then Durable's abort, which stops
 // whatever runs then. Durable records no stop on the inputs a stop ends, so a person's Stop
 // (`AgentConversation.abort`), an archive's (the subagents' follower), a blocking compaction's Cancel and server code's
 // (`SessionControl.stop`) count each in the conversation's `StopsDoc` first: whoever reports what a stop ended (a
@@ -47,7 +47,7 @@ import type { OpenHarness } from "@danik-51/a-pi-roam/v1/worker/harness";
 import { messages } from "./messages.ts";
 import { sessionsPlugin } from "./plugin.ts";
 
-/** Each Pi Roam Stop is counted before its abort, with the run it stopped if one ran or failed. */
+/** Each A-Pi Roam Stop is counted before its abort, with the run it stopped if one ran or failed. */
 export const StopsDoc = defineDoc<{
 	count: number;
 	run?: { kind: "submission"; id: SubmissionId } | { kind: "task"; id: TaskId };

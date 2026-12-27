@@ -1,4 +1,4 @@
-// Pi Roam's API v1 for a plugin's tests (`@danik-51/a-pi-roam/v1/testing/register`): loaded first with
+// A-Pi Roam's API v1 for a plugin's tests (`@danik-51/a-pi-roam/v1/testing/register`): loaded first with
 // `node --import @danik-51/a-pi-roam/v1/testing/register --test …`. Node strips types from no file under
 // node_modules, and plugins ship as source, so a test importing another plugin's contract from npm needs this hook. ESM
 // only (a plugin package is `type: module`); CommonJS TypeScript fails in Node's CJS loader whatever a hook answers, so

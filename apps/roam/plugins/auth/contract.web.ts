@@ -25,7 +25,7 @@ export const SignInResume = namedContext<"matching" | "started-here">(authWeb.id
 export type SignInFormProps = {
 	readonly flow: FlowName;
 	readonly name: string;
-	/** The methods this form offers (the Pi's Radius connection: OAuth only); omitted: every method of the flow. */
+	/** The methods this form offers (the A-Pi's Radius connection: OAuth only); omitted: every method of the flow. */
 	readonly methods?: readonly string[];
 	/** The press's words; omitted: "Sign in". */
 	readonly label?: string;
@@ -60,7 +60,7 @@ export type SignInForThing = {
  * The sign-in form (`sign-in-form.tsx`): one flow's sign-in on the person's own page, as rows (the method, the address
  * to open, a question, progress). Nothing starts until the person presses Sign in, which starts their attempt over the
  * page's link (the server reads the page's origin from Chord's admission of it, so a browser sign-in can come back to
- * Pi itself) and, for a browser method, opens the provider's page in a new tab. `SignInResume` controls which matching
+ * A-Pi itself) and, for a browser method, opens the provider's page in a new tab. `SignInResume` controls which matching
  * attempts are shown. Leaving the form while it shows a running attempt cancels that attempt. The form hands the
  * finished attempt's id to `onDone`, for a make or a sign-in again (the credential stays on the server).
  */

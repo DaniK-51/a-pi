@@ -1,6 +1,6 @@
 // The redirect catcher (`redirect-catcher.ts`): which requests it catches by the attempt's browser origin (a loopback
 // flow only on a loopback http origin with a port, an `any` flow there or on https, an `exact` one never, no state
-// never); the address it gives is Pi's callback on that origin; a return matched there resolves the wait with the
+// never); the address it gives is A-Pi's callback on that origin; a return matched there resolves the wait with the
 // address the browser reached, a denial as that address with the denial; the flow's abort or the attempt's end closes
 // it. The matching itself (state, origin, path, once) is `OAuthReturns`' (`oauth-returns.test.ts`).
 
@@ -36,7 +36,7 @@ function back(origin: string, query: string) {
 }
 
 describe("which redirects it catches", () => {
-	it("catches a loopback flow's redirect on a loopback http origin with a port, on Pi's callback there", async () => {
+	it("catches a loopback flow's redirect on a loopback http origin with a port, on A-Pi's callback there", async () => {
 		for (const origin of [LOCAL, "http://localhost:8788"]) {
 			assert.equal((await ask(origin, { type: "loopback" }))?.uri, `${origin}${OAUTH_CALLBACK_PATH}`);
 		}

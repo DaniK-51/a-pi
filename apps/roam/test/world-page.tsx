@@ -16,7 +16,7 @@ import { waitFor } from "@testing-library/dom";
 /** What the case's rows are written by. */
 export const BY = { kind: "plugin", plugin: ids.plugin("pi.testing") } as const;
 
-/** The case's server to make a tree on: Pi, Team below it and the reader with their role there are made already. */
+/** The case's server to make a tree on: A-Pi, Team below it and the reader with their role there are made already. */
 export type Tree = CaseWorld & {
 	/** The things layer as server code: every other write and read (`setSwitch`, `createInvite`, `rolesAt`, …). */
 	readonly things: Remote<TestThings>;

@@ -147,7 +147,7 @@ type Authorization = { needsSignIn: boolean };
 
 /**
  * No ambient credentials: a stored credential resolves only what it stored, never the server's environment variables or
- * files (the Pi's own keys become model providers of their own).
+ * files (the A-Pi's own keys become model providers of their own).
  */
 export const NO_AMBIENT: AuthContext = { env: async () => undefined, fileExists: async () => false };
 

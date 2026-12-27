@@ -66,15 +66,15 @@ export const EncryptedValueStore = secretsPlugin.local("encrypted-value-store", 
 		advance: method(VaultSelectionChange, VaultSelection),
 		registerKey: method(RegisteredVault),
 		/**
-		 * Makes `primary` the primary vault and drops every value of another vault: a restored Pi whose own key is not
-		 * on this machine adopting the new Pi's (a restore's carry-over). The values dropped could never be read here;
+		 * Makes `primary` the primary vault and drops every value of another vault: a restored A-Pi whose own key is not
+		 * on this machine adopting the new A-Pi's (a restore's carry-over). The values dropped could never be read here;
 		 * their things ask to sign in again, as for a missing value. `source`, the restored migration's source whose key
 		 * is here, stays the migration's source with its values, for `finish` to move to `primary`; a selection whose
 		 * source is no longer `source` keeps none.
 		 */
 		adopt: method(obj({ primary: RegisteredVault, source: union([RegisteredVault, nul()]) })),
 		/**
-		 * Ends the migration from source `source` and drops its values: a restored Pi whose backup was taken during a
+		 * Ends the migration from source `source` and drops its values: a restored A-Pi whose backup was taken during a
 		 * migration, the source's key not on this machine (a restore's carry-over); nothing when `source` is not the
 		 * migration's source.
 		 */

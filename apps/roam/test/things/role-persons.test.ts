@@ -56,7 +56,7 @@ const give = (person: PersonId, workspace: WorkspaceId, role: "none" | "viewer",
 	);
 
 /**
- * Waits until the persons with a role at or below `workspace` (Pi by default) are `expected` (sorted here); the
+ * Waits until the persons with a role at or below `workspace` (A-Pi by default) are `expected` (sorted here); the
  * object's value then.
  */
 async function rolePersons(
@@ -121,6 +121,6 @@ describe("the persons with a role", () => {
 		await rolePersons([owner, ada!], "Family: Ada, below it", family);
 		await rolePersons([owner, bob!], "Work: Bob", work);
 		await rolePersons([owner, ada!], "Kids: Ada", kids);
-		await rolePersons([owner, ada!, bob!], "Pi: everyone");
+		await rolePersons([owner, ada!, bob!], "A-Pi: everyone");
 	});
 });

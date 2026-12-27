@@ -156,7 +156,7 @@ export const Things = thingsPlugin.table("things", {
 
 /**
  * The tree: each workspace's own line (a workspace is no thing, target §8): its workspace kind, name, what it opens
- * with (`view`: a view, or an app when `opensApp`; `""`: none), who made it and when; its parent (`""`: Pi, the root),
+ * with (`view`: a view, or an app when `opensApp`; `""`: none), who made it and when; its parent (`""`: A-Pi, the root),
  * whether it is Private (rows from above stop here but Admin's) and whether things from above show here by default, its
  * path from the root as text (each id and a `/`, itself last; `pathOf` reads it as ids): children by parent, a subtree
  * by the text's prefix, one statement rewriting a moved subtree's (`replacePrefix`); its row facts (a
@@ -209,7 +209,7 @@ export const Workspaces = thingsPlugin.table("workspaces", {
 	},
 });
 
-/** Pi's line's `parent`: above the root (Pi is the one line whose parent names no workspace). */
+/** A-Pi's line's `parent`: above the root (A-Pi is the one line whose parent names no workspace). */
 export const NO_PARENT = "" as WorkspaceId;
 
 /** The ids of path text `pathText`, from the root down (each id is followed by a `/`). */

@@ -1,7 +1,7 @@
 // Chat mode in a session's composer (`sessions.md`, "Chat mode"): each person's own choice, per session and device, kept
 // in browser storage (a stored page slot). It is decided once, the first time the person's composer shows the session:
 // on when someone else is here then (`SessionPresence`), off when the person is alone. From then on only the person
-// switches it: someone joining or leaving changes nothing, so a person who was talking to Pi keeps doing so when a
+// switches it: someone joining or leaving changes nothing, so a person who was talking to A-Pi keeps doing so when a
 // second one joins, and whoever joins starts in chat mode.
 
 import { type GroupId, lit, nul, type PersonId, type SessionId, ShareList, union } from "@danik-51/a-pi-roam/v1";
@@ -37,7 +37,7 @@ export function useChatMode(session: SessionId, person: PersonId | undefined): C
 	return useMemo(() => (mode === null ? undefined : { on: mode === "chat", toggle }), [mode, toggle]);
 }
 
-/** A saved chat is waiting for access: keep the draft editable, but don't send it to Pi by default. */
+/** A saved chat is waiting for access: keep the draft editable, but don't send it to A-Pi by default. */
 export const ChatPending = createContext(false);
 
 /**

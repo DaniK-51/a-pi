@@ -1,4 +1,4 @@
-// Processes a crashed server left: Pi's agent and its hosts' master connections each keep their pid in a file under
+// Processes a crashed server left: A-Pi's agent and its hosts' master connections each keep their pid in a file under
 // `<dataDir>/ssh/`, so the next server stops them (an agent alive keeps signing, a master keeps a host signed in). A
 // pid is stopped only while it still runs the program it was written for: a pid the system gave another program since
 // is left alone.

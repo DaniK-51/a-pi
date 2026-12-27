@@ -11,7 +11,7 @@ import { Notice } from "@earendil-works/elanor-react";
 import { waitFor } from "@testing-library/dom";
 import { MessageComposer } from "../composer.tsx";
 
-/** Where the composer is: Pi, no session. */
+/** Where the composer is: A-Pi, no session. */
 let WHERE: { readonly workspace: WorkspaceId };
 
 /** The placing view's header, a notice, one element across renders, as a placing view memoizes it. */

@@ -2,7 +2,7 @@
 // the host shows (`HostedShown` mounts `TargetCommands` in the view's command scope; a host drawing a view itself, the
 // coding app's session frame, renders it there too), so they act on the view the focus is in: the session in the right
 // pane, the thing open on the page. Copy link puts the target's link, absolute (under a framing host's link base, the
-// host's; else at the Pi's public base, `usePublicHref`), on the clipboard, for any target, offered once the page
+// host's; else at the A-Pi's public base, `usePublicHref`), on the clipboard, for any target, offered once the page
 // knows that origin (the menu, open meanwhile, offers it then: it lists the handlers anew at each change). Share…
 // opens the target's Share in its sheet (`ManageDialog`, as the rail's Share… and a row's sheet open it), for a place
 // but Global (its people are the owners' overviews) or a thing;
@@ -11,8 +11,8 @@
 // a menu page of the roles a link may give (the invite sheet's four rungs); a pick makes an invite link with the
 // invite sheet's defaults (unlimited uses, one for an Admin link, which the sheet would warn about; valid a day:
 // `Workspace.invite`, Share's) to the place, or to the thing there, and
-// copies it, absolute (the server's when the Pi has a public address); it has a handler only where the reader may share (the place's Share tick), so it isn't offered
-// to anyone else. Pi Roam has no reset of a link: each invite is a link of its own, shown again and ended by Revoke in
+// copies it, absolute (the server's when the A-Pi has a public address); it has a handler only where the reader may share (the place's Share tick), so it isn't offered
+// to anyone else. A-Pi Roam has no reset of a link: each invite is a link of its own, shown again and ended by Revoke in
 // Share's open links.
 // Copy link and an invite's pick each answer their call's promise (its own action, so one still out never makes the
 // other busy): a refused clipboard write or invite is said in the base's failure notice, as nothing here draws the
@@ -82,7 +82,7 @@ export function TargetCommandsView({ target }: { readonly target: Target }) {
 	const share = hold.kind === "ready" ? hold.held.can.share : undefined;
 	const thing = target.kind === "thing" ? target.thing : undefined;
 	const shared = target.kind === "thing" || (target.kind === "workspace" && target.workspace !== PI_WORKSPACE);
-	// Offered once the Pi's public base is known (`usePublicHref`): before, a link could name the page's local address.
+	// Offered once the A-Pi's public base is known (`usePublicHref`): before, a link could name the page's local address.
 	useCommand(
 		CopyLink,
 		publicHref === undefined

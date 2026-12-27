@@ -319,7 +319,7 @@ export const ReviewComments = vcsPlugin.entry<ReviewCommentsData>("comments");
 export const REVIEW_SWITCHES = ["comments", "comment", "reply", "resolve"] as const;
 
 /**
- * The review tools (`pi.vcs.tools`): one switch per tool, seeded in Pi with every tool on; Use gives the agents those
+ * The review tools (`pi.vcs.tools`): one switch per tool, seeded in A-Pi with every tool on; Use gives the agents those
  * switched on (`toolSwitches`).
  */
 export const ReviewToolsKind = vcsPlugin.thing("tools", toolSwitches(REVIEW_SWITCHES, "Review tools"));

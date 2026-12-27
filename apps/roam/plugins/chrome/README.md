@@ -41,7 +41,7 @@ also gives the page its theme, language and text size.
     translation) under Language and region, and other plugins' rows. An owner also sets Start app under This A-Pi: the
     app everyone lands on by default.
   - **Sign in another device**: a one-time link for you, made as it opens, with Copy and a QR code (the sign-in
-    plugin's); **Make a new link** replaces it. On a A-Pi with no host name the other ways come first (its page in
+    plugin's); **Make a new link** replaces it. On an A-Pi with no host name the other ways come first (its page in
     Radius, adding a host name), and a link for another browser on this device is made only on a press.
   - **Sign-ins**: every browser and device signed in as you, when each was last used; Sign out of any of them.
   - **Sign out** of this browser. Not offered in the desktop apps or the Radius shell, which keep the page signed in.
