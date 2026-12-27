@@ -368,7 +368,7 @@ export function getSelfUpdateUnavailableInstruction(
 	const method = detectInstallMethod();
 	const target = normalizeSelfUpdatePackageTarget(updatePackageTarget);
 	if (method === "bun-binary") {
-		return `Download from: https://pi.dev/releases/latest`;
+		return `Download from: https://github.com/DaniK-51/a-pi/releases/latest`;
 	}
 	const command = getSelfUpdateCommandForMethod(method, packageName, target, npmCommand);
 	// Path-based detection also matches installs that only live under a package manager's directory,
@@ -599,17 +599,18 @@ try {
 	if (err.code !== "ENOENT") throw e;
 }
 
-const piConfigName: string | undefined = pkg.piConfig?.name;
+/** A distribution's piConfig.name, when a distribution renamed the app; the official build has none. */
+export const DISTRIBUTION_NAME: string | undefined = pkg.piConfig?.name;
 export const PACKAGE_NAME: string = pkg.name || "@danik-51/a-pi-coding-agent";
-export const APP_NAME: string = piConfigName || "a-pi";
-export const APP_TITLE: string = piConfigName ? APP_NAME : "π";
+export const APP_NAME: string = DISTRIBUTION_NAME || "a-pi";
+export const APP_TITLE: string = DISTRIBUTION_NAME ? APP_NAME : "π";
 export const CONFIG_DIR_NAME: string = pkg.piConfig?.configDir || ".a-pi";
 export const VERSION: string = pkg.version || "0.0.0";
 
 // e.g., PI_CODING_AGENT_DIR or TAU_CODING_AGENT_DIR. The official build keeps the PI_* names of the documented
 // environment contract (docs/environment-variables.md) whatever APP_NAME shows; a distribution's piConfig.name names
 // its own variables.
-const envPrefix = (piConfigName ?? "PI").toUpperCase();
+const envPrefix = (DISTRIBUTION_NAME ?? "PI").toUpperCase();
 export const ENV_AGENT_DIR = `${envPrefix}_CODING_AGENT_DIR`;
 export const ENV_SESSION_DIR = `${envPrefix}_CODING_AGENT_SESSION_DIR`;
 
