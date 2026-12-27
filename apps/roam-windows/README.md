@@ -359,7 +359,7 @@ packaging, `tools/vm`, CI and the app read (as the macOS app's, its README's "Va
 | App data folder | `%LocalAppData%\Earendil.PiRoamDev` | `%LocalAppData%\Earendil.PiRoam` |
 | App execution alias | `a-pi-roam-dev-app` | `a-pi-roam-app` |
 | Bundle file | `A-Pi-Roam-Dev_<version>.msixbundle` | `A-Pi-Roam_<version>.msixbundle` |
-| dl.earendil.com app and channels ("CI") | `a-pi-roam-windows-dev`: `nightly`, `test` | `a-pi-roam-windows`: `stable` |
+| dl.earendil.com app and channels ("CI") | `pi-roam-windows-dev`: `nightly`, `test` | `pi-roam-windows`: `stable` |
 
 One build serves both: `dotnet publish` knows no variant, `pack.ps1 -Variant` packs it as one, and the running app
 knows its own by its package's `Name` (`Pi.Core/AppVariant.cs`, `A-Pi/AppPackage.cs`); every other package and an
