@@ -1,7 +1,7 @@
 # A-Pi Roam for macOS
 
 The macOS app of A-Pi Roam, `A-Pi Roam.app` (and its dev variant, `A-Pi Roam Dev.app`: "Variants", below): native windows that
-show the page of a A-Pi running on this Mac, or of one of the Radius account the default A-Pi is signed in to, each signed
+show the page of an A-Pi running on this Mac, or of one of the Radius account the default A-Pi is signed in to, each signed
 in as its owner, with the window buttons, Back and Forward, Home and the A-Pi switcher floating over the page and the page
 told where they are (its safe areas); File > New Window opens another, the switcher switches a window to another of this
 Mac's Pis or of the account's. The plan and the decisions are in ERNDL-1084 ("macOS app: skeleton") and, for several
@@ -10,7 +10,7 @@ A-Pi Roam's page needs), Apple Silicon only.
 
 ## Build and run
 
-Start a A-Pi from this checkout (in `apps/roam`, with Node 26.15.1 or newer: `node --conditions=source
+Start an A-Pi from this checkout (in `apps/roam`, with Node 26.15.1 or newer: `node --conditions=source
 --disable-warning=ExperimentalWarning src/bin.ts`), then:
 
 ```sh
@@ -118,7 +118,7 @@ How the tests are written (owner, 2026-11-27 and 2026-11-28; the Windows app fol
 - No test modes: tests use only what a person or the platform has (user defaults, system settings, put back
   afterwards).
 - Tests read what the page shows through accessibility, and use real input.
-- A stand-in A-Pi (`TestPi.swift`) acts as a A-Pi from outside: it answers the command channel, A-Pi Roam's sign-in and the
+- A stand-in A-Pi (`TestPi.swift`) acts as an A-Pi from outside: it answers the command channel, A-Pi Roam's sign-in and the
   page's documents.
 - Measured values are never hardcoded: the bar's height is read from the window.
 - A wait on the test's task (`until`, `Until.swift`) has no deadline of its own: Swift Testing's
@@ -230,7 +230,7 @@ Mac when the person asks for it (owner, ERNDL-1220, reversing "named Pis listed,
 switch off (the menu bar item's switches, "The menu bar item"): one start per A-Pi, an explicit table of its own
 (`LocalPiState.swift`, run by `LocalPi.swift`, one per A-Pi of This Mac by its identity: `LocalPis.swift`) beside the
 window's, which it leaves as it is: that table is shared with the Windows app, and a start is the A-Pi's, which all its
-windows share. A A-Pi of the Radius account is never started by the app; a Debug build starts none (its covers say how to
+windows share. An A-Pi of the Radius account is never started by the app; a Debug build starts none (its covers say how to
 start one with `a-pi-roam`).
 
 - **Where the app runs** is the app's own step at launch, before the start (`AppMove.swift`, `AppLocation.swift`,
@@ -248,7 +248,7 @@ start one with `a-pi-roam`).
   Applications, which the alert says apart. The two variants, of names and bundle ids of their own, move beside each
   other; p2's `A-Pi.app` (`com.earendil.a-pi`) is another app (`AppLocation.move`).
 - **When.** The default A-Pi at launch unless the person left it switched off, and every A-Pi left switched on at a launch
-  at login ("In the background"); any A-Pi of this Mac when the person asks: a pick of a A-Pi that does not run (as the
+  at login ("In the background"); any A-Pi of this Mac when the person asks: a pick of an A-Pi that does not run (as the
   directory last saw it) in a menu of Pis (the switcher, the Dock's menu, the menu bar item), whose window opens at once
   and shows the start's progress, its switch turned on, or the cover's Start A-Pi or Try Again. Never by itself later
   (owner, 2026-12-09: over the socket a stop looks like a crash, and a stop must stay a stop): a window restored on a
@@ -261,14 +261,14 @@ start one with `a-pi-roam`).
   starts share the one copy. It runs in the login shell's environment (`LoginEnvironment.swift`: the agent's tools find
   what the person's Terminal finds), read while the runtime is copied, with the app's home folder as `HOME`, from the
   home folder; its output, which carries an owner link, is never read. The copy is made once per run and shared with the
-  `a-pi-roam` that lists this Mac's Pis (`RuntimeCopies.swift`). `a-pi-roam start` waits for a A-Pi that is starting and
+  `a-pi-roam` that lists this Mac's Pis (`RuntimeCopies.swift`). `a-pi-roam start` waits for an A-Pi that is starting and
   leaves a supervisor that runs in charge. The supervisor has a session of its own, so the A-Pi outlives the app's quit;
-  the app stops a A-Pi when the person switches it off or answers Stop as the app quits (`a-pi-roam [--a-pi <name>] stop`, at
+  the app stops an A-Pi when the person switches it off or answers Stop as the app quits (`a-pi-roam [--a-pi <name>] stop`, at
   most 30 s, after a start or restart under way ended; "In the background", below). Every program it runs is bounded, in
   a process group of its own that a deadline ends whole (`ChildProcess.swift`).
 - **What the window shows.** While it waits for the A-Pi, its cover says the step (moving, setting up, starting); a failed
   start says why (the app's own reasons in its words, details in its log; `a-pi-roam`'s last line as it said it), with Try
-  Again, and Show Log for the log that line names (the app hardcodes no path of the A-Pi's files); a A-Pi that does not
+  Again, and Show Log for the log that line names (the app hardcodes no path of the A-Pi's files); an A-Pi that does not
   answer gets Start A-Pi. A named A-Pi's cover, before any start of it, says what the directory says of it (stopped, with
   Start A-Pi). A start that ended ends the windows' wait for the A-Pi at once (that wait's second counts no more).
 - **A-Pi Roam's own addresses.** The window signs in under A-Pi Roam's prefix (`/_pi-roam/signed-in`, a Radius A-Pi's
@@ -280,7 +280,7 @@ start one with `a-pi-roam`).
 `package-app.sh` runs; it takes the screen, as the UI tests do): launched in a home of its own,
 `/private/tmp/a-pi-roam-app-XXXX` (`CFFIXED_USER_HOME`), whose default A-Pi is the one it starts, the app copies its runtime
 into that home, starts A-Pi Roam from the copy and shows the page; the A-Pi outlives its ⌘Q; the next launch uses it (its log
-says it attached). It prints how long each step took. A second case starts a named A-Pi: a A-Pi `dev` of that home, started
+says it attached). It prints how long each step took. A second case starts a named A-Pi: an A-Pi `dev` of that home, started
 once and stopped, picked in the menu bar item's menu, opens its window at once, starts from the copy and shows its page
 (it prints how long). Both launch the app with the question whether to keep the A-Pi servers running stopped
 (`-askToKeepPiRunning NO`, the arguments domain), so ⌘Q quits at once, the Pis kept running, and nothing registers a
@@ -316,7 +316,7 @@ and plugins in `~/.config/a-pi`, the default A-Pi on 8799. They share the runtim
 (`~/Library/Application Support/A-Pi/runtime/<key>/`): each build is copied under the hash of its manifest, and nothing
 removes a copy but the staging folders of a crashed one, under the copies' lock (`Runtime.swift`), so neither app takes
 away the copy the other's A-Pi runs from (pruning, ERNDL-1385, is to keep every copy a running A-Pi uses). With both apps
-open, a A-Pi runs once: the app that finds it running uses it as it is (its start's `ask`, `LocalPi.swift`), whichever
+open, an A-Pi runs once: the app that finds it running uses it as it is (its start's `ask`, `LocalPi.swift`), whichever
 app or command started it, whatever build it runs from; a stop from either app (its switch, or Stop as it quits) stops
 it for both, and the other's windows wait for it as for any A-Pi that went away. Each app keeps its own user defaults
 (its bundle id's): which Pis it switched on, its windows, its menu bar item.
@@ -506,7 +506,7 @@ read-only disk image, where Sparkle cannot replace the app, yet a failed check c
   **Restart Now** or **Later** (`ServerUpdate.swift`), and both menus have **Restart A-Pi to Update** while one is. A
   restart is the new copy's `a-pi-roam restart --replacing <the server's pid>`, once the copy is made and its Node ran,
   and only if an older build still runs then; one that fails and leaves the old server running leaves the A-Pi outdated,
-  its reason in the app's log. Never offered for a A-Pi Roam the app did not start (the command-line install, a checkout),
+  its reason in the app's log. Never offered for an A-Pi Roam the app did not start (the command-line install, a checkout),
   nor to an older build. Waiting for running commands, the backup and the rollback are ERNDL-1385's.
 - **The reminder:** an update that has waited a week (Sparkle's impatient interval, counted from the moment it became
   ready) brings an alert, "An update is ready. Restart A-Pi Roam to update?", with **Restart to Update** (Return) and
@@ -586,7 +586,7 @@ Each window shows one A-Pi and can be switched to another in place:
     app's runtime copy, a Debug build's checkout), its answer read as wire input; the default A-Pi always listed, the one
     the app starts. Each A-Pi says the Radius server id it registered as: a running A-Pi is asked (the Radius plugin's
     command `radius-status`, `RadiusCommands.swift`), the answer kept per data directory in the user defaults
-    (`radiusServers`) for the A-Pi once it stopped; a A-Pi that says it has none is forgotten, one that cannot say keeps
+    (`radiusServers`) for the A-Pi once it stopped; an A-Pi that says it has none is forgotten, one that cannot say keeps
     what was kept. This source keeps them as it alone knows each A-Pi's data directory and state. A running A-Pi is named
     by the name an owner gave it at Radius (Settings → Radius), from the same answer, else by its local name: never
     by the device's host name Radius has while none is given, nor by Radius's copy of the name, which can't tell the
@@ -594,7 +594,7 @@ Each window shows one A-Pi and can be switched to another in place:
     by its local name: it can't be asked whether it was renamed); an older A-Pi that does not say has none.
   - Radius (`RadiusSource.swift`): the own Pis of the Radius account the default A-Pi is signed in to, asked of the
     default A-Pi (`radius-pis`): the app holds no Radius token. Titled by the account's organization, each A-Pi named by its
-    gateway, organization and server id (`A-Pi.ID.radius`); online running, offline stopped (Radius drops a A-Pi after 30
+    gateway, organization and server id (`A-Pi.ID.radius`); online running, offline stopped (Radius drops an A-Pi after 30
     days offline: the app keeps no time of its own), unknown unknown; an online A-Pi whose page speaks no host bridge (a
     p2 A-Pi) listed but not showable. The Pis other people share with the account follow, from any organization (a person
     without A-Pi of their own at Radius gets these alone): each of its organization (its `A-Pi.ID.radius` carries that
@@ -604,21 +604,21 @@ Each window shows one A-Pi and can be switched to another in place:
     default A-Pi without the Radius commands (an older version of A-Pi Roam). While the default A-Pi does not run or starts,
     it stays loading until its first answer, then keeps its Pis in a failed listing.
 
-  A A-Pi listed by several sources is one A-Pi, shown in the section of the first source that lists it, named as that source
+  An A-Pi listed by several sources is one A-Pi, shown in the section of the first source that lists it, named as that source
   says, its routes each source's in turn. Its state is the first source's, unless that source could not tell (unknown,
-  not answering) and another saw it run: then it runs (This Mac could not ask a A-Pi Radius sees online). A A-Pi This Mac
+  not answering) and another saw it run: then it runs (This Mac could not ask an A-Pi Radius sees online). An A-Pi This Mac
   lists stopped stays stopped while Radius says online: one A-Pi can't be both, so the link is stale, and This Mac's word
-  holds; Radius offline tells nothing (a A-Pi runs offline while its remote access is off). A A-Pi known both on This Mac
+  holds; Radius offline tells nothing (an A-Pi runs offline while its remote access is off). An A-Pi known both on This Mac
   and to Radius is the local A-Pi: one of the account's own Pis (in its organization, not shared with it) whose server id
   a This Mac A-Pi has merges into it, which keeps its name and its switch, its socket its first route and Radius its next,
-  so the account's own Pis in the Radius section are only other machines' (a stale id at worst shows a A-Pi twice until it
+  so the account's own Pis in the Radius section are only other machines' (a stale id at worst shows an A-Pi twice until it
   runs again); `a-pi(id)` of its Radius identity finds the local A-Pi. The server id alone is not enough: Radius keeps one
-  unique only within an organization, so a A-Pi shared with the account from another organization may have the id a This
-  Mac A-Pi registered as in the account's; a A-Pi makes a new id for any other gateway, organization or account (the Radius
+  unique only within an organization, so an A-Pi shared with the account from another organization may have the id a This
+  Mac A-Pi registered as in the account's; an A-Pi makes a new id for any other gateway, organization or account (the Radius
   plugin's `remote.ts`), so the account's own A-Pi with that id is the same registration. This Mac's listing does not know
-  the organization a A-Pi registered in (`radius-status` names the server id alone), so the link is made from Radius's
-  listing: a A-Pi shared with the account is never This Mac's own, also a This Mac A-Pi signed in to another account that
-  shares it with this one, which stays a A-Pi of its own, reached through Radius as a A-Pi shared with this account. A
+  the organization an A-Pi registered in (`radius-status` names the server id alone), so the link is made from Radius's
+  listing: an A-Pi shared with the account is never This Mac's own, also a This Mac A-Pi signed in to another account that
+  shares it with this one, which stays an A-Pi of its own, reached through Radius as an A-Pi shared with this account. A
   window on the local A-Pi's Radius identity (restored, say) takes the local one, its value rewritten, so it opens through
   the socket and its switcher, start, cover and routes are those of the local A-Pi; until Radius lists that identity as
   the account's own (a first restore before Radius answered), it waits as a Radius A-Pi. When the directory refreshes is
@@ -632,11 +632,11 @@ Each window shows one A-Pi and can be switched to another in place:
   it last showed of each A-Pi kept in memory, loaded when it comes back; its title the A-Pi's name, hidden in the bar. A
   page reaches its A-Pi through the connection of the A-Pi's best route (`PiConnection.swift`: the command channel for this
   Mac's Pis, Radius for the account's). The app's open windows (`OpenWindows.swift`, values only) and `openPi`
-  (`OpenPiAction.swift`) open a A-Pi in a new window, or bring forward the window showing it.
+  (`OpenPiAction.swift`) open an A-Pi in a new window, or bring forward the window showing it.
 - **A Radius A-Pi** opens on its Radius origin (`https://<label>.rdtun.com`) through the default A-Pi, which holds the
-  account's sign-in (`RadiusConnection.swift`); the window's table is the one of a A-Pi of this Mac (`WindowState.swift`,
+  account's sign-in (`RadiusConnection.swift`); the window's table is the one of an A-Pi of this Mac (`WindowState.swift`,
   unchanged). Its origin: first the account's Pis (`radius-pis`), as Radius mints a grant and the origin exchanges it
-  for a A-Pi offline too (whose page would then fail and end at the fallback), so only a A-Pi the account lists `online`
+  for an A-Pi offline too (whose page would then fail and end at the fallback), so only an A-Pi the account lists `online`
   goes on; then a grant (`radius-open`, for `/`: the app never loads the grant's path; in the A-Pi's organization unless
   that listing says it is the account's own, which opens without, as older Pis take none, so also for a window restored
   on a shared A-Pi before the directory listed it) exchanged, without its path and as a tab's own load, for the origin's
@@ -644,15 +644,15 @@ Each window shows one A-Pi and can be switched to another in place:
   into the A-Pi's own data store, keyed by its gateway, organization and server id (`PiDataStore.swift`); the grant's
   origin, https (http only on the loopback, for stand-ins), is the A-Pi's. Its sign-in:
   A-Pi Roam's `radius` sign-in on that origin (`/_pi-roam/sign-in/radius/`), posted from `/_pi-roam/signed-in` as an
-  owner link is (`PageSignIn.redeem`), the sign-in kept and reused as for any A-Pi: the owner, or on a A-Pi shared with the
+  owner link is (`PageSignIn.redeem`), the sign-in kept and reused as for any A-Pi: the owner, or on an A-Pi shared with the
   account the person it is shared with, whom the A-Pi signs in by their Radius identity while they have a role there
-  (checked live with a shared A-Pi: its grant exchanged, the sign-in's post answered a token). A A-Pi offline or unknown,
+  (checked live with a shared A-Pi: its grant exchanged, the sign-in's post answered a token). An A-Pi offline or unknown,
   one the account does not list (or another account signed in now), no grant (signed out, A-Pi not offered, no such A-Pi, an
-  older default A-Pi, the default A-Pi not running) or a refused exchange is a A-Pi that does not answer: the window waits,
+  older default A-Pi, the default A-Pi not running) or a refused exchange is an A-Pi that does not answer: the window waits,
   backing off (`PiWait`, the page model's wait: each ask is two requests to Radius), 5 s, then twice as long each time
   up to a minute, from 5 s again once the A-Pi answered; it asks nothing while no one can see the window (the app not
   active, or the window minimized), and asks at once, from 5 s again, as the person turns to it (the window becoming
-  key, the app active, the window back from the Dock). A A-Pi of this Mac is asked every second, seen or not. For the
+  key, the app active, the window back from the Dock). An A-Pi of this Mac is asked every second, seen or not. For the
   page's life the view cookie (12 hours) is renewed with a fresh grant every 6 hours, 5 minutes after a failure, on the
   continuous clock, the page never reloaded; a page whose cookie expired all the same is sent by the origin to the
   gateway's `/a-pi/forward`, which the window cancels and takes as its A-Pi lost (`PiConnection.loss`,
@@ -667,14 +667,14 @@ Each window shows one A-Pi and can be switched to another in place:
 - **The menus**: one SwiftUI view of the Pis (`PiMenuContent.swift`: a section per source, a line while it loads or
   failed, each A-Pi by name and state, the Pis shared with the Radius account in a section of their own after its own,
   "Shared with you"; Sign In to Radius… while the account is signed out, in the person's browser (above); no Radius
-  section while Radius does not offer A-Pi to the account or the default A-Pi has no Radius commands; a A-Pi the app cannot
+  section while Radius does not offer A-Pi to the account or the default A-Pi has no Radius commands; an A-Pi the app cannot
   show disabled, with a line saying so, its item's subtitle) in the switcher (`PiSwitcher.swift`: a toolbar menu after
   the window buttons and Back and Forward and Home, the window's A-Pi checked; the page gets it as the region
   `a-pi-switcher`, its titlebar area after it) and in the Dock's menu (`NSHostingMenu` from the delegate: a pick brings
-  forward a window showing the A-Pi, else opens one). ⌥ held as a A-Pi is picked opens it in a new window, read from the
+  forward a window showing the A-Pi, else opens one). ⌥ held as an A-Pi is picked opens it in a new window, read from the
   pick's own event (`NSApp.currentEvent`). File › New Window ⌘N (`PiCommands.swift`) opens a window on the front
   window's A-Pi. Which menu the view fills is a value of its own (`PiMenuContent.Menu`: the switcher, the Dock), which
-  says how a A-Pi's state shows (`PiMenuLabel.Look`). The switcher shows each A-Pi's dot (`PiStateDot.swift`) before its
+  says how an A-Pi's state shows (`PiMenuLabel.Look`). The switcher shows each A-Pi's dot (`PiStateDot.swift`) before its
   name, solid and told by its colour: green while it runs, also while it starts (then pulsing in the switcher's label,
   steady with Reduce Motion on and in the menu), amber while it does not answer, grey while it is stopped or unknown;
   VoiceOver says its state's words, which tell starting from running. From macOS 27 AppKit hides a menu item's image
@@ -682,7 +682,7 @@ Each window shows one A-Pi and can be switched to another in place:
   icon (measured: without, no dot in any menu). The Dock's menu draws no item's image at all (measured, also asked for):
   it shows each A-Pi's name alone, with its state as a line under it while it does not run ("Starting…", "Not running",
   "Not answering"; none while it runs or its state is not known, nothing being known to say), and its state's words as
-  the item's help, which VoiceOver reads (a tooltip, also for a running A-Pi). A A-Pi the app cannot show runs (Radius knows
+  the item's help, which VoiceOver reads (a tooltip, also for a running A-Pi). An A-Pi the app cannot show runs (Radius knows
   its page only while it is online): its line is the one saying so. The menu bar item's menu is AppKit's, its Pis rows
   of their own ("The menu bar item").
 - **The cover** of a window waiting for a named A-Pi says what the directory says of it (`WindowCover.swift`): starting,
@@ -700,15 +700,15 @@ the id names and opens a fresh page of that A-Pi at the route (design:
 https://radius.earendil.com/artifact/01ma7cvk06epqb5yvrparh4jsq). A link either opens its A-Pi or nothing happens
 (owner).
 
-- **What the person sees**: a link that names a A-Pi brings forward the window already showing that A-Pi, its page made
+- **What the person sees**: a link that names an A-Pi brings forward the window already showing that A-Pi, its page made
   anew at the link's route, or opens a new window at it. Anything else opens no window and shows nothing (no alert, no
   notice), as the link stays open in the browser's tab: Apple's HIG ("Alerts", "Best practices") asks to use alerts
   sparingly and to avoid ones that only inform, and macOS brings the app forward before it sees the URL (Apple's
   "Defining a custom URL scheme for your app": "the system launches your app, if necessary, and brings it to the
   foreground"). With none of the app's windows on screen the app steps back (`NSApp.hide`: macOS activates the app
   before it, the browser); with one on screen, A-Pi stays in front. What happened is logged (`pis`, "link: ").
-- **The costs accepted** (owner): a link to a A-Pi a window shows reloads that window's page, as a switch to another A-Pi
-  makes a page anew, so the page's unsaved state (a draft not sent, a scroll position) is lost; the app opens a A-Pi on
+- **The costs accepted** (owner): a link to an A-Pi a window shows reloads that window's page, as a switch to another A-Pi
+  makes a page anew, so the page's unsaved state (a draft not sent, a scroll position) is lost; the app opens an A-Pi on
   the default A-Pi's answer with no check of its own, so a link to a p2 A-Pi opens a window that cannot show its page; with
   A-Pi's windows on screen, a link that opens nothing leaves A-Pi in front, not the browser; a launch by a link that opens
   nothing leaves the app running with no window, in the Dock (a click there opens the default window, SwiftUI's own
@@ -738,7 +738,7 @@ https://radius.earendil.com/artifact/01ma7cvk06epqb5yvrparh4jsq). A link either 
   and makes one when none takes it, which a link that opens nothing must not; so the window group takes no external
   event (`handlesExternalEvents(matching: [])`, `App/PiApp.swift`), and the delegate's `application(_:open:)` (the
   app's `@NSApplicationDelegateAdaptor`, for the app-level events SwiftUI does not cover) hands the URLs to the link
-  opener (`LinkOpener.swift`). It opens a A-Pi through SwiftUI's `openWindow`, as the menu bar item does
+  opener (`LinkOpener.swift`). It opens an A-Pi through SwiftUI's `openWindow`, as the menu bar item does
   (`OpenPiAction`, `existingOrNew`, the background told first: back into the Dock and forward).
 - **When**: one queue, an `AsyncStream` of the URLs that one task drains, so links are handled one at a time in arrival
   order and the latest wins; a link that failed once a later one had come is superseded and leaves the rest to that
@@ -751,7 +751,7 @@ https://radius.earendil.com/artifact/01ma7cvk06epqb5yvrparh4jsq). A link either 
 - **The answers** (wire input; what each means: `apps/roam/docs/radius-sharing.md`, "Which A-Pi a link opens"): `a-pi`
   (Radius listed that A-Pi for the account just now; the answer names the A-Pi only) opens that A-Pi at once at the link's
   route, by the identity the Radius source lists (`A-Pi.ID.radius`), or the A-Pi of This Mac that registered as it where
-  the directory knows it so; a A-Pi that does not answer, its window says so (its cover). Every other answer
+  the directory knows it so; an A-Pi that does not answer, its window says so (its cover). Every other answer
   (`notClaimed`, also for a route that is no page's, another relay's, `unreachable`, `signedOut`), a default A-Pi that
   does not run, still starts or has no such command, and an answer the app cannot read open nothing: their reason
   (`LinkFailure.swift`, with the relay that answered or why the answer is unreadable) is logged, in one place.
@@ -759,7 +759,7 @@ https://radius.earendil.com/artifact/01ma7cvk06epqb5yvrparh4jsq). A link either 
   it), which a route should not enter: it would come back at every relaunch. So the link's page, its A-Pi and its
   route, waits in the app's open windows under the window's id (`OpenWindows.link(of:)`, a `WindowLink` only that
   window observes, gone with a window that closed first), and the window takes it once (`PiWindow.swift`), only while
-  it shows that A-Pi (or the local identity the A-Pi's Radius identity resolves to): one for a A-Pi the window switched away
+  it shows that A-Pi (or the local identity the A-Pi's Radius identity resolves to): one for an A-Pi the window switched away
   from before taking it is dropped. A page not made yet loads the route first; a page there is made anew at it, as for
   a switch to another A-Pi, the route handed to the new page as it is made (its identity: the A-Pi and the link's page),
   never read from the window's remembered routes, which the page before writes as it goes. Switching back to that A-Pi
@@ -781,9 +781,9 @@ the link's page waiting for its window and taken only for its A-Pi (`OpenWindows
 (`PiWindowTests`), a new one loading the route first, one showing the page making it anew at the route (the route loaded
 first, the page before freed), switching back later loading the route last shown, one switched away before taking it
 dropping it, one taking its A-Pi's local identity late carrying the route. In the UI tests, a deep link of the built app's
-scheme naming a A-Pi id no relay knows, opened with Finder in front: with a window open it opens none and A-Pi stays in
+scheme naming an A-Pi id no relay knows, opened with Finder in front: with a window open it opens none and A-Pi stays in
 front; with none, and launching the app, it opens none and A-Pi steps back, Finder in front again, the launched app
-running on (`testALinkOfNoPi…`, `testALaunchByALinkOfNoPi…`); a link that resolves needs a A-Pi of a Radius account, which
+running on (`testALinkOfNoPi…`, `testALaunchByALinkOfNoPi…`); a link that resolves needs an A-Pi of a Radius account, which
 the UI tests' A-Pi Roam server has not. They open the URL with the app under test's bundle
 (`NSWorkspace.open(_:withApplicationAt:)`): by the scheme alone (`XCUIApplication.open`), Launch Services started a
 second instance of the app, in the person's home (measured); the launch's test then finds the app by its bundle
@@ -807,24 +807,24 @@ Shared with you                          (while others share Pis with the accoun
 Sign Out of Radius
 ─────
 Check for Updates…                       (with an updater; Restart to Update while an update waits)
-                                         (Restart A-Pi to Update while a A-Pi runs an older build than the app's)
+                                         (Restart A-Pi to Update while an A-Pi runs an older build than the app's)
 ─────
 Quit A-Pi Roam                    ⌘Q
 ```
 
 - **The Pis** are rows (`PiMenuRow.swift`), laid out as Wi-Fi's networks: one height for every row (32 pt, Wi-Fi's), the
   A-Pi's name (a running A-Pi of This Mac's the one an owner gave it at Radius, if any: "Several Pis") where the menu's
-  titles start, using the row's whole width (checked on screen with long names), and at the trailing side, for a A-Pi of
+  titles start, using the row's whole width (checked on screen with long names), and at the trailing side, for an A-Pi of
   This Mac, a switch, on while the A-Pi runs, starts or does not answer. No words of the state after the name (owner,
   2026-12-18): while the app's start or stop runs, the switch is disabled, showing where it goes; the state is the row's
-  VoiceOver value and its help ("Starting", "Stopping", else the state's words). Only a A-Pi the app cannot show has a
-  line, saying why its row is disabled. A A-Pi that cannot open is a disabled item, its row greyed in AppKit's colour of a
+  VoiceOver value and its help ("Starting", "Stopping", else the state's words). Only an A-Pi the app cannot show has a
+  line, saying why its row is disabled. An A-Pi that cannot open is a disabled item, its row greyed in AppKit's colour of a
   disabled item's title (`disabledControlTextColor`; compared on screen on macOS 27: the same in light mode, within 4 %
-  in dark mode), highlighted and opened by no one and skipped by the arrow keys (measured): a A-Pi the app cannot show,
+  in dark mode), highlighted and opened by no one and skipped by the arrow keys (measured): an A-Pi the app cannot show,
   and a Radius A-Pi offline (stopped, with no switch), which VoiceOver calls offline. The Dock's menu, which has no
   switches, keeps its line under the name ("Not running" too). A click on a row (on its name, not the switch's area), or
   Return while it is highlighted, brings forward the window showing the A-Pi, else opens one, the app brought forward (a
-  click in the menu bar does not activate it) and back into the Dock from the background; ⌥ opens a new window; a A-Pi of
+  click in the menu bar does not activate it) and back into the Dock from the background; ⌥ opens a new window; an A-Pi of
   this Mac that does not run is switched on. The switch on starts the A-Pi as such a pick does, off stops it (`a-pi-roam
   [--a-pi <name>] stop`), the choice remembered ("In the background"), and does nothing else: no window opens or comes
   forward, the app is not activated, the Dock stays as it is, and the menu stays open, as Wi-Fi's does after its switch
@@ -875,7 +875,7 @@ The person decides whether the item is there: a ⌘-drag out of the menu bar rem
 AppKit then sets `isVisible` to false), **Show in Menu Bar** in the app menu brings it back. Both go through the user
 default `showsMenuBarItem` (on by default), which the item follows; `autosaveName` keeps its place. Every item is also
 elsewhere (HIG: the system may hide the item, people may remove it): the Pis in the switcher and the Dock's menu (a
-pick there switches a A-Pi on; off is `a-pi-roam [--a-pi <name>] stop` in Terminal, or Stop as the app quits), the sign-in in
+pick there switches an A-Pi on; off is `a-pi-roam [--a-pi <name>] stop` in Terminal, or Stop as the app quits), the sign-in in
 the default A-Pi's Settings → Radius, the rest in the app menu (`AppCommands.swift`, `UpdateCommands.swift`), whose Quit
 A-Pi Roam is the app's own (SwiftUI's has no Quit and Keep Windows to keep: measured).
 
@@ -944,7 +944,7 @@ Safari's: one group of two buttons (`PageHistory.swift`, with the History menu; 
 history inside its A-Pi, the person's Back that a browser's button gives, which A-Pi Roam's page already follows (an open
 sheet closes first): WebKit's back-forward list, one item at a time as WebKit's own Back, but only to a page of the A-Pi
 on its origin now (`PageRoute.isPage`, `PiWindowModel.step`, `go`). Every sign-in leaves `/_pi-roam/signed-in` in the
-list, which never says `ready`: Back stops there, as what lies behind is a sign-in before's (a A-Pi started again on
+list, which never says `ready`: Back stops there, as what lies behind is a sign-in before's (an A-Pi started again on
 another port, or a signed-out document that WebKit's back-forward cache would bring back still signed out). Only while
 the page is shown: covered (signing in, signed out, the fallback, a new document loading after a Back across documents)
 both are disabled. A window switched to another A-Pi starts its page, and its history, anew: Back never switches A-Pi.
@@ -1031,10 +1031,10 @@ to an address of the A-Pi that answers a file to save (`Content-Disposition: att
 ## Known limits
 
 - A page switched away from ends with its requests to its A-Pi, each bounded: within 5 s. A silent A-Pi keeps a model and an
-  empty page that long; a A-Pi that answers its socket but not HTTP keeps its small sign-in page's process (about 30 MB)
-  that long. One waiting for another window's sign-in goes at once: the windows of a A-Pi share one sign-in in flight
+  empty page that long; an A-Pi that answers its socket but not HTTP keeps its small sign-in page's process (about 30 MB)
+  that long. One waiting for another window's sign-in goes at once: the windows of an A-Pi share one sign-in in flight
   (`SignInGroup.swift`); the page that posts it stays until its post ends.
-- A A-Pi picked in a menu starts when the directory last saw it stopped, not answering or unknown: one stopped in
+- An A-Pi picked in a menu starts when the directory last saw it stopped, not answering or unknown: one stopped in
   Terminal since its last refresh opens on a cover with Start A-Pi. A switch turned off, and the Stop answer, stop the
   A-Pi whoever started it (`a-pi-roam stop`, Terminal's `a-pi-roam start` too); the Stop answer stops the Pis on as the
   directory last saw them, so one started in Terminal since its last refresh runs on.
@@ -1047,18 +1047,18 @@ to an address of the A-Pi that answers a file to save (`Content-Disposition: att
   0.2 s, measured), until the launch's end takes it away.
 - A Radius A-Pi's cover says only what the directory knew at its last refresh: one that came online shows once the
   window's next ask (within a minute, at once as the person turns to the window) opens it.
-- The directory knows a A-Pi changed only at its refreshes (the app becoming active, a menu opening, its own start, a
-  window whose A-Pi stopped answering): a A-Pi started or stopped in Terminal while the app stays in front shows at the
+- The directory knows an A-Pi changed only at its refreshes (the app becoming active, a menu opening, its own start, a
+  window whose A-Pi stopped answering): an A-Pi started or stopped in Terminal while the app stays in front shows at the
   next of them.
 
-- The app reaches a A-Pi whose socket path (`<data directory>/server.sock`) is at most 252 bytes, the longest a socket
+- The app reaches an A-Pi whose socket path (`<data directory>/server.sock`) is at most 252 bytes, the longest a socket
   address on macOS holds (`LocalSocket.swift`); A-Pi Roam binds a longer one through a short link, which the app does not
-  use (`packages/env/docs/paths.md`, "Short links for long socket paths"), and waits for that A-Pi as for none. A A-Pi in
+  use (`packages/env/docs/paths.md`, "Short links for long socket paths"), and waits for that A-Pi as for none. An A-Pi in
   `/Users/<user>/Library/Application Support/A-Pi/pis/<name>` stays within it while `<user>` and `<name>` take 197
   bytes or fewer together.
 - The cover stays until the page says `ready` to the latest `hello` the app sent it (ERNDL-1474, the host bridge's
   spec), showing the window's state as a debug line (`WindowState.swift`; with a loading indicator on the way to the
-  page), so the window never shows the page by itself when that never comes: a A-Pi without the host bridge plugin or
+  page), so the window never shows the page by itself when that never comes: an A-Pi without the host bridge plugin or
   with one of another version, a server error page, a page whose bridge plugin was removed. After 8 s the cover offers
   Reload and Show anyway (ERNDL-1185, "Recovery"). A crashed page is reloaded once and a lost A-Pi waited for once; a
   second failure before a page is shown leaves the fallback on the cover, saying what happened, with Reload (and Show
@@ -1095,7 +1095,7 @@ to an address of the A-Pi that answers a file to save (`Content-Disposition: att
   `DeepLink.swift`, `LinkFailure.swift`, `PiLookUp.swift`, `Runtime.swift`, `AppLocation.swift`, `Relaunch.swift`,
   `UpdateMachine.swift`, `Logger+A-Pi.swift`) import no AppKit, WebKit, SwiftUI or Sparkle and stay nonisolated, a rule
   reviews hold. Two import no UI either but are `@MainActor`, the window's actor: `PageModel.swift` (the window's table
-  run over a `PageView`: what the window does, testable without WebKit) and `SignInGroup.swift` (a A-Pi's windows signing
+  run over a `PageView`: what the window does, testable without WebKit) and `SignInGroup.swift` (an A-Pi's windows signing
   in); their run's tasks call back into them, which a nonisolated class could not. `PageHost.swift` is the WebKit side
   of the page (the `WebPage`, its navigations mapped to `PageModel`'s events), and `PiWindowModel.swift` composes the
   two and follows the window. The window's states (`WindowState.swift`) are ERNDL-1474's "The window's states" with

@@ -133,6 +133,6 @@ If `export` colors are omitted, A-Pi derives HTML page and panel backgrounds fro
 
 Place a project theme in `.a-pi/themes/`. Project themes load only after [project trust](security.md#understand-project-trust) is granted.
 
-You can also load theme files and directories through the `themes` setting or distribute them in a A-Pi package. See [Configuration](configuration.md), [Settings](settings.md#resources), and [A-Pi Packages](packages.md).
+You can also load theme files and directories through the `themes` setting or distribute them in an A-Pi package. See [Configuration](configuration.md), [Settings](settings.md#resources), and [A-Pi Packages](packages.md).
 
 Each loaded theme must have a unique name. A-Pi reports duplicate names as resource collisions.

@@ -203,7 +203,7 @@ A-Pi uses that document instead of discovery and trusts it as configured, so onl
 
 ### Send a provider token instead of OAuth
 
-For a server that accepts the credential of a A-Pi [provider](providers.md) — one you sign into with `/login` or configure a key for — set `auth` instead of configuring OAuth:
+For a server that accepts the credential of an A-Pi [provider](providers.md) — one you sign into with `/login` or configure a key for — set `auth` instead of configuring OAuth:
 
 ```json
 {

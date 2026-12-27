@@ -52,7 +52,7 @@ on `github.com/DaniK-51/a-pi`.
 - Risks from working in untrusted repositories
 - Risks from installing untrusted extensions, skills, packages, or tools
 - Isuses caused by non trustworthy MITM proxies
-- Public internet exposure of a A-Pi installation
+- Public internet exposure of an A-Pi installation
 - Prompt injection attacks
 - Exposed secrets that are third-party/user-controlled credentials
 - Reports requiring the ability to create, modify, delete, or replace files,

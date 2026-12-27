@@ -5737,7 +5737,7 @@ Refines "References share one wire hold".
   leaves out do not ask for discovery, and hold or claim no name in a stack (a broken repository's claim covers only
   the selected names in it). A file copied from one is still a tracked input. No change to builds or the cache.
 
-## Roots in a stack: a A-Pi's own plugins over the shared ones (ERNDL-1839, 2026-12-15; the owner approved it)
+## Roots in a stack: an A-Pi's own plugins over the shared ones (ERNDL-1839, 2026-12-15; the owner approved it)
 
 - **Problem:** every A-Pi lists two owner roots after the built-ins, its own (`~/.config/a-pi/server/dev/plugins`) and the
   family's shared one (`~/.config/a-pi/plugins`). Of two copies of `acme-polls`, the A-Pi's own should win, as skills and
@@ -5772,7 +5772,7 @@ Refines "References share one wire hold".
   - **What is installed, per physical plugin:** kept by name with the directory, packaged or not. Another directory
     under a name (a link flipped to a fresh copy, another copy winning in a stack, both ways) counts its package as
     installed as found, or none; the same directory with a first `package.json` asks for an install as before; an
-    install that ends writes only where the record's directory is the one it ran in. Without it, removing a A-Pi's own
+    install that ends writes only where the record's directory is the one it ran in. Without it, removing an A-Pi's own
     unpackaged copy left the shared packaged one asking for an install, and every updated source would show "Needs
     install".
 - **Rejected:** a tagged duplicate problem (`{ kind: "duplicate", name, winner }`) with the app's selection hiding

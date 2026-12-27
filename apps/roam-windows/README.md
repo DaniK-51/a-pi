@@ -1,7 +1,7 @@
 # A-Pi Roam for Windows
 
 The Windows app of A-Pi Roam, named A-Pi Roam (its window's title, its package's display name; the program stays `A-Pi.exe`),
-and its dev variant, A-Pi Roam Dev ("Variants", below): a native window that shows a A-Pi's page, with the system's caption
+and its dev variant, A-Pi Roam Dev ("Variants", below): a native window that shows an A-Pi's page, with the system's caption
 buttons floating over the page and the page told where they are (its safe areas). The plan and the decisions are in
 ERNDL-1085 ("Windows app: skeleton"); it parallels the macOS app (`apps/roam-mac`, ERNDL-1084). C# with WinUI 3
 (Windows App SDK 2.7) and WebView2, unpackaged and self-contained, Windows 11 on x64 and ARM64, Release builds with
@@ -126,7 +126,7 @@ How the tests are written (owner, 2026-11-27 and 2026-11-28; the macOS app follo
 - Tests read what the page shows through its DevTools (opened by WebView2's own variable, never by the app) and the
   window, its cover and its buttons through UI Automation; input is real (`SendInput`), and where the window drags comes
   from Windows' own hit test (`WM_NCHITTEST`).
-- A stand-in A-Pi acts as a A-Pi from outside: it answers the channel and serves the host bridge's shared stand-in pages
+- A stand-in A-Pi acts as an A-Pi from outside: it answers the channel and serves the host bridge's shared stand-in pages
   (`A-Pi/StandInChannel.cs`). The channel to a remote A-Pi takes its place (ERNDL-1088, ERNDL-1227).
 - The flash test reads the window from the screen from the moment it appears, light and dark, every 25 to 40 ms; it
   catches more under QEMU than with a GPU.
@@ -147,7 +147,7 @@ How the tests are written (owner, 2026-11-27 and 2026-11-28; the macOS app follo
   sign-in's scripts and how DevTools runs them (`PageSignIn.cs`, `PageScript.cs`), and the model of the page driven with
   WebView2's events in their orders (the sign-in: its channel, the sign-in kept checked and reused, an owner link
   redeemed when none is kept or it is refused, a page's `signedOut` from a document of the A-Pi there, told by number; the
-  page's messages, a document a replaced navigation left, a A-Pi lost and waited for once, a failed script (a fresh
+  page's messages, a document a replaced navigation left, an A-Pi lost and waited for once, a failed script (a fresh
   `hello`, never a sign-in; only a script sent since the latest `hello` counts, and only that `hello` delivered ends its
   retry), a refused load as a lost A-Pi, the page's process ended (reloaded in place, the route loaded while the sign-in's
   document is still there), the browser gone before or after a failure (the table handed to the next web view, or the
@@ -167,7 +167,7 @@ How the tests are written (owner, 2026-11-27 and 2026-11-28; the macOS app follo
   - a frame inside the page gets none of the app's messages and what it posts changes nothing;
   - a reloaded document stays covered until it said ready to its own `hello` (its answers held back and given through
     DevTools, also with the number before and 0); a reload on a route of the page's own shows the page there again (the
-    stand-in serves its page for any path, as a A-Pi does); a covered page gets no key, and gets the keyboard back once
+    stand-in serves its page for any path, as an A-Pi does); a covered page gets no key, and gets the keyboard back once
     shown; a page shown at launch hears its window `focus` only once it is inert no more (`FocusTests.cs`); the window
     and its cover follow the page's appearance; after the page's process ended the window reloads the page in place on
     its route (no sign-in, its numbers going on); after WebView2's browser process ended a new web view loads the route
@@ -594,7 +594,7 @@ before the variants (`Earendil.PiDev`), which read its feed and get no update to
   whose browser process ends at each start is made anew only when the window needs it (the person's Reload or Sign in,
   the load once measured), so it waits for the person rather than looping (ERNDL-1185).
 - WebView2's browser writes the page's storage to disk on a delay: when it ends, a sign-in kept in the seconds before
-  may be lost with it (measured: 1 run of 2 right after launch). A A-Pi's page that checks its own sign-in then holds none
+  may be lost with it (measured: 1 run of 2 right after launch). An A-Pi's page that checks its own sign-in then holds none
   and says so (`signedOut`), and the person's Sign in redeems a new owner link (the stand-in, which serves its page by
   the sign-ins it gave, shows its page all the same).
 - A script under way as the page's process ends ends after WebView2 said so (`ProcessFailed`), as one that ran
@@ -654,7 +654,7 @@ before the variants (`Earendil.PiDev`), which read its feed and get no update to
   app's hook into the window's procedure, `FirstFrame.cs` keeps the window cloaked until XAML drew its first frame,
   `FullScreenKey.cs` is F11, `PageCoverView.cs` the cover UI Automation sees, `App.xaml.cs` ends the app with one line
   logged (`App.End`, also for work nobody awaits: `Unawaited` in A-Pi.Core, and work queued on the dispatcher:
-  `Queued.cs`), `PiDataDirectory.cs` a A-Pi's data directory by its real path (the key of a A-Pi on this PC's profile, the
+  `Queued.cs`), `PiDataDirectory.cs` an A-Pi's data directory by its real path (the key of an A-Pi on this PC's profile, the
   stand-in's for now), `StandInChannel.cs` the stand-in A-Pi (its pages: the shared stand-ins, the page and the page
   with no sign-in, linked into `StandIn/` by `A-Pi.csproj`), `AppPackage.cs` the package the app runs from (none
   unpackaged), the variant and the data folder's name it gives, `Updater.cs` the updater's effects with Windows'
@@ -675,7 +675,7 @@ before the variants (`Earendil.PiDev`), which read its feed and get no update to
 - The app's data, WebView2's user data folder among it, is under `%LocalAppData%\<name>\`, the name the package's
   (`AppPackage.cs`): `Earendil.PiRoamDev` for A-Pi Roam Dev (unpackaged builds too), `Earendil.PiRoam` for A-Pi Roam
   ("Variants"). In it each A-Pi has a WebView2 profile of its own
-  (owner, 2026-11-28), named from SHA-256 of `a-pi-roam:<key>`, the key a remote A-Pi's id (ERNDL-1088), a A-Pi on this PC's
+  (owner, 2026-11-28), named from SHA-256 of `a-pi-roam:<key>`, the key a remote A-Pi's id (ERNDL-1088), an A-Pi on this PC's
   data directory's real path in upper case until its id is readable (the stand-in's folder for now, which is in the
   installed package's versioned folder: each packaged version opens a new profile for it), so no A-Pi receives another's
   cookies or reads another's kept sign-in (two Pis on one `127.0.0.1` port at different times share an origin); as the

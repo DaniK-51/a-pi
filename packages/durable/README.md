@@ -1081,7 +1081,7 @@ as `_cf_` in Durable Objects. Changing the prefix does not migrate existing data
 
 Multiple A-Pi storages opened through the Cloudflare adapter with the same storage object automatically share an
 operation queue. To share the database with host tables, create an adapter and use it for both A-Pi and all host queries;
-direct storage calls bypass the queue and may be rolled back with a A-Pi transaction:
+direct storage calls bypass the queue and may be rolled back with an A-Pi transaction:
 
 ```typescript
 const database = new DurableObjectSqliteDatabase(ctx.storage);

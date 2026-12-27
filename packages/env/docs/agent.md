@@ -167,7 +167,7 @@ Radius (`packages/gateway/src/servers/protocol.ts`).
 
 | channel | handling |
 |---|---|
-| `ws`, no `forward`, no `request`, no `public_origin`, the owner (a A-Pi client's channel) | env channel (below) |
+| `ws`, no `forward`, no `request`, no `public_origin`, the owner (an A-Pi client's channel) | env channel (below) |
 | `http` or `ws` with `forward`, the owner or anonymous | forward proxy (below), with its origin checks and visitor limits |
 | `http`, no `forward`, the owner | 404 `text/plain` "This machine runs a-pi-env without A-Pi." |
 | anything else (a browser's WebSocket to the machine's own origin, members, service accounts, anonymous without forward, `stream`) | `connection_close` 1008 |
@@ -254,7 +254,7 @@ what a person allowed it holds for the agent and what it runs. Nothing else diff
 `install` looks for `A-Pi Roam.app`, then `A-Pi Roam Dev.app`, in `~/Applications`, then `/Applications`, and takes the
 first whose `Info.plist` has `PiEnvAgent` (an older app would open its window). It decides only when it writes the
 LaunchAgent: an app installed later is used from the next a-pi-env update or `install --force`, and once the app is
-deleted or moved, the agent doesn't start until `install` runs again, which a A-Pi Roam server does at its start.
+deleted or moved, the agent doesn't start until `install` runs again, which an A-Pi Roam server does at its start.
 
 Login environment (POSIX): a service starts with a bare environment (launchd's PATH is `/usr/bin:/bin:/usr/sbin:/sbin`).
 At startup, before any other thread, the agent runs `$SHELL -l -c 'env -0'` (the shell from `SHELL`, else the password

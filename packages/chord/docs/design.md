@@ -4280,7 +4280,7 @@ Order: the server, then every running worker by the same rules, then the clients
     import rules are that root's), or its requiredness changed (the app's choice, else its root's); a directory plugin
     whose `package.json` has other bytes asks for an install (every plugin using that `package.json`), and one that
     became a single-file plugin loses its install mark (it has no manifest to install from). **Roots in a stack** (`{
-    path, stack }`, ERNDL-1839: a A-Pi's own plugin root over the family's shared one, as skills and prompts take the most
+    path, stack }`, ERNDL-1839: an A-Pi's own plugin root over the family's shared one, as skills and prompts take the most
     specific copy): of the roots of one stack the earlier is more specific, and a plugin whose name an earlier root of
     its stack holds, or claims with a broken folder, is shadowed: listed apart (`shadowed`, with the path of what holds
     the name), no problem, never built. A repository folder that is no plugin (an invalid `package.json` or
