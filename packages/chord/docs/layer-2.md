@@ -18,7 +18,7 @@ publication once, completely, in order. No objects, no storage, no links: L3 (st
 through it, L4 (objects) builds members from it, L6 (links) encodes what it flushes, L9 (registries) composes from it.
 
 Source: `packages/chord/src/next/watch/` (one directory; files by concept). Reused unchanged: Chord's shared
-`src/watch.ts` (the watch-handle types **and implementation**, moved there from Durable's `CommittedWatch` by a a-pi change
+`src/watch.ts` (the watch-handle types **and implementation**, moved there from Durable's `CommittedWatch` by an a-pi change
 first, owner 2026-10-22; Durable uses the same implementation), `src/delta/` (`Op`, `diffRevisions`), `src/context/`,
 `src/json.ts`, and L1's `data` errors (`invalid/reentrant`). Nothing from `next-frozen/`.
 

@@ -288,7 +288,7 @@ export function signInLabels(provider: Provider): SignInLabels {
 	};
 }
 
-/** Answers every prompt of a a-pi-ai login with `answer` (for flows run outside an attempt). */
+/** Answers every prompt of an a-pi-ai login with `answer` (for flows run outside an attempt). */
 export function answering(answer: string) {
 	return async (_prompt: AuthPrompt) => answer;
 }

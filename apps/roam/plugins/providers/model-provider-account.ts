@@ -471,7 +471,7 @@ function compose(
 	let config: ModelsConfig | null = null;
 	if (stored !== undefined) {
 		const entry = entryOf(stored);
-		// A stored configuration that no longer fits pi's entry (a a-pi-ai release changed it) composes nothing.
+		// A stored configuration that no longer fits pi's entry (an a-pi-ai release changed it) composes nothing.
 		if (schemaProblem(entry) !== undefined) {
 			return { ...of, result: { kind: "failed", reason: messages.message("configNoLongerFits") } };
 		}

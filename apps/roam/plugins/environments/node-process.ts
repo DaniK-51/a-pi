@@ -1,4 +1,4 @@
-// A program on This device started by Node itself (`MachineProcess`), for the mode without a a-pi-env daemon.
+// A program on This device started by Node itself (`MachineProcess`), for the mode without an a-pi-env daemon.
 // It keeps the daemon's `process` semantics: no shell, its own process group, killed with that group when it exits (a
 // wrapper such as `npx` that exits leaves nothing running) or is closed. A descendant in a group of its own that keeps
 // the output open holds nothing up: the output is read for a moment after the exit, then let go. The group is signalled

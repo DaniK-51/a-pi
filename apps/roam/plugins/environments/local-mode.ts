@@ -72,10 +72,10 @@ const GET_ONE =
 	"set PI_ROAM_PI_ENV_DAEMONS to a directory laid out as a-pi-env's bin/, or run `npm run build:daemon` in packages/env";
 
 /** Why the flag without a daemon refuses the start. */
-const FLAG_NEEDS_DAEMON = `environments: PI_ROAM_LOCAL_PI_ENV=1 needs a a-pi-env daemon: ${GET_ONE}`;
+const FLAG_NEEDS_DAEMON = `environments: PI_ROAM_LOCAL_PI_ENV=1 needs an a-pi-env daemon: ${GET_ONE}`;
 
 /** Why Windows without a daemon refuses the start. */
-const WINDOWS_NEEDS_DAEMON = `environments: This device on Windows needs a a-pi-env daemon to run commands and programs: ${GET_ONE}`;
+const WINDOWS_NEEDS_DAEMON = `environments: This device on Windows needs an a-pi-env daemon to run commands and programs: ${GET_ONE}`;
 
 /**
  * The mode `PI_ROAM_LOCAL_PI_ENV`, this machine's daemon (`piEnvDaemons().local`) and its platform give; throws where the

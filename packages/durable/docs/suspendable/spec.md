@@ -225,7 +225,7 @@ function defineSignal<S extends object>(definition: {
   /** Unique like a task or document kind; must not contain "/". */
   readonly name: string;
   readonly version: number;
-  /** A a-pi-schema schema of a JSON value; the value type is Static<S>. */
+  /** An a-pi-schema schema of a JSON value; the value type is Static<S>. */
   readonly schema: S;
   /** A value stored by an older version, to the current shape. */
   readonly migrate?: (value: JsonValue, fromVersion: number) => Static<S>;
@@ -1021,7 +1021,7 @@ claude-opus-5-5 against spec.md and the code. Fixed here:
   result.
 - `defineSignal` could not infer its value type, sleeps were typed with records
   while examples passed tokens, and `is()` could not migrate an immutable wake
-  (all three): `defineSignal<S extends object>` over a a-pi-schema schema, `SignalKey` is the JSON record,
+  (all three): `defineSignal<S extends object>` over an a-pi-schema schema, `SignalKey` is the JSON record,
   `readSignal()` is the one way to read a value (owner, after the review: the
   wake names the key only, no `token.read()`).
 - `HookApi` lacked `readSignal`, and gates could not tell expired from not yet

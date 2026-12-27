@@ -57,7 +57,7 @@ describe("This device's mode", () => {
 		process.env.PI_ROAM_LOCAL_PI_ENV = "1";
 		assert.throws(
 			() => localMode(undefined, "linux"),
-			/PI_ROAM_LOCAL_PI_ENV=1 needs a a-pi-env daemon.*PI_ROAM_PI_ENV_DAEMONS.*npm run build:daemon/,
+			/PI_ROAM_LOCAL_PI_ENV=1 needs an a-pi-env daemon.*PI_ROAM_PI_ENV_DAEMONS.*npm run build:daemon/,
 			"the flag without a daemon throws",
 		);
 	});
@@ -66,7 +66,7 @@ describe("This device's mode", () => {
 		delete process.env.PI_ROAM_LOCAL_PI_ENV;
 		assert.throws(
 			() => localMode(undefined, "win32"),
-			/on Windows needs a a-pi-env daemon.*PI_ROAM_PI_ENV_DAEMONS.*npm run build:daemon/,
+			/on Windows needs an a-pi-env daemon.*PI_ROAM_PI_ENV_DAEMONS.*npm run build:daemon/,
 			"Windows without a daemon throws",
 		);
 	});

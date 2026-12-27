@@ -40,7 +40,7 @@ export function modelDefinition(model: AnyModel): JsonValue {
 	return plain(model);
 }
 
-/** `value`, part of a a-pi-ai definition, as JSON (see `modelDefinition`). */
+/** `value`, part of an a-pi-ai definition, as JSON (see `modelDefinition`). */
 function plain(value: unknown): JsonValue {
 	if (Array.isArray(value)) return value.map(plain);
 	// A definition holds JSON's types and `undefined` only (trust boundary: a-pi-ai's provider data).

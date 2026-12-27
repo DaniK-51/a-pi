@@ -3,7 +3,7 @@
 // another flow's own, written for the person, and goes as the flow said it; so does the Google AI Ultra plan's notice of
 // Google's Unpaid Services terms, which Google asks for at sign-in: its words stay a-pi-ai's.
 //
-// A a-pi-ai failure's text may carry what a provider's server answered (a token endpoint's body): for a flow whose
+// An a-pi-ai failure's text may carry what a provider's server answered (a token endpoint's body): for a flow whose
 // failures are a-pi-ai's, only what `publicText` keeps reaches a page, the part its entry matches or, for a failure no
 // entry has, at most its HTTP status. Entries are a-pi-ai's texts whole or patterns anchored on a-pi-ai's own words (except
 // Copilot's, which start with GitHub's status line, of which only the status is kept), whose match never runs past a
@@ -340,7 +340,7 @@ export const FAILURES: readonly FailureRule[] = [
 		detail: "shown",
 		retry: "choose",
 	},
-	// `publicText`'s for a a-pi-ai failure no rule takes, with the status it held.
+	// `publicText`'s for an a-pi-ai failure no rule takes, with the status it held.
 	{
 		said: [/^HTTP [1-5]\d\d$/],
 		as: "failedTo",

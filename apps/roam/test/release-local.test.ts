@@ -112,7 +112,7 @@ describe("the daemons a release carries", () => {
 	const file = (system: string) =>
 		join(`a-pi-env-${system}`, system.startsWith("windows-") ? "a-pi-env.exe" : "a-pi-env");
 
-	/** A a-pi-env package folder of test `t`'s own, its `bin/` holding every system's daemon, runnable. */
+	/** An a-pi-env package folder of test `t`'s own, its `bin/` holding every system's daemon, runnable. */
 	async function envWithDaemons(t: TestContext): Promise<string> {
 		const env = await tempDir(t);
 		for (const system of DAEMON_SYSTEMS) {

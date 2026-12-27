@@ -106,7 +106,7 @@ test_a_release_with_another_key_fails() {
 }
 
 # Signs the fixture app with a payload of scripts/pins/payload-code.txt's files, each a small program of its
-# architecture, and a a-pi-env daemon of Linux, by a copy of the scripts whose pins name that Node, after `$@` changed it
+# architecture, and an a-pi-env daemon of Linux, by a copy of the scripts whose pins name that Node, after `$@` changed it
 # (run in the app's folder).
 sign_payload() {
 	local runtime="$scratch/Pi Roam Dev.app/Contents/Resources/runtime" tree="$scratch/tree" path architecture

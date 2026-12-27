@@ -2008,7 +2008,7 @@ session's logins. No `tool_search` is installed.
   `InternalError: out of memory`, the worker goes on. There is no CPU limit beyond the script's own `timeout_ms`: a
   script without one that computes forever runs until Stop.
 - **The fingerprint:** the heap cap is part of the VM's fingerprint, which Durable records when a script starts. A
-  changed cap, or a a-pi-codemode upgrade that changes its engine or prelude, ends every script a restart interrupted
+  changed cap, or an a-pi-codemode upgrade that changes its engine or prelude, ends every script a restart interrupted
   with "the sandbox changed" instead of resuming it.
 - **Restarts:** a script survives a restart by replay (Durable's journal): it runs again from its start data with the
   results it got before, finished calls are not run again, a call cut off follows its own `replay`.
@@ -2964,7 +2964,7 @@ model has a revision a request binds to.
 `keepThingsFrom`): the A-Pi's own `models.json` (its config folder, `~/.config/a-pi/server/<name>/models.json`, never the
 config family folder) and the device policy's (`/etc/a-pi/models.json`, its drop-ins) in a-pi's format (`ModelsFile`,
 `jsonc`; only that an entry is set is ever shown) each keep one model provider per entry of `providers`, under the id
-its kind and the entry's name derive: an entry named as a a-pi-ai built-in provider (`anthropic`) is a provider of that
+its kind and the entry's name derive: an entry named as an a-pi-ai built-in provider (`anthropic`) is a provider of that
 built-in kind, any other (`ollama`) a compatible endpoint. Each entry is checked whole (`checkConfig`, from a file at
 its layer: a literal key in the device policy's file refused); a refused one is reported, value-free. The machine's
 owner makes them, with no sign-in (the make's `kept`); their declarations go to `KeptDeclarations`, so device policy
@@ -3147,7 +3147,7 @@ attempts and unadopted credentials in memory; it does not make Things or grant a
 flow in `CredentialFlows` (`/v1/server/auth`; named as the kind, `flowOf`): `{ flow, methods, failures?,
 run(interaction, { method, thing, browserOrigin?, target? }, ctx) }`, its methods each with a label (a browser login, a device
 code, an API key), `run` asking and telling the person through `interaction` (a-pi-ai's prompts and events: a question, a
-secret, an address to open, a device code, progress) and answering the credential. A flow over a a-pi-ai provider's own
+secret, an address to open, a device code, progress) and answering the credential. A flow over an a-pi-ai provider's own
 login is `piAiFlow(flow, { oauth?, apiKey?, deviceCode? }, load)` (`/v1/server/providers`: the labels of the methods it
 offers, OAuth first, the provider loaded when a sign-in starts, a-pi-ai's failures), each model provider kind's and the
 A-Pi's Radius sign-in's (the page's form and the `radius-login` command run the same flow). `thing` is the thing this

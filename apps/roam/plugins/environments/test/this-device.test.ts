@@ -273,7 +273,7 @@ describe("a start that needs a daemon and has none", () => {
 			() => undefined,
 			(error: unknown) => error,
 		);
-		assert.match(messagesOf(refused), /PI_ROAM_LOCAL_PI_ENV=1 needs a a-pi-env daemon/, "the server doesn't start");
+		assert.match(messagesOf(refused), /PI_ROAM_LOCAL_PI_ENV=1 needs an a-pi-env daemon/, "the server doesn't start");
 	});
 
 	it(
@@ -286,7 +286,7 @@ describe("a start that needs a daemon and has none", () => {
 				() => undefined,
 				(error: unknown) => error,
 			);
-			assert.match(messagesOf(refused), /on Windows needs a a-pi-env daemon/, "the server doesn't start");
+			assert.match(messagesOf(refused), /on Windows needs an a-pi-env daemon/, "the server doesn't start");
 		},
 	);
 });

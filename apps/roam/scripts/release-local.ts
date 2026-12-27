@@ -119,7 +119,7 @@ function runnable(file: { readonly size: number; readonly mode: number }): boole
 /** A file of a tarball as `npm pack --json` lists it (regular files only). */
 export type PackedFile = { readonly path: string; readonly size: number; readonly mode: number };
 
-/** The daemons a a-pi-env tarball lacks or holds not runnable, by `npm pack`'s list of its files (`files`). */
+/** The daemons an a-pi-env tarball lacks or holds not runnable, by `npm pack`'s list of its files (`files`). */
 export function unpackedDaemons(files: readonly PackedFile[]): string[] {
 	const packed = new Map(files.map((file) => [file.path, file]));
 	return DAEMON_SYSTEMS.map(daemonPath).filter((file) => {

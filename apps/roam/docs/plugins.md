@@ -689,7 +689,7 @@ path nobody placed, and its strict pattern refuses `c:/work/`). Then compare wit
 worker facet: the machine may be Windows under a Linux server. Never `.normalize()` a path. The machine-paths guard
 reports a split or a template join at a separator of a path-named value, a hand-minted `FolderPath` and `node:path`
 where a page or worker loads it; a line that is no machine path says why in a `machine-paths:` comment. A-Pi Roam's own
-code runs it in `npm run check` (`npm run check:machine-paths`); run it on your plugins from a a-pi checkout: `node
+code runs it in `npm run check` (`npm run check:machine-paths`); run it on your plugins from an a-pi checkout: `node
 apps/roam/scripts/check-machine-paths.ts <your plugin root or plugin folder>` (a facet's relative import outside it,
 shared code, is read too). What else protects you: the brand (only `placedFolder` makes a `FolderPath`), the strict
 pattern of every answer and stored location, and the rule above (no `FolderPath` in a request's schema), which no guard

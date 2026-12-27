@@ -556,7 +556,7 @@ validation and copies the v2 kernel added around Delta.
   absent document is a no-op, `tx.draft(…, { tags })` creates a missing document with its tags, existence is read
   outside the transaction. The R12 and R13 patterns are documented in `design.md` (section 9).
 - **R14, checkpoints (owner, 2026-10-19; **refined** by "Slice plan and slice-1 review decisions": required only for persisted documents):** no default, but `checkpointWhen` is required on every document
-  definition, in Chord and in Durable (a a-pi breaking change), so forgetting it is a type error. Durable's task-scoped
+  definition, in Chord and in Durable (an a-pi breaking change), so forgetting it is a type error. Durable's task-scoped
   documents (nested call, codemode run and journal) return false (they retire with their task); the codemode store
   checkpoints after 64 deltas; p2's small settings documents checkpoint on every write, its growing ones after 64.
 - **R15, old calls and migration (owner, 2026-10-19):** as in Durable: running calls keep their old handles until they
@@ -964,7 +964,7 @@ validation and copies the v2 kernel added around Delta.
   started after 150 frames, stop during a running call, a retire with a derive over it, a reload during a routine call,
   GC counts of retained revisions.
 - **W2, W3, watch fixes (owner, 2026-10-21; review round 4):** W2a: retirement is an explicit source event (last frame
-  `[["r", null]]`, then the end `retired`), never inferred from `value === null`; in Chord and in Durable alike (a a-pi
+  `[["r", null]]`, then the end `retired`), never inferred from `value === null`; in Chord and in Durable alike (an a-pi
   change; Durable's `CommittedWatch` stops treating `null` as retirement). W2b: only `routines.on` delivers the
   acquisition value: it calls its handler once with `watch.value` (ops `[["r", value]]`), then starts the watch and
   drains the buffered commits; a direct `watch()`/`start()` user keeps Durable's pattern (use `watch.value` first, then

@@ -1056,7 +1056,7 @@ export const SITES: readonly Site[] = [
 export const OUTSIDE_TEXTS: readonly Pick<Site, "said" | "kind" | "key">[] = [
 	// Node's own text for a request that reached no server.
 	{ said: "fetch failed", kind: "failure", key: "unreachable" },
-	// `publicText`'s for a a-pi-ai failure no rule takes, with the status it held.
+	// `publicText`'s for an a-pi-ai failure no rule takes, with the status it held.
 	{ said: "HTTP 418", kind: "failure", key: "failedTo" },
 ];
 

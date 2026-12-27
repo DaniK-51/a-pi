@@ -1,7 +1,7 @@
 # a-pi-env http
 
 `a-pi-env http` makes HTTP requests from the machine it runs on, for a client on another machine. A client (A-Pi Roam)
-reaches a machine through a a-pi-env connection, but some servers are reachable only from that machine: a server on its
+reaches a machine through an a-pi-env connection, but some servers are reachable only from that machine: a server on its
 `localhost`, or one inside a VPN the machine is on. Through `a-pi-env http`, the client's requests leave from the machine
 and reach those servers as a program running there would.
 

@@ -1,4 +1,4 @@
-// A a-pi-env connection's byte stream through the server's relay, for the server's own connections and a worker's alike.
+// An a-pi-env connection's byte stream through the server's relay, for the server's own connections and a worker's alike.
 // Imports only Node and types, so both facets use it.
 
 import { connect } from "node:net";

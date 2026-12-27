@@ -80,7 +80,7 @@ export type LocalExecutionEnvOptions = ConstructorParameters<typeof NodeExecutio
 };
 
 /**
- * `NodeExecutionEnv` with `listFiles` and `openFileSearch` through a a-pi-env daemon on the same machine, so local and remote environments
+ * `NodeExecutionEnv` with `listFiles` and `openFileSearch` through an a-pi-env daemon on the same machine, so local and remote environments
  * list files with the same code. Everything else is `NodeExecutionEnv`'s. The connection belongs to the caller, who
  * closes it; several environments may share it.
  */

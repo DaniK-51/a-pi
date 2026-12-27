@@ -88,7 +88,7 @@ A file's name says what is in it, and a name never comes back with other bytes: 
 a-pi-env version and the build are in the names. Archives are gzip, not xz: `tar -xzf` works on every system the machine
 mode serves, including Termux and minimal containers, where `tar -J` often does not. An archive has no top folder: the
 Node piece holds `bin/node`, `bin/esbuild` (both `.exe` on Windows), `LICENSE` and, on Linux, the library and its notice;
-a a-pi-env piece `a-pi-env-<system>/a-pi-env` (`a-pi-env.exe` on Windows, still `.tar.gz`: "both" unpacks every system's
+an a-pi-env piece `a-pi-env-<system>/a-pi-env` (`a-pi-env.exe` on Windows, still `.tar.gz`: "both" unpacks every system's
 with `tar`); the A-Pi Roam piece `bin/a-pi-roam` and `node_modules/`, its links dangling until the `sh` installer makes
 the build's `node` and `a-pi-env` links. The archives are
 always made on one runner (Linux x64, the Mac workflow's `build-a-pi-roam`, below); on that runner an archive's bytes
@@ -192,7 +192,7 @@ the same SHA-256 answers `200` with `existing: true` without reading the body. C
 time, and dl stores only new bytes; a pin reused with other bytes is refused with `409`. A publish that wins deletes the
 files its feed does not list once they are older than 30 days, so the pieces the current manifest names stay. Files
 belong to a channel: `stable` stores its own copies of the Node and a-pi-env pieces. Each piece is well below
-the 100 MB a request body may carry (a Node piece about 50 MB, the A-Pi Roam piece 38 MB, a a-pi-env piece 3 MB).
+the 100 MB a request body may carry (a Node piece about 50 MB, the A-Pi Roam piece 38 MB, an a-pi-env piece 3 MB).
 
 ## The build
 

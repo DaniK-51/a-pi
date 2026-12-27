@@ -162,7 +162,7 @@ const OAUTH = "oauth";
 
 /**
  * The A-Pi's Radius sign-in flow, the page's form's and the commands': a-pi-ai's Radius OAuth (by browser or device code),
- * run as providers runs a a-pi-ai login (`piAiFlow`).
+ * run as providers runs an a-pi-ai login (`piAiFlow`).
  */
 export const RADIUS_SIGN_IN = piAiFlow(LOGIN_FLOW, { oauth: messages.message("signIn") }, loadRadius);
 

@@ -1,4 +1,4 @@
-// A a-pi-ai provider's live catalog (`provider-catalog.ts`): a-pi-ai's shipped models with github.com/DaniK-51/a-pi's catalog over them,
+// An a-pi-ai provider's live catalog (`provider-catalog.ts`): a-pi-ai's shipped models with github.com/DaniK-51/a-pi's catalog over them,
 // fetched from the server's catalog origin (a stand-in here: the provider's path, the types and a-pi-ai's version, its
 // User-Agent) when nothing is saved, saved in the cache directory and read from there when the object activates (no
 // fetch while the saved one is fresh), revalidated with its ETag once stale; a catalog github.com/DaniK-51/a-pi no longer has (404) gone

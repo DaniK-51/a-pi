@@ -5,7 +5,7 @@
 // live as a list (an unchanged row kept, a changed one new; why the listing failed, when it did) and removes one; the
 // Radius thing enrolls one for an owner (a code with the install commands). Radius's answers are wire input; signed
 // out, or with a bearer Radius refuses, a request says so in plain words. `RadiusTargets` admits only a session's agent
-// with Work there. With a a-pi-env daemon: withdrawn Work, a deleted machine and a sign-out close the open channels and
+// with Work there. With an a-pi-env daemon: withdrawn Work, a deleted machine and a sign-out close the open channels and
 // refuse the next.
 
 import assert from "node:assert/strict";

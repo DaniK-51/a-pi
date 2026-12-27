@@ -200,7 +200,7 @@ export type MachineConnection = {
 export type MachineConnector = {
 	readonly kind: KindName;
 	/**
-	 * Connects machine `machine`, ready to use (a a-pi-env connection has answered `hello`); rejects when it can't be
+	 * Connects machine `machine`, ready to use (an a-pi-env connection has answered `hello`); rejects when it can't be
 	 * reached now. The keeper calls it, under a context no caller cancels.
 	 */
 	connect(machine: MachineId, context: Context): Promise<MachineConnection>;

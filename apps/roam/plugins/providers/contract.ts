@@ -41,7 +41,7 @@ export { messages } from "./messages.ts";
 export type ModelId = Brand<string, "pi.providers.model">;
 export const ModelId = str<ModelId>();
 
-/** A a-pi-ai provider's id (`anthropic`): what a built-in kind signs in, refreshes and lists models with. */
+/** An a-pi-ai provider's id (`anthropic`): what a built-in kind signs in, refreshes and lists models with. */
 export type ProviderTypeId = Brand<string, "pi.providers.providerType">;
 export const ProviderTypeId = str<ProviderTypeId>();
 

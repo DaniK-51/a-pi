@@ -204,7 +204,7 @@ function eachWithStoreFile(): void {
 	afterEach(() => rm(join(path, ".."), { recursive: true, force: true }));
 }
 
-/** The current owner of the lists: a read, and a save of a a-pi-ai entry checked at `checkedAt` (`SignInList.write`). */
+/** The current owner of the lists: a read, and a save of an a-pi-ai entry checked at `checkedAt` (`SignInList.write`). */
 const NewLists = radiusPlugin.local("models-offered", {
 	version: 1,
 	params: {},

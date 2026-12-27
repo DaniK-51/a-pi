@@ -786,7 +786,7 @@ Under `apps/roam/`:
 | an API name | `target-api.md` §2, `test/entry-points.test.ts`, `test/api.test.ts` |
 | release, worker flags | `src/install.ts`, `test/release/release.test.ts` |
 | what a release loads late (a-pi-ai's OAuth flows, Bedrock) | `src/api/v1/shared/providers.ts`, `test/plugins/probe/late-loads.ts`, `test/release/release.test.ts` |
-| where a a-pi-env daemon comes from | `src/daemons.ts`, `test/daemons.test.ts`, `scripts/release-local.ts` (`missingDaemons`) |
+| where an a-pi-env daemon comes from | `src/daemons.ts`, `test/daemons.test.ts`, `scripts/release-local.ts` (`missingDaemons`) |
 | the harness | `src/api/v1/testing.ts` and `src/api/v1/testing/`, `test/{topology,support,until,copied,mutate,mutations}.ts` |
 | component tests | `src/api/v1/testing-component.ts`, `src/api/v1/testing/in-page/` (`component-page.tsx`, then `stage.ts`, `run-in-page.ts`), `test/component-tests.test.ts` |
 | the page base | [page.md](page.md); `src/web/page.tsx`, `page-facet.ts`; `src/api/v1/web/{route,links,page-history,sheet,popup,viewport,held}.ts` |

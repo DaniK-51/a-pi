@@ -34,7 +34,7 @@ export type SignalDefinition<S extends object> = {
 	readonly name: string;
 	/** Positive integer version of the value shape. */
 	readonly version: number;
-	/** A a-pi-schema schema of a JSON value; the value type is `Static<S>`. */
+	/** An a-pi-schema schema of a JSON value; the value type is `Static<S>`. */
 	readonly schema: S;
 	/** A value stored by an older version, to the current shape. */
 	readonly migrate?: (value: JsonValue, fromVersion: number) => Static<S>;

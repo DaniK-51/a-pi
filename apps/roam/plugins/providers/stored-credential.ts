@@ -1,4 +1,4 @@
-// A a-pi-ai credential in Secrets selected by its owner's store row, and one request's auth from it (`authorizeStored`).
+// An a-pi-ai credential in Secrets selected by its owner's store row, and one request's auth from it (`authorizeStored`).
 // A change counts only while the row still selects the token it was made for. A provider may refuse its old refresh
 // token after rotating it, so a refresh runs under the row's lease (the server host's incarnation), which serializes
 // refreshes across the owner's reloads: a lease of a host that is gone holds nothing; one of the host still running is

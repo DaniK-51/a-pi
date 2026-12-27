@@ -346,7 +346,7 @@ class RemoteTextLineReader implements TextLineReader {
 }
 
 /**
- * An `ExecutionEnv` on another machine, reached through a a-pi-env daemon. Results match `NodeExecutionEnv` running on
+ * An `ExecutionEnv` on another machine, reached through an a-pi-env daemon. Results match `NodeExecutionEnv` running on
  * that machine: the daemon performs the system calls, and this class applies Node's path, error, and result rules.
  */
 export class RemoteExecutionEnv implements ExecutionEnv {

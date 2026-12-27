@@ -1,4 +1,4 @@
-// The chat APIs a a-pi-ai provider streams (`apisOf`), made once per loaded provider: what a built-in kind's custom model
+// The chat APIs an a-pi-ai provider streams (`apisOf`), made once per loaded provider: what a built-in kind's custom model
 // may use (the keeper's and the store's checks) and which request code a model's API goes through (the worker).
 
 import type { Api, Provider } from "@danik-51/a-pi-roam/v1";

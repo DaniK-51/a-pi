@@ -228,7 +228,7 @@ that itself waits for a person. Each is a promise in memory.</p>
 <pre><code><span class="tk-k">function</span> <span class="tk-f">defineSignal</span>&lt;S <span class="tk-k">extends</span> object&gt;(definition: {
   <span class="tk-k">readonly</span> name: string; <span class="tk-c">// unique like a task kind; no "/"</span>
   <span class="tk-k">readonly</span> version: number;
-  <span class="tk-k">readonly</span> schema: S; <span class="tk-c">// a a-pi-schema schema of a JSON value (no bigint(), no bytes()); the value type is Static&lt;S&gt;</span>
+  <span class="tk-k">readonly</span> schema: S; <span class="tk-c">// an a-pi-schema schema of a JSON value (no bigint(), no bytes()); the value type is Static&lt;S&gt;</span>
   <span class="tk-k">readonly</span> migrate?: (value: <span class="tk-t">JsonValue</span>, fromVersion: number) =&gt; <span class="tk-t">Static</span>&lt;S&gt;;
 }): <span class="tk-t">SignalToken</span>&lt;<span class="tk-t">Static</span>&lt;S&gt;&gt;;
 
@@ -881,7 +881,7 @@ format (faux provider, memory storage, printed results), after <code>37-harness-
 </tr>
 <tr>
 <td>signals</td>
-<td><code>defineSignal({ name, version, schema, migrate? })</code> over a a-pi-schema schema; <code>token.key(key)</code></td>
+<td><code>defineSignal({ name, version, schema, migrate? })</code> over an a-pi-schema schema; <code>token.key(key)</code></td>
 </tr>
 <tr>
 <td>delivery</td>

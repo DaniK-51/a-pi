@@ -7,7 +7,7 @@
 // answer, which keeps the models the save left out; a restore shows what a-pi-ai restored, which is the saved list (or
 // its shipped one, for a list of another gateway).
 //
-// Each run (a restore of the saved list, a check of the gateway) gets a a-pi-ai Radius provider of its own: a-pi-ai's
+// Each run (a restore of the saved list, a check of the gateway) gets an a-pi-ai Radius provider of its own: a-pi-ai's
 // provider keeps the last list it published in memory and replaces it only when it restores a saved one or fetched one,
 // so a provider shared across sign-ins would show a new sign-in without a saved list the previous one's models.
 //

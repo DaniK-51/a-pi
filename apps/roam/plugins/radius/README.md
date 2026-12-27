@@ -123,7 +123,7 @@ return await api("mcp__radius"); // what Radius's tools are and how to call them
     is never touched.
   - The agent is read at the start, after each change and at every sync pass (about once a minute); its commands run
     one at a time, each with a time limit. Signing out leaves the agent running with its own grant. Windows has no
-    switch yet (its service, a scheduled task, is not validated), nor has an A-Pi without a a-pi-env daemon for its
+    switch yet (its service, a scheduled task, is not validated), nor has an A-Pi without an a-pi-env daemon for its
     computer.
 - **Port forwards** of This device through Radius need the A-Pi signed in and remote access on (the ports plugin); a
   Radius machine's forwards are its agent's.
