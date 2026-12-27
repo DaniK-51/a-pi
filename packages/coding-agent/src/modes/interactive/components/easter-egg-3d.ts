@@ -24,7 +24,7 @@ import { formatKeyText } from "./keybinding-hints.ts";
  *
  * The pi logo and Armin spin while their blocks play a sliding puzzle. The morph holds the camera still at a
  * three-quarter view while the pi logo's blocks rearrange into the Radius logo (see easter-egg-radius.ts). Its
- * captions decode out of braille dust below the finished logo: "Radius extends your Pi", Radius's features one
+ * captions decode out of braille dust below the finished logo: "Radius extends your A-Pi", Radius's features one
  * at a time, "enter to sign up" unless Radius is already signed in,
  * and last the hint to leave. Where it offers sign-up, Enter or a click anywhere closes the easter egg at once and
  * starts the login, also before the offer shows; elsewhere both leave.
@@ -1579,7 +1579,7 @@ export class EasterEgg3dAnimation implements Component {
 								text: char,
 								color: this.shimmer(index, motion.colors),
 							})),
-							{ text: " extends your Pi", color: text },
+							{ text: " extends your A-Pi", color: text },
 						]),
 					);
 					break;
