@@ -2,7 +2,7 @@
 
 A-Pi packages install and distribute extensions, skills, prompt templates, and themes as one unit. Use a package when a customization should be shared through npm or git, or when several resources belong together.
 
-A package is an ordinary directory or npm package. It can expose conventional resource directories, declare explicit paths under the `a-pi` key in `package.json`, and carry its own runtime dependencies.
+A package is an ordinary directory or npm package. It can expose conventional resource directories, declare explicit paths under the `pi` key in `package.json`, and carry its own runtime dependencies.
 
 ## Install and manage packages
 
@@ -63,8 +63,8 @@ Use an explicit manifest when resources live elsewhere or need filtering:
 ```json
 {
   "name": "my-a-pi-package",
-  "keywords": ["a-pi-package"],
-  "a-pi": {
+  "keywords": ["pi-package"],
+  "pi": {
     "extensions": ["./src/extension.ts"],
     "skills": ["./resources/skills"],
     "prompts": ["./resources/prompts/*.md"],
@@ -75,7 +75,7 @@ Use an explicit manifest when resources live elsewhere or need filtering:
 
 Paths are relative to the package root. Arrays accept glob patterns and exclusions. List dot-prefixed or symlinked resource roots directly when traversal through a glob would not discover them.
 
-The `a-pi-package` keyword makes an npm package eligible for discovery in the [A-Pi package gallery](https://github.com/DaniK-51/a-pi/packages). Optional `pi.image` and `pi.video` fields add gallery previews.
+The `pi-package` keyword makes an npm package eligible for discovery in the [A-Pi package gallery](https://pi.dev/packages). Optional `pi.image` and `pi.video` fields add gallery previews.
 
 ## Show a changelog
 
@@ -89,7 +89,7 @@ By default A-Pi reads `CHANGELOG.md` from the package root. Point `pi.changelogP
 {
   "name": "my-a-pi-package",
   "version": "1.2.0",
-  "a-pi": {
+  "pi": {
     "changelogPath": "./docs/CHANGELOG.md"
   }
 }

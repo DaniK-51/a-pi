@@ -73,7 +73,7 @@ Create `~/.a-pi/agent/extensions/my-extension.ts`:
 import { type ExtensionAPI, isToolCallEventType } from "@danik-51/a-pi-coding-agent";
 import { Type } from "typebox";
 
-export default function (a-pi: ExtensionAPI) {
+export default function (pi: ExtensionAPI) {
   // React to events
   pi.on("session_start", async (_event, ctx) => {
     ctx.ui.notify("Extension loaded!", "info");
@@ -190,7 +190,7 @@ An extension exports a default factory function that receives `ExtensionAPI`. Th
 ```typescript
 import type { ExtensionAPI } from "@danik-51/a-pi-coding-agent";
 
-export default function (a-pi: ExtensionAPI) {
+export default function (pi: ExtensionAPI) {
   // Subscribe to events
   pi.on("event_name", async (event, ctx) => {
     // ctx.ui for user interaction
@@ -219,7 +219,7 @@ Use an async factory for one-time startup work such as fetching remote configura
 ```typescript
 import type { ExtensionAPI } from "@danik-51/a-pi-coding-agent";
 
-export default async function (a-pi: ExtensionAPI) {
+export default async function (pi: ExtensionAPI) {
   const response = await fetch("http://localhost:1234/v1/models");
   const payload = (await response.json()) as {
     data: Array<{
@@ -294,7 +294,7 @@ Defer background resource startup until `session_start` or the command/tool/even
     "zod": "^3.0.0",
     "chalk": "^5.0.0"
   },
-  "a-pi": {
+  "pi": {
     "extensions": ["./src/index.ts"]
   }
 }
@@ -1186,7 +1186,7 @@ Use `CONFIG_DIR_NAME` instead of hardcoding `.a-pi` when constructing project-lo
 import { CONFIG_DIR_NAME, type ExtensionAPI } from "@danik-51/a-pi-coding-agent";
 import { join } from "node:path";
 
-export default function (a-pi: ExtensionAPI) {
+export default function (pi: ExtensionAPI) {
   pi.on("session_start", (_event, ctx) => {
     const projectConfigPath = join(ctx.cwd, CONFIG_DIR_NAME, "my-extension.json");
     // ...
@@ -1378,7 +1378,7 @@ if (result.cancelled) {
 Options:
 - `parentSession`: parent session file to record in the new session header
 - `setup`: mutate the new session's `SessionManager` before `withSession` runs
-- `withSession`: run post-switch work against a fresh replacement-session context. Do not use captured old `a-pi` / command `ctx`; see [Session replacement lifecycle and footguns](#session-replacement-lifecycle-and-footguns).
+- `withSession`: run post-switch work against a fresh replacement-session context. Do not use captured old `pi` / command `ctx`; see [Session replacement lifecycle and footguns](#session-replacement-lifecycle-and-footguns).
 
 ### ctx.fork(entryId, options?)
 
@@ -1404,7 +1404,7 @@ if (cloneResult.cancelled) {
 Options:
 - `position`: `"before"` (default) forks before the selected user message, restoring that prompt into the editor
 - `position`: `"at"` duplicates the active path through the selected entry without restoring editor text
-- `withSession`: run post-switch work against a fresh replacement-session context. Do not use captured old `a-pi` / command `ctx`; see [Session replacement lifecycle and footguns](#session-replacement-lifecycle-and-footguns).
+- `withSession`: run post-switch work against a fresh replacement-session context. Do not use captured old `pi` / command `ctx`; see [Session replacement lifecycle and footguns](#session-replacement-lifecycle-and-footguns).
 
 ### ctx.navigateTree(targetId, options?)
 
@@ -1441,7 +1441,7 @@ if (result.cancelled) {
 ```
 
 Options:
-- `withSession`: run post-switch work against a fresh replacement-session context. Do not use captured old `a-pi` / command `ctx`; see [Session replacement lifecycle and footguns](#session-replacement-lifecycle-and-footguns).
+- `withSession`: run post-switch work against a fresh replacement-session context. Do not use captured old `pi` / command `ctx`; see [Session replacement lifecycle and footguns](#session-replacement-lifecycle-and-footguns).
 
 To discover available sessions, use the static `SessionManager.list()` or `SessionManager.listAll()` methods:
 
@@ -2173,7 +2173,7 @@ Return a copy of the effective settings, with global and project settings merged
 Extensions with state should store it in tool result `details` for proper branching support:
 
 ```typescript
-export default function (a-pi: ExtensionAPI) {
+export default function (pi: ExtensionAPI) {
   let items: string[] = [];
 
   // Reconstruct state from the active branch
@@ -2536,7 +2536,7 @@ See [examples/extensions/truncated-tool.ts](../examples/extensions/truncated-too
 One extension can register multiple tools with shared state:
 
 ```typescript
-export default function (a-pi: ExtensionAPI) {
+export default function (pi: ExtensionAPI) {
   let connection = null;
 
   pi.registerTool({ name: "db_connect", ... });
@@ -2701,7 +2701,7 @@ import { Type } from "typebox";
 
 const SEARCHABLE_TOOL_NAMES = new Set(["lookup_weather", "search_issues"]);
 
-export default function (a-pi: ExtensionAPI) {
+export default function (pi: ExtensionAPI) {
   pi.registerTool({
     name: "lookup_weather",
     label: "Lookup Weather",
@@ -3178,7 +3178,7 @@ class VimEditor extends CustomEditor {
   }
 }
 
-export default function (a-pi: ExtensionAPI) {
+export default function (pi: ExtensionAPI) {
   pi.on("session_start", (_event, ctx) => {
     ctx.ui.setEditorComponent((tui, theme, keybindings) =>
       new VimEditor(tui, theme, keybindings)

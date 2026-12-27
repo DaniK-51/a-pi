@@ -75,7 +75,7 @@ This complete extension shows the custom-component lifecycle: render within the 
 import type { ExtensionAPI } from "@danik-51/a-pi-coding-agent";
 import { truncateToWidth } from "@danik-51/a-pi-tui";
 
-export default function (a-pi: ExtensionAPI) {
+export default function (pi: ExtensionAPI) {
   pi.registerCommand("pick-target", {
     description: "Pick a deployment target",
     handler: async (_args, ctx) => {

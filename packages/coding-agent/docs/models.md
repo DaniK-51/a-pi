@@ -226,7 +226,7 @@ A `models.json` entry with `"type": "classifier"` declares a decision model, and
 
 A-Pi versions before decision and image entries ignore `type`: they read the second entry as a chat model, which replaces the first one.
 
-Every built-in decision and image API works on any provider: `typesafe-system-one`, `cloudflare-workers-ai-system-one`, `openai-decisions`, `llama-cpp-classify`, and `a-pi-decision` for decision models, `openrouter-images`, `openrouter-chat-images`, and `a-pi-image` for image models. A provider's own implementation of an API takes precedence, such as Cloudflare's, which fills in the account ID. An entry on a built-in API of another model type is rejected, such as an entry without `type` on `typesafe-system-one`.
+Every built-in decision and image API works on any provider: `typesafe-system-one`, `cloudflare-workers-ai-system-one`, `openai-decisions`, `llama-cpp-classify`, and `pi-decision` for decision models, `openrouter-images`, `openrouter-chat-images`, and `pi-image` for image models. A provider's own implementation of an API takes precedence, such as Cloudflare's, which fills in the account ID. An entry on a built-in API of another model type is rejected, such as an entry without `type` on `typesafe-system-one`.
 
 `modelOverrides` changes chat models. `imageModelOverrides` and `classifierModelOverrides` change image and decision models, so a chat model and an image model with the same ID, such as OpenRouter's `google/gemini-3-pro-image`, can each be changed:
 
