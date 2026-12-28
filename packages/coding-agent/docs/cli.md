@@ -294,7 +294,7 @@ If a wrapper or another package manager provides A-Pi, set `PI_SELF_UPDATE_COMMA
 export PI_SELF_UPDATE_COMMAND="mise use -g npm:{packageName}@{version}"
 ```
 
-`a-pi update` runs it only when pi.dev has a newer release, replacing `{packageName}`, `{version}`, and `{installSpec}` (`{packageName}@{version}`) with that release. The value is split on spaces. For arguments with spaces, use the `selfUpdateCommand` setting in `~/.a-pi/agent/settings.json` instead, an argv array such as `["nix", "profile", "upgrade", "a-pi"]`.
+`a-pi update` runs it only when the A-Pi GitHub releases (or the npm registry fallback) have a newer release, replacing `{packageName}`, `{version}`, and `{installSpec}` (`{packageName}@{version}`) with that release. The value is split on spaces. For arguments with spaces, use the `selfUpdateCommand` setting in `~/.a-pi/agent/settings.json` instead, an argv array such as `["nix", "profile", "upgrade", "a-pi"]`.
 
 ### Aliases and command options
 

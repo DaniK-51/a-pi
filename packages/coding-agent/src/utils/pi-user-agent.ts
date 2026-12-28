@@ -1,6 +1,6 @@
 import { formatUserAgent } from "@danik-51/a-pi-ai";
 
-/** pi's `User-Agent` for its own requests to pi.dev, ending in its client token `a-pi-coding-agent`. */
+/** The app's `User-Agent` for its own requests, ending in its client token `a-pi-coding-agent`. */
 export function getPiUserAgent(version: string): string {
 	return formatUserAgent({ userAgent: "detailed", version, client: "a-pi-coding-agent" });
 }

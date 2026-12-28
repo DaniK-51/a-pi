@@ -81,8 +81,8 @@ These variables are read by A-Pi itself:
 | `PI_CODING_AGENT_DIR` | Override the config directory; default is `~/.a-pi/agent`; overridden by `--agent-dir` |
 | `PI_CODING_AGENT_SESSION_DIR` | Override session storage; overridden by `--session-dir` |
 | `PI_PACKAGE_DIR` | Override the package directory, useful for Nix/Guix store paths |
-| `PI_OFFLINE` | Disable automatic startup network requests to `pi.dev`, including both latest-version checks and model catalog refreshes, and keep the built-in [spoke](#session-hub-spoke) disconnected |
-| `PI_SKIP_VERSION_CHECK` | Disable the `pi.dev` latest-version check on interactive start (does not stop model catalog refreshes) |
+| `PI_OFFLINE` | Disable automatic startup network requests — the latest-version check, the model catalog refreshes, and the built-in [spoke](#session-hub-spoke) connection |
+| `PI_SKIP_VERSION_CHECK` | Disable the latest-version check on interactive start (does not stop model catalog refreshes) |
 | `PI_SELF_UPDATE_COMMAND` | Command `a-pi update` runs to update A-Pi itself, split on whitespace, with `{packageName}`, `{version}`, and `{installSpec}` placeholders. Takes precedence over the `selfUpdateCommand` setting. See [Custom update command](cli.md#custom-update-command) |
 | `PI_CODEMODE_MAX_WORKERS` | Maximum codemode workers alive at once across all sessions in the process; default `2`. Each worker's script may use up to 256 MB. Raise it when one process runs several sessions, such as in-process subagents. Further scripts wait for a free worker. See [Codemode](codemode.md) |
 | `PI_CACHE_RETENTION` | Set to `long` for extended provider prompt caching where supported |
@@ -123,6 +123,22 @@ fallbacks, the `A_PI_*` names win when both are set:
 Empty-value semantics: the URL uses presence — an empty `A_PI_HUB_URL` (or `PIHUB_URL` when the
 new name is unset) disables the spoke for the run. The token and name use fallback: an empty
 `A_PI_HUB_TOKEN`/`A_PI_SPOKE_NAME` leaves the legacy name a chance to fill them.
+
+When the environment leaves the hub URL unset or the registration token unset or empty, the spoke
+falls back to the hub's config file `~/.config/a-pi-hub/env` (dotenv-like `KEY=value` lines, an
+optional shell-style `export ` prefix, `#` comments, mode `0600`, written by the a-pi-hub
+installer). This is what makes a plain `a-pi` run register with the hub from a shell or launcher
+that never saw the hub's environment:
+
+| File key | Description |
+|----------|-------------|
+| `A_PI_HUB_URL` | Hub endpoint, used when neither `A_PI_HUB_URL` nor `PIHUB_URL` is in the environment |
+| `A_PI_HUB_SPOKE_TOKEN` | Shared secret for manually launched spokes, used when `A_PI_HUB_TOKEN` and `PI_SPOKE_TOKEN` are unset or empty |
+
+The environment wins over the file: an empty `A_PI_HUB_URL` still disables the spoke for the run
+even when the file names a hub, while an empty `A_PI_HUB_TOKEN` falls through to the file's token
+(value semantics), and an empty file entry means unconfigured. The file's `A_PI_HUB_API_TOKEN` is
+the hub's REST secret; the spoke never reads it. A missing file changes nothing.
 
 The spoke also stays disconnected in offline mode (`PI_OFFLINE`/`--offline`) and when disabled
 like any built-in extension (`-builtin:spoke` in the `extensions` setting, `a-pi config`, or
