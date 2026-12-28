@@ -10,6 +10,10 @@
 
 - The version check and `a-pi update self` now come from the GitHub releases of `DaniK-51/a-pi` (with the npm registry as fallback) instead of `pi.dev`, so update notifications and self-updates target `@danik-51/a-pi-coding-agent` and never upstream pi; the update dialog's changelog link points at the A-Pi GitHub releases
 
+### Fixed
+
+- The hint after `a-pi update self` of an npm installation no longer suggests the pi.dev installer (which installs upstream pi); it points at the self-contained builds on the A-Pi releases page
+
 ## [1.11.3] - 2026-12-28
 
 ### Added
