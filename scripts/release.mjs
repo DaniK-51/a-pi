@@ -14,10 +14,11 @@
  * 4. Update CHANGELOG.md files: [Unreleased] -> [version] - date
  * 5. Regenerate release artifacts
  * 6. Run checks and tests
- * 7. Commit and tag the release
- * 8. Add new [Unreleased] section to changelogs
- * 9. Commit next-cycle changelog updates
- * 10. Push main and the tag to trigger CI publication and verified pi.dev announcement
+ * 7. Run the a-pi-hub integration e2e (scripts/release-integration-gate.mjs)
+ * 8. Commit and tag the release
+ * 9. Add new [Unreleased] section to changelogs
+ * 10. Commit next-cycle changelog updates
+ * 11. Push main and the tag to trigger CI publication and verified pi.dev announcement
  */
 
 import { execSync, spawnSync } from "node:child_process";
@@ -325,25 +326,31 @@ console.log("Checking the packed coding-agent consumer install...");
 run("npm run check:package-install");
 console.log();
 
-// 7. Commit and tag
+// 7. The a-pi-hub integration e2e against the built workspace a-pi. A red run stops the
+// release. It runs even under PI_RELEASE_SKIP_TESTS: this is the release gate, not the suite.
+console.log("Running the a-pi-hub integration e2e against the built workspace a-pi...");
+run("node scripts/release-integration-gate.mjs");
+console.log();
+
+// 8. Commit and tag
 console.log("Committing and tagging...");
 stageChangedFiles();
 run(`git commit -m "Release v${version}"`);
 run(`git tag v${version}`);
 console.log();
 
-// 8. Add new [Unreleased] sections
+// 9. Add new [Unreleased] sections
 console.log("Adding [Unreleased] sections for next cycle...");
 addUnreleasedSection();
 console.log();
 
-// 9. Commit
+// 10. Commit
 console.log("Committing changelog updates...");
 stageChangedFiles();
 run(`git commit -m "Add [Unreleased] section for next cycle"`);
 console.log();
 
-// 10. Push
+// 11. Push
 console.log("Pushing to remote...");
 run("git push origin main");
 run(`git push origin v${version}`);
