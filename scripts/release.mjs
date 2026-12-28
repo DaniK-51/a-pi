@@ -373,7 +373,12 @@ async function tagRelease(state) {
 		stageChangedFiles();
 		run(`git commit -m "${releaseSubject}"`, { env: COMMIT_ENV });
 	}
-	run(`git tag ${tag}`);
+	// A crash between the tag and the checkpoint must not wedge every resumed run on the existing tag.
+	if (run(`git rev-parse -q --verify refs/tags/${tag}`, { silent: true, ignoreError: true })) {
+		console.log(`  The ${tag} tag already exists (an earlier run died before the checkpoint); keeping it.`);
+	} else {
+		run(`git tag ${tag}`);
+	}
 }
 
 async function nextCycle() {
@@ -397,13 +402,23 @@ async function push(state) {
 	run(`git push origin v${state.version}`);
 }
 
+/** The recorded run state, or undefined when none is recorded. A corrupt checkpoint is a clean refusal, not a stack trace. */
+function readCheckpointOrExit(dir) {
+	try {
+		return readState(dir);
+	} catch (error) {
+		console.error(error instanceof Error ? error.message : String(error));
+		process.exit(1);
+	}
+}
+
 // Main flow
 console.log("\n=== Release Script ===\n");
 
 const root = process.cwd();
 let state;
 if (continueRun) {
-	state = readState(root);
+	state = readCheckpointOrExit(root);
 	if (!state) {
 		console.error(`No release run is recorded in ${statePath(root)}; nothing to continue.`);
 		console.error("Start one with: node scripts/release.mjs <major|minor|patch|x.y.z>");
@@ -412,7 +427,7 @@ if (continueRun) {
 	console.log(`Continuing release v${state.version} (target ${state.target}).`);
 	console.log(`Completed phases: ${state.completed.length > 0 ? state.completed.join(", ") : "none"}\n`);
 } else {
-	const existing = readState(root);
+	const existing = readCheckpointOrExit(root);
 	if (existing) {
 		console.error(`A release run for v${existing.version} is already recorded in ${statePath(root)} (completed: ${existing.completed.join(", ") || "none"}).`);
 		console.error("Continue it with `node scripts/release.mjs --continue`, or delete the file to start over.");

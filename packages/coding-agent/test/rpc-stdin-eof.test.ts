@@ -78,6 +78,17 @@ describe("RPC stdin EOF", () => {
 		expect(stderrText()).toContain("stdin closed before any command was received");
 	});
 
+	it("still warns when only unparseable input arrived: no command was received", async () => {
+		vi.spyOn(console, "error").mockImplementation(() => {});
+		const { runtimeHost } = await startRpcMode();
+
+		rpcIo.lineHandler?.("{not json");
+		process.stdin.emit("end");
+		await vi.waitFor(() => expect(runtimeHost.dispose).toHaveBeenCalled());
+
+		expect(stderrText()).toContain("stdin closed before any command was received");
+	});
+
 	it("reports a plain shutdown when stdin closes after commands", async () => {
 		vi.spyOn(console, "error").mockImplementation(() => {});
 		const { runtimeHost } = await startRpcMode();
