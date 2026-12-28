@@ -5,6 +5,7 @@
 ### Added
 
 - The built-in spoke falls back to the hub's config file `~/.config/a-pi-hub/env` (`A_PI_HUB_URL`, `A_PI_HUB_SPOKE_TOKEN`) when the environment leaves them unset, so a plain `a-pi` run registers with the hub even from a shell or launcher that never saw the hub's environment. The environment wins over the file; the file's `A_PI_HUB_API_TOKEN` is never read
+- The built-in spoke shows the hub connection in the footer's status line (`hub: connected`, `hub: retrying`, `hub: error: ...`), so a refused registration (for example a bad token) is visible instead of an endless silent retry; the status clears when the link stops
 
 ### Changed
 
@@ -13,6 +14,9 @@
 ### Fixed
 
 - The hint after `a-pi update self` of an npm installation no longer suggests the pi.dev installer (which installs upstream pi); it points at the self-contained builds on the A-Pi releases page
+- Starting on a Node.js older than the required one reports `A-Pi requires Node.js >= 22.19.0 (found vX)` instead of a `SyntaxError` about `enableCompileCache`: the startup launchers check the version (from `engines.node`) before any bundled code runs
+- RPC mode says on stderr why it exits when stdin closes: a warning when stdin closed before any command was received (the silent instant exit that trapped scripts and tests), an informational line otherwise; the exit code stays 0 as documented
+- A turn that died with an error (for example a broken network connection) shows its error message whatever the message content holds; a message that died mid-tool-call no longer renders as a silent empty block
 
 ## [1.11.3] - 2026-12-28
 
