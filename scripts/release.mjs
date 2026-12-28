@@ -3,40 +3,62 @@
  * Release script for a-pi
  *
  * Usage:
- *   node scripts/release.mjs <major|minor|patch>
- *   node scripts/release.mjs <x.y.z>
+ *   node scripts/release.mjs <major|minor|patch|x.y.z>
+ *   node scripts/release.mjs --continue
  *
- * Steps:
- * 1. Check the npm version and for uncommitted changes
- * 2. Verify every public workspace package is registered on npm,
- *    pin the newest model catalog for Nix, and build with it
- * 3. Bump version via npm run version:xxx or set an explicit version
- * 4. Update CHANGELOG.md files: [Unreleased] -> [version] - date
- * 5. Regenerate release artifacts
- * 6. Run checks and tests
- * 7. Run the a-pi-hub integration e2e (scripts/release-integration-gate.mjs)
- * 8. Commit and tag the release
- * 9. Add new [Unreleased] section to changelogs
- * 10. Commit next-cycle changelog updates
- * 11. Push main and the tag to trigger CI publication and verified pi.dev announcement
+ * The release runs as checkpointed phases:
+ *
+ *   preflight -> catalog -> bump -> artifacts -> tests -> gate -> tag -> next-cycle -> push
+ *
+ * Every completed phase is recorded in .artifacts/release-state.json (gitignored). A run that dies (network loss,
+ * crash) resumes at the first phase that did not complete with `node scripts/release.mjs --continue` instead of
+ * starting over; the log names each phase as it runs. The checkpoint is removed when the release completes. A fresh
+ * run refuses to start while a checkpoint exists: continue it or delete the file to start over.
+ *
+ * Phase contents:
+ * 1. preflight: npm 11+ (the release rewrites package-lock.json), clean worktree, every public workspace package
+ *    registered on npm
+ * 2. catalog: pin the newest model catalog for Nix and build with it (before versions change, so the pin lands in the
+ *    release commit and a failure leaves the worktree clean)
+ * 3. bump: set the version (idempotent: a version command that already ran is not repeated) and move [Unreleased]
+ *    changelog sections to [version] - date
+ * 4. artifacts: regenerate release artifacts (model data, install lock)
+ * 5. tests: checks, offline build, the test suite (PI_RELEASE_SKIP_TESTS=1 skips it), packed consumer install
+ * 6. gate: the a-pi-hub integration e2e (scripts/release-integration-gate.mjs)
+ * 7. tag: commit "Release vX" and tag vX (skips what already exists after a crash)
+ * 8. next-cycle: add fresh [Unreleased] sections and commit them
+ * 9. push: push main and the tag; CI publication and the pi.dev announcement follow the tag push
+ *
+ * The release's own commits carry PI_ALLOW_LOCKFILE_CHANGE=1 in their environment only: the pre-commit hook blocks
+ * lockfile commits, and the release rewrites package-lock.json itself.
  */
 
 import { execSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { clearState, readState, runPhases, statePath, writeState } from "./release-phases.mjs";
 import { getPublicWorkspacePackages } from "./release-packages.mjs";
 import { hydrateModelCatalogBytes, updateModelCatalogPin } from "./update-model-catalog-pin.mjs";
 
-const RELEASE_TARGET = process.argv[2];
 const BUMP_TYPES = new Set(["major", "minor", "patch"]);
 const SEMVER_RE = /^\d+\.\d+\.\d+$/;
-// The pre-commit hook blocks lockfile commits without this. Set for the release's own commits only, never exported:
-// the release rewrites package-lock.json itself.
+// The pre-commit hook blocks lockfile commits without this. Set for the release's own commits only, never exported.
 const COMMIT_ENV = { ...process.env, PI_ALLOW_LOCKFILE_CHANGE: "1" };
 
-if (!RELEASE_TARGET || (!BUMP_TYPES.has(RELEASE_TARGET) && !SEMVER_RE.test(RELEASE_TARGET))) {
+const cliArgs = process.argv.slice(2);
+const continueRun = cliArgs.includes("--continue");
+const releaseTarget = cliArgs.find((arg) => arg !== "--continue");
+
+function usage() {
 	console.error("Usage: node scripts/release.mjs <major|minor|patch|x.y.z>");
+	console.error("       node scripts/release.mjs --continue");
 	process.exit(1);
+}
+
+if (continueRun) {
+	if (releaseTarget) usage();
+} else if (!releaseTarget || (!BUMP_TYPES.has(releaseTarget) && !SEMVER_RE.test(releaseTarget))) {
+	usage();
 }
 
 function run(cmd, options = {}) {
@@ -45,8 +67,7 @@ function run(cmd, options = {}) {
 		return execSync(cmd, { encoding: "utf-8", stdio: options.silent ? "pipe" : "inherit", ...options });
 	} catch (e) {
 		if (!options.ignoreError) {
-			console.error(`Command failed: ${cmd}`);
-			process.exit(1);
+			throw new Error(`Command failed: ${cmd}`);
 		}
 		return null;
 	}
@@ -55,6 +76,29 @@ function run(cmd, options = {}) {
 function getVersion() {
 	const pkg = JSON.parse(readFileSync("packages/ai/package.json", "utf-8"));
 	return pkg.version;
+}
+
+/** The version a fresh run releases: the bump applied to the current version, or an explicit one. */
+function versionOfTarget(target) {
+	if (SEMVER_RE.test(target)) return target;
+	const [major, minor, patch] = getVersion().split(".").map(Number);
+	if (target === "major") return `${major + 1}.0.0`;
+	if (target === "minor") return `${major}.${minor + 1}.0`;
+	return `${major}.${minor}.${patch + 1}`;
+}
+
+function compareVersions(a, b) {
+	const aParts = a.split(".").map(Number);
+	const bParts = b.split(".").map(Number);
+
+	for (let i = 0; i < 3; i++) {
+		const diff = (aParts[i] || 0) - (bParts[i] || 0);
+		if (diff !== 0) {
+			return diff;
+		}
+	}
+
+	return 0;
 }
 
 function assertPackagesAreRegisteredWithNpm() {
@@ -117,32 +161,16 @@ async function pinAndBuildWithNewestModelCatalog() {
 	// Only a build that ran and exited non-zero says anything about the catalog.
 	if (result.error || result.signal) {
 		const cause = result.error ? result.error.message : `it was stopped by ${result.signal}`;
-		console.error(`Error: npm run build:offline did not complete: ${cause}.\n${restored}`);
-		process.exit(1);
+		throw new Error(`npm run build:offline did not complete: ${cause}.\n${restored}`);
 	}
 	if (result.status !== 0) {
-		console.error(
-			`Error: the build with the newest published model catalog ${revision} failed; the Nix build of the release tag would fail too.\n` +
+		throw new Error(
+			`the build with the newest published model catalog ${revision} failed; the Nix build of the release tag would fail too.\n` +
 				"If the errors concern model IDs, types, or APIs, the catalog predates main: publish one from main (Publish Model Catalog workflow).\n" +
 				"Otherwise fix the build (e.g. run `npm ci --ignore-scripts` if node_modules is out of date).\n" +
 				restored,
 		);
-		process.exit(1);
 	}
-}
-
-function compareVersions(a, b) {
-	const aParts = a.split(".").map(Number);
-	const bParts = b.split(".").map(Number);
-
-	for (let i = 0; i < 3; i++) {
-		const diff = (aParts[i] || 0) - (bParts[i] || 0);
-		if (diff !== 0) {
-			return diff;
-		}
-	}
-
-	return 0;
 }
 
 function shellQuote(value) {
@@ -186,33 +214,6 @@ function stageChangedFiles() {
 	run(`git add -- ${paths.map(shellQuote).join(" ")}`);
 }
 
-function bumpOrSetVersion(target) {
-	const currentVersion = getVersion();
-
-	if (BUMP_TYPES.has(target)) {
-		console.log(`Bumping version (${target})...`);
-		run(`npm run version:${target}`);
-	} else {
-		if (compareVersions(target, currentVersion) <= 0) {
-			console.error(`Error: explicit version ${target} must be greater than current version ${currentVersion}.`);
-			process.exit(1);
-		}
-
-		console.log(`Setting explicit version (${target})...`);
-		run(`npm version ${target} --workspace packages --no-git-tag-version --no-workspaces-update && node scripts/sync-versions.js && npm install --package-lock-only --ignore-scripts`);
-	}
-
-	// npm version can temporarily install the previous workspace versions before
-	// sync-versions updates inter-package ranges. Remove those stale lock entries,
-	// refresh the lockfile, then hydrate from the final dependency graph.
-	removeStaleWorkspaceLockEntries();
-	run("npm install --package-lock-only --ignore-scripts");
-	run("npm ci --ignore-scripts");
-	// sync-versions gave A-Pi Roam the new version: its example plugin (the scaffold's output) pins it.
-	run("npm run examples:write --workspace apps/roam");
-	return getVersion();
-}
-
 function getChangelogs() {
 	return getPublicWorkspacePackages()
 		.map(({ directory }) => join(directory, "CHANGELOG.md"))
@@ -247,6 +248,11 @@ function addUnreleasedSection() {
 	for (const changelog of changelogs) {
 		const content = readFileSync(changelog, "utf-8");
 
+		// Already added, by an earlier run or by a run that resumed here.
+		if (content.includes("## [Unreleased]")) {
+			continue;
+		}
+
 		// Insert after "# Changelog\n\n"
 		const updated = content.replace(
 			/^(# Changelog\n\n)/,
@@ -257,106 +263,185 @@ function addUnreleasedSection() {
 	}
 }
 
+// Phase bodies. Every one is safe to rerun after a crash inside it: the version command is not repeated once the
+// version is set, the changelog updates skip what is already done, and the tag phase commits and tags only what is
+// missing.
+
+async function preflight() {
+	// The release rewrites package-lock.json. npm 10 (bundled with Node 22) drops the `libc`
+	// fields that tell npm which native packages are glibc and which are musl builds.
+	console.log("Checking npm version...");
+	const npmVersion = run("npm --version", { silent: true }).trim();
+	if (Number(npmVersion.split(".")[0]) < 11) {
+		throw new Error(
+			`the release needs npm 11 or newer to write package-lock.json; found npm ${npmVersion}.\n` +
+				"Run `npm install -g npm@11` or use a Node version that bundles npm 11 or newer.",
+		);
+	}
+	console.log(`  npm ${npmVersion}\n`);
+
+	console.log("Checking for uncommitted changes...");
+	const status = run("git status --porcelain", { silent: true });
+	if (status && status.trim()) {
+		throw new Error(`Uncommitted changes detected. Commit or stash first.\n${status}`);
+	}
+	console.log("  Working directory clean\n");
+
+	assertPackagesAreRegisteredWithNpm();
+}
+
+async function catalog() {
+	console.log("Pinning and building with the newest model catalog for Nix...");
+	await pinAndBuildWithNewestModelCatalog();
+}
+
+async function bump(state) {
+	if (getVersion() === state.version) {
+		console.log(`Version is already ${state.version}; the version step from an interrupted run is not repeated.`);
+	} else if (BUMP_TYPES.has(state.target)) {
+		console.log(`Bumping version (${state.target})...`);
+		run(`npm run version:${state.target}`);
+	} else {
+		console.log(`Setting explicit version (${state.target})...`);
+		run(`npm version ${state.target} --workspace packages --no-git-tag-version --no-workspaces-update && node scripts/sync-versions.js && npm install --package-lock-only --ignore-scripts`);
+	}
+	if (getVersion() !== state.version) {
+		throw new Error(`expected version ${state.version} after the version step, found ${getVersion()}.`);
+	}
+	console.log(`  New version: ${state.version}\n`);
+
+	// npm version can temporarily install the previous workspace versions before
+	// sync-versions updates inter-package ranges. Remove those stale lock entries,
+	// refresh the lockfile, then hydrate from the final dependency graph.
+	removeStaleWorkspaceLockEntries();
+	run("npm install --package-lock-only --ignore-scripts");
+	run("npm ci --ignore-scripts");
+	// sync-versions gave A-Pi Roam the new version: its example plugin (the scaffold's output) pins it.
+	run("npm run examples:write --workspace apps/roam");
+
+	console.log("Updating CHANGELOG.md files...");
+	updateChangelogsForRelease(state.version);
+}
+
+async function artifacts() {
+	console.log("Regenerating release artifacts...");
+	run("npm run generate:models");
+	run("npm run check:model-data");
+	run("npm run install-lock:coding-agent");
+}
+
+async function tests() {
+	console.log("Running checks...");
+	run("npm run check");
+	console.log();
+
+	console.log("Building packages for tests...");
+	run("npm run build:offline");
+	console.log();
+
+	// PI_RELEASE_SKIP_TESTS=1 skips the test suite, e.g. when it already passed in `npm run release:local`
+	// and an overloaded machine makes timing-sensitive tests fail. Checks and the install check still run.
+	if (process.env.PI_RELEASE_SKIP_TESTS === "1") {
+		console.log("Skipping tests (PI_RELEASE_SKIP_TESTS=1)\n");
+	} else {
+		console.log("Running tests...");
+		run("./test.sh");
+		console.log();
+	}
+
+	console.log("Checking the packed coding-agent consumer install...");
+	run("npm run check:package-install");
+}
+
+async function gate() {
+	// The a-pi-hub integration e2e against the built workspace a-pi. A red run stops the
+	// release. It runs even under PI_RELEASE_SKIP_TESTS: this is the release gate, not the suite.
+	console.log("Running the a-pi-hub integration e2e against the built workspace a-pi...");
+	run("node scripts/release-integration-gate.mjs");
+}
+
+async function tagRelease(state) {
+	console.log("Committing and tagging...");
+	const tag = `v${state.version}`;
+	const releaseSubject = `Release v${state.version}`;
+	const headSubject = run("git log -1 --pretty=%s", { silent: true }).trim();
+	if (headSubject === releaseSubject) {
+		console.log("  The release commit already exists (an earlier run died before tagging).");
+	} else {
+		stageChangedFiles();
+		run(`git commit -m "${releaseSubject}"`, { env: COMMIT_ENV });
+	}
+	run(`git tag ${tag}`);
+}
+
+async function nextCycle() {
+	console.log("Adding [Unreleased] sections for next cycle...");
+	addUnreleasedSection();
+	console.log();
+
+	console.log("Committing changelog updates...");
+	const status = run("git status --porcelain", { silent: true });
+	if (status && status.trim()) {
+		stageChangedFiles();
+		run(`git commit -m "Add [Unreleased] section for next cycle"`, { env: COMMIT_ENV });
+	} else {
+		console.log("  Nothing to commit: the changelog updates are already committed.");
+	}
+}
+
+async function push(state) {
+	console.log("Pushing to remote...");
+	run("git push origin main");
+	run(`git push origin v${state.version}`);
+}
+
 // Main flow
 console.log("\n=== Release Script ===\n");
 
-// 1. Check the npm version and for uncommitted changes
-// The release rewrites package-lock.json. npm 10 (bundled with Node 22) drops the `libc`
-// fields that tell npm which native packages are glibc and which are musl builds.
-console.log("Checking npm version...");
-const npmVersion = run("npm --version", { silent: true }).trim();
-if (Number(npmVersion.split(".")[0]) < 11) {
-	console.error(`Error: the release needs npm 11 or newer to write package-lock.json; found npm ${npmVersion}.`);
-	console.error("Run `npm install -g npm@11` or use a Node version that bundles npm 11 or newer.");
-	process.exit(1);
-}
-console.log(`  npm ${npmVersion}\n`);
-
-console.log("Checking for uncommitted changes...");
-const status = run("git status --porcelain", { silent: true });
-if (status && status.trim()) {
-	console.error("Error: Uncommitted changes detected. Commit or stash first.");
-	console.error(status);
-	process.exit(1);
-}
-console.log("  Working directory clean\n");
-
-// 2. Verify npm package registration before modifying the worktree.
-assertPackagesAreRegisteredWithNpm();
-
-// Pin and verify the Nix model catalog before modifying versions, so the pin
-// lands in the release commit and a failure leaves the worktree clean.
-console.log("Pinning and building with the newest model catalog for Nix...");
-await pinAndBuildWithNewestModelCatalog();
-console.log();
-
-// 3. Bump or set version
-const version = bumpOrSetVersion(RELEASE_TARGET);
-console.log(`  New version: ${version}\n`);
-
-// 4. Update changelogs
-console.log("Updating CHANGELOG.md files...");
-updateChangelogsForRelease(version);
-console.log();
-
-// 5. Regenerate release artifacts
-console.log("Regenerating release artifacts...");
-run("npm run generate:models");
-run("npm run check:model-data");
-run("npm run install-lock:coding-agent");
-console.log();
-
-// 6. Run checks and tests
-console.log("Running checks...");
-run("npm run check");
-console.log();
-
-console.log("Building packages for tests...");
-run("npm run build:offline");
-console.log();
-
-// PI_RELEASE_SKIP_TESTS=1 skips the test suite, e.g. when it already passed in `npm run release:local`
-// and an overloaded machine makes timing-sensitive tests fail. Checks and the install check still run.
-if (process.env.PI_RELEASE_SKIP_TESTS === "1") {
-	console.log("Skipping tests (PI_RELEASE_SKIP_TESTS=1)\n");
+const root = process.cwd();
+let state;
+if (continueRun) {
+	state = readState(root);
+	if (!state) {
+		console.error(`No release run is recorded in ${statePath(root)}; nothing to continue.`);
+		console.error("Start one with: node scripts/release.mjs <major|minor|patch|x.y.z>");
+		process.exit(1);
+	}
+	console.log(`Continuing release v${state.version} (target ${state.target}).`);
+	console.log(`Completed phases: ${state.completed.length > 0 ? state.completed.join(", ") : "none"}\n`);
 } else {
-	console.log("Running tests...");
-	run("./test.sh");
-	console.log();
+	const existing = readState(root);
+	if (existing) {
+		console.error(`A release run for v${existing.version} is already recorded in ${statePath(root)} (completed: ${existing.completed.join(", ") || "none"}).`);
+		console.error("Continue it with `node scripts/release.mjs --continue`, or delete the file to start over.");
+		process.exit(1);
+	}
+	if (SEMVER_RE.test(releaseTarget) && compareVersions(releaseTarget, getVersion()) <= 0) {
+		console.error(`Error: explicit version ${releaseTarget} must be greater than current version ${getVersion()}.`);
+		process.exit(1);
+	}
+	state = { target: releaseTarget, version: versionOfTarget(releaseTarget), completed: [] };
+	writeState(root, state);
+	console.log(`Release v${state.version} (target ${state.target}); progress is checkpointed in ${statePath(root)}.\n`);
 }
 
-console.log("Checking the packed coding-agent consumer install...");
-run("npm run check:package-install");
-console.log();
+const phases = [
+	{ name: "preflight", run: preflight },
+	{ name: "catalog", run: catalog },
+	{ name: "bump", run: bump },
+	{ name: "artifacts", run: artifacts },
+	{ name: "tests", run: tests },
+	{ name: "gate", run: gate },
+	{ name: "tag", run: tagRelease },
+	{ name: "next-cycle", run: nextCycle },
+	{ name: "push", run: push },
+];
 
-// 7. The a-pi-hub integration e2e against the built workspace a-pi. A red run stops the
-// release. It runs even under PI_RELEASE_SKIP_TESTS: this is the release gate, not the suite.
-console.log("Running the a-pi-hub integration e2e against the built workspace a-pi...");
-run("node scripts/release-integration-gate.mjs");
-console.log();
+try {
+	await runPhases(root, phases, state);
+} catch {
+	process.exit(1);
+}
+clearState(root);
 
-// 8. Commit and tag
-console.log("Committing and tagging...");
-stageChangedFiles();
-run(`git commit -m "Release v${version}"`, { env: COMMIT_ENV });
-run(`git tag v${version}`);
-console.log();
-
-// 9. Add new [Unreleased] sections
-console.log("Adding [Unreleased] sections for next cycle...");
-addUnreleasedSection();
-console.log();
-
-// 10. Commit
-console.log("Committing changelog updates...");
-stageChangedFiles();
-run(`git commit -m "Add [Unreleased] section for next cycle"`, { env: COMMIT_ENV });
-console.log();
-
-// 11. Push
-console.log("Pushing to remote...");
-run("git push origin main");
-run(`git push origin v${version}`);
-console.log();
-
-console.log(`=== Prepared release v${version}; CI publication and pi.dev announcement start after the tag push ===`);
+console.log(`=== Prepared release v${state.version}; CI publication and pi.dev announcement start after the tag push ===`);
