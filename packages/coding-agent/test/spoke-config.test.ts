@@ -194,6 +194,16 @@ describe("hub config file", () => {
 		});
 	});
 
+	it("accepts a shell-style export prefix", () => {
+		expect(parseHubEnvFile("export A_PI_HUB_URL=ws://hub:8788/spoke\nexport  A_PI_HUB_SPOKE_TOKEN=secret\n")).toEqual(
+			{
+				A_PI_HUB_URL: "ws://hub:8788/spoke",
+				A_PI_HUB_SPOKE_TOKEN: "secret",
+			},
+		);
+		expect(parseHubEnvFile("export=1\n")).toEqual({ export: "1" });
+	});
+
 	it("drops one layer of matching quotes from values", () => {
 		expect(parseHubEnvFile(`A='s 1'\nB="d 2"\nC="unmatched\nD='x'y'`)).toEqual({
 			A: "s 1",

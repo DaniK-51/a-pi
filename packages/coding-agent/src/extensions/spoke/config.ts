@@ -8,13 +8,15 @@
  * win whenever both are set. With no URL in the environment the spoke dials the default hub at
  * `ws://127.0.0.1:8788/spoke`, so a plain `a-pi` run is a spoke whenever a hub is there.
  *
- * When the environment leaves the URL or the registration token unset, the spoke falls back to
- * the hub's config file `~/.config/a-pi-hub/env` (dotenv-like `KEY=value` lines, `#` comments,
- * mode 0600, written by the a-pi-hub installer): `A_PI_HUB_URL` and `A_PI_HUB_SPOKE_TOKEN`, the
- * shared secret for manually launched spokes. That is what makes a plain `a-pi` run register
- * with the hub from a shell or launcher that never saw the hub's environment. The environment
- * wins over the file, the file's `A_PI_HUB_API_TOKEN` is a hub-side secret the spoke never
- * reads, and a missing file changes nothing.
+ * When the environment leaves the URL unset or the registration token unset or empty, the spoke
+ * falls back to the hub's config file `~/.config/a-pi-hub/env` (dotenv-like `KEY=value` lines,
+ * `#` comments, mode 0600, written by the a-pi-hub installer): `A_PI_HUB_URL` and
+ * `A_PI_HUB_SPOKE_TOKEN`, the shared secret for manually launched spokes. That is what makes a
+ * plain `a-pi` run register with the hub from a shell or launcher that never saw the hub's
+ * environment. The environment wins over the file: a set URL name decides even when empty
+ * (`A_PI_HUB_URL=""` opts out), and only an unset or empty token lets the file's token in. The
+ * file's `A_PI_HUB_API_TOKEN` is a hub-side secret the spoke never reads, and a missing file
+ * changes nothing.
  *
  * Spoke is off when `A_PI_SPOKE` is one of `off`, `0`, `false`, `no` (any case), when the
  * resolved URL is empty (`A_PI_HUB_URL=""` is the per-run opt-out), or when `PI_OFFLINE` is set
@@ -42,7 +44,8 @@ const OFF_VALUES = new Set(["off", "0", "false", "no"]);
 /**
  * Resolve the spoke configuration from an environment and the hub config file. Pure: the
  * extension passes `process.env` and `loadHubEnvFile()`, tests pass plain objects. The
- * environment wins over the file; only an absent URL name and absent token names let the file in.
+ * environment wins over the file; only an unset URL name and unset-or-empty token names let the
+ * file in.
  */
 export function resolveSpokeConfig(env: Record<string, string | undefined>, hubEnvFile: HubEnvFile = {}): SpokeConfig {
 	const offValue = env.A_PI_SPOKE?.trim().toLowerCase();
@@ -73,22 +76,24 @@ export function resolveSpokeConfig(env: Record<string, string | undefined>, hubE
 }
 
 /**
- * Parse the hub config file's text: `KEY=value` lines and `#` comments. A value loses one layer
- * of matching quotes (the dotenv convention); lines without a `KEY` before `=` are skipped.
+ * Parse the hub config file's text: `KEY=value` lines (a shell-style `export ` prefix is
+ * accepted) and `#` comments. A value loses one layer of matching quotes (the dotenv
+ * convention); lines without a `KEY` before `=` are skipped.
  */
 export function parseHubEnvFile(text: string): HubEnvFile {
 	const entries: HubEnvFile = {};
 	for (const line of text.split("\n")) {
 		const trimmed = line.trim();
 		if (trimmed === "" || trimmed.startsWith("#")) continue;
-		const separator = trimmed.indexOf("=");
+		const entry = trimmed.replace(/^export\s+/, "");
+		const separator = entry.indexOf("=");
 		if (separator <= 0) continue;
-		let value = trimmed.slice(separator + 1).trim();
+		let value = entry.slice(separator + 1).trim();
 		const quote = value[0];
 		if ((quote === '"' || quote === "'") && value.length >= 2 && value.endsWith(quote)) {
 			value = value.slice(1, -1);
 		}
-		entries[trimmed.slice(0, separator).trim()] = value;
+		entries[entry.slice(0, separator).trim()] = value;
 	}
 	return entries;
 }
