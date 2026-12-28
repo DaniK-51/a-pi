@@ -6,7 +6,8 @@
  *
  * On by default and non-invasive: without a hub nothing happens (silent reconnect with
  * backoff), and `A_PI_SPOKE=off`, an empty `A_PI_HUB_URL`, or `PI_OFFLINE` disable it entirely,
- * leaving no trace in the session. See config.ts for the environment contract.
+ * leaving no trace in the session. Connection settings come from the environment, falling back
+ * to the hub config file `~/.config/a-pi-hub/env`. See config.ts for the contract.
  *
  * Registered as `builtin:spoke` (see extensions/index.ts): `a-pi config` and `-builtin:spoke`
  * in the `extensions` setting disable it like any built-in extension, and a standalone pi-spoke
@@ -15,14 +16,14 @@
 
 import type { ExtensionAPI, ExtensionContext } from "../../core/extensions/types.ts";
 import { SpokeActions } from "./actions.ts";
-import { type EnabledSpokeConfig, resolveSpokeConfig } from "./config.ts";
+import { type EnabledSpokeConfig, loadHubEnvFile, resolveSpokeConfig } from "./config.ts";
 import { subscribeSpokeEvents } from "./events.ts";
 import { type ActionOutcome, HubLink } from "./hub-link.ts";
 import { isSessionOp, SessionOps } from "./session-ops.ts";
 import type { RegisterMessage } from "./wire.ts";
 
 export default function spokeExtension(pi: ExtensionAPI): void {
-	const config = resolveSpokeConfig(process.env);
+	const config = resolveSpokeConfig(process.env, loadHubEnvFile());
 	if (config.kind !== "enabled") return;
 
 	let ctx: ExtensionContext | undefined;

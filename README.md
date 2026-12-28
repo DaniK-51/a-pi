@@ -53,6 +53,20 @@ For a built-in AI provider, run `/login` inside A-Pi to connect a subscription o
 
 See the [documentation](https://pi.dev/docs/latest) for full setup and usage instructions, or [visit pi.dev](https://pi.dev) for demos.
 
+## Session hub
+
+A-Pi is a spoke of the [a-pi-hub](https://github.com/DaniK-51/a-pi-hub) session manager: every run
+registers itself with the hub over WebSocket, and hub clients can see the transcript and live
+events and drive the session (prompts, steer, follow-up, abort, and the other session operations)
+through the hub's API. Without a hub A-Pi works like plain pi.
+
+Connection settings come from the environment (`A_PI_HUB_URL`, `A_PI_HUB_TOKEN`) and fall back to
+the hub's config file `~/.config/a-pi-hub/env` (`A_PI_HUB_URL`, `A_PI_HUB_SPOKE_TOKEN`), written by
+the a-pi-hub installer. A plain `a-pi` run therefore connects to the hub on its own, even from a
+shell or launcher that never saw the hub's environment. Set `A_PI_SPOKE=off` to opt out. See
+[Session Hub](packages/coding-agent/docs/environment-variables.md#session-hub-spoke) for the full
+contract.
+
 ## Run with Nix
 
 ```bash

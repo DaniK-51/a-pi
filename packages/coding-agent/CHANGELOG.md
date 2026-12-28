@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- The built-in spoke falls back to the hub's config file `~/.config/a-pi-hub/env` (`A_PI_HUB_URL`, `A_PI_HUB_SPOKE_TOKEN`) when the environment leaves them unset, so a plain `a-pi` run registers with the hub even from a shell or launcher that never saw the hub's environment. The environment wins over the file; the file's `A_PI_HUB_API_TOKEN` is never read
+
 ## [1.11.3] - 2026-12-28
 
 ### Added
