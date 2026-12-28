@@ -14,12 +14,14 @@
  *                      point it at a mirror or a local checkout for offline runs
  *
  * The test must be self-contained (it starts its own hub on a free port) and must
- * never touch a live hub. The hub-related environment is scrubbed below so no live
- * hub endpoint or secret and no spoke opt-out leaks into the run.
+ * never touch a live hub. The hub-related environment is scrubbed and the run gets a
+ * scratch HOME below, so neither the live hub's connection settings and secrets nor
+ * the user's hub env file (~/.config/a-pi-hub/env, which the spoke's file fallback
+ * reads) can leak into the test.
  */
 
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -65,8 +67,9 @@ try {
 		);
 	}
 
-	const env = { ...process.env, A_PI_BIN: aPiBin };
+	const env = { ...process.env, A_PI_BIN: aPiBin, HOME: join(workDir, "home") };
 	for (const name of SCRUBBED_ENV) delete env[name];
+	mkdirSync(env.HOME, { recursive: true });
 
 	console.log(`integration gate: running a-pi-hub test-integration.sh with A_PI_BIN=${aPiBin}`);
 	try {

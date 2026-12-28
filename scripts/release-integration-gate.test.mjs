@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { chmodSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -63,6 +63,8 @@ test("runs test-integration.sh with the workspace a-pi build and scrubs the hub 
 set -eu
 {
 	echo "A_PI_BIN=$A_PI_BIN"
+	echo "HOME=$HOME"
+	echo "HOME-FILE=$( [ -f "$HOME/.config/a-pi-hub/env" ] && echo present || echo absent )"
 	echo "A_PI_HUB_URL=\${A_PI_HUB_URL-unset}"
 	echo "A_PI_HUB_TOKEN=\${A_PI_HUB_TOKEN-unset}"
 	echo "PI_OFFLINE=\${PI_OFFLINE-unset}"
@@ -85,6 +87,8 @@ set -eu
 	const record = readFileSync(recordPath, "utf8");
 	assert.ok(record.includes(`A_PI_BIN=${join(root, "packages", "coding-agent", "dist", "bundle", "cli.js")}`));
 	assert.match(record, /a-pi-stub hello/);
+	assert.ok(!record.includes(`HOME=${homedir()}\n`), "the test runs with a scratch HOME, not the user's");
+	assert.match(record, /HOME-FILE=absent/);
 	assert.match(record, /A_PI_HUB_URL=unset/);
 	assert.match(record, /A_PI_HUB_TOKEN=unset/);
 	assert.match(record, /PI_OFFLINE=unset/);
