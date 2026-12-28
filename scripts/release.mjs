@@ -30,6 +30,9 @@ import { hydrateModelCatalogBytes, updateModelCatalogPin } from "./update-model-
 const RELEASE_TARGET = process.argv[2];
 const BUMP_TYPES = new Set(["major", "minor", "patch"]);
 const SEMVER_RE = /^\d+\.\d+\.\d+$/;
+// The pre-commit hook blocks lockfile commits without this. Set for the release's own commits only, never exported:
+// the release rewrites package-lock.json itself.
+const COMMIT_ENV = { ...process.env, PI_ALLOW_LOCKFILE_CHANGE: "1" };
 
 if (!RELEASE_TARGET || (!BUMP_TYPES.has(RELEASE_TARGET) && !SEMVER_RE.test(RELEASE_TARGET))) {
 	console.error("Usage: node scripts/release.mjs <major|minor|patch|x.y.z>");
@@ -335,7 +338,7 @@ console.log();
 // 8. Commit and tag
 console.log("Committing and tagging...");
 stageChangedFiles();
-run(`git commit -m "Release v${version}"`);
+run(`git commit -m "Release v${version}"`, { env: COMMIT_ENV });
 run(`git tag v${version}`);
 console.log();
 
@@ -347,7 +350,7 @@ console.log();
 // 10. Commit
 console.log("Committing changelog updates...");
 stageChangedFiles();
-run(`git commit -m "Add [Unreleased] section for next cycle"`);
+run(`git commit -m "Add [Unreleased] section for next cycle"`, { env: COMMIT_ENV });
 console.log();
 
 // 11. Push
