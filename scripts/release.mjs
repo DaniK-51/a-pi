@@ -373,8 +373,16 @@ async function tagRelease(state) {
 		stageChangedFiles();
 		run(`git commit -m "${releaseSubject}"`, { env: COMMIT_ENV });
 	}
-	// A crash between the tag and the checkpoint must not wedge every resumed run on the existing tag.
-	if (run(`git rev-parse -q --verify refs/tags/${tag}`, { silent: true, ignoreError: true })) {
+	// A crash between the tag and the checkpoint must not wedge every resumed run on the existing tag;
+	// one left by hand must not be released silently either.
+	const existingTag = run(`git rev-parse -q --verify refs/tags/${tag}`, { silent: true, ignoreError: true });
+	if (existingTag) {
+		const head = run("git rev-parse HEAD", { silent: true }).trim();
+		if (existingTag.trim() !== head) {
+			throw new Error(
+				`the ${tag} tag exists at ${existingTag.trim()}, not at the release commit ${head}. Delete the tag (or ${statePath(root)} to start over) and resume.`,
+			);
+		}
 		console.log(`  The ${tag} tag already exists (an earlier run died before the checkpoint); keeping it.`);
 	} else {
 		run(`git tag ${tag}`);
