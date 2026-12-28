@@ -22,23 +22,13 @@ Use A-Pi [interactively](packages/coding-agent/docs/usage.md), automate it in [p
 
 ## Getting started
 
-Install the command-line interface:
-
-```bash
-curl -fsSL https://pi.dev/install.sh | sh
-```
-
-On Windows:
-
-```shell
-powershell -c "irm https://pi.dev/install.ps1 | iex"
-```
-
-The installer pins all dependencies and updates A-Pi with `a-pi update`. Alternatively, install directly with npm, which does not pin transitive dependencies:
+Install the command-line interface (Linux, macOS, Windows):
 
 ```bash
 npm install -g --ignore-scripts @danik-51/a-pi-coding-agent
 ```
+
+Update it later with `a-pi update self` (or the same npm command with `@latest`).
 
 A-Pi requires Node.js 22.19 or newer. The macOS, Linux, and Windows installers can install it if needed. A-Pi does not require dependency lifecycle scripts for a normal npm installation.
 
