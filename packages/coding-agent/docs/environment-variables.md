@@ -124,20 +124,21 @@ Empty-value semantics: the URL uses presence — an empty `A_PI_HUB_URL` (or `PI
 new name is unset) disables the spoke for the run. The token and name use fallback: an empty
 `A_PI_HUB_TOKEN`/`A_PI_SPOKE_NAME` leaves the legacy name a chance to fill them.
 
-When the environment leaves the hub URL or the registration token unset, the spoke falls back to
-the hub's config file `~/.config/a-pi-hub/env` (dotenv-like `KEY=value` lines, `#` comments, mode
-`0600`, written by the a-pi-hub installer). This is what makes a plain `a-pi` run register with
-the hub from a shell or launcher that never saw the hub's environment:
+When the environment leaves the hub URL unset or the registration token unset or empty, the spoke
+falls back to the hub's config file `~/.config/a-pi-hub/env` (dotenv-like `KEY=value` lines, an
+optional shell-style `export ` prefix, `#` comments, mode `0600`, written by the a-pi-hub
+installer). This is what makes a plain `a-pi` run register with the hub from a shell or launcher
+that never saw the hub's environment:
 
 | File key | Description |
 |----------|-------------|
 | `A_PI_HUB_URL` | Hub endpoint, used when neither `A_PI_HUB_URL` nor `PIHUB_URL` is in the environment |
-| `A_PI_HUB_SPOKE_TOKEN` | Shared secret for manually launched spokes, used when neither `A_PI_HUB_TOKEN` nor `PI_SPOKE_TOKEN` is in the environment |
+| `A_PI_HUB_SPOKE_TOKEN` | Shared secret for manually launched spokes, used when `A_PI_HUB_TOKEN` and `PI_SPOKE_TOKEN` are unset or empty |
 
-The environment always wins over the file: an empty `A_PI_HUB_URL` still disables the spoke for
-the run even when the file names a hub, and an empty file entry means unconfigured. The file's
-`A_PI_HUB_API_TOKEN` is the hub's REST secret; the spoke never reads it. A missing file changes
-nothing.
+The environment wins over the file: an empty `A_PI_HUB_URL` still disables the spoke for the run
+even when the file names a hub, while an empty `A_PI_HUB_TOKEN` falls through to the file's token
+(value semantics), and an empty file entry means unconfigured. The file's `A_PI_HUB_API_TOKEN` is
+the hub's REST secret; the spoke never reads it. A missing file changes nothing.
 
 The spoke also stays disconnected in offline mode (`PI_OFFLINE`/`--offline`) and when disabled
 like any built-in extension (`-builtin:spoke` in the `extensions` setting, `a-pi config`, or
