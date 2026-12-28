@@ -6,6 +6,10 @@
 
 - The built-in spoke falls back to the hub's config file `~/.config/a-pi-hub/env` (`A_PI_HUB_URL`, `A_PI_HUB_SPOKE_TOKEN`) when the environment leaves them unset, so a plain `a-pi` run registers with the hub even from a shell or launcher that never saw the hub's environment. The environment wins over the file; the file's `A_PI_HUB_API_TOKEN` is never read
 
+### Changed
+
+- The version check and `a-pi update self` now come from the GitHub releases of `DaniK-51/a-pi` (with the npm registry as fallback) instead of `pi.dev`, so update notifications and self-updates target `@danik-51/a-pi-coding-agent` and never upstream pi; the update dialog's changelog link points at the A-Pi GitHub releases
+
 ## [1.11.3] - 2026-12-28
 
 ### Added

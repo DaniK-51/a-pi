@@ -1,15 +1,31 @@
+/**
+ * Version checks for A-Pi itself: the latest release of `DaniK-51/a-pi`, so update
+ * notifications and `a-pi update` always target our distribution and never upstream pi.
+ *
+ * GitHub Releases is the primary source because it carries the release note shown in the TUI;
+ * the npm registry is the fallback for networks where the GitHub API is unreachable or rate
+ * limited, and because that registry is what `a-pi update self` installs from. Offline mode
+ * (`PI_OFFLINE`) skips all requests.
+ */
+
 import { compare, valid } from "semver";
 import { fetchWithRetry } from "./management-http.ts";
 import { getPiUserAgent } from "./pi-user-agent.ts";
 
-const LATEST_VERSION_URL = "https://pi.dev/api/latest-version";
+const GITHUB_LATEST_RELEASE_URL = "https://api.github.com/repos/DaniK-51/a-pi/releases/latest";
+const NPM_LATEST_VERSION_URL = "https://registry.npmjs.org/@danik-51/a-pi-coding-agent/latest";
 const DEFAULT_VERSION_CHECK_TIMEOUT_MS = 10000;
 
-export interface LatestPiRelease {
+export interface LatestRelease {
 	version: string;
-	packageName?: string;
 	note?: string;
 }
+
+/** What one version source answered: a release, nothing usable, or a network error. */
+type SourceOutcome =
+	| { kind: "release"; release: LatestRelease }
+	| { kind: "unavailable" }
+	| { kind: "error"; error: unknown };
 
 /** Include useful errno details hidden behind Node's generic "fetch failed" error. */
 export function formatVersionCheckError(error: unknown): string {
@@ -48,14 +64,86 @@ export function isNewerPackageVersion(candidateVersion: string, currentVersion: 
 	return candidateVersion.trim() !== currentVersion.trim();
 }
 
-export async function getLatestPiRelease(
+/**
+ * The latest A-Pi release: GitHub Releases first, the npm registry when GitHub has no usable
+ * answer. Throws only when both sources had a network error, reporting the GitHub one.
+ */
+export async function getLatestRelease(
 	currentVersion: string,
 	options: { timeoutMs?: number; retry?: boolean } = {},
-): Promise<LatestPiRelease | undefined> {
+): Promise<LatestRelease | undefined> {
 	if (process.env.PI_OFFLINE) return undefined;
 
+	const github = await attemptSource(fetchGithubRelease(currentVersion, options));
+	if (github.kind === "release") return github.release;
+	const npm = await attemptSource(fetchNpmVersion(currentVersion, options));
+	if (npm.kind === "release") return npm.release;
+	if (github.kind === "error") throw github.error;
+	if (npm.kind === "error") throw npm.error;
+	return undefined;
+}
+
+export async function getLatestVersion(
+	currentVersion: string,
+	options: { timeoutMs?: number; retry?: boolean } = {},
+): Promise<string | undefined> {
+	return (await getLatestRelease(currentVersion, options))?.version;
+}
+
+export async function checkForNewVersion(currentVersion: string): Promise<LatestRelease | undefined> {
+	if (process.env.PI_SKIP_VERSION_CHECK) return undefined;
+
+	try {
+		const latestRelease = await getLatestRelease(currentVersion);
+		if (latestRelease && isNewerPackageVersion(latestRelease.version, currentVersion)) {
+			return latestRelease;
+		}
+		return undefined;
+	} catch {
+		return undefined;
+	}
+}
+
+async function attemptSource(source: Promise<SourceOutcome>): Promise<SourceOutcome> {
+	try {
+		return await source;
+	} catch (error) {
+		return { kind: "error", error };
+	}
+}
+
+async function fetchGithubRelease(
+	currentVersion: string,
+	options: { timeoutMs?: number; retry?: boolean },
+): Promise<SourceOutcome> {
 	const response = await fetchWithRetry(
-		LATEST_VERSION_URL,
+		GITHUB_LATEST_RELEASE_URL,
+		{
+			headers: {
+				"User-Agent": getPiUserAgent(currentVersion),
+				accept: "application/vnd.github+json",
+			},
+		},
+		{
+			maxRetries: options.retry ? 2 : 0,
+			timeoutMs: options.timeoutMs ?? DEFAULT_VERSION_CHECK_TIMEOUT_MS,
+		},
+	);
+	if (!response.ok) return { kind: "unavailable" };
+	// Wire input from the GitHub API.
+	const data = (await response.json()) as { tag_name?: unknown; body?: unknown };
+	const version = typeof data.tag_name === "string" ? data.tag_name.trim().replace(/^v/, "") : "";
+	if (!version) return { kind: "unavailable" };
+	const note = typeof data.body === "string" && data.body.trim() ? data.body.trim() : undefined;
+	return { kind: "release", release: { version, ...(note ? { note } : {}) } };
+}
+
+async function fetchNpmVersion(
+	currentVersion: string,
+	options: { timeoutMs?: number; retry?: boolean },
+): Promise<SourceOutcome> {
+	const response = await fetchWithRetry(
+		NPM_LATEST_VERSION_URL,
 		{
 			headers: {
 				"User-Agent": getPiUserAgent(currentVersion),
@@ -67,43 +155,10 @@ export async function getLatestPiRelease(
 			timeoutMs: options.timeoutMs ?? DEFAULT_VERSION_CHECK_TIMEOUT_MS,
 		},
 	);
-	if (!response.ok) return undefined;
-
-	const data = (await response.json()) as {
-		packageName?: unknown;
-		version?: unknown;
-		note?: unknown;
-	};
-	if (typeof data.version !== "string" || !data.version.trim()) {
-		return undefined;
-	}
-	const packageName =
-		typeof data.packageName === "string" && data.packageName.trim() ? data.packageName.trim() : undefined;
-	const note = typeof data.note === "string" && data.note.trim() ? data.note.trim() : undefined;
-	return {
-		version: data.version.trim(),
-		packageName,
-		...(note ? { note } : {}),
-	};
-}
-
-export async function getLatestPiVersion(
-	currentVersion: string,
-	options: { timeoutMs?: number; retry?: boolean } = {},
-): Promise<string | undefined> {
-	return (await getLatestPiRelease(currentVersion, options))?.version;
-}
-
-export async function checkForNewPiVersion(currentVersion: string): Promise<LatestPiRelease | undefined> {
-	if (process.env.PI_SKIP_VERSION_CHECK) return undefined;
-
-	try {
-		const latestRelease = await getLatestPiRelease(currentVersion);
-		if (latestRelease && isNewerPackageVersion(latestRelease.version, currentVersion)) {
-			return latestRelease;
-		}
-		return undefined;
-	} catch {
-		return undefined;
-	}
+	if (!response.ok) return { kind: "unavailable" };
+	// Wire input from the npm registry.
+	const data = (await response.json()) as { version?: unknown };
+	const version = typeof data.version === "string" ? data.version.trim() : "";
+	if (!version) return { kind: "unavailable" };
+	return { kind: "release", release: { version } };
 }
