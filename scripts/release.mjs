@@ -375,7 +375,7 @@ async function tagRelease(state) {
 	}
 	// A crash between the tag and the checkpoint must not wedge every resumed run on the existing tag;
 	// one left by hand must not be released silently either.
-	const existingTag = run(`git rev-parse -q --verify refs/tags/${tag}`, { silent: true, ignoreError: true });
+	const existingTag = run(`git rev-parse -q --verify refs/tags/${tag}^{commit}`, { silent: true, ignoreError: true });
 	if (existingTag) {
 		const head = run("git rev-parse HEAD", { silent: true }).trim();
 		if (existingTag.trim() !== head) {
