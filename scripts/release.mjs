@@ -325,6 +325,8 @@ async function bump(state) {
 
 async function artifacts() {
 	console.log("Regenerating release artifacts...");
+	// CATALOG_SOURCES_DIR makes generate:models build from recorded sources (packages/ai/catalog/README.md,
+	// "Offline generation"), so the release does not depend on reaching the upstream catalogs.
 	run("npm run generate:models");
 	run("npm run check:model-data");
 	run("npm run install-lock:coding-agent");

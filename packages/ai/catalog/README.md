@@ -42,6 +42,15 @@ export default defineProvider({
 
 `modelsDevModels()` keeps tool-capable chat models and maps names, input modalities, costs (including context tiers), and limits. Use its `include` and `map` options for provider-specific filtering and fields. Prefer fixing wrong upstream data in models.dev; keep local corrections small and say why they exist.
 
+## Offline generation
+
+Generation fetches its upstream sources (models.dev, OpenRouter, Vercel AI Gateway, NVIDIA NIM, Radius), and some of them are geo-blocked on some networks (NVIDIA NIM answers 451, OpenRouter 403), which makes `npm run generate:models` — and any release that runs it — depend on geography. The sources can be recorded once and replayed without the network:
+
+- `node catalog/generate.ts --strict --snapshot-dir <dir>` fetches every source and records it in `<dir>/catalog-sources.json`. Run it where the upstream catalogs are reachable; CI's Publish Model Catalog workflow uploads the same file as its `catalog-sources` artifact on every run.
+- `CATALOG_SOURCES_DIR=<dir> npm run generate:models` builds the catalog from that file and fetches nothing.
+
+A recorded file must contain every source, so recording requires `--strict`, and a sources directory without the file is an error, never a partial build. A release on a geo-blocked network takes the artifact (or its own recorded file) and sets `CATALOG_SOURCES_DIR` for its generation step.
+
 ## Released clients
 
 pi.dev serves each published catalog to every released a-pi at or above `MINIMUM_PI_VERSION` (`scripts/model-catalog-minimum-version.mjs` in the repository root). Released clients use it within hours, without updating a-pi, and combine it with their own code's defaults, such as `detectCompat()` in `src/api/openai-completions.ts`.
