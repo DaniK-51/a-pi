@@ -81,7 +81,7 @@ These variables are read by A-Pi itself:
 | `PI_CODING_AGENT_DIR` | Override the config directory; default is `~/.a-pi/agent`; overridden by `--agent-dir` |
 | `PI_CODING_AGENT_SESSION_DIR` | Override session storage; overridden by `--session-dir` |
 | `PI_PACKAGE_DIR` | Override the package directory, useful for Nix/Guix store paths |
-| `PI_OFFLINE` | Disable automatic startup network requests to `pi.dev`, including both latest-version checks and model catalog refreshes |
+| `PI_OFFLINE` | Disable automatic startup network requests to `pi.dev`, including both latest-version checks and model catalog refreshes, and keep the built-in [spoke](#session-hub-spoke) disconnected |
 | `PI_SKIP_VERSION_CHECK` | Disable the `pi.dev` latest-version check on interactive start (does not stop model catalog refreshes) |
 | `PI_SELF_UPDATE_COMMAND` | Command `a-pi update` runs to update A-Pi itself, split on whitespace, with `{packageName}`, `{version}`, and `{installSpec}` placeholders. Takes precedence over the `selfUpdateCommand` setting. See [Custom update command](cli.md#custom-update-command) |
 | `PI_CODEMODE_MAX_WORKERS` | Maximum codemode workers alive at once across all sessions in the process; default `2`. Each worker's script may use up to 256 MB. Raise it when one process runs several sessions, such as in-process subagents. Further scripts wait for a free worker. See [Codemode](codemode.md) |
@@ -101,3 +101,30 @@ These variables are read by A-Pi itself:
 | `HTTP_PROXY`, `HTTPS_PROXY` | Proxy outbound HTTP requests |
 
 Provider credentials such as `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, and provider-specific configuration are listed in [Providers](providers.md#use-an-api-key-from-the-environment).
+
+## Session Hub (Spoke)
+
+A-Pi is a spoke of the session manager hub: every run registers itself with the hub over
+WebSocket, and hub clients can see the transcript and live events and drive the session (prompts,
+steer, follow-up, abort, compact, rename, model/thinking/tools, new/switch/fork session) through
+the same API the TUI uses. The terminal is untouched. Without a hub A-Pi works like plain pi:
+reconnects happen quietly in the background.
+
+The hub sets the connection contract on the sessions it starts; the legacy pi-spoke names work as
+fallbacks, the `A_PI_*` names win when both are set:
+
+| Variable | Description |
+|----------|-------------|
+| `A_PI_HUB_URL` | Hub endpoint `ws://host:port/spoke`; default `ws://127.0.0.1:8788/spoke`. An empty value disables the spoke for this run (legacy name `PIHUB_URL`) |
+| `A_PI_HUB_TOKEN` | Session-binding registration token the hub expects on connect (legacy name `PI_SPOKE_TOKEN`) |
+| `A_PI_SPOKE_NAME` | Session name to report when the session has no name of its own (legacy name `PI_SPOKE_NAME`) |
+| `A_PI_SPOKE` | Set to `off` (also `0`, `false`, `no`) to disable the spoke entirely |
+
+Empty-value semantics: the URL uses presence — an empty `A_PI_HUB_URL` (or `PIHUB_URL` when the
+new name is unset) disables the spoke for the run. The token and name use fallback: an empty
+`A_PI_HUB_TOKEN`/`A_PI_SPOKE_NAME` leaves the legacy name a chance to fill them.
+
+The spoke also stays disconnected in offline mode (`PI_OFFLINE`/`--offline`) and when disabled
+like any built-in extension (`-builtin:spoke` in the `extensions` setting, `a-pi config`, or
+`--no-extensions`). A standalone pi-spoke extension that registers the internal `pi-spoke-session`
+command replaces the built-in spoke.
