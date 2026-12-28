@@ -13,7 +13,7 @@ const OSC133_ZONE_FINAL = "\x1b]133;C\x07";
 
 function createAssistantMessage(
 	content: AssistantMessage["content"],
-	overrides: Partial<Pick<AssistantMessage, "stopReason">> = {},
+	overrides: Partial<Pick<AssistantMessage, "stopReason" | "errorMessage">> = {},
 ): AssistantMessage {
 	return {
 		role: "assistant",
@@ -30,6 +30,7 @@ function createAssistantMessage(
 			cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 },
 		},
 		stopReason: overrides.stopReason ?? "stop",
+		errorMessage: overrides.errorMessage,
 		timestamp: Date.now(),
 	};
 }
@@ -117,6 +118,38 @@ describe("AssistantMessageComponent", () => {
 
 		expect(rendered).toContain("Thinking...");
 		expect(rendered).toContain("Response was truncated before completion.");
+	});
+
+	test("shows a turn that died with an error whatever the content holds", () => {
+		initTheme("dark");
+
+		const empty = new AssistantMessageComponent(
+			createAssistantMessage([{ type: "text", text: "" }], {
+				stopReason: "error",
+				errorMessage: "getaddrinfo EAI_AGAIN api.example.com",
+			}),
+		);
+		expect(stripAnsi(empty.render(80).join("\n"))).toContain("Error: getaddrinfo EAI_AGAIN api.example.com");
+
+		// A stream that broke mid-tool-call must not render as a silent empty block.
+		const withToolCall = new AssistantMessageComponent(
+			createAssistantMessage([{ type: "toolCall", id: "tool-1", name: "bash", arguments: { command: "ls" } }], {
+				stopReason: "error",
+				errorMessage: "getaddrinfo EAI_AGAIN api.example.com",
+			}),
+		);
+		expect(stripAnsi(withToolCall.render(80).join("\n"))).toContain("Error: getaddrinfo EAI_AGAIN api.example.com");
+	});
+
+	test("shows an aborted turn whatever the content holds", () => {
+		initTheme("dark");
+
+		const component = new AssistantMessageComponent(
+			createAssistantMessage([{ type: "toolCall", id: "tool-1", name: "bash", arguments: { command: "ls" } }], {
+				stopReason: "aborted",
+			}),
+		);
+		expect(stripAnsi(component.render(80).join("\n"))).toContain("Operation aborted");
 	});
 
 	test("coalesces adjacent thinking blocks into one hidden thinking label", () => {
