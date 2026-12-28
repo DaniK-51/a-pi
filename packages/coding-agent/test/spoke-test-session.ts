@@ -43,15 +43,18 @@ export function neutralizeContractEnv(): void {
 	for (const name of CONTRACT_ENV) vi.stubEnv(name, undefined);
 }
 
-/** A no-op UI context like the runner's, so `ui_prompt_*` events fire around dialogs. */
-function testUiContext(): ExtensionUIContext {
+/** A no-op UI context like the runner's, so `ui_prompt_*` events fire around dialogs; `setStatus`
+ * calls are recorded for footer status assertions. */
+function testUiContext(statuses: Array<[string, string | undefined]>): ExtensionUIContext {
 	return {
 		select: async () => undefined,
 		confirm: async () => false,
 		input: async () => undefined,
 		notify: () => {},
 		onTerminalInput: () => () => {},
-		setStatus: () => {},
+		setStatus: (key, text) => {
+			statuses.push([key, text]);
+		},
 		setWorkingMessage: () => {},
 		setWorkingVisible: () => {},
 		setWorkingIndicator: () => {},
@@ -85,6 +88,8 @@ export interface SpokeTestSession {
 	runtimeHost: AgentSessionRuntime;
 	/** Extension errors the session reported, for assertions on silent failures. */
 	extensionErrors: string[];
+	/** The `setStatus` calls the extensions made (`[key, text]`, `text` undefined clears), in order. */
+	statuses: Array<[string, string | undefined]>;
 	/** The next `register` frame the hub receives (including those already in). */
 	waitRegistered(index: number): Promise<Record<string, unknown>>;
 	cleanup(): Promise<void>;
@@ -170,12 +175,13 @@ export async function createSpokeTestSession(options: SpokeTestSessionOptions = 
 			sessionManager: SessionManager.create(tempDir),
 		});
 		const extensionErrors: string[] = [];
+		const statuses: Array<[string, string | undefined]> = [];
 
 		// Bind like the RPC mode: command context actions give extension commands session control,
 		// and a replaced session rebinds so its session_start reaches the new extension instance.
 		const bind = () =>
 			runtimeHost.session.bindExtensions({
-				uiContext: testUiContext(),
+				uiContext: testUiContext(statuses),
 				mode: "rpc",
 				onError: (error) => {
 					extensionErrors.push(`${error.extensionPath} ${error.event}: ${error.error}`);
@@ -201,6 +207,7 @@ export async function createSpokeTestSession(options: SpokeTestSessionOptions = 
 			hub,
 			runtimeHost,
 			extensionErrors,
+			statuses,
 			async waitRegistered(index) {
 				return hub.waitFor(() => hub.registers[index], `register #${index + 1}`);
 			},

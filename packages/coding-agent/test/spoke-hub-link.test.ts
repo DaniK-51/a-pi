@@ -6,7 +6,7 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { HubLink, type HubLinkHooks, reconnectDelayMs } from "../src/extensions/spoke/hub-link.ts";
+import { HubLink, type HubLinkHooks, type LinkStatus, reconnectDelayMs } from "../src/extensions/spoke/hub-link.ts";
 import type { RegisterMessage, SpokeState } from "../src/extensions/spoke/wire.ts";
 import { type FakeHub, startFakeHub } from "./spoke-test-hub.ts";
 
@@ -61,11 +61,27 @@ describe("HubLink", () => {
 			register: () => register(),
 			state: () => state,
 			onAction: async () => ({ kind: "ack", result: { ok: true } }),
+			onStatus: () => {},
 			...hooks,
 		});
 		link.start();
 		return link;
 	}
+
+	it("reports every connection state transition", async () => {
+		hub = await startFakeHub({ onRegister: "error" });
+		const statuses: LinkStatus[] = [];
+		startLink({ onStatus: (status) => statuses.push(status) });
+
+		await hub.waitFor(() => statuses.find((status) => status.kind === "retrying"), "retrying status");
+		// A refused registration reports connected, the refusal, then the retry; a slow window may
+		// already see the next attempt's connect, so the first three transitions are what is fixed.
+		expect(statuses.slice(0, 3).map((status) => status.kind)).toEqual(["connected", "error", "retrying"]);
+		expect(statuses[1]).toEqual({ kind: "error", message: "rejected by test hub" });
+
+		link?.stop();
+		expect(statuses.at(-1)).toEqual({ kind: "stopped" });
+	});
 
 	it("registers on connect and follows with a state push", async () => {
 		hub = await startFakeHub();
