@@ -47,10 +47,10 @@ A-Pi resolves `@path` from the current working directory. The working directory 
 | `-p`, `--print` | Run the supplied prompts, write the final assistant text to stdout, then exit |
 | `--mode text` | Select text output; still open the terminal UI when stdin and stdout are terminals |
 | `--mode json` | Run the supplied prompts, write JSONL events to stdout, then exit |
-| `--mode rpc` | Read JSONL commands from stdin and write responses and events to stdout until shutdown |
+| `--mode rpc` | Read JSONL commands from stdin and write responses and events to stdout until stdin closes |
 | `--export <input> [output]` | Export a session file to HTML and exit; derive the destination when `output` is omitted |
 
-RPC mode rejects `@file` arguments. JSON and RPC modes reserve stdout for protocol records. See [JSON Event Stream](json.md) and [RPC Protocol](rpc.md).
+RPC mode rejects `@file` arguments. JSON and RPC modes reserve stdout for protocol records. A closed stdin ends RPC mode and prints why on stderr (see [RPC Protocol](rpc.md#shutdown)). See [JSON Event Stream](json.md) and [RPC Protocol](rpc.md).
 
 <a id="model-options"></a>
 
