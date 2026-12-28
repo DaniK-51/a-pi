@@ -504,7 +504,7 @@ describe("Pico SqliteStorage", () => {
 
 	// D83: with a bound `LIMIT ?`, SQLite compiled a scan's statement again at every call.
 	it.skipIf(!COUNTS_COMPILES)(
-		"scans of another limit compile nothing once their statements are prepared (skipped where node:sqlite has no setAuthorizer)",
+		"scans of another limit compile nothing once their statements are prepared (skipped where node:sqlite cannot count compiles: needs Node 25+)",
 		async () => {
 			const { db, compiles } = compileCounting();
 			const storage = await SqliteStorageClass.open(db);

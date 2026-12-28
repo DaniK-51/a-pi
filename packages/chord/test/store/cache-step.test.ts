@@ -357,27 +357,30 @@ describe("cost", () => {
 		await expectExact(world);
 	});
 
-	it.skipIf(!COUNTS_COMPILES)("prepares the read-back once, whatever the count of keys", async () => {
-		const rows = Array.from({ length: 300 }, (_, at) => link("w1", `t${at}`, "pi/a/", at));
-		const { store, compiles } = await compileCountingStore();
-		const world = await cacheWorld(rows, SPEC, store);
-		const below = (sort: number, shown: boolean) => (tx: TableChanges) =>
-			tx.updateWhere((row: LinkRefs) => lt(row.sort, sort), { shown });
-		const touch =
-			(...things: string[]) =>
-			(tx: TableChanges) => {
-				for (const thing of things) tx.update({ workspace: "w1", thing }, { shown: false });
-			};
-		await commit(world, { write: below(300, false) });
-		await commit(world, { write: touch("t1") });
-		const compiled = compiles();
-		// Counts of keys no read-back had before, through the same statements: 211, 37, and a keyed commit's two.
-		await commit(world, { write: below(211, true) });
-		await commit(world, { write: below(37, false) });
-		await commit(world, { write: touch("t2", "t3") });
-		expect(compiles()).toBe(compiled);
-		await expectExact(world);
-	});
+	it.skipIf(!COUNTS_COMPILES)(
+		"prepares the read-back once, whatever the count of keys (skipped where node:sqlite cannot count compiles: needs Node 25+)",
+		async () => {
+			const rows = Array.from({ length: 300 }, (_, at) => link("w1", `t${at}`, "pi/a/", at));
+			const { store, compiles } = await compileCountingStore();
+			const world = await cacheWorld(rows, SPEC, store);
+			const below = (sort: number, shown: boolean) => (tx: TableChanges) =>
+				tx.updateWhere((row: LinkRefs) => lt(row.sort, sort), { shown });
+			const touch =
+				(...things: string[]) =>
+				(tx: TableChanges) => {
+					for (const thing of things) tx.update({ workspace: "w1", thing }, { shown: false });
+				};
+			await commit(world, { write: below(300, false) });
+			await commit(world, { write: touch("t1") });
+			const compiled = compiles();
+			// Counts of keys no read-back had before, through the same statements: 211, 37, and a keyed commit's two.
+			await commit(world, { write: below(211, true) });
+			await commit(world, { write: below(37, false) });
+			await commit(world, { write: touch("t2", "t3") });
+			expect(compiles()).toBe(compiled);
+			await expectExact(world);
+		},
+	);
 
 	it("makes a row key of several columns once per change: a new key's only", async () => {
 		const rows = Array.from({ length: 300 }, (_, at) => link("w1", `t${at}`, "pi/a/", at));

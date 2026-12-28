@@ -98,10 +98,14 @@ export async function runChanges(database: SqliteExecutor): Promise<Record<strin
 export const RUN_CHANGES = { insert: 1, update: 1, none: 0, bulk: 10, upsert: 1, delete: 1, bulkDelete: 10 };
 
 /**
- * Whether node:sqlite can count compiles: `DatabaseSync.setAuthorizer` (Node 26 has it, Node 24.4 has not). Tests of
- * compiles are skipped without it, saying so in their names.
+ * Whether node:sqlite counts compiles reliably on this runtime, for the guards that assert a prepared statement is
+ * never compiled again. Both halves are decided facts of the runtime, measured on the shipped Node versions:
+ * `DatabaseSync.setAuthorizer` exists on Node 24 and newer (Node 22 has not), and the counts hold on Node 25 and
+ * newer (on Node 24 the measured delta is deterministically non-zero whatever the code under test does: its SQLite
+ * compiles more statements across a window's runs). Tests of compiles skip elsewhere, saying so in their names.
  */
-export const COUNTS_COMPILES = "setAuthorizer" in DatabaseSync.prototype;
+export const COUNTS_COMPILES =
+	"setAuthorizer" in DatabaseSync.prototype && Number(process.versions.node.split(".")[0]) >= 25;
 
 /** SQLite's authorizer action code of a `SELECT` and its answer allowing it (https://sqlite.org/c3ref/c_alter_table.html). */
 const SQLITE_SELECT = 21;
