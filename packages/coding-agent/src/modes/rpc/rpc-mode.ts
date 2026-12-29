@@ -12,6 +12,7 @@
  */
 
 import * as crypto from "node:crypto";
+import { APP_NAME } from "../../config.ts";
 import type { AgentSessionRuntime } from "../../core/agent-session-runtime.ts";
 import type {
 	ExtensionUIContext,
@@ -89,6 +90,9 @@ export async function runRpcMode(runtimeHost: AgentSessionRuntime): Promise<neve
 	let shuttingDown = false;
 	let inputReady = false;
 	let activeCommands = 0;
+	// Commands handled so far: distinguishes a client that ended its protocol session from a spawn whose stdin
+	// was never usable (an exit with no sign of what happened otherwise).
+	let receivedCommands = 0;
 	// SIGTERM/SIGHUP received so far. Only a repeated signal forces exit during shutdown.
 	let signalCount = 0;
 
@@ -789,6 +793,7 @@ export async function runRpcMode(runtimeHost: AgentSessionRuntime): Promise<neve
 		}
 
 		const command = parsed as RpcCommand;
+		receivedCommands++;
 		activeCommands++;
 		try {
 			let response: RpcResponse | undefined;
@@ -815,6 +820,17 @@ export async function runRpcMode(runtimeHost: AgentSessionRuntime): Promise<neve
 	};
 
 	const onInputEnd = () => {
+		if (shuttingDown) return;
+		// stderr, never stdout: stdout carries the RPC protocol. Say why the process exits: a silent exit on a closed
+		// stdin is indistinguishable from a crash, and a spawn whose stdin was never open exits at once without it.
+		writeDiagnosticsToStderr([
+			receivedCommands === 0
+				? {
+						type: "warning",
+						message: `${APP_NAME} rpc: stdin closed before any command was received; exiting without doing any work. Keep stdin open to send commands.`,
+					}
+				: { type: "info", message: `${APP_NAME} rpc: stdin closed; shutting down.` },
+		]);
 		void shutdown();
 	};
 	process.stdin.on("end", onInputEnd);

@@ -2,7 +2,8 @@
  * Built-in spoke: a-pi as a spoke of the session manager hub. A plain `a-pi` run registers
  * itself with the hub (WebSocket) and then behaves exactly like pi: the hub and its controllers
  * see the transcript and events (sensors) and can drive the session (actions) through the same
- * API the TUI uses, while the terminal is untouched (no UI elements are registered).
+ * API the TUI uses, while the terminal keeps its standard UI (the hub connection state in the
+ * footer's status line is the one visible element).
  *
  * On by default and non-invasive: without a hub nothing happens (silent reconnect with
  * backoff), and `A_PI_SPOKE=off`, an empty `A_PI_HUB_URL`, or `PI_OFFLINE` disable it entirely,
@@ -18,15 +19,20 @@ import type { ExtensionAPI, ExtensionContext } from "../../core/extensions/types
 import { SpokeActions } from "./actions.ts";
 import { type EnabledSpokeConfig, loadHubEnvFile, resolveSpokeConfig } from "./config.ts";
 import { subscribeSpokeEvents } from "./events.ts";
-import { type ActionOutcome, HubLink } from "./hub-link.ts";
+import { type ActionOutcome, HubLink, type LinkStatus } from "./hub-link.ts";
 import { isSessionOp, SessionOps } from "./session-ops.ts";
 import type { RegisterMessage } from "./wire.ts";
+
+/** The footer status key of the hub connection (the status line shows the text, not the key). */
+const HUB_STATUS_KEY = "spoke-hub";
 
 export default function spokeExtension(pi: ExtensionAPI): void {
 	const config = resolveSpokeConfig(process.env, loadHubEnvFile());
 	if (config.kind !== "enabled") return;
 
 	let ctx: ExtensionContext | undefined;
+	// A refused registration (a bad token) must stay visible while the link keeps retrying behind it.
+	let lastHubError: string | undefined;
 	const sessionOps = new SessionOps(pi);
 	const link = new HubLink(config.hubUrl, {
 		register: () => buildRegister(config, actions),
@@ -37,6 +43,25 @@ export default function spokeExtension(pi: ExtensionAPI): void {
 			const ownsSessionOp = isSessionOp(action) && sessionOps.isIdle();
 			const result = await actions.run(action, params);
 			return { kind: ownsSessionOp ? "retire" : "ack", result };
+		},
+		onStatus: (status: LinkStatus) => {
+			let text: string | undefined;
+			switch (status.kind) {
+				case "connected":
+					lastHubError = undefined;
+					text = "hub: connected";
+					break;
+				case "error":
+					lastHubError = status.message;
+					text = `hub: error: ${status.message}`;
+					break;
+				case "retrying":
+					text = lastHubError ? `hub: error: ${lastHubError} (retrying)` : "hub: retrying";
+					break;
+				case "stopped":
+					break;
+			}
+			ctx?.ui.setStatus(HUB_STATUS_KEY, text);
 		},
 	});
 	const actions = new SpokeActions({
@@ -62,6 +87,9 @@ export default function spokeExtension(pi: ExtensionAPI): void {
 	});
 
 	pi.on("session_shutdown", (event) => {
+		// The captured ctx belongs to this session and goes stale the moment a replacement starts:
+		// status updates after this point have no footer to speak to.
+		ctx = undefined;
 		const isReplacement = event.reason === "new" || event.reason === "resume" || event.reason === "fork";
 		// A replacement this spoke's own session operation caused must still deliver the
 		// operation's ack: the link closes right after it. Everything else ends the link now.

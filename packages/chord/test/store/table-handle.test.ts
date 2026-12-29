@@ -94,7 +94,7 @@ describe("reads outside a transaction", () => {
 
 	// D83: a bound `LIMIT ?` made SQLite compile a page's statement at every page.
 	it.skipIf(!COUNTS_COMPILES)(
-		"pages of other sizes compile nothing once their statements are prepared (skipped where node:sqlite has no setAuthorizer)",
+		"pages of other sizes compile nothing once their statements are prepared (skipped where node:sqlite cannot count compiles: needs Node 25+)",
 		async () => {
 			const counting = await compileCountingStore();
 			const edits = await filled(10, tableOwner(), counting.store);

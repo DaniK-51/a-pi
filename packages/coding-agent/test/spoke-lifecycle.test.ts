@@ -10,6 +10,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createEventBus } from "../src/core/event-bus.ts";
 import { createExtensionRuntime, loadExtensionFromFactory } from "../src/core/extensions/loader.ts";
 import spokeExtension from "../src/extensions/spoke/index.ts";
+import { startFakeHub } from "./spoke-test-hub.ts";
 import { createSpokeTestSession, neutralizeContractEnv, type SpokeTestSession } from "./spoke-test-session.ts";
 
 let session: SpokeTestSession | undefined;
@@ -126,6 +127,21 @@ describe("spoke registration", () => {
 		});
 		const register = await session.waitRegistered(0);
 		expect(register).toMatchObject({ token: "tok-old", name: "old-name" });
+	});
+});
+
+describe("spoke hub status", () => {
+	it("shows the hub connection in the footer status", async () => {
+		session = await createSpokeTestSession();
+		await session.waitRegistered(0);
+		await vi.waitFor(() => expect(session?.statuses).toContainEqual(["spoke-hub", "hub: connected"]));
+	});
+
+	it("keeps a refused registration visible in the status while it retries", async () => {
+		session = await createSpokeTestSession({ hub: await startFakeHub({ onRegister: "error" }) });
+		await vi.waitFor(() =>
+			expect(session?.statuses).toContainEqual(["spoke-hub", "hub: error: rejected by test hub (retrying)"]),
+		);
 	});
 });
 

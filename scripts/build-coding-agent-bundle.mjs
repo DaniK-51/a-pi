@@ -5,6 +5,7 @@ import { isBuiltin } from "node:module";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
+import { bundleLaunchers, readNodeVersionFloor } from "./coding-agent-launcher.mjs";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(scriptDir, "..");
@@ -160,7 +161,8 @@ const mainResult = await build({
 	entryPoints: {
 		"cli-runtime": join(codingAgentDistDir, "cli.js"),
 		index: join(codingAgentDistDir, "index.js"),
-		"rpc-entry": join(codingAgentDistDir, "rpc-entry.js"),
+		// Loaded through the rpc-entry.js launcher, which gates the Node.js version before this runtime is parsed.
+		"rpc-entry-runtime": join(codingAgentDistDir, "rpc-entry.js"),
 	},
 	outdir: bundleDir,
 	chunkNames: "chunks/[name]-[hash]",
@@ -245,16 +247,14 @@ if (dirname(configOutput) !== dirname(bedrockLoaderOutput)) {
 
 const metafiles = [mainResult.metafile, lazyResult.metafile, codemodeWorkerResult.metafile];
 validateExternalImports(metafiles);
-const cliLauncher = `#!/usr/bin/env node
-import { createRequire, enableCompileCache } from "node:module";
+const launchers = bundleLaunchers(readNodeVersionFloor());
+let launcherBytes = 0;
+for (const [name, text] of Object.entries(launchers)) {
+	writeFileSync(join(bundleDir, name), text);
+	chmodSync(join(bundleDir, name), 0o755);
+	launcherBytes += text.length;
+}
 
-enableCompileCache();
-createRequire(import.meta.url)("./cli-runtime.js");
-`;
-writeFileSync(join(bundleDir, "cli.js"), cliLauncher);
-chmodSync(join(bundleDir, "cli.js"), 0o755);
-chmodSync(join(bundleDir, "rpc-entry.js"), 0o755);
-
-const files = new Set(metafiles.flatMap((metafile) => Object.keys(metafile.outputs))).size + 1;
-const mib = (outputBytes(metafiles) + cliLauncher.length) / (1024 * 1024);
+const files = new Set(metafiles.flatMap((metafile) => Object.keys(metafile.outputs))).size + Object.keys(launchers).length;
+const mib = (outputBytes(metafiles) + launcherBytes) / (1024 * 1024);
 console.log(`Built ${relative(repoRoot, bundleDir)} (${files} files, ${mib.toFixed(1)} MiB)`);

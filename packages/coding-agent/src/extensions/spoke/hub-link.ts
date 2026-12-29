@@ -4,10 +4,11 @@
  *
  * Non-invasive by construction: a missing or refusing hub only schedules the next attempt
  * (3s doubling to a 30s cap, reset by a confirmed registration). Nothing throws to the caller,
- * and every timer is unref'd so a one-shot run exits normally with no hub around. Hub `error`
- * frames (for example a refused registration) are logged to stderr; connection failures stay
- * silent. Replaces run in one socket: `retireAfterAck()` keeps the link open until the ack for
- * the session operation that replaced the session has gone out.
+ * and every timer is unref'd so a one-shot run exits normally with no hub around. Every
+ * connection state transition is reported through the `onStatus` hook (the owner shows it as
+ * a resource status), and hub `error` frames (for example a refused registration) are also
+ * logged to stderr. Replaces run in one socket: `retireAfterAck()` keeps the link open until
+ * the ack for the session operation that replaced the session has gone out.
  */
 
 import {
@@ -51,6 +52,13 @@ function resolveWebSocketConstructor(): WebSocketConstructor | null {
 /** How to answer a hub action: the result to ack with, and whether to close after the ack. */
 export type ActionOutcome = { kind: "ack"; result: unknown } | { kind: "retire"; result: unknown };
 
+/** The link's connection state, reported on every transition. */
+export type LinkStatus =
+	| { kind: "connected" }
+	| { kind: "retrying"; attempt: number }
+	| { kind: "error"; message: string }
+	| { kind: "stopped" };
+
 export interface HubLinkHooks {
 	/** The registration frame for a freshly opened socket. */
 	register(): RegisterMessage;
@@ -58,6 +66,8 @@ export interface HubLinkHooks {
 	state(): SpokeState;
 	/** Run one hub action. Never rejects: failures come back as an `{ok: false}` result. */
 	onAction(action: string, params: Record<string, unknown>): Promise<ActionOutcome>;
+	/** Report a connection state transition. */
+	onStatus(status: LinkStatus): void;
 }
 
 export class HubLink {
@@ -99,6 +109,7 @@ export class HubLink {
 		} catch {
 			/* ignore */
 		}
+		this.hooks.onStatus({ kind: "stopped" });
 	}
 
 	/**
@@ -182,6 +193,7 @@ export class HubLink {
 			this.lastSeen = Date.now();
 			this.send(this.hooks.register());
 			this.send({ kind: "state", state: this.hooks.state() });
+			this.hooks.onStatus({ kind: "connected" });
 			this.clearHeartbeat();
 			this.heartbeatTimer = setInterval(() => {
 				if (this.socket !== socket) return;
@@ -237,8 +249,9 @@ export class HubLink {
 				this.reconnectAttempts = 0;
 				return;
 			case "error":
-				// For example a refused registration: log and keep going. The hub closes the
+				// For example a refused registration: report, log and keep going. The hub closes the
 				// socket; the close handler schedules the next attempt with backoff.
+				this.hooks.onStatus({ kind: "error", message: msg.error ?? "unknown" });
 				console.error(`[spoke] hub error: ${msg.error ?? "unknown"}`);
 				return;
 			case "action": {
@@ -262,6 +275,7 @@ export class HubLink {
 		this.clearReconnect();
 		const delay = reconnectDelayMs(this.reconnectAttempts);
 		this.reconnectAttempts++;
+		this.hooks.onStatus({ kind: "retrying", attempt: this.reconnectAttempts });
 		this.reconnectTimer = setTimeout(() => {
 			this.reconnectTimer = null;
 			this.connect();

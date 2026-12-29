@@ -92,6 +92,8 @@ Clients must also handle child-process startup failures, unexpected exits, stder
 
 Close the child's stdin to request an orderly shutdown. A-Pi disposes the active runtime and waits for pending work to finish before exiting, so give it time to exit before killing it. Clients should still handle process signals and unexpected exits.
 
+A shutdown caused by a closed stdin is announced on stderr before the exit, so a child that dies this way is never silent. Normally the line is informational: `a-pi rpc: stdin closed; shutting down.`. When stdin closes before any command was received — the child was spawned with a closed or never-connected stdin, so it could not do anything — the line is a warning that says exactly that, and it names keeping stdin open as the fix. The exit code is 0 in both cases: a closed stdin is the orderly end of the protocol session, not a failure.
+
 SIGTERM and SIGHUP also start an orderly shutdown. Once a shutdown has started, from either stdin EOF or a signal, a stdin EOF or a single signal does not interrupt it; a second signal exits at once. Closing stdin and sending SIGTERM together is safe.
 
 An extension can also request shutdown with `ctx.shutdown()`. If the session is idle and no command is being handled, A-Pi shuts down right away. Otherwise it shuts down once the current command finishes (for `prompt`, once the prompt settles) or the active run emits `agent_settled`. (A request made while an extension-started compaction is running waits for the next command or run to finish.)

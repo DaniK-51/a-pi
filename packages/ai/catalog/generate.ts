@@ -46,6 +46,7 @@ interface GeneratorOptions {
 	jsonOnly: boolean;
 	jsonOutputDir: string | undefined;
 	pretty: boolean;
+	snapshotDir: string | undefined;
 }
 
 function readGeneratorOptions(args: string[]): GeneratorOptions {
@@ -54,6 +55,7 @@ function readGeneratorOptions(args: string[]): GeneratorOptions {
 	let jsonOnly = false;
 	let jsonOutputDir: string | undefined;
 	let pretty = false;
+	let snapshotDir: string | undefined;
 
 	for (let index = 0; index < args.length; index++) {
 		const arg = args[index];
@@ -79,13 +81,21 @@ function readGeneratorOptions(args: string[]): GeneratorOptions {
 			jsonOutputDir = resolve(value);
 			continue;
 		}
+		if (arg === "--snapshot-dir") {
+			const value = args[++index];
+			if (!value) throw new Error("--snapshot-dir requires a directory");
+			snapshotDir = resolve(value);
+			continue;
+		}
 		throw new Error(`Unknown argument: ${arg}`);
 	}
 
 	if (jsonOnly && !jsonOutputDir) throw new Error("--json-only requires --json-output");
 	if (dataOnly && (jsonOnly || jsonOutputDir))
 		throw new Error("--data-only cannot be combined with JSON catalog output");
-	return { strict, dataOnly, jsonOnly, jsonOutputDir, pretty };
+	// A recorded file must contain every source, and only strict mode guarantees the fetches all succeeded.
+	if (snapshotDir && !strict) throw new Error("--snapshot-dir requires --strict");
+	return { strict, dataOnly, jsonOnly, jsonOutputDir, pretty, snapshotDir };
 }
 
 /** Key models by id, keeping the first entry per id, sorted by id. */
@@ -96,7 +106,11 @@ function sortedById<T extends { id: string }>(models: readonly T[]): [string, T]
 }
 
 async function generateModels(generatorOptions: GeneratorOptions): Promise<void> {
-	const sources = await loadCatalogSources(generatorOptions.strict);
+	// CATALOG_SOURCES_DIR builds from recorded sources (packages/ai/catalog/README.md, "Offline generation").
+	const sources = await loadCatalogSources(generatorOptions.strict, {
+		sourcesDir: process.env.CATALOG_SOURCES_DIR || undefined,
+		snapshotDir: generatorOptions.snapshotDir,
+	});
 	const catalogs = buildCatalog(PROVIDERS, sources, generatorOptions.strict);
 	// Providers without any models are left out, as if they did not exist.
 	const providers: Record<string, ProviderCatalog> = Object.fromEntries(
