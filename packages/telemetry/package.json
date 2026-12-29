@@ -1,6 +1,6 @@
 {
 	"name": "@danik-51/a-pi-telemetry",
-	"version": "1.11.3",
+	"version": "1.11.4",
 	"description": "Vendor-neutral telemetry contracts and typed schema utilities for A-Pi",
 	"type": "module",
 	"main": "./dist/index.js",
